@@ -1,0 +1,1652 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LABQUIM — Laboratório Virtual de Vidrarias e Equipamentos</title>
+<meta name="claude:search" content="Laboratório virtual de química para conhecer vidrarias e equipamentos de laboratório, com 47 fichas ilustradas, previsões antes da leitura e XP. Inclui jogos como Monte a Bancada, Escada da Precisão e Vai ao Fogo?, além de um quiz em grupos para a sala de aula. Visual de caderno quadriculado com cores vivas, parecido com um app educativo gamificado.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root{
+  --paper:#F6F3EC; --paper-2:#EEE9DD; --grid:rgba(20,33,61,.055);
+  --ink:#14213D; --ink-2:#3A4766; --muted:#69708A; --line:#DDD6C6;
+  --white:#fff;
+  --teal:#0E9F8E; --teal-d:#0A7D70; --teal-l:#D8F3EF;
+  --coral:#FF6B4A; --coral-l:#FFE3DC;
+  --sun:#FFC845; --sun-l:#FFF3CF;
+  --violet:#6C5CE7; --violet-l:#E8E5FF;
+  --sky:#2F9BF0; --sky-l:#DCEFFE;
+  --pink:#F2559A;
+  --ok:#14A44D; --ok-l:#DDF6E6; --bad:#E5484D; --bad-l:#FDE2E3; --warn:#E59A0B; --warn-l:#FFF1D6;
+  --r:18px; --r-sm:12px;
+  --shadow:0 1px 0 rgba(20,33,61,.05), 0 10px 28px -14px rgba(20,33,61,.28);
+  --hard:0 4px 0 var(--ink);
+  --display:'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+  --body:'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--body); color:var(--ink); background:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:28px 28px; min-height:100vh; display:flex; flex-direction:column; line-height:1.55;
+}
+h1,h2,h3,h4{font-family:var(--display); line-height:1.12; letter-spacing:-.01em}
+button{font-family:inherit; cursor:pointer}
+img{max-width:100%}
+:focus-visible{outline:3px solid var(--violet); outline-offset:3px; border-radius:8px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ============ TOPBAR ============ */
+.topbar{position:sticky;top:0;z-index:50;background:rgba(246,243,236,.86);backdrop-filter:blur(10px);border-bottom:2px solid var(--ink)}
+.topbar-in{max-width:1320px;margin:0 auto;padding:.7rem 1.25rem;display:flex;align-items:center;gap:1rem}
+.brand{display:flex;align-items:center;gap:.6rem;font-family:var(--display);font-weight:800;font-size:1.35rem;text-decoration:none;color:var(--ink);white-space:nowrap}
+.brand-mark{width:38px;height:38px;border-radius:11px;background:var(--teal);border:2px solid var(--ink);box-shadow:0 3px 0 var(--ink);display:grid;place-items:center;color:#fff;font-size:1rem}
+.brand small{display:block;font-family:var(--body);font-weight:600;font-size:.68rem;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;margin-top:-2px}
+.tabs{display:flex;gap:.35rem;margin-left:auto;background:var(--white);border:2px solid var(--ink);border-radius:999px;padding:4px}
+.tab{border:0;background:transparent;color:var(--ink-2);font-weight:700;font-size:.92rem;padding:.55rem 1rem;border-radius:999px;display:flex;align-items:center;gap:.45rem;transition:.2s}
+.tab:hover{background:var(--paper-2)}
+.tab.active{background:var(--ink);color:#fff}
+.xp-pill{display:flex;align-items:center;gap:.6rem;background:var(--white);border:2px solid var(--ink);border-radius:999px;padding:.3rem .8rem .3rem .35rem;box-shadow:0 3px 0 var(--ink);cursor:pointer}
+.xp-ring{--p:0;width:36px;height:36px;border-radius:50%;background:conic-gradient(var(--sun) calc(var(--p)*1%),var(--paper-2) 0);display:grid;place-items:center;font-size:1.05rem}
+.xp-ring span{width:28px;height:28px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.xp-txt{line-height:1.1}
+.xp-txt b{font-family:var(--display);font-size:.98rem;display:block}
+.xp-txt small{font-size:.7rem;color:var(--muted);font-weight:600}
+
+/* ============ HERO ============ */
+.hero{max-width:1320px;margin:0 auto;padding:2.4rem 1.25rem 1rem;display:grid;grid-template-columns:1.25fr .9fr;gap:2rem;align-items:center}
+.kicker{display:inline-flex;align-items:center;gap:.5rem;background:var(--sun);border:2px solid var(--ink);border-radius:999px;padding:.25rem .8rem;font-weight:700;font-size:.8rem;letter-spacing:.04em;text-transform:uppercase}
+.hero h1{font-size:clamp(2.1rem,4.6vw,3.6rem);font-weight:800;margin:.9rem 0 .8rem}
+.hero h1 em{font-style:normal;background:linear-gradient(transparent 60%,var(--teal-l) 60%);padding:0 .15em}
+.hero p.lead{font-size:1.12rem;color:var(--ink-2);max-width:620px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.5rem}
+.hero-stats{display:flex;flex-wrap:wrap;gap:1.4rem;margin-top:1.6rem}
+.hero-stats div{font-size:.85rem;color:var(--muted);font-weight:600}
+.hero-stats b{display:block;font-family:var(--display);font-size:1.7rem;color:var(--ink)}
+.author-logo{height:54px;background:#fff;border:2px solid var(--ink);border-radius:12px;padding:.3rem .8rem;margin-top:1.4rem;box-shadow:0 3px 0 var(--ink)}
+.hero-art{position:relative;display:grid;place-items:center;min-height:330px}
+.hero-flask{width:min(260px,70%);filter:drop-shadow(0 8px 0 rgba(20,33,61,.12))}
+.hero-flask .liquid{animation:wave 3.2s linear infinite}
+.hero-flask .bub{animation:rise 3s ease-in infinite;opacity:0}
+.hero-flask .b2{animation-delay:.8s}.hero-flask .b3{animation-delay:1.6s}.hero-flask .b4{animation-delay:2.2s}
+@keyframes wave{from{transform:translateX(0)}to{transform:translateX(-100px)}}
+@keyframes rise{0%{transform:translateY(0);opacity:0}15%{opacity:.85}100%{transform:translateY(-95px);opacity:0}}
+.float-chip{position:absolute;background:#fff;border:2px solid var(--ink);border-radius:14px;padding:.45rem .75rem;font-weight:700;font-size:.85rem;box-shadow:0 4px 0 var(--ink);display:flex;align-items:center;gap:.45rem;animation:bob 4s ease-in-out infinite}
+.float-chip.c1{top:8%;left:2%;background:var(--coral-l)}
+.float-chip.c2{top:44%;right:0;background:var(--sky-l);animation-delay:1.2s}
+.float-chip.c3{bottom:6%;left:10%;background:var(--violet-l);animation-delay:2.1s}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(2deg)}}
+
+/* ============ BOTÕES ============ */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border:2px solid var(--ink);border-radius:14px;padding:.7rem 1.15rem;font-weight:700;font-size:.95rem;background:#fff;color:var(--ink);box-shadow:var(--hard);transition:transform .12s, box-shadow .12s, background .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--ink)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:var(--hard)}
+.btn-primary{background:var(--teal);color:#fff}
+.btn-coral{background:var(--coral);color:#fff}
+.btn-sun{background:var(--sun)}
+.btn-ink{background:var(--ink);color:#fff;box-shadow:0 4px 0 var(--teal)}
+.btn-sm{padding:.45rem .8rem;font-size:.85rem;border-radius:11px}
+.btn-ghost{background:transparent;box-shadow:none;border-color:transparent;color:var(--ink-2)}
+.btn-ghost:hover{background:var(--paper-2);box-shadow:none;transform:none}
+
+/* ============ LAYOUT ============ */
+main{max-width:1320px;margin:0 auto;padding:1rem 1.25rem 3rem;width:100%;flex:1}
+.view{display:none;animation:fadeUp .35s ease}
+.view.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.panel{background:#fff;border:2px solid var(--ink);border-radius:var(--r);box-shadow:var(--shadow);padding:1.4rem}
+.section-title{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin:1.2rem 0 1rem}
+.section-title h2{font-size:1.75rem}
+.section-title p{color:var(--muted);max-width:640px}
+
+/* tip do professor */
+.prof-tip{display:flex;gap:1rem;align-items:center;background:var(--white);border:2px solid var(--ink);border-radius:var(--r);padding:.8rem 1rem;box-shadow:var(--shadow);margin-bottom:1.2rem}
+.prof-tip img,.prof-fallback{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid var(--ink);background:var(--sun);flex-shrink:0;display:grid;place-items:center;font-size:1.6rem}
+.prof-tip .bubble{flex:1}
+.prof-tip .bubble small{font-weight:700;color:var(--teal-d);text-transform:uppercase;letter-spacing:.08em;font-size:.72rem}
+.prof-tip .bubble p{font-weight:600;min-height:1.5em;transition:opacity .3s}
+
+/* ============ EXPLORAR ============ */
+.explore-bar{display:grid;gap:1rem;margin-bottom:1.3rem}
+.progress-line{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.progress-line .lbl{font-weight:700;white-space:nowrap}
+.pbar{flex:1;min-width:180px;height:14px;background:var(--paper-2);border:2px solid var(--ink);border-radius:999px;overflow:hidden}
+.pbar i{display:block;height:100%;background:repeating-linear-gradient(-45deg,var(--teal) 0 10px,#12b3a1 10px 20px);border-radius:999px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.search{position:relative}
+.search i{position:absolute;left:1rem;top:50%;transform:translateY(-50%);color:var(--muted)}
+.search input{width:100%;padding:.9rem 1rem .9rem 2.7rem;border:2px solid var(--ink);border-radius:14px;font:inherit;font-size:1rem;background:#fff;outline:none}
+.search input:focus{box-shadow:0 0 0 4px var(--teal-l)}
+.chips{display:flex;gap:.5rem;flex-wrap:wrap}
+.chip{border:2px solid var(--line);background:#fff;border-radius:999px;padding:.4rem .85rem;font-weight:600;font-size:.85rem;color:var(--ink-2);display:inline-flex;align-items:center;gap:.4rem;transition:.15s}
+.chip .dot{width:9px;height:9px;border-radius:50%}
+.chip .n{font-size:.72rem;background:var(--paper-2);border-radius:999px;padding:0 .45rem}
+.chip:hover{border-color:var(--ink)}
+.chip.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip.active .n{background:rgba(255,255,255,.18)}
+.toggles{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+.toggles>span{font-size:.8rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-right:.2rem}
+.toggle{border:2px dashed var(--line);background:transparent;border-radius:10px;padding:.35rem .7rem;font-weight:600;font-size:.84rem;color:var(--ink-2)}
+.toggle.on{border-style:solid;border-color:var(--ink);background:var(--sun)}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(228px,1fr));gap:1.1rem}
+.card{position:relative;text-align:left;background:#fff;border:2px solid var(--ink);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .18s, box-shadow .18s;box-shadow:0 3px 0 var(--ink);padding:0}
+.card:hover{transform:translateY(-4px) rotate(-.4deg);box-shadow:0 8px 0 var(--ink)}
+.card-img{height:170px;background:#fff;display:grid;place-items:center;padding:1rem;border-bottom:2px solid var(--ink);position:relative;
+  background-image:radial-gradient(circle at 50% 55%,var(--c-l,#f2f2f2) 0 46%,transparent 47%)}
+.card-img img{max-height:138px;object-fit:contain;mix-blend-mode:multiply;transition:transform .3s}
+.card:hover .card-img img{transform:scale(1.07)}
+.card-cat{position:absolute;z-index:2;top:.6rem;left:.6rem;font-size:.7rem;font-weight:700;background:#fff;border:1.5px solid var(--ink);border-radius:999px;padding:.12rem .55rem;display:flex;align-items:center;gap:.3rem}
+.card-cat .dot{width:8px;height:8px;border-radius:50%}
+.card-seen{position:absolute;z-index:2;top:.55rem;right:.55rem;width:28px;height:28px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;font-size:.8rem;border:2px solid var(--ink);transform:scale(0);transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.card.seen .card-seen{transform:scale(1)}
+.card-body{padding:.85rem 1rem 1rem;display:flex;flex-direction:column;gap:.35rem;flex:1}
+.card-body h3{font-size:1.1rem}
+.card-body p{font-size:.88rem;color:var(--muted);flex:1}
+.card-tags{display:flex;gap:.35rem;flex-wrap:wrap;margin-top:.3rem}
+.tag{font-size:.7rem;font-weight:700;border-radius:8px;padding:.15rem .45rem;background:var(--paper-2);color:var(--ink-2);display:inline-flex;gap:.3rem;align-items:center}
+.empty{grid-column:1/-1;text-align:center;padding:3rem 1rem;color:var(--muted)}
+.empty b{display:block;font-size:2.5rem}
+
+/* ============ MODAL ============ */
+.overlay{position:fixed;inset:0;background:rgba(20,33,61,.55);backdrop-filter:blur(4px);z-index:100;display:none;align-items:center;justify-content:center;padding:1rem}
+.overlay.open{display:flex;animation:fadeIn .2s}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.modal{background:var(--paper);border:2px solid var(--ink);border-radius:24px;box-shadow:0 8px 0 var(--ink);width:min(1080px,100%);max-height:92vh;display:flex;flex-direction:column;overflow:hidden;animation:pop .28s cubic-bezier(.3,1.4,.5,1)}
+@keyframes pop{from{transform:scale(.94);opacity:0}to{transform:none;opacity:1}}
+.modal-head{display:flex;align-items:center;gap:1rem;padding:1rem 1.3rem;background:#fff;border-bottom:2px solid var(--ink)}
+.modal-head h2{font-size:1.55rem;flex:1}
+.modal-head .cat{font-size:.75rem;font-weight:700;padding:.2rem .6rem;border-radius:999px;border:1.5px solid var(--ink)}
+.icon-btn{width:40px;height:40px;border-radius:12px;border:2px solid var(--ink);background:#fff;display:grid;place-items:center;font-size:1rem;box-shadow:0 3px 0 var(--ink)}
+.icon-btn:hover{background:var(--paper-2)}
+.mtabs{display:flex;gap:.4rem;padding:.8rem 1.3rem 0;background:#fff}
+.mtab{border:2px solid var(--ink);border-bottom:0;background:var(--paper-2);border-radius:12px 12px 0 0;padding:.5rem 1rem;font-weight:700;font-size:.88rem;color:var(--ink-2);margin-bottom:-2px}
+.mtab.active{background:var(--paper);color:var(--ink)}
+.mtabs-wrap{border-bottom:2px solid var(--ink);background:#fff}
+.modal-body{overflow:auto;padding:1.3rem;flex:1}
+.mpane{display:none}.mpane.active{display:block;animation:fadeUp .3s}
+.ficha{display:grid;grid-template-columns:.9fr 1.1fr;gap:1.3rem}
+.photo-box{background:#fff;border:2px solid var(--ink);border-radius:var(--r);padding:1rem;display:grid;place-items:center;min-height:260px;perspective:800px}
+.photo-box img{max-height:260px;object-fit:contain;mix-blend-mode:multiply;transition:transform .15s}
+.specs{display:grid;grid-template-columns:1fr 1fr;gap:.55rem;margin-top:1rem}
+.spec{background:#fff;border:2px solid var(--line);border-radius:12px;padding:.55rem .7rem}
+.spec small{display:block;font-size:.68rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.spec b{font-size:.95rem}
+.spec.locked b{color:var(--violet)}
+.predict{background:var(--violet-l);border:2px solid var(--ink);border-radius:var(--r);padding:1rem 1.1rem;margin-bottom:1rem}
+.predict h4{font-size:1.05rem;display:flex;gap:.5rem;align-items:center}
+.predict p{font-size:.9rem;color:var(--ink-2);margin:.2rem 0 .7rem}
+.predict .row{display:flex;gap:.6rem;flex-wrap:wrap}
+.predict.done.right{background:var(--ok-l)}
+.predict.done.wrong{background:var(--warn-l)}
+.info{background:#fff;border:2px solid var(--line);border-radius:var(--r);padding:1rem 1.1rem;margin-bottom:.8rem}
+.info h4{font-size:1rem;display:flex;align-items:center;gap:.5rem;margin-bottom:.35rem}
+.info h4 i{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-size:.8rem;color:#fff}
+.info ul{padding-left:1.1rem}
+.info li{margin:.15rem 0}
+.curio{background:var(--sun-l);border:2px dashed var(--ink);border-radius:var(--r);padding:.9rem 1.1rem;font-weight:600}
+.curio b{font-family:var(--display)}
+.modal-foot{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.8rem 1.3rem;background:#fff;border-top:2px solid var(--ink)}
+.modal-foot small{color:var(--muted);font-weight:600}
+.media-box{background:#fff;border:2px solid var(--ink);border-radius:var(--r);padding:1rem;display:grid;place-items:center;min-height:380px;text-align:center}
+.media-box img{max-height:440px;object-fit:contain}
+.media-box video{width:100%;max-height:480px;border-radius:12px;background:#000}
+.observe{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;align-items:start}
+.observe ol{padding-left:1.2rem}
+.observe li{margin:.45rem 0;font-weight:600}
+.observe li span{display:block;font-weight:400;font-size:.88rem;color:var(--muted)}
+.soon{display:inline-flex;gap:.4rem;align-items:center;background:var(--sky-l);border:2px solid var(--ink);border-radius:999px;padding:.25rem .8rem;font-weight:700;font-size:.82rem;margin-bottom:1rem}
+
+/* ============ DESAFIOS ============ */
+.hub{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.1rem}
+.game-card{text-align:left;border:2px solid var(--ink);border-radius:var(--r);padding:1.3rem;box-shadow:0 4px 0 var(--ink);transition:transform .15s, box-shadow .15s;background:#fff;display:flex;flex-direction:column;gap:.5rem}
+.game-card:hover{transform:translateY(-4px);box-shadow:0 8px 0 var(--ink)}
+.game-card .gi{width:54px;height:54px;border-radius:15px;border:2px solid var(--ink);display:grid;place-items:center;font-size:1.5rem;margin-bottom:.4rem}
+.game-card h3{font-size:1.3rem}
+.game-card p{color:var(--ink-2);font-size:.92rem;flex:1}
+.game-card .meta{display:flex;gap:.4rem;flex-wrap:wrap}
+.back{margin-bottom:1rem}
+.scen-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:.8rem;margin-bottom:1.2rem}
+.scen{border:2px solid var(--ink);background:#fff;border-radius:14px;padding:.8rem 1rem;text-align:left;font-weight:700;display:flex;gap:.7rem;align-items:center;box-shadow:0 3px 0 var(--ink)}
+.scen .e{font-size:1.5rem}
+.scen small{display:block;font-weight:600;color:var(--muted);font-size:.75rem}
+.scen.active{background:var(--sun)}
+.scen.done::after{content:"✓";margin-left:auto;background:var(--ok);color:#fff;border-radius:50%;width:24px;height:24px;display:grid;place-items:center;font-size:.8rem;flex-shrink:0}
+.mission{background:var(--ink);color:#fff;border-radius:var(--r);padding:1.2rem 1.4rem;margin-bottom:1rem;position:relative;overflow:hidden}
+.mission small{color:var(--sun);font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:.74rem}
+.mission h3{font-size:1.45rem;margin:.2rem 0 .4rem}
+.mission p{color:#cfd6e6}
+.mission .need{display:inline-block;margin-top:.7rem;background:var(--sun);color:var(--ink);font-weight:800;border-radius:999px;padding:.2rem .8rem;font-size:.85rem}
+.pick-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.8rem}
+.pick{position:relative;border:2px solid var(--ink);border-radius:16px;background:#fff;padding:.7rem;text-align:center;font-weight:700;font-size:.86rem;transition:.15s;box-shadow:0 3px 0 var(--ink)}
+.pick img{height:86px;object-fit:contain;mix-blend-mode:multiply;display:block;margin:0 auto .4rem}
+.pick.sel{background:var(--teal-l);transform:translateY(-3px);box-shadow:0 6px 0 var(--teal-d);border-color:var(--teal-d)}
+.pick.sel::before{content:"✓";position:absolute;top:-10px;right:-10px;width:26px;height:26px;border-radius:50%;background:var(--teal);color:#fff;border:2px solid var(--ink);display:grid;place-items:center;font-size:.8rem}
+.pick.r-ok{background:var(--ok-l);border-color:var(--ok)}
+.pick.r-bad{background:var(--bad-l);border-color:var(--bad)}
+.pick.r-miss{background:var(--warn-l);border-color:var(--warn);border-style:dashed}
+.pick:disabled{cursor:default;color:var(--ink)}
+.feedback{margin-top:1.2rem;display:grid;gap:.5rem}
+.fb{border-radius:12px;padding:.65rem .9rem;border:2px solid;font-size:.92rem}
+.fb b{font-family:var(--display)}
+.fb.ok{background:var(--ok-l);border-color:var(--ok)}
+.fb.bad{background:var(--bad-l);border-color:var(--bad)}
+.fb.miss{background:var(--warn-l);border-color:var(--warn)}
+.fb.tip{background:var(--sky-l);border-color:var(--sky)}
+.actions{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.1rem;align-items:center}
+.result-banner{border:2px solid var(--ink);border-radius:var(--r);padding:1rem 1.2rem;font-weight:700;display:flex;gap:.8rem;align-items:center;margin-top:1rem}
+.result-banner .big{font-size:2rem}
+/* escada */
+.ladder{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;margin:1rem 0;align-items:end}
+.step{border:2px dashed var(--ink-2);border-radius:16px;min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:.6rem;background:rgba(255,255,255,.6);font-size:.82rem;font-weight:700;color:var(--muted);text-align:center}
+.step:nth-child(1){min-height:150px}.step:nth-child(2){min-height:190px}.step:nth-child(3){min-height:230px}.step:nth-child(4){min-height:270px}
+.step.filled{border-style:solid;background:#fff;color:var(--ink)}
+.step img{height:70px;object-fit:contain;mix-blend-mode:multiply}
+.step .num{font-family:var(--display);font-size:1.4rem;color:var(--ink)}
+.step.ok{background:var(--ok-l);border-color:var(--ok)}.step.bad{background:var(--bad-l);border-color:var(--bad)}
+.ladder-axis{display:flex;justify-content:space-between;font-weight:700;font-size:.8rem;color:var(--muted)}
+/* fogo */
+.fire-stage{display:grid;grid-template-columns:1fr 1fr;gap:1.3rem;align-items:center}
+.fire-item{background:#fff;border:2px solid var(--ink);border-radius:var(--r);padding:1.2rem;text-align:center;box-shadow:0 4px 0 var(--ink)}
+.fire-item img{height:180px;object-fit:contain;mix-blend-mode:multiply}
+.fire-item h3{font-size:1.5rem;margin-top:.4rem}
+.fire-btns{display:grid;gap:.8rem}
+.fire-btns .btn{font-size:1.15rem;padding:1.1rem}
+.hud{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1rem}
+.hud span{background:#fff;border:2px solid var(--ink);border-radius:999px;padding:.25rem .8rem;font-weight:700;font-size:.85rem}
+
+/* ============ QUIZ ============ */
+.quiz-setup{display:grid;grid-template-columns:1.1fr .9fr;gap:1.2rem}
+.field{margin-bottom:1rem}
+.field>label{display:block;font-weight:700;margin-bottom:.4rem}
+.seg{display:flex;flex-wrap:wrap;gap:.4rem}
+.seg button{border:2px solid var(--ink);background:#fff;border-radius:11px;padding:.45rem .9rem;font-weight:700}
+.seg button.on{background:var(--ink);color:#fff}
+.group-names{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:.5rem}
+.group-names input{width:100%;border:2px solid var(--ink);border-radius:11px;padding:.5rem .7rem;font:inherit;font-weight:600;border-left-width:10px}
+.how{background:var(--sky-l)}
+.how ol{padding-left:1.2rem}.how li{margin:.35rem 0}
+.quiz-top{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1rem}
+.quiz-top .count{font-family:var(--display);font-weight:800;font-size:1.2rem}
+.qdots{display:flex;gap:4px;flex-wrap:wrap;flex:1}
+.qdots i{width:14px;height:8px;border-radius:4px;background:var(--line)}
+.qdots i.done{background:var(--teal)}.qdots i.now{background:var(--ink);width:26px}
+.timer{height:10px;border:2px solid var(--ink);border-radius:999px;overflow:hidden;background:#fff;margin-bottom:1rem}
+.timer i{display:block;height:100%;background:var(--coral);transition:width 1s linear}
+.question{display:grid;grid-template-columns:auto 1fr;gap:1.3rem;align-items:center}
+.question .qimg{width:220px;height:200px;background:#fff;border:2px solid var(--ink);border-radius:var(--r);display:grid;place-items:center;padding:.8rem}
+.question .qimg img{max-height:180px;object-fit:contain;mix-blend-mode:multiply}
+.qtype{display:inline-flex;gap:.4rem;align-items:center;font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;padding:.2rem .65rem;border-radius:999px;background:var(--violet-l);border:1.5px solid var(--ink)}
+.question h3{font-size:clamp(1.3rem,2.4vw,1.75rem);margin:.6rem 0 0}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:1.2rem}
+.opt{display:flex;gap:.7rem;align-items:center;border:2px solid var(--ink);border-radius:14px;padding:.7rem .9rem;background:#fff;font-weight:600;text-align:left}
+.opt .L{flex-shrink:0;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-family:var(--display);font-weight:800;background:var(--paper-2);border:2px solid var(--ink)}
+.opt.correct{background:var(--ok-l);border-color:var(--ok)}
+.opt.correct .L{background:var(--ok);color:#fff}
+.opt.dim{opacity:.45}
+.teams{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.7rem;margin-top:1.3rem}
+.team{border:2px solid var(--ink);border-radius:16px;background:#fff;padding:.7rem;border-top:10px solid var(--tc);transition:transform .2s}
+.team-h{display:flex;justify-content:space-between;align-items:baseline;gap:.4rem;margin-bottom:.5rem}
+.team-h b{font-family:var(--display);font-size:1rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.team-h span{font-family:var(--display);font-weight:800;font-size:1.15rem}
+.letters{display:flex;gap:.3rem}
+.letters button{flex:1;border:2px solid var(--ink);background:var(--paper);border-radius:9px;padding:.4rem 0;font-family:var(--display);font-weight:800}
+.letters button.on{background:var(--tc);color:#fff}
+.letters button:disabled{cursor:default}
+.team.hit{animation:hit .6s}
+.team.hit .verdict{color:var(--ok)}.team.miss .verdict{color:var(--bad)}
+.verdict{font-weight:800;font-size:.85rem;margin-top:.4rem;min-height:1.2em}
+@keyframes hit{30%{transform:translateY(-8px) scale(1.04)}}
+.explain{margin-top:1rem;background:var(--sun-l);border:2px solid var(--ink);border-radius:var(--r);padding:.9rem 1.1rem;display:none}
+.explain.show{display:block;animation:fadeUp .3s}
+.podium{display:flex;align-items:flex-end;justify-content:center;gap:.8rem;margin:1.5rem 0}
+.pod{width:150px;text-align:center}
+.pod .bar{border:2px solid var(--ink);border-radius:14px 14px 0 0;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:2rem;color:#fff;box-shadow:0 4px 0 var(--ink)}
+.pod b{display:block;font-family:var(--display);margin-bottom:.3rem}
+.ranking{max-width:520px;margin:0 auto}
+.ranking div{display:flex;justify-content:space-between;padding:.5rem .8rem;border-bottom:1.5px dashed var(--line);font-weight:600}
+
+/* ============ TOAST / CONFETE ============ */
+.toast-wrap{position:fixed;bottom:1.2rem;right:1.2rem;z-index:300;display:grid;gap:.5rem}
+.toast{background:var(--ink);color:#fff;border-radius:14px;padding:.7rem 1rem;font-weight:700;box-shadow:0 4px 0 var(--teal);animation:toastIn .35s cubic-bezier(.3,1.5,.5,1);display:flex;gap:.6rem;align-items:center}
+.toast b{color:var(--sun)}
+@keyframes toastIn{from{transform:translateY(20px) scale(.9);opacity:0}}
+.confetti{position:fixed;top:-12px;width:10px;height:14px;z-index:400;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+
+footer{border-top:2px solid var(--ink);background:#fff;padding:1.2rem;text-align:center;font-size:.9rem;color:var(--ink-2)}
+
+/* ============ RESPONSIVO ============ */
+@media (max-width:980px){
+  .hero{grid-template-columns:1fr}
+  .hero-art{min-height:240px}
+  .ficha,.observe,.quiz-setup,.fire-stage{grid-template-columns:1fr}
+  .question{grid-template-columns:1fr}
+  .question .qimg{width:100%}
+}
+@media (max-width:720px){
+  .topbar-in{flex-wrap:wrap}
+  .tabs{order:3;width:100%;margin-left:0;justify-content:space-between}
+  .tab{flex:1;justify-content:center;padding:.5rem .4rem;font-size:.8rem}
+  .tab .t-long{display:none}
+  .xp-pill{margin-left:auto}
+  .opts{grid-template-columns:1fr}
+  .ladder{grid-template-columns:repeat(2,1fr)}
+  .specs{grid-template-columns:1fr}
+  .mtab{padding:.45rem .6rem;font-size:.8rem}
+  .modal-head h2{font-size:1.2rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ TOPO ============ -->
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#" onclick="irPara('explorar');return false;">
+      <span class="brand-mark"><i class="fa-solid fa-flask"></i></span>
+      <span>LABQUIM<small>Laboratório Virtual</small></span>
+    </a>
+    <nav class="tabs" aria-label="Seções">
+      <button class="tab active" data-tab="explorar" onclick="irPara('explorar')"><i class="fa-solid fa-magnifying-glass"></i> <span>Explorar</span></button>
+      <button class="tab" data-tab="desafios" onclick="irPara('desafios')"><i class="fa-solid fa-puzzle-piece"></i> <span>Desafios</span></button>
+      <button class="tab" data-tab="quiz" onclick="irPara('quiz')"><i class="fa-solid fa-people-group"></i> <span>Quiz<span class="t-long"> da Turma</span></span></button>
+    </nav>
+    <button class="xp-pill" onclick="mostrarNivel()" title="Seu progresso">
+      <div class="xp-ring" id="xpRing"><span id="xpIcon">🥼</span></div>
+      <div class="xp-txt"><b id="xpVal">0 XP</b><small id="xpLvl">Calouro(a) do Lab</small></div>
+    </button>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="hero">
+  <div>
+    <span class="kicker"><i class="fa-solid fa-atom"></i> Química experimental</span>
+    <h1>Conheça cada <em>ferramenta</em> da bancada antes de pôr a mão na massa.</h1>
+    <p class="lead">Explore vidrarias e equipamentos, <b>faça previsões</b> antes de ler as respostas, monte bancadas para situações reais e dispute o quiz em grupos com a turma.</p>
+    <div class="hero-actions">
+      <button class="btn btn-primary" onclick="irPara('explorar')"><i class="fa-solid fa-flask-vial"></i> Começar a explorar</button>
+      <button class="btn btn-sun" onclick="irPara('desafios')"><i class="fa-solid fa-puzzle-piece"></i> Ir para os desafios</button>
+    </div>
+    <div class="hero-stats">
+      <div><b id="statItens">0</b>materiais</div>
+      <div><b id="statCenarios">0</b>bancadas para montar</div>
+      <div><b>3</b>jogos rápidos</div>
+    </div>
+    <img src="meunome.png" alt="Prof. Ayrton Nascimento" class="author-logo" onerror="this.remove()">
+  </div>
+  <div class="hero-art" aria-hidden="true">
+    <svg class="hero-flask" viewBox="0 0 200 240">
+      <defs><clipPath id="flaskClip"><path d="M82 26 h36 v58 l56 112 a16 16 0 0 1 -14 24 H40 a16 16 0 0 1 -14 -24 l56 -112 z"/></clipPath></defs>
+      <g clip-path="url(#flaskClip)">
+        <rect width="200" height="240" fill="#fff"/>
+        <path class="liquid" d="M0 150 Q25 138 50 150 T100 150 T150 150 T200 150 T250 150 T300 150 V240 H0Z" fill="#0E9F8E"/>
+        <path class="liquid" style="animation-duration:5s" d="M0 156 Q25 148 50 156 T100 156 T150 156 T200 156 T250 156 T300 156 V240 H0Z" fill="#0A7D70" opacity=".55"/>
+        <circle class="bub b1" cx="78" cy="212" r="6" fill="#fff"/>
+        <circle class="bub b2" cx="112" cy="218" r="4" fill="#fff"/>
+        <circle class="bub b3" cx="96" cy="210" r="7" fill="#fff"/>
+        <circle class="bub b4" cx="130" cy="214" r="5" fill="#fff"/>
+      </g>
+      <path d="M82 26 h36 v58 l56 112 a16 16 0 0 1 -14 24 H40 a16 16 0 0 1 -14 -24 l56 -112 z" fill="none" stroke="#14213D" stroke-width="5" stroke-linejoin="round"/>
+      <rect x="72" y="14" width="56" height="14" rx="7" fill="#14213D"/>
+      <g stroke="#14213D" stroke-width="3" stroke-linecap="round"><path d="M62 130 h14"/><path d="M52 150 h18"/><path d="M42 170 h14"/></g>
+    </svg>
+    <div class="float-chip c1">🔥 Vai ao fogo?</div>
+    <div class="float-chip c2">📏 Qual é mais preciso?</div>
+    <div class="float-chip c3">🧩 Monte a bancada</div>
+  </div>
+</section>
+
+<main>
+  <!-- Dica do professor -->
+  <div class="prof-tip" id="explorarTop">
+    <img src="avatar.png" alt="Avatar do professor" onerror="this.outerHTML='<div class=&quot;prof-fallback&quot;>🧑‍🔬</div>'">
+    <div class="bubble"><small><i class="fa-solid fa-shield-halved"></i> Dica de segurança do Prof.</small><p id="dicaTxt"></p></div>
+    <button class="btn btn-sm" onclick="proximaDica()" aria-label="Próxima dica"><i class="fa-solid fa-rotate"></i></button>
+  </div>
+
+  <!-- ============ EXPLORAR ============ -->
+  <section class="view active" id="view-explorar">
+    <div class="panel explore-bar">
+      <div class="progress-line">
+        <span class="lbl"><i class="fa-solid fa-route"></i> Sua jornada: <span id="exploredTxt">0 de 0</span> materiais explorados</span>
+        <div class="pbar"><i id="exploredBar" style="width:0"></i></div>
+      </div>
+      <div class="search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input id="busca" type="search" placeholder="Pesquise por nome ou uso (ex.: titulação, filtrar, aquecer, pesar…)" oninput="filtro.q=this.value;renderGrid()">
+      </div>
+      <div class="chips" id="chips"></div>
+      <div class="toggles">
+        <span>Filtrar por propriedade</span>
+        <button class="toggle" data-t="escala" onclick="toggleFiltro(this)">📏 Mede volume</button>
+        <button class="toggle" data-t="precisao" onclick="toggleFiltro(this)">🎯 Alta precisão</button>
+        <button class="toggle" data-t="naoVisto" onclick="toggleFiltro(this)">✨ Ainda não explorei</button>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <!-- ============ DESAFIOS ============ -->
+  <section class="view" id="view-desafios">
+    <div id="desafiosHub">
+      <div class="section-title">
+        <div><h2>🧩 Laboratório de Desafios</h2>
+        <p>Jogos curtos para aplicar o que você explorou. Cada desafio concluído vale XP e mostra o <b>porquê</b> de cada resposta.</p></div>
+      </div>
+      <div class="hub">
+        <button class="game-card" onclick="abrirJogo('bancada')">
+          <div class="gi" style="background:var(--teal-l)">🧪</div>
+          <h3>Monte a Bancada</h3>
+          <p>Leia a missão e escolha exatamente os materiais que a montagem precisa. Errou? Você descobre por que aquele item não serve.</p>
+          <div class="meta"><span class="tag" id="tagBancada">0/0 concluídas</span><span class="tag">+15 XP cada</span></div>
+        </button>
+        <button class="game-card" onclick="abrirJogo('escada')">
+          <div class="gi" style="background:var(--violet-l)">📏</div>
+          <h3>Escada da Precisão</h3>
+          <p>Coloque as vidrarias em ordem, da <b>menos</b> para a <b>mais</b> precisa na medida de volume.</p>
+          <div class="meta"><span class="tag" id="tagEscada">Não concluído</span><span class="tag">+20 XP</span></div>
+        </button>
+        <button class="game-card" onclick="abrirJogo('fogo')">
+          <div class="gi" style="background:var(--coral-l)">🔥</div>
+          <h3>Vai ao Fogo?</h3>
+          <p>10 rodadas rápidas: decida se o material pode ou não ser aquecido. Pense antes de clicar: vidro também quebra!</p>
+          <div class="meta"><span class="tag" id="tagFogo">Recorde: 0/10</span><span class="tag">+2 XP por acerto novo</span></div>
+        </button>
+      </div>
+    </div>
+    <div id="jogoArea" style="display:none"></div>
+  </section>
+
+  <!-- ============ QUIZ ============ -->
+  <section class="view" id="view-quiz">
+    <div id="quizArea"></div>
+  </section>
+</main>
+
+<footer>
+  <b>LABQUIM</b> — Laboratório Virtual de Vidrarias e Equipamentos · Explore. Observe. Investigue. Aprenda Química.
+  <div style="margin-top:.4rem"><button class="btn btn-ghost btn-sm" onclick="zerarProgresso(this)"><i class="fa-solid fa-rotate-left"></i> Zerar meu progresso</button></div>
+</footer>
+
+<!-- ============ MODAL ============ -->
+<div class="overlay" id="overlay" onclick="if(event.target===this)fecharModal()">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitulo">
+    <div class="modal-head">
+      <span class="cat" id="mCat"></span>
+      <h2 id="mTitulo"></h2>
+      <button class="icon-btn" onclick="fecharModal()" aria-label="Fechar"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="mtabs-wrap"><div class="mtabs">
+      <button class="mtab active" data-p="ficha" onclick="mTab('ficha')"><i class="fa-solid fa-file-lines"></i> Ficha</button>
+      <button class="mtab" data-p="v2d" onclick="mTab('v2d')"><i class="fa-solid fa-eye"></i> Visão 2D</button>
+      <button class="mtab" data-p="v3d" onclick="mTab('v3d')"><i class="fa-solid fa-cube"></i> Visão 3D</button>
+    </div></div>
+    <div class="modal-body">
+      <div class="mpane active" id="p-ficha"></div>
+      <div class="mpane" id="p-v2d"></div>
+      <div class="mpane" id="p-v3d"></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-sm" onclick="navMaterial(-1)"><i class="fa-solid fa-arrow-left"></i> Anterior</button>
+      <small id="mPos"></small>
+      <button class="btn btn-sm" onclick="navMaterial(1)">Próximo <i class="fa-solid fa-arrow-right"></i></button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-wrap" id="toasts"></div>
+
+<script>
+/* =========================================================
+   DADOS
+   ========================================================= */
+const CATS = {
+  "Vidrarias":             { cor:"#0E9F8E", claro:"#D8F3EF" },
+  "Equipamentos":          { cor:"#6C5CE7", claro:"#E8E5FF" },
+  "Filtração e Separação": { cor:"#2F9BF0", claro:"#DCEFFE" },
+  "Aquecimento":           { cor:"#FF6B4A", claro:"#FFE3DC" },
+  "Suporte e Fixação":     { cor:"#8D6E63", claro:"#F0E6E0" },
+  "Porcelana":             { cor:"#C9A227", claro:"#FFF3CF" },
+  "EPIs":                  { cor:"#F2559A", claro:"#FDE1EE" },
+  "Outros Materiais":      { cor:"#64748B", claro:"#E7EBF0" }
+};
+
+// aquece: "Sim" | "Não" | "Fonte de calor" | "Não se aplica"
+// precisao: "—" | "Baixa" | "Média" | "Alta" | "Muito alta"
+const ACERVO = [
+  { id:"almofariz", nome:"Almofariz com pistilo", categoria:"Porcelana", imagem:"almofariz.jpg", img2d:"almofariz.2d.jpg", video:"almofariz.mp4",
+    resumo:"Tritura e pulveriza sólidos.",
+    descricao:"Recipiente de paredes grossas (o almofariz) usado com um bastão de ponta arredondada (o pistilo). O interior é áspero, sem esmalte, para aumentar o atrito.",
+    funcao:"Triturar, pulverizar e misturar sólidos, aumentando a superfície de contato.",
+    caracteristicas:["Porcelana grossa e resistente","Interior áspero para aumentar o atrito","Também existe em vidro, ágata e metal"],
+    cuidados:["Não é feito para ir ao aquecimento","Triturar com movimentos circulares, sem golpes fortes","Limpar bem para não contaminar a próxima amostra"],
+    aquece:"Não", graduacao:"Não", precisao:"—",
+    curiosidade:"Quanto menor a partícula, maior a superfície de contato. Por isso um comprimido triturado se dissolve mais rápido!" },
+
+  { id:"argola", nome:"Argola metálica", categoria:"Suporte e Fixação", imagem:"argola.jpg", img2d:"argola.2D.jpg", video:"argola.mp4",
+    resumo:"Anel que se prende ao suporte universal.",
+    descricao:"Anel de ferro com haste e parafuso de fixação, encaixado na haste do suporte universal.",
+    funcao:"Sustentar funis (de vidro ou de separação) e a tela de aquecimento.",
+    caracteristicas:["Ferro ou aço, com parafuso de aperto","Altura ajustável ao longo da haste"],
+    cuidados:["Conferir o aperto antes de apoiar vidrarias","Se usada sobre a chama, fica quente: manusear com cuidado"],
+    aquece:"Não se aplica", graduacao:"Não", precisao:"—",
+    curiosidade:"Argola + tela de aquecimento + bico de Bunsen substituem o tripé para aquecer um béquer." },
+
+  { id:"balanca", nome:"Balança analítica", categoria:"Equipamentos", imagem:"balancaanalitica.jpg", img2d:"balancaanalitica.2D.jpg", video:"balancaanalitica.mp4",
+    resumo:"Pesagens com altíssima precisão.",
+    descricao:"Balança eletrônica muito sensível, protegida por uma cabine de vidro com portas corrediças.",
+    funcao:"Determinar massas com precisão de até 0,0001 g (um décimo de miligrama).",
+    caracteristicas:["Leitura de 0,0001 g","Cabine de vidro bloqueia correntes de ar","Função tara: desconta a massa do recipiente"],
+    cuidados:["Nunca pesar direto no prato: usar vidro de relógio ou papel","Fechar as portas antes de ler o valor","Não pesar objetos quentes: o ar quente sobe e altera a leitura"],
+    aquece:"Não se aplica", graduacao:"Não", precisao:"Muito alta",
+    curiosidade:"Até a sua respiração perto da balança pode mudar a última casa decimal!" },
+
+  { id:"balao-destilacao", nome:"Balão de destilação", categoria:"Vidrarias", imagem:"balaodedestilacao.jpg", img2d:"balaodedestilacao.2D.jpg", video:"balaodedestilacao.mp4",
+    resumo:"Balão com saída lateral para os vapores.",
+    descricao:"Balão de fundo redondo com um tubo lateral no gargalo, por onde os vapores seguem para o condensador.",
+    funcao:"Aquecer a mistura líquida na destilação e conduzir o vapor até o condensador.",
+    caracteristicas:["Vidro borossilicato, resistente ao calor","Saída lateral ligada ao condensador","Fundo redondo distribui o calor por igual"],
+    cuidados:["Aquecer com manta ou sobre tela, nunca na chama direta","Encher no máximo até 2/3 do volume","Usar pedras de ebulição para evitar fervura violenta"],
+    aquece:"Sim", graduacao:"Não", precisao:"—",
+    curiosidade:"A destilação separa líquidos com temperaturas de ebulição diferentes. É assim que se obtém a água destilada." },
+
+  { id:"balao-fundo-chato", nome:"Balão de fundo chato", categoria:"Vidrarias", imagem:"balaodefundo chato.jpg", video:"balaodefundo chato.mp4",
+    resumo:"Balão que fica em pé sozinho.",
+    descricao:"Balão de vidro com corpo arredondado e base plana, que permite apoiá-lo direto na bancada.",
+    funcao:"Aquecer líquidos, preparar e armazenar soluções.",
+    caracteristicas:["Base plana: fica em pé sem apoio","Vidro borossilicato","Gargalo estreito reduz perdas por evaporação"],
+    cuidados:["Aquecer sobre tela de aquecimento, nunca na chama direta","Evitar choque térmico: não apoiar quente em superfície fria ou molhada"],
+    aquece:"Sim", graduacao:"Não", precisao:"—",
+    curiosidade:"A base plana é prática, mas resiste menos à pressão do que o fundo redondo." },
+
+  { id:"balao-fundo-redondo", nome:"Balão de fundo redondo", categoria:"Vidrarias", imagem:"balaodefundoredondo.jpg",
+    resumo:"Esférico, para aquecimento uniforme.",
+    descricao:"Balão esférico de vidro que precisa de apoio (manta, anel de cortiça ou garra) para ficar em pé.",
+    funcao:"Aquecer líquidos de forma uniforme em reações, refluxos e destilações.",
+    caracteristicas:["Formato esférico distribui calor e pressão por igual","Combina com a manta aquecedora"],
+    cuidados:["Aquecer de preferência com manta aquecedora","Sempre fixar com garra ou apoiar em suporte de cortiça"],
+    aquece:"Sim", graduacao:"Não", precisao:"—",
+    curiosidade:"A esfera é a forma que melhor resiste a diferenças de pressão. Por isso é usada até em destilações a vácuo." },
+
+  { id:"balao-volumetrico", nome:"Balão volumétrico", categoria:"Vidrarias", imagem:"balaovolumetrico.jpg",
+    resumo:"Um traço, um volume exato.",
+    descricao:"Balão de fundo chato e gargalo longo com um único traço de aferição, calibrado para um volume exato (ex.: 100,00 mL a 20 °C).",
+    funcao:"Preparar soluções de concentração exata e fazer diluições precisas.",
+    caracteristicas:["Um único traço de aferição no gargalo","Calibrado a 20 °C","Acompanha tampa para homogeneizar"],
+    cuidados:["Nunca aquecer: o vidro dilata e perde a calibração","Completar até a base do menisco tocar o traço","Tampar e inverter várias vezes para homogeneizar"],
+    aquece:"Não", graduacao:"Traço único", precisao:"Muito alta",
+    curiosidade:"Ele mede um só volume, mas mede muito bem! Por isso não tem escala." },
+
+  { id:"bastao", nome:"Bastão de vidro", categoria:"Outros Materiais", imagem:"bastaodevidro.jpg",
+    resumo:"Agita misturas e guia líquidos.",
+    descricao:"Haste maciça de vidro, sem cavidade interna.",
+    funcao:"Agitar e homogeneizar misturas e guiar o líquido durante transferências e filtrações.",
+    caracteristicas:["Vidro maciço","Não reage com a maioria das substâncias"],
+    cuidados:["Não usar como alavanca nem para triturar","Agitar sem bater com força nas paredes do recipiente"],
+    aquece:"Não se aplica", graduacao:"Não", precisao:"—",
+    curiosidade:"Na filtração, o bastão guia o líquido para ele não escorrer pela parte de fora do béquer." },
+
+  { id:"bequer", nome:"Béquer", categoria:"Vidrarias", imagem:"bequer.jpg",
+    resumo:"O copo multiuso do laboratório.",
+    descricao:"Recipiente cilíndrico de vidro, com bico vertedor e escala apenas aproximada de volume.",
+    funcao:"Dissolver substâncias, preparar misturas, aquecer líquidos e transferir soluções.",
+    caracteristicas:["Bico vertedor","Escala só aproximada","Vidro borossilicato, resistente ao calor"],
+    cuidados:["Aquecer sobre tela de aquecimento, não direto na chama","Não usar para medir volumes com precisão: a escala é só uma estimativa"],
+    aquece:"Sim", graduacao:"Sim (aproximada)", precisao:"Baixa",
+    curiosidade:"O nome vem do alemão Becher, que quer dizer caneca." },
+
+  { id:"bico-bunsen", nome:"Bico de Bunsen", categoria:"Aquecimento", imagem:"bicodebusen.jpg",
+    resumo:"Queimador a gás, a chama do laboratório.",
+    descricao:"Queimador ligado a uma fonte de gás, com um anel que regula a entrada de ar.",
+    funcao:"Fornecer calor para aquecer materiais, esterilizar e fazer testes de chama.",
+    caracteristicas:["Anel regulador de ar","Chama azul (completa) é mais quente que a amarela"],
+    cuidados:["Verificar mangueiras e vazamentos antes de acender","Acender o fósforo antes de abrir o gás","Prender os cabelos e afastar materiais inflamáveis"],
+    aquece:"Fonte de calor", graduacao:"Não", precisao:"—",
+    curiosidade:"Chama azul = combustão completa, bem mais quente. Chama amarela = combustão incompleta: mais fria e solta fuligem." },
+
+  { id:"bureta", nome:"Bureta graduada", categoria:"Vidrarias", imagem:"buretagraduada.jpg",
+    resumo:"Tubo graduado com torneira, rei da titulação.",
+    descricao:"Tubo longo de vidro, graduado em décimos de mL, com torneira na ponta para controlar o escoamento.",
+    funcao:"Escoar volumes variáveis com alta precisão, principalmente em titulações.",
+    caracteristicas:["Graduação de 0,1 mL","Torneira de vidro ou teflon"],
+    cuidados:["Nunca aquecer","Lavar (ambientar) com a própria solução antes de encher","Retirar bolhas de ar da ponta","Ler na altura dos olhos, pela base do menisco"],
+    aquece:"Não", graduacao:"Sim", precisao:"Muito alta",
+    curiosidade:"Na titulação, uma única gota pode mudar a cor do indicador. Por isso a bureta precisa ser tão precisa." },
+
+  { id:"cadinho", nome:"Cadinho", categoria:"Porcelana", imagem:"cadinho.jpg",
+    resumo:"Aguenta temperaturas altíssimas.",
+    descricao:"Recipiente de porcelana em forma de copo, resistente a temperaturas acima de 1000 °C.",
+    funcao:"Calcinar e fundir sólidos, como na determinação de cinzas de uma amostra.",
+    caracteristicas:["Porcelana refratária","Vai direto à chama, apoiado no triângulo de porcelana"],
+    cuidados:["Pode ir à chama forte, mas deve ser aquecido aos poucos","Manusear quente só com pinça metálica","Esfriar no dessecador antes de pesar"],
+    aquece:"Sim", graduacao:"Não", precisao:"—",
+    curiosidade:"Também existem cadinhos de platina, grafite e níquel para temperaturas ainda maiores." },
+
+  { id:"capsula", nome:"Cápsula de porcelana", categoria:"Porcelana", imagem:"capsuladeporcelana.jpg",
+    resumo:"Recipiente raso para evaporar líquidos.",
+    descricao:"Recipiente raso e arredondado, com bico, que expõe uma grande superfície do líquido.",
+    funcao:"Evaporar o líquido de uma solução para recuperar o sólido dissolvido.",
+    caracteristicas:["Grande superfície exposta acelera a evaporação","Bico para verter"],
+    cuidados:["Pode ser aquecida, mas aos poucos, para não trincar","Usar pinça para manusear quente"],
+    aquece:"Sim", graduacao:"Não", precisao:"—",
+    curiosidade:"As salinas funcionam como uma cápsula de porcelana gigante: o sol evapora a água e sobra o sal." },
+
+  { id:"centrifuga", nome:"Centrífuga", categoria:"Equipamentos", imagem:"centrifuga.jpg",
+    resumo:"Separa misturas girando muito rápido.",
+    descricao:"Aparelho com um rotor que gira tubos em alta velocidade.",
+    funcao:"Acelerar a separação de sólidos em suspensão ou de líquidos com densidades diferentes.",
+    caracteristicas:["Milhares de rotações por minuto (rpm)","Tampa de segurança com trava"],
+    cuidados:["Balancear: tubos de massas iguais em posições opostas","Não abrir a tampa antes do rotor parar"],
+    aquece:"Não se aplica", graduacao:"Não", precisao:"—",
+    curiosidade:"Em minutos, a centrífuga faz o que a decantação levaria horas para fazer." },
+
+  { id:"conta-gotas", nome:"Conta-gotas", categoria:"Outros Materiais", imagem:"contagotas.jpg",
+    resumo:"Adiciona reagentes gota a gota.",
+    descricao:"Tubo de vidro de ponta fina com um bulbo de borracha.",
+    funcao:"Transferir pequenos volumes e adicionar reagentes gota a gota.",
+    caracteristicas:["Bulbo de borracha flexível","Uma gota tem cerca de 0,05 mL"],
+    cuidados:["Não deixar o líquido entrar no bulbo","Usar um conta-gotas para cada reagente"],
+    aquece:"Não se aplica", graduacao:"Não", precisao:"—",
+    curiosidade:"Cerca de 20 gotas formam 1 mL, mas isso muda com o líquido e com a ponta usada." },
+
+  { id:"dessecador", nome:"Dessecador", categoria:"Filtração e Separação", imagem:"dessecador.jpg",
+    resumo:"Guarda amostras longe da umidade.",
+    descricao:"Recipiente de vidro grosso com tampa vedada e um agente secante (como sílica-gel) no fundo.",
+    funcao:"Esfriar e guardar substâncias sem que elas absorvam a umidade do ar.",
+    caracteristicas:["Tampa com vedação","Placa perfurada separa a amostra do secante"],
+    cuidados:["Abrir deslizando a tampa para o lado, nunca puxando para cima","Trocar o secante quando ele mudar de cor"],
+    aquece:"Não se aplica", graduacao:"Não", precisao:"—",
+    curiosidade:"Alguns tipos de sílica-gel mudam de cor quando ficam saturados de água." },
+
+  { id:"erlenmeyer", nome:"Erlenmeyer", categoria:"Vidrarias", imagem:"erlenmeyer.jpg",
+    resumo:"Frasco cônico que não deixa respingar.",
+    descricao:"Frasco cônico de vidro, com gargalo estreito e graduação aproximada.",
+    funcao:"Agitar soluções sem respingar, aquecer líquidos e realizar titulações.",
+    caracteristicas:["Formato cônico evita respingos ao agitar","Escala aproximada"],
+    cuidados:["Pode ser aquecido sobre tela de aquecimento","Não usar para medir volumes exatos"],
+    aquece:"Sim", graduacao:"Sim (aproximada)", precisao:"Baixa",
+    curiosidade:"Foi criado pelo químico alemão Emil Erlenmeyer, no século XIX." },
+
+  { id:"espatula", nome:"Espátula de inox", categoria:"Outros Materiais", imagem:"espatuladeinox.jpg",
+    resumo:"Pega e transfere sólidos.",
+    descricao:"Haste de aço inox com pontas achatadas (lâmina ou colher).",
+    funcao:"Retirar e transferir pequenas quantidades de sólidos.",
+    caracteristicas:["Aço inox, resistente à corrosão"],
+    cuidados:["Limpar e secar entre um reagente e outro","Nunca devolver sobras de reagente ao frasco original"],
+    aquece:"Não se aplica", graduacao:"Não", precisao:"—",
+    curiosidade:"Devolver reagente ao frasco é um dos jeitos mais comuns de contaminar o estoque do laboratório." },
+
+  { id:"estante", nome:"Estante para tubos de ensaio", categoria:"Suporte e Fixação", imagem:"estante.jpeg",
+    resumo:"Organiza os tubos de ensaio.",
+    descricao:"Suporte com furos, de madeira, plástico ou metal.",
+    funcao:"Manter tubos de ensaio em pé e organizados.",
+    caracteristicas:["Várias posições","Facilita comparar várias reações lado a lado"],
+    cuidados:["Não colocar tubos muito quentes em estantes de plástico","Manter limpa e seca"],
+    aquece:"Não se aplica", graduacao:"Não", precisao:"—",
+    curiosidade:"Organizar os tubos em ordem é a forma mais simples de não trocar amostras." },
+
+  { id:"estufa", nome:"Estufa de secagem", categoria:"Equipamentos", imagem:"estufa.jpg",
+    resumo:"Seca materiais com ar quente.",
+    descricao:"Câmara com aquecimento elétrico e controle de temperatura.",
+    funcao:"Secar vidrarias e amostras e esterilizar materiais.",
+    caracteristicas:["Termostato para controlar a temperatura","Circulação de ar quente"],
+    cuidados:["Não secar vidrarias volumétricas: o calor altera a calibração","Não colocar materiais inflamáveis","Retirar os materiais com luvas térmicas"],
+    aquece:"Fonte de calor", graduacao:"Não", precisao:"—",
+    curiosidade:"Secar até massa constante quer dizer pesar, secar de novo e repetir até o valor parar de mudar." },
+
+  { id:"funil-bromo", nome:"Funil de separação (de bromo)", categoria:"Filtração e Separação", imagem:"funildebromo.jpg",
+    resumo:"Separa líquidos que não se misturam.",
+    descricao:"Funil de vidro em forma de pera, com torneira embaixo e tampa em cima.",
+    funcao:"Separar líquidos imiscíveis, como água e óleo, e fazer extrações.",
+    caracteristicas:["Torneira para escoar a fase de baixo","Tampa esmerilhada"],
+    cuidados:["Não é para aquecimento","Ao agitar, abrir a torneira de vez em quando para aliviar a pressão","Tirar a tampa antes de escoar"],
+    aquece:"Não", graduacao:"Não", precisao:"—",
+    curiosidade:"O líquido mais denso fica embaixo e sai primeiro pela torneira." },
+
+  { id:"funil-buchner", nome:"Funil de Büchner", categoria:"Filtração e Separação", imagem:"funildebuchner.jpg",
+    resumo:"Funil da filtração a vácuo.",
+    descricao:"Funil de porcelana com uma placa plana cheia de furos.",
+    funcao:"Fazer filtração a vácuo, acoplado ao kitassato.",
+    caracteristicas:["Porcelana","Placa perfurada onde se apoia o papel de filtro"],
+    cuidados:["Não é para aquecimento","Cobrir todos os furos com papel de filtro do tamanho certo","Umedecer o papel antes de ligar o vácuo"],
+    aquece:"Não", graduacao:"Não", precisao:"—",
+    curiosidade:"Com o vácuo, a pressão do ar empurra o líquido pelo filtro e a filtração fica muito mais rápida." },
+
+  { id:"condensador", nome:"Condensador", categoria:"Filtração e Separação", imagem:"funildecondensadr.jpg",
+    resumo:"Transforma vapor em líquido.",
+    descricao:"Tubo de vidro com parede dupla: por dentro passa o vapor, por fora circula água fria.",
+    funcao:"Resfriar e condensar vapores na destilação e no refluxo.",
+    caracteristicas:["Parede dupla com entrada e saída de água","Existem modelos reto, de bolas e serpentina"],
+    cuidados:["Não vai à chama: ele resfria, não aquece","A água entra por baixo e sai por cima","Ligar a água antes de começar o aquecimento"],
+    aquece:"Não", graduacao:"Não", precisao:"—",
+    curiosidade:"A água entra por baixo para encher todo o condensador e resfriar melhor." },
+
+  { id:"funil-vidro", nome:"Funil de vidro", categoria:"Filtração e Separação", imagem:"funildevidro.jpg",
+    resumo:"Transfere líquidos e faz filtração simples.",
+    descricao:"Funil cônico de vidro, com haste.",
+    funcao:"Transferir líquidos para frascos de boca estreita e fazer filtração simples com papel de filtro.",
+    caracteristicas:["Vidro borossilicato","Haste longa"],
+    cuidados:["Não é para aquecimento","A haste deve encostar na parede interna do frasco que recebe o líquido","Não encher acima da borda do papel de filtro"],
+    aquece:"Não", graduacao:"Não", precisao:"—",
+    curiosidade:"Na filtração simples, quem faz o trabalho é a gravidade. Por isso ela é mais lenta que a filtração a vácuo." },
+
+  { id:"garra", nome:"Garra metálica", categoria:"Suporte e Fixação", imagem:"garra.jpg",
+    resumo:"Prende vidrarias ao suporte.",
+    descricao:"Pinça de metal com mordentes, às vezes revestidos de cortiça ou borracha, e parafuso de ajuste.",
+    funcao:"Prender buretas, balões e condensadores ao suporte universal.",
+    caracteristicas:["Ajuste por rosca","Mordentes revestidos protegem o vidro"],
+    cuidados:["Apertar só o suficiente: pressão demais quebra o vidro"],
+    aquece:"Não se aplica", graduacao:"Não", precisao:"—",
+    curiosidade:"Uma boa montagem tem garras alinhadas, sem forçar o vidro." },
+
+  { id:"kitassato", nome:"Kitassato", categoria:"Vidrarias", imagem:"kitassato.jpg",
+    resumo:"Erlenmeyer reforçado com saída lateral.",
+    descricao:"Frasco cônico de paredes grossas com uma saída lateral (tubuladura).",
+    funcao:"Receber o líquido filtrado na filtração a vácuo, junto com o funil de Büchner.",
+    caracteristicas:["Paredes grossas aguentam a diferença de pressão","Saída lateral para a mangueira de vácuo"],
+    cuidados:["Nunca aquecer: paredes grossas trincam com o calor","Verificar se há rachaduras antes de usar o vácuo"],
+    aquece:"Não", graduacao:"Sim (aproximada)", precisao:"Baixa",
+    curiosidade:"O nome homenageia o bacteriologista japonês Kitasato Shibasaburō." },
+
+  { id:"luvas", nome:"Luvas de proteção", categoria:"EPIs", imagem:"luvas.jpg",
+    resumo:"Protegem as mãos.",
+    descricao:"Luvas descartáveis de nitrila, látex ou vinil.",
+    funcao:"Proteger as mãos do contato com substâncias químicas e biológicas.",
+    caracteristicas:["Impermeáveis","Nitrila resiste melhor a muitos solventes"],
+    cuidados:["Tirar antes de tocar em maçanetas, celular ou no rosto","Descartar se furarem ou se contaminarem","Luvas descartáveis NÃO protegem do calor"],
+    aquece:"Não se aplica", graduacao:"Não", precisao:"—",
+    curiosidade:"Luva contaminada que encosta no celular leva o reagente junto. Tire antes!" },
+
+  { id:"manta", nome:"Manta aquecedora", categoria:"Aquecimento", imagem:"mantaaquecedora.jpg",
+    resumo:"Aquece balões sem chama.",
+    descricao:"Aquecedor elétrico em forma de cuba, que envolve o balão de fundo redondo.",
+    funcao:"Aquecer balões de forma uniforme e sem chama.",
+    caracteristicas:["Controle de potência","Formato encaixa no balão"],
+    cuidados:["Usar balão do tamanho da manta","Não derramar líquidos sobre ela"],
+    aquece:"Fonte de calor", graduacao:"Não", precisao:"—",
+    curiosidade:"Por não ter chama, é a opção mais segura para aquecer líquidos inflamáveis." },
+
+  { id:"mascara", nome:"Máscara de proteção", categoria:"EPIs", imagem:"mascara.jpg",
+    resumo:"Protege as vias respiratórias.",
+    descricao:"Proteção para nariz e boca. Há máscaras simples (como a cirúrgica da foto), respiradores PFF2 e respiradores com filtros químicos.",
+    funcao:"Proteger as vias respiratórias de poeiras, vapores e gases.",
+    caracteristicas:["Ajuste no rosto","Filtros específicos para cada tipo de contaminante"],
+    cuidados:["Máscara cirúrgica, como a da foto, NÃO protege de vapores químicos: para isso use respirador com filtro adequado","Ajustar bem ao rosto","Trocar o filtro conforme o tipo e o tempo de uso","Não substitui a capela de exaustão"],
+    aquece:"Não se aplica", graduacao:"Não", precisao:"—",
+    curiosidade:"Para vapores tóxicos, o primeiro recurso é a capela de exaustão. A máscara é uma barreira extra." },
+
+  { id:"oculos", nome:"Óculos de proteção", categoria:"EPIs", imagem:"oculos.jpg",
+    resumo:"Protegem os olhos.",
+    descricao:"Óculos de policarbonato com proteção lateral.",
+    funcao:"Proteger os olhos de respingos, estilhaços e vapores.",
+    caracteristicas:["Lentes resistentes a impacto","Proteção lateral"],
+    cuidados:["Usar SEMPRE no laboratório, mesmo se estiver só observando","Óculos de grau não substituem os de proteção"],
+    aquece:"Não se aplica", graduacao:"Não", precisao:"—",
+    curiosidade:"Respingos nos olhos estão entre os acidentes mais comuns no laboratório, e entre os mais fáceis de evitar." },
+
+  { id:"papel-filtro", nome:"Papel de filtro", categoria:"Filtração e Separação", imagem:"papeldefiltro.jpg",
+    resumo:"Segura o sólido, deixa passar o líquido.",
+    descricao:"Papel poroso de celulose, vendido em discos.",
+    funcao:"Reter partículas sólidas e deixar o líquido passar na filtração.",
+    caracteristicas:["Porosidades diferentes (filtração rápida ou lenta)","Dobrado em cone ou pregueado"],
+    cuidados:["Dobrar do tamanho do funil","Umedecer com o solvente para grudar no funil"],
+    aquece:"Não se aplica", graduacao:"Não", precisao:"—",
+    curiosidade:"O filtro de café funciona igualzinho: o pó fica retido e o café passa." },
+
+  { id:"pera", nome:"Pera de sucção", categoria:"Outros Materiais", imagem:"pera.jpg",
+    resumo:"Aspira líquidos na pipeta com segurança.",
+    descricao:"Bulbo de borracha com três válvulas (A: ar, S: sucção, E: esvaziar), encaixado na pipeta.",
+    funcao:"Aspirar líquidos em pipetas sem usar a boca.",
+    caracteristicas:["Três válvulas de controle","Borracha resistente"],
+    cuidados:["NUNCA pipetar com a boca","Não deixar o líquido entrar na pera"],
+    aquece:"Não se aplica", graduacao:"Não", precisao:"—",
+    curiosidade:"Pipetar com a boca já foi comum. Hoje é proibido em qualquer laboratório." },
+
+  { id:"pipetador", nome:"Pipetador manual", categoria:"Outros Materiais", imagem:"pipetador.jpg",
+    resumo:"Controla a subida e descida do líquido na pipeta.",
+    descricao:"Dispositivo que se encaixa no topo da pipeta e é controlado por roda ou botões.",
+    funcao:"Aspirar e liberar líquidos na pipeta com controle fino.",
+    caracteristicas:["Controle fino do volume","Substitui a pera em muitos laboratórios"],
+    cuidados:["Encaixar firme na pipeta, sem forçar o vidro","Não deixar líquido entrar no aparelho"],
+    aquece:"Não se aplica", graduacao:"Não", precisao:"—",
+    curiosidade:"Pera ou pipetador: o objetivo é o mesmo, manter o reagente longe da sua boca." },
+
+  { id:"pinca-madeira", nome:"Pinça de madeira", categoria:"Suporte e Fixação", imagem:"pincademadeira.jpg",
+    resumo:"Segura tubos de ensaio no aquecimento.",
+    descricao:"Pinça de madeira com mola, parecida com um pregador de roupas grande.",
+    funcao:"Segurar tubos de ensaio durante aquecimentos rápidos na chama.",
+    caracteristicas:["Madeira conduz pouco calor","Mola mantém o tubo preso"],
+    cuidados:["Prender o tubo perto da boca","Apontar a boca do tubo para longe das pessoas","Não usar em temperaturas muito altas: a madeira queima"],
+    aquece:"Não se aplica", graduacao:"Não", precisao:"—",
+    curiosidade:"A madeira é usada justamente por conduzir pouco calor: sua mão fica protegida." },
+
+  { id:"pinca-metalica", nome:"Pinça metálica", categoria:"Suporte e Fixação", imagem:"pincametalica.jpg",
+    resumo:"Pega objetos pequenos ou quentes sem usar os dedos.",
+    descricao:"Pinça de aço. A da foto tem ponta fina, para objetos pequenos; o modelo longo e forte (tenaz ou pinça de cadinho) é o usado para cadinhos quentes.",
+    funcao:"Pegar e transferir objetos pequenos ou quentes; na versão tenaz, retirar cadinhos e cápsulas do fogo.",
+    caracteristicas:["Metal resistente a altas temperaturas","Versão de ponta fina (precisão) e versão tenaz (cabo longo, para calor forte)"],
+    cuidados:["Segurar firme para não derrubar o material quente","Lembrar que a ponta também fica quente"],
+    aquece:"Não se aplica", graduacao:"Não", precisao:"—",
+    curiosidade:"Para o cadinho saindo do fogo, pinça metálica. A de madeira pegaria fogo!" },
+
+  { id:"pipeta-pasteur", nome:"Pipeta de Pasteur", categoria:"Vidrarias", imagem:"pipetadepasteur.jpg",
+    resumo:"Transfere pequenos volumes, sem medir.",
+    descricao:"Tubo fino, de vidro ou plástico, com ponta afilada, usado com um bulbo.",
+    funcao:"Transferir pequenas quantidades de líquido, sem precisão de volume.",
+    caracteristicas:["Ponta longa e fina","Muitas são descartáveis"],
+    cuidados:["Não é para aquecimento","Cuidado: a ponta de vidro quebra fácil"],
+    aquece:"Não", graduacao:"Não", precisao:"Baixa",
+    curiosidade:"Leva o nome de Louis Pasteur, o cientista da pasteurização." },
+
+  { id:"pipeta-graduada", nome:"Pipeta graduada", categoria:"Vidrarias", imagem:"pipetagraduada.jpg",
+    resumo:"Mede volumes variáveis com boa precisão.",
+    descricao:"Tubo de vidro com escala ao longo de todo o corpo.",
+    funcao:"Medir e transferir volumes variáveis de líquido com boa precisão.",
+    caracteristicas:["Escala ao longo do corpo","Permite medir vários volumes diferentes"],
+    cuidados:["Nunca aquecer","Usar pera ou pipetador, nunca a boca","Ler na altura dos olhos, pela base do menisco"],
+    aquece:"Não", graduacao:"Sim", precisao:"Alta",
+    curiosidade:"Ela é versátil (mede vários volumes), mas perde um pouco para a volumétrica em exatidão." },
+
+  { id:"pipeta-volumetrica", nome:"Pipeta volumétrica", categoria:"Vidrarias", imagem:"pipetavolumetrica.jpg",
+    resumo:"Um volume fixo, com máxima precisão.",
+    descricao:"Tubo de vidro com um bulbo no meio e um único traço de aferição.",
+    funcao:"Transferir um volume fixo (ex.: 10,00 mL) com altíssima precisão.",
+    caracteristicas:["Um único traço de aferição","Bulbo central"],
+    cuidados:["Nunca aquecer","Usar pera ou pipetador","Não soprar a gota que sobra na ponta: ela já foi considerada na calibração"],
+    aquece:"Não", graduacao:"Traço único", precisao:"Muito alta",
+    curiosidade:"Ela é a parceira ideal do balão volumétrico nas diluições exatas." },
+
+  { id:"pisseta", nome:"Pisseta", categoria:"Outros Materiais", imagem:"pisseta.jpg",
+    resumo:"Frasco de jato para lavar e completar volumes.",
+    descricao:"Frasco plástico flexível com um tubo de saída que solta um jato quando apertado.",
+    funcao:"Lavar materiais e completar volumes, normalmente com água destilada.",
+    caracteristicas:["Plástico flexível","Jato direcionado"],
+    cuidados:["Não é para aquecimento","Identificar o conteúdo no rótulo","Não encostar a ponta em outras soluções"],
+    aquece:"Não", graduacao:"Não", precisao:"—",
+    curiosidade:"Para acertar o menisco no balão volumétrico, o final é feito com a pisseta, gota a gota." },
+
+  { id:"placa-petri", nome:"Placa de Petri", categoria:"Vidrarias", imagem:"placadepetri.jpg",
+    resumo:"Placa rasa com tampa, para culturas.",
+    descricao:"Placa rasa e circular, de vidro ou plástico, com tampa.",
+    funcao:"Cultivar microrganismos e observar pequenas reações e cristalizações.",
+    caracteristicas:["Tampa encaixável","Rasa e transparente"],
+    cuidados:["Não vai à chama: vidro fino trinca e plástico derrete","Esterilizar antes de usar em culturas","Segurar pela borda"],
+    aquece:"Não", graduacao:"Não", precisao:"—",
+    curiosidade:"Foi criada em 1887 por Julius Petri, assistente de Robert Koch." },
+
+  { id:"proveta", nome:"Proveta graduada", categoria:"Vidrarias", imagem:"provetagraduada.jpg",
+    resumo:"Mede volumes com precisão média.",
+    descricao:"Cilindro de vidro ou plástico graduado, com base e bico.",
+    funcao:"Medir volumes de líquidos com precisão média.",
+    caracteristicas:["Escala ao longo do corpo","Base que dá estabilidade"],
+    cuidados:["Nunca aquecer: pode trincar e perder a calibração","Ler na altura dos olhos, pela base do menisco"],
+    aquece:"Não", graduacao:"Sim", precisao:"Média",
+    curiosidade:"Ela é mais precisa que o béquer e menos que a pipeta. Escolha conforme a exatidão que o experimento exige." },
+
+  { id:"suporte", nome:"Suporte universal", categoria:"Suporte e Fixação", imagem:"suporteuniversal.jpg",
+    resumo:"A base de quase toda montagem.",
+    descricao:"Base pesada com uma haste vertical de metal.",
+    funcao:"Sustentar garras, argolas e mufas para montar aparelhagens.",
+    caracteristicas:["Base pesada dá estabilidade","Haste aceita vários acessórios"],
+    cuidados:["Montar com o peso centralizado sobre a base para não tombar"],
+    aquece:"Não se aplica", graduacao:"Não", precisao:"—",
+    curiosidade:"Titulação, destilação, separação de líquidos: quase toda montagem começa por ele." },
+
+  { id:"tela", nome:"Tela de aquecimento", categoria:"Aquecimento", imagem:"teladeamianto.jpg",
+    resumo:"Distribui o calor da chama.",
+    descricao:"Tela de arame com centro de cerâmica, antes chamada de tela de amianto.",
+    funcao:"Espalhar o calor da chama e proteger o vidro, apoiada no tripé ou na argola.",
+    caracteristicas:["Centro cerâmico","Arame de ferro"],
+    cuidados:["Telas antigas com amianto devem ser descartadas: o amianto causa câncer e é proibido no Brasil","Esperar esfriar antes de tocar"],
+    aquece:"Não se aplica", graduacao:"Não", precisao:"—",
+    curiosidade:"O nome antigo, tela de amianto, ainda aparece em muitos livros, mas hoje o centro é de cerâmica." },
+
+  { id:"triangulo", nome:"Triângulo de porcelana", categoria:"Aquecimento", imagem:"triangulodeferro.jpg",
+    resumo:"Apoia o cadinho sobre a chama.",
+    descricao:"Arames de ferro revestidos por tubos de porcelana, em forma de triângulo.",
+    funcao:"Apoiar cadinhos sobre o tripé ou a argola durante aquecimentos fortes.",
+    caracteristicas:["Arame de ferro","Revestimento de porcelana"],
+    cuidados:["Fica muito quente: esperar esfriar","Conferir se a porcelana não está trincada"],
+    aquece:"Não se aplica", graduacao:"Não", precisao:"—",
+    curiosidade:"A porcelana do triângulo e a do cadinho se dilatam de modo parecido, o que reduz trincas." },
+
+  { id:"tripe", nome:"Tripé de ferro", categoria:"Suporte e Fixação", imagem:"tripe.jpg",
+    resumo:"Base de apoio sobre o bico de Bunsen.",
+    descricao:"Armação de ferro com três pernas.",
+    funcao:"Apoiar a tela de aquecimento ou o triângulo sobre o bico de Bunsen.",
+    caracteristicas:["Três pernas dão estabilidade","Ferro resistente ao calor"],
+    cuidados:["Fica quente durante o uso","Conferir se está firme antes de apoiar vidrarias"],
+    aquece:"Não se aplica", graduacao:"Não", precisao:"—",
+    curiosidade:"Três pontos de apoio nunca balançam. É por isso que o tripé tem três pernas!" },
+
+  { id:"tubo-ensaio", nome:"Tubo de ensaio", categoria:"Vidrarias", imagem:"tubodeensaio.jpg",
+    resumo:"Reações em pequena escala.",
+    descricao:"Tubo de vidro com fundo arredondado.",
+    funcao:"Fazer reações em pequena escala e testes qualitativos.",
+    caracteristicas:["Fundo arredondado","Pode ir direto à chama, preso na pinça de madeira"],
+    cuidados:["Aquecer inclinado, pela região do líquido, agitando","Nunca apontar a boca do tubo para alguém"],
+    aquece:"Sim", graduacao:"Não", precisao:"—",
+    curiosidade:"Usar pouco reagente gera menos resíduo, gasta menos e é mais seguro." },
+
+  { id:"vidro-relogio", nome:"Vidro de relógio", categoria:"Vidrarias", imagem:"vidroderelogio.jpg",
+    resumo:"Pesa sólidos e cobre béqueres.",
+    descricao:"Vidro redondo e côncavo, parecido com o vidro de um relógio antigo.",
+    funcao:"Pesar sólidos, cobrir béqueres e evaporar pequenas quantidades de líquido.",
+    caracteristicas:["Côncavo","Vidro fino"],
+    cuidados:["Não levar à chama direta: o vidro fino trinca","Manusear pela borda"],
+    aquece:"Não", graduacao:"Não", precisao:"—",
+    curiosidade:"Usado como tampa, evita que poeira caia no béquer e diminui a evaporação." }
+];
+const byId = id => ACERVO.find(m => m.id === id);
+
+/* Cenários do "Monte a Bancada" */
+const CENARIOS = [
+  { id:"vacuo", emoji:"🌀", titulo:"Filtração a vácuo", nivel:"Fácil",
+    missao:"Vocês precisam separar, rapidamente, cristais que estão em um líquido, usando uma bomba de vácuo.",
+    certos:{ "funil-buchner":"Sustenta o papel de filtro sobre a placa perfurada.", "kitassato":"Recebe o filtrado e se liga ao vácuo pela saída lateral.", "papel-filtro":"Retém os cristais e deixa o líquido passar." },
+    errados:{ "funil-vidro":"Serve para filtração simples (por gravidade), mais lenta e sem vácuo.", "bequer":"Não tem saída lateral para o vácuo e não aguenta a diferença de pressão.", "balao-volumetrico":"Serve para preparar soluções exatas, não para filtrar.", "bico-bunsen":"Esta separação não precisa de aquecimento." },
+    dica:"Büchner + kitassato: a dupla clássica da filtração a vácuo." },
+  { id:"aquecer", emoji:"🔥", titulo:"Aquecer água na chama", nivel:"Fácil",
+    missao:"Aqueçam 100 mL de água com o bico de Bunsen, com segurança e sem quebrar a vidraria.",
+    certos:{ "bico-bunsen":"Fonte de calor.", "tripe":"Apoia a tela sobre a chama.", "tela":"Distribui o calor e protege o vidro.", "bequer":"Recipiente de vidro borossilicato que pode ser aquecido." },
+    errados:{ "balao-volumetrico":"Aquecer faz o balão volumétrico perder a calibração.", "proveta":"A proveta não vai ao fogo: pode trincar e perde a calibração.", "kitassato":"As paredes grossas trincam com o calor.", "pinca-madeira":"Serve para segurar tubos de ensaio, não béqueres.", "placa-petri":"Vidro fino ou plástico: não vai à chama." },
+    dica:"Vidro na chama direta? Quase nunca. Use a tela de aquecimento." },
+  { id:"titulacao", emoji:"🎯", titulo:"Titulação ácido-base", nivel:"Médio",
+    missao:"Montem a aparelhagem para descobrir a concentração de um ácido gotejando uma base de concentração conhecida.",
+    certos:{ "bureta":"Libera a base gota a gota e mede o volume gasto com precisão.", "erlenmeyer":"Recebe o ácido; o formato cônico deixa agitar sem respingar.", "suporte":"Sustenta toda a montagem.", "garra":"Prende a bureta ao suporte." },
+    errados:{ "bequer":"Agitando o béquer o líquido respinga. O Erlenmeyer, cônico, evita perdas.", "proveta":"Não tem precisão para medir o volume gasto gota a gota.", "funil-bromo":"Serve para separar líquidos imiscíveis.", "cadinho":"É para calcinar sólidos em alta temperatura." },
+    dica:"O ponto de viragem do indicador pode acontecer com uma única gota." },
+  { id:"agua-oleo", emoji:"💧", titulo:"Separar água e óleo", nivel:"Médio",
+    missao:"Uma mistura de água e óleo precisa ser separada em dois recipientes diferentes.",
+    certos:{ "funil-bromo":"Separa líquidos imiscíveis: a fase de baixo sai pela torneira.", "suporte":"Base da montagem.", "argola":"Sustenta o funil de separação.", "bequer":"Recolhe a fase que escoa." },
+    errados:{ "funil-buchner":"A filtração separa sólido de líquido, não dois líquidos.", "papel-filtro":"Não separa dois líquidos: os dois o atravessariam ou o molhariam.", "bico-bunsen":"Não é preciso aquecer.", "almofariz":"Serve para triturar sólidos." },
+    dica:"Quem é mais denso fica embaixo e sai primeiro." },
+  { id:"solucao", emoji:"⚖️", titulo:"Solução de concentração exata", nivel:"Difícil",
+    missao:"Preparem 100,00 mL de uma solução com concentração exata a partir de um sólido.",
+    certos:{ "balanca":"Mede a massa do soluto com precisão de 0,0001 g.", "vidro-relogio":"Recipiente para pesar o sólido, sem tocar o prato.", "espatula":"Transfere o sólido do frasco.", "balao-volumetrico":"Garante o volume final exato.", "pisseta":"Completa o volume até o traço, gota a gota." },
+    errados:{ "proveta":"Não tem precisão suficiente para uma concentração exata.", "bico-bunsen":"Aquecer não faz parte do preparo e descalibraria o balão.", "funil-bromo":"É para separar líquidos.", "tubo-ensaio":"É para reações pequenas e qualitativas." },
+    dica:"Concentração exata pede massa exata (balança analítica) e volume exato (balão volumétrico)." },
+  { id:"calcinacao", emoji:"🌋", titulo:"Calcinação de uma amostra", nivel:"Difícil",
+    missao:"Aqueçam um sólido a mais de 800 °C para queimar a matéria orgânica e medir as cinzas.",
+    certos:{ "cadinho":"Porcelana refratária que aguenta a chama forte.", "triangulo":"Apoia o cadinho sobre o tripé.", "tripe":"Sustenta o triângulo sobre a chama.", "bico-bunsen":"Fonte de calor intensa.", "pinca-metalica":"No modelo tenaz (longo), retira o cadinho quente com segurança." },
+    errados:{ "pinca-madeira":"A madeira queimaria em contato com o cadinho em brasa.", "bequer":"O vidro não aguenta temperaturas tão altas.", "dessecador":"É usado depois, para esfriar sem umidade. Não faz parte da montagem do aquecimento.", "placa-petri":"Não suporta chama." },
+    dica:"Depois de calcinar: esfriar no dessecador e só então pesar." },
+  { id:"destilacao", emoji:"♨️", titulo:"Destilação simples", nivel:"Desafio",
+    missao:"Separem a água do sal de uma solução salina, recolhendo a água pura.",
+    certos:{ "balao-destilacao":"Contém a mistura; a saída lateral leva o vapor.", "condensador":"Resfria o vapor e o transforma em líquido.", "manta":"Aquece o balão de forma uniforme.", "suporte":"Sustenta a montagem.", "garra":"Prende o balão e o condensador.", "erlenmeyer":"Recolhe o destilado." },
+    errados:{ "funil-buchner":"Filtração não separa um sal dissolvido na água.", "kitassato":"É para filtração a vácuo.", "funil-bromo":"Separa líquidos imiscíveis, e aqui só há um líquido.", "cadinho":"É para calcinar sólidos." },
+    dica:"Água entra por baixo do condensador e sai por cima!" },
+  { id:"epi", emoji:"🥽", titulo:"Segurança em primeiro lugar", nivel:"Fácil",
+    missao:"Vocês vão diluir um ácido concentrado que solta vapores irritantes. Escolham os EPIs.",
+    certos:{ "oculos":"Protegem os olhos de respingos.", "luvas":"Evitam o contato do ácido com a pele.", "mascara":"Um respirador com filtro químico protege dos vapores (máscara cirúrgica não basta!)." },
+    errados:{ "pinca-madeira":"É instrumento de laboratório, não equipamento de proteção individual.", "estante":"Organiza tubos, não protege você.", "conta-gotas":"É material de laboratório, não EPI." },
+    dica:"Regra de ouro: coloque o ÁCIDO na ÁGUA, nunca o contrário. E de preferência na capela!" }
+];
+
+/* Escada da precisão */
+const ESCADA = [
+  { id:"bequer", erro:"~5%" },
+  { id:"proveta", erro:"~1%" },
+  { id:"pipeta-graduada", erro:"~0,5%" },
+  { id:"pipeta-volumetrica", erro:"~0,2%" }
+];
+
+const DICAS = [
+  "Óculos de proteção o tempo todo, mesmo quando você só está observando.",
+  "Nunca pipete com a boca: use a pera ou o pipetador.",
+  "Ácido na água, nunca água no ácido!",
+  "Cabelo preso, calçado fechado e jaleco abotoado.",
+  "Vidraria volumétrica não vai ao fogo nem à estufa: ela perde a calibração.",
+  "Ao aquecer um tubo de ensaio, aponte a boca para longe de todos.",
+  "Não coma, não beba e não leve as mãos ao rosto no laboratório.",
+  "Viu vidro trincado? Separe e avise o professor. Não use!",
+  "Leia o rótulo duas vezes antes de usar qualquer reagente.",
+  "Centrífuga desbalanceada é perigosa: tubos iguais em posições opostas."
+];
+
+const NIVEIS = [
+  { min:0,   nome:"Calouro(a) do Lab",       icon:"🥼" },
+  { min:50,  nome:"Aprendiz de Bancada",     icon:"🧪" },
+  { min:120, nome:"Assistente de Laboratório", icon:"⚗️" },
+  { min:220, nome:"Técnico(a) de Química",   icon:"🔬" },
+  { min:340, nome:"Cientista-Chefe",         icon:"🏆" }
+];
+
+/* =========================================================
+   UTILITÁRIOS
+   ========================================================= */
+const $ = s => document.querySelector(s);
+const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+const shuffle = a => { a = a.slice(); for (let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+const src = f => encodeURI(f);
+const FALLBACK = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M40 12h20v26l22 40a7 7 0 0 1-6 10H24a7 7 0 0 1-6-10l22-40z" fill="#D8F3EF" stroke="#14213D" stroke-width="4" stroke-linejoin="round"/><path d="M28 70h44" stroke="#0E9F8E" stroke-width="4"/></svg>');
+const img = (m, extra="") => `<img src="${src(m.imagem)}" alt="${m.nome}" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK}'" ${extra}>`;
+
+function toast(html){
+  const t = document.createElement("div"); t.className = "toast"; t.innerHTML = html;
+  $("#toasts").appendChild(t); setTimeout(() => t.remove(), 2600);
+}
+function confete(n=70){
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const cores = ["#0E9F8E","#FF6B4A","#FFC845","#6C5CE7","#2F9BF0","#F2559A"];
+  for (let i=0;i<n;i++){
+    const c = document.createElement("div"); c.className = "confetti";
+    c.style.left = Math.random()*100 + "vw";
+    c.style.background = cores[i % cores.length];
+    c.style.animationDuration = (1.8 + Math.random()*1.8) + "s";
+    c.style.animationDelay = (Math.random()*.4) + "s";
+    c.style.borderRadius = Math.random() > .5 ? "50%" : "2px";
+    document.body.appendChild(c); setTimeout(() => c.remove(), 4200);
+  }
+}
+
+/* =========================================================
+   PROGRESSO (XP salvo no navegador)
+   ========================================================= */
+const KEY = "labquim_progresso_v2";
+let P = { xp:0, vistos:[], previsoes:{}, bancadas:[], escada:false, fogoRecorde:0 };
+try { Object.assign(P, JSON.parse(localStorage.getItem(KEY)) || {}); } catch(e) {}
+const salvar = () => { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch(e) {} };
+
+function nivelDe(xp){ let n = NIVEIS[0]; NIVEIS.forEach(l => { if (xp >= l.min) n = l; }); return n; }
+function ganharXP(qtd, motivo){
+  if (qtd <= 0) return;
+  const antes = nivelDe(P.xp);
+  P.xp += qtd; salvar(); renderXP();
+  toast(`<b>+${qtd} XP</b> ${motivo}`);
+  const depois = nivelDe(P.xp);
+  if (depois !== antes){ setTimeout(() => { toast(`${depois.icon} Novo nível: <b>${depois.nome}</b>!`); confete(90); }, 600); }
+}
+function renderXP(){
+  const n = nivelDe(P.xp), i = NIVEIS.indexOf(n), prox = NIVEIS[i+1];
+  const pct = prox ? ((P.xp - n.min) / (prox.min - n.min)) * 100 : 100;
+  $("#xpRing").style.setProperty("--p", pct.toFixed(0));
+  $("#xpIcon").textContent = n.icon;
+  $("#xpVal").textContent = P.xp + " XP";
+  $("#xpLvl").textContent = n.nome;
+}
+function mostrarNivel(){
+  const n = nivelDe(P.xp), i = NIVEIS.indexOf(n), prox = NIVEIS[i+1];
+  toast(prox ? `${n.icon} ${n.nome}: faltam <b>${prox.min - P.xp} XP</b> para ${prox.icon} ${prox.nome}` : `🏆 Você chegou ao nível máximo. Parabéns!`);
+}
+/* Confirmação em dois cliques (o visualizador bloqueia confirm()) */
+function confirmar(btn, texto){
+  if (btn.dataset.armado === "1") return true;
+  const original = btn.innerHTML;
+  btn.dataset.armado = "1"; btn.innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i> ${texto}`;
+  setTimeout(() => { if (btn.isConnected){ btn.dataset.armado = ""; btn.innerHTML = original; } }, 3500);
+  return false;
+}
+function sairQuiz(btn){
+  if (!confirmar(btn, "Clique de novo para sair")) return;
+  clearInterval(Q.timer); Q.ativo = false; renderQuizSetup();
+}
+function zerarProgresso(btn){
+  if (btn && !confirmar(btn, "Clique de novo para apagar tudo")) return;
+  P = { xp:0, vistos:[], previsoes:{}, bancadas:[], escada:false, fogoRecorde:0 };
+  salvar(); renderXP(); renderGrid(); renderHubTags(); toast("Progresso zerado. Bora recomeçar! 🧪");
+}
+
+/* =========================================================
+   NAVEGAÇÃO
+   ========================================================= */
+function irPara(v){
+  document.querySelectorAll(".view").forEach(x => x.classList.toggle("active", x.id === "view-" + v));
+  document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.tab === v));
+  $("#hero").style.display = v === "explorar" ? "" : "none";
+  if (v === "desafios") voltarHub();
+  if (v === "quiz" && !Q.ativo) renderQuizSetup();
+  $("#explorarTop").scrollIntoView({ behavior:"smooth", block:"start" });
+}
+
+let dicaIdx = Math.floor(Math.random()*DICAS.length);
+function proximaDica(){
+  const p = $("#dicaTxt"); p.style.opacity = 0;
+  setTimeout(() => { dicaIdx = (dicaIdx+1) % DICAS.length; p.textContent = DICAS[dicaIdx]; p.style.opacity = 1; }, 250);
+}
+
+/* =========================================================
+   EXPLORAR
+   ========================================================= */
+const filtro = { cat:"Todas", q:"", escala:false, precisao:false, naoVisto:false };
+
+function renderChips(){
+  const cont = { Todas: ACERVO.length };
+  ACERVO.forEach(m => cont[m.categoria] = (cont[m.categoria]||0) + 1);
+  const cats = ["Todas", ...Object.keys(CATS)];
+  $("#chips").innerHTML = cats.map(c => `
+    <button class="chip ${filtro.cat===c?'active':''}" onclick="filtro.cat='${c}';renderChips();renderGrid()">
+      ${c!=="Todas" ? `<span class="dot" style="background:${CATS[c].cor}"></span>` : "🧭"} ${c} <span class="n">${cont[c]||0}</span>
+    </button>`).join("");
+}
+function toggleFiltro(btn){ const k = btn.dataset.t; filtro[k] = !filtro[k]; btn.classList.toggle("on", filtro[k]); renderGrid(); }
+
+function listaFiltrada(){
+  const q = norm(filtro.q.trim());
+  return ACERVO.filter(m =>
+    (filtro.cat === "Todas" || m.categoria === filtro.cat) &&
+    (!q || norm(m.nome + " " + m.resumo + " " + m.funcao + " " + m.categoria).includes(q)) &&
+    (!filtro.escala || m.graduacao !== "Não") &&
+    (!filtro.precisao || ["Alta","Muito alta"].includes(m.precisao)) &&
+    (!filtro.naoVisto || !P.vistos.includes(m.id))
+  );
+}
+function renderGrid(){
+  const lista = listaFiltrada();
+  const g = $("#grid");
+  if (!lista.length){ g.innerHTML = `<div class="empty"><b>🔍</b>Nenhum material encontrado. Tente outra palavra ou limpe os filtros.</div>`; }
+  else g.innerHTML = lista.map(m => {
+    const c = CATS[m.categoria];
+    const tags = [];
+    if (m.graduacao !== "Não") tags.push(`<span class="tag">📏 ${m.graduacao.startsWith("Traço") ? "Traço de aferição" : "Escala"}</span>`);
+    if (["Alta","Muito alta"].includes(m.precisao)) tags.push(`<span class="tag">🎯 Precisão ${m.precisao.toLowerCase()}</span>`);
+    if (m.aquece === "Fonte de calor") tags.push(`<span class="tag">🔥 Fonte de calor</span>`);
+    if (P.previsoes[m.id] !== undefined && (m.aquece === "Sim" || m.aquece === "Não")) tags.push(`<span class="tag">${m.aquece==="Sim"?"🔥 Vai ao fogo":"🚫 Não aquecer"}</span>`);
+    return `
+    <button class="card ${P.vistos.includes(m.id)?'seen':''}" style="--c-l:${c.claro}" onclick="abrirMaterial('${m.id}')" aria-label="Explorar ${m.nome}">
+      <div class="card-img">
+        <span class="card-cat"><span class="dot" style="background:${c.cor}"></span>${m.categoria}</span>
+        <span class="card-seen" title="Explorado"><i class="fa-solid fa-check"></i></span>
+        ${img(m)}
+      </div>
+      <div class="card-body">
+        <h3>${m.nome}</h3>
+        <p>${m.resumo}</p>
+        ${tags.length ? `<div class="card-tags">${tags.join("")}</div>` : ""}
+      </div>
+    </button>`;
+  }).join("");
+  const v = P.vistos.length;
+  $("#exploredTxt").textContent = `${v} de ${ACERVO.length}`;
+  $("#exploredBar").style.width = (v / ACERVO.length * 100) + "%";
+}
+
+/* =========================================================
+   MODAL DO MATERIAL
+   ========================================================= */
+let atual = null;
+function abrirMaterial(id){
+  atual = byId(id); if (!atual) return;
+  const c = CATS[atual.categoria];
+  $("#mTitulo").textContent = atual.nome;
+  $("#mCat").textContent = atual.categoria;
+  $("#mCat").style.background = c.claro;
+  const lista = listaFiltrada().length ? listaFiltrada() : ACERVO;
+  const pos = lista.findIndex(m => m.id === id);
+  $("#mPos").textContent = pos >= 0 ? `${pos+1} de ${lista.length}` : "";
+  renderFicha(); mTab("ficha");
+  $("#overlay").classList.add("open");
+  document.body.style.overflow = "hidden";
+  if (!P.vistos.includes(id)){
+    P.vistos.push(id); salvar(); ganharXP(2, `por explorar: ${atual.nome}`);
+    if (P.vistos.length === ACERVO.length) setTimeout(() => { toast("🎉 Você explorou TODOS os materiais!"); confete(120); }, 800);
+  }
+  renderGrid();
+}
+function fecharModal(){ $("#overlay").classList.remove("open"); document.body.style.overflow = ""; $("#p-v3d").innerHTML = ""; }
+function navMaterial(d){
+  const lista = listaFiltrada().length ? listaFiltrada() : ACERVO;
+  let i = lista.findIndex(m => m.id === atual.id);
+  i = (i + d + lista.length) % lista.length;
+  abrirMaterial(lista[i].id);
+}
+
+function renderFicha(){
+  const m = atual, c = CATS[m.categoria];
+  const temPrevisao = m.aquece === "Sim" || m.aquece === "Não";
+  const feita = P.previsoes[m.id];
+  const aqueceTxt = (temPrevisao && feita === undefined) ? "❓ Faça sua previsão" : m.aquece;
+  const predictHTML = !temPrevisao ? "" : (feita === undefined ? `
+    <div class="predict">
+      <h4>🤔 Antes de ler, faça uma previsão!</h4>
+      <p>Observe a foto. Você acha que <b>${m.nome}</b> pode ir ao aquecimento?</p>
+      <div class="row">
+        <button class="btn btn-sm btn-coral" onclick="prever('Sim')">🔥 Sim, pode aquecer</button>
+        <button class="btn btn-sm" onclick="prever('Não')">🚫 Não, não pode</button>
+      </div>
+    </div>` : `
+    <div class="predict done ${feita ? 'right':'wrong'}">
+      <h4>${feita ? "✅ Sua previsão estava certa!" : "💡 Boa tentativa! Errar também ensina."}</h4>
+      <p style="margin:0">Resposta: <b>${m.aquece === "Sim" ? "pode ir ao aquecimento" : "não deve ser aquecido"}</b>. ${motivoFogo(m)}</p>
+    </div>`);
+
+  $("#p-ficha").innerHTML = `
+    <div class="ficha">
+      <div>
+        <div class="photo-box" id="tiltBox">${img(m, 'id="tiltImg"')}</div>
+        <div class="specs">
+          <div class="spec"><small>Categoria</small><b>${m.categoria}</b></div>
+          <div class="spec ${aqueceTxt.startsWith('❓')?'locked':''}"><small>Aquecimento</small><b>${aqueceTxt}</b></div>
+          <div class="spec"><small>Graduação</small><b>${m.graduacao}</b></div>
+          <div class="spec"><small>Precisão de medida</small><b>${m.precisao === "—" ? "Não mede volume" : m.precisao}</b></div>
+        </div>
+      </div>
+      <div>
+        ${predictHTML}
+        <div class="info"><h4><i class="fa-solid fa-circle-question" style="background:${c.cor}"></i> O que é?</h4><p>${m.descricao}</p></div>
+        <div class="info"><h4><i class="fa-solid fa-bullseye" style="background:var(--violet)"></i> Para que serve?</h4><p>${m.funcao}</p></div>
+        <div class="info"><h4><i class="fa-solid fa-list-check" style="background:var(--sky)"></i> Características</h4><ul>${m.caracteristicas.map(x=>`<li>${x}</li>`).join("")}</ul></div>
+        <div class="info"><h4><i class="fa-solid fa-triangle-exclamation" style="background:var(--coral)"></i> Cuidados</h4><ul>${m.cuidados.map(x=>`<li>${x}</li>`).join("")}</ul></div>
+        ${m.curiosidade ? `<div class="curio"><b>💡 Você sabia?</b> ${m.curiosidade}</div>` : ""}
+      </div>
+    </div>`;
+  ativarTilt();
+}
+function motivoFogo(m){
+  const c = m.cuidados.find(x => /aquec|chama|fogo|calor/i.test(x));
+  return c ? c + "." : m.funcao;
+}
+function prever(escolha){
+  const certo = escolha === atual.aquece;
+  P.previsoes[atual.id] = certo; salvar();
+  if (certo){ ganharXP(5, "pela previsão certa"); confete(30); }
+  else toast("💡 Previsão registrada. Leia o porquê!");
+  renderFicha(); renderGrid();
+}
+function ativarTilt(){
+  const box = $("#tiltBox"), im = $("#tiltImg"); if (!box || !im) return;
+  box.onmousemove = e => {
+    const r = box.getBoundingClientRect();
+    const x = (e.clientX - r.left)/r.width - .5, y = (e.clientY - r.top)/r.height - .5;
+    im.style.transform = `rotateY(${x*18}deg) rotateX(${-y*18}deg) scale(1.06)`;
+  };
+  box.onmouseleave = () => im.style.transform = "";
+}
+
+function mTab(p){
+  document.querySelectorAll(".mtab").forEach(t => t.classList.toggle("active", t.dataset.p === p));
+  document.querySelectorAll(".mpane").forEach(x => x.classList.toggle("active", x.id === "p-" + p));
+  const m = atual;
+  if (p === "v2d"){
+    $("#p-v2d").innerHTML = m.img2d ? `
+      <div class="media-box"><img src="${src(m.img2d)}" alt="Esquema 2D: ${m.nome}" onerror="this.onerror=null;this.src='${src(m.imagem)}'"></div>
+      <p style="text-align:center;color:var(--muted);margin-top:.7rem">Observe as partes, o formato e o material de que é feito.</p>` : `
+      <div class="observe">
+        <div class="media-box" style="min-height:300px">${img(m)}</div>
+        <div class="panel">
+          <span class="soon"><i class="fa-solid fa-pencil"></i> Esquema 2D em produção</span>
+          <h3 style="margin-bottom:.5rem">🔎 Roteiro de observação</h3>
+          <p style="color:var(--muted)">Enquanto o esquema não fica pronto, observe a foto e discuta com seu grupo:</p>
+          <ol>
+            <li>De que material é feito?<span>Vidro, porcelana, metal, plástico, borracha…</span></li>
+            <li>Qual é o formato?<span>Cilíndrico, cônico, esférico, achatado… Por que será?</span></li>
+            <li>Tem escala ou traço de aferição?<span>Se tem, serve para medir volume. Com quanta precisão?</span></li>
+            <li>Tem bico, torneira, saída lateral ou tampa?<span>Cada detalhe tem uma função!</span></li>
+            <li>Onde ele aparece numa montagem?<span>Sozinho, preso a um suporte ou junto com outro material?</span></li>
+          </ol>
+        </div>
+      </div>`;
+  }
+  if (p === "v3d"){
+    $("#p-v3d").innerHTML = m.video ? `
+      <div class="media-box"><video src="${src(m.video)}" autoplay loop muted playsinline controls></video></div>
+      <p style="text-align:center;color:var(--muted);margin-top:.7rem">Gire mentalmente com o vídeo: como ele ficaria preso a um suporte?</p>` : `
+      <div class="media-box">
+        <div>
+          <span class="soon"><i class="fa-solid fa-cube"></i> Modelo 3D em produção</span>
+          <div class="photo-box" id="tiltBox" style="border:0;min-height:280px">${img(m, 'id="tiltImg"')}</div>
+          <p style="color:var(--muted)">Passe o mouse sobre a foto para inclinar o material. 👆</p>
+        </div>
+      </div>`;
+    if (!m.video) ativarTilt();
+  } else { $("#p-v3d").innerHTML = ""; }
+}
+
+document.addEventListener("keydown", e => {
+  if (!$("#overlay").classList.contains("open")) return;
+  if (e.key === "Escape") fecharModal();
+  if (e.key === "ArrowRight") navMaterial(1);
+  if (e.key === "ArrowLeft") navMaterial(-1);
+});
+
+/* =========================================================
+   DESAFIOS
+   ========================================================= */
+function renderHubTags(){
+  $("#tagBancada").textContent = `${P.bancadas.length}/${CENARIOS.length} concluídas`;
+  $("#tagEscada").textContent = P.escada ? "✓ Concluído" : "Não concluído";
+  $("#tagFogo").textContent = `Recorde: ${P.fogoRecorde}/10`;
+}
+function voltarHub(){ $("#desafiosHub").style.display = ""; $("#jogoArea").style.display = "none"; renderHubTags(); }
+function abrirJogo(j){
+  $("#desafiosHub").style.display = "none"; $("#jogoArea").style.display = "";
+  if (j === "bancada") iniciarBancada(CENARIOS.findIndex(c => !P.bancadas.includes(c.id)) >= 0 ? CENARIOS.findIndex(c => !P.bancadas.includes(c.id)) : 0);
+  if (j === "escada") iniciarEscada();
+  if (j === "fogo") iniciarFogo();
+}
+const btnVoltar = `<button class="btn btn-sm back" onclick="voltarHub()"><i class="fa-solid fa-arrow-left"></i> Todos os desafios</button>`;
+
+/* ---- Monte a Bancada ---- */
+let B = { idx:0, sel:new Set(), conferido:false, opcoes:[] };
+function iniciarBancada(i){
+  const c = CENARIOS[i];
+  B = { idx:i, sel:new Set(), conferido:false, opcoes: shuffle([...Object.keys(c.certos), ...Object.keys(c.errados)]) };
+  renderBancada();
+}
+function renderBancada(){
+  const c = CENARIOS[B.idx], nCertos = Object.keys(c.certos).length;
+  $("#jogoArea").innerHTML = `
+    ${btnVoltar}
+    <div class="scen-list">
+      ${CENARIOS.map((s,i) => `<button class="scen ${i===B.idx?'active':''} ${P.bancadas.includes(s.id)?'done':''}" onclick="iniciarBancada(${i})"><span class="e">${s.emoji}</span><span>${s.titulo}<small>${s.nivel}</small></span></button>`).join("")}
+    </div>
+    <div class="mission">
+      <small>Missão ${B.idx+1} de ${CENARIOS.length} · ${c.nivel}</small>
+      <h3>${c.emoji} ${c.titulo}</h3>
+      <p>${c.missao}</p>
+      <span class="need">Selecione ${nCertos} materiais · <span id="selCount">${B.sel.size}</span>/${nCertos}</span>
+    </div>
+    <div class="pick-grid">
+      ${B.opcoes.map(id => { const m = byId(id); let cls = B.sel.has(id) ? "sel" : "";
+        if (B.conferido){ const ok = id in c.certos; cls = B.sel.has(id) ? (ok ? "r-ok" : "r-bad") : (ok ? "r-miss" : ""); }
+        return `<button class="pick ${cls}" ${B.conferido?"disabled":""} onclick="toggleSel('${id}')">${img(m)}${m.nome}</button>`; }).join("")}
+    </div>
+    <div class="actions">
+      ${B.conferido
+        ? `<button class="btn" onclick="iniciarBancada(${B.idx})"><i class="fa-solid fa-rotate"></i> Tentar de novo</button>
+           <button class="btn btn-primary" onclick="iniciarBancada(${(B.idx+1)%CENARIOS.length})">Próxima missão <i class="fa-solid fa-arrow-right"></i></button>`
+        : `<button class="btn btn-primary" id="btnConf" onclick="conferirBancada()" ${B.sel.size?"":"disabled"}><i class="fa-solid fa-clipboard-check"></i> Conferir montagem</button>
+           <button class="btn btn-ghost" onclick="B.sel.clear();renderBancada()">Limpar</button>`}
+    </div>
+    <div class="feedback" id="fbArea">${B.conferido ? feedbackBancada() : ""}</div>`;
+}
+function toggleSel(id){
+  if (B.conferido) return;
+  B.sel.has(id) ? B.sel.delete(id) : B.sel.add(id);
+  renderBancada();
+}
+function conferirBancada(){
+  B.conferido = true;
+  const c = CENARIOS[B.idx];
+  const acertos = [...B.sel].filter(id => id in c.certos).length;
+  const perfeito = acertos === Object.keys(c.certos).length && B.sel.size === acertos;
+  if (perfeito){
+    confete();
+    if (!P.bancadas.includes(c.id)){ P.bancadas.push(c.id); salvar(); ganharXP(15, `pela missão: ${c.titulo}`); }
+  }
+  renderBancada();
+  $("#fbArea").scrollIntoView({ behavior:"smooth", block:"nearest" });
+}
+function feedbackBancada(){
+  const c = CENARIOS[B.idx];
+  const certosSel = [...B.sel].filter(id => id in c.certos);
+  const errSel = [...B.sel].filter(id => id in c.errados);
+  const faltou = Object.keys(c.certos).filter(id => !B.sel.has(id));
+  const perfeito = !errSel.length && !faltou.length;
+  let h = `<div class="result-banner" style="background:${perfeito?'var(--ok-l)':'var(--warn-l)'}"><span class="big">${perfeito?"🏆":"🔧"}</span>
+    <div>${perfeito ? "Montagem perfeita! Vocês trabalhariam em qualquer laboratório." : `Quase lá! ${certosSel.length} de ${Object.keys(c.certos).length} materiais certos. Leia o porquê de cada um e tente de novo.`}</div></div>`;
+  certosSel.forEach(id => h += `<div class="fb ok">✅ <b>${byId(id).nome}</b>: ${c.certos[id]}</div>`);
+  errSel.forEach(id => h += `<div class="fb bad">❌ <b>${byId(id).nome}</b>: ${c.errados[id]}</div>`);
+  faltou.forEach(id => h += `<div class="fb miss">⚠️ Faltou <b>${byId(id).nome}</b>: ${c.certos[id]}</div>`);
+  h += `<div class="fb tip">💡 <b>Dica do Prof.:</b> ${c.dica}</div>`;
+  return h;
+}
+
+/* ---- Escada da Precisão ---- */
+let E = { ordem:[], opcoes:[], conferido:false };
+function iniciarEscada(){ E = { ordem:[], opcoes: shuffle(ESCADA.map(x => x.id)), conferido:false }; renderEscada(); }
+function renderEscada(){
+  const certo = ESCADA.map(x => x.id);
+  $("#jogoArea").innerHTML = `
+    ${btnVoltar}
+    <div class="mission">
+      <small>Escada da Precisão</small>
+      <h3>📏 Qual mede volume com mais exatidão?</h3>
+      <p>Clique nas vidrarias em ordem, da <b>MENOS precisa</b> (degrau 1) para a <b>MAIS precisa</b> (degrau 4).</p>
+    </div>
+    <div class="ladder-axis"><span>⬅ menos precisa</span><span>mais precisa ➡</span></div>
+    <div class="ladder">
+      ${[0,1,2,3].map(i => { const id = E.ordem[i]; const m = id && byId(id);
+        let cls = m ? "filled" : ""; if (E.conferido && m) cls += id === certo[i] ? " ok" : " bad";
+        const erro = E.conferido ? `<small>erro típico ${ESCADA[i].erro}</small>` : "";
+        return `<div class="step ${cls}">${m ? img(m) + `<span>${m.nome}</span>` : ""}<span class="num">${i+1}</span>${E.conferido?`<small style="color:var(--ink-2)">${byId(certo[i]).nome} ${erro}</small>`:""}</div>`; }).join("")}
+    </div>
+    <div class="pick-grid">
+      ${E.opcoes.map(id => { const m = byId(id); const usado = E.ordem.includes(id);
+        return `<button class="pick" ${usado||E.conferido?"disabled":""} style="${usado?'opacity:.35':''}" onclick="E.ordem.push('${id}');renderEscada()">${img(m)}${m.nome}</button>`; }).join("")}
+    </div>
+    <div class="actions">
+      ${E.conferido
+        ? `<button class="btn" onclick="iniciarEscada()"><i class="fa-solid fa-rotate"></i> Jogar de novo</button>`
+        : `<button class="btn btn-primary" onclick="conferirEscada()" ${E.ordem.length===4?"":"disabled"}><i class="fa-solid fa-clipboard-check"></i> Conferir ordem</button>
+           <button class="btn btn-ghost" onclick="E.ordem.pop();renderEscada()" ${E.ordem.length?"":"disabled"}><i class="fa-solid fa-delete-left"></i> Desfazer</button>`}
+    </div>
+    <div class="feedback" id="fbArea">${E.conferido ? feedbackEscada() : ""}</div>`;
+}
+function conferirEscada(){
+  E.conferido = true;
+  const ok = E.ordem.every((id,i) => id === ESCADA[i].id);
+  if (ok){ confete(); if (!P.escada){ P.escada = true; salvar(); ganharXP(20, "pela Escada da Precisão"); } }
+  renderEscada();
+}
+function feedbackEscada(){
+  const ok = E.ordem.every((id,i) => id === ESCADA[i].id);
+  return `<div class="result-banner" style="background:${ok?'var(--ok-l)':'var(--warn-l)'}"><span class="big">${ok?"🎯":"🧐"}</span><div>${ok?"Ordem perfeita!":"A ordem certa aparece embaixo de cada degrau."}</div></div>
+    <div class="fb tip">💡 <b>Por quê?</b> O <b>béquer</b> e o Erlenmeyer têm escala só aproximada. A <b>proveta</b> é estreita e tem escala de verdade. A <b>pipeta graduada</b> é ainda mais fina, então um pequeno erro na altura do líquido vale pouco volume. A <b>pipeta volumétrica</b> tem um traço só, calibrado com exatidão, e por isso fica no topo (junto com a bureta e o balão volumétrico).</div>
+    <div class="fb ok">🧠 <b>Regra prática:</b> quanto mais estreito o tubo no ponto da leitura, menor o erro de volume quando você erra um pouquinho a altura do menisco.</div>`;
+}
+
+/* ---- Vai ao Fogo? ---- */
+let F = { fila:[], i:0, pontos:0, resp:null };
+function iniciarFogo(){
+  F = { fila: shuffle(ACERVO.filter(m => m.aquece === "Sim" || m.aquece === "Não")).slice(0,10), i:0, pontos:0, resp:null };
+  renderFogo();
+}
+function renderFogo(){
+  if (F.i >= F.fila.length) return fimFogo();
+  const m = F.fila[F.i];
+  $("#jogoArea").innerHTML = `
+    ${btnVoltar}
+    <div class="hud"><span>Rodada ${F.i+1}/10</span><span>✅ ${F.pontos} acertos</span><span>🏅 Recorde ${P.fogoRecorde}</span></div>
+    <div class="fire-stage">
+      <div class="fire-item">${img(m)}<h3>${m.nome}</h3><p style="color:var(--muted)">${m.resumo}</p></div>
+      <div>
+        ${F.resp === null ? `
+          <h3 style="font-size:1.6rem;margin-bottom:1rem">Este material pode ir ao aquecimento?</h3>
+          <div class="fire-btns">
+            <button class="btn btn-coral" onclick="responderFogo('Sim')">🔥 Pode aquecer</button>
+            <button class="btn" onclick="responderFogo('Não')">🚫 Não pode aquecer</button>
+          </div>` : `
+          <div class="result-banner" style="background:${F.resp?'var(--ok-l)':'var(--bad-l)'}"><span class="big">${F.resp?"✅":"❌"}</span>
+            <div>${F.resp?"Acertou!":"Não foi dessa vez."} <b>${m.nome}</b> ${m.aquece==="Sim"?"pode ir ao aquecimento.":"não deve ser aquecido."}</div></div>
+          <div class="fb tip" style="margin-top:.7rem">💡 ${motivoFogo(m)}</div>
+          <div class="actions"><button class="btn btn-primary" onclick="F.i++;F.resp=null;renderFogo()">${F.i===9?"Ver resultado":"Próxima"} <i class="fa-solid fa-arrow-right"></i></button></div>`}
+      </div>
+    </div>`;
+}
+function responderFogo(r){
+  const m = F.fila[F.i]; F.resp = r === m.aquece;
+  if (F.resp) F.pontos++;
+  renderFogo();
+}
+function fimFogo(){
+  const ganho = Math.max(0, F.pontos - P.fogoRecorde) * 2;
+  if (F.pontos > P.fogoRecorde){ P.fogoRecorde = F.pontos; salvar(); }
+  if (F.pontos >= 8) confete();
+  $("#jogoArea").innerHTML = `${btnVoltar}
+    <div class="panel" style="text-align:center">
+      <div style="font-size:3.5rem">${F.pontos>=8?"🔥":F.pontos>=5?"👍":"📚"}</div>
+      <h2 style="font-size:2rem">${F.pontos}/10 acertos</h2>
+      <p style="color:var(--muted);margin:.4rem 0 1rem">${F.pontos>=8?"Você domina o aquecimento seguro!":F.pontos>=5?"Bom! Revise as vidrarias volumétricas: elas nunca vão ao fogo.":"Volte ao catálogo e faça as previsões de aquecimento: elas ajudam muito!"}</p>
+      <div class="actions" style="justify-content:center"><button class="btn btn-primary" onclick="iniciarFogo()"><i class="fa-solid fa-rotate"></i> Jogar de novo</button></div>
+    </div>`;
+  if (ganho) ganharXP(ganho, "por novo recorde no Vai ao Fogo?");
+}
+
+/* =========================================================
+   QUIZ DA TURMA
+   ========================================================= */
+const CORES_GRUPO = ["#0E9F8E","#FF6B4A","#6C5CE7","#2F9BF0","#E5A50A","#F2559A"];
+const LETRAS = ["A","B","C","D","E"];
+let Q = { ativo:false, cfg:{ grupos:5, total:20, tempo:0, nomes:["Grupo 1","Grupo 2","Grupo 3","Grupo 4","Grupo 5","Grupo 6"] }, perguntas:[], i:0, votos:{}, pontos:[], corrigido:false, timer:null, resta:0 };
+
+function renderQuizSetup(){
+  const c = Q.cfg;
+  const seg = (k, vals, fmt) => vals.map(v => `<button class="${c[k]===v?'on':''}" onclick="Q.cfg.${k}=${v};renderQuizSetup()">${fmt(v)}</button>`).join("");
+  $("#quizArea").innerHTML = `
+    <div class="section-title"><div><h2>🏁 Quiz da Turma</h2><p>Projete na lousa, divida a turma em grupos e deixe a disputa começar. As perguntas variam a cada partida.</p></div></div>
+    <div class="quiz-setup">
+      <div class="panel">
+        <div class="field"><label>Quantos grupos?</label><div class="seg">${seg("grupos",[1,2,3,4,5,6],v=>v)}</div></div>
+        <div class="field"><label>Quantas perguntas?</label><div class="seg">${seg("total",[10,20,30],v=>v)}</div></div>
+        <div class="field"><label>Cronômetro por pergunta</label><div class="seg">${seg("tempo",[0,30,60],v=>v? v+" s":"Sem tempo")}</div></div>
+        <div class="field"><label>Nomes dos grupos <small style="color:var(--muted);font-weight:500">(vale ser criativo: “Os Erlenmeyers”, “Turma da Bureta”…)</small></label>
+          <div class="group-names">${Array.from({length:c.grupos},(_,g)=>`<input style="border-left-color:${CORES_GRUPO[g]}" value="${c.nomes[g].replace(/"/g,'&quot;')}" maxlength="22" oninput="Q.cfg.nomes[${g}]=this.value||'Grupo ${g+1}'">`).join("")}</div>
+        </div>
+        <button class="btn btn-ink" onclick="iniciarQuiz()"><i class="fa-solid fa-play"></i> Começar o quiz</button>
+      </div>
+      <div class="panel how">
+        <h3 style="margin-bottom:.6rem">📋 Como funciona</h3>
+        <ol>
+          <li>O professor lê a pergunta em voz alta.</li>
+          <li>Cada grupo discute e escolhe uma letra (A–E) no seu cartão.</li>
+          <li>Clique em <b>Corrigir</b>: todos são corrigidos juntos e quem acerta ganha <b>+10 pontos</b>.</li>
+          <li>Leia a explicação com a turma antes de passar para a próxima.</li>
+        </ol>
+        <p style="margin-top:.8rem;font-size:.9rem;color:var(--ink-2)">São 4 tipos de pergunta: <b>identificar pela imagem</b>, <b>descobrir pela função</b>, <b>para que serve</b> e <b>pode aquecer?</b></p>
+      </div>
+    </div>`;
+}
+
+function distratores(item, campo, filtroFn = () => true, n = 4){
+  const outros = ACERVO.filter(m => m.id !== item.id && m[campo] !== item[campo] && filtroFn(m));
+  const mesmaCat = shuffle(outros.filter(m => m.categoria === item.categoria));
+  const resto = shuffle(outros.filter(m => m.categoria !== item.categoria));
+  const unicos = [], vistos = new Set([item[campo]]);
+  [...mesmaCat, ...resto].forEach(m => { if (unicos.length < n && !vistos.has(m[campo])){ vistos.add(m[campo]); unicos.push(m); } });
+  return unicos;
+}
+function gerarPerguntas(total){
+  const base = shuffle(ACERVO);
+  const itens = []; while (itens.length < total) itens.push(...shuffle(base));
+  return itens.slice(0,total).map((item, k) => {
+    let tipo = ["img","funcao","serve","fogo"][k % 4];
+    if (tipo === "fogo" && item.aquece !== "Sim") tipo = "img";
+    let enun, rotulo, opcoes, mostrarImg = true;
+    if (tipo === "img"){ rotulo = "🔎 Identifique"; enun = "Qual é o nome deste material?"; opcoes = [item, ...distratores(item,"nome")].map(m => m.nome); }
+    if (tipo === "funcao"){ rotulo = "🧠 Pela função"; enun = `Qual material serve para: “${item.funcao}”`; mostrarImg = false; opcoes = [item, ...distratores(item,"nome")].map(m => m.nome); }
+    if (tipo === "serve"){ rotulo = "🎯 Para que serve?"; enun = `Para que serve o(a) ${item.nome}?`; opcoes = [item, ...distratores(item,"funcao")].map(m => m.funcao); }
+    if (tipo === "fogo"){ rotulo = "🔥 Aquecimento"; enun = "Qual destes materiais PODE ir ao aquecimento?"; mostrarImg = false; opcoes = [item, ...distratores(item,"nome", m => m.aquece === "Não")].map(m => m.nome); }
+    const correta = opcoes[0];
+    opcoes = shuffle(opcoes);
+    return { item, tipo, rotulo, enun, opcoes, certa: LETRAS[opcoes.indexOf(correta)], mostrarImg };
+  });
+}
+function iniciarQuiz(){
+  Q.ativo = true; Q.perguntas = gerarPerguntas(Q.cfg.total); Q.i = 0;
+  Q.pontos = Array(Q.cfg.grupos).fill(0);
+  carregarPergunta();
+}
+function carregarPergunta(){
+  Q.votos = {}; Q.corrigido = false;
+  clearInterval(Q.timer);
+  if (Q.cfg.tempo){ Q.resta = Q.cfg.tempo; Q.timer = setInterval(tick, 1000); }
+  renderPergunta();
+}
+function tick(){
+  Q.resta--;
+  const b = $("#timerBar"); if (b) b.style.width = (Q.resta / Q.cfg.tempo * 100) + "%";
+  const t = $("#timerTxt"); if (t) t.textContent = Q.resta + " s";
+  if (Q.resta <= 0){ clearInterval(Q.timer); toast("⏰ Tempo esgotado! Hora de corrigir."); document.querySelectorAll(".letters button").forEach(b => b.disabled = true); }
+}
+function renderPergunta(){
+  const p = Q.perguntas[Q.i], n = Q.perguntas.length;
+  $("#quizArea").innerHTML = `
+    <div class="quiz-top">
+      <span class="count">Pergunta ${Q.i+1}/${n}</span>
+      <div class="qdots">${Q.perguntas.map((_,k)=>`<i class="${k<Q.i?'done':k===Q.i?'now':''}"></i>`).join("")}</div>
+      ${Q.cfg.tempo ? `<span class="tag" style="font-size:.9rem">⏱️ <span id="timerTxt">${Q.resta} s</span></span>` : ""}
+      <button class="btn btn-sm btn-ghost" onclick="sairQuiz(this)"><i class="fa-solid fa-xmark"></i> Sair</button>
+    </div>
+    ${Q.cfg.tempo ? `<div class="timer"><i id="timerBar" style="width:${Q.resta/Q.cfg.tempo*100}%"></i></div>` : ""}
+    <div class="panel">
+      <div class="question" style="${p.mostrarImg || Q.corrigido ? '' : 'grid-template-columns:1fr'}">
+        ${p.mostrarImg || Q.corrigido ? `<div class="qimg">${img(p.item)}</div>` : ""}
+        <div>
+          <span class="qtype">${p.rotulo}</span>
+          <h3>${p.enun}</h3>
+        </div>
+      </div>
+      <div class="opts">
+        ${p.opcoes.map((o,k)=>`<div class="opt ${Q.corrigido ? (LETRAS[k]===p.certa?'correct':'dim') : ''}"><span class="L">${LETRAS[k]}</span><span>${o}</span></div>`).join("")}
+      </div>
+      <div class="explain ${Q.corrigido?'show':''}">
+        <b>📘 Por quê?</b> <b>${p.item.nome}</b>: ${p.item.funcao}
+        ${p.tipo==="fogo" ? ` Os outros não vão ao fogo (vidrarias volumétricas, materiais de paredes grossas ou finas e plásticos podem trincar, derreter ou perder a calibração).` : ""}
+        ${p.item.curiosidade ? `<div style="margin-top:.4rem">💡 ${p.item.curiosidade}</div>` : ""}
+      </div>
+    </div>
+    <div class="teams">
+      ${Q.pontos.map((pt,g)=>{ const v = Q.votos[g]; let cls = "";
+        if (Q.corrigido && v) cls = v === p.certa ? "hit" : "miss";
+        return `<div class="team ${cls}" style="--tc:${CORES_GRUPO[g]}">
+          <div class="team-h"><b title="${Q.cfg.nomes[g]}">${Q.cfg.nomes[g]}</b><span>${pt}</span></div>
+          <div class="letters">${LETRAS.map(L=>`<button class="${v===L?'on':''}" ${Q.corrigido||(Q.cfg.tempo&&Q.resta<=0)?'disabled':''} onclick="votar(${g},'${L}')">${L}</button>`).join("")}</div>
+          <div class="verdict">${Q.corrigido ? (!v ? "Não respondeu" : v===p.certa ? "✓ Acertou! +10" : "✗ Errou") : (v ? "Resposta registrada" : "")}</div>
+        </div>`; }).join("")}
+    </div>
+    <div class="actions" style="justify-content:center;margin-top:1.3rem">
+      ${!Q.corrigido
+        ? `<button class="btn btn-primary" onclick="corrigir()"><i class="fa-solid fa-circle-check"></i> Corrigir todos os grupos</button>`
+        : `<button class="btn btn-ink" onclick="proximaPergunta()">${Q.i+1<n?'Próxima pergunta':'Ver o pódio'} <i class="fa-solid fa-arrow-right"></i></button>`}
+    </div>`;
+}
+function votar(g, L){ if (Q.corrigido) return; Q.votos[g] = Q.votos[g] === L ? undefined : L; renderPergunta(); }
+function corrigir(){
+  clearInterval(Q.timer);
+  const p = Q.perguntas[Q.i]; let acertos = 0;
+  Q.pontos.forEach((_,g) => { if (Q.votos[g] === p.certa){ Q.pontos[g] += 10; acertos++; } });
+  Q.corrigido = true; renderPergunta();
+  if (acertos) confete(25 + acertos*10);
+}
+function proximaPergunta(){
+  if (Q.i + 1 < Q.perguntas.length){ Q.i++; carregarPergunta(); window.scrollTo({ top: $("#explorarTop").offsetTop - 80, behavior:"smooth" }); }
+  else podio();
+}
+function podio(){
+  Q.ativo = false;
+  const rank = Q.pontos.map((p,g)=>({ g, p, nome:Q.cfg.nomes[g] })).sort((a,b)=>b.p-a.p);
+  const ordemPodio = [rank[1], rank[0], rank[2]].filter(Boolean);
+  const alturas = { 0:170, 1:125, 2:95 };
+  const medalha = ["🥇","🥈","🥉"];
+  $("#quizArea").innerHTML = `
+    <div class="panel" style="text-align:center">
+      <h2 style="font-size:2.2rem">🏆 Resultado final</h2>
+      <p style="color:var(--muted)">${Q.perguntas.length} perguntas · ${Q.perguntas.length*10} pontos possíveis</p>
+      <div class="podium">
+        ${ordemPodio.map(r => { const pos = rank.indexOf(r);
+          return `<div class="pod"><div style="font-size:2rem">${medalha[pos]}</div><b>${r.nome}</b>
+            <div class="bar" style="height:${alturas[pos]}px;background:${CORES_GRUPO[r.g]}">${r.p}</div></div>`; }).join("")}
+      </div>
+      ${rank.length > 3 ? `<div class="ranking">${rank.slice(3).map((r,k)=>`<div><span>${k+4}º ${r.nome}</span><span>${r.p} pts</span></div>`).join("")}</div>` : ""}
+      <div class="actions" style="justify-content:center;margin-top:1.4rem">
+        <button class="btn btn-primary" onclick="iniciarQuiz()"><i class="fa-solid fa-rotate"></i> Nova partida (novas perguntas)</button>
+        <button class="btn" onclick="renderQuizSetup()"><i class="fa-solid fa-sliders"></i> Mudar configuração</button>
+      </div>
+    </div>`;
+  confete(160);
+}
+
+/* =========================================================
+   INÍCIO
+   ========================================================= */
+document.addEventListener("DOMContentLoaded", () => {
+  $("#statItens").textContent = ACERVO.length;
+  $("#statCenarios").textContent = CENARIOS.length;
+  $("#dicaTxt").textContent = DICAS[dicaIdx];
+  setInterval(proximaDica, 12000);
+  renderXP(); renderChips(); renderGrid(); renderHubTags(); renderQuizSetup();
+});
+</script>
+</body>
+</html>

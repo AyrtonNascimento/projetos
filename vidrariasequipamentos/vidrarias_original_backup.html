@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LABQUIM 3D — Laboratório Virtual de Vidrarias e Equipamentos</title>
+    <!-- Google Fonts & FontAwesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-main: #f8fafc;
+            --bg-card: #ffffff;
+            --primary: #0284c7;
+            --primary-dark: #0369a1;
+            --accent: #10b981;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            border-bottom: 4px solid var(--primary);
+            padding: 2rem 1rem;
+            text-align: center;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .header-logo {
+            max-height: 85px;
+            object-fit: contain;
+            background: white;
+            padding: 0.4rem 1rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+
+        header h2 {
+            font-size: 1.1rem;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        header p {
+            color: #cbd5e1;
+            max-width: 700px;
+            font-size: 1.05rem;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+            width: 100%;
+            flex: 1;
+        }
+
+        /* NAVEGAÇÃO DE ABAS */
+        .main-nav {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: var(--shadow);
+        }
+
+        .nav-btn:hover, .nav-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* PAINEL DE CONTROLES */
+        .controls-panel {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            box-shadow: var(--shadow);
+        }
+
+        .search-box {
+            position: relative;
+            width: 100%;
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 0.9rem 1rem 0.9rem 2.8rem;
+            background: #ffffff;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-main);
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .search-box input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+        }
+
+        .chips-container {
+            display: flex;
+            gap: 0.5rem;
+            overflow-x: auto;
+            padding-bottom: 0.5rem;
+        }
+
+        .chip {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.2s;
+        }
+
+        .chip:hover, .chip.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* CATÁLOGO EM CARDS */
+        .catalog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+            box-shadow: var(--shadow);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.15);
+            border-color: var(--primary);
+        }
+
+        .card-img {
+            height: 180px;
+            background: #f1f5f9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .card-img img {
+            max-height: 130px;
+            max-width: 80%;
+            object-fit: contain;
+        }
+
+        .card-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: #0f172a;
+            color: white;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .card-body {
+            padding: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            justify-content: space-between;
+        }
+
+        .card-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--text-main);
+        }
+
+        .card-desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 1.2rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .btn-explore {
+            background: var(--primary);
+            border: none;
+            color: white;
+            padding: 0.7rem;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.2s;
+        }
+
+        .btn-explore:hover {
+            background: var(--primary-dark);
+        }
+
+        /* MODAL DE DETALHES */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            padding: 1rem;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-container {
+            background: #ffffff;
+            width: 100%;
+            max-width: 1000px;
+            height: 90vh;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        .modal-header {
+            background: #0f172a;
+            color: white;
+            padding: 1.25rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .modal-header h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #38bdf8;
+        }
+
+        .modal-close {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+        }
+
+        .modal-tabs {
+            display: flex;
+            background: #f1f5f9;
+            border-bottom: 1px solid var(--border);
+            padding: 0 1.5rem;
+        }
+
+        .modal-tab {
+            padding: 1rem 1.25rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .modal-tab:hover, .modal-tab.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+            background: white;
+        }
+
+        .modal-body {
+            padding: 2rem;
+            overflow-y: auto;
+            flex-grow: 1;
+            background: #f8fafc;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .ficha-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 2rem;
+        }
+
+        .ficha-img-box {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .ficha-img-box img {
+            max-height: 200px;
+            object-fit: contain;
+            margin-bottom: 1.5rem;
+        }
+
+        .specs-list {
+            width: 100%;
+            text-align: left;
+            border-top: 1px solid var(--border);
+            padding-top: 1rem;
+        }
+
+        .spec-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.4rem 0;
+            font-size: 0.9rem;
+            border-bottom: 1px dashed var(--border);
+        }
+
+        .spec-label {
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .spec-value {
+            color: var(--text-main);
+            font-weight: 500;
+        }
+
+        .ficha-details {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .section-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.25rem;
+            box-shadow: var(--shadow);
+        }
+
+        .section-card h4 {
+            font-size: 1rem;
+            color: var(--primary-dark);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .section-card p, .section-card ul {
+            font-size: 0.95rem;
+            color: #334155;
+        }
+
+        .section-card ul {
+            padding-left: 1.2rem;
+            margin-top: 0.3rem;
+        }
+
+        /* VISÃO 2D E 3D STUDIO */
+        .vision-2d-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+        }
+
+        .vision-2d-container img {
+            max-width: 100%;
+            max-height: 350px;
+            object-fit: contain;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--border);
+        }
+
+        .vision-3d-container {
+            width: 100%;
+            height: 480px;
+            background: #0b0f19;
+            border-radius: 12px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .vision-3d-container video {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .section-panel {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        /* ESTILOS DO QUIZ COM AVATAR */
+        .quiz-container-box {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .quiz-header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 1rem;
+        }
+
+        .quiz-banner-prof {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: #f1f5f9;
+            border: 1px solid var(--border);
+            padding: 0.75rem 1.25rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+        }
+
+        .quiz-banner-prof img {
+            width: 50px;
+            height: 50px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 2px solid var(--primary);
+            background: white;
+        }
+
+        .quiz-question-card {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .quiz-question-card img.question-img {
+            max-height: 200px;
+            object-fit: contain;
+            margin: 1rem 0;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: white;
+            padding: 0.5rem;
+        }
+
+        .quiz-options-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 0.75rem;
+            width: 100%;
+            margin-top: 1rem;
+        }
+
+        @media (max-width: 1100px) {
+            .quiz-options-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 700px) {
+            .quiz-options-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .quiz-opt-btn {
+            background: white;
+            border: 2px solid var(--border);
+            padding: 0.85rem 0.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            text-align: center;
+            color: var(--text-main);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.3rem;
+        }
+
+        /* PAINEL DOS 5 GRUPOS */
+        .groups-scoreboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .group-card {
+            border-radius: 10px;
+            padding: 1.25rem;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            box-shadow: var(--shadow);
+        }
+
+        .group-1 { background: linear-gradient(135deg, #0284c7, #0369a1); border-top: 5px solid #38bdf8; }
+        .group-2 { background: linear-gradient(135deg, #10b981, #047857); border-top: 5px solid #34d399; }
+        .group-3 { background: linear-gradient(135deg, #ef4444, #b91c1c); border-top: 5px solid #f87171; }
+        .group-4 { background: linear-gradient(135deg, #f59e0b, #d97706); border-top: 5px solid #fbbf24; }
+        .group-5 { background: linear-gradient(135deg, #8b5cf6, #6d28d9); border-top: 5px solid #a78bfa; }
+
+        .group-card h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .group-card select {
+            padding: 0.6rem;
+            border-radius: 6px;
+            border: none;
+            font-weight: 700;
+            font-size: 1rem;
+            background: rgba(255, 255, 255, 0.95);
+            color: #0f172a;
+            cursor: pointer;
+            outline: none;
+        }
+
+        .btn-enviar-geral {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1.05rem;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            transition: background 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn-enviar-geral:hover {
+            background: #059669;
+        }
+
+        .btn-gabarito {
+            background: #475569;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-gabarito:hover {
+            background: #334155;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background: #0f172a;
+            border-top: 1px solid var(--border);
+            color: #94a3b8;
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <img src="meunome.png" alt="Prof. Ayrton Nascimento" class="header-logo" onerror="this.style.display='none'">
+        <h2>Laboratório Virtual de Vidrarias e Equipamentos</h2>
+        <p>Explore. Observe. Investigue. Aprenda Química.</p>
+    </header>
+
+    <div class="container">
+        <!-- NAVEGAÇÃO DE ABAS -->
+        <nav class="main-nav">
+            <button class="nav-btn active" onclick="switchMainTab('catalogo', this)"><i class="fa-solid fa-flask"></i> Catálogo</button>
+            <button class="nav-btn" onclick="switchMainTab('quiz', this)"><i class="fa-solid fa-brain"></i> Quiz (30 Perguntas em 5 Grupos)</button>
+            <button class="nav-btn" onclick="switchMainTab('desafio', this)"><i class="fa-solid fa-flask-vial"></i> Desafio Investigativo</button>
+        </nav>
+
+        <!-- ABA CATÁLOGO -->
+        <div id="tab-catalogo" class="tab-pane">
+            <div class="controls-panel">
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="searchInput" placeholder="Pesquisar material (ex: béquer, proveta, balança)..." oninput="filterCatalog()">
+                </div>
+                <div class="chips-container">
+                    <div class="chip active" onclick="filterByCategory('Todas', this)">Todas as Categorias</div>
+                    <div class="chip" onclick="filterByCategory('Vidrarias', this)">Vidrarias</div>
+                    <div class="chip" onclick="filterByCategory('Equipamentos', this)">Equipamentos</div>
+                    <div class="chip" onclick="filterByCategory('Filtração e Separação', this)">Filtração e Separação</div>
+                    <div class="chip" onclick="filterByCategory('Aquecimento', this)">Aquecimento</div>
+                    <div class="chip" onclick="filterByCategory('Suporte e Fixação', this)">Suporte e Fixação</div>
+                    <div class="chip" onclick="filterByCategory('Porcelana', this)">Porcelana</div>
+                    <div class="chip" onclick="filterByCategory('EPIs', this)">EPIs</div>
+                    <div class="chip" onclick="filterByCategory('Outros Materiais', this)">Outros Materiais</div>
+                </div>
+            </div>
+
+            <div class="catalog-grid" id="catalogGrid">
+                <!-- Injetado dinamicamente -->
+            </div>
+        </div>
+
+        <!-- ABA QUIZ COM 30 PERGUNTAS, AVATAR E CORREÇÃO SIMULTÂNEA -->
+        <div id="tab-quiz" class="tab-pane" style="display: none;">
+            <div class="section-panel">
+                <div class="quiz-container-box">
+                    <div class="quiz-banner-prof">
+                        <img src="avatar.png" alt="Avatar Prof" onerror="this.src='https://cdn-icons-png.flaticon.com/512/3135/3135715.png'">
+                        <div>
+                            <h4 style="color: var(--primary-dark); font-size: 1rem;">Desafio do Professor Ayrton</h4>
+                            <p style="font-size: 0.85rem; color: var(--text-muted);">Analisem com o seu grupo e registrem a alternativa correta abaixo!</p>
+                        </div>
+                    </div>
+
+                    <div class="quiz-header-top">
+                        <h3 style="color: var(--primary-dark);"><i class="fa-solid fa-brain"></i> Quiz Interativo da Turma (30 Perguntas)</h3>
+                        <div id="quizProgress" style="font-weight: 700; color: var(--text-muted);">Pergunta 1 de 30</div>
+                    </div>
+
+                    <div class="quiz-question-card" id="quizCardArea">
+                        <!-- Injetado dinamicamente com 5 alternativas -->
+                    </div>
+
+                    <h4 style="color: var(--text-main); margin-top: 1rem;"><i class="fa-solid fa-users"></i> Respostas simultâneas dos 5 Grupos</h4>
+                    <div class="groups-scoreboard">
+                        <div class="group-card group-1">
+                            <h4>Grupo 1 <span id="score1">0 pts</span></h4>
+                            <select id="ansGroup1">
+                                <option value="">Escolher (A-E)...</option>
+                                <option value="A">A</option>
+                                <option value="B">B</option>
+                                <option value="C">C</option>
+                                <option value="D">D</option>
+                                <option value="E">E</option>
+                            </select>
+                        </div>
+                        <div class="group-card group-2">
+                            <h4>Grupo 2 <span id="score2">0 pts</span></h4>
+                            <select id="ansGroup2">
+                                <option value="">Escolher (A-E)...</option>
+                                <option value="A">A</option>
+                                <option value="B">B</option>
+                                <option value="C">C</option>
+                                <option value="D">D</option>
+                                <option value="E">E</option>
+                            </select>
+                        </div>
+                        <div class="group-card group-3">
+                            <h4>Grupo 3 <span id="score3">0 pts</span></h4>
+                            <select id="ansGroup3">
+                                <option value="">Escolher (A-E)...</option>
+                                <option value="A">A</option>
+                                <option value="B">B</option>
+                                <option value="C">C</option>
+                                <option value="D">D</option>
+                                <option value="E">E</option>
+                            </select>
+                        </div>
+                        <div class="group-card group-4">
+                            <h4>Grupo 4 <span id="score4">0 pts</span></h4>
+                            <select id="ansGroup4">
+                                <option value="">Escolher (A-E)...</option>
+                                <option value="A">A</option>
+                                <option value="B">B</option>
+                                <option value="C">C</option>
+                                <option value="D">D</option>
+                                <option value="E">E</option>
+                            </select>
+                        </div>
+                        <div class="group-card group-5">
+                            <h4>Grupo 5 <span id="score5">0 pts</span></h4>
+                            <select id="ansGroup5">
+                                <option value="">Escolher (A-E)...</option>
+                                <option value="A">A</option>
+                                <option value="B">B</option>
+                                <option value="C">C</option>
+                                <option value="D">D</option>
+                                <option value="E">E</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- BOTÃO GERAL DE CORREÇÃO SIMULTÂNEA -->
+                    <div style="display: flex; gap: 1rem; align-items: center; justify-content: center; margin-top: 1rem; flex-wrap: wrap;">
+                        <button class="btn-enviar-geral" onclick="avaliarTodosOsGrupos()"><i class="fa-solid fa-circle-check"></i> Verificar Respostas e Pontuar Todos</button>
+                        <button class="btn-gabarito" onclick="revelarGabarito()"><i class="fa-solid fa-key"></i> Revelar Gabarito</button>
+                    </div>
+
+                    <div style="display: flex; justify-content: space-between; margin-top: 1.5rem; border-top: 1px solid var(--border); padding-top: 1rem;">
+                        <button class="btn-explore" style="width: auto; padding: 0.75rem 1.5rem;" onclick="mudarQuestao(-1)"><i class="fa-solid fa-arrow-left"></i> Anterior</button>
+                        <button class="btn-explore" style="width: auto; padding: 0.75rem 1.5rem;" onclick="mudarQuestao(1)">Próxima <i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ABA DESAFIO -->
+        <div id="tab-desafio" class="tab-pane" style="display: none;">
+            <div class="section-panel" id="desafioContainer"></div>
+        </div>
+    </div>
+
+    <!-- MODAL DE EXPLORAÇÃO -->
+    <div class="modal-overlay" id="materialModal">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h2 id="modalTitle">Nome do Material</h2>
+                <button class="modal-close" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-tabs">
+                <div class="modal-tab active" onclick="switchModalTab('ficha')"><i class="fa-solid fa-file-lines"></i> Ficha Didática</div>
+                <div class="modal-tab" onclick="switchModalTab('vision2d')"><i class="fa-solid fa-microscope"></i> Visão 2D</div>
+                <div class="modal-tab" onclick="switchModalTab('vision3d')"><i class="fa-solid fa-cube"></i> Visão 3D Studio</div>
+            </div>
+            <div class="modal-body">
+                <div class="tab-content active" id="tab-ficha">
+                    <div class="ficha-grid">
+                        <div class="ficha-img-box">
+                            <img id="modalImg" src="" alt="Material">
+                            <div class="specs-list" id="modalSpecs"></div>
+                        </div>
+                        <div class="ficha-details">
+                            <div class="section-card">
+                                <h4><i class="fa-solid fa-circle-question"></i> O que é?</h4>
+                                <p id="modalDesc"></p>
+                            </div>
+                            <div class="section-card">
+                                <h4><i class="fa-solid fa-bullseye"></i> Para que serve?</h4>
+                                <p id="modalPurpose"></p>
+                            </div>
+                            <div class="section-card">
+                                <h4><i class="fa-solid fa-list-check"></i> Cuidados & Utilização</h4>
+                                <ul>
+                                    <li><strong>Características:</strong> <span id="modalUse"></span></li>
+                                    <li><strong>Cuidados:</strong> <span id="modalCare"></span></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="tab-vision2d">
+                    <div class="vision-2d-container">
+                        <h3 style="margin-bottom: 1rem; color: var(--text-main);">Visão Detalhada 2D</h3>
+                        <img id="vision2dImg" src="" alt="Esquema 2D">
+                        <p id="vision2dDesc" style="color: var(--text-muted); font-size: 0.95rem; text-align: center;">Representação visual estruturada.</p>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="tab-vision3d">
+                    <div class="vision-3d-container" id="vision3dContainer"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p><strong>LABQUIM 3D</strong> — Laboratório Virtual de Vidrarias e Equipamentos Educacionais.</p>
+    </footer>
+
+    <script>
+        const ACERVO_LABQUIM = [
+            { id: "almofariz", nome: "Almofariz com pistilo", categoria: "Porcelana", tipo: "Porcelana", imagem: "almofariz.jpg", imagem2d: "almofariz.2d.jpg", video3d: "almofariz.mp4", resumo: "Utilizado para triturar e pulverizar sólidos.", descricao: "Conjunto de porcelana composto por um recipiente resistente e um pilão.", funcao: "Moagem e maceração de sólidos em análises.", caracteristicas: ["Porcelana esmaltada externamente"], cuidados: ["Não bater bruscamente"], podeAquecer: "Não", possuiGraduacao: "Não", precisao: "Nenhuma" },
+            { id: "argola", nome: "Argola", categoria: "Suporte e Fixação", tipo: "Acessório", imagem: "argola.jpg", imagem2d: "argola.2d.jpg", video3d: "argola.mp4", resumo: "Anel metálico acoplado ao suporte.", descricao: "Argola de ferro fundido.", funcao: "Sustentar funis e telas.", caracteristicas: ["Metal resistente"], cuidados: ["Verificar firmeza"], podeAquecer: "Sim", possuiGraduacao: "Não", precisao: "Nenhuma" },
+            { id: "balanca-analitica", nome: "Balança analítica", categoria: "Equipamentos", tipo: "Equipamento", imagem: "balancaanalitica.jpg", imagem2d: "balancaanalitica.2d.jpg", video3d: "balancaanalitica.mp4", resumo: "Alta precisão para pesagem.", descricao: "Balança digital.", funcao: "Determinação exata da massa.", caracteristicas: ["Alta precisão (0,0001g)"], cuidados: ["Evitar correntes de ar"], podeAquecer: "Não", possuiGraduacao: "Não", precisao: "Altíssima" },
+            { id: "balao-destilacao", nome: "Balão de destilação", categoria: "Vidrarias", tipo: "Vidraria", imagem: "balaodedestilacao.jpg", imagem2d: "balaodedestilacao.2d.jpg", video3d: "balaodedestilacao.mp4", resumo: "Balão com saída lateral.", descricao: "Vidraria com tubo lateral.", funcao: "Separar misturas.", caracteristicas: ["Vidro borossilicato"], cuidados: ["Usar suporte adequado"], podeAquecer: "Sim", possuiGraduacao: "Não", precisao: "Baixa" },
+            { id: "balao-fundo-chato", nome: "Balão de fundo chato", categoria: "Vidrarias", tipo: "Vidraria", imagem: "balaodefundo_chato.jpg", imagem2d: "balaodefundo_chato.2d.jpg", video3d: "balaodefundo_chato.mp4", resumo: "Base plana para aquecimentos.", descricao: "Recipiente com base plana.", funcao: "Aquecimento de líquidos.", caracteristicas: ["Base plana"], cuidados: ["Evitar chama direta"], podeAquecer: "Sim", possuiGraduacao: "Não", precisao: "Baixa" },
+            { id: "balao-fundo-redondo", nome: "Balao de fundo redondo", categoria: "Vidrarias", tipo: "Vidraria", imagem: "balaodefundoredondo.jpg", imagem2d: "balaodefundoredondo.2d.jpg", video3d: "balaodefundoredondo.mp4", resumo: "Esférico para aquecimento uniforme.", descricao: "Fundo esférico.", funcao: "Aquecimento de soluções.", caracteristicas: ["Fundo esférico"], cuidados: ["Usar manta aquecedora"], podeAquecer: "Sim", possuiGraduacao: "Não", precisao: "Baixa" },
+            { id: "balao-volumetrico", nome: "Balão volumétrico", categoria: "Vidrarias", tipo: "Vidraria", imagem: "balaovolumetrico.jpg", imagem2d: "balaovolumetrico.2d.jpg", video3d: "balaovolumetrico.mp4", resumo: "Traço de aferição para soluções.", descricao: "Volume exato.", funcao: "Preparo de soluções molares.", caracteristicas: ["Classe A"], cuidados: ["Nunca aquecer"], podeAquecer: "Não", possuiGraduacao: "Sim", precisao: "Alta" },
+            { id: "bastao-vidro", nome: "Bastão de vidro", categoria: "Outros Materiais", tipo: "Acessório", imagem: "bastaodevidro.jpg", imagem2d: "bastaodevidro.2d.jpg", video3d: "bastaodevidro.mp4", resumo: "Bastão maciço para agitação.", descricao: "Haste de vidro.", funcao: "Agitar misturas.", caracteristicas: ["Vidro maciço"], cuidados: ["Evitar quedas"], podeAquecer: "Sim", possuiGraduacao: "Não", precisao: "Nenhuma" },
+            { id: "bequer", nome: "Béquer", categoria: "Vidrarias", tipo: "Vidraria", imagem: "bequer.jpg", imagem2d: "bequer.2d.jpg", video3d: "bequer.mp4", resumo: "Cilíndrico multiuso.", descricao: "Copo com bico vertedor.", funcao: "Dissolver substâncias.", caracteristicas: ["Bico vertedor"], cuidados: ["Evitar choques térmicos"], podeAquecer: "Sim", possuiGraduacao: "Sim", precisao: "Baixa" },
+            { id: "bico-bunsen", nome: "Bico de Bunsen", categoria: "Aquecimento", tipo: "Equipamento", imagem: "bicodebusen.jpg", imagem2d: "bicodebusen.2d.jpg", video3d: "bicodebusen.mp4", resumo: "Queimador a gás.", descricao: "Dispositivo com regulagem.", funcao: "Aquecimento.", caracteristicas: ["Regulagem de chama"], cuidados: ["Verificar mangueiras"], podeAquecer: "Sim", possuiGraduacao: "Não", precisao: "Nenhuma" },
+            { id: "bureta", nome: "Bureta graduada", categoria: "Vidrarias", tipo: "Vidraria", imagem: "buretagraduada.jpg", imagem2d: "buretagraduada.2d.jpg", video3d: "buretagraduada.mp4", resumo: "Tubo graduado com torneira.", descricao: "Alta precisão.", funcao: "Titulações.", caracteristicas: ["Torneira de controle"], cuidados: ["Zerar menisco"], podeAquecer: "Não", possuiGraduacao: "Sim", precisao: "Alta" },
+            { id: "cadinho", nome: "Cadinho", categoria: "Porcelana", tipo: "Porcelana", imagem: "cadinho.jpg", imagem2d: "cadinho.2d.jpg", video3d: "cadinho.mp4", resumo: "Altas temperaturas.", descricao: "Cônico resistente.", funcao: "Calcinação.", caracteristicas: ["Resistência térmica"], cuidados: ["Usar pinça"], podeAquecer: "Sim", possuiGraduacao: "Não", precisao: "Nenhuma" },
+            { id: "capsula-porcelana", nome: "Cápsula de porcelana", categoria: "Porcelana", tipo: "Porcelana", imagem: "capsuladeporcelana.jpg", imagem2d: "capsuladeporcelana.2d.jpg", video3d: "capsuladeporcelana.mp4", resumo: "Recipiente raso para evaporação.", descricao: "Prato semiesférico.", funcao: "Evaporação de líquidos.", caracteristicas: ["Superfície ampla"], cuidados: ["Evitar choque térmico"], podeAquecer: "Sim", possuiGraduacao: "Não", precisao: "Nenhuma" },
+            { id: "centrifuga", nome: "Centrífuga", categoria: "Equipamentos", type: "Equipamento", imagem: "centrifuga.jpg", imagem2d: "centrifuga.2d.jpg", video3d: "centrifuga.mp4", resumo: "Separação por força centrífuga.", descricao: "Aparelho rotativo.", funcao: "Separar precipitados.", caracteristicas: ["Alta rotação RPM"], cuidados: ["Balancear tubos"], podeAquecer: "Não", possuiGraduacao: "Não", precisao: "Alta" },
+            { id: "conta-gotas", nome: "Conta-gotas", categoria: "Outros Materiais", type: "Acessório", imagem: "contagotas.jpg", imagem2d: "contagotas.2d.jpg", video3d: "contagotas.mp4", resumo: "Adição gota a gota.", descricao: "Bulbo flexível.", funcao: "Transferir volumes pequenos.", caracteristicas: ["Bulbo flexível"], cuidados: ["Lavar após uso"], podeAquecer: "Não", possuiGraduacao: "Não", precisao: "Nenhuma" },
+            { id: "dessecador", nome: "Dessecador", categoria: "Filtração e Separação", type: "Equipamento", imagem: "dessecador.jpg", imagem2d: "dessecador.2d.jpg", video3d: "dessecador.mp4", resumo: "Câmara hermética.", descricao: "Vidro espesso.", funcao: "Manter amostras sem umidade.", caracteristicas: ["Vedação hermética"], cuidados: ["Cuidado com vácuo"], podeAquecer: "Não", possuiGraduacao: "Não", precisao: "Nenhuma" },
+            { id: "erlenmeyer", nome: "Erlenmeyer", categoria: "Vidrarias", type: "Vidraria", imagem: "erlenmeyer.jpg", imagem2d: "erlenmeyer.2d.jpg", video3d: "erlenmeyer.mp4", resumo: "Frasco cônico.", descricao: "Recipiente cônico.", funcao: "Titulações e misturas.", caracteristicas: ["Formato cônico"], cuidados: ["Verificar bordas"], podeAquecer: "Sim", possuiGraduacao: "Sim", precisao: "Baixa" },
+            { id: "espatula", nome: "Espátula de inox", categoria: "Outros Materiais", type: "Acessório", imagem: "espatuladeinox.jpg", imagem2d: "espatuladeinox.2d.jpg", video3d: "espatuladeinox.mp4", resumo: "Manuseio de sólidos.", descricao: "Lâmina de aço.", funcao: "Transferir sólidos.", caracteristicas: ["Inox anticorrosivo"], cuidados: ["Secar após uso"], podeAquecer: "Não", possuiGraduacao: "Não", precisao: "Nenhuma" },
+            { id: "estante", nome: "Estante para tubos de ensaio", categoria: "Suporte e Fixação", type: "Acessório", imagem: "estante.jpg", imagem2d: "estante.2d.jpg", video3d: "estante.mp4", resumo: "Organizador para tubos.", descricao: "Estrutura com orifícios.", funcao: "Apoiar tubos.", caracteristicas: ["Múltiplas posições"], cuidados: ["Evitar ácidos"], podeAquecer: "Não", possuiGraduacao: "Não", precisao: "Nenhuma" },
+            { id: "estufa", nome: "Estufa de secagem", categoria: "Equipamentos", type: "Equipamento", imagem: "estufa.jpg", imagem2d: "estufa.2d.jpg", video3d: "estufa.mp4", resumo: "Ar quente controlado.", descricao: "Câmara térmica.", funcao: "Secagem.", caracteristicas: ["Controle digital"], cuidados: ["Não usar inflamáveis"], podeAquecer: "Sim", possuiGraduacao: "Não", precisao: "Alta" },
+            { id: "funil-bromo", nome: "Funil de bromo", categoria: "Filtração e Separação", type: "Vidraria", imagem: "funildebromo.jpg", imagem2d: "funildebromo.2d.jpg", video3d: "funildebromo.mp4", resumo: "Separação de líquidos.", descricao: "Formato de pera.", funcao: "Extração.", caracteristicas: ["Torneira esmerilhada"], cuidados: ["Aliviar pressão"], podeAquecer: "Não", possuiGraduacao: "Não", precisao: "Baixa" },
+            { id: "funil-buchner", nome: "Funil de Büchner", categoria: "Filtração e Separação", type: "Vidraria / Porcelana", imagem: "funildebuchner.jpg", imagem2d: "funildebuchner.2d.jpg", video3d: "funildebuchner.mp4", resumo: "Filtração a vácuo.", descricao: "Base plana perfurada.", funcao: "Filtração rápida.", caracteristicas: ["Porcelana"], cuidados: ["Papel de filtro exato"], podeAquecer: "Sim", possuiGraduacao: "Não", precisao: "Nenhuma" },
+            { id: "funil-condensador", nome: "Funil de condensador", categoria: "Filtração e Separação", type: "Vidraria", imagem: "funildecondensadr.jpg", imagem2d: "funildecondensadr.2d.jpg", video3d: "funildecondensadr.mp4", resumo: "Condensação e refluxo.", descricao: "Vidro para destilação.", funcao: "Resfriar vapores.", caracteristicas: ["Dupla parede"], cuidados: ["Fluxo de água"], podeAquecer: "Sim", possuiGraduacao: "Não", precisao: "Nenhuma" },
+            { id: "funil-vidro", nome: "Funil de vidro", categoria: "Filtração e Separação", type: "Vidraria", imagem: "funildevidro.jpg", imagem2d: "funildevidro.2d.jpg", video3d: "funildevidro.mp4", resumo: "Transferência simples.", descricao: "Cônico com haste.", funcao: "Transferir líquidos.", caracteristicas: ["Borossilicato"], cuidados: ["Evitar impacto"], podeAquecer: "Não", possuiGraduacao: "Não", precisao: "Nenhuma" },
+            { id: "garra", nome: "Garra metálica", categoria: "Suporte e Fixação", type: "Acessório", imagem: "garra.jpg", imagem2d: "garra.2d.jpg", video3d: "garra.mp4", resumo: "Fixação.", descricao: "Metal com mordentes.", funcao: "Prender ao suporte.", caracteristicas: ["Ajuste por rosca"], cuidados: ["Não apertar excessivamente"], podeAquecer: "Não", possuiGraduacao: "Não", precisao: "Nenhuma" },
+            { id: "kitassato", nome: "Kitassato", categoria: "Vidrarias", type: "Vidraria", imagem: "kitassato.jpg", imagem2d: "kitassato.2d.jpg", video3d: "kitassato.mp4", resumo: "Erlenmeyer com tubuladura.", descricao: "Frasco reforçado.", funcao: "Filtração a vácuo.", caracteristicas: ["Paredes espessas"], cuidados: ["Verificar pressão"], podeAquecer: "Não", possuiGraduacao: "Sim", precisao: "Baixa" },
+            { id: "luvas", nome: "Luvas de proteção", categoria: "EPIs", type: "EPI", imagem: "luvas.jpg", imagem2d: "luvas.2d.jpg", video3d: "luvas.mp4", resumo: "Proteção para mãos.", descricao: "Nitrila ou látex.", funcao: "Evitar contato químico.", caracteristicas: ["Impermeáveis"], cuidados: ["Descartar se contaminadas"], podeAquecer: "Não", possuiGraduacao: "Não", precisao: "Nenhuma" },
+            { id: "manta-aquecedora", nome: "Manta aquecedora", categoria: "Aquecimento", type: "Equipamento", imagem: "mantaaquecedora.jpg", imagem2d: "mantaaquecedora.2d.jpg", video3d: "mantaaquecedora.mp4", resumo: "Aquecedor elétrico.", descricao: "Revestimento térmico.", funcao: "Aquecimento uniforme.", caracteristicas: ["Controle de potência"], cuidados: ["Não molhar"], podeAquecer: "Sim", possuiGraduacao: "Não", precisao: "Nenhuma" },
+            { id: "mascara", nome: "Máscara de proteção", categoria: "EPIs", type: "EPI", imagem: "mascara.jpg", imagem2d: "mascara.2d.jpg", video3d: "mascara.mp4", resumo: "Proteção respiratória.", descricao: "Filtro PFF2.", funcao: "Evitar inalação.", caracteristicas: ["Ajuste facial"], cuidados: ["Trocar filtro"], podeAquecer: "Não", possuiGraduacao: "Não", precisao: "Nenhuma" },
+            { id: "oculos", nome: "Óculos de proteção", categoria: "EPIs", type: "EPI", imagem: "oculos.jpg", imagem2d: "oculos.2d.jpg", video3d: "oculos.mp4", resumo: "Proteção ocular.", descricao: "Policarbonato.", funcao: "Salvar olhos.", caracteristicas: ["Lentes resistentes"], cuidados: ["Limpar com sabão"], podeAquecer: "Não", possuiGraduacao: "Não", precisao: "Nenhuma" }
+        ];
+
+        let currentCategory = 'Todas';
+        let activeMaterial = null;
+        let currentQuestionIdx = 0;
+        let scores = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+        let quizGabaritoAtivo = '';
+
+        const enunciadosDiversificados = [
+            (item) => `Identifique o equipamento ou vidraria apresentado na imagem abaixo:`,
+            (item) => `Qual é a principal função ou utilidade do material apresentado na imagem?`,
+            (item) => `Sobre o equipamento ilustrado abaixo, qual é a sua correta identificação?`,
+            (item) => `Analisando a imagem a seguir, qual o nome correto desta vidraria ou utensílio?`
+        ];
+
+        function renderCatalog(items) {
+            const grid = document.getElementById('catalogGrid');
+            if (!grid) return;
+            
+            grid.innerHTML = '';
+            if (items.length === 0) {
+                grid.innerHTML = `<p style="grid-column: 1/-1; text-align: center; color: var(--text-muted);">Nenhum material encontrado.</p>`;
+                return;
+            }
+
+            items.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `
+                    <div class="card-img">
+                        <span class="card-badge">${item.categoria}</span>
+                        <img src="${item.imagem}" alt="${item.nome}" onerror="this.src='https://cdn-icons-png.flaticon.com/512/3229/3229235.png'">
+                    </div>
+                    <div class="card-body">
+                        <div>
+                            <h3 class="card-title">${item.nome}</h3>
+                            <p class="card-desc">${item.resumo}</p>
+                        </div>
+                        <button class="btn-explore" onclick="openModal('${item.id}')"><i class="fa-solid fa-eye"></i> EXPLORAR</button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function filterCatalog() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const filtered = ACERVO_LABQUIM.filter(item => {
+                const matchesCategory = currentCategory === 'Todas' || item.categoria === currentCategory;
+                const matchesSearch = item.nome.toLowerCase().includes(query) || item.resumo.toLowerCase().includes(query);
+                return matchesCategory && matchesSearch;
+            });
+            renderCatalog(filtered);
+        }
+
+        function filterByCategory(cat, element) {
+            currentCategory = cat;
+            document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+            if (element) element.classList.add('active');
+            filterCatalog();
+        }
+
+        function openModal(id) {
+            activeMaterial = ACERVO_LABQUIM.find(m => m.id === id);
+            if (!activeMaterial) return;
+
+            document.getElementById('modalTitle').textContent = activeMaterial.nome;
+            document.getElementById('modalImg').src = activeMaterial.imagem;
+            document.getElementById('modalImg').onerror = function() { this.src='https://cdn-icons-png.flaticon.com/512/3229/3229235.png'; };
+            document.getElementById('modalDesc').textContent = activeMaterial.descricao;
+            document.getElementById('modalPurpose').textContent = activeMaterial.funcao;
+            document.getElementById('modalUse').textContent = activeMaterial.caracteristicas.join(', ');
+            document.getElementById('modalCare').textContent = activeMaterial.cuidados.join('; ');
+
+            const specs = document.getElementById('modalSpecs');
+            specs.innerHTML = `
+                <div class="spec-item"><span class="spec-label">Categoria</span><span class="spec-value">${activeMaterial.categoria}</span></div>
+                <div class="spec-item"><span class="spec-label">Tipo</span><span class="spec-value">${activeMaterial.tipo}</span></div>
+                <div class="spec-item"><span class="spec-label">Aquecimento</span><span class="spec-value">${activeMaterial.podeAquecer}</span></div>
+                <div class="spec-item"><span class="spec-label">Graduação</span><span class="spec-value">${activeMaterial.possuiGraduacao}</span></div>
+                <div class="spec-item"><span class="spec-label">Precisão</span><span class="spec-value">${activeMaterial.precisao}</span></div>
+            `;
+
+            switchModalTab('ficha');
+            document.getElementById('materialModal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('materialModal').classList.remove('active');
+        }
+
+        function switchModalTab(tabName) {
+            document.querySelectorAll('.modal-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+
+            if (tabName === 'ficha') {
+                document.querySelectorAll('.modal-tab')[0].classList.add('active');
+                document.getElementById('tab-ficha').classList.add('active');
+            } else if (tabName === 'vision2d') {
+                document.querySelectorAll('.modal-tab')[1].classList.add('active');
+                document.getElementById('tab-vision2d').classList.add('active');
+                const imgEl = document.getElementById('vision2dImg');
+                imgEl.src = activeMaterial.imagem2d;
+                imgEl.onerror = function() { this.src = activeMaterial.imagem; };
+            } else if (tabName === 'vision3d') {
+                document.querySelectorAll('.modal-tab')[2].classList.add('active');
+                document.getElementById('tab-vision3d').classList.add('active');
+                document.getElementById('vision3dContainer').innerHTML = `
+                    <video autoplay loop muted playsinline style="width:100%; height:100%; object-fit:contain;">
+                        <source src="${activeMaterial.video3d}" type="video/mp4">
+                    </video>
+                `;
+            }
+        }
+
+        // MOTOR DO QUIZ COM 5 ALTERNATIVAS E CORREÇÃO SIMULTÂNEA
+        function carregarQuiz() {
+            const item = ACERVO_LABQUIM[currentQuestionIdx];
+            document.getElementById('quizProgress').textContent = `Pergunta ${currentQuestionIdx + 1} de 30`;
+
+            let options = [item.nome];
+            while (options.length < 5) {
+                let randomItem = ACERVO_LABQUIM[Math.floor(Math.random() * ACERVO_LABQUIM.length)].nome;
+                if (!options.includes(randomItem)) options.push(randomItem);
+            }
+            options.sort(() => Math.random() - 0.5);
+
+            const letras = ['A', 'B', 'C', 'D', 'E'];
+            let correctLetter = '';
+
+            let optionsHtml = '<div class="quiz-options-grid">';
+            options.forEach((opt, idx) => {
+                const letra = letras[idx];
+                if (opt === item.nome) correctLetter = letra;
+                optionsHtml += `<div class="quiz-opt-btn"><strong>(${letra})</strong>&nbsp;${opt}</div>`;
+            });
+            optionsHtml += '</div>';
+
+            quizGabaritoAtivo = correctLetter;
+
+            for (let g = 1; g <= 5; g++) {
+                document.getElementById(`ansGroup${g}`).value = "";
+            }
+
+            const enunciadoFn = enunciadosDiversificados[currentQuestionIdx % enunciadosDiversificados.length];
+            const textoEnunciado = enunciadoFn(item);
+
+            const cardArea = document.getElementById('quizCardArea');
+            cardArea.innerHTML = `
+                <h4 style="font-size: 1.2rem; color: var(--text-main); margin-bottom: 0.5rem;">${textoEnunciado}</h4>
+                <img src="${item.imagem}" class="question-img" alt="Questão" onerror="this.src='https://cdn-icons-png.flaticon.com/512/3229/3229235.png'">
+                <p style="font-size: 0.95rem; color: var(--text-muted); margin-bottom: 0.5rem;">Dica de Função: <strong>${item.funcao}</strong></p>
+                ${optionsHtml}
+            `;
+        }
+
+        function avaliarTodosOsGrupos() {
+            let resultadoMensagem = `Gabarito Correto: Alternativa (${quizGabaritoAtivo})\n\n`;
+
+            for (let g = 1; g <= 5; g++) {
+                const voto = document.getElementById(`ansGroup${g}`).value;
+                if (!voto) {
+                    resultadoMensagem += `• Grupo ${g}: Não votou\n`;
+                    continue;
+                }
+
+                if (voto === quizGabaritoAtivo) {
+                    scores[g] += 10;
+                    document.getElementById(`score${g}`).textContent = `${scores[g]} pts`;
+                    resultadoMensagem += `• Grupo ${g} (${voto}): ACERTOU! (+10 pts)\n`;
+                } else {
+                    resultadoMensagem += `• Grupo ${g} (${voto}): Errou\n`;
+                }
+            }
+
+            alert(resultadoMensagem);
+        }
+
+        function revelarGabarito() {
+            alert(`💡 O Gabarito correto desta questão é a alternativa: (${quizGabaritoAtivo})`);
+        }
+
+        function mudarQuestao(direcao) {
+            currentQuestionIdx += direcao;
+            if (currentQuestionIdx < 0) currentQuestionIdx = ACERVO_LABQUIM.length - 1;
+            if (currentQuestionIdx >= ACERVO_LABQUIM.length) currentQuestionIdx = 0;
+            carregarQuiz();
+        }
+
+        function switchMainTab(tabId, btn) {
+            document.querySelectorAll('.tab-pane').forEach(p => p.style.display = 'none');
+            document.querySelectorAll('.main-nav button').forEach(b => b.classList.remove('active'));
+            document.getElementById('tab-' + tabId).style.display = 'block';
+            btn.classList.add('active');
+
+            if (tabId === 'quiz') carregarQuiz();
+            if (tabId === 'desafio') carregarDesafio();
+        }
+
+        function carregarDesafio() {
+            const container = document.getElementById('desafioContainer');
+            container.innerHTML = `
+                <h3 style="color: var(--primary-dark); margin-bottom: 1rem;"><i class="fa-solid fa-flask-vial"></i> Desafio do Laboratório</h3>
+                <p style="margin-bottom: 1.5rem; font-size: 1.05rem; color: #334155;">Você precisa medir exatamente 50 mL de água destilada para uma diluição com boa precisão. Qual material escolher?</p>
+                <button class="quiz-option" onclick="alert('Incorreto! O béquer tem baixa precisão volumétrica.')">a) Béquer de 100 mL</button>
+                <button class="quiz-option" onclick="alert('Correto! A proveta graduada é ideal para medição de volumes variáveis com precisão média.')">b) Proveta graduada de 50 mL</button>
+                <button class="quiz-option" onclick="alert('Incorreto! O tubo de ensaio não possui graduação adequada.')">c) Tubo de ensaio</button>
+            `;
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCatalog(ACERVO_LABQUIM);
+        });
+    </script>
+</body>
+</html>
