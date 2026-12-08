@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roleta</title>
+<meta name="claude:search" content="Jogo de roleta europeia com roda animada e mesa de apostas em feltro verde. O jogador escolhe fichas, aposta em números, cores, par ou ímpar, dúzias e colunas, e gira a roda para ver se ganha. Parecido com a roleta de cassino, com saldo de fichas fictícias e histórico de resultados.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Limelight&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: noite de cassino, animada mas elegante
+   IDEA: a própria mesa de roleta, feltro e madeira
+   PICTURE: a roda girando grande, com a bola de marfim
+   COLOUR and TYPE: feltro verde-escuro, mogno, ouro; Limelight + Outfit
+   LAYOUT: roda e placar no topo, mesa de apostas abaixo, fichas e botões por último */
+:root{color-scheme:light dark;--felt:light-dark(#0e6b3d,#0a4a2b);--felt2:light-dark(#0b5a33,#073d23);--wood:#5a2a17;--gold:#e9c46a;--red:#c8102e;--blk:#151515;--ink:#f6f1e3;--mut:#bcd8c6}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(ellipse at 50% 20%,var(--felt),var(--felt2) 70%);color:var(--ink);font:16px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1{font:400 clamp(32px,5vw,48px)/1.05 Limelight,serif;margin:0;color:var(--gold);text-shadow:0 2px 0 #0006}
+.wrap{max-width:1100px;margin:auto;padding:20px max(4vw,14px) 40px}
+.top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center;margin-top:12px}
+.fig{position:relative;aspect-ratio:1;max-width:440px;width:100%;margin:auto}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%}
+.panel{display:grid;gap:14px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stat{background:#0004;border:1px solid #ffffff1f;border-radius:12px;padding:10px 14px}
+.stat small{display:block;color:var(--mut);font-size:13px}
+.stat b{font-size:clamp(22px,3vw,30px);font-weight:800;white-space:nowrap}
+.msg{min-height:56px;font-size:18px;font-weight:600;padding:12px 16px;border-radius:12px;background:#0004;border:1px solid #ffffff1f}
+.msg.win{background:#e9c46a;color:#2a1a05}.msg.lose{background:#00000059}
+.hist{display:flex;flex-wrap:wrap;gap:6px}
+.hist span{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;border:2px solid #fff3}
+.r{background:var(--red)}.k{background:var(--blk)}.g{background:#1a9c55}
+.scroll{overflow-x:auto;margin-top:26px;padding-bottom:6px}
+.table{min-width:680px;display:grid;grid-template-columns:54px repeat(12,minmax(0,1fr)) 54px;grid-template-rows:repeat(3,52px) 46px 46px;gap:3px;background:var(--wood);padding:10px;border-radius:14px;box-shadow:0 10px 30px #0007,inset 0 0 0 2px #ffffff22}
+.c{position:relative;display:grid;place-items:center;font-weight:800;font-size:17px;border:0;color:#fff;cursor:pointer;border-radius:4px;font-family:inherit;background:var(--felt);box-shadow:inset 0 0 0 1px #ffffff40;transition:filter .15s}
+.c:hover{filter:brightness(1.25)}.c:focus-visible{outline:3px solid var(--gold);outline-offset:1px;z-index:2}
+.c.r{background:var(--red)}.c.k{background:var(--blk)}
+.c.hit{animation:pulse 1s ease-in-out 3;box-shadow:inset 0 0 0 3px var(--gold)}
+.zero{grid-row:1/4;background:#1a9c55}
+.chip{position:absolute;right:2px;top:2px;min-width:26px;height:26px;padding:0 4px;border-radius:13px;background:var(--gold);color:#2a1a05;font-size:12px;display:grid;place-items:center;border:2px dashed #fff;pointer-events:none;box-shadow:0 2px 4px #0008}
+.controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:20px}
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.cv{width:56px;height:56px;border-radius:50%;border:4px dashed #fff;font:800 16px Outfit,sans-serif;color:#fff;cursor:pointer;box-shadow:0 4px 0 #0006;transition:transform .15s}
+.cv[aria-pressed=true]{transform:translateY(-6px);outline:3px solid var(--gold);outline-offset:3px}
+.cv:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.b{min-height:46px;padding:0 18px;border-radius:10px;border:1px solid #ffffff40;background:#0005;color:var(--ink);font:600 16px Outfit,sans-serif;cursor:pointer}
+.b:hover:not(:disabled){background:#0008}.b:disabled{opacity:.45;cursor:not-allowed}.b:focus-visible{outline:3px solid var(--gold)}
+.spin{background:var(--gold);color:#2a1a05;border:0;font-weight:800;padding:0 30px;font-size:18px}
+.spin:hover:not(:disabled){background:#f3d48a}
+.note{color:var(--mut);font-size:13px;margin-top:22px}
+@keyframes pulse{50%{filter:brightness(1.8)}}
+@media(prefers-reduced-motion:reduce){.c.hit{animation:none}}
+@media(max-width:700px){.top{grid-template-columns:minmax(0,1fr)}.fig{max-width:340px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Roleta</h1>
+  <div class="top">
+    <div class="fig"><canvas id="cv" aria-label="Roda da roleta"></canvas></div>
+    <div class="panel">
+      <div class="stats">
+        <div class="stat"><small>Saldo</small><b id="bal">1000</b></div>
+        <div class="stat"><small>Apostado</small><b id="bet">0</b></div>
+      </div>
+      <div class="msg" id="msg" role="status">Escolha uma ficha e clique na mesa para apostar.</div>
+      <div><small style="color:var(--mut)">Últimos resultados</small><div class="hist" id="hist"></div></div>
+    </div>
+  </div>
+
+  <div class="scroll"><div class="table" id="table"></div></div>
+
+  <div class="controls">
+    <div class="chips" id="chips" role="group" aria-label="Valor da ficha"></div>
+    <div class="btns">
+      <button class="b" id="undo">Desfazer</button>
+      <button class="b" id="clear">Limpar</button>
+      <button class="b" id="dbl">Dobrar</button>
+      <button class="b" id="rep">Repetir</button>
+      <button class="b spin" id="spin">Girar</button>
+    </div>
+  </div>
+  <p class="note">Roleta europeia (um zero). Pagamentos: número 35:1 · dúzia e coluna 2:1 · cor, par/ímpar, metades 1:1. Fichas fictícias, sem dinheiro real. <button class="b" id="reset" style="min-height:32px;font-size:13px;padding:0 10px;margin-left:6px">Recomeçar com 1000</button></p>
+</div>
+
+<script>
+{
+const ORDER=[0,32,15,19,4,21,2,25,17,34,6,27,13,36,11,30,8,23,10,5,24,16,33,1,20,14,31,9,22,18,29,7,28,12,35,3,26];
+const REDS=new Set([1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36]);
+const col=n=>n===0?'g':REDS.has(n)?'r':'k';
+const CHIPS=[[1,'#3d6fd1'],[5,'#c8102e'],[25,'#1a9c55'],[100,'#151515'],[500,'#7b3fa0']];
+const range=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
+const $=id=>document.getElementById(id);
+
+// Definição de todas as apostas: chave -> {nums, mult, rótulo}
+const DEF={};
+for(let n=0;n<=36;n++)DEF['n'+n]={nums:[n],mult:35,lbl:String(n)};
+const nums=range(1,36);
+Object.assign(DEF,{
+  low:{nums:range(1,18),mult:1,lbl:'1 a 18'},high:{nums:range(19,36),mult:1,lbl:'19 a 36'},
+  even:{nums:nums.filter(n=>n%2===0),mult:1,lbl:'Par'},odd:{nums:nums.filter(n=>n%2),mult:1,lbl:'Ímpar'},
+  red:{nums:nums.filter(n=>REDS.has(n)),mult:1,lbl:'Vermelho'},black:{nums:nums.filter(n=>!REDS.has(n)),mult:1,lbl:'Preto'},
+  d1:{nums:range(1,12),mult:2,lbl:'1ª dúzia'},d2:{nums:range(13,24),mult:2,lbl:'2ª dúzia'},d3:{nums:range(25,36),mult:2,lbl:'3ª dúzia'},
+  c1:{nums:nums.filter(n=>n%3===1),mult:2,lbl:'2:1'},c2:{nums:nums.filter(n=>n%3===2),mult:2,lbl:'2:1'},c3:{nums:nums.filter(n=>n%3===0),mult:2,lbl:'2:1'}
+});
+
+let balance=1000,chip=5,bets={},stack=[],last={},hist=[],spinning=false;
+try{const s=JSON.parse(localStorage.getItem('roleta')||'null');if(s){balance=s.balance;hist=s.hist||[];}}catch(e){}
+const save=()=>{try{localStorage.setItem('roleta',JSON.stringify({balance,hist}))}catch(e){}};
+
+// Monta a mesa
+const T=$('table');let html=`<button class="c zero" data-k="n0" style="grid-column:1">0</button>`;
+for(let row=0;row<3;row++){
+  for(let c=0;c<12;c++){const n=c*3+(3-row);html+=`<button class="c ${col(n)}" data-k="n${n}" style="grid-row:${row+1};grid-column:${c+2}">${n}</button>`}
+  html+=`<button class="c" data-k="c${3-row}" style="grid-row:${row+1};grid-column:14;font-size:14px">2:1</button>`;
+}
+['d1','d2','d3'].forEach((k,i)=>html+=`<button class="c" data-k="${k}" style="grid-row:4;grid-column:${2+i*4}/span 4;font-size:15px">${DEF[k].lbl}</button>`);
+[['low','1 a 18'],['even','Par'],['red',''],['black',''],['odd','Ímpar'],['high','19 a 36']].forEach(([k,t],i)=>{
+  const cls=k==='red'?'r':k==='black'?'k':'';
+  html+=`<button class="c ${cls}" data-k="${k}" aria-label="${DEF[k].lbl}" style="grid-row:5;grid-column:${2+i*2}/span 2;font-size:15px">${t||'◆'}</button>`;
+});
+T.innerHTML=html;
+
+$('chips').innerHTML=CHIPS.map(([v,c])=>`<button class="cv" data-v="${v}" style="background:${c}" aria-pressed="${v===chip}">${v}</button>`).join('');
+$('chips').addEventListener('click',e=>{const b=e.target.closest('.cv');if(!b)return;chip=+b.dataset.v;
+  document.querySelectorAll('.cv').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+
+const total=()=>Object.values(bets).reduce((a,b)=>a+b,0);
+function say(t,cls=''){const m=$('msg');m.textContent=t;m.className='msg '+cls}
+function render(){
+  $('bal').textContent=balance.toLocaleString('pt-BR');$('bet').textContent=total().toLocaleString('pt-BR');
+  T.querySelectorAll('.c').forEach(el=>{let ch=el.querySelector('.chip');const a=bets[el.dataset.k];
+    if(a){if(!ch){ch=document.createElement('span');ch.className='chip';el.appendChild(ch)}ch.textContent=a>=1000?(a/1000)+'k':a}
+    else if(ch)ch.remove()});
+  $('hist').innerHTML=hist.slice(0,14).map(n=>`<span class="${col(n)}">${n}</span>`).join('');
+  $('spin').disabled=spinning||!total();$('undo').disabled=spinning||!stack.length;$('clear').disabled=spinning||!total();
+  $('dbl').disabled=spinning||!total()||total()>balance;
+  const lt=Object.values(last).reduce((a,b)=>a+b,0);$('rep').disabled=spinning||!lt||total()>0||lt>balance;
+}
+function place(k,a){if(a>balance){say('Saldo insuficiente para essa ficha.','lose');return false}
+  balance-=a;bets[k]=(bets[k]||0)+a;stack.push([k,a]);return true}
+T.addEventListener('click',e=>{const b=e.target.closest('.c');if(!b||spinning)return;
+  if(place(b.dataset.k,chip))say(`${chip} em ${DEF[b.dataset.k].lbl}. Total apostado: ${total()}.`);render()});
+$('undo').onclick=()=>{const p=stack.pop();if(!p)return;const[k,a]=p;bets[k]-=a;if(!bets[k])delete bets[k];balance+=a;render()};
+$('clear').onclick=()=>{balance+=total();bets={};stack=[];say('Apostas retiradas.');render()};
+$('dbl').onclick=()=>{Object.entries({...bets}).forEach(([k,a])=>place(k,a));render()};
+$('rep').onclick=()=>{Object.entries(last).forEach(([k,a])=>place(k,a));say('Apostas repetidas.');render()};
+$('reset').onclick=()=>{if(spinning)return;balance=1000;bets={};stack=[];hist=[];save();say('Novo jogo: 1000 fichas.');render()};
+
+// Roda
+const cv=$('cv'),ctx=cv.getContext('2d');const STEP=Math.PI*2/37;
+let rot=0,ballA=-Math.PI/2,ballR=0.88,showBall=false;
+function size(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;draw()}
+function draw(){
+  const W=cv.width,R=W/2;ctx.clearRect(0,0,W,W);ctx.save();ctx.translate(R,R);
+  // aro de madeira
+  let g=ctx.createRadialGradient(0,0,R*.7,0,0,R);g.addColorStop(0,'#7a3b1f');g.addColorStop(.85,'#4a2010');g.addColorStop(1,'#2a1008');
+  ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,R*.99,0,7);ctx.fill();
+  ctx.fillStyle='#1d0c05';ctx.beginPath();ctx.arc(0,0,R*.83,0,7);ctx.fill();
+  // casas
+  const ro=R*.8,ri=R*.56;
+  ORDER.forEach((n,i)=>{const a=rot+i*STEP-Math.PI/2;
+    ctx.beginPath();ctx.arc(0,0,ro,a-STEP/2,a+STEP/2);ctx.arc(0,0,ri,a+STEP/2,a-STEP/2,true);ctx.closePath();
+    ctx.fillStyle=n===0?'#1a9c55':REDS.has(n)?'#c8102e':'#151515';ctx.fill();
+    ctx.strokeStyle='#e9c46a';ctx.lineWidth=R*.008;ctx.stroke();
+    ctx.save();ctx.rotate(a+Math.PI/2);ctx.fillStyle='#fff';ctx.font=`700 ${R*.065}px Outfit,sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.fillText(n,0,-R*.72);ctx.restore()});
+  // centro
+  g=ctx.createRadialGradient(-R*.1,-R*.1,R*.05,0,0,R*.56);g.addColorStop(0,'#8a4a26');g.addColorStop(1,'#3a1709');
+  ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,ri,0,7);ctx.fill();
+  ctx.save();ctx.rotate(rot);ctx.strokeStyle='#e9c46a';ctx.lineWidth=R*.03;ctx.lineCap='round';
+  for(let i=0;i<4;i++){ctx.rotate(Math.PI/2);ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,-R*.3);ctx.stroke()}
+  ctx.fillStyle='#e9c46a';ctx.beginPath();ctx.arc(0,0,R*.07,0,7);ctx.fill();ctx.restore();
+  // ponteiro
+  ctx.fillStyle='#e9c46a';ctx.beginPath();ctx.moveTo(-R*.05,-R*.99);ctx.lineTo(R*.05,-R*.99);ctx.lineTo(0,-R*.86);ctx.closePath();ctx.fill();
+  // bola
+  if(showBall){const x=Math.cos(ballA)*R*ballR,y=Math.sin(ballA)*R*ballR;
+    g=ctx.createRadialGradient(x-R*.012,y-R*.012,1,x,y,R*.035);g.addColorStop(0,'#fff');g.addColorStop(1,'#c9c2b0');
+    ctx.fillStyle='#0006';ctx.beginPath();ctx.arc(x+R*.008,y+R*.01,R*.033,0,7);ctx.fill();
+    ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,R*.032,0,7);ctx.fill()}
+  ctx.restore();
+}
+const ro_=new ResizeObserver(size);ro_.observe(cv);
+
+function rand37(){const a=new Uint32Array(1);let v;do{crypto.getRandomValues(a);v=a[0]}while(v>=4294967296-4294967296%37);return v%37}
+const ease=t=>1-(1-t)**3;
+
+$('spin').onclick=()=>{
+  if(spinning||!total())return;spinning=true;render();say('Girando… sem mais apostas!');
+  T.querySelectorAll('.hit').forEach(x=>x.classList.remove('hit'));
+  const res=rand37(),idx=ORDER.indexOf(res);
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const dur=reduce?600:5200;
+  const r0=rot,norm=((-idx*STEP-r0)%(Math.PI*2)+Math.PI*2)%(Math.PI*2);
+  const r1=r0+Math.PI*2*(reduce?0:4)+norm;
+  const b0=ballA,b1=-Math.PI/2-Math.PI*2*(reduce?0:7)-((b0+Math.PI/2)%(Math.PI*2)+Math.PI*2)%(Math.PI*2);
+  showBall=true;const t0=performance.now();
+  const frame=now=>{const t=Math.min(1,(now-t0)/dur),e=ease(t);
+    rot=r0+(r1-r0)*e;
+    // a bola corre no sentido oposto e para sob o ponteiro
+    const bt=ease(Math.min(1,t/0.8));ballA=b0+(b1-b0)*bt;
+    ballR=t<0.6?0.88:t<0.85?0.88-(t-0.6)/0.25*0.2+Math.sin(t*90)*0.01:0.68;
+    if(t>=1){ballA=-Math.PI/2;ballR=0.68}
+    draw();if(t<1)requestAnimationFrame(frame);else finish(res)};
+  requestAnimationFrame(frame);
+};
+function finish(n){
+  let won=0;const placed=total();
+  for(const[k,a]of Object.entries(bets))if(DEF[k].nums.includes(n))won+=a+a*DEF[k].mult;
+  balance+=won;hist.unshift(n);hist=hist.slice(0,30);last=bets;bets={};stack=[];spinning=false;
+  const cname=n===0?'verde':REDS.has(n)?'vermelho':'preto';
+  if(won)say(`Deu ${n} ${cname}! Você ganhou ${won.toLocaleString('pt-BR')} (lucro ${(won-placed).toLocaleString('pt-BR')}).`,'win');
+  else say(`Deu ${n} ${cname}. Você perdeu ${placed.toLocaleString('pt-BR')}.`+(balance<1?' Sem fichas: clique em Recomeçar.':''),'lose');
+  T.querySelector(`[data-k="n${n}"]`).classList.add('hit');save();render();
+}
+render();
+}
+</script>
+</body>
+</html>
