@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roleta & Diagrama de Pauling - Alquimia com o Prof. Ayrton</title>
+    <style>
+        :root {
+            --primary-color: #0d3b66;
+            --accent-color: #f4d35e;
+            --dark-blue: #02182b;
+            --light-bg: #f4f6f9;
+            --success-color: #2a9d8f;
+            --highlight-glow: #e76f51;
+            --s-color: #3b82f6;
+            --p-color: #10b981;
+            --d-color: #ef4444;
+            --f-color: #f59e0b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            align-items: center;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+        }
+
+        .header-brand {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .header-logo-img {
+            height: 55px;
+            object-fit: contain;
+            border-radius: 6px;
+        }
+
+        .header-title-container h1 {
+            color: var(--primary-color);
+            font-size: 2.2rem;
+            margin-bottom: 2px;
+        }
+
+        .header-title-container p {
+            color: #555;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        /* Seletor de Níveis */
+        .level-selector {
+            display: flex;
+            gap: 12px;
+            margin-top: 5px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .level-btn {
+            background: white;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .level-btn.active, .level-btn:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .main-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+            max-width: 1450px;
+            width: 100%;
+        }
+
+        /* Área do Diagrama de Pauling Exato */
+        .pauling-section {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            flex: 1.5;
+            min-width: 450px;
+        }
+
+        .instructions {
+            font-size: 0.9rem;
+            color: #555;
+            text-align: center;
+            margin-bottom: 15px;
+            background: #eef4f8;
+            padding: 10px;
+            border-radius: 6px;
+            width: 100%;
+        }
+
+        .pauling-triangle {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin: 20px 0;
+            align-items: flex-start;
+            position: relative;
+        }
+
+        .pauling-row {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            position: relative;
+        }
+
+        .pauling-row::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: -15px;
+            right: -15px;
+            height: 2px;
+            border-top: 2px dashed #cbd5e1;
+            z-index: 0;
+            opacity: 0.6;
+        }
+
+        .orbital-card {
+            border-radius: 8px;
+            padding: 10px 14px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            min-width: 75px;
+            user-select: none;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            color: white;
+            font-weight: bold;
+            position: relative;
+            z-index: 1;
+        }
+
+        .orbital-card.s-type { background-color: var(--s-color); }
+        .orbital-card.p-type { background-color: var(--p-color); }
+        .orbital-card.d-type { background-color: var(--d-color); }
+        .orbital-card.f-type { background-color: var(--f-color); color: #02182b; }
+
+        .orbital-card:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.1);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .orbital-card.active {
+            border: 3px solid var(--accent-color);
+        }
+
+        .orbital-card.empty {
+            opacity: 0.6;
+            background-color: #cbd5e1 !important;
+            color: #475569 !important;
+        }
+
+        .orbital-name {
+            font-size: 1.1rem;
+        }
+
+        .orbital-name sup {
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .orbital-electrons {
+            font-size: 0.8rem;
+            margin-top: 3px;
+            opacity: 0.9;
+        }
+
+        /* Painel de Resposta e Roleta */
+        .result-section {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            flex: 1;
+            min-width: 350px;
+            max-width: 480px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .result-card {
+            text-align: center;
+            background: #f8f9fa;
+            border: 2px dashed var(--primary-color);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 12px;
+            transition: all 0.4s ease;
+        }
+
+        .result-card.highlight-pulse {
+            background: #fff9db;
+            border: 3px solid var(--highlight-glow);
+            transform: scale(1.02);
+            box-shadow: 0 0 25px rgba(231, 111, 81, 0.4);
+        }
+
+        .element-symbol {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            line-height: 1;
+        }
+
+        .element-name {
+            font-size: 1.3rem;
+            color: #444;
+            margin: 3px 0;
+        }
+
+        .element-z {
+            font-size: 1rem;
+            color: #333;
+            background: var(--accent-color);
+            padding: 3px 10px;
+            border-radius: 15px;
+            display: inline-block;
+            font-weight: bold;
+        }
+
+        /* Inputs de Resposta */
+        .input-group {
+            background: #eef4f8;
+            border-radius: 8px;
+            padding: 12px;
+            margin-top: 10px;
+        }
+
+        .input-group h3 {
+            color: var(--primary-color);
+            font-size: 0.95rem;
+            margin-bottom: 8px;
+            border-bottom: 1px solid #d1e0ed;
+            padding-bottom: 4px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 8px;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .form-row label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #333;
+            flex: 1;
+        }
+
+        .form-row input {
+            flex: 1;
+            padding: 6px 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            background: white;
+        }
+
+        .quantum-inputs {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+            margin-top: 5px;
+        }
+
+        .quantum-box {
+            text-align: center;
+        }
+
+        .quantum-box label {
+            font-size: 0.75rem;
+            font-weight: bold;
+            color: #555;
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .quantum-box input {
+            width: 100%;
+            text-align: center;
+            padding: 6px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        .check-answer-btn {
+            background: var(--success-color);
+            color: white;
+            border: none;
+            padding: 10px;
+            font-size: 0.95rem;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+            transition: background 0.2s;
+        }
+
+        .check-answer-btn:hover {
+            background: #21867a;
+        }
+
+        .feedback-msg {
+            text-align: center;
+            font-weight: bold;
+            margin-top: 8px;
+            font-size: 0.95rem;
+        }
+
+        /* Cronômetro e Alerta visual */
+        .timer-box {
+            background: var(--dark-blue);
+            color: white;
+            border-radius: 8px;
+            padding: 8px 12px;
+            text-align: center;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.3s;
+        }
+
+        .timer-box.timer-alert {
+            background: #d90429;
+            animation: pulse-alert 0.5s infinite alternate;
+        }
+
+        @keyframes pulse-alert {
+            from { transform: scale(1); }
+            to { transform: scale(1.02); }
+        }
+
+        .timer-display {
+            font-family: monospace;
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: var(--accent-color);
+        }
+
+        .timer-box.timer-alert .timer-display {
+            color: white;
+        }
+
+        .skip-timer-btn {
+            background: var(--success-color);
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .controls-panel {
+            display: flex;
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        .secondary-btn {
+            flex: 1;
+            background: #e9ecef;
+            border: none;
+            padding: 8px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            color: #495057;
+            font-size: 0.9rem;
+        }
+
+        .secondary-btn:hover {
+            background: #dde2e6;
+        }
+
+        .spin-wheel-btn {
+            background: linear-gradient(135deg, #f4d35e, #e9c46a);
+            color: var(--dark-blue);
+            border: none;
+            padding: 14px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            width: 100%;
+            margin-bottom: 15px;
+            transition: transform 0.2s;
+        }
+
+        .spin-wheel-btn:hover {
+            transform: scale(1.02);
+        }
+
+        /* Modal da Roleta / Sorteio */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(2, 24, 43, 0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-card {
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 420px;
+            width: 90%;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+            border: 4px solid var(--accent-color);
+            transform: scale(0.8);
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .modal-overlay.active .modal-card {
+            transform: scale(1);
+        }
+
+        .wheel-spinner-visual {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--highlight-glow);
+            animation: pulse-spin 0.5s infinite alternate;
+            margin: 15px 0;
+        }
+
+        @keyframes pulse-spin {
+            from { transform: scale(1); }
+            to { transform: scale(1.1); }
+        }
+
+        .modal-symbol {
+            font-size: 4.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            line-height: 1;
+        }
+
+        .modal-name {
+            font-size: 1.8rem;
+            color: #333;
+            margin: 8px 0;
+        }
+
+        .modal-z {
+            font-size: 1.1rem;
+            background: var(--accent-color);
+            color: var(--dark-blue);
+            padding: 4px 12px;
+            border-radius: 20px;
+            display: inline-block;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .modal-close-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 25px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        footer {
+            margin-top: 25px;
+            font-size: 0.85rem;
+            color: #777;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Modal da Roleta / Sorteio -->
+    <div class="modal-overlay" id="resultModal">
+        <div class="modal-card">
+            <div id="modalLevelTag" style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; color: #e76f51; font-weight: bold; margin-bottom: 5px;">Girando a Roleta...</div>
+            <div id="rouletteDisplay" class="wheel-spinner-visual">⚡ Sorteando... ⚡</div>
+            <div id="elementRevealContainer" style="display: none;">
+                <div class="modal-symbol" id="modalSymbol">--</div>
+                <div class="modal-name" id="modalName">--</div>
+                <div class="modal-z" id="modalZ">Z = --</div>
+                <br>
+                <button class="modal-close-btn" onclick="closeModal()">Iniciar Desafio!</button>
+            </div>
+        </div>
+    </div>
+
+    <header>
+        <div class="header-brand">
+            <!-- Logo em Formato JPG -->
+            <img src="logoquimica.jpg" alt="Logo Alquimia Prof. Ayrton" class="header-logo-img" onerror="this.style.display='none'">
+            <div class="header-title-container">
+                <h1>Roleta & Diagrama de Pauling</h1>
+                <p>Alquimia com o Prof. Ayrton • Elementos de 1 a 118</p>
+            </div>
+        </div>
+        <!-- Seletor de Níveis -->
+        <div class="level-selector">
+            <button class="level-btn active" id="btnLevel1" onclick="selectLevel(1)">Nível 1 (Z: 1 a 50)</button>
+            <button class="level-btn" id="btnLevel2" onclick="selectLevel(2)">Nível 2 (Z: 51 a 80)</button>
+            <button class="level-btn" id="btnLevel3" onclick="selectLevel(3)">Nível 3 (Z: 81 a 118)</button>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <!-- Diagrama de Pauling Exato com Botão no Topo -->
+        <div class="pauling-section">
+            <button class="spin-wheel-btn" onclick="spinWheel()">🎡 GIRAR ROLETA DO DESAFIO</button>
+            <div class="instructions">Distribua os elétrons nos subníveis do Diagrama de Pauling abaixo</div>
+            
+            <div class="pauling-triangle" id="paulingTriangle"></div>
+        </div>
+
+        <!-- Painel de Resposta do Aluno -->
+        <div class="result-section">
+            <div>
+                <h2 style="color: var(--primary-color); margin-bottom: 10px; font-size: 1.1rem;">Painel de Resposta</h2>
+                
+                <div class="result-card" id="resultCard">
+                    <div class="element-symbol" id="resSymbol">--</div>
+                    <div class="element-name" id="resName">Gire a roleta para começar!</div>
+                    <div class="element-z" id="resZ">Z Alvo = --</div>
+                </div>
+
+                <!-- Cronômetro (4 Minutos com Alerta Sonoro nos 5s finais) -->
+                <div class="timer-box" id="timerBoxContainer">
+                    <div>
+                        <div style="font-size: 0.7rem; text-transform: uppercase; opacity: 0.8;">Tempo Restante</div>
+                        <div class="timer-display" id="timerDisplay">04:00</div>
+                    </div>
+                    <button class="skip-timer-btn" onclick="skipTimer()">Pronto!</button>
+                </div>
+
+                <!-- Bloco de Família e Números Quânticos -->
+                <div class="input-group">
+                    <h3>Identificação do Elemento</h3>
+                    <div class="form-row">
+                        <label for="familyInput">Família / Grupo:</label>
+                        <input type="text" id="familyInput" placeholder="Ex: Metais Alcalinos, Halogênios...">
+                    </div>
+
+                    <h3 style="margin-top: 10px;">4 Números Quânticos (Elétron Diferenciação)</h3>
+                    <div class="quantum-inputs">
+                        <div class="quantum-box">
+                            <label>n (Principal)</label>
+                            <input type="number" id="qN" placeholder="n">
+                        </div>
+                        <div class="quantum-box">
+                            <label>l (Azimutal)</label>
+                            <input type="number" id="qL" placeholder="l">
+                        </div>
+                        <div class="quantum-box">
+                            <label>m (Magnético)</label>
+                            <input type="number" id="qM" placeholder="m">
+                        </div>
+                        <div class="quantum-box">
+                            <label>s (Spin)</label>
+                            <input type="text" id="qS" placeholder="±1/2">
+                        </div>
+                    </div>
+                </div>
+
+                <button class="check-answer-btn" onclick="checkStudentAnswer()">Verificar Resposta Completa</button>
+                <div class="feedback-msg" id="feedbackMsg"></div>
+            </div>
+
+            <div class="controls-panel">
+                <button class="secondary-btn" onclick="toggleDetails()" id="toggleBtn">Ver Gabarito</button>
+                <button class="secondary-btn" onclick="resetDistribution()">Reiniciar</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        Ferramenta interativa de Química • Alquimia com o Prof. Ayrton
+    </footer>
+
+    <script>
+        // Banco completo de 1 a 118 com família e números quânticos
+        const elementsData = [
+            { z: 1, symbol: "H", name: "Hidrogênio", family: "Hidrogênio / Não-metal", q: {n:1, l:0, m:0, s:"+1/2"} },
+            { z: 2, symbol: "He", name: "Hélio", family: "Gases Nobres", q: {n:1, l:0, m:0, s:"-1/2"} },
+            { z: 3, symbol: "Li", name: "Lítio", family: "Metais Alcalinos", q: {n:2, l:0, m:0, s:"+1/2"} },
+            { z: 4, symbol: "Be", name: "Berílio", family: "Metais Alcalino-Terrosos", q: {n:2, l:0, m:0, s:"-1/2"} },
+            { z: 5, symbol: "B", name: "Boro", family: "Boro", q: {n:2, l:1, m:-1, s:"+1/2"} },
+            { z: 6, symbol: "C", name: "Carbono", family: "Carbo", q: {n:2, l:1, m:0, s:"+1/2"} },
+            { z: 7, symbol: "N", name: "Nitrogênio", family: "Não-metais", q: {n:2, l:1, m:1, s:"+1/2"} },
+            { z: 8, symbol: "O", name: "Oxigênio", family: "Calcogênios", q: {n:2, l:1, m:-1, s:"-1/2"} },
+            { z: 9, symbol: "F", name: "Flúor", family: "Halogênios", q: {n:2, l:1, m:0, s:"-1/2"} },
+            { z: 10, symbol: "Ne", name: "Neônio", family: "Gases Nobres", q: {n:2, l:1, m:1, s:"-1/2"} },
+            { z: 11, symbol: "Na", name: "Sódio", family: "Metais Alcalinos", q: {n:3, l:0, m:0, s:"+1/2"} },
+            { z: 12, symbol: "Mg", name: "Magnésio", family: "Metais Alcalino-Terrosos", q: {n:3, l:0, m:0, s:"-1/2"} },
+            { z: 13, symbol: "Al", name: "Alumínio", family: "Metais representativos", q: {n:3, l:1, m:-1, s:"+1/2"} },
+            { z: 14, symbol: "Si", name: "Silício", family: "Semimetais", q: {n:3, l:1, m:0, s:"+1/2"} },
+            { z: 15, symbol: "P", name: "Fósforo", family: "Não-metais", q: {n:3, l:1, m:1, s:"+1/2"} },
+            { z: 16, symbol: "S", name: "Enxofre", family: "Calcogênios", q: {n:3, l:1, m:-1, s:"-1/2"} },
+            { z: 17, symbol: "Cl", name: "Cloro", family: "Halogênios", q: {n:3, l:1, m:0, s:"-1/2"} },
+            { z: 18, symbol: "Ar", name: "Argônio", family: "Gases Nobres", q: {n:3, l:1, m:1, s:"-1/2"} },
+            { z: 19, symbol: "K", name: "Potássio", family: "Metais Alcalinos", q: {n:4, l:0, m:0, s:"+1/2"} },
+            { z: 20, symbol: "Ca", name: "Cálcio", family: "Metais Alcalino-Terrosos", q: {n:4, l:0, m:0, s:"-1/2"} },
+            { z: 21, symbol: "Sc", name: "Escândio", family: "Metais de Transição", q: {n:3, l:2, m:-2, s:"+1/2"} },
+            { z: 22, symbol: "Ti", name: "Titânio", family: "Metais de Transição", q: {n:3, l:2, m:-1, s:"+1/2"} },
+            { z: 23, symbol: "V", name: "Vanádio", family: "Metais de Transição", q: {n:3, l:2, m:0, s:"+1/2"} },
+            { z: 24, symbol: "Cr", name: "Cromo", family: "Metais de Transição", q: {n:3, l:2, m:2, s:"+1/2"} },
+            { z: 25, symbol: "Mn", name: "Manganês", family: "Metais de Transição", q: {n:3, l:2, m:2, s:"+1/2"} },
+            { z: 26, symbol: "Fe", name: "Ferro", family: "Metais de Transição", q: {n:3, l:2, m:-2, s:"-1/2"} },
+            { z: 27, symbol: "Co", name: "Cobalto", family: "Metais de Transição", q: {n:3, l:2, m:-1, s:"-1/2"} },
+            { z: 28, symbol: "Ni", name: "Níquel", family: "Metais de Transição", q: {n:3, l:2, m:0, s:"-1/2"} },
+            { z: 29, symbol: "Cu", name: "Cobre", family: "Metais de Transição", q: {n:3, l:2, m:2, s:"-1/2"} },
+            { z: 30, symbol: "Zn", name: "Zinco", family: "Metais de Transição", q: {n:3, l:2, m:2, s:"-1/2"} },
+            { z: 31, symbol: "Ga", name: "Gálio", family: "Metais representativos", q: {n:4, l:1, m:-1, s:"+1/2"} },
+            { z: 32, symbol: "Ge", name: "Germânio", family: "Semimetais", q: {n:4, l:1, m:0, s:"+1/2"} },
+            { z: 33, symbol: "As", name: "Arsênio", family: "Semimetais", q: {n:4, l:1, m:1, s:"+1/2"} },
+            { z: 34, symbol: "Se", name: "Selênio", family: "Calcogênios", q: {n:4, l:1, m:-1, s:"-1/2"} },
+            { z: 35, symbol: "Br", name: "Bromo", family: "Halogênios", q: {n:4, l:1, m:0, s:"-1/2"} },
+            { z: 36, symbol: "Kr", name: "Criptônio", family: "Gases Nobres", q: {n:4, l:1, m:1, s:"-1/2"} },
+            { z: 37, symbol: "Rb", name: "Rubídio", family: "Metais Alcalinos", q: {n:5, l:0, m:0, s:"+1/2"} },
+            { z: 38, symbol: "Sr", name: "Estrôncio", family: "Metais Alcalino-Terrosos", q: {n:5, l:0, m:0, s:"-1/2"} },
+            { z: 39, symbol: "Y", name: "Ítrio", family: "Metais de Transição", q: {n:4, l:2, m:-2, s:"+1/2"} },
+            { z: 40, symbol: "Zr", name: "Zircônio", family: "Metais de Transição", q: {n:4, l:2, m:-1, s:"+1/2"} },
+            { z: 41, symbol: "Nb", name: "Nióbio", family: "Metais de Transição", q: {n:4, l:2, m:1, s:"+1/2"} },
+            { z: 42, symbol: "Mo", name: "Molibdênio", family: "Metais de Transição", q: {n:4, l:2, m:2, s:"+1/2"} },
+            { z: 43, symbol: "Tc", name: "Tecnécio", family: "Metais de Transição", q: {n:4, l:2, m:2, s:"+1/2"} },
+            { z: 44, symbol: "Ru", name: "Rutênio", family: "Metais de Transição", q: {n:4, l:2, m:-1, s:"-1/2"} },
+            { z: 45, symbol: "Rh", name: "Ródio", family: "Metais de Transição", q: {n:4, l:2, m:0, s:"-1/2"} },
+            { z: 46, symbol: "Pd", name: "Paládio", family: "Metais de Transição", q: {n:4, l:2, m:2, s:"-1/2"} },
+            { z: 47, symbol: "Ag", name: "Prata", family: "Metais de Transição", q: {n:4, l:2, m:2, s:"-1/2"} },
+            { z: 48, symbol: "Cd", name: "Cádmio", family: "Metais de Transição", q: {n:4, l:2, m:2, s:"-1/2"} },
+            { z: 49, symbol: "In", name: "Índio", family: "Metais representativos", q: {n:5, l:1, m:-1, s:"+1/2"} },
+            { z: 50, symbol: "Sn", name: "Estanho", family: "Metais representativos", q: {n:5, l:1, m:0, s:"+1/2"} },
+            // Nível 2 (51 a 80)
+            { z: 51, symbol: "Sb", name: "Antimônio", family: "Semimetais", q: {n:5, l:1, m:1, s:"+1/2"} },
+            { z: 52, symbol: "Te", name: "Telúrio", family: "Semimetais", q: {n:5, l:1, m:-1, s:"-1/2"} },
+            { z: 53, symbol: "I", name: "Iodo", family: "Halogênios", q: {n:5, l:1, m:0, s:"-1/2"} },
+            { z: 54, symbol: "Xe", name: "Xenônio", family: "Gases Nobres", q: {n:5, l:1, m:1, s:"-1/2"} },
+            { z: 55, symbol: "Cs", name: "Césio", family: "Metais Alcalinos", q: {n:6, l:0, m:0, s:"+1/2"} },
+            { z: 56, symbol: "Ba", name: "Bário", family: "Metais Alcalino-Terrosos", q: {n:6, l:0, m:0, s:"-1/2"} },
+            { z: 57, symbol: "La", name: "Lantânio", family: "Lantanídeos", q: {n:5, l:2, m:-2, s:"+1/2"} },
+            { z: 58, symbol: "Ce", name: "Cério", family: "Lantanídeos", q: {n:4, l:3, m:-3, s:"+1/2"} },
+            { z: 59, symbol: "Pr", name: "Praseodímio", family: "Lantanídeos", q: {n:4, l:3, m:-2, s:"+1/2"} },
+            { z: 60, symbol: "Nd", name: "Neodímio", family: "Lantanídeos", q: {n:4, l:3, m:-1, s:"+1/2"} },
+            { z: 61, symbol: "Pm", name: "Promécio", family: "Lantanídeos", q: {n:4, l:3, m:0, s:"+1/2"} },
+            { z: 62, symbol: "Sm", name: "Samário", family: "Lantanídeos", q: {n:4, l:3, m:1, s:"+1/2"} },
+            { z: 63, symbol: "Eu", name: "Európio", family: "Lantanídeos", q: {n:4, l:3, m:3, s:"+1/2"} },
+            { z: 64, symbol: "Gd", name: "Gadolínio", family: "Lantanídeos", q: {n:5, l:2, m:-2, s:"+1/2"} },
+            { z: 65, symbol: "Tb", name: "Térbio", family: "Lantanídeos", q: {n:4, l:3, m:-3, s:"-1/2"} },
+            { z: 66, symbol: "Dy", name: "Disprósio", family: "Lantanídeos", q: {n:4, l:3, m:-2, s:"-1/2"} },
+            { z: 67, symbol: "Ho", name: "Hólmio", family: "Lantanídeos", q: {n:4, l:3, m:-1, s:"-1/2"} },
+            { z: 68, symbol: "Er", name: "Érbio", family: "Lantanídeos", q: {n:4, l:3, m:0, s:"-1/2"} },
+            { z: 69, symbol: "Tm", name: "Túlio", family: "Lantanídeos", q: {n:4, l:3, m:1, s:"-1/2"} },
+            { z: 70, symbol: "Yb", name: "Itérbio", family: "Lantanídeos", q: {n:4, l:3, m:3, s:"-1/2"} },
+            { z: 71, symbol: "Lu", name: "Lutécio", family: "Lantanídeos", q: {n:5, l:2, m:-2, s:"-1/2"} },
+            { z: 72, symbol: "Hf", name: "Háfnio", family: "Metais de Transição", q: {n:5, l:2, m:-1, s:"+1/2"} },
+            { z: 73, symbol: "Ta", name: "Tântalo", family: "Metais de Transição", q: {n:5, l:2, m:0, s:"+1/2"} },
+            { z: 74, symbol: "W", name: "Tungstênio", family: "Metais de Transição", q: {n:5, l:2, m:1, s:"+1/2"} },
+            { z: 75, symbol: "Re", name: "Rênio", family: "Metais de Transição", q: {n:5, l:2, m:2, s:"+1/2"} },
+            { z: 76, symbol: "Os", name: "Ósmio", family: "Metais de Transição", q: {n:5, l:2, m:-2, s:"-1/2"} },
+            { z: 77, symbol: "Ir", name: "Irídio", family: "Metais de Transição", q: {n:5, l:2, m:-1, s:"-1/2"} },
+            { z: 78, symbol: "Pt", name: "Platina", family: "Metais de Transição", q: {n:5, l:2, m:0, s:"-1/2"} },
+            { z: 79, symbol: "Au", name: "Ouro", family: "Metais de Transição", q: {n:5, l:2, m:2, s:"-1/2"} },
+            { z: 80, symbol: "Hg", name: "Mercúrio", family: "Metais de Transição", q: {n:5, l:2, m:2, s:"-1/2"} },
+            // Nível 3 (81 a 118)
+            { z: 81, symbol: "Tl", name: "Tálio", family: "Metais representativos", q: {n:6, l:1, m:-1, s:"+1/2"} },
+            { z: 82, symbol: "Pb", name: "Chumbo", family: "Metais representativos", q: {n:6, l:1, m:0, s:"+1/2"} },
+            { z: 83, symbol: "Bi", name: "Bismuto", family: "Metais representativos", q: {n:6, l:1, m:1, s:"+1/2"} },
+            { z: 84, symbol: "Po", name: "Polônio", family: "Calcogênios", q: {n:6, l:1, m:-1, s:"-1/2"} },
+            { z: 85, symbol: "At", name: "Ástato", family: "Halogênios", q: {n:6, l:1, m:0, s:"-1/2"} },
+            { z: 86, symbol: "Rn", name: "Radônio", family: "Gases Nobres", q: {n:6, l:1, m:1, s:"-1/2"} },
+            { z: 87, symbol: "Fr", name: "Frâncio", family: "Metais Alcalinos", q: {n:7, l:0, m:0, s:"+1/2"} },
+            { z: 88, symbol: "Ra", name: "Rádio", family: "Metais Alcalino-Terrosos", q: {n:7, l:0, m:0, s:"-1/2"} },
+            { z: 89, symbol: "Ac", name: "Actínio", family: "Actinídeos", q: {n:6, l:2, m:-2, s:"+1/2"} },
+            { z: 90, symbol: "Th", name: "Tório", family: "Actinídeos", q: {n:6, l:2, m:-1, s:"+1/2"} },
+            { z: 91, symbol: "Pa", name: "Protactínio", family: "Actinídeos", q: {n:5, l:3, m:-2, s:"+1/2"} },
+            { z: 92, symbol: "U", name: "Urânio", family: "Actinídeos", q: {n:5, l:3, m:-1, s:"+1/2"} },
+            { z: 93, symbol: "Np", name: "Netúnio", family: "Actinídeos", q: {n:5, l:3, m:0, s:"+1/2"} },
+            { z: 94, symbol: "Pu", name: "Plutônio", family: "Actinídeos", q: {n:5, l:3, m:1, s:"+1/2"} },
+            { z: 95, symbol: "Am", name: "Amerício", family: "Actinídeos", q: {n:5, l:3, m:2, s:"+1/2"} },
+            { z: 96, symbol: "Cm", name: "Cúrio", family: "Actinídeos", q: {n:6, l:2, m:-2, s:"+1/2"} },
+            { z: 97, symbol: "Bk", name: "Berquélio", family: "Actinídeos", q: {n:5, l:3, m:-3, s:"-1/2"} },
+            { z: 98, symbol: "Cf", name: "Califórnio", family: "Actinídeos", q: {n:5, l:3, m:-2, s:"-1/2"} },
+            { z: 99, symbol: "Es", name: "Einstênio", family: "Actinídeos", q: {n:5, l:3, m:-1, s:"-1/2"} },
+            { z: 100, symbol: "Fm", name: "Férmio", family: "Actinídeos", q: {n:5, l:3, m:0, s:"-1/2"} },
+            { z: 101, symbol: "Md", name: "Mendelévio", family: "Actinídeos", q: {n:5, l:3, m:1, s:"-1/2"} },
+            { z: 102, symbol: "No", name: "Nobélio", family: "Actinídeos", q: {n:5, l:3, m:2, s:"-1/2"} },
+            { z: 103, symbol: "Lr", name: "Laurêncio", family: "Actinídeos", q: {n:6, l:2, m:-2, s:"-1/2"} },
+            { z: 104, symbol: "Rf", name: "Rutherfórdio", family: "Metais de Transição", q: {n:6, l:2, m:-1, s:"+1/2"} },
+            { z: 105, symbol: "Db", name: "Dúbnio", family: "Metais de Transição", q: {n:6, l:2, m:0, s:"+1/2"} },
+            { z: 106, symbol: "Sg", name: "Seabórgio", family: "Metais de Transição", q: {n:6, l:2, m:1, s:"+1/2"} },
+            { z: 107, symbol: "Bh", name: "Bóhrio", family: "Metais de Transição", q: {n:6, l:2, m:2, s:"+1/2"} },
+            { z: 108, symbol: "Hs", name: "Hássio", family: "Metais de Transição", q: {n:6, l:2, m:-2, s:"-1/2"} },
+            { z: 109, symbol: "Mt", name: "Meitnério", family: "Metais de Transição", q: {n:6, l:2, m:-1, s:"-1/2"} },
+            { z: 110, symbol: "Ds", name: "Darmstádio", family: "Metais de Transição", q: {n:6, l:2, m:0, s:"-1/2"} },
+            { z: 111, symbol: "Rg", name: "Roentgênio", family: "Metais de Transição", q: {n:6, l:2, m:1, s:"-1/2"} },
+            { z: 112, symbol: "Cn", name: "Copernício", family: "Metais de Transição", q: {n:6, l:2, m:2, s:"-1/2"} },
+            { z: 113, symbol: "Nh", name: "Nihônio", family: "Metais representativos", q: {n:7, l:1, m:-1, s:"+1/2"} },
+            { z: 114, symbol: "Fl", name: "Fleróvio", family: "Metais representativos", q: {n:7, l:1, m:0, s:"+1/2"} },
+            { z: 115, symbol: "Mc", name: "Moscóvio", family: "Metais representativos", q: {n:7, l:1, m:1, s:"+1/2"} },
+            { z: 116, symbol: "Lv", name: "Livermório", family: "Calcogênios", q: {n:7, l:1, m:-1, s:"-1/2"} },
+            { z: 117, symbol: "Ts", name: "Tenessino", family: "Halogênios", q: {n:7, l:1, m:0, s:"-1/2"} },
+            { z: 118, symbol: "Og", name: "Oganessônio", family: "Gases Nobres", q: {n:7, l:1, m:1, s:"-1/2"} }
+        ];
+
+        const orbitalsOrder = [
+            { id: "1s", max: 2, type: "s" },
+            { id: "2s", max: 2, type: "s" }, { id: "2p", max: 6, type: "p" },
+            { id: "3s", max: 2, type: "s" }, { id: "3p", max: 6, type: "p" },
+            { id: "4s", max: 2, type: "s" }, { id: "3d", max: 10, type: "d" }, { id: "4p", max: 6, type: "p" },
+            { id: "5s", max: 2, type: "s" }, { id: "4d", max: 10, type: "d" }, { id: "5p", max: 6, type: "p" },
+            { id: "6s", max: 2, type: "s" }, { id: "4f", max: 14, type: "f" }, { id: "5d", max: 10, type: "d" }, { id: "6p", max: 6, type: "p" },
+            { id: "7s", max: 2, type: "s" }, { id: "5f", max: 14, type: "f" }, { id: "6d", max: 10, type: "d" }, { id: "7p", max: 6, type: "p" }
+        ];
+
+        let currentLevel = 1;
+        let userOrbitals = {};
+        orbitalsOrder.forEach(o => userOrbitals[o.id] = 0);
+
+        let currentTargetElement = null;
+        let showAnswers = false;
+        let timerInterval = null;
+        let timeLeft = 240; // 4 minutos
+
+        // Web Audio API para alerta sonoro automático
+        let audioCtx = null;
+        function playBeep(frequency = 600, duration = 0.15, type = 'sine') {
+            try {
+                if (!audioCtx) {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+                const oscillator = audioCtx.createOscillator();
+                const gainNode = audioCtx.createGain();
+                
+                oscillator.type = type;
+                oscillator.frequency.setValueAtTime(frequency, audioCtx.currentTime);
+                
+                gainNode.gain.setValueAtTime(0.3, audioCtx.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioCtx.destination);
+                
+                oscillator.start();
+                oscillator.stop(audioCtx.currentTime + duration);
+            } catch (e) {
+                console.log("Áudio bloqueado ou não suportado pelo navegador até interação.");
+            }
+        }
+
+        function selectLevel(level) {
+            currentLevel = level;
+            document.querySelectorAll('.level-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(`btnLevel${level}`).classList.add('active');
+        }
+
+        function renderPaulingTriangle() {
+            const container = document.getElementById("paulingTriangle");
+            container.innerHTML = "";
+
+            const rows = [
+                ["1s"],
+                ["2s", "2p"],
+                ["3s", "3p", "3d"],
+                ["4s", "4p", "4d", "4f"],
+                ["5s", "5p", "5d", "5f"],
+                ["6s", "6p", "6d"],
+                ["7s", "7p"]
+            ];
+
+            rows.forEach(rowOrbitals => {
+                const rowDiv = document.createElement("div");
+                rowDiv.className = "pauling-row";
+
+                rowOrbitals.forEach(orbId => {
+                    const orbInfo = orbitalsOrder.find(o => o.id === orbId);
+                    if (!orbInfo) return;
+
+                    const card = document.createElement("div");
+                    card.className = `orbital-card ${orbInfo.type}-type`;
+                    card.id = `card-${orbId}`;
+                    card.onclick = () => clickOrbital(orbId, orbInfo.max);
+
+                    const numPart = orbId.slice(0, -1);
+                    const typePart = orbId.slice(-1);
+
+                    card.innerHTML = `
+                        <div class="orbital-name">${numPart}${typePart}<sup id="sup-${orbId}">0</sup></div>
+                        <div class="orbital-electrons" id="el-${orbId}">cap: ${orbInfo.max}</div>
+                    `;
+                    rowDiv.appendChild(card);
+                });
+                container.appendChild(rowDiv);
+            });
+        }
+
+        function clickOrbital(id, max) {
+            userOrbitals[id] = (userOrbitals[id] + 1) > max ? 0 : (userOrbitals[id] + 1);
+            updateView();
+        }
+
+        function updateView() {
+            let totalZ = 0;
+            orbitalsOrder.forEach(o => {
+                const count = userOrbitals[o.id];
+                totalZ += count;
+
+                const card = document.getElementById(`card-${o.id}`);
+                const supElem = document.getElementById(`sup-${o.id}`);
+                if (supElem) supElem.innerText = count;
+
+                if (card) {
+                    card.classList.remove("active", "empty");
+                    if (count > 0) {
+                        card.classList.add("active");
+                    } else {
+                        card.classList.add("empty");
+                    }
+                }
+            });
+
+            if (currentTargetElement && totalZ === currentTargetElement.z) {
+                document.getElementById("resultCard").classList.add("highlight-pulse");
+            } else {
+                document.getElementById("resultCard").classList.remove("highlight-pulse");
+            }
+        }
+
+        function spinWheel() {
+            clearInterval(timerInterval);
+            let filteredElements = [];
+            if (currentLevel === 1) filteredElements = elementsData.filter(e => e.z >= 1 && e.z <= 50);
+            else if (currentLevel === 2) filteredElements = elementsData.filter(e => e.z >= 51 && e.z <= 80);
+            else filteredElements = elementsData.filter(e => e.z >= 81 && e.z <= 118);
+
+            const modal = document.getElementById("resultModal");
+            const rouletteDisplay = document.getElementById("rouletteDisplay");
+            const revealContainer = document.getElementById("elementRevealContainer");
+            
+            modal.classList.add("active");
+            rouletteDisplay.style.display = "block";
+            revealContainer.style.display = "none";
+            document.getElementById("modalLevelTag").innerText = `Roleta • Nível ${currentLevel}`;
+
+            let spinCount = 0;
+            const spinInterval = setInterval(() => {
+                const randomTemp = filteredElements[Math.floor(Math.random() * filteredElements.length)];
+                rouletteDisplay.innerText = `🎲 ${randomTemp.symbol} (Z=${randomTemp.z})`;
+                spinCount++;
+                if (spinCount > 10) {
+                    clearInterval(spinInterval);
+                    currentTargetElement = filteredElements[Math.floor(Math.random() * filteredElements.length)];
+                    
+                    rouletteDisplay.style.display = "none";
+                    revealContainer.style.display = "block";
+
+                    document.getElementById("modalSymbol").innerText = currentTargetElement.symbol;
+                    document.getElementById("modalName").innerText = currentTargetElement.name;
+                    document.getElementById("modalZ").innerText = `Z = ${currentTargetElement.z}`;
+                }
+            }, 150);
+        }
+
+        function closeModal() {
+            document.getElementById("resultModal").classList.remove("active");
+            resetDistributionState();
+            startTimer();
+
+            document.getElementById("resSymbol").innerText = currentTargetElement.symbol;
+            document.getElementById("resName").innerText = currentTargetElement.name;
+            document.getElementById("resZ").innerText = `Z Alvo = ${currentTargetElement.z}`;
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            timeLeft = 240; // 4 minutos
+            document.getElementById("timerBoxContainer").classList.remove("timer-alert");
+            updateTimerDisplay();
+
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                updateTimerDisplay();
+
+                // Disparar alertas sonoros e visuais nos 5 segundos finais
+                if (timeLeft > 0 && timeLeft <= 5) {
+                    document.getElementById("timerBoxContainer").classList.add("timer-alert");
+                    playBeep(800, 0.2, 'square'); // Bipe de contagem regressiva aguda
+                } else if (timeLeft === 0) {
+                    clearInterval(timerInterval);
+                    document.getElementById("timerBoxContainer").classList.add("timer-alert");
+                    playBeep(400, 0.8, 'sawtooth'); // Bipe longo de término de tempo
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            document.getElementById("timerDisplay").innerText = 
+                `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+        }
+
+        function skipTimer() {
+            clearInterval(timerInterval);
+            timeLeft = 0;
+            document.getElementById("timerBoxContainer").classList.remove("timer-alert");
+            updateTimerDisplay();
+        }
+
+        function resetDistributionState() {
+            orbitalsOrder.forEach(o => userOrbitals[o.id] = 0);
+            document.getElementById("familyInput").value = "";
+            document.getElementById("qN").value = "";
+            document.getElementById("qL").value = "";
+            document.getElementById("qM").value = "";
+            document.getElementById("qS").value = "";
+            document.getElementById("feedbackMsg").innerText = "";
+            document.getElementById("timerBoxContainer").classList.remove("timer-alert");
+            updateView();
+        }
+
+        function resetDistribution() {
+            clearInterval(timerInterval);
+            resetDistributionState();
+            currentTargetElement = null;
+            document.getElementById("resSymbol").innerText = "--";
+            document.getElementById("resName").innerText = "Gire a roleta para começar!";
+            document.getElementById("resZ").innerText = "Z Alvo = --";
+            showAnswers = false;
+            document.getElementById("toggleBtn").innerText = "Ver Gabarito";
+        }
+
+        function checkStudentAnswer() {
+            if (!currentTargetElement) {
+                alert("Gire a roleta para sortear um elemento primeiro!");
+                return;
+            }
+
+            let totalZ = 0;
+            orbitalsOrder.forEach(o => totalZ += userOrbitals[o.id]);
+
+            const familyVal = document.getElementById("familyInput").value.trim().toLowerCase();
+            const qNVal = parseInt(document.getElementById("qN").value);
+            const qLVal = parseInt(document.getElementById("qL").value);
+            const qMVal = parseInt(document.getElementById("qM").value);
+            const qSVal = document.getElementById("qS").value.trim();
+
+            const correctFamily = currentTargetElement.family.toLowerCase();
+            const correctQ = currentTargetElement.q;
+
+            let errors = [];
+            if (totalZ !== currentTargetElement.z) errors.push(`Distribuição incorreta (Z atual: ${totalZ}, esperado: ${currentTargetElement.z})`);
+            if (!familyVal || !correctFamily.includes(familyVal)) errors.push(`Família incorreta.`);
+            if (qNVal !== correctQ.n || qLVal !== correctQ.l || qMVal !== correctQ.m || qSVal !== correctQ.s) {
+                errors.push(`Números quânticos incorretos.`);
+            }
+
+            const feedback = document.getElementById("feedbackMsg");
+            if (errors.length === 0) {
+                feedback.style.color = "var(--success-color)";
+                feedback.innerText = "🎉 Parabéns! Tudo correto!";
+                document.getElementById("resSymbol").innerText = currentTargetElement.symbol;
+                document.getElementById("resName").innerText = currentTargetElement.name;
+            } else {
+                feedback.style.color = "#d90429";
+                feedback.innerText = "❌ Revise: " + errors.join(" ");
+            }
+        }
+
+        function toggleDetails() {
+            if (!currentTargetElement) {
+                alert("Gire a roleta primeiro!");
+                return;
+            }
+            showAnswers = !showAnswers;
+            document.getElementById("toggleBtn").innerText = showAnswers ? "Ocultar Gabarito" : "Ver Gabarito";
+            
+            if (showAnswers) {
+                resetDistributionState();
+                let remainingZ = currentTargetElement.z;
+                orbitalsOrder.forEach(o => {
+                    let fill = Math.min(remainingZ, o.max);
+                    userOrbitals[o.id] = fill;
+                    remainingZ -= fill;
+                });
+                updateView();
+
+                document.getElementById("familyInput").value = currentTargetElement.family;
+                document.getElementById("qN").value = currentTargetElement.q.n;
+                document.getElementById("qL").value = currentTargetElement.q.l;
+                document.getElementById("qM").value = currentTargetElement.q.m;
+                document.getElementById("qS").value = currentTargetElement.q.s;
+
+                document.getElementById("resSymbol").innerText = currentTargetElement.symbol;
+                document.getElementById("resName").innerText = currentTargetElement.name;
+                document.getElementById("feedbackMsg").style.color = "var(--primary-color)";
+                document.getElementById("feedbackMsg").innerText = "💡 Gabarito carregado!";
+            } else {
+                resetDistributionState();
+            }
+        }
+
+        // Inicialização
+        renderPaulingTriangle();
+        selectLevel(1);
+    </script>
+</body>
+</html>

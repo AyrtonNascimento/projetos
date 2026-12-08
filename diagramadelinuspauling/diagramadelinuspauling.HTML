@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roleta de Pauling - Alquimia com o Prof. Ayrton</title>
+<meta name="claude:search" content="Jogo educativo de química sobre distribuição eletrônica pelo Diagrama de Linus Pauling. Uma roleta sorteia um elemento da tabela periódica e o aluno distribui os elétrons clicando nos subníveis, escolhe a família e os quatro números quânticos do elétron de diferenciação. Tem dicas, cronômetro, placar e resolução animada passo a passo com a Regra de Hund, em visual azul-marinho com detalhes em amarelo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy-950:#06152b; --navy-900:#0a1f3d; --navy-800:#0d2b52; --navy-700:#0d3b66; --navy-500:#2563a8;
+  --amber:#f7b32b; --orange:#f08a24; --cream:#fff8ec;
+  --ink:#10213a; --muted:#5d6e85; --line:#e3e9f2; --card:#ffffff; --soft:#f3f6fb;
+  --ok:#16a34a; --ok-bg:#e8f8ee; --bad:#dc2626; --bad-bg:#fdecec;
+  --s:#3b82f6; --p:#10b981; --d:#e5484d; --f:#8b5cf6;
+  --s-bg:#e8f1ff; --p-bg:#e3f8f0; --d-bg:#fdeced; --f-bg:#f1ecff;
+  --radius:18px;
+  --font-title:'Fredoka','Segoe UI Rounded','Segoe UI',system-ui,sans-serif;
+  --font-body:'Nunito','Segoe UI',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{
+  font-family:var(--font-body); color:var(--ink);
+  background:
+    radial-gradient(1200px 600px at 10% -10%, #1b4b85 0%, transparent 60%),
+    radial-gradient(900px 500px at 110% 10%, #3a2a6b 0%, transparent 55%),
+    linear-gradient(180deg,var(--navy-900),var(--navy-950));
+  background-attachment:fixed;
+  padding:18px 22px 28px;
+}
+body::before{ /* textura de "moléculas" */
+  content:""; position:fixed; inset:0; pointer-events:none; opacity:.07; z-index:0;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='104' viewBox='0 0 120 104'%3E%3Cg fill='none' stroke='%23fff' stroke-width='1.5'%3E%3Cpath d='M30 2 L58 18 L58 50 L30 66 L2 50 L2 18 Z'/%3E%3Cpath d='M90 54 L118 70 L118 102 M62 70 L90 54'/%3E%3C/g%3E%3Cg fill='%23fff'%3E%3Ccircle cx='30' cy='2' r='3'/%3E%3Ccircle cx='58' cy='50' r='3'/%3E%3Ccircle cx='90' cy='54' r='3'/%3E%3C/g%3E%3C/svg%3E");
+}
+.wrap{position:relative; z-index:1; max-width:1480px; margin:0 auto}
+button{font-family:inherit; cursor:pointer}
+button:focus-visible, select:focus-visible, .cell:focus-visible{outline:3px solid var(--amber); outline-offset:2px}
+[hidden]{display:none !important}
+
+/* ---------- Cabeçalho ---------- */
+.topbar{display:flex; align-items:center; gap:18px; flex-wrap:wrap; margin-bottom:18px}
+.brand{display:flex; align-items:center; gap:14px; flex:1 1 360px; min-width:0}
+.logo-box{background:#fff; border-radius:14px; padding:6px 10px; box-shadow:0 6px 18px rgba(0,0,0,.25); display:flex}
+.logo-box img{height:54px; display:block}
+.brand h1{font-family:var(--font-title); color:#fff; font-size:clamp(1.5rem,2.4vw,2.1rem); line-height:1.05; letter-spacing:.3px}
+.brand h1 span{color:var(--amber)}
+.brand p{color:#b9c8de; font-weight:700; font-size:.92rem; margin-top:3px}
+
+.levels{display:flex; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.14); border-radius:999px; padding:4px; gap:4px}
+.level-btn{border:0; background:transparent; color:#cfdbec; font-weight:800; padding:8px 14px; border-radius:999px; font-size:.88rem; line-height:1.1; text-align:center; transition:.2s}
+.level-btn small{display:block; font-weight:700; opacity:.75; font-size:.72rem}
+.level-btn:hover{color:#fff; background:rgba(255,255,255,.08)}
+.level-btn.active{background:var(--amber); color:var(--navy-900); box-shadow:0 4px 14px rgba(247,179,43,.4)}
+
+.score{display:flex; gap:8px; align-items:center}
+.stat{background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.14); color:#fff; border-radius:14px; padding:6px 12px; min-width:78px; text-align:center}
+.stat b{display:block; font-family:var(--font-title); font-size:1.3rem; line-height:1.1}
+.stat span{font-size:.7rem; color:#b9c8de; font-weight:800; text-transform:uppercase; letter-spacing:.5px}
+.stat.bump b{animation:bump .5s}
+@keyframes bump{40%{transform:scale(1.35); color:var(--amber)}}
+.icon-btn{width:42px; height:42px; border-radius:12px; border:1px solid rgba(255,255,255,.18); background:rgba(255,255,255,.08); color:#fff; font-size:1.15rem; font-weight:900; transition:.2s}
+.icon-btn:hover{background:rgba(255,255,255,.18)}
+
+/* ---------- Layout ---------- */
+.layout{display:grid; grid-template-columns:minmax(0,1.3fr) minmax(360px,1fr); gap:20px; align-items:start}
+@media (max-width:1080px){ .layout{grid-template-columns:1fr} }
+.card{background:var(--card); border-radius:var(--radius); box-shadow:0 18px 40px rgba(0,0,0,.28); padding:20px}
+.card-head{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap}
+.card-head h2{font-family:var(--font-title); font-size:1.3rem; color:var(--navy-700)}
+.legend{display:flex; gap:6px; flex-wrap:wrap}
+.legend span{font-size:.78rem; font-weight:800; padding:3px 9px; border-radius:999px; color:#fff}
+.legend .s{background:var(--s)} .legend .p{background:var(--p)} .legend .d{background:var(--d)} .legend .f{background:var(--f)}
+.howto{font-size:.85rem; color:var(--muted); font-weight:700; margin:6px 0 4px}
+.howto kbd{background:var(--soft); border:1px solid var(--line); border-bottom-width:2px; border-radius:6px; padding:0 5px; font-family:inherit; font-size:.78rem}
+
+/* ---------- Diagrama ---------- */
+.diagram-fit{position:relative; width:100%; overflow:hidden}
+.diagram{position:absolute; left:50%; top:0; transform-origin:top center}
+.diagram svg{position:absolute; inset:0; overflow:visible}
+.arrow{stroke:#c9d4e3; stroke-width:3; stroke-linecap:round; fill:none; transition:stroke .3s, stroke-width .3s}
+.arrow.lit{stroke:var(--orange); stroke-width:4}
+.arrow-head{fill:#c9d4e3; transition:fill .3s}
+.arrow-head.lit{fill:var(--orange)}
+.layer-lbl{position:absolute; width:56px; text-align:center; font-family:var(--font-title); color:var(--navy-700); line-height:1}
+.layer-lbl b{display:block; font-size:1.35rem}
+.layer-lbl small{font-size:.72rem; color:var(--muted); font-weight:700; font-family:var(--font-body)}
+
+.cell{position:absolute; border-radius:12px; border:2px solid; background:#fff; padding:5px 7px 6px; text-align:left; user-select:none;
+  display:flex; flex-direction:column; justify-content:space-between; transition:transform .15s, box-shadow .2s, background .2s; font-family:var(--font-body)}
+.cell:hover{transform:translateY(-2px); box-shadow:0 6px 14px rgba(16,33,58,.18)}
+.cell:active{transform:scale(.96)}
+.cell.s{border-color:var(--s); --c:var(--s); --cbg:var(--s-bg)}
+.cell.p{border-color:var(--p); --c:var(--p); --cbg:var(--p-bg)}
+.cell.d{border-color:var(--d); --c:var(--d); --cbg:var(--d-bg)}
+.cell.f{border-color:var(--f); --c:var(--f); --cbg:var(--f-bg)}
+.cell .lbl{font-family:var(--font-title); font-weight:700; font-size:1.25rem; color:var(--c); line-height:1}
+.cell .lbl sup{font-size:.8rem; margin-left:1px}
+.cell .cnt{font-size:.7rem; font-weight:800; color:var(--muted)}
+.cell .bar{height:5px; border-radius:4px; background:var(--cbg); overflow:hidden}
+.cell .bar i{display:block; height:100%; width:0; background:var(--c); transition:width .2s}
+.cell .ord{position:absolute; top:-9px; right:-9px; width:20px; height:20px; border-radius:50%; background:var(--navy-700); color:#fff; font-size:.68rem; font-weight:900; display:grid; place-items:center; box-shadow:0 2px 5px rgba(0,0,0,.2)}
+.hide-order .cell .ord{display:none}
+.cell .minus{position:absolute; bottom:-9px; right:-9px; width:22px; height:22px; border-radius:50%; background:#fff; border:2px solid var(--c); color:var(--c); font-weight:900; font-size:.9rem; line-height:16px; text-align:center; display:none}
+.cell.partial .minus, .cell.full .minus{display:block}
+.locked .cell .minus{display:none !important}
+.cell.partial{background:var(--cbg)}
+.cell.full{background:var(--c); }
+.cell.full .lbl, .cell.full .cnt{color:#fff}
+.cell.full .bar{background:rgba(255,255,255,.35)} .cell.full .bar i{background:#fff}
+.cell.current{animation:glow .5s ease-in-out infinite alternate}
+@keyframes glow{to{box-shadow:0 0 0 6px rgba(240,138,36,.45)}}
+.cell.wrong{box-shadow:0 0 0 4px var(--bad) !important}
+.cell.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.locked .cell{cursor:default}
+.locked .cell:hover{transform:none; box-shadow:none}
+
+/* ---------- Barra de configuração ---------- */
+.config-bar{background:var(--soft); border:1px solid var(--line); border-radius:14px; padding:10px 14px; margin-top:6px}
+.config-top{display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap}
+.mini-title{font-size:.72rem; text-transform:uppercase; letter-spacing:.8px; color:var(--muted); font-weight:900}
+.config-str{font-family:var(--font-title); font-size:1.25rem; font-weight:600; margin-top:4px; min-height:1.6em; word-break:break-word; line-height:1.45}
+.config-str .t-s{color:var(--s)} .config-str .t-p{color:var(--p)} .config-str .t-d{color:var(--d)} .config-str .t-f{color:var(--f)}
+.config-str .empty{color:#a3b0c2; font-family:var(--font-body); font-size:.95rem; font-weight:700}
+.layers{display:flex; gap:5px; flex-wrap:wrap}
+.layers span{background:#fff; border:1px solid var(--line); border-radius:8px; padding:2px 7px; font-size:.78rem; font-weight:800; color:var(--navy-700)}
+
+/* ---------- Professor ---------- */
+.prof{display:flex; align-items:flex-end; gap:12px; margin-top:14px}
+.prof img{height:110px; flex-shrink:0; filter:drop-shadow(0 6px 8px rgba(0,0,0,.15))}
+.prof img.talk{animation:talk .45s}
+@keyframes talk{30%{transform:translateY(-6px) rotate(-2deg)}}
+.bubble{position:relative; background:var(--cream); border:2px solid #f4d9a8; border-radius:16px; padding:12px 14px; font-weight:700; font-size:.95rem; line-height:1.4; flex:1; margin-bottom:22px}
+.bubble::before{content:""; position:absolute; left:-11px; bottom:14px; border:10px solid transparent; border-right-color:#f4d9a8; border-left:0}
+.bubble::after{content:""; position:absolute; left:-8px; bottom:15px; border:9px solid transparent; border-right-color:var(--cream); border-left:0}
+.bubble.warn{background:#fff1f0; border-color:#f7c4bf}
+.bubble.warn::before{border-right-color:#f7c4bf} .bubble.warn::after{border-right-color:#fff1f0}
+.bubble.good{background:#ecfbf1; border-color:#b8e8c9}
+.bubble.good::before{border-right-color:#b8e8c9} .bubble.good::after{border-right-color:#ecfbf1}
+.bubble b{color:var(--navy-700)}
+
+/* ---------- Resolução ---------- */
+.resolution{margin-top:16px; border-top:2px dashed var(--line); padding-top:14px}
+.resolution h3{font-family:var(--font-title); color:var(--navy-700); font-size:1.2rem; margin-bottom:10px; display:flex; align-items:center; gap:8px}
+.res-step{display:grid; grid-template-columns:32px 1fr; gap:10px; margin-bottom:14px}
+.res-num{width:32px; height:32px; border-radius:50%; background:var(--navy-700); color:#fff; font-family:var(--font-title); display:grid; place-items:center; font-weight:700}
+.res-step h4{font-size:.95rem; margin-bottom:4px}
+.res-step p{font-size:.92rem; color:#33445c; line-height:1.45}
+.res-config{font-family:var(--font-title); font-size:1.15rem; line-height:1.5}
+.res-config .t-s{color:var(--s)} .res-config .t-p{color:var(--p)} .res-config .t-d{color:var(--d)} .res-config .t-f{color:var(--f)}
+.orbitals{display:flex; gap:6px; margin:8px 0 2px; flex-wrap:wrap}
+.orb{text-align:center}
+.orb .box{width:44px; height:44px; border:2px solid var(--navy-700); border-radius:8px; display:flex; align-items:center; justify-content:center; gap:3px; font-size:1.35rem; font-weight:900; color:var(--navy-700); background:#fff}
+.orb .box .diff{color:var(--orange); animation:blink 1s infinite alternate}
+@keyframes blink{to{opacity:.35}}
+.orb small{display:block; font-weight:800; font-size:.78rem; color:var(--muted); margin-top:3px}
+.qn-table{display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:6px}
+.qn-cell{background:var(--soft); border-radius:12px; padding:8px; text-align:center; border:1px solid var(--line)}
+.qn-cell b{display:block; font-family:var(--font-title); font-size:1.4rem; color:var(--navy-700)}
+.qn-cell span{font-size:.75rem; font-weight:800; color:var(--muted)}
+.note{background:#fff7e6; border:1px solid #f6dca5; border-radius:12px; padding:10px 12px; font-size:.86rem; font-weight:600; color:#6b4a0c; margin-top:6px}
+
+/* ---------- Painel do desafio ---------- */
+.spin-btn{width:100%; border:0; border-radius:16px; padding:16px; font-family:var(--font-title); font-size:1.35rem; font-weight:700; color:var(--navy-900);
+  background:linear-gradient(135deg,#ffd35c,var(--amber) 50%,var(--orange)); box-shadow:0 8px 0 #c76a12, 0 14px 24px rgba(240,138,36,.35); transition:transform .1s, box-shadow .1s}
+.spin-btn:hover{filter:brightness(1.05)}
+.spin-btn:active{transform:translateY(6px); box-shadow:0 2px 0 #c76a12, 0 6px 12px rgba(240,138,36,.35)}
+.target-row{display:flex; gap:14px; margin:20px 0 14px; align-items:stretch}
+
+.tile{position:relative; width:150px; flex-shrink:0; border-radius:16px; padding:10px 12px; color:#fff; text-align:center;
+  background:linear-gradient(160deg,var(--navy-500),var(--navy-700)); box-shadow:inset 0 -6px 0 rgba(0,0,0,.15); transition:background .5s}
+.tile .z{position:absolute; top:8px; left:11px; font-weight:900; font-size:1rem; opacity:.9}
+.tile .sym{font-family:var(--font-title); font-size:3.6rem; font-weight:700; line-height:1; margin-top:16px}
+.tile .nm{font-weight:800; font-size:1rem; margin-top:4px}
+.tile .fam{font-size:.7rem; font-weight:800; opacity:.9; margin-top:4px; min-height:1em}
+.tile.pop{animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{0%{transform:scale(.6)}100%{transform:scale(1)}}
+
+.target-info{flex:1; display:flex; flex-direction:column; gap:10px; min-width:0}
+.timer{display:flex; align-items:center; gap:12px; background:var(--navy-900); color:#fff; border-radius:14px; padding:8px 12px}
+.timer svg{width:58px; height:58px; transform:rotate(-90deg); flex-shrink:0}
+.timer .track{stroke:rgba(255,255,255,.15)} .timer .prog{stroke:var(--amber); transition:stroke-dashoffset 1s linear, stroke .3s}
+.timer .time{font-family:var(--font-title); font-size:1.7rem; font-weight:600; line-height:1}
+.timer .time-lbl{font-size:.68rem; text-transform:uppercase; letter-spacing:.8px; color:#b9c8de; font-weight:800}
+.timer .pause{margin-left:auto; border:0; border-radius:10px; background:rgba(255,255,255,.12); color:#fff; width:38px; height:38px; font-size:1rem}
+.timer.alert{background:var(--bad); animation:alarm .5s infinite alternate}
+.timer.alert .prog{stroke:#fff}
+@keyframes alarm{to{transform:scale(1.03)}}
+.count-box{background:var(--soft); border:1px solid var(--line); border-radius:14px; padding:8px 12px}
+.count-box .row{display:flex; justify-content:space-between; font-weight:800; font-size:.9rem}
+.count-box .row b{font-family:var(--font-title); font-size:1.2rem}
+.prog-bar{height:10px; background:#e4eaf3; border-radius:999px; overflow:hidden; margin-top:6px}
+.prog-bar i{display:block; height:100%; width:0; background:linear-gradient(90deg,var(--s),var(--p)); border-radius:999px; transition:width .25s, background .3s}
+.prog-bar.over i{background:var(--bad)}
+.prog-bar.done i{background:var(--ok)}
+
+.step{border:1px solid var(--line); border-radius:14px; padding:12px 14px; margin-bottom:10px; transition:border-color .3s, background .3s}
+.step-head{display:flex; align-items:center; gap:10px; margin-bottom:8px}
+.step-num{width:26px; height:26px; border-radius:50%; background:var(--navy-700); color:#fff; display:grid; place-items:center; font-weight:900; font-size:.85rem; flex-shrink:0}
+.step-head h3{font-size:1rem; font-weight:900; color:var(--navy-700)}
+.step-head .tag{margin-left:auto; font-size:.72rem; font-weight:900; padding:3px 8px; border-radius:999px; background:var(--soft); color:var(--muted)}
+.step.ok{border-color:#9ddcb3; background:var(--ok-bg)} .step.ok .step-num{background:var(--ok)}
+.step.bad{border-color:#f3b1b1; background:var(--bad-bg)} .step.bad .step-num{background:var(--bad)}
+.step p.sub{font-size:.85rem; color:var(--muted); font-weight:700}
+select{width:100%; padding:10px 12px; border-radius:12px; border:2px solid var(--line); font-family:inherit; font-size:.95rem; font-weight:700; color:var(--ink); background:#fff}
+.qrow{display:grid; grid-template-columns:118px 1fr; align-items:center; gap:8px; padding:5px 0}
+.qrow + .qrow{border-top:1px dashed var(--line)}
+.qname{font-weight:900; font-size:.9rem; line-height:1.1}
+.qname small{display:block; font-weight:700; font-size:.72rem; color:var(--muted)}
+.chips{display:flex; gap:5px; flex-wrap:wrap}
+.chip{min-width:38px; height:36px; padding:0 8px; border-radius:10px; border:2px solid var(--line); background:#fff; font-weight:900; font-size:.95rem; color:var(--ink); transition:.15s}
+.chip:hover{border-color:var(--navy-500)}
+.chip.sel{background:var(--navy-700); border-color:var(--navy-700); color:#fff; transform:translateY(-1px)}
+.chip.right{background:var(--ok); border-color:var(--ok); color:#fff}
+.chip.miss{background:var(--bad); border-color:var(--bad); color:#fff}
+.chip.answer{border-color:var(--ok); color:var(--ok); border-style:dashed}
+.chip:disabled{cursor:default}
+.qrow.bad .qname{color:var(--bad)} .qrow.ok .qname{color:var(--ok)}
+
+.verify-btn{width:100%; border:0; border-radius:14px; padding:14px; font-weight:900; font-size:1.08rem; color:#fff; background:var(--ok); box-shadow:0 5px 0 #0f7a36; margin-top:4px; transition:transform .1s, box-shadow .1s}
+.verify-btn:active{transform:translateY(4px); box-shadow:0 1px 0 #0f7a36}
+.verify-btn.next{background:var(--navy-700); box-shadow:0 5px 0 var(--navy-900)}
+.verify-btn:disabled{background:#b7c2d1; box-shadow:0 5px 0 #97a3b4; cursor:not-allowed}
+.result{margin-top:12px; border-radius:14px; padding:12px 14px; font-weight:700; font-size:.92rem; line-height:1.45}
+.result.win{background:linear-gradient(135deg,#e9fbef,#fff7e0); border:2px solid #a7e3bd}
+.result.partial{background:#fff7e6; border:2px solid #f3d28a}
+.result.lose{background:var(--bad-bg); border:2px solid #f3b1b1}
+.result h4{font-family:var(--font-title); font-size:1.2rem; margin-bottom:4px}
+.result ul{list-style:none; margin-top:6px}
+.result li{padding:2px 0}
+.pts{font-family:var(--font-title); font-size:1.6rem; color:var(--navy-700); float:right}
+
+.tools{display:flex; gap:8px; margin-top:12px}
+.tool{flex:1; border:2px solid var(--line); background:#fff; border-radius:12px; padding:9px 6px; font-weight:900; font-size:.85rem; color:var(--navy-700); transition:.15s}
+.tool:hover{border-color:var(--navy-500); background:var(--soft)}
+.tool.armed{border-color:var(--bad); color:var(--bad); background:var(--bad-bg)}
+.tool:disabled{opacity:.45; cursor:not-allowed}
+.hint-box{background:var(--cream); border:2px solid #f4d9a8; border-radius:12px; padding:10px 12px; margin-top:10px; font-size:.9rem; font-weight:700}
+.hint-box div + div{margin-top:6px; padding-top:6px; border-top:1px dashed #f0d39b}
+
+footer{color:#8ea3c0; text-align:center; font-size:.82rem; font-weight:700; margin-top:22px}
+
+/* ---------- Modais ---------- */
+.modal{position:fixed; inset:0; background:rgba(4,14,30,.78); backdrop-filter:blur(4px); display:grid; grid-template-columns:minmax(0,1fr); place-items:center; z-index:100; opacity:0; visibility:hidden; transition:.25s; padding:16px}
+.modal.open{opacity:1; visibility:visible}
+.modal-card{background:#fff; border-radius:24px; padding:26px; width:min(560px,100%); max-height:90vh; overflow:auto; transform:scale(.9) translateY(10px); transition:transform .3s cubic-bezier(.2,1.4,.4,1); position:relative}
+.modal.open .modal-card{transform:none}
+.modal-card h2{font-family:var(--font-title); color:var(--navy-700); font-size:1.5rem; margin-bottom:12px}
+.close-x{position:absolute; top:14px; right:14px; width:36px; height:36px; border-radius:50%; border:0; background:var(--soft); font-size:1.1rem; font-weight:900; color:var(--muted)}
+
+.roulette-card{text-align:center; width:min(420px,100%); background:linear-gradient(180deg,#fff,#fff8ec); border:4px solid var(--amber)}
+.roulette-tag{font-weight:900; text-transform:uppercase; letter-spacing:1.5px; color:var(--orange); font-size:.8rem}
+.roulette-stage{position:relative; margin:18px auto 10px; width:190px; height:210px}
+.roulette-stage::before{content:""; position:absolute; inset:-14px; border-radius:30px; background:conic-gradient(from 0deg, var(--s), var(--p), var(--d), var(--f), var(--s)); filter:blur(14px); opacity:.55; animation:spin 2s linear infinite}
+.roulette-stage.done::before{animation-duration:6s; opacity:.35}
+@keyframes spin{to{transform:rotate(360deg)}}
+.roulette-stage .tile{width:100%; height:100%; position:relative; display:flex; flex-direction:column; justify-content:center}
+.roulette-stage .tile .sym{font-size:5rem; margin-top:0}
+.roulette-stage .tile .nm{font-size:1.25rem}
+.roulette-stage .tile .z{font-size:1.2rem}
+.roulette-msg{font-weight:800; color:var(--muted); min-height:1.4em}
+.big-btn{border:0; border-radius:999px; padding:14px 34px; font-family:var(--font-title); font-size:1.2rem; font-weight:700; color:#fff; background:var(--navy-700); box-shadow:0 6px 0 var(--navy-900); margin-top:12px}
+.big-btn:active{transform:translateY(4px); box-shadow:0 2px 0 var(--navy-900)}
+
+.help h3{font-family:var(--font-title); color:var(--navy-700); font-size:1.08rem; margin:16px 0 6px}
+.help p, .help li{font-size:.92rem; line-height:1.5; color:#33445c}
+.help ul{padding-left:20px}
+.help table{width:100%; border-collapse:collapse; font-size:.88rem; margin-top:4px}
+.help th, .help td{border:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top}
+.help th{background:var(--soft); color:var(--navy-700)}
+.pill{display:inline-block; padding:1px 8px; border-radius:999px; color:#fff; font-weight:900; font-size:.8rem}
+.pill.s{background:var(--s)} .pill.p{background:var(--p)} .pill.d{background:var(--d)} .pill.f{background:var(--f)}
+
+.set-row{display:flex; justify-content:space-between; align-items:center; gap:12px; padding:12px 0; border-bottom:1px solid var(--line)}
+.set-row:last-of-type{border-bottom:0}
+.set-row strong{display:block; font-size:.95rem}
+.set-row span{font-size:.8rem; color:var(--muted); font-weight:700}
+.switch{width:52px; height:30px; border-radius:999px; border:0; background:#cdd6e3; position:relative; transition:.2s; flex-shrink:0}
+.switch::after{content:""; position:absolute; top:3px; left:3px; width:24px; height:24px; border-radius:50%; background:#fff; transition:.2s; box-shadow:0 2px 4px rgba(0,0,0,.2)}
+.switch.on{background:var(--ok)} .switch.on::after{left:25px}
+.danger{border:2px solid #f3b1b1; color:var(--bad); background:#fff; border-radius:12px; padding:9px 14px; font-weight:900}
+
+/* ---------- Confete ---------- */
+.confetti{position:fixed; top:-12px; width:10px; height:14px; z-index:200; pointer-events:none; animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+
+@media (max-width:560px){
+  body{padding:12px}
+  .card{padding:14px}
+  .target-row{flex-direction:column}
+  .tile{width:100%}
+  .qrow{grid-template-columns:1fr}
+  .prof img{height:80px}
+  .score .stat{min-width:64px; padding:5px 8px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ===== Cabeçalho ===== -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-box"><img src="logoquimica.jpg" alt="Alquimia com o Prof. Ayrton" onerror="this.parentElement.style.display='none'"></div>
+      <div>
+        <h1>Roleta de <span>Pauling</span></h1>
+        <p>Distribuição eletrônica · Famílias · Números quânticos</p>
+      </div>
+    </div>
+    <nav class="levels" aria-label="Nível">
+      <button class="level-btn active" data-level="1">Nível 1<small>Z 1 – 50</small></button>
+      <button class="level-btn" data-level="2">Nível 2<small>Z 51 – 80</small></button>
+      <button class="level-btn" data-level="3">Nível 3<small>Z 81 – 118</small></button>
+    </nav>
+    <div class="score">
+      <div class="stat" id="statScore"><b id="scoreVal">0</b><span>Pontos</span></div>
+      <div class="stat" id="statStreak"><b id="streakVal">0</b><span>Sequência</span></div>
+      <div class="stat"><b id="roundVal">0/0</b><span>Acertos</span></div>
+      <button class="icon-btn" id="btnHelp" title="Relembre a teoria" aria-label="Ajuda">?</button>
+      <button class="icon-btn" id="btnSettings" title="Configurações" aria-label="Configurações">⚙</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- ===== Diagrama ===== -->
+    <section class="card">
+      <div class="card-head">
+        <h2>Diagrama de Linus Pauling</h2>
+        <div class="legend"><span class="s">s · 2</span><span class="p">p · 6</span><span class="d">d · 10</span><span class="f">f · 14</span></div>
+      </div>
+      <p class="howto">Clique no subnível para <b>adicionar</b> um elétron · <kbd>botão direito</kbd> ou <b>−</b> para remover · siga as setas na ordem dos números ①②③…</p>
+
+      <div class="diagram-fit" id="diagramFit">
+        <div class="diagram" id="diagram"><svg id="arrows" aria-hidden="true"></svg></div>
+      </div>
+
+      <div class="config-bar">
+        <div class="config-top">
+          <span class="mini-title">Sua distribuição (ordem energética)</span>
+          <div class="layers" id="layersStr"></div>
+        </div>
+        <div class="config-str" id="configStr"></div>
+      </div>
+
+      <div class="prof">
+        <img src="seu-avatar.png" alt="Prof. Ayrton" id="profImg" onerror="this.style.display='none'">
+        <div class="bubble" id="bubble"></div>
+      </div>
+
+      <div class="resolution" id="resolution" hidden></div>
+    </section>
+
+    <!-- ===== Desafio ===== -->
+    <section class="card">
+      <button class="spin-btn" id="btnSpin">🎡 Girar a roleta</button>
+
+      <div class="target-row">
+        <div class="tile" id="targetTile">
+          <span class="z" id="tZ"></span>
+          <div class="sym" id="tSym">?</div>
+          <div class="nm" id="tName">Gire a roleta</div>
+          <div class="fam" id="tFam"></div>
+        </div>
+        <div class="target-info">
+          <div class="timer" id="timer">
+            <svg viewBox="0 0 60 60"><circle class="track" cx="30" cy="30" r="25" fill="none" stroke-width="6"/>
+              <circle class="prog" id="timerProg" cx="30" cy="30" r="25" fill="none" stroke-width="6" stroke-linecap="round" stroke-dasharray="157.08" stroke-dashoffset="0"/></svg>
+            <div><div class="time-lbl">Tempo</div><div class="time" id="timeVal">04:00</div></div>
+            <button class="pause" id="btnPause" title="Pausar / continuar" aria-label="Pausar">⏸</button>
+          </div>
+          <div class="count-box">
+            <div class="row"><span>Elétrons distribuídos</span><span><b id="eCount">0</b> / <b id="eTarget">–</b></span></div>
+            <div class="prog-bar" id="eBar"><i></i></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step" id="step1">
+        <div class="step-head"><span class="step-num">1</span><h3>Distribua os elétrons no diagrama</h3><span class="tag" id="tag1">40 pts</span></div>
+        <p class="sub">Preencha cada subnível até a capacidade máxima antes de seguir para o próximo.</p>
+      </div>
+
+      <div class="step" id="step2">
+        <div class="step-head"><span class="step-num">2</span><h3>Família / grupo</h3><span class="tag" id="tag2">20 pts</span></div>
+        <select id="familySel" aria-label="Família">
+          <option value="">Escolha a família…</option>
+        </select>
+      </div>
+
+      <div class="step" id="step3">
+        <div class="step-head"><span class="step-num">3</span><h3>Números quânticos</h3><span class="tag" id="tag3">40 pts</span></div>
+        <p class="sub">Do <b>elétron de diferenciação</b> (o último elétron distribuído).</p>
+        <div class="qrow" id="qrow-n"><div class="qname">n <small>principal</small></div><div class="chips" id="chips-n"></div></div>
+        <div class="qrow" id="qrow-l"><div class="qname">ℓ <small>secundário</small></div><div class="chips" id="chips-l"></div></div>
+        <div class="qrow" id="qrow-m"><div class="qname">m<sub>ℓ</sub> <small>magnético</small></div><div class="chips" id="chips-m"></div></div>
+        <div class="qrow" id="qrow-s"><div class="qname">m<sub>s</sub> <small>spin</small></div><div class="chips" id="chips-s"></div></div>
+      </div>
+
+      <button class="verify-btn" id="btnVerify" disabled>Verificar resposta</button>
+      <div class="result" id="result" hidden></div>
+
+      <div class="tools">
+        <button class="tool" id="btnHint" disabled>💡 Dica <small>(−10)</small></button>
+        <button class="tool" id="btnSolve" disabled>📖 Resolução</button>
+        <button class="tool" id="btnClear" disabled>↺ Limpar</button>
+      </div>
+      <div class="hint-box" id="hintBox" hidden></div>
+    </section>
+  </main>
+
+  <footer>Ferramenta interativa de Química · Alquimia com o Prof. Ayrton · A química que aprova!</footer>
+</div>
+
+<!-- ===== Modal: Roleta ===== -->
+<div class="modal" id="rouletteModal" role="dialog" aria-modal="true" aria-label="Roleta">
+  <div class="modal-card roulette-card">
+    <div class="roulette-tag" id="rTag">Roleta · Nível 1</div>
+    <div class="roulette-stage" id="rStage">
+      <div class="tile" id="rTile"><span class="z" id="rZ"></span><div class="sym" id="rSym">?</div><div class="nm" id="rName"></div></div>
+    </div>
+    <div class="roulette-msg" id="rMsg">Sorteando…</div>
+    <button class="big-btn" id="btnStart" hidden>Começar desafio!</button>
+  </div>
+</div>
+
+<!-- ===== Modal: Ajuda ===== -->
+<div class="modal" id="helpModal" role="dialog" aria-modal="true" aria-label="Relembre a teoria">
+  <div class="modal-card help" style="width:min(720px,100%)">
+    <button class="close-x" data-close aria-label="Fechar">✕</button>
+    <h2>📚 Relembre antes de jogar</h2>
+
+    <h3>Como jogar</h3>
+    <ul>
+      <li>Escolha o nível e <b>gire a roleta</b> para sortear um elemento.</li>
+      <li>Distribua os elétrons no diagrama: <b>clique</b> para adicionar, <b>botão direito</b> ou <b>−</b> para remover.</li>
+      <li>Escolha a <b>família</b> e os <b>4 números quânticos</b> do elétron de diferenciação.</li>
+      <li>Pontuação: distribuição 40 · família 20 · cada número quântico 10 · bônus de tempo até 20. Cada dica custa 10. Ver a resolução antes de verificar zera a rodada.</li>
+    </ul>
+
+    <h3>Diagrama de Linus Pauling</h3>
+    <p>Os subníveis são preenchidos em <b>ordem crescente de energia</b>, seguindo as setas diagonais:<br>
+    <b>1s → 2s → 2p → 3s → 3p → 4s → 3d → 4p → 5s → 4d → 5p → 6s → 4f → 5d → 6p → 7s → 5f → 6d → 7p</b></p>
+    <p>Capacidade: <span class="pill s">s = 2</span> <span class="pill p">p = 6</span> <span class="pill d">d = 10</span> <span class="pill f">f = 14</span></p>
+    <p>Camadas: K (n=1), L (2), M (3), N (4), O (5), P (6), Q (7).</p>
+
+    <h3>Princípio de Pauli e Regra de Hund</h3>
+    <ul>
+      <li><b>Pauli:</b> cada orbital comporta no máximo 2 elétrons, com spins opostos (↑↓).</li>
+      <li><b>Hund:</b> num subnível, primeiro coloca-se <b>um elétron em cada orbital</b> (todos ↑), da esquerda para a direita; só depois se completa com ↓.</li>
+    </ul>
+
+    <h3>Os 4 números quânticos</h3>
+    <table>
+      <tr><th>Número</th><th>O que indica</th><th>Valores</th></tr>
+      <tr><td><b>n</b> principal</td><td>Nível (camada) do elétron</td><td>1 a 7 (K a Q)</td></tr>
+      <tr><td><b>ℓ</b> secundário (azimutal)</td><td>Subnível</td><td>s = 0 · p = 1 · d = 2 · f = 3</td></tr>
+      <tr><td><b>m<sub>ℓ</sub></b> magnético</td><td>Orbital dentro do subnível</td><td>de −ℓ a +ℓ (caixinhas da esquerda para a direita)</td></tr>
+      <tr><td><b>m<sub>s</sub></b> spin</td><td>Sentido de rotação do elétron</td><td id="helpSpin">↑ = +½ · ↓ = −½</td></tr>
+    </table>
+    <p style="margin-top:6px">O <b>elétron de diferenciação</b> é o último elétron colocado na distribuição (no subnível mais energético).</p>
+
+    <h3>Família pelo subnível final</h3>
+    <table>
+      <tr><th>Termina em…</th><th>Família</th></tr>
+      <tr><td>ns¹</td><td>1 · Metais Alcalinos</td></tr>
+      <tr><td>ns²</td><td>2 · Metais Alcalino-Terrosos (He: gás nobre)</td></tr>
+      <tr><td>np¹ … np⁶</td><td>13 · Boro · 14 · Carbono · 15 · Nitrogênio · 16 · Calcogênios · 17 · Halogênios · 18 · Gases Nobres</td></tr>
+      <tr><td>(n−1)d</td><td>3–12 · Metais de Transição</td></tr>
+      <tr><td>4f / 5f</td><td>Lantanídeos / Actinídeos (transição interna)</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ===== Modal: Configurações ===== -->
+<div class="modal" id="settingsModal" role="dialog" aria-modal="true" aria-label="Configurações">
+  <div class="modal-card">
+    <button class="close-x" data-close aria-label="Fechar">✕</button>
+    <h2>⚙ Configurações</h2>
+    <div class="set-row"><div><strong>Tempo por rodada</strong><span>Alerta sonoro nos 5 segundos finais</span></div><div class="chips" id="setTime"></div></div>
+    <div class="set-row"><div><strong>Convenção de spin</strong><span>Valor do 1º elétron de cada orbital (↑)</span></div><div class="chips" id="setSpin"></div></div>
+    <div class="set-row"><div><strong>Dicas ao vivo do professor</strong><span>Avisa quando a ordem do diagrama é desrespeitada</span></div><button class="switch" id="setLive" aria-label="Dicas ao vivo"></button></div>
+    <div class="set-row"><div><strong>Mostrar números da ordem</strong><span>Os círculos ①②③ nos subníveis</span></div><button class="switch" id="setOrder" aria-label="Mostrar ordem"></button></div>
+    <div class="set-row"><div><strong>Sons</strong><span>Cliques, acertos e alarme</span></div><button class="switch" id="setSound" aria-label="Sons"></button></div>
+    <div class="set-row"><div><strong>Placar</strong><span>Zera pontos, sequência e acertos</span></div><button class="danger" id="btnResetScore">Zerar placar</button></div>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   DADOS
+   ========================================================= */
+const SYMBOLS = "H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe Cs Ba La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu Hf Ta W Re Os Ir Pt Au Hg Tl Pb Bi Po At Rn Fr Ra Ac Th Pa U Np Pu Am Cm Bk Cf Es Fm Md No Lr Rf Db Sg Bh Hs Mt Ds Rg Cn Nh Fl Mc Lv Ts Og".split(" ");
+const NAMES = ("Hidrogênio,Hélio,Lítio,Berílio,Boro,Carbono,Nitrogênio,Oxigênio,Flúor,Neônio,Sódio,Magnésio,Alumínio,Silício,Fósforo,Enxofre,Cloro,Argônio,Potássio,Cálcio," +
+  "Escândio,Titânio,Vanádio,Cromo,Manganês,Ferro,Cobalto,Níquel,Cobre,Zinco,Gálio,Germânio,Arsênio,Selênio,Bromo,Criptônio,Rubídio,Estrôncio,Ítrio,Zircônio," +
+  "Nióbio,Molibdênio,Tecnécio,Rutênio,Ródio,Paládio,Prata,Cádmio,Índio,Estanho,Antimônio,Telúrio,Iodo,Xenônio,Césio,Bário,Lantânio,Cério,Praseodímio,Neodímio," +
+  "Promécio,Samário,Európio,Gadolínio,Térbio,Disprósio,Hólmio,Érbio,Túlio,Itérbio,Lutécio,Háfnio,Tântalo,Tungstênio,Rênio,Ósmio,Irídio,Platina,Ouro,Mercúrio," +
+  "Tálio,Chumbo,Bismuto,Polônio,Ástato,Radônio,Frâncio,Rádio,Actínio,Tório,Protactínio,Urânio,Netúnio,Plutônio,Amerício,Cúrio,Berquélio,Califórnio,Einstênio,Férmio," +
+  "Mendelévio,Nobélio,Laurêncio,Rutherfórdio,Dúbnio,Seabórgio,Bóhrio,Hássio,Meitnério,Darmstádio,Roentgênio,Copernício,Nihônio,Fleróvio,Moscóvio,Livermório,Tenessino,Oganessônio").split(",");
+
+const FAMILIES = {
+  alc:   {label:"Metais Alcalinos (grupo 1)",            color:"#e5484d"},
+  alct:  {label:"Metais Alcalino-Terrosos (grupo 2)",    color:"#f08a24"},
+  trans: {label:"Metais de Transição (grupos 3 a 12)",   color:"#d6409f"},
+  lant:  {label:"Lantanídeos (transição interna)",       color:"#8b5cf6"},
+  act:   {label:"Actinídeos (transição interna)",        color:"#6d4bd8"},
+  boro:  {label:"Família do Boro (grupo 13)",            color:"#0ea5a4"},
+  carb:  {label:"Família do Carbono (grupo 14)",         color:"#0f9f6e"},
+  nitro: {label:"Família do Nitrogênio (grupo 15)",      color:"#2b8a3e"},
+  calc:  {label:"Calcogênios (grupo 16)",                color:"#2563eb"},
+  halo:  {label:"Halogênios (grupo 17)",                 color:"#0891b2"},
+  nobre: {label:"Gases Nobres (grupo 18)",               color:"#7c3aed"},
+  hidro: {label:"Hidrogênio (não pertence a nenhuma família)", color:"#475569"}
+};
+const FAMILY_ORDER = ["alc","alct","trans","lant","act","boro","carb","nitro","calc","halo","nobre","hidro"];
+
+const ROWS  = [["1s"],["2s","2p"],["3s","3p","3d"],["4s","4p","4d","4f"],["5s","5p","5d","5f"],["6s","6p","6d"],["7s","7p"]];
+const ORDER = ["1s","2s","2p","3s","3p","4s","3d","4p","5s","4d","5p","6s","4f","5d","6p","7s","5f","6d","7p"];
+const CAP = {s:2,p:6,d:10,f:14}, LV = {s:0,p:1,d:2,f:3};
+const LAYERS = ["K","L","M","N","O","P","Q"];
+const RANGES = {1:[1,50],2:[51,80],3:[81,118]};
+// Elementos cuja configuração real difere da prevista pelo diagrama
+const EXCEPTIONS = [24,29,41,42,44,45,46,47,57,58,64,78,79,89,90,91,92,93,96,103,110,111];
+
+const typeOf = id => id.slice(-1);
+const nOf = id => parseInt(id, 10);
+const SUPS = {"0":"⁰","1":"¹","2":"²","3":"³","4":"⁴","5":"⁵","6":"⁶","7":"⁷","8":"⁸","9":"⁹"};
+const sup = n => String(n).split("").map(c => SUPS[c]).join("");
+const spinTxt = v => v > 0 ? "+½" : "−½";
+const signed = v => v > 0 ? "+" + v : v < 0 ? "−" + Math.abs(v) : "0";
+
+function pauling(z){
+  const r = {}; let left = z;
+  ORDER.forEach(id => { const f = Math.min(left, CAP[typeOf(id)]); r[id] = f; left -= f; });
+  return r;
+}
+function lastSub(dist){ let last = null; ORDER.forEach(id => { if (dist[id] > 0) last = id; }); return last; }
+function quantum(z){
+  const dist = pauling(z), id = lastSub(dist), k = dist[id];
+  const l = LV[typeOf(id)], orb = 2*l + 1, first = settings.spinFirst;
+  let m, s, box;
+  if (k <= orb){ box = k - 1; s = first; } else { box = k - orb - 1; s = -first; }
+  m = -l + box;
+  return {id, k, n:nOf(id), l, m, s, orb, box};
+}
+function familyOf(z){
+  if (z === 1) return "hidro";
+  if (z === 2) return "nobre";
+  if (z >= 57 && z <= 71) return "lant";
+  if (z >= 89 && z <= 103) return "act";
+  const starts = {3:8, 11:8, 19:18, 37:18, 55:32, 87:32};
+  let p = 3; Object.keys(starts).forEach(s => { if (z >= +s) p = +s; });
+  const off = z - p, fromEnd = (p + starts[p] - 1) - z;
+  if (off === 0) return "alc";
+  if (off === 1) return "alct";
+  if (fromEnd <= 5) return ["nobre","halo","calc","nitro","carb","boro"][fromEnd];
+  return "trans";
+}
+function layersOf(dist){
+  const L = [0,0,0,0,0,0,0];
+  ORDER.forEach(id => L[nOf(id)-1] += dist[id] || 0);
+  return L;
+}
+function configHTML(dist, cls){
+  const parts = ORDER.filter(id => dist[id] > 0).map(id => `<span class="t-${typeOf(id)}">${id}${sup(dist[id])}</span>`);
+  return parts.join(" ");
+}
+function familyReason(z){
+  const dist = pauling(z), id = lastSub(dist), k = dist[id], t = typeOf(id), n = nOf(id), fam = familyOf(z);
+  if (fam === "hidro") return `Distribuição 1s¹. O hidrogênio é um caso especial: fica no grupo 1, mas <b>não é metal alcalino</b>.`;
+  if (z === 2) return `Distribuição 1s²: a camada K (que só comporta 2 elétrons) está completa → <b>gás nobre</b>.`;
+  if (t === "s") return `Termina em <b>${n}s${sup(k)}</b>: ${k} elétron(s) na camada de valência → grupo ${k} → <b>${FAMILIES[fam].label}</b>.`;
+  if (t === "p") return `Camada de valência <b>${n}s² ${n}p${sup(k)}</b>: ${2+k} elétrons de valência → grupo ${12+k} → <b>${FAMILIES[fam].label}</b>.`;
+  if (t === "d" && (fam === "lant" || fam === "act")) return `Pelo diagrama termina em <b>${id}${sup(k)}</b>, mas o ${NAMES[z-1]} é o último elemento da série dos <b>${fam === "lant" ? "Lantanídeos" : "Actinídeos"}</b> (subnível ${fam === "lant" ? "4f" : "5f"} já completo). Também é aceito como metal de transição.`;
+  if (t === "d") return `O elétron mais energético está num subnível <b>d</b> (${id}${sup(k)}) → elemento de <b>transição externa</b> (grupos 3 a 12).`;
+  return `O elétron mais energético está num subnível <b>f</b> (${id}${sup(k)}) → <b>transição interna</b>: ${fam === "lant" ? "Lantanídeos (4f)" : "Actinídeos (5f)"}.`;
+}
+
+/* =========================================================
+   ESTADO
+   ========================================================= */
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem("pauling-settings") || "{}") || {}; } catch(e) {}
+const settings = Object.assign({time:240, spinFirst:1, live:true, order:true, sound:true}, saved);
+const saveSettings = () => { try { localStorage.setItem("pauling-settings", JSON.stringify(settings)); } catch(e) {} };
+
+const state = {
+  level:1, target:null, user:{}, graded:false, revealed:false, hints:0,
+  answers:{family:"", n:null, l:null, m:null, s:null},
+  score:0, streak:0, rounds:0, perfect:0,
+  bag:{1:[],2:[],3:[]}, snapshot:null, solving:false
+};
+ORDER.forEach(id => state.user[id] = 0);
+const timer = {left:240, total:240, id:null, running:false};
+
+const $ = id => document.getElementById(id);
+
+/* =========================================================
+   SOM
+   ========================================================= */
+let audioCtx = null;
+function beep(freq=600, dur=.12, type="sine", vol=.18, delay=0){
+  if (!settings.sound) return;
+  try{
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const t = audioCtx.currentTime + delay, o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.type = type; o.frequency.setValueAtTime(freq, t);
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    o.connect(g); g.connect(audioCtx.destination); o.start(t); o.stop(t + dur);
+  }catch(e){}
+}
+const sfx = {
+  add: () => beep(520 + Math.random()*80, .06, "triangle", .12),
+  remove: () => beep(300, .06, "triangle", .1),
+  tick: () => beep(900, .03, "square", .05),
+  win: () => [523,659,784,1047].forEach((f,i) => beep(f, .18, "triangle", .2, i*.11)),
+  ok: () => [523,784].forEach((f,i) => beep(f, .15, "triangle", .18, i*.1)),
+  bad: () => [300,220].forEach((f,i) => beep(f, .18, "sawtooth", .12, i*.13)),
+  alarm: () => beep(820, .18, "square", .15),
+  end: () => beep(380, .8, "sawtooth", .16)
+};
+
+/* =========================================================
+   DIAGRAMA
+   ========================================================= */
+const G = {CW:82, CH:54, GX:22, GY:16, PL:84, PT:52, PR:72, PB:56};
+const colX = c => G.PL + c*(G.CW + G.GX);
+const rowY = r => G.PT + r*(G.CH + G.GY);
+const DW = G.PL + 4*G.CW + 3*G.GX + G.PR;
+const DH = G.PT + 7*G.CH + 6*G.GY + G.PB;
+const cellPos = id => ({c:LV[typeOf(id)], r:nOf(id)-1});
+const center = id => { const {c,r} = cellPos(id); return {x:colX(c) + G.CW/2, y:rowY(r) + G.CH/2}; };
+const diagOf = id => nOf(id) + LV[typeOf(id)];
+
+function buildDiagram(){
+  const d = $("diagram");
+  d.style.width = DW + "px"; d.style.height = DH + "px";
+  // setas diagonais
+  const svg = $("arrows");
+  svg.setAttribute("width", DW); svg.setAttribute("height", DH);
+  svg.setAttribute("viewBox", `0 0 ${DW} ${DH}`);
+  let html = "";
+  const vx = -(G.CW + G.GX), vy = (G.CH + G.GY);
+  for (let k = 1; k <= 8; k++){
+    const cells = ORDER.filter(id => diagOf(id) === k);
+    const a = center(cells[0]), b = center(cells[cells.length-1]);
+    const x1 = a.x - .62*vx, y1 = a.y - .62*vy, x2 = b.x + .55*vx, y2 = b.y + .55*vy;
+    const len = Math.hypot(vx, vy), ux = vx/len, uy = vy/len, px = -uy, py = ux;
+    const hx = x2 + ux*10, hy = y2 + uy*10;
+    html += `<line class="arrow" data-diag="${k}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
+    html += `<polygon class="arrow-head" data-diag="${k}" points="${hx},${hy} ${x2 + px*8},${y2 + py*8} ${x2 - px*8},${y2 - py*8}"/>`;
+  }
+  svg.innerHTML = html;
+  // rótulos das camadas
+  ROWS.forEach((row, r) => {
+    const lb = document.createElement("div");
+    lb.className = "layer-lbl";
+    lb.style.left = "4px"; lb.style.top = (rowY(r) + G.CH/2 - 16) + "px";
+    lb.innerHTML = `<b>${LAYERS[r]}</b><small>n = ${r+1}</small>`;
+    d.appendChild(lb);
+  });
+  // células
+  ROWS.flat().forEach(id => {
+    const {c,r} = cellPos(id), t = typeOf(id);
+    const el = document.createElement("button");
+    el.className = `cell ${t}`; el.id = "cell-" + id;
+    el.style.left = colX(c) + "px"; el.style.top = rowY(r) + "px";
+    el.style.width = G.CW + "px"; el.style.height = G.CH + "px";
+    el.setAttribute("aria-label", `Subnível ${id}`);
+    el.innerHTML = `<span class="ord">${ORDER.indexOf(id)+1}</span>
+      <span style="display:flex;justify-content:space-between;align-items:baseline"><span class="lbl">${id}<sup>0</sup></span><span class="cnt">0/${CAP[t]}</span></span>
+      <span class="bar"><i></i></span><span class="minus" title="Remover elétron">−</span>`;
+    el.addEventListener("click", e => {
+      if (e.target.classList.contains("minus")) { changeElectrons(id, -1); return; }
+      changeElectrons(id, +1);
+    });
+    el.addEventListener("contextmenu", e => { e.preventDefault(); changeElectrons(id, -1); });
+    el.addEventListener("keydown", e => { if (e.key === "Backspace" || e.key === "Delete"){ e.preventDefault(); changeElectrons(id, -1); } });
+    d.appendChild(el);
+  });
+  fitDiagram();
+}
+function fitDiagram(){
+  const fit = $("diagramFit"), s = Math.min(1.2, fit.clientWidth / DW);
+  $("diagram").style.transform = `translateX(-50%) scale(${s})`;
+  fit.style.height = (DH * s) + "px";
+}
+window.addEventListener("resize", fitDiagram);
+
+function isLocked(){ return !state.target || state.graded || state.solving; }
+
+function changeElectrons(id, delta){
+  if (isLocked()){
+    if (!state.target) say("Primeiro <b>gire a roleta</b> para sortear um elemento! 🎡", "warn");
+    return;
+  }
+  const max = CAP[typeOf(id)], cur = state.user[id];
+  const cell = $("cell-" + id);
+  if (delta > 0 && cur >= max){
+    cell.classList.remove("shake"); void cell.offsetWidth; cell.classList.add("shake");
+    sfx.bad();
+    say(`O subnível <b>${typeOf(id)}</b> comporta no máximo <b>${max} elétrons</b>. Siga para o próximo da seta!`, "warn");
+    return;
+  }
+  if (delta < 0 && cur <= 0) return;
+  state.user[id] = cur + delta;
+  delta > 0 ? sfx.add() : sfx.remove();
+  renderDiagram();
+  if (delta > 0) liveCoach(id);
+}
+
+function totalUser(){ return ORDER.reduce((a, id) => a + state.user[id], 0); }
+
+function renderDiagram(){
+  ORDER.forEach(id => {
+    const el = $("cell-" + id), v = state.user[id], max = CAP[typeOf(id)];
+    el.querySelector("sup").textContent = v;
+    el.querySelector(".cnt").textContent = `${v}/${max}`;
+    el.querySelector(".bar i").style.width = (v/max*100) + "%";
+    el.classList.toggle("partial", v > 0 && v < max);
+    el.classList.toggle("full", v === max);
+  });
+  $("diagram").classList.toggle("locked", isLocked());
+  // configuração
+  const cfg = configHTML(state.user);
+  $("configStr").innerHTML = cfg || `<span class="empty">Nenhum elétron distribuído ainda.</span>`;
+  const L = layersOf(state.user);
+  $("layersStr").innerHTML = L.map((v,i) => v ? `<span>${LAYERS[i]} ${v}</span>` : "").join("");
+  // contador
+  const tot = totalUser(), z = state.target ? state.target.z : 0;
+  $("eCount").textContent = tot;
+  const bar = $("eBar");
+  bar.querySelector("i").style.width = z ? Math.min(100, tot/z*100) + "%" : "0%";
+  bar.classList.toggle("over", z && tot > z);
+  bar.classList.toggle("done", z && tot === z);
+  // setas acesas conforme preenchimento
+  document.querySelectorAll("[data-diag]").forEach(a => {
+    const k = +a.dataset.diag;
+    const lit = ORDER.some(id => diagOf(id) === k && state.user[id] > 0);
+    a.classList.toggle("lit", lit);
+  });
+}
+
+/* =========================================================
+   PROFESSOR (balão de dicas)
+   ========================================================= */
+function say(html, mood=""){
+  const b = $("bubble");
+  b.innerHTML = html;
+  b.className = "bubble " + mood;
+  const img = $("profImg");
+  img.classList.remove("talk"); void img.offsetWidth; img.classList.add("talk");
+}
+function liveCoach(id){
+  const z = state.target.z, tot = totalUser();
+  if (tot > z){ say(`Passou do ponto! Você já tem <b>${tot} elétrons</b>, mas o ${state.target.name} tem só <b>Z = ${z}</b>.`, "warn"); return; }
+  if (settings.live){
+    const idx = ORDER.indexOf(id);
+    const prev = ORDER.slice(0, idx).find(p => state.user[p] < CAP[typeOf(p)]);
+    if (prev){ say(`Atenção! O <b>${prev}</b> ainda não está cheio. Pelo Diagrama de Pauling, ele vem <b>antes</b> do ${id}. Siga as setas! ↙`, "warn"); return; }
+  }
+  if (tot === z) say(`Todos os <b>${z} elétrons</b> foram distribuídos! Agora olhe para o <b>último subnível</b>: é dele que saem os números quânticos.`, "good");
+  else if (state.user[id] === CAP[typeOf(id)] && settings.live){
+    const next = ORDER[ORDER.indexOf(id)+1];
+    say(`Subnível <b>${id}</b> completo! Faltam <b>${z - tot}</b> elétrons.` + (next ? ` Próximo da seta: <b>${next}</b>.` : ""));
+  }
+}
+
+/* =========================================================
+   ROLETA
+   ========================================================= */
+function shuffle(a){ for (let i = a.length-1; i > 0; i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; }
+function drawZ(){
+  const [a,b] = RANGES[state.level];
+  if (!state.bag[state.level].length){
+    state.bag[state.level] = shuffle(Array.from({length:b-a+1}, (_,i) => a+i));
+  }
+  return state.bag[state.level].pop();
+}
+function setTile(prefix, z){
+  $(prefix + "Z").textContent = z || "";
+  $(prefix + "Sym").textContent = z ? SYMBOLS[z-1] : "?";
+  $(prefix + "Name").textContent = z ? NAMES[z-1] : "";
+}
+function openModal(id){ $(id).classList.add("open"); }
+function closeModal(id){ $(id).classList.remove("open"); }
+
+function spin(){
+  pauseTimer(true);
+  closeResolution(true);
+  const [a,b] = RANGES[state.level];
+  $("rTag").textContent = `Roleta · Nível ${state.level} · Z ${a} a ${b}`;
+  $("rMsg").textContent = "Sorteando…";
+  $("btnStart").hidden = true;
+  $("rStage").classList.remove("done");
+  openModal("rouletteModal");
+  const finalZ = drawZ();
+  let delay = 45;
+  const step = () => {
+    if (delay > 330){
+      setTile("r", finalZ);
+      const t = $("rTile"); t.classList.remove("pop"); void t.offsetWidth; t.classList.add("pop");
+      $("rStage").classList.add("done");
+      $("rMsg").innerHTML = `Seu desafio: <b>${NAMES[finalZ-1]}</b> — Z = ${finalZ}`;
+      $("btnStart").hidden = false; $("btnStart").focus();
+      state.pending = finalZ;
+      sfx.win();
+      return;
+    }
+    setTile("r", a + Math.floor(Math.random()*(b-a+1)));
+    sfx.tick();
+    delay *= 1.11;
+    setTimeout(step, delay);
+  };
+  step();
+}
+
+function startChallenge(){
+  closeModal("rouletteModal");
+  const z = state.pending;
+  state.target = {z, symbol:SYMBOLS[z-1], name:NAMES[z-1]};
+  state.graded = false; state.revealed = false; state.hints = 0; state.snapshot = null;
+  ORDER.forEach(id => state.user[id] = 0);
+  state.answers = {family:"", n:null, l:null, m:null, s:null};
+  // UI
+  setTile("t", z);
+  const tile = $("targetTile");
+  tile.style.background = ""; $("tFam").textContent = "";
+  tile.classList.remove("pop"); void tile.offsetWidth; tile.classList.add("pop");
+  $("eTarget").textContent = z;
+  $("familySel").value = ""; $("familySel").disabled = false;
+  ["step1","step2","step3"].forEach(s => $(s).classList.remove("ok","bad"));
+  ["n","l","m","s"].forEach(k => $("qrow-" + k).classList.remove("ok","bad"));
+  $("tag1").textContent = "40 pts"; $("tag2").textContent = "20 pts"; $("tag3").textContent = "40 pts";
+  renderChips();
+  $("result").hidden = true;
+  $("hintBox").hidden = true; $("hintBox").innerHTML = "";
+  $("btnVerify").disabled = false; $("btnVerify").classList.remove("next"); $("btnVerify").textContent = "Verificar resposta";
+  $("btnHint").innerHTML = "💡 Dica <small>(−10)</small>";
+  $("btnHint").disabled = false; $("btnSolve").disabled = false; $("btnClear").disabled = false;
+  disarmSolve();
+  document.querySelectorAll(".cell").forEach(c => c.classList.remove("wrong"));
+  renderDiagram();
+  startTimer();
+  say(`Elemento sorteado: <b>${state.target.name} (${state.target.symbol})</b>, Z = <b>${z}</b>. Distribua <b>${z} elétrons</b> seguindo as setas, começando pelo <b>1s</b>!`);
+}
+
+/* =========================================================
+   CRONÔMETRO
+   ========================================================= */
+const CIRC = 2 * Math.PI * 25;
+function startTimer(){
+  clearInterval(timer.id);
+  timer.total = timer.left = settings.time;
+  $("timer").classList.remove("alert");
+  renderTimer();
+  if (!settings.time){ timer.running = false; return; }
+  resumeTimer();
+}
+function resumeTimer(){
+  if (!settings.time || timer.left <= 0 || !state.target || state.graded) return;
+  clearInterval(timer.id);
+  timer.running = true; $("btnPause").textContent = "⏸";
+  timer.id = setInterval(() => {
+    timer.left--;
+    renderTimer();
+    if (timer.left > 0 && timer.left <= 5){ $("timer").classList.add("alert"); sfx.alarm(); }
+    if (timer.left <= 0){
+      clearInterval(timer.id); timer.running = false; sfx.end();
+      say(`⏰ <b>Tempo esgotado!</b> Você ainda pode verificar a resposta, mas sem bônus de tempo.`, "warn");
+    }
+  }, 1000);
+}
+function pauseTimer(silent){
+  clearInterval(timer.id); timer.running = false;
+  $("btnPause").textContent = "▶";
+  if (!silent) say("Cronômetro pausado. Clique em ▶ para continuar.");
+}
+function renderTimer(){
+  if (!settings.time){
+    $("timeVal").textContent = "∞"; $("timerProg").style.strokeDashoffset = 0; return;
+  }
+  const m = Math.floor(Math.max(0,timer.left)/60), s = Math.max(0,timer.left) % 60;
+  $("timeVal").textContent = `${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;
+  $("timerProg").style.strokeDasharray = CIRC;
+  $("timerProg").style.strokeDashoffset = CIRC * (1 - Math.max(0,timer.left)/timer.total);
+}
+
+/* =========================================================
+   RESPOSTAS (família e números quânticos)
+   ========================================================= */
+function buildFamilySelect(){
+  const sel = $("familySel");
+  FAMILY_ORDER.forEach(k => { const o = document.createElement("option"); o.value = k; o.textContent = FAMILIES[k].label; sel.appendChild(o); });
+  sel.addEventListener("change", () => state.answers.family = sel.value);
+}
+const CHIP_SETS = {
+  n: [1,2,3,4,5,6,7].map(v => ({v, t:String(v)})),
+  l: [0,1,2,3].map(v => ({v, t:String(v)})),
+  m: [-3,-2,-1,0,1,2,3].map(v => ({v, t:signed(v)})),
+  s: [1,-1].map(v => ({v, t:spinTxt(v)}))
+};
+function renderChips(){
+  Object.keys(CHIP_SETS).forEach(k => {
+    const box = $("chips-" + k);
+    box.innerHTML = "";
+    CHIP_SETS[k].forEach(({v,t}) => {
+      const b = document.createElement("button");
+      b.className = "chip" + (state.answers[k] === v ? " sel" : "");
+      b.textContent = t; b.dataset.v = v;
+      b.disabled = !state.target || state.graded;
+      b.addEventListener("click", () => {
+        state.answers[k] = v; sfx.tick();
+        box.querySelectorAll(".chip").forEach(c => c.classList.toggle("sel", +c.dataset.v === v));
+      });
+      box.appendChild(b);
+    });
+  });
+}
+
+/* =========================================================
+   VERIFICAÇÃO
+   ========================================================= */
+function diagnose(exp, z){
+  const tot = totalUser();
+  for (let i = 0; i < ORDER.length; i++){
+    const id = ORDER[i], u = state.user[id], e = exp[id];
+    if (u === e) continue;
+    const laterFilled = ORDER.slice(i+1).some(x => state.user[x] > 0);
+    if (u < e && laterFilled) return `o <b>${id}</b> deveria ter ${e} elétron(s) antes de você seguir para os próximos subníveis.`;
+    if (u < e) return `faltam <b>${z - tot}</b> elétron(s): o ${id} deveria ter ${e}.`;
+    if (e === 0) return `o <b>${id}</b> não deveria ter elétrons — o ${state.target.name} tem só ${z} elétrons.`;
+    return `o <b>${id}</b> deveria ter ${e} elétron(s), não ${u}.`;
+  }
+  return "";
+}
+
+function verify(){
+  if (state.graded){ spin(); return; }
+  const a = state.answers;
+  if (!a.family || a.n === null || a.l === null || a.m === null || a.s === null){
+    say("Antes de verificar, escolha a <b>família</b> e os <b>4 números quânticos</b>. 😉", "warn");
+    sfx.bad(); return;
+  }
+  const z = state.target.z, exp = pauling(z), q = quantum(z), fam = familyOf(z);
+  const distOK = ORDER.every(id => state.user[id] === exp[id]);
+  const famOK = a.family === fam || ((z === 71 || z === 103) && a.family === "trans");
+  const qOK = {n:a.n === q.n, l:a.l === q.l, m:a.m === q.m, s:a.s === q.s};
+  const qCount = Object.values(qOK).filter(Boolean).length;
+  const allOK = distOK && famOK && qCount === 4;
+
+  pauseTimer(true);
+  state.graded = true;
+
+  // pontos
+  let pts = (distOK ? 40 : 0) + (famOK ? 20 : 0) + qCount*10;
+  let bonus = 0;
+  if (allOK && settings.time && timer.left > 0) bonus = Math.round(timer.left / timer.total * 20);
+  pts = Math.max(0, pts + bonus - state.hints*10);
+  if (state.revealed) pts = 0;
+  state.score += pts; state.rounds++;
+  if (allOK && !state.revealed){ state.perfect++; state.streak++; } else state.streak = 0;
+  renderScore(true);
+
+  // marcações visuais
+  $("step1").classList.add(distOK ? "ok" : "bad");
+  $("step2").classList.add(famOK ? "ok" : "bad");
+  $("step3").classList.add(qCount === 4 ? "ok" : "bad");
+  $("tag1").textContent = distOK ? "✓ +40" : "✗ 0";
+  $("tag2").textContent = famOK ? "✓ +20" : "✗ 0";
+  $("tag3").textContent = `${qCount === 4 ? "✓" : "✗"} +${qCount*10}`;
+  if (!distOK) ORDER.forEach(id => $("cell-" + id).classList.toggle("wrong", state.user[id] !== exp[id]));
+  ["n","l","m","s"].forEach(k => {
+    $("qrow-" + k).classList.add(qOK[k] ? "ok" : "bad");
+    $("chips-" + k).querySelectorAll(".chip").forEach(c => {
+      const v = +c.dataset.v; c.disabled = true;
+      if (v === a[k]) c.classList.add(qOK[k] ? "right" : "miss");
+      else if (v === q[k]) c.classList.add("answer");
+    });
+  });
+  $("familySel").disabled = true;
+  const tile = $("targetTile");
+  tile.style.background = `linear-gradient(160deg, ${FAMILIES[fam].color}, ${shade(FAMILIES[fam].color)})`;
+  $("tFam").textContent = FAMILIES[fam].label.replace(/ \(.*\)/, "");
+
+  // resultado
+  const r = $("result");
+  r.hidden = false;
+  r.className = "result " + (allOK ? "win" : (pts > 0 ? "partial" : "lose"));
+  const items = [];
+  items.push(distOK ? "✅ Distribuição correta" : `❌ Distribuição: ${diagnose(exp, z)}`);
+  items.push(famOK ? "✅ Família correta" : `❌ Família: o correto é <b>${FAMILIES[fam].label}</b>`);
+  ["n","l","m","s"].forEach(k => {
+    const nm = {n:"n", l:"ℓ", m:"mℓ", s:"ms"}[k];
+    const val = k === "s" ? spinTxt(q.s) : k === "m" ? signed(q.m) : q[k];
+    items.push(qOK[k] ? `✅ ${nm} = ${val}` : `❌ ${nm}: o correto é <b>${val}</b>`);
+  });
+  let extra = "";
+  if (state.revealed) extra = "<br><small>Resolução consultada antes da verificação: rodada sem pontos.</small>";
+  else if (bonus) extra = `<br><small>Inclui bônus de tempo +${bonus}${state.hints ? ` e −${state.hints*10} de dicas` : ""}.</small>`;
+  else if (state.hints) extra = `<br><small>−${state.hints*10} pelas dicas usadas.</small>`;
+  r.innerHTML = `<span class="pts">+${pts}</span><h4>${allOK ? "🎉 Perfeito!" : pts >= 50 ? "👍 Quase lá!" : "📚 Vamos revisar!"}</h4>
+    <ul>${items.map(i => `<li>${i}</li>`).join("")}</ul>${extra}`;
+
+  $("btnVerify").textContent = "🎡 Próximo elemento";
+  $("btnVerify").classList.add("next");
+  $("btnHint").disabled = true; $("btnClear").disabled = true;
+  disarmSolve();
+  renderDiagram();
+
+  if (allOK){
+    sfx.win(); confetti();
+    say(state.streak >= 3 ? `🔥 <b>${state.streak} acertos seguidos!</b> Você está dominando o Diagrama de Pauling!` : `Excelente! Tudo certo com o <b>${state.target.name}</b>. Bora para o próximo?`, "good");
+  } else {
+    sfx.bad();
+    say(`Confira as correções ao lado e abra a <b>📖 Resolução</b> para ver o passo a passo do ${state.target.name}.`, "warn");
+  }
+}
+function shade(hex){
+  const n = parseInt(hex.slice(1),16), f = .62;
+  const r = Math.round((n>>16)*f), g = Math.round(((n>>8)&255)*f), b = Math.round((n&255)*f);
+  return `rgb(${r},${g},${b})`;
+}
+function renderScore(bump){
+  $("scoreVal").textContent = state.score;
+  $("streakVal").textContent = state.streak;
+  $("roundVal").textContent = `${state.perfect}/${state.rounds}`;
+  if (bump){ ["statScore","statStreak"].forEach(id => { const e = $(id); e.classList.remove("bump"); void e.offsetWidth; e.classList.add("bump"); }); }
+}
+
+/* =========================================================
+   DICAS
+   ========================================================= */
+function hint(){
+  if (!state.target || state.graded) return;
+  const z = state.target.z, q = quantum(z), exp = pauling(z);
+  const list = [
+    `Siga a ordem das setas: <b>${ORDER.slice(0, ORDER.indexOf(q.id)+1).join(" → ")}</b>.`,
+    `A distribuição do ${state.target.name} termina em <b>${q.id}${sup(q.k)}</b>.`,
+    `O elétron de diferenciação é o <b>${q.k}º elétron do ${q.id}</b>. Desenhe ${q.orb} caixinha(s) (m de ${signed(-q.l)} a ${signed(q.l)}) e preencha pela Regra de Hund.`,
+    familyReason(z)
+  ];
+  if (state.hints >= list.length){ say("Você já usou todas as dicas desta rodada! Agora é com você. 💪"); return; }
+  state.hints++;
+  const box = $("hintBox");
+  box.hidden = false;
+  box.innerHTML = list.slice(0, state.hints).map((h,i) => `<div>💡 <b>Dica ${i+1}:</b> ${h}</div>`).join("");
+  $("btnHint").innerHTML = state.hints >= list.length ? "💡 Sem dicas" : `💡 Dica ${state.hints+1}/4 <small>(−10)</small>`;
+  if (state.hints >= list.length) $("btnHint").disabled = true;
+  sfx.tick();
+}
+
+/* =========================================================
+   RESOLUÇÃO PASSO A PASSO
+   ========================================================= */
+let solveArmTimer = null, animToken = 0;
+function disarmSolve(){
+  clearTimeout(solveArmTimer);
+  const b = $("btnSolve"); b.classList.remove("armed"); b.textContent = state.solving ? "📖 Fechar resolução" : "📖 Resolução";
+  b.dataset.armed = "";
+}
+function onSolve(){
+  if (!state.target) return;
+  if (state.solving){ closeResolution(); return; }
+  const b = $("btnSolve");
+  if (!state.graded && !state.revealed && !b.dataset.armed){
+    b.dataset.armed = "1"; b.classList.add("armed"); b.textContent = "Zera a rodada. Confirmar?";
+    solveArmTimer = setTimeout(disarmSolve, 3500);
+    return;
+  }
+  if (!state.graded) state.revealed = true;
+  openResolution();
+}
+function sleep(ms){ return new Promise(r => setTimeout(r, ms)); }
+
+async function openResolution(){
+  const z = state.target.z, exp = pauling(z), q = quantum(z), fam = familyOf(z);
+  if (!state.solving) state.snapshot = {...state.user};
+  state.solving = true;
+  disarmSolve();
+  $("btnClear").disabled = true;
+  const L = layersOf(exp);
+  const val = L.reduce((acc,v,i) => v ? i : acc, 0);
+  const valSubs = ORDER.filter(id => nOf(id) === val+1 && exp[id] > 0).map(id => `${id}${sup(exp[id])}`).join(" ");
+
+  // caixinhas do último subnível (Hund)
+  let boxes = "";
+  for (let i = 0; i < q.orb; i++){
+    const up = i < Math.min(q.k, q.orb), down = q.k > q.orb && i < q.k - q.orb;
+    const diffUp = q.k <= q.orb && i === q.box, diffDown = q.k > q.orb && i === q.box;
+    boxes += `<div class="orb"><div class="box">${up ? `<span class="${diffUp ? "diff" : ""}">↑</span>` : ""}${down ? `<span class="${diffDown ? "diff" : ""}">↓</span>` : ""}</div><small>${signed(i - q.l)}</small></div>`;
+  }
+  const res = $("resolution");
+  res.hidden = false;
+  res.innerHTML = `
+    <h3>📖 Resolução: ${state.target.name} (${state.target.symbol}) · Z = ${z}</h3>
+    <div class="res-step"><div class="res-num">1</div><div>
+      <h4>Distribuição pelo Diagrama de Pauling</h4>
+      <p>Siga as setas e preencha cada subnível até o máximo, até somar ${z} elétrons:</p>
+      <div class="res-config">${configHTML(exp)}</div>
+      <p><b>Por camadas:</b> ${L.map((v,i) => v ? `${LAYERS[i]} = ${v}` : "").filter(Boolean).join(" · ")}<br>
+      <b>Camada de valência:</b> ${LAYERS[val]} (n = ${val+1}) → ${valSubs}</p>
+    </div></div>
+    <div class="res-step"><div class="res-num">2</div><div>
+      <h4>Família</h4>
+      <p>${familyReason(z)}</p>
+    </div></div>
+    <div class="res-step"><div class="res-num">3</div><div>
+      <h4>Elétron de diferenciação: o último do ${q.id}${sup(q.k)}</h4>
+      <p>O subnível <b>${typeOf(q.id)}</b> tem ${q.orb} orbital(is). Pela <b>Regra de Hund</b>, primeiro um ↑ em cada orbital, depois os ↓. O elétron destacado em laranja é o último:</p>
+      <div class="orbitals">${boxes}</div>
+      <div class="qn-table">
+        <div class="qn-cell"><b>${q.n}</b><span>n · camada ${LAYERS[q.n-1]}</span></div>
+        <div class="qn-cell"><b>${q.l}</b><span>ℓ · subnível ${typeOf(q.id)}</span></div>
+        <div class="qn-cell"><b>${signed(q.m)}</b><span>mℓ · orbital destacado</span></div>
+        <div class="qn-cell"><b>${spinTxt(q.s)}</b><span>ms · seta ${q.k <= q.orb ? "↑" : "↓"}</span></div>
+      </div>
+      <p style="margin-top:6px;font-size:.8rem;color:var(--muted)">Convenção usada: ↑ = ${spinTxt(settings.spinFirst)} e ↓ = ${spinTxt(-settings.spinFirst)} (altere em ⚙ Configurações).</p>
+    </div></div>
+    ${EXCEPTIONS.includes(z) ? `<div class="note">⚠️ <b>Curiosidade:</b> na natureza, o ${state.target.name} apresenta uma configuração um pouco diferente da prevista pelo diagrama (por estabilidade de subníveis semicheios ou cheios). Neste jogo, seguimos sempre o <b>Diagrama de Pauling</b>.</div>` : ""}`;
+  res.scrollIntoView({behavior:"smooth", block:"nearest"});
+  say(`Observe o diagrama: vou preencher os elétrons <b>seguindo as setas</b>, na ordem crescente de energia.`);
+
+  // animação do preenchimento
+  const tok = ++animToken;
+  ORDER.forEach(id => state.user[id] = 0);
+  document.querySelectorAll(".cell").forEach(c => c.classList.remove("wrong","current"));
+  renderDiagram();
+  const speed = z > 60 ? 28 : z > 30 ? 45 : 80;
+  for (const id of ORDER){
+    if (!exp[id]) break;
+    const cell = $("cell-" + id);
+    cell.classList.add("current");
+    for (let e = 1; e <= exp[id]; e++){
+      if (tok !== animToken) { cell.classList.remove("current"); return; }
+      state.user[id] = e; renderDiagram(); sfx.add();
+      await sleep(speed);
+    }
+    await sleep(speed * 2);
+    cell.classList.remove("current");
+  }
+  if (tok === animToken){
+    $("cell-" + q.id).classList.add("current");
+    say(`Pronto! Distribuição do <b>${state.target.name}</b>: termina em <b>${q.id}${sup(q.k)}</b>. Os números quânticos saem desse último elétron.`, "good");
+  }
+}
+function closeResolution(silent){
+  if (!state.solving) { $("resolution").hidden = true; return; }
+  animToken++;
+  state.solving = false;
+  $("resolution").hidden = true;
+  document.querySelectorAll(".cell").forEach(c => c.classList.remove("current"));
+  if (state.snapshot){ Object.assign(state.user, state.snapshot); state.snapshot = null; }
+  if (state.graded && state.target){
+    const exp = pauling(state.target.z);
+    if (!ORDER.every(id => state.user[id] === exp[id])) ORDER.forEach(id => $("cell-" + id).classList.toggle("wrong", state.user[id] !== exp[id]));
+  }
+  $("btnClear").disabled = state.graded || !state.target;
+  disarmSolve();
+  renderDiagram();
+  if (!silent) say(state.graded ? "Sua resposta voltou para o diagrama. Quando quiser, gire a roleta de novo!" : "Sua distribuição voltou para o diagrama. Continue!");
+}
+
+/* =========================================================
+   CONFETE
+   ========================================================= */
+function confetti(){
+  const colors = ["#3b82f6","#10b981","#e5484d","#8b5cf6","#f7b32b","#f08a24"];
+  for (let i = 0; i < 90; i++){
+    const c = document.createElement("div");
+    c.className = "confetti";
+    c.style.left = Math.random()*100 + "vw";
+    c.style.background = colors[i % colors.length];
+    c.style.animationDuration = (1.8 + Math.random()*1.6) + "s";
+    c.style.animationDelay = Math.random()*.4 + "s";
+    c.style.borderRadius = Math.random() > .5 ? "50%" : "2px";
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 4000);
+  }
+}
+
+/* =========================================================
+   CONFIGURAÇÕES
+   ========================================================= */
+function renderSettings(){
+  const mk = (boxId, opts, key, after) => {
+    const box = $(boxId); box.innerHTML = "";
+    opts.forEach(([v,t]) => {
+      const b = document.createElement("button");
+      b.className = "chip" + (settings[key] === v ? " sel" : ""); b.textContent = t;
+      b.addEventListener("click", () => { settings[key] = v; saveSettings(); renderSettings(); after && after(); });
+      box.appendChild(b);
+    });
+  };
+  mk("setTime", [[120,"2 min"],[240,"4 min"],[360,"6 min"],[0,"Sem tempo"]], "time", () => {
+    if (!state.target || state.graded){ timer.left = timer.total = settings.time; renderTimer(); }
+  });
+  mk("setSpin", [[1,"↑ = +½"],[-1,"↑ = −½"]], "spinFirst", () => {
+    if (state.solving) openResolution();
+  });
+  [["setLive","live"],["setOrder","order"],["setSound","sound"]].forEach(([id,key]) => {
+    $(id).classList.toggle("on", !!settings[key]);
+  });
+  document.body.classList.toggle("hide-order", !settings.order);
+  $("helpSpin").innerHTML = `↑ = ${spinTxt(settings.spinFirst)} · ↓ = ${spinTxt(-settings.spinFirst)} <small>(convenção do jogo)</small>`;
+}
+[["setLive","live"],["setOrder","order"],["setSound","sound"]].forEach(([id,key]) => {
+  $(id).addEventListener("click", () => { settings[key] = !settings[key]; saveSettings(); renderSettings(); });
+});
+$("btnResetScore").addEventListener("click", () => {
+  state.score = 0; state.streak = 0; state.rounds = 0; state.perfect = 0; renderScore(); closeModal("settingsModal");
+  say("Placar zerado. Que comece a disputa! 🏁");
+});
+
+/* =========================================================
+   EVENTOS
+   ========================================================= */
+document.querySelectorAll(".level-btn").forEach(b => b.addEventListener("click", () => {
+  state.level = +b.dataset.level;
+  document.querySelectorAll(".level-btn").forEach(x => x.classList.toggle("active", x === b));
+  const [a,c] = RANGES[state.level];
+  say(`Nível ${state.level} selecionado: elementos de <b>Z = ${a} a ${c}</b>. Gire a roleta! 🎡`);
+}));
+$("btnSpin").addEventListener("click", spin);
+$("btnStart").addEventListener("click", startChallenge);
+$("btnVerify").addEventListener("click", verify);
+$("btnHint").addEventListener("click", hint);
+$("btnSolve").addEventListener("click", onSolve);
+$("btnClear").addEventListener("click", () => {
+  if (isLocked()) return;
+  ORDER.forEach(id => state.user[id] = 0); renderDiagram(); sfx.remove();
+  say("Diagrama limpo. Recomece pelo <b>1s</b>!");
+});
+$("btnPause").addEventListener("click", () => { timer.running ? pauseTimer() : resumeTimer(); });
+$("btnHelp").addEventListener("click", () => openModal("helpModal"));
+$("btnSettings").addEventListener("click", () => openModal("settingsModal"));
+document.querySelectorAll("[data-close]").forEach(b => b.addEventListener("click", () => closeModal(b.closest(".modal").id)));
+document.querySelectorAll("#helpModal, #settingsModal").forEach(m => m.addEventListener("click", e => { if (e.target === m) closeModal(m.id); }));
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") ["helpModal","settingsModal"].forEach(closeModal);
+});
+
+/* =========================================================
+   INÍCIO
+   ========================================================= */
+buildDiagram();
+buildFamilySelect();
+$("familySel").disabled = true;
+renderChips();
+renderSettings();
+renderDiagram();
+renderScore();
+timer.left = timer.total = settings.time; renderTimer();
+say(`Olá, alquimista! 🧙 Escolha o <b>nível</b> e clique em <b>Girar a roleta</b>. Dúvidas sobre a teoria? Clique no <b>?</b> lá em cima.`);
+</script>
+</body>
+</html>

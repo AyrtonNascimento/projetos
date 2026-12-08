@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagrama de Pauling Interativo - Alquimia com o Prof. Ayrton</title>
+    <style>
+        :root {
+            --primary-color: #0d3b66;
+            --accent-color: #f4d35e;
+            --dark-blue: #02182b;
+            --light-bg: #f4f6f9;
+            --success-color: #2a9d8f;
+            --highlight-glow: #e76f51;
+            --orbital-bg: #ffffff;
+            --orbital-border: #cbd5e1;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            align-items: center;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .header-brand {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .header-logo-img {
+            height: 60px;
+            object-fit: contain;
+        }
+
+        .header-title-container h1 {
+            color: var(--primary-color);
+            font-size: 2.2rem;
+            margin-bottom: 2px;
+        }
+
+        .header-title-container p {
+            color: #555;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .main-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+            max-width: 1300px;
+            width: 100%;
+        }
+
+        /* Área do Diagrama de Pauling */
+        .pauling-section {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            flex: 1.2;
+            min-width: 350px;
+        }
+
+        .pauling-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin: 20px 0;
+            width: 100%;
+            align-items: center;
+        }
+
+        .pauling-row {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .orbital-card {
+            background: var(--orbital-bg);
+            border: 2px solid var(--orbital-border);
+            border-radius: 10px;
+            padding: 10px 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            min-width: 65px;
+            user-select: none;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .orbital-card:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(13, 59, 102, 0.15);
+        }
+
+        .orbital-card.active {
+            background: #e2f0d9;
+            border-color: var(--success-color);
+        }
+
+        .orbital-card.maxed {
+            background: #d9edf7;
+            border-color: var(--primary-color);
+        }
+
+        .orbital-name {
+            font-weight: bold;
+            font-size: 1.1rem;
+            color: var(--primary-color);
+        }
+
+        .orbital-electrons {
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 3px;
+        }
+
+        /* Painel de Resultados e Estatísticas */
+        .result-section {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            flex: 1;
+            min-width: 320px;
+            max-width: 450px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .result-card {
+            text-align: center;
+            background: #f8f9fa;
+            border: 2px dashed var(--primary-color);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+            transition: all 0.4s ease;
+        }
+
+        .result-card.highlight-pulse {
+            background: #fff9db;
+            border: 3px solid var(--highlight-glow);
+            transform: scale(1.02);
+            box-shadow: 0 0 25px rgba(231, 111, 81, 0.4);
+        }
+
+        .element-symbol {
+            font-size: 3.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            line-height: 1;
+        }
+
+        .element-name {
+            font-size: 1.5rem;
+            color: #444;
+            margin: 5px 0;
+        }
+
+        .element-z {
+            font-size: 1.1rem;
+            color: #333;
+            background: var(--accent-color);
+            padding: 4px 12px;
+            border-radius: 15px;
+            display: inline-block;
+            font-weight: bold;
+        }
+
+        /* Estilização do Cronômetro */
+        .timer-box {
+            background: var(--dark-blue);
+            color: white;
+            border-radius: 8px;
+            padding: 10px 15px;
+            text-align: center;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .timer-display {
+            font-family: monospace;
+            font-size: 1.6rem;
+            font-weight: bold;
+            color: var(--accent-color);
+        }
+
+        .timer-display.time-up {
+            color: #e76f51;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            50% { opacity: 0.4; }
+        }
+
+        .skip-timer-btn {
+            background: var(--success-color);
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .skip-timer-btn:hover {
+            background: #21867a;
+        }
+
+        .distribution-box {
+            background: #eef4f8;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 10px;
+            text-align: left;
+        }
+
+        .distribution-box h3 {
+            color: var(--primary-color);
+            font-size: 1rem;
+            margin-bottom: 8px;
+            border-bottom: 1px solid #d1e0ed;
+            padding-bottom: 4px;
+        }
+
+        .distribution-box p {
+            font-family: monospace;
+            font-size: 1.05rem;
+            color: #222;
+            margin: 6px 0;
+            word-break: break-all;
+        }
+
+        .exception-tag {
+            color: #d90429;
+            font-weight: bold;
+            font-size: 0.85rem;
+            margin-top: 5px;
+            display: block;
+        }
+
+        .controls-panel {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .secondary-btn {
+            flex: 1;
+            background: #e9ecef;
+            border: none;
+            padding: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            color: #495057;
+            transition: background 0.2s;
+            min-width: 120px;
+        }
+
+        .secondary-btn:hover {
+            background: #dde2e6;
+        }
+
+        .primary-action-btn {
+            background: linear-gradient(135deg, #f4d35e, #e9c46a);
+            color: var(--dark-blue);
+            border: none;
+            padding: 12px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .primary-action-btn:hover {
+            transform: scale(1.02);
+        }
+
+        /* Modal Pop-up */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(2, 24, 43, 0.75);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-card {
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 450px;
+            width: 90%;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+            transform: scale(0.7);
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 4px solid var(--accent-color);
+        }
+
+        .modal-overlay.active .modal-card {
+            transform: scale(1);
+        }
+
+        .modal-symbol {
+            font-size: 5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            line-height: 1;
+        }
+
+        .modal-name {
+            font-size: 2rem;
+            color: #333;
+            margin: 10px 0;
+        }
+
+        .modal-z {
+            font-size: 1.2rem;
+            background: var(--accent-color);
+            color: var(--dark-blue);
+            padding: 5px 15px;
+            border-radius: 20px;
+            display: inline-block;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .modal-close-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 25px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: background 0.2s;
+        }
+
+        .modal-close-btn:hover {
+            background: #02182b;
+        }
+
+        footer {
+            margin-top: 30px;
+            font-size: 0.9rem;
+            color: #777;
+            text-align: center;
+        }
+
+        .instructions {
+            font-size: 0.9rem;
+            color: #555;
+            text-align: center;
+            margin-bottom: 10px;
+            background: #eef4f8;
+            padding: 8px;
+            border-radius: 6px;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Modal Pop-up de Desafio -->
+    <div class="modal-overlay" id="resultModal">
+        <div class="modal-card">
+            <div style="font-size: 0.9rem; text-transform: uppercase; letter-spacing: 2px; color: #e76f51; font-weight: bold; margin-bottom: 5px;">Elemento Alvo Sorteado!</div>
+            <div class="modal-symbol" id="modalSymbol">--</div>
+            <div class="modal-name" id="modalName">--</div>
+            <div class="modal-z" id="modalZ">Z = --</div>
+            <br>
+            <button class="modal-close-btn" onclick="closeModal()">Começar a Distribuir!</button>
+        </div>
+    </div>
+
+    <header>
+        <div class="header-brand">
+            <div class="header-title-container">
+                <h1>Diagrama de Pauling Interativo</h1>
+                <p>Alquimia com o Prof. Ayrton • A Química que Aprova!</p>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <!-- Diagrama Interativo -->
+        <div class="pauling-section">
+            <div class="instructions">Clique nos subníveis para preencher os elétrons (Ordem Energética de Pauling)</div>
+            
+            <div class="pauling-container" id="paulingContainer">
+                <!-- Gerado via JavaScript seguindo as diagonais de Pauling -->
+            </div>
+
+            <button class="primary-action-btn" onclick="sortElement()">🎲 Sortear Elemento Desafio (Z = 1 a 50)</button>
+        </div>
+
+        <!-- Painel de Informações e Resposta -->
+        <div class="result-section">
+            <div>
+                <h2 style="color: var(--primary-color); margin-bottom: 12px; font-size: 1.2rem;">Painel do Alquimista</h2>
+                
+                <div class="result-card" id="resultCard">
+                    <div class="element-symbol" id="resSymbol">--</div>
+                    <div class="element-name" id="resName">Monte a distribuição!</div>
+                    <div class="element-z" id="resZ">Z Total = 0</div>
+                </div>
+
+                <!-- Bloco do Cronômetro -->
+                <div class="timer-box">
+                    <div>
+                        <div style="font-size: 0.75rem; text-transform: uppercase; opacity: 0.8;">Tempo Restante</div>
+                        <div class="timer-display" id="timerDisplay">03:00</div>
+                    </div>
+                    <button class="skip-timer-btn" onclick="skipTimer()">Avançar (Pronto!)</button>
+                </div>
+
+                <div class="distribution-box">
+                    <h3>Sua Distribuição Atual</h3>
+                    <p><strong>Pauling:</strong> <span id="resPauling">--</span></p>
+                    <p><strong>Camadas:</strong> <span id="resLayers">--</span></p>
+                    <span id="resException" class="exception-tag"></span>
+                </div>
+            </div>
+
+            <div class="controls-panel">
+                <button class="secondary-btn" onclick="toggleDetails()" id="toggleBtn">Ver Gabarito</button>
+                <button class="secondary-btn" onclick="resetDistribution()">Reiniciar</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        Ferramenta interativa de Distribuição Eletrônica baseada no Diagrama de Linus Pauling.
+    </footer>
+
+    <script>
+        // Banco de dados de elementos (Z = 1 a 50)
+        const elements = [
+            { z: 1, symbol: "H", name: "Hidrogênio", layers: "K: 1", pauling: "1s¹" },
+            { z: 2, symbol: "He", name: "Hélio", layers: "K: 2", pauling: "1s²" },
+            { z: 3, symbol: "Li", name: "Lítio", layers: "K: 2, L: 1", pauling: "1s² 2s¹" },
+            { z: 4, symbol: "Be", name: "Berílio", layers: "K: 2, L: 2", pauling: "1s² 2s²" },
+            { z: 5, symbol: "B", name: "Boro", layers: "K: 2, L: 3", pauling: "1s² 2s² 2p¹" },
+            { z: 6, symbol: "C", name: "Carbono", layers: "K: 2, L: 4", pauling: "1s² 2s² 2p²" },
+            { z: 7, symbol: "N", name: "Nitrogênio", layers: "K: 2, L: 5", pauling: "1s² 2s² 2p³" },
+            { z: 8, symbol: "O", name: "Oxigênio", layers: "K: 2, L: 6", pauling: "1s² 2s² 2p⁴" },
+            { z: 9, symbol: "F", name: "Flúor", layers: "K: 2, L: 7", pauling: "1s² 2s² 2p⁵" },
+            { z: 10, symbol: "Ne", name: "Neônio", layers: "K: 2, L: 8", pauling: "1s² 2s² 2p⁶" },
+            { z: 11, symbol: "Na", name: "Sódio", layers: "K: 2, L: 8, M: 1", pauling: "1s² 2s² 2p⁶ 3s¹" },
+            { z: 12, symbol: "Mg", name: "Magnésio", layers: "K: 2, L: 8, M: 2", pauling: "1s² 2s² 2p⁶ 3s²" },
+            { z: 13, symbol: "Al", name: "Alumínio", layers: "K: 2, L: 8, M: 3", pauling: "1s² 2s² 2p⁶ 3s² 3p¹" },
+            { z: 14, symbol: "Si", name: "Silício", layers: "K: 2, L: 8, M: 4", pauling: "1s² 2s² 2p⁶ 3s² 3p²" },
+            { z: 15, symbol: "P", name: "Fósforo", layers: "K: 2, L: 8, M: 5", pauling: "1s² 2s² 2p⁶ 3s² 3p³" },
+            { z: 16, symbol: "S", name: "Enxofre", layers: "K: 2, L: 8, M: 6", pauling: "1s² 2s² 2p⁶ 3s² 3p⁴" },
+            { z: 17, symbol: "Cl", name: "Cloro", layers: "K: 2, L: 8, M: 7", pauling: "1s² 2s² 2p⁶ 3s² 3p⁵" },
+            { z: 18, symbol: "Ar", name: "Argônio", layers: "K: 2, L: 8, M: 8", pauling: "1s² 2s² 2p⁶ 3s² 3p⁶" },
+            { z: 19, symbol: "K", name: "Potássio", layers: "K: 2, L: 8, M: 8, N: 1", pauling: "1s² 2s² 2p⁶ 3s² 3p⁶ 4s¹" },
+            { z: 20, symbol: "Ca", name: "Cálcio", layers: "K: 2, L: 8, M: 8, N: 2", pauling: "1s² 2s² 2p⁶ 3s² 3p⁶ 4s²" },
+            { z: 21, symbol: "Sc", name: "Escândio", layers: "K: 2, L: 8, M: 9, N: 2", pauling: "1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d¹" },
+            { z: 22, symbol: "Ti", name: "Titânio", layers: "K: 2, L: 8, M: 10, N: 2", pauling: "1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d²" },
+            { z: 23, symbol: "V", name: "Vanádio", layers: "K: 2, L: 8, M: 11, N: 2", pauling: "1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d³" },
+            { z: 24, symbol: "Cr", name: "Cromo", layers: "K: 2, L: 8, M: 13, N: 1", pauling: "1s² 2s² 2p⁶ 3s² 3p⁶ 4s¹ 3d⁵", exception: "⚠️ Exceção de Pauling (Estabilidade orbital d⁵)" },
+            { z: 25, symbol: "Mn", name: "Manganês", layers: "K: 2, L: 8, M: 13, N: 2", pauling: "1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d⁵" },
+            { z: 26, symbol: "Fe", name: "Ferro", layers: "K: 2, L: 8, M: 14, N: 2", pauling: "1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d⁶" },
+            { z: 27, symbol: "Co", name: "Cobalto", layers: "K: 2, L: 8, M: 15, N: 2", pauling: "1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d⁷" },
+            { z: 28, symbol: "Ni", name: "Níquel", layers: "K: 2, L: 8, M: 16, N: 2", pauling: "1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d⁸" },
+            { z: 29, symbol: "Cu", name: "Cobre", layers: "K: 2, L: 8, M: 18, N: 1", pauling: "1s² 2s² 2p⁶ 3s² 3p⁶ 4s¹ 3d¹⁰", exception: "⚠️ Exceção de Pauling (Estabilidade orbital d¹⁰)" },
+            { z: 30, symbol: "Zn", name: "Zinco", layers: "K: 2, L: 8, M: 18, N: 2", pauling: "1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d¹⁰" },
+            { z: 31, symbol: "Ga", name: "Gálio", layers: "K: 2, L: 8, M: 18, N: 3", pauling: "1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d¹⁰ 4p¹" },
+            { z: 32, symbol: "Ge", name: "Germânio", layers: "K: 2, L: 8, M: 18, N: 4", pauling: "1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d¹⁰ 4p²" },
+            { z: 33, symbol: "As", name: "Arsênio", layers: "K: 2, L: 8, M: 18, N: 5", pauling: "1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d¹⁰ 4p³" },
+            { z: 34, symbol: "Se", name: "Selênio", layers: "K: 2, L: 8, M: 18, N: 6", pauling: "1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d¹⁰ 4p⁴" },
+            { z: 35, symbol: "Br", name: "Bromo", layers: "K: 2, L: 8, M: 18, N: 7", pauling: "1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d¹⁰ 4p⁵" },
+            { z: 36, symbol: "Kr", name: "Criptônio", layers: "K: 2, L: 8, M: 18, N: 8", pauling: "1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d¹⁰ 4p⁶" },
+            { z: 37, symbol: "Rb", name: "Rubídio", layers: "K: 2, L: 8, M: 18, N: 8, O: 1", pauling: "1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d¹⁰ 4p⁶ 5s¹" },
+            { z: 38, symbol: "Sr", name: "Estrôncio", layers: "K: 2, L: 8, M: 18, N: 8, O: 2", pauling: "1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d¹⁰ 4p⁶ 5s²" },
+            { z: 39, symbol: "Y", name: "Ítrio", layers: "K: 2, L: 8, M: 18, N: 9, O: 2", pauling: "1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d¹⁰ 4p⁶ 5s² 4d¹" },
+            { z: 40, symbol: "Zr", name: "Zircônio", layers: "K: 2, L: 8, M: 18, N: 10, O: 2", pauling: "1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d¹⁰ 4p⁶ 5s² 4d²" },
+            { z: 41, symbol: "Nb", name: "Nióbio", layers: "K: 2, L: 8, M: 18, N: 12, O: 1", pauling: "1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d¹⁰ 4p⁶ 5s¹ 4d⁴", exception: "⚠️ Exceção energética" },
+            { z: 42, symbol: "Mo", name: "Molibdênio", layers: "K: 2, L: 8, M: 18, N: 13, O: 1", pauling: "1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d¹⁰ 4p⁶ 5s¹ 4d⁵", exception: "⚠️ Exceção energética" },
+            { z: 43, symbol: "Tc", name: "Tecnécio", layers: "K: 2, L: 8, M: 18, N: 14, O: 1", pauling: "1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d¹⁰ 4p⁶ 5s² 4d⁵" },
+            { z: 44, symbol: "Ru", name: "Rutênio", layers: "K: 2, L: 8, M: 18, N: 15, O: 1", pauling: "1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d¹⁰ 4p⁶ 5s¹ 4d⁷", exception: "⚠️ Exceção de preenchimento" },
+            { z: 45, symbol: "Rh", name: "Ródio", layers: "K: 2, L: 8, M: 18, N: 16, O: 1", pauling: "1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d¹⁰ 4p⁶ 5s¹ 4d⁸", exception: "⚠️ Exceção de preenchimento" },
+            { z: 46, symbol: "Pd", name: "Paládio", layers: "K: 2, L: 8, M: 18, N: 18, O: 0", pauling: "1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d¹⁰ 4p⁶ 4d¹⁰", exception: "⚠️ Exceção total (camada 5s vazia)" },
+            { z: 47, symbol: "Ag", name: "Prata", layers: "K: 2, L: 8, M: 18, N: 18, O: 1", pauling: "1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d¹⁰ 4p⁶ 5s¹ 4d¹⁰", exception: "⚠️ Exceção de orbital d¹⁰" },
+            { z: 48, symbol: "Cd", name: "Cádmio", layers: "K: 2, L: 8, M: 18, N: 18, O: 2", pauling: "1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d¹⁰ 4p⁶ 5s² 4d¹⁰" },
+            { z: 49, symbol: "In", name: "Índio", layers: "K: 2, L: 8, M: 18, N: 18, O: 3", pauling: "1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d¹⁰ 4p⁶ 5s² 4d¹⁰ 5p¹" },
+            { z: 50, symbol: "Sn", name: "Estanho", layers: "K: 2, L: 8, M: 18, N: 18, O: 4", pauling: "1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d¹⁰ 4p⁶ 5s² 4d¹⁰ 5p²" }
+        ];
+
+        // Ordem exata de Pauling por energia crescente com suas capacidades máximas
+        const orbitalsOrder = [
+            { id: "1s", max: 2 },
+            { id: "2s", max: 2 }, { id: "2p", max: 6 },
+            { id: "3s", max: 2 }, { id: "3p", max: 6 },
+            { id: "4s", max: 2 }, { id: "3d", max: 10 }, { id: "4p", max: 6 },
+            { id: "5s", max: 2 }, { id: "4d", max: 10 }, { id: "5p", max: 6 }
+        ];
+
+        // Estado atual do usuário nos subníveis
+        let userOrbitals = {};
+        orbitalsOrder.forEach(o => userOrbitals[o.id] = 0);
+
+        let currentTargetElement = null;
+        let showAnswers = false;
+        let timerInterval = null;
+        let timeLeft = 180;
+
+        // Renderiza o Diagrama de Pauling na Tela (organizado por linhas clássicas)
+        function renderPaulingDiagram() {
+            const container = document.getElementById("paulingContainer");
+            container.innerHTML = "";
+
+            // Agrupamento visual clássico do diagrama de Pauling em linhas de nível principal
+            const rows = [
+                ["1s"],
+                ["2s", "2p"],
+                ["3s", "3p", "3d"],
+                ["4s", "4p", "4d", "4p(extra)"], // Organizado visualmente nas fileiras comuns
+                ["5s"]
+            ];
+
+            // Vamos organizar por ordem de linhas tradicionais do diagrama de Pauling
+            const paulingGrid = [
+                ["1s"],
+                ["2s", "2p"],
+                ["3s", "3p", "3d"],
+                ["4s", "4p", "4d"],
+                ["5s"]
+            ];
+
+            // Renderizar baseando-se na lista real de orbitais de energia
+            const gridHTML = [
+                ["1s"],
+                ["2s", "2p"],
+                ["3s", "3p"],
+                ["4s", "3d", "4p"],
+                ["5s", "4d", "5p"]
+            ];
+
+            gridHTML.forEach(row => {
+                const rowDiv = document.createElement("div");
+                rowDiv.className = "pauling-row";
+
+                row.forEach(orbId => {
+                    const orbInfo = orbitalsOrder.find(o => o.id === orbId);
+                    if (!orbInfo) return;
+
+                    const card = document.createElement("div");
+                    card.className = "orbital-card";
+                    card.id = `card-${orbId}`;
+                    card.onclick = () => clickOrbital(orbId, orbInfo.max);
+
+                    const supMap = {'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','10':'¹⁰'};
+                    
+                    card.innerHTML = `
+                        <div class="orbital-name">${orbId}</div>
+                        <div class="orbital-electrons" id="el-${orbId}">e⁻: ${userOrbitals[orbId]}</div>
+                    `;
+                    rowDiv.appendChild(card);
+                });
+                container.appendChild(rowDiv);
+            });
+        }
+
+        function clickOrbital(id, max) {
+            userOrbitals[id] = (userOrbitals[id] + 1) > max ? 0 : (userOrbitals[id] + 1);
+            updateView();
+        }
+
+        function formatSuperscript(text) {
+            const map = {'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','10':'¹⁰'};
+            return text.replace(/\d+/g, n => map[n] || n);
+        }
+
+        function updateView() {
+            let totalZ = 0;
+            let paulingStrParts = [];
+
+            orbitalsOrder.forEach(o => {
+                const count = userOrbitals[o.id];
+                totalZ += count;
+                
+                const card = document.getElementById(`card-${o.id}`);
+                const elText = document.getElementById(`el-${o.id}`);
+                elText.innerText = `e⁻: ${count}`;
+
+                card.classList.remove("active", "maxed");
+                if (count > 0) {
+                    if (count === o.max) card.classList.add("maxed");
+                    else card.classList.add("active");
+                    paulingStrParts.push(`${o.id}${count}`);
+                }
+            });
+
+            document.getElementById("resZ").innerText = `Z Total = ${totalZ}`;
+            document.getElementById("resPauling").innerText = paulingStrParts.length > 0 ? formatSuperscript(paulingStrParts.join(" ")) : "--";
+
+            // Calcular camadas K, L, M, N, O com base no total distribuído
+            document.getElementById("resLayers").innerText = calculateLayers(totalZ);
+
+            // Verificar se bate com o elemento alvo atual
+            if (currentTargetElement && totalZ === currentTargetElement.z) {
+                document.getElementById("resSymbol").innerText = currentTargetElement.symbol;
+                document.getElementById("resName").innerText = currentTargetElement.name;
+                document.getElementById("resultCard").classList.add("highlight-pulse");
+                if (currentTargetElement.exception) {
+                    document.getElementById("resException").innerText = currentTargetElement.exception;
+                }
+            } else {
+                document.getElementById("resultCard").classList.remove("highlight-pulse");
+                if (currentTargetElement) {
+                    document.getElementById("resSymbol").innerText = "...";
+                    document.getElementById("resName").innerText = `Monte para Z = ${currentTargetElement.z}`;
+                    document.getElementById("resException").innerText = "";
+                }
+            }
+        }
+
+        function calculateLayers(z) {
+            if (z <= 0) return "--";
+            let shells = [0, 0, 0, 0, 0]; // K, L, M, N, O
+            const capacity = [2, 8, 18, 32, 32];
+            
+            // Distribuição simplificada por preenchimento de camadas energéticas principais
+            let remaining = z;
+            // K (n=1) max 2
+            let k = Math.min(remaining, 2); remaining -= k;
+            // L (n=2) max 8
+            let l = Math.min(remaining, 8); remaining -= l;
+            // M (n=3) max 18 (com ajuste básico até Z=50)
+            let m = 0, n = 0, o = 0;
+            if (z >= 19 && z <= 20) { m = 8; n = z - 18; }
+            else if (z >= 21 && z <= 36) {
+                // Preenchimento do nível M e N intermediário
+                let mCapacityMax = 18;
+                // Distribuir elétrons excedentes nas camadas corretas
+                if (z <= 28) {
+                    m = 8 + (z - 18);
+                    n = 2;
+                } else if (z <= 36) {
+                    m = 18;
+                    n = 2 + (z - 28);
+                }
+            } else if (z >= 37) {
+                m = 18;
+                if (z <= 38) { n = 8; o = z - 36; }
+                else if (z <= 46) { n = 8 + (z - 38); o = 2; }
+                else { n = 18; o = z - 46; }
+            } else {
+                m = remaining;
+            }
+
+            let resultParts = [];
+            if (k > 0) resultParts.push(`K: ${k}`);
+            if (l > 0) resultParts.push(`L: ${l}`);
+            if (m > 0) resultParts.push(`M: ${m}`);
+            if (n > 0) resultParts.push(`N: ${n}`);
+            if (o > 0) resultParts.push(`O: ${o}`);
+
+            return resultParts.join(", ");
+        }
+
+        function sortElement() {
+            clearInterval(timerInterval);
+            const randomIndex = Math.floor(Math.random() * elements.length);
+            currentTargetElement = elements[randomIndex];
+
+            resetDistributionState();
+
+            document.getElementById("modalSymbol").innerText = currentTargetElement.symbol;
+            document.getElementById("modalName").innerText = currentTargetElement.name;
+            document.getElementById("modalZ").innerText = `Z = ${currentTargetElement.z}`;
+            document.getElementById("resultModal").classList.add("active");
+            document.getElementById("resName").innerText = `Monte para Z = ${currentTargetElement.z}`;
+        }
+
+        function closeModal() {
+            document.getElementById("resultModal").classList.remove("active");
+            startTimer();
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            timeLeft = 180;
+            updateTimerDisplay();
+
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                updateTimerDisplay();
+
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    document.getElementById("timerDisplay").classList.add("time-up");
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            document.getElementById("timerDisplay").innerText = 
+                `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+        }
+
+        function skipTimer() {
+            clearInterval(timerInterval);
+            timeLeft = 0;
+            updateTimerDisplay();
+            document.getElementById("timerDisplay").classList.remove("time-up");
+        }
+
+        function resetDistributionState() {
+            orbitalsOrder.forEach(o => userOrbitals[o.id] = 0);
+            updateView();
+        }
+
+        function resetDistribution() {
+            clearInterval(timerInterval);
+            resetDistributionState();
+            currentTargetElement = null;
+            document.getElementById("resSymbol").innerText = "--";
+            document.getElementById("resName").innerText = "Monte a distribuição!";
+            document.getElementById("resZ").innerText = "Z Total = 0";
+            document.getElementById("resException").innerText = "";
+            document.getElementById("timerDisplay").innerText = "03:00";
+            document.getElementById("timerDisplay").classList.remove("time-up");
+            showAnswers = false;
+            document.getElementById("toggleBtn").innerText = "Ver Gabarito";
+        }
+
+        function toggleDetails() {
+            if (!currentTargetElement) {
+                alert("sorteie um elemento primeiro!");
+                return;
+            }
+            showAnswers = !showAnswers;
+            document.getElementById("toggleBtn").innerText = showAnswers ? "Ocultar Gabarito" : "Ver Gabarito";
+            
+            if (showAnswers) {
+                // Preencher automaticamente com o gabarito do elemento sorteado
+                resetDistributionState();
+                // Analisar a string pauling do elemento e preencher os botões correspondentes
+                // Exemplo simplificado: preencher até o Z correto usando a ordem de energia
+                let remainingZ = currentTargetElement.z;
+                orbitalsOrder.forEach(o => {
+                    let fill = Math.min(remainingZ, o.max);
+                    userOrbitals[o.id] = fill;
+                    remainingZ -= fill;
+                });
+                updateView();
+            } else {
+                resetDistributionState();
+            }
+        }
+
+        // Inicialização
+        renderPaulingDiagram();
+    </script>
+</body>
+</html>
