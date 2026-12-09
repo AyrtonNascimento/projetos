@@ -13,7 +13,7 @@ header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
 header('X-Content-Type-Options: nosniff');
 
-const SCHEMA_VERSAO = 6;
+const SCHEMA_VERSAO = 7;
 
 function responder(int $status, array $corpo): void {
     http_response_code($status);
@@ -276,12 +276,17 @@ function garantirEstrutura(PDO $pdo): void {
         ['aura_participantes', 'penalidade', 'INT UNSIGNED NOT NULL DEFAULT 0'],
         ['aura_resultados', 'infracoes', 'TINYINT UNSIGNED NOT NULL DEFAULT 0'],
         ['aura_resultados', 'penalidade', 'INT UNSIGNED NOT NULL DEFAULT 0'],
+        // v7: instituição escolhida da lista do MEC (NULL = "Outra", digitada) e campus
+        ['usuarios', 'instituicao_codigo', 'INT UNSIGNED NULL'],
+        ['usuarios', 'campus', "VARCHAR(80) NOT NULL DEFAULT ''"],
     ];
     $existe = $pdo->prepare('SELECT COUNT(*) FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND COLUMN_NAME = ?');
     foreach ($colunas as [$tab, $col, $def]) {
         $existe->execute([$tab, $col]);
         if (!(int)$existe->fetchColumn()) $pdo->exec("ALTER TABLE $tab ADD COLUMN $col $def");
     }
+
+    carregarInstituicoes($pdo);
 
     // conta do administrador
     $email = mb_strtolower(trim((string)($s['ADMIN_EMAIL'] ?? '')));
@@ -304,6 +309,72 @@ function garantirEstrutura(PDO $pdo): void {
         }
     }
     @touch($marca);
+}
+
+/* ---------- Instituições do MEC (lista fixa) ----------
+   Fonte: Censo da Educação Superior 2024 (INEP), que usa o cadastro e-MEC.
+   api/dados/instituicoes.csv → uma linha por instituição (código e-MEC).
+   api/dados/campi.csv        → municípios onde cada instituição oferece curso presencial (sugestões de campus).
+   Recarregado sempre que SCHEMA_VERSAO muda; para atualizar a lista, troque os CSVs e suba a versão. */
+function carregarInstituicoes(PDO $pdo): void {
+    $pdo->exec("CREATE TABLE IF NOT EXISTS instituicoes (
+        codigo INT UNSIGNED PRIMARY KEY,
+        sigla VARCHAR(40) NOT NULL DEFAULT '',
+        nome VARCHAR(200) NOT NULL,
+        uf CHAR(2) NOT NULL DEFAULT '',
+        municipio VARCHAR(80) NOT NULL DEFAULT '',
+        categoria VARCHAR(40) NOT NULL DEFAULT '',
+        organizacao VARCHAR(40) NOT NULL DEFAULT '',
+        INDEX idx_nome (nome),
+        INDEX idx_sigla (sigla)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
+    $pdo->exec("CREATE TABLE IF NOT EXISTS instituicoes_campi (
+        codigo INT UNSIGNED NOT NULL,
+        municipio VARCHAR(80) NOT NULL,
+        uf CHAR(2) NOT NULL,
+        PRIMARY KEY (codigo, municipio, uf)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
+
+    $ler = function (string $arq): array {
+        $f = @fopen(__DIR__ . '/dados/' . $arq, 'r');
+        if (!$f) return [];
+        fgetcsv($f, 0, ';', '"', ''); // cabeçalho
+        $linhas = [];
+        while (($l = fgetcsv($f, 0, ';', '"', '')) !== false) if (count($l) > 1) $linhas[] = $l;
+        fclose($f);
+        return $linhas;
+    };
+    $inserir = function (string $sql, int $cols, array $linhas) use ($pdo): void {
+        foreach (array_chunk($linhas, 400) as $bloco) {
+            $marc = implode(',', array_fill(0, count($bloco), '(' . implode(',', array_fill(0, $cols, '?')) . ')'));
+            $vals = [];
+            foreach ($bloco as $l) for ($i = 0; $i < $cols; $i++) $vals[] = $l[$i] ?? '';
+            $pdo->prepare($sql . $marc)->execute($vals);
+        }
+    };
+
+    $ies = $ler('instituicoes.csv');
+    if (!$ies) return; // sem o arquivo: mantém o que já está no banco
+    $pdo->beginTransaction();
+    try {
+        $inserir('REPLACE INTO instituicoes (codigo, sigla, nome, uf, municipio, categoria, organizacao) VALUES ', 7, $ies);
+        $campi = $ler('campi.csv');
+        if ($campi) {
+            $pdo->exec('DELETE FROM instituicoes_campi');
+            $inserir('INSERT IGNORE INTO instituicoes_campi (codigo, municipio, uf) VALUES ', 3, $campi);
+        }
+        $pdo->commit();
+    } catch (Throwable $e) {
+        $pdo->rollBack();
+        throw $e;
+    }
+}
+
+/* Nome que fica gravado em usuarios.instituicao (e aparece no painel e nas planilhas). */
+function nomeInstituicao(array $ies, string $campus): string {
+    $txt = $ies['nome'] . ($ies['sigla'] !== '' ? " ({$ies['sigla']})" : '');
+    if ($campus !== '') $txt .= ' – Campus ' . $campus;
+    return mb_substr($txt, 0, 160);
 }
 
 /* ---------- Sessão ---------- */

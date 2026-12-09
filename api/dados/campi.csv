@@ -1,0 +1,3795 @@
+codigo;municipio;uf
+1;Barra do Garças;MT
+1;Cuiabá;MT
+1;Pontal do Araguaia;MT
+1;Sinop;MT
+1;Várzea Grande;MT
+2;Brasília;DF
+3;Aracaju;SE
+3;Itabaiana;SE
+3;Lagarto;SE
+3;Laranjeiras;SE
+3;Nossa Senhora da Glória;SE
+3;São Cristóvão;SE
+4;Benjamin Constant;AM
+4;Coari;AM
+4;Humaitá;AM
+4;Itacoatiara;AM
+4;Manaus;AM
+4;Parintins;AM
+5;Bom Jesus;PI
+5;Floriano;PI
+5;Picos;PI
+5;Teresina;PI
+6;João Monlevade;MG
+6;Mariana;MG
+6;Ouro Preto;MG
+7;Araras;SP
+7;Buri;SP
+7;Sorocaba;SP
+7;São Carlos;SP
+8;Florestal;MG
+8;Rio Paranaíba;MG
+8;Viçosa;MG
+9;Londrina;PR
+10;Curitiba;PR
+10;Londrina;PR
+10;Maringá;PR
+10;Toledo;PR
+11;Recife;PE
+12;Rio Grande;RS
+12;Santa Vitória do Palmar;RS
+12;Santo Antônio da Patrulha;RS
+12;São Lourenço do Sul;RS
+13;Bento Gonçalves;RS
+13;Canela;RS
+13;Caxias do Sul;RS
+13;Farroupilha;RS
+13;Guaporé;RS
+13;Nova Prata;RS
+13;São Sebastião do Caí;RS
+13;Vacaria;RS
+14;Porto Alegre;RS
+14;São Leopoldo;RS
+15;Petrópolis;RJ
+17;Ituiutaba;MG
+17;Monte Carmelo;MG
+17;Patos de Minas;MG
+17;Uberlândia;MG
+18;Pelotas;RS
+19;Campinas;SP
+20;Carazinho;RS
+20;Casca;RS
+20;Lagoa Vermelha;RS
+20;Passo Fundo;RS
+20;Sarandi;RS
+20;Soledade;RS
+21;Porto Alegre;RS
+22;Barueri;SP
+22;Campinas;SP
+22;São Paulo;SP
+23;Campo Bom;RS
+23;Novo Hamburgo;RS
+24;Ilhéus;BA
+26;Rio de Janeiro;RJ
+27;Belo Horizonte;MG
+27;Betim;MG
+27;Caxambu;MG
+27;Três Corações;MG
+29;Aracati;CE
+29;Crateús;CE
+29;Fortaleza;CE
+29;Iguatu;CE
+29;Itapipoca;CE
+29;Limoeiro do Norte;CE
+29;Mombaça;CE
+29;Mucambo;CE
+29;Quixadá;CE
+29;Quixeramobim;CE
+29;Tauá;CE
+30;Alfenas;MG
+30;Belo Horizonte;MG
+30;Campo Belo;MG
+30;Divinópolis;MG
+30;Varginha;MG
+32;Maceió;AL
+33;Sorocaba;SP
+34;São Paulo;SP
+35;Americana;SP
+36;Santos;SP
+37;Jaú;SP
+38;Altamira;PA
+38;Ananindeua;PA
+38;Barcarena;PA
+38;Belém;PA
+38;Benevides;PA
+38;Bragança;PA
+38;Cametá;PA
+38;Castanhal;PA
+38;Conceição do Araguaia;PA
+38;Gurupá;PA
+38;Igarapé-Açu;PA
+38;Marabá;PA
+38;Melgaço;PA
+38;Moju;PA
+38;Paragominas;PA
+38;Parauapebas;PA
+38;Redenção;PA
+38;Salvaterra;PA
+38;Santarém;PA
+38;São Miguel do Guamá;PA
+38;Tucuruí;PA
+38;Vigia;PA
+40;Alagoinhas;BA
+40;Barreiras;BA
+40;Bom Jesus da Lapa;BA
+40;Brumado;BA
+40;Caetité;BA
+40;Camaçari;BA
+40;Conceição do Coité;BA
+40;Euclides da Cunha;BA
+40;Eunápolis;BA
+40;Guanambi;BA
+40;Ipiaú;BA
+40;Irecê;BA
+40;Itaberaba;BA
+40;Jacobina;BA
+40;Juazeiro;BA
+40;Lauro de Freitas;BA
+40;Paulo Afonso;BA
+40;Salvador;BA
+40;Santo Antônio de Jesus;BA
+40;Seabra;BA
+40;Senhor do Bonfim;BA
+40;Serrinha;BA
+40;Teixeira de Freitas;BA
+40;Valença;BA
+40;Xique-Xique;BA
+43;Balneário Camboriú;SC
+43;Caçador;SC
+43;Chapecó;SC
+43;Florianópolis;SC
+43;Ibirama;SC
+43;Joinville;SC
+43;Lages;SC
+43;Laguna;SC
+43;Pinhalzinho;SC
+43;São Bento do Sul;SC
+47;Anápolis;GO
+47;Aparecida de Goiânia;GO
+47;Caldas Novas;GO
+47;Campos Belos;GO
+47;Ceres;GO
+47;Edéia;GO
+47;Formosa;GO
+47;Goianésia;GO
+47;Goiás;GO
+47;Goiânia;GO
+47;Inhumas;GO
+47;Ipameri;GO
+47;Iporá;GO
+47;Itaberaí;GO
+47;Itapuranga;GO
+47;Itumbiara;GO
+47;Jaraguá;GO
+47;Jataí;GO
+47;Jussara;GO
+47;Luziânia;GO
+47;Minaçu;GO
+47;Mineiros;GO
+47;Morrinhos;GO
+47;Niquelândia;GO
+47;Palmeiras de Goiás;GO
+47;Pirenópolis;GO
+47;Pires do Rio;GO
+47;Porangatu;GO
+47;Posse;GO
+47;Quirinópolis;GO
+47;Sanclerlândia;GO
+47;Santa Helena de Goiás;GO
+47;Senador Canedo;GO
+47;Silvânia;GO
+47;São Luís de Montes Belos;GO
+47;São Miguel do Araguaia;GO
+47;Trindade;GO
+47;Uruaçu;GO
+54;Campinas;SP
+54;Limeira;SP
+54;Piracicaba;SP
+55;Bauru;SP
+55;Lorena;SP
+55;Piracicaba;SP
+55;Pirassununga;SP
+55;Ribeirão Preto;SP
+55;São Carlos;SP
+55;São Paulo;SP
+56;Araraquara;SP
+56;Araçatuba;SP
+56;Assis;SP
+56;Bauru;SP
+56;Botucatu;SP
+56;Dracena;SP
+56;Franca;SP
+56;Guaratinguetá;SP
+56;Ilha Solteira;SP
+56;Itapeva;SP
+56;Jaboticabal;SP
+56;Marília;SP
+56;Ourinhos;SP
+56;Presidente Prudente;SP
+56;Registro;SP
+56;Rio Claro;SP
+56;Rosana;SP
+56;Sorocaba;SP
+56;São José do Rio Preto;SP
+56;São José dos Campos;SP
+56;São João da Boa Vista;SP
+56;São Paulo;SP
+56;São Vicente;SP
+56;Tupã;SP
+57;Cianorte;PR
+57;Cidade Gaúcha;PR
+57;Goioerê;PR
+57;Ivaiporã;PR
+57;Maringá;PR
+57;Umuarama;PR
+58;São Bernardo do Campo;SP
+59;Franca;SP
+60;Franca;SP
+67;Piracicaba;SP
+68;Penápolis;SP
+71;Açu;RN
+71;Caicó;RN
+71;Mossoró;RN
+71;Natal;RN
+71;Patu;RN
+71;Pau dos Ferros;RN
+72;Palmares;PE
+73;Arcoverde;PE
+74;São José do Rio Pardo;SP
+76;Blumenau;SC
+76;Ibirama;SC
+76;Jaraguá do Sul;SC
+76;Lages;SC
+76;Laguna;SC
+76;Rio do Sul;SC
+76;Tubarão;SC
+77;Cabo Frio;RJ
+78;Alegre;ES
+79;Catanduva;SP
+80;Ituporanga;SC
+80;Presidente Getúlio;SC
+80;Rio do Sul;SC
+80;Taió;SC
+81;Joinville;SC
+81;São Bento do Sul;SC
+81;São Francisco do Sul;SC
+82;Campos Novos;SC
+82;Capinzal;SC
+82;Chapecó;SC
+82;Joaçaba;SC
+82;Maravilha;SC
+82;Pinhalzinho;SC
+82;São José do Cedro;SC
+82;São Miguel do Oeste;SC
+82;Videira;SC
+82;Xanxerê;SC
+83;Balneário Camboriú;SC
+83;Biguaçu;SC
+83;Florianópolis;SC
+83;Itajaí;SC
+83;São José;SC
+83;Tijucas;SC
+87;Brusque;SC
+93;Jundiaí;SP
+94;Jundiaí;SP
+95;Acaraú;CE
+95;Camocim;CE
+95;Sobral;CE
+95;São Benedito;CE
+99;Conselheiro Lafaiete;MG
+107;Divinópolis;MG
+107;Ouro Branco;MG
+107;Sete Lagoas;MG
+107;São João Del Rei;MG
+109;Andradina;SP
+124;Araraquara;SP
+124;Matão;SP
+125;Araras;SP
+126;Santa Rita do Sapucaí;MG
+135;Batatais;SP
+137;Bauru;SP
+138;Ribeirão Preto;SP
+140;Maricá;RJ
+140;Saquarema;RJ
+140;Vassouras;RJ
+141;Varginha;MG
+142;Uberlândia;MG
+143;Uberaba;MG
+143;Uberlândia;MG
+144;Olinda;PE
+146;São José do Rio Preto;SP
+149;São José do Rio Preto;SP
+150;Sorocaba;SP
+151;São Paulo;SP
+152;Salvador;BA
+158;Rio de Janeiro;RJ
+159;Caruaru;PE
+160;Recife;PE
+161;São Paulo;SP
+162;São Paulo;SP
+162;Votorantim;SP
+163;Angra dos Reis;RJ
+163;Cabo Frio;RJ
+163;Campos dos Goytacazes;RJ
+163;Duque de Caxias;RJ
+163;Macaé;RJ
+163;Niterói;RJ
+163;Nova Friburgo;RJ
+163;Nova Iguaçu;RJ
+163;Petrópolis;RJ
+163;Queimados;RJ
+163;Resende;RJ
+163;Rio de Janeiro;RJ
+163;São Gonçalo;RJ
+163;São João de Meriti;RJ
+163;Teresópolis;RJ
+163;Volta Redonda;RJ
+165;Cabo Frio;RJ
+165;Rio de Janeiro;RJ
+166;Santa Rita do Sapucaí;MG
+167;São Bernardo do Campo;SP
+171;Pouso Alegre;MG
+176;Rio de Janeiro;RJ
+192;Rio de Janeiro;RJ
+195;Rio de Janeiro;RJ
+197;Curitiba;PR
+200;São Paulo;SP
+203;Cubatão;SP
+203;São Paulo;SP
+206;São Paulo;SP
+207;Ribeirão Preto;SP
+208;Guarujá;SP
+208;Ribeirão Preto;SP
+213;São Paulo;SP
+214;Belo Horizonte;MG
+216;Belo Horizonte;MG
+217;São João da Boa Vista;SP
+219;Monte Aprazível;SP
+220;Rio de Janeiro;RJ
+221;Guarulhos;SP
+221;São Paulo;SP
+222;Votuporanga;SP
+224;Santo André;SP
+226;Santos;SP
+227;Santos;SP
+231;São Bernardo do Campo;SP
+234;São Paulo;SP
+240;Rio de Janeiro;RJ
+242;Santo André;SP
+243;Mogi das Cruzes;SP
+244;Osasco;SP
+254;São Paulo;SP
+263;São Paulo;SP
+265;Ourinhos;SP
+266;Lins;SP
+266;Piracicaba;SP
+267;Vitória;ES
+269;Tupã;SP
+271;Guarujá;SP
+271;Jaú;SP
+271;Presidente Prudente;SP
+275;São José dos Campos;SP
+276;Sorocaba;SP
+277;Rio de Janeiro;RJ
+279;Rio de Janeiro;RJ
+284;Itajubá;MG
+288;Governador Valadares;MG
+294;Três de Maio;RS
+295;Capão da Canoa;RS
+295;Montenegro;RS
+295;Santa Cruz do Sul;RS
+295;Sobradinho;RS
+295;Venâncio Aires;RS
+296;Alegrete;RS
+296;Bagé;RS
+296;Sant'ana do Livramento;RS
+296;São Gabriel;RS
+298;Arapongas;PR
+298;Bandeirantes;PR
+298;Londrina;PR
+307;Barbacena;MG
+308;Barbacena;MG
+308;Juiz de Fora;MG
+316;Bauru;SP
+316;Guarulhos;SP
+316;Mauá;SP
+316;Osasco;SP
+316;São Bernardo do Campo;SP
+316;São Paulo;SP
+319;Descalvado;SP
+319;Fernandópolis;SP
+319;São Paulo;SP
+322;Araraquara;SP
+322;Araçatuba;SP
+322;Assis;SP
+322;Bauru;SP
+322;Brasília;DF
+322;Campinas;SP
+322;Goiânia;GO
+322;Jundiaí;SP
+322;Limeira;SP
+322;Manaus;AM
+322;Ribeirão Preto;SP
+322;Santana de Parnaíba;SP
+322;Santos;SP
+322;Sorocaba;SP
+322;São José do Rio Pardo;SP
+322;São José do Rio Preto;SP
+322;São José dos Campos;SP
+322;São Paulo;SP
+330;Itaperuna;RJ
+330;Nova Iguaçu;RJ
+337;Juiz de Fora;MG
+338;Arcos;MG
+338;Belo Horizonte;MG
+338;Betim;MG
+338;Contagem;MG
+338;Poços de Caldas;MG
+338;Serro;MG
+338;Uberlândia;MG
+339;João Pessoa;PB
+343;Belo Horizonte;MG
+344;Belo Horizonte;MG
+345;Belo Horizonte;MG
+346;Limeira;SP
+349;Belo Horizonte;MG
+351;Belo Horizonte;MG
+352;João Pessoa;PB
+353;Curitiba;PR
+355;Curitiba;PR
+360;São Paulo;SP
+361;São Caetano do Sul;SP
+362;São Paulo;SP
+363;São Paulo;SP
+367;Almenara;MG
+367;Brasília de Minas;MG
+367;Espinosa;MG
+367;Janaúba;MG
+367;Januária;MG
+367;Montes Claros;MG
+367;Paracatu;MG
+367;Pirapora;MG
+367;Salinas;MG
+367;São Francisco;MG
+367;Unaí;MG
+368;Sorocaba;SP
+370;São Paulo;SP
+371;São Paulo;SP
+373;São Paulo;SP
+374;São Paulo;SP
+375;Guarulhos;SP
+375;São Paulo;SP
+376;Osasco;SP
+376;Santo André;SP
+376;São Bernardo do Campo;SP
+376;São Paulo;SP
+383;Ananindeua;PA
+383;Belém;PA
+383;Castanhal;PA
+383;Marabá;PA
+384;Anápolis;GO
+384;Ceres;GO
+384;Jaraguá;GO
+384;Rubiataba;GO
+384;Senador Canedo;GO
+385;Feira de Santana;BA
+385;Salvador;BA
+386;Goiânia;GO
+387;Campo Grande;MS
+396;Salvador;BA
+398;Aracaju;SE
+398;Estância;SE
+398;Itabaiana;SE
+398;Propriá;SE
+402;Brasília;DF
+403;Brasília;DF
+404;Brasília;DF
+405;Olinda;PE
+409;Arcoverde;PE
+409;Caruaru;PE
+409;Garanhuns;PE
+409;Nazaré da Mata;PE
+409;Ouricuri;PE
+409;Palmares;PE
+409;Petrolina;PE
+409;Recife;PE
+409;Salgueiro;PE
+409;Serra Talhada;PE
+409;Surubim;PE
+410;Recife;PE
+415;São Paulo;SP
+416;São Paulo;SP
+417;São Paulo;SP
+420;Marília;SP
+423;Cerro Largo;RS
+423;Erechim;RS
+423;Frederico Westphalen;RS
+423;Santiago;RS
+423;Santo Ângelo;RS
+423;São Luiz Gonzaga;RS
+426;Santa Maria;RS
+430;Londrina;PR
+431;Marília;SP
+432;Rolândia;PR
+434;São Paulo;SP
+435;Muriaé;MG
+437;Cascavel;PR
+437;Cianorte;PR
+437;Francisco Beltrão;PR
+437;Guaíra;PR
+437;Paranavaí;PR
+437;Toledo;PR
+437;Umuarama;PR
+438;Ituverava;SP
+439;Ituverava;SP
+440;Itu;SP
+441;Canoinhas;SC
+441;Concórdia;SC
+441;Curitibanos;SC
+441;Mafra;SC
+441;Porto União;SC
+441;Rio Negrinho;SC
+446;Cruz Alta;RS
+448;Canoas;RS
+448;Porto Alegre;RS
+449;Cachoeira do Sul;RS
+449;Canoas;RS
+449;Carazinho;RS
+449;Gravataí;RS
+449;Guaíba;RS
+449;Santa Maria;RS
+449;São Jerônimo;RS
+449;Torres;RS
+450;Ji-Paraná;RO
+451;Santarém;PA
+452;Manaus;AM
+453;Palmas;TO
+456;São Paulo;SP
+458;São Paulo;SP
+461;São Paulo;SP
+466;Piracicaba;SP
+466;São José dos Campos;SP
+466;São Paulo;SP
+472;Duque de Caxias;RJ
+472;Nova Iguaçu;RJ
+472;Rio de Janeiro;RJ
+473;Resende;RJ
+474;Resende;RJ
+475;Petrópolis;RJ
+480;Teresópolis;RJ
+481;Guarulhos;SP
+481;Itaquaquecetuba;SP
+482;Criciúma;SC
+483;Guarulhos;SP
+489;Volta Redonda;RJ
+490;Valença;RJ
+491;Guarujá;SP
+493;Guaratinguetá;SP
+494;Araranguá;SC
+494;Braço do Norte;SC
+494;Florianópolis;SC
+494;Içara;SC
+494;Palhoça;SC
+494;Tubarão;SC
+495;Bragança Paulista;SP
+496;Franca;SP
+501;Vitória;ES
+502;Santos;SP
+506;Campos dos Goytacazes;RJ
+507;Ituiutaba;MG
+508;Itajubá;MG
+510;Itajubá;MG
+513;Governador Valadares;MG
+514;Barra Mansa;RJ
+515;Itaboraí;RJ
+515;Niterói;RJ
+516;Rio de Janeiro;RJ
+517;Jaboticabal;SP
+518;Brasília;DF
+519;Salvador;BA
+521;Mogi das Cruzes;SP
+521;São Paulo;SP
+522;Rio de Janeiro;RJ
+526;Mogi das Cruzes;SP
+527;Goiânia;GO
+528;Rio de Janeiro;RJ
+530;Vitória;ES
+532;Ijuí;RS
+532;Panambi;RS
+532;Santa Rosa;RS
+532;Três Passos;RS
+533;Itapetininga;SP
+534;Salvador;BA
+535;Mandaguari;PR
+545;Itabira;MG
+546;Sorocaba;SP
+546;São Paulo;SP
+547;Cabo Frio;RJ
+547;Duque de Caxias;RJ
+547;Nova Friburgo;RJ
+547;Petrópolis;RJ
+547;Resende;RJ
+547;Rio de Janeiro;RJ
+547;São Gonçalo;RJ
+548;Bacabal;MA
+548;Balsas;MA
+548;Chapadinha;MA
+548;Codó;MA
+548;Grajaú;MA
+548;Imperatriz;MA
+548;Pinheiro;MA
+548;São Bernardo;MA
+548;São Luís;MA
+549;Brasiléia;AC
+549;Cruzeiro do Sul;AC
+549;Rio Branco;AC
+550;Araruna;PB
+550;Campina Grande;PB
+550;Catolé do Rocha;PB
+550;Guarabira;PB
+550;João Pessoa;PB
+550;Lagoa Seca;PB
+550;Monteiro;PB
+550;Patos;PB
+550;Sousa;PB
+554;Boa Esperança;MG
+555;Fortaleza;CE
+568;Anajatuba;MA
+568;Arari;MA
+568;Bacabal;MA
+568;Balsas;MA
+568;Barra do Corda;MA
+568;Brejo;MA
+568;Carutapera;MA
+568;Caxias;MA
+568;Codó;MA
+568;Coelho Neto;MA
+568;Colinas;MA
+568;Coroatá;MA
+568;Governador Nunes Freire;MA
+568;Grajaú;MA
+568;Itapecuru Mirim;MA
+568;Lago da Pedra;MA
+568;Loreto;MA
+568;Paraibano;MA
+568;Pastos Bons;MA
+568;Pedreiras;MA
+568;Pinheiro;MA
+568;Pirapemas;MA
+568;Presidente Dutra;MA
+568;Presidente Sarney;MA
+568;Santa Inês;MA
+568;Santa Luzia;MA
+568;Santa Luzia do Paruá;MA
+568;Santa Rita;MA
+568;São Bento;MA
+568;São João dos Patos;MA
+568;São Luís;MA
+568;São Mateus do Maranhão;MA
+568;Timon;MA
+568;Turiaçu;MA
+568;Tutóia;MA
+568;Viana;MA
+568;Vitória do Mearim;MA
+568;Zé Doca;MA
+569;Abaetetuba;PA
+569;Altamira;PA
+569;Ananindeua;PA
+569;Belém;PA
+569;Bragança;PA
+569;Breves;PA
+569;Cametá;PA
+569;Castanhal;PA
+569;Salinópolis;PA
+569;Soure;PA
+569;Tucuruí;PA
+570;Caicó;RN
+570;Currais Novos;RN
+570;Macaíba;RN
+570;Natal;RN
+570;Santa Cruz;RN
+571;Curitiba;PR
+571;Jandaia do Sul;PR
+571;Matinhos;PR
+571;Palotina;PR
+571;Pontal do Paraná;PR
+571;Toledo;PR
+572;Angra dos Reis;RJ
+572;Campos dos Goytacazes;RJ
+572;Macaé;RJ
+572;Niterói;RJ
+572;Nova Friburgo;RJ
+572;Petrópolis;RJ
+572;Rio das Ostras;RJ
+572;Santo Antônio de Pádua;RJ
+572;Volta Redonda;RJ
+573;Alegre;ES
+573;São Mateus;ES
+573;Vitória;ES
+574;Nova Iguaçu;RJ
+574;Seropédica;RJ
+574;Três Rios;RJ
+575;Belo Horizonte;MG
+575;Montes Claros;MG
+576;Governador Valadares;MG
+576;Juiz de Fora;MG
+577;Arapiraca;AL
+577;Delmiro Gouveia;AL
+577;Maceió;AL
+577;Palmeira dos Índios;AL
+577;Penedo;AL
+577;Rio Largo;AL
+577;Santana do Ipanema;AL
+577;Viçosa;AL
+578;Camaçari;BA
+578;Salvador;BA
+578;Vitória da Conquista;BA
+579;Areia;PB
+579;Bananeiras;PB
+579;João Pessoa;PB
+579;Mamanguape;PB
+579;Rio Tinto;PB
+579;Santa Rita;PB
+580;Caruaru;PE
+580;Recife;PE
+580;Vitória de Santo Antão;PE
+581;Imbé;RS
+581;Porto Alegre;RS
+581;Tramandaí;RS
+582;Cachoeira do Sul;RS
+582;Frederico Westphalen;RS
+582;Palmeira das Missões;RS
+582;Santa Maria;RS
+583;Crateús;CE
+583;Fortaleza;CE
+583;Itapajé;CE
+583;Quixadá;CE
+583;Russas;CE
+583;Sobral;CE
+584;Aparecida de Goiânia;GO
+584;Goiás;GO
+584;Goiânia;GO
+585;Araranguá;SC
+585;Blumenau;SC
+585;Curitibanos;SC
+585;Florianópolis;SC
+585;Joinville;SC
+586;Duque de Caxias;RJ
+586;Macaé;RJ
+586;Rio de Janeiro;RJ
+587;Belo Jardim;PE
+587;Cabo de Santo Agostinho;PE
+587;Recife;PE
+587;Serra Talhada;PE
+588;Apucarana;PR
+588;Campo Mourão;PR
+588;Cornélio Procópio;PR
+588;Curitiba;PR
+588;Dois Vizinhos;PR
+588;Francisco Beltrão;PR
+588;Guarapuava;PR
+588;Londrina;PR
+588;Medianeira;PR
+588;Pato Branco;PR
+588;Ponta Grossa;PR
+588;Santa Helena;PR
+588;Toledo;PR
+589;Angicos;RN
+589;Caraúbas;RN
+589;Mossoró;RN
+589;Pau dos Ferros;RN
+590;Belém;PA
+590;Capanema;PA
+590;Capitão Poço;PA
+590;Paragominas;PA
+590;Parauapebas;PA
+590;Tomé-Açu;PA
+591;Diadema;SP
+591;Guarulhos;SP
+591;Osasco;SP
+591;Santos;SP
+591;São José dos Campos;SP
+591;São Paulo;SP
+592;Lavras;MG
+592;São Sebastião do Paraíso;MG
+593;Angra dos Reis;RJ
+593;Itaguaí;RJ
+593;Nova Friburgo;RJ
+593;Nova Iguaçu;RJ
+593;Petrópolis;RJ
+593;Rio de Janeiro;RJ
+593;Valença;RJ
+594;Araxá;MG
+594;Belo Horizonte;MG
+594;Contagem;MG
+594;Curvelo;MG
+594;Divinópolis;MG
+594;Leopoldina;MG
+594;Nepomuceno;MG
+594;Timóteo;MG
+594;Varginha;MG
+595;Alfenas;MG
+595;Poços de Caldas;MG
+595;Varginha;MG
+596;Diamantina;MG
+596;Janaúba;MG
+596;Teófilo Otoni;MG
+596;Unaí;MG
+597;Iturama;MG
+597;Uberaba;MG
+598;Itabira;MG
+598;Itajubá;MG
+599;Barreiras;BA
+599;Brumado;BA
+599;Camaçari;BA
+599;Eunápolis;BA
+599;Feira de Santana;BA
+599;Irecê;BA
+599;Jacobina;BA
+599;Jequié;BA
+599;Juazeiro;BA
+599;Lauro de Freitas;BA
+599;Paulo Afonso;BA
+599;Porto Seguro;BA
+599;Salvador;BA
+599;Santo Amaro;BA
+599;Santo Antônio de Jesus;BA
+599;Simões Filho;BA
+599;Valença;BA
+599;Vitória da Conquista;BA
+600;Alcântara;MA
+600;Açailândia;MA
+600;Bacabal;MA
+600;Barra do Corda;MA
+600;Barreirinhas;MA
+600;Buriticupu;MA
+600;Caxias;MA
+600;Codó;MA
+600;Coelho Neto;MA
+600;Imperatriz;MA
+600;Pedreiras;MA
+600;Pinheiro;MA
+600;Santa Inês;MA
+600;São José de Ribamar;MA
+600;São João dos Patos;MA
+600;São Luís;MA
+600;São Raimundo das Mangabeiras;MA
+600;Timon;MA
+600;Zé Doca;MA
+601;Alvorada;RS
+601;Bento Gonçalves;RS
+601;Canoas;RS
+601;Caxias do Sul;RS
+601;Erechim;RS
+601;Farroupilha;RS
+601;Feliz;RS
+601;Ibirubá;RS
+601;Osório;RS
+601;Porto Alegre;RS
+601;Rio Grande;RS
+601;Rolante;RS
+601;Sertão;RS
+601;Vacaria;RS
+601;Veranópolis;RS
+601;Viamão;RS
+602;São José dos Campos;SP
+605;Itapetininga;SP
+605;São Caetano do Sul;SP
+605;São Paulo;SP
+606;Cachoeiro de Itapemirim;ES
+609;Cascavel;PR
+609;Foz do Iguaçu;PR
+609;Francisco Beltrão;PR
+609;Marechal Cândido Rondon;PR
+609;Toledo;PR
+610;Rio de Janeiro;RJ
+621;Maceió;AL
+625;Capivari;SP
+626;Osório;RS
+627;Varginha;MG
+631;Farroupilha;RS
+633;Rio de Janeiro;RJ
+634;Capão do Leão;RS
+634;Eldorado do Sul;RS
+634;Pelotas;RS
+636;São Paulo;SP
+638;Nova Lima;MG
+640;Niterói;RJ
+641;Canoas;RS
+645;Jaraguá do Sul;SC
+648;Uberaba;MG
+649;União da Vitória;PR
+652;Pindamonhangaba;SP
+657;Serra Talhada;PE
+661;Aracaju;SE
+663;Campos dos Goytacazes;RJ
+663;Niterói;RJ
+663;São Gonçalo;RJ
+664;Vila Velha;ES
+665;Caraguatatuba;SP
+665;Taubaté;SP
+666;Feira de Santana;BA
+668;Manaus;AM
+669;Manaus;AM
+670;Bragança Paulista;SP
+670;Campinas;SP
+670;Itatiba;SP
+671;Campo Grande;MS
+672;Sorocaba;SP
+673;Dourados;MS
+674;Belém do São Francisco;PE
+677;Rio de Janeiro;RJ
+682;Paracatu;MG
+685;Belo Jardim;PE
+686;Limoeiro;PE
+688;Itapetinga;BA
+688;Jequié;BA
+688;Vitória da Conquista;BA
+692;Petrolina;PE
+693;Rio de Janeiro;RJ
+694;Aquidauana;MS
+694;Campo Grande;MS
+694;Chapadão do Sul;MS
+694;Corumbá;MS
+694;Coxim;MS
+694;Naviraí;MS
+694;Nova Andradina;MS
+694;Paranaíba;MS
+694;Ponta Porã;MS
+694;Três Lagoas;MS
+699;Ariquemes;RO
+699;Cacoal;RO
+699;Guajará-Mirim;RO
+699;Ji-Paraná;RO
+699;Porto Velho;RO
+699;Presidente Médici;RO
+699;Rolim de Moura;RO
+699;Vilhena;RO
+701;Garanhuns;PE
+702;Goiana;PE
+703;Araripina;PE
+704;Araripina;PE
+705;Rio de Janeiro;RJ
+707;Porto Ferreira;SP
+707;Rio Claro;SP
+707;São Carlos;SP
+712;Rio de Janeiro;RJ
+715;Curitiba;PR
+715;São José dos Pinhais;PR
+716;Botucatu;SP
+717;Porto Alegre;RS
+718;Mossoró;RN
+718;Natal;RN
+719;Alta Floresta;MT
+719;Alto Araguaia;MT
+719;Alto Paraguai;MT
+719;Aripuanã;MT
+719;Barra do Bugres;MT
+719;Brasnorte;MT
+719;Campos de Júlio;MT
+719;Canarana;MT
+719;Colniza;MT
+719;Colíder;MT
+719;Comodoro;MT
+719;Confresa;MT
+719;Cuiabá;MT
+719;Cáceres;MT
+719;Diamantino;MT
+719;Indiavaí;MT
+719;Itiquira;MT
+719;Juara;MT
+719;Lucas do Rio Verde;MT
+719;Luciara;MT
+719;Marcelândia;MT
+719;Matupá;MT
+719;Nossa Senhora do Livramento;MT
+719;Nova Canaã do Norte;MT
+719;Nova Lacerda;MT
+719;Nova Mutum;MT
+719;Nova Xavantina;MT
+719;Paranatinga;MT
+719;Pontes e Lacerda;MT
+719;Querência;MT
+719;Rondonópolis;MT
+719;Sinop;MT
+719;São Félix do Araguaia;MT
+719;Tangará da Serra;MT
+719;Terra Nova do Norte;MT
+719;Vila Bela da Santíssima Trindade;MT
+719;Vila Rica;MT
+719;Água Boa;MT
+720;Cabo de Santo Agostinho;PE
+724;Natal;RN
+727;Luz;MG
+728;Curvelo;MG
+730;Ponta Grossa;PR
+730;Telêmaco Borba;PR
+734;Mogi Guaçu;SP
+736;Linhares;ES
+737;São Paulo;SP
+738;Lorena;SP
+739;Cachoeiro de Itapemirim;ES
+744;Anicuns;GO
+746;Campos Sales;CE
+746;Crato;CE
+746;Iguatu;CE
+746;Juazeiro do Norte;CE
+746;Missão Velha;CE
+749;Teresina;PI
+750;Gurupi;TO
+750;Paraíso do Tocantins;TO
+752;Pará de Minas;MG
+753;Salgueiro;PE
+755;Jataí;GO
+756;Barras;PI
+756;Bom Jesus;PI
+756;Campo Maior;PI
+756;Canto do Buriti;PI
+756;Corrente;PI
+756;Esperantina;PI
+756;Floriano;PI
+756;Luzilândia;PI
+756;Oeiras;PI
+756;Parnaíba;PI
+756;Paulistana;PI
+756;Picos;PI
+756;Piripiri;PI
+756;São Raimundo Nonato;PI
+756;Teresina;PI
+756;Uruçuí;PI
+757;Santarém;PA
+760;Recife;PE
+763;Goiânia;GO
+780;Cuiabá;MT
+781;Rondonópolis;MT
+789;Boa Vista;RR
+790;São Paulo;SP
+792;Belém;PA
+793;São Paulo;SP
+794;Cuiabá;MT
+794;Várzea Grande;MT
+795;Diamantino;MT
+796;Jaciara;MT
+797;Vilhena;RO
+798;Aracruz;ES
+802;Rio de Janeiro;RJ
+809;Reduto;MG
+810;Assis Chateaubriand;PR
+823;Imperatriz;MA
+823;São Luís;MA
+824;Goiatuba;GO
+825;Lavras;MG
+826;Luziânia;GO
+828;São Lourenço;MG
+829;Araguatins;TO
+829;Augustinópolis;TO
+829;Dianópolis;TO
+829;Palmas;TO
+829;Paraíso do Tocantins;TO
+830;Macapá;AP
+830;Mazagão;AP
+830;Oiapoque;AP
+830;Santana;AP
+832;Curvelo;MG
+843;Birigui;SP
+845;Araçatuba;SP
+849;Belo Horizonte;MG
+852;São Paulo;SP
+861;Macapá;AP
+862;Campo Grande;MS
+873;Foz do Iguaçu;PR
+878;Coronel Fabriciano;MG
+878;Ipatinga;MG
+881;Assis;SP
+882;Bebedouro;SP
+890;Belo Horizonte;MG
+898;São Paulo;SP
+905;São Paulo;SP
+910;Mogi Mirim;SP
+913;Paranaíba;MS
+916;Teresina;PI
+918;Cascavel;PR
+922;Dracena;SP
+923;São Roque;SP
+926;Campo Grande;MS
+939;Anápolis;GO
+940;Ponta Porã;MS
+944;Rio de Janeiro;RJ
+945;Januária;MG
+952;Santos;SP
+953;Santos;SP
+967;Taquaritinga;SP
+989;Iguatama;MG
+991;Rio de Janeiro;RJ
+997;Bauru;SP
+1012;Afogados da Ingazeira;PE
+1014;Joinville;SC
+1019;Unaí;MG
+1021;Timbaúba;PE
+1027;Campos dos Goytacazes;RJ
+1028;Amambai;MS
+1028;Aquidauana;MS
+1028;Bataguassu;MS
+1028;Campo Grande;MS
+1028;Cassilândia;MS
+1028;Costa Rica;MS
+1028;Coxim;MS
+1028;Dourados;MS
+1028;Glória de Dourados;MS
+1028;Ivinhema;MS
+1028;Jardim;MS
+1028;Maracaju;MS
+1028;Mundo Novo;MS
+1028;Naviraí;MS
+1028;Nova Andradina;MS
+1028;Paranaíba;MS
+1028;Ponta Porã;MS
+1028;Água Clara;MS
+1030;Rio de Janeiro;RJ
+1032;Americana;SP
+1032;Campinas;SP
+1032;Lorena;SP
+1032;Piracicaba;SP
+1032;São Paulo;SP
+1036;Abaeté;MG
+1036;Araguari;MG
+1036;Barbacena;MG
+1036;Belo Horizonte;MG
+1036;Campanha;MG
+1036;Carangola;MG
+1036;Cataguases;MG
+1036;Cláudio;MG
+1036;Diamantina;MG
+1036;Divinópolis;MG
+1036;Frutal;MG
+1036;Guanhães;MG
+1036;Ibirité;MG
+1036;Ituiutaba;MG
+1036;João Monlevade;MG
+1036;Leopoldina;MG
+1036;Passos;MG
+1036;Poços de Caldas;MG
+1036;Ubá;MG
+1038;Três Lagoas;MS
+1041;Lajeado;RS
+1042;Curitiba;PR
+1042;Londrina;PR
+1043;Araras;SP
+1045;Leme;SP
+1045;Pirassununga;SP
+1046;São José do Rio Preto;SP
+1048;São Paulo;SP
+1049;Manaus;AM
+1053;Feira de Santana;BA
+1055;Salvador;BA
+1058;Salvador;BA
+1059;Fortaleza;CE
+1060;Brasília;DF
+1063;Vila Velha;ES
+1064;Vitória;ES
+1067;Jussara;GO
+1068;Iturama;MG
+1070;Unaí;MG
+1075;Cabedelo;PB
+1075;João Pessoa;PB
+1076;Cajazeiras;PB
+1077;Recife;PE
+1078;Campo Mourão;PR
+1079;Maringá;PR
+1080;Petrópolis;RJ
+1081;Resende;RJ
+1082;Apodi;RN
+1082;Caicó;RN
+1082;Canguaretama;RN
+1082;Ceará-Mirim;RN
+1082;Currais Novos;RN
+1082;Ipanguaçu;RN
+1082;João Câmara;RN
+1082;Macau;RN
+1082;Mossoró;RN
+1082;Natal;RN
+1082;Nova Cruz;RN
+1082;Parnamirim;RN
+1082;Pau dos Ferros;RN
+1082;Santa Cruz;RN
+1082;São Gonçalo do Amarante;RN
+1082;São Paulo do Potengi;RN
+1084;Bento Gonçalves;RS
+1085;Santa Maria;RS
+1087;Porto Velho;RO
+1092;Bauru;SP
+1096;Presidente Epitácio;SP
+1100;São Paulo;SP
+1107;Fortaleza;CE
+1107;Iguatu;CE
+1107;Quixadá;CE
+1113;Brasília;DF
+1115;São Luís;MA
+1120;Bom Jesus do Itabapoana;RJ
+1120;Cabo Frio;RJ
+1120;Campos dos Goytacazes;RJ
+1120;Itaperuna;RJ
+1120;Macaé;RJ
+1120;Santo Antônio de Pádua;RJ
+1122;Osvaldo Cruz;SP
+1126;Chopinzinho;PR
+1126;Coronel Vivida;PR
+1126;Guarapuava;PR
+1126;Irati;PR
+1126;Nova Laranjeiras;PR
+1126;Pitanga;PR
+1126;Prudentópolis;PR
+1128;Itaúna;MG
+1129;São José do Rio Preto;SP
+1131;Teresina;PI
+1136;Igarassu;PE
+1141;Rio de Janeiro;RJ
+1142;Vitória;ES
+1144;Mairiporã;SP
+1149;Itu;SP
+1149;Salto;SP
+1151;Aracaju;SE
+1153;Araruama;RJ
+1153;Campos dos Goytacazes;RJ
+1153;Niterói;RJ
+1153;Nova Friburgo;RJ
+1153;Rio de Janeiro;RJ
+1155;Corumbá;MS
+1156;Itaboraí;RJ
+1157;Santa Teresa;ES
+1159;Vitória;ES
+1160;Goiânia;GO
+1161;São Paulo;SP
+1162;Alta Floresta;MT
+1166;Cabedelo;PB
+1166;Cajazeiras;PB
+1166;Campina Grande;PB
+1166;Catolé do Rocha;PB
+1166;Esperança;PB
+1166;Guarabira;PB
+1166;Itaporanga;PB
+1166;João Pessoa;PB
+1166;Monteiro;PB
+1166;Patos;PB
+1166;Picuí;PB
+1166;Princesa Isabel;PB
+1166;Santa Rita;PB
+1166;Sousa;PB
+1170;Camaçari;BA
+1173;Brasília;DF
+1174;Sabará;MG
+1175;Porto Alegre;RS
+1182;Americana;SP
+1185;Salvador;BA
+1187;Caraguatatuba;SP
+1189;Lages;SC
+1191;Fortaleza;CE
+1195;Guarulhos;SP
+1195;Santos;SP
+1195;São Caetano do Sul;SP
+1196;Curitiba;PR
+1196;Londrina;PR
+1196;Maringá;PR
+1196;Ponta Grossa;PR
+1202;Conselheiro Lafaiete;MG
+1219;Itapetininga;SP
+1221;Paraguaçu Paulista;SP
+1224;Jales;SP
+1225;Amparo;SP
+1227;Barreiras;BA
+1230;Espírito Santo do Pinhal;SP
+1231;Santo Ângelo;RS
+1232;Curitiba;PR
+1233;Cuiabá;MT
+1237;Aparecida de Goiânia;GO
+1239;Goiânia;GO
+1240;Cariacica;ES
+1243;Serra;ES
+1244;Vitória;ES
+1245;Castelo;ES
+1247;Nova Andradina;MS
+1252;Belo Horizonte;MG
+1253;Juiz de Fora;MG
+1255;Recife;PE
+1256;Cascavel;PR
+1258;Cascavel;PR
+1263;Rio de Janeiro;RJ
+1264;Natal;RN
+1266;Pereira Barreto;SP
+1267;São José;SC
+1270;Ribeirão Preto;SP
+1273;Campo Limpo Paulista;SP
+1276;Taubaté;SP
+1279;Itápolis;SP
+1281;Itapeva;SP
+1286;São Bernardo do Campo;SP
+1290;São Paulo;SP
+1291;Santo Antônio da Platina;PR
+1292;Adamantina;SP
+1294;São Paulo;SP
+1295;São Paulo;SP
+1298;Maceió;AL
+1299;Fernandópolis;SP
+1300;Taquaritinga;SP
+1301;Matão;SP
+1302;Salvador;BA
+1303;Campos Belos;GO
+1303;Catalão;GO
+1303;Ceres;GO
+1303;Cristalina;GO
+1303;Hidrolândia;GO
+1303;Ipameri;GO
+1303;Iporá;GO
+1303;Morrinhos;GO
+1303;Posse;GO
+1303;Rio Verde;GO
+1303;Trindade;GO
+1303;Urutaí;GO
+1305;Sinop;MT
+1307;Garça;SP
+1308;Vila Velha;ES
+1310;Americana;SP
+1311;São Paulo;SP
+1312;Rondonópolis;MT
+1313;Suzano;SP
+1317;Avaré;SP
+1317;Itapetininga;SP
+1318;Vitória da Conquista;BA
+1319;Paracatu;MG
+1322;Avaré;SP
+1325;Apucarana;PR
+1326;Serra;ES
+1327;Porto Alegre;RS
+1328;Olinda;PE
+1330;Belo Horizonte;MG
+1334;Campina Grande;PB
+1336;Cascavel;PR
+1337;Pato Branco;PR
+1345;Osasco;SP
+1346;Belo Horizonte;MG
+1350;Aracati;CE
+1351;Joinville;SC
+1355;Jaú;SP
+1356;Santa Fé do Sul;SP
+1357;Rio de Janeiro;RJ
+1359;Nova Venécia;ES
+1360;Teresina;PI
+1362;Ubá;MG
+1363;Salvador;BA
+1364;Vitória da Conquista;BA
+1365;Engenheiro Coelho;SP
+1365;Hortolândia;SP
+1365;São Paulo;SP
+1374;Guarantã do Norte;MT
+1375;Araputanga;MT
+1379;Vitória;ES
+1381;Manaus;AM
+1382;São Leopoldo;RS
+1383;Ipojuca;PE
+1384;Recife;PE
+1386;Campinas;SP
+1388;São Paulo;SP
+1394;Salvador;BA
+1395;Caldas Novas;GO
+1396;Foz do Iguaçu;PR
+1400;Curitiba;PR
+1400;Londrina;PR
+1400;São José dos Pinhais;PR
+1401;Teresina;PI
+1402;Valparaíso de Goiás;GO
+1403;Pimenta Bueno;RO
+1404;Piracanjuba;GO
+1409;Serra;ES
+1411;Salvador;BA
+1412;Jundiaí;SP
+1414;Porto Velho;RO
+1417;Campo Largo;PR
+1418;Araçatuba;SP
+1419;Curitiba;PR
+1420;Dracena;SP
+1422;Manaus;AM
+1423;Belém;PA
+1425;Fortaleza;CE
+1426;Itumbiara;GO
+1427;Caxias do Sul;RS
+1429;Rio de Janeiro;RJ
+1430;Maringá;PR
+1432;Bertioga;SP
+1433;Lençóis Paulista;SP
+1434;Itapira;SP
+1436;Manaus;AM
+1438;Campinas;SP
+1440;Trindade;GO
+1441;Teresina;PI
+1444;Limeira;SP
+1445;São Caetano do Sul;SP
+1446;Brasília;DF
+1449;Ibaiti;PR
+1450;Patrocínio;MG
+1452;São Luís;MA
+1455;Alagoinhas;BA
+1456;Sertãozinho;SP
+1459;Monte Carmelo;MG
+1461;Salvador;BA
+1462;João Pessoa;PB
+1468;Uberlândia;MG
+1469;Florianópolis;SC
+1472;Indaial;SC
+1476;São Paulo;SP
+1478;São Bernardo do Campo;SP
+1484;Belo Horizonte;MG
+1486;Vitória;ES
+1487;Curitiba;PR
+1488;São Gonçalo;RJ
+1490;Holambra;SP
+1490;Jaguariúna;SP
+1491;Curitiba;PR
+1492;Uberlândia;MG
+1493;Goiânia;GO
+1494;Vitória;ES
+1496;Vila Velha;ES
+1497;Santa Cruz do Rio Pardo;SP
+1498;Vitória;ES
+1499;Taboão da Serra;SP
+1500;São Miguel do Iguaçu;PR
+1502;Jundiaí;SP
+1504;Maceió;AL
+1506;Itajaí;SC
+1508;Maringá;PR
+1509;Belo Horizonte;MG
+1510;São José;SC
+1513;Teresina;PI
+1514;São Mateus;ES
+1515;Porto Velho;RO
+1519;Pato Branco;PR
+1520;São Paulo;SP
+1521;Belém;PA
+1523;Francisco Beltrão;PR
+1524;Salvador;BA
+1526;São Paulo;SP
+1530;Joinville;SC
+1535;Pinhais;PR
+1536;Telêmaco Borba;PR
+1538;Brasília;DF
+1540;Ariquemes;RO
+1541;São Paulo;SP
+1542;Barra do Piraí;RJ
+1542;Nova Iguaçu;RJ
+1542;Volta Redonda;RJ
+1545;Boituva;SP
+1546;Pedreiras;MA
+1547;Juazeiro do Norte;CE
+1552;Parnaíba;PI
+1554;Registro;SP
+1556;Fortaleza;CE
+1557;Belo Horizonte;MG
+1557;Nova Lima;MG
+1558;João Monlevade;MG
+1559;Colatina;ES
+1559;Serra;ES
+1561;Sorocaba;SP
+1563;Teresina;PI
+1564;Volta Redonda;RJ
+1568;Caratinga;MG
+1569;Araraquara;SP
+1572;Itamaraju;BA
+1573;Aparecida de Goiânia;GO
+1574;Medianeira;PR
+1575;Araxá;MG
+1576;Serra;ES
+1578;Bagé;RS
+1578;Camaquã;RS
+1578;Charqueadas;RS
+1578;Gravataí;RS
+1578;Lajeado;RS
+1578;Passo Fundo;RS
+1578;Pelotas;RS
+1578;Sant'ana do Livramento;RS
+1578;Sapucaia do Sul;RS
+1578;Venâncio Aires;RS
+1580;Valparaíso de Goiás;GO
+1583;Indaiatuba;SP
+1584;Guaratinguetá;SP
+1586;Pouso Alegre;MG
+1587;Tangará da Serra;MT
+1590;São Luís;MA
+1591;Macapá;AP
+1596;Vitória;ES
+1597;São Luís;MA
+1598;Uberlândia;MG
+1599;São João Del Rei;MG
+1600;Montes Claros;MG
+1601;Coromandel;MG
+1606;Cassilândia;MS
+1609;Corrente;PI
+1611;Arapoti;PR
+1612;Toledo;PR
+1613;Ivatuba;PR
+1615;Paranaguá;PR
+1616;Rio de Janeiro;RJ
+1618;Blumenau;SC
+1619;Olímpia;SP
+1620;Novo Horizonte;SP
+1621;Nova Odessa;SP
+1623;Andradina;SP
+1624;São Manuel;SP
+1637;Maceió;AL
+1638;Manaus;AM
+1639;Salvador;BA
+1640;Paripiranga;BA
+1641;Salvador;BA
+1642;Itabuna;BA
+1643;Feira de Santana;BA
+1645;Jequié;BA
+1647;Fortaleza;CE
+1656;Teresina;PI
+1657;Dois Vizinhos;PR
+1657;Francisco Beltrão;PR
+1658;Fortaleza;CE
+1659;Ourinhos;SP
+1660;Brasília;DF
+1661;Brasília;DF
+1663;Goiânia;GO
+1664;Vespasiano;MG
+1666;Belo Horizonte;MG
+1669;Ipatinga;MG
+1670;Brumadinho;MG
+1672;Santarém;PA
+1675;Jaboatão dos Guararapes;PE
+1676;Recife;PE
+1677;Teresina;PI
+1679;Campina Grande do Sul;PR
+1680;Mossoró;RN
+1683;Teresina;PI
+1690;São Vicente;SP
+1693;Itanhaém;SP
+1694;Criciúma;SC
+1696;Cristalina;GO
+1697;Vitória de Santo Antão;PE
+1699;Jaru;RO
+1700;Sete Lagoas;MG
+1702;Boa Vista;RR
+1703;Rio Verde;GO
+1708;Recife;PE
+1709;Recife;PE
+1711;Presidente Prudente;SP
+1712;Teresina;PI
+1713;São Vicente;SP
+1714;Curitiba;PR
+1716;Foz do Iguaçu;PR
+1717;Imperatriz;MA
+1718;Feira de Santana;BA
+1720;Belo Horizonte;MG
+1721;Viçosa;MG
+1723;Santo André;SP
+1725;Socorro;SP
+1726;Ponta Grossa;PR
+1728;Porto Velho;RO
+1732;Pederneiras;SP
+1733;Marechal Cândido Rondon;PR
+1734;Teresina;PI
+1735;Juazeiro do Norte;CE
+1736;Niterói;RJ
+1739;Brasília;DF
+1742;São Paulo;SP
+1743;São Paulo;SP
+1745;São Paulo;SP
+1749;Carpina;PE
+1752;São Paulo;SP
+1753;João Pessoa;PB
+1756;São Paulo;SP
+1758;Vitória da Conquista;BA
+1759;Curitiba;PR
+1762;São Paulo;SP
+1766;Cariacica;ES
+1772;Fortaleza;CE
+1773;Itapiranga;SC
+1774;Ponta Grossa;PR
+1775;Caruaru;PE
+1776;Jundiaí;SP
+1777;Guaramirim;SC
+1780;Horizontina;RS
+1781;Ipaussu;SP
+1785;Colíder;MT
+1786;Machado;MG
+1788;Limeira;SP
+1790;Teixeira de Freitas;BA
+1797;Londrina;PR
+1800;Realeza;PR
+1804;Mauá;SP
+1805;Jaboatão dos Guararapes;PE
+1805;Recife;PE
+1807;Acaraú;CE
+1807;Acopiara;CE
+1807;Aracati;CE
+1807;Baturité;CE
+1807;Boa Viagem;CE
+1807;Camocim;CE
+1807;Canindé;CE
+1807;Caucaia;CE
+1807;Cedro;CE
+1807;Crateús;CE
+1807;Crato;CE
+1807;Fortaleza;CE
+1807;Horizonte;CE
+1807;Iguatu;CE
+1807;Itapipoca;CE
+1807;Jaguaribe;CE
+1807;Jaguaruana;CE
+1807;Juazeiro do Norte;CE
+1807;Limoeiro do Norte;CE
+1807;Maracanaú;CE
+1807;Maranguape;CE
+1807;Morada Nova;CE
+1807;Paracuru;CE
+1807;Quixadá;CE
+1807;Sobral;CE
+1807;Tabuleiro do Norte;CE
+1807;Tauá;CE
+1807;Tianguá;CE
+1807;Ubajara;CE
+1807;Umirim;CE
+1808;Alegre;ES
+1808;Aracruz;ES
+1808;Barra de São Francisco;ES
+1808;Cachoeiro de Itapemirim;ES
+1808;Cariacica;ES
+1808;Colatina;ES
+1808;Guarapari;ES
+1808;Ibatiba;ES
+1808;Linhares;ES
+1808;Montanha;ES
+1808;Nova Venécia;ES
+1808;Piúma;ES
+1808;Santa Maria de Jetibá;ES
+1808;Santa Teresa;ES
+1808;Serra;ES
+1808;São Mateus;ES
+1808;Venda Nova do Imigrante;ES
+1808;Viana;ES
+1808;Vila Velha;ES
+1808;Vitória;ES
+1809;Abreu e Lima;PE
+1809;Afogados da Ingazeira;PE
+1809;Barreiros;PE
+1809;Belo Jardim;PE
+1809;Cabo de Santo Agostinho;PE
+1809;Caruaru;PE
+1809;Garanhuns;PE
+1809;Igarassu;PE
+1809;Ipojuca;PE
+1809;Jaboatão dos Guararapes;PE
+1809;Olinda;PE
+1809;Palmares;PE
+1809;Paulista;PE
+1809;Pesqueira;PE
+1809;Recife;PE
+1809;Vitória de Santo Antão;PE
+1810;Araraquara;SP
+1810;Avaré;SP
+1810;Barretos;SP
+1810;Birigui;SP
+1810;Boituva;SP
+1810;Bragança Paulista;SP
+1810;Campinas;SP
+1810;Campos do Jordão;SP
+1810;Capivari;SP
+1810;Caraguatatuba;SP
+1810;Catanduva;SP
+1810;Cubatão;SP
+1810;Guarulhos;SP
+1810;Hortolândia;SP
+1810;Itapetininga;SP
+1810;Itaquaquecetuba;SP
+1810;Jacareí;SP
+1810;Matão;SP
+1810;Piracicaba;SP
+1810;Presidente Epitácio;SP
+1810;Registro;SP
+1810;Salto;SP
+1810;Sertãozinho;SP
+1810;Sorocaba;SP
+1810;Suzano;SP
+1810;São Carlos;SP
+1810;São José dos Campos;SP
+1810;São João da Boa Vista;SP
+1810;São Paulo;SP
+1810;São Roque;SP
+1810;Votuporanga;SP
+1811;Anápolis;GO
+1811;Aparecida de Goiânia;GO
+1811;Formosa;GO
+1811;Goiás;GO
+1811;Goiânia;GO
+1811;Inhumas;GO
+1811;Itumbiara;GO
+1811;Jataí;GO
+1811;Luziânia;GO
+1811;Senador Canedo;GO
+1811;Uruaçu;GO
+1811;Valparaíso de Goiás;GO
+1811;Águas Lindas de Goiás;GO
+1812;Coari;AM
+1812;Itacoatiara;AM
+1812;Manaus;AM
+1812;Maués;AM
+1812;Parintins;AM
+1812;Presidente Figueiredo;AM
+1812;Tabatinga;AM
+1813;Abaetetuba;PA
+1813;Altamira;PA
+1813;Ananindeua;PA
+1813;Belém;PA
+1813;Bragança;PA
+1813;Breves;PA
+1813;Cametá;PA
+1813;Castanhal;PA
+1813;Conceição do Araguaia;PA
+1813;Itaituba;PA
+1813;Marabá;PA
+1813;Paragominas;PA
+1813;Parauapebas;PA
+1813;Santarém;PA
+1813;Tucuruí;PA
+1813;Óbidos;PA
+1815;Anápolis;GO
+1816;Bauru;SP
+1817;Curitiba;PR
+1818;Belo Horizonte;MG
+1819;Fortaleza;CE
+1820;Angical do Piauí;PI
+1820;Campo Maior;PI
+1820;Cocal;PI
+1820;Corrente;PI
+1820;Floriano;PI
+1820;Oeiras;PI
+1820;Parnaíba;PI
+1820;Paulistana;PI
+1820;Pedro II;PI
+1820;Picos;PI
+1820;Piripiri;PI
+1820;São João do Piauí;PI
+1820;São Raimundo Nonato;PI
+1820;Teresina;PI
+1820;Uruçuí;PI
+1820;Valença do Piauí;PI
+1821;Goiânia;GO
+1822;Goiânia;GO
+1823;Macapá;AP
+1827;São Bento do Sul;SC
+1828;São Paulo;SP
+1830;Passo Fundo;RS
+1834;Agudos;SP
+1835;Colinas do Tocantins;TO
+1836;São João da Boa Vista;SP
+1838;São Paulo;SP
+1840;Colatina;ES
+1841;Presidente Prudente;SP
+1842;Santa Rosa;RS
+1844;Andradina;SP
+1846;Lins;SP
+1847;Imperatriz;MA
+1850;Maringá;PR
+1851;Rio de Janeiro;RJ
+1853;São Paulo;SP
+1854;Rio Claro;SP
+1856;Apucarana;PR
+1857;Taubaté;SP
+1864;Marau;RS
+1866;Natal;RN
+1867;Santos Dumont;MG
+1869;Itajubá;MG
+1870;Avaré;SP
+1872;Curitiba;PR
+1874;Ourinhos;SP
+1875;Ibitinga;SP
+1876;Mogi Guaçu;SP
+1878;São Bernardo do Campo;SP
+1878;São Paulo;SP
+1879;Araucária;PR
+1879;Curitiba;PR
+1879;Fazenda Rio Grande;PR
+1880;Aracruz;ES
+1881;Escada;PE
+1883;Lauro de Freitas;BA
+1885;São Luís;MA
+1892;Guarulhos;SP
+1893;Feira de Santana;BA
+1895;Fortaleza;CE
+1898;Praia Grande;SP
+1900;Curitiba;PR
+1903;Cornélio Procópio;PR
+1907;Colombo;PR
+1908;Serra;ES
+1909;Ipatinga;MG
+1913;Muriaé;MG
+1917;Cacoal;RO
+1918;Capivari de Baixo;SC
+1921;São Paulo;SP
+1923;Belo Horizonte;MG
+1927;União da Vitória;PR
+1928;Rio de Janeiro;RJ
+1930;São Paulo;SP
+1931;Paço do Lumiar;MA
+1932;Santa Maria;RS
+1933;Birigui;SP
+1934;Sinop;MT
+1936;Lucas do Rio Verde;MT
+1937;Salvador;BA
+1939;Londrina;PR
+1940;Nova Serrana;MG
+1941;Cuiabá;MT
+1945;Sorriso;MT
+1946;São Paulo;SP
+1948;João Pessoa;PB
+1949;Paulínia;SP
+1952;Barra do Garças;MT
+1956;Maceió;AL
+1958;Blumenau;SC
+1958;Chapecó;SC
+1958;Florianópolis;SC
+1958;Jaraguá do Sul;SC
+1958;Joinville;SC
+1958;São Bento do Sul;SC
+1961;Campos dos Goytacazes;RJ
+1962;Campos dos Goytacazes;RJ
+1965;Maceió;AL
+1966;Brasília;DF
+1968;Aracaju;SE
+1970;Cachoeiro de Itapemirim;ES
+1977;Barbacena;MG
+1978;Fortaleza;CE
+1980;Navegantes;SC
+1984;Manhuaçu;MG
+1986;Juiz de Fora;MG
+1988;Balneário Camboriú;SC
+1988;Blumenau;SC
+1995;João Pessoa;PB
+1996;Cuiabá;MT
+1998;Virginópolis;MG
+2005;Sinop;MT
+2015;Belo Horizonte;MG
+2021;Brasília;DF
+2022;Rolim de Moura;RO
+2023;Brumado;BA
+2023;Guanambi;BA
+2035;Jaguariaíva;PR
+2036;Belém;PA
+2040;Manhuaçu;MG
+2041;Cataguases;MG
+2043;Icó;CE
+2045;Aracaju;SE
+2049;São Luís;MA
+2056;Tupã;SP
+2058;Porto Velho;RO
+2067;Santo Antônio de Jesus;BA
+2069;Macapá;AP
+2076;Salvador;BA
+2079;Itaituba;PA
+2082;João Pessoa;PB
+2085;Salvador;BA
+2086;Foz do Iguaçu;PR
+2091;Rio de Janeiro;RJ
+2096;Manhuaçu;MG
+2111;Itapipoca;CE
+2111;Sobral;CE
+2113;Porto Alegre;RS
+2117;Palotina;PR
+2122;Aracaju;SE
+2123;Indaiatuba;SP
+2124;São Sebastião do Paraíso;MG
+2126;Rio de Janeiro;RJ
+2128;São Paulo;SP
+2129;São Paulo;SP
+2131;São Bernardo do Campo;SP
+2132;Rio Branco;AC
+2133;Boa Vista;RR
+2134;Goiânia;GO
+2135;Quixadá;CE
+2137;Porto Nacional;TO
+2141;Curitiba;PR
+2145;Belo Horizonte;MG
+2147;Manaus;AM
+2148;Palmas;TO
+2149;Campo Grande;MS
+2150;Teresina;PI
+2154;São Gonçalo;RJ
+2156;Palmeira dos Índios;AL
+2158;Cajazeiras;PB
+2160;Ponta Grossa;PR
+2163;Ipirá;BA
+2171;Belo Horizonte;MG
+2174;São José;SC
+2175;Blumenau;SC
+2180;Fortaleza;CE
+2183;Santo André;SP
+2184;Gravataí;RS
+2186;Manaus;AM
+2189;São Luís;MA
+2191;Pelotas;RS
+2192;Ivoti;RS
+2194;Rio Grande;RS
+2198;Porto Alegre;RS
+2200;Nova Porteirinha;MG
+2202;Guaratuba;PR
+2220;Juiz de Fora;MG
+2222;Paulo Afonso;BA
+2229;São Lourenço;MG
+2237;Belém;PA
+2240;Fortaleza;CE
+2241;Juiz de Fora;MG
+2242;Recife;PE
+2244;Maceió;AL
+2248;Aracaju;SE
+2264;Guarapari;ES
+2270;Extrema;MG
+2271;Ipatinga;MG
+2279;Campinas;SP
+2287;Porto Alegre;RS
+2288;Rio Verde;GO
+2289;Araçatuba;SP
+2297;Santa Maria;RS
+2301;Curitiba;PR
+2311;Belo Horizonte;MG
+2320;Vila Velha;ES
+2323;Vilhena;RO
+2324;São José;SC
+2328;Botucatu;SP
+2332;Piraju;SP
+2334;Rio das Ostras;RJ
+2336;São Luís de Montes Belos;GO
+2343;Rio Branco;AC
+2350;Ananindeua;PA
+2351;Cariacica;ES
+2355;Matão;SP
+2365;Palmas;TO
+2368;Campinas;SP
+2369;Joinville;SC
+2380;Macapá;AP
+2383;Passo Fundo;RS
+2389;Mogi das Cruzes;SP
+2397;Vitória;ES
+2402;Salvador;BA
+2408;Santos;SP
+2409;Caruaru;PE
+2410;Fortaleza;CE
+2413;Floriano;PI
+2420;Curitiba;PR
+2426;Belém;PA
+2427;Salvador;BA
+2428;Campos Gerais;MG
+2437;Teixeira de Freitas;BA
+2440;João Pinheiro;MG
+2442;Cariacica;ES
+2443;Janaúba;MG
+2444;Barreiras;BA
+2450;Belo Horizonte;MG
+2459;Belém;PA
+2460;Natal;RN
+2462;Brusque;SC
+2465;São Paulo;SP
+2466;Tianguá;CE
+2468;Petrópolis;RJ
+2469;Macapá;AP
+2470;Salvador;BA
+2474;Cruz das Almas;BA
+2475;Mariana;MG
+2478;Garibaldi;RS
+2484;Brasília;DF
+2485;Fortaleza;CE
+2494;Pindamonhangaba;SP
+2497;Fortaleza;CE
+2500;Salvador;BA
+2501;Goiânia;GO
+2511;Guarapari;ES
+2513;Londrina;PR
+2530;Guarulhos;SP
+2532;Pires do Rio;GO
+2536;Boa Vista;RR
+2537;Cariacica;ES
+2538;Venda Nova do Imigrante;ES
+2539;Coroatá;MA
+2548;Tucuruí;PA
+2554;Imperatriz;MA
+2556;São Paulo;SP
+2560;Feira de Santana;BA
+2564;Cajazeiras;PB
+2564;Campina Grande;PB
+2564;Cuité;PB
+2564;Patos;PB
+2564;Pombal;PB
+2564;Sousa;PB
+2564;Sumé;PB
+2565;Belford Roxo;RJ
+2565;Nilópolis;RJ
+2566;Olinda;PE
+2568;Valença;BA
+2571;Itaperuna;RJ
+2573;Londrina;PR
+2575;Barretos;SP
+2576;Guarapari;ES
+2579;Paracatu;MG
+2581;Salvador;BA
+2582;Pitanga;PR
+2591;Rio de Janeiro;RJ
+2593;Juazeiro do Norte;CE
+2613;Rio Branco;AC
+2616;Santo Antônio de Pádua;RJ
+2617;Rio de Janeiro;RJ
+2620;Ampére;PR
+2623;Itaituba;PA
+2624;Guaratuba;PR
+2625;São José dos Campos;SP
+2629;Juína;MT
+2632;Eunápolis;BA
+2636;Ponte Nova;MG
+2642;Pão de Açúcar;AL
+2647;Santa Maria;RS
+2652;Vitória;ES
+2676;Manaus;AM
+2687;Santa Cruz do Sul;RS
+2688;Jacareí;SP
+2702;Paraíso do Tocantins;TO
+2723;Recife;PE
+2724;Imperatriz;MA
+2726;São José dos Campos;SP
+2741;Araguaína;TO
+2744;São Paulo;SP
+2745;Belém;PA
+2753;Capim Grosso;BA
+2754;Rolim de Moura;RO
+2755;Brusque;SC
+2756;Valparaíso de Goiás;GO
+2763;São Gotardo;MG
+2766;Chapecó;SC
+2770;Goiânia;GO
+2771;Ilhéus;BA
+2773;Macapá;AP
+2774;Bebedouro;SP
+2775;Várzea Grande;MT
+2779;Ouro Preto do Oeste;RO
+2787;Curitiba;PR
+2796;Iporá;GO
+2799;Araucária;PR
+2805;Curitiba;PR
+2806;São Paulo;SP
+2808;Cascavel;PR
+2811;São Paulo;SP
+2821;Porto Alegre;RS
+2826;Caxias do Sul;RS
+2827;Teresina;PI
+2835;Recife;PE
+2836;Aparecida de Goiânia;GO
+2843;Juiz de Fora;MG
+2845;Campina Grande;PB
+2849;Belo Horizonte;MG
+2855;Porto Alegre;RS
+2859;Belém;PA
+2870;Palmas;TO
+2885;Belo Horizonte;MG
+2886;São Paulo;SP
+2896;Criciúma;SC
+2903;Concórdia;SC
+2904;Brasília;DF
+2908;Natal;RN
+2909;São Luís;MA
+2910;Mato Verde;MG
+2911;Belém;PA
+2915;Patos de Minas;MG
+2917;Macapá;AP
+2918;Redenção;PA
+2935;Uberaba;MG
+2944;Itabuna;BA
+2948;Brasília;DF
+2949;Chapadinha;MA
+2950;Porto Alegre;RS
+2961;Cáceres;MT
+2964;Brasília;DF
+2971;Barretos;SP
+2973;Primavera do Leste;MT
+3008;São José dos Campos;SP
+3012;Marília;SP
+3020;Itumbiara;GO
+3029;Ananindeua;PA
+3034;Salvador;BA
+3042;Piripiri;PI
+3051;São Paulo;SP
+3099;João Pessoa;PB
+3146;Recife;PE
+3149;Divinópolis;MG
+3151;Chapecó;SC
+3151;São Lourenço do Oeste;SC
+3157;Rio Verde;GO
+3160;Arapiraca;AL
+3160;Batalha;AL
+3160;Maceió;AL
+3160;Maragogi;AL
+3160;Marechal Deodoro;AL
+3160;Murici;AL
+3160;Palmeira dos Índios;AL
+3160;Penedo;AL
+3160;Piranhas;AL
+3160;Santana do Ipanema;AL
+3160;Satuba;AL
+3161;Floresta;PE
+3161;Ouricuri;PE
+3161;Petrolina;PE
+3161;Salgueiro;PE
+3161;Santa Maria da Boa Vista;PE
+3161;Serra Talhada;PE
+3162;Araranguá;SC
+3162;Canoinhas;SC
+3162;Caçador;SC
+3162;Chapecó;SC
+3162;Criciúma;SC
+3162;Florianópolis;SC
+3162;Garopaba;SC
+3162;Gaspar;SC
+3162;Itajaí;SC
+3162;Jaraguá do Sul;SC
+3162;Joinville;SC
+3162;Lages;SC
+3162;Palhoça;SC
+3162;São Carlos;SC
+3162;São José;SC
+3162;São Miguel do Oeste;SC
+3162;Tubarão;SC
+3162;Urupema;SC
+3162;Xanxerê;SC
+3163;Arraial do Cabo;RJ
+3163;Duque de Caxias;RJ
+3163;Engenheiro Paulo de Frontin;RJ
+3163;Nilópolis;RJ
+3163;Paracambi;RJ
+3163;Pinheiral;RJ
+3163;Rio de Janeiro;RJ
+3163;Volta Redonda;RJ
+3164;Alta Floresta;MT
+3164;Barra do Garças;MT
+3164;Campo Novo do Parecis;MT
+3164;Campo Verde;MT
+3164;Confresa;MT
+3164;Cuiabá;MT
+3164;Cáceres;MT
+3164;Diamantino;MT
+3164;Guarantã do Norte;MT
+3164;Jaciara;MT
+3164;Juína;MT
+3164;Lucas do Rio Verde;MT
+3164;Pontes e Lacerda;MT
+3164;Primavera do Leste;MT
+3164;Rondonópolis;MT
+3164;Santo Antônio de Leverger;MT
+3164;Sorriso;MT
+3164;Tangará da Serra;MT
+3164;Várzea Grande;MT
+3165;Ituiutaba;MG
+3165;Paracatu;MG
+3165;Patos de Minas;MG
+3165;Patrocínio;MG
+3165;Uberaba;MG
+3165;Uberlândia;MG
+3170;Florianópolis;SC
+3172;Apuí;AM
+3172;Atalaia do Norte;AM
+3172;Autazes;AM
+3172;Barcelos;AM
+3172;Beruri;AM
+3172;Boa Vista do Ramos;AM
+3172;Boca do Acre;AM
+3172;Borba;AM
+3172;Caapiranga;AM
+3172;Carauari;AM
+3172;Careiro;AM
+3172;Coari;AM
+3172;Eirunepé;AM
+3172;Guajará;AM
+3172;Humaitá;AM
+3172;Ipixuna;AM
+3172;Iranduba;AM
+3172;Itacoatiara;AM
+3172;Itapiranga;AM
+3172;Japurá;AM
+3172;Jutaí;AM
+3172;Lábrea;AM
+3172;Manacapuru;AM
+3172;Manaus;AM
+3172;Manicoré;AM
+3172;Maraã;AM
+3172;Maués;AM
+3172;Nova Olinda do Norte;AM
+3172;Novo Aripuanã;AM
+3172;Parintins;AM
+3172;Presidente Figueiredo;AM
+3172;Santo Antônio do Içá;AM
+3172;São Gabriel da Cachoeira;AM
+3172;São Paulo de Olivença;AM
+3172;São Sebastião do Uatumã;AM
+3172;Tabatinga;AM
+3172;Tapauá;AM
+3172;Tefé;AM
+3172;Uarini;AM
+3182;Arapiraca;AL
+3183;Aracaju;SE
+3183;Estância;SE
+3183;Itabaiana;SE
+3183;Lagarto;SE
+3183;Nossa Senhora da Glória;SE
+3183;Propriá;SE
+3183;São Cristóvão;SE
+3184;Amajari;RR
+3184;Boa Vista;RR
+3184;Bonfim;RR
+3184;Caracaraí;RR
+3188;Almenara;MG
+3188;Araçuaí;MG
+3188;Arinos;MG
+3188;Janaúba;MG
+3188;Januária;MG
+3188;Montes Claros;MG
+3188;Pirapora;MG
+3188;Porteirinha;MG
+3188;Salinas;MG
+3188;Teófilo Otoni;MG
+3189;Arcos;MG
+3189;Bambuí;MG
+3189;Betim;MG
+3189;Congonhas;MG
+3189;Formiga;MG
+3189;Governador Valadares;MG
+3189;Ibirité;MG
+3189;Ipatinga;MG
+3189;Itabirito;MG
+3189;Ouro Branco;MG
+3189;Ouro Preto;MG
+3189;Piumhi;MG
+3189;Ponte Nova;MG
+3189;Ribeirão das Neves;MG
+3189;Sabará;MG
+3189;Santa Luzia;MG
+3189;São João Evangelista;MG
+3192;Cajazeiras;PB
+3193;Ponta Grossa;PR
+3194;Belo Horizonte;MG
+3203;Brasília;DF
+3204;São José dos Quatro Marcos;MT
+3205;Viçosa;MG
+3230;Luís Eduardo Magalhães;BA
+3232;Capanema;PR
+3252;Quirinópolis;GO
+3268;Ilhéus;BA
+3279;Barbacena;MG
+3279;Bom Sucesso;MG
+3279;Cataguases;MG
+3279;Juiz de Fora;MG
+3279;Manhuaçu;MG
+3279;Muriaé;MG
+3279;Rio Pomba;MG
+3279;Santos Dumont;MG
+3279;São João Del Rei;MG
+3285;Alagoinhas;BA
+3294;Guarulhos;SP
+3295;Florianópolis;SC
+3303;Cuiabá;MT
+3304;Patos;PB
+3308;São Bernardo do Campo;SP
+3319;Catalão;GO
+3332;Rio de Janeiro;RJ
+3333;Caxias do Sul;RS
+3336;Alegrete;RS
+3336;Bagé;RS
+3336;Bento Gonçalves;RS
+3336;Cachoeira do Sul;RS
+3336;Caxias do Sul;RS
+3336;Cruz Alta;RS
+3336;Encantado;RS
+3336;Erechim;RS
+3336;Frederico Westphalen;RS
+3336;Guaíba;RS
+3336;Montenegro;RS
+3336;Novo Hamburgo;RS
+3336;Osório;RS
+3336;Porto Alegre;RS
+3336;Sananduva;RS
+3336;Sant'ana do Livramento;RS
+3336;Santa Cruz do Sul;RS
+3336;Soledade;RS
+3336;São Borja;RS
+3336;São Francisco de Paula;RS
+3336;São Luiz Gonzaga;RS
+3336;Tapes;RS
+3336;Três Passos;RS
+3336;Vacaria;RS
+3337;Teresina;PI
+3339;Getúlio Vargas;RS
+3360;Natal;RN
+3363;Guaraí;TO
+3365;Juazeiro;BA
+3368;Varginha;MG
+3371;Patos de Minas;MG
+3372;Lavras;MG
+3375;Timon;MA
+3376;Igarassu;PE
+3377;Salvador;BA
+3388;Juazeiro do Norte;CE
+3389;Anápolis;GO
+3393;Cornélio Procópio;PR
+3396;Brasília;DF
+3397;Manaus;AM
+3427;Lagarto;SE
+3430;Uberlândia;MG
+3431;Currais Novos;RN
+3434;Montes Claros;MG
+3436;Araraquara;SP
+3437;Balneário Camboriú;SC
+3443;Cachoeirinha;RS
+3448;Montes Claros;MG
+3488;Conselheiro Lafaiete;MG
+3495;Pinhalzinho;SC
+3509;Curitiba;PR
+3514;Além Paraíba;MG
+3515;Vitória de Santo Antão;PE
+3516;Além Paraíba;MG
+3518;Jaraguá do Sul;SC
+3522;Pouso Alegre;MG
+3523;Porto Alegre;RS
+3529;Marília;SP
+3533;São José do Rio Preto;SP
+3536;Curitiba;PR
+3541;Tapejara;RS
+3543;Novo Hamburgo;RS
+3573;Brasília;DF
+3587;Rio Branco;AC
+3588;Barreiras;BA
+3588;Jequié;BA
+3588;Luís Eduardo Magalhães;BA
+3588;Salvador;BA
+3590;João Pessoa;PB
+3602;Curitiba;PR
+3603;Guarulhos;SP
+3607;Goiânia;GO
+3609;Lauro de Freitas;BA
+3610;Brasília;DF
+3612;Valinhos;SP
+3613;Formosa;GO
+3614;Rio de Janeiro;RJ
+3615;Recife;PE
+3617;Belém do São Francisco;PE
+3625;Açu;RN
+3631;Recife;PE
+3641;Barretos;SP
+3644;Caicó;RN
+3648;Cuiabá;MT
+3649;Maringá;PR
+3657;Montes Claros;MG
+3669;Ribeira do Pombal;BA
+3680;Fortaleza;CE
+3682;Itaperuna;RJ
+3688;Ivaiporã;PR
+3691;São Bento do Sul;SC
+3697;Porto Alegre;RS
+3710;Rio de Janeiro;RJ
+3724;Timon;MA
+3741;Bacabal;MA
+3754;Lavras;MG
+3756;Almenara;MG
+3757;Uruaçu;GO
+3758;Florianópolis;SC
+3768;Porto Alegre;RS
+3769;Santana;AP
+3770;São Paulo;SP
+3777;Curitiba;PR
+3778;Aracaju;SE
+3779;Santo André;SP
+3782;Cachoeiro de Itapemirim;ES
+3783;Belém;PA
+3785;São Luís;MA
+3786;Belo Horizonte;MG
+3787;Macapá;AP
+3789;Goianésia;GO
+3797;Guarapuava;PR
+3804;Pelotas;RS
+3804;Porto Alegre;RS
+3805;Cabedelo;PB
+3815;Alta Floresta;MT
+3817;João Pessoa;PB
+3823;Pouso Alegre;MG
+3837;São Paulo;SP
+3839;Belo Horizonte;MG
+3840;Lages;SC
+3847;Salvador;BA
+3849;Arraias;TO
+3849;Gurupi;TO
+3849;Miracema do Tocantins;TO
+3849;Palmas;TO
+3849;Porto Nacional;TO
+3853;Natal;RN
+3854;Brasília;DF
+3862;Sobral;CE
+3864;Alagoinhas;BA
+3867;Brasília;DF
+3869;São Luís;MA
+3875;Guaxupé;MG
+3877;Águas Lindas de Goiás;GO
+3879;Campina Grande;PB
+3881;Serra Talhada;PE
+3896;São Paulo;SP
+3920;Anápolis;GO
+3921;Luís Eduardo Magalhães;BA
+3930;Picos;PI
+3933;São Paulo;SP
+3937;Indaiatuba;SP
+3940;Tatuí;SP
+3946;Tubarão;SC
+3947;Chapecó;SC
+3948;Blumenau;SC
+3948;Brusque;SC
+3948;Joinville;SC
+3948;Rio do Sul;SC
+3954;Oliveira;MG
+3962;Salvador;BA
+3966;Caratinga;MG
+3966;Nanuque;MG
+3972;Machado;MG
+3974;Aparecida de Goiânia;GO
+3974;Caiapônia;GO
+3974;Formosa;GO
+3974;Goianésia;GO
+3974;Luziânia;GO
+3974;Rio Verde;GO
+3977;Macapá;AP
+3980;Brasília;DF
+3983;Formiga;MG
+3984;Juazeiro;BA
+3984;Paulo Afonso;BA
+3984;Petrolina;PE
+3984;Salgueiro;PE
+3984;Senhor do Bonfim;BA
+3984;São Raimundo Nonato;PI
+3985;Campos do Jordão;SP
+3985;São Paulo;SP
+3985;Águas de São Pedro;SP
+3987;Trindade;GO
+3996;Caruaru;PE
+3996;Petrolina;PE
+3996;Recife;PE
+3998;Rio de Janeiro;RJ
+4000;Marília;SP
+4007;Pirassununga;SP
+4009;Curitiba;PR
+4010;Porto Alegre;RS
+4013;Rio Claro;SP
+4016;Rio de Janeiro;RJ
+4017;Jundiaí;SP
+4020;Botucatu;SP
+4021;Garça;SP
+4022;Jundiaí;SP
+4023;Mauá;SP
+4024;Mococa;SP
+4025;São José do Rio Preto;SP
+4026;São Paulo;SP
+4030;Campos dos Goytacazes;RJ
+4037;Fortaleza;CE
+4042;Brasília;DF
+4045;Curitiba;PR
+4053;Belo Horizonte;MG
+4059;São Joaquim da Barra;SP
+4066;Campos dos Goytacazes;RJ
+4068;Brasília;DF
+4079;Belo Horizonte;MG
+4086;Santo André;SP
+4090;Roseira;SP
+4093;Curitiba;PR
+4094;João Pessoa;PB
+4096;Porto Alegre;RS
+4097;Bento Gonçalves;RS
+4098;Alegrete;RS
+4098;Frederico Westphalen;RS
+4098;Jaguari;RS
+4098;Júlio de Castilhos;RS
+4098;Panambi;RS
+4098;Santa Rosa;RS
+4098;Santo Augusto;RS
+4098;Santo Ângelo;RS
+4098;São Borja;RS
+4098;São Vicente do Sul;RS
+4100;Goiânia;GO
+4101;Goiânia;GO
+4104;São Paulo;SP
+4107;Porto Alegre;RS
+4108;Teresina;PI
+4118;Paulista;PE
+4121;Aracaju;SE
+4123;Jataí;GO
+4138;Santa Bárbara D'oeste;SP
+4141;Taubaté;SP
+4150;Piracicaba;SP
+4153;Recife;PE
+4157;Rio do Sul;SC
+4162;Goiânia;GO
+4163;Orleans;SC
+4166;Uberaba;MG
+4169;Carapicuíba;SP
+4185;Peruíbe;SP
+4197;Teresina;PI
+4198;Mineiros;GO
+4201;João Pessoa;PB
+4211;São Paulo;SP
+4218;Pedro Leopoldo;MG
+4219;Além Paraíba;MG
+4251;Belo Horizonte;MG
+4255;Cacoal;RO
+4256;Montes Claros;MG
+4257;Goiânia;GO
+4259;Inhumas;GO
+4277;Manaus;AM
+4289;Virginópolis;MG
+4294;Jaraguá do Sul;SC
+4330;Maringá;PR
+4356;Palmares;PE
+4358;Carmo de Minas;MG
+4358;Inconfidentes;MG
+4358;Machado;MG
+4358;Muzambinho;MG
+4358;Passos;MG
+4358;Pouso Alegre;MG
+4358;Poços de Caldas;MG
+4362;Betim;MG
+4367;Caucaia;CE
+4396;Mineiros;GO
+4396;Trindade;GO
+4399;Balsas;MA
+4411;Ji-Paraná;RO
+4416;Brasília;DF
+4420;Olinda;PE
+4428;Macaé;RJ
+4429;Campo Grande;MS
+4431;Mossoró;RN
+4450;Belém;PA
+4452;Marabá;PA
+4492;São Paulo;SP
+4495;Jaraguá do Sul;SC
+4496;Ivaiporã;PR
+4502;Rio de Janeiro;RJ
+4503;Amargosa;BA
+4503;Cachoeira;BA
+4503;Cruz das Almas;BA
+4503;Feira de Santana;BA
+4503;Santo Amaro;BA
+4503;Santo Antônio de Jesus;BA
+4504;Dourados;MS
+4518;Palmitos;SC
+4522;Araçatuba;SP
+4522;Lins;SP
+4530;Maceió;AL
+4531;Cachoeira;BA
+4532;Campo Grande;MS
+4533;Cajazeiras;PB
+4534;Curitiba;PR
+4566;Natal;RN
+4567;Sorriso;MT
+4586;Porangatu;GO
+4588;Brasília;DF
+4594;Porto Velho;RO
+4596;Ribeirão Preto;SP
+4597;Votuporanga;SP
+4613;Ariquemes;RO
+4616;Caxias do Sul;RS
+4632;Caxias do Sul;RS
+4633;Passo Fundo;RS
+4652;São José dos Campos;SP
+4655;Sorocaba;SP
+4656;Piracicaba;SP
+4661;Paraíso do Norte;PR
+4669;Goiânia;GO
+4674;Porto Belo;SC
+4699;Goiânia;GO
+4700;Recife;PE
+4702;Recife;PE
+4714;Arapiraca;AL
+4722;Juiz de Fora;MG
+4724;Cruzeiro;SP
+4732;Brasília;DF
+4742;Olinda;PE
+4747;Riachão do Jacuípe;BA
+4751;Paranavaí;PR
+4765;Umuarama;PR
+4766;Contagem;MG
+4777;Belo Horizonte;MG
+4780;Unaí;MG
+4784;Fortaleza;CE
+4785;Ariquemes;RO
+4785;Cacoal;RO
+4785;Colorado do Oeste;RO
+4785;Guajará-Mirim;RO
+4785;Jaru;RO
+4785;Ji-Paraná;RO
+4785;Porto Velho;RO
+4785;São Miguel do Guaporé;RO
+4785;Vilhena;RO
+4786;Araguatins;TO
+4786;Araguaína;TO
+4786;Colinas do Tocantins;TO
+4786;Dianópolis;TO
+4786;Gurupi;TO
+4786;Lagoa da Confusão;TO
+4786;Palmas;TO
+4786;Paraíso do Tocantins;TO
+4786;Pedro Afonso;TO
+4786;Porto Nacional;TO
+4791;Juazeiro do Norte;CE
+4810;Restinga Sêca;RS
+4814;Taubaté;SP
+4815;Osasco;SP
+4820;São Carlos;SP
+4826;Campinas;SP
+4829;São Paulo;SP
+4836;Rio Branco;AC
+4846;Matipó;MG
+4847;Mossoró;RN
+4849;Araguaína;TO
+4858;Arcoverde;PE
+4863;Poços de Caldas;MG
+4867;Guarapari;ES
+4878;Itapecerica da Serra;SP
+4889;Conchas;SP
+4901;Sinop;MT
+4902;Ijuí;RS
+4910;Uberlândia;MG
+4915;Castanhal;PA
+4922;Foz do Iguaçu;PR
+4925;Santo André;SP
+4925;São Bernardo do Campo;SP
+4926;Praia Grande;SP
+4938;Curitiba;PR
+4943;Santos;SP
+4945;Parnaíba;PI
+4959;Feira de Santana;BA
+4962;Sete Lagoas;MG
+4964;Caxias;MA
+4964;Codó;MA
+4964;Presidente Dutra;MA
+4969;Palmas;TO
+4983;São José dos Campos;SP
+4992;Quixeramobim;CE
+4995;São Paulo;SP
+5000;Curitiba;PR
+5008;São Pedro do Piauí;PI
+5008;Teresina;PI
+5016;Rio de Janeiro;RJ
+5017;Petrópolis;RJ
+5018;Campos dos Goytacazes;RJ
+5020;Santo Antônio de Pádua;RJ
+5021;Itaperuna;RJ
+5036;Abelardo Luz;SC
+5036;Araquari;SC
+5036;Blumenau;SC
+5036;Brusque;SC
+5036;Camboriú;SC
+5036;Concórdia;SC
+5036;Fraiburgo;SC
+5036;Ibirama;SC
+5036;Luzerna;SC
+5036;Rio do Sul;SC
+5036;Santa Rosa do Sul;SC
+5036;Sombrio;SC
+5036;São Bento do Sul;SC
+5036;São Francisco do Sul;SC
+5036;Videira;SC
+5045;Lupércio;SP
+5048;São Paulo;SP
+5051;Bom Jesus do Itabapoana;RJ
+5052;Três Rios;RJ
+5053;Paracambi;RJ
+5077;Boa Vista;RR
+5077;Rorainópolis;RR
+5099;São Bernardo do Campo;SP
+5105;Rio de Janeiro;RJ
+5107;Porto Alegre;RS
+5131;Caçador;SC
+5131;Videira;SC
+5133;São Miguel do Oeste;SC
+5215;Catanduva;SP
+5228;Maceió;AL
+5242;Arapiraca;AL
+5242;Maceió;AL
+5242;Palmeira dos Índios;AL
+5242;Santana do Ipanema;AL
+5242;São Miguel dos Campos;AL
+5242;União dos Palmares;AL
+5276;Carangola;MG
+5285;Taquara;RS
+5288;Ribeirão Preto;SP
+5303;Dourados;MS
+5312;Atibaia;SP
+5313;Cataguases;MG
+5314;Guarapari;ES
+5316;Leopoldina;MG
+5318;Joinville;SC
+5322;Alegrete;RS
+5322;Bagé;RS
+5322;Caçapava do Sul;RS
+5322;Dom Pedrito;RS
+5322;Itaqui;RS
+5322;Jaguarão;RS
+5322;Sant'ana do Livramento;RS
+5322;São Borja;RS
+5322;São Gabriel;RS
+5322;Uruguaiana;RS
+5362;Aracaju;SE
+5369;Ouro Fino;MG
+5370;Teófilo Otoni;MG
+5387;São Paulo;SP
+5394;Teófilo Otoni;MG
+5403;Curitiba;PR
+5439;Brasília;DF
+5451;Bauru;SP
+5473;Santa Maria da Vitória;BA
+5511;Guarapuava;PR
+5511;Irati;PR
+5518;Guarapuava;PR
+5520;Boa Vista;RR
+5544;Porto Nacional;TO
+5550;Anápolis;GO
+5555;Jacareí;SP
+5580;Garanhuns;PE
+5592;Montes Claros;MG
+5599;São Sebastião do Paraíso;MG
+5600;Porto Alegre;RS
+5627;Presidente Prudente;SP
+5633;Bragança Paulista;SP
+5664;Araripina;PE
+5668;Joinville;SC
+5669;São José dos Campos;SP
+5670;Barra do Garças;MT
+5671;Itaperuna;RJ
+5701;Amapá;AP
+5701;Macapá;AP
+5706;Palhoça;SC
+10058;Valença;BA
+10071;Passo Fundo;RS
+10116;Cuiabá;MT
+10116;Rondonópolis;MT
+10116;Várzea Grande;MT
+10251;Guarantã do Norte;MT
+10323;São Paulo;SP
+10349;Curitiba;PR
+10385;São Paulo;SP
+10613;Paulista;PE
+10685;São Mateus;ES
+10836;Araruama;RJ
+11289;São Paulo;SP
+11308;Sumaré;SP
+11428;Pirapora;MG
+11429;Passo Fundo;RS
+11544;Anápolis;GO
+11584;Rio de Janeiro;RJ
+11604;Chapecó;SC
+11645;Vilhena;RO
+11807;São Paulo;SP
+11818;Curitiba;PR
+11841;Pau dos Ferros;RN
+11860;Pouso Alegre;MG
+11862;Remanso;BA
+11895;Brasília;DF
+11902;Belém;PA
+11951;Monte Santo;BA
+12247;Brasília;DF
+12268;Cruzeiro do Oeste;PR
+12430;Bom Jesus do Itabapoana;RJ
+12522;Mogi Guaçu;SP
+12523;Bento Gonçalves;RS
+12601;São Luís;MA
+12611;São Paulo;SP
+12620;Sete Lagoas;MG
+12625;Campina Grande;PB
+12661;São Paulo;SP
+12723;São Paulo;SP
+12735;Altamira;PA
+12748;Caarapó;MS
+12754;Curitiba;PR
+12758;Porto Velho;RO
+12766;Campo Mourão;PR
+12772;Belo Horizonte;MG
+12784;Novo Hamburgo;RS
+12791;Pindamonhangaba;SP
+12817;São Paulo;SP
+12869;Passo Fundo;RS
+12899;Ipatinga;MG
+12916;Goiânia;GO
+12922;Alagoinhas;BA
+12928;Goiânia;GO
+12946;Cuiabá;MT
+13014;Brasília;DF
+13034;Uberlândia;MG
+13040;Marabá;PA
+13106;Fortaleza;CE
+13133;Goiânia;GO
+13300;Mariana;MG
+13359;Bagé;RS
+13417;Crateús;CE
+13476;Curitiba;PR
+13481;Cotia;SP
+13484;Cariacica;ES
+13486;Porto Alegre;RS
+13488;São Paulo;SP
+13527;Cachoeira Paulista;SP
+13620;Porto Alegre;RS
+13631;São Fidélis;RJ
+13643;Cuiabá;MT
+13648;São Marcos;RS
+13663;Betim;MG
+13666;Contagem;MG
+13684;Contagem;MG
+13695;Rio de Janeiro;RJ
+13716;Anápolis;GO
+13717;Araranguá;SC
+13728;Marabá;PA
+13743;Governador Valadares;MG
+13752;Guarulhos;SP
+13775;Curitiba;PR
+13782;Itaberaba;BA
+13783;Feira de Santana;BA
+13792;Cacoal;RO
+13796;Porto Feliz;SP
+13805;Benevides;PA
+13809;Sete Lagoas;MG
+13828;Belo Horizonte;MG
+13832;Ponta Grossa;PR
+13845;São Paulo;SP
+13873;Patos de Minas;MG
+13889;Itapuranga;GO
+13897;São Luís;MA
+13944;Maceió;AL
+13982;Belém;PA
+14028;Betim;MG
+14029;Aimorés;MG
+14101;Baependi;MG
+14115;Ponte Nova;MG
+14148;Mariana;MG
+14151;Nova Lima;MG
+14156;Teófilo Otoni;MG
+14157;Uberlândia;MG
+14161;Contagem;MG
+14162;Governador Valadares;MG
+14165;Três Pontas;MG
+14181;Porto Alegre;RS
+14194;Votuporanga;SP
+14243;Itabirito;MG
+14246;Uberaba;MG
+14248;Uberlândia;MG
+14288;Florianópolis;SC
+14297;Parnaíba;PI
+14313;Contagem;MG
+14321;Fortaleza;CE
+14401;Porto Feliz;SP
+14403;Curitiba;PR
+14408;Brasília;DF
+14429;Maceió;AL
+14509;Bom Jesus da Lapa;BA
+14509;Catu;BA
+14509;Guanambi;BA
+14509;Itapetinga;BA
+14509;Santa Inês;BA
+14509;Senhor do Bonfim;BA
+14509;Serrinha;BA
+14509;Teixeira de Freitas;BA
+14509;Uruçuca;BA
+14509;Valença;BA
+14622;Tobias Barreto;SE
+14715;Suzano;SP
+14717;Caruaru;PE
+14718;Cambé;PR
+14724;Assis Chateaubriand;PR
+14724;Astorga;PR
+14724;Barracão;PR
+14724;Campo Largo;PR
+14724;Capanema;PR
+14724;Cascavel;PR
+14724;Colombo;PR
+14724;Coronel Vivida;PR
+14724;Curitiba;PR
+14724;Foz do Iguaçu;PR
+14724;Irati;PR
+14724;Ivaiporã;PR
+14724;Jacarezinho;PR
+14724;Jaguariaíva;PR
+14724;Londrina;PR
+14724;Palmas;PR
+14724;Paranaguá;PR
+14724;Paranavaí;PR
+14724;Pinhais;PR
+14724;Pitanga;PR
+14724;Telêmaco Borba;PR
+14724;Umuarama;PR
+14724;União da Vitória;PR
+14869;Cuiabá;MT
+14882;Brasília;DF
+14890;Praia Grande;SP
+14892;Barretos;SP
+14901;Redenção;PA
+14947;Araguaína;TO
+14951;Maringá;PR
+14961;Porto Alegre;RS
+14969;Ribeirão Preto;SP
+14975;Coronel João Sá;BA
+14996;Salvador;BA
+15001;Foz do Iguaçu;PR
+15015;Bandeirantes;PR
+15015;Cornélio Procópio;PR
+15015;Jacarezinho;PR
+15032;Caçador;SC
+15032;Fraiburgo;SC
+15053;Goiânia;GO
+15054;Recife;PE
+15055;Belo Horizonte;MG
+15056;Salvador;BA
+15057;Juiz de Fora;MG
+15059;Alenquer;PA
+15059;Itaituba;PA
+15059;Juruti;PA
+15059;Monte Alegre;PA
+15059;Oriximiná;PA
+15059;Santarém;PA
+15059;Óbidos;PA
+15079;Parauapebas;PA
+15121;Cerro Largo;RS
+15121;Chapecó;SC
+15121;Erechim;RS
+15121;Laranjeiras do Sul;PR
+15121;Passo Fundo;RS
+15121;Realeza;PR
+15133;Aracaju;SE
+15135;Itacoatiara;AM
+15135;Manaus;AM
+15135;Parintins;AM
+15236;Porto Alegre;RS
+15272;Teresina;PI
+15280;João Pessoa;PB
+15351;Marau;RS
+15357;Ubá;MG
+15382;Juína;MT
+15383;Parauapebas;PA
+15401;São Paulo;SP
+15410;Serra Talhada;PE
+15428;Natal;RN
+15433;Várzea Grande;MT
+15450;Ipatinga;MG
+15451;Ipatinga;MG
+15452;Bom Despacho;MG
+15453;Conselheiro Lafaiete;MG
+15467;Visconde do Rio Branco;MG
+15468;Leopoldina;MG
+15497;Baturité;CE
+15497;Redenção;CE
+15497;São Francisco do Conde;BA
+15504;Irecê;BA
+15507;Cruzeiro do Sul;AC
+15507;Rio Branco;AC
+15507;Sena Madureira;AC
+15507;Tarauacá;AC
+15507;Xapuri;AC
+15508;Teresina;PI
+15520;Aquidauana;MS
+15520;Campo Grande;MS
+15520;Corumbá;MS
+15520;Coxim;MS
+15520;Dourados;MS
+15520;Jardim;MS
+15520;Naviraí;MS
+15520;Nova Andradina;MS
+15520;Ponta Porã;MS
+15520;Três Lagoas;MS
+15522;Laranjal do Jari;AP
+15522;Macapá;AP
+15522;Oiapoque;AP
+15522;Porto Grande;AP
+15522;Santana;AP
+15526;Fortaleza;CE
+15562;Crato;CE
+15576;Mogi das Cruzes;SP
+15581;São José dos Campos;SP
+15585;Santo André;SP
+15611;Porto Alegre;RS
+15639;Itaquaquecetuba;SP
+15667;Juazeiro;BA
+15680;Cruzeiro;SP
+15682;Piracicaba;SP
+15687;Pindamonhangaba;SP
+15688;São Paulo;SP
+15689;Bauru;SP
+15693;Itapetininga;SP
+15695;Itu;SP
+15696;Sertãozinho;SP
+15697;Araçatuba;SP
+15704;Capão Bonito;SP
+15708;Franca;SP
+15709;Osasco;SP
+15714;Mogi Mirim;SP
+15715;Lins;SP
+15745;São Caetano do Sul;SP
+15746;São Paulo;SP
+15752;Guarulhos;SP
+15753;Jaboticabal;SP
+15757;Barueri;SP
+15769;Jales;SP
+15784;Marília;SP
+15793;São Sebastião;SP
+15803;Tatuí;SP
+15839;João Pessoa;PB
+15859;Marília;SP
+15894;Santa Maria;RS
+15980;Porto Alegre;RS
+16010;Linhares;ES
+16037;Brasília;DF
+16194;Barra Bonita;SP
+16225;Capim Grosso;BA
+16245;São Luís;MA
+16395;Carapicuíba;SP
+16410;Catanduva;SP
+16459;Salvador;BA
+16525;Surubim;PE
+16543;Ribeirão Preto;SP
+16556;Capelinha;MG
+16559;Iguatu;CE
+16602;Tailândia;PA
+16654;Serrinha;BA
+16691;São Luís;MA
+16725;Abaetetuba;PA
+16728;Palmas;TO
+16759;Augustinópolis;TO
+16782;Porto Alegre;RS
+16864;São Paulo;SP
+16879;Olinda;PE
+16894;São Luís;MA
+16898;Abaetetuba;PA
+16918;Feira de Santana;BA
+16934;São Paulo;SP
+17014;São Paulo;SP
+17091;Recife;PE
+17115;João Pessoa;PB
+17116;Goiana;PE
+17118;Guarantã do Norte;MT
+17138;Joinville;SC
+17224;Palmeira dos Índios;AL
+17226;Arapiraca;AL
+17277;Criciúma;SC
+17284;São Luís;MA
+17288;Curitiba;PR
+17289;Caratinga;MG
+17326;São Luís;MA
+17348;Itabirito;MG
+17352;Pedreiras;MA
+17355;São Paulo;SP
+17394;Sobral;CE
+17403;Fortaleza;CE
+17405;São Raimundo Nonato;PI
+17420;Ponta Grossa;PR
+17433;Vitória da Conquista;BA
+17438;Novo Progresso;PA
+17487;Breves;PA
+17498;Vitória da Conquista;BA
+17499;Limoeiro do Norte;CE
+17553;Lago da Pedra;MA
+17558;Vilhena;RO
+17559;Novo Gama;GO
+17563;João Pessoa;PB
+17565;Parnaíba;PI
+17590;Curitiba;PR
+17593;Botucatu;SP
+17598;Sorocaba;SP
+17608;São Paulo;SP
+17628;Baturité;CE
+17632;Londrina;PR
+17662;Botucatu;SP
+17667;Parauapebas;PA
+17670;Quixeramobim;CE
+17690;Campinas;SP
+17691;Sorocaba;SP
+17715;Petrolina;PE
+17731;São Paulo;SP
+17738;Rio de Janeiro;RJ
+17749;Cachoeiro de Itapemirim;ES
+17758;Euclides da Cunha;BA
+17763;João Pessoa;PB
+17775;Serra Talhada;PE
+17777;Concórdia;SC
+17831;Catalão;GO
+17839;Dracena;SP
+17854;Taboão da Serra;SP
+17874;Tangará da Serra;MT
+17875;Ananindeua;PA
+17876;Eunápolis;BA
+17886;São João do Piauí;PI
+17887;São José dos Campos;SP
+17889;Rondonópolis;MT
+17896;Feira de Santana;BA
+17902;Jundiaí;SP
+17926;São Paulo;SP
+17928;Itapevi;SP
+17942;São Paulo;SP
+17952;Jacareí;SP
+17953;Pompéia;SP
+17977;São Paulo;SP
+17982;Arapongas;PR
+18023;Petrolina;PE
+18025;Chapecó;SC
+18034;Sarandi;RS
+18035;São Paulo;SP
+18046;Curitiba;PR
+18048;Três Rios;RJ
+18049;Taubaté;SP
+18051;Fortaleza;CE
+18059;Queimadas;BA
+18062;Vilhena;RO
+18065;Quixadá;CE
+18066;São Paulo;SP
+18073;Cuiabá;MT
+18077;Belém;PA
+18099;Diadema;SP
+18106;Imperatriz;MA
+18114;Cuiabá;MT
+18133;Goiânia;GO
+18148;Belém;PA
+18201;Palhoça;SC
+18211;Cabo de Santo Agostinho;PE
+18253;Açailândia;MA
+18258;Mauá;SP
+18267;Recife;PE
+18288;Arujá;SP
+18296;Tucano;BA
+18372;Presidente Prudente;SP
+18440;Marabá;PA
+18440;Rondon do Pará;PA
+18440;Santana do Araguaia;PA
+18440;São Félix do Xingu;PA
+18440;Xinguara;PA
+18454;Sete Lagoas;MG
+18462;Curvelo;MG
+18463;Mundo Novo;MS
+18471;Serra Talhada;PE
+18478;Fortaleza;CE
+18492;Apucarana;PR
+18492;Campo Mourão;PR
+18492;Curitiba;PR
+18492;Loanda;PR
+18492;Paranaguá;PR
+18492;Paranavaí;PR
+18492;São José dos Pinhais;PR
+18492;União da Vitória;PR
+18497;Parnarama;MA
+18506;Barra;BA
+18506;Barreiras;BA
+18506;Bom Jesus da Lapa;BA
+18506;Luís Eduardo Magalhães;BA
+18506;Santa Maria da Vitória;BA
+18516;Igarapé-Miri;PA
+18520;Araçuaí;MG
+18526;Osasco;SP
+18616;Campo Novo do Parecis;MT
+18625;Vitória da Conquista;BA
+18628;Luís Eduardo Magalhães;BA
+18631;Juara;MT
+18636;Conceição do Coité;BA
+18639;Bacabal;MA
+18643;Maracanaú;CE
+18646;Sobral;CE
+18648;Arapiraca;AL
+18649;Mossoró;RN
+18650;Rio Branco;AC
+18651;Boa Vista;RR
+18653;Garanhuns;PE
+18667;Caçapava;SP
+18671;Porto Velho;RO
+18672;Macapá;AP
+18676;Palmas;TO
+18679;Sidrolândia;MS
+18681;Porto Alegre;RS
+18684;Manaus;AM
+18692;Guanhães;MG
+18696;Campinas;SP
+18703;Brasília;DF
+18708;Senhor do Bonfim;BA
+18711;São Paulo;SP
+18729;Codó;MA
+18734;Martinópolis;SP
+18735;Lagarto;SE
+18745;Campo Maior;PI
+18749;Elesbão Veloso;PI
+18759;Barbalha;CE
+18759;Brejo Santo;CE
+18759;Crato;CE
+18759;Juazeiro do Norte;CE
+18799;Santa Quitéria;CE
+18812;Itabuna;BA
+18812;Porto Seguro;BA
+18812;Teixeira de Freitas;BA
+18814;Tianguá;CE
+18817;São Roque;SP
+18826;Águas Lindas de Goiás;GO
+18874;Penedo;AL
+18896;Petrolina;PE
+18952;Itaúna;MG
+18956;Janaúba;MG
+18978;Campina Grande;PB
+18979;Vila Velha;ES
+19171;Fortaleza;CE
+19172;Vilhena;RO
+19173;Iguatu;CE
+19196;Curitiba;PR
+19206;Fortaleza;CE
+19210;Taguaí;SP
+19214;Itinga do Maranhão;MA
+19219;Brasília;DF
+19229;Brasília;DF
+19257;Divinópolis;MG
+19260;Jequié;BA
+19281;Brasília;DF
+19284;Cruz das Almas;BA
+19287;Barra do Corda;MA
+19297;Canindé de São Francisco;SE
+19298;Eunápolis;BA
+19312;Teresina;PI
+19319;Teresina;PI
+19320;Brasília;DF
+19323;Marabá;PA
+19324;Dourados;MS
+19325;Piratininga;SP
+19327;Recife;PE
+19334;Brasília;DF
+19337;Maracanaú;CE
+19348;Brasília;DF
+19349;Cuiabá;MT
+19369;Recife;PE
+19374;Santa Inês;MA
+19408;Jacobina;BA
+19500;São Carlos;SP
+19501;São Paulo;SP
+19512;Araguari;MG
+19542;Porto Alegre;RS
+19554;São Luís;MA
+19555;Porteirinha;MG
+19563;Cianorte;PR
+19565;Olinda;PE
+19578;Cotia;SP
+19586;Campinas;SP
+19587;Pelotas;RS
+19588;Duque de Caxias;RJ
+19597;Tianguá;CE
+19607;Nazaré da Mata;PE
+19635;Cuiabá;MT
+19670;Porto Alegre;RS
+19727;Brasília;DF
+19739;Campinas;SP
+19780;Guanambi;BA
+19781;Juiz de Fora;MG
+19783;Paragominas;PA
+19785;Ribeirão das Neves;MG
+19786;Serra;ES
+19788;Parauapebas;PA
+19816;Cuiabá;MT
+19838;Carpina;PE
+19842;Bacabeira;MA
+19844;Sobral;CE
+19859;Cascavel;CE
+19860;Arcoverde;PE
+19861;Santana de Parnaíba;SP
+19862;Bebedouro;SP
+19863;Assis;SP
+19864;Itapira;SP
+19865;Pouso Alegre;MG
+19866;Cuiabá;MT
+19878;Valparaíso de Goiás;GO
+19879;São Paulo;SP
+19883;Itanhaém;SP
+19910;Brasília;DF
+19943;Porto Velho;RO
+19956;João Pessoa;PB
+19957;Parnamirim;RN
+19963;Montes Claros;MG
+20070;Crateús;CE
+20099;Maceió;AL
+20105;São Luís;MA
+20106;Recife;PE
+20110;São Luís;MA
+20321;Maceió;AL
+20322;Guarabira;PB
+20328;São Paulo;SP
+20340;São Paulo;SP
+20410;Indiara;GO
+20438;Belém;PA
+20455;Anápolis;GO
+20476;São Paulo;SP
+20478;Santana de Parnaíba;SP
+20497;São Paulo;SP
+20499;Goiânia;GO
+20530;Guarujá;SP
+20532;Horizonte;CE
+20537;Senhor do Bonfim;BA
+20541;Campo Largo;PR
+20548;Tianguá;CE
+20570;Recife;PE
+20584;São Raimundo Nonato;PI
+20586;São Paulo;SP
+20587;Irecê;BA
+20588;Uruguaiana;RS
+20591;Pouso Alegre;MG
+20605;Luís Eduardo Magalhães;BA
+20606;Juazeiro;BA
+20607;Petrolina;PE
+20615;Milhã;CE
+20622;Camaçari;BA
+20636;Cambuquira;MG
+20643;Teresina;PI
+20667;Barracão;PR
+20682;Rio de Janeiro;RJ
+20700;São Francisco;MG
+20975;Vitória de Santo Antão;PE
+21088;Fortaleza;CE
+21095;Resende;RJ
+21103;Salvador;BA
+21108;Terra Boa;PR
+21200;Belo Horizonte;MG
+21201;Brasília;DF
+21204;São José do Rio Preto;SP
+21206;Rio de Janeiro;RJ
+21210;Belém;PA
+21220;Brasília;DF
+21224;João Pessoa;PB
+21226;Vitória da Conquista;BA
+21238;São José do Rio Preto;SP
+21239;Jaú;SP
+21240;Teresina;PI
+21262;Alto Santo;CE
+21268;Ananindeua;PA
+21280;Alagoinhas;BA
+21321;Goiânia;GO
+21344;Votorantim;SP
+21364;Porto Alegre;RS
+21366;Curitiba;PR
+21398;Imperatriz;MA
+21408;Palmeiras de Goiás;GO
+21412;Foz do Iguaçu;PR
+21416;Taubaté;SP
+21426;Campo Grande;MS
+21431;São Paulo;SP
+21442;Belo Horizonte;MG
+21444;São Félix do Xingu;PA
+21445;Umbaúba;SE
+21446;Brasília;DF
+21485;São Paulo;SP
+21494;Campina Grande;PB
+21502;Cotia;SP
+21503;Rio de Janeiro;RJ
+21519;Porto Alegre;RS
+21537;Santo Ângelo;RS
+21552;Rio Branco;AC
+21553;Santo Antônio de Jesus;BA
+21554;Itapeva;SP
+21556;Goiana;PE
+21557;Palmares;PE
+21573;São Paulo;SP
+21583;Petrolina;PE
+21592;Manacapuru;AM
+21593;Fortaleza;CE
+21631;Pinheiro;MA
+21638;Piracicaba;SP
+21643;São Paulo;SP
+21654;São Paulo;SP
+21672;Brasília;DF
+21675;Aparecida de Goiânia;GO
+21680;Goiânia;GO
+21681;Cuiabá;MT
+21685;Sousa;PB
+21687;Itabira;MG
+21693;Franca;SP
+21713;Ribeirão Preto;SP
+21716;Maracanaú;CE
+21722;São Luís;MA
+21757;São Lourenço;MG
+21764;São Paulo;SP
+21788;Recife;PE
+21811;Fortaleza;CE
+21812;Leopoldina;MG
+21814;Porto Alegre;RS
+21819;Manaus;AM
+21821;Maringá;PR
+21826;São Paulo;SP
+21847;Croatá;CE
+21876;Itápolis;SP
+21877;Belém;PA
+21878;Florianópolis;SC
+21892;Palmas;TO
+21900;Catanduva;SP
+21903;Pouso Alegre;MG
+21906;Fortaleza;CE
+21921;Parnaíba;PI
+21929;Juiz de Fora;MG
+21931;Jataí;GO
+21935;Seringueiras;RO
+21940;São Paulo;SP
+21949;Belo Horizonte;MG
+21950;Tucuruí;PA
+21952;São Paulo;SP
+21955;Itajaí;SC
+21956;Palhoça;SC
+21978;Salvador;BA
+21982;Garanhuns;PE
+21995;Curitiba;PR
+21998;Curitiba;PR
+21999;Campo Grande;MS
+22015;Clevelândia;PR
+22017;Luziânia;GO
+22018;Sinop;MT
+22021;Presidente Venceslau;SP
+22028;São Paulo;SP
+22059;Eunápolis;BA
+22073;Vitória de Santo Antão;PE
+22074;Natal;RN
+22075;São José do Egito;PE
+22076;Alagoinhas;BA
+22086;Valença;BA
+22088;Itabuna;BA
+22089;Campo Grande;MS
+22090;Porto Alegre;RS
+22093;Jacobina;BA
+22096;Araras;SP
+22100;Aracaju;SE
+22101;Patos de Minas;MG
+22102;Curitiba;PR
+22103;Belo Horizonte;MG
+22104;Guanambi;BA
+22116;Miguel Pereira;RJ
+22119;Vitória;ES
+22121;Três Rios;RJ
+22123;Arapiraca;AL
+22124;Brumado;BA
+22125;Bom Jesus da Lapa;BA
+22139;Itabuna;BA
+22144;Luziânia;GO
+22145;Erechim;RS
+22147;Belo Jardim;PE
+22154;Jacobina;BA
+22158;Petrolina;PE
+22161;Itumbiara;GO
+22171;Bertópolis;MG
+22176;Ribeirão Pires;SP
+22177;São Paulo;SP
+22191;Jaraguá do Sul;SC
+22193;Altamira;PA
+22194;Sete Lagoas;MG
+22195;Altamira;PA
+22196;Altamira;PA
+22197;Passos;MG
+22202;Juazeiro;BA
+22204;Matupá;MT
+22210;Serra Talhada;PE
+22232;Altamira;PA
+22236;Sete Lagoas;MG
+22237;Assis;SP
+22239;Belém;PA
+22245;Sumé;PB
+22246;Manaus;AM
+22248;São Bento;PB
+22249;Goiânia;GO
+22257;Itapema;SC
+22260;Itaberaí;GO
+22262;Palmeiras de Goiás;GO
+22263;São José dos Campos;SP
+22267;Arapongas;PR
+22312;Osasco;SP
+22313;Bauru;SP
+22314;Guarulhos;SP
+22316;Mauá;SP
+22317;Abaetetuba;PA
+22319;Itatiba;SP
+22325;Eusébio;CE
+22326;Brasília;DF
+22327;Nova Lima;MG
+22329;Fortaleza;CE
+22405;São Luís;MA
+22420;Maceió;AL
+22437;Colíder;MT
+22441;Juiz de Fora;MG
+22443;Casa Nova;BA
+22449;Rio de Janeiro;RJ
+22452;Fernandópolis;SP
+22462;Fortaleza;CE
+22463;Porangatu;GO
+22514;Jaboatão dos Guararapes;PE
+22527;Santo André;SP
+22566;Itacoatiara;AM
+22578;Joinville;SC
+22592;Caldas Novas;GO
+22599;Juazeiro do Norte;CE
+22603;São Paulo;SP
+22605;São Paulo;SP
+22628;Boa Vista;RR
+22629;Belo Horizonte;MG
+22634;Rondonópolis;MT
+22640;Coari;AM
+22641;Parintins;AM
+22643;Tefé;AM
+22644;Porto Alegre;RS
+22651;São Paulo;SP
+22659;Ribeirão Preto;SP
+22684;Campo Verde;MT
+22702;Chapecó;SC
+22703;Concórdia;SC
+22707;Itajubá;MG
+22710;Quixeramobim;CE
+22712;Muriaé;MG
+22713;São Miguel;RN
+22715;Canindé;CE
+22716;Penápolis;SP
+22736;Itajaí;SC
+22741;Xinguara;PA
+22747;Barretos;SP
+22753;Timon;MA
+22758;Itabira;MG
+22759;Itabira;MG
+22763;Salvador;BA
+22764;Belo Horizonte;MG
+22775;Cuiabá;MT
+22777;Parauapebas;PA
+22787;Camaçari;BA
+22872;Brasília;DF
+22917;Maricá;RJ
+22932;Crato;CE
+22939;Araraquara;SP
+22946;Santa Maria;RS
+22975;João Pessoa;PB
+22992;Campo Grande;MS
+23000;Caucaia;CE
+23002;Nossa Senhora do Socorro;SE
+23012;Porangatu;GO
+23022;São Paulo;SP
+23026;Rio de Janeiro;RJ
+23028;Três Corações;MG
+23089;Nova Mutum;MT
+23090;Serra;ES
+23095;Jaraguá do Sul;SC
+23096;São José dos Campos;SP
+23097;Brasília;DF
+23099;Palmas;TO
+23100;Juazeiro do Norte;CE
+23102;Sobral;CE
+23107;Quixadá;CE
+23110;Teresina;PI
+23117;Fortaleza;CE
+23130;São Luís;MA
+23139;São Paulo;SP
+23147;São Paulo;SP
+23163;Divinópolis;MG
+23164;Divinópolis;MG
+23168;Jataí;GO
+23169;Itabira;MG
+23172;Pouso Alegre;MG
+23175;Pouso Alegre;MG
+23176;Sete Lagoas;MG
+23177;Catalão;GO
+23178;Sete Lagoas;MG
+23180;Catalão;GO
+23191;Recife;PE
+23194;Ribeirão Preto;SP
+23197;Jaraguá do Sul;SC
+23201;Itajaí;SC
+23202;São Bento do Sul;SC
+23218;Fortaleza;CE
+23224;Presidente Dutra;MA
+23228;Guarulhos;SP
+23229;Pontalina;GO
+23235;Guarulhos;SP
+23236;Guarulhos;SP
+23241;São Bernardo do Campo;SP
+23242;São Bernardo do Campo;SP
+23244;Conselheiro Lafaiete;MG
+23245;Conselheiro Lafaiete;MG
+23252;Itumbiara;GO
+23261;São Bernardo do Campo;SP
+23264;Conselheiro Lafaiete;MG
+23273;Itumbiara;GO
+23275;Conselheiro Lafaiete;MG
+23278;Itumbiara;GO
+23318;Cachoeiro de Itapemirim;ES
+23322;Araucária;PR
+23335;Embu das Artes;SP
+23358;Jaraguá do Sul;SC
+23382;Tailândia;PA
+23389;Santa Inês;MA
+23394;Avaré;SP
+23400;Sorriso;MT
+23410;Amarante do Maranhão;MA
+23410;Açailândia;MA
+23410;Estreito;MA
+23410;Imperatriz;MA
+23410;Itinga do Maranhão;MA
+23410;Porto Franco;MA
+23410;Vila Nova dos Martírios;MA
+23438;Araras;SP
+23454;Itumbiara;GO
+23459;Adamantina;SP
+23700;Ferraz de Vasconcelos;SP
+23705;Franco da Rocha;SP
+23707;Formosa;GO
+23713;Barra Mansa;RJ
+23733;Picos;PI
+23798;Recife;PE
+23818;Niterói;RJ
+23821;Sousa;PB
+23842;Fortaleza;CE
+23843;Patos;PB
+23867;Sumaré;SP
+23868;São Paulo;SP
+23875;Goiânia;GO
+23890;Cuiabá;MT
+23893;Itapetininga;SP
+23894;Belém;PA
+23895;Cachoeiro de Itapemirim;ES
+23896;Camaçari;BA
+23899;Mossoró;RN
+23908;Crato;CE
+23923;Alvorada;RS
+23924;São João de Meriti;RJ
+23948;Uruçuí;PI
+23973;Altamira;PA
+23984;Manaus;AM
+24024;Lorena;SP
+24025;Lorena;SP
+24026;Lorena;SP
+24046;São Paulo;SP
+24055;Primavera do Leste;MT
+24056;Floresta;PE
+24066;São José dos Campos;SP
+24072;Mogi Mirim;SP
+24168;São Paulo;SP
+24189;Campina Grande;PB
+24190;Recife;PE
+24191;Goiânia;GO
+24201;Passo Fundo;RS
+24205;Arapiraca;AL
+24208;Almenara;MG
+24211;Manaus;AM
+24213;São Luís;MA
+24215;Juiz de Fora;MG
+24223;Manaus;AM
+24253;São José do Rio Preto;SP
+24255;Nova Mutum;MT
+24263;Santarém;PA
+24268;Marabá;PA
+24281;Ipirá;BA
+24290;Maringá;PR
+24381;Camocim;CE
+24382;Carpina;PE
+24387;Brasília;DF
+24391;Ipu;CE
+24392;Santa Terezinha de Goiás;GO
+24403;Passos;MG
+24404;Sete Lagoas;MG
+24405;Imperatriz;MA
+24410;Iguatu;CE
+24443;Irecê;BA
+24446;Açailândia;MA
+24457;Araripina;PE
+24459;Goiana;PE
+24462;Indaiatuba;SP
+24464;Codó;MA
+24470;Arcoverde;PE
+24471;Valença;BA
+24488;Corumbá;MS
+24507;São Paulo;SP
+24509;Canindé;CE
+24525;Campinas;SP
+24526;Pouso Alegre;MG
+24527;Campo Grande;MS
+24530;Florianópolis;SC
+24547;Cruzeiro do Sul;AC
+24548;Itacoatiara;AM
+24550;Santa Inês;MA
+24551;Manacapuru;AM
+24558;Fortaleza;CE
+24672;Matão;SP
+24675;Natal;RN
+24676;Ji-Paraná;RO
+24687;Castanhal;PA
+24700;Rio de Janeiro;RJ
+24703;Itaguaí;RJ
+24861;Valença;BA
+24862;Cascavel;PR
+24864;São Paulo;SP
+24894;Goiânia;GO
+24899;Manaus;AM
+24909;Caruaru;PE
+24922;Irati;PR
+24966;Rio do Sul;SC
+24968;Paranaguá;PR
+24979;Ponta Grossa;PR
+24980;Ponta Grossa;PR
+24981;São José dos Pinhais;PR
+24991;Bezerros;PE
+24996;Joinville;SC
+25001;Goiânia;GO
+25123;Canoinhas;SC
+25157;Recife;PE
+25175;Lucas do Rio Verde;MT
+25222;Porto Seguro;BA
+25223;Sorriso;MT
+25261;Bragança;PA
+25274;Catalão;GO
+25275;Garanhuns;PE
+25277;Parnaíba;PI
+25282;Jataí;GO
+25307;Abaetetuba;PA
+25313;Cidade Ocidental;GO
+25334;Fortaleza;CE
+25348;Itaboraí;RJ
+25352;Rondonópolis;MT
+25365;Parambu;CE
+25377;Goiânia;GO
+25412;Franca;SP
+25424;Rio de Janeiro;RJ
+25425;Campinas;SP
+25439;Amargosa;BA
+25444;João Pessoa;PB
+25445;Guarulhos;SP
+25452;Toledo;PR
+25453;Goiânia;GO
+25455;São Paulo;SP
+25458;Goiânia;GO
+25469;Santa Inês;MA
+25476;Criciúma;SC
+25478;Criciúma;SC
+25525;Arapiraca;AL
+25575;Aparecida de Goiânia;GO
+25613;Belo Horizonte;MG
+25634;Sorriso;MT
+25656;São Paulo;SP
+25657;Goiânia;GO
+25712;Jaboatão dos Guararapes;PE
+25774;Brasília;DF
+25780;Aracaju;SE
+25806;Natal;RN
+25890;Pedreiras;MA
+26037;Frederico Westphalen;RS
+26038;São Miguel do Oeste;SC
+26118;Barbacena;MG
+26171;Brasília;DF
+26281;Paragominas;PA
+26376;São Paulo;SP
+26377;Espinosa;MG
+26395;Rio de Janeiro;RJ
+26400;São Paulo;SP
+26541;Rio de Janeiro;RJ
+26543;São Paulo;SP
+26583;Brasília;DF
+26610;Querência;MT
+26629;João Alfredo;PE
+26702;Manaus;AM
+26833;São Leopoldo;RS
+26858;Água Boa;MT
+26880;Caçu;GO
+26974;Goiânia;GO
+27029;Limeira;SP
+27057;Tucuruí;PA
+27103;Brasília;DF
+27145;Conceição;PB
+28833;Ponta Porã;MS
+28985;Registro;SP
+28986;Barretos;SP
+28988;Votorantim;SP
+29118;Araguaína;TO
+29118;Tocantinópolis;TO
+29927;Anápolis;GO
+29928;Catalão;GO
+29929;Goianésia;GO

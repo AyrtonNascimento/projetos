@@ -23,6 +23,7 @@ const API = nome => new URL("api/" + nome, BASE).href;
 const UFS = ["Acre","Alagoas","Amapá","Amazonas","Bahia","Ceará","Distrito Federal","Espírito Santo","Goiás","Maranhão",
   "Mato Grosso","Mato Grosso do Sul","Minas Gerais","Pará","Paraíba","Paraná","Pernambuco","Piauí","Rio de Janeiro",
   "Rio Grande do Norte","Rio Grande do Sul","Rondônia","Roraima","Santa Catarina","São Paulo","Sergipe","Tocantins"];
+const SIGLAS_UF = ["AC","AL","AP","AM","BA","CE","DF","ES","GO","MA","MT","MS","MG","PA","PB","PR","PE","PI","RJ","RN","RS","RO","RR","SC","SP","SE","TO"];
 const ESCOLARIDADE = ["Ensino Fundamental – anos iniciais","Ensino Fundamental – anos finais","Ensino Médio",
   "Ensino Médio Integrado (técnico)","Curso Técnico Subsequente","Ensino Superior (graduação)","Pós-graduação","Outro"];
 const PAISES = ["Brasil","Angola","Argentina","Bolívia","Cabo Verde","Chile","Colômbia","Guiné-Bissau","Moçambique",
@@ -55,6 +56,17 @@ const CSS = `
 .ga-msg{margin-top:12px;border-radius:12px;padding:10px 12px;font-weight:700;font-size:.92rem;background:#fdecec;border:2px solid #f3b1b1}
 .ga-msg.ok{background:#e8f8ee;border-color:#a7e3bd}
 .ga-msg[hidden]{display:none}
+.ga-inst{position:relative}
+.ga-lista{position:absolute;left:0;right:0;top:100%;z-index:5;margin:4px 0 0;padding:4px;list-style:none;background:#fff;border:2px solid #dbe2ea;border-radius:12px;
+  box-shadow:0 12px 28px rgba(0,0,0,.18);max-height:260px;overflow-y:auto}
+.ga-lista[hidden]{display:none}
+.ga-lista li{padding:8px 10px;border-radius:9px;cursor:pointer;font-size:.9rem;font-weight:700;line-height:1.3}
+.ga-lista li small{display:block;font-weight:600;color:#5d6e85;font-size:.78rem}
+.ga-lista li[aria-selected="true"],.ga-lista li:hover{background:#e8f5ec}
+.ga-lista li.ga-outra{color:#1f8a3b;border-top:1px solid #eef2f6}
+.ga-lista li.ga-info{cursor:default;color:#5d6e85;background:none}
+.ga-dica{display:block;font-size:.76rem;color:#6b7a8a;font-weight:600;margin-top:4px}
+.ga-f[hidden]{display:none}
 .ga-esqueci{display:block;text-align:center;margin-top:14px;font-weight:800;color:#0d3b66}
 .ga-note{font-size:.78rem;color:#6b7a8a;text-align:center;margin-top:12px}
 .ga-user{position:fixed;right:12px;bottom:12px;z-index:2147482000;display:flex;align-items:center;gap:8px;background:#fff;color:#0d3b66;
@@ -108,7 +120,12 @@ function montar(){
         <div class="ga-f" data-c="escolaridade"><label for="gaEsc">Escolaridade *</label><select id="gaEsc"><option value="">Escolha…</option>${opts(ESCOLARIDADE)}</select></div>
         <div class="ga-f" data-c="pais"><label for="gaPais">País *</label><select id="gaPais">${opts(PAISES, "Brasil")}</select></div>
         <div class="ga-f" data-c="estado"><label for="gaEstado">Estado *</label><select id="gaEstado"><option value="">Escolha…</option>${opts(UFS)}<option>Fora do Brasil</option></select></div>
-        <div class="ga-f ga-full" data-c="instituicao"><label for="gaInst">Instituição *</label><input id="gaInst" maxlength="160" placeholder="Ex.: IFAL Campus Batalha"></div>
+        <div class="ga-f ga-full ga-inst" data-c="instituicao"><label for="gaInst">Instituição *</label>
+          <input id="gaInst" maxlength="120" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="gaInstLista" placeholder="Digite o nome ou a sigla (ex.: IFAL)">
+          <ul class="ga-lista" id="gaInstLista" role="listbox" hidden></ul>
+          <small class="ga-dica">Lista oficial do MEC (e-MEC). Não encontrou? Escolha “Outra instituição”.</small></div>
+        <div class="ga-f ga-full" data-c="outra" hidden><label for="gaOutra">Nome da sua escola ou instituição *</label><input id="gaOutra" maxlength="160" placeholder="Ex.: Escola Estadual Prof. José da Silva"></div>
+        <div class="ga-f ga-full" data-c="campus" hidden><label for="gaCampus" id="gaCampusRot">Campus</label><input id="gaCampus" maxlength="80" list="gaCampi" autocomplete="off" placeholder="Ex.: Batalha"><datalist id="gaCampi"></datalist></div>
         <div class="ga-f ga-full" data-c="email"><label for="gaEmail">E-mail *</label><input id="gaEmail" type="email" autocomplete="email" maxlength="160"></div>
         <div class="ga-f" data-c="senha"><label for="gaSenha">Senha * (mín. 6)</label><input id="gaSenha" type="password" autocomplete="new-password"></div>
         <div class="ga-f" data-c="senha2"><label for="gaSenha2">Repita a senha *</label><input id="gaSenha2" type="password" autocomplete="new-password"></div>
@@ -132,6 +149,70 @@ function montar(){
   $("gaTabCriar").onclick = () => aba(true);
   $("gaPais").onchange = () => { if ($("gaPais").value !== "Brasil") $("gaEstado").value = "Fora do Brasil"; else if ($("gaEstado").value === "Fora do Brasil") $("gaEstado").value = ""; };
 
+  /* ---- instituição: busca na lista fixa do MEC (api/instituicoes.php) ---- */
+  let inst = null;            // instituição escolhida, "outra" ou null
+  let achadas = [], marcada = -1, timer = null, pedido = 0;
+  const lista = $("gaInstLista"), campoInst = $("gaInst");
+  const campoDe = c => ov.querySelector(`#gaCriar [data-c="${c}"]`);
+  const exigeCampus = () => inst && inst !== "outra" && /Instituto Federal|CEFET/.test(inst.organizacao);
+  const abrir = abre => { lista.hidden = !abre; campoInst.setAttribute("aria-expanded", String(abre)); };
+  const desenhar = (info) => {
+    const itens = achadas.map((i, k) => `<li role="option" id="gaOp${k}" data-k="${k}" aria-selected="${k === marcada}">${esc(i.nome)}${i.sigla ? ` (${esc(i.sigla)})` : ""}<small>${esc(i.municipio)} – ${esc(i.uf)} · ${esc(i.categoria)}</small></li>`);
+    if (info) itens.push(`<li class="ga-info">${esc(info)}</li>`);
+    itens.push(`<li role="option" class="ga-outra" id="gaOpOutra" data-k="outra" aria-selected="${marcada === achadas.length}">➕ Outra instituição (não está na lista)</li>`);
+    lista.innerHTML = itens.join("");
+    campoInst.setAttribute("aria-activedescendant", marcada < 0 ? "" : (marcada === achadas.length ? "gaOpOutra" : "gaOp" + marcada));
+    abrir(true);
+  };
+  const escolher = async k => {
+    abrir(false);
+    if (k === "outra"){
+      inst = "outra"; campoInst.value = "Outra instituição";
+      campoDe("outra").hidden = false; campoDe("campus").hidden = true;
+      setTimeout(() => $("gaOutra").focus(), 20);
+      return;
+    }
+    inst = achadas[k]; if (!inst) return;
+    campoInst.value = inst.nome + (inst.sigla ? ` (${inst.sigla})` : "");
+    campoDe("outra").hidden = true; campoDe("campus").hidden = false;
+    $("gaCampusRot").textContent = exigeCampus() ? "Campus *" : "Campus (se houver)";
+    $("gaCampus").value = ""; $("gaCampi").innerHTML = "";
+    try {
+      const r = await chamar("instituicoes.php?campi=" + inst.codigo);
+      if (r.ok) $("gaCampi").innerHTML = (r.j.campi || []).map(c => `<option value="${esc(c)}">`).join("");
+    } catch(e){}
+  };
+  const buscar = async () => {
+    const q = campoInst.value.trim(), meu = ++pedido;
+    if (q.length < 2){ achadas = []; marcada = -1; desenhar("Digite pelo menos 2 letras do nome ou da sigla."); return; }
+    const uf = SIGLAS_UF[UFS.indexOf($("gaEstado").value)] || "";
+    try {
+      const r = await chamar(`instituicoes.php?q=${encodeURIComponent(q)}&uf=${uf}`);
+      if (meu !== pedido) return;
+      achadas = r.ok ? (r.j.instituicoes || []) : []; marcada = -1;
+      desenhar(r.ok ? (achadas.length ? "" : "Nenhuma instituição encontrada com esse texto.") : "Não foi possível buscar agora. Tente de novo.");
+    } catch(e){ if (meu === pedido){ achadas = []; desenhar("Sem conexão com o servidor."); } }
+  };
+  campoInst.addEventListener("input", () => {
+    inst = null; campoDe("outra").hidden = true; campoDe("campus").hidden = true;
+    clearTimeout(timer); timer = setTimeout(buscar, 250);
+  });
+  campoInst.addEventListener("focus", () => { if (!inst) buscar(); });
+  campoInst.addEventListener("keydown", e => {
+    if (lista.hidden && e.key === "ArrowDown"){ buscar(); return; }
+    if (lista.hidden) return;
+    const max = achadas.length;
+    if (e.key === "ArrowDown"){ e.preventDefault(); marcada = Math.min(max, marcada + 1); desenhar(); }
+    else if (e.key === "ArrowUp"){ e.preventDefault(); marcada = Math.max(0, marcada - 1); desenhar(); }
+    else if (e.key === "Enter" && marcada >= 0){ e.preventDefault(); escolher(marcada === max ? "outra" : marcada); }
+    else if (e.key === "Escape"){ abrir(false); }
+  });
+  lista.addEventListener("mousedown", e => {
+    const li = e.target.closest("li[data-k]"); if (!li) return;
+    e.preventDefault(); escolher(li.dataset.k === "outra" ? "outra" : +li.dataset.k);
+  });
+  campoInst.addEventListener("blur", () => setTimeout(() => abrir(false), 150));
+
   const msg = (t, okk) => { const m = $("gaMsg"); m.hidden = false; m.className = "ga-msg" + (okk ? " ok" : ""); m.innerHTML = t; };
 
   $("gaEntrar").onsubmit = async e => {
@@ -148,17 +229,21 @@ function montar(){
     e.preventDefault();
     const d = {
       nome: $("gaNome").value.trim(), idade: $("gaIdade").value, escolaridade: $("gaEsc").value, pais: $("gaPais").value,
-      estado: $("gaEstado").value, instituicao: $("gaInst").value.trim(), email: $("gaEmail").value.trim(),
+      estado: $("gaEstado").value, email: $("gaEmail").value.trim(),
+      instituicao_codigo: inst && inst !== "outra" ? inst.codigo : 0,
+      instituicao: inst === "outra" ? $("gaOutra").value.trim() : "",
+      campus: inst && inst !== "outra" ? $("gaCampus").value.trim() : "",
       senha: $("gaSenha").value, consentimento: $("gaOk").checked
     };
     const erros = {
       nome: d.nome.length < 5 || !d.nome.includes(" "), idade: !(+d.idade >= 5 && +d.idade <= 120), escolaridade: !d.escolaridade,
-      pais: !d.pais, estado: !d.estado, instituicao: !d.instituicao, email: !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email),
+      pais: !d.pais, estado: !d.estado, instituicao: !inst, outra: inst === "outra" && d.instituicao.length < 3,
+      campus: exigeCampus() && !d.campus, email: !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email),
       senha: d.senha.length < 6, senha2: d.senha !== $("gaSenha2").value, consentimento: !d.consentimento
     };
     ov.querySelectorAll("#gaCriar [data-c]").forEach(f => f.classList.toggle("err", !!erros[f.dataset.c]));
     if (Object.values(erros).some(Boolean)){
-      msg(erros.senha2 && !erros.senha ? "⚠️ As duas senhas não são iguais." : "⚠️ Preencha os campos destacados em vermelho" + (erros.nome ? " (nome <b>completo</b>, com sobrenome)" : "") + (erros.consentimento ? " e marque a autorização" : "") + ".");
+      msg(erros.senha2 && !erros.senha ? "⚠️ As duas senhas não são iguais." : "⚠️ Preencha os campos destacados em vermelho" + (erros.nome ? " (nome <b>completo</b>, com sobrenome)" : "") + (erros.instituicao ? " (escolha a instituição na lista)" : "") + (erros.consentimento ? " e marque a autorização" : "") + ".");
       return;
     }
     const btn = e.target.querySelector("button"); btn.disabled = true; btn.textContent = "Criando conta…";
