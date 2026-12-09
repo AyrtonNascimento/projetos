@@ -8,7 +8,7 @@
 <link rel="icon" href="geptec-circulo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="geptec-site.css?v=20261209a">
+<link rel="stylesheet" href="geptec-site.css?v=20261209b">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
 </head>
 <body>
@@ -23,6 +23,14 @@
       <a href="#equipe">Equipe</a>
       <a href="#producao">Produção</a>
       <a href="#publicacoes">Publicações</a>
+      <div class="menu">
+        <a href="#jogos" class="menu-bt" aria-haspopup="true">Jogos Digitais <span aria-hidden="true">▾</span></a>
+        <div class="submenu">
+          <a href="../diagramadelinuspauling/">Roleta Pauling</a>
+          <a href="../vidrariasequipamentos/">LABQUIM</a>
+          <a href="../auraorganica/">Aura Orgânica</a>
+        </div>
+      </div>
       <a href="formulario.html" class="cta">Participar →</a>
     </nav>
   </div>
@@ -109,6 +117,33 @@
       <input id="p-busca" type="search" placeholder="Buscar título, autor ou revista…">
     </div>
     <div class="pubs" id="lista-pubs"></div>
+  </section>
+
+  <section id="jogos" aria-labelledby="t-jog">
+    <div class="tit"><div><h2 id="t-jog">Jogos Digitais</h2><p>Jogos e laboratórios virtuais produzidos pelo GEPTEC para o ensino de Química. Para jogar, entre com a sua conta do GEPTEC.</p></div></div>
+    <div class="jogos">
+      <article class="jogo" style="--c:var(--l1)">
+        <div class="ic" aria-hidden="true">🎡</div>
+        <h3>Roleta Pauling</h3>
+        <p>Gire a roleta e monte a distribuição eletrônica dos elementos pelo diagrama de Linus Pauling.</p>
+        <div class="selos"><span class="selo" style="--c:var(--l1)"><i></i>Linha 1 – Tecnologias Educacionais e Jogos</span><span class="selo" style="--c:var(--l4)"><i></i>Linha 4 – Recursos Didáticos e Inovação Pedagógica</span></div>
+        <a class="btn pri" href="../diagramadelinuspauling/">Jogar →</a>
+      </article>
+      <article class="jogo" style="--c:var(--l3)">
+        <div class="ic" aria-hidden="true">⚗️</div>
+        <h3>LABQUIM</h3>
+        <p>Laboratório virtual de vidrarias e equipamentos: conheça cada ferramenta da bancada antes da aula prática.</p>
+        <div class="selos"><span class="selo" style="--c:var(--l1)"><i></i>Linha 1 – Tecnologias Educacionais e Jogos</span><span class="selo" style="--c:var(--l3)"><i></i>Linha 3 – Experimentação Científica e Tecnológica</span><span class="selo" style="--c:var(--l4)"><i></i>Linha 4 – Recursos Didáticos e Inovação Pedagógica</span></div>
+        <a class="btn pri" href="../vidrariasequipamentos/">Jogar →</a>
+      </article>
+      <article class="jogo" style="--c:var(--l4)">
+        <div class="ic" aria-hidden="true">🧪</div>
+        <h3>Aura Orgânica</h3>
+        <p>Duelo de funções orgânicas oxigenadas em sala de aula, com grupos de cores, sala com código e modo prova.</p>
+        <div class="selos"><span class="selo" style="--c:var(--l1)"><i></i>Linha 1 – Tecnologias Educacionais e Jogos</span><span class="selo" style="--c:var(--l4)"><i></i>Linha 4 – Recursos Didáticos e Inovação Pedagógica</span></div>
+        <a class="btn pri" href="../auraorganica/">Jogar →</a>
+      </article>
+    </div>
   </section>
 
   <div class="chamada">

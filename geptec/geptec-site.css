@@ -28,6 +28,13 @@ img{max-width:100%}
 .inst nav a:hover{background:var(--surface-0)}
 .inst nav a.cta{background:var(--green);color:#fff}
 .inst nav a.cta:hover{background:#18722f}
+/* menu Jogos Digitais */
+.inst nav{align-items:center}
+.inst .menu{position:relative;display:flex}
+.inst .submenu{display:none;position:absolute;right:0;top:100%;background:var(--surface-1);border-radius:12px;box-shadow:0 10px 30px rgba(13,59,102,.18);padding:6px;min-width:200px;z-index:30}
+.inst .submenu a{display:block}
+.inst .menu:hover .submenu,.inst .menu:focus-within .submenu{display:block}
+@media(max-width:760px){.inst .menu,.inst .submenu{display:contents!important}.inst .menu-bt span{display:none}}
 @media(max-width:760px){.inst img{height:40px}.inst nav{margin-left:0;width:100%;overflow-x:auto;flex-wrap:nowrap}.inst nav a{white-space:nowrap}}
 
 /* selos das linhas */
@@ -144,3 +151,12 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 footer.rod{margin-top:46px;background:var(--navy);color:#dfe8f2;padding:22px 0;font-size:.86rem}
 footer.rod .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 footer.rod a{color:#fff}
+
+/* jogos digitais */
+.jogos{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.jogo{position:relative;background:var(--surface-1);border-radius:var(--radius);padding:18px 20px 18px 24px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px;overflow:hidden}
+.jogo::before{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;background:var(--c)}
+.jogo .ic{font-size:1.6rem;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:var(--surface-0)}
+.jogo h3{margin:0;font-size:1.15rem;color:var(--navy)}
+.jogo p{margin:0;font-size:.92rem;color:#38424e}
+.jogo .btn{margin-top:auto;align-self:flex-start}
