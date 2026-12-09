@@ -17,6 +17,11 @@ $W = implode(' AND ', $onde);
 
 function q(PDO $pdo, string $sql, array $par = []): array { $st = $pdo->prepare($sql); $st->execute($par); return $st->fetchAll(); }
 
+// instituição: nome oficial do MEC (lista fixa) + campus; cadastros antigos ou "Outra" usam o texto digitado
+const JOIN_INST = 'LEFT JOIN instituicoes i ON i.codigo = u.instituicao_codigo';
+const SQL_INST = "COALESCE(CONCAT(i.nome, IF(i.sigla <> '', CONCAT(' (', i.sigla, ')'), '')), u.instituicao)";
+const SQL_INST_CURTA = "IF(i.codigo IS NULL, u.instituicao, CONCAT(IF(i.sigla <> '', i.sigla, i.nome), IF(u.campus <> '', CONCAT(' – Campus ', u.campus), '')))";
+
 // ---------- resumo ----------
 $res = q($pdo, "SELECT COUNT(*) n, COUNT(DISTINCT a.usuario_id) alunos, ROUND(AVG(a.media),2) media, MAX(a.id) ultimo FROM autoavaliacoes a WHERE $W", $par)[0];
 $totUsuarios = (int)$pdo->query('SELECT COUNT(*) FROM usuarios WHERE admin = 0')->fetchColumn();
@@ -36,13 +41,14 @@ $idades = q($pdo, "SELECT CASE WHEN u.idade < 15 THEN 'até 14' WHEN u.idade < 1
                    WHEN u.idade < 40 THEN '25 a 39' ELSE '40 ou mais' END rotulo, COUNT(DISTINCT u.id) n
                    FROM autoavaliacoes a JOIN usuarios u ON u.id = a.usuario_id WHERE $W GROUP BY rotulo", $par);
 $ordemIdade = ['até 14', '15 a 17', '18 a 24', '25 a 39', '40 ou mais'];
+$porInstituicao = q($pdo, "SELECT " . SQL_INST_CURTA . " rotulo, COUNT(DISTINCT u.id) n FROM autoavaliacoes a JOIN usuarios u ON u.id = a.usuario_id " . JOIN_INST . " WHERE $W GROUP BY rotulo ORDER BY n DESC", $par);
 usort($idades, function ($x, $y) use ($ordemIdade) { return array_search($x['rotulo'], $ordemIdade) <=> array_search($y['rotulo'], $ordemIdade); });
 
 // ---------- linhas detalhadas (tabela, itens, palavras) ----------
 $linhas = q($pdo, "SELECT a.id, a.atividade, a.turma, a.media, a.humor, a.dificil, a.aprendi, a.itens, a.stats, a.respostas, a.linhas,
                    DATE_FORMAT(a.criado_em, '%Y-%m-%d %H:%i') criado_em,
-                   u.nome, u.email, u.idade, u.estado, u.pais, u.escolaridade, u.instituicao
-                   FROM autoavaliacoes a JOIN usuarios u ON u.id = a.usuario_id WHERE $W ORDER BY a.id DESC LIMIT 2000", $par);
+                   u.nome, u.email, u.idade, u.estado, u.pais, u.escolaridade, " . SQL_INST . " instituicao, u.campus
+                   FROM autoavaliacoes a JOIN usuarios u ON u.id = a.usuario_id " . JOIN_INST . " WHERE $W ORDER BY a.id DESC LIMIT 2000", $par);
 
 $somaItens = [];
 $textoDificil = ''; $textoAprendi = '';
@@ -83,12 +89,12 @@ function palavras(string $txt): array {
 }
 
 // ---------- cadastros ----------
-$usuarios = q($pdo, "SELECT u.id, u.nome, u.email, u.idade, u.estado, u.pais, u.escolaridade, u.instituicao,
+$usuarios = q($pdo, "SELECT u.id, u.nome, u.email, u.idade, u.estado, u.pais, u.escolaridade, " . SQL_INST . " instituicao, u.campus,
                      DATE_FORMAT(u.criado_em, '%Y-%m-%d %H:%i') criado_em, DATE_FORMAT(u.ultimo_acesso, '%Y-%m-%d %H:%i') ultimo_acesso,
                      (SELECT COUNT(*) FROM autoavaliacoes a WHERE a.usuario_id = u.id) avaliacoes,
                      (SELECT GROUP_CONCAT(p.jogo ORDER BY p.jogo SEPARATOR ', ') FROM progresso p WHERE p.usuario_id = u.id) jogos,
                      (SELECT DATE_FORMAT(MAX(p.atualizado_em), '%Y-%m-%d %H:%i') FROM progresso p WHERE p.usuario_id = u.id) progresso_em
-                     FROM usuarios u WHERE u.admin = 0 ORDER BY u.id DESC LIMIT 5000");
+                     FROM usuarios u " . JOIN_INST . " WHERE u.admin = 0 ORDER BY u.id DESC LIMIT 5000");
 $atividades = array_column(q($pdo, 'SELECT DISTINCT atividade FROM autoavaliacoes ORDER BY atividade'), 'atividade');
 
 ok([
@@ -99,7 +105,7 @@ ok([
     'atividades' => $atividades,
     'por_dia' => $porDia, 'por_atividade' => $porAtividade, 'humor' => $humor, 'faixa_nota' => $faixaNota,
     'perfil' => ['escolaridade' => $perfil('escolaridade'), 'estado' => $perfil('estado'), 'pais' => $perfil('pais'),
-                 'instituicao' => $perfil('instituicao'), 'idade' => $idades],
+                 'instituicao' => $porInstituicao, 'idade' => $idades],
     'itens' => $itens,
     'palavras' => ['dificil' => palavras($textoDificil), 'aprendi' => palavras($textoAprendi)],
     'avaliacoes' => $linhas,

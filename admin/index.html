@@ -155,7 +155,7 @@ tr.novo{animation:flash 3s ease-out}
     <section class="card c6"><h2>Escolaridade</h2><p class="d">Alunos que responderam, por escolaridade</p><div class="ch"><canvas id="gEsc"></canvas></div></section>
     <section class="card c6"><h2>Faixa etária</h2><p class="d">Alunos que responderam, por idade</p><div class="ch"><canvas id="gIdade"></canvas></div></section>
     <section class="card c6"><h2>Estado</h2><p class="d">Alunos que responderam, por estado (10 maiores)</p><div class="ch"><canvas id="gEstado"></canvas></div></section>
-    <section class="card c6"><h2>Instituição</h2><p class="d">Alunos que responderam, por instituição (10 maiores)</p><div class="ch"><canvas id="gInst"></canvas></div></section>
+    <section class="card c6"><h2>Instituição</h2><p class="d">Alunos que responderam, por instituição e campus (10 maiores)</p><div class="ch"><canvas id="gInst"></canvas></div></section>
 
     <section class="card c12">
       <h2>Resumo por jogo</h2><p class="d">Linhas de Pesquisa, envios e média de cada jogo</p>
@@ -175,7 +175,7 @@ tr.novo{animation:flash 3s ease-out}
     <section class="card c12">
       <h2>Alunos cadastrados</h2><p class="d">Todos os cadastros, inclusive quem ainda não enviou autoavaliação</p>
       <div class="tbl"><table id="tUsu"><thead><tr>
-        <th>Nome</th><th>E-mail</th><th class="n">Idade</th><th>Estado</th><th>País</th><th>Escolaridade</th><th>Instituição</th><th>Cadastro</th><th>Último acesso</th><th class="n">Envios</th><th>Progresso salvo</th><th>Senha</th>
+        <th>Nome</th><th>E-mail</th><th class="n">Idade</th><th>Estado</th><th>País</th><th>Escolaridade</th><th>Instituição</th><th>Campus</th><th>Cadastro</th><th>Último acesso</th><th class="n">Envios</th><th>Progresso salvo</th><th>Senha</th>
       </tr></thead><tbody></tbody></table></div>
     </section>
   </div>
@@ -299,7 +299,7 @@ function nuvem(id, lista){
 let D = null, ordem = { k: "criado_em", asc: false }, idsVistos = new Set(), primeiraCarga = true;
 function renderAval(){
   const q = $("busca").value.trim().toLowerCase();
-  let ls = D.avaliacoes.filter(a => !q || [a.nome, a.turma, a.atividade, a.email, a.instituicao, a.estado, a.escolaridade].join(" ").toLowerCase().includes(q));
+  let ls = D.avaliacoes.filter(a => !q || [a.nome, a.turma, a.atividade, a.email, a.instituicao, a.campus, a.estado, a.escolaridade].join(" ").toLowerCase().includes(q));
   ls.sort((a,b) => { const x = a[ordem.k] ?? "", y = b[ordem.k] ?? ""; return (x > y ? 1 : x < y ? -1 : 0) * (ordem.asc ? 1 : -1); });
   $("tAval").tBodies[0].innerHTML = ls.length ? ls.map(a => `<tr data-id="${a.id}" tabindex="0" class="${!primeiraCarga && !idsVistos.has(a.id) ? "novo" : ""}">
     <td>${fmtData(a.criado_em)}</td><td><b>${esc(a.nome)}</b></td><td>${esc(a.turma)}</td>
@@ -324,7 +324,7 @@ function detalhe(id){
     <p style="margin:0;color:var(--text-secondary);font-weight:700">Enviado em ${fmtData(a.criado_em)} · Turma ${esc(a.turma)} · Média <b>${fmtM(a.media)}</b> · ${esc(a.humor || "humor não informado")}</p>
     ${a.linhas ? `<p style="margin:6px 0 0">${a.linhas.split(" · ").map(l => `<span class="tag">${esc(l)}</span>`).join("")}</p>` : ""}
     <h4>Aluno</h4>
-    <div class="prof">${[["E-mail",a.email],["Idade",a.idade],["Estado",a.estado],["País",a.pais],["Escolaridade",a.escolaridade],["Instituição",a.instituicao]]
+    <div class="prof">${[["E-mail",a.email],["Idade",a.idade],["Estado",a.estado],["País",a.pais],["Escolaridade",a.escolaridade],["Instituição",a.instituicao],["Campus",a.campus || "–"]]
       .map(([k,v]) => `<div><b>${k}</b>${esc(v)}</div>`).join("")}</div>
     <h4>Notas da autoavaliação</h4>
     <ol>${a.itens.map(i => `<li><span class="nota">${i.nota}</span>${esc(i.item)}</li>`).join("")}</ol>
@@ -424,7 +424,7 @@ function render(){
   barrasSimples("gEsc", D.perfil.escolaridade.map(x => x.rotulo), D.perfil.escolaridade.map(x => +x.n), { horizontal: true });
   barrasSimples("gIdade", D.perfil.idade.map(x => x.rotulo), D.perfil.idade.map(x => +x.n));
   barrasSimples("gEstado", top(D.perfil.estado).map(x => x.rotulo), top(D.perfil.estado).map(x => +x.n), { horizontal: true });
-  barrasSimples("gInst", top(D.perfil.instituicao).map(x => x.rotulo.length > 30 ? x.rotulo.slice(0,29) + "…" : x.rotulo), top(D.perfil.instituicao).map(x => +x.n), { horizontal: true });
+  barrasSimples("gInst", top(D.perfil.instituicao).map(x => x.rotulo.length > 42 ? x.rotulo.slice(0,41) + "…" : x.rotulo), top(D.perfil.instituicao).map(x => +x.n), { horizontal: true });
 
   // nuvens
   nuvem("nDificil", D.palavras.dificil);
@@ -439,10 +439,10 @@ function render(){
   renderAval();
   $("tUsu").tBodies[0].innerHTML = D.usuarios.length ? D.usuarios.map(u => `<tr>
     <td><b>${esc(u.nome)}</b></td><td>${esc(u.email)}</td><td class="n">${u.idade}</td><td>${esc(u.estado)}</td><td>${esc(u.pais)}</td>
-    <td>${esc(u.escolaridade)}</td><td>${esc(u.instituicao)}</td><td>${fmtData(u.criado_em)}</td><td>${fmtData(u.ultimo_acesso)}</td><td class="n">${u.avaliacoes}</td>
+    <td>${esc(u.escolaridade)}</td><td>${esc(u.instituicao)}</td><td>${esc(u.campus || "–")}</td><td>${fmtData(u.criado_em)}</td><td>${fmtData(u.ultimo_acesso)}</td><td class="n">${u.avaliacoes}</td>
     <td>${u.jogos ? u.jogos.split(", ").map(j => `<span class="tag">${esc(NOME_JOGO[j] || j)}</span>`).join("") + `<br><small>${fmtData(u.progresso_em)}</small>` : "–"}</td>
     <td><button class="btn" type="button" data-senha="${u.id}" data-nome="${esc(u.nome)}">🔑 Nova senha</button></td></tr>`).join("")
-    : `<tr><td colspan="12" style="text-align:center;color:var(--text-secondary)">Nenhum aluno cadastrado ainda.</td></tr>`;
+    : `<tr><td colspan="13" style="text-align:center;color:var(--text-secondary)">Nenhum aluno cadastrado ainda.</td></tr>`;
 
   D.avaliacoes.forEach(a => idsVistos.add(a.id));
   primeiraCarga = false;
@@ -493,16 +493,16 @@ function baixarCsv(nome, cab, linhas){
 $("bCsvA").onclick = () => {
   if (!D) return;
   baixarCsv(`autoavaliacoes_${new Date().toISOString().slice(0,10)}.csv`,
-    ["ID","Data","Jogo","Linhas de Pesquisa","Aluno","E-mail","Idade","Estado","País","Escolaridade","Instituição","Turma","Média","Como se sentiu","O que foi mais difícil","O que aprendeu","Notas por item","Desempenho","Respostas"],
-    D.avaliacoes.map(a => [a.id, fmtData(a.criado_em), a.atividade, a.linhas, a.nome, a.email, a.idade, a.estado, a.pais, a.escolaridade, a.instituicao, a.turma,
+    ["ID","Data","Jogo","Linhas de Pesquisa","Aluno","E-mail","Idade","Estado","País","Escolaridade","Instituição","Campus","Turma","Média","Como se sentiu","O que foi mais difícil","O que aprendeu","Notas por item","Desempenho","Respostas"],
+    D.avaliacoes.map(a => [a.id, fmtData(a.criado_em), a.atividade, a.linhas, a.nome, a.email, a.idade, a.estado, a.pais, a.escolaridade, a.instituicao, a.campus, a.turma,
       a.media == null ? "" : String(a.media).replace(".", ","), a.humor, a.dificil, a.aprendi,
       a.itens.map(i => `${i.item} = ${i.nota}`).join(" | "), a.stats.map(([k,v]) => `${k}: ${v}`).join(" | "), a.respostas.join(" | ")]));
 };
 $("bCsvU").onclick = () => {
   if (!D) return;
   baixarCsv(`alunos_${new Date().toISOString().slice(0,10)}.csv`,
-    ["Nome","E-mail","Idade","Estado","País","Escolaridade","Instituição","Cadastro","Último acesso","Envios"],
-    D.usuarios.map(u => [u.nome, u.email, u.idade, u.estado, u.pais, u.escolaridade, u.instituicao, fmtData(u.criado_em), fmtData(u.ultimo_acesso), u.avaliacoes]));
+    ["Nome","E-mail","Idade","Estado","País","Escolaridade","Instituição","Campus","Cadastro","Último acesso","Envios"],
+    D.usuarios.map(u => [u.nome, u.email, u.idade, u.estado, u.pais, u.escolaridade, u.instituicao, u.campus, fmtData(u.criado_em), fmtData(u.ultimo_acesso), u.avaliacoes]));
 };
 
 /* ---------- início ---------- */
