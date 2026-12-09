@@ -685,6 +685,7 @@ footer .partners{display:block; margin-top:4px; color:#b9c8de}
   </div>
 </div>
 
+<script src="../auth.js?v=1"></script>
 <script>
 /* =========================================================
    DADOS
@@ -1483,7 +1484,7 @@ $("btnRules").addEventListener("click", openRules);
 // O destinatário e a senha SMTP ficam no config.php do servidor, nunca aqui.
 // EMAIL_PROFESSOR é usado só na alternativa "Abrir no meu e-mail".
 const EMAIL_PROFESSOR = "ayrton.nascimento@institutoidv.org";
-const FORM_ENDPOINT = "../enviar-email.php";
+const FORM_ENDPOINT = "../api/autoavaliacao.php"; // com login, o envio passa por GEPTEC_AUTH (../auth.js)
 
 const AUTO_ITENS = [
   "Sigo a ordem do Diagrama de Linus Pauling (1s → 2s → 2p → 3s…) sem pular subníveis.",
@@ -1534,8 +1535,11 @@ function openAuto(){
   renderAutoStats();
   if (!state.hist.length && !auto.enviado) autoMsg("info", "💡 Você ainda não completou nenhuma rodada. Se puder, jogue um pouco antes de se autoavaliar!");
   else if (!auto.enviado) $("autoMsg").hidden = true;
+  // nome vem da conta (login)
+  const U = window.GEPTEC_AUTH && window.GEPTEC_AUTH.usuario;
+  if (U && !$("aNome").value.trim()) $("aNome").value = U.nome;
   openModal("autoModal");
-  setTimeout(() => (auto.enviado ? $("autoSend") : $("aNome")).focus(), 250);
+  setTimeout(() => (auto.enviado ? $("autoSend") : ($("aNome").value ? $("aTurma") : $("aNome"))).focus(), 250);
 }
 function autoMsg(kind, html){ const m = $("autoMsg"); m.hidden = false; m.className = "send-msg " + kind; m.innerHTML = html; }
 
@@ -1567,16 +1571,33 @@ function montarEnvio(){
     "Resoluções vistas antes de verificar": r.resol,
     "Níveis jogados": r.niveis,
     "Rodadas (detalhe)": state.hist.map((h,i) => `${i+1}) ${h.nome} (${h.simbolo}, Z=${h.z}, nível ${h.nivel}): ${h.pts} pts${h.perfeito ? " – perfeita" : ""}${h.dicas ? `, ${h.dicas} dica(s)` : ""}${h.resolucao ? ", viu resolução" : ""}`).join(" | ") || "nenhuma rodada concluída",
-    "Respostas do aluno (rodada a rodada)": state.hist.map((h,i) => {
-      const r = h.resp; if (!r) return `${i+1}) ${h.nome}: respostas não registradas`;
-      const ok = v => v ? "✅" : "❌";
-      return `${i+1}) ${h.nome} (${h.simbolo}, Z=${h.z})` +
-        ` · Distribuição ${ok(h.distribuicao)}: ${r.dist}${h.distribuicao ? "" : ` (correta: ${r.distCerta})`}` +
-        ` · Família ${ok(h.familia)}: ${r.fam}${h.familia ? "" : ` (correta: ${r.famCerta})`}` +
-        ` · Nº quânticos ${h.quanticos}/4: ${r.q}${h.quanticos === 4 ? "" : ` (corretos: ${r.qCerto})`}`;
-    }).join(" | ") || "nenhuma rodada concluída"
+    "Respostas do aluno (rodada a rodada)": respostasLista().map((t,i) => `${i+1}) ${t}`).join(" | ") || "nenhuma rodada concluída"
   });
   return dados;
+}
+function respostasLista(){
+  return state.hist.map(h => {
+    const r = h.resp; if (!r) return `${h.nome}: respostas não registradas`;
+    const ok = v => v ? "✅" : "❌";
+    return `${h.nome} (${h.simbolo}, Z=${h.z})` +
+      ` · Distribuição ${ok(h.distribuicao)}: ${r.dist}${h.distribuicao ? "" : ` (correta: ${r.distCerta})`}` +
+      ` · Família ${ok(h.familia)}: ${r.fam}${h.familia ? "" : ` (correta: ${r.famCerta})`}` +
+      ` · Nº quânticos ${h.quanticos}/4: ${r.q}${h.quanticos === 4 ? "" : ` (corretos: ${r.qCerto})`}`;
+  });
+}
+// versão estruturada (vai para o banco e alimenta o painel do administrador)
+function montarEstrutura(){
+  const r = resumoJogo();
+  return {
+    atividade: "Roleta de Pauling", turma: $("aTurma").value.trim(),
+    linhas: "Linha 1 – Tecnologias Educacionais e Jogos · Linha 4 – Recursos Didáticos e Inovação Pedagógica",
+    itens: AUTO_ITENS.map((t,i) => ({ item: t, nota: auto.likert[i] })),
+    humor: auto.humor || "", dificil: $("aDificil").value.trim(), aprendi: $("aAprendi").value.trim(),
+    stats: [["Pontos", r.pontos], ["Rodadas", r.rodadas], ["Perfeitas", `${r.perfeitas} (${r.taxa}%)`], ["Melhor sequência", r.melhorSeq],
+      ["Distribuições certas", `${r.dist}/${r.rodadas}`], ["Famílias certas", `${r.fam}/${r.rodadas}`], ["Nº quânticos (média)", `${r.quant}/4`],
+      ["Dicas usadas", r.dicas], ["Resoluções vistas", r.resol], ["Níveis jogados", r.niveis]].map(([a,b]) => [a, String(b)]),
+    respostas: respostasLista()
+  };
 }
 function textoResumo(d){ return Object.entries(d).filter(([k]) => !k.startsWith("_")).map(([k,v]) => `${k}: ${v}`).join("\n"); }
 
@@ -1596,13 +1617,18 @@ $("autoForm").addEventListener("submit", async e => {
   btn.disabled = true; btn.textContent = "Enviando…";
   autoMsg("info", "⏳ Enviando sua autoavaliação ao professor…");
   try {
-    const resp = await fetch(FORM_ENDPOINT, {
-      method:"POST",
-      headers:{ "Content-Type":"application/json", "Accept":"application/json" },
-      body: JSON.stringify(dados)
-    });
-    const json = await resp.json().catch(() => ({}));
-    if (!resp.ok || String(json.success) !== "true") throw new Error(json.message || ("HTTP " + resp.status));
+    if (window.GEPTEC_AUTH){
+      const r = await window.GEPTEC_AUTH.enviarAutoavaliacao({ dados, estrutura: montarEstrutura() });
+      if (!r.ok) throw new Error(r.msg);
+    } else {
+      const resp = await fetch(FORM_ENDPOINT, {
+        method:"POST",
+        headers:{ "Content-Type":"application/json", "Accept":"application/json" },
+        body: JSON.stringify(dados)
+      });
+      const json = await resp.json().catch(() => ({}));
+      if (!resp.ok || String(json.success) !== "true") throw new Error(json.message || ("HTTP " + resp.status));
+    }
     auto.enviado = true;
     btn.textContent = "✅ Autoavaliação enviada";
     autoMsg("ok", `✅ <b>Enviado!</b> O professor recebeu sua autoavaliação. Obrigado pela reflexão, ${dados["Nome"].split(" ")[0]}! 🎉`);

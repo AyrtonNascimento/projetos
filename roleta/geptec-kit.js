@@ -8,13 +8,15 @@
      <script src="geptec-kit.js"></script>
      GEPTEC.init({ jogo, cor, linhas:[[1,"Nome da linha"],...], regras:{...}, itens:[...], stats:()=>[[rótulo,valor]], detalhe:()=>texto,
                    respostas:()=>["resposta 1", "resposta 2", ...] })   // respostas: lista do que o aluno respondeu, vai no e-mail
-   A autoavaliação é enviada por e-mail via PHPMailer: ../enviar-email.php
-   (raiz de projetos/, junto com PHPMailer/ e config.php). O destinatário e a
+   Login obrigatório: ../auth.js. A autoavaliação vai para ../api/autoavaliacao.php
+   (grava no banco para o painel do admin e manda e-mail via PHPMailer). O destinatário e a
    senha SMTP ficam no config.php do servidor, nunca aqui.
    ========================================================= */
 (function(){
 const EMAIL_PROFESSOR = "ayrton.nascimento@institutoidv.org"; // só para "Abrir no meu e-mail"
-const FORM_ENDPOINT = "../enviar-email.php";
+// Com login (../auth.js carregado), o envio vai para ../api/autoavaliacao.php,
+// que grava no banco (painel do administrador) e manda o e-mail.
+const FORM_ENDPOINT = "../api/autoavaliacao.php";
 const HUMOR = ["😄 Confiante", "🙂 Tranquilo(a)", "😐 Mais ou menos", "😟 Com dificuldade", "😵 Perdido(a)"];
 
 const CSS = `
@@ -226,8 +228,22 @@ function abrirAuto(){
     if (C.semDados && C.semDados()) msg("info", "💡 " + C.semDados());
     else $("gkMsg").hidden = true;
   }
+  // nome vem da conta (login)
+  const U = window.GEPTEC_AUTH && window.GEPTEC_AUTH.usuario;
+  if (U && !$("gkNome").value.trim()) $("gkNome").value = U.nome;
   abrir("gkAuto");
-  setTimeout(() => (auto.enviado ? $("gkSend") : $("gkNome")).focus({preventScroll:true}), 60);
+  setTimeout(() => (auto.enviado ? $("gkSend") : ($("gkNome").value ? $("gkTurma") : $("gkNome"))).focus({preventScroll:true}), 60);
+}
+
+// versão estruturada (vai para o banco e alimenta o painel do administrador)
+function montarEstrutura(){
+  return {
+    atividade: C.jogo, turma: $("gkTurma").value.trim(), linhas: linhasTexto(),
+    itens: C.itens.map((t,i) => ({ item: t.replace(/<[^>]+>/g, ""), nota: auto.likert[i] })),
+    humor: auto.humor || "", dificil: $("gkDificil").value.trim(), aprendi: $("gkAprendi").value.trim(),
+    stats: C.stats().map(([t,v]) => [String(t), String(v)]),
+    respostas: C.respostas ? (C.respostas() || []).filter(Boolean) : []
+  };
 }
 
 function montarEnvio(){
@@ -267,13 +283,18 @@ async function enviar(e){
   btn.disabled = true; btn.textContent = "Enviando…";
   msg("info", "⏳ Enviando sua autoavaliação ao professor…");
   try {
-    const resp = await fetch(FORM_ENDPOINT, {
-      method:"POST",
-      headers:{ "Content-Type":"application/json", "Accept":"application/json" },
-      body: JSON.stringify(dados)
-    });
-    const json = await resp.json().catch(() => ({}));
-    if (!resp.ok || String(json.success) !== "true") throw new Error(json.message || ("HTTP " + resp.status));
+    if (window.GEPTEC_AUTH){
+      const r = await window.GEPTEC_AUTH.enviarAutoavaliacao({ dados, estrutura: montarEstrutura() });
+      if (!r.ok) throw new Error(r.msg);
+    } else {
+      const resp = await fetch(FORM_ENDPOINT, {
+        method:"POST",
+        headers:{ "Content-Type":"application/json", "Accept":"application/json" },
+        body: JSON.stringify(dados)
+      });
+      const json = await resp.json().catch(() => ({}));
+      if (!resp.ok || String(json.success) !== "true") throw new Error(json.message || ("HTTP " + resp.status));
+    }
     auto.enviado = true;
     btn.textContent = "✅ Autoavaliação enviada";
     msg("ok", `✅ <b>Enviado!</b> O professor recebeu sua autoavaliação. Obrigado pela reflexão, ${esc(dados["Nome"].split(" ")[0])}! 🎉`);

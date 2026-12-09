@@ -1,0 +1,168 @@
+<?php
+/*
+ * GEPTEC · IFAL Campus Batalha — base da API (banco, sessão, permissões).
+ * Incluído por todos os endpoints da pasta api/. Não é acessado diretamente.
+ *
+ * Senhas e dados do banco ficam em ../segredos.php (fora do GitHub).
+ */
+declare(strict_types=1);
+
+if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === '_base.php') { http_response_code(404); exit; }
+
+header('Content-Type: application/json; charset=utf-8');
+header('Cache-Control: no-store');
+header('X-Content-Type-Options: nosniff');
+
+const SCHEMA_VERSAO = 1;
+
+function responder(int $status, array $corpo): void {
+    http_response_code($status);
+    echo json_encode($corpo, JSON_UNESCAPED_UNICODE);
+    exit;
+}
+function erro(int $status, string $msg): void { responder($status, ['success' => 'false', 'message' => $msg]); }
+function ok(array $extra = []): void { responder(200, ['success' => 'true'] + $extra); }
+
+function exigirMetodo(string $metodo): void {
+    if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== $metodo) erro(405, "Use $metodo.");
+}
+function entradaJson(int $max = 200000): array {
+    $bruto = file_get_contents('php://input', false, null, 0, $max);
+    $dados = json_decode($bruto ?: '', true);
+    if (!is_array($dados)) erro(400, 'Dados inválidos.');
+    return $dados;
+}
+
+function segredos(): array {
+    static $s = null;
+    if ($s === null) {
+        $arq = dirname(__DIR__) . '/segredos.php';
+        if (!is_file($arq)) erro(500, 'segredos.php não encontrado no servidor.');
+        $s = require $arq;
+    }
+    return $s;
+}
+
+function db(): PDO {
+    static $pdo = null;
+    if ($pdo) return $pdo;
+    $s = segredos();
+    try {
+        $pdo = new PDO(
+            "mysql:host={$s['DB_HOST']};dbname={$s['DB_NAME']};charset=utf8mb4",
+            $s['DB_USER'], $s['DB_PASS'],
+            [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+             PDO::ATTR_EMULATE_PREPARES => false, PDO::ATTR_TIMEOUT => 10]
+        );
+        $pdo->exec("SET time_zone = '-03:00'");
+    } catch (PDOException $e) {
+        error_log('GEPTEC – erro ao conectar no banco: ' . $e->getMessage());
+        erro(503, 'Banco de dados indisponível. Tente de novo em instantes.');
+    }
+    garantirEstrutura($pdo);
+    return $pdo;
+}
+
+/* Cria as tabelas e a conta de administrador na primeira vez (e quando a versão muda). */
+function garantirEstrutura(PDO $pdo): void {
+    $s = segredos();
+    $marca = sys_get_temp_dir() . '/geptec_schema_' . md5($s['DB_HOST'] . $s['DB_NAME'] . ($s['ADMIN_EMAIL'] ?? '')) . '_v' . SCHEMA_VERSAO;
+    if (is_file($marca)) return;
+
+    $pdo->exec("CREATE TABLE IF NOT EXISTS usuarios (
+        id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+        nome VARCHAR(120) NOT NULL,
+        idade TINYINT UNSIGNED NOT NULL,
+        estado VARCHAR(60) NOT NULL,
+        escolaridade VARCHAR(80) NOT NULL,
+        instituicao VARCHAR(160) NOT NULL,
+        pais VARCHAR(80) NOT NULL,
+        email VARCHAR(160) NOT NULL UNIQUE,
+        senha_hash VARCHAR(255) NOT NULL,
+        admin TINYINT(1) NOT NULL DEFAULT 0,
+        consentimento DATETIME NULL,
+        criado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        ultimo_acesso DATETIME NULL
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
+
+    $pdo->exec("CREATE TABLE IF NOT EXISTS autoavaliacoes (
+        id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+        usuario_id INT UNSIGNED NOT NULL,
+        atividade VARCHAR(120) NOT NULL,
+        turma VARCHAR(60) NOT NULL DEFAULT '',
+        media DECIMAL(3,1) NULL,
+        humor VARCHAR(40) NOT NULL DEFAULT '',
+        dificil TEXT NULL,
+        aprendi TEXT NULL,
+        itens LONGTEXT NULL,
+        stats LONGTEXT NULL,
+        respostas LONGTEXT NULL,
+        linhas VARCHAR(400) NOT NULL DEFAULT '',
+        dados LONGTEXT NULL,
+        criado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        INDEX idx_atividade (atividade),
+        INDEX idx_criado (criado_em),
+        CONSTRAINT fk_aval_usuario FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE CASCADE
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
+
+    $pdo->exec("CREATE TABLE IF NOT EXISTS tentativas_login (
+        id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+        ip VARCHAR(45) NOT NULL,
+        quando DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        INDEX idx_ip (ip, quando)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+
+    // conta do administrador
+    $email = mb_strtolower(trim((string)($s['ADMIN_EMAIL'] ?? '')));
+    if ($email !== '' && !empty($s['ADMIN_SENHA'])) {
+        $st = $pdo->prepare('SELECT id, admin FROM usuarios WHERE email = ?');
+        $st->execute([$email]);
+        $u = $st->fetch();
+        if (!$u) {
+            $pdo->prepare("INSERT INTO usuarios (nome, idade, estado, escolaridade, instituicao, pais, email, senha_hash, admin, consentimento)
+                           VALUES ('Administrador GEPTEC', 0, 'Alagoas', 'Pós-graduação', 'IFAL Campus Batalha', 'Brasil', ?, ?, 1, NOW())")
+                ->execute([$email, password_hash((string)$s['ADMIN_SENHA'], PASSWORD_DEFAULT)]);
+        } elseif (!(int)$u['admin']) {
+            $pdo->prepare('UPDATE usuarios SET admin = 1 WHERE id = ?')->execute([$u['id']]);
+        }
+    }
+    @touch($marca);
+}
+
+/* ---------- Sessão ---------- */
+function iniciarSessao(): void {
+    if (session_status() === PHP_SESSION_ACTIVE) return;
+    $https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
+    session_name('GEPTECSESS');
+    ini_set('session.gc_maxlifetime', (string)(60 * 60 * 24 * 7));
+    session_set_cookie_params(['lifetime' => 60 * 60 * 24 * 7, 'path' => '/', 'secure' => $https, 'httponly' => true, 'samesite' => 'Lax']);
+    session_start();
+}
+
+function usuarioAtual(): ?array {
+    iniciarSessao();
+    if (empty($_SESSION['uid'])) return null;
+    $st = db()->prepare('SELECT id, nome, idade, estado, escolaridade, instituicao, pais, email, admin FROM usuarios WHERE id = ?');
+    $st->execute([(int)$_SESSION['uid']]);
+    $u = $st->fetch();
+    if (!$u) { $_SESSION = []; return null; }
+    $u['id'] = (int)$u['id']; $u['idade'] = (int)$u['idade']; $u['admin'] = (bool)(int)$u['admin'];
+    return $u;
+}
+function exigirLogin(): array {
+    $u = usuarioAtual();
+    if (!$u) erro(401, 'Faça login para continuar.');
+    return $u;
+}
+function exigirAdmin(): array {
+    $u = exigirLogin();
+    if (!$u['admin']) erro(403, 'Acesso restrito ao administrador.');
+    return $u;
+}
+
+function ipCliente(): string { return substr((string)($_SERVER['REMOTE_ADDR'] ?? 'x'), 0, 45); }
+
+function texto($v, int $max): string {
+    $v = trim(preg_replace('/\s+/u', ' ', (string)$v) ?? '');
+    return mb_substr($v, 0, $max);
+}

@@ -1,0 +1,220 @@
+/* =========================================================
+   GEPTEC AUTH · login e cadastro obrigatórios em todos os jogos
+   GEPTEC – Grupo de Estudos e Pesquisas em Tecnologia, Educação e Ciência
+   IFAL Campus Batalha
+   ---------------------------------------------------------
+   Uso (em cada jogo, numa subpasta de projetos/):
+     <script src="../auth.js?v=1"></script>     (antes dos outros scripts)
+   O jogo fica coberto pela tela de login até o aluno entrar.
+   API pública:
+     GEPTEC_AUTH.usuario            → dados do aluno logado (ou null)
+     GEPTEC_AUTH.pronto(fn)         → chama fn(usuario) quando o aluno estiver logado
+     GEPTEC_AUTH.enviarAutoavaliacao({dados, estrutura}) → Promise<{ok, msg}>
+     GEPTEC_AUTH.sair()
+   ========================================================= */
+(function(){
+"use strict";
+const SCRIPT = document.currentScript;
+const BASE = new URL("./", SCRIPT ? SCRIPT.src : location.href);
+const API = nome => new URL("api/" + nome, BASE).href;
+
+const UFS = ["Acre","Alagoas","Amapá","Amazonas","Bahia","Ceará","Distrito Federal","Espírito Santo","Goiás","Maranhão",
+  "Mato Grosso","Mato Grosso do Sul","Minas Gerais","Pará","Paraíba","Paraná","Pernambuco","Piauí","Rio de Janeiro",
+  "Rio Grande do Norte","Rio Grande do Sul","Rondônia","Roraima","Santa Catarina","São Paulo","Sergipe","Tocantins"];
+const ESCOLARIDADE = ["Ensino Fundamental – anos iniciais","Ensino Fundamental – anos finais","Ensino Médio",
+  "Ensino Médio Integrado (técnico)","Curso Técnico Subsequente","Ensino Superior (graduação)","Pós-graduação","Outro"];
+const PAISES = ["Brasil","Angola","Argentina","Bolívia","Cabo Verde","Chile","Colômbia","Guiné-Bissau","Moçambique",
+  "Paraguai","Peru","Portugal","São Tomé e Príncipe","Timor-Leste","Uruguai","Venezuela","Outro"];
+
+const CSS = `
+.ga-ov{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;padding:28px 14px;
+  background:radial-gradient(circle at 20% 10%,#1f8a3b 0,transparent 45%),radial-gradient(circle at 90% 90%,#0d3b66 0,transparent 50%),#0a1f3d;
+  font-family:'Nunito','Segoe UI',system-ui,sans-serif;color:#10213a}
+.ga-ov[hidden]{display:none}
+.ga-card{width:min(620px,100%);background:#fff;border-radius:22px;padding:22px 24px 24px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.ga-logos{display:flex;justify-content:center;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:6px}
+.ga-logos img{height:64px;width:auto}
+.ga-card h1{font-size:1.45rem;text-align:center;margin:6px 0 2px;color:#0d3b66}
+.ga-sub{text-align:center;color:#5d6e85;font-weight:700;margin:0 0 14px;font-size:.92rem}
+.ga-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#eef2f6;border-radius:14px;padding:5px;margin-bottom:14px}
+.ga-tab{border:0;border-radius:10px;padding:10px;font-weight:800;font-size:.98rem;font-family:inherit;background:transparent;color:#0d3b66;cursor:pointer}
+.ga-tab[aria-selected="true"]{background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.12);color:#1f8a3b}
+.ga-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ga-grid .ga-full{grid-column:1/-1}
+@media(max-width:560px){.ga-grid{grid-template-columns:1fr}}
+.ga-f label{display:block;font-weight:800;font-size:.85rem;color:#0d3b66;margin-bottom:4px}
+.ga-f input,.ga-f select{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:12px;border:2px solid #dbe2ea;font-weight:600;font-size:16px;font-family:inherit;color:#10213a;background:#fff}
+.ga-f input:focus,.ga-f select:focus{outline:none;border-color:#1f8a3b}
+.ga-f.err input,.ga-f.err select{border-color:#d93636}
+.ga-ck{display:flex;gap:10px;align-items:flex-start;font-size:.86rem;font-weight:600;color:#33445c;line-height:1.4;cursor:pointer}
+.ga-ck input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:#1f8a3b}
+.ga-btn{width:100%;margin-top:14px;border:0;border-radius:14px;padding:14px;font-weight:800;font-size:1.05rem;font-family:inherit;color:#fff;background:#1f8a3b;box-shadow:0 5px 0 #15652b;cursor:pointer}
+.ga-btn:disabled{background:#b7c2d1;box-shadow:0 5px 0 #97a3b4;cursor:wait}
+.ga-msg{margin-top:12px;border-radius:12px;padding:10px 12px;font-weight:700;font-size:.92rem;background:#fdecec;border:2px solid #f3b1b1}
+.ga-msg.ok{background:#e8f8ee;border-color:#a7e3bd}
+.ga-msg[hidden]{display:none}
+.ga-note{font-size:.78rem;color:#6b7a8a;text-align:center;margin-top:12px}
+.ga-user{position:fixed;right:12px;bottom:12px;z-index:2147482000;display:flex;align-items:center;gap:8px;background:#fff;color:#0d3b66;
+  border-radius:999px;padding:6px 6px 6px 14px;box-shadow:0 6px 18px rgba(0,0,0,.25);font:800 .85rem 'Nunito','Segoe UI',system-ui,sans-serif}
+.ga-user button,.ga-user a{text-decoration:none;border:0;border-radius:999px;padding:6px 12px;background:#eef2f6;color:#0d3b66;font-weight:800;font-size:.8rem;font-family:inherit;cursor:pointer}
+.ga-user button:hover,.ga-user a:hover{background:#dde4ec}
+@media print{.ga-user{display:none}}
+`;
+
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const opts = (lista, sel) => lista.map(v => `<option${v === sel ? " selected" : ""}>${esc(v)}</option>`).join("");
+let usuario = null, espera = [], ov = null, chip = null;
+
+async function chamar(nome, corpo){
+  const r = await fetch(API(nome), {
+    method: corpo ? "POST" : "GET", credentials: "same-origin",
+    headers: corpo ? {"Content-Type":"application/json","Accept":"application/json"} : {"Accept":"application/json"},
+    body: corpo ? JSON.stringify(corpo) : undefined
+  });
+  const j = await r.json().catch(() => ({}));
+  return { ok: r.ok && String(j.success) === "true", status: r.status, j };
+}
+
+function logo(nome){ return new URL(nome, location.href).href; }
+
+function montar(){
+  const st = document.createElement("style"); st.textContent = CSS; document.head.appendChild(st);
+  ov = document.createElement("div");
+  ov.className = "ga-ov"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.setAttribute("aria-labelledby", "gaTitulo");
+  ov.innerHTML = `
+  <div class="ga-card">
+    <div class="ga-logos"><img src="${logo("ifal-horizontal.png")}" alt="IFAL Campus Batalha" onerror="this.remove()"><img src="${logo("geptec-horizontal.png")}" alt="GEPTEC" onerror="this.remove()"></div>
+    <h1 id="gaTitulo">Bem-vindo(a)! 👋</h1>
+    <p class="ga-sub">Entre com sua conta para jogar. Seu progresso e sua autoavaliação ficam registrados.</p>
+    <div class="ga-tabs" role="tablist">
+      <button type="button" class="ga-tab" role="tab" id="gaTabEntrar" aria-selected="true">Entrar</button>
+      <button type="button" class="ga-tab" role="tab" id="gaTabCriar" aria-selected="false">Criar conta</button>
+    </div>
+    <form id="gaEntrar" novalidate>
+      <div class="ga-grid">
+        <div class="ga-f ga-full"><label for="gaLEmail">E-mail</label><input id="gaLEmail" type="email" autocomplete="email" required></div>
+        <div class="ga-f ga-full"><label for="gaLSenha">Senha</label><input id="gaLSenha" type="password" autocomplete="current-password" required></div>
+      </div>
+      <button class="ga-btn" type="submit">Entrar e jogar</button>
+    </form>
+    <form id="gaCriar" novalidate hidden>
+      <div class="ga-grid">
+        <div class="ga-f ga-full" data-c="nome"><label for="gaNome">Nome completo *</label><input id="gaNome" autocomplete="name" maxlength="120" placeholder="Nome e sobrenome"></div>
+        <div class="ga-f" data-c="idade"><label for="gaIdade">Idade *</label><input id="gaIdade" type="number" inputmode="numeric" min="5" max="120"></div>
+        <div class="ga-f" data-c="escolaridade"><label for="gaEsc">Escolaridade *</label><select id="gaEsc"><option value="">Escolha…</option>${opts(ESCOLARIDADE)}</select></div>
+        <div class="ga-f" data-c="pais"><label for="gaPais">País *</label><select id="gaPais">${opts(PAISES, "Brasil")}</select></div>
+        <div class="ga-f" data-c="estado"><label for="gaEstado">Estado *</label><select id="gaEstado"><option value="">Escolha…</option>${opts(UFS)}<option>Fora do Brasil</option></select></div>
+        <div class="ga-f ga-full" data-c="instituicao"><label for="gaInst">Instituição *</label><input id="gaInst" maxlength="160" placeholder="Ex.: IFAL Campus Batalha"></div>
+        <div class="ga-f ga-full" data-c="email"><label for="gaEmail">E-mail *</label><input id="gaEmail" type="email" autocomplete="email" maxlength="160"></div>
+        <div class="ga-f" data-c="senha"><label for="gaSenha">Senha * (mín. 6)</label><input id="gaSenha" type="password" autocomplete="new-password"></div>
+        <div class="ga-f" data-c="senha2"><label for="gaSenha2">Repita a senha *</label><input id="gaSenha2" type="password" autocomplete="new-password"></div>
+        <label class="ga-ck ga-full" data-c="consentimento"><input type="checkbox" id="gaOk">
+          <span>Autorizo o GEPTEC/IFAL Campus Batalha a usar meus dados e respostas para fins de ensino e pesquisa. Se tenho menos de 18 anos, meu responsável está ciente.</span></label>
+      </div>
+      <button class="ga-btn" type="submit">Criar conta e jogar</button>
+    </form>
+    <div class="ga-msg" id="gaMsg" role="alert" hidden></div>
+    <p class="ga-note">GEPTEC · IFAL Campus Batalha</p>
+  </div>`;
+  document.body.appendChild(ov);
+
+  const $ = id => document.getElementById(id);
+  const aba = criar => {
+    $("gaTabEntrar").setAttribute("aria-selected", String(!criar)); $("gaTabCriar").setAttribute("aria-selected", String(criar));
+    $("gaEntrar").hidden = criar; $("gaCriar").hidden = !criar; $("gaMsg").hidden = true;
+    setTimeout(() => (criar ? $("gaNome") : $("gaLEmail")).focus(), 30);
+  };
+  $("gaTabEntrar").onclick = () => aba(false);
+  $("gaTabCriar").onclick = () => aba(true);
+  $("gaPais").onchange = () => { if ($("gaPais").value !== "Brasil") $("gaEstado").value = "Fora do Brasil"; else if ($("gaEstado").value === "Fora do Brasil") $("gaEstado").value = ""; };
+
+  const msg = (t, okk) => { const m = $("gaMsg"); m.hidden = false; m.className = "ga-msg" + (okk ? " ok" : ""); m.innerHTML = t; };
+
+  $("gaEntrar").onsubmit = async e => {
+    e.preventDefault();
+    const btn = e.target.querySelector("button"); btn.disabled = true; btn.textContent = "Entrando…";
+    try {
+      const r = await chamar("login.php", { email: $("gaLEmail").value, senha: $("gaLSenha").value });
+      if (r.ok) entrou(r.j.usuario); else msg("⚠️ " + esc(r.j.message || "Não foi possível entrar."));
+    } catch(x){ msg("⚠️ Sem conexão com o servidor. Verifique a internet e tente de novo."); }
+    btn.disabled = false; btn.textContent = "Entrar e jogar";
+  };
+
+  $("gaCriar").onsubmit = async e => {
+    e.preventDefault();
+    const d = {
+      nome: $("gaNome").value.trim(), idade: $("gaIdade").value, escolaridade: $("gaEsc").value, pais: $("gaPais").value,
+      estado: $("gaEstado").value, instituicao: $("gaInst").value.trim(), email: $("gaEmail").value.trim(),
+      senha: $("gaSenha").value, consentimento: $("gaOk").checked
+    };
+    const erros = {
+      nome: d.nome.length < 5 || !d.nome.includes(" "), idade: !(+d.idade >= 5 && +d.idade <= 120), escolaridade: !d.escolaridade,
+      pais: !d.pais, estado: !d.estado, instituicao: !d.instituicao, email: !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email),
+      senha: d.senha.length < 6, senha2: d.senha !== $("gaSenha2").value, consentimento: !d.consentimento
+    };
+    ov.querySelectorAll("#gaCriar [data-c]").forEach(f => f.classList.toggle("err", !!erros[f.dataset.c]));
+    if (Object.values(erros).some(Boolean)){
+      msg(erros.senha2 && !erros.senha ? "⚠️ As duas senhas não são iguais." : "⚠️ Preencha os campos destacados em vermelho" + (erros.nome ? " (nome <b>completo</b>, com sobrenome)" : "") + (erros.consentimento ? " e marque a autorização" : "") + ".");
+      return;
+    }
+    const btn = e.target.querySelector("button"); btn.disabled = true; btn.textContent = "Criando conta…";
+    try {
+      const r = await chamar("cadastro.php", d);
+      if (r.ok) entrou(r.j.usuario); else msg("⚠️ " + esc(r.j.message || "Não foi possível criar a conta."));
+    } catch(x){ msg("⚠️ Sem conexão com o servidor. Verifique a internet e tente de novo."); }
+    btn.disabled = false; btn.textContent = "Criar conta e jogar";
+  };
+}
+
+function mostrarLogin(){
+  if (!ov) montar();
+  ov.hidden = false; document.documentElement.style.overflow = "hidden";
+  if (chip) chip.hidden = true;
+  setTimeout(() => { const i = document.getElementById("gaLEmail"); if (i) i.focus(); }, 60);
+}
+
+function entrou(u){
+  usuario = u; window.GEPTEC_AUTH.usuario = u;
+  if (ov){ ov.hidden = true; document.documentElement.style.overflow = ""; }
+  if (!chip){
+    chip = document.createElement("div"); chip.className = "ga-user";
+    document.body.appendChild(chip);
+  }
+  chip.hidden = false;
+  chip.innerHTML = `<span>👤 ${esc(u.nome.split(" ")[0])}</span>${u.admin ? `<a href="${new URL("admin/", BASE).href}">📊 Painel</a>` : ""}<button type="button" id="gaSair">Sair</button>`;
+  document.getElementById("gaSair").onclick = sair;
+  const fila = espera; espera = [];
+  fila.forEach(fn => { try { fn(u); } catch(e){ console.error(e); } });
+  document.dispatchEvent(new CustomEvent("geptec:login", { detail: u }));
+}
+
+async function sair(){
+  try { await chamar("logout.php", {}); } catch(e){}
+  usuario = null; window.GEPTEC_AUTH.usuario = null;
+  location.reload();
+}
+
+async function enviarAutoavaliacao(payload){
+  let r;
+  try { r = await chamar("autoavaliacao.php", payload); }
+  catch(e){ return { ok:false, msg:"sem conexão com o servidor" }; }
+  if (r.status === 401){ mostrarLogin(); return { ok:false, msg:"sua sessão expirou: entre de novo e clique em enviar" }; }
+  if (!r.ok) return { ok:false, msg: r.j.message || ("erro " + r.status) };
+  return { ok:true, email: r.j.email };
+}
+
+window.GEPTEC_AUTH = {
+  usuario: null,
+  pronto(fn){ if (usuario) fn(usuario); else espera.push(fn); },
+  enviarAutoavaliacao, sair, mostrarLogin
+};
+
+async function iniciar(){
+  try {
+    const r = await chamar("me.php");
+    if (r.ok && r.j.usuario) return entrou(r.j.usuario);
+  } catch(e){}
+  mostrarLogin();
+}
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", iniciar); else iniciar();
+})();

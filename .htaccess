@@ -1,0 +1,5 @@
+# GEPTEC: bloqueia o acesso direto aos arquivos de configuração
+<FilesMatch "^(config|segredos|config\.exemplo|segredos\.exemplo)\.php$">
+  Require all denied
+</FilesMatch>
+Options -Indexes

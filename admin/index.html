@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Painel GEPTEC · Autoavaliações</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/wordcloud@1.2.2/src/wordcloud2.js"></script>
+<style>
+.viz-root{
+  color-scheme:light;
+  --surface-0:#f3f5f9; --surface-1:#ffffff; --line:#e3e8ef;
+  --text-primary:#191919; --text-secondary:#5f6b7a; --navy:#0d3b66; --green:#1f8a3b;
+  --series-1:#257de0; --series-2:#f47230; --series-3:#00b894; --series-4:#f2a600;
+  --series-5:#ee7fac; --series-6:#008a17; --series-7:#6a4ce2; --series-8:#ec4647;
+  --good:#0aac23; --critical:#dc3c3d;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--surface-0);color:var(--text-primary);font-family:'Nunito','Segoe UI',system-ui,sans-serif}
+button,select,input{font-family:inherit}
+.wrap{max-width:1360px;margin:0 auto;padding:16px}
+.inst{display:flex;align-items:center;justify-content:space-between;gap:14px 22px;flex-wrap:wrap;background:var(--surface-1);border-radius:16px;padding:10px 18px;box-shadow:0 4px 14px rgba(13,59,102,.08)}
+.inst img{height:64px;width:auto}
+.inst .t{flex:1 1 260px;text-align:center}
+.inst .t b{display:block;font-size:1.25rem;color:var(--green);font-weight:900}
+.inst .t span{color:var(--navy);font-weight:800;font-size:.92rem}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:14px 0}
+.bar label{font-weight:800;font-size:.82rem;color:var(--text-secondary)}
+.bar select,.bar input[type=search]{padding:8px 10px;border-radius:10px;border:2px solid var(--line);background:#fff;font-weight:700;font-size:.92rem;color:var(--text-primary)}
+.btn{border:2px solid var(--line);background:#fff;color:var(--navy);border-radius:10px;padding:8px 12px;font-weight:800;font-size:.88rem;cursor:pointer}
+.btn:hover{border-color:var(--navy)}
+.btn.pri{background:var(--navy);color:#fff;border-color:var(--navy)}
+.live{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:.85rem;color:var(--text-secondary)}
+.live i{width:10px;height:10px;border-radius:50%;background:var(--good);box-shadow:0 0 0 0 rgba(10,172,35,.5);animation:pulse 2s infinite}
+.live.off i{background:#9aa5b1;animation:none}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(10,172,35,0)}100%{box-shadow:0 0 0 0 rgba(10,172,35,0)}}
+@media(prefers-reduced-motion:reduce){.live i{animation:none}}
+.sp{flex:1}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.kpi{background:var(--surface-1);border-radius:14px;padding:14px 16px;box-shadow:0 2px 8px rgba(13,59,102,.06)}
+.kpi span{display:block;font-weight:800;font-size:.8rem;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.3px}
+.kpi b{display:block;font-size:2rem;font-weight:900;color:var(--navy);line-height:1.15;margin-top:4px}
+.kpi small{color:var(--text-secondary);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px;margin-top:12px}
+.card{background:var(--surface-1);border-radius:14px;padding:14px 16px;box-shadow:0 2px 8px rgba(13,59,102,.06);min-width:0}
+.card h2{margin:0 0 2px;font-size:1rem;color:var(--navy);font-weight:900}
+.card p.d{margin:0 0 10px;font-size:.8rem;color:var(--text-secondary);font-weight:700}
+.c12{grid-column:span 12}.c8{grid-column:span 8}.c6{grid-column:span 6}.c4{grid-column:span 4}
+@media(max-width:1000px){.c8,.c6,.c4{grid-column:span 12}}
+.ch{position:relative;height:280px}
+.ch.tall{height:420px}
+.cloud{position:relative;height:320px}
+.cloud canvas{width:100%;height:100%}
+.empty{display:flex;align-items:center;justify-content:center;height:100%;color:var(--text-secondary);font-weight:700;text-align:center;padding:10px}
+table{width:100%;border-collapse:collapse;font-size:.86rem}
+th,td{padding:8px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:.75rem;text-transform:uppercase;letter-spacing:.3px;color:var(--text-secondary);position:sticky;top:0;background:#fff;cursor:pointer;user-select:none;white-space:nowrap}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tbody tr:hover{background:#f6f9fd}
+tr.novo{animation:flash 3s ease-out}
+@keyframes flash{from{background:#fff4c7}}
+.tbl{max-height:480px;overflow:auto;border:1px solid var(--line);border-radius:10px}
+.tag{display:inline-block;border-radius:999px;padding:1px 8px;font-size:.72rem;font-weight:800;background:#eef6f0;color:#14532d;margin:1px 2px 1px 0}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:middle}
+.toast{position:fixed;right:16px;bottom:16px;z-index:50;background:var(--navy);color:#fff;border-radius:12px;padding:12px 16px;font-weight:800;box-shadow:0 10px 24px rgba(0,0,0,.25);transform:translateY(140%);transition:transform .3s}
+.toast.on{transform:none}
+/* login */
+.login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:#0a1f3d}
+.login form{width:min(420px,100%);background:#fff;border-radius:20px;padding:24px}
+.login h1{margin:8px 0 4px;color:var(--navy);text-align:center;font-size:1.4rem}
+.login p{margin:0 0 14px;text-align:center;color:var(--text-secondary);font-weight:700;font-size:.9rem}
+.login label{display:block;font-weight:800;font-size:.85rem;color:var(--navy);margin:10px 0 4px}
+.login input{width:100%;padding:11px 12px;border-radius:12px;border:2px solid var(--line);font-size:16px}
+.login .btn{width:100%;margin-top:16px;padding:12px;font-size:1rem}
+.login .logos{display:flex;justify-content:center;gap:16px}
+.login .logos img{height:54px}
+.err{margin-top:12px;background:#fdecec;border:2px solid #f3b1b1;border-radius:10px;padding:8px 10px;font-weight:700}
+/* modal */
+.modal{position:fixed;inset:0;z-index:40;background:rgba(10,20,35,.6);display:none;align-items:flex-start;justify-content:center;padding:28px 14px;overflow-y:auto}
+.modal.open{display:flex}
+.modal .box{width:min(860px,100%);background:#fff;border-radius:18px;padding:20px 22px;position:relative}
+.modal h3{margin:0 0 4px;color:var(--navy)}
+.modal .x{position:absolute;right:12px;top:12px}
+.modal h4{margin:16px 0 6px;color:var(--navy)}
+.modal ol{margin:0;padding-left:22px}
+.modal li{margin:3px 0}
+.prof{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:6px 14px;font-size:.88rem}
+.prof b{color:var(--text-secondary);font-size:.75rem;text-transform:uppercase;display:block}
+.nota{display:inline-block;min-width:26px;text-align:center;border-radius:6px;background:#eef3fb;font-weight:900;color:var(--navy);margin-right:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body class="viz-root">
+
+<!-- ===== Login do administrador ===== -->
+<div class="login" id="telaLogin" hidden>
+  <form id="formLogin" novalidate>
+    <div class="logos"><img src="ifal-horizontal.png" alt="IFAL Campus Batalha"><img src="geptec-horizontal.png" alt="GEPTEC"></div>
+    <h1>Painel do administrador</h1>
+    <p>Resultados das autoavaliações dos jogos GEPTEC</p>
+    <label for="lEmail">E-mail</label><input id="lEmail" type="email" autocomplete="username" required>
+    <label for="lSenha">Senha</label><input id="lSenha" type="password" autocomplete="current-password" required>
+    <button class="btn pri" type="submit">Entrar</button>
+    <div class="err" id="lErr" hidden></div>
+  </form>
+</div>
+
+<!-- ===== Painel ===== -->
+<div class="wrap" id="painel" hidden>
+  <header class="inst">
+    <img src="ifal-horizontal.png" alt="Instituto Federal de Alagoas – Campus Batalha">
+    <div class="t"><b>Painel de Autoavaliações</b><span>GEPTEC · IFAL Campus Batalha</span></div>
+    <img src="geptec-horizontal.png" alt="GEPTEC – Grupo de Estudos e Pesquisas em Tecnologia, Educação e Ciência">
+  </header>
+
+  <div class="bar" role="toolbar" aria-label="Filtros">
+    <label for="fAtiv">Jogo</label>
+    <select id="fAtiv"><option value="">Todos os jogos</option></select>
+    <label for="fDias">Período</label>
+    <select id="fDias"><option value="0">Tudo</option><option value="7">Últimos 7 dias</option><option value="30">Últimos 30 dias</option><option value="90">Últimos 90 dias</option></select>
+    <button class="btn" id="bAtualizar" type="button">↻ Atualizar</button>
+    <span class="live" id="live"><i></i><span id="liveTxt">Ao vivo</span></span>
+    <button class="btn" id="bPausa" type="button" aria-pressed="false">⏸ Pausar</button>
+    <span class="sp"></span>
+    <button class="btn" id="bCsvA" type="button">⬇ Autoavaliações (CSV)</button>
+    <button class="btn" id="bCsvU" type="button">⬇ Alunos (CSV)</button>
+    <button class="btn" id="bSair" type="button">Sair</button>
+  </div>
+
+  <section class="kpis" aria-label="Resumo">
+    <div class="kpi"><span>Autoavaliações</span><b id="kAval">–</b><small id="kAvalS"></small></div>
+    <div class="kpi"><span>Alunos que responderam</span><b id="kAlunos">–</b><small id="kAlunosS"></small></div>
+    <div class="kpi"><span>Média da autoavaliação</span><b id="kMedia">–</b><small>escala de 1 a 5</small></div>
+    <div class="kpi"><span>Alunos cadastrados</span><b id="kCad">–</b><small>em todos os jogos</small></div>
+  </section>
+
+  <div class="grid">
+    <section class="card c8"><h2>Autoavaliações recebidas por dia</h2><p class="d">Quantidade de envios em cada dia do período</p><div class="ch"><canvas id="gDia" aria-label="Autoavaliações por dia"></canvas></div></section>
+    <section class="card c4"><h2>Envios por jogo</h2><p class="d">Quantidade de autoavaliações por jogo</p><div class="ch"><canvas id="gAtiv" aria-label="Envios por jogo"></canvas></div></section>
+
+    <section class="card c12"><h2>Média de cada item da autoavaliação</h2><p class="d" id="dItens">Nota média (1 a 5) que os alunos deram a si mesmos em cada item</p><div class="ch tall" id="boxItens"><canvas id="gItens" aria-label="Média por item"></canvas></div></section>
+
+    <section class="card c6"><h2>Como os alunos se sentiram</h2><p class="d">Quantidade de respostas em cada opção</p><div class="ch"><canvas id="gHumor" aria-label="Como se sentiram"></canvas></div></section>
+    <section class="card c6"><h2>Distribuição das médias</h2><p class="d">Quantos alunos ficaram em cada faixa de média</p><div class="ch"><canvas id="gFaixa" aria-label="Distribuição das médias"></canvas></div></section>
+
+    <section class="card c6"><h2>🧩 O que foi mais difícil</h2><p class="d">Palavras mais citadas (maior = mais vezes)</p><div class="cloud" id="nDificil"></div></section>
+    <section class="card c6"><h2>💡 O que aprenderam / querem melhorar</h2><p class="d">Palavras mais citadas (maior = mais vezes)</p><div class="cloud" id="nAprendi"></div></section>
+
+    <section class="card c6"><h2>Escolaridade</h2><p class="d">Alunos que responderam, por escolaridade</p><div class="ch"><canvas id="gEsc"></canvas></div></section>
+    <section class="card c6"><h2>Faixa etária</h2><p class="d">Alunos que responderam, por idade</p><div class="ch"><canvas id="gIdade"></canvas></div></section>
+    <section class="card c6"><h2>Estado</h2><p class="d">Alunos que responderam, por estado (10 maiores)</p><div class="ch"><canvas id="gEstado"></canvas></div></section>
+    <section class="card c6"><h2>Instituição</h2><p class="d">Alunos que responderam, por instituição (10 maiores)</p><div class="ch"><canvas id="gInst"></canvas></div></section>
+
+    <section class="card c12">
+      <h2>Resumo por jogo</h2><p class="d">Linhas de Pesquisa, envios e média de cada jogo</p>
+      <div class="tbl"><table id="tAtiv"><thead><tr><th>Jogo</th><th>Linhas de Pesquisa</th><th class="n">Envios</th><th class="n">Média</th></tr></thead><tbody></tbody></table></div>
+    </section>
+
+    <section class="card c12">
+      <div class="bar" style="margin:0 0 8px"><h2 style="margin:0">Autoavaliações</h2><span class="sp"></span>
+        <label for="busca" class="sr">Buscar</label><input type="search" id="busca" placeholder="Buscar aluno, turma, jogo…"></div>
+      <p class="d">Clique numa linha para ver as notas, os textos e todas as respostas do aluno</p>
+      <div class="tbl"><table id="tAval"><thead><tr>
+        <th data-k="criado_em">Data</th><th data-k="nome">Aluno</th><th data-k="turma">Turma</th><th data-k="atividade">Jogo</th>
+        <th data-k="media" class="n">Média</th><th data-k="humor">Como se sentiu</th><th data-k="escolaridade">Escolaridade</th><th data-k="estado">Estado</th>
+      </tr></thead><tbody></tbody></table></div>
+    </section>
+
+    <section class="card c12">
+      <h2>Alunos cadastrados</h2><p class="d">Todos os cadastros, inclusive quem ainda não enviou autoavaliação</p>
+      <div class="tbl"><table id="tUsu"><thead><tr>
+        <th>Nome</th><th>E-mail</th><th class="n">Idade</th><th>Estado</th><th>País</th><th>Escolaridade</th><th>Instituição</th><th>Cadastro</th><th>Último acesso</th><th class="n">Envios</th>
+      </tr></thead><tbody></tbody></table></div>
+    </section>
+  </div>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTit"><div class="box" id="mBox"></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+const API = n => new URL("../api/" + n, location.href).href;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const css = v => getComputedStyle(document.body).getPropertyValue(v).trim();
+const SERIES = [1,2,3,4,5,6,7,8].map(i => css("--series-" + i));
+const fmtN = n => Number(n || 0).toLocaleString("pt-BR");
+const fmtM = n => n == null ? "–" : Number(n).toLocaleString("pt-BR", {minimumFractionDigits:1, maximumFractionDigits:1});
+const fmtData = s => s ? s.slice(8,10) + "/" + s.slice(5,7) + "/" + s.slice(0,4) + (s.length > 10 ? " " + s.slice(11,16) : "") : "–";
+const HUMOR_ORDEM = ["😄 Confiante", "🙂 Tranquilo(a)", "😐 Mais ou menos", "😟 Com dificuldade", "😵 Perdido(a)"];
+
+async function chamar(nome, corpo){
+  const r = await fetch(API(nome), { method: corpo ? "POST" : "GET", credentials: "same-origin",
+    headers: corpo ? {"Content-Type":"application/json"} : {}, body: corpo ? JSON.stringify(corpo) : undefined });
+  const j = await r.json().catch(() => ({}));
+  return { ok: r.ok && String(j.success) === "true", status: r.status, j };
+}
+
+/* ---------- login ---------- */
+function telaLogin(msg){
+  $("painel").hidden = true; $("telaLogin").hidden = false; pararAoVivo();
+  if (msg){ $("lErr").hidden = false; $("lErr").textContent = msg; }
+  setTimeout(() => $("lEmail").focus(), 30);
+}
+$("formLogin").onsubmit = async e => {
+  e.preventDefault();
+  $("lErr").hidden = true;
+  const r = await chamar("login.php", { email: $("lEmail").value, senha: $("lSenha").value }).catch(() => null);
+  if (!r) return telaLogin("Sem conexão com o servidor.");
+  if (!r.ok) return telaLogin(r.j.message || "Não foi possível entrar.");
+  if (!r.j.usuario.admin) return telaLogin("Esta conta não é de administrador.");
+  abrirPainel();
+};
+$("bSair").onclick = async () => { await chamar("logout.php", {}).catch(() => {}); location.reload(); };
+
+/* ---------- gráficos ---------- */
+Chart.defaults.font.family = "'Nunito','Segoe UI',system-ui,sans-serif";
+Chart.defaults.font.weight = 700;
+Chart.defaults.color = css("--text-secondary");
+Chart.defaults.borderColor = css("--line");
+Chart.defaults.plugins.tooltip.backgroundColor = "#0d3b66";
+Chart.defaults.plugins.tooltip.padding = 10;
+Chart.defaults.plugins.tooltip.cornerRadius = 8;
+Chart.defaults.maintainAspectRatio = false;
+const graf = {};
+const corAtiv = nome => SERIES[Math.max(0, todasAtividades.indexOf(nome)) % SERIES.length];
+let todasAtividades = [];
+
+function grafico(id, cfg){
+  const canvas = $(id);
+  const box = canvas.parentElement;
+  const vazio = !cfg.data.datasets.some(d => d.data.some(v => v != null && (typeof v === "object" ? (v.x ?? v.y) : v)));
+  let aviso = box.querySelector(".empty");
+  if (vazio){
+    if (graf[id]){ graf[id].destroy(); delete graf[id]; }
+    canvas.hidden = true;
+    if (!aviso){ aviso = document.createElement("div"); aviso.className = "empty"; box.appendChild(aviso); }
+    aviso.textContent = "Ainda não há dados para mostrar aqui.";
+    return;
+  }
+  canvas.hidden = false; if (aviso) aviso.remove();
+  if (graf[id] && graf[id].config.type === cfg.type){
+    graf[id].data = cfg.data; graf[id].options = cfg.options; graf[id].update("none");
+  } else {
+    if (graf[id]) graf[id].destroy();
+    graf[id] = new Chart(canvas, cfg);
+  }
+}
+const eixoY = (extra = {}) => ({ beginAtZero: true, grid: { color: css("--line") }, border: { display: false }, ticks: { precision: 0 }, ...extra });
+const eixoX = (extra = {}) => ({ grid: { display: false }, border: { color: css("--line") }, ...extra });
+const barra = (cor) => ({ backgroundColor: cor, borderRadius: 4, borderSkipped: "start", maxBarThickness: 34, categoryPercentage: .8, barPercentage: .9 });
+
+function barrasSimples(id, rotulos, valores, { horizontal = false, rotuloValor = "Alunos", cor = SERIES[0], max } = {}){
+  const valEixo = horizontal ? eixoX : eixoY, catEixo = horizontal ? eixoY : eixoX;
+  grafico(id, {
+    type: "bar",
+    data: { labels: rotulos, datasets: [{ label: rotuloValor, data: valores, ...barra(cor) }] },
+    options: {
+      indexAxis: horizontal ? "y" : "x",
+      plugins: { legend: { display: false } },
+      scales: horizontal
+        ? { x: { ...eixoY(), ...(max ? { max } : {}) }, y: { grid: { display: false }, border: { display: false }, ticks: { autoSkip: false } } }
+        : { x: eixoX(), y: { ...eixoY(), ...(max ? { max } : {}) } }
+    }
+  });
+}
+
+/* ---------- nuvem de palavras ---------- */
+function nuvem(id, lista){
+  const box = $(id);
+  if (!lista || !lista.length || typeof WordCloud !== "function"){
+    box.innerHTML = `<div class="empty">${lista && lista.length ? lista.slice(0,30).map(([w,n]) => `${esc(w)} (${n})`).join(" · ") : "Ainda não há textos para formar a nuvem."}</div>`;
+    return;
+  }
+  const chave = JSON.stringify(lista);
+  if (box.dataset.chave === chave) return;
+  box.dataset.chave = chave;
+  box.innerHTML = `<canvas role="img" aria-label="Nuvem de palavras: ${esc(lista.slice(0,15).map(x => x[0]).join(", "))}"></canvas>`;
+  const cv = box.querySelector("canvas"), r = box.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+  cv.width = r.width * dpr; cv.height = r.height * dpr;
+  const max = lista[0][1], tons = ["#0e3d7e","#1757ac","#2370cd","#338ced","#6aabf1"];
+  WordCloud(cv, {
+    list: lista.map(([w,n]) => [w, n]),
+    weightFactor: n => (14 + 46 * Math.sqrt(n / max)) * dpr,
+    fontFamily: "Nunito, Segoe UI, sans-serif", fontWeight: 800,
+    color: (w, n) => tons[Math.min(tons.length - 1, Math.floor((1 - n / max) * tons.length))],
+    rotateRatio: 0, backgroundColor: "#ffffff", shrinkToFit: true, drawOutOfBound: false, gridSize: Math.round(8 * dpr)
+  });
+}
+
+/* ---------- tabelas ---------- */
+let D = null, ordem = { k: "criado_em", asc: false }, idsVistos = new Set(), primeiraCarga = true;
+function renderAval(){
+  const q = $("busca").value.trim().toLowerCase();
+  let ls = D.avaliacoes.filter(a => !q || [a.nome, a.turma, a.atividade, a.email, a.instituicao, a.estado, a.escolaridade].join(" ").toLowerCase().includes(q));
+  ls.sort((a,b) => { const x = a[ordem.k] ?? "", y = b[ordem.k] ?? ""; return (x > y ? 1 : x < y ? -1 : 0) * (ordem.asc ? 1 : -1); });
+  $("tAval").tBodies[0].innerHTML = ls.length ? ls.map(a => `<tr data-id="${a.id}" tabindex="0" class="${!primeiraCarga && !idsVistos.has(a.id) ? "novo" : ""}">
+    <td>${fmtData(a.criado_em)}</td><td><b>${esc(a.nome)}</b></td><td>${esc(a.turma)}</td>
+    <td><span class="dot" style="background:${corAtiv(a.atividade)}"></span>${esc(a.atividade)}</td>
+    <td class="n">${fmtM(a.media)}</td><td>${esc(a.humor || "–")}</td><td>${esc(a.escolaridade)}</td><td>${esc(a.estado)}</td></tr>`).join("")
+    : `<tr><td colspan="8" style="text-align:center;color:var(--text-secondary)">Nenhuma autoavaliação${q ? " encontrada" : " ainda"}.</td></tr>`;
+}
+$("busca").oninput = renderAval;
+$("tAval").tHead.onclick = e => {
+  const th = e.target.closest("th"); if (!th) return;
+  const k = th.dataset.k; ordem = { k, asc: ordem.k === k ? !ordem.asc : k !== "criado_em" && k !== "media" };
+  renderAval();
+};
+$("tAval").tBodies[0].onclick = e => { const tr = e.target.closest("tr[data-id]"); if (tr) detalhe(+tr.dataset.id); };
+$("tAval").tBodies[0].onkeydown = e => { if (e.key === "Enter"){ const tr = e.target.closest("tr[data-id]"); if (tr) detalhe(+tr.dataset.id); } };
+
+function detalhe(id){
+  const a = D.avaliacoes.find(x => x.id === id); if (!a) return;
+  $("mBox").innerHTML = `
+    <button class="btn x" type="button" data-close aria-label="Fechar">✕</button>
+    <h3 id="mTit">${esc(a.nome)} · ${esc(a.atividade)}</h3>
+    <p style="margin:0;color:var(--text-secondary);font-weight:700">Enviado em ${fmtData(a.criado_em)} · Turma ${esc(a.turma)} · Média <b>${fmtM(a.media)}</b> · ${esc(a.humor || "humor não informado")}</p>
+    ${a.linhas ? `<p style="margin:6px 0 0">${a.linhas.split(" · ").map(l => `<span class="tag">${esc(l)}</span>`).join("")}</p>` : ""}
+    <h4>Aluno</h4>
+    <div class="prof">${[["E-mail",a.email],["Idade",a.idade],["Estado",a.estado],["País",a.pais],["Escolaridade",a.escolaridade],["Instituição",a.instituicao]]
+      .map(([k,v]) => `<div><b>${k}</b>${esc(v)}</div>`).join("")}</div>
+    <h4>Notas da autoavaliação</h4>
+    <ol>${a.itens.map(i => `<li><span class="nota">${i.nota}</span>${esc(i.item)}</li>`).join("")}</ol>
+    <h4>O que foi mais difícil</h4><p>${esc(a.dificil || "—")}</p>
+    <h4>O que aprendeu / quer melhorar</h4><p>${esc(a.aprendi || "—")}</p>
+    <h4>Desempenho no jogo</h4>
+    <div class="prof">${a.stats.map(([k,v]) => `<div><b>${esc(k)}</b>${esc(v)}</div>`).join("") || "—"}</div>
+    <h4>Respostas do aluno (${a.respostas.length})</h4>
+    ${a.respostas.length ? `<ol>${a.respostas.map(r => `<li>${esc(r)}</li>`).join("")}</ol>` : "<p>Nenhuma resposta registrada.</p>"}`;
+  $("modal").classList.add("open");
+  $("mBox").querySelector("[data-close]").focus();
+}
+$("modal").onclick = e => { if (e.target.id === "modal" || e.target.closest("[data-close]")) $("modal").classList.remove("open"); };
+document.addEventListener("keydown", e => { if (e.key === "Escape") $("modal").classList.remove("open"); });
+
+/* ---------- desenhar tudo ---------- */
+function render(){
+  const R = D.resumo;
+  $("kAval").textContent = fmtN(R.avaliacoes);
+  $("kAlunos").textContent = fmtN(R.alunos);
+  $("kMedia").textContent = fmtM(R.media);
+  $("kCad").textContent = fmtN(R.cadastrados);
+  const hoje = new Date().toISOString().slice(0,10), nHoje = (D.por_dia.find(d => d.dia === hoje) || {}).n || 0;
+  $("kAvalS").textContent = nHoje ? `${fmtN(nHoje)} hoje` : "";
+  $("kAlunosS").textContent = R.cadastrados ? `${Math.round(R.alunos / R.cadastrados * 100)}% dos cadastrados` : "";
+
+  // filtro de jogos (mantém a escolha)
+  todasAtividades = D.atividades.slice();
+  const sel = $("fAtiv"), atual = sel.value;
+  sel.innerHTML = `<option value="">Todos os jogos</option>` + D.atividades.map(a => `<option${a === atual ? " selected" : ""}>${esc(a)}</option>`).join("");
+
+  // por dia (preenche dias sem envio com zero)
+  const dias = [];
+  if (D.por_dia.length){
+    const ini = new Date(D.por_dia[0].dia + "T12:00:00"), fim = new Date(), mapa = Object.fromEntries(D.por_dia.map(d => [d.dia, +d.n]));
+    for (let d = new Date(ini); d <= fim; d.setDate(d.getDate() + 1)){ const k = d.toISOString().slice(0,10); dias.push([k, mapa[k] || 0]); }
+  }
+  grafico("gDia", {
+    type: "line",
+    data: { labels: dias.map(d => d[0].slice(8,10) + "/" + d[0].slice(5,7)),
+      datasets: [{ label: "Autoavaliações", data: dias.map(d => d[1]), borderColor: SERIES[0], backgroundColor: SERIES[0] + "22",
+        borderWidth: 2, pointRadius: dias.length > 40 ? 0 : 4, pointHoverRadius: 6, pointBackgroundColor: SERIES[0], pointBorderColor: "#fff", pointBorderWidth: 2, fill: true, tension: .25 }] },
+    options: { interaction: { mode: "index", intersect: false }, plugins: { legend: { display: false } }, scales: { x: eixoX({ ticks: { maxTicksLimit: 12 } }), y: eixoY() } }
+  });
+
+  // por jogo
+  grafico("gAtiv", {
+    type: "bar",
+    data: { labels: D.por_atividade.map(a => a.atividade), datasets: [{ label: "Envios", data: D.por_atividade.map(a => +a.n),
+      ...barra(D.por_atividade.map(a => corAtiv(a.atividade))) }] },
+    options: { indexAxis: "y", plugins: { legend: { display: false } },
+      scales: { x: eixoY(), y: { grid: { display: false }, border: { display: false }, ticks: { autoSkip: false, callback(v){ const l = this.getLabelForValue(v); return l.length > 22 ? l.slice(0,21) + "…" : l; } } } } }
+  });
+
+  // itens
+  const itens = D.itens.slice().sort((a,b) => a.atividade.localeCompare(b.atividade));
+  const variosJogos = new Set(itens.map(i => i.atividade)).size > 1;
+  $("boxItens").style.height = Math.max(280, itens.length * 30 + 60) + "px";
+  const curto = t => t.length > 70 ? t.slice(0, 68) + "…" : t;
+  grafico("gItens", {
+    type: "bar",
+    data: {
+      labels: itens.map(i => curto(i.item)),
+      datasets: variosJogos
+        ? [...new Set(itens.map(i => i.atividade))].map(at => ({ label: at, data: itens.map(i => i.atividade === at ? i.media : null), ...barra(corAtiv(at)), skipNull: true, grouped: false }))
+        : [{ label: "Média", data: itens.map(i => i.media), ...barra(itens[0] ? corAtiv(itens[0].atividade) : SERIES[0]) }]
+    },
+    options: { indexAxis: "y",
+      plugins: { legend: { display: variosJogos, position: "top", align: "start", labels: { boxWidth: 12, boxHeight: 12, useBorderRadius: true, borderRadius: 3 } },
+        tooltip: { callbacks: { title: c => itens[c[0].dataIndex].item, label: c => ` Média ${fmtM(c.raw)} · ${itens[c.dataIndex].n} respostas` } } },
+      scales: { x: { ...eixoY(), min: 0, max: 5, ticks: { stepSize: 1 } }, y: { grid: { display: false }, border: { display: false }, ticks: { autoSkip: false, font: { size: 11 } } } } }
+  });
+  $("dItens").textContent = variosJogos ? "Nota média (1 a 5) em cada item, com a cor de cada jogo. Escolha um jogo no filtro para ver só os itens dele." : "Nota média (1 a 5) que os alunos deram a si mesmos em cada item";
+
+  // humor (ordem fixa)
+  const hm = Object.fromEntries(D.humor.map(h => [h.humor, +h.n]));
+  const hRot = HUMOR_ORDEM.concat(Object.keys(hm).filter(h => !HUMOR_ORDEM.includes(h)));
+  barrasSimples("gHumor", hRot, hRot.map(h => hm[h] || 0), { horizontal: true, rotuloValor: "Respostas" });
+
+  // faixas de média
+  const fx = Object.fromEntries(D.faixa_nota.map(f => [+f.faixa, +f.n]));
+  barrasSimples("gFaixa", ["1 a 1,9","2 a 2,9","3 a 3,9","4 a 4,9","5"], [1,2,3,4,5].map(f => fx[f] || 0), { rotuloValor: "Alunos" });
+
+  // perfil
+  const top = (l, n = 10) => l.slice(0, n);
+  barrasSimples("gEsc", D.perfil.escolaridade.map(x => x.rotulo), D.perfil.escolaridade.map(x => +x.n), { horizontal: true });
+  barrasSimples("gIdade", D.perfil.idade.map(x => x.rotulo), D.perfil.idade.map(x => +x.n));
+  barrasSimples("gEstado", top(D.perfil.estado).map(x => x.rotulo), top(D.perfil.estado).map(x => +x.n), { horizontal: true });
+  barrasSimples("gInst", top(D.perfil.instituicao).map(x => x.rotulo.length > 30 ? x.rotulo.slice(0,29) + "…" : x.rotulo), top(D.perfil.instituicao).map(x => +x.n), { horizontal: true });
+
+  // nuvens
+  nuvem("nDificil", D.palavras.dificil);
+  nuvem("nAprendi", D.palavras.aprendi);
+
+  // tabelas
+  $("tAtiv").tBodies[0].innerHTML = D.por_atividade.length ? D.por_atividade.map(a => `<tr>
+    <td><span class="dot" style="background:${corAtiv(a.atividade)}"></span><b>${esc(a.atividade)}</b></td>
+    <td>${(a.linhas || "").split(" · ").filter(Boolean).map(l => `<span class="tag">${esc(l)}</span>`).join("") || "–"}</td>
+    <td class="n">${fmtN(a.n)}</td><td class="n">${fmtM(a.media)}</td></tr>`).join("")
+    : `<tr><td colspan="4" style="text-align:center;color:var(--text-secondary)">Nenhum envio ainda.</td></tr>`;
+  renderAval();
+  $("tUsu").tBodies[0].innerHTML = D.usuarios.length ? D.usuarios.map(u => `<tr>
+    <td><b>${esc(u.nome)}</b></td><td>${esc(u.email)}</td><td class="n">${u.idade}</td><td>${esc(u.estado)}</td><td>${esc(u.pais)}</td>
+    <td>${esc(u.escolaridade)}</td><td>${esc(u.instituicao)}</td><td>${fmtData(u.criado_em)}</td><td>${fmtData(u.ultimo_acesso)}</td><td class="n">${u.avaliacoes}</td></tr>`).join("")
+    : `<tr><td colspan="10" style="text-align:center;color:var(--text-secondary)">Nenhum aluno cadastrado ainda.</td></tr>`;
+
+  D.avaliacoes.forEach(a => idsVistos.add(a.id));
+  primeiraCarga = false;
+}
+
+/* ---------- carregar e atualizar ao vivo ---------- */
+let timer = null, pausado = false, ultimoGeral = null, assinatura = "";
+async function carregar(manual){
+  const p = new URLSearchParams({ atividade: $("fAtiv").value, dias: $("fDias").value });
+  let r;
+  try { r = await chamar("admin-dados.php?" + p); } catch(e){ $("liveTxt").textContent = "Sem conexão · tentando de novo"; return; }
+  if (r.status === 401 || r.status === 403) return telaLogin(r.status === 403 ? "Esta conta não é de administrador." : "");
+  if (!r.ok){ $("liveTxt").textContent = "Erro ao carregar: " + (r.j.message || r.status); return; }
+  const novos = ultimoGeral !== null && r.j.ultimo_id_geral > ultimoGeral;
+  if (novos){
+    const n = r.j.ultimo_id_geral - ultimoGeral;
+    toast(`📥 ${n === 1 ? "Nova autoavaliação recebida" : n + " novas autoavaliações recebidas"}!`);
+  }
+  ultimoGeral = r.j.ultimo_id_geral;
+  const sig = JSON.stringify([r.j.resumo, r.j.ultimo_id_geral, r.j.usuarios.length, $("fAtiv").value, $("fDias").value]);
+  if (manual || novos || sig !== assinatura || !D){ D = r.j; assinatura = sig; render(); }
+  $("liveTxt").textContent = (pausado ? "Pausado" : "Ao vivo") + " · atualizado às " + new Date().toLocaleTimeString("pt-BR");
+}
+function iniciarAoVivo(){ pararAoVivo(); if (!pausado) timer = setInterval(() => { if (!document.hidden) carregar(false); }, 10000); }
+function pararAoVivo(){ if (timer) clearInterval(timer); timer = null; }
+$("bAtualizar").onclick = () => carregar(true);
+$("fAtiv").onchange = $("fDias").onchange = () => { idsVistos = new Set(); primeiraCarga = true; carregar(true); };
+$("bPausa").onclick = () => {
+  pausado = !pausado; $("bPausa").setAttribute("aria-pressed", String(pausado));
+  $("bPausa").textContent = pausado ? "▶ Retomar" : "⏸ Pausar"; $("live").classList.toggle("off", pausado);
+  pausado ? pararAoVivo() : (carregar(false), iniciarAoVivo());
+  $("liveTxt").textContent = pausado ? "Pausado" : "Ao vivo";
+};
+document.addEventListener("visibilitychange", () => { if (!document.hidden && !pausado) carregar(false); });
+
+let tt = null;
+function toast(t){ const el = $("toast"); el.textContent = t; el.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => el.classList.remove("on"), 4500); }
+
+/* ---------- CSV ---------- */
+function baixarCsv(nome, cab, linhas){
+  const cel = v => { const s = String(v ?? ""); return /[";\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+  const txt = "﻿" + [cab, ...linhas].map(l => l.map(cel).join(";")).join("\r\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([txt], { type: "text/csv;charset=utf-8" }));
+  a.download = nome; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+$("bCsvA").onclick = () => {
+  if (!D) return;
+  baixarCsv(`autoavaliacoes_${new Date().toISOString().slice(0,10)}.csv`,
+    ["ID","Data","Jogo","Linhas de Pesquisa","Aluno","E-mail","Idade","Estado","País","Escolaridade","Instituição","Turma","Média","Como se sentiu","O que foi mais difícil","O que aprendeu","Notas por item","Desempenho","Respostas"],
+    D.avaliacoes.map(a => [a.id, fmtData(a.criado_em), a.atividade, a.linhas, a.nome, a.email, a.idade, a.estado, a.pais, a.escolaridade, a.instituicao, a.turma,
+      a.media == null ? "" : String(a.media).replace(".", ","), a.humor, a.dificil, a.aprendi,
+      a.itens.map(i => `${i.item} = ${i.nota}`).join(" | "), a.stats.map(([k,v]) => `${k}: ${v}`).join(" | "), a.respostas.join(" | ")]));
+};
+$("bCsvU").onclick = () => {
+  if (!D) return;
+  baixarCsv(`alunos_${new Date().toISOString().slice(0,10)}.csv`,
+    ["Nome","E-mail","Idade","Estado","País","Escolaridade","Instituição","Cadastro","Último acesso","Envios"],
+    D.usuarios.map(u => [u.nome, u.email, u.idade, u.estado, u.pais, u.escolaridade, u.instituicao, fmtData(u.criado_em), fmtData(u.ultimo_acesso), u.avaliacoes]));
+};
+
+/* ---------- início ---------- */
+async function abrirPainel(){
+  $("telaLogin").hidden = true; $("painel").hidden = false;
+  await carregar(true);
+  iniciarAoVivo();
+}
+(async () => {
+  const r = await chamar("me.php").catch(() => null);
+  if (r && r.ok && r.j.usuario && r.j.usuario.admin) abrirPainel();
+  else telaLogin(r && r.j.usuario ? "Esta conta não é de administrador. Entre com a conta do administrador." : "");
+})();
+</script>
+</body>
+</html>
