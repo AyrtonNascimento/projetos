@@ -407,7 +407,7 @@ footer .partners{display:block; margin-top:4px; color:#b9c8de}
         <h2>Diagrama de Linus Pauling</h2>
         <div class="legend"><span class="s">s · 2</span><span class="p">p · 6</span><span class="d">d · 10</span><span class="f">f · 14</span></div>
       </div>
-      <p class="howto">Clique no subnível para <b>adicionar</b> um elétron · <kbd>botão direito</kbd> ou <b>−</b> para remover · siga as setas na ordem dos números ①②③…</p>
+      <p class="howto">Clique no subnível para <b>adicionar</b> um elétron · <kbd>botão direito</kbd> ou <b>−</b> para remover · siga as setas do diagrama</p>
 
       <div class="diagram-fit" id="diagramFit">
         <div class="diagram" id="diagram"><svg id="arrows" aria-hidden="true"></svg></div>
@@ -512,7 +512,7 @@ footer .partners{display:block; margin-top:4px; color:#b9c8de}
         <ol>
           <li>Escolha o <b>nível</b> (faixa de número atômico).</li>
           <li>Clique em <b>Girar a roleta</b> e depois em <b>Começar desafio</b>.</li>
-          <li>Distribua os elétrons: <b>clique</b> no subnível para adicionar; <b>botão direito</b> ou <b>−</b> para remover. Siga as setas ①②③…</li>
+          <li>Distribua os elétrons: <b>clique</b> no subnível para adicionar; <b>botão direito</b> ou <b>−</b> para remover. Siga as setas diagonais do diagrama.</li>
           <li>Escolha a <b>família</b> e marque <b>n, ℓ, m<sub>ℓ</sub> e m<sub>s</sub></b>.</li>
           <li>Clique em <b>Verificar resposta</b> e leia as correções.</li>
         </ol>
@@ -656,7 +656,7 @@ footer .partners{display:block; margin-top:4px; color:#b9c8de}
     <div class="set-row"><div><strong>Tempo por rodada</strong><span>Alerta sonoro nos 5 segundos finais</span></div><div class="chips" id="setTime"></div></div>
     <div class="set-row"><div><strong>Convenção de spin</strong><span>Valor do 1º elétron de cada orbital (↑)</span></div><div class="chips" id="setSpin"></div></div>
     <div class="set-row"><div><strong>Dicas ao vivo do professor</strong><span>Avisa quando a ordem do diagrama é desrespeitada</span></div><button class="switch" id="setLive" aria-label="Dicas ao vivo"></button></div>
-    <div class="set-row"><div><strong>Mostrar números da ordem</strong><span>Os círculos ①②③ nos subníveis</span></div><button class="switch" id="setOrder" aria-label="Mostrar ordem"></button></div>
+    <div class="set-row"><div><strong>Mostrar números da ordem</strong><span>Os círculos ①②③ nos subníveis (desligado: o aluno descobre a ordem pelas setas)</span></div><button class="switch" id="setOrder" aria-label="Mostrar ordem"></button></div>
     <div class="set-row"><div><strong>Sons</strong><span>Cliques, acertos e alarme</span></div><button class="switch" id="setSound" aria-label="Sons"></button></div>
     <div class="set-row"><div><strong>Placar</strong><span>Zera pontos, sequência e acertos</span></div><button class="danger" id="btnResetScore">Zerar placar</button></div>
   </div>
@@ -757,7 +757,7 @@ function familyReason(z){
    ========================================================= */
 let saved = {};
 try { saved = JSON.parse(localStorage.getItem("pauling-settings") || "{}") || {}; } catch(e) {}
-const settings = Object.assign({time:240, spinFirst:1, live:true, order:true, sound:true}, saved);
+const settings = Object.assign({time:240, spinFirst:1, live:true, numeros:false, sound:true}, saved);
 const saveSettings = () => { try { localStorage.setItem("pauling-settings", JSON.stringify(settings)); } catch(e) {} };
 
 const state = {
@@ -1384,13 +1384,13 @@ function renderSettings(){
   mk("setSpin", [[1,"↑ = +½"],[-1,"↑ = −½"]], "spinFirst", () => {
     if (state.solving) openResolution();
   });
-  [["setLive","live"],["setOrder","order"],["setSound","sound"]].forEach(([id,key]) => {
+  [["setLive","live"],["setOrder","numeros"],["setSound","sound"]].forEach(([id,key]) => {
     $(id).classList.toggle("on", !!settings[key]);
   });
-  document.body.classList.toggle("hide-order", !settings.order);
+  document.body.classList.toggle("hide-order", !settings.numeros);
   $("helpSpin").innerHTML = `↑ = ${spinTxt(settings.spinFirst)} · ↓ = ${spinTxt(-settings.spinFirst)} <small>(convenção do jogo)</small>`;
 }
-[["setLive","live"],["setOrder","order"],["setSound","sound"]].forEach(([id,key]) => {
+[["setLive","live"],["setOrder","numeros"],["setSound","sound"]].forEach(([id,key]) => {
   $(id).addEventListener("click", () => { settings[key] = !settings[key]; saveSettings(); renderSettings(); });
 });
 $("btnResetScore").addEventListener("click", () => {
