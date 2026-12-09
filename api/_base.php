@@ -13,7 +13,7 @@ header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
 header('X-Content-Type-Options: nosniff');
 
-const SCHEMA_VERSAO = 3;
+const SCHEMA_VERSAO = 4;
 
 function responder(int $status, array $corpo): void {
     http_response_code($status);
@@ -66,7 +66,9 @@ function db(): PDO {
 /* Cria as tabelas e a conta de administrador na primeira vez (e quando a versão muda). */
 function garantirEstrutura(PDO $pdo): void {
     $s = segredos();
-    $marca = sys_get_temp_dir() . '/geptec_schema_' . md5($s['DB_HOST'] . $s['DB_NAME'] . ($s['ADMIN_EMAIL'] ?? '')) . '_v' . SCHEMA_VERSAO;
+    // a marca muda quando a senha do admin muda no segredos.php: aí a conta é atualizada (sem expor a senha no nome)
+    $impressao = hash('sha256', ($s['DB_PASS'] ?? '') . '|' . ($s['ADMIN_EMAIL'] ?? '') . '|' . ($s['ADMIN_SENHA'] ?? ''));
+    $marca = sys_get_temp_dir() . '/geptec_schema_' . md5($s['DB_HOST'] . $s['DB_NAME'] . $impressao) . '_v' . SCHEMA_VERSAO;
     if (is_file($marca)) return;
 
     $pdo->exec("CREATE TABLE IF NOT EXISTS usuarios (
@@ -144,6 +146,22 @@ function garantirEstrutura(PDO $pdo): void {
         INDEX idx_principal (principal)
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
 
+    // conteúdo editável da página do GEPTEC (formulariogeptec/editar.html)
+    $pdo->exec("CREATE TABLE IF NOT EXISTS site_conteudo (
+        chave VARCHAR(40) PRIMARY KEY,
+        dados LONGTEXT NOT NULL,
+        atualizado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+        atualizado_por INT UNSIGNED NULL
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
+
+    // fotos da equipe (já reduzidas no navegador)
+    $pdo->exec("CREATE TABLE IF NOT EXISTS site_fotos (
+        id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+        mime VARCHAR(20) NOT NULL,
+        dados MEDIUMBLOB NOT NULL,
+        criado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+    ) ENGINE=InnoDB");
+
     // códigos de "esqueci minha senha" (guarda só o hash do código)
     $pdo->exec("CREATE TABLE IF NOT EXISTS senha_tokens (
         id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
@@ -159,9 +177,15 @@ function garantirEstrutura(PDO $pdo): void {
     // conta do administrador
     $email = mb_strtolower(trim((string)($s['ADMIN_EMAIL'] ?? '')));
     if ($email !== '' && !empty($s['ADMIN_SENHA'])) {
-        $st = $pdo->prepare('SELECT id, admin FROM usuarios WHERE email = ?');
+        $st = $pdo->prepare('SELECT id, admin, senha_hash FROM usuarios WHERE email = ?');
         $st->execute([$email]);
         $u = $st->fetch();
+        if ($u && !password_verify((string)$s['ADMIN_SENHA'], $u['senha_hash'])) {
+            // a senha do admin é a do segredos.php: se ela foi trocada lá, vale a nova
+            $pdo->prepare('UPDATE usuarios SET senha_hash = ? WHERE id = ?')
+                ->execute([password_hash((string)$s['ADMIN_SENHA'], PASSWORD_DEFAULT), $u['id']]);
+            $pdo->prepare('DELETE FROM senha_tokens WHERE usuario_id = ?')->execute([$u['id']]);
+        }
         if (!$u) {
             $pdo->prepare("INSERT INTO usuarios (nome, idade, estado, escolaridade, instituicao, pais, email, senha_hash, admin, consentimento)
                            VALUES ('Administrador GEPTEC', 0, 'Alagoas', 'Pós-graduação', 'IFAL Campus Batalha', 'Brasil', ?, ?, 1, NOW())")

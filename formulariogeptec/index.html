@@ -62,7 +62,7 @@
   </section>
 
   <section id="producao" aria-labelledby="t-prod">
-    <div class="tit"><div><h2 id="t-prod">Produção ao longo dos anos</h2><p>Os gráficos são calculados a partir das publicações cadastradas. Use os filtros para olhar uma linha ou um tipo de produção.</p></div></div>
+    <div class="tit"><div><h2 id="t-prod">Produção ao longo dos anos</h2><p>Produções vinculadas ao GEPTEC desde a criação do grupo, em 07/12/2026. Use os filtros para olhar uma linha ou um tipo de produção.</p></div></div>
     <div class="filtros" role="group" aria-label="Filtros dos gráficos">
       <label for="f-linha">Linha</label>
       <select id="f-linha"><option value="">Todas as linhas</option></select>
@@ -95,7 +95,7 @@
 
   <section id="publicacoes" aria-labelledby="t-pub">
     <div class="tit">
-      <div><h2 id="t-pub">Publicações por linha de pesquisa</h2><p>Artigos, livros, capítulos, trabalhos em anais e dissertações da equipe, levantados no <a href="https://openalex.org" target="_blank" rel="noopener">OpenAlex</a> e separados por linha de pesquisa.</p></div>
+      <div><h2 id="t-pub">Publicações por linha de pesquisa</h2><p>Artigos, livros, trabalhos em eventos e produções técnicas vinculados ao GEPTEC desde a criação do grupo (07/12/2026).</p></div>
       <span class="contador" id="pub-cont" aria-live="polite"></span>
     </div>
     <div class="filtros" role="group" aria-label="Filtros das publicações">
@@ -123,14 +123,20 @@
 <footer class="rod">
   <div class="wrap">
     <span id="rod-nome"></span>
-    <span>Instituto Federal de Alagoas · Campus Batalha</span>
+    <span>Instituto Federal de Alagoas · Campus Batalha · <a href="editar.html">Área do administrador</a></span>
   </div>
 </footer>
 
-<script src="dados.js?v=20261209c"></script>
+<script src="dados.js?v=20261209d"></script>
 <script>
-(() => {
+(async () => {
 "use strict";
+/* o que o administrador salvou no painel (editar.html) vale por cima do dados.js */
+try {
+  const r = await fetch("../api/geptec-conteudo.php", { cache: "no-cache" });
+  const j = await r.json();
+  if (j && j.dados) ["objetivo", "membros", "indicadores", "publicacoes"].forEach((k) => { if (j.dados[k]) window.GEPTEC[k] = j.dados[k]; });
+} catch (_) { /* sem servidor (ou abrindo o arquivo direto): usa o dados.js */ }
 const G = window.GEPTEC;
 const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
@@ -143,10 +149,14 @@ const nomeLinha = (n) => (LINHAS.find((l) => l.n === n) || {}).nome || "";
 const selo = (n, curto) => `<span class="selo" style="--c:var(--l${n})"><i></i>Linha ${n}${curto ? "" : " – " + esc(nomeLinha(n))}</span>`;
 
 /* publicações limpas */
+/* só contam as produções a partir da criação do grupo */
+const CRIACAO = G.criacao || "2026-12-07";
+const dataBR = (iso) => iso ? iso.slice(8, 10) + "/" + iso.slice(5, 7) + "/" + iso.slice(0, 4) : "";
 const PUBS = (G.publicacoes || [])
-  .filter((p) => p && Number.isFinite(+p.ano))
-  .map((p) => ({ ...p, ano: +p.ano, tipo: p.tipo || "Outro", linhas: (p.linhas || []).map(Number).filter((n) => n >= 1 && n <= 5) }))
-  .sort((a, b) => b.ano - a.ano || String(a.titulo).localeCompare(String(b.titulo)));
+  .map((p) => ({ ...p, data: /^\d{4}-\d{2}-\d{2}$/.test(p && p.data || "") ? p.data : "" }))
+  .filter((p) => p.data && p.data >= CRIACAO)
+  .map((p) => ({ ...p, ano: +p.data.slice(0, 4), tipo: p.tipo || "Outro", linhas: (p.linhas || []).map(Number).filter((n) => n >= 1 && n <= 5) }))
+  .sort((a, b) => b.data.localeCompare(a.data) || String(a.titulo).localeCompare(String(b.titulo)));
 const TIPOS = [...new Set([...(G.tipos || []), ...PUBS.map((p) => p.tipo)])];
 
 /* ---------- topo ---------- */
@@ -166,7 +176,7 @@ const kpis = [
   [ind["Artigos em periódicos (ISSN)"], "Artigos", "em periódicos com ISSN*"],
   [ind["Trabalhos em anais de eventos"], "Trabalhos em anais", "de eventos científicos*"],
   [ind["Livros e capítulos"], "Livros e capítulos", "publicados*"],
-  [PUBS.length, "Produções no OpenAlex", "ligadas às 5 linhas"],
+  [PUBS.length, "Produções do GEPTEC", "desde " + dataBR(CRIACAO)],
 ];
 $("#kpis").innerHTML = kpis.map(([v, t, s]) => `<div class="kpi"><span>${esc(t)}</span><b>${esc(v)}</b><small>${esc(s)}</small></div>`).join("");
 $("#num-sub").textContent = `* Indicadores do Anexo I: ${G.indicadores.periodo}.`;
@@ -268,7 +278,7 @@ document.querySelectorAll("[data-tab]").forEach((b) => b.addEventListener("click
   desenharGraficos();
 }));
 
-const VAZIO = `<b>Nenhuma produção cadastrada ainda.</b>Acrescente as publicações em <code>dados.js</code> e este gráfico aparece sozinho.`;
+const VAZIO = `<b>Ainda não há produções vinculadas ao GEPTEC.</b>O grupo foi criado em ${dataBR(CRIACAO)}; as novas publicações aparecem aqui assim que forem cadastradas.`;
 const VAZIO_FILTRO = `<b>Nada com esses filtros.</b>Escolha outra linha ou outro tipo.`;
 function faixaAnos(lista) {
   if (!lista.length) return [];
@@ -363,13 +373,13 @@ function desenharPubs() {
     (!q || [p.titulo, p.autores, p.veiculo].join(" ").toLowerCase().includes(q)));
   $("#pub-cont").textContent = PUBS.length ? `${sel.length} de ${PUBS.length} produções` : "";
   if (!PUBS.length) {
-    $("#lista-pubs").innerHTML = `<div class="vazio-box">As publicações de cada linha aparecerão aqui.<br>Para cadastrar, abra <code>formulariogeptec/dados.js</code> e copie o modelo que está em <code>publicacoes</code>.</div>`;
+    $("#lista-pubs").innerHTML = `<div class="vazio-box">O GEPTEC foi criado em ${dataBR(CRIACAO)}. As publicações vinculadas ao grupo aparecerão aqui, separadas por linha de pesquisa.</div>`;
     return;
   }
   $("#lista-pubs").innerHTML = sel.length ? sel.map((p) => {
     const link = urlSegura(p.link);
     const titulo = link ? `<a href="${esc(link)}" target="_blank" rel="noopener">${esc(p.titulo)}</a>` : esc(p.titulo);
-    return `<article class="pub"><div class="ano">${p.ano}<small>${esc(p.tipo)}</small></div><div>
+    return `<article class="pub"><div class="ano">${p.ano}<small>${dataBR(p.data).slice(0, 5)} · ${esc(p.tipo)}</small></div><div>
       <h4>${titulo}</h4>
       ${p.autores ? `<div class="au">${esc(p.autores)}</div>` : ""}
       ${p.veiculo ? `<div class="ve">${esc(p.veiculo)}</div>` : ""}
