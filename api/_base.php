@@ -13,7 +13,7 @@ header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
 header('X-Content-Type-Options: nosniff');
 
-const SCHEMA_VERSAO = 4;
+const SCHEMA_VERSAO = 5;
 
 function responder(int $status, array $corpo): void {
     http_response_code($status);
@@ -174,8 +174,104 @@ function garantirEstrutura(PDO $pdo): void {
         CONSTRAINT fk_tok_usuario FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE CASCADE
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
 
+    // ---------- Aura Orgânica: salas ao vivo (apagadas após 2 dias) ----------
+    $pdo->exec("CREATE TABLE IF NOT EXISTS aura_salas (
+        id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+        codigo CHAR(6) NOT NULL UNIQUE,
+        host_id INT UNSIGNED NOT NULL,
+        estado VARCHAR(10) NOT NULL DEFAULT 'lobby',
+        ordem TEXT NOT NULL,
+        pos SMALLINT NOT NULL DEFAULT -1,
+        tempo_limite SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+        q_inicio_ms BIGINT NOT NULL DEFAULT 0,
+        pulos TINYINT UNSIGNED NOT NULL DEFAULT 3,
+        placar VARCHAR(120) NOT NULL DEFAULT '[0,0,0,0]',
+        versao INT UNSIGNED NOT NULL DEFAULT 1,
+        criada_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        atualizada_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+        INDEX idx_atual (atualizada_em),
+        CONSTRAINT fk_aura_host FOREIGN KEY (host_id) REFERENCES usuarios(id) ON DELETE CASCADE
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
+
+    $pdo->exec("CREATE TABLE IF NOT EXISTS aura_participantes (
+        sala_id INT UNSIGNED NOT NULL,
+        usuario_id INT UNSIGNED NOT NULL,
+        grupo TINYINT UNSIGNED NOT NULL,
+        modo VARCHAR(10) NOT NULL DEFAULT 'individual',
+        parceiro_id INT UNSIGNED NULL,
+        entrou_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        PRIMARY KEY (sala_id, usuario_id),
+        CONSTRAINT fk_aurap_sala FOREIGN KEY (sala_id) REFERENCES aura_salas(id) ON DELETE CASCADE,
+        CONSTRAINT fk_aurap_usuario FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE CASCADE
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
+
+    // uma "ajuda" (elimina 2 alternativas) por grupo e por partida
+    $pdo->exec("CREATE TABLE IF NOT EXISTS aura_ajudas (
+        sala_id INT UNSIGNED NOT NULL,
+        grupo TINYINT UNSIGNED NOT NULL,
+        pos SMALLINT NOT NULL,
+        eliminadas VARCHAR(20) NOT NULL,
+        PRIMARY KEY (sala_id, grupo),
+        CONSTRAINT fk_auraa_sala FOREIGN KEY (sala_id) REFERENCES aura_salas(id) ON DELETE CASCADE
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+
+    // respostas durante a partida (servem para o placar; a análise usa só o que o aluno confirmar enviar)
+    $pdo->exec("CREATE TABLE IF NOT EXISTS aura_sala_respostas (
+        sala_id INT UNSIGNED NOT NULL,
+        pos SMALLINT NOT NULL,
+        usuario_id INT UNSIGNED NOT NULL,
+        grupo TINYINT UNSIGNED NOT NULL,
+        questao SMALLINT NOT NULL,
+        escolha TINYINT UNSIGNED NOT NULL,
+        acertou TINYINT(1) NOT NULL,
+        tempo_ms INT UNSIGNED NOT NULL,
+        PRIMARY KEY (sala_id, pos, usuario_id),
+        CONSTRAINT fk_aurar_sala FOREIGN KEY (sala_id) REFERENCES aura_salas(id) ON DELETE CASCADE
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+
+    // ---------- Aura Orgânica: resultados enviados com o consentimento do aluno ----------
+    $pdo->exec("CREATE TABLE IF NOT EXISTS aura_resultados (
+        id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+        usuario_id INT UNSIGNED NOT NULL,
+        parceiro_id INT UNSIGNED NULL,
+        contexto VARCHAR(10) NOT NULL,
+        modo VARCHAR(10) NOT NULL,
+        sala_id INT UNSIGNED NULL,
+        sala_codigo CHAR(6) NOT NULL DEFAULT '',
+        host_id INT UNSIGNED NULL,
+        grupo TINYINT UNSIGNED NULL,
+        total SMALLINT UNSIGNED NOT NULL,
+        respondidas SMALLINT UNSIGNED NOT NULL,
+        acertos SMALLINT UNSIGNED NOT NULL,
+        pontos INT UNSIGNED NOT NULL,
+        aura_grupo INT UNSIGNED NULL,
+        colocacao_grupo TINYINT UNSIGNED NULL,
+        ajudas TINYINT UNSIGNED NOT NULL DEFAULT 0,
+        pulos TINYINT UNSIGNED NOT NULL DEFAULT 0,
+        criado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        UNIQUE KEY uq_sala_usuario (sala_id, usuario_id),
+        INDEX idx_criado (criado_em),
+        INDEX idx_host (host_id),
+        INDEX idx_codigo (sala_codigo),
+        CONSTRAINT fk_aurares_usuario FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE CASCADE
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
+
+    $pdo->exec("CREATE TABLE IF NOT EXISTS aura_resultado_itens (
+        resultado_id INT UNSIGNED NOT NULL,
+        ordem SMALLINT UNSIGNED NOT NULL,
+        questao SMALLINT UNSIGNED NOT NULL,
+        escolha TINYINT UNSIGNED NULL,
+        correta TINYINT UNSIGNED NOT NULL,
+        acertou TINYINT(1) NOT NULL,
+        ajuda TINYINT(1) NOT NULL DEFAULT 0,
+        tempo_ms INT UNSIGNED NULL,
+        PRIMARY KEY (resultado_id, ordem),
+        INDEX idx_questao (questao),
+        CONSTRAINT fk_auraitem_res FOREIGN KEY (resultado_id) REFERENCES aura_resultados(id) ON DELETE CASCADE
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+
     // conta do administrador
-    $email = mb_strtolower(trim((string)($s['ADMIN_EMAIL'] ?? '')));
+    $email =mb_strtolower(trim((string)($s['ADMIN_EMAIL'] ?? '')));
     if ($email !== '' && !empty($s['ADMIN_SENHA'])) {
         $st = $pdo->prepare('SELECT id, admin, senha_hash FROM usuarios WHERE email = ?');
         $st->execute([$email]);

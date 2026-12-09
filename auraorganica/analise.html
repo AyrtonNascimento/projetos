@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Aura Orgânica · Análise dos resultados</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<style>
+.viz-root{
+  color-scheme:light;
+  --surface-0:#f3f5f9; --surface-1:#ffffff; --line:#e3e8ef;
+  --text-primary:#191919; --text-secondary:#5f6b7a; --navy:#0d3b66; --green:#1f8a3b;
+  /* grupos (identidade): tons da paleta categórica validada */
+  --g-amarelo:#f2a600; --g-vermelho:#ec4647; --g-verde:#008a17; --g-azul:#257de0;
+  /* formatos (identidade, sem repetir os tons dos grupos) */
+  --f-1:#6a4ce2; --f-2:#00b894; --f-3:#f47230; --f-4:#ee7fac;
+  /* níveis (magnitude ordenada): um só tom, do claro ao escuro */
+  --seq-1:#a9cdf5; --seq-2:#5fa0ea; --seq-3:#257de0; --seq-4:#164f8f;
+  /* estado: reservado para acertou / errou */
+  --good:#0aac23; --critical:#dc3c3d; --neutral:#b8c0cc;
+}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--surface-0);color:var(--text-primary);font-family:'Nunito','Segoe UI',system-ui,sans-serif}
+button,select{font-family:inherit}
+.wrap{max-width:1360px;margin:0 auto;padding:16px}
+.inst{display:flex;align-items:center;justify-content:space-between;gap:14px 22px;flex-wrap:wrap;background:var(--surface-1);border-radius:16px;padding:10px 18px;box-shadow:0 4px 14px rgba(13,59,102,.08)}
+.inst img{height:64px;width:auto}
+.inst .t{flex:1 1 260px;text-align:center}
+.inst .t b{display:block;font-size:1.25rem;color:var(--green);font-weight:900}
+.inst .t span{color:var(--navy);font-weight:800;font-size:.92rem}
+.lines{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:6px}
+.lines span{background:#eef6f0;border:1px solid #cfe7d6;border-radius:999px;padding:2px 10px;font-size:.74rem;font-weight:800;color:#14324f}
+.bar{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px;margin:14px 0}
+.bar label{display:flex;flex-direction:column;gap:3px;font-weight:800;font-size:.78rem;color:var(--text-secondary)}
+.bar select{padding:8px 10px;border-radius:10px;border:2px solid var(--line);background:#fff;font-weight:700;font-size:.92rem;color:var(--text-primary)}
+.btn{border:2px solid var(--line);background:#fff;color:var(--navy);border-radius:10px;padding:8px 12px;font-weight:800;font-size:.88rem;cursor:pointer;text-decoration:none;display:inline-block}
+.btn:hover{border-color:var(--navy)}
+.btn.pri{background:var(--navy);color:#fff;border-color:var(--navy)}
+.btn:focus-visible,select:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+.sp{flex:1}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.kpi{background:var(--surface-1);border-radius:14px;padding:14px 16px;box-shadow:0 2px 8px rgba(13,59,102,.06)}
+.kpi span{display:block;font-weight:800;font-size:.78rem;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.3px}
+.kpi b{display:block;font-size:2rem;font-weight:900;color:var(--navy);line-height:1.15;margin-top:4px}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px;margin-top:12px}
+.card{background:var(--surface-1);border-radius:14px;padding:14px 16px;box-shadow:0 2px 8px rgba(13,59,102,.06)}
+.card h2{margin:0 0 2px;font-size:1rem;color:var(--navy);font-weight:900}
+.card p.d{margin:0 0 10px;font-size:.8rem;color:var(--text-secondary);font-weight:700}
+.c12{grid-column:span 12}.c6{grid-column:span 6}.c4{grid-column:span 4}
+@media(max-width:1000px){.c6,.c4{grid-column:span 12}}
+.ch{position:relative;height:280px}.ch.tall{height:360px}
+.empty{display:flex;align-items:center;justify-content:center;height:100%;color:var(--text-secondary);font-weight:700;text-align:center;padding:10px}
+.qsel{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.qtxt{font-size:.85rem;font-weight:700;color:var(--text-primary);background:var(--surface-0);border-radius:10px;padding:8px 10px;margin-bottom:8px}
+.tabwrap{overflow:auto;max-height:520px}
+table{width:100%;border-collapse:collapse;font-size:.86rem}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:.74rem;text-transform:uppercase;letter-spacing:.3px;color:var(--text-secondary);position:sticky;top:0;background:#fff;white-space:nowrap}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:middle}
+.aviso{background:#fff;border-radius:14px;padding:22px;text-align:center;font-weight:800;color:var(--navy);margin-top:14px}
+.nota{color:var(--text-secondary);font-size:.8rem;font-weight:700}
+</style>
+</head>
+<body class="viz-root">
+<div class="wrap">
+  <div class="inst">
+    <img src="ifal-horizontal.png" alt="IFAL Campus Batalha">
+    <div class="t"><b>Aura Orgânica · Análise dos resultados</b><span>GEPTEC · IFAL Campus Batalha</span>
+      <div class="lines"><span>Linha 1 – Tecnologias Educacionais e Jogos</span><span>Linha 4 – Recursos Didáticos e Inovação Pedagógica</span></div></div>
+    <img src="geptec-horizontal.png" alt="GEPTEC">
+  </div>
+
+  <div class="bar">
+    <label>Sala<select id="fSala"><option value="">Todas</option></select></label>
+    <label>Período<select id="fDias"><option value="0">Tudo</option><option value="7">7 dias</option><option value="30">30 dias</option><option value="90">90 dias</option><option value="365">1 ano</option></select></label>
+    <label>Contexto<select id="fCtx"><option value="">Sala e treino</option><option value="sala">Só salas</option><option value="treino">Só treino</option></select></label>
+    <label>Modo<select id="fModo"><option value="">Individual e dupla</option><option value="individual">Individual</option><option value="dupla">Dupla</option></select></label>
+    <button class="btn pri" id="bAtualizar">Atualizar</button>
+    <span class="sp"></span>
+    <a class="btn" id="bCsv" href="#">⬇️ Planilha (CSV)</a>
+    <a class="btn" href="./">⚗️ Voltar ao jogo</a>
+  </div>
+
+  <div id="aviso" class="aviso" hidden></div>
+  <div id="painel" hidden>
+    <div class="kpis">
+      <div class="kpi"><span>Partidas enviadas</span><b id="kPart">–</b></div>
+      <div class="kpi"><span>Jogadores</span><b id="kJog">–</b></div>
+      <div class="kpi"><span>Salas</span><b id="kSalas">–</b></div>
+      <div class="kpi"><span>Acerto geral</span><b id="kAc">–</b></div>
+      <div class="kpi"><span>Aura média por partida</span><b id="kAura">–</b></div>
+    </div>
+
+    <div class="grid">
+      <div class="card c4"><h2>Participação por grupo de cor</h2><p class="d">Partidas enviadas por grupo (somente salas)</p><div class="ch"><canvas id="gPartGrupo"></canvas></div></div>
+      <div class="card c4"><h2>Acerto por grupo de cor</h2><p class="d">% das questões respondidas corretamente</p><div class="ch"><canvas id="gAcGrupo"></canvas></div></div>
+      <div class="card c4"><h2>Formato de jogo</h2><p class="d">Individual ou dupla · em sala ou no treino</p><div class="ch"><canvas id="gFormato"></canvas></div></div>
+
+      <div class="card c6"><h2>Acerto por função orgânica</h2><p class="d">% de acerto nas questões de cada tema</p><div class="ch tall"><canvas id="gTema"></canvas></div></div>
+      <div class="card c6"><h2>Acerto por nível</h2><p class="d">Iniciante → Mestre (quanto mais escuro, mais difícil)</p><div class="ch tall"><canvas id="gNivel"></canvas></div></div>
+
+      <div class="card c12"><h2>Acerto por questão</h2><p class="d">% de acerto em cada questão do banco · clique numa barra para ver as alternativas marcadas</p><div class="ch"><canvas id="gQuestao"></canvas></div></div>
+      <div class="card c12"><h2>Acertos, erros e questões sem resposta</h2><p class="d">Quantidade de respostas por questão</p><div class="ch"><canvas id="gEmpilhado"></canvas></div></div>
+
+      <div class="card c6"><h2>Alternativas marcadas (análise de distratores)</h2>
+        <div class="qsel"><select id="fQuestao"></select></div>
+        <div class="qtxt" id="qTexto">–</div><div class="ch"><canvas id="gDistr"></canvas></div></div>
+      <div class="card c6"><h2>Tempo de resposta × acerto</h2><p class="d">Cada ponto é uma questão: tempo médio para responder e % de acerto</p><div class="ch tall"><canvas id="gTempo"></canvas></div></div>
+
+      <div class="card c6"><h2>Partidas enviadas por dia</h2><p class="d">Volume de participação</p><div class="ch"><canvas id="gDiaN"></canvas></div></div>
+      <div class="card c6"><h2>Acerto por dia</h2><p class="d">% de acerto das partidas enviadas em cada dia</p><div class="ch"><canvas id="gDiaAc"></canvas></div></div>
+
+      <div class="card c12"><h2>Distribuição do aproveitamento</h2><p class="d">Quantas partidas ficaram em cada faixa de % de acerto</p><div class="ch"><canvas id="gFaixas"></canvas></div></div>
+
+      <div class="card c12"><h2>Partidas enviadas</h2><p class="d">As 3.000 mais recentes do filtro (a planilha CSV traz todas as respostas, uma por linha)</p>
+        <div class="tabwrap"><table><thead><tr><th>Data</th><th>Aluno</th><th>Escolaridade</th><th>Formato</th><th>Dupla com</th><th>Sala</th><th>Grupo</th><th>Acertos</th><th>%</th><th>Aura</th><th>Aura do grupo</th><th>Colocação</th></tr></thead><tbody id="tPart"></tbody></table></div></div>
+    </div>
+    <p class="nota" style="margin-top:12px">Só aparecem aqui as respostas que os alunos confirmaram enviar no fim da partida. <span id="gerado"></span></p>
+  </div>
+</div>
+
+<script src="../auth.js?v=2"></script>
+<script>
+(function(){
+"use strict";
+const $ = id => document.getElementById(id);
+const css = v => getComputedStyle(document.body).getPropertyValue(v).trim();
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt = n => Number(n || 0).toLocaleString("pt-BR");
+const GRUPOS = ["Amarelo","Vermelho","Verde","Azul"];
+const corGrupo = i => css(["--g-amarelo","--g-vermelho","--g-verde","--g-azul"][i]);
+const NIVEIS = ["Iniciante","Intermediário","Avançado","Mestre"];
+const corNivel = n => css("--seq-" + (NIVEIS.indexOf(n) + 1));
+const L = i => String.fromCharCode(65 + i);
+
+Chart.defaults.font.family = "'Nunito','Segoe UI',system-ui,sans-serif";
+Chart.defaults.font.weight = 700;
+Chart.defaults.color = css("--text-secondary");
+Chart.defaults.borderColor = css("--line");
+Chart.defaults.plugins.tooltip.backgroundColor = "#0d3b66";
+Chart.defaults.plugins.tooltip.padding = 10;
+Chart.defaults.plugins.tooltip.cornerRadius = 8;
+Chart.defaults.maintainAspectRatio = false;
+Chart.defaults.elements.bar.borderRadius = 4;
+Chart.defaults.elements.line.borderWidth = 2;
+Chart.defaults.elements.point.radius = 4;
+Chart.defaults.elements.point.hoverRadius = 6;
+
+const graf = {};
+function grafico(id, cfg, vazio){
+  if (graf[id]) { graf[id].destroy(); delete graf[id]; }
+  const cv = $(id), box = cv.parentElement;
+  box.querySelectorAll(".empty").forEach(e => e.remove());
+  if (vazio){ cv.hidden = true; box.insertAdjacentHTML("beforeend", `<div class="empty">Sem dados para este filtro ainda.</div>`); return; }
+  cv.hidden = false;
+  graf[id] = new Chart(cv, cfg);
+}
+const pctEixo = { min: 0, max: 100, ticks: { callback: v => v + "%" }, grid: { color: css("--line") } };
+const semGrade = { grid: { display: false } };
+
+let D = null;
+
+function params(){
+  const p = new URLSearchParams();
+  if ($("fSala").value) p.set("sala", $("fSala").value);
+  if ($("fDias").value !== "0") p.set("dias", $("fDias").value);
+  if ($("fCtx").value) p.set("contexto", $("fCtx").value);
+  if ($("fModo").value) p.set("modo", $("fModo").value);
+  return p;
+}
+
+async function carregar(){
+  const p = params();
+  $("bCsv").href = "../api/aura-analise.php?" + p.toString() + (p.toString() ? "&" : "") + "formato=csv";
+  history.replaceState(null, "", "?" + p.toString());
+  let r, j;
+  try { r = await fetch("../api/aura-analise.php?" + p.toString(), { credentials: "same-origin" }); j = await r.json(); }
+  catch(e){ return aviso("⚠️ Sem conexão com o servidor."); }
+  if (r.status === 401) return GEPTEC_AUTH.mostrarLogin();
+  if (!r.ok || String(j.success) !== "true") return aviso("🔒 " + esc(j.message || "Não foi possível carregar."));
+  D = j; $("aviso").hidden = true; $("painel").hidden = false;
+  preencherSalas(j.salas);
+  desenhar();
+}
+function aviso(t){ $("painel").hidden = true; const a = $("aviso"); a.hidden = false; a.innerHTML = t; }
+
+function preencherSalas(salas){
+  const sel = $("fSala"), atual = sel.value || new URLSearchParams(location.search).get("sala") || "";
+  sel.innerHTML = `<option value="">Todas</option>` + salas.map(s => `<option value="${esc(s.codigo)}">${esc(s.codigo)} · ${esc(s.data)} · ${s.n} env.</option>`).join("");
+  if (atual && !salas.some(s => s.codigo === atual)) sel.insertAdjacentHTML("beforeend", `<option value="${esc(atual)}">${esc(atual)}</option>`);
+  sel.value = atual;
+}
+
+function desenhar(){
+  const R = D.resumo;
+  $("kPart").textContent = fmt(R.partidas); $("kJog").textContent = fmt(R.jogadores); $("kSalas").textContent = fmt(R.salas);
+  $("kAc").textContent = R.acerto === null ? "–" : String(R.acerto).replace(".", ",") + "%";
+  $("kAura").textContent = R.aura_media === null ? "–" : fmt(R.aura_media);
+  $("gerado").textContent = "Atualizado em " + new Date(D.gerado_em.replace(" ", "T")).toLocaleString("pt-BR") + ".";
+
+  // grupos
+  const G = D.por_grupo;
+  grafico("gPartGrupo", { type: "doughnut",
+    data: { labels: G.map(g => g.cor), datasets: [{ data: G.map(g => g.n), backgroundColor: G.map(g => corGrupo(g.grupo)), borderColor: "#fff", borderWidth: 2 }] },
+    options: { cutout: "58%", plugins: { legend: { position: "bottom" }, tooltip: { callbacks: { label: c => ` ${c.label}: ${fmt(c.raw)} partidas` } } } } }, !G.length);
+  grafico("gAcGrupo", { type: "bar",
+    data: { labels: G.map(g => g.cor), datasets: [{ data: G.map(g => g.acerto), backgroundColor: G.map(g => corGrupo(g.grupo)), maxBarThickness: 56 }] },
+    options: { plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => { const g = G[c.dataIndex]; return [` Acerto: ${c.raw}%`, ` Aura média: ${fmt(g.aura_media)}`, ` Vitórias: ${g.vitorias} · ${g.n} partidas`]; } } } },
+      scales: { y: pctEixo, x: semGrade } } }, !G.length);
+
+  // formato
+  const F = D.por_formato, fc = ["--f-1","--f-2","--f-3","--f-4"];
+  const ordemF = ["Individual · Sala","Dupla · Sala","Individual · Treino","Dupla · Treino"];
+  const Fo = ordemF.map(r => F.find(f => f.rotulo === r)).filter(Boolean);
+  grafico("gFormato", { type: "pie",
+    data: { labels: Fo.map(f => f.rotulo), datasets: [{ data: Fo.map(f => f.n), backgroundColor: Fo.map(f => css(fc[ordemF.indexOf(f.rotulo)])), borderColor: "#fff", borderWidth: 2 }] },
+    options: { plugins: { legend: { position: "bottom" }, tooltip: { callbacks: { label: c => ` ${c.label}: ${fmt(c.raw)} partidas · ${Fo[c.dataIndex].acerto}% de acerto` } } } } }, !Fo.length);
+
+  // tema (radar) e nível (área polar)
+  const T = D.por_tema;
+  grafico("gTema", { type: "radar",
+    data: { labels: T.map(t => t.tema), datasets: [{ label: "% de acerto", data: T.map(t => t.acerto), borderColor: css("--f-1"), backgroundColor: css("--f-1") + "33", pointBackgroundColor: css("--f-1"), pointBorderColor: "#fff", pointBorderWidth: 2 }] },
+    options: { plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => ` ${c.raw}% de acerto · ${fmt(T[c.dataIndex].n)} respostas` } } },
+      scales: { r: { min: 0, max: 100, ticks: { stepSize: 25, callback: v => v + "%", backdropColor: "transparent" }, pointLabels: { font: { size: 12, weight: 800 }, color: css("--text-primary") } } } } }, T.length < 3);
+  const N = D.por_nivel;
+  grafico("gNivel", { type: "polarArea",
+    data: { labels: N.map(n => n.nivel), datasets: [{ data: N.map(n => n.acerto), backgroundColor: N.map(n => corNivel(n.nivel) + "cc"), borderColor: "#fff", borderWidth: 2 }] },
+    options: { plugins: { legend: { position: "bottom" }, tooltip: { callbacks: { label: c => ` ${c.label}: ${c.raw}% de acerto · ${fmt(N[c.dataIndex].n)} respostas` } } },
+      scales: { r: { min: 0, max: 100, ticks: { stepSize: 25, callback: v => v + "%", backdropColor: "transparent" } } } } }, !N.length);
+
+  // por questão
+  const Q = D.questoes, rot = Q.map(q => "Q" + (q.id + 1));
+  grafico("gQuestao", { type: "bar",
+    data: { labels: rot, datasets: [{ label: "% de acerto", data: Q.map(q => q.acerto), backgroundColor: Q.map(q => corNivel(q.nivel)), maxBarThickness: 26 }] },
+    options: { onClick: (e, el) => { if (el.length){ $("fQuestao").value = String(Q[el[0].index].id); distratores(); $("fQuestao").scrollIntoView({ behavior: "smooth", block: "center" }); } },
+      onHover: (e, el) => { e.native.target.style.cursor = el.length ? "pointer" : "default"; },
+      plugins: { legend: { display: false }, tooltip: { callbacks: { title: c => `${c[0].label} · ${Q[c[0].dataIndex].tema} · ${Q[c[0].dataIndex].nivel}`,
+        label: c => ` ${c.raw}% de acerto (${Q[c.dataIndex].acertos}/${Q[c.dataIndex].n})`, afterLabel: c => Q[c.dataIndex].enunciado } } },
+      scales: { y: pctEixo, x: semGrade } } }, !Q.length);
+  grafico("gEmpilhado", { type: "bar",
+    data: { labels: rot, datasets: [
+      { label: "Acertos", data: Q.map(q => q.acertos), backgroundColor: css("--good"), borderColor: "#fff", borderWidth: { top: 2 }, maxBarThickness: 26 },
+      { label: "Erros", data: Q.map(q => q.erros), backgroundColor: css("--critical"), borderColor: "#fff", borderWidth: { top: 2 }, maxBarThickness: 26 },
+      { label: "Sem resposta", data: Q.map(q => q.sem), backgroundColor: css("--neutral"), borderColor: "#fff", borderWidth: { top: 2 }, maxBarThickness: 26 }] },
+    options: { plugins: { legend: { position: "top", align: "end" }, tooltip: { mode: "index", intersect: false } },
+      scales: { x: { stacked: true, grid: { display: false } }, y: { stacked: true, ticks: { precision: 0 } } } } }, !Q.length);
+
+  // seletor de questão para os distratores
+  const sel = $("fQuestao"), atual = sel.value;
+  sel.innerHTML = Q.map(q => `<option value="${q.id}">Q${q.id + 1} · ${esc(q.tema)} · ${q.acerto}% de acerto</option>`).join("");
+  if (Q.length){
+    const pior = Q.reduce((a, b) => b.acerto < a.acerto ? b : a, Q[0]);
+    sel.value = Q.some(q => String(q.id) === atual) ? atual : String(pior.id);
+  }
+  distratores();
+
+  // tempo × acerto (um conjunto por nível, para a legenda)
+  const comTempo = Q.filter(q => q.tempo_s !== null);
+  grafico("gTempo", { type: "scatter",
+    data: { datasets: NIVEIS.map(nv => ({ label: nv, data: comTempo.filter(q => q.nivel === nv).map(q => ({ x: q.tempo_s, y: q.acerto, q })),
+      backgroundColor: corNivel(nv), borderColor: "#fff", borderWidth: 2, pointRadius: 6, pointHoverRadius: 8 })).filter(d => d.data.length) },
+    options: { plugins: { legend: { position: "bottom" }, tooltip: { callbacks: { label: c => { const q = c.raw.q; return [` Q${q.id + 1} · ${q.tema}`, ` ${c.raw.y}% de acerto · ${String(c.raw.x).replace(".", ",")} s em média`]; } } } },
+      scales: { x: { title: { display: true, text: "Tempo médio de resposta (s)" }, beginAtZero: true }, y: { ...pctEixo, title: { display: true, text: "% de acerto" } } } } }, !comTempo.length);
+
+  // por dia (dois gráficos: nunca dois eixos no mesmo)
+  const Dd = D.por_dia, dias = Dd.map(d => d.dia.split("-").reverse().slice(0, 2).join("/"));
+  grafico("gDiaN", { type: "bar",
+    data: { labels: dias, datasets: [{ label: "Partidas", data: Dd.map(d => d.n), backgroundColor: css("--navy"), maxBarThickness: 30 }] },
+    options: { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { precision: 0 } }, x: semGrade } } }, !Dd.length);
+  grafico("gDiaAc", { type: "line",
+    data: { labels: dias, datasets: [{ label: "% de acerto", data: Dd.map(d => d.acerto), borderColor: css("--f-2"), backgroundColor: css("--f-2") + "22", fill: true, tension: .25, pointBackgroundColor: css("--f-2"), pointBorderColor: "#fff", pointBorderWidth: 2 }] },
+    options: { interaction: { mode: "index", intersect: false }, plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => ` ${c.raw}% de acerto · ${Dd[c.dataIndex].n} partidas` } } }, scales: { y: pctEixo, x: semGrade } } }, !Dd.length);
+
+  // histograma
+  const fx = D.faixas;
+  grafico("gFaixas", { type: "bar",
+    data: { labels: fx.map((_, i) => `${i * 10}–${i === 9 ? 100 : i * 10 + 9}%`), datasets: [{ label: "Partidas", data: fx, backgroundColor: css("--f-2"), barPercentage: 1, categoryPercentage: .94 }] },
+    options: { plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => ` ${fmt(c.raw)} partidas` } } }, scales: { y: { beginAtZero: true, ticks: { precision: 0 } }, x: semGrade } } }, !fx.some(Boolean));
+
+  // tabela
+  $("tPart").innerHTML = D.partidas.map(p => {
+    const pct = p.total ? Math.round(100 * p.acertos / p.total) : 0;
+    const formato = (p.modo === "dupla" ? "Dupla" : "Individual") + " · " + (p.contexto === "sala" ? "Sala" : "Treino");
+    const grupo = p.grupo === null ? "–" : `<span class="dot" style="background:${corGrupo(p.grupo)}"></span>${GRUPOS[p.grupo]}`;
+    return `<tr><td>${esc(p.data)}</td><td>${esc(p.nome)}</td><td>${esc(p.escolaridade)}</td><td>${formato}</td><td>${esc(p.parceiro || "–")}</td>
+      <td>${esc(p.sala_codigo || "–")}</td><td>${grupo}</td><td class="n">${p.acertos}/${p.total}</td><td class="n">${pct}%</td><td class="n">${fmt(p.pontos)}</td>
+      <td class="n">${p.aura_grupo === null ? "–" : fmt(p.aura_grupo)}</td><td class="n">${p.colocacao_grupo ? p.colocacao_grupo + "º" : "–"}</td></tr>`;
+  }).join("") || `<tr><td colspan="12" class="nota">Nenhuma partida enviada neste filtro.</td></tr>`;
+}
+
+function distratores(){
+  const id = +$("fQuestao").value, q = D && D.questoes.find(x => x.id === id);
+  if (!q){ $("qTexto").textContent = "–"; return grafico("gDistr", {}, true); }
+  $("qTexto").textContent = `Q${q.id + 1} (${q.nivel}): ${q.enunciado}`;
+  const tot = q.dist.reduce((a, b) => a + b, 0);
+  grafico("gDistr", { type: "bar",
+    data: { labels: q.dist.map((_, i) => L(i) + (i === q.correta ? " ✔ certa" : "")),
+      datasets: [{ label: "Marcações", data: q.dist, backgroundColor: q.dist.map((_, i) => i === q.correta ? css("--good") : css("--neutral")), maxBarThickness: 48 }] },
+    options: { indexAxis: "y", plugins: { legend: { display: false }, tooltip: { callbacks: {
+        title: c => q.alternativas[c[0].dataIndex], label: c => ` ${fmt(c.raw)} marcações · ${tot ? Math.round(100 * c.raw / tot) : 0}%` } } },
+      scales: { x: { beginAtZero: true, ticks: { precision: 0 } }, y: { grid: { display: false }, ticks: { color: css("--text-primary") } } } } }, !tot);
+}
+
+$("fQuestao").onchange = distratores;
+$("bAtualizar").onclick = carregar;
+["fSala","fDias","fCtx","fModo"].forEach(id => $(id).onchange = carregar);
+
+const ini = new URLSearchParams(location.search);
+if (ini.get("sala")){ const c = ini.get("sala").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6); $("fSala").insertAdjacentHTML("beforeend", `<option value="${c}">${c}</option>`); $("fSala").value = c; }
+if (ini.get("dias")) $("fDias").value = ini.get("dias");
+if (ini.get("contexto")) $("fCtx").value = ini.get("contexto");
+if (ini.get("modo")) $("fModo").value = ini.get("modo");
+GEPTEC_AUTH.pronto(carregar);
+})();
+</script>
+</body>
+</html>
