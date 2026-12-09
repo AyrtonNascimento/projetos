@@ -35,7 +35,7 @@ $todas = auraQuestoes();
 // ---------- planilha (CSV): uma linha por resposta ----------
 if (($_GET['formato'] ?? '') === 'csv') {
     $linhas = q($pdo, "SELECT r.id, DATE_FORMAT(r.criado_em, '%Y-%m-%d %H:%i') data, u.nome, u.idade, u.escolaridade, u.instituicao, u.estado,
-                       r.contexto, r.modo, pu.nome parceiro, r.sala_codigo, r.grupo, r.acertos, r.total, r.pontos, r.aura_grupo, r.colocacao_grupo,
+                       r.contexto, r.modo, pu.nome parceiro, r.sala_codigo, r.grupo, r.acertos, r.total, r.pontos, r.aura_grupo, r.colocacao_grupo, r.infracoes, r.penalidade,
                        i.ordem, i.questao, i.escolha, i.correta, i.acertou, i.ajuda, i.tempo_ms
                        FROM aura_resultados r JOIN usuarios u ON u.id = r.usuario_id LEFT JOIN usuarios pu ON pu.id = r.parceiro_id
                        JOIN aura_resultado_itens i ON i.resultado_id = r.id
@@ -46,13 +46,13 @@ if (($_GET['formato'] ?? '') === 'csv') {
     fwrite($f, "\xEF\xBB\xBF"); // BOM para o Excel abrir com acentos
     $L = ['A', 'B', 'C', 'D', 'E'];
     fputcsv($f, ['resultado', 'data', 'nome', 'idade', 'escolaridade', 'instituicao', 'estado', 'contexto', 'modo', 'dupla_com', 'sala', 'grupo',
-                 'acertos_partida', 'questoes_partida', 'aura_jogador', 'aura_grupo', 'colocacao_grupo',
+                 'acertos_partida', 'questoes_partida', 'aura_jogador', 'aura_grupo', 'colocacao_grupo', 'alertas_tela', 'aura_perdida',
                  'ordem', 'questao_n', 'tema', 'nivel', 'resposta', 'gabarito', 'acertou', 'usou_ajuda', 'tempo_s'], ';');
     foreach ($linhas as $l) {
         $qi = (int)$l['questao'];
         fputcsv($f, [$l['id'], $l['data'], $l['nome'], $l['idade'], $l['escolaridade'], $l['instituicao'], $l['estado'], $l['contexto'], $l['modo'],
                      $l['parceiro'] ?? '', $l['sala_codigo'], $l['grupo'] === null ? '' : CORES[(int)$l['grupo']],
-                     $l['acertos'], $l['total'], $l['pontos'], $l['aura_grupo'] ?? '', $l['colocacao_grupo'] ?? '',
+                     $l['acertos'], $l['total'], $l['pontos'], $l['aura_grupo'] ?? '', $l['colocacao_grupo'] ?? '', $l['infracoes'], $l['penalidade'],
                      (int)$l['ordem'] + 1, $qi + 1, $todas[$qi]['t'] ?? '', auraNivel($qi),
                      $l['escolha'] === null ? 'sem resposta' : $L[(int)$l['escolha']], $L[(int)$l['correta']], $l['acertou'] ? 'sim' : 'não',
                      $l['ajuda'] ? 'sim' : 'não', $l['tempo_ms'] === null ? '' : str_replace('.', ',', (string)round($l['tempo_ms'] / 1000, 1))], ';');
@@ -116,12 +116,12 @@ $porDia = array_map(fn($x) => ['dia' => $x['dia'], 'n' => (int)$x['n'], 'acerto'
 
 // ---------- partidas (tabela) e faixas de acerto (histograma) ----------
 $partidas = q($pdo, "SELECT r.id, DATE_FORMAT(r.criado_em, '%Y-%m-%d %H:%i') data, u.nome, u.escolaridade, u.instituicao, pu.nome parceiro,
-                     r.contexto, r.modo, r.sala_codigo, r.grupo, r.acertos, r.total, r.pontos, r.aura_grupo, r.colocacao_grupo, r.ajudas, r.pulos
+                     r.contexto, r.modo, r.sala_codigo, r.grupo, r.acertos, r.total, r.pontos, r.aura_grupo, r.colocacao_grupo, r.ajudas, r.pulos, r.infracoes
                      FROM aura_resultados r JOIN usuarios u ON u.id = r.usuario_id LEFT JOIN usuarios pu ON pu.id = r.parceiro_id
                      WHERE $W ORDER BY r.id DESC LIMIT 3000", $par);
 $faixas = array_fill(0, 10, 0);
 foreach ($partidas as &$p) {
-    foreach (['id', 'acertos', 'total', 'pontos', 'ajudas', 'pulos'] as $k) $p[$k] = (int)$p[$k];
+    foreach (['id', 'acertos', 'total', 'pontos', 'ajudas', 'pulos', 'infracoes'] as $k) $p[$k] = (int)$p[$k];
     $p['grupo'] = $p['grupo'] === null ? null : (int)$p['grupo'];
     $p['aura_grupo'] = $p['aura_grupo'] === null ? null : (int)$p['aura_grupo'];
     $p['colocacao_grupo'] = $p['colocacao_grupo'] === null ? null : (int)$p['colocacao_grupo'];

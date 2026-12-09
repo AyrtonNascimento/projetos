@@ -10,10 +10,11 @@
  *   GET  ?acao=estado&codigo=XXXXXX&v=<versão que o navegador já tem>  → estado da sala
  *   POST ?acao=responder  { codigo, escolha }
  *   POST ?acao=ajuda      { codigo }                                    (1 por grupo: elimina 2 alternativas erradas)
+ *   POST ?acao=infracao   { codigo, tipo:saiu|print|atalho }        (1ª vez aviso; depois o grupo perde Aura)
  *   POST ?acao=iniciar|revelar|proxima|pular|encerrar { codigo }        (só o host)
  * Treino (individual ou dupla, sem sala; o gabarito fica na sessão do servidor):
  *   POST ?acao=solo_iniciar { qtd, modo, parceiro_email }              → { questoes }
- *   POST ?acao=solo_responder { pos, escolha } | solo_pular { pos } | solo_ajuda { pos }
+ *   POST ?acao=solo_responder { pos, escolha } | solo_pular { pos } | solo_ajuda { pos } | solo_infracao { tipo }
  * Envio para análise (só quando o aluno confirma no fim):
  *   POST ?acao=enviar { codigo }  ou  { solo:true }
  */
@@ -72,7 +73,7 @@ function salvarSala(PDO $pdo, array $s, array $campos): void {
 }
 
 function participante(PDO $pdo, int $salaId, int $uid): ?array {
-    $st = $pdo->prepare('SELECT grupo, modo, parceiro_id FROM aura_participantes WHERE sala_id = ? AND usuario_id = ?');
+    $st = $pdo->prepare('SELECT grupo, modo, parceiro_id, infracoes, penalidade FROM aura_participantes WHERE sala_id = ? AND usuario_id = ?');
     $st->execute([$salaId, $uid]);
     $p = $st->fetch();
     if (!$p) return null;
@@ -133,6 +134,13 @@ function acaoHost(PDO $pdo, array $u, $codigo, callable $fn): void {
 function ganhoGrupo(int $pontos, int $acertos, int $membros): int {
     return $membros > 0 ? (int)round($pontos * $acertos / $membros) : 0;
 }
+
+/* Saiu da tela / tentou print: 1ª vez só aviso; 2ª perde metade do valor da questão atual; da 3ª em diante, o valor inteiro. */
+function penalidadeAlerta(int $n, int $valorQuestao): int {
+    if ($n <= 1) return 0;
+    return $n === 2 ? (int)round($valorQuestao / 2) : $valorQuestao;
+}
+const AURA_TIPOS_ALERTA = ['saiu' => 'saiu da tela do jogo', 'print' => 'tentou capturar a tela', 'atalho' => 'usou um atalho bloqueado'];
 
 switch ($acao) {
 
@@ -202,7 +210,7 @@ case 'estado': {
     if ((int)($_GET['v'] ?? 0) === $s['versao']) ok(['mudou' => false, 'agora_ms' => agoraMs()]);
 
     $souHost = $s['host_id'] === $u['id'];
-    $st = $pdo->prepare('SELECT p.usuario_id, p.grupo, p.modo, u.nome, pu.nome parceiro
+    $st = $pdo->prepare('SELECT p.usuario_id, p.grupo, p.modo, p.infracoes, p.penalidade, u.nome, pu.nome parceiro
                          FROM aura_participantes p JOIN usuarios u ON u.id = p.usuario_id
                          LEFT JOIN usuarios pu ON pu.id = p.parceiro_id
                          WHERE p.sala_id = ? ORDER BY p.entrou_em');
@@ -219,7 +227,8 @@ case 'estado': {
         'host' => nomeCurto((string)$hostNome->fetchColumn()),
         'pos' => $s['pos'], 'total' => $total, 'tempo_limite' => $s['tempo_limite'], 'q_inicio_ms' => $s['q_inicio_ms'],
         'pulos' => $s['pulos'], 'placar' => $s['placar']['t'], 'ultimo_ganho' => $s['placar']['u'], 'membros' => $membros,
-        'eu' => $eu ? ['grupo' => (int)$eu['grupo'], 'modo' => $eu['modo'], 'parceiro' => $eu['parceiro'] ? nomeCurto($eu['parceiro']) : null] : null,
+        'eu' => $eu ? ['grupo' => (int)$eu['grupo'], 'modo' => $eu['modo'], 'parceiro' => $eu['parceiro'] ? nomeCurto($eu['parceiro']) : null,
+                       'alertas' => (int)$eu['infracoes'], 'penalidade' => (int)$eu['penalidade']] : null,
     ];
 
     // respostas da questão atual
@@ -235,7 +244,8 @@ case 'estado': {
     $out['participantes'] = array_map(function ($p) use ($resp, $u) {
         return ['nome' => nomeCurto($p['nome']) . ($p['parceiro'] ? ' + ' . nomeCurto($p['parceiro']) : ''),
                 'grupo' => (int)$p['grupo'], 'dupla' => $p['modo'] === 'dupla',
-                'respondeu' => isset($resp[(int)$p['usuario_id']]), 'eu' => (int)$p['usuario_id'] === $u['id']];
+                'respondeu' => isset($resp[(int)$p['usuario_id']]), 'eu' => (int)$p['usuario_id'] === $u['id'],
+                'alertas' => (int)$p['infracoes']];
     }, $parts);
     $respondidas = [0, 0, 0, 0];
     foreach ($resp as $r) $respondidas[(int)$r['grupo']]++;
@@ -262,17 +272,31 @@ case 'estado': {
             $out['correta'] = $q['c'];
             $out['distribuicao'] = $dist;
             $out['acertos_grupo'] = $acG;
+            $out['resolucao'] = auraResolucao($qi);
+            $out['mol_todas'] = auraMolPublicas($qi, true);
         }
     }
 
     if ($s['estado'] === 'fim' && $eu) {
-        $st = $pdo->prepare('SELECT questao, acertou FROM aura_sala_respostas WHERE sala_id = ? AND usuario_id = ?');
+        $st = $pdo->prepare('SELECT pos, questao, acertou, tempo_ms FROM aura_sala_respostas WHERE sala_id = ? AND usuario_id = ?');
         $st->execute([$s['id'], $u['id']]);
-        $ac = 0; $pts = 0; $n = 0;
-        foreach ($st->fetchAll() as $r) { $n++; if ((int)$r['acertou']) { $ac++; $pts += auraPontos((int)$r['questao']); } }
+        $ac = 0; $pts = 0; $n = 0; $minhas = [];
+        foreach ($st->fetchAll() as $r) {
+            $n++; $minhas[(int)$r['pos']] = $r;
+            if ((int)$r['acertou']) { $ac++; $pts += auraPontos((int)$r['questao']); }
+        }
+        // uma linha por questão da partida, na ordem (para as conquistas do aluno)
+        $todas = auraQuestoes(); $detalhes = [];
+        foreach ($s['ordem'] as $pos => $qid) {
+            $r = $minhas[$pos] ?? null;
+            $detalhes[] = ['tema' => $todas[$qid]['t'], 'nivel' => auraNivel($qid), 'acertou' => $r ? (bool)(int)$r['acertou'] : false,
+                           'tempo_ms' => $r ? (int)$r['tempo_ms'] : null];
+        }
         $ja = $pdo->prepare('SELECT 1 FROM aura_resultados WHERE sala_id = ? AND usuario_id = ?');
         $ja->execute([$s['id'], $u['id']]);
-        $out['meu'] = ['respondidas' => $n, 'acertos' => $ac, 'pontos' => $pts, 'enviado' => (bool)$ja->fetchColumn()];
+        $pen = (int)$eu['penalidade'];
+        $out['meu'] = ['respondidas' => $n, 'acertos' => $ac, 'pontos' => max(0, $pts - $pen), 'penalidade' => $pen,
+                       'alertas' => (int)$eu['infracoes'], 'detalhes' => $detalhes, 'enviado' => (bool)$ja->fetchColumn()];
     }
     ok($out);
 }
@@ -312,6 +336,29 @@ case 'ajuda': {
     }
     salvarSala($pdo, $s, []);
     ok(['eliminadas' => $elim]);
+}
+
+case 'infracao': {
+    // o aluno saiu da tela, tentou print ou usou atalho bloqueado durante a partida
+    if (!$POST) erro(405, 'Use POST.');
+    $tipo = (string)($in['tipo'] ?? 'saiu');
+    if (!isset(AURA_TIPOS_ALERTA[$tipo])) $tipo = 'saiu';
+    $pdo->beginTransaction();
+    $s = sala($pdo, $in['codigo'] ?? '', true);
+    $p = participante($pdo, $s['id'], $u['id']);
+    if (!$p || !in_array($s['estado'], ['pergunta', 'revelada'], true)) { $pdo->rollBack(); ok(['ignorado' => true]); }
+    $st = $pdo->prepare('SELECT infracoes FROM aura_participantes WHERE sala_id = ? AND usuario_id = ? FOR UPDATE');
+    $st->execute([$s['id'], $u['id']]);
+    $n = min(255, (int)$st->fetchColumn() + 1);
+    $valor = auraPontos($s['ordem'][$s['pos']]);
+    $pen = penalidadeAlerta($n, $valor);
+    $pdo->prepare('UPDATE aura_participantes SET infracoes = ?, penalidade = penalidade + ? WHERE sala_id = ? AND usuario_id = ?')
+        ->execute([$n, $pen, $s['id'], $u['id']]);
+    $pl = $s['placar'];
+    $pl['t'][$p['grupo']] = max(0, $pl['t'][$p['grupo']] - $pen);
+    salvarSala($pdo, $s, ['placar' => $pl]);
+    $pdo->commit();
+    ok(['alertas' => $n, 'perdeu' => $pen, 'proxima' => penalidadeAlerta($n + 1, $valor), 'motivo' => AURA_TIPOS_ALERTA[$tipo]]);
 }
 
 case 'iniciar':
@@ -383,10 +430,24 @@ case 'solo_iniciar': {
     $modo = modoValido($in['modo'] ?? '');
     $parceiro = $modo === 'dupla' ? buscarParceiro($pdo, $u, $in['parceiro_email'] ?? '') : null;
     $ordem = auraSortear($qtd);
-    $_SESSION['aura_solo'] = ['ordem' => $ordem, 'pos' => 0, 'resp' => [], 'pulos' => 0, 'ajuda' => null, 'elim' => [],
+    $_SESSION['aura_solo'] = ['ordem' => $ordem, 'pos' => 0, 'resp' => [], 'pulos' => 0, 'ajuda' => null, 'elim' => [], 'alertas' => 0, 'pen' => 0,
                               'modo' => $modo, 'parceiro_id' => $parceiro ? $parceiro['id'] : null, 't0' => agoraMs()];
     $todas = auraQuestoes();
     ok(['questoes' => array_map(fn($i) => auraQuestaoPublica($i, $todas), $ordem), 'parceiro' => $parceiro ? $parceiro['nome'] : null]);
+}
+
+case 'solo_infracao': {
+    if (!$POST) erro(405, 'Use POST.');
+    $S = $_SESSION['aura_solo'] ?? null;
+    if (!$S || $S['pos'] >= count($S['ordem'])) ok(['ignorado' => true]);
+    $tipo = (string)($in['tipo'] ?? 'saiu');
+    if (!isset(AURA_TIPOS_ALERTA[$tipo])) $tipo = 'saiu';
+    $S['alertas'] = ($S['alertas'] ?? 0) + 1;
+    $valor = auraPontos($S['ordem'][$S['pos']]);
+    $pen = penalidadeAlerta($S['alertas'], $valor);
+    $S['pen'] = ($S['pen'] ?? 0) + $pen;
+    $_SESSION['aura_solo'] = $S;
+    ok(['alertas' => $S['alertas'], 'perdeu' => $pen, 'proxima' => penalidadeAlerta($S['alertas'] + 1, $valor), 'motivo' => AURA_TIPOS_ALERTA[$tipo]]);
 }
 
 case 'solo_responder':
@@ -420,7 +481,7 @@ case 'solo_ajuda': {
     $_SESSION['aura_solo'] = $S;
     if ($acao === 'solo_pular') ok(['fim' => $S['pos'] >= count($S['ordem'])]);
     ok(['correta' => $q['c'], 'acertou' => $escolha === $q['c'], 'pontos' => $escolha === $q['c'] ? auraPontos($qi) : 0,
-        'fim' => $S['pos'] >= count($S['ordem'])]);
+        'fim' => $S['pos'] >= count($S['ordem']), 'resolucao' => auraResolucao($qi), 'mol_todas' => auraMolPublicas($qi, true)]);
 }
 
 /* ======================= ENVIO PARA ANÁLISE (com consentimento) ======================= */
@@ -439,7 +500,8 @@ case 'enviar': {
         }
         $reg = ['contexto' => 'treino', 'modo' => $S['modo'], 'parceiro_id' => $S['parceiro_id'], 'sala_id' => null, 'sala_codigo' => '',
                 'host_id' => null, 'grupo' => null, 'aura_grupo' => null, 'colocacao' => null,
-                'ajudas' => $S['ajuda'] !== null ? 1 : 0, 'pulos' => $S['pulos']];
+                'ajudas' => $S['ajuda'] !== null ? 1 : 0, 'pulos' => $S['pulos'],
+                'alertas' => (int)($S['alertas'] ?? 0), 'penalidade' => (int)($S['pen'] ?? 0)];
     } else {
         $s = sala($pdo, $in['codigo'] ?? '');
         if ($s['estado'] !== 'fim') erro(409, 'A partida ainda não terminou.');
@@ -464,7 +526,8 @@ case 'enviar': {
         for ($g = 0; $g < 4; $g++) if ($membros[$g] > 0 && $s['placar']['t'][$g] > $meu) $col++;
         $reg = ['contexto' => 'sala', 'modo' => $p['modo'], 'parceiro_id' => $p['parceiro_id'], 'sala_id' => $s['id'],
                 'sala_codigo' => $s['codigo'], 'host_id' => $s['host_id'], 'grupo' => $p['grupo'], 'aura_grupo' => $meu,
-                'colocacao' => $col, 'ajudas' => $posAjuda !== false ? 1 : 0, 'pulos' => 0];
+                'colocacao' => $col, 'ajudas' => $posAjuda !== false ? 1 : 0, 'pulos' => 0,
+                'alertas' => (int)$p['infracoes'], 'penalidade' => (int)$p['penalidade']];
     }
     if (!$itens) erro(409, 'Não há respostas para enviar.');
 
@@ -473,13 +536,15 @@ case 'enviar': {
         if ($it['e'] !== null) $respondidas++;
         if ($it['ok']) { $acertos++; $pontos += auraPontos($it['q']); }
     }
+    $pontos = max(0, $pontos - $reg['penalidade']); // Aura perdida por sair da tela / tentar print
     $pdo->beginTransaction();
     try {
         $pdo->prepare('INSERT INTO aura_resultados (usuario_id, parceiro_id, contexto, modo, sala_id, sala_codigo, host_id, grupo,
-                         total, respondidas, acertos, pontos, aura_grupo, colocacao_grupo, ajudas, pulos)
-                       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
+                         total, respondidas, acertos, pontos, aura_grupo, colocacao_grupo, ajudas, pulos, infracoes, penalidade)
+                       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
             ->execute([$u['id'], $reg['parceiro_id'], $reg['contexto'], $reg['modo'], $reg['sala_id'], $reg['sala_codigo'], $reg['host_id'],
-                       $reg['grupo'], count($itens), $respondidas, $acertos, $pontos, $reg['aura_grupo'], $reg['colocacao'], $reg['ajudas'], $reg['pulos']]);
+                       $reg['grupo'], count($itens), $respondidas, $acertos, $pontos, $reg['aura_grupo'], $reg['colocacao'], $reg['ajudas'], $reg['pulos'],
+                       min(255, $reg['alertas']), $reg['penalidade']]);
         $rid = (int)$pdo->lastInsertId();
         $ins = $pdo->prepare('INSERT INTO aura_resultado_itens (resultado_id, ordem, questao, escolha, correta, acertou, ajuda, tempo_ms) VALUES (?, ?, ?, ?, ?, ?, ?, ?)');
         foreach ($itens as $k => $it) $ins->execute([$rid, $k, $it['q'], $it['e'], $todas[$it['q']]['c'], $it['ok'], $it['aj'], $it['t']]);

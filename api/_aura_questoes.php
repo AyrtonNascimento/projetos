@@ -134,13 +134,112 @@ function auraQuestoes(): array {
     ];
 }
 
-/* Questão para o navegador: SEM o gabarito. */
+/*
+ * Moléculas para o visualizador 3D (estruturas do PubChem, pelo CID).
+ * [rótulo, CID, quando]: 'antes' aparece com a questão aberta; 'depois' só na resolução,
+ * porque o nome ou a estrutura entregaria a resposta.
+ * CIDs conferidos no PubChem (título e fórmula) em 09/12/2026.
+ */
+function auraMoleculas(int $i): array {
+    static $m = [
+        0  => [['Fenol', 996, 'depois']],
+        1  => [['Xilitol', 6912, 'antes']],
+        2  => [['Pentaclorofenol', 992, 'antes'], ['Hexaclorobenzeno', 8370, 'antes']],
+        4  => [['Etanol (exemplo)', 702, 'depois']],
+        5  => [['Glicerol', 753, 'antes']],
+        6  => [['Eugenol', 3314, 'antes']],
+        8  => [['Sacarose', 5988, 'antes']],
+        9  => [['Fenol', 996, 'antes'], ['Éter comum (etoxietano)', 3283, 'antes'], ['Clorofórmio', 6212, 'antes']],
+        10 => [['Monômero 1', 612, 'antes'], ['Monômero 2', 757, 'antes']],
+        11 => [['Acetato de isoamila', 31276, 'antes'], ['Ácido acético', 176, 'depois'], ['Álcool isoamílico', 31260, 'depois']],
+        12 => [['Forbol', 442070, 'antes']],
+        13 => [['Microcistina LR', 445434, 'antes']],
+        14 => [['Anetol', 637563, 'antes'], ['Eugenol', 3314, 'antes'], ['Cinamaldeído', 637511, 'antes']],
+        16 => [['Androstenol', 101989, 'antes']],
+        17 => [['Ácido butanoico', 264, 'antes'], ['Etanol', 702, 'antes'], ['Butanoato de etila', 7762, 'depois']],
+        18 => [['Vanilina', 1183, 'antes']],
+        19 => [['Eugenol', 3314, 'antes'], ['Benzocaína', 2337, 'antes']],
+        20 => [['Glicose (cadeia aberta)', 107526, 'antes']],
+        21 => [['Ácido etanoico', 176, 'depois'], ['Metanoato de metila', 7865, 'depois']],
+        22 => [['Propionato de drostanolona', 224004, 'antes']],
+        23 => [['Ácido 3-metilbutanoico', 10430, 'depois']],
+        24 => [['Fenolftaleína', 4764, 'antes']],
+        26 => [['Ácido acetilsalicílico (AAS)', 2244, 'antes']],
+        27 => [['Citronelal', 7794, 'antes']],
+        28 => [['Linalol', 6549, 'antes'], ['Eugenol', 3314, 'antes'], ['Citronelal', 7794, 'antes'], ['Anetol', 637563, 'antes']],
+        29 => [['2,3-dimetil-hexan-2-ol', 137270, 'depois']],
+        30 => [['2,4-dimetilfenol', 7771, 'depois']],
+        31 => [['3-metilpent-2-en-1-ol', 151039, 'depois']],
+        32 => [['BHT (antioxidante fenólico)', 31404, 'depois']],
+        33 => [['Etanol', 702, 'depois']],
+        34 => [['Propanona (acetona)', 180, 'depois']],
+        35 => [['Metanal (formol)', 712, 'depois']],
+        36 => [['Ácido etanoico', 176, 'depois']],
+        37 => [['Etanoato de etila (exemplo)', 8857, 'depois']],
+        38 => [['Éter comum (etoxietano)', 3283, 'depois']],
+    ];
+    return $m[$i] ?? [];
+}
+function auraMolPublicas(int $i, bool $todas): array {
+    $out = [];
+    foreach (auraMoleculas($i) as [$rot, $cid, $quando]) if ($todas || $quando === 'antes') $out[] = ['nome' => $rot, 'cid' => $cid];
+    return $out;
+}
+
+/* Resolução comentada: só vai para o navegador depois que a resposta é revelada. */
+function auraResolucao(int $i): string {
+    static $r = [
+        'Nos fenóis, a hidroxila (–OH) está ligada diretamente a um carbono do anel aromático, e todos os carbonos do anel são <b>sp²</b>. Se a –OH estiver em carbono saturado (como no cicloexanol), é álcool.',
+        'O xilitol tem 5 carbonos saturados, cada um com uma –OH: HOCH₂–(CHOH)₃–CH₂OH. Contando: <b>C₅H₁₂O₅</b>. Como todas as hidroxilas estão em carbono saturado, a função é <b>álcool</b> (um poliol).',
+        'No pentaclorofenol, a –OH está ligada <b>diretamente ao anel benzênico</b>: é isso que define o fenol. O hexaclorobenzeno nem tem oxigênio (é um haleto aromático).',
+        '3-metil-hex-2,4-dien-1-ol: cadeia principal de 6 C + 1 metil = <b>7 C</b>; “dien” = duas duplas (C2 e C4); “1-ol” = –OH no carbono 1 (álcool primário). Cadeia aberta, ramificada e insaturada. Repare que essa molécula tem uma única hidroxila.',
+        '–OH ligada a <b>carbono saturado (sp³)</b> = álcool. No anel aromático seria fenol; em carbono de dupla, enol.',
+        'Glicerol (propano-1,2,3-triol): 3 carbonos saturados, cada um com uma –OH. É um <b>triálcool</b>; ligado a ácidos graxos forma os triglicerídeos (ésteres).',
+        'No eugenol há –OH ligada ao anel (<b>fenol</b>) e –OCH₃ ligado ao anel (<b>éter</b>, metoxila). A fórmula é C₁₀H₁₂O₂ e há ligações pi no anel e na dupla da cadeia lateral.',
+        'Quanto mais oxigenada (oxidada) a molécula, menos O₂ ela precisa para virar CO₂ e H₂O, pois parte do oxigênio já está nela. Por isso <b>ácidos carboxílicos e compostos muito oxigenados</b> consomem menos O₂ do que hidrocarbonetos de tamanho parecido.',
+        'Glicose e frutose se unem pela ligação glicosídica (C–O–C) e os anéis têm oxigênio entre carbonos: <b>éter</b>. As várias –OH em carbono saturado são de <b>álcool</b>.',
+        'No etoxietano (CH₃CH₂–O–CH₂CH₃) o oxigênio fica entre dois carbonos: <b>R–O–R’</b>. Sem H ligado ao oxigênio, éteres não fazem ligação de hidrogênio entre si e são praticamente neutros.',
+        'O poliéster vem de hidroxiácidos (ácido glicólico e ácido lático): cada monômero tem –OH (<b>álcool</b>) e –COOH (<b>ácido carboxílico</b>). A –OH de um reage com a –COOH do outro, formando ligações éster.',
+        'Esterificação de Fischer: <b>ácido carboxílico</b> (ácido acético) + <b>álcool</b> (álcool isoamílico) ⇌ acetato de isoamila + água, com catalisador ácido.',
+        'O forbol tem carbonila entre carbonos no anel (<b>cetona</b>) e várias –OH em carbono saturado (<b>álcool</b>).',
+        'A microcistina LR é um peptídeo cíclico: as ligações peptídicas são <b>amidas</b> (uma delas terciária, no nitrogênio metilado) e há grupos <b>–COOH</b> livres. Compare com a estrutura da imagem para localizar os grupos citados na alternativa A.',
+        'Anetol: éter (–OCH₃ no anel). Eugenol: fenol e éter. Cinamaldeído: aldeído (–CHO). A alternativa A é a única que reúne funções oxigenadas desses óleos; as demais citam funções que não aparecem neles.',
+        'Feromônio de trilha: –OH em carbono saturado (<b>álcool</b>). Feromônio de alarme: –COO– entre carbonos (<b>éster</b>, como o acetato de isoamila).',
+        'Androstenol: esteroide com –OH em carbono saturado (<b>álcool</b>). Copulinas: mistura de ácidos de cadeia curta, com –COOH (<b>ácido carboxílico</b>).',
+        'Ácido butanoico + etanol → éster + água. Nome do éster: parte do ácido com “-ato” (<b>butanoato</b>) + “de” + radical do álcool com “-ila” (<b>etila</b>).',
+        'Vanilina: –CHO no anel (<b>aldeído</b>), –OH no anel (<b>fenol</b>) e –OCH₃ (<b>éter</b>).',
+        'Benzocaína (4-aminobenzoato de etila): –NH₂ no anel (amina) e –COO–CH₂CH₃ (<b>éster</b>).',
+        'Na forma de cadeia aberta, a glicose tem –CHO no carbono 1 (<b>aldeído</b>). É esse grupo que reage com o –NH₂ da hemoglobina na glicação.',
+        'C₂H₄O₂ pode ser CH₃–COOH (<b>ácido etanoico</b>) ou H–COO–CH₃ (<b>metanoato de metila, éster</b>): mesma fórmula, funções diferentes (isomeria de função).',
+        'O propionato de drostanolona tem carbonila no anel (<b>cetona</b>) e o grupo propionato ligado ao esteroide (<b>éster</b>).',
+        '“Butanoico” = 4 C na cadeia principal, com –COOH no C1; “3-metil” = CH₃ no C3. Total de <b>5 carbonos</b>: (CH₃)₂CH–CH₂–COOH.',
+        'Além dos fenóis, a fenolftaleína tem uma <b>lactona</b>: –COO– dentro de um anel, ou seja, um éster cíclico.',
+        'O grupo ácido é a carboxila <b>–COOH</b>: carbonila e hidroxila no mesmo carbono.',
+        'No AAS há –COOH (<b>ácido carboxílico</b>) e –O–CO–CH₃ ligado ao anel (<b>éster</b>, o grupo acetila que dá nome ao ácido acetilsalicílico).',
+        'Citronelal: –CHO na ponta da cadeia (<b>aldeído</b>) e uma dupla C=C (<b>insaturação</b>). Fórmula C₁₀H₁₈O.',
+        'São voláteis (por isso sentimos o aroma), mas têm oxigênio e fazem interações mais fortes que as de hidrocarbonetos parecidos, o que eleva a temperatura de ebulição. As outras alternativas são falsas: eles têm oxigênio, podem oxidar e não se dissolvem em água em qualquer proporção.',
+        'No 2,3-dimetil-hexan-2-ol, a –OH está no C2, que também tem um metil: esse carbono se liga a 3 outros carbonos. Carbono <b>terciário</b> → álcool terciário.',
+        '–OH ligada diretamente ao anel aromático = <b>fenol</b>, mesmo com metilas no anel.',
+        'Na nomenclatura “penten-2-ol-1”, o 2 indica a posição da dupla (entre C2 e C3) e o 1, a –OH no carbono 1. A dupla está na posição <b>2</b>.',
+        'Antioxidantes fenólicos (como o BHT e a vitamina E) doam o H da <b>–OH ligada ao anel</b>. O radical formado é estabilizado pelo anel e interrompe a reação em cadeia da rancificação.',
+        'Etóxi é o etanol (CH₃CH₂–OH) sem o H da hidroxila: <b>CH₃–CH₂–O–</b>.',
+        'Carbonila (C=O) entre dois carbonos = <b>cetona</b>. Se estiver na ponta da cadeia, ligada a H, é aldeído.',
+        'Metanal (H–CHO): a carbonila fica na extremidade, ligada a hidrogênio. Esse grupo <b>–CHO</b> caracteriza os aldeídos.',
+        'Ácido etanoico: CH₃–COOH → 2 C, 4 H, 2 O = <b>C₂H₄O₂</b>.',
+        'Ácido carboxílico + álcool → <b>éster + água</b> (esterificação), reação reversível catalisada por ácido.',
+        'Éteres (R–O–R’) não têm hidrogênio ligado ao oxigênio, então não liberam H⁺: são praticamente <b>neutros</b>, ao contrário de ácidos carboxílicos e fenóis.',
+        'Reconhecer os grupos funcionais permite prever propriedades (solubilidade, ponto de ebulição), reatividade e aplicações, por exemplo em <b>fármacos, alimentos e agroindústria</b>.',
+    ];
+    return $r[$i] ?? '';
+}
+
+/* Questão para o navegador: SEM o gabarito e SEM a resolução. */
 function auraQuestaoPublica(int $i, ?array $todas = null): array {
     $todas = $todas ?? auraQuestoes();
     $q = $todas[$i];
     return [
         'id' => $i, 'q' => $q['q'], 'a' => $q['a'], 'img' => $q['img'] ?? '', 'alt' => $q['alt'] ?? '',
-        'tema' => $q['t'], 'nivel' => auraNivel($i), 'pontos' => auraPontos($i),
+        'tema' => $q['t'], 'nivel' => auraNivel($i), 'pontos' => auraPontos($i), 'mol' => auraMolPublicas($i, false),
     ];
 }
 

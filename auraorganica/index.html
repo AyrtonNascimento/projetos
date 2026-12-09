@@ -198,6 +198,70 @@ h3{font:600 1.05rem var(--f-title);color:var(--navy);margin:0 0 6px}
 .toast{position:fixed;left:50%;bottom:74px;transform:translateX(-50%);z-index:9800;background:var(--navy);color:#fff;padding:11px 18px;border-radius:14px;font-weight:800;box-shadow:var(--shadow-2);max-width:92vw}
 .toast[hidden]{display:none}
 .gk-credit{display:block;margin:26px 0 10px;text-align:center;color:var(--muted);font-size:.82rem;font-weight:700}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ferramentas da questão: ouvir e 3D */
+.ferramentas{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:-4px 0 14px}
+.btn.mini{min-height:38px;padding:0 14px;font-size:.88rem;border-radius:999px}
+.btn.mol{border-color:#c9b8f5;color:#4c2fb3;background:#f4f0ff}
+.btn.mol:hover:not(:disabled){border-color:#6a4ce2}
+
+/* resolução */
+.resolucao{margin-top:14px;border-radius:16px;background:#fffaf0;border:2px solid #f5d68a;padding:14px 16px}
+.resolucao h3{margin:0;color:#7a4b00}
+.resolucao p{margin:8px 0 0;font-weight:700;line-height:1.55}
+.resolucao b{color:var(--navy)}
+.mascote{display:flex;gap:10px;align-items:center;margin-top:10px;font-weight:800;color:var(--navy)}
+.mascote .at{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:#fff;font-size:1.3rem;animation:flutua 2.4s ease-in-out infinite}
+@keyframes flutua{50%{transform:translateY(-4px) rotate(8deg)}}
+
+/* trilha de níveis e sequência */
+.trilha{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:0 0 12px}
+.trilha span{font-size:.7rem;font-weight:900;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);text-align:center;padding-top:6px;border-top:6px solid var(--line);border-radius:3px}
+.trilha span.feito{border-top-color:#9fd3b0;color:var(--green)}
+.trilha span.atual{border-top-color:var(--green);color:var(--navy)}
+.fogo{display:inline-flex;align-items:center;gap:4px;background:#fff;color:#b45309;border-radius:999px;padding:2px 10px;font:700 .9rem var(--f-title);animation:pulsa 1.2s ease-in-out infinite}
+@keyframes pulsa{50%{transform:scale(1.08)}}
+.alerta-selo{display:inline-flex;align-items:center;gap:4px;background:#fff;color:var(--bad);border-radius:999px;padding:2px 10px;font-weight:900;font-size:.82rem}
+
+/* conquistas */
+.conquistas{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin-top:10px}
+.conq{background:linear-gradient(160deg,#fff8e6,#fff);border:2px solid #f5d68a;border-radius:16px;padding:12px;text-align:center;animation:surge .5s ease-out both}
+.conq .ic{font-size:2rem;line-height:1.1}
+.conq b{display:block;font:600 1rem var(--f-title);color:var(--navy);margin-top:4px}
+.conq small{color:var(--muted);font-weight:700}
+@keyframes surge{from{transform:scale(.6);opacity:0}}
+
+/* janela 3D */
+.m3{width:min(760px,100%)!important}
+#m3Tabs[hidden]{display:none}
+.molview{position:relative;width:100%;height:min(56vh,440px);border-radius:16px;border:1px solid var(--line);background:#fff;margin-top:10px;overflow:hidden;touch-action:none}
+.legenda{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.legenda span{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:.85rem}
+.legenda i{width:16px;height:16px;border-radius:50%;border:1px solid #9aa5b1}
+
+/* abertura de cada questão */
+.splash{position:fixed;inset:0;z-index:9400;display:grid;place-items:center;pointer-events:none;background:rgba(10,31,61,.55)}
+.splash[hidden]{display:none}
+.splash>div{background:#fff;border-radius:24px;padding:22px 34px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.35);animation:pop .45s cubic-bezier(.2,1.6,.4,1) both;border-top:8px solid var(--green)}
+.splash small{display:block;font-weight:900;color:var(--muted);text-transform:uppercase;letter-spacing:.6px}
+.splash b{display:block;font:700 clamp(1.8rem,5vw,2.8rem)/1.1 var(--f-title);color:var(--navy);margin:4px 0}
+.splash span{font-weight:800;color:var(--green)}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+#confete{position:fixed;inset:0;z-index:9300;pointer-events:none;width:100%;height:100%}
+
+/* som */
+.som{position:fixed;left:12px;bottom:12px;z-index:8000;display:inline-flex;align-items:center;gap:6px;border:0;border-radius:999px;padding:8px 14px;background:#fff;color:var(--navy);font-weight:900;box-shadow:0 6px 18px rgba(0,0,0,.2);cursor:pointer}
+.som:focus-visible{outline:3px solid var(--amber)}
+
+/* modo prova: sem seleção, e a tela embaça quando o aluno sai dela */
+body.prova #app{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+body.prova.protegido #app{filter:blur(16px)}
+.cortina{position:fixed;inset:0;z-index:8500;display:none;place-items:center;text-align:center;color:#fff;font:700 1.4rem var(--f-title);background:rgba(10,31,61,.35)}
+body.prova.protegido .cortina{display:grid}
+.alerta-card{border-top:8px solid var(--bad)!important}
+.alerta-card h2{color:var(--bad)!important}
+@media(prefers-reduced-motion:reduce){.splash>div,.conq,.mascote .at,.fogo{animation:none}}
 </style>
 </head>
 <body>
@@ -236,6 +300,39 @@ h3{font:600 1.05rem var(--f-title);color:var(--navy);margin:0 0 6px}
 </div>
 
 <div class="zoom" id="zoom" hidden><img alt="Estrutura ampliada"></div>
+<div class="sr" id="anuncio" aria-live="assertive"></div>
+<button class="som" id="btnSom" type="button" aria-pressed="true">🔊 Som</button>
+<div class="cortina" aria-hidden="true">🔒 Volte para a tela do jogo</div>
+<canvas id="confete" aria-hidden="true"></canvas>
+<div class="splash" id="splash" hidden aria-hidden="true"><div><small id="spN"></small><b id="spT"></b><span id="spS"></span></div></div>
+
+<div class="modal" id="modal3d" hidden role="dialog" aria-modal="true" aria-labelledby="m3T">
+  <div class="card m3">
+    <div class="row entre"><h2 id="m3T">🧬 Molécula em 3D</h2><button class="btn mini" type="button" id="m3X" aria-label="Fechar">✕ Fechar</button></div>
+    <div class="chips" id="m3Tabs" role="tablist"></div>
+    <div class="molview" id="molView" role="img" aria-label="Modelo 3D da molécula. Arraste para girar, use dois dedos ou a roda do mouse para aproximar."></div>
+    <p class="nota" id="m3Status"></p>
+    <div class="legenda" id="m3Leg"></div>
+    <div class="row entre">
+      <div class="chips" role="group" aria-label="Estilo do modelo">
+        <button type="button" class="chip" data-e="bola" aria-pressed="true">Bolas e bastões</button>
+        <button type="button" class="chip" data-e="esp" aria-pressed="false">Preenchimento</button>
+        <button type="button" class="chip" data-e="bastao" aria-pressed="false">Bastões</button>
+      </div>
+      <button type="button" class="btn mini" id="m3Girar">⏸ Parar de girar</button>
+    </div>
+    <p class="nota" style="margin-top:10px">Estruturas do PubChem (NIH). Cores dos átomos no padrão CPK.</p>
+  </div>
+</div>
+
+<div class="modal" id="modalAlerta" hidden role="alertdialog" aria-modal="true" aria-labelledby="alT" aria-describedby="alD">
+  <div class="card alerta-card">
+    <h2 id="alT">⚠️ Atenção!</h2>
+    <p class="lead" id="alD"></p>
+    <p class="nota">Durante a partida, fique na tela do jogo: sair da tela, trocar de aplicativo, tirar print ou usar atalhos de impressão geram alertas. 1º alerta: aviso. 2º: o grupo perde metade da Aura da questão. Do 3º em diante: perde o valor inteiro da questão a cada vez.</p>
+    <div class="row fim"><button class="btn pri grande" type="button" id="alOk">Voltar ao jogo</button></div>
+  </div>
+</div>
 <div class="toast" id="toast" role="status" hidden></div>
 <div class="modal" id="modalEnvio" hidden role="dialog" aria-modal="true" aria-labelledby="envT">
   <div class="card">
@@ -264,6 +361,234 @@ const app = $("app");
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt = n => Number(n || 0).toLocaleString("pt-BR");
 const plural = (n, s, p) => n + " " + (n === 1 ? s : p);
+const NIVEIS = ["Iniciante","Intermediário","Avançado","Mestre"];
+const reduz = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+const textoLimpo = html => { const d = document.createElement("div"); d.innerHTML = String(html || ""); return d.textContent.replace(/\s+/g, " ").trim(); };
+
+/* ---------------- som (sintetizado, sem arquivos), vibração e avisos para leitor de tela ---------------- */
+let somOn = true; try { somOn = localStorage.getItem("aura_som") !== "0"; } catch(e){}
+let actx = null;
+function audio(){
+  if (!actx){ const C = window.AudioContext || window.webkitAudioContext; if (!C) return null; actx = new C(); }
+  if (actx.state === "suspended") actx.resume();
+  return actx;
+}
+function nota(f, ini, dur, tipo, vol){
+  const a = audio(); if (!a) return;
+  const o = a.createOscillator(), g = a.createGain(), t = a.currentTime + ini;
+  o.type = tipo || "triangle"; o.frequency.value = f;
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol || 0.16, t + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + dur + 0.05);
+}
+const SONS = {
+  marcar:   () => { nota(660, 0, .08); nota(990, .06, .12); },
+  certo:    () => [523, 659, 784, 1047].forEach((f, k) => nota(f, k * .09, .22)),
+  errado:   () => { nota(330, 0, .2, "sawtooth", .08); nota(247, .18, .32, "sawtooth", .08); },
+  tique:    () => nota(1250, 0, .05, "square", .06),
+  fimTempo: () => [440, 330, 220].forEach((f, k) => nota(f, k * .2, k === 2 ? .45 : .18, "square", .1)),
+  proxima:  () => [392, 523, 784].forEach((f, k) => nota(f, k * .08, .16)),
+  revelar:  () => [392, 494, 587, 784].forEach((f, k) => nota(f, k * .07, .18, "sine", .14)),
+  nivel:    () => [523, 659, 784, 1047, 1319].forEach((f, k) => nota(f, k * .08, .26)),
+  vitoria:  () => [[523,0],[523,.13],[523,.26],[659,.39],[784,.62],[659,.86],[784,.98],[1047,1.1]].forEach(([f, t]) => nota(f, t, .24)),
+  ajuda:    () => { nota(587, 0, .12, "sine"); nota(880, .1, .2, "sine"); },
+  alerta:   () => { for (let k = 0; k < 3; k++){ nota(880, k * .22, .11, "square", .11); nota(620, k * .22 + .11, .1, "square", .11); } }
+};
+function som(n){ if (!somOn) return; try { SONS[n] && SONS[n](); } catch(e){} }
+function vibrar(p){ try { if (navigator.vibrate) navigator.vibrate(p); } catch(e){} }
+function anunciar(t){ const a = $("anuncio"); a.textContent = ""; setTimeout(() => { a.textContent = t; }, 40); }
+function pintarSom(){
+  const b = $("btnSom");
+  b.textContent = somOn ? "🔊 Som" : "🔇 Mudo";
+  b.setAttribute("aria-pressed", String(somOn));
+  b.setAttribute("aria-label", somOn ? "Som ligado. Toque para silenciar" : "Som desligado. Toque para ligar");
+}
+$("btnSom").onclick = () => {
+  somOn = !somOn; try { localStorage.setItem("aura_som", somOn ? "1" : "0"); } catch(e){}
+  pintarSom(); if (somOn) som("marcar"); else if (window.speechSynthesis) speechSynthesis.cancel();
+};
+pintarSom();
+
+/* leitura em voz alta (pt-BR) */
+let falaAtual = { q: "", res: "" };
+function falar(t){
+  if (!("speechSynthesis" in window)) return toast("Este navegador não tem leitura em voz alta.");
+  if (speechSynthesis.speaking){ speechSynthesis.cancel(); return; }   // segundo toque para a leitura
+  const u = new SpeechSynthesisUtterance(t);
+  u.lang = "pt-BR"; u.rate = 0.95;
+  const v = speechSynthesis.getVoices().find(x => /^pt[-_]BR/i.test(x.lang)) || speechSynthesis.getVoices().find(x => /^pt/i.test(x.lang));
+  if (v) u.voice = v;
+  speechSynthesis.speak(u);
+}
+const calar = () => { if (window.speechSynthesis) speechSynthesis.cancel(); };
+
+/* ---------------- elementos lúdicos ---------------- */
+let confRaf = 0;
+function confete(n){
+  if (reduz) return;
+  const c = $("confete"), g = c.getContext("2d");
+  c.width = innerWidth; c.height = innerHeight;
+  const cores = ["#f2a600","#ec4647","#008a17","#257de0","#1f8a3b","#f7b32b"];
+  const ps = Array.from({ length: n || 120 }, () => ({ x: Math.random() * c.width, y: -20 - Math.random() * c.height * .4,
+    vx: (Math.random() - .5) * 4, vy: 2 + Math.random() * 4, r: 6 + Math.random() * 6, a: Math.random() * 6, va: (Math.random() - .5) * .3,
+    cor: cores[Math.random() * cores.length | 0] }));
+  const t0 = performance.now();
+  cancelAnimationFrame(confRaf);
+  (function passo(t){
+    g.clearRect(0, 0, c.width, c.height);
+    let vivos = 0;
+    ps.forEach(p => {
+      p.x += p.vx; p.y += p.vy; p.vy += .05; p.a += p.va;
+      if (p.y > c.height + 20) return;
+      vivos++; g.save(); g.translate(p.x, p.y); g.rotate(p.a); g.fillStyle = p.cor; g.fillRect(-p.r / 2, -p.r / 4, p.r, p.r / 2); g.restore();
+    });
+    if (vivos && t - t0 < 5000) confRaf = requestAnimationFrame(passo); else g.clearRect(0, 0, c.width, c.height);
+  })(t0);
+}
+let splashT = null;
+function splash(rotulo, q, subiu){
+  $("spN").textContent = rotulo;
+  $("spT").textContent = subiu ? "🔓 Nível " + q.nivel + "!" : q.nivel;
+  $("spS").textContent = "⚡ vale " + fmt(q.pontos) + " de Aura";
+  $("splash").hidden = false;
+  clearTimeout(splashT); splashT = setTimeout(() => { $("splash").hidden = true; }, reduz ? 900 : 1500);
+  som(subiu ? "nivel" : "proxima");
+  anunciar(rotulo + ". " + (subiu ? "Novo nível: " : "Nível ") + q.nivel + ". Vale " + q.pontos + " de Aura.");
+}
+const FRASES = {
+  certo:  ["Mandou bem! Sua aura está brilhando ✨", "Isso aí, cientista! Reação perfeita.", "Acertou em cheio! Bora manter a sequência 🔥", "Química é com você!"],
+  errado: ["Errar faz parte da reação: confira a resolução e bora pra próxima!", "Quase! Agora você já conhece o caminho.", "Respira e lê a explicação: a próxima é sua!"],
+  vazio:  ["O tempo voou! Confira a resolução para não perder essa.", "Sem resposta desta vez: a explicação está aqui."],
+  host:   ["Hora do feedback: peça a um grupo para explicar o raciocínio!", "Pergunte à turma: qual pista do enunciado entrega a função?", "Compare a alternativa mais marcada com a certa: onde estava a pegadinha?"]
+};
+const frase = (tipo, n) => FRASES[tipo][Math.abs(n | 0) % FRASES[tipo].length];
+const mascoteHtml = (tipo, n) => `<div class="mascote"><span class="at" aria-hidden="true">🧪</span><span>${frase(tipo, n)}</span></div>`;
+const CURIOSIDADES = [
+  "O cheiro de banana de balas e doces vem do acetato de isoamila, um <b>éster</b>.",
+  "A vanilina, aroma da baunilha, reúne <b>aldeído</b>, <b>éter</b> e <b>fenol</b> na mesma molécula.",
+  "O vinagre é uma solução de ácido acético, um <b>ácido carboxílico</b>, em água.",
+  "A acetona do removedor de esmalte é a <b>cetona</b> mais simples.",
+  "O formol é uma solução de metanal, o <b>aldeído</b> mais simples.",
+  "O AAS (ácido acetilsalicílico) tem <b>ácido carboxílico</b> e <b>éster</b> na mesma molécula.",
+  "O eugenol, do cravo-da-índia, é um <b>fenol</b> que também tem um grupo <b>éter</b>."
+];
+function trilhaHtml(nivel){
+  const k = NIVEIS.indexOf(nivel);
+  return `<div class="trilha" aria-label="Trilha de níveis: você está no nível ${esc(nivel)}">${NIVEIS.map((n, i) => `<span class="${i < k ? "feito" : i === k ? "atual" : ""}">${i < k ? "✓ " : ""}${n}</span>`).join("")}</div>`;
+}
+function conquistasHtml(det, alertas, campeao){
+  det = det || [];
+  const c = [];
+  let seq = 0, maxSeq = 0;
+  det.forEach(d => { seq = d.acertou ? seq + 1 : 0; maxSeq = Math.max(maxSeq, seq); });
+  const ac = det.filter(d => d.acertou).length;
+  if (campeao) c.push(["🏆", "Grupo campeão", "Seu grupo terminou com mais Aura"]);
+  if (maxSeq >= 3) c.push(["🔥", "Em chamas", maxSeq + " acertos seguidos"]);
+  if (det.some(d => d.acertou && d.tempo_ms > 0 && d.tempo_ms < 8000)) c.push(["⚡", "Relâmpago", "Acertou em menos de 8 segundos"]);
+  if (det.length >= 5 && ac / det.length >= .8) c.push(["🎯", "Precisão de cientista", Math.round(100 * ac / det.length) + "% de acertos"]);
+  if (det.some(d => d.acertou && d.nivel === "Mestre")) c.push(["🧠", "Mente de Mestre", "Acertou uma questão do nível Mestre"]);
+  const temas = {};
+  det.forEach(d => { const t = temas[d.tema] || (temas[d.tema] = [0, 0]); t[0]++; if (d.acertou) t[1]++; });
+  Object.keys(temas).filter(t => temas[t][0] >= 2 && temas[t][1] === temas[t][0]).slice(0, 3)
+    .forEach(t => c.push(["🧪", "Domínio: " + t, "Acertou todas desse tema"]));
+  if (det.length && !alertas) c.push(["🛡️", "Foco total", "Nenhum alerta de tela"]);
+  if (!c.length && det.length) c.push(["🌱", "Primeiro passo", "Cada questão é um degrau. Bora de novo?"]);
+  return c.length ? `<h3 style="margin-top:16px">🏅 Conquistas</h3><div class="conquistas">${c.map((x, k) =>
+    `<div class="conq" style="animation-delay:${(k * .12).toFixed(2)}s"><div class="ic" aria-hidden="true">${x[0]}</div><b>${esc(x[1])}</b><small>${esc(x[2])}</small></div>`).join("")}</div>` : "";
+}
+
+/* ---------------- moléculas em 3D (3Dmol.js + estruturas do PubChem) ---------------- */
+let molAtual = [];
+const m3 = { lista: [], i: 0, estilo: "bola", girar: !reduz, viewer: null, cache: {} };
+let lib3d = null;
+function carregar3Dmol(){
+  if (window.$3Dmol) return Promise.resolve();
+  if (!lib3d) lib3d = new Promise((ok, falha) => {
+    const s = document.createElement("script");
+    s.src = "https://cdn.jsdelivr.net/npm/3dmol@2.5.5/build/3Dmol-min.js";
+    s.onload = ok; s.onerror = () => { lib3d = null; falha(new Error("3Dmol")); };
+    document.head.appendChild(s);
+  });
+  return lib3d;
+}
+async function sdf(cid){
+  if (m3.cache[cid]) return m3.cache[cid];
+  const base = "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/" + cid + "/SDF?record_type=";
+  let r = await fetch(base + "3d").catch(() => null), d3 = true;
+  if (!r || !r.ok){ r = await fetch(base + "2d"); d3 = false; }
+  if (!r.ok) throw new Error("PubChem " + r.status);
+  return (m3.cache[cid] = { t: await r.text(), d3 });
+}
+const ATOMOS = { C: ["Carbono", "#909090"], H: ["Hidrogênio", "#ffffff"], O: ["Oxigênio", "#ff0d0d"], N: ["Nitrogênio", "#3050f8"],
+                 Cl: ["Cloro", "#1ff01f"], S: ["Enxofre", "#ffff30"], P: ["Fósforo", "#ff8000"], Br: ["Bromo", "#a62929"] };
+function legenda(texto){
+  const ls = texto.split(/\r?\n/), n = parseInt(ls[3], 10) || 0, vistos = {};
+  for (let k = 4; k < 4 + n && k < ls.length; k++){ const el = ls[k].slice(31, 34).trim(); if (el) vistos[el] = (vistos[el] || 0) + 1; }
+  $("m3Leg").innerHTML = Object.keys(vistos).map(el => { const a = ATOMOS[el] || [el, "#ff1493"];
+    return `<span><i style="background:${a[1]}"></i>${a[0]} (${el}) ×${vistos[el]}</span>`; }).join("");
+}
+function aplicarEstilo(){
+  const v = m3.viewer; if (!v) return;
+  const e = m3.estilo, cs = "Jmol";
+  v.setStyle({}, e === "esp" ? { sphere: { colorscheme: cs } }
+    : e === "bastao" ? { stick: { radius: .2, colorscheme: cs } }
+    : { stick: { radius: .15, colorscheme: cs }, sphere: { scale: .27, colorscheme: cs } });
+  v.render();
+  document.querySelectorAll("#modal3d [data-e]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.e === e)));
+}
+function girar(){
+  if (m3.viewer) m3.viewer.spin(m3.girar ? "y" : false);
+  $("m3Girar").textContent = m3.girar ? "⏸ Parar de girar" : "▶ Girar";
+}
+function abas3D(){
+  $("m3Tabs").hidden = m3.lista.length < 2;
+  $("m3Tabs").innerHTML = m3.lista.map((m, k) => `<button type="button" class="chip" role="tab" data-k="${k}" aria-selected="${k === m3.i}" aria-pressed="${k === m3.i}">${esc(m.nome)}</button>`).join("");
+}
+async function mostrarMol(){
+  const m = m3.lista[m3.i];
+  $("m3T").textContent = "🧬 " + m.nome;
+  $("m3Status").textContent = "Carregando a molécula…"; $("m3Leg").innerHTML = "";
+  try {
+    await carregar3Dmol();
+    const d = await sdf(m.cid);
+    if (m3.lista[m3.i] !== m || $("modal3d").hidden) return;
+    if (!m3.viewer) m3.viewer = window.$3Dmol.createViewer($("molView"), { backgroundColor: "white" });
+    const v = m3.viewer;
+    v.resize(); v.clear(); v.addModel(d.t, "sdf"); aplicarEstilo(); v.zoomTo(); v.render(); girar();
+    $("m3Status").textContent = d.d3 ? "Arraste para girar · pinça ou roda do mouse para aproximar."
+      : "O PubChem não tem modelo 3D desta molécula (é grande e flexível demais): mostrando a estrutura plana (2D).";
+    legenda(d.t);
+  } catch(e){ $("m3Status").textContent = "⚠️ Não foi possível carregar o modelo agora. Verifique a internet e tente de novo."; }
+}
+function abrir3D(lista){
+  if (!lista || !lista.length) return;
+  m3.lista = lista; m3.i = 0;
+  $("modal3d").hidden = false; abas3D(); mostrarMol();
+  setTimeout(() => $("m3X").focus(), 30);
+}
+function fechar3D(){ $("modal3d").hidden = true; if (m3.viewer) m3.viewer.spin(false); }
+$("m3X").onclick = fechar3D;
+$("modal3d").addEventListener("click", e => {
+  if (e.target.id === "modal3d") return fechar3D();
+  const t = e.target.closest("[data-k]");
+  if (t){ m3.i = +t.dataset.k; abas3D(); mostrarMol(); return; }
+  const st = e.target.closest("[data-e]");
+  if (st){ m3.estilo = st.dataset.e; aplicarEstilo(); }
+});
+$("m3Girar").onclick = () => { m3.girar = !m3.girar; girar(); };
+window.addEventListener("resize", () => { if (m3.viewer && !$("modal3d").hidden){ m3.viewer.resize(); m3.viewer.render(); } });
+
+/* barra de ferramentas da questão: ouvir e ver em 3D */
+function ferramentasHtml(q, lista, resolucao){
+  molAtual = lista || [];
+  falaAtual = { q: textoLimpo(q.q) + ". " + q.a.map((t, i) => "Alternativa " + L(i) + ": " + textoLimpo(t)).join(". "), res: resolucao ? textoLimpo(resolucao) : "" };
+  return `<div class="ferramentas"><button class="btn mini" data-a="ouvir">🔈 Ouvir questão</button>${molAtual.length
+    ? `<button class="btn mini mol" data-a="ver3d">🧊 Ver em 3D${molAtual.length > 1 ? " · " + molAtual.length + " moléculas" : ""}</button>` : ""}</div>`;
+}
+function resolucaoHtml(html, tipo, n){
+  if (!html) return "";
+  return `<div class="resolucao" role="region" aria-label="Resolução da questão"><div class="row entre"><h3>💡 Resolução</h3>
+    <button class="btn mini" data-a="ouvirRes">🔈 Ouvir resolução</button></div><p>${html}</p>${tipo ? mascoteHtml(tipo, n) : ""}</div>`;
+}
 
 /* ---------------- estado ---------------- */
 let tela = "inicio";
@@ -272,6 +597,7 @@ let entrada = { codigo: "", grupo: null, modo: "individual", parceiro_email: "",
 let cfgSala = { qtd: 20, tempo: 0 };
 let cfgSolo = { qtd: 20, modo: "individual", parceiro_email: "", parceiroNome: null };
 let solo = null, envio = null, modalMostradoPara = null, histSala = null;
+let seqSala = 0, tiqueChave = "", ultimoTique = null;
 
 // histórico local (vai para a autoavaliação do kit)
 let hist = [];
@@ -423,6 +749,8 @@ function lobbyJogador(s){
   return `<div class="card" style="${tv(g)}">
     <div class="faixa-grupo"><span>● Grupo ${CORES[g]}</span><span>${s.eu.modo === "dupla" ? "👥 Dupla com " + esc(s.eu.parceiro) : "👤 Individual"}</span></div>
     <div class="status wait">⏳ Aguardando ${esc(s.host)} iniciar a partida da sala <b>${esc(s.codigo)}</b>…</div>
+    <div class="resolucao"><h3>🧪 Você sabia?</h3><p>${CURIOSIDADES[Math.floor(Date.now() / 20000) % CURIOSIDADES.length]}</p></div>
+    <p class="nota">🔒 Durante a partida, fique nesta tela: sair dela ou tentar print gera alerta e pode custar Aura ao seu grupo.</p>
     <div class="fld"><label>Trocar de grupo</label>${corBotoes("trocarGrupo", g)}</div>
     ${timesHtml(s)}
     <div class="row fim" style="margin-top:14px"><button class="btn perigo" data-a="sairSala">Sair da sala</button></div>
@@ -443,13 +771,17 @@ function perguntaHost(s){
     const r = s.respondidas[i], m = s.membros[i];
     const info = rev ? `${s.acertos_grupo[i]}/${m} acertaram · <b>+${fmt(s.ultimo_ganho[i])}</b>` : `${r}/${m} responderam`;
     const pct = rev ? s.acertos_grupo[i] / m : r / m;
+    const alertas = s.participantes.filter(p => p.grupo === i && p.alertas > 0);
     return `<div class="time" style="${tv(i)};min-height:0"><h3><span><i></i>${n}</span>${s.ajuda_usada[i] ? `<span class="selo">🛟 ajuda</span>` : ""}</h3>
-      <div class="nota" style="color:var(--ink)">${info}</div><div class="barra"><i style="width:${Math.round(100 * pct)}%"></i></div></div>`;
+      <div class="nota" style="color:var(--ink)">${info}</div><div class="barra"><i style="width:${Math.round(100 * pct)}%"></i></div>
+      ${alertas.length ? `<div class="nota" style="color:var(--bad);margin-top:6px">⚠️ ${alertas.map(p => esc(p.nome) + " ×" + p.alertas).join(", ")}</div>` : ""}</div>`;
   }).join("");
   const ultimo = s.pos + 1 >= s.total;
   return `<div class="card host">
+    ${trilhaHtml(q.nivel)}
     ${qtopoHtml(`Questão ${s.pos + 1}/${s.total}`, q, !rev && s.tempo_limite)}
-    ${enunHtml(q)}<div class="alts">${alts}</div>
+    ${enunHtml(q)}${ferramentasHtml(q, rev ? (s.mol_todas || q.mol) : q.mol, rev ? s.resolucao : "")}<div class="alts">${alts}</div>
+    ${rev ? resolucaoHtml(s.resolucao, "host", s.pos) : ""}
     <div class="times">${grupos}</div>
     <div class="row entre" style="margin-top:16px">
       ${rev ? `<span></span>` : `<label class="nota"><input type="checkbox" id="chkAuto" ${autoRevelar ? "checked" : ""}> revelar sozinho quando todos responderem${s.tempo_limite ? " ou o tempo acabar" : ""}</label>`}
@@ -484,10 +816,15 @@ function perguntaJogador(s){
   const ajuda = (!rev && minha === null && !s.ajuda_usada[g] && !tempoAcabou)
     ? `<button class="btn" data-a="ajudaSala" style="background:#fff">🛟 Ajuda do grupo</button>`
     : (s.ajuda_usada[g] ? `<span>🛟 ajuda já usada</span>` : "");
+  const selos = (seqSala >= 2 ? `<span class="fogo" title="Acertos seguidos">🔥 ${seqSala}</span>` : "")
+              + (eu.alertas ? `<span class="alerta-selo" title="Alertas de tela">⚠️ ${eu.alertas}</span>` : "");
+  const tipoM = !rev ? "" : minha === null ? "vazio" : minha === s.correta ? "certo" : "errado";
   return `<div class="card" style="${tv(g)}">
-    <div class="faixa-grupo"><span>● Grupo ${CORES[g]}${eu.modo === "dupla" ? " · dupla com " + esc(eu.parceiro) : ""}</span>${ajuda}</div>
+    <div class="faixa-grupo"><span>● Grupo ${CORES[g]}${eu.modo === "dupla" ? " · dupla com " + esc(eu.parceiro) : ""}</span><span class="row">${selos}${ajuda}</span></div>
+    ${trilhaHtml(q.nivel)}
     ${qtopoHtml(`Questão ${s.pos + 1}/${s.total}`, q, !rev && s.tempo_limite)}
-    ${enunHtml(q)}<div class="alts">${alts}</div>${status}
+    ${enunHtml(q)}${ferramentasHtml(q, rev ? (s.mol_todas || q.mol) : q.mol, rev ? s.resolucao : "")}<div class="alts">${alts}</div>${status}
+    ${rev ? resolucaoHtml(s.resolucao, tipoM, s.pos + seqSala) : ""}
   </div>
   <div class="card"><h3>Placar</h3>${placarHtml(s, rev)}</div>`;
 }
@@ -508,11 +845,14 @@ function fimSala(s){
     <p class="nota" style="margin-top:14px">Cada aluno escolhe, na própria tela, se envia as respostas para análise. Os gráficos mostram só quem confirmou.</p>
     <div class="row fim"><button class="btn" data-a="sairDaPartida">Voltar ao início</button><a class="btn navy" href="analise.html?sala=${esc(s.codigo)}">📊 Análise desta sala</a></div></div>`;
   if (!s.eu) return `<div class="card">${topo}<div class="row fim" style="margin-top:12px"><button class="btn" data-a="sairDaPartida">Voltar ao início</button></div></div>`;
-  const m = s.meu || { acertos:0, pontos:0, enviado:false };
+  const m = s.meu || { acertos:0, pontos:0, enviado:false, alertas:0, penalidade:0, detalhes:[] };
+  const max = Math.max(...s.placar), campeao = max > 0 && s.placar[s.eu.grupo] === max;
   return `<div class="card">${topo}</div>
   <div class="card" style="${tv(s.eu.grupo)}">
-    <div class="faixa-grupo"><span>Seu desempenho · grupo ${CORES[s.eu.grupo]}</span></div>
+    <div class="faixa-grupo"><span>Seu desempenho · grupo ${CORES[s.eu.grupo]}</span>${campeao ? "<span>🏆 Campeão!</span>" : ""}</div>
     <div class="resumo"><div><small>Acertos</small><b>${m.acertos}/${s.total}</b></div><div><small>Sua Aura</small><b>${fmt(m.pontos)}</b></div><div><small>Aproveitamento</small><b>${s.total ? Math.round(100 * m.acertos / s.total) : 0}%</b></div></div>
+    ${m.alertas ? `<p class="nota" style="color:var(--bad)">⚠️ ${plural(m.alertas, "alerta", "alertas")} de tela${m.penalidade ? " · −" + fmt(m.penalidade) + " de Aura" : ""}</p>` : ""}
+    ${conquistasHtml(m.detalhes, m.alertas, campeao)}
     ${consentHtml(m.enviado)}
     <div class="row fim" style="margin-top:14px"><button class="btn" data-a="autoavaliacao">📝 Autoavaliação</button><button class="btn" data-a="sairDaPartida">Voltar ao início</button></div></div>`;
 }
@@ -535,12 +875,16 @@ function telaSolo(){
     else if (fora) cls += " fora";
     return `<button class="${cls}" data-a="soloResp" data-i="${i}" ${resp || fora || ocupado ? "disabled" : ""}><span class="l">${L(i)}</span><span>${t}</span></button>`;
   }).join("");
-  const st = resp ? (resp.escolha === resp.correta ? `<div class="status ok">🎉 Acertou! +${fmt(q.pontos)} de Aura</div>` : `<div class="status bad">A certa era ${L(resp.correta)}.</div>`) : "";
+  const certo = resp && resp.escolha === resp.correta;
+  const st = resp ? (certo ? `<div class="status ok">🎉 Acertou! +${fmt(q.pontos)} de Aura</div>` : `<div class="status bad">A certa era ${L(resp.correta)}.</div>`) : "";
   return `<div class="card">
     <div class="row entre" style="margin-bottom:10px"><span class="nota">${s.parceiro ? "👥 Dupla com " + esc(s.parceiro) : "👤 Individual"}</span>
-      <span class="vale">Aura ${fmt(s.pontos)} · ${plural(s.acertos, "acerto", "acertos")}</span></div>
+      <span class="row">${s.seq >= 2 ? `<span class="fogo" style="background:#fff3e0">🔥 ${s.seq}</span>` : ""}${s.alertas ? `<span class="alerta-selo" style="background:var(--bad-bg,#fdecec)">⚠️ ${s.alertas}</span>` : ""}
+      <span class="vale">Aura ${fmt(Math.max(0, s.pontos - s.pen))} · ${plural(s.acertos, "acerto", "acertos")}</span></span></div>
+    ${trilhaHtml(q.nivel)}
     ${qtopoHtml(`Questão ${s.pos + 1}/${s.questoes.length}`, q, false)}
-    ${enunHtml(q)}<div class="alts">${alts}</div>${st}
+    ${enunHtml(q)}${ferramentasHtml(q, resp ? (resp.mol || q.mol) : q.mol, resp ? resp.res : "")}<div class="alts">${alts}</div>${st}
+    ${resp ? resolucaoHtml(resp.res, certo ? "certo" : "errado", s.pos + s.acertos) : ""}
     <div class="row fim" style="margin-top:14px">
       ${resp ? `<button class="btn pri grande" data-a="soloProx">${s.pos + 1 >= s.questoes.length ? "🏁 Ver resultado" : "Próxima →"}</button>`
              : `<button class="btn" data-a="soloAjuda" ${s.ajuda || ocupado ? "disabled" : ""}>🛟 Ajuda (${s.ajuda ? 0 : 1})</button>
@@ -550,8 +894,10 @@ function telaSolo(){
 function fimSolo(){
   const s = solo, total = s.respondidas;
   return `<div class="card"><h2>🏁 Fim do treino</h2>
-    <div class="resumo"><div><small>Acertos</small><b>${s.acertos}/${total}</b></div><div><small>Aura</small><b>${fmt(s.pontos)}</b></div><div><small>Aproveitamento</small><b>${total ? Math.round(100 * s.acertos / total) : 0}%</b></div></div>
+    <div class="resumo"><div><small>Acertos</small><b>${s.acertos}/${total}</b></div><div><small>Aura</small><b>${fmt(Math.max(0, s.pontos - s.pen))}</b></div><div><small>Aproveitamento</small><b>${total ? Math.round(100 * s.acertos / total) : 0}%</b></div></div>
     ${s.pulos ? `<p class="nota">${plural(s.pulos, "questão pulada", "questões puladas")} (não contam).</p>` : ""}
+    ${s.alertas ? `<p class="nota" style="color:var(--bad)">⚠️ ${plural(s.alertas, "alerta", "alertas")} de tela${s.pen ? " · −" + fmt(s.pen) + " de Aura" : ""}</p>` : ""}
+    ${conquistasHtml(s.det, s.alertas, false)}
     ${consentHtml(s.enviado)}
     <div class="row fim" style="margin-top:14px"><button class="btn" data-a="autoavaliacao">📝 Autoavaliação</button><button class="btn" data-a="irTreino">Treinar de novo</button><button class="btn" data-a="irInicio">Início</button></div></div>`;
 }
@@ -560,6 +906,8 @@ function fimSolo(){
 function render(){
   const telas = { inicio: telaInicio, criar: telaCriar, entrar: telaEntrar, treino: telaTreino, sala: telaSala, solo: telaSolo };
   app.innerHTML = (telas[tela] || telaInicio)();
+  document.body.classList.toggle("prova", emProva());
+  if (!emProva()) document.body.classList.remove("protegido");
   tick();
   if (tela === "sala" && S && S.estado === "fim" && S.eu && S.meu){
     if (histSala !== S.codigo){
@@ -581,6 +929,17 @@ function tick(){
     $("tTxt").textContent = r + " s";
     $("tFill").style.width = Math.round(100 * r / S.tempo_limite) + "%";
     $("tBox").classList.toggle("urg", r <= 5);
+  }
+  if (r !== null){
+    // contagem sonora nos 5 últimos segundos, para quem ainda não respondeu (e para a tela do host)
+    const chave = S.pos + ":" + (S.questao ? S.questao.id : "");
+    if (chave !== tiqueChave){ tiqueChave = chave; ultimoTique = null; }
+    const atento = S.sou_host || (S.eu && S.questao && S.questao.minha === null);
+    if (r !== ultimoTique){
+      if (atento && r > 0 && r <= 5){ som("tique"); if (r === 5) anunciar("Faltam 5 segundos"); }
+      if (atento && r === 0 && ultimoTique !== null){ som("fimTempo"); vibrar([200, 100, 200]); anunciar("O tempo acabou"); }
+      ultimoTique = r;
+    }
   }
   if (!S.sou_host && r === 0 && S.questao && S.questao.minha === null && app.querySelector(".alt:not([disabled])")) render();
   if (S.sou_host && autoRevelar && revelouPos !== S.pos && !ocupado){
@@ -605,7 +964,98 @@ async function atualizar(forcar){
   S = r.j;
   if (antes && (antes.estado !== S.estado || antes.pos !== S.pos)) window.scrollTo({ top: 0 });
   if (tela === "sala") render();
+  if (tela === "sala") eventosSala(antes, S);
 }
+/* sons, animações e avisos quando a sala muda de estado */
+function eventosSala(a, s){
+  if (!a || !s) return;
+  const idA = a.questao ? a.questao.id : -1, idS = s.questao ? s.questao.id : -1;
+  if (s.estado === "pergunta" && (a.estado !== "pergunta" || a.pos !== s.pos || idA !== idS)){
+    calar();
+    if (a.estado === "lobby") seqSala = 0;
+    const subiu = !!a.questao && a.questao.nivel !== s.questao.nivel;
+    splash(`Questão ${s.pos + 1} de ${s.total}`, s.questao, subiu);
+    return;
+  }
+  if (s.estado === "revelada" && a.estado !== "revelada"){
+    if (s.sou_host || !s.eu){ som("revelar"); anunciar("Resposta revelada: alternativa " + L(s.correta)); return; }
+    const m = s.questao.minha;
+    if (m !== null && m === s.correta){
+      seqSala++; som("certo"); vibrar(60); confete(seqSala >= 3 ? 160 : 90);
+      anunciar("Você acertou! Alternativa " + L(s.correta) + (seqSala >= 2 ? ". " + seqSala + " acertos seguidos" : ""));
+    } else {
+      seqSala = 0; som("errado"); vibrar([80, 60, 80]);
+      anunciar((m === null ? "Você não respondeu." : "Não foi dessa vez.") + " A certa era a alternativa " + L(s.correta));
+    }
+    render();   // a sequência 🔥 mudou
+    return;
+  }
+  if (s.estado === "fim" && a.estado !== "fim"){
+    calar(); som("vitoria"); confete(220);
+    const lider = s.placar.indexOf(Math.max(...s.placar));
+    anunciar("Fim do duelo! " + (Math.max(...s.placar) > 0 ? "Grupo " + CORES[lider] + " na liderança." : ""));
+  }
+}
+
+/* ---------------- modo prova: foco na tela durante a partida ---------------- */
+function emProva(){
+  if (tela === "sala") return !!(S && !S.sou_host && S.eu && (S.estado === "pergunta" || S.estado === "revelada"));
+  if (tela === "solo") return !!(solo && !solo.fim);
+  return false;
+}
+let ultimaInfr = 0, enviandoInfr = false, alertaPendente = null;
+async function infracao(tipo){
+  if (!emProva() || enviandoInfr || Date.now() - ultimaInfr < 4000) return;   // um evento só conta uma vez (blur + aba oculta chegam juntos)
+  ultimaInfr = Date.now(); enviandoInfr = true;
+  const r = tela === "solo" ? await api("solo_infracao", { tipo }) : await api("infracao", { codigo, tipo });
+  enviandoInfr = false;
+  if (!r.ok || r.j.ignorado) return;
+  if (tela === "solo"){ solo.alertas = r.j.alertas; solo.pen += r.j.perdeu || 0; }
+  else if (S && S.eu){ S.eu.alertas = r.j.alertas; }
+  alertaPendente = r.j;
+  if (!document.hidden) mostrarAlerta();
+  render();
+}
+function mostrarAlerta(){
+  const d = alertaPendente; if (!d) return;
+  alertaPendente = null;
+  const quem = tela === "solo" ? "Você perdeu" : "Seu grupo perdeu";
+  const ord = d.alertas + "º alerta";
+  $("alD").innerHTML = d.perdeu
+    ? `Você ${esc(d.motivo)} (${ord}). <b>${quem} ${fmt(d.perdeu)} de Aura.</b> Se acontecer de novo, perde ${fmt(d.proxima)}.`
+    : `Você ${esc(d.motivo)}. Este é o <b>${ord}</b>: por enquanto, só um aviso. Se acontecer de novo, ${tela === "solo" ? "você perde" : "seu grupo perde"} ${fmt(d.proxima)} de Aura.`;
+  $("modalAlerta").hidden = false;
+  som("alerta"); vibrar([300, 120, 300]);
+  setTimeout(() => $("alOk").focus(), 30);
+}
+$("alOk").onclick = () => { $("modalAlerta").hidden = true; };
+function proteger(on){ document.body.classList.toggle("protegido", on && emProva()); }
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden){ proteger(true); calar(); infracao("saiu"); }
+  else { if (document.hasFocus()) proteger(false); mostrarAlerta(); }
+});
+window.addEventListener("blur", () => {
+  if (!emProva()) return;
+  proteger(true);
+  // trocar de janela, abrir a ferramenta de recorte ou outro app: conta se a tela continuar sem foco
+  setTimeout(() => { if (!document.hasFocus()) infracao("saiu"); }, 1200);
+});
+window.addEventListener("focus", () => { proteger(false); mostrarAlerta(); });
+function tentouPrint(){
+  if (!emProva()) return;
+  try { if (navigator.clipboard) navigator.clipboard.writeText("Captura bloqueada durante a Aura Orgânica."); } catch(e){}
+  infracao("print");
+}
+document.addEventListener("keydown", e => {
+  if (!emProva()) return;
+  const k = (e.key || "").toLowerCase();
+  if (e.key === "PrintScreen" || (e.metaKey && e.shiftKey && ["3","4","5"].includes(k))){ e.preventDefault(); return tentouPrint(); }
+  if ((e.ctrlKey || e.metaKey) && ["p","s","u"].includes(k)){ e.preventDefault(); return infracao("atalho"); }
+  if ((e.ctrlKey || e.metaKey) && ["c","x","a"].includes(k)){ e.preventDefault(); toast("🔒 Copiar está bloqueado durante a partida."); }
+});
+document.addEventListener("keyup", e => { if (e.key === "PrintScreen") tentouPrint(); });
+["contextmenu", "copy", "cut", "dragstart"].forEach(ev => document.addEventListener(ev, e => { if (emProva()) e.preventDefault(); }));
+window.addEventListener("beforeprint", () => { if (emProva()) infracao("atalho"); });
 function iniciarPolling(){ pararPolling(); atualizar(true); pollTimer = setInterval(() => { if (!document.hidden) atualizar(false); }, 2000); }
 function pararPolling(){ clearInterval(pollTimer); pollTimer = null; }
 document.addEventListener("visibilitychange", () => { if (!document.hidden && pollTimer) atualizar(true); });
@@ -699,6 +1149,7 @@ const acoes = {
     ocupado = true;
     app.querySelectorAll(".alt").forEach(x => x.disabled = true);
     b.classList.add("sel");
+    som("marcar"); vibrar(30); anunciar("Você marcou a alternativa " + L(+b.dataset.i));
     const r = await api("responder", { codigo, escolha: +b.dataset.i });
     ocupado = false;
     if (!r.ok) toast("⚠️ " + r.msg);
@@ -707,7 +1158,7 @@ const acoes = {
   async ajudaSala(b){
     b.disabled = true;
     const r = await api("ajuda", { codigo });
-    if (!r.ok) toast("⚠️ " + r.msg);
+    if (!r.ok) toast("⚠️ " + r.msg); else { som("ajuda"); anunciar("Ajuda usada: duas alternativas erradas foram eliminadas"); }
     atualizar(true);
   },
   copiarLink(b){
@@ -717,6 +1168,9 @@ const acoes = {
   telaCheia(){ if (document.fullscreenElement) document.exitFullscreen(); else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen(); },
   zoom(b){ const z = $("zoom"), im = z.querySelector("img"); im.src = b.src; im.alt = b.alt; z.hidden = false; },
   abrirEnvio(){ abrirEnvio(tela === "solo" ? { tipo: "solo" } : { tipo: "sala", codigo: S.codigo }); },
+  ouvir(){ falar(falaAtual.q); },
+  ouvirRes(){ falar("Resolução. " + falaAtual.res); },
+  ver3d(){ abrir3D(molAtual); },
   autoavaliacao(){ if (window.GEPTEC) GEPTEC.autoavaliacao(); },
 
   /* treino */
@@ -727,29 +1181,35 @@ const acoes = {
     const r = await api("solo_iniciar", { qtd: cfgSolo.qtd, modo: cfgSolo.modo, parceiro_email: cfgSolo.parceiro_email });
     if (!r.ok){ b.disabled = false; b.textContent = "Começar treino"; return msg("mSolo", "⚠️ " + esc(r.msg)); }
     solo = { id: Date.now(), questoes: r.j.questoes, parceiro: r.j.parceiro, pos: 0, resp: null, elim: [], ajuda: false, pulos: 0,
-             acertos: 0, pontos: 0, respondidas: 0, fim: false, enviado: false, log: [] };
+             acertos: 0, pontos: 0, respondidas: 0, fim: false, enviado: false, log: [], det: [], seq: 0, alertas: 0, pen: 0, t0: Date.now() };
     ir("solo");
+    splash(`Questão 1 de ${solo.questoes.length}`, solo.questoes[0], false);
   },
   async soloResp(b){
     if (ocupado) return;
     ocupado = true; app.querySelectorAll(".alt").forEach(x => x.disabled = true);
     const i = +b.dataset.i;
+    som("marcar"); vibrar(30);
     const r = await api("solo_responder", { pos: solo.pos, escolha: i });
     ocupado = false;
     if (!r.ok){ toast("⚠️ " + r.msg); return render(); }
-    solo.resp = { escolha: i, correta: r.j.correta };
+    solo.resp = { escolha: i, correta: r.j.correta, res: r.j.resolucao || "", mol: r.j.mol_todas || null };
     solo.respondidas++;
-    if (r.j.acertou){ solo.acertos++; solo.pontos += r.j.pontos; }
     const q = solo.questoes[solo.pos];
+    solo.det.push({ tema: q.tema, nivel: q.nivel, acertou: !!r.j.acertou, tempo_ms: Date.now() - solo.t0 });
+    if (r.j.acertou){ solo.acertos++; solo.pontos += r.j.pontos; solo.seq++; }
+    else solo.seq = 0;
     solo.log.push(`Q${q.id + 1} (${q.tema}): marcou ${L(i)}, certa ${L(r.j.correta)} ${r.j.acertou ? "✔" : "✘"}`);
     render();
+    if (r.j.acertou){ som("certo"); vibrar(60); confete(solo.seq >= 3 ? 160 : 90); anunciar("Acertou! Alternativa " + L(i) + (solo.seq >= 2 ? ". " + solo.seq + " acertos seguidos" : "")); }
+    else { som("errado"); vibrar([80, 60, 80]); anunciar("Não foi dessa vez. A certa era a alternativa " + L(r.j.correta)); }
   },
   soloProx(){ avancarSolo(); },
   async soloAjuda(){
     if (ocupado) return; ocupado = true;
     const r = await api("solo_ajuda", { pos: solo.pos });
     ocupado = false;
-    if (!r.ok) toast("⚠️ " + r.msg); else { solo.ajuda = true; solo.elim = r.j.eliminadas; }
+    if (!r.ok) toast("⚠️ " + r.msg); else { solo.ajuda = true; solo.elim = r.j.eliminadas; som("ajuda"); anunciar("Duas alternativas erradas foram eliminadas"); }
     render();
   },
   async soloPular(){
@@ -763,12 +1223,16 @@ const acoes = {
   }
 };
 function avancarSolo(){
-  solo.pos++; solo.resp = null; solo.elim = [];
+  calar();
+  const ant = solo.questoes[solo.pos];
+  solo.pos++; solo.resp = null; solo.elim = []; solo.t0 = Date.now();
   if (solo.pos >= solo.questoes.length){
     solo.fim = true;
-    guardarHist({ tipo: "Treino " + (solo.parceiro ? "em dupla" : "individual"), acertos: solo.acertos, total: solo.respondidas, pontos: solo.pontos, data: new Date().toLocaleString("pt-BR") });
+    guardarHist({ tipo: "Treino " + (solo.parceiro ? "em dupla" : "individual"), acertos: solo.acertos, total: solo.respondidas, pontos: Math.max(0, solo.pontos - solo.pen), data: new Date().toLocaleString("pt-BR") });
   }
   render(); window.scrollTo({ top: 0 });
+  if (solo.fim){ som("vitoria"); confete(200); anunciar("Fim do treino! " + solo.acertos + " acertos."); }
+  else { const q = solo.questoes[solo.pos]; splash(`Questão ${solo.pos + 1} de ${solo.questoes.length}`, q, !!ant && ant.nivel !== q.nivel); }
 }
 
 app.addEventListener("click", e => {
@@ -784,7 +1248,7 @@ app.addEventListener("input", e => {
   try { e.target.setSelectionRange(p, p); } catch(x){}
 });
 $("zoom").onclick = () => { $("zoom").hidden = true; };
-document.addEventListener("keydown", e => { if (e.key === "Escape"){ $("zoom").hidden = true; $("modalEnvio").hidden = true; } });
+document.addEventListener("keydown", e => { if (e.key === "Escape"){ $("zoom").hidden = true; $("modalEnvio").hidden = true; $("modalAlerta").hidden = true; if (!$("modal3d").hidden) fechar3D(); } });
 
 /* ---------------- faixa GEPTEC, regras e autoavaliação ---------------- */
 function statsKit(){
@@ -806,7 +1270,9 @@ GEPTEC.init({
       { t: "🏠 Sala e código", html: "<ol><li>O <b>host</b> (professor ou mediador) cria a sala e mostra o <b>código de 6 caracteres</b>.</li><li>Cada aluno toca em <b>Entrar com código</b>, escolhe a cor do grupo e se joga <b>individual</b> ou <b>em dupla</b>.</li><li>O host inicia, revela as respostas e avança as questões.</li></ol>" },
       { t: "⚡ Pontuação (Aura)", html: "<ul><li>As questões valem de <b>10 a 10.000</b> de Aura, conforme o nível.</li><li>O grupo ganha o valor da questão × a <b>fração de membros que acertaram</b>. Quem não responde conta como erro.</li><li>Ganha o grupo com mais Aura no fim.</li></ul>" },
       { t: "🛟 Ajuda e pulos", html: "<ul><li>Cada grupo tem <b>1 ajuda</b> por partida: elimina 2 alternativas erradas para todo o grupo.</li><li>O host tem <b>3 pulos</b>: a questão pulada sai da partida.</li><li>No treino: 1 ajuda e 3 pulos.</li></ul>" },
-      { t: "📊 Suas respostas", html: "<ul><li>No fim, você <b>decide</b> se envia suas respostas para análise.</li><li>Só o que você confirmar vai para os gráficos do professor.</li><li>Em dupla, informe o e-mail da conta do(a) colega.</li></ul>" }
+      { t: "📊 Suas respostas", html: "<ul><li>No fim, você <b>decide</b> se envia suas respostas para análise.</li><li>Só o que você confirmar vai para os gráficos do professor.</li><li>Em dupla, informe o e-mail da conta do(a) colega.</li></ul>" },
+      { t: "🔒 Foco na tela", html: "<ul><li>Durante a partida, <b>não saia da tela do jogo</b>, não troque de aplicativo e não tire print.</li><li>1º alerta: só um aviso. 2º: o grupo perde <b>metade</b> da Aura da questão. Do 3º em diante: perde o <b>valor inteiro</b> a cada vez.</li><li>O host vê quantos alertas cada aluno recebeu.</li></ul>" },
+      { t: "🔊 Acessível e divertido", html: "<ul><li>Sons ao marcar, nos 5 últimos segundos e ao trocar de questão (botão 🔊 para silenciar).</li><li><b>🔈 Ouvir questão</b> lê o enunciado em voz alta; <b>🧊 Ver em 3D</b> gira as moléculas.</li><li>Depois de cada questão aparece a <b>💡 resolução</b>. Faça sequências 🔥 e ganhe conquistas 🏅!</li></ul>" }
     ],
     botao: "Entendi, vamos duelar! ⚗️"
   },

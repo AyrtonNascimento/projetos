@@ -117,7 +117,7 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}
       <div class="card c12"><h2>Distribuição do aproveitamento</h2><p class="d">Quantas partidas ficaram em cada faixa de % de acerto</p><div class="ch"><canvas id="gFaixas"></canvas></div></div>
 
       <div class="card c12"><h2>Partidas enviadas</h2><p class="d">As 3.000 mais recentes do filtro (a planilha CSV traz todas as respostas, uma por linha)</p>
-        <div class="tabwrap"><table><thead><tr><th>Data</th><th>Aluno</th><th>Escolaridade</th><th>Formato</th><th>Dupla com</th><th>Sala</th><th>Grupo</th><th>Acertos</th><th>%</th><th>Aura</th><th>Aura do grupo</th><th>Colocação</th></tr></thead><tbody id="tPart"></tbody></table></div></div>
+        <div class="tabwrap"><table><thead><tr><th>Data</th><th>Aluno</th><th>Escolaridade</th><th>Formato</th><th>Dupla com</th><th>Sala</th><th>Grupo</th><th>Acertos</th><th>%</th><th>Aura</th><th>Aura do grupo</th><th>Colocação</th><th>Alertas de tela</th></tr></thead><tbody id="tPart"></tbody></table></div></div>
     </div>
     <p class="nota" style="margin-top:12px">Só aparecem aqui as respostas que os alunos confirmaram enviar no fim da partida. <span id="gerado"></span></p>
   </div>
@@ -288,8 +288,8 @@ function desenhar(){
     const grupo = p.grupo === null ? "–" : `<span class="dot" style="background:${corGrupo(p.grupo)}"></span>${GRUPOS[p.grupo]}`;
     return `<tr><td>${esc(p.data)}</td><td>${esc(p.nome)}</td><td>${esc(p.escolaridade)}</td><td>${formato}</td><td>${esc(p.parceiro || "–")}</td>
       <td>${esc(p.sala_codigo || "–")}</td><td>${grupo}</td><td class="n">${p.acertos}/${p.total}</td><td class="n">${pct}%</td><td class="n">${fmt(p.pontos)}</td>
-      <td class="n">${p.aura_grupo === null ? "–" : fmt(p.aura_grupo)}</td><td class="n">${p.colocacao_grupo ? p.colocacao_grupo + "º" : "–"}</td></tr>`;
-  }).join("") || `<tr><td colspan="12" class="nota">Nenhuma partida enviada neste filtro.</td></tr>`;
+      <td class="n">${p.aura_grupo === null ? "–" : fmt(p.aura_grupo)}</td><td class="n">${p.colocacao_grupo ? p.colocacao_grupo + "º" : "–"}</td><td class="n">${p.infracoes ? "⚠️ " + p.infracoes : "–"}</td></tr>`;
+  }).join("") || `<tr><td colspan="13" class="nota">Nenhuma partida enviada neste filtro.</td></tr>`;
 }
 
 function distratores(){

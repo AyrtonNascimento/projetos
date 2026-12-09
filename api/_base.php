@@ -13,7 +13,7 @@ header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
 header('X-Content-Type-Options: nosniff');
 
-const SCHEMA_VERSAO = 5;
+const SCHEMA_VERSAO = 6;
 
 function responder(int $status, array $corpo): void {
     http_response_code($status);
@@ -270,8 +270,21 @@ function garantirEstrutura(PDO $pdo): void {
         CONSTRAINT fk_auraitem_res FOREIGN KEY (resultado_id) REFERENCES aura_resultados(id) ON DELETE CASCADE
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
 
+    // v6: alertas de "saiu da tela / print" e Aura perdida por isso (acrescenta as colunas se faltarem)
+    $colunas = [
+        ['aura_participantes', 'infracoes', 'TINYINT UNSIGNED NOT NULL DEFAULT 0'],
+        ['aura_participantes', 'penalidade', 'INT UNSIGNED NOT NULL DEFAULT 0'],
+        ['aura_resultados', 'infracoes', 'TINYINT UNSIGNED NOT NULL DEFAULT 0'],
+        ['aura_resultados', 'penalidade', 'INT UNSIGNED NOT NULL DEFAULT 0'],
+    ];
+    $existe = $pdo->prepare('SELECT COUNT(*) FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND COLUMN_NAME = ?');
+    foreach ($colunas as [$tab, $col, $def]) {
+        $existe->execute([$tab, $col]);
+        if (!(int)$existe->fetchColumn()) $pdo->exec("ALTER TABLE $tab ADD COLUMN $col $def");
+    }
+
     // conta do administrador
-    $email =mb_strtolower(trim((string)($s['ADMIN_EMAIL'] ?? '')));
+    $email = mb_strtolower(trim((string)($s['ADMIN_EMAIL'] ?? '')));
     if ($email !== '' && !empty($s['ADMIN_SENHA'])) {
         $st = $pdo->prepare('SELECT id, admin, senha_hash FROM usuarios WHERE email = ?');
         $st->execute([$email]);
