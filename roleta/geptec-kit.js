@@ -6,7 +6,8 @@
    Uso:
      <div id="gkBar"></div>   (onde a faixa com as logos deve aparecer)
      <script src="geptec-kit.js"></script>
-     GEPTEC.init({ jogo, cor, linhas:[[1,"Nome da linha"],...], regras:{...}, itens:[...], stats:()=>[[rótulo,valor]], detalhe:()=>texto })
+     GEPTEC.init({ jogo, cor, linhas:[[1,"Nome da linha"],...], regras:{...}, itens:[...], stats:()=>[[rótulo,valor]], detalhe:()=>texto,
+                   respostas:()=>["resposta 1", "resposta 2", ...] })   // respostas: lista do que o aluno respondeu, vai no e-mail
    A autoavaliação é enviada por e-mail via PHPMailer: ../enviar-email.php
    (raiz de projetos/, junto com PHPMailer/ e config.php). O destinatário e a
    senha SMTP ficam no config.php do servidor, nunca aqui.
@@ -244,6 +245,10 @@ function montarEnvio(){
   dados["O que aprendeu / quer melhorar"] = $("gkAprendi").value.trim() || "—";
   C.stats().forEach(([t,v]) => dados[t] = v);
   if (C.detalhe) dados["Detalhes do jogo"] = C.detalhe() || "—";
+  if (C.respostas){
+    const lista = (C.respostas() || []).filter(Boolean);
+    dados["Respostas do aluno"] = lista.length ? lista.map((t,i) => `${i+1}) ${t}`).join(" | ") : "nenhuma resposta registrada";
+  }
   return dados;
 }
 const textoResumo = d => Object.entries(d).filter(([k]) => !k.startsWith("_")).map(([k,v]) => `${k}: ${v}`).join("\n");

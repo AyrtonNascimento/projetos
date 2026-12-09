@@ -111,11 +111,11 @@ Object.assign(DEF,{
   c1:{nums:nums.filter(n=>n%3===1),mult:2,lbl:'2:1'},c2:{nums:nums.filter(n=>n%3===2),mult:2,lbl:'2:1'},c3:{nums:nums.filter(n=>n%3===0),mult:2,lbl:'2:1'}
 });
 
-let balance=1000,chip=5,bets={},stack=[],last={},hist=[],spinning=false;
+let balance=1000,chip=5,bets={},stack=[],last={},hist=[],jog=[],spinning=false;
 // estatísticas para a autoavaliação
 let st={giros:0,apostado:0,recebido:0,ganhos:0,maior:0,recomecos:0,tipos:{numero:0,duzcol:0,simples:0}};
-try{const s=JSON.parse(localStorage.getItem('roleta')||'null');if(s){balance=s.balance;hist=s.hist||[];if(s.st)st={...st,...s.st};}}catch(e){}
-const save=()=>{try{localStorage.setItem('roleta',JSON.stringify({balance,hist,st}))}catch(e){}};
+try{const s=JSON.parse(localStorage.getItem('roleta')||'null');if(s){balance=s.balance;hist=s.hist||[];jog=s.jog||[];if(s.st)st={...st,...s.st};}}catch(e){}
+const save=()=>{try{localStorage.setItem('roleta',JSON.stringify({balance,hist,st,jog}))}catch(e){}};
 
 // Monta a mesa
 const T=$('table');let html=`<button class="c zero" data-k="n0" style="grid-column:1">0</button>`;
@@ -154,7 +154,7 @@ $('undo').onclick=()=>{const p=stack.pop();if(!p)return;const[k,a]=p;bets[k]-=a;
 $('clear').onclick=()=>{balance+=total();bets={};stack=[];say('Apostas retiradas.');render()};
 $('dbl').onclick=()=>{Object.entries({...bets}).forEach(([k,a])=>place(k,a));render()};
 $('rep').onclick=()=>{Object.entries(last).forEach(([k,a])=>place(k,a));say('Apostas repetidas.');render()};
-$('reset').onclick=()=>{if(spinning)return;st.recomecos++;balance=1000;bets={};stack=[];hist=[];save();say('Novo jogo: 1000 fichas.');render()};
+$('reset').onclick=()=>{if(spinning)return;st.recomecos++;balance=1000;bets={};stack=[];hist=[];jog.push('— recomeçou com 1000 fichas —');jog=jog.slice(-80);save();say('Novo jogo: 1000 fichas.');render()};
 
 // Roda
 const cv=$('cv'),ctx=cv.getContext('2d');const STEP=Math.PI*2/37;
@@ -215,11 +215,20 @@ $('spin').onclick=()=>{
     draw();if(t<1)requestAnimationFrame(frame);else finish(res)};
   requestAnimationFrame(frame);
 };
+// registro de cada giro (vai no e-mail da autoavaliação)
+const NOME_APOSTA={c1:'1ª coluna',c2:'2ª coluna',c3:'3ª coluna'};
+function registrarGiro(n,placed,won){
+  const ap=Object.entries(bets).map(([k,a])=>`${a} em ${NOME_APOSTA[k]||DEF[k].lbl}${DEF[k].nums.includes(n)?' ✅':''}`).join(', ');
+  const cor=n===0?'verde':REDS.has(n)?'vermelho':'preto',res=won-placed;
+  jog.push(`Giro ${st.giros}: apostou ${ap} · saiu ${n} ${cor} · apostado ${placed}, recebido ${won}, resultado ${res>0?'+':''}${res}`);
+  jog=jog.slice(-80);
+}
 function finish(n){
   let won=0;const placed=total();
   for(const[k,a]of Object.entries(bets))if(DEF[k].nums.includes(n))won+=a+a*DEF[k].mult;
   st.giros++;st.apostado+=placed;st.recebido+=won;if(won){st.ganhos++;st.maior=Math.max(st.maior,won-placed)}
   for(const k of Object.keys(bets)){const m=DEF[k].mult;st.tipos[m===35?'numero':m===2?'duzcol':'simples']++}
+  registrarGiro(n,placed,won);
   balance+=won;hist.unshift(n);hist=hist.slice(0,30);last=bets;bets={};stack=[];spinning=false;
   const cname=n===0?'verde':REDS.has(n)?'vermelho':'preto';
   if(won)say(`Deu ${n} ${cname}! Você ganhou ${won.toLocaleString('pt-BR')} (lucro ${(won-placed).toLocaleString('pt-BR')}).`,'win');
@@ -266,7 +275,8 @@ GEPTEC.init({
     ['Total apostado',fmt(st.apostado)],['Total recebido',fmt(st.recebido)],['Resultado',(res>0?'+':'')+fmt(res)],
     ['Retorno por 100 apostadas',st.apostado?(st.recebido/st.apostado*100).toFixed(1):'—'],['Maior lucro num giro',fmt(st.maior)],
     ['Apostas em número',st.tipos.numero],['Apostas em dúzia/coluna',st.tipos.duzcol],['Apostas simples (1:1)',st.tipos.simples],['Recomeços',st.recomecos]]},
-  detalhe:()=>hist.length?'Últimos resultados: '+hist.slice(0,30).join(', '):'nenhum giro'
+  detalhe:()=>hist.length?'Últimos resultados: '+hist.slice(0,30).join(', '):'nenhum giro',
+  respostas:()=>jog
 });
 }
 </script>

@@ -1061,9 +1061,12 @@ function confete(n=70){
    PROGRESSO (XP salvo no navegador)
    ========================================================= */
 const KEY = "labquim_progresso_v2";
-let P = { xp:0, vistos:[], previsoes:{}, bancadas:[], escada:false, fogoRecorde:0 };
+let P = { xp:0, vistos:[], previsoes:{}, bancadas:[], escada:false, fogoRecorde:0, respostas:[] };
 try { Object.assign(P, JSON.parse(localStorage.getItem(KEY)) || {}); } catch(e) {}
 const salvar = () => { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch(e) {} };
+// registro das respostas do aluno (vai no e-mail da autoavaliação)
+const registrar = txt => { if (!Array.isArray(P.respostas)) P.respostas = []; P.respostas.push(txt); P.respostas = P.respostas.slice(-150); salvar(); };
+const simNao = v => v === "Sim" ? "pode aquecer" : "não pode aquecer";
 
 function nivelDe(xp){ let n = NIVEIS[0]; NIVEIS.forEach(l => { if (xp >= l.min) n = l; }); return n; }
 function ganharXP(qtd, motivo){
@@ -1256,6 +1259,7 @@ function motivoFogo(m){
 function prever(escolha){
   const certo = escolha === atual.aquece;
   P.previsoes[atual.id] = certo; salvar();
+  registrar(`Previsão – ${atual.nome}: respondeu "${simNao(escolha)}" ${certo ? "✅" : `❌ (correto: ${simNao(atual.aquece)})`}`);
   if (certo){ ganharXP(5, "pela previsão certa"); confete(30); }
   else toast("💡 Previsão registrada. Leia o porquê!");
   renderFicha(); renderGrid();
@@ -1377,6 +1381,9 @@ function conferirBancada(){
   const c = CENARIOS[B.idx];
   const acertos = [...B.sel].filter(id => id in c.certos).length;
   const perfeito = acertos === Object.keys(c.certos).length && B.sel.size === acertos;
+  const nomes = ids => ids.map(id => byId(id).nome).join(", ") || "nenhum";
+  const faltou = Object.keys(c.certos).filter(id => !B.sel.has(id));
+  registrar(`Bancada – ${c.titulo}: escolheu ${nomes([...B.sel])} ${perfeito ? "✅" : `❌ (${acertos}/${Object.keys(c.certos).length} certos; faltou: ${nomes(faltou)}; sobrou: ${nomes([...B.sel].filter(id => !(id in c.certos)))})`}`);
   if (perfeito){
     confete();
     if (!P.bancadas.includes(c.id)){ P.bancadas.push(c.id); salvar(); ganharXP(15, `pela missão: ${c.titulo}`); }
@@ -1433,6 +1440,8 @@ function renderEscada(){
 function conferirEscada(){
   E.conferido = true;
   const ok = E.ordem.every((id,i) => id === ESCADA[i].id);
+  const ordem = ids => ids.map(id => byId(id).nome).join(" < ");
+  registrar(`Escada da Precisão: ordenou ${ordem(E.ordem)} ${ok ? "✅" : `❌ (correto: ${ordem(ESCADA.map(x => x.id))})`}`);
   if (ok){ confete(); if (!P.escada){ P.escada = true; salvar(); ganharXP(20, "pela Escada da Precisão"); } }
   renderEscada();
 }
@@ -1474,6 +1483,7 @@ function renderFogo(){
 function responderFogo(r){
   const m = F.fila[F.i]; F.resp = r === m.aquece;
   if (F.resp) F.pontos++;
+  registrar(`Vai ao Fogo – ${m.nome}: respondeu "${simNao(r)}" ${F.resp ? "✅" : `❌ (correto: ${simNao(m.aquece)})`}`);
   renderFogo();
 }
 function fimFogo(){
@@ -1710,7 +1720,8 @@ function iniciarGeptec(){
       const erradas = Object.entries(P.previsoes).filter(([,v]) => !v).map(([id]) => nome(id));
       const missoes = P.bancadas.map(id => (CENARIOS.find(c => c.id === id) || {}).titulo || id);
       return `Missões concluídas: ${missoes.join(", ") || "nenhuma"} | Previsões erradas: ${erradas.join(", ") || "nenhuma"}`;
-    }
+    },
+    respostas: () => P.respostas || []
   });
 }
 </script>

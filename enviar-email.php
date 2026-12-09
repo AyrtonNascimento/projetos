@@ -49,7 +49,7 @@ if (is_file($trava) && time() - (int)@filemtime($trava) < 30) {
 }
 
 // ---------- Leitura e validação ----------
-$bruto = file_get_contents('php://input', false, null, 0, 60000);
+$bruto = file_get_contents('php://input', false, null, 0, 200000);
 $dados = json_decode($bruto ?: '', true);
 if (!is_array($dados)) responder(400, false, 'Dados inválidos.');
 if (!empty($dados['_honey'])) responder(200, true, 'OK'); // robô: finge sucesso
@@ -71,7 +71,7 @@ foreach ($dados as $campo => $valor) {
     $campo = (string)$campo;
     if (str_starts_with($campo, '_') || is_array($valor) || $campo === 'Linhas de Pesquisa') continue;
     if (++$n > 80) break;
-    $valor = mb_substr((string)$valor, 0, 4000);
+    $valor = mb_substr((string)$valor, 0, 20000);
     if (str_contains($valor, ' | ')) $valor = str_replace(' | ', "\n", $valor);
     $bg = $n % 2 ? '#f3f6fb' : '#ffffff';
     $linhas .= "<tr style='background:$bg'><th align='left' valign='top' style='padding:8px 10px;color:#0d3b66;width:42%'>"

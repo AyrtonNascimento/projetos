@@ -1137,6 +1137,10 @@ function diagnose(exp, z){
   return "";
 }
 
+// textos das respostas para o e-mail da autoavaliação
+function distTxt(d){ const s = ORDER.filter(id => d[id] > 0).map(id => id + sup(d[id])).join(" "); return s || "(vazia)"; }
+function qTxt(o){ return `n=${o.n}, ℓ=${o.l}, mℓ=${signed(o.m)}, ms=${spinTxt(o.s)}`; }
+
 function verify(){
   if (state.graded){ spin(); return; }
   const a = state.answers;
@@ -1164,7 +1168,12 @@ function verify(){
   if (allOK && !state.revealed){ state.perfect++; state.streak++; } else state.streak = 0;
   state.bestStreak = Math.max(state.bestStreak, state.streak);
   state.hist.push({ z, simbolo:state.target.symbol, nome:state.target.name, nivel:state.level, pts,
-    distribuicao:distOK, familia:famOK, quanticos:qCount, perfeito:allOK, dicas:state.hints, resolucao:state.revealed });
+    distribuicao:distOK, familia:famOK, quanticos:qCount, perfeito:allOK, dicas:state.hints, resolucao:state.revealed,
+    resp: {
+      dist: distTxt(state.user), distCerta: distTxt(exp),
+      fam: FAMILIES[a.family] ? FAMILIES[a.family].label : a.family, famCerta: FAMILIES[fam].label,
+      q: qTxt(a), qCerto: qTxt(q), qOK
+    } });
   renderScore(true);
 
   // marcações visuais
@@ -1557,7 +1566,15 @@ function montarEnvio(){
     "Dicas usadas": r.dicas,
     "Resoluções vistas antes de verificar": r.resol,
     "Níveis jogados": r.niveis,
-    "Rodadas (detalhe)": state.hist.map((h,i) => `${i+1}) ${h.nome} (${h.simbolo}, Z=${h.z}, nível ${h.nivel}): ${h.pts} pts${h.perfeito ? " – perfeita" : ""}${h.dicas ? `, ${h.dicas} dica(s)` : ""}${h.resolucao ? ", viu resolução" : ""}`).join(" | ") || "nenhuma rodada concluída"
+    "Rodadas (detalhe)": state.hist.map((h,i) => `${i+1}) ${h.nome} (${h.simbolo}, Z=${h.z}, nível ${h.nivel}): ${h.pts} pts${h.perfeito ? " – perfeita" : ""}${h.dicas ? `, ${h.dicas} dica(s)` : ""}${h.resolucao ? ", viu resolução" : ""}`).join(" | ") || "nenhuma rodada concluída",
+    "Respostas do aluno (rodada a rodada)": state.hist.map((h,i) => {
+      const r = h.resp; if (!r) return `${i+1}) ${h.nome}: respostas não registradas`;
+      const ok = v => v ? "✅" : "❌";
+      return `${i+1}) ${h.nome} (${h.simbolo}, Z=${h.z})` +
+        ` · Distribuição ${ok(h.distribuicao)}: ${r.dist}${h.distribuicao ? "" : ` (correta: ${r.distCerta})`}` +
+        ` · Família ${ok(h.familia)}: ${r.fam}${h.familia ? "" : ` (correta: ${r.famCerta})`}` +
+        ` · Nº quânticos ${h.quanticos}/4: ${r.q}${h.quanticos === 4 ? "" : ` (corretos: ${r.qCerto})`}`;
+    }).join(" | ") || "nenhuma rodada concluída"
   });
   return dados;
 }
