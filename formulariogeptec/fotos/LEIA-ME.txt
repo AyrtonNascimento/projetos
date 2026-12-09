@@ -1,0 +1,7 @@
+Fotos da equipe do GEPTEC
+-------------------------
+1. Coloque aqui a foto de cada pessoa (quadrada, cerca de 400 x 400 px, .jpg).
+   Use nomes simples, sem acento nem espaço: ex. ayrton.jpg, elane.jpg
+2. Abra ../dados.js e, no membro correspondente, escreva:
+      foto: "fotos/ayrton.jpg",
+3. Sem foto, a página mostra um círculo com as iniciais.

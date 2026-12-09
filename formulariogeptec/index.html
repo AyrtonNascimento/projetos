@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GEPTEC · Grupo de Estudos e Pesquisas em Tecnologia, Educação e Ciência</title>
+<meta name="description" content="GEPTEC – IFAL Campus Batalha: linhas de pesquisa, equipe, publicações e produção científica do grupo.">
+<link rel="icon" href="geptec-circulo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="geptec-site.css?v=20261209a">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<header class="inst">
+  <div class="wrap">
+    <img src="ifal-horizontal.png" alt="Instituto Federal de Alagoas">
+    <img src="geptec-horizontal.png" alt="GEPTEC – IFAL Campus Batalha">
+    <nav aria-label="Seções">
+      <a href="#sobre">Sobre</a>
+      <a href="#linhas">Linhas</a>
+      <a href="#equipe">Equipe</a>
+      <a href="#producao">Produção</a>
+      <a href="#publicacoes">Publicações</a>
+      <a href="formulario.html" class="cta">Participar →</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero" id="sobre">
+  <div class="wrap">
+    <div>
+      <small id="h-inst"></small>
+      <h1><span id="h-sigla" style="font-size:1em;margin:0;display:inline"></span><span id="h-nome"></span></h1>
+      <p id="h-obj"></p>
+      <div class="selos" id="h-selos" style="margin-bottom:20px" aria-label="Linhas de Pesquisa"></div>
+      <div class="acoes">
+        <a class="btn pri" href="formulario.html">Escolher minha linha de pesquisa →</a>
+        <a class="btn ghost" href="#linhas">Conhecer as linhas</a>
+      </div>
+    </div>
+    <img class="logo" src="geptec-horizontal.png" alt="">
+  </div>
+</div>
+
+<main class="wrap">
+
+  <section aria-labelledby="t-num">
+    <div class="tit"><div><h2 id="t-num">O grupo em números</h2><p id="num-sub"></p></div></div>
+    <div class="kpis" id="kpis"></div>
+  </section>
+
+  <section id="linhas" aria-labelledby="t-lin">
+    <div class="tit"><div><h2 id="t-lin">Linhas de Pesquisa</h2><p>Cada projeto do GEPTEC se vincula a uma ou mais destas cinco linhas.</p></div></div>
+    <div class="linhas" id="lista-linhas"></div>
+  </section>
+
+  <section id="equipe" aria-labelledby="t-eq">
+    <div class="tit"><div><h2 id="t-eq">Equipe</h2><p>Pesquisadoras e pesquisadores do grupo, com currículo Lattes e ORCID.</p></div></div>
+    <div class="equipe" id="lista-equipe"></div>
+  </section>
+
+  <section id="producao" aria-labelledby="t-prod">
+    <div class="tit"><div><h2 id="t-prod">Produção ao longo dos anos</h2><p>Os gráficos são calculados a partir das publicações cadastradas. Use os filtros para olhar uma linha ou um tipo de produção.</p></div></div>
+    <div class="filtros" role="group" aria-label="Filtros dos gráficos">
+      <label for="f-linha">Linha</label>
+      <select id="f-linha"><option value="">Todas as linhas</option></select>
+      <label for="f-tipo">Tipo</label>
+      <select id="f-tipo"><option value="">Todos os tipos</option></select>
+    </div>
+    <div class="grid">
+      <div class="card c7">
+        <div class="hd"><div><h3>Produções por ano</h3><p class="d" id="d-ano">Total de produções em cada ano</p></div><button class="btn sm" data-tab="ano">Tabela</button></div>
+        <div class="ch" id="g-ano"></div>
+      </div>
+      <div class="card c5">
+        <div class="hd"><div><h3>Total por linha de pesquisa</h3><p class="d">Uma produção pode contar em mais de uma linha</p></div><button class="btn sm" data-tab="linha">Tabela</button></div>
+        <div class="ch" id="g-linha"></div>
+      </div>
+      <div class="card c7">
+        <div class="hd"><div><h3>Cada linha ao longo dos anos</h3><p class="d">Produções por ano, separadas por linha</p></div><button class="btn sm" data-tab="linhasAno">Tabela</button></div>
+        <div class="ch" id="g-linhasAno"></div>
+      </div>
+      <div class="card c5">
+        <div class="hd"><div><h3>Produções por tipo</h3><p class="d">Artigos, livros, anais, trabalhos técnicos…</p></div><button class="btn sm" data-tab="tipo">Tabela</button></div>
+        <div class="ch" id="g-tipo"></div>
+      </div>
+      <div class="card c12">
+        <div class="hd"><div><h3>Indicadores do grupo na criação</h3><p class="d" id="d-ind"></p></div><button class="btn sm" data-tab="ind">Tabela</button></div>
+        <div class="ch baixo" id="g-ind"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="publicacoes" aria-labelledby="t-pub">
+    <div class="tit">
+      <div><h2 id="t-pub">Publicações por linha de pesquisa</h2><p>Artigos, livros, capítulos, trabalhos em anais e dissertações da equipe, levantados no <a href="https://openalex.org" target="_blank" rel="noopener">OpenAlex</a> e separados por linha de pesquisa.</p></div>
+      <span class="contador" id="pub-cont" aria-live="polite"></span>
+    </div>
+    <div class="filtros" role="group" aria-label="Filtros das publicações">
+      <label for="p-linha">Linha</label>
+      <select id="p-linha"><option value="">Todas as linhas</option></select>
+      <label for="p-tipo">Tipo</label>
+      <select id="p-tipo"><option value="">Todos os tipos</option></select>
+      <label for="p-ano">Ano</label>
+      <select id="p-ano"><option value="">Todos</option></select>
+      <label for="p-busca" class="sr">Buscar</label>
+      <input id="p-busca" type="search" placeholder="Buscar título, autor ou revista…">
+    </div>
+    <div class="pubs" id="lista-pubs"></div>
+  </section>
+
+  <div class="chamada">
+    <div>
+      <h2>Quer pesquisar com o GEPTEC?</h2>
+      <p>Escolha a(s) linha(s) de pesquisa que combinam com você e envie seu interesse.</p>
+    </div>
+    <a class="btn" href="formulario.html">Ir para o formulário →</a>
+  </div>
+</main>
+
+<footer class="rod">
+  <div class="wrap">
+    <span id="rod-nome"></span>
+    <span>Instituto Federal de Alagoas · Campus Batalha</span>
+  </div>
+</footer>
+
+<script src="dados.js?v=20261209b"></script>
+<script>
+(() => {
+"use strict";
+const G = window.GEPTEC;
+const $ = (s) => document.querySelector(s);
+const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+const urlSegura = (u) => /^https?:\/\//i.test(String(u || "").trim()) ? String(u).trim() : "";
+const css = getComputedStyle(document.documentElement);
+const cor = (v) => css.getPropertyValue(v).trim();
+const corLinha = (n) => cor("--l" + n);
+const LINHAS = G.linhas;
+const nomeLinha = (n) => (LINHAS.find((l) => l.n === n) || {}).nome || "";
+const selo = (n, curto) => `<span class="selo" style="--c:var(--l${n})"><i></i>Linha ${n}${curto ? "" : " – " + esc(nomeLinha(n))}</span>`;
+
+/* publicações limpas */
+const PUBS = (G.publicacoes || [])
+  .filter((p) => p && Number.isFinite(+p.ano))
+  .map((p) => ({ ...p, ano: +p.ano, tipo: p.tipo || "Outro", linhas: (p.linhas || []).map(Number).filter((n) => n >= 1 && n <= 5) }))
+  .sort((a, b) => b.ano - a.ano || String(a.titulo).localeCompare(String(b.titulo)));
+const TIPOS = [...new Set([...(G.tipos || []), ...PUBS.map((p) => p.tipo)])];
+
+/* ---------- topo ---------- */
+$("#h-inst").textContent = G.instituicao;
+$("#h-sigla").textContent = G.nome;
+$("#h-nome").textContent = G.nomeCompleto;
+$("#h-obj").textContent = G.objetivo;
+$("#h-selos").innerHTML = LINHAS.map((l) => selo(l.n)).join("");
+$("#rod-nome").textContent = `${G.nome} – ${G.nomeCompleto}`;
+
+/* ---------- números ---------- */
+const ind = Object.fromEntries(G.indicadores.itens);
+const doutores = G.membros.filter((m) => /dout/i.test(m.titulacao)).length;
+const kpis = [
+  [G.membros.length, "Pesquisadores", `${doutores} doutores`],
+  [LINHAS.length, "Linhas de pesquisa", "interdisciplinares"],
+  [ind["Artigos em periódicos (ISSN)"], "Artigos", "em periódicos com ISSN*"],
+  [ind["Trabalhos em anais de eventos"], "Trabalhos em anais", "de eventos científicos*"],
+  [ind["Livros e capítulos"], "Livros e capítulos", "publicados*"],
+  [PUBS.length, "Produções no OpenAlex", "ligadas às 5 linhas"],
+];
+$("#kpis").innerHTML = kpis.map(([v, t, s]) => `<div class="kpi"><span>${esc(t)}</span><b>${esc(v)}</b><small>${esc(s)}</small></div>`).join("");
+$("#num-sub").textContent = `* Indicadores do Anexo I: ${G.indicadores.periodo}.`;
+
+/* ---------- linhas ---------- */
+const contaLinha = (n) => PUBS.filter((p) => p.linhas.includes(n)).length;
+$("#lista-linhas").innerHTML = LINHAS.map((l) => {
+  const pesq = G.membros.filter((m) => (m.linhas || []).includes(l.n)).length;
+  return `<article class="linha" style="--c:var(--l${l.n})">
+    <header><div class="ic" aria-hidden="true">${esc(l.icone || "")}</div>
+      <div><div class="num">Linha ${l.n}</div><h3>${esc(l.nome)}</h3></div></header>
+    <p>${esc(l.desc)}</p>
+    <div class="meta"><span><b>${contaLinha(l.n)}</b> publicações</span><span><b>${pesq}</b> pesquisadores</span></div>
+    <div class="spark" id="spark-${l.n}" aria-hidden="true"></div>
+    <footer>
+      <a class="btn sm" href="#publicacoes" data-verlinha="${l.n}">Ver publicações</a>
+      <a class="btn sm pri" href="formulario.html?linha=${l.n}">Participar desta linha</a>
+    </footer>
+  </article>`;
+}).join("");
+document.querySelectorAll("[data-verlinha]").forEach((a) => a.addEventListener("click", () => {
+  $("#p-linha").value = a.dataset.verlinha; desenharPubs();
+}));
+
+/* ---------- equipe ---------- */
+const iniciais = (n) => n.split(/\s+/).filter((p) => p.length > 2 || /^[A-ZÁÉÍÓÚ]/.test(p)).map((p) => p[0]).filter((c) => /[A-ZÁÉÍÓÚÂÊÔ]/.test(c));
+const ini = (n) => { const i = iniciais(n); return (i[0] || "") + (i.length > 1 ? i[i.length - 1] : ""); };
+const orcidUrl = (o) => { const c = String(o || "").trim().replace(/^https?:\/\/orcid\.org\//i, ""); return /^\d{4}-\d{4}-\d{4}-\d{3}[\dX]$/i.test(c) ? "https://orcid.org/" + c : ""; };
+$("#lista-equipe").innerHTML = G.membros.map((m) => {
+  const foto = String(m.foto || "").trim();
+  const imgIni = `<div class="foto ini" aria-hidden="true">${esc(ini(m.nome))}</div>`;
+  const img = foto ? `<img class="foto" src="${esc(foto)}" alt="Foto de ${esc(m.nome)}" loading="lazy" data-ini="${esc(ini(m.nome))}">` : imgIni;
+  const lat = urlSegura(m.lattes), orc = orcidUrl(m.orcid);
+  const lk = (url, cls, bd, txt) => url
+    ? `<a class="lk ${cls}" href="${esc(url)}" target="_blank" rel="noopener"><span class="bd">${bd}</span>${txt}</a>`
+    : `<span class="lk ${cls} vazio" title="Link ainda não cadastrado"><span class="bd">${bd}</span>${txt}</span>`;
+  return `<article class="membro">
+    ${img}
+    <span class="papel">${esc(m.papel)}</span>
+    <h3>${esc(m.nome)}</h3>
+    <span class="inst-m">${esc(m.titulacao)} · ${esc(m.instituicao)}</span>
+    ${(m.linhas || []).length ? `<div class="selos">${m.linhas.map((n) => selo(n, true)).join("")}</div>` : ""}
+    <div class="links">${lk(lat, "lattes", "L", "Lattes")}${lk(orc, "orcid", "iD", "ORCID")}</div>
+  </article>`;
+}).join("");
+document.querySelectorAll("img.foto").forEach((im) => im.addEventListener("error", () => {
+  const d = document.createElement("div"); d.className = "foto ini"; d.textContent = im.dataset.ini; d.setAttribute("aria-hidden", "true"); im.replaceWith(d);
+}));
+
+/* ---------- filtros ---------- */
+const opc = (sel, itens) => { sel.insertAdjacentHTML("beforeend", itens.map(([v, t]) => `<option value="${esc(v)}">${esc(t)}</option>`).join("")); };
+const opLinhas = LINHAS.map((l) => [l.n, `Linha ${l.n} – ${l.nome}`]);
+opc($("#f-linha"), opLinhas); opc($("#p-linha"), opLinhas);
+opc($("#f-tipo"), TIPOS.map((t) => [t, t])); opc($("#p-tipo"), TIPOS.map((t) => [t, t]));
+opc($("#p-ano"), [...new Set(PUBS.map((p) => p.ano))].sort((a, b) => b - a).map((a) => [a, a]));
+
+/* ---------- gráficos ---------- */
+const TXT = cor("--text-secondary"), TXT1 = cor("--text-primary"), GRADE = cor("--line"), NAVY = cor("--navy"), SURF = cor("--surface-1");
+if (window.Chart) {
+  Chart.defaults.font.family = "'Nunito','Segoe UI',system-ui,sans-serif";
+  Chart.defaults.font.weight = 700;
+  Chart.defaults.color = TXT;
+  Chart.defaults.plugins.tooltip.backgroundColor = "#191919";
+  Chart.defaults.plugins.tooltip.padding = 10;
+  Chart.defaults.plugins.tooltip.cornerRadius = 8;
+}
+/* valor escrito na ponta das barras horizontais (cor de texto, não da série) */
+const rotuloPonta = { id: "rotuloPonta", afterDatasetsDraw(ch) {
+  if (ch.options.indexAxis !== "y") return;
+  const { ctx } = ch; ctx.save(); ctx.fillStyle = TXT1; ctx.font = "800 12px Nunito, sans-serif"; ctx.textBaseline = "middle";
+  ch.getDatasetMeta(0).data.forEach((bar, i) => { const v = ch.data.datasets[0].data[i]; ctx.fillText(String(v), bar.x + 6, bar.y); });
+  ctx.restore();
+} };
+const eixos = (horiz) => ({
+  x: { grid: { display: !!horiz, color: GRADE }, border: { display: false }, ticks: horiz ? { precision: 0 } : {}, beginAtZero: true, grace: horiz ? "12%" : 0 },
+  y: { grid: { display: !horiz, color: GRADE }, border: { display: false }, ticks: horiz ? { autoSkip: false } : { precision: 0 }, beginAtZero: true },
+});
+const graficos = {}, tabelas = {}, modoTabela = {};
+function montar(chave, cfg, tabela, vazioMsg) {
+  const box = $("#g-" + chave);
+  tabelas[chave] = tabela;
+  if (graficos[chave]) { graficos[chave].destroy(); delete graficos[chave]; }
+  if (modoTabela[chave]) {
+    const [cab, linhas] = tabela;
+    box.innerHTML = `<div class="tabela"><table><thead><tr>${cab.map((c, i) => `<th class="${i ? "n" : ""}">${esc(c)}</th>`).join("")}</tr></thead><tbody>${
+      linhas.length ? linhas.map((l) => `<tr>${l.map((c, i) => `<td class="${i ? "n" : ""}">${esc(c)}</td>`).join("")}</tr>`).join("") : `<tr><td colspan="${cab.length}">Sem dados.</td></tr>`
+    }</tbody></table></div>`;
+    return;
+  }
+  if (vazioMsg) { box.innerHTML = `<div class="vazio-graf">${vazioMsg}</div>`; return; }
+  if (!window.Chart) { box.innerHTML = `<div class="vazio-graf">Não foi possível carregar os gráficos (sem internet?). Use o botão “Tabela”.</div>`; return; }
+  const { rotulo, ...config } = cfg;
+  box.innerHTML = `<canvas role="img" aria-label="${esc(rotulo || "")}"></canvas>`;
+  graficos[chave] = new Chart(box.firstChild, config);
+}
+document.querySelectorAll("[data-tab]").forEach((b) => b.addEventListener("click", () => {
+  const k = b.dataset.tab; modoTabela[k] = !modoTabela[k];
+  b.textContent = modoTabela[k] ? "Gráfico" : "Tabela"; b.setAttribute("aria-pressed", modoTabela[k]);
+  desenharGraficos();
+}));
+
+const VAZIO = `<b>Nenhuma produção cadastrada ainda.</b>Acrescente as publicações em <code>dados.js</code> e este gráfico aparece sozinho.`;
+const VAZIO_FILTRO = `<b>Nada com esses filtros.</b>Escolha outra linha ou outro tipo.`;
+function faixaAnos(lista) {
+  if (!lista.length) return [];
+  const min = Math.min(...lista.map((p) => p.ano)), max = Math.max(new Date().getFullYear(), ...lista.map((p) => p.ano));
+  return Array.from({ length: max - min + 1 }, (_, i) => min + i);
+}
+const barra = (cores) => ({ backgroundColor: cores, borderRadius: 4, borderSkipped: "start", borderColor: SURF, borderWidth: 0, maxBarThickness: 38, categoryPercentage: .8, barPercentage: .9 });
+
+function desenharGraficos() {
+  const fl = +$("#f-linha").value || 0, ft = $("#f-tipo").value;
+  const sel = PUBS.filter((p) => (!fl || p.linhas.includes(fl)) && (!ft || p.tipo === ft));
+  const msgVazio = !PUBS.length ? VAZIO : (!sel.length ? VAZIO_FILTRO : "");
+  const anos = faixaAnos(PUBS.length ? PUBS : []);
+  const filtroTxt = [fl ? `Linha ${fl}` : "", ft].filter(Boolean).join(" · ");
+  $("#d-ano").textContent = "Total de produções em cada ano" + (filtroTxt ? ` (${filtroTxt})` : "");
+
+  // 1. por ano
+  const porAno = anos.map((a) => sel.filter((p) => p.ano === a).length);
+  const corAno = fl ? corLinha(fl) : NAVY;
+  montar("ano", {
+    type: "bar", rotulo: "Produções por ano",
+    data: { labels: anos, datasets: [{ label: "Produções", data: porAno, ...barra(corAno) }] },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: eixos(false) },
+  }, [["Ano", "Produções"], anos.map((a, i) => [a, porAno[i]])], msgVazio);
+
+  // 2. total por linha (filtro de tipo)
+  const selT = PUBS.filter((p) => !ft || p.tipo === ft);
+  const totLinha = LINHAS.map((l) => selT.filter((p) => p.linhas.includes(l.n)).length);
+  montar("linha", {
+    type: "bar", rotulo: "Total de produções por linha de pesquisa", plugins: [rotuloPonta],
+    data: { labels: LINHAS.map((l) => `Linha ${l.n}`), datasets: [{ label: "Produções", data: totLinha,
+      ...barra(LINHAS.map((l) => (!fl || fl === l.n) ? corLinha(l.n) : "#d5dbe3")) }] },
+    options: { indexAxis: "y", responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false },
+      tooltip: { callbacks: { title: (it) => `Linha ${LINHAS[it[0].dataIndex].n} – ${LINHAS[it[0].dataIndex].nome}` } } }, scales: eixos(true) },
+  }, [["Linha", "Produções"], LINHAS.map((l, i) => [`Linha ${l.n} – ${l.nome}`, totLinha[i]])], !PUBS.length ? VAZIO : (!selT.length ? VAZIO_FILTRO : ""));
+
+  // 3. cada linha ao longo dos anos (a cor segue a linha; o filtro só esconde as outras)
+  const series = LINHAS.filter((l) => !fl || fl === l.n).map((l) => ({
+    label: `Linha ${l.n}`, data: anos.map((a) => selT.filter((p) => p.ano === a && p.linhas.includes(l.n)).length),
+    borderColor: corLinha(l.n), backgroundColor: corLinha(l.n), borderWidth: 2, pointRadius: 4, pointHoverRadius: 6,
+    pointBorderColor: SURF, pointBorderWidth: 2, tension: 0,
+  }));
+  montar("linhasAno", {
+    type: "line", rotulo: "Produções por ano em cada linha de pesquisa",
+    data: { labels: anos, datasets: series },
+    options: { responsive: true, maintainAspectRatio: false, interaction: { mode: "index", intersect: false },
+      plugins: { legend: { display: series.length > 1, position: "bottom", labels: { usePointStyle: true, pointStyle: "circle", boxWidth: 8, color: TXT1 } },
+        tooltip: { callbacks: { label: (c) => ` ${c.dataset.label} – ${nomeLinha(+c.dataset.label.split(" ")[1])}: ${c.parsed.y}` } } },
+      scales: eixos(false) },
+  }, [["Ano", ...series.map((s) => s.label)], anos.map((a, i) => [a, ...series.map((s) => s.data[i])])], !PUBS.length ? VAZIO : (!selT.length ? VAZIO_FILTRO : ""));
+
+  // 4. por tipo (filtro de linha)
+  const selL = PUBS.filter((p) => !fl || p.linhas.includes(fl));
+  const tipos = TIPOS.map((t) => [t, selL.filter((p) => p.tipo === t).length]).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]);
+  montar("tipo", {
+    type: "bar", rotulo: "Produções por tipo", plugins: [rotuloPonta],
+    data: { labels: tipos.map((t) => t[0]), datasets: [{ label: "Produções", data: tipos.map((t) => t[1]), ...barra(fl ? corLinha(fl) : NAVY) }] },
+    options: { indexAxis: "y", responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: eixos(true) },
+  }, [["Tipo", "Produções"], tipos], !PUBS.length ? VAZIO : (!selL.length ? VAZIO_FILTRO : ""));
+
+  // 5. indicadores do Anexo I (dados fixos)
+  const it = G.indicadores.itens;
+  $("#d-ind").textContent = `Produtividade declarada no Anexo I da criação do grupo – ${G.indicadores.periodo}. Não muda com os filtros.`;
+  montar("ind", {
+    type: "bar", rotulo: "Indicadores do grupo no Anexo I", plugins: [rotuloPonta],
+    data: { labels: it.map((i) => i[0]), datasets: [{ label: "Quantidade", data: it.map((i) => i[1]), ...barra(cor("--green")) }] },
+    options: { indexAxis: "y", responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: eixos(true) },
+  }, [["Indicador", "Quantidade"], it.map((i) => [i[0], i[1]])], "");
+}
+
+/* minigráfico de cada linha (anos) */
+function desenharSparks() {
+  const anos = faixaAnos(PUBS);
+  LINHAS.forEach((l) => {
+    const box = $("#spark-" + l.n);
+    const dados = anos.map((a) => PUBS.filter((p) => p.ano === a && p.linhas.includes(l.n)).length);
+    if (!window.Chart || !dados.some(Boolean)) { box.style.display = "none"; return; }
+    box.innerHTML = "<canvas></canvas>";
+    new Chart(box.firstChild, { type: "bar",
+      data: { labels: anos, datasets: [{ data: dados, ...barra(corLinha(l.n)), maxBarThickness: 14 }] },
+      options: { responsive: true, maintainAspectRatio: false, animation: false,
+        plugins: { legend: { display: false }, tooltip: { callbacks: { label: (c) => ` ${c.parsed.y} produções` } } },
+        scales: { x: { display: true, grid: { display: false }, border: { display: false }, ticks: { font: { size: 9 }, maxRotation: 0, autoSkip: true, maxTicksLimit: 6 } }, y: { display: false, beginAtZero: true } } } });
+  });
+}
+
+/* ---------- publicações ---------- */
+function desenharPubs() {
+  const fl = +$("#p-linha").value || 0, ft = $("#p-tipo").value, fa = +$("#p-ano").value || 0;
+  const q = $("#p-busca").value.trim().toLowerCase();
+  const sel = PUBS.filter((p) => (!fl || p.linhas.includes(fl)) && (!ft || p.tipo === ft) && (!fa || p.ano === fa) &&
+    (!q || [p.titulo, p.autores, p.veiculo].join(" ").toLowerCase().includes(q)));
+  $("#pub-cont").textContent = PUBS.length ? `${sel.length} de ${PUBS.length} produções` : "";
+  if (!PUBS.length) {
+    $("#lista-pubs").innerHTML = `<div class="vazio-box">As publicações de cada linha aparecerão aqui.<br>Para cadastrar, abra <code>formulariogeptec/dados.js</code> e copie o modelo que está em <code>publicacoes</code>.</div>`;
+    return;
+  }
+  $("#lista-pubs").innerHTML = sel.length ? sel.map((p) => {
+    const link = urlSegura(p.link);
+    const titulo = link ? `<a href="${esc(link)}" target="_blank" rel="noopener">${esc(p.titulo)}</a>` : esc(p.titulo);
+    return `<article class="pub"><div class="ano">${p.ano}<small>${esc(p.tipo)}</small></div><div>
+      <h4>${titulo}</h4>
+      ${p.autores ? `<div class="au">${esc(p.autores)}</div>` : ""}
+      ${p.veiculo ? `<div class="ve">${esc(p.veiculo)}</div>` : ""}
+      ${p.linhas.length ? `<div class="selos">${p.linhas.map((n) => selo(n)).join("")}</div>` : ""}
+    </div></article>`;
+  }).join("") : `<div class="vazio-box">Nenhuma publicação com esses filtros.</div>`;
+}
+
+["#f-linha", "#f-tipo"].forEach((s) => $(s).addEventListener("change", desenharGraficos));
+["#p-linha", "#p-tipo", "#p-ano"].forEach((s) => $(s).addEventListener("change", desenharPubs));
+$("#p-busca").addEventListener("input", desenharPubs);
+
+desenharGraficos(); desenharSparks(); desenharPubs();
+})();
+</script>
+</body>
+</html>

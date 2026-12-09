@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GEPTEC · Escolha da linha de pesquisa</title>
+<link rel="icon" href="geptec-circulo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="geptec-site.css?v=20261209a">
+<style>
+.form-wrap{max-width:900px;margin:0 auto;padding:0 18px}
+.topo-f{padding:34px 0 8px}
+.topo-f a.volta{font-weight:800;text-decoration:none;color:var(--navy-2)}
+.topo-f h1{margin:10px 0 6px;font-size:clamp(1.7rem,4vw,2.3rem);color:var(--navy);line-height:1.15}
+.topo-f p{margin:0;color:var(--text-secondary);font-weight:700}
+fieldset{border:0;margin:18px 0 0;padding:20px 22px;background:var(--surface-1);border-radius:var(--radius);box-shadow:var(--shadow)}
+legend{float:left;width:100%;padding:0;margin:0 0 12px;font-size:1.15rem;font-weight:900;color:var(--navy)}
+legend small{display:block;font-size:.82rem;color:var(--text-secondary);font-weight:700;margin-top:2px}
+legend + *{clear:both}
+.campos{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
+.campos .full{grid-column:1/-1}
+@media(max-width:640px){.campos{grid-template-columns:1fr}}
+.campo label{display:block;font-weight:800;font-size:.88rem;margin-bottom:5px;color:var(--text-primary)}
+.campo label .ob{color:var(--critical)}
+.campo .ajuda{display:block;font-size:.78rem;color:var(--text-secondary);font-weight:700;margin-top:4px}
+.campo input,.campo select,.campo textarea{width:100%;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:#fff;font-size:.95rem;font-weight:700;color:var(--text-primary)}
+.campo textarea{min-height:110px;resize:vertical;font-weight:600}
+.campo input:focus,.campo select:focus,.campo textarea:focus,.op:focus-within{outline:3px solid #9cc3ef;outline-offset:1px;border-color:var(--navy-2)}
+.campo.erro input,.campo.erro select,.campo.erro textarea{border-color:var(--critical)}
+.msg-erro{display:none;color:var(--critical);font-weight:800;font-size:.8rem;margin-top:4px}
+.erro .msg-erro{display:block}
+.ops{display:grid;gap:10px}
+.op{position:relative;display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;border:2px solid var(--line);border-radius:14px;padding:14px 16px 14px 20px;cursor:pointer;background:#fff;overflow:hidden}
+.op::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--c)}
+.op:hover{border-color:#b9c4d2}
+.op input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--navy)}
+.op b{display:block;color:var(--navy);font-size:1rem}
+.op b em{font-style:normal;color:var(--text-secondary);font-size:.78rem;text-transform:uppercase;letter-spacing:.4px;display:block}
+.op span{display:block;font-size:.88rem;color:#38424e;margin-top:3px}
+.op:has(input:checked){border-color:var(--navy);background:#f6f9fd}
+.op.sel{border-color:var(--navy);background:#f6f9fd}
+#erro-linhas{margin-top:8px}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:.9rem;font-weight:700}
+.consent input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--navy)}
+.envio{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:20px 0 10px}
+.aviso{padding:14px 16px;border-radius:12px;font-weight:800;margin-top:14px;display:none}
+.aviso.mal{display:block;background:#fdecec;color:#8f1d1e;border:2px solid #f3b9b9}
+.ok-box{display:none;text-align:center;padding:40px 24px}
+.ok-box .ic{font-size:3rem}
+.ok-box h2{color:var(--navy);margin:8px 0}
+.ok-box .selos{justify-content:center;margin:14px 0}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+</style>
+</head>
+<body>
+
+<header class="inst">
+  <div class="wrap">
+    <img src="ifal-horizontal.png" alt="Instituto Federal de Alagoas">
+    <img src="geptec-horizontal.png" alt="GEPTEC – IFAL Campus Batalha">
+    <nav aria-label="Navegação"><a href="index.html">← Página do GEPTEC</a></nav>
+  </div>
+</header>
+
+<main class="form-wrap">
+  <div class="topo-f">
+    <a class="volta" href="index.html#linhas">← Rever as linhas de pesquisa</a>
+    <h1>Escolha da linha de pesquisa</h1>
+    <p>Preencha seus dados e marque a(s) linha(s) do GEPTEC em que você quer atuar. Os campos com <span style="color:var(--critical)">*</span> são obrigatórios.</p>
+  </div>
+
+  <form id="form" novalidate>
+    <fieldset>
+      <legend>1. Seus dados</legend>
+      <div class="campos">
+        <div class="campo full" data-c="nome">
+          <label for="nome">Nome completo <span class="ob">*</span></label>
+          <input id="nome" name="nome" autocomplete="name" maxlength="120" required>
+          <span class="msg-erro">Informe seu nome completo.</span>
+        </div>
+        <div class="campo" data-c="email">
+          <label for="email">E-mail <span class="ob">*</span></label>
+          <input id="email" name="email" type="email" autocomplete="email" maxlength="160" required>
+          <span class="msg-erro">Informe um e-mail válido.</span>
+        </div>
+        <div class="campo" data-c="telefone">
+          <label for="telefone">Telefone / WhatsApp</label>
+          <input id="telefone" name="telefone" type="tel" autocomplete="tel" maxlength="30" placeholder="(82) 9xxxx-xxxx">
+        </div>
+        <div class="campo" data-c="vinculo">
+          <label for="vinculo">Vínculo <span class="ob">*</span></label>
+          <select id="vinculo" name="vinculo" required>
+            <option value="">Selecione…</option>
+            <option>Estudante do IFAL – curso técnico integrado</option>
+            <option>Estudante do IFAL – curso subsequente</option>
+            <option>Estudante do IFAL – graduação</option>
+            <option>Servidor(a) do IFAL – docente</option>
+            <option>Servidor(a) do IFAL – técnico(a) administrativo(a)</option>
+            <option>Egresso(a) do IFAL</option>
+            <option>Pesquisador(a) / docente de outra instituição</option>
+            <option>Outro</option>
+          </select>
+          <span class="msg-erro">Escolha seu vínculo.</span>
+        </div>
+        <div class="campo" data-c="titulacao">
+          <label for="titulacao">Escolaridade / titulação</label>
+          <select id="titulacao" name="titulacao">
+            <option value="">Selecione…</option>
+            <option>Ensino médio / técnico em curso</option>
+            <option>Graduação em curso</option>
+            <option>Graduação</option>
+            <option>Especialização</option>
+            <option>Mestrado</option>
+            <option>Doutorado</option>
+          </select>
+        </div>
+        <div class="campo full" data-c="curso">
+          <label for="curso">Curso, turma ou instituição <span class="ob">*</span></label>
+          <input id="curso" name="curso" maxlength="160" required placeholder="Ex.: Técnico em Agropecuária – 2º ano / IFAL Batalha">
+          <span class="msg-erro">Informe seu curso ou instituição.</span>
+        </div>
+        <div class="campo" data-c="lattes">
+          <label for="lattes">Currículo Lattes</label>
+          <input id="lattes" name="lattes" type="url" maxlength="200" placeholder="http://lattes.cnpq.br/…">
+          <span class="msg-erro">Use o endereço completo do Lattes (começa com http).</span>
+          <span class="ajuda">Opcional. Se ainda não tem, crie em lattes.cnpq.br.</span>
+        </div>
+        <div class="campo" data-c="orcid">
+          <label for="orcid">ORCID</label>
+          <input id="orcid" name="orcid" maxlength="40" placeholder="0000-0000-0000-0000">
+          <span class="msg-erro">O ORCID tem o formato 0000-0000-0000-0000.</span>
+          <span class="ajuda">Opcional.</span>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>2. Linhas de pesquisa <span class="ob" style="color:var(--critical)">*</span><small>Marque uma ou mais linhas. Depois indique qual é a principal.</small></legend>
+      <div class="ops" id="ops" role="group" aria-label="Linhas de pesquisa"></div>
+      <span class="msg-erro" id="erro-linhas" style="display:none">Marque pelo menos uma linha de pesquisa.</span>
+      <div class="campos" style="margin-top:16px">
+        <div class="campo" data-c="principal" id="box-principal" hidden>
+          <label for="principal">Linha principal <span class="ob">*</span></label>
+          <select id="principal" name="principal"></select>
+        </div>
+        <div class="campo" data-c="disponibilidade">
+          <label for="disponibilidade">Disponibilidade semanal</label>
+          <select id="disponibilidade" name="disponibilidade">
+            <option value="">Selecione…</option>
+            <option>Até 4 horas</option>
+            <option>De 4 a 8 horas</option>
+            <option>De 8 a 12 horas</option>
+            <option>Mais de 12 horas</option>
+          </select>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>3. Seu interesse</legend>
+      <div class="campos">
+        <div class="campo full" data-c="interesse">
+          <label for="interesse">O que você gostaria de pesquisar ou desenvolver no GEPTEC? <span class="ob">*</span></label>
+          <textarea id="interesse" name="interesse" maxlength="2000" required placeholder="Conte um pouco sobre suas ideias, temas de interesse ou experiências anteriores."></textarea>
+          <span class="msg-erro">Escreva pelo menos uma frase sobre seu interesse.</span>
+        </div>
+        <div class="campo full" data-c="experiencia">
+          <label for="experiencia">Já participou de projetos de pesquisa, extensão ou iniciação científica?</label>
+          <select id="experiencia" name="experiencia">
+            <option value="">Selecione…</option>
+            <option>Não, seria a primeira vez</option>
+            <option>Sim, de pesquisa / iniciação científica</option>
+            <option>Sim, de extensão</option>
+            <option>Sim, de pesquisa e de extensão</option>
+          </select>
+        </div>
+      </div>
+      <div class="hp" aria-hidden="true"><label for="site">Não preencha</label><input id="site" name="site" tabindex="-1" autocomplete="off"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>4. Consentimento</legend>
+      <div class="campo" data-c="consentimento">
+        <label class="consent"><input type="checkbox" id="consentimento" required>
+          <span>Autorizo o GEPTEC/IFAL a guardar estes dados para organizar as linhas de pesquisa e entrar em contato comigo, conforme a Lei Geral de Proteção de Dados (Lei nº 13.709/2018). Se tenho menos de 18 anos, meu responsável está ciente. <span class="ob" style="color:var(--critical)">*</span></span></label>
+        <span class="msg-erro">É preciso concordar para enviar.</span>
+      </div>
+    </fieldset>
+
+    <div class="aviso" id="aviso" role="alert"></div>
+    <div class="envio">
+      <button class="btn pri" type="submit" id="enviar">Enviar minha escolha</button>
+      <span class="contador" id="status" aria-live="polite"></span>
+    </div>
+  </form>
+
+  <div class="card ok-box" id="ok" tabindex="-1">
+    <div class="ic" aria-hidden="true">✅</div>
+    <h2>Escolha enviada!</h2>
+    <p id="ok-txt"></p>
+    <div class="selos" id="ok-selos"></div>
+    <a class="btn" href="index.html">Voltar à página do GEPTEC</a>
+  </div>
+</main>
+
+<footer class="rod"><div class="wrap"><span>GEPTEC – Grupo de Estudos e Pesquisas em Tecnologia, Educação e Ciência</span><span>IFAL · Campus Batalha</span></div></footer>
+
+<script src="dados.js?v=20261209b"></script>
+<script>
+(() => {
+"use strict";
+const G = window.GEPTEC;
+const API = "../api/inscricao-linhas.php";
+const EMAIL_GRUPO = "ayrton.nascimento@institutoidv.org"; // só para o plano B "enviar por e-mail"
+const $ = (s) => document.querySelector(s);
+const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+const nomeLinha = (n) => (G.linhas.find((l) => l.n === n) || {}).nome || "";
+
+/* cartões das linhas */
+$("#ops").innerHTML = G.linhas.map((l) => `
+  <label class="op" style="--c:var(--l${l.n})">
+    <input type="checkbox" name="linhas" value="${l.n}">
+    <div><b><em>Linha ${l.n}</em>${esc(l.icone || "")} ${esc(l.nome)}</b><span>${esc(l.desc)}</span></div>
+  </label>`).join("");
+const marcadas = () => [...document.querySelectorAll('input[name="linhas"]:checked')].map((i) => +i.value);
+
+function atualizarPrincipal() {
+  const m = marcadas(), sel = $("#principal"), atual = +sel.value;
+  document.querySelectorAll(".op").forEach((op) => op.classList.toggle("sel", op.querySelector("input").checked));
+  $("#box-principal").hidden = m.length < 2;
+  sel.innerHTML = m.map((n) => `<option value="${n}">Linha ${n} – ${esc(nomeLinha(n))}</option>`).join("");
+  if (m.includes(atual)) sel.value = atual;
+  if (m.length) $("#erro-linhas").style.display = "none";
+}
+$("#ops").addEventListener("change", atualizarPrincipal);
+
+/* ?linha=3 vem da página de apresentação */
+const pre = +new URLSearchParams(location.search).get("linha");
+if (pre >= 1 && pre <= 5) { const c = document.querySelector(`input[name="linhas"][value="${pre}"]`); if (c) c.checked = true; }
+atualizarPrincipal();
+
+/* validação */
+const ORCID = /^\d{4}-\d{4}-\d{4}-\d{3}[\dX]$/i;
+const limpaOrcid = (v) => v.trim().replace(/^https?:\/\/orcid\.org\//i, "");
+function validar() {
+  const erros = [];
+  const marca = (c, ruim) => { document.querySelector(`[data-c="${c}"]`).classList.toggle("erro", ruim); if (ruim) erros.push(c); };
+  marca("nome", $("#nome").value.trim().split(/\s+/).length < 2);
+  marca("email", !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($("#email").value.trim()));
+  marca("vinculo", !$("#vinculo").value);
+  marca("curso", $("#curso").value.trim().length < 2);
+  const lat = $("#lattes").value.trim(); marca("lattes", !!lat && !/^https?:\/\/\S+$/i.test(lat));
+  const orc = limpaOrcid($("#orcid").value); marca("orcid", !!orc && !ORCID.test(orc));
+  marca("interesse", $("#interesse").value.trim().length < 10);
+  marca("consentimento", !$("#consentimento").checked);
+  const semLinha = !marcadas().length;
+  $("#erro-linhas").style.display = semLinha ? "block" : "none";
+  if (semLinha) erros.push("linhas");
+  return erros;
+}
+document.querySelectorAll("[data-c] input,[data-c] select,[data-c] textarea").forEach((el) =>
+  el.addEventListener("input", () => el.closest("[data-c]").classList.remove("erro")));
+
+function dadosForm() {
+  const m = marcadas();
+  return {
+    nome: $("#nome").value.trim(), email: $("#email").value.trim(), telefone: $("#telefone").value.trim(),
+    vinculo: $("#vinculo").value, titulacao: $("#titulacao").value, curso: $("#curso").value.trim(),
+    lattes: $("#lattes").value.trim(), orcid: limpaOrcid($("#orcid").value),
+    linhas: m, principal: m.length > 1 ? +$("#principal").value : m[0],
+    disponibilidade: $("#disponibilidade").value, interesse: $("#interesse").value.trim(),
+    experiencia: $("#experiencia").value, consentimento: true, site: $("#site").value,
+  };
+}
+
+function planoB(d) {
+  const linhas = d.linhas.map((n) => `Linha ${n} – ${nomeLinha(n)}${n === d.principal ? " (principal)" : ""}`).join("\n");
+  const corpo = `Nome: ${d.nome}\nE-mail: ${d.email}\nTelefone: ${d.telefone}\nVínculo: ${d.vinculo}\nTitulação: ${d.titulacao}\nCurso/instituição: ${d.curso}\nLattes: ${d.lattes}\nORCID: ${d.orcid}\n\nLinhas de pesquisa:\n${linhas}\n\nDisponibilidade: ${d.disponibilidade}\nExperiência: ${d.experiencia}\n\nInteresse:\n${d.interesse}`;
+  return `mailto:${EMAIL_GRUPO}?subject=${encodeURIComponent("GEPTEC – escolha de linha de pesquisa – " + d.nome)}&body=${encodeURIComponent(corpo)}`;
+}
+
+$("#form").addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  const aviso = $("#aviso"); aviso.className = "aviso"; aviso.innerHTML = "";
+  const erros = validar();
+  if (erros.length) {
+    const primeiro = erros[0] === "linhas" ? $("#ops input") : document.querySelector(`[data-c="${erros[0]}"] input,[data-c="${erros[0]}"] select,[data-c="${erros[0]}"] textarea`);
+    if (primeiro) primeiro.focus();
+    $("#status").textContent = "Confira os campos marcados em vermelho.";
+    return;
+  }
+  const d = dadosForm();
+  const bt = $("#enviar"); bt.disabled = true; $("#status").textContent = "Enviando…";
+  try {
+    const r = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(d), credentials: "same-origin" });
+    let j = {}; try { j = await r.json(); } catch (_) {}
+    if (!r.ok || j.success !== "true") throw new Error(j.message || `Erro ${r.status}`);
+    $("#form").style.display = "none";
+    $("#ok-txt").textContent = `Obrigado, ${d.nome.split(" ")[0]}! Sua escolha chegou à coordenação do GEPTEC. Entraremos em contato pelo e-mail ${d.email}.`;
+    $("#ok-selos").innerHTML = d.linhas.map((n) => `<span class="selo" style="--c:var(--l${n})"><i></i>Linha ${n} – ${esc(nomeLinha(n))}${n === d.principal ? " ★" : ""}</span>`).join("");
+    const ok = $("#ok"); ok.style.display = "block"; ok.focus(); window.scrollTo({ top: 0 });
+  } catch (e) {
+    aviso.className = "aviso mal";
+    aviso.innerHTML = `Não foi possível enviar agora (${esc(e.message)}). Tente de novo em instantes ou <a href="${esc(planoB(d))}">envie pelo seu e-mail</a>.`;
+    $("#status").textContent = "";
+  } finally { bt.disabled = false; }
+});
+})();
+</script>
+</body>
+</html>

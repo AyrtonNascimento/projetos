@@ -13,7 +13,7 @@ header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
 header('X-Content-Type-Options: nosniff');
 
-const SCHEMA_VERSAO = 2;
+const SCHEMA_VERSAO = 3;
 
 function responder(int $status, array $corpo): void {
     http_response_code($status);
@@ -120,6 +120,28 @@ function garantirEstrutura(PDO $pdo): void {
         atualizado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
         PRIMARY KEY (usuario_id, jogo),
         CONSTRAINT fk_prog_usuario FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE CASCADE
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
+
+    // formulário público de escolha das linhas de pesquisa (formulariogeptec/formulario.html)
+    $pdo->exec("CREATE TABLE IF NOT EXISTS inscricoes_linhas (
+        id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+        nome VARCHAR(120) NOT NULL,
+        email VARCHAR(160) NOT NULL,
+        telefone VARCHAR(30) NOT NULL DEFAULT '',
+        vinculo VARCHAR(80) NOT NULL,
+        titulacao VARCHAR(60) NOT NULL DEFAULT '',
+        curso VARCHAR(160) NOT NULL,
+        lattes VARCHAR(200) NOT NULL DEFAULT '',
+        orcid VARCHAR(19) NOT NULL DEFAULT '',
+        linhas VARCHAR(20) NOT NULL,
+        principal TINYINT UNSIGNED NOT NULL,
+        disponibilidade VARCHAR(40) NOT NULL DEFAULT '',
+        experiencia VARCHAR(80) NOT NULL DEFAULT '',
+        interesse TEXT NOT NULL,
+        consentimento DATETIME NOT NULL,
+        criado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        INDEX idx_criado (criado_em),
+        INDEX idx_principal (principal)
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
 
     // códigos de "esqueci minha senha" (guarda só o hash do código)

@@ -1,2 +1,6 @@
 vendor/
 segredos.php
+
+# documentos internos (têm e-mails pessoais) – não publicar
+*.docx
+*.doc
