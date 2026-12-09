@@ -3,146 +3,248 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aura Orgânica: Duelo de Funções</title>
+<title>Aura Orgânica · Duelo de Funções Oxigenadas · GEPTEC</title>
+<meta name="description" content="Jogo em sala de aula sobre funções orgânicas oxigenadas: 4 grupos de cores, sala com código, individual ou em dupla. GEPTEC · IFAL Campus Batalha.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--bg1:#0f172a;--bg2:#020617;--card:#0f1b33;--card2:#16233f;--line:#2a3a5c;--ac:#38bdf8;--ac2:#0ea5e9;--ink:#f1f5f9;--mut:#9fb3cc;
-  --ok:#22c55e;--bad:#ef4444;--y:#facc15;--r:#ef4444;--g:#22c55e;--b:#3b82f6}
+/* GEPTEC · identidade compartilhada com a página do grupo, o painel e os demais jogos */
+:root{
+  color-scheme:light;
+  --surface-0:#f3f5f9; --surface-1:#ffffff; --soft:#f6f8fb; --line:#e3e8ef;
+  --ink:#10213a; --muted:#5d6e85;
+  --navy:#0d3b66; --navy-2:#164e85; --navy-9:#0a1f3d; --green:#1f8a3b; --green-2:#18722f; --green-soft:#e8f5ec; --amber:#f7b32b;
+  --ok:#16a34a; --ok-bg:#e8f8ee; --bad:#dc2626; --bad-bg:#fdecec; --info-bg:#e8f1ff;
+  /* grupos */
+  --t0:#f2a600; --t0-ink:#3a2700; --t0-bg:#fff6dd;
+  --t1:#e5484d; --t1-ink:#ffffff; --t1-bg:#fdeced;
+  --t2:#16a34a; --t2-ink:#ffffff; --t2-bg:#e8f8ee;
+  --t3:#2563eb; --t3-ink:#ffffff; --t3-bg:#e8f1ff;
+  --r:18px; --shadow:0 2px 10px rgba(13,59,102,.07); --shadow-2:0 14px 34px rgba(13,59,102,.14);
+  --f-title:'Fredoka','Segoe UI Rounded','Segoe UI',system-ui,sans-serif;
+  --f-body:'Nunito','Segoe UI',system-ui,sans-serif;
+}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;font:16px/1.45 Roboto,system-ui,sans-serif;color:var(--ink);background:radial-gradient(circle at 50% 0,var(--bg1),var(--bg2) 75%) fixed;min-height:100vh}
+body{margin:0;background:var(--surface-0);color:var(--ink);font:16px/1.5 var(--f-body)}
 button,input,select{font:inherit}
-.wrap{max-width:1100px;margin:0 auto;padding:14px max(3vw,12px) 70px}
-.hero{display:flex;align-items:center;justify-content:center;gap:14px;margin:16px 0 10px;flex-wrap:wrap;text-align:center}
-.hero img{height:64px;border-radius:12px;border:2px solid #38bdf866;padding:2px;background:#0f172a99}
-.hero h1{margin:0;font-weight:900;font-style:italic;letter-spacing:-1px;font-size:clamp(28px,5vw,46px);color:var(--ac);text-shadow:0 0 12px #38bdf8aa;line-height:1}
-.hero .tag{display:inline-block;margin-top:6px;background:#2563eb;color:#fff;font-size:.72rem;font-weight:900;padding:3px 12px;border-radius:99px;text-transform:uppercase;letter-spacing:.06em}
-.hero.mini img{height:40px}.hero.mini h1{font-size:clamp(22px,3.4vw,30px)}.hero.mini .tag{display:none}
-.sub{color:#bae6fd;text-align:center;margin:0 0 14px;font-size:.95rem}
-.panel{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 14px 40px #0008}
-.panel.ac{border-color:var(--ac)}
-h2{margin:0 0 10px;color:var(--ac);font-size:1.2rem;text-transform:uppercase;letter-spacing:.03em}
-h3{margin:0 0 6px;font-size:1rem}
+img{max-width:100%}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+.topo-inst{padding-top:14px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ---------- abertura ---------- */
+.hero{margin-top:14px;border-radius:24px;background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 55%,#1c6b4a 100%);color:#fff;padding:28px 30px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.6fr);gap:20px;align-items:center;box-shadow:var(--shadow-2);position:relative;overflow:hidden}
+.hero small{font-weight:800;letter-spacing:.7px;text-transform:uppercase;opacity:.85;font-size:.78rem}
+.hero h1{font:700 clamp(2rem,5vw,3.3rem)/1.02 var(--f-title);margin:6px 0 8px;letter-spacing:.3px}
+.hero h1 span{display:block;font-size:.42em;font-weight:600;opacity:.92;margin-top:6px;letter-spacing:0}
+.hero p{margin:0 0 14px;opacity:.95;max-width:60ch}
+.hero .times4{display:flex;gap:8px;flex-wrap:wrap}
+.hero .times4 span{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:4px 12px 4px 6px;font-weight:800;font-size:.84rem}
+.hero .times4 i{width:14px;height:14px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px rgba(255,255,255,.6)}
+.hero .mol{justify-self:center;width:min(220px,100%)}
+.hero .mol svg{width:100%;height:auto;display:block;filter:drop-shadow(0 8px 18px rgba(0,0,0,.25))}
+.hero.compacto{padding:12px 20px;grid-template-columns:minmax(0,1fr);border-radius:18px}
+.hero.compacto .txt{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap}
+.hero.compacto h1{font-size:clamp(1.4rem,3vw,1.9rem);margin:0}
+.hero.compacto h1 span,.hero.compacto p,.hero.compacto small,.hero.compacto .mol,.hero.compacto .times4{display:none}
+.hero .ctx{display:none;font-weight:800;font-size:.9rem;background:rgba(255,255,255,.14);border-radius:999px;padding:6px 14px}
+.hero.compacto .ctx{display:inline-block}
+.hero.compacto .ctx:empty{display:none}
+.gk-line em{white-space:nowrap}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr);padding:22px}.hero .mol{display:none}.hero.compacto{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- blocos ---------- */
+main{margin-top:16px}
+.card{background:var(--surface-1);border-radius:var(--r);box-shadow:var(--shadow);padding:20px;border:1px solid var(--line)}
+.card+.card{margin-top:14px}
+.card h2{font:600 1.35rem/1.2 var(--f-title);color:var(--navy);margin:0 0 4px}
+.card .lead{color:var(--muted);font-weight:700;margin:0 0 14px;font-size:.95rem}
+h3{font:600 1.05rem var(--f-title);color:var(--navy);margin:0 0 6px}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-@media(max-width:820px){.grid3{grid-template-columns:minmax(0,1fr)}.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.grid2{grid-template-columns:minmax(0,1fr)}}
-.opcao{display:flex;flex-direction:column;gap:8px;align-items:flex-start;text-align:left;background:linear-gradient(160deg,#1e293b,#0f172a);border:2px solid var(--line);border-radius:18px;padding:18px;color:var(--ink);cursor:pointer;transition:.15s}
-.opcao:hover,.opcao:focus-visible{border-color:var(--ac);transform:translateY(-2px);outline:none;box-shadow:0 0 22px #38bdf833}
-.opcao .ic{font-size:2rem;line-height:1}.opcao b{font-size:1.1rem;color:var(--ac)}.opcao span{color:var(--mut);font-size:.9rem}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 18px;border-radius:12px;border:2px solid var(--line);background:#1e293b;color:var(--ink);font-weight:700;cursor:pointer;text-decoration:none}
-.btn:hover:not(:disabled){border-color:var(--ac)}.btn:disabled{opacity:.45;cursor:not-allowed}
-.btn:focus-visible,.alt:focus-visible,.chip:focus-visible,.cor:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
-.btn.pri{background:var(--ac);border-color:var(--ac);color:#04121f;font-weight:900}
-.btn.pri:hover:not(:disabled){background:#7dd3fc}
-.btn.ok{background:var(--ok);border-color:var(--ok);color:#03200d;font-weight:900}
-.btn.perigo{border-color:#7f1d1d;color:#fecaca}
-.btn.big{min-height:54px;font-size:1.08rem;padding:0 26px}
+@media(max-width:860px){.grid3{grid-template-columns:minmax(0,1fr)}.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.row.end{justify-content:flex-end}.row.center{justify-content:center}
-.fld{margin:12px 0}
-.fld>label{display:block;font-weight:900;font-size:.85rem;color:#bae6fd;margin-bottom:6px;text-transform:uppercase;letter-spacing:.04em}
-.inp{width:100%;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:#0b1426;color:var(--ink);font-size:16px}
-.inp:focus{outline:none;border-color:var(--ac)}
-.inp.codigo{font-size:1.8rem;font-weight:900;letter-spacing:.35em;text-transform:uppercase;text-align:center}
+.row.fim{justify-content:flex-end}.row.meio{justify-content:center}.row.entre{justify-content:space-between}
+.nota{color:var(--muted);font-size:.86rem;font-weight:700}
+.voltar{background:none;border:0;color:var(--navy-2);font-weight:900;cursor:pointer;padding:4px 0;margin-bottom:8px}
+
+/* escolhas da tela inicial */
+.entrada{position:relative;display:flex;flex-direction:column;gap:8px;text-align:left;background:var(--surface-1);border:1px solid var(--line);border-radius:var(--r);padding:22px 20px 20px;cursor:pointer;color:var(--ink);box-shadow:var(--shadow);transition:transform .15s,box-shadow .15s;overflow:hidden}
+.entrada::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:var(--c)}
+.entrada:hover,.entrada:focus-visible{transform:translateY(-3px);box-shadow:var(--shadow-2);outline:none}
+.entrada:focus-visible{box-shadow:0 0 0 3px var(--c),var(--shadow-2)}
+.entrada .ic{width:50px;height:50px;border-radius:14px;display:grid;place-items:center;font-size:1.6rem;background:var(--cbg)}
+.entrada b{font:600 1.2rem var(--f-title);color:var(--navy)}
+.entrada span{color:var(--muted);font-weight:700;font-size:.92rem}
+.passos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:p}
+@media(max-width:860px){.passos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.passos{grid-template-columns:minmax(0,1fr)}}
+.passo{background:var(--soft);border-radius:14px;padding:14px;border:1px solid var(--line)}
+.passo::before{counter-increment:p;content:counter(p);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--green);color:#fff;font:700 1rem var(--f-title);margin-bottom:8px}
+.passo b{display:block;color:var(--navy);font-weight:900}
+.passo p{margin:4px 0 0;color:var(--muted);font-weight:700;font-size:.88rem}
+
+/* botões e campos */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;border:2px solid var(--line);background:#fff;color:var(--navy);font-weight:900;cursor:pointer;text-decoration:none;font-size:.95rem}
+.btn:hover:not(:disabled){border-color:var(--navy)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.pri{background:var(--green);border-color:var(--green);color:#fff;box-shadow:0 4px 0 var(--green-2)}
+.btn.pri:hover:not(:disabled){background:var(--green-2);border-color:var(--green-2)}
+.btn.navy{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 4px 0 var(--navy-9)}
+.btn.navy:hover:not(:disabled){background:var(--navy-2);border-color:var(--navy-2)}
+.btn.perigo{color:var(--bad);border-color:#f3c0c0}
+.btn.perigo:hover:not(:disabled){border-color:var(--bad)}
+.btn.grande{min-height:54px;font-size:1.05rem;padding:0 26px}
+.btn:focus-visible,.alt:focus-visible,.chip:focus-visible,.cor:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.fld{margin:14px 0}
+.fld>label{display:block;font-weight:900;font-size:.85rem;color:var(--navy);margin-bottom:6px}
+.inp{width:100%;padding:11px 13px;border-radius:12px;border:2px solid var(--line);background:#fff;color:var(--ink);font-weight:700;font-size:16px}
+.inp:focus{outline:none;border-color:var(--green)}
+.inp.codigo{font:700 2rem var(--f-title);letter-spacing:.4em;text-transform:uppercase;text-align:center;color:var(--navy);padding:12px 8px 12px calc(8px + .4em)}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
-.chip{min-height:42px;padding:0 16px;border-radius:12px;border:2px solid var(--line);background:#0b1426;color:var(--ink);font-weight:700;cursor:pointer}
-.chip[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:#04121f}
-.cor{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:78px;border-radius:14px;border:3px solid transparent;font-weight:900;cursor:pointer;color:#0b1426;text-transform:uppercase;letter-spacing:.04em}
-.cor[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 3px #0b1426,0 0 22px currentColor;transform:scale(1.03)}
-.cor small{font-weight:700;text-transform:none;letter-spacing:0;opacity:.85}
-.msg{margin-top:12px;padding:10px 14px;border-radius:12px;font-weight:700;background:#3b0d0d;border:2px solid #7f1d1d;color:#fecaca}
-.msg.ok{background:#052e16;border-color:#166534;color:#bbf7d0}
-.msg.info{background:#0c2340;border-color:#1e4d80;color:#bae6fd}
+.chip{min-height:42px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:#fff;color:var(--navy);font-weight:800;cursor:pointer}
+.chip:hover{border-color:var(--navy)}
+.chip[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.cor{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:84px;border-radius:16px;border:3px solid var(--tc);background:var(--tbg);color:var(--ink);font:600 1.1rem var(--f-title);cursor:pointer;transition:transform .12s}
+.cor i{width:26px;height:26px;border-radius:50%;background:var(--tc)}
+.cor:hover{transform:translateY(-2px)}
+.cor[aria-pressed=true]{background:var(--tc);color:var(--tink);box-shadow:0 6px 18px rgba(13,59,102,.25)}
+.cor[aria-pressed=true] i{background:#fff;box-shadow:inset 0 0 0 7px var(--tc)}
+.msg{margin-top:12px;padding:10px 14px;border-radius:12px;font-weight:800;background:var(--bad-bg);border:2px solid #f3b1b1;color:#7f1d1d}
+.msg.ok{background:var(--ok-bg);border-color:#a7e3bd;color:#14532d}
 .msg[hidden]{display:none}
-.nota{color:var(--mut);font-size:.85rem}
-.codigoGrande{font-size:clamp(46px,10vw,92px);font-weight:900;letter-spacing:.18em;color:#fff;text-shadow:0 0 26px #38bdf8;text-align:center;line-height:1;margin:6px 0}
-.times{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
-@media(max-width:820px){.times{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.time{border-radius:14px;border:2px solid;background:#0b1426;padding:10px;min-height:110px}
-.time h3{display:flex;justify-content:space-between;align-items:center;text-transform:uppercase;font-size:.9rem;margin-bottom:6px}
-.time ul{list-style:none;margin:0;padding:0;font-size:.88rem}
-.time li{padding:3px 0;border-bottom:1px dashed #ffffff14;display:flex;gap:6px;align-items:center}
-.time li.eu{font-weight:900}
-.badge{display:inline-block;font-size:.68rem;font-weight:900;padding:1px 7px;border-radius:99px;background:#ffffff1f;color:var(--ink)}
-.topo{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:10px}
-.qnum{background:var(--ac);color:#04121f;font-weight:900;border-radius:99px;padding:3px 12px}
-.nivel{font-size:.78rem;font-weight:900;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
-.vale{background:#0b1426;border:1px solid var(--line);border-radius:10px;padding:3px 10px;font-weight:700;color:var(--ac);font-size:.85rem}
-.timer{font-weight:900;font-size:1.3rem;min-width:70px;text-align:center;border-radius:10px;padding:2px 10px;background:#0b1426;border:2px solid var(--line)}
-.timer.urg{border-color:var(--bad);color:#fecaca}
-.placar{display:flex;gap:6px;flex-wrap:wrap}
-.pl{display:flex;flex-direction:column;align-items:center;border-radius:10px;padding:3px 10px;background:#0b1426;border:2px solid;min-width:74px}
-.pl small{font-size:.66rem;font-weight:900;text-transform:uppercase}.pl b{font-size:1rem}
-.pl .ganho{font-size:.7rem;color:#bbf7d0;font-weight:900}
-.enun{font-size:clamp(1rem,2.1vw,1.3rem);font-weight:700;text-align:center;margin:6px 0 10px;line-height:1.4}
-.host .enun{font-size:clamp(1.1rem,2.6vw,1.6rem)}
-.qimg{display:block;margin:0 auto 12px;max-height:190px;max-width:100%;object-fit:contain;background:#ffffff14;padding:8px;border-radius:14px;border:1px solid #38bdf866;cursor:zoom-in}
-.host .qimg{max-height:260px}
+.confirmado{color:var(--ok);font-weight:900}
+
+/* ---------- sala ---------- */
+.painel-codigo{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 100%);color:#fff;border-radius:var(--r);padding:20px;text-align:center}
+.painel-codigo .rot{font-weight:800;opacity:.85}
+.codigoGrande{font:700 clamp(3rem,11vw,6rem)/1 var(--f-title);letter-spacing:.16em;margin:8px 0 12px;padding-left:.16em}
+.painel-codigo .btn{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.4);color:#fff}
+.painel-codigo .btn:hover{border-color:#fff}
+.times{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+@media(max-width:860px){.times{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.time{border-radius:14px;background:var(--tbg);border:2px solid var(--tc);padding:10px 12px;min-height:104px}
+.time h3{display:flex;justify-content:space-between;align-items:center;margin:0 0 6px;color:var(--ink)}
+.time h3 i{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--tc);margin-right:6px}
+.time ul{list-style:none;margin:0;padding:0;font-size:.9rem;font-weight:700}
+.time li{padding:3px 0;border-bottom:1px dashed rgba(16,33,58,.12)}
+.time li.eu{font-weight:900;color:var(--navy)}
+.qtd{background:#fff;border-radius:999px;padding:0 9px;font:700 .85rem var(--f-title);color:var(--navy)}
+.selo{display:inline-flex;align-items:center;gap:5px;font-size:.76rem;font-weight:900;padding:2px 9px;border-radius:999px;background:var(--soft);border:1px solid var(--line);color:var(--navy)}
+.faixa-grupo{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:-20px -20px 16px;padding:10px 20px;border-radius:var(--r) var(--r) 0 0;background:var(--tc);color:var(--tink);font:600 1.05rem var(--f-title)}
+
+/* questão */
+.qtopo{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.qnum{font:700 1rem var(--f-title);background:var(--navy);color:#fff;border-radius:999px;padding:4px 14px}
+.tag{font-size:.8rem;font-weight:900;color:var(--muted);background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.vale{font-weight:900;color:var(--green);background:var(--green-soft);border-radius:999px;padding:4px 12px;font-size:.88rem}
+.tempo{position:relative;min-width:130px;height:30px;border-radius:999px;background:var(--soft);border:1px solid var(--line);overflow:hidden}
+.tempo i{position:absolute;inset:0 auto 0 0;background:var(--green);border-radius:999px;transition:width .5s linear}
+.tempo b{position:relative;display:grid;place-items:center;height:100%;font-weight:900;font-size:.9rem;color:var(--ink)}
+.tempo.urg i{background:var(--bad)}
+.enun{font-size:clamp(1.02rem,2vw,1.22rem);font-weight:800;line-height:1.45;margin:0 0 12px;color:var(--ink)}
+.host .enun{font-size:clamp(1.15rem,2.5vw,1.6rem)}
+.qimg{display:block;margin:0 auto 14px;max-height:200px;max-width:100%;object-fit:contain;background:#fff;padding:10px;border-radius:14px;border:1px solid var(--line);cursor:zoom-in;box-shadow:var(--shadow)}
+.host .qimg{max-height:270px}
 .alts{display:grid;gap:8px}
-.alt{display:flex;gap:10px;align-items:center;text-align:left;width:100%;padding:10px 12px;border-radius:12px;border:2px solid var(--ac);background:linear-gradient(90deg,#1e293b,#0f172a);color:var(--ink);font-weight:700;cursor:pointer;transition:.12s}
-.alt:hover:not(:disabled){background:#1e3a5f}
+.host .alts{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:760px){.host .alts{grid-template-columns:minmax(0,1fr)}}
+.alt{display:flex;gap:12px;align-items:center;text-align:left;width:100%;padding:11px 14px;border-radius:14px;border:2px solid var(--line);background:#fff;color:var(--ink);font-weight:800;cursor:pointer;transition:border-color .12s,background .12s}
+.alt:hover:not(:disabled){border-color:var(--navy);background:var(--info-bg)}
 .alt:disabled{cursor:default}
-.alt .l{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--ac);color:#04121f;font-weight:900}
-.alt.sel{border-color:#fff;background:#1e3a5f;box-shadow:0 0 0 2px #fff4}
-.alt.certa{background:#15803d;border-color:var(--y)}
-.alt.certa .l{background:var(--y)}
-.alt.errada{background:#991b1b;border-color:#fca5a5}
-.alt.fora{opacity:.28;text-decoration:line-through}
-.alt.apagada{opacity:.55}
-.alt .cont{margin-left:auto;font-weight:900;white-space:nowrap}
-.barra{height:8px;border-radius:99px;background:#ffffff14;overflow:hidden;margin-top:6px}
-.barra i{display:block;height:100%;border-radius:99px}
-.status{margin-top:12px;padding:12px;border-radius:12px;text-align:center;font-weight:900;font-size:1.05rem}
-.status.ok{background:#052e16;color:#bbf7d0;border:2px solid #166534}
-.status.bad{background:#3b0d0d;color:#fecaca;border:2px solid #7f1d1d}
-.status.wait{background:#0c2340;color:#bae6fd;border:2px solid #1e4d80}
+.alt .l{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--navy);color:#fff;font:700 1rem var(--f-title)}
+.alt.sel{border-color:var(--navy);background:var(--info-bg)}
+.alt.certa{border-color:var(--ok);background:var(--ok-bg)}.alt.certa .l{background:var(--ok)}
+.alt.errada{border-color:var(--bad);background:var(--bad-bg)}.alt.errada .l{background:var(--bad)}
+.alt.fora{opacity:.35;text-decoration:line-through}
+.alt.apagada{opacity:.6}
+.alt .cont{margin-left:auto;font-weight:900;white-space:nowrap;color:var(--navy)}
+.status{margin-top:14px;padding:12px 14px;border-radius:14px;font-weight:900;text-align:center}
+.status.ok{background:var(--ok-bg);color:#14532d;border:2px solid #a7e3bd}
+.status.bad{background:var(--bad-bg);color:#7f1d1d;border:2px solid #f3b1b1}
+.status.wait{background:var(--info-bg);color:var(--navy);border:2px solid #bcd3f5}
+.barra{height:8px;border-radius:99px;background:rgba(16,33,58,.1);overflow:hidden;margin-top:6px}
+.barra i{display:block;height:100%;border-radius:99px;background:var(--tc)}
+
+/* placar e ranking */
+.placar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media(max-width:560px){.placar{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pl{background:var(--tbg);border-radius:12px;padding:8px 10px;border-top:5px solid var(--tc)}
+.pl small{display:block;font-weight:900;font-size:.74rem;text-transform:uppercase;letter-spacing:.4px;color:var(--ink)}
+.pl b{font:700 1.25rem var(--f-title);color:var(--ink)}
+.pl .ganho{margin-left:6px;font-size:.78rem;font-weight:900;color:var(--ok)}
+.pl.vazio{opacity:.45}
 .ranking{display:grid;gap:8px}
-.rk{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;border:2px solid;background:#0b1426;font-weight:900}
-.rk .pos{font-size:1.5rem;width:44px;text-align:center}.rk .nm{flex:1;text-transform:uppercase}.rk .pt{font-size:1.2rem}
+.rk{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:14px;background:var(--tbg);border-left:8px solid var(--tc)}
+.rk .pos{font-size:1.6rem;width:40px;text-align:center}
+.rk .nm{flex:1;font:600 1.15rem var(--f-title)}
+.rk .pt{font:700 1.3rem var(--f-title);color:var(--navy)}
+.rk.primeiro{box-shadow:0 0 0 3px var(--amber)}
 .resumo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
-.resumo div{background:#0b1426;border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
-.resumo small{display:block;color:var(--mut);font-weight:700;font-size:.78rem;text-transform:uppercase}
-.resumo b{font-size:1.6rem}
-.consent{border:2px dashed var(--ac);border-radius:16px;padding:14px;margin-top:14px;background:#0c2340}
-.consent p{margin:4px 0}
-.modal{position:fixed;inset:0;z-index:9000;background:#000c;display:flex;align-items:flex-start;justify-content:center;padding:30px 14px;overflow-y:auto}
+.resumo div{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.resumo small{display:block;color:var(--muted);font-weight:900;font-size:.76rem;text-transform:uppercase;letter-spacing:.4px}
+.resumo b{font:700 1.7rem var(--f-title);color:var(--navy)}
+.consent{border:2px dashed var(--green);border-radius:16px;padding:14px 16px;margin-top:14px;background:var(--green-soft)}
+.consent p{margin:3px 0}
+
+/* sobreposições */
+.modal{position:fixed;inset:0;z-index:9000;background:rgba(10,18,30,.62);backdrop-filter:blur(3px);display:flex;align-items:flex-start;justify-content:center;padding:30px 14px;overflow-y:auto}
 .modal[hidden]{display:none}
-.modal .panel{width:min(620px,100%)}
-.zoom{position:fixed;inset:0;z-index:9500;background:#000e;display:flex;align-items:center;justify-content:center;padding:20px;cursor:zoom-out}
+.modal .card{width:min(620px,100%);box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.zoom{position:fixed;inset:0;z-index:9500;background:rgba(10,18,30,.9);display:flex;align-items:center;justify-content:center;padding:20px;cursor:zoom-out}
 .zoom[hidden]{display:none}
-.zoom img{max-width:96vw;max-height:88vh;object-fit:contain;background:#fff1;border:2px solid var(--ac);border-radius:14px;padding:10px}
-.toast{position:fixed;left:50%;bottom:70px;transform:translateX(-50%);z-index:9800;background:#0c2340;border:2px solid var(--ac);color:#e0f2fe;padding:10px 16px;border-radius:12px;font-weight:700;box-shadow:0 10px 30px #000a;max-width:92vw}
+.zoom img{max-width:96vw;max-height:88vh;object-fit:contain;background:#fff;border-radius:16px;padding:14px}
+.toast{position:fixed;left:50%;bottom:74px;transform:translateX(-50%);z-index:9800;background:var(--navy);color:#fff;padding:11px 18px;border-radius:14px;font-weight:800;box-shadow:var(--shadow-2);max-width:92vw}
 .toast[hidden]{display:none}
-.voltar{background:none;border:0;color:var(--ac);font-weight:700;cursor:pointer;padding:0;margin-bottom:8px}
-.gk-credit{display:block;margin-top:24px;text-align:center;color:var(--mut);font-size:.8rem}
-.prof{display:flex;gap:14px;align-items:center;margin-top:14px}
-.prof img{width:70px;height:86px;object-fit:contain;filter:drop-shadow(0 0 8px #38bdf899)}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.gk-credit{display:block;margin:26px 0 10px;text-align:center;color:var(--muted);font-size:.82rem;font-weight:700}
 </style>
 </head>
 <body>
+<div class="wrap topo-inst"><div id="gkBar"></div></div>
+
 <div class="wrap">
-  <div id="gkBar"></div>
   <header class="hero" id="hero">
-    <img src="alquimiacomayrton_2.jpg" alt="Alquimia com o Prof. Ayrton">
-    <div><h1>AURA ORGÂNICA</h1><span class="tag">Duelo de Funções · 4 grupos</span></div>
+    <div class="txt">
+      <small>GEPTEC · Química Orgânica</small>
+      <h1>Aura Orgânica <span>Duelo de Funções Oxigenadas</span></h1>
+      <p>Álcool, fenol, éter, aldeído, cetona, ácido carboxílico e éster: quatro grupos disputam a Aura de cada questão, do nível Iniciante ao Mestre.</p>
+      <div class="times4">
+        <span style="--c:var(--t0)"><i></i>Amarelo</span><span style="--c:var(--t1)"><i></i>Vermelho</span>
+        <span style="--c:var(--t2)"><i></i>Verde</span><span style="--c:var(--t3)"><i></i>Azul</span>
+      </div>
+      <span class="ctx" id="heroCtx"></span>
+    </div>
+    <div class="mol" aria-hidden="true">
+      <!-- fenol: anel aromático com hidroxila -->
+      <svg viewBox="0 0 220 200" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="96" cy="112" r="82" fill="rgba(255,255,255,.08)"/>
+        <g fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+          <polygon points="96,52 148,82 148,142 96,172 44,142 44,82"/>
+          <line x1="138" y1="88" x2="138" y2="136"/><line x1="96" y1="160" x2="54" y2="136"/><line x1="54" y1="88" x2="96" y2="64"/>
+          <line x1="148" y1="82" x2="178" y2="64"/>
+        </g>
+        <circle cx="190" cy="56" r="22" fill="#f7b32b"/>
+        <text x="190" y="63" text-anchor="middle" font-family="Fredoka,system-ui,sans-serif" font-weight="700" font-size="20" fill="#0a1f3d">OH</text>
+        <circle cx="44" cy="82" r="9" fill="#e5484d"/><circle cx="44" cy="142" r="9" fill="#2563eb"/><circle cx="96" cy="172" r="9" fill="#16a34a"/><circle cx="96" cy="52" r="9" fill="#f2a600"/>
+      </svg>
+    </div>
   </header>
-  <main id="app" aria-live="polite"><p class="sub">Carregando…</p></main>
+
+  <main id="app" aria-live="polite"><div class="card"><p class="nota">Carregando…</p></div></main>
   <span id="gkCredit"></span>
 </div>
 
 <div class="zoom" id="zoom" hidden><img alt="Estrutura ampliada"></div>
 <div class="toast" id="toast" role="status" hidden></div>
 <div class="modal" id="modalEnvio" hidden role="dialog" aria-modal="true" aria-labelledby="envT">
-  <div class="panel ac">
+  <div class="card">
     <h2 id="envT">📊 Enviar suas respostas para análise?</h2>
-    <p>Suas respostas podem ajudar o professor e o <b>GEPTEC</b> a entender quais funções orgânicas a turma domina e quais precisam de reforço.</p>
+    <p class="lead">Suas respostas ajudam o professor e o GEPTEC a entender quais funções orgânicas a turma domina e quais precisam de reforço.</p>
     <p class="nota">Se você confirmar, serão gravados no banco de dados: cada alternativa que você marcou, se acertou, o tempo de resposta, sua Aura, o modo (individual ou dupla), a cor do grupo e o código da sala. Eles serão analisados junto com os dados do seu cadastro (idade, escolaridade, instituição), apenas para <b>ensino e pesquisa</b>. Enviar é opcional.</p>
-    <div class="row end" style="margin-top:14px">
+    <div class="row fim" style="margin-top:16px">
       <button class="btn" type="button" id="envNao">Agora não</button>
-      <button class="btn ok big" type="button" id="envSim">✅ Sim, enviar para análise</button>
+      <button class="btn pri grande" type="button" id="envSim">✅ Sim, enviar para análise</button>
     </div>
     <div class="msg" id="envMsg" hidden></div>
   </div>
@@ -154,9 +256,8 @@ h3{margin:0 0 6px;font-size:1rem}
 (function(){
 "use strict";
 const API = (acao, extra) => "../api/aura.php?acao=" + acao + (extra || "");
-const CORES = [
-  {n:"Amarelo", c:"#facc15", ink:"#1a1300"}, {n:"Vermelho", c:"#ef4444", ink:"#fff"},
-  {n:"Verde", c:"#22c55e", ink:"#03200d"},   {n:"Azul", c:"#3b82f6", ink:"#fff"}];
+const CORES = ["Amarelo","Vermelho","Verde","Azul"];
+const tv = i => `--tc:var(--t${i});--tbg:var(--t${i}-bg);--tink:var(--t${i}-ink)`;   // variáveis de cor do grupo i
 const L = i => String.fromCharCode(65 + i);
 const $ = id => document.getElementById(id);
 const app = $("app");
@@ -170,12 +271,9 @@ let S = null, codigo = null, pollTimer = null, offset = 0, ocupado = false, auto
 let entrada = { codigo: "", grupo: null, modo: "individual", parceiro_email: "", parceiroNome: null };
 let cfgSala = { qtd: 20, tempo: 0 };
 let cfgSolo = { qtd: 20, modo: "individual", parceiro_email: "", parceiroNome: null };
-let solo = null;
-let envio = null;             // { tipo:"sala"|"solo", codigo }
-let modalMostradoPara = null;
-let histSala = null;
+let solo = null, envio = null, modalMostradoPara = null, histSala = null;
 
-// histórico local para a autoavaliação do kit
+// histórico local (vai para a autoavaliação do kit)
 let hist = [];
 try { hist = JSON.parse(localStorage.getItem("aura_hist") || "[]"); } catch(e){}
 function guardarHist(p){ hist.unshift(p); hist = hist.slice(0, 30); try { localStorage.setItem("aura_hist", JSON.stringify(hist)); } catch(e){} }
@@ -195,94 +293,95 @@ async function api(acao, corpo, extra){
 let toastT = null;
 function toast(t){ const el = $("toast"); el.textContent = t; el.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => el.hidden = true, 3800); }
 function msg(id, t, tipo){ const m = $(id); if (!m) return; m.hidden = !t; m.className = "msg" + (tipo ? " " + tipo : ""); m.innerHTML = t || ""; }
-function hero(mini){ $("hero").classList.toggle("mini", !!mini); }
+function hero(compacto, ctx){ $("hero").classList.toggle("compacto", !!compacto); $("heroCtx").textContent = ctx || ""; }
+function ir(t){ tela = t; render(); window.scrollTo({ top: 0 }); }
 
-function ir(t){ tela = t; render(); window.scrollTo({top: 0}); }
-
-/* ---------------- telas fixas ---------------- */
+/* ---------------- telas de configuração ---------------- */
 function telaInicio(){
   hero(false);
-  const u = window.GEPTEC_AUTH && GEPTEC_AUTH.usuario;
   return `
-  <p class="sub">Química Orgânica Aplicada · Prof. Ayrton Nascimento — 4 grupos de cores disputam a Aura das funções oxigenadas.</p>
   <div class="grid3">
-    <button class="opcao" data-a="irCriar"><span class="ic">🏠</span><b>Criar sala (host)</b><span>Você conduz a partida na tela principal e compartilha o código com a turma.</span></button>
-    <button class="opcao" data-a="irEntrar"><span class="ic">🔑</span><b>Entrar com código</b><span>Escolha a cor do seu grupo e jogue sozinho(a) ou em dupla.</span></button>
-    <button class="opcao" data-a="irTreino"><span class="ic">🎯</span><b>Treinar</b><span>Sem sala: individual ou em dupla, no seu ritmo.</span></button>
+    <button class="entrada" data-a="irCriar" style="--c:var(--navy);--cbg:var(--info-bg)"><span class="ic">🏠</span><b>Criar sala</b><span>Você é o host: mostra o código, conduz as questões na tela principal e revela as respostas.</span></button>
+    <button class="entrada" data-a="irEntrar" style="--c:var(--green);--cbg:var(--green-soft)"><span class="ic">🔑</span><b>Entrar com código</b><span>Escolha a cor do seu grupo e jogue sozinho(a) ou em dupla, no seu celular.</span></button>
+    <button class="entrada" data-a="irTreino" style="--c:var(--amber);--cbg:#fff6dd"><span class="ic">🎯</span><b>Treinar</b><span>Sem sala: individual ou em dupla, no seu ritmo, com a correção na hora.</span></button>
   </div>
-  <div class="panel" style="margin-top:14px">
-    <div class="prof"><img src="minhalogo_2.png" alt="Prof. Ayrton">
-      <div><h3 style="color:var(--ac)">Como funciona</h3>
-      <p class="nota" style="margin:0">👥 <b>Amarelo, Vermelho, Verde e Azul</b>: cada aluno responde no próprio celular; a Aura do grupo é o valor da questão × a fração de membros que acertaram (grupos grandes e pequenos competem igual). 🛟 Cada grupo tem <b>1 ajuda</b> que elimina 2 alternativas erradas. 📊 No fim, você decide se envia suas respostas para análise.</p></div>
+  <div class="card" style="margin-top:14px">
+    <h2>Como funciona</h2>
+    <p class="lead">Um duelo de funções orgânicas oxigenadas, com a conta GEPTEC de cada aluno.</p>
+    <div class="passos">
+      <div class="passo"><b>O host cria a sala</b><p>Escolhe 10, 20 ou 40 questões e o tempo. Aparece um código de 6 caracteres.</p></div>
+      <div class="passo"><b>Os grupos entram</b><p>Cada aluno digita o código, escolhe Amarelo, Vermelho, Verde ou Azul e se joga só ou em dupla.</p></div>
+      <div class="passo"><b>Todos respondem</b><p>O grupo ganha a Aura da questão × a fração de membros que acertaram. 1 ajuda por grupo.</p></div>
+      <div class="passo"><b>Você decide</b><p>No fim, cada aluno escolhe se envia as respostas para os gráficos de análise.</p></div>
     </div>
-    <div class="row end" style="margin-top:10px"><a class="btn" href="analise.html">📊 Gráficos de análise</a>${u ? `<span class="nota">Conectado como <b>${esc(u.nome.split(" ")[0])}</b></span>` : ""}</div>
+    <div class="row fim" style="margin-top:14px"><a class="btn" href="analise.html">📊 Gráficos de análise</a></div>
   </div>`;
 }
 
 function chipsHtml(nome, valores, atual, rot){
   return `<div class="chips" role="group">${valores.map(v => `<button type="button" class="chip" data-a="chip" data-k="${nome}" data-v="${v}" aria-pressed="${v === atual}">${rot ? rot(v) : v}</button>`).join("")}</div>`;
 }
-function duplaHtml(cfg, idPref){
+function duplaHtml(cfg, pref){
   return `
-  <div class="fld"><label>Vou jogar</label>${chipsHtml(idPref + "modo", ["individual","dupla"], cfg.modo, v => v === "individual" ? "👤 Individual" : "👥 Em dupla")}</div>
+  <div class="fld"><label>Vou jogar</label>${chipsHtml(pref + "modo", ["individual","dupla"], cfg.modo, v => v === "individual" ? "👤 Individual" : "👥 Em dupla")}</div>
   <div class="fld" ${cfg.modo === "dupla" ? "" : "hidden"}>
-    <label for="${idPref}Email">E-mail da conta do(a) colega de dupla</label>
-    <div class="row"><input class="inp" style="flex:1 1 240px" id="${idPref}Email" type="email" autocomplete="off" value="${esc(cfg.parceiro_email)}" placeholder="colega@email.com">
-      <button class="btn" type="button" data-a="conferirParceiro" data-p="${idPref}">Conferir</button></div>
-    <p class="nota">O(a) colega também precisa ter conta. As respostas da dupla ficam registradas para os dois. ${cfg.parceiroNome ? `<b style="color:#bbf7d0">✔ Dupla com ${esc(cfg.parceiroNome)}</b>` : ""}</p>
+    <label for="${pref}Email">E-mail da conta do(a) colega de dupla</label>
+    <div class="row"><input class="inp" style="flex:1 1 240px" id="${pref}Email" type="email" autocomplete="off" value="${esc(cfg.parceiro_email)}" placeholder="colega@email.com">
+      <button class="btn" type="button" data-a="conferirParceiro" data-p="${pref}">Conferir</button></div>
+    <p class="nota">O(a) colega também precisa ter conta. ${cfg.parceiroNome ? `<span class="confirmado">✔ Dupla com ${esc(cfg.parceiroNome)}</span>` : ""}</p>
   </div>`;
+}
+function corBotoes(acao, atual){
+  return `<div class="grid4">${CORES.map((n, i) => `<button type="button" class="cor" data-a="${acao}" data-g="${i}" aria-pressed="${atual === i}" style="${tv(i)}"><i></i>${n}</button>`).join("")}</div>`;
 }
 
 function telaCriar(){
-  hero(true);
+  hero(true, "Criar sala");
   return `<button class="voltar" data-a="irInicio">← Voltar</button>
-  <div class="panel ac"><h2>🏠 Criar sala</h2>
+  <div class="card"><h2>🏠 Criar sala</h2><p class="lead">Você conduz a partida; os alunos jogam nos próprios aparelhos.</p>
     <div class="fld"><label>Quantidade de questões</label>${chipsHtml("qtd", [10,20,40], cfgSala.qtd, v => v + (v === 40 ? " (todas)" : ""))}</div>
     <div class="fld"><label>Tempo por questão</label>${chipsHtml("tempo", [0,30,45,60,90], cfgSala.tempo, v => v ? v + " s" : "Sem limite")}</div>
-    <p class="nota">As questões são sorteadas entre os 4 níveis (Iniciante → Mestre) e aparecem da mais fácil para a mais difícil. Você terá 3 pulos.</p>
-    <div class="row end"><button class="btn pri big" data-a="criarSala">Criar sala e gerar código</button></div>
+    <p class="nota">As questões são sorteadas entre os 4 níveis e aparecem da mais fácil para a mais difícil. Você tem 3 pulos.</p>
+    <div class="row fim"><button class="btn pri grande" data-a="criarSala">Criar sala e gerar código</button></div>
     <div class="msg" id="mCriar" hidden></div></div>`;
 }
-
 function telaEntrar(){
-  hero(true);
+  hero(true, "Entrar na sala");
   return `<button class="voltar" data-a="irInicio">← Voltar</button>
-  <div class="panel ac"><h2>🔑 Entrar na sala</h2>
+  <div class="card"><h2>🔑 Entrar na sala</h2><p class="lead">Digite o código que o host está mostrando.</p>
     <div class="fld"><label for="eCodigo">Código da sala</label><input class="inp codigo" id="eCodigo" maxlength="6" autocomplete="off" autocapitalize="characters" value="${esc(entrada.codigo)}" placeholder="ABC123"></div>
-    <div class="fld"><label>Cor do seu grupo</label><div class="grid4">${CORES.map((c, i) =>
-      `<button type="button" class="cor" data-a="cor" data-g="${i}" aria-pressed="${entrada.grupo === i}" style="background:${c.c};color:${c.ink}">${c.n}</button>`).join("")}</div></div>
+    <div class="fld"><label>Cor do seu grupo</label>${corBotoes("cor", entrada.grupo)}</div>
     ${duplaHtml(entrada, "e")}
-    <div class="row end"><button class="btn pri big" data-a="entrarSala">Entrar no jogo</button></div>
+    <div class="row fim"><button class="btn pri grande" data-a="entrarSala">Entrar no jogo</button></div>
     <div class="msg" id="mEntrar" hidden></div></div>`;
 }
-
 function telaTreino(){
-  hero(true);
+  hero(true, "Treino");
   return `<button class="voltar" data-a="irInicio">← Voltar</button>
-  <div class="panel ac"><h2>🎯 Treino</h2>
+  <div class="card"><h2>🎯 Treino</h2><p class="lead">Sem sala e sem placar de grupos: só você (ou sua dupla) e as questões.</p>
     <div class="fld"><label>Quantidade de questões</label>${chipsHtml("sqtd", [10,20,40], cfgSolo.qtd)}</div>
     ${duplaHtml(cfgSolo, "s")}
     <p class="nota">1 ajuda (elimina 2 alternativas) e 3 pulos. A resposta certa aparece logo depois de cada questão.</p>
-    <div class="row end"><button class="btn pri big" data-a="comecarSolo">Começar treino</button></div>
+    <div class="row fim"><button class="btn pri grande" data-a="comecarSolo">Começar treino</button></div>
     <div class="msg" id="mSolo" hidden></div></div>`;
 }
 
 /* ---------------- peças da partida ---------------- */
 function placarHtml(s, comGanho){
-  return `<div class="placar">${CORES.map((c, i) => (s.membros[i] || s.placar[i]) ? `<div class="pl" style="border-color:${c.c}">
-    <small style="color:${c.c}">${c.n}</small><b>${fmt(s.placar[i])}</b>${comGanho && s.ultimo_ganho[i] ? `<span class="ganho">+${fmt(s.ultimo_ganho[i])}</span>` : ""}</div>` : "").join("")}</div>`;
+  return `<div class="placar">${CORES.map((n, i) => `<div class="pl${s.membros[i] || s.placar[i] ? "" : " vazio"}" style="${tv(i)}">
+    <small>${n}</small><b>${fmt(s.placar[i])}</b>${comGanho && s.ultimo_ganho[i] ? `<span class="ganho">+${fmt(s.ultimo_ganho[i])}</span>` : ""}</div>`).join("")}</div>`;
 }
 function enunHtml(q){
-  return `<div class="enun">${q.q}</div>${q.img ? `<img class="qimg" src="${esc(q.img)}" alt="${esc(q.alt)}" data-a="zoom" title="Clique para ampliar">` : ""}`;
+  return `<div class="enun">${q.q}</div>${q.img ? `<img class="qimg" src="${esc(q.img)}" alt="${esc(q.alt)}" data-a="zoom" title="Toque para ampliar">` : ""}`;
 }
-function topoHtml(nInfo, q, timerId){
-  return `<div class="topo"><div class="row"><span class="qnum">${nInfo}</span><span class="nivel">${esc(q.nivel)} · ${esc(q.tema)}</span></div>
-    <div class="row"><span class="vale">⚡ Vale +${fmt(q.pontos)} Aura</span>${timerId ? `<span class="timer" id="${timerId}">–</span>` : ""}</div></div>`;
+function qtopoHtml(nInfo, q, comTempo){
+  return `<div class="qtopo"><div class="row"><span class="qnum">${nInfo}</span><span class="tag">${esc(q.nivel)}</span><span class="tag">${esc(q.tema)}</span></div>
+    <div class="row"><span class="vale">⚡ +${fmt(q.pontos)} Aura</span>${comTempo ? `<div class="tempo" id="tBox"><i id="tFill"></i><b id="tTxt">–</b></div>` : ""}</div></div>`;
 }
 function timesHtml(s){
-  return `<div class="times">${CORES.map((c, i) => {
+  return `<div class="times">${CORES.map((n, i) => {
     const ps = s.participantes.filter(p => p.grupo === i);
-    return `<div class="time" style="border-color:${c.c}"><h3 style="color:${c.c}">${c.n}<span class="badge">${ps.length}</span></h3>
+    return `<div class="time" style="${tv(i)}"><h3><span><i></i>${n}</span><span class="qtd">${ps.length}</span></h3>
       <ul>${ps.map(p => `<li class="${p.eu ? "eu" : ""}">${p.dupla ? "👥" : "👤"} ${esc(p.nome)}${p.eu ? " (você)" : ""}</li>`).join("") || `<li class="nota">ninguém ainda</li>`}</ul></div>`;
   }).join("")}</div>`;
 }
@@ -294,12 +393,9 @@ function restante(s){
 /* ---------------- telas da sala ---------------- */
 function telaSala(){
   const s = S;
-  if (!s) return `<p class="sub">Conectando à sala…</p>`;
-  hero(true);
-  if (!s.sou_host && !s.eu && s.estado !== "fim"){
-    entrada.codigo = s.codigo;
-    return telaEntrar();
-  }
+  if (!s){ hero(true); return `<div class="card"><p class="nota">Conectando à sala…</p></div>`; }
+  hero(true, "Sala " + s.codigo + (s.sou_host ? " · host" : ""));
+  if (!s.sou_host && !s.eu && s.estado !== "fim"){ entrada.codigo = s.codigo; return telaEntrar(); }
   if (s.estado === "lobby") return s.sou_host ? lobbyHost(s) : lobbyJogador(s);
   if (s.estado === "fim") return fimSala(s);
   return s.sou_host ? perguntaHost(s) : perguntaJogador(s);
@@ -308,28 +404,28 @@ function telaSala(){
 function lobbyHost(s){
   const link = location.origin + location.pathname + "?sala=" + s.codigo;
   const n = s.participantes.length;
-  return `<div class="panel ac host">
-    <div class="row" style="justify-content:space-between"><h2>Sala aberta · você é o host</h2><button class="btn" data-a="telaCheia">⛶ Tela cheia</button></div>
-    <p class="sub" style="margin:0">Entre em <b>${esc(location.host + location.pathname)}</b> → “Entrar com código”:</p>
-    <div class="codigoGrande">${esc(s.codigo)}</div>
-    <div class="row center"><button class="btn" data-a="copiarLink" data-link="${esc(link)}">🔗 Copiar link da sala</button>
-      <span class="nota">${plural(s.total, "questão", "questões")} · ${s.tempo_limite ? s.tempo_limite + " s por questão" : "sem limite de tempo"}</span></div>
+  return `<div class="card host">
+    <div class="painel-codigo">
+      <div class="rot">Entre em <b>${esc(location.host + location.pathname)}</b> → “Entrar com código”</div>
+      <div class="codigoGrande">${esc(s.codigo)}</div>
+      <div class="row meio"><button class="btn" data-a="copiarLink" data-link="${esc(link)}">🔗 Copiar link</button><button class="btn" data-a="telaCheia">⛶ Tela cheia</button></div>
+    </div>
+    <div class="row entre" style="margin-top:14px"><h2 style="margin:0">Grupos</h2><span class="nota">${plural(s.total, "questão", "questões")} · ${s.tempo_limite ? s.tempo_limite + " s por questão" : "sem limite de tempo"} · 3 pulos</span></div>
     ${timesHtml(s)}
-    <div class="row end" style="margin-top:14px">
+    <div class="row fim" style="margin-top:16px">
       <button class="btn perigo" data-a="host" data-acao="encerrar">Fechar sala</button>
-      <button class="btn pri big" data-a="host" data-acao="iniciar" ${n ? "" : "disabled"}>▶ Iniciar partida (${plural(n, "jogador", "jogadores")})</button></div>
+      <button class="btn pri grande" data-a="host" data-acao="iniciar" ${n ? "" : "disabled"}>▶ Iniciar partida · ${plural(n, "jogador", "jogadores")}</button></div>
   </div>`;
 }
 
 function lobbyJogador(s){
-  const c = CORES[s.eu.grupo];
-  return `<div class="panel" style="border-color:${c.c}">
-    <h2 style="color:${c.c}">Você está no grupo ${c.n} ${s.eu.modo === "dupla" ? "· em dupla com " + esc(s.eu.parceiro) : "· individual"}</h2>
-    <p class="status wait">⏳ Aguardando o host (${esc(s.host)}) iniciar a partida da sala <b>${esc(s.codigo)}</b>…</p>
-    <div class="fld"><label>Trocar de grupo</label><div class="grid4">${CORES.map((k, i) =>
-      `<button type="button" class="cor" data-a="trocarGrupo" data-g="${i}" aria-pressed="${s.eu.grupo === i}" style="background:${k.c};color:${k.ink}">${k.n}</button>`).join("")}</div></div>
+  const g = s.eu.grupo;
+  return `<div class="card" style="${tv(g)}">
+    <div class="faixa-grupo"><span>● Grupo ${CORES[g]}</span><span>${s.eu.modo === "dupla" ? "👥 Dupla com " + esc(s.eu.parceiro) : "👤 Individual"}</span></div>
+    <div class="status wait">⏳ Aguardando ${esc(s.host)} iniciar a partida da sala <b>${esc(s.codigo)}</b>…</div>
+    <div class="fld"><label>Trocar de grupo</label>${corBotoes("trocarGrupo", g)}</div>
     ${timesHtml(s)}
-    <div class="row end" style="margin-top:12px"><button class="btn perigo" data-a="sairSala">Sair da sala</button></div>
+    <div class="row fim" style="margin-top:14px"><button class="btn perigo" data-a="sairSala">Sair da sala</button></div>
   </div>`;
 }
 
@@ -342,32 +438,33 @@ function perguntaHost(s){
     const cont = rev ? `<span class="cont">${s.distribuicao[i]} · ${totalResp ? Math.round(100 * s.distribuicao[i] / totalResp) : 0}%</span>` : "";
     return `<button class="${cls}" disabled><span class="l">${L(i)}</span><span>${t}</span>${cont}</button>`;
   }).join("");
-  const grupos = CORES.map((c, i) => {
+  const grupos = CORES.map((n, i) => {
     if (!s.membros[i]) return "";
     const r = s.respondidas[i], m = s.membros[i];
-    const info = rev ? `${s.acertos_grupo[i]}/${m} acertaram · +${fmt(s.ultimo_ganho[i])}` : `${r}/${m} responderam`;
+    const info = rev ? `${s.acertos_grupo[i]}/${m} acertaram · <b>+${fmt(s.ultimo_ganho[i])}</b>` : `${r}/${m} responderam`;
     const pct = rev ? s.acertos_grupo[i] / m : r / m;
-    return `<div class="time" style="border-color:${c.c};min-height:0"><h3 style="color:${c.c}">${c.n}${s.ajuda_usada[i] ? ` <span class="badge">🛟 ajuda usada</span>` : ""}</h3>
-      <div class="nota" style="color:var(--ink)">${info}</div><div class="barra"><i style="width:${Math.round(100 * pct)}%;background:${c.c}"></i></div></div>`;
+    return `<div class="time" style="${tv(i)};min-height:0"><h3><span><i></i>${n}</span>${s.ajuda_usada[i] ? `<span class="selo">🛟 ajuda</span>` : ""}</h3>
+      <div class="nota" style="color:var(--ink)">${info}</div><div class="barra"><i style="width:${Math.round(100 * pct)}%"></i></div></div>`;
   }).join("");
   const ultimo = s.pos + 1 >= s.total;
-  return `<div class="panel ac host">
-    ${topoHtml(`Q ${s.pos + 1}/${s.total}`, q, rev ? null : "tHost")}
+  return `<div class="card host">
+    ${qtopoHtml(`Questão ${s.pos + 1}/${s.total}`, q, !rev && s.tempo_limite)}
     ${enunHtml(q)}<div class="alts">${alts}</div>
     <div class="times">${grupos}</div>
-    <div class="topo" style="margin-top:12px">${placarHtml(s, rev)}
+    <div class="row entre" style="margin-top:16px">
+      ${rev ? `<span></span>` : `<label class="nota"><input type="checkbox" id="chkAuto" ${autoRevelar ? "checked" : ""}> revelar sozinho quando todos responderem${s.tempo_limite ? " ou o tempo acabar" : ""}</label>`}
       <div class="row">
-        ${rev ? `<button class="btn pri big" data-a="host" data-acao="proxima">${ultimo ? "🏁 Ver resultado final" : "Próxima questão ➡️"}</button>`
-              : `<label class="nota"><input type="checkbox" id="chkAuto" ${autoRevelar ? "checked" : ""}> revelar sozinho quando todos responderem${s.tempo_limite ? " ou o tempo acabar" : ""}</label>
-                 <button class="btn" data-a="host" data-acao="pular" ${s.pulos ? "" : "disabled"}>⏭ Pular (${s.pulos})</button>
-                 <button class="btn ok big" data-a="host" data-acao="revelar">🎯 Revelar resposta</button>`}
         <button class="btn perigo" data-a="host" data-acao="encerrar" data-conf="1">Encerrar</button>
+        ${rev ? `<button class="btn pri grande" data-a="host" data-acao="proxima">${ultimo ? "🏁 Resultado final" : "Próxima questão →"}</button>`
+              : `<button class="btn" data-a="host" data-acao="pular" ${s.pulos ? "" : "disabled"}>⏭ Pular (${s.pulos})</button>
+                 <button class="btn navy grande" data-a="host" data-acao="revelar">🎯 Revelar resposta</button>`}
       </div></div>
-  </div>`;
+  </div>
+  <div class="card"><h3>Placar</h3>${placarHtml(s, rev)}</div>`;
 }
 
 function perguntaJogador(s){
-  const q = s.questao, rev = s.estado === "revelada", eu = s.eu, c = CORES[eu.grupo];
+  const q = s.questao, rev = s.estado === "revelada", eu = s.eu, g = eu.grupo;
   const minha = q.minha, tempoAcabou = s.tempo_limite && restante(s) === 0;
   const bloqueado = rev || minha !== null || tempoAcabou;
   const alts = q.a.map((t, i) => {
@@ -377,64 +474,60 @@ function perguntaJogador(s){
     else { if (i === minha) cls += " sel"; if (fora) cls += " fora"; }
     return `<button class="${cls}" data-a="responder" data-i="${i}" ${bloqueado || fora ? "disabled" : ""}><span class="l">${L(i)}</span><span>${t}</span></button>`;
   }).join("");
-  let status;
+  let status = "";
   if (rev){
-    const acertou = minha === s.correta;
-    status = minha === null ? `<div class="status bad">⌛ Você não respondeu. Resposta certa: ${L(s.correta)}.</div>`
-      : acertou ? `<div class="status ok">🎉 Acertou! Seu grupo ganhou +${fmt(s.ultimo_ganho[eu.grupo])} de Aura nesta questão.</div>`
-      : `<div class="status bad">❌ Não foi dessa vez. A certa era ${L(s.correta)}. Seu grupo ganhou +${fmt(s.ultimo_ganho[eu.grupo])}.</div>`;
-  } else if (minha !== null) status = `<div class="status wait">✔ Resposta enviada! Grupo ${c.n}: ${s.respondidas[eu.grupo]}/${s.membros[eu.grupo]} responderam. Aguardando o host…</div>`;
+    status = minha === null ? `<div class="status bad">⌛ Você não respondeu. A certa era ${L(s.correta)}.</div>`
+      : minha === s.correta ? `<div class="status ok">🎉 Acertou! O grupo ${CORES[g]} ganhou +${fmt(s.ultimo_ganho[g])} de Aura.</div>`
+      : `<div class="status bad">Não foi dessa vez: a certa era ${L(s.correta)}. O grupo ganhou +${fmt(s.ultimo_ganho[g])}.</div>`;
+  } else if (minha !== null) status = `<div class="status wait">✔ Resposta enviada. Grupo ${CORES[g]}: ${s.respondidas[g]}/${s.membros[g]} responderam.</div>`;
   else if (tempoAcabou) status = `<div class="status bad">⌛ O tempo acabou.</div>`;
-  else status = "";
-  const ajuda = (!rev && minha === null && !s.ajuda_usada[eu.grupo] && !tempoAcabou)
-    ? `<button class="btn" data-a="ajudaSala">🛟 Ajuda do grupo (elimina 2)</button>`
-    : (s.ajuda_usada[eu.grupo] ? `<span class="badge">🛟 ajuda do grupo já usada</span>` : "");
-  return `<div class="panel" style="border-color:${c.c}">
-    <div class="row" style="justify-content:space-between;margin-bottom:6px"><b style="color:${c.c}">● Grupo ${c.n}${eu.modo === "dupla" ? " · dupla com " + esc(eu.parceiro) : ""}</b>${ajuda}</div>
-    ${topoHtml(`Q ${s.pos + 1}/${s.total}`, q, rev ? null : "tJog")}
+  const ajuda = (!rev && minha === null && !s.ajuda_usada[g] && !tempoAcabou)
+    ? `<button class="btn" data-a="ajudaSala" style="background:#fff">🛟 Ajuda do grupo</button>`
+    : (s.ajuda_usada[g] ? `<span>🛟 ajuda já usada</span>` : "");
+  return `<div class="card" style="${tv(g)}">
+    <div class="faixa-grupo"><span>● Grupo ${CORES[g]}${eu.modo === "dupla" ? " · dupla com " + esc(eu.parceiro) : ""}</span>${ajuda}</div>
+    ${qtopoHtml(`Questão ${s.pos + 1}/${s.total}`, q, !rev && s.tempo_limite)}
     ${enunHtml(q)}<div class="alts">${alts}</div>${status}
-    <div style="margin-top:12px">${placarHtml(s, rev)}</div>
-  </div>`;
+  </div>
+  <div class="card"><h3>Placar</h3>${placarHtml(s, rev)}</div>`;
 }
 
 function rankingHtml(placar, membros){
-  const grupos = CORES.map((c, i) => ({ i, c, pts: placar[i] })).filter(g => membros[g.i] || g.pts);
+  const grupos = CORES.map((n, i) => ({ i, n, pts: placar[i] })).filter(g => membros[g.i] || g.pts);
   grupos.sort((a, b) => b.pts - a.pts);
   const med = ["🥇","🥈","🥉","4º"];
   let pos = 0, ant = null;
   return `<div class="ranking">${grupos.map((g, k) => { if (g.pts !== ant){ pos = k; ant = g.pts; }
-    return `<div class="rk" style="border-color:${g.c.c}"><span class="pos">${med[pos]}</span><span class="nm" style="color:${g.c.c}">Grupo ${g.c.n}</span><span class="pt">${fmt(g.pts)} Aura</span></div>`; }).join("")
+    return `<div class="rk${pos === 0 ? " primeiro" : ""}" style="${tv(g.i)}"><span class="pos">${med[pos]}</span><span class="nm">Grupo ${g.n}</span><span class="pt">${fmt(g.pts)} Aura</span></div>`; }).join("")
     || `<p class="nota">Nenhum grupo pontuou.</p>`}</div>`;
 }
 
 function fimSala(s){
-  const topo = `<h2>🏁 Fim do duelo · sala ${esc(s.codigo)}</h2>${rankingHtml(s.placar, s.membros)}`;
-  if (s.sou_host) return `<div class="panel ac host">${topo}
-    <p class="nota" style="margin-top:12px">Cada aluno escolhe, na própria tela, se envia as respostas para análise. Os gráficos mostram só quem confirmou.</p>
-    <div class="row end"><button class="btn" data-a="sairDaPartida">Voltar ao início</button><a class="btn pri" href="analise.html?sala=${esc(s.codigo)}">📊 Análise desta sala</a></div></div>`;
-  if (!s.eu) return `<div class="panel">${topo}<div class="row end" style="margin-top:12px"><button class="btn" data-a="sairDaPartida">Voltar ao início</button></div></div>`;
-  const m = s.meu || { respondidas:0, acertos:0, pontos:0, enviado:false };
-  const total = s.total;
-  return `<div class="panel" style="border-color:${CORES[s.eu.grupo].c}">${topo}
-    <h3 style="margin-top:16px">Seu desempenho</h3>
-    <div class="resumo"><div><small>Acertos</small><b>${m.acertos}/${total}</b></div><div><small>Sua Aura</small><b>${fmt(m.pontos)}</b></div><div><small>Aproveitamento</small><b>${total ? Math.round(100 * m.acertos / total) : 0}%</b></div></div>
+  const topo = `<h2>🏁 Fim do duelo</h2><p class="lead">Sala ${esc(s.codigo)} · ${plural(s.total, "questão valeu", "questões valeram")}</p>${rankingHtml(s.placar, s.membros)}`;
+  if (s.sou_host) return `<div class="card host">${topo}
+    <p class="nota" style="margin-top:14px">Cada aluno escolhe, na própria tela, se envia as respostas para análise. Os gráficos mostram só quem confirmou.</p>
+    <div class="row fim"><button class="btn" data-a="sairDaPartida">Voltar ao início</button><a class="btn navy" href="analise.html?sala=${esc(s.codigo)}">📊 Análise desta sala</a></div></div>`;
+  if (!s.eu) return `<div class="card">${topo}<div class="row fim" style="margin-top:12px"><button class="btn" data-a="sairDaPartida">Voltar ao início</button></div></div>`;
+  const m = s.meu || { acertos:0, pontos:0, enviado:false };
+  return `<div class="card">${topo}</div>
+  <div class="card" style="${tv(s.eu.grupo)}">
+    <div class="faixa-grupo"><span>Seu desempenho · grupo ${CORES[s.eu.grupo]}</span></div>
+    <div class="resumo"><div><small>Acertos</small><b>${m.acertos}/${s.total}</b></div><div><small>Sua Aura</small><b>${fmt(m.pontos)}</b></div><div><small>Aproveitamento</small><b>${s.total ? Math.round(100 * m.acertos / s.total) : 0}%</b></div></div>
     ${consentHtml(m.enviado)}
-    <div class="row end" style="margin-top:12px"><button class="btn" data-a="autoavaliacao">📝 Autoavaliação</button><button class="btn" data-a="sairDaPartida">Voltar ao início</button></div></div>`;
+    <div class="row fim" style="margin-top:14px"><button class="btn" data-a="autoavaliacao">📝 Autoavaliação</button><button class="btn" data-a="sairDaPartida">Voltar ao início</button></div></div>`;
 }
-
 function consentHtml(enviado){
-  return enviado ? `<div class="consent"><b style="color:#bbf7d0">✅ Suas respostas foram enviadas para análise. Obrigado!</b></div>`
-    : `<div class="consent"><p><b>📊 Quer enviar suas respostas para o banco de dados de análise?</b></p>
-       <p class="nota">Nada foi enviado ainda: só vai se você confirmar.</p>
-       <div class="row end"><button class="btn ok" data-a="abrirEnvio">Revisar e enviar</button></div></div>`;
+  return enviado ? `<div class="consent"><span class="confirmado">✅ Suas respostas foram enviadas para análise. Obrigado!</span></div>`
+    : `<div class="consent"><p><b>📊 Quer enviar suas respostas para análise?</b></p><p class="nota">Nada foi enviado ainda: só vai se você confirmar.</p>
+       <div class="row fim"><button class="btn pri" data-a="abrirEnvio">Revisar e enviar</button></div></div>`;
 }
 
 /* ---------------- treino ---------------- */
 function telaSolo(){
-  hero(true);
-  const s = solo, q = s.questoes[s.pos];
+  hero(true, "Treino" + (solo.parceiro ? " em dupla" : " individual"));
+  const s = solo;
   if (s.fim) return fimSolo();
-  const resp = s.resp;   // {escolha, correta} depois de responder
+  const q = s.questoes[s.pos], resp = s.resp;
   const alts = q.a.map((t, i) => {
     let cls = "alt";
     const fora = s.elim.includes(i);
@@ -442,25 +535,25 @@ function telaSolo(){
     else if (fora) cls += " fora";
     return `<button class="${cls}" data-a="soloResp" data-i="${i}" ${resp || fora || ocupado ? "disabled" : ""}><span class="l">${L(i)}</span><span>${t}</span></button>`;
   }).join("");
-  const st = resp ? (resp.escolha === resp.correta ? `<div class="status ok">🎉 Acertou! +${fmt(q.pontos)} de Aura</div>` : `<div class="status bad">❌ A certa era ${L(resp.correta)}.</div>`) : "";
-  return `<div class="panel ac">
-    <div class="row" style="justify-content:space-between;margin-bottom:6px"><b>🎯 Treino ${s.parceiro ? "· dupla com " + esc(s.parceiro) : "· individual"}</b>
-      <span class="vale">Aura: ${fmt(s.pontos)} · ${s.acertos} ${s.acertos === 1 ? "acerto" : "acertos"}</span></div>
-    ${topoHtml(`Q ${s.pos + 1}/${s.questoes.length}`, q, null)}
+  const st = resp ? (resp.escolha === resp.correta ? `<div class="status ok">🎉 Acertou! +${fmt(q.pontos)} de Aura</div>` : `<div class="status bad">A certa era ${L(resp.correta)}.</div>`) : "";
+  return `<div class="card">
+    <div class="row entre" style="margin-bottom:10px"><span class="nota">${s.parceiro ? "👥 Dupla com " + esc(s.parceiro) : "👤 Individual"}</span>
+      <span class="vale">Aura ${fmt(s.pontos)} · ${plural(s.acertos, "acerto", "acertos")}</span></div>
+    ${qtopoHtml(`Questão ${s.pos + 1}/${s.questoes.length}`, q, false)}
     ${enunHtml(q)}<div class="alts">${alts}</div>${st}
-    <div class="row end" style="margin-top:12px">
-      ${resp ? `<button class="btn pri big" data-a="soloProx">${s.pos + 1 >= s.questoes.length ? "🏁 Ver resultado" : "Próxima ➡️"}</button>`
+    <div class="row fim" style="margin-top:14px">
+      ${resp ? `<button class="btn pri grande" data-a="soloProx">${s.pos + 1 >= s.questoes.length ? "🏁 Ver resultado" : "Próxima →"}</button>`
              : `<button class="btn" data-a="soloAjuda" ${s.ajuda || ocupado ? "disabled" : ""}>🛟 Ajuda (${s.ajuda ? 0 : 1})</button>
                 <button class="btn" data-a="soloPular" ${s.pulos >= 3 || ocupado ? "disabled" : ""}>⏭ Pular (${3 - s.pulos})</button>`}
     </div></div>`;
 }
 function fimSolo(){
   const s = solo, total = s.respondidas;
-  return `<div class="panel ac"><h2>🏁 Fim do treino</h2>
+  return `<div class="card"><h2>🏁 Fim do treino</h2>
     <div class="resumo"><div><small>Acertos</small><b>${s.acertos}/${total}</b></div><div><small>Aura</small><b>${fmt(s.pontos)}</b></div><div><small>Aproveitamento</small><b>${total ? Math.round(100 * s.acertos / total) : 0}%</b></div></div>
     ${s.pulos ? `<p class="nota">${plural(s.pulos, "questão pulada", "questões puladas")} (não contam).</p>` : ""}
     ${consentHtml(s.enviado)}
-    <div class="row end" style="margin-top:12px"><button class="btn" data-a="autoavaliacao">📝 Autoavaliação</button><button class="btn" data-a="irTreino">Treinar de novo</button><button class="btn" data-a="irInicio">Início</button></div></div>`;
+    <div class="row fim" style="margin-top:14px"><button class="btn" data-a="autoavaliacao">📝 Autoavaliação</button><button class="btn" data-a="irTreino">Treinar de novo</button><button class="btn" data-a="irInicio">Início</button></div></div>`;
 }
 
 /* ---------------- render ---------------- */
@@ -468,28 +561,28 @@ function render(){
   const telas = { inicio: telaInicio, criar: telaCriar, entrar: telaEntrar, treino: telaTreino, sala: telaSala, solo: telaSolo };
   app.innerHTML = (telas[tela] || telaInicio)();
   tick();
-  // partida em sala terminada: guarda no histórico deste aparelho (para a autoavaliação), uma vez
-  if (tela === "sala" && S && S.estado === "fim" && S.eu && S.meu && histSala !== S.codigo){
-    histSala = S.codigo;
-    guardarHist({ tipo: "Sala " + S.codigo + " · grupo " + CORES[S.eu.grupo].n, acertos: S.meu.acertos, total: S.total, pontos: S.meu.pontos, data: new Date().toLocaleString("pt-BR") });
-  }
-  if (tela === "sala" && S && S.estado === "fim" && S.eu && S.meu && !S.meu.enviado && modalMostradoPara !== "sala:" + S.codigo){
-    modalMostradoPara = "sala:" + S.codigo; abrirEnvio({ tipo: "sala", codigo: S.codigo });
+  if (tela === "sala" && S && S.estado === "fim" && S.eu && S.meu){
+    if (histSala !== S.codigo){
+      histSala = S.codigo;
+      guardarHist({ tipo: "Sala " + S.codigo + " · grupo " + CORES[S.eu.grupo], acertos: S.meu.acertos, total: S.total, pontos: S.meu.pontos, data: new Date().toLocaleString("pt-BR") });
+    }
+    if (!S.meu.enviado && modalMostradoPara !== "sala:" + S.codigo){ modalMostradoPara = "sala:" + S.codigo; abrirEnvio({ tipo: "sala", codigo: S.codigo }); }
   }
   if (tela === "solo" && solo && solo.fim && !solo.enviado && modalMostradoPara !== "solo:" + solo.id){
     modalMostradoPara = "solo:" + solo.id; abrirEnvio({ tipo: "solo" });
   }
 }
 
-/* relógio: atualiza só o cronômetro e faz o host revelar sozinho */
+/* relógio: atualiza a barra de tempo e faz o host revelar sozinho */
 function tick(){
   if (tela !== "sala" || !S || S.estado !== "pergunta") return;
   const r = restante(S);
-  const el = $("tHost") || $("tJog");
-  if (el){ el.textContent = r === null ? "∞" : r + " s"; el.classList.toggle("urg", r !== null && r <= 5); }
-  if (!S.sou_host && r === 0 && S.questao && S.questao.minha === null){
-    const b = app.querySelector('.alt:not([disabled])'); if (b) render();
+  if ($("tTxt") && r !== null){
+    $("tTxt").textContent = r + " s";
+    $("tFill").style.width = Math.round(100 * r / S.tempo_limite) + "%";
+    $("tBox").classList.toggle("urg", r <= 5);
   }
+  if (!S.sou_host && r === 0 && S.questao && S.questao.minha === null && app.querySelector(".alt:not([disabled])")) render();
   if (S.sou_host && autoRevelar && revelouPos !== S.pos && !ocupado){
     const membros = S.membros.reduce((a, b) => a + b, 0), resp = S.respondidas.reduce((a, b) => a + b, 0);
     if ((membros > 0 && resp >= membros) || r === 0){ revelouPos = S.pos; acaoHost("revelar"); }
@@ -497,7 +590,7 @@ function tick(){
 }
 setInterval(tick, 500);
 
-/* ---------------- sala: polling ---------------- */
+/* ---------------- sala: atualização a cada 2 s ---------------- */
 function guardarSala(c){ codigo = c; try { c ? localStorage.setItem("aura_sala", c) : localStorage.removeItem("aura_sala"); } catch(e){} }
 async function atualizar(forcar){
   if (!codigo) return;
@@ -510,7 +603,7 @@ async function atualizar(forcar){
   if (!r.j.mudou) return;
   const antes = S;
   S = r.j;
-  if (antes && antes.estado !== S.estado || antes && antes.pos !== S.pos) window.scrollTo({ top: 0 });
+  if (antes && (antes.estado !== S.estado || antes.pos !== S.pos)) window.scrollTo({ top: 0 });
   if (tela === "sala") render();
 }
 function iniciarPolling(){ pararPolling(); atualizar(true); pollTimer = setInterval(() => { if (!document.hidden) atualizar(false); }, 2000); }
@@ -535,20 +628,19 @@ function abrirEnvio(alvo){
 $("envNao").onclick = () => { $("modalEnvio").hidden = true; };
 $("envSim").onclick = async () => {
   const b = $("envSim"); b.disabled = true; b.textContent = "Enviando…";
-  const corpo = envio.tipo === "solo" ? { solo: true } : { codigo: envio.codigo };
-  const r = await api("enviar", corpo);
-  if (r.ok || r.status === 409 && /já enviou/.test(r.msg)){
+  const r = await api("enviar", envio.tipo === "solo" ? { solo: true } : { codigo: envio.codigo });
+  if (r.ok || (r.status === 409 && /já enviou/.test(r.msg))){
     msg("envMsg", "✅ Enviado! Obrigado por contribuir com a pesquisa.", "ok");
-    if (envio.tipo === "solo"){ solo.enviado = true; } else { await atualizar(true); }
+    if (envio.tipo === "solo") solo.enviado = true; else await atualizar(true);
     setTimeout(() => { $("modalEnvio").hidden = true; render(); }, 1200);
   } else { b.disabled = false; b.textContent = "Tentar de novo"; msg("envMsg", "⚠️ " + esc(r.msg)); }
 };
 
 /* ---------------- ações (cliques) ---------------- */
 function lerDupla(cfg, pref){ const i = $(pref + "Email"); if (i) cfg.parceiro_email = i.value.trim(); }
+function lerCodigo(){ const i = $("eCodigo"); if (i) entrada.codigo = i.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6); }
 const acoes = {
-  irInicio(){ ir("inicio"); }, irCriar(){ ir("criar"); }, irTreino(){ ir("treino"); },
-  irEntrar(){ ir("entrar"); },
+  irInicio(){ ir("inicio"); }, irCriar(){ ir("criar"); }, irTreino(){ ir("treino"); }, irEntrar(){ ir("entrar"); },
   chip(b){
     const k = b.dataset.k, v = b.dataset.v;
     if (k === "qtd") cfgSala.qtd = +v; else if (k === "tempo") cfgSala.tempo = +v; else if (k === "sqtd") cfgSolo.qtd = +v;
@@ -623,7 +715,7 @@ const acoes = {
     (navigator.clipboard ? navigator.clipboard.writeText(l) : Promise.reject()).then(() => toast("🔗 Link copiado: " + l), () => prompt("Copie o link da sala:", l));
   },
   telaCheia(){ if (document.fullscreenElement) document.exitFullscreen(); else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen(); },
-  zoom(b){ const z = $("zoom"); z.querySelector("img").src = b.src; z.querySelector("img").alt = b.alt; z.hidden = false; },
+  zoom(b){ const z = $("zoom"), im = z.querySelector("img"); im.src = b.src; im.alt = b.alt; z.hidden = false; },
   abrirEnvio(){ abrirEnvio(tela === "solo" ? { tipo: "solo" } : { tipo: "sala", codigo: S.codigo }); },
   autoavaliacao(){ if (window.GEPTEC) GEPTEC.autoavaliacao(); },
 
@@ -678,31 +770,34 @@ function avancarSolo(){
   }
   render(); window.scrollTo({ top: 0 });
 }
-function lerCodigo(){ const i = $("eCodigo"); if (i) entrada.codigo = i.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6); }
 
 app.addEventListener("click", e => {
   const b = e.target.closest("[data-a]");
-  if (!b || !acoes[b.dataset.a]) return;
-  if (b.tagName === "A") return;
+  if (!b || b.tagName === "A" || !acoes[b.dataset.a]) return;
   acoes[b.dataset.a](b);
 });
 app.addEventListener("change", e => { if (e.target.id === "chkAuto") autoRevelar = e.target.checked; });
-app.addEventListener("input", e => { if (e.target.id === "eCodigo"){ const p = e.target.selectionStart; e.target.value = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ""); try { e.target.setSelectionRange(p, p); } catch(x){} } });
+app.addEventListener("input", e => {
+  if (e.target.id !== "eCodigo") return;
+  const p = e.target.selectionStart;
+  e.target.value = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, "");
+  try { e.target.setSelectionRange(p, p); } catch(x){}
+});
 $("zoom").onclick = () => { $("zoom").hidden = true; };
 document.addEventListener("keydown", e => { if (e.key === "Escape"){ $("zoom").hidden = true; $("modalEnvio").hidden = true; } });
 
-/* ---------------- autoavaliação (kit GEPTEC) ---------------- */
+/* ---------------- faixa GEPTEC, regras e autoavaliação ---------------- */
 function statsKit(){
   const tot = hist.reduce((a, p) => a + p.total, 0), ac = hist.reduce((a, p) => a + p.acertos, 0);
   return [["Partidas registradas neste aparelho", hist.length], ["Questões respondidas", tot], ["Acertos", ac],
           ["Aproveitamento", tot ? Math.round(100 * ac / tot) + "%" : "—"], ["Maior Aura numa partida", fmt(Math.max(0, ...hist.map(p => p.pontos)))]];
 }
 GEPTEC.init({
-  jogo: "Aura Orgânica: Duelo de Funções",
-  subtitulo: "Química Orgânica · Funções oxigenadas",
+  jogo: "Aura Orgânica: Duelo de Funções Oxigenadas",
+  subtitulo: "Aura Orgânica · Funções oxigenadas",
   linhas: [[1, "Tecnologias Educacionais e Jogos"], [4, "Recursos Didáticos e Inovação Pedagógica"]],
-  cor: "#0ea5e9", corTexto: "#fff", corTitulo: "#0c4a6e", corSuave: "#f0f9ff",
-  fonte: "Roboto,system-ui,sans-serif", fonteTitulo: "Roboto,system-ui,sans-serif",
+  cor: "#1f8a3b", corTexto: "#fff", corTitulo: "#0d3b66", corSuave: "#f3f6fb",
+  fonte: "Nunito,'Segoe UI',system-ui,sans-serif", fonteTitulo: "Fredoka,'Segoe UI Rounded',system-ui,sans-serif",
   regras: {
     titulo: "⚗️ Regras da Aura Orgânica",
     intro: "Um duelo de <b>funções orgânicas oxigenadas</b> entre 4 grupos de cores. Cada aluno joga no próprio aparelho, com a própria conta.",
