@@ -51,6 +51,7 @@ h1{font:400 clamp(32px,5vw,48px)/1.05 Limelight,serif;margin:0;color:var(--gold)
 .spin{background:var(--gold);color:#2a1a05;border:0;font-weight:800;padding:0 30px;font-size:18px}
 .spin:hover:not(:disabled){background:#f3d48a}
 .note{color:var(--mut);font-size:13px;margin-top:22px}
+.sub{margin:6px 0 0;color:var(--mut);font-size:15px}
 @keyframes pulse{50%{filter:brightness(1.8)}}
 @media(prefers-reduced-motion:reduce){.c.hit{animation:none}}
 @media(max-width:700px){.top{grid-template-columns:minmax(0,1fr)}.fig{max-width:340px}}
@@ -58,7 +59,9 @@ h1{font:400 clamp(32px,5vw,48px)/1.05 Limelight,serif;margin:0;color:var(--gold)
 </head>
 <body>
 <div class="wrap">
+  <div id="gkBar" style="margin-bottom:18px"></div>
   <h1>Roleta</h1>
+  <p class="sub">Laboratório de probabilidade: aposte fichas fictícias e descubra por que a banca sempre leva vantagem.</p>
   <div class="top">
     <div class="fig"><canvas id="cv" aria-label="Roda da roleta"></canvas></div>
     <div class="panel">
@@ -83,9 +86,10 @@ h1{font:400 clamp(32px,5vw,48px)/1.05 Limelight,serif;margin:0;color:var(--gold)
       <button class="b spin" id="spin">Girar</button>
     </div>
   </div>
-  <p class="note">Roleta europeia (um zero). Pagamentos: número 35:1 · dúzia e coluna 2:1 · cor, par/ímpar, metades 1:1. Fichas fictícias, sem dinheiro real. <button class="b" id="reset" style="min-height:32px;font-size:13px;padding:0 10px;margin-left:6px">Recomeçar com 1000</button></p>
+  <p class="note">Roleta europeia (um zero). Pagamentos: número 35:1 · dúzia e coluna 2:1 · cor, par/ímpar, metades 1:1. Fichas fictícias, sem dinheiro real. <button class="b" id="reset" style="min-height:32px;font-size:13px;padding:0 10px;margin-left:6px">Recomeçar com 1000</button><span id="gkCredit"></span></p>
 </div>
 
+<script src="geptec-kit.js"></script>
 <script>
 {
 const ORDER=[0,32,15,19,4,21,2,25,17,34,6,27,13,36,11,30,8,23,10,5,24,16,33,1,20,14,31,9,22,18,29,7,28,12,35,3,26];
@@ -108,8 +112,10 @@ Object.assign(DEF,{
 });
 
 let balance=1000,chip=5,bets={},stack=[],last={},hist=[],spinning=false;
-try{const s=JSON.parse(localStorage.getItem('roleta')||'null');if(s){balance=s.balance;hist=s.hist||[];}}catch(e){}
-const save=()=>{try{localStorage.setItem('roleta',JSON.stringify({balance,hist}))}catch(e){}};
+// estatísticas para a autoavaliação
+let st={giros:0,apostado:0,recebido:0,ganhos:0,maior:0,recomecos:0,tipos:{numero:0,duzcol:0,simples:0}};
+try{const s=JSON.parse(localStorage.getItem('roleta')||'null');if(s){balance=s.balance;hist=s.hist||[];if(s.st)st={...st,...s.st};}}catch(e){}
+const save=()=>{try{localStorage.setItem('roleta',JSON.stringify({balance,hist,st}))}catch(e){}};
 
 // Monta a mesa
 const T=$('table');let html=`<button class="c zero" data-k="n0" style="grid-column:1">0</button>`;
@@ -148,7 +154,7 @@ $('undo').onclick=()=>{const p=stack.pop();if(!p)return;const[k,a]=p;bets[k]-=a;
 $('clear').onclick=()=>{balance+=total();bets={};stack=[];say('Apostas retiradas.');render()};
 $('dbl').onclick=()=>{Object.entries({...bets}).forEach(([k,a])=>place(k,a));render()};
 $('rep').onclick=()=>{Object.entries(last).forEach(([k,a])=>place(k,a));say('Apostas repetidas.');render()};
-$('reset').onclick=()=>{if(spinning)return;balance=1000;bets={};stack=[];hist=[];save();say('Novo jogo: 1000 fichas.');render()};
+$('reset').onclick=()=>{if(spinning)return;st.recomecos++;balance=1000;bets={};stack=[];hist=[];save();say('Novo jogo: 1000 fichas.');render()};
 
 // Roda
 const cv=$('cv'),ctx=cv.getContext('2d');const STEP=Math.PI*2/37;
@@ -189,7 +195,9 @@ function rand37(){const a=new Uint32Array(1);let v;do{crypto.getRandomValues(a);
 const ease=t=>1-(1-t)**3;
 
 $('spin').onclick=()=>{
-  if(spinning||!total())return;spinning=true;render();say('Girando… sem mais apostas!');
+  if(spinning||!total())return;
+  if(!GEPTEC.aceitou()){GEPTEC.regras();return}
+  spinning=true;render();say('Girando… sem mais apostas!');
   T.querySelectorAll('.hit').forEach(x=>x.classList.remove('hit'));
   const res=rand37(),idx=ORDER.indexOf(res);
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -210,13 +218,55 @@ $('spin').onclick=()=>{
 function finish(n){
   let won=0;const placed=total();
   for(const[k,a]of Object.entries(bets))if(DEF[k].nums.includes(n))won+=a+a*DEF[k].mult;
+  st.giros++;st.apostado+=placed;st.recebido+=won;if(won){st.ganhos++;st.maior=Math.max(st.maior,won-placed)}
+  for(const k of Object.keys(bets)){const m=DEF[k].mult;st.tipos[m===35?'numero':m===2?'duzcol':'simples']++}
   balance+=won;hist.unshift(n);hist=hist.slice(0,30);last=bets;bets={};stack=[];spinning=false;
   const cname=n===0?'verde':REDS.has(n)?'vermelho':'preto';
   if(won)say(`Deu ${n} ${cname}! Você ganhou ${won.toLocaleString('pt-BR')} (lucro ${(won-placed).toLocaleString('pt-BR')}).`,'win');
   else say(`Deu ${n} ${cname}. Você perdeu ${placed.toLocaleString('pt-BR')}.`+(balance<1?' Sem fichas: clique em Recomeçar.':''),'lose');
   T.querySelector(`[data-k="n${n}"]`).classList.add('hit');save();render();
+  if(st.giros===10)setTimeout(()=>say('Já são 10 giros! Compare o que você apostou com o que recebeu e faça a 📝 Autoavaliação.'),2600);
 }
 render();
+
+// GEPTEC · IFAL Batalha: regras antes de jogar + autoavaliação por e-mail
+const fmt=v=>v.toLocaleString('pt-BR');
+GEPTEC.init({
+  jogo:'Roleta da Probabilidade',
+  subtitulo:'Laboratório de probabilidade',
+  cor:'#e9c46a',corTexto:'#2a1a05',corTitulo:'#0b5a33',corSuave:'#f3f8f4',
+  fonte:'Outfit,system-ui,sans-serif',fonteTitulo:'Outfit,system-ui,sans-serif',
+  regras:{
+    titulo:'🎡 Regras da Roleta',
+    intro:'Aqui a roleta é um <b>laboratório de probabilidade</b>: as fichas são fictícias e o objetivo é entender as chances, não ganhar dinheiro.',
+    blocos:[
+      {t:'🎯 Objetivo',html:'<ul><li>Fazer apostas, girar a roda e <b>observar</b> o que acontece com o saldo ao longo de muitos giros.</li><li>Descobrir, na prática, por que a <b>banca</b> leva vantagem.</li></ul>'},
+      {t:'🕹️ Como jogar',html:'<ol><li>Escolha o valor da <b>ficha</b> (1, 5, 25, 100 ou 500).</li><li>Clique na <b>mesa</b> para apostar em números, cores, par/ímpar, metades, dúzias ou colunas.</li><li>Clique em <b>Girar</b> e aguarde a bola parar.</li><li>Use Desfazer, Limpar, Dobrar e Repetir para ajustar.</li></ol>'},
+      {t:'💰 Pagamentos e chances',html:'<table><tr><td>Número (1 casa de 37)</td><td>35:1 · 2,7%</td></tr><tr><td>Dúzia ou coluna (12 casas)</td><td>2:1 · 32,4%</td></tr><tr><td>Cor, par/ímpar, metade (18 casas)</td><td>1:1 · 48,6%</td></tr><tr><td>Vantagem da banca (o zero)</td><td>≈ 2,7%</td></tr></table>'},
+      {t:'🤝 Combinados',html:'<ul><li>Fichas <b>fictícias</b>: nada de dinheiro real.</li><li>Cada giro é <b>independente</b>: o passado não muda o próximo número.</li><li>Faça pelo menos <b>10 giros</b> e anote o que perceber.</li><li>No fim, faça a <b>📝 Autoavaliação</b> e envie ao professor.</li></ul>'},
+      {t:'⚠️ Para refletir',wide:true,html:'<p>Em todas as apostas, o prêmio pago é um pouco <b>menor</b> do que as chances reais justificariam, por causa do zero. Por isso, em média, quem aposta perde cerca de 2,7 fichas a cada 100 apostadas. Jogos de azar com dinheiro real são proibidos para menores de 18 anos e podem causar dependência.</p>'}
+    ],
+    botao:'Entendi, vamos girar! 🎡'
+  },
+  onAceite:()=>say('Regras combinadas! Escolha uma ficha e clique na mesa para apostar.'),
+  itens:[
+    'Sei calcular a probabilidade de acertar um número (1 em 37) e uma cor (18 em 37).',
+    'Entendo como funcionam os pagamentos (35:1, 2:1 e 1:1).',
+    'Sei explicar por que o zero dá vantagem à banca.',
+    'Entendo que resultados anteriores não mudam o próximo giro (eventos independentes).',
+    'Comparo risco e recompensa antes de escolher uma aposta.',
+    'Reconheço que, a longo prazo, quem aposta tende a perder (valor esperado negativo).',
+    'Joguei com atenção e honestidade.'
+  ],
+  perguntaAprendi:'O que você aprendeu sobre probabilidade e jogos de azar?',
+  semDados:()=>st.giros?'':'Você ainda não girou a roleta. Se puder, faça alguns giros antes de se autoavaliar!',
+  stats:()=>{const res=st.recebido-st.apostado;return[
+    ['Saldo atual',fmt(balance)],['Giros',st.giros],['Giros com ganho',`${st.ganhos} (${st.giros?Math.round(st.ganhos/st.giros*100):0}%)`],
+    ['Total apostado',fmt(st.apostado)],['Total recebido',fmt(st.recebido)],['Resultado',(res>0?'+':'')+fmt(res)],
+    ['Retorno por 100 apostadas',st.apostado?(st.recebido/st.apostado*100).toFixed(1):'—'],['Maior lucro num giro',fmt(st.maior)],
+    ['Apostas em número',st.tipos.numero],['Apostas em dúzia/coluna',st.tipos.duzcol],['Apostas simples (1:1)',st.tipos.simples],['Recomeços',st.recomecos]]},
+  detalhe:()=>hist.length?'Últimos resultados: '+hist.slice(0,30).join(', '):'nenhum giro'
+});
 }
 </script>
 </body>

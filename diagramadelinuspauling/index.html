@@ -296,10 +296,84 @@ footer{color:#8ea3c0; text-align:center; font-size:.82rem; font-weight:700; marg
   .prof img{height:80px}
   .score .stat{min-width:64px; padding:5px 8px}
 }
+
+/* ---------- Faixa institucional (IFAL + GEPTEC) ---------- */
+.inst-bar{display:flex; align-items:center; justify-content:space-between; gap:14px 22px; flex-wrap:wrap; background:#fff; border-radius:16px; padding:8px 18px; margin-bottom:16px; box-shadow:0 10px 26px rgba(0,0,0,.25)}
+.inst-bar img{height:50px; width:auto; display:block}
+.inst-bar .inst-txt{flex:1 1 220px; text-align:center; color:var(--navy-700); font-weight:800; font-size:.88rem; line-height:1.3}
+.inst-bar .inst-txt b{display:block; font-family:var(--font-title); font-size:1.02rem; color:#1f8a3b}
+@media (max-width:640px){ .inst-bar{justify-content:center} .inst-bar img{height:38px} .inst-bar .inst-txt{order:3; flex-basis:100%} }
+.txt-btn{height:42px; padding:0 12px; border-radius:12px; border:1px solid rgba(255,255,255,.18); background:rgba(255,255,255,.08); color:#fff; font-weight:900; font-size:.85rem; transition:.2s; white-space:nowrap}
+.txt-btn:hover{background:rgba(255,255,255,.18)}
+.txt-btn.amber{background:var(--amber); color:var(--navy-900); border-color:var(--amber)}
+.txt-btn.amber:hover{filter:brightness(1.06)}
+footer .partners{display:block; margin-top:4px; color:#b9c8de}
+
+/* ---------- Modal de regras ---------- */
+.rules-card{width:min(780px,100%)}
+.rules-logos{display:flex; align-items:center; justify-content:center; gap:22px; margin:-4px 0 12px; flex-wrap:wrap}
+.rules-logos img{height:92px; width:auto}
+.rules-card h2{text-align:center}
+.rules-lead{text-align:center; color:var(--muted); font-weight:700; margin:-6px 0 14px}
+.rules-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+@media (max-width:640px){ .rules-grid{grid-template-columns:1fr} }
+.rule-box{background:var(--soft); border:1px solid var(--line); border-radius:14px; padding:12px 14px}
+.rule-box h3{font-family:var(--font-title); color:var(--navy-700); font-size:1.05rem; margin-bottom:6px}
+.rule-box ol, .rule-box ul{padding-left:18px}
+.rule-box li{font-size:.9rem; line-height:1.45; color:#33445c; margin:3px 0}
+.rule-box.wide{grid-column:1/-1}
+.pts-table{width:100%; border-collapse:collapse; font-size:.9rem}
+.pts-table td{padding:5px 6px; border-bottom:1px dashed var(--line)}
+.pts-table td:last-child{text-align:right; font-family:var(--font-title); font-weight:700; color:var(--navy-700); white-space:nowrap}
+.pts-table .neg{color:var(--bad) !important}
+.agree{display:flex; align-items:center; gap:10px; justify-content:center; margin-top:16px; font-weight:800; cursor:pointer; user-select:none}
+.agree input{width:22px; height:22px; accent-color:var(--ok)}
+.rules-actions{text-align:center}
+.big-btn:disabled{background:#b7c2d1; box-shadow:0 6px 0 #97a3b4; cursor:not-allowed}
+
+/* ---------- Autoavaliação ---------- */
+.auto-card{width:min(760px,100%)}
+.auto-card .lead{color:var(--muted); font-weight:700; margin:-6px 0 12px; font-size:.92rem}
+.fields{display:grid; grid-template-columns:1.4fr 1fr; gap:10px}
+@media (max-width:560px){ .fields{grid-template-columns:1fr} }
+.fld label{display:block; font-weight:900; font-size:.85rem; color:var(--navy-700); margin-bottom:4px}
+.fld input, .fld textarea{width:100%; padding:10px 12px; border-radius:12px; border:2px solid var(--line); font:inherit; font-size:16px; font-weight:700; color:var(--ink)}
+.fld textarea{min-height:70px; resize:vertical; font-weight:600}
+.fld input:focus, .fld textarea:focus{outline:none; border-color:var(--navy-500)}
+.fld.err input{border-color:var(--bad)}
+.auto-sec{font-family:var(--font-title); color:var(--navy-700); font-size:1.05rem; margin:16px 0 6px}
+.likert-legend{display:flex; justify-content:space-between; font-size:.74rem; font-weight:800; color:var(--muted); margin-bottom:4px}
+.lk-row{display:grid; grid-template-columns:1fr auto; gap:10px; align-items:center; padding:8px 0; border-bottom:1px dashed var(--line)}
+.lk-row p{font-weight:700; font-size:.9rem; line-height:1.35}
+.lk-row.err p{color:var(--bad)}
+.lk-opts{display:flex; gap:4px}
+.lk-opts .chip{min-width:40px}
+@media (max-width:560px){ .lk-row{grid-template-columns:1fr} }
+.mood{display:flex; gap:6px; flex-wrap:wrap}
+.mood .chip{height:auto; padding:7px 10px}
+.stats-box{display:grid; grid-template-columns:repeat(auto-fit,minmax(110px,1fr)); gap:8px; margin-top:4px}
+.stats-box div{background:var(--soft); border:1px solid var(--line); border-radius:12px; padding:8px; text-align:center}
+.stats-box b{display:block; font-family:var(--font-title); font-size:1.3rem; color:var(--navy-700)}
+.stats-box span{font-size:.72rem; font-weight:800; color:var(--muted)}
+.send-row{display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:16px}
+.send-btn{flex:1; border:0; border-radius:14px; padding:14px; font-weight:900; font-size:1.05rem; color:#fff; background:var(--ok); box-shadow:0 5px 0 #0f7a36}
+.send-btn:disabled{background:#b7c2d1; box-shadow:0 5px 0 #97a3b4; cursor:wait}
+.send-msg{margin-top:12px; border-radius:12px; padding:10px 12px; font-weight:700; font-size:.92rem}
+.send-msg.ok{background:var(--ok-bg); border:2px solid #a7e3bd}
+.send-msg.bad{background:var(--bad-bg); border:2px solid #f3b1b1}
+.send-msg.info{background:#eef4ff; border:2px solid #c9dafb}
+.send-msg button{margin-top:8px; border:2px solid var(--line); background:#fff; border-radius:10px; padding:7px 12px; font-weight:900}
 </style>
 </head>
 <body>
 <div class="wrap">
+
+  <!-- ===== Faixa institucional ===== -->
+  <div class="inst-bar">
+    <img src="ifal-horizontal.png" alt="Instituto Federal de Alagoas – Campus Batalha" onerror="this.style.display='none'">
+    <div class="inst-txt"><b>Projeto de ensino de Química</b>GEPTEC · IFAL Campus Batalha</div>
+    <img src="geptec-horizontal.png" alt="GEPTEC – Grupo de Estudos e Pesquisas em Tecnologia, Educação e Ciência" onerror="this.style.display='none'">
+  </div>
 
   <!-- ===== Cabeçalho ===== -->
   <header class="topbar">
@@ -319,6 +393,8 @@ footer{color:#8ea3c0; text-align:center; font-size:.82rem; font-weight:700; marg
       <div class="stat" id="statScore"><b id="scoreVal">0</b><span>Pontos</span></div>
       <div class="stat" id="statStreak"><b id="streakVal">0</b><span>Sequência</span></div>
       <div class="stat"><b id="roundVal">0/0</b><span>Acertos</span></div>
+      <button class="txt-btn" id="btnRules" title="Regras do jogo">📜 Regras</button>
+      <button class="txt-btn amber" id="btnAuto" title="Autoavaliação">📝 Autoavaliação</button>
       <button class="icon-btn" id="btnHelp" title="Relembre a teoria" aria-label="Ajuda">?</button>
       <button class="icon-btn" id="btnSettings" title="Configurações" aria-label="Configurações">⚙</button>
     </div>
@@ -411,7 +487,105 @@ footer{color:#8ea3c0; text-align:center; font-size:.82rem; font-weight:700; marg
     </section>
   </main>
 
-  <footer>Ferramenta interativa de Química · Alquimia com o Prof. Ayrton · A química que aprova!</footer>
+  <footer>Ferramenta interativa de Química · Alquimia com o Prof. Ayrton · A química que aprova!
+    <span class="partners">Realização: GEPTEC – Grupo de Estudos e Pesquisas em Tecnologia, Educação e Ciência · IFAL Campus Batalha</span></footer>
+</div>
+
+<!-- ===== Modal: Regras do jogo ===== -->
+<div class="modal" id="rulesModal" role="dialog" aria-modal="true" aria-labelledby="rulesTitle">
+  <div class="modal-card rules-card">
+    <button class="close-x" id="rulesClose" aria-label="Fechar" hidden>✕</button>
+    <div class="rules-logos">
+      <img src="ifal-vertical.png" alt="IFAL Campus Batalha" onerror="this.style.display='none'">
+      <img src="geptec-circulo.png" alt="GEPTEC" onerror="this.style.display='none'">
+    </div>
+    <h2 id="rulesTitle">📜 Regras da Roleta de Pauling</h2>
+    <p class="rules-lead">Leia com atenção antes de girar a roleta.</p>
+
+    <div class="rules-grid">
+      <div class="rule-box wide">
+        <h3>🎯 Objetivo</h3>
+        <ul><li>Para o elemento sorteado, acertar a <b>distribuição eletrônica</b> pelo Diagrama de Linus Pauling, a <b>família</b> e os <b>4 números quânticos</b> do elétron de diferenciação, somando o máximo de pontos.</li></ul>
+      </div>
+      <div class="rule-box">
+        <h3>🕹️ Como jogar</h3>
+        <ol>
+          <li>Escolha o <b>nível</b> (faixa de número atômico).</li>
+          <li>Clique em <b>Girar a roleta</b> e depois em <b>Começar desafio</b>.</li>
+          <li>Distribua os elétrons: <b>clique</b> no subnível para adicionar; <b>botão direito</b> ou <b>−</b> para remover. Siga as setas ①②③…</li>
+          <li>Escolha a <b>família</b> e marque <b>n, ℓ, m<sub>ℓ</sub> e m<sub>s</sub></b>.</li>
+          <li>Clique em <b>Verificar resposta</b> e leia as correções.</li>
+        </ol>
+      </div>
+      <div class="rule-box">
+        <h3>🏆 Pontuação por rodada</h3>
+        <table class="pts-table">
+          <tr><td>Distribuição eletrônica correta</td><td>+40</td></tr>
+          <tr><td>Família correta</td><td>+20</td></tr>
+          <tr><td>Cada número quântico certo</td><td>+10 (até 40)</td></tr>
+          <tr><td>Bônus de tempo (só se acertar tudo)</td><td>até +20</td></tr>
+          <tr><td>Cada dica usada</td><td class="neg">−10</td></tr>
+          <tr><td>Ver a resolução antes de verificar</td><td class="neg">rodada vale 0</td></tr>
+        </table>
+      </div>
+      <div class="rule-box">
+        <h3>⏱️ Tempo e níveis</h3>
+        <ul>
+          <li>Cada rodada tem <b>4 minutos</b> (o professor pode mudar em ⚙).</li>
+          <li>Se o tempo acabar, você ainda pode verificar, mas <b>sem bônus</b>.</li>
+          <li>Nível 1: Z 1–50 · Nível 2: Z 51–80 · Nível 3: Z 81–118.</li>
+          <li><b>Sequência</b> conta acertos perfeitos seguidos.</li>
+        </ul>
+      </div>
+      <div class="rule-box">
+        <h3>🤝 Combinados</h3>
+        <ul>
+          <li>Jogue com honestidade: o objetivo é <b>aprender</b>, não só pontuar.</li>
+          <li>Use o <b>?</b> para relembrar a teoria sempre que precisar.</li>
+          <li>Em caso de dúvida, chame o professor.</li>
+          <li>Ao terminar, faça a <b>📝 Autoavaliação</b> e envie ao professor.</li>
+        </ul>
+      </div>
+    </div>
+
+    <label class="agree"><input type="checkbox" id="rulesAgree"> Li e entendi as regras do jogo</label>
+    <div class="rules-actions"><button class="big-btn" id="rulesStart" disabled>Entendi, vamos jogar! 🎡</button></div>
+  </div>
+</div>
+
+<!-- ===== Modal: Autoavaliação ===== -->
+<div class="modal" id="autoModal" role="dialog" aria-modal="true" aria-labelledby="autoTitle">
+  <div class="modal-card auto-card">
+    <button class="close-x" data-close aria-label="Fechar">✕</button>
+    <h2 id="autoTitle">📝 Autoavaliação</h2>
+    <p class="lead">Seja sincero(a): não vale nota pelo que você marcar, e sim pela reflexão. Suas respostas e seu desempenho no jogo serão enviados ao professor.</p>
+
+    <form id="autoForm" novalidate>
+      <div class="fields">
+        <div class="fld" id="fldNome"><label for="aNome">Nome completo *</label><input id="aNome" autocomplete="name" maxlength="80"></div>
+        <div class="fld" id="fldTurma"><label for="aTurma">Turma *</label><input id="aTurma" maxlength="40" placeholder="Ex.: 1º ano A"></div>
+      </div>
+
+      <div class="auto-sec">1. Como você avalia seu domínio em cada item?</div>
+      <div class="likert-legend"><span>1 = não consigo</span><span>5 = consigo com segurança</span></div>
+      <div id="likert"></div>
+
+      <div class="auto-sec">2. Como você se sentiu jogando?</div>
+      <div class="mood" id="mood"></div>
+
+      <div class="auto-sec">3. Reflexão</div>
+      <div class="fld"><label for="aDificil">O que foi mais difícil para você?</label><textarea id="aDificil" maxlength="600"></textarea></div>
+      <div class="fld" style="margin-top:8px"><label for="aAprendi">O que você aprendeu hoje ou quer melhorar?</label><textarea id="aAprendi" maxlength="600"></textarea></div>
+
+      <div class="auto-sec">4. Seu desempenho no jogo (enviado automaticamente)</div>
+      <div class="stats-box" id="autoStats"></div>
+
+      <div class="send-row">
+        <button type="submit" class="send-btn" id="autoSend">📨 Enviar autoavaliação ao professor</button>
+      </div>
+      <div class="send-msg" id="autoMsg" hidden></div>
+    </form>
+  </div>
 </div>
 
 <!-- ===== Modal: Roleta ===== -->
@@ -590,7 +764,8 @@ const state = {
   level:1, target:null, user:{}, graded:false, revealed:false, hints:0,
   answers:{family:"", n:null, l:null, m:null, s:null},
   score:0, streak:0, rounds:0, perfect:0,
-  bag:{1:[],2:[],3:[]}, snapshot:null, solving:false
+  bag:{1:[],2:[],3:[]}, snapshot:null, solving:false,
+  hist:[], bestStreak:0, rulesOk:false, autoNudged:false
 };
 ORDER.forEach(id => state.user[id] = 0);
 const timer = {left:240, total:240, id:null, running:false};
@@ -789,6 +964,7 @@ function openModal(id){ $(id).classList.add("open"); }
 function closeModal(id){ $(id).classList.remove("open"); }
 
 function spin(){
+  if (!state.rulesOk){ openRules(); return; }
   pauseTimer(true);
   closeResolution(true);
   const [a,b] = RANGES[state.level];
@@ -963,6 +1139,9 @@ function verify(){
   if (state.revealed) pts = 0;
   state.score += pts; state.rounds++;
   if (allOK && !state.revealed){ state.perfect++; state.streak++; } else state.streak = 0;
+  state.bestStreak = Math.max(state.bestStreak, state.streak);
+  state.hist.push({ z, simbolo:state.target.symbol, nome:state.target.name, nivel:state.level, pts,
+    distribuicao:distOK, familia:famOK, quanticos:qCount, perfeito:allOK, dicas:state.hints, resolucao:state.revealed });
   renderScore(true);
 
   // marcações visuais
@@ -1017,6 +1196,10 @@ function verify(){
   } else {
     sfx.bad();
     say(`Confira as correções ao lado e abra a <b>📖 Resolução</b> para ver o passo a passo do ${state.target.name}.`, "warn");
+  }
+  if (state.hist.length >= 5 && !state.autoNudged){
+    state.autoNudged = true;
+    setTimeout(() => say(`Você já jogou <b>${state.hist.length} rodadas</b>! Quando terminar, clique em <b>📝 Autoavaliação</b> e envie sua reflexão ao professor.`), 4500);
   }
 }
 function shade(hex){
@@ -1244,6 +1427,168 @@ document.addEventListener("keydown", e => {
 });
 
 /* =========================================================
+   REGRAS DO JOGO (exibidas antes de começar)
+   ========================================================= */
+function openRules(){
+  $("rulesAgree").checked = state.rulesOk;
+  $("rulesStart").disabled = !state.rulesOk;
+  $("rulesClose").hidden = !state.rulesOk;
+  openModal("rulesModal");
+}
+$("rulesAgree").addEventListener("change", e => { $("rulesStart").disabled = !e.target.checked; });
+$("rulesStart").addEventListener("click", () => {
+  state.rulesOk = true; closeModal("rulesModal"); sfx.win();
+  say(`Regras combinadas! ✅ Agora escolha o <b>nível</b> e clique em <b>Girar a roleta</b>. 🎡`, "good");
+});
+$("rulesClose").addEventListener("click", () => { if (state.rulesOk) closeModal("rulesModal"); });
+$("rulesModal").addEventListener("click", e => { if (e.target.id === "rulesModal" && state.rulesOk) closeModal("rulesModal"); });
+$("btnRules").addEventListener("click", openRules);
+
+/* =========================================================
+   AUTOAVALIAÇÃO (enviada por e-mail ao professor)
+   ========================================================= */
+// Envio via FormSubmit (formsubmit.co). Na primeira vez, o professor recebe um
+// e-mail de ativação; depois de ativar, este endereço pode ser trocado pelo
+// código aleatório que o FormSubmit fornece, para não deixar o e-mail no código.
+const EMAIL_PROFESSOR = "ayrthon.matheus@gmail.com";
+const FORM_ENDPOINT = "https://formsubmit.co/ajax/" + EMAIL_PROFESSOR;
+
+const AUTO_ITENS = [
+  "Sigo a ordem do Diagrama de Linus Pauling (1s → 2s → 2p → 3s…) sem pular subníveis.",
+  "Sei a capacidade máxima de cada subnível (s = 2, p = 6, d = 10, f = 14).",
+  "Identifico o subnível mais energético e o elétron de diferenciação.",
+  "Descubro a família do elemento pelo final da distribuição.",
+  "Determino os números quânticos n e ℓ.",
+  "Determino m e o spin aplicando a Regra de Hund.",
+  "Consegui me concentrar e jogar com honestidade."
+];
+const AUTO_HUMOR = ["😄 Confiante", "🙂 Tranquilo(a)", "😐 Mais ou menos", "😟 Com dificuldade", "😵 Perdido(a)"];
+const auto = { likert: Array(AUTO_ITENS.length).fill(null), humor:"", enviado:false };
+
+function buildAuto(){
+  $("likert").innerHTML = AUTO_ITENS.map((t,i) => `
+    <div class="lk-row" id="lk-${i}"><p>${i+1}. ${t}</p>
+      <div class="lk-opts">${[1,2,3,4,5].map(v => `<button type="button" class="chip" data-i="${i}" data-v="${v}" aria-label="Nota ${v}">${v}</button>`).join("")}</div>
+    </div>`).join("");
+  $("likert").querySelectorAll(".chip").forEach(b => b.addEventListener("click", () => {
+    const i = +b.dataset.i, v = +b.dataset.v; auto.likert[i] = v; sfx.tick();
+    $("lk-" + i).classList.remove("err");
+    $("lk-" + i).querySelectorAll(".chip").forEach(c => c.classList.toggle("sel", +c.dataset.v === v));
+  }));
+  $("mood").innerHTML = AUTO_HUMOR.map(h => `<button type="button" class="chip" data-h="${h}">${h}</button>`).join("");
+  $("mood").querySelectorAll(".chip").forEach(b => b.addEventListener("click", () => {
+    auto.humor = b.dataset.h; sfx.tick();
+    $("mood").querySelectorAll(".chip").forEach(c => c.classList.toggle("sel", c === b));
+  }));
+}
+
+function resumoJogo(){
+  const h = state.hist;
+  const dicas = h.reduce((a,r) => a + r.dicas, 0);
+  const resol = h.filter(r => r.resolucao).length;
+  const taxa = h.length ? Math.round(state.perfect / h.length * 100) : 0;
+  const niveis = [...new Set(h.map(r => r.nivel))].sort().join(", ") || "—";
+  return { pontos:state.score, rodadas:h.length, perfeitas:state.perfect, taxa, melhorSeq:state.bestStreak, dicas, resol, niveis,
+    dist: h.filter(r => r.distribuicao).length, fam: h.filter(r => r.familia).length,
+    quant: h.length ? (h.reduce((a,r) => a + r.quanticos, 0) / h.length).toFixed(1) : "0" };
+}
+function renderAutoStats(){
+  const r = resumoJogo();
+  const cards = [[r.pontos,"Pontos"],[r.rodadas,"Rodadas"],[`${r.perfeitas} (${r.taxa}%)`,"Perfeitas"],[r.melhorSeq,"Melhor sequência"],
+    [`${r.dist}/${r.rodadas}`,"Distribuições certas"],[`${r.fam}/${r.rodadas}`,"Famílias certas"],[`${r.quant}/4`,"Nº quânticos (média)"],[r.dicas,"Dicas usadas"]];
+  $("autoStats").innerHTML = cards.map(([v,t]) => `<div><b>${v}</b><span>${t}</span></div>`).join("");
+}
+function openAuto(){
+  renderAutoStats();
+  if (!state.hist.length && !auto.enviado) autoMsg("info", "💡 Você ainda não completou nenhuma rodada. Se puder, jogue um pouco antes de se autoavaliar!");
+  else if (!auto.enviado) $("autoMsg").hidden = true;
+  openModal("autoModal");
+  setTimeout(() => (auto.enviado ? $("autoSend") : $("aNome")).focus(), 250);
+}
+function autoMsg(kind, html){ const m = $("autoMsg"); m.hidden = false; m.className = "send-msg " + kind; m.innerHTML = html; }
+
+function montarEnvio(){
+  const nome = $("aNome").value.trim(), turma = $("aTurma").value.trim(), r = resumoJogo();
+  const agora = new Date();
+  const data = agora.toLocaleDateString("pt-BR") + " " + agora.toLocaleTimeString("pt-BR", {hour:"2-digit", minute:"2-digit"});
+  const dados = {
+    _subject: `Autoavaliação – Roleta de Pauling – ${nome} (${turma})`,
+    _template: "table",
+    _captcha: "false",
+    "Nome": nome, "Turma": turma, "Data e hora": data
+  };
+  AUTO_ITENS.forEach((t,i) => dados[`Item ${i+1}: ${t}`] = `${auto.likert[i]} de 5`);
+  const media = (auto.likert.reduce((a,v) => a + v, 0) / auto.likert.length).toFixed(1);
+  Object.assign(dados, {
+    "Média da autoavaliação": `${media} de 5`,
+    "Como se sentiu": auto.humor || "não informado",
+    "O que foi mais difícil": $("aDificil").value.trim() || "—",
+    "O que aprendeu / quer melhorar": $("aAprendi").value.trim() || "—",
+    "Pontos no jogo": r.pontos,
+    "Rodadas jogadas": r.rodadas,
+    "Rodadas perfeitas": `${r.perfeitas} (${r.taxa}%)`,
+    "Melhor sequência": r.melhorSeq,
+    "Distribuições corretas": `${r.dist} de ${r.rodadas}`,
+    "Famílias corretas": `${r.fam} de ${r.rodadas}`,
+    "Números quânticos (média por rodada)": `${r.quant} de 4`,
+    "Dicas usadas": r.dicas,
+    "Resoluções vistas antes de verificar": r.resol,
+    "Níveis jogados": r.niveis,
+    "Rodadas (detalhe)": state.hist.map((h,i) => `${i+1}) ${h.nome} (${h.simbolo}, Z=${h.z}, nível ${h.nivel}): ${h.pts} pts${h.perfeito ? " – perfeita" : ""}${h.dicas ? `, ${h.dicas} dica(s)` : ""}${h.resolucao ? ", viu resolução" : ""}`).join(" | ") || "nenhuma rodada concluída"
+  });
+  return dados;
+}
+function textoResumo(d){ return Object.entries(d).filter(([k]) => !k.startsWith("_")).map(([k,v]) => `${k}: ${v}`).join("\n"); }
+
+$("autoForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  if (auto.enviado) return;
+  // validação
+  let ok = true;
+  [["aNome","fldNome"],["aTurma","fldTurma"]].forEach(([inp,fld]) => {
+    const vazio = !$(inp).value.trim(); $(fld).classList.toggle("err", vazio); if (vazio) ok = false;
+  });
+  auto.likert.forEach((v,i) => { $("lk-" + i).classList.toggle("err", v === null); if (v === null) ok = false; });
+  if (!ok){ autoMsg("bad", "Preencha seu <b>nome</b>, sua <b>turma</b> e marque uma nota de 1 a 5 em <b>todos os itens</b> (destacados em vermelho)."); sfx.bad(); return; }
+
+  const dados = montarEnvio();
+  const btn = $("autoSend");
+  btn.disabled = true; btn.textContent = "Enviando…";
+  autoMsg("info", "⏳ Enviando sua autoavaliação ao professor…");
+  try {
+    const resp = await fetch(FORM_ENDPOINT, {
+      method:"POST",
+      headers:{ "Content-Type":"application/json", "Accept":"application/json" },
+      body: JSON.stringify(dados)
+    });
+    const json = await resp.json().catch(() => ({}));
+    if (!resp.ok || String(json.success) !== "true") throw new Error(json.message || ("HTTP " + resp.status));
+    auto.enviado = true;
+    btn.textContent = "✅ Autoavaliação enviada";
+    autoMsg("ok", `✅ <b>Enviado!</b> O professor recebeu sua autoavaliação. Obrigado pela reflexão, ${dados["Nome"].split(" ")[0]}! 🎉`);
+    sfx.win(); confetti();
+  } catch (err){
+    btn.disabled = false; btn.textContent = "📨 Tentar enviar de novo";
+    const assunto = encodeURIComponent(dados._subject), corpo = encodeURIComponent(textoResumo(dados));
+    const precisaAtivar = /activ|ativ/i.test(err.message || "");
+    autoMsg("bad", `⚠️ ${precisaAtivar
+        ? "O envio por e-mail ainda não foi <b>ativado pelo professor</b>. Avise o professor e, por enquanto, use uma alternativa:"
+        : "Não foi possível enviar agora (sem internet ou serviço indisponível). Tente de novo ou use uma alternativa:"}<br>
+      <button type="button" id="autoCopy">📋 Copiar minhas respostas</button>
+      <a href="mailto:${EMAIL_PROFESSOR}?subject=${assunto}&body=${corpo}" style="margin-left:8px;font-weight:900">✉️ Abrir no meu e-mail</a>
+      <div style="margin-top:6px;font-size:.82rem">E-mail do professor: <b>${EMAIL_PROFESSOR}</b></div>`);
+    $("autoCopy").addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(textoResumo(dados)); $("autoCopy").textContent = "✅ Copiado!"; }
+      catch { $("autoCopy").textContent = "Não foi possível copiar"; }
+    });
+    sfx.bad();
+  }
+});
+$("btnAuto").addEventListener("click", openAuto);
+$("autoModal").addEventListener("click", e => { if (e.target.id === "autoModal") closeModal("autoModal"); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal("autoModal"); });
+
+/* =========================================================
    INÍCIO
    ========================================================= */
 buildDiagram();
@@ -1254,7 +1599,9 @@ renderSettings();
 renderDiagram();
 renderScore();
 timer.left = timer.total = settings.time; renderTimer();
-say(`Olá, alquimista! 🧙 Escolha o <b>nível</b> e clique em <b>Girar a roleta</b>. Dúvidas sobre a teoria? Clique no <b>?</b> lá em cima.`);
+buildAuto();
+say(`Olá, alquimista! 🧙 Leia as <b>📜 Regras</b>, escolha o <b>nível</b> e clique em <b>Girar a roleta</b>. Dúvidas sobre a teoria? Clique no <b>?</b> lá em cima.`);
+openRules();
 </script>
 </body>
 </html>

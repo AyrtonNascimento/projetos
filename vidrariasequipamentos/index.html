@@ -96,6 +96,8 @@ img{max-width:100%}
 .btn-ghost:hover{background:var(--paper-2);box-shadow:none;transform:none}
 
 /* ============ LAYOUT ============ */
+.inst-wrap{max-width:1320px;width:100%;margin:0 auto;padding:1rem 1.25rem 0}
+.inst-wrap .gk-bar{border:2px solid var(--ink);box-shadow:var(--hard)}
 main{max-width:1320px;margin:0 auto;padding:1rem 1.25rem 3rem;width:100%;flex:1}
 .view{display:none;animation:fadeUp .35s ease}
 .view.active{display:block}
@@ -367,6 +369,9 @@ footer{border-top:2px solid var(--ink);background:#fff;padding:1.2rem;text-align
   </div>
 </header>
 
+<!-- ============ GEPTEC · IFAL BATALHA ============ -->
+<div class="inst-wrap"><div id="gkBar"></div></div>
+
 <!-- ============ HERO ============ -->
 <section class="hero" id="hero">
   <div>
@@ -475,6 +480,7 @@ footer{border-top:2px solid var(--ink);background:#fff;padding:1.2rem;text-align
 
 <footer>
   <b>LABQUIM</b> — Laboratório Virtual de Vidrarias e Equipamentos · Explore. Observe. Investigue. Aprenda Química.
+  <span id="gkCredit"></span>
   <div style="margin-top:.4rem"><button class="btn btn-ghost btn-sm" onclick="zerarProgresso(this)"><i class="fa-solid fa-rotate-left"></i> Zerar meu progresso</button></div>
 </footer>
 
@@ -506,6 +512,7 @@ footer{border-top:2px solid var(--ink);background:#fff;padding:1.2rem;text-align
 
 <div class="toast-wrap" id="toasts"></div>
 
+<script src="geptec-kit.js"></script>
 <script>
 /* =========================================================
    DADOS
@@ -1646,7 +1653,65 @@ document.addEventListener("DOMContentLoaded", () => {
   $("#dicaTxt").textContent = DICAS[dicaIdx];
   setInterval(proximaDica, 12000);
   renderXP(); renderChips(); renderGrid(); renderHubTags(); renderQuizSetup();
+  iniciarGeptec();
 });
+
+/* =========================================================
+   GEPTEC · IFAL BATALHA: como funciona + autoavaliação por e-mail
+   ========================================================= */
+function iniciarGeptec(){
+  if (!window.GEPTEC) return;
+  GEPTEC.init({
+    jogo: "LABQUIM – Vidrarias e Equipamentos",
+    subtitulo: "Laboratório Virtual de Química",
+    cor: "#0E9F8E", corTexto: "#fff", corTitulo: "#0A7D70", corSuave: "#F6F3EC",
+    fonte: "'Plus Jakarta Sans','Segoe UI',system-ui,sans-serif",
+    fonteTitulo: "'Bricolage Grotesque','Segoe UI',system-ui,sans-serif",
+    regras: {
+      titulo: "🧪 Como funciona o LABQUIM",
+      intro: "Um laboratório virtual para conhecer vidrarias e equipamentos <b>antes</b> de ir para a bancada real.",
+      rotuloBotao: "Como funciona",
+      oQue: "como o LABQUIM funciona",
+      lembrar: "labquim_regras_ok",
+      blocos: [
+        { t:"🔍 Explorar", html:"<ul><li>Abra cada material para ver a <b>ficha</b>, as imagens e os vídeos.</li><li>Antes de ler, <b>faça sua previsão</b>: “vai ao fogo?”. Acertar vale XP.</li><li>Cada material novo visto também vale XP.</li></ul>" },
+        { t:"🧩 Desafios", html:"<ul><li><b>Monte a Bancada</b>: escolha os materiais certos para situações reais.</li><li><b>Escada da Precisão</b>: ordene do menos ao mais preciso.</li><li><b>Vai ao Fogo?</b>: 10 rodadas rápidas, bata seu recorde.</li></ul>" },
+        { t:"👥 Quiz da Turma", html:"<ul><li>Disputa em grupos, com tempo por pergunta.</li><li>O professor projeta a tela e cada grupo responde na sua vez.</li><li>No fim, aparece o pódio.</li></ul>" },
+        { t:"🏅 Progresso e níveis", html:"<table><tr><td>Material visto pela 1ª vez</td><td>+2</td></tr><tr><td>Previsão certa</td><td>+5</td></tr><tr><td>Missão de bancada</td><td>+15</td></tr><tr><td>Escada da Precisão</td><td>+20</td></tr><tr><td>Novo recorde no Vai ao Fogo</td><td>+2 por acerto</td></tr></table><p>Do 🥼 Calouro(a) ao 🏆 Cientista-Chefe. O progresso fica salvo neste navegador.</p>" },
+        { t:"🤝 Combinados", wide:true, html:"<ul><li>Faça a previsão <b>de verdade</b> antes de ler: errar também ensina.</li><li>Segurança vem primeiro: preste atenção aos <b>cuidados</b> de cada material.</li><li>Ao terminar, faça a <b>📝 Autoavaliação</b> e envie ao professor.</li></ul>" }
+      ],
+      botao: "Entendi, vamos ao laboratório! 🧪"
+    },
+    itens: [
+      "Reconheço as principais vidrarias e equipamentos pelo nome e pela forma.",
+      "Sei para que serve cada material e em que situação usá-lo.",
+      "Diferencio vidrarias de precisão (volumétricas) das que medem volumes aproximados.",
+      "Sei quais materiais podem e quais não podem ser aquecidos.",
+      "Conheço os cuidados de segurança ao manusear vidrarias e equipamentos.",
+      "Consigo escolher os materiais certos para montar um experimento.",
+      "Estudei com atenção e fiz minhas previsões com honestidade."
+    ],
+    perguntaAprendi: "O que você aprendeu sobre o laboratório ou quer revisar?",
+    semDados: () => P.xp ? "" : "Você ainda não explorou nenhum material. Se puder, explore e faça alguns desafios antes de se autoavaliar!",
+    stats: () => {
+      const prev = Object.values(P.previsoes), certas = prev.filter(Boolean).length, n = nivelDe(P.xp);
+      return [
+        ["XP", P.xp], ["Nível", `${n.icon} ${n.nome}`],
+        ["Materiais vistos", `${P.vistos.length}/${ACERVO.length}`],
+        ["Previsões certas", `${certas}/${prev.length}`],
+        ["Missões de bancada", `${P.bancadas.length}/${CENARIOS.length}`],
+        ["Escada da Precisão", P.escada ? "concluída" : "não concluída"],
+        ["Recorde no Vai ao Fogo", `${P.fogoRecorde}/10`]
+      ];
+    },
+    detalhe: () => {
+      const nome = id => (ACERVO.find(m => m.id === id) || {}).nome || id;
+      const erradas = Object.entries(P.previsoes).filter(([,v]) => !v).map(([id]) => nome(id));
+      const missoes = P.bancadas.map(id => (CENARIOS.find(c => c.id === id) || {}).titulo || id);
+      return `Missões concluídas: ${missoes.join(", ") || "nenhuma"} | Previsões erradas: ${erradas.join(", ") || "nenhuma"}`;
+    }
+  });
+}
 </script>
 </body>
 </html>
