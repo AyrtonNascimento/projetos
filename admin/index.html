@@ -104,6 +104,7 @@ tr.novo{animation:flash 3s ease-out}
     <label for="lEmail">E-mail</label><input id="lEmail" type="email" autocomplete="username" required>
     <label for="lSenha">Senha</label><input id="lSenha" type="password" autocomplete="current-password" required>
     <button class="btn pri" type="submit">Entrar</button>
+    <a href="../redefinir-senha.html?volta=admin/" style="display:block;text-align:center;margin-top:14px;font-weight:800;color:var(--navy)">Esqueci minha senha</a>
     <div class="err" id="lErr" hidden></div>
   </form>
 </div>
@@ -172,7 +173,7 @@ tr.novo{animation:flash 3s ease-out}
     <section class="card c12">
       <h2>Alunos cadastrados</h2><p class="d">Todos os cadastros, inclusive quem ainda não enviou autoavaliação</p>
       <div class="tbl"><table id="tUsu"><thead><tr>
-        <th>Nome</th><th>E-mail</th><th class="n">Idade</th><th>Estado</th><th>País</th><th>Escolaridade</th><th>Instituição</th><th>Cadastro</th><th>Último acesso</th><th class="n">Envios</th>
+        <th>Nome</th><th>E-mail</th><th class="n">Idade</th><th>Estado</th><th>País</th><th>Escolaridade</th><th>Instituição</th><th>Cadastro</th><th>Último acesso</th><th class="n">Envios</th><th>Progresso salvo</th><th>Senha</th>
       </tr></thead><tbody></tbody></table></div>
     </section>
   </div>
@@ -337,6 +338,17 @@ function detalhe(id){
 $("modal").onclick = e => { if (e.target.id === "modal" || e.target.closest("[data-close]")) $("modal").classList.remove("open"); };
 document.addEventListener("keydown", e => { if (e.key === "Escape") $("modal").classList.remove("open"); });
 
+/* ---------- senha nova para um aluno (quem não acessa o próprio e-mail) ---------- */
+const NOME_JOGO = { pauling: "Roleta de Pauling", roleta: "Roleta da Probabilidade", labquim: "LABQUIM" };
+$("tUsu").tBodies[0].onclick = async e => {
+  const b = e.target.closest("[data-senha]"); if (!b) return;
+  const s = prompt(`Nova senha para ${b.dataset.nome} (mínimo 6 caracteres).\nDepois, passe a senha ao aluno.`);
+  if (s === null) return;
+  if (s.length < 6) return toast("⚠️ A senha precisa ter pelo menos 6 caracteres.");
+  const r = await chamar("admin-senha.php", { usuario_id: +b.dataset.senha, senha: s }).catch(() => null);
+  toast(r && r.ok ? `✅ Senha de ${b.dataset.nome} alterada.` : "⚠️ " + ((r && r.j.message) || "Não foi possível alterar."));
+};
+
 /* ---------- desenhar tudo ---------- */
 function render(){
   const R = D.resumo;
@@ -425,8 +437,10 @@ function render(){
   renderAval();
   $("tUsu").tBodies[0].innerHTML = D.usuarios.length ? D.usuarios.map(u => `<tr>
     <td><b>${esc(u.nome)}</b></td><td>${esc(u.email)}</td><td class="n">${u.idade}</td><td>${esc(u.estado)}</td><td>${esc(u.pais)}</td>
-    <td>${esc(u.escolaridade)}</td><td>${esc(u.instituicao)}</td><td>${fmtData(u.criado_em)}</td><td>${fmtData(u.ultimo_acesso)}</td><td class="n">${u.avaliacoes}</td></tr>`).join("")
-    : `<tr><td colspan="10" style="text-align:center;color:var(--text-secondary)">Nenhum aluno cadastrado ainda.</td></tr>`;
+    <td>${esc(u.escolaridade)}</td><td>${esc(u.instituicao)}</td><td>${fmtData(u.criado_em)}</td><td>${fmtData(u.ultimo_acesso)}</td><td class="n">${u.avaliacoes}</td>
+    <td>${u.jogos ? u.jogos.split(", ").map(j => `<span class="tag">${esc(NOME_JOGO[j] || j)}</span>`).join("") + `<br><small>${fmtData(u.progresso_em)}</small>` : "–"}</td>
+    <td><button class="btn" type="button" data-senha="${u.id}" data-nome="${esc(u.nome)}">🔑 Nova senha</button></td></tr>`).join("")
+    : `<tr><td colspan="12" style="text-align:center;color:var(--text-secondary)">Nenhum aluno cadastrado ainda.</td></tr>`;
 
   D.avaliacoes.forEach(a => idsVistos.add(a.id));
   primeiraCarga = false;

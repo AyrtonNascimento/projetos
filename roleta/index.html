@@ -89,7 +89,7 @@ h1{font:400 clamp(32px,5vw,48px)/1.05 Limelight,serif;margin:0;color:var(--gold)
   <p class="note">Roleta europeia (um zero). Pagamentos: número 35:1 · dúzia e coluna 2:1 · cor, par/ímpar, metades 1:1. Fichas fictícias, sem dinheiro real. <button class="b" id="reset" style="min-height:32px;font-size:13px;padding:0 10px;margin-left:6px">Recomeçar com 1000</button><span id="gkCredit"></span></p>
 </div>
 
-<script src="../auth.js?v=1"></script>
+<script src="../auth.js?v=2"></script>
 <script src="geptec-kit.js?v=20261209c"></script>
 <script>
 {
@@ -114,9 +114,10 @@ Object.assign(DEF,{
 
 let balance=1000,chip=5,bets={},stack=[],last={},hist=[],jog=[],spinning=false;
 // estatísticas para a autoavaliação
-let st={giros:0,apostado:0,recebido:0,ganhos:0,maior:0,recomecos:0,tipos:{numero:0,duzcol:0,simples:0}};
+const ST0=()=>({giros:0,apostado:0,recebido:0,ganhos:0,maior:0,recomecos:0,tipos:{numero:0,duzcol:0,simples:0}});
+let st=ST0();
 try{const s=JSON.parse(localStorage.getItem('roleta')||'null');if(s){balance=s.balance;hist=s.hist||[];jog=s.jog||[];if(s.st)st={...st,...s.st};}}catch(e){}
-const save=()=>{try{localStorage.setItem('roleta',JSON.stringify({balance,hist,st,jog}))}catch(e){}};
+const save=()=>{try{localStorage.setItem('roleta',JSON.stringify({balance,hist,st,jog}))}catch(e){}if(window.GEPTEC_AUTH)GEPTEC_AUTH.salvarProgresso('roleta')};
 
 // Monta a mesa
 const T=$('table');let html=`<button class="c zero" data-k="n0" style="grid-column:1">0</button>`;
@@ -238,6 +239,19 @@ function finish(n){
   if(st.giros===10)setTimeout(()=>say('Já são 10 giros! Compare o que você apostou com o que recebeu e faça a 📝 Autoavaliação.'),2600);
 }
 render();
+
+// progresso salvo no banco (por aluno): saldo, histórico, estatísticas e registro dos giros
+if(window.GEPTEC_AUTH)GEPTEC_AUTH.progresso('roleta',{
+  obter:()=>({balance,hist,st,jog}),
+  aplicar:d=>{
+    const s0=ST0();
+    if(d){balance=typeof d.balance==='number'?d.balance:1000;hist=d.hist||[];jog=d.jog||[];st={...s0,...(d.st||{}),tipos:{...s0.tipos,...((d.st||{}).tipos||{})}};}
+    else{balance=1000;hist=[];jog=[];st=s0;}
+    bets={};stack=[];last={};
+    try{localStorage.setItem('roleta',JSON.stringify({balance,hist,st,jog}))}catch(e){}
+    render();
+  }
+});
 
 // GEPTEC · IFAL Batalha: regras antes de jogar + autoavaliação por e-mail
 const fmt=v=>v.toLocaleString('pt-BR');

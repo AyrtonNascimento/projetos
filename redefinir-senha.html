@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Esqueci minha senha · Jogos GEPTEC</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;align-items:flex-start;justify-content:center;padding:28px 14px;font-family:'Nunito','Segoe UI',system-ui,sans-serif;color:#10213a;
+  background:radial-gradient(circle at 20% 10%,#1f8a3b 0,transparent 45%),radial-gradient(circle at 90% 90%,#0d3b66 0,transparent 50%),#0a1f3d}
+.card{width:min(460px,100%);background:#fff;border-radius:22px;padding:22px 24px 24px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.logos{display:flex;justify-content:center;gap:18px;flex-wrap:wrap}
+.logos img{height:58px;width:auto}
+h1{font-size:1.4rem;text-align:center;margin:10px 0 4px;color:#0d3b66}
+p.sub{text-align:center;color:#5d6e85;font-weight:700;margin:0 0 14px;font-size:.92rem}
+label{display:block;font-weight:800;font-size:.86rem;color:#0d3b66;margin:12px 0 4px}
+input{width:100%;padding:11px 12px;border-radius:12px;border:2px solid #dbe2ea;font:600 16px 'Nunito','Segoe UI',sans-serif}
+input:focus{outline:none;border-color:#1f8a3b}
+button{width:100%;margin-top:16px;border:0;border-radius:14px;padding:14px;font:800 1.05rem 'Nunito','Segoe UI',sans-serif;color:#fff;background:#1f8a3b;box-shadow:0 5px 0 #15652b;cursor:pointer}
+button:disabled{background:#b7c2d1;box-shadow:0 5px 0 #97a3b4;cursor:wait}
+.msg{margin-top:14px;border-radius:12px;padding:10px 12px;font-weight:700;font-size:.92rem;background:#fdecec;border:2px solid #f3b1b1}
+.msg.ok{background:#e8f8ee;border-color:#a7e3bd}
+.msg[hidden]{display:none}
+.voltar{display:block;text-align:center;margin-top:16px;font-weight:800;color:#0d3b66}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="logos"><img src="admin/ifal-horizontal.png" alt="IFAL Campus Batalha"><img src="admin/geptec-horizontal.png" alt="GEPTEC"></div>
+
+  <form id="fPedir" novalidate hidden>
+    <h1>🔑 Esqueci minha senha</h1>
+    <p class="sub">Informe o e-mail do seu cadastro. Vamos enviar um link para você criar uma senha nova.</p>
+    <label for="email">E-mail</label>
+    <input id="email" type="email" autocomplete="email" required>
+    <button type="submit">Enviar link</button>
+  </form>
+
+  <form id="fNova" novalidate hidden>
+    <h1>🔑 Criar nova senha</h1>
+    <p class="sub">Escolha uma senha nova com pelo menos 6 caracteres.</p>
+    <label for="s1">Nova senha</label>
+    <input id="s1" type="password" autocomplete="new-password" required>
+    <label for="s2">Repita a nova senha</label>
+    <input id="s2" type="password" autocomplete="new-password" required>
+    <button type="submit">Salvar nova senha</button>
+  </form>
+
+  <div class="msg" id="msg" role="alert" hidden></div>
+  <a class="voltar" id="voltar" href="./">← Voltar</a>
+</main>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const P = new URLSearchParams(location.search);
+const token = P.get("t") || "";
+
+// "volta": só aceita endereço deste mesmo site
+let volta = "./";
+try { const v = new URL(P.get("volta") || "", location.href); if (v.origin === location.origin && P.get("volta")) volta = v.href; } catch(e){}
+$("voltar").href = volta;
+$("voltar").textContent = volta === "./" ? "← Voltar" : "← Voltar ao jogo";
+if (volta === "./"){
+  if (history.length > 1) $("voltar").onclick = e => { e.preventDefault(); history.back(); };
+  else $("voltar").hidden = true;
+}
+
+const msg = (t, ok) => { const m = $("msg"); m.hidden = false; m.className = "msg" + (ok ? " ok" : ""); m.innerHTML = t; };
+async function chamar(nome, corpo){
+  const r = await fetch("api/" + nome, { method: "POST", credentials: "same-origin",
+    headers: { "Content-Type": "application/json" }, body: JSON.stringify(corpo) });
+  const j = await r.json().catch(() => ({}));
+  return { ok: r.ok && String(j.success) === "true", j };
+}
+
+if (token){
+  $("fNova").hidden = false; $("s1").focus();
+  $("fNova").onsubmit = async e => {
+    e.preventDefault();
+    const s1 = $("s1").value, s2 = $("s2").value;
+    if (s1.length < 6) return msg("⚠️ A senha precisa ter pelo menos 6 caracteres.");
+    if (s1 !== s2) return msg("⚠️ As duas senhas não são iguais.");
+    const b = e.target.querySelector("button"); b.disabled = true; b.textContent = "Salvando…";
+    try {
+      const r = await chamar("senha-redefinir.php", { token, senha: s1 });
+      if (r.ok){
+        $("fNova").hidden = true;
+        msg(`✅ <b>Senha nova salva!</b> Agora entre com o e-mail <b>${String(r.j.email).replace(/[&<>"]/g, "")}</b> e a senha nova.`, true);
+        $("voltar").textContent = "Entrar no jogo →";
+        history.replaceState(null, "", location.pathname);
+        return;
+      }
+      msg("⚠️ " + (r.j.message || "Não foi possível salvar."));
+    } catch(x){ msg("⚠️ Sem conexão com o servidor. Tente de novo."); }
+    b.disabled = false; b.textContent = "Salvar nova senha";
+  };
+} else {
+  $("fPedir").hidden = false; $("email").focus();
+  $("fPedir").onsubmit = async e => {
+    e.preventDefault();
+    const email = $("email").value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return msg("⚠️ Informe um e-mail válido.");
+    const b = e.target.querySelector("button"); b.disabled = true; b.textContent = "Enviando…";
+    try {
+      const r = await chamar("senha-esqueci.php", { email, volta: volta === "./" ? "" : volta });
+      if (r.ok){ msg("📧 " + r.j.message, true); b.textContent = "Link enviado"; return; }
+      msg("⚠️ " + (r.j.message || "Não foi possível enviar."));
+    } catch(x){ msg("⚠️ Sem conexão com o servidor. Tente de novo."); }
+    b.disabled = false; b.textContent = "Enviar link";
+  };
+}
+</script>
+</body>
+</html>

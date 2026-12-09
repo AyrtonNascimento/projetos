@@ -10,6 +10,8 @@
      GEPTEC_AUTH.usuario            → dados do aluno logado (ou null)
      GEPTEC_AUTH.pronto(fn)         → chama fn(usuario) quando o aluno estiver logado
      GEPTEC_AUTH.enviarAutoavaliacao({dados, estrutura}) → Promise<{ok, msg}>
+     GEPTEC_AUTH.progresso("jogo", {obter, aplicar})  → progresso salvo no banco por aluno
+     GEPTEC_AUTH.salvarProgresso("jogo")              → avisa que o progresso mudou
      GEPTEC_AUTH.sair()
    ========================================================= */
 (function(){
@@ -53,6 +55,7 @@ const CSS = `
 .ga-msg{margin-top:12px;border-radius:12px;padding:10px 12px;font-weight:700;font-size:.92rem;background:#fdecec;border:2px solid #f3b1b1}
 .ga-msg.ok{background:#e8f8ee;border-color:#a7e3bd}
 .ga-msg[hidden]{display:none}
+.ga-esqueci{display:block;text-align:center;margin-top:14px;font-weight:800;color:#0d3b66}
 .ga-note{font-size:.78rem;color:#6b7a8a;text-align:center;margin-top:12px}
 .ga-user{position:fixed;right:12px;bottom:12px;z-index:2147482000;display:flex;align-items:center;gap:8px;background:#fff;color:#0d3b66;
   border-radius:999px;padding:6px 6px 6px 14px;box-shadow:0 6px 18px rgba(0,0,0,.25);font:800 .85rem 'Nunito','Segoe UI',system-ui,sans-serif}
@@ -96,6 +99,7 @@ function montar(){
         <div class="ga-f ga-full"><label for="gaLSenha">Senha</label><input id="gaLSenha" type="password" autocomplete="current-password" required></div>
       </div>
       <button class="ga-btn" type="submit">Entrar e jogar</button>
+      <a class="ga-esqueci" href="${new URL("redefinir-senha.html?volta=" + encodeURIComponent(location.href), BASE).href}">Esqueci minha senha</a>
     </form>
     <form id="gaCriar" novalidate hidden>
       <div class="ga-grid">
@@ -189,6 +193,7 @@ function entrou(u){
 }
 
 async function sair(){
+  for (const j of Object.keys(jogos)){ clearTimeout(jogos[j].timer); await enviarProgresso(j, false); }
   try { await chamar("logout.php", {}); } catch(e){}
   usuario = null; window.GEPTEC_AUTH.usuario = null;
   location.reload();
@@ -203,9 +208,56 @@ async function enviarAutoavaliacao(payload){
   return { ok:true, email: r.j.email };
 }
 
+/* ---------- progresso salvo no banco (por aluno e por jogo) ----------
+   O jogo registra:  GEPTEC_AUTH.progresso("nome", { obter: () => objeto, aplicar: objeto|null => {...} })
+   e avisa mudanças: GEPTEC_AUTH.salvarProgresso("nome")
+   aplicar(null) = aluno ainda sem progresso neste jogo → o jogo começa do zero. */
+const jogos = {};
+const chaveCache = j => `geptec_prog_${usuario ? usuario.id : 0}_${j}`;
+function registrarProgresso(jogo, fns){
+  jogos[jogo] = { obter: fns.obter, aplicar: fns.aplicar, carregado: false, sujo: false, timer: null };
+  if (usuario) carregarProgresso(jogo);
+}
+async function carregarProgresso(jogo){
+  const J = jogos[jogo]; if (!J) return;
+  let dados = null, veio = false;
+  try { const r = await chamar("progresso.php?jogo=" + encodeURIComponent(jogo)); if (r.ok){ dados = r.j.dados; veio = true; } } catch(e){}
+  if (!veio){ try { dados = JSON.parse(localStorage.getItem(chaveCache(jogo)) || "null"); } catch(e){} }
+  J.carregado = true;
+  try { J.aplicar(dados || null); } catch(e){ console.error(e); }
+}
+function salvarProgresso(jogo){
+  (jogo ? [jogo] : Object.keys(jogos)).forEach(j => {
+    const J = jogos[j]; if (!J || !J.carregado || !usuario) return;
+    J.sujo = true; clearTimeout(J.timer);
+    J.timer = setTimeout(() => enviarProgresso(j, false), 1200);
+  });
+}
+async function enviarProgresso(j, saindo){
+  const J = jogos[j]; if (!J || !J.sujo || !usuario) return;
+  let dados; try { dados = J.obter(); } catch(e){ return; }
+  const corpo = JSON.stringify({ jogo: j, dados });
+  try { localStorage.setItem(chaveCache(j), JSON.stringify(dados)); } catch(e){}
+  J.sujo = false;
+  if (saindo && navigator.sendBeacon){
+    if (navigator.sendBeacon(API("progresso.php"), new Blob([corpo], { type: "text/plain;charset=UTF-8" }))) return;
+  }
+  try {
+    const r = await fetch(API("progresso.php"), { method: "POST", credentials: "same-origin",
+      headers: { "Content-Type": "application/json" }, body: corpo, keepalive: corpo.length < 60000 });
+    if (r.status === 401){ J.sujo = true; mostrarLogin(); }
+    else if (!r.ok){ J.sujo = true; J.timer = setTimeout(() => enviarProgresso(j, false), 15000); }
+  } catch(e){ J.sujo = true; J.timer = setTimeout(() => enviarProgresso(j, false), 15000); }
+}
+function salvarTudoAgora(){ Object.keys(jogos).forEach(j => { clearTimeout(jogos[j].timer); enviarProgresso(j, true); }); }
+window.addEventListener("pagehide", salvarTudoAgora);
+document.addEventListener("visibilitychange", () => { if (document.hidden) salvarTudoAgora(); });
+document.addEventListener("geptec:login", () => Object.keys(jogos).forEach(carregarProgresso));
+
 window.GEPTEC_AUTH = {
   usuario: null,
   pronto(fn){ if (usuario) fn(usuario); else espera.push(fn); },
+  progresso: registrarProgresso, salvarProgresso,
   enviarAutoavaliacao, sair, mostrarLogin
 };
 

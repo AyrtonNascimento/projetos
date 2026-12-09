@@ -85,7 +85,9 @@ function palavras(string $txt): array {
 // ---------- cadastros ----------
 $usuarios = q($pdo, "SELECT u.id, u.nome, u.email, u.idade, u.estado, u.pais, u.escolaridade, u.instituicao,
                      DATE_FORMAT(u.criado_em, '%Y-%m-%d %H:%i') criado_em, DATE_FORMAT(u.ultimo_acesso, '%Y-%m-%d %H:%i') ultimo_acesso,
-                     (SELECT COUNT(*) FROM autoavaliacoes a WHERE a.usuario_id = u.id) avaliacoes
+                     (SELECT COUNT(*) FROM autoavaliacoes a WHERE a.usuario_id = u.id) avaliacoes,
+                     (SELECT GROUP_CONCAT(p.jogo ORDER BY p.jogo SEPARATOR ', ') FROM progresso p WHERE p.usuario_id = u.id) jogos,
+                     (SELECT DATE_FORMAT(MAX(p.atualizado_em), '%Y-%m-%d %H:%i') FROM progresso p WHERE p.usuario_id = u.id) progresso_em
                      FROM usuarios u WHERE u.admin = 0 ORDER BY u.id DESC LIMIT 5000");
 $atividades = array_column(q($pdo, 'SELECT DISTINCT atividade FROM autoavaliacoes ORDER BY atividade'), 'atividade');
 

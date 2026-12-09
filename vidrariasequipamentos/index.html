@@ -512,7 +512,7 @@ footer{border-top:2px solid var(--ink);background:#fff;padding:1.2rem;text-align
 
 <div class="toast-wrap" id="toasts"></div>
 
-<script src="../auth.js?v=1"></script>
+<script src="../auth.js?v=2"></script>
 <script src="geptec-kit.js?v=20261209c"></script>
 <script>
 /* =========================================================
@@ -1062,9 +1062,13 @@ function confete(n=70){
    PROGRESSO (XP salvo no navegador)
    ========================================================= */
 const KEY = "labquim_progresso_v2";
-let P = { xp:0, vistos:[], previsoes:{}, bancadas:[], escada:false, fogoRecorde:0, respostas:[] };
+const P0 = () => ({ xp:0, vistos:[], previsoes:{}, bancadas:[], escada:false, fogoRecorde:0, respostas:[] });
+let P = P0();
 try { Object.assign(P, JSON.parse(localStorage.getItem(KEY)) || {}); } catch(e) {}
-const salvar = () => { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch(e) {} };
+const salvar = () => {
+  try { localStorage.setItem(KEY, JSON.stringify(P)); } catch(e) {}
+  if (window.GEPTEC_AUTH) GEPTEC_AUTH.salvarProgresso("labquim"); // progresso no banco, por aluno
+};
 // registro das respostas do aluno (vai no e-mail da autoavaliação)
 const registrar = txt => { if (!Array.isArray(P.respostas)) P.respostas = []; P.respostas.push(txt); P.respostas = P.respostas.slice(-150); salvar(); };
 const simNao = v => v === "Sim" ? "pode aquecer" : "não pode aquecer";
@@ -1665,6 +1669,16 @@ document.addEventListener("DOMContentLoaded", () => {
   setInterval(proximaDica, 12000);
   renderXP(); renderChips(); renderGrid(); renderHubTags(); renderQuizSetup();
   iniciarGeptec();
+
+  // progresso salvo no banco (por aluno): XP, materiais vistos, previsões, missões, recordes e respostas
+  if (window.GEPTEC_AUTH) GEPTEC_AUTH.progresso("labquim", {
+    obter: () => P,
+    aplicar: d => {
+      P = Object.assign(P0(), d || {});
+      try { localStorage.setItem(KEY, JSON.stringify(P)); } catch(e) {}
+      renderXP(); renderChips(); renderGrid(); renderHubTags();
+    }
+  });
 });
 
 /* =========================================================

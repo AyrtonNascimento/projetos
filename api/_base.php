@@ -13,7 +13,7 @@ header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
 header('X-Content-Type-Options: nosniff');
 
-const SCHEMA_VERSAO = 1;
+const SCHEMA_VERSAO = 2;
 
 function responder(int $status, array $corpo): void {
     http_response_code($status);
@@ -112,6 +112,28 @@ function garantirEstrutura(PDO $pdo): void {
         INDEX idx_ip (ip, quando)
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
 
+    // progresso de cada aluno em cada jogo (XP, recordes, histórico...)
+    $pdo->exec("CREATE TABLE IF NOT EXISTS progresso (
+        usuario_id INT UNSIGNED NOT NULL,
+        jogo VARCHAR(40) NOT NULL,
+        dados LONGTEXT NOT NULL,
+        atualizado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+        PRIMARY KEY (usuario_id, jogo),
+        CONSTRAINT fk_prog_usuario FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE CASCADE
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
+
+    // códigos de "esqueci minha senha" (guarda só o hash do código)
+    $pdo->exec("CREATE TABLE IF NOT EXISTS senha_tokens (
+        id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+        usuario_id INT UNSIGNED NOT NULL,
+        token_hash CHAR(64) NOT NULL,
+        expira_em DATETIME NOT NULL,
+        usado_em DATETIME NULL,
+        criado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        UNIQUE KEY uq_token (token_hash),
+        CONSTRAINT fk_tok_usuario FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE CASCADE
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+
     // conta do administrador
     $email = mb_strtolower(trim((string)($s['ADMIN_EMAIL'] ?? '')));
     if ($email !== '' && !empty($s['ADMIN_SENHA'])) {
@@ -161,6 +183,24 @@ function exigirAdmin(): array {
 }
 
 function ipCliente(): string { return substr((string)($_SERVER['REMOTE_ADDR'] ?? 'x'), 0, 45); }
+
+/* Limite de tentativas por chave (usa a tabela tentativas_login). Retorna true se estourou. */
+function limiteEstourado(string $chave, int $max, int $minutos): bool {
+    $k = substr($chave, 0, 2) . md5($chave);
+    $st = db()->prepare('SELECT COUNT(*) FROM tentativas_login WHERE ip = ? AND quando > NOW() - INTERVAL ? MINUTE');
+    $st->execute([$k, $minutos]);
+    if ((int)$st->fetchColumn() >= $max) return true;
+    db()->prepare('INSERT INTO tentativas_login (ip) VALUES (?)')->execute([$k]);
+    return false;
+}
+
+/* Endereço público do site (para links em e-mails). Configurado em segredos.php → SITE_URL. */
+function urlSite(): string {
+    $s = segredos();
+    if (!empty($s['SITE_URL'])) return rtrim((string)$s['SITE_URL'], '/');
+    $https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off');
+    return ($https ? 'https://' : 'http://') . ($_SERVER['HTTP_HOST'] ?? 'localhost') . rtrim(dirname(dirname($_SERVER['SCRIPT_NAME'] ?? '/api/x.php')), '/\\');
+}
 
 function texto($v, int $max): string {
     $v = trim(preg_replace('/\s+/u', ' ', (string)$v) ?? '');

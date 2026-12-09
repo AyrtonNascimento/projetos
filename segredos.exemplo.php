@@ -17,4 +17,7 @@ return [
     // Conta do administrador do painel (admin/). É criada sozinha no primeiro acesso.
     'ADMIN_EMAIL' => 'ayrthon.matheus@gmail.com',
     'ADMIN_SENHA' => 'SENHA_DO_ADMIN',
+
+    // Endereço público dos jogos (vai no link de "esqueci minha senha")
+    'SITE_URL' => 'https://institutoidv.org/geptec',
 ];

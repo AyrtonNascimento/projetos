@@ -685,7 +685,7 @@ footer .partners{display:block; margin-top:4px; color:#b9c8de}
   </div>
 </div>
 
-<script src="../auth.js?v=1"></script>
+<script src="../auth.js?v=2"></script>
 <script>
 /* =========================================================
    DADOS
@@ -1175,7 +1175,7 @@ function verify(){
       fam: FAMILIES[a.family] ? FAMILIES[a.family].label : a.family, famCerta: FAMILIES[fam].label,
       q: qTxt(a), qCerto: qTxt(q), qOK
     } });
-  renderScore(true);
+  renderScore(true); salvarProg();
 
   // marcações visuais
   $("step1").classList.add(distOK ? "ok" : "bad");
@@ -1427,7 +1427,7 @@ function renderSettings(){
   $(id).addEventListener("click", () => { settings[key] = !settings[key]; saveSettings(); renderSettings(); });
 });
 $("btnResetScore").addEventListener("click", () => {
-  state.score = 0; state.streak = 0; state.rounds = 0; state.perfect = 0; renderScore(); closeModal("settingsModal");
+  state.score = 0; state.streak = 0; state.rounds = 0; state.perfect = 0; renderScore(); salvarProg(); closeModal("settingsModal");
   say("Placar zerado. Que comece a disputa! 🏁");
 });
 
@@ -1663,6 +1663,19 @@ renderDiagram();
 renderScore();
 timer.left = timer.total = settings.time; renderTimer();
 buildAuto();
+
+// progresso salvo no banco (por aluno): pontos, sequências, rodadas e histórico com as respostas
+function salvarProg(){ if (window.GEPTEC_AUTH) GEPTEC_AUTH.salvarProgresso("pauling"); }
+if (window.GEPTEC_AUTH) GEPTEC_AUTH.progresso("pauling", {
+  obter: () => ({ score: state.score, streak: state.streak, rounds: state.rounds, perfect: state.perfect, bestStreak: state.bestStreak, hist: state.hist }),
+  aplicar: d => {
+    d = d || {};
+    state.score = +d.score || 0; state.streak = +d.streak || 0; state.rounds = +d.rounds || 0;
+    state.perfect = +d.perfect || 0; state.bestStreak = +d.bestStreak || 0;
+    state.hist = Array.isArray(d.hist) ? d.hist : [];
+    renderScore();
+  }
+});
 say(`Olá, alquimista! 🧙 Leia as <b>📜 Regras</b>, escolha o <b>nível</b> e clique em <b>Girar a roleta</b>. Dúvidas sobre a teoria? Clique no <b>?</b> lá em cima.`);
 openRules();
 </script>

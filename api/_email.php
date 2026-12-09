@@ -8,17 +8,53 @@ if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === '_email.php') { http_respons
 
 use PHPMailer\PHPMailer\PHPMailer;
 
-function enviarEmailAutoavaliacao(array $dados, array $usuario): bool {
-    if (getenv('GEPTEC_SEM_EMAIL')) return true; // testes locais
+function configEmail(): ?array {
+    static $cfg = null;
+    if ($cfg !== null) return $cfg;
     $raiz = dirname(__DIR__);
     if (!is_file("$raiz/PHPMailer/src/PHPMailer.php") || !is_file("$raiz/config.php")) {
         error_log('GEPTEC – PHPMailer ou config.php ausente.');
-        return false;
+        return null;
     }
     require_once "$raiz/PHPMailer/src/Exception.php";
     require_once "$raiz/PHPMailer/src/PHPMailer.php";
     require_once "$raiz/PHPMailer/src/SMTP.php";
     $cfg = require "$raiz/config.php";
+    return $cfg;
+}
+
+/* Envia um e-mail HTML pelo SMTP configurado. */
+function enviarEmail(string $para, string $nomePara, string $assunto, string $html, ?string $responderPara = null, string $nomeResponder = ''): bool {
+    if (getenv('GEPTEC_SEM_EMAIL')) return true; // testes locais
+    $cfg = configEmail();
+    if (!$cfg) return false;
+    $mail = new PHPMailer(true);
+    try {
+        $mail->isSMTP();
+        $mail->Host       = $cfg['SMTP_HOST'];
+        $mail->Port       = (int)$cfg['SMTP_PORT'];
+        $mail->SMTPAuth   = true;
+        $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
+        $mail->Username   = $cfg['SMTP_USER'];
+        $mail->Password   = $cfg['SMTP_PASS'];
+        $mail->CharSet    = 'UTF-8';
+        $mail->setFrom($cfg['SMTP_USER'], $cfg['FROM_NAME']);
+        $mail->addAddress($para, $nomePara);
+        if ($responderPara && filter_var($responderPara, FILTER_VALIDATE_EMAIL)) $mail->addReplyTo($responderPara, $nomeResponder);
+        $mail->Subject = $assunto;
+        $mail->msgHTML($html);
+        $mail->send();
+        return true;
+    } catch (\Throwable $e) {
+        error_log('GEPTEC – erro PHPMailer: ' . $mail->ErrorInfo);
+        return false;
+    }
+}
+
+function enviarEmailAutoavaliacao(array $dados, array $usuario): bool {
+    if (getenv('GEPTEC_SEM_EMAIL')) return true; // testes locais
+    $cfg = configEmail();
+    if (!$cfg) return false;
 
     $esc = function ($v) { return htmlspecialchars((string)$v, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); };
     $atividade = texto($dados['Atividade'] ?? 'Projeto GEPTEC', 120);
@@ -50,25 +86,5 @@ function enviarEmailAutoavaliacao(array $dados, array $usuario): bool {
       <p style='color:#5d6e85;font-size:12px'>Os resultados de todos os alunos ficam no painel do administrador (admin/).</p>
     </div>";
 
-    $mail = new PHPMailer(true);
-    try {
-        $mail->isSMTP();
-        $mail->Host       = $cfg['SMTP_HOST'];
-        $mail->Port       = (int)$cfg['SMTP_PORT'];
-        $mail->SMTPAuth   = true;
-        $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
-        $mail->Username   = $cfg['SMTP_USER'];
-        $mail->Password   = $cfg['SMTP_PASS'];
-        $mail->CharSet    = 'UTF-8';
-        $mail->setFrom($cfg['SMTP_USER'], $cfg['FROM_NAME']);
-        $mail->addAddress($cfg['PARA_EMAIL'], $cfg['PARA_NOME']);
-        if (filter_var($usuario['email'], FILTER_VALIDATE_EMAIL)) $mail->addReplyTo($usuario['email'], $usuario['nome']);
-        $mail->Subject = $assunto;
-        $mail->msgHTML($corpo);
-        $mail->send();
-        return true;
-    } catch (\Throwable $e) {
-        error_log('GEPTEC – erro PHPMailer: ' . $mail->ErrorInfo);
-        return false;
-    }
+    return enviarEmail($cfg['PARA_EMAIL'], $cfg['PARA_NOME'], $assunto, $corpo, $usuario['email'], $usuario['nome']);
 }
