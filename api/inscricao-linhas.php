@@ -1,6 +1,6 @@
 <?php
 /*
- * Formulário público "Escolha da linha de pesquisa" (formulariogeptec/formulario.html).
+ * Formulário público "Escolha da linha de pesquisa" (geptec/formulario.html).
  * Não exige login. Grava em inscricoes_linhas e avisa a coordenação por e-mail.
  *
  * POST JSON: { nome, email, telefone, vinculo, titulacao, curso, lattes, orcid,

@@ -78,7 +78,7 @@ window.GEPTEC = {
   /* -------------------------------------------------------------------
      PUBLICAÇÕES / PRODUÇÕES DO GEPTEC
      Só contam as produções a partir da criação do grupo (veja "criacao" lá em cima).
-     O jeito mais fácil de cadastrar é pelo editor: formulariogeptec/editar.html
+     O jeito mais fácil de cadastrar é pelo editor: geptec/editar.html
      Modelo, se quiser editar aqui:
 
      { data: "2026-12-20", tipo: "Artigo", linhas: [1, 4],

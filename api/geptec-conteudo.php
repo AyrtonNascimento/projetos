@@ -1,6 +1,6 @@
 <?php
 /*
- * Conteúdo editável da página do GEPTEC (formulariogeptec/).
+ * Conteúdo editável da página do GEPTEC (geptec/).
  *   GET  → público: { dados: {...} | null, atualizado_em }  (null = a página usa o dados.js)
  *   POST → só admin: { dados: { objetivo, membros, indicadores, publicacoes } }  ou  { restaurar: true }
  */

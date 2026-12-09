@@ -124,7 +124,7 @@ function garantirEstrutura(PDO $pdo): void {
         CONSTRAINT fk_prog_usuario FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE CASCADE
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
 
-    // formulário público de escolha das linhas de pesquisa (formulariogeptec/formulario.html)
+    // formulário público de escolha das linhas de pesquisa (geptec/formulario.html)
     $pdo->exec("CREATE TABLE IF NOT EXISTS inscricoes_linhas (
         id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
         nome VARCHAR(120) NOT NULL,
@@ -146,7 +146,7 @@ function garantirEstrutura(PDO $pdo): void {
         INDEX idx_principal (principal)
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
 
-    // conteúdo editável da página do GEPTEC (formulariogeptec/editar.html)
+    // conteúdo editável da página do GEPTEC (geptec/editar.html)
     $pdo->exec("CREATE TABLE IF NOT EXISTS site_conteudo (
         chave VARCHAR(40) PRIMARY KEY,
         dados LONGTEXT NOT NULL,
