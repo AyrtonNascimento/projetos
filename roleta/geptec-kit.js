@@ -19,7 +19,7 @@ const HUMOR = ["😄 Confiante", "🙂 Tranquilo(a)", "😐 Mais ou menos", "�
 
 const CSS = `
 .gk-bar{display:flex;align-items:center;justify-content:space-between;gap:10px 22px;flex-wrap:wrap;background:#fff;border-radius:16px;padding:8px 18px;box-shadow:0 8px 22px rgba(0,0,0,.18);color:#14324f;font-family:var(--gk-font)}
-.gk-bar img{height:48px;width:auto;display:block}
+.gk-bar img{height:80px;width:auto;display:block}
 .gk-bar .gk-txt{flex:1 1 220px;text-align:center;font-weight:700;font-size:.86rem;line-height:1.3}
 .gk-bar .gk-txt b{display:block;font-size:1rem;color:#1f8a3b;font-weight:800}
 .gk-lines{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:6px}
@@ -30,7 +30,7 @@ const CSS = `
 .gk-btn:hover{background:var(--gk-soft)}
 .gk-btn.fill{background:var(--gk-cor);color:var(--gk-cor-ink)}
 .gk-btn:focus-visible{outline:3px solid var(--gk-cor);outline-offset:2px}
-@media(max-width:700px){.gk-bar{justify-content:center}.gk-bar img{height:36px}.gk-bar .gk-txt{order:3;flex-basis:100%}.gk-bar .gk-acts{order:4;flex-basis:100%}}
+@media(max-width:700px){.gk-bar{justify-content:center}.gk-bar img{height:56px}.gk-bar .gk-txt{order:3;flex-basis:100%}.gk-bar .gk-acts{order:4;flex-basis:100%}}
 .gk-modal{position:fixed;inset:0;z-index:9999;display:none;align-items:flex-start;justify-content:center;padding:28px 14px;background:rgba(10,18,30,.62);backdrop-filter:blur(3px);overflow-y:auto;font-family:var(--gk-font)}
 .gk-modal.open{display:flex}
 .gk-card{position:relative;width:min(780px,100%);background:#fff;color:#1d2b3a;border-radius:22px;padding:24px 24px 22px;box-shadow:0 24px 60px rgba(0,0,0,.4);animation:gkIn .25s ease-out}
