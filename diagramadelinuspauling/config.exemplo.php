@@ -14,6 +14,6 @@ return [
     'FROM_NAME'   => 'Roleta de Pauling · GEPTEC',
 
     // Para quem as autoavaliações são enviadas (fixo no servidor, o aluno não escolhe).
-    'PARA_EMAIL'  => 'ayrthon.matheus@gmail.com',
+    'PARA_EMAIL'  => 'ayrton.nascimento@institutoidv.org',
     'PARA_NOME'   => 'Prof. Ayrton',
 ];
