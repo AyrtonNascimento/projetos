@@ -1470,11 +1470,11 @@ $("btnRules").addEventListener("click", openRules);
 /* =========================================================
    AUTOAVALIAÇÃO (enviada por e-mail ao professor)
    ========================================================= */
-// Envio via PHPMailer no servidor (enviar-autoavaliacao.php, mesmo diretório).
+// Envio via PHPMailer no servidor: ../enviar-email.php (raiz de projetos/, compartilhado).
 // O destinatário e a senha SMTP ficam no config.php do servidor, nunca aqui.
 // EMAIL_PROFESSOR é usado só na alternativa "Abrir no meu e-mail".
 const EMAIL_PROFESSOR = "ayrton.nascimento@institutoidv.org";
-const FORM_ENDPOINT = "enviar-autoavaliacao.php";
+const FORM_ENDPOINT = "../enviar-email.php";
 
 const AUTO_ITENS = [
   "Sigo a ordem do Diagrama de Linus Pauling (1s → 2s → 2p → 3s…) sem pular subníveis.",
@@ -1536,6 +1536,8 @@ function montarEnvio(){
   const data = agora.toLocaleDateString("pt-BR") + " " + agora.toLocaleTimeString("pt-BR", {hour:"2-digit", minute:"2-digit"});
   const dados = {
     _subject: `Autoavaliação – Roleta de Pauling – ${nome} (${turma})`,
+    "Atividade": "Roleta de Pauling",
+    "Linhas de Pesquisa": "Linha 1 – Tecnologias Educacionais e Jogos · Linha 4 – Recursos Didáticos e Inovação Pedagógica",
     "Nome": nome, "Turma": turma, "Data e hora": data
   };
   AUTO_ITENS.forEach((t,i) => dados[`Item ${i+1}: ${t}`] = `${auto.likert[i]} de 5`);

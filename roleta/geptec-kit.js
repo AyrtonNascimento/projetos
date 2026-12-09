@@ -6,14 +6,14 @@
    Uso:
      <div id="gkBar"></div>   (onde a faixa com as logos deve aparecer)
      <script src="geptec-kit.js"></script>
-     GEPTEC.init({ jogo, cor, regras:{...}, itens:[...], stats:()=>[[rótulo,valor]], detalhe:()=>texto })
-   A autoavaliação é enviada por e-mail via FormSubmit (formsubmit.co).
-   Na primeira vez o professor recebe um e-mail de ativação; depois de ativar,
-   o endereço abaixo pode ser trocado pelo código aleatório que o FormSubmit fornece.
+     GEPTEC.init({ jogo, cor, linhas:[[1,"Nome da linha"],...], regras:{...}, itens:[...], stats:()=>[[rótulo,valor]], detalhe:()=>texto })
+   A autoavaliação é enviada por e-mail via PHPMailer: ../enviar-email.php
+   (raiz de projetos/, junto com PHPMailer/ e config.php). O destinatário e a
+   senha SMTP ficam no config.php do servidor, nunca aqui.
    ========================================================= */
 (function(){
-const EMAIL_PROFESSOR = "ayrthon.matheus@gmail.com";
-const FORM_ENDPOINT = "https://formsubmit.co/ajax/" + EMAIL_PROFESSOR;
+const EMAIL_PROFESSOR = "ayrton.nascimento@institutoidv.org"; // só para "Abrir no meu e-mail"
+const FORM_ENDPOINT = "../enviar-email.php";
 const HUMOR = ["😄 Confiante", "🙂 Tranquilo(a)", "😐 Mais ou menos", "😟 Com dificuldade", "😵 Perdido(a)"];
 
 const CSS = `
@@ -21,6 +21,9 @@ const CSS = `
 .gk-bar img{height:48px;width:auto;display:block}
 .gk-bar .gk-txt{flex:1 1 220px;text-align:center;font-weight:700;font-size:.86rem;line-height:1.3}
 .gk-bar .gk-txt b{display:block;font-size:1rem;color:#1f8a3b;font-weight:800}
+.gk-lines{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:6px}
+.gk-line{display:inline-flex;align-items:center;gap:6px;background:#eef6f0;border:1px solid #cfe7d6;color:#14324f;border-radius:999px;padding:2px 10px 2px 3px;font-size:.76rem;font-weight:800}
+.gk-line em{font-style:normal;background:#1f8a3b;color:#fff;border-radius:999px;padding:1px 8px;font-weight:900;font-size:.7rem}
 .gk-bar .gk-acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 .gk-btn{min-height:40px;padding:0 14px;border-radius:12px;border:2px solid var(--gk-cor);background:#fff;color:var(--gk-cor-ink2);font:800 .88rem var(--gk-font);cursor:pointer;white-space:nowrap}
 .gk-btn:hover{background:var(--gk-soft)}
@@ -98,6 +101,12 @@ function fechar(id){
   if (ultimoFoco && ultimoFoco.focus) ultimoFoco.focus();
 }
 
+const linhasLista = () => C.linhas || [];
+const linhasTexto = () => linhasLista().map(([n,t]) => `Linha ${n} – ${t}`).join(" · ");
+const linhasHtml = () => linhasLista().length
+  ? `<div class="gk-lines" aria-label="Linhas de Pesquisa">${linhasLista().map(([n,t]) => `<span class="gk-line"><em>Linha ${esc(n)}</em>${esc(t)}</span>`).join("")}</div>`
+  : "";
+
 function montar(){
   const st = document.createElement("style"); st.textContent = CSS; document.head.appendChild(st);
   const raiz = document.documentElement.style;
@@ -113,7 +122,7 @@ function montar(){
     bar.className = "gk-bar";
     bar.innerHTML = `
       <img src="ifal-horizontal.png" alt="Instituto Federal de Alagoas – Campus Batalha">
-      <div class="gk-txt"><b>${esc(C.subtitulo || "Projeto de ensino")}</b>GEPTEC · IFAL Campus Batalha</div>
+      <div class="gk-txt"><b>${esc(C.subtitulo || "Projeto de ensino")}</b>GEPTEC · IFAL Campus Batalha${linhasHtml()}</div>
       <img src="geptec-horizontal.png" alt="GEPTEC – Grupo de Estudos e Pesquisas em Tecnologia, Educação e Ciência">
       <div class="gk-acts">
         <button type="button" class="gk-btn" id="gkBtnRegras">📜 ${esc(C.regras.rotuloBotao || "Regras")}</button>
@@ -225,9 +234,7 @@ function montarEnvio(){
   const agora = new Date();
   const dados = {
     _subject: `Autoavaliação – ${C.jogo} – ${nome} (${turma})`,
-    _template: "table",
-    _captcha: "false",
-    "Atividade": C.jogo, "Nome": nome, "Turma": turma,
+    "Atividade": C.jogo, "Linhas de Pesquisa": linhasTexto(), "Nome": nome, "Turma": turma,
     "Data e hora": agora.toLocaleDateString("pt-BR") + " " + agora.toLocaleTimeString("pt-BR", {hour:"2-digit", minute:"2-digit"})
   };
   C.itens.forEach((t,i) => dados[`Item ${i+1}: ${t.replace(/<[^>]+>/g, "")}`] = `${auto.likert[i]} de 5`);
@@ -269,10 +276,8 @@ async function enviar(e){
   } catch (err){
     btn.disabled = false; btn.textContent = "📨 Tentar enviar de novo";
     const assunto = encodeURIComponent(dados._subject), corpo = encodeURIComponent(textoResumo(dados));
-    const precisaAtivar = /activ|ativ/i.test(err.message || "");
-    msg("bad", `⚠️ ${precisaAtivar
-        ? "O envio por e-mail ainda não foi <b>ativado pelo professor</b>. Avise o professor e, por enquanto, use uma alternativa:"
-        : "Não foi possível enviar agora (sem internet ou serviço indisponível). Tente de novo ou use uma alternativa:"}<br>
+    const motivo = err.message && !/^HTTP|fetch|JSON/i.test(err.message) ? ` (${esc(err.message)})` : "";
+    msg("bad", `⚠️ Não foi possível enviar agora${motivo}. Tente de novo ou use uma alternativa:<br>
       <button type="button" id="gkCopy">📋 Copiar minhas respostas</button>
       <a href="mailto:${EMAIL_PROFESSOR}?subject=${assunto}&body=${corpo}" style="margin-left:8px">✉️ Abrir no meu e-mail</a>
       <div style="margin-top:6px;font-size:.82rem">E-mail do professor: <b>${EMAIL_PROFESSOR}</b></div>`);
