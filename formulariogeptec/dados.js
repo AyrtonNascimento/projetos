@@ -42,7 +42,7 @@ window.GEPTEC = {
 
   /* Equipe (Anexo I). Preencha foto, lattes, orcid e as linhas de cada pessoa (ex.: linhas: [1, 4]). */
   membros: [
-    { nome: "Ayrton Matheus da Silva Nascimento", papel: "Líder", titulacao: "Doutorado", instituicao: "IFAL – Campus Batalha", foto: "", lattes: "", orcid: "", linhas: [1, 3, 4] },
+    { nome: "Ayrton Matheus da Silva Nascimento", papel: "Líder", titulacao: "Doutorado", instituicao: "IFAL – Campus Batalha", foto: "", lattes: "", orcid: "0000-0001-7856-1631", linhas: [1, 3, 4] },
     { nome: "Elâne Rafaella Cordeiro Nunes Serafim", papel: "Vice-líder", titulacao: "Doutorado", instituicao: "IFAL – Campus Batalha", foto: "", lattes: "", orcid: "0000-0002-9558-8999", linhas: [4, 5] },
     { nome: "Luana Cypriano de Souza", papel: "Pesquisadora", titulacao: "Mestrado", instituicao: "IFAL – Campus Batalha", foto: "", lattes: "", orcid: "0000-0001-5742-6254", linhas: [3, 5] },
     { nome: "João Gabriel Gama Vila Nova", papel: "Pesquisador", titulacao: "Mestrado", instituicao: "IFAL – Campus Batalha", foto: "", lattes: "", orcid: "0000-0002-6920-2650", linhas: [1, 2] },
