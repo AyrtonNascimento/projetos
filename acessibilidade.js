@@ -77,7 +77,7 @@ try { const s = JSON.parse(localStorage.getItem(CHAVE) || "null"); if (s) estado
 
 /* ---------------- estilos de cada ajuste ---------------- */
 const CSS = `
-html.a11y-fonte body{zoom:1.2}
+html.a11y-fonte{zoom:1.2}
 html.a11y-contraste,html.a11y-brilho{filter:var(--a11y-c,) var(--a11y-b,)}
 html.a11y-contraste{--a11y-c:contrast(1.35) saturate(1.15)}
 html.a11y-brilho{--a11y-b:brightness(.78) sepia(.08)}
@@ -254,8 +254,8 @@ function abrirPainel(){
     ov.addEventListener("keydown", e => { if (e.key === "Escape") fechar(); });
     ov.addEventListener("click", e => { if (e.target === ov) fechar(); });
   }
-  const logado = !!(window.GEPTEC_AUTH && window.GEPTEC_AUTH.usuario);
-  const pcdAtual = logado ? (window.GEPTEC_AUTH.usuario.acessibilidade || {}).pcd || [] : [];
+  const conta = contaUsuario(), logado = !!conta;
+  const pcdAtual = logado ? (conta.acessibilidade || {}).pcd || [] : [];
   ov.innerHTML = `<div class="a11y-card">
     <button type="button" class="a11y-x" data-fechar aria-label="Fechar">✕</button>
     <h2 id="a11yTit">♿ Como podemos adaptar o jogo para você?</h2>
@@ -310,15 +310,19 @@ function abrirPainel(){
 }
 function fechar(){ if (ov){ ov.hidden = true; } const b = document.getElementById("a11yAbrir"); if (b) b.focus(); }
 
+/* Conta logada: a do auth.js (jogos) ou, nas páginas sem auth.js (site do GEPTEC), a sessão que já existe no navegador */
+let usuarioProprio = null;
+const contaUsuario = () => (window.GEPTEC_AUTH && window.GEPTEC_AUTH.usuario) || usuarioProprio;
+
 /* grava na conta (se o aluno estiver logado). Retorna true/false, ou null se não está logado. */
 async function salvarNaConta(corpo){
-  const A = window.GEPTEC_AUTH;
-  if (!A || !A.usuario) return null;
+  const conta = contaUsuario();
+  if (!conta) return null;
   try {
     const r = await fetch(new URL("api/acessibilidade.php", BASE).href, { method: "POST", credentials: "same-origin",
       headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(corpo) });
     const j = await r.json().catch(() => ({}));
-    if (r.ok && String(j.success) === "true"){ if (j.usuario) { A.usuario.acessibilidade = j.usuario.acessibilidade; } return true; }
+    if (r.ok && String(j.success) === "true"){ if (j.usuario) { conta.acessibilidade = j.usuario.acessibilidade; } return true; }
   } catch(e){}
   return false;
 }
@@ -345,4 +349,15 @@ window.GEPTEC_A11Y = {
   NECESSIDADES, AJUSTES, PCD, NOMES_AJUSTE, NOMES_PCD, NOMES_NEC, ICONE_AJUSTE
 };
 aplicar();
+
+/* Páginas sem auth.js (site do GEPTEC, formulário, redefinir senha): se a pessoa já entrou num jogo
+   neste navegador, usa as adaptações da conta dela e salva nela; senão, as escolhas ficam neste aparelho. */
+quandoPronto(() => setTimeout(async () => {
+  if (window.GEPTEC_AUTH) return;
+  try {
+    const r = await fetch(new URL("api/me.php", BASE).href, { credentials: "same-origin", headers: { "Accept": "application/json" } });
+    const j = await r.json().catch(() => ({}));
+    if (r.ok && j.usuario){ usuarioProprio = j.usuario; doUsuario(j.usuario); }
+  } catch(e){}
+}, 0));
 })();
