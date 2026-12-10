@@ -363,7 +363,7 @@ $("modal").onclick = e => { if (e.target.id === "modal" || e.target.closest("[da
 document.addEventListener("keydown", e => { if (e.key === "Escape") $("modal").classList.remove("open"); });
 
 /* ---------- senha nova para um aluno (quem não acessa o próprio e-mail) ---------- */
-const NOME_JOGO = { pauling: "Roleta de Pauling", roleta: "Roleta da Probabilidade", labquim: "LABQUIM" };
+const NOME_JOGO = { pauling: "Roleta de Pauling", dadospauling: "Dados Pauling", roleta: "Roleta da Probabilidade", labquim: "LABQUIM" };
 $("tUsu").tBodies[0].onclick = async e => {
   const b = e.target.closest("[data-senha]"); if (!b) return;
   const s = prompt(`Nova senha para ${b.dataset.nome} (mínimo 6 caracteres).\nDepois, passe a senha ao aluno.`);

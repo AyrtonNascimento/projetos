@@ -1,0 +1,2717 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dados Pauling — Distribuição Eletrônica</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            subS: '#2563EB',
+            subP: '#DC2626',
+            subD: '#16A34A',
+            subF: '#EA580C',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Custom styles for crisp classroom ergonomics, 3D-like dice feel, and print support */
+    :root {
+      --color-s: #2563EB;
+      --color-p: #DC2626;
+      --color-d: #16A34A;
+      --color-f: #EA580C;
+    }
+
+    body {
+      background-color: #FFFFFF;
+      color: #0F172A;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    @keyframes diceRollAnim {
+      0% { transform: rotate(0deg) scale(1); }
+      25% { transform: rotate(-10deg) scale(1.06); }
+      50% { transform: rotate(10deg) scale(1.08); }
+      75% { transform: rotate(-6deg) scale(1.04); }
+      100% { transform: rotate(0deg) scale(1); }
+    }
+
+    .dice-rolling {
+      animation: diceRollAnim 0.45s ease-in-out infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .dice-rolling { animation: none; }
+      .dice-card, .dice-card:hover { transition: none; transform: none; }
+    }
+
+    /* Faixa institucional GEPTEC · IFAL (geptec-kit.js) */
+    .gk-wrap { max-width: 80rem; margin: 0 auto; padding: 14px 1rem 0; }
+    #gkBar { box-shadow: 0 4px 14px rgba(15, 23, 42, 0.10); border: 1px solid #E2E8F0; }
+    .gk-credit { display: block; margin-top: 4px; }
+
+    /* Celular: nada empurra a página para o lado */
+    * { min-width: 0; }
+    body { overflow-x: clip; }
+
+    .dice-card {
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .dice-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+    }
+
+    /* Custom scrollbar for periodic table on small screens */
+    .table-scroll::-webkit-scrollbar {
+      height: 8px;
+      width: 8px;
+    }
+    .table-scroll::-webkit-scrollbar-track {
+      background: #F1F5F9;
+      border-radius: 9999px;
+    }
+    .table-scroll::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    .table-scroll::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+      }
+      .print-break-inside-avoid {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="bg-white text-slate-900 min-h-screen flex flex-col selection:bg-blue-100 selection:text-blue-900">
+
+  <!-- Faixa institucional: IFAL Campus Batalha + GEPTEC + Linhas de Pesquisa -->
+  <div class="gk-wrap no-print"><div id="gkBar"></div></div>
+
+  <!-- Top Header & Navigation -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3 gap-3">
+        <!-- Brand / Chapter Citation -->
+        <div class="flex items-start sm:items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-slate-900 text-white flex items-center justify-center font-extrabold text-lg shrink-0 shadow-sm">
+            e⁻
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900">
+                Dados Pauling — Distribuição Eletrônica
+              </h1>
+              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">
+                Química • Ensino Médio
+              </span>
+            </div>
+            <p class="text-xs text-slate-600 mt-0.5">
+              Baseado em Nascimento &amp; Viana (Cap. 01 • DOI: <span class="font-medium text-slate-700">10.31692/978-85-85074-05-0.1-15</span>)
+            </p>
+          </div>
+        </div>
+
+        <!-- Mode Quick Badge & Reset -->
+        <div class="flex items-center justify-between md:justify-end gap-2">
+          <div id="activeModeBadge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-50 text-indigo-800 border border-indigo-200">
+            <span>🎓</span>
+            <span id="activeModeText">Modo Estudante Solo</span>
+          </div>
+          <button
+            type="button"
+            onclick="openHelpModal()"
+            class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 transition cursor-pointer"
+          >
+            Regras do Capítulo
+          </button>
+        </div>
+      </div>
+
+      <!-- 4 Main Navigation Tabs -->
+      <nav aria-label="Navegação principal" class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto pb-2 pt-1">
+        <button
+          id="tab-btn-game"
+          type="button"
+          onclick="switchTab('game')"
+          class="tab-btn px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer bg-slate-900 text-white shadow-sm"
+        >
+          🎲 1. Jogo Principal ("Dados Pauling")
+        </button>
+        <button
+          id="tab-btn-diagram"
+          type="button"
+          onclick="switchTab('diagram')"
+          class="tab-btn px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer bg-slate-100 hover:bg-slate-200 text-slate-700"
+        >
+          ⚛️ 2. Diagrama de Pauling &amp; Tabela Periódica
+        </button>
+        <button
+          id="tab-btn-exercises"
+          type="button"
+          onclick="switchTab('exercises')"
+          class="tab-btn px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer bg-slate-100 hover:bg-slate-200 text-slate-700"
+        >
+          📝 3. Questões Complementares
+        </button>
+        <button
+          id="tab-btn-selfeval"
+          type="button"
+          onclick="switchTab('selfeval')"
+          class="tab-btn px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer bg-slate-100 hover:bg-slate-200 text-slate-700"
+        >
+          📊 4. Autoavaliação
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Toast / Status Message Banner (never alert/confirm) -->
+  <div id="statusBanner" class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 mt-3 hidden no-print">
+    <div id="statusBannerInner" class="px-4 py-3 rounded-2xl border text-sm font-medium flex items-center justify-between gap-3">
+      <span id="statusBannerText"></span>
+      <button type="button" onclick="hideStatusBanner()" class="text-xs font-bold underline opacity-80 hover:opacity-100 cursor-pointer">Fechar</button>
+    </div>
+  </div>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- ===================================================================== -->
+    <!-- TAB 1: JOGO PRINCIPAL ("DADOS PAULING")                               -->
+    <!-- ===================================================================== -->
+    <section id="tab-content-game" class="tab-panel space-y-6">
+
+      <!-- Mode Selector & Classroom / Solo Controls -->
+      <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-xs">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-slate-900">Modo de Execução e Configuração</h2>
+            <p class="text-xs sm:text-sm text-slate-600">
+              Escolha entre mediação docente em grupos (10 a 40 alunos) ou prática individual de revisão e aprofundamento.
+            </p>
+          </div>
+
+          <!-- Mode Toggle Buttons -->
+          <div class="inline-flex rounded-2xl bg-white p-1 border border-slate-300 shadow-2xs self-start lg:self-auto">
+            <button
+              id="btnModeProfessor"
+              type="button"
+              onclick="setExecutionMode('professor')"
+              class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer text-slate-700 hover:bg-slate-100"
+            >
+              👩‍🏫 Modo Professor (Grupos)
+            </button>
+            <button
+              id="btnModeStudent"
+              type="button"
+              onclick="setExecutionMode('student')"
+              class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer bg-slate-900 text-white"
+            >
+              🎓 Modo Estudante (Solo)
+            </button>
+          </div>
+        </div>
+
+        <!-- Professor Mediation Panel -->
+        <div id="professorConfigPanel" class="mt-5 pt-5 border-t border-slate-200 hidden space-y-4">
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <!-- Number of Groups -->
+            <div class="bg-white p-3.5 rounded-xl border border-slate-200">
+              <label for="groupCountSelect" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                Quantidade de Grupos (2–10)
+              </label>
+              <select
+                id="groupCountSelect"
+                onchange="configureGroups()"
+                class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-900 bg-white focus:ring-2 focus:ring-blue-500 outline-none"
+              >
+                <option value="2">2 Grupos (ex.: 10 alunos • 5/grupo)</option>
+                <option value="4" selected>4 Grupos (ex.: 20 alunos • 5/grupo)</option>
+                <option value="5">5 Grupos (ex.: 10 alunos • 2/grupo)</option>
+                <option value="6">6 Grupos (ex.: 30 alunos • 5/grupo)</option>
+                <option value="8">8 Grupos (ex.: 40 alunos • 5/grupo)</option>
+                <option value="10">10 Grupos (ex.: 20–40 alunos)</option>
+              </select>
+              <p id="classSizeHint" class="text-[11px] text-slate-500 mt-1.5">Referência do capítulo: 4 grupos.</p>
+            </div>
+
+            <!-- Minimum Rounds per Group -->
+            <div class="bg-white p-3.5 rounded-xl border border-slate-200">
+              <label for="minRoundsInput" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                Rodadas Mínimas / Grupo
+              </label>
+              <input
+                id="minRoundsInput"
+                type="number"
+                min="1"
+                max="20"
+                value="5"
+                onchange="updateMinRounds()"
+                class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold text-slate-900 bg-white focus:ring-2 focus:ring-blue-500 outline-none"
+              />
+              <p class="text-[11px] text-slate-500 mt-1.5">Recomendação mínima do capítulo: 5 rodadas.</p>
+            </div>
+
+            <!-- Leader Draw / Order -->
+            <div class="bg-white p-3.5 rounded-xl border border-slate-200 md:col-span-2 flex flex-col justify-between">
+              <div>
+                <span class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                  Sorteio / Ordem dos Líderes ("Zerinho ou Um" / Numeração)
+                </span>
+                <p id="leaderOrderDisplay" class="text-xs sm:text-sm font-semibold text-slate-800 bg-slate-50 px-3 py-2 rounded-lg border border-slate-200">
+                  Ordem atual: Grupo 1 (1º) → Grupo 2 (2º) → Grupo 3 (3º) → Grupo 4 (4º)
+                </p>
+              </div>
+              <div class="flex flex-wrap gap-2 mt-2.5">
+                <button
+                  type="button"
+                  onclick="drawLeaderOrder()"
+                  class="px-3.5 py-2 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white transition cursor-pointer"
+                >
+                  🎲 Sortear Ordem dos Líderes
+                </button>
+                <button
+                  type="button"
+                  onclick="resetSequentialOrder()"
+                  class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-200 hover:bg-slate-300 text-slate-800 transition cursor-pointer"
+                >
+                  Numeração Sequencial (1, 2, 3...)
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Editable Group Names & Scoreboard -->
+          <div class="bg-white p-4 rounded-2xl border border-slate-200">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-sm font-bold text-slate-900">Equipes / Grupos em Sala &amp; Placar</h3>
+              <span class="text-xs text-slate-500">Clique no nome de um grupo para editar ou selecionar a equipe ativa</span>
+            </div>
+            <div id="groupsScoreboardGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              <!-- Populated dynamically via JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Student Solo Panel -->
+        <div id="studentConfigPanel" class="mt-5 pt-5 border-t border-slate-200">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-slate-200">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-sm font-bold text-slate-900">Estilo de Prática do Estudante:</span>
+                <button
+                  id="btnPracticeGuided"
+                  type="button"
+                  onclick="setStudentPracticeMode('guided')"
+                  class="px-3 py-1 rounded-lg text-xs font-bold bg-indigo-600 text-white cursor-pointer"
+                >
+                  Prática Guiada (com Dicas)
+                </button>
+                <button
+                  id="btnPracticeFree"
+                  type="button"
+                  onclick="setStudentPracticeMode('free')"
+                  class="px-3 py-1 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer"
+                >
+                  Prática Livre (Desafio Direto)
+                </button>
+              </div>
+              <p class="text-xs text-slate-600">
+                Baseado em Peruzzo &amp; Canto (2006) e no Diagrama de Linus Pauling: role os dados, monte a distribuição até o termo sorteado e identifique o elemento químico.
+              </p>
+            </div>
+            <div class="flex items-center gap-4 shrink-0">
+              <div class="text-center px-3 py-2 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="text-[11px] font-bold uppercase text-slate-500">Rodadas</div>
+                <div id="soloRoundsCount" class="text-lg font-extrabold text-slate-900">0</div>
+              </div>
+              <div class="text-center px-3 py-2 rounded-xl bg-emerald-50 border border-emerald-200">
+                <div class="text-[11px] font-bold uppercase text-emerald-700">Acertos</div>
+                <div id="soloCorrectCount" class="text-lg font-extrabold text-emerald-700">0</div>
+              </div>
+              <div class="text-center px-3 py-2 rounded-xl bg-blue-50 border border-blue-200">
+                <div class="text-[11px] font-bold uppercase text-blue-700">Pontos</div>
+                <div id="soloPointsCount" class="text-lg font-extrabold text-blue-700">0</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Turn & Round Stepper Bar -->
+      <div class="bg-white border-2 border-slate-200 rounded-2xl p-4 sm:p-5 shadow-xs">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 border-b border-slate-100">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-blue-600">Turno Atual</div>
+            <h3 id="currentTurnTitle" class="text-lg sm:text-xl font-extrabold text-slate-900">
+              Estudante — Rodada #1
+            </h3>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onclick="startNewRound()"
+              class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 hover:bg-slate-800 text-white shadow-xs transition cursor-pointer"
+            >
+              🔄 Nova Rodada / Limpar Dados
+            </button>
+            <button
+              id="btnNextTeam"
+              type="button"
+              onclick="advanceToNextGroup()"
+              class="hidden px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-xs transition cursor-pointer"
+            >
+              Próxima Equipe →
+            </button>
+          </div>
+        </div>
+
+        <!-- 4-Step Flow Indicator -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-4">
+          <div id="stepIndicator1" class="p-3 rounded-xl border-2 border-blue-500 bg-blue-50/70">
+            <div class="text-[11px] font-extrabold uppercase text-blue-700">Passo 1</div>
+            <div class="text-sm font-bold text-slate-900">Rolar Dado 01 (Nível n)</div>
+            <div class="text-xs text-slate-600">Camadas K a Q (1 a 7)</div>
+          </div>
+          <div id="stepIndicator2" class="p-3 rounded-xl border border-slate-200 bg-slate-50 opacity-75">
+            <div class="text-[11px] font-extrabold uppercase text-slate-500">Passo 2</div>
+            <div class="text-sm font-bold text-slate-900">Rolar Dado 02 (Subnível)</div>
+            <div class="text-xs text-slate-600">s, p, d, f ou "Escolha"</div>
+          </div>
+          <div id="stepIndicator3" class="p-3 rounded-xl border border-slate-200 bg-slate-50 opacity-75">
+            <div class="text-[11px] font-extrabold uppercase text-slate-500">Passo 3</div>
+            <div class="text-sm font-bold text-slate-900">Rolar Dado de Elétrons</div>
+            <div class="text-xs text-slate-600">Dados 03 (s), 04 (p), 05 (d) ou 06 (f)</div>
+          </div>
+          <div id="stepIndicator4" class="p-3 rounded-xl border border-slate-200 bg-slate-50 opacity-75">
+            <div class="text-[11px] font-extrabold uppercase text-slate-500">Passo 4</div>
+            <div class="text-sm font-bold text-slate-900">Distribuir &amp; Identificar</div>
+            <div class="text-xs text-slate-600">Diagrama de Pauling + Elemento Z</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- 6 SIX-SIDED DICE ARENA                                              -->
+      <!-- =================================================================== -->
+      <div class="space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Arena dos 06 Dados de Seis Faces</h3>
+            <p class="text-xs sm:text-sm text-slate-600">
+              Cores oficiais do capítulo: <span class="font-bold text-[#2563EB]">s = Azul</span> •
+              <span class="font-bold text-[#DC2626]">p = Vermelho</span> •
+              <span class="font-bold text-[#16A34A]">d = Verde</span> •
+              <span class="font-bold text-[#EA580C]">f = Laranja</span>.
+            </p>
+          </div>
+          <div id="currentTermBadge" class="px-4 py-2 rounded-2xl bg-slate-900 text-white text-sm font-extrabold self-start sm:self-auto">
+            Termo formado: <span id="formedTermDisplay" class="text-amber-300">—</span>
+          </div>
+        </div>
+
+        <!-- Row 1: Die 01 (Principal Quantum Number n) & Die 02 (Sublevel s,p,d,f + Escolha) -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <!-- DADO 01 -->
+          <div class="dice-card bg-white border-2 border-slate-200 rounded-2xl p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-slate-100 text-slate-800">
+                  Dado 01 • Nível de Energia (n)
+                </span>
+                <span class="text-xs font-semibold text-slate-500">Faces: 1, 2|7, 3, 4, 5, 6</span>
+              </div>
+
+              <div class="flex flex-col sm:flex-row items-center gap-4">
+                <!-- Visual Face of Die 01 -->
+                <div id="die1FaceBox" class="w-28 h-28 rounded-2xl bg-slate-900 text-white flex flex-col items-center justify-center shadow-md shrink-0 border-4 border-slate-800">
+                  <span class="text-[10px] uppercase tracking-widest text-slate-300 font-bold">Nível n</span>
+                  <span id="die1Value" class="text-4xl font-extrabold leading-none my-1">?</span>
+                  <span id="die1ShellLabel" class="text-xs font-bold text-amber-300">Camada —</span>
+                </div>
+
+                <!-- Details of Rolled Level -->
+                <div class="flex-1 text-center sm:text-left space-y-1.5">
+                  <div id="die1InfoTitle" class="text-sm font-bold text-slate-900">
+                    Aguardando rolagem do Dado 01
+                  </div>
+                  <p id="die1InfoDesc" class="text-xs text-slate-600 leading-relaxed">
+                    Cada nível (n) comporta um limite máximo de elétrons na camada (K=2, L=8, M=18, N=32, O=32, P=18, Q=8) e possui subníveis específicos.
+                  </p>
+                  <div id="die1AllowedSubshells" class="flex flex-wrap justify-center sm:justify-start gap-1.5 pt-1"></div>
+                </div>
+              </div>
+            </div>
+
+            <button
+              id="btnRollDie1"
+              type="button"
+              onclick="rollDie1()"
+              class="mt-4 w-full py-3 px-4 rounded-xl font-bold text-sm bg-slate-900 hover:bg-slate-800 text-white transition cursor-pointer shadow-xs"
+            >
+              🎲 Rolar Dado 01 (Número Quântico Principal n)
+            </button>
+          </div>
+
+          <!-- DADO 02 -->
+          <div class="dice-card bg-white border-2 border-slate-200 rounded-2xl p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-slate-100 text-slate-800">
+                  Dado 02 • Subnível (s, p, d, f / Escolha)
+                </span>
+                <span class="text-xs font-semibold text-slate-500">Número Quântico Secundário</span>
+              </div>
+
+              <div class="flex flex-col sm:flex-row items-center gap-4">
+                <!-- Visual Face of Die 02 -->
+                <div id="die2FaceBox" class="w-28 h-28 rounded-2xl bg-slate-100 text-slate-800 flex flex-col items-center justify-center shadow-md shrink-0 border-4 border-slate-300">
+                  <span class="text-[10px] uppercase tracking-widest font-bold opacity-80">Subnível</span>
+                  <span id="die2Value" class="text-3xl font-extrabold leading-tight my-0.5">?</span>
+                  <span id="die2ColorLabel" class="text-[11px] font-bold">6 Faces</span>
+                </div>
+
+                <!-- Details / Choice Selector -->
+                <div class="flex-1 text-center sm:text-left space-y-2">
+                  <div id="die2InfoTitle" class="text-sm font-bold text-slate-900">
+                    Role o Dado 01 primeiro ou lance o Dado 02
+                  </div>
+                  <p id="die2InfoDesc" class="text-xs text-slate-600 leading-relaxed">
+                    Contém faces <strong>s</strong> (azul), <strong>p</strong> (vermelho), <strong>d</strong> (verde), <strong>f</strong> (laranja) e faces <strong>Escolha</strong>.
+                  </p>
+
+                  <!-- Interactive Choice Box when "Escolha" is rolled or invalid sublevel needs adjustment -->
+                  <div id="sublevelChoiceBox" class="hidden bg-amber-50 border border-amber-300 rounded-xl p-3 space-y-2">
+                    <div id="sublevelChoicePrompt" class="text-xs font-bold text-amber-950"></div>
+                    <div id="sublevelChoiceButtons" class="flex flex-wrap gap-1.5"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <button
+              id="btnRollDie2"
+              type="button"
+              onclick="rollDie2()"
+              class="mt-4 w-full py-3 px-4 rounded-xl font-bold text-sm bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-300 disabled:cursor-not-allowed text-white transition cursor-pointer shadow-xs"
+            >
+              🎲 Rolar Dado 02 (Subníveis s, p, d, f / Escolha)
+            </button>
+          </div>
+        </div>
+
+        <!-- Row 2: Dice 03 (s - Blue), 04 (p - Red), 05 (d - Green), 06 (f - Orange) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+          <!-- DADO 03 (Subnível s - até 2 e-) -->
+          <div id="cardDie3" class="dice-card bg-white border-2 border-slate-200 rounded-2xl p-4 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-blue-50 text-[#2563EB] border border-blue-200">
+                  Dado 03 • Subnível s
+                </span>
+                <span class="text-[11px] font-bold text-slate-500">Até 2 e⁻</span>
+              </div>
+              <div class="flex items-center gap-3 my-2">
+                <div id="die3FaceBox" class="w-16 h-16 rounded-xl bg-[#2563EB] text-white flex items-center justify-center text-2xl font-extrabold shadow-sm shrink-0">
+                  <span id="die3Value">?</span>
+                </div>
+                <div class="text-xs text-slate-600">
+                  <div class="font-bold text-slate-900">Elétrons em s</div>
+                  <div>Faces do capítulo: 1, 2, 1, 2, 1, 2.</div>
+                </div>
+              </div>
+            </div>
+            <button
+              id="btnRollDie3"
+              type="button"
+              onclick="rollElectronDie('s')"
+              class="mt-2 w-full py-2.5 px-3 rounded-xl text-xs font-bold bg-[#2563EB] hover:bg-blue-700 disabled:opacity-45 disabled:cursor-not-allowed text-white transition cursor-pointer"
+            >
+              Rolar Dado 03 (s)
+            </button>
+          </div>
+
+          <!-- DADO 04 (Subnível p - até 6 e-) -->
+          <div id="cardDie4" class="dice-card bg-white border-2 border-slate-200 rounded-2xl p-4 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-red-50 text-[#DC2626] border border-red-200">
+                  Dado 04 • Subnível p
+                </span>
+                <span class="text-[11px] font-bold text-slate-500">Até 6 e⁻</span>
+              </div>
+              <div class="flex items-center gap-3 my-2">
+                <div id="die4FaceBox" class="w-16 h-16 rounded-xl bg-[#DC2626] text-white flex items-center justify-center text-2xl font-extrabold shadow-sm shrink-0">
+                  <span id="die4Value">?</span>
+                </div>
+                <div class="text-xs text-slate-600">
+                  <div class="font-bold text-slate-900">Elétrons em p</div>
+                  <div>Faces do capítulo: 1 a 6 e⁻.</div>
+                </div>
+              </div>
+            </div>
+            <button
+              id="btnRollDie4"
+              type="button"
+              onclick="rollElectronDie('p')"
+              class="mt-2 w-full py-2.5 px-3 rounded-xl text-xs font-bold bg-[#DC2626] hover:bg-red-700 disabled:opacity-45 disabled:cursor-not-allowed text-white transition cursor-pointer"
+            >
+              Rolar Dado 04 (p)
+            </button>
+          </div>
+
+          <!-- DADO 05 (Subnível d - até 10 e-, multi-value faces) -->
+          <div id="cardDie5" class="dice-card bg-white border-2 border-slate-200 rounded-2xl p-4 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-green-50 text-[#16A34A] border border-green-200">
+                  Dado 05 • Subnível d
+                </span>
+                <span class="text-[11px] font-bold text-slate-500">Até 10 e⁻</span>
+              </div>
+              <div class="flex items-center gap-3 my-2">
+                <div id="die5FaceBox" class="w-16 h-16 rounded-xl bg-[#16A34A] text-white flex items-center justify-center text-xl font-extrabold shadow-sm shrink-0 px-1 text-center">
+                  <span id="die5Value">?</span>
+                </div>
+                <div class="text-xs text-slate-600">
+                  <div class="font-bold text-slate-900">Elétrons em d</div>
+                  <div>Faces: 1, 2–3, 4–5, 6–7, 8–9 e 10 (nas faces duplas, o jogador escolhe 1 valor).</div>
+                </div>
+              </div>
+              <div id="die5MultiPicker" class="hidden mt-1.5 p-2 rounded-lg bg-green-50 border border-green-200">
+                <div class="text-[11px] font-bold text-green-900 mb-1">Escolha 1 valor desta face:</div>
+                <div id="die5MultiButtons" class="flex flex-wrap gap-1"></div>
+              </div>
+            </div>
+            <button
+              id="btnRollDie5"
+              type="button"
+              onclick="rollElectronDie('d')"
+              class="mt-2 w-full py-2.5 px-3 rounded-xl text-xs font-bold bg-[#16A34A] hover:bg-green-700 disabled:opacity-45 disabled:cursor-not-allowed text-white transition cursor-pointer"
+            >
+              Rolar Dado 05 (d)
+            </button>
+          </div>
+
+          <!-- DADO 06 (Subnível f - até 14 e-, multi-value + Escolha) -->
+          <div id="cardDie6" class="dice-card bg-white border-2 border-slate-200 rounded-2xl p-4 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-orange-50 text-[#EA580C] border border-orange-200">
+                  Dado 06 • Subnível f
+                </span>
+                <span class="text-[11px] font-bold text-slate-500">Até 14 e⁻</span>
+              </div>
+              <div class="flex items-center gap-3 my-2">
+                <div id="die6FaceBox" class="w-16 h-16 rounded-xl bg-[#EA580C] text-white flex items-center justify-center text-lg font-extrabold shadow-sm shrink-0 px-1 text-center leading-tight">
+                  <span id="die6Value">?</span>
+                </div>
+                <div class="text-xs text-slate-600">
+                  <div class="font-bold text-slate-900">Elétrons em f</div>
+                  <div>Faces múltiplas (1–3, 4–6, 7–9, 10–12, 13–14) e "Escolha".</div>
+                </div>
+              </div>
+              <div id="die6MultiPicker" class="hidden mt-1.5 p-2 rounded-lg bg-orange-50 border border-orange-200">
+                <div class="text-[11px] font-bold text-orange-950 mb-1">Escolha 1 valor (1 a 14 e⁻):</div>
+                <div id="die6MultiButtons" class="flex flex-wrap gap-1 max-h-20 overflow-y-auto"></div>
+              </div>
+            </div>
+            <button
+              id="btnRollDie6"
+              type="button"
+              onclick="rollElectronDie('f')"
+              class="mt-2 w-full py-2.5 px-3 rounded-xl text-xs font-bold bg-[#EA580C] hover:bg-orange-700 disabled:opacity-45 disabled:cursor-not-allowed text-white transition cursor-pointer"
+            >
+              Rolar Dado 06 (f)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- STEP 4: ELECTRON CONFIGURATION WORKSPACE & ELEMENT IDENTIFICATION      -->
+      <!-- =================================================================== -->
+      <div id="workspacePanel" class="bg-white border-2 border-slate-200 rounded-2xl p-5 sm:p-6 shadow-xs space-y-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <div>
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">
+              Passo 4 — Distribuição Eletrônica (Diagrama de Pauling) &amp; Identificação do Elemento
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-600">
+              Construa ou valide a distribuição na ordem energética do Diagrama de Linus Pauling até o termo sorteado, some os elétrons (Z) e identifique o elemento químico.
+            </p>
+          </div>
+          <button
+            id="btnConceptualHint"
+            type="button"
+            onclick="showConceptualHint()"
+            class="px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 transition cursor-pointer self-start md:self-auto"
+          >
+            💡 Dica Conceitual (Pauling / Peruzzo &amp; Canto)
+          </button>
+        </div>
+
+        <!-- Hint Box -->
+        <div id="conceptualHintBox" class="hidden p-4 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-amber-950 leading-relaxed"></div>
+
+        <!-- Target Term Summary -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+          <div>
+            <div class="text-xs font-bold uppercase text-slate-500">Termo Final Alvo</div>
+            <div id="targetTermText" class="text-2xl font-extrabold text-slate-900 mt-0.5">Complete os dados 01–06</div>
+          </div>
+          <div>
+            <div class="text-xs font-bold uppercase text-slate-500">Total de Elétrons Somados (Z)</div>
+            <div id="summedElectronsText" class="text-2xl font-extrabold text-blue-700 mt-0.5">0 e⁻</div>
+          </div>
+          <div>
+            <div class="text-xs font-bold uppercase text-slate-500">Elemento Neutro Correspondente</div>
+            <div id="expectedElementText" class="text-lg font-bold text-slate-800 mt-1">Aguardando distribuição...</div>
+          </div>
+        </div>
+
+        <!-- Interactive Subshell Builder along Pauling's Energy Order -->
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label class="text-xs sm:text-sm font-bold text-slate-900">
+              1) Selecione os subníveis na ordem do Diagrama de Linus Pauling (ou use "Preencher até o Termo Alvo"):
+            </label>
+            <div class="flex flex-wrap gap-2">
+              <button
+                type="button"
+                onclick="autoFillUpToRolledTerm()"
+                class="px-3 py-1.5 rounded-xl text-xs font-bold bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 transition cursor-pointer"
+              >
+                ⚡ Preencher até o Termo Alvo
+              </button>
+              <button
+                type="button"
+                onclick="clearUserDistribution()"
+                class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 transition cursor-pointer"
+              >
+                Limpar Distribuição
+              </button>
+            </div>
+          </div>
+
+          <!-- Pauling Order Chips Clickable -->
+          <div id="paulingOrderPicker" class="flex flex-wrap gap-1.5 p-3 rounded-2xl bg-slate-50 border border-slate-200 max-h-40 overflow-y-auto">
+            <!-- Populated via JS -->
+          </div>
+
+          <!-- Active Subshells List with Editable Electron Counts -->
+          <div id="activeDistributionBuilder" class="min-h-[68px] p-3.5 rounded-2xl border-2 border-dashed border-slate-300 bg-white flex flex-wrap items-center gap-2">
+            <span class="text-xs text-slate-400 italic">Nenhum subnível adicionado ainda. Clique nos subníveis acima na ordem de energia.</span>
+          </div>
+        </div>
+
+        <!-- Element Identification Input -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+          <div>
+            <label for="elementGuessSelect" class="block text-xs sm:text-sm font-bold text-slate-900 mb-1.5">
+              2) Identifique o Elemento Químico (Símbolo, Nome e Z):
+            </label>
+            <select
+              id="elementGuessSelect"
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold text-slate-900 bg-white focus:ring-2 focus:ring-blue-500 outline-none"
+            >
+              <option value="">-- Selecione o elemento químico --</option>
+            </select>
+          </div>
+          <div class="flex items-end">
+            <button
+              id="btnValidateRound"
+              type="button"
+              onclick="validateGameRound()"
+              class="w-full py-3 px-5 rounded-xl text-sm font-extrabold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition cursor-pointer"
+            >
+              ✅ Validar Distribuição &amp; Identificar Elemento
+            </button>
+          </div>
+        </div>
+
+        <!-- Step-by-Step Validation Feedback & Element Card -->
+        <div id="roundFeedbackPanel" class="hidden rounded-2xl border p-4 sm:p-5 space-y-4"></div>
+      </div>
+
+      <!-- History Log of Completed Rounds -->
+      <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-2xs">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-sm sm:text-base font-extrabold text-slate-900">Histórico de Rodadas e Distribuições</h3>
+          <span id="historyCountBadge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">0 registro(s)</span>
+        </div>
+        <div id="roundHistoryList" class="space-y-2.5 text-xs sm:text-sm">
+          <p class="text-slate-500 italic">Nenhuma rodada validada ainda.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 2: DIAGRAMA DE PAULING & TABELA PERIÓDICA INTERATIVA              -->
+    <!-- ===================================================================== -->
+    <section id="tab-content-diagram" class="tab-panel hidden space-y-6">
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+        <!-- Interactive Linus Pauling Diagram (7 cols) -->
+        <div class="xl:col-span-7 bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-2xs space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h2 class="text-lg font-extrabold text-slate-900">Diagrama de Linus Pauling (Ordem Energética)</h2>
+              <p class="text-xs sm:text-sm text-slate-600">
+                Clique em qualquer subnível para ver sua energia relativa, capacidade máxima e a distribuição acumulada até ele.
+              </p>
+            </div>
+            <span class="text-xs font-bold px-3 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200 self-start sm:self-auto">
+              1s → 2s → 2p → 3s...
+            </span>
+          </div>
+
+          <!-- Energy Direction Legend -->
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold bg-slate-50 px-3.5 py-2.5 rounded-xl border border-slate-200">
+            <span>↗ Sentido crescente de energia (diagonais de Pauling)</span>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-2 py-0.5 rounded bg-blue-100 text-[#2563EB] font-bold">s (max 2e⁻)</span>
+              <span class="px-2 py-0.5 rounded bg-red-100 text-[#DC2626] font-bold">p (max 6e⁻)</span>
+              <span class="px-2 py-0.5 rounded bg-green-100 text-[#16A34A] font-bold">d (max 10e⁻)</span>
+              <span class="px-2 py-0.5 rounded bg-orange-100 text-[#EA580C] font-bold">f (max 14e⁻)</span>
+            </div>
+          </div>
+
+          <!-- Grid of Energy Levels 1..7 and Sublevels s, p, d, f -->
+          <div class="overflow-x-auto table-scroll pb-2">
+            <div id="paulingDiagramGrid" class="min-w-[460px] space-y-2">
+              <!-- Populated via JS -->
+            </div>
+          </div>
+
+          <!-- Selected Subshell Inspector -->
+          <div id="paulingInspectorBox" class="p-4 rounded-2xl bg-slate-900 text-white space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Inspetor do Diagrama</span>
+              <span id="inspectorEnergyRank" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-white/10">Posição #1</span>
+            </div>
+            <div id="inspectorTitle" class="text-lg font-extrabold">1s² (Nível 1 • Camada K)</div>
+            <p id="inspectorDescription" class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+              Primeiro subnível preenchido segundo o Diagrama de Linus Pauling. Suporta até 2 elétrons.
+            </p>
+            <div id="inspectorCumulativeConfig" class="text-xs font-mono bg-white/10 px-3 py-2 rounded-xl text-amber-200 break-words">
+              1s² (Z máx. acumulado = 2 → Hélio, He)
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Periodic Table & Element Card (5 cols) -->
+        <div class="xl:col-span-5 bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-2xs space-y-4">
+          <div>
+            <h2 class="text-lg font-extrabold text-slate-900">Cartão Informativo &amp; Tabela Periódica</h2>
+            <p class="text-xs sm:text-sm text-slate-600">
+              Busque ou clique em um elemento (Z = 1 a 118) para consultar símbolo, nome, camadas e distribuição eletrônica.
+            </p>
+          </div>
+
+          <!-- Search Input -->
+          <div>
+            <label for="elementSearchInput" class="sr-only">Buscar elemento por nome, símbolo ou número atômico</label>
+            <input
+              id="elementSearchInput"
+              type="text"
+              oninput="filterPeriodicElements()"
+              placeholder="Buscar por Z, símbolo ou nome (ex.: 26, Fe, Ferro, Br)..."
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm font-medium text-slate-900 focus:ring-2 focus:ring-blue-500 outline-none"
+            />
+          </div>
+
+          <!-- Detailed Element Card -->
+          <div id="selectedElementCard" class="p-4 rounded-2xl border-2 border-slate-900 bg-slate-50 space-y-3">
+            <!-- Populated via JS -->
+          </div>
+
+          <!-- Quick Element Selector Grid -->
+          <div class="space-y-1.5">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Elementos na Tabela (clique para inspecionar)</div>
+            <div id="periodicMiniGrid" class="grid grid-cols-6 sm:grid-cols-9 xl:grid-cols-6 gap-1.5 max-h-64 overflow-y-auto table-scroll p-1">
+              <!-- Populated via JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 3: QUESTÕES COMPLEMENTARES                                      -->
+    <!-- ===================================================================== -->
+    <section id="tab-content-exercises" class="tab-panel hidden space-y-6">
+      <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Questões Complementares — Distribuição Eletrônica</h2>
+          <p class="text-xs sm:text-sm text-slate-600">
+            Resolva as 5 questões do capítulo com verificação interativa, comentário passo a passo e gerador de novos exercícios de revisão.
+          </p>
+        </div>
+        <div class="flex items-center gap-3 shrink-0">
+          <div class="px-4 py-2 rounded-xl bg-white border border-slate-200 text-center">
+            <div class="text-[11px] font-bold uppercase text-slate-500">Progresso</div>
+            <div id="exercisesScoreText" class="text-sm font-extrabold text-slate-900">0 / 5 concluídas</div>
+          </div>
+          <button
+            type="button"
+            onclick="generateNewPracticeQuestion()"
+            class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-xs transition cursor-pointer"
+          >
+            ✨ Gerar Nova Questão de Prática
+          </button>
+        </div>
+      </div>
+
+      <!-- Generated Dynamic Question Container -->
+      <div id="generatedQuestionContainer" class="hidden"></div>
+
+      <!-- 5 Chapter Exercises Container -->
+      <div id="chapterExercisesList" class="space-y-4">
+        <!-- Populated via JS -->
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 4: AUTOAVALIAÇÃO (GEPTEC) + RELATÓRIO DA PARTIDA                   -->
+    <!-- ===================================================================== -->
+    <section id="tab-content-selfeval" class="tab-panel hidden space-y-6">
+      <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-2xs space-y-4">
+        <div>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Autoavaliação Formativa — Dados Pauling</h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">
+            Reflita sobre sua aprendizagem ao longo do jogo e das questões complementares. O objetivo não é apenas vencer, mas aprender e consolidar conceitos.
+            Sua autoavaliação e seu desempenho (rodadas, acertos e questões) vão direto para o professor.
+          </p>
+        </div>
+        <button
+          type="button"
+          onclick="abrirAutoavaliacao()"
+          class="w-full sm:w-auto px-5 py-3 rounded-xl text-sm font-extrabold bg-slate-900 hover:bg-slate-800 text-white shadow-xs transition cursor-pointer"
+        >
+          📝 Fazer a autoavaliação e enviar ao professor
+        </button>
+      </div>
+
+      <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-2xs space-y-4">
+        <div>
+          <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Relatório da Partida (para o professor imprimir)</h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">
+            Útil no Modo Professor: reúne o placar dos grupos, as questões verificadas e o histórico de rodadas.
+          </p>
+        </div>
+        <button
+          type="button"
+          onclick="generateSelfEvaluationSummary()"
+          class="px-5 py-3 rounded-xl text-sm font-extrabold bg-slate-100 hover:bg-slate-200 text-slate-900 border border-slate-300 transition cursor-pointer"
+        >
+          📋 Gerar Relatório da Partida
+        </button>
+
+        <div id="selfEvalReportCard" class="hidden rounded-2xl border-2 border-slate-900 bg-slate-50 p-4 sm:p-6 space-y-4 print-break-inside-avoid">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-3">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-blue-700">Relatório</span>
+              <h3 class="text-lg font-extrabold text-slate-900">Resumo da Partida — Dados Pauling</h3>
+            </div>
+            <div class="flex flex-wrap gap-2 no-print">
+              <button type="button" onclick="copySelfEvalSummary()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white transition cursor-pointer">📋 Copiar</button>
+              <button type="button" onclick="window.print()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-900 text-white transition cursor-pointer">🖨️ Imprimir</button>
+              <button type="button" onclick="downloadSelfEvalReport()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white transition cursor-pointer">⬇️ Baixar (.txt)</button>
+            </div>
+          </div>
+          <pre id="selfEvalSummaryText" class="whitespace-pre-wrap break-words font-sans text-xs sm:text-sm text-slate-800 bg-white p-4 rounded-xl border border-slate-200 leading-relaxed"></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-slate-50 border-t border-slate-200 pt-4 pb-24 sm:pb-20 mt-8 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-600 text-center sm:text-left">
+      <div>
+        <strong>Dados Pauling — Distribuição Eletrônica</strong> • Referências: Nascimento &amp; Viana; Peruzzo &amp; Canto (2006); Fonseca (2012).
+        <span id="gkCredit"></span>
+      </div>
+      <div>
+        Intuito didático: aprender e consolidar a distribuição eletrônica.
+      </div>
+    </div>
+  </footer>
+
+  <!-- GEPTEC: acessibilidade (♿), login obrigatório e faixa/regras/autoavaliação -->
+  <script src="../acessibilidade.js?v=2"></script>
+  <script src="../auth.js?v=5"></script>
+  <script src="geptec-kit.js?v=20261209c"></script>
+
+  <!-- ===================================================================== -->
+  <!-- EMBEDDED APPLICATION JAVASCRIPT                                       -->
+  <!-- ===================================================================== -->
+  <script>
+    // =====================================================================
+    // 1. SCIENTIFIC DATA: PERIODIC TABLE (Z = 1..118) & PAULING ORDER
+    // =====================================================================
+    const SHELL_INFO = {
+      1: { shell: 'K', maxElectrons: 2,  sublevels: ['s'] },
+      2: { shell: 'L', maxElectrons: 8,  sublevels: ['s', 'p'] },
+      3: { shell: 'M', maxElectrons: 18, sublevels: ['s', 'p', 'd'] },
+      4: { shell: 'N', maxElectrons: 32, sublevels: ['s', 'p', 'd', 'f'] },
+      5: { shell: 'O', maxElectrons: 32, sublevels: ['s', 'p', 'd', 'f'] },
+      6: { shell: 'P', maxElectrons: 18, sublevels: ['s', 'p', 'd'] },
+      7: { shell: 'Q', maxElectrons: 8,  sublevels: ['s', 'p'] },
+    };
+
+    const SUBLEVEL_META = {
+      s: { label: 's', name: 'Subnível s', maxE: 2,  colorHex: '#2563EB', bgClass: 'bg-[#2563EB]', textClass: 'text-[#2563EB]', badgeBg: 'bg-blue-50 border-blue-200 text-blue-800', dieNum: 'Dado 03' },
+      p: { label: 'p', name: 'Subnível p', maxE: 6,  colorHex: '#DC2626', bgClass: 'bg-[#DC2626]', textClass: 'text-[#DC2626]', badgeBg: 'bg-red-50 border-red-200 text-red-800',   dieNum: 'Dado 04' },
+      d: { label: 'd', name: 'Subnível d', maxE: 10, colorHex: '#16A34A', bgClass: 'bg-[#16A34A]', textClass: 'text-[#16A34A]', badgeBg: 'bg-green-50 border-green-200 text-green-800', dieNum: 'Dado 05' },
+      f: { label: 'f', name: 'Subnível f', maxE: 14, colorHex: '#EA580C', bgClass: 'bg-[#EA580C]', textClass: 'text-[#EA580C]', badgeBg: 'bg-orange-50 border-orange-200 text-orange-800', dieNum: 'Dado 06' },
+    };
+
+    // Standard Linus Pauling diagonal filling order (19 sublevels up to 7p, totaling 118 electrons)
+    const PAULING_ORDER = [
+      { n: 1, sub: 's', cap: 2,  key: '1s' },
+      { n: 2, sub: 's', cap: 2,  key: '2s' },
+      { n: 2, sub: 'p', cap: 6,  key: '2p' },
+      { n: 3, sub: 's', cap: 2,  key: '3s' },
+      { n: 3, sub: 'p', cap: 6,  key: '3p' },
+      { n: 4, sub: 's', cap: 2,  key: '4s' },
+      { n: 3, sub: 'd', cap: 10, key: '3d' },
+      { n: 4, sub: 'p', cap: 6,  key: '4p' },
+      { n: 5, sub: 's', cap: 2,  key: '5s' },
+      { n: 4, sub: 'd', cap: 10, key: '4d' },
+      { n: 5, sub: 'p', cap: 6,  key: '5p' },
+      { n: 6, sub: 's', cap: 2,  key: '6s' },
+      { n: 4, sub: 'f', cap: 14, key: '4f' },
+      { n: 5, sub: 'd', cap: 10, key: '5d' },
+      { n: 6, sub: 'p', cap: 6,  key: '6p' },
+      { n: 7, sub: 's', cap: 2,  key: '7s' },
+      { n: 5, sub: 'f', cap: 14, key: '5f' },
+      { n: 6, sub: 'd', cap: 10, key: '6d' },
+      { n: 7, sub: 'p', cap: 6,  key: '7p' },
+    ];
+
+    // Complete 118 Chemical Elements (Portuguese names + symbols + atomic number Z)
+    const ELEMENTS_DATA = [
+      { z: 1, sym: 'H', name: 'Hidrogênio' }, { z: 2, sym: 'He', name: 'Hélio' },
+      { z: 3, sym: 'Li', name: 'Lítio' }, { z: 4, sym: 'Be', name: 'Berílio' },
+      { z: 5, sym: 'B', name: 'Boro' }, { z: 6, sym: 'C', name: 'Carbono' },
+      { z: 7, sym: 'N', name: 'Nitrogênio' }, { z: 8, sym: 'O', name: 'Oxigênio' },
+      { z: 9, sym: 'F', name: 'Flúor' }, { z: 10, sym: 'Ne', name: 'Neônio' },
+      { z: 11, sym: 'Na', name: 'Sódio' }, { z: 12, sym: 'Mg', name: 'Magnésio' },
+      { z: 13, sym: 'Al', name: 'Alumínio' }, { z: 14, sym: 'Si', name: 'Silício' },
+      { z: 15, sym: 'P', name: 'Fósforo' }, { z: 16, sym: 'S', name: 'Enxofre' },
+      { z: 17, sym: 'Cl', name: 'Cloro' }, { z: 18, sym: 'Ar', name: 'Argônio' },
+      { z: 19, sym: 'K', name: 'Potássio' }, { z: 20, sym: 'Ca', name: 'Cálcio' },
+      { z: 21, sym: 'Sc', name: 'Escândio' }, { z: 22, sym: 'Ti', name: 'Titânio' },
+      { z: 23, sym: 'V', name: 'Vanádio' }, { z: 24, sym: 'Cr', name: 'Crômio' },
+      { z: 25, sym: 'Mn', name: 'Manganês' }, { z: 26, sym: 'Fe', name: 'Ferro' },
+      { z: 27, sym: 'Co', name: 'Cobalto' }, { z: 28, sym: 'Ni', name: 'Níquel' },
+      { z: 29, sym: 'Cu', name: 'Cobre' }, { z: 30, sym: 'Zn', name: 'Zinco' },
+      { z: 31, sym: 'Ga', name: 'Gálio' }, { z: 32, sym: 'Ge', name: 'Germânio' },
+      { z: 33, sym: 'As', name: 'Arsênio' }, { z: 34, sym: 'Se', name: 'Selênio' },
+      { z: 35, sym: 'Br', name: 'Bromo' }, { z: 36, sym: 'Kr', name: 'Criptônio' },
+      { z: 37, sym: 'Rb', name: 'Rubídio' }, { z: 38, sym: 'Sr', name: 'Estrôncio' },
+      { z: 39, sym: 'Y', name: 'Ítrio' }, { z: 40, sym: 'Zr', name: 'Zircônio' },
+      { z: 41, sym: 'Nb', name: 'Nióbio' }, { z: 42, sym: 'Mo', name: 'Molibdênio' },
+      { z: 43, sym: 'Tc', name: 'Tecnécio' }, { z: 44, sym: 'Ru', name: 'Rutênio' },
+      { z: 45, sym: 'Rh', name: 'Ródio' }, { z: 46, sym: 'Pd', name: 'Paládio' },
+      { z: 47, sym: 'Ag', name: 'Prata' }, { z: 48, sym: 'Cd', name: 'Cádmio' },
+      { z: 49, sym: 'In', name: 'Índio' }, { z: 50, sym: 'Sn', name: 'Estanho' },
+      { z: 51, sym: 'Sb', name: 'Antimônio' }, { z: 52, sym: 'Te', name: 'Telúrio' },
+      { z: 53, sym: 'I', name: 'Iodo' }, { z: 54, sym: 'Xe', name: 'Xenônio' },
+      { z: 55, sym: 'Cs', name: 'Césio' }, { z: 56, sym: 'Ba', name: 'Bário' },
+      { z: 57, sym: 'La', name: 'Lantânio' }, { z: 58, sym: 'Ce', name: 'Cério' },
+      { z: 59, sym: 'Pr', name: 'Praseodímio' }, { z: 60, sym: 'Nd', name: 'Neodímio' },
+      { z: 61, sym: 'Pm', name: 'Promécio' }, { z: 62, sym: 'Sm', name: 'Samário' },
+      { z: 63, sym: 'Eu', name: 'Európio' }, { z: 64, sym: 'Gd', name: 'Gadolínio' },
+      { z: 65, sym: 'Tb', name: 'Térbio' }, { z: 66, sym: 'Dy', name: 'Disprósio' },
+      { z: 67, sym: 'Ho', name: 'Hólmio' }, { z: 68, sym: 'Er', name: 'Érbio' },
+      { z: 69, sym: 'Tm', name: 'Túlio' }, { z: 70, sym: 'Yb', name: 'Itérbio' },
+      { z: 71, sym: 'Lu', name: 'Lutécio' }, { z: 72, sym: 'Hf', name: 'Háfnio' },
+      { z: 73, sym: 'Ta', name: 'Tântalo' }, { z: 74, sym: 'W', name: 'Tungstênio' },
+      { z: 75, sym: 'Re', name: 'Rênio' }, { z: 76, sym: 'Os', name: 'Ósmio' },
+      { z: 77, sym: 'Ir', name: 'Irídio' }, { z: 78, sym: 'Pt', name: 'Platina' },
+      { z: 79, sym: 'Au', name: 'Ouro' }, { z: 80, sym: 'Hg', name: 'Mercúrio' },
+      { z: 81, sym: 'Tl', name: 'Tálio' }, { z: 82, sym: 'Pb', name: 'Chumbo' },
+      { z: 83, sym: 'Bi', name: 'Bismuto' }, { z: 84, sym: 'Po', name: 'Polônio' },
+      { z: 85, sym: 'At', name: 'Ástato' }, { z: 86, sym: 'Rn', name: 'Radônio' },
+      { z: 87, sym: 'Fr', name: 'Frâncio' }, { z: 88, sym: 'Ra', name: 'Rádio' },
+      { z: 89, sym: 'Ac', name: 'Actínio' }, { z: 90, sym: 'Th', name: 'Tório' },
+      { z: 91, sym: 'Pa', name: 'Protactínio' }, { z: 92, sym: 'U', name: 'Urânio' },
+      { z: 93, sym: 'Np', name: 'Netúnio' }, { z: 94, sym: 'Pu', name: 'Plutônio' },
+      { z: 95, sym: 'Am', name: 'Amerício' }, { z: 96, sym: 'Cm', name: 'Cúrio' },
+      { z: 97, sym: 'Bk', name: 'Berquélio' }, { z: 98, sym: 'Cf', name: 'Califórnio' },
+      { z: 99, sym: 'Es', name: 'Einstênio' }, { z: 100, sym: 'Fm', name: 'Férmio' },
+      { z: 101, sym: 'Md', name: 'Mendelévio' }, { z: 102, sym: 'No', name: 'Nobélio' },
+      { z: 103, sym: 'Lr', name: 'Laurêncio' }, { z: 104, sym: 'Rf', name: 'Rutherfórdio' },
+      { z: 105, sym: 'Db', name: 'Dúbnio' }, { z: 106, sym: 'Sg', name: 'Seabórgio' },
+      { z: 107, sym: 'Bh', name: 'Bóhrio' }, { z: 108, sym: 'Hs', name: 'Hássio' },
+      { z: 109, sym: 'Mt', name: 'Meitnério' }, { z: 110, sym: 'Ds', name: 'Darmstádtio' },
+      { z: 111, sym: 'Rg', name: 'Roentgênio' }, { z: 112, sym: 'Cn', name: 'Copernício' },
+      { z: 113, sym: 'Nh', name: 'Nihônio' }, { z: 114, sym: 'Fl', name: 'Fleróvio' },
+      { z: 115, sym: 'Mc', name: 'Moscóvio' }, { z: 116, sym: 'Lv', name: 'Livermório' },
+      { z: 117, sym: 'Ts', name: 'Tenessino' }, { z: 118, sym: 'Og', name: 'Oganessônio' },
+    ];
+
+    // Helper: compute standard Pauling electron configuration for atomic number Z
+    function getPaulingConfigForZ(z) {
+      if (!z || z < 1 || z > 118) return { terms: [], text: '' };
+      let remaining = z;
+      const terms = [];
+      for (const item of PAULING_ORDER) {
+        if (remaining <= 0) break;
+        const used = Math.min(remaining, item.cap);
+        terms.push({ n: item.n, sub: item.sub, e: used, key: item.key });
+        remaining -= used;
+      }
+      return {
+        terms,
+        text: terms.map(t => `${t.n}${t.sub}${toSuperscript(t.e)}`).join(' ')
+      };
+    }
+
+    function toSuperscript(num) {
+      const map = { '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹' };
+      return String(num).split('').map(ch => map[ch] || ch).join('');
+    }
+
+    // Compute accumulated electrons along Pauling order up to a given (n, sub, e) term
+    function getAccumulatedConfigUpToTerm(targetN, targetSub, targetE) {
+      const idx = PAULING_ORDER.findIndex(p => p.n === targetN && p.sub === targetSub);
+      if (idx === -1) return null;
+      const terms = [];
+      let totalE = 0;
+      for (let i = 0; i <= idx; i++) {
+        const p = PAULING_ORDER[i];
+        const eCount = (i === idx) ? targetE : p.cap;
+        terms.push({ n: p.n, sub: p.sub, e: eCount, key: p.key });
+        totalE += eCount;
+      }
+      const element = ELEMENTS_DATA.find(el => el.z === totalE) || null;
+      return {
+        terms,
+        totalE,
+        element,
+        text: terms.map(t => `${t.n}${t.sub}${toSuperscript(t.e)}`).join(' ')
+      };
+    }
+
+    // =====================================================================
+    // 2. APPLICATION STATE
+    // =====================================================================
+    const state = {
+      activeTab: 'game',
+      executionMode: 'student', // 'student' | 'professor'
+      studentPracticeMode: 'guided', // 'guided' | 'free'
+      soloStats: { rounds: 0, correct: 0, points: 0 },
+      professorConfig: {
+        groupCount: 4,
+        minRounds: 5,
+        leaderOrder: [0, 1, 2, 3],
+        activeGroupIndex: 0,
+        groups: [
+          { id: 0, name: 'Grupo 01', score: 0, validDistributions: 0, elementsFound: 0, roundsPlayed: 0 },
+          { id: 1, name: 'Grupo 02', score: 0, validDistributions: 0, elementsFound: 0, roundsPlayed: 0 },
+          { id: 2, name: 'Grupo 03', score: 0, validDistributions: 0, elementsFound: 0, roundsPlayed: 0 },
+          { id: 3, name: 'Grupo 04', score: 0, validDistributions: 0, elementsFound: 0, roundsPlayed: 0 },
+        ]
+      },
+      round: {
+        number: 1,
+        die1: null, // 1..7
+        die2Raw: null, // 's' | 'p' | 'd' | 'f' | 'escolha'
+        chosenSublevel: null, // 's' | 'p' | 'd' | 'f'
+        die2InvalidForLevel: false,
+        electrons: null, // number
+        multiOptions: null, // array if multi-value face rolled
+        activeElectronDie: null, // 's' | 'p' | 'd' | 'f'
+        userSublevels: [], // array of { n, sub, e }
+      },
+      history: [],
+      selectedInspectorKey: '1s',
+      selectedElementZ: 26, // Iron (Fe) default card
+      completedExercises: {},
+      generatedQuestion: null,
+      generatedStats: { tentativas: 0, acertos: 0 },
+      respostas: [], // o que o aluno respondeu (vai na autoavaliação)
+    };
+
+    // =====================================================================
+    // 3. INITIALIZATION & NAVIGATION
+    // =====================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      try {
+        populateElementDropdown();
+        renderPaulingOrderPicker();
+        renderPaulingDiagram();
+        renderPeriodicSection();
+        renderChapterExercises();
+
+        renderGroupsScoreboard();
+        updateModeUI();
+        updateRoundUI();
+      } catch (err) {
+        console.error('Erro na inicialização:', err);
+        showStatusBanner('Ocorreu um erro ao carregar os módulos interativos.', 'error');
+      }
+    });
+
+    function switchTab(tabId) {
+      state.activeTab = tabId;
+      const panels = document.querySelectorAll('.tab-panel');
+      panels.forEach(panel => panel.classList.add('hidden'));
+
+      const targetPanel = document.getElementById(`tab-content-${tabId}`);
+      if (targetPanel) targetPanel.classList.remove('hidden');
+
+      const buttons = document.querySelectorAll('.tab-btn');
+      buttons.forEach(btn => {
+        btn.classList.remove('bg-slate-900', 'text-white', 'shadow-sm', 'font-bold');
+        btn.classList.add('bg-slate-100', 'hover:bg-slate-200', 'text-slate-700', 'font-semibold');
+      });
+
+      const activeBtn = document.getElementById(`tab-btn-${tabId}`);
+      if (activeBtn) {
+        activeBtn.classList.remove('bg-slate-100', 'hover:bg-slate-200', 'text-slate-700', 'font-semibold');
+        activeBtn.classList.add('bg-slate-900', 'text-white', 'shadow-sm', 'font-bold');
+      }
+    }
+
+    function showStatusBanner(message, type = 'info') {
+      const banner = document.getElementById('statusBanner');
+      const inner = document.getElementById('statusBannerInner');
+      const text = document.getElementById('statusBannerText');
+      if (!banner || !inner || !text) return;
+
+      inner.className = 'px-4 py-3 rounded-2xl border text-sm font-semibold flex flex-wrap items-center justify-between gap-3 ';
+      if (type === 'error') {
+        inner.className += 'bg-red-50 border-red-200 text-red-900';
+      } else if (type === 'success') {
+        inner.className += 'bg-emerald-50 border-emerald-200 text-emerald-900';
+      } else {
+        inner.className += 'bg-blue-50 border-blue-200 text-blue-900';
+      }
+      text.textContent = message;
+      banner.classList.remove('hidden');
+    }
+
+    function hideStatusBanner() {
+      const banner = document.getElementById('statusBanner');
+      if (banner) banner.classList.add('hidden');
+    }
+
+    // Regras e autoavaliação ficam no kit GEPTEC (geptec-kit.js)
+    function openHelpModal() {
+      if (window.GEPTEC) GEPTEC.regras();
+    }
+
+    function abrirAutoavaliacao() {
+      if (window.GEPTEC) GEPTEC.autoavaliacao();
+    }
+
+    // =====================================================================
+    // 4. EXECUTION MODES (PROFESSOR MEDIATION & STUDENT SOLO)
+    // =====================================================================
+    function setExecutionMode(mode) {
+      state.executionMode = mode;
+      updateModeUI();
+      updateRoundUI();
+    }
+
+    function updateModeUI() {
+      const isProf = state.executionMode === 'professor';
+      const btnProf = document.getElementById('btnModeProfessor');
+      const btnStud = document.getElementById('btnModeStudent');
+      const profPanel = document.getElementById('professorConfigPanel');
+      const studPanel = document.getElementById('studentConfigPanel');
+      const badgeText = document.getElementById('activeModeText');
+      const btnNextTeam = document.getElementById('btnNextTeam');
+
+      if (isProf) {
+        btnProf.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer bg-slate-900 text-white';
+        btnStud.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer text-slate-700 hover:bg-slate-100';
+        profPanel.classList.remove('hidden');
+        studPanel.classList.add('hidden');
+        badgeText.textContent = 'Modo Professor (Mediação em Grupos)';
+        btnNextTeam.classList.remove('hidden');
+      } else {
+        btnStud.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer bg-slate-900 text-white';
+        btnProf.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer text-slate-700 hover:bg-slate-100';
+        profPanel.classList.add('hidden');
+        studPanel.classList.remove('hidden');
+        badgeText.textContent = 'Modo Estudante Solo';
+        btnNextTeam.classList.add('hidden');
+      }
+      updateLeaderOrderText();
+    }
+
+    function setStudentPracticeMode(practiceMode) {
+      state.studentPracticeMode = practiceMode;
+      const btnGuided = document.getElementById('btnPracticeGuided');
+      const btnFree = document.getElementById('btnPracticeFree');
+      const hintBox = document.getElementById('conceptualHintBox');
+
+      if (practiceMode === 'guided') {
+        btnGuided.className = 'px-3 py-1 rounded-lg text-xs font-bold bg-indigo-600 text-white cursor-pointer';
+        btnFree.className = 'px-3 py-1 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer';
+      } else {
+        btnFree.className = 'px-3 py-1 rounded-lg text-xs font-bold bg-indigo-600 text-white cursor-pointer';
+        btnGuided.className = 'px-3 py-1 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer';
+        hintBox.classList.add('hidden');
+      }
+    }
+
+    function configureGroups() {
+      const count = parseInt(document.getElementById('groupCountSelect').value, 10) || 4;
+      state.professorConfig.groupCount = count;
+
+      const currentGroups = state.professorConfig.groups;
+      const newGroups = [];
+      for (let i = 0; i < count; i++) {
+        if (currentGroups[i]) {
+          newGroups.push(currentGroups[i]);
+        } else {
+          newGroups.push({
+            id: i,
+            name: `Grupo ${String(i + 1).padStart(2, '0')}`,
+            score: 0,
+            validDistributions: 0,
+            elementsFound: 0,
+            roundsPlayed: 0
+          });
+        }
+      }
+      state.professorConfig.groups = newGroups;
+      state.professorConfig.leaderOrder = newGroups.map((_, idx) => idx);
+      state.professorConfig.activeGroupIndex = 0;
+
+      const hints = {
+        2: 'Capítulo: 10 alunos (5/grupo) ou 20 alunos em 2 equipes.',
+        4: 'Capítulo: 20 alunos divididos em 04 grupos de 05 alunos.',
+        5: 'Capítulo: 10 alunos divididos em 05 grupos de 02 alunos.',
+        6: 'Capítulo: 30 alunos divididos em 06 grupos de 05 alunos.',
+        8: 'Capítulo: 40 alunos divididos em 08 grupos de 05 alunos.',
+        10: 'Capítulo: 10 grupos (ex.: 40 alunos • 4/grupo; 30 • 3/grupo; 20 • 2/grupo).'
+      };
+      document.getElementById('classSizeHint').textContent = hints[count] || `${count} grupos configurados.`;
+      updateLeaderOrderText();
+      renderGroupsScoreboard();
+      updateRoundUI();
+    }
+
+    function updateMinRounds() {
+      const val = parseInt(document.getElementById('minRoundsInput').value, 10);
+      state.professorConfig.minRounds = (!isNaN(val) && val >= 1) ? val : 5;
+      renderGroupsScoreboard();
+    }
+
+    function drawLeaderOrder() {
+      const arr = [...state.professorConfig.leaderOrder];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      state.professorConfig.leaderOrder = arr;
+      state.professorConfig.activeGroupIndex = arr[0];
+      updateLeaderOrderText();
+      renderGroupsScoreboard();
+      updateRoundUI();
+      showStatusBanner('Ordem dos líderes sorteada! Quem recebeu o nº 1 inicia a rodada.', 'success');
+    }
+
+    function resetSequentialOrder() {
+      const count = state.professorConfig.groupCount;
+      state.professorConfig.leaderOrder = Array.from({ length: count }, (_, i) => i);
+      state.professorConfig.activeGroupIndex = 0;
+      updateLeaderOrderText();
+      renderGroupsScoreboard();
+      updateRoundUI();
+    }
+
+    function updateLeaderOrderText() {
+      const order = state.professorConfig.leaderOrder;
+      const groups = state.professorConfig.groups;
+      const formatted = order
+        .map((gIdx, pos) => `${groups[gIdx]?.name || 'Grupo'} (${pos + 1}º)`)
+        .join(' → ');
+      const el = document.getElementById('leaderOrderDisplay');
+      if (el) el.textContent = `Ordem sorteada: ${formatted}`;
+    }
+
+    function selectActiveGroup(groupIdx) {
+      state.professorConfig.activeGroupIndex = groupIdx;
+      renderGroupsScoreboard();
+      updateRoundUI();
+    }
+
+    function renameGroup(groupIdx, newName) {
+      const trimmed = newName.trim();
+      if (trimmed && state.professorConfig.groups[groupIdx]) {
+        state.professorConfig.groups[groupIdx].name = trimmed;
+        updateLeaderOrderText();
+        renderGroupsScoreboard();
+        updateRoundUI();
+      }
+    }
+
+    function advanceToNextGroup() {
+      const order = state.professorConfig.leaderOrder;
+      const currentIdxInOrder = order.indexOf(state.professorConfig.activeGroupIndex);
+      const nextPos = (currentIdxInOrder + 1) % order.length;
+      state.professorConfig.activeGroupIndex = order[nextPos];
+      startNewRound(true);
+      renderGroupsScoreboard();
+      updateRoundUI();
+    }
+
+    function renderGroupsScoreboard() {
+      const grid = document.getElementById('groupsScoreboardGrid');
+      if (!grid) return;
+
+      const { groups, activeGroupIndex, minRounds } = state.professorConfig;
+      grid.innerHTML = groups.map((g, idx) => {
+        const isActive = idx === activeGroupIndex;
+        const meetsMin = g.roundsPlayed >= minRounds;
+        return `
+          <div
+            onclick="selectActiveGroup(${idx})"
+            class="p-3.5 rounded-xl border-2 transition cursor-pointer ${
+              isActive ? 'border-indigo-600 bg-indigo-50/50 shadow-xs' : 'border-slate-200 bg-slate-50 hover:bg-slate-100'
+            }"
+          >
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <input
+                type="text"
+                value="${escapeHtml(g.name)}"
+                onclick="event.stopPropagation()"
+                onchange="renameGroup(${idx}, this.value)"
+                aria-label="Nome do grupo ${idx + 1}"
+                class="font-bold text-sm text-slate-900 bg-white border border-slate-300 rounded-lg px-2 py-0.5 w-full focus:ring-2 focus:ring-indigo-500 outline-none"
+              />
+              ${isActive ? '<span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-indigo-600 text-white shrink-0">Ativo</span>' : ''}
+            </div>
+            <div class="grid grid-cols-3 gap-1 text-center mt-2 pt-2 border-t border-slate-200/80 text-xs">
+              <div>
+                <div class="text-[10px] text-slate-500 font-semibold">Pontos</div>
+                <div class="font-extrabold text-slate-900">${g.score}</div>
+              </div>
+              <div>
+                <div class="text-[10px] text-slate-500 font-semibold">Válidas</div>
+                <div class="font-extrabold text-emerald-700">${g.validDistributions}</div>
+              </div>
+              <div>
+                <div class="text-[10px] text-slate-500 font-semibold">Rodadas</div>
+                <div class="font-extrabold ${meetsMin ? 'text-blue-700' : 'text-amber-700'}">${g.roundsPlayed}/${minRounds}</div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =====================================================================
+    // 5. SIX-SIDED DICE MECHANICS & ROUND FLOW
+    // =====================================================================
+    function startNewRound(keepRoundNumber = false) {
+      state.round.number += 1;
+      state.round.die1 = null;
+      state.round.die2Raw = null;
+      state.round.chosenSublevel = null;
+      state.round.die2InvalidForLevel = false;
+      state.round.electrons = null;
+      state.round.multiOptions = null;
+      state.round.activeElectronDie = null;
+      state.round.userSublevels = [];
+      state.round.validated = false;
+
+      document.getElementById('die1Value').textContent = '?';
+      document.getElementById('die1ShellLabel').textContent = 'Camada —';
+      document.getElementById('die1InfoTitle').textContent = 'Aguardando rolagem do Dado 01';
+      document.getElementById('die1InfoDesc').textContent = 'Cada nível (n) comporta um limite máximo de elétrons na camada (K=2, L=8, M=18, N=32, O=32, P=18, Q=8) e possui subníveis específicos.';
+      document.getElementById('die1AllowedSubshells').innerHTML = '';
+
+      document.getElementById('die2Value').textContent = '?';
+      document.getElementById('die2ColorLabel').textContent = '6 Faces';
+      document.getElementById('die2FaceBox').className = 'w-28 h-28 rounded-2xl bg-slate-100 text-slate-800 flex flex-col items-center justify-center shadow-md shrink-0 border-4 border-slate-300';
+      document.getElementById('die2InfoTitle').textContent = 'Role o Dado 01 primeiro ou lance o Dado 02';
+      document.getElementById('die2InfoDesc').innerHTML = 'Contém faces <strong>s</strong> (azul), <strong>p</strong> (vermelho), <strong>d</strong> (verde), <strong>f</strong> (laranja) e faces <strong>Escolha</strong>.';
+      document.getElementById('sublevelChoiceBox').classList.add('hidden');
+
+      document.getElementById('die3Value').textContent = '?';
+      document.getElementById('die4Value').textContent = '?';
+      document.getElementById('die5Value').textContent = '?';
+      document.getElementById('die6Value').textContent = '?';
+      document.getElementById('die5MultiPicker').classList.add('hidden');
+      document.getElementById('die6MultiPicker').classList.add('hidden');
+      document.getElementById('roundFeedbackPanel').classList.add('hidden');
+      document.getElementById('conceptualHintBox').classList.add('hidden');
+      document.getElementById('elementGuessSelect').value = '';
+
+      updateRoundUI();
+    }
+
+    function rollDie1() {
+      // Depois de validar, rolar de novo já abre a próxima rodada (não repontua a mesma)
+      if (state.round.validated) startNewRound();
+      const btn = document.getElementById('btnRollDie1');
+      const faceBox = document.getElementById('die1FaceBox');
+      btn.disabled = true;
+      faceBox.classList.add('dice-rolling');
+
+      // Reset downstream rolls when Die 01 is rolled fresh
+      state.round.die2Raw = null;
+      state.round.chosenSublevel = null;
+      state.round.die2InvalidForLevel = false;
+      state.round.electrons = null;
+      state.round.multiOptions = null;
+      state.round.activeElectronDie = null;
+      document.getElementById('die2Value').textContent = '?';
+      document.getElementById('sublevelChoiceBox').classList.add('hidden');
+
+      state.round.die1 = null;
+      setTimeout(() => {
+        // Dado 01 (Figura 01 do capítulo): 6 faces = 1, "2 e 7" (mesma face), 3, 4, 5, 6
+        const faces = [1, '2/7', 3, 4, 5, 6];
+        const rolled = faces[Math.floor(Math.random() * faces.length)];
+
+        faceBox.classList.remove('dice-rolling');
+        btn.disabled = false;
+
+        if (rolled === '2/7') {
+          document.getElementById('die1Value').textContent = '2 | 7';
+          document.getElementById('die1ShellLabel').textContent = 'Escolha';
+          document.getElementById('die1InfoTitle').textContent = 'Face dupla "2 e 7" sorteada!';
+          document.getElementById('die1InfoDesc').textContent =
+            'Esta face do Dado 01 traz dois níveis. O líder escolhe: n = 2 (camada L, subníveis s e p) ou n = 7 (camada Q, subníveis s e p).';
+          document.getElementById('die1AllowedSubshells').innerHTML = [2, 7].map(v =>
+            `<button type="button" onclick="applyDie1(${v})" class="px-3 py-1.5 rounded-lg text-xs font-extrabold bg-slate-900 hover:bg-slate-700 text-white cursor-pointer">Usar n = ${v} (${SHELL_INFO[v].shell})</button>`
+          ).join('');
+          updateRoundUI();
+          return;
+        }
+        applyDie1(rolled);
+      }, 450);
+    }
+
+    function applyDie1(rolledN) {
+        state.round.die1 = rolledN;
+        const info = SHELL_INFO[rolledN];
+        document.getElementById('die1Value').textContent = String(rolledN);
+        document.getElementById('die1ShellLabel').textContent = `Camada ${info.shell}`;
+        document.getElementById('die1InfoTitle').textContent = `Nível n = ${rolledN} (Camada ${info.shell} • até ${info.maxElectrons} e⁻)`;
+        document.getElementById('die1InfoDesc').textContent =
+          `O nível ${rolledN} (camada ${info.shell}) suporta até ${info.maxElectrons} elétrons e possui os subníveis: ${info.sublevels.map(s => SUBLEVEL_META[s].name).join(', ')}.`;
+
+        document.getElementById('die1AllowedSubshells').innerHTML = info.sublevels.map(sub => {
+          const meta = SUBLEVEL_META[sub];
+          return `<span class="text-xs font-extrabold px-2.5 py-0.5 rounded-lg border ${meta.badgeBg}">${rolledN}${sub} (${meta.label})</span>`;
+        }).join('');
+
+        updateRoundUI();
+    }
+
+    function rollDie2() {
+      if (!state.round.die1) {
+        showStatusBanner('Role primeiro o Dado 01 para definir o nível de energia (n)!', 'info');
+        return;
+      }
+
+      const btn = document.getElementById('btnRollDie2');
+      const faceBox = document.getElementById('die2FaceBox');
+      btn.disabled = true;
+      faceBox.classList.add('dice-rolling');
+
+      // Reset electron roll when Die 02 changes
+      state.round.electrons = null;
+      state.round.multiOptions = null;
+      state.round.activeElectronDie = null;
+      document.getElementById('die5MultiPicker').classList.add('hidden');
+      document.getElementById('die6MultiPicker').classList.add('hidden');
+
+      setTimeout(() => {
+        // Die 02 faces from chapter appendix (s, p, d, f, Escolha, Escolha)
+        const faces = ['s', 'p', 'd', 'f', 'escolha', 'escolha'];
+        const rolled = faces[Math.floor(Math.random() * faces.length)];
+        state.round.die2Raw = rolled;
+        state.round.chosenSublevel = null;
+        state.round.die2InvalidForLevel = false;
+
+        faceBox.classList.remove('dice-rolling');
+        btn.disabled = false;
+
+        const n = state.round.die1;
+        const allowed = SHELL_INFO[n].sublevels;
+        const choiceBox = document.getElementById('sublevelChoiceBox');
+        const choicePrompt = document.getElementById('sublevelChoicePrompt');
+        const choiceButtons = document.getElementById('sublevelChoiceButtons');
+
+        if (rolled === 'escolha') {
+          document.getElementById('die2Value').textContent = 'Escolha';
+          document.getElementById('die2ColorLabel').textContent = 'Líder / Jogador escolhe';
+          faceBox.className = 'w-28 h-28 rounded-2xl bg-slate-900 text-amber-300 flex flex-col items-center justify-center shadow-md shrink-0 border-4 border-amber-400 px-1 text-center';
+          document.getElementById('die2InfoTitle').textContent = 'Face "Escolha" sorteada!';
+          document.getElementById('die2InfoDesc').textContent = `Selecione qual subnível válido do nível n = ${n} você deseja utilizar para formar ${n} + subnível.`;
+
+          choiceBox.classList.remove('hidden');
+          choicePrompt.textContent = `Escolha um subnível válido para o nível ${n} (Camada ${SHELL_INFO[n].shell}):`;
+          choiceButtons.innerHTML = allowed.map(sub => {
+            const meta = SUBLEVEL_META[sub];
+            return `<button type="button" onclick="selectSublevelChoice('${sub}')" class="px-3 py-1.5 rounded-lg text-xs font-extrabold text-white ${meta.bgClass} hover:opacity-90 cursor-pointer">${n}${sub}</button>`;
+          }).join('');
+        } else {
+          const meta = SUBLEVEL_META[rolled];
+          document.getElementById('die2Value').textContent = rolled.toUpperCase();
+          document.getElementById('die2ColorLabel').textContent = meta.name;
+          faceBox.className = `w-28 h-28 rounded-2xl ${meta.bgClass} text-white flex flex-col items-center justify-center shadow-md shrink-0 border-4 border-white ring-2 ring-slate-200`;
+
+          if (allowed.includes(rolled)) {
+            state.round.chosenSublevel = rolled;
+            choiceBox.classList.add('hidden');
+            document.getElementById('die2InfoTitle').textContent = `Combinação formada: ${n}${rolled}`;
+            document.getElementById('die2InfoDesc').textContent =
+              `O subnível "${rolled}" (${meta.name}) existe no nível ${n}. Agora role o ${meta.dieNum} para definir os elétrons de ${n}${rolled}!`;
+          } else {
+            // Sublevel does NOT exist for this principal quantum number n (e.g., f on level 3)
+            state.round.die2InvalidForLevel = true;
+            document.getElementById('die2InfoTitle').textContent = `Subnível "${rolled}" não existe no nível n = ${n}!`;
+            document.getElementById('die2InfoDesc').textContent =
+              `O nível ${n} (camada ${SHELL_INFO[n].shell}, até ${SHELL_INFO[n].maxElectrons} e⁻) possui apenas os subníveis ${allowed.join(', ')}. Pela regra do jogo, o subnível ${n}${rolled} não existe: jogue o Dado 02 novamente!`;
+
+            choiceBox.classList.remove('hidden');
+            choicePrompt.textContent = `${n}${rolled} não existe. Subníveis válidos do nível ${n}: ${allowed.map(s => n + s).join(', ')}. Role o Dado 02 de novo.`;
+            choiceButtons.innerHTML = '';
+          }
+        }
+
+        updateRoundUI();
+      }, 450);
+    }
+
+    function selectSublevelChoice(sub) {
+      const n = state.round.die1;
+      if (!n || !SHELL_INFO[n].sublevels.includes(sub)) return;
+      state.round.chosenSublevel = sub;
+      state.round.die2InvalidForLevel = false;
+      state.round.electrons = null;
+      state.round.multiOptions = null;
+      state.round.activeElectronDie = null;
+
+      document.getElementById('sublevelChoiceBox').classList.add('hidden');
+      document.getElementById('die2InfoTitle').textContent = `Combinação definida: ${n}${sub}`;
+      document.getElementById('die2InfoDesc').textContent =
+        `Subnível "${sub}" selecionado para o nível ${n}. Role o ${SUBLEVEL_META[sub].dieNum} para sortear a quantidade de elétrons!`;
+      updateRoundUI();
+    }
+
+    function rollElectronDie(subType) {
+      if (!state.round.die1 || !state.round.chosenSublevel) {
+        showStatusBanner('Complete o Dado 01 (nível) e o Dado 02 (subnível válido) antes de rolar o dado de elétrons.', 'info');
+        return;
+      }
+      if (state.round.chosenSublevel !== subType) {
+        showStatusBanner(`O subnível ativo é "${state.round.chosenSublevel}". Lance o dado correspondente ao subnível ${state.round.chosenSublevel}!`, 'info');
+        return;
+      }
+
+      const dieMap = { s: 3, p: 4, d: 5, f: 6 };
+      const dieNum = dieMap[subType];
+      const faceBox = document.getElementById(`die${dieNum}FaceBox`);
+      const valueEl = document.getElementById(`die${dieNum}Value`);
+      faceBox.classList.add('dice-rolling');
+
+      setTimeout(() => {
+        faceBox.classList.remove('dice-rolling');
+        state.round.activeElectronDie = subType;
+
+        if (subType === 's') {
+          // Dado 03: up to 2 e- (Apêndice A3: 1, 2, 1, 2, 1, 2)
+          const facesS = [1, 2, 1, 2, 1, 2];
+          const val = facesS[Math.floor(Math.random() * facesS.length)];
+          state.round.electrons = val;
+          state.round.multiOptions = null;
+          valueEl.textContent = String(val);
+        } else if (subType === 'p') {
+          // Dado 04: up to 6 e- (Apêndice A4: 1..6)
+          const val = Math.floor(Math.random() * 6) + 1;
+          state.round.electrons = val;
+          state.round.multiOptions = null;
+          valueEl.textContent = String(val);
+        } else if (subType === 'd') {
+          // Dado 05: up to 10 e- with multi-value faces (Apêndice A5)
+          const facesD = [
+            { label: '1', opts: [1] },
+            { label: '2–3', opts: [2, 3] },
+            { label: '4–5', opts: [4, 5] },
+            { label: '6–7', opts: [6, 7] },
+            { label: '8–9', opts: [8, 9] },
+            { label: '10', opts: [10] },
+          ];
+          const picked = facesD[Math.floor(Math.random() * facesD.length)];
+          valueEl.textContent = picked.label;
+          if (picked.opts.length > 1) {
+            state.round.electrons = null;
+            state.round.multiOptions = picked.opts;
+            const picker = document.getElementById('die5MultiPicker');
+            const btns = document.getElementById('die5MultiButtons');
+            picker.classList.remove('hidden');
+            btns.innerHTML = picked.opts.map(v =>
+              `<button type="button" onclick="pickMultiElectron(${v}, 'die5')" class="px-2.5 py-1 rounded-md text-xs font-extrabold bg-[#16A34A] text-white hover:bg-green-700 cursor-pointer">${v} e⁻</button>`
+            ).join('');
+          } else {
+            state.round.electrons = picked.opts[0];
+            state.round.multiOptions = null;
+            document.getElementById('die5MultiPicker').classList.add('hidden');
+          }
+        } else if (subType === 'f') {
+          // Dado 06: up to 14 e- with multi-value faces + Escolha (Apêndice A6)
+          const facesF = [
+            { label: '1–3', opts: [1, 2, 3] },
+            { label: '4–6', opts: [4, 5, 6] },
+            { label: '7–9', opts: [7, 8, 9] },
+            { label: '10–12', opts: [10, 11, 12] },
+            { label: '13–14', opts: [13, 14] },
+            { label: 'Esc.', opts: [1,2,3,4,5,6,7,8,9,10,11,12,13,14] },
+          ];
+          const picked = facesF[Math.floor(Math.random() * facesF.length)];
+          valueEl.textContent = picked.label;
+          state.round.electrons = null;
+          state.round.multiOptions = picked.opts;
+          const picker = document.getElementById('die6MultiPicker');
+          const btns = document.getElementById('die6MultiButtons');
+          picker.classList.remove('hidden');
+          btns.innerHTML = picked.opts.map(v =>
+            `<button type="button" onclick="pickMultiElectron(${v}, 'die6')" class="px-2 py-1 rounded-md text-xs font-extrabold bg-[#EA580C] text-white hover:bg-orange-700 cursor-pointer">${v}</button>`
+          ).join('');
+        }
+
+        updateRoundUI();
+      }, 450);
+    }
+
+    function pickMultiElectron(val, diePrefix) {
+      state.round.electrons = val;
+      document.getElementById(`${diePrefix}Value`).textContent = String(val);
+      if (diePrefix === 'die5') {
+        document.getElementById('die5MultiPicker').classList.add('hidden');
+      } else {
+        document.getElementById('die6MultiPicker').classList.add('hidden');
+      }
+      updateRoundUI();
+    }
+
+    function updateRoundUI() {
+      const isProf = state.executionMode === 'professor';
+      const activeGroup = state.professorConfig.groups[state.professorConfig.activeGroupIndex];
+      const turnTitle = document.getElementById('currentTurnTitle');
+
+      if (isProf && activeGroup) {
+        turnTitle.textContent = `${activeGroup.name} — Rodada #${state.round.number} (Mínimo: ${state.professorConfig.minRounds})`;
+      } else {
+        turnTitle.textContent = `Estudante Solo — Rodada #${state.round.number}`;
+      }
+
+      document.getElementById('soloRoundsCount').textContent = String(state.soloStats.rounds);
+      document.getElementById('soloCorrectCount').textContent = String(state.soloStats.correct);
+      document.getElementById('soloPointsCount').textContent = String(state.soloStats.points);
+
+      const { die1, chosenSublevel, electrons } = state.round;
+      const formedTermSpan = document.getElementById('formedTermDisplay');
+      const targetTermText = document.getElementById('targetTermText');
+
+      if (die1 && chosenSublevel && electrons) {
+        const termStr = `${die1}${chosenSublevel}${toSuperscript(electrons)}`;
+        formedTermSpan.textContent = termStr;
+        targetTermText.textContent = `${die1}${chosenSublevel}${toSuperscript(electrons)}`;
+      } else if (die1 && chosenSublevel) {
+        formedTermSpan.textContent = `${die1}${chosenSublevel}?`;
+        targetTermText.textContent = `Role os elétrons de ${die1}${chosenSublevel}`;
+      } else if (die1) {
+        formedTermSpan.textContent = `Nível ${die1}`;
+        targetTermText.textContent = `Escolha/role subnível para n = ${die1}`;
+      } else {
+        formedTermSpan.textContent = '—';
+        targetTermText.textContent = 'Complete os dados 01–06';
+      }
+
+      // Highlight Stepper Cards
+      const s1 = document.getElementById('stepIndicator1');
+      const s2 = document.getElementById('stepIndicator2');
+      const s3 = document.getElementById('stepIndicator3');
+      const s4 = document.getElementById('stepIndicator4');
+
+      const resetStep = (el, active, done) => {
+        if (done) {
+          el.className = 'p-3 rounded-xl border-2 border-emerald-500 bg-emerald-50/70';
+        } else if (active) {
+          el.className = 'p-3 rounded-xl border-2 border-blue-500 bg-blue-50/70';
+        } else {
+          el.className = 'p-3 rounded-xl border border-slate-200 bg-slate-50 opacity-70';
+        }
+      };
+
+      resetStep(s1, !die1, !!die1);
+      resetStep(s2, !!die1 && !chosenSublevel, !!die1 && !!chosenSublevel);
+      resetStep(s3, !!die1 && !!chosenSublevel && !electrons, !!die1 && !!chosenSublevel && !!electrons);
+      resetStep(s4, !!die1 && !!chosenSublevel && !!electrons, false);
+
+      // Enable/disable electron dice buttons based on chosenSublevel
+      ['s', 'p', 'd', 'f'].forEach(sub => {
+        const map = { s: 3, p: 4, d: 5, f: 6 };
+        const btn = document.getElementById(`btnRollDie${map[sub]}`);
+        if (btn) {
+          btn.disabled = !(chosenSublevel === sub);
+        }
+      });
+
+      // Auto-show hint in guided student mode if rolled term is ready
+      if (!isProf && state.studentPracticeMode === 'guided' && die1 && chosenSublevel && electrons) {
+        showConceptualHint(true);
+      }
+
+      renderActiveDistributionBuilder();
+    }
+
+    function showConceptualHint(silentIfAlreadyOpen = false) {
+      const box = document.getElementById('conceptualHintBox');
+      if (!box) return;
+      if (silentIfAlreadyOpen && !box.classList.contains('hidden')) return;
+
+      const { die1, chosenSublevel, electrons } = state.round;
+      if (!die1 || !chosenSublevel || !electrons) {
+        box.innerHTML = '<strong>Dica (Peruzzo &amp; Canto, 2006):</strong> Comece rolando o <strong>Dado 01</strong> (nível <em>n</em>), depois o <strong>Dado 02</strong> (subnível <em>s, p, d, f</em> ou <em>Escolha</em>) e, em seguida, o dado de elétrons correspondente para montar a distribuição no Diagrama de Pauling.';
+        box.classList.remove('hidden');
+        return;
+      }
+
+      const acc = getAccumulatedConfigUpToTerm(die1, chosenSublevel, electrons);
+      if (!acc) {
+        box.innerHTML = `<strong>Observação:</strong> O termo <code>${die1}${chosenSublevel}</code> não faz parte da sequência padrão até 7p no Diagrama de Pauling. Tente rolar novamente ou escolher outro subnível.`;
+        box.classList.remove('hidden');
+        return;
+      }
+
+      const prevTerms = acc.terms.slice(0, -1).map(t => `${t.n}${t.sub}${toSuperscript(t.e)}`).join(' ');
+      box.innerHTML = `
+        <strong>💡 Dica Guiada para o termo ${die1}${chosenSublevel}${toSuperscript(electrons)}:</strong><br/>
+        • Siga as setas diagonais do Diagrama de Linus Pauling do início (<code>1s</code>) até chegar em <code>${die1}${chosenSublevel}</code>.<br/>
+        • Os subníveis anteriores completos até <code>${die1}${chosenSublevel}</code> são: <code class="font-bold">${prevTerms || 'nenhum (início)'}</code>, somando com <code>${electrons} e⁻</code> no último subnível.<br/>
+        • Some todos os elétrons para encontrar o número atômico (<em>Z</em>) de um átomo neutro e localizar o elemento na Tabela Periódica!
+      `;
+      box.classList.remove('hidden');
+    }
+
+    // =====================================================================
+    // 6. DISTRIBUTION BUILDER & VALIDATION
+    // =====================================================================
+    function populateElementDropdown() {
+      const select = document.getElementById('elementGuessSelect');
+      if (!select) return;
+      select.innerHTML = '<option value="">-- Selecione o elemento químico (Z • Símbolo • Nome) --</option>' +
+        ELEMENTS_DATA.map(el =>
+          `<option value="${el.z}">Z = ${el.z} — ${el.sym} (${el.name})</option>`
+        ).join('');
+    }
+
+    function renderPaulingOrderPicker() {
+      const container = document.getElementById('paulingOrderPicker');
+      if (!container) return;
+
+      container.innerHTML = PAULING_ORDER.map((item, idx) => {
+        const meta = SUBLEVEL_META[item.sub];
+        return `
+          <button
+            type="button"
+            onclick="addSublevelToUserConfig(${idx})"
+            class="px-2.5 py-1.5 rounded-lg text-xs font-extrabold border transition cursor-pointer hover:scale-105 ${meta.badgeBg}"
+            title="Ordem #${idx + 1}: ${item.key} (máx. ${item.cap} e⁻)"
+          >
+            ${idx + 1}. ${item.key} <span class="opacity-75 font-semibold">(≤${item.cap})</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function addSublevelToUserConfig(paulingIdx) {
+      const item = PAULING_ORDER[paulingIdx];
+      if (!item) return;
+      state.round.userSublevels.push({
+        n: item.n,
+        sub: item.sub,
+        e: item.cap,
+        paulingIdx
+      });
+      renderActiveDistributionBuilder();
+    }
+
+    function updateUserSublevelElectrons(slotIdx, newE) {
+      const slot = state.round.userSublevels[slotIdx];
+      if (!slot) return;
+      const maxCap = SUBLEVEL_META[slot.sub].maxE;
+      const parsed = Math.max(1, Math.min(maxCap, parseInt(newE, 10) || 1));
+      slot.e = parsed;
+      renderActiveDistributionBuilder();
+    }
+
+    function removeUserSublevelSlot(slotIdx) {
+      state.round.userSublevels.splice(slotIdx, 1);
+      renderActiveDistributionBuilder();
+    }
+
+    function clearUserDistribution() {
+      state.round.userSublevels = [];
+      renderActiveDistributionBuilder();
+    }
+
+    function autoFillUpToRolledTerm() {
+      const { die1, chosenSublevel, electrons } = state.round;
+      if (!die1 || !chosenSublevel || !electrons) {
+        showStatusBanner('Role os Dados 01, 02 e o dado de elétrons primeiro para definir o termo alvo.', 'info');
+        return;
+      }
+      const acc = getAccumulatedConfigUpToTerm(die1, chosenSublevel, electrons);
+      if (!acc) {
+        showStatusBanner('Este termo não está na sequência padrão do Diagrama de Pauling.', 'info');
+        return;
+      }
+      state.round.userSublevels = acc.terms.map(t => ({
+        n: t.n,
+        sub: t.sub,
+        e: t.e,
+        paulingIdx: PAULING_ORDER.findIndex(p => p.n === t.n && p.sub === t.sub)
+      }));
+      renderActiveDistributionBuilder();
+    }
+
+    function renderActiveDistributionBuilder() {
+      const builder = document.getElementById('activeDistributionBuilder');
+      const sumEl = document.getElementById('summedElectronsText');
+      const expectedEl = document.getElementById('expectedElementText');
+      if (!builder || !sumEl || !expectedEl) return;
+
+      const list = state.round.userSublevels;
+      const totalE = list.reduce((acc, item) => acc + (parseInt(item.e, 10) || 0), 0);
+      sumEl.textContent = `${totalE} e⁻`;
+
+      if (totalE >= 1 && totalE <= 118) {
+        const found = ELEMENTS_DATA.find(el => el.z === totalE);
+        expectedEl.textContent = found ? `Z = ${found.z} • ${found.name} (${found.sym})` : '—';
+      } else if (totalE > 118) {
+        expectedEl.textContent = 'Ultrapassa Z = 118';
+      } else {
+        expectedEl.textContent = 'Aguardando distribuição...';
+      }
+
+      if (list.length === 0) {
+        builder.innerHTML = '<span class="text-xs text-slate-400 italic">Nenhum subnível adicionado ainda. Clique nos subníveis acima na ordem de energia.</span>';
+        return;
+      }
+
+      builder.innerHTML = list.map((slot, idx) => {
+        const meta = SUBLEVEL_META[slot.sub];
+        return `
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border ${meta.badgeBg} text-xs font-bold">
+            <span>${slot.n}${slot.sub}</span>
+            <input
+              type="number"
+              min="1"
+              max="${meta.maxE}"
+              value="${slot.e}"
+              onchange="updateUserSublevelElectrons(${idx}, this.value)"
+              aria-label="Elétrons no subnível ${slot.n}${slot.sub}"
+              class="w-12 px-1.5 py-0.5 rounded bg-white text-slate-900 border border-slate-300 text-center font-extrabold"
+            />
+            <span class="text-[11px]">e⁻</span>
+            <button
+              type="button"
+              onclick="removeUserSublevelSlot(${idx})"
+              aria-label="Remover subnível ${slot.n}${slot.sub}"
+              class="ml-0.5 text-slate-600 hover:text-red-700 font-extrabold cursor-pointer"
+            >
+              ✕
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function validateGameRound() {
+      const { die1, chosenSublevel, electrons, userSublevels } = state.round;
+      const guessZ = parseInt(document.getElementById('elementGuessSelect').value, 10);
+      const feedbackPanel = document.getElementById('roundFeedbackPanel');
+
+      if (!die1 || !chosenSublevel || !electrons) {
+        showStatusBanner('Complete os Passos 1, 2 e 3 (nível, subnível e elétrons nos dados) antes de validar.', 'error');
+        return;
+      }
+      if (userSublevels.length === 0) {
+        showStatusBanner('Monte a distribuição eletrônica até o termo sorteado antes de validar.', 'error');
+        return;
+      }
+      if (!guessZ) {
+        showStatusBanner('Selecione o elemento químico correspondente à soma de elétrons (Z).', 'error');
+        return;
+      }
+      if (state.round.validated) {
+        showStatusBanner('Esta rodada já foi validada e pontuada. Clique em "Nova Rodada" para jogar de novo.', 'info');
+        return;
+      }
+      state.round.validated = true;
+      hideStatusBanner();
+      const activeGroup = state.professorConfig.groups[state.professorConfig.activeGroupIndex];
+
+      const expectedAcc = getAccumulatedConfigUpToTerm(die1, chosenSublevel, electrons);
+      const userTotalE = userSublevels.reduce((s, item) => s + item.e, 0);
+      const userConfigStr = userSublevels.map(s => `${s.n}${s.sub}${toSuperscript(s.e)}`).join(' ');
+
+      // Check Pauling energy order & terms
+      const expectedTerms = expectedAcc ? expectedAcc.terms : [];
+      const matchesOrderAndTerms =
+        expectedAcc !== null &&
+        userSublevels.length === expectedTerms.length &&
+        userSublevels.every((u, i) =>
+          u.n === expectedTerms[i].n &&
+          u.sub === expectedTerms[i].sub &&
+          u.e === expectedTerms[i].e
+        );
+
+      const expectedElement = expectedAcc ? expectedAcc.element : null;
+      const matchesElement = expectedElement && guessZ === expectedElement.z;
+      const isFullyCorrect = matchesOrderAndTerms && matchesElement;
+
+      // Update Stats (Professor group or Solo student)
+      const isProf = state.executionMode === 'professor';
+      if (isProf) {
+        const g = state.professorConfig.groups[state.professorConfig.activeGroupIndex];
+        if (g) {
+          g.roundsPlayed += 1;
+          if (matchesOrderAndTerms) g.validDistributions += 1;
+          if (matchesElement) g.elementsFound += 1;
+          if (isFullyCorrect) g.score += 10;
+          else if (matchesOrderAndTerms || matchesElement) g.score += 5;
+        }
+        renderGroupsScoreboard();
+      } else {
+        state.soloStats.rounds += 1;
+        if (isFullyCorrect) {
+          state.soloStats.correct += 1;
+          state.soloStats.points += 10;
+        } else if (matchesOrderAndTerms || matchesElement) {
+          state.soloStats.points += 5;
+        }
+        document.getElementById('soloRoundsCount').textContent = String(state.soloStats.rounds);
+        document.getElementById('soloCorrectCount').textContent = String(state.soloStats.correct);
+        document.getElementById('soloPointsCount').textContent = String(state.soloStats.points);
+      }
+
+      const guessedElObj = ELEMENTS_DATA.find(e => e.z === guessZ);
+      feedbackPanel.classList.remove('hidden');
+      feedbackPanel.className = `rounded-2xl border-2 p-4 sm:p-5 space-y-3 ${
+        isFullyCorrect ? 'border-emerald-500 bg-emerald-50/60' : 'border-amber-400 bg-amber-50/60'
+      }`;
+
+      feedbackPanel.innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+          <h4 class="text-base font-extrabold ${isFullyCorrect ? 'text-emerald-900' : 'text-amber-950'}">
+            ${isFullyCorrect ? '🎉 Parabéns! Distribuição e Elemento Corretos!' : '🔍 Diagnóstico Passo a Passo da Rodada'}
+          </h4>
+          <span class="text-xs font-extrabold px-3 py-1 rounded-full ${isFullyCorrect ? 'bg-emerald-600 text-white' : 'bg-amber-200 text-amber-950'}">
+            ${isFullyCorrect ? '+10 pts' : (matchesOrderAndTerms || matchesElement) ? '+5 pts (parcial)' : 'Revisão'}
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
+          <div class="bg-white p-3.5 rounded-xl border border-slate-200 space-y-1">
+            <div class="font-bold text-slate-900">1. Distribuição Eletrônica no Diagrama de Pauling</div>
+            <div>Sua distribuição (${userTotalE} e⁻): <code class="font-bold text-slate-900">${escapeHtml(userConfigStr)}</code></div>
+            ${expectedAcc ? `
+              <div>Gabarito até <strong>${die1}${chosenSublevel}${toSuperscript(electrons)}</strong> (${expectedAcc.totalE} e⁻): <code class="font-bold text-blue-700">${escapeHtml(expectedAcc.text)}</code></div>
+            ` : `
+              <div class="text-amber-800">O termo ${die1}${chosenSublevel} não ocorre na sequência padrão de Pauling.</div>
+            `}
+            <div class="text-xs font-bold ${matchesOrderAndTerms ? 'text-emerald-700' : 'text-red-700'}">
+              ${matchesOrderAndTerms ? '✓ Sequência e quantidades de elétrons corretas.' : '✗ Revise a ordem diagonal das setas no Diagrama de Pauling e o número de elétrons em cada subnível.'}
+            </div>
+          </div>
+
+          <div class="bg-white p-3.5 rounded-xl border border-slate-200 space-y-1">
+            <div class="font-bold text-slate-900">2. Identificação do Elemento Químico (Átomo Neutro)</div>
+            <div>Sua escolha: <strong>${guessedElObj ? `${guessedElObj.name} (${guessedElObj.sym}, Z=${guessedElObj.z})` : '—'}</strong></div>
+            ${expectedElement ? `
+              <div>Elemento esperado para Z = ${expectedAcc.totalE}: <strong>${expectedElement.name} (${expectedElement.sym})</strong></div>
+            ` : ''}
+            <div class="text-xs font-bold ${matchesElement ? 'text-emerald-700' : 'text-red-700'}">
+              ${matchesElement ? '✓ Elemento químico identificado corretamente!' : '✗ Some os elétrons distribuídos para encontrar o número atômico Z na Tabela Periódica.'}
+            </div>
+          </div>
+        </div>
+      `;
+
+      // Add to History Log
+      const actorLabel = isProf && activeGroup ? activeGroup.name : 'Estudante Solo';
+      state.history.unshift({
+        roundNum: state.round.number,
+        actor: actorLabel,
+        term: `${die1}${chosenSublevel}${toSuperscript(electrons)}`,
+        userConfig: userConfigStr,
+        expectedConfig: expectedAcc ? expectedAcc.text : '—',
+        elementLabel: expectedElement ? `${expectedElement.sym} (Z=${expectedElement.z}, ${expectedElement.name})` : '—',
+        passed: isFullyCorrect
+      });
+      renderHistoryLog();
+      registrarResposta(`Rodada ${state.round.number} (${actorLabel}) · termo ${die1}${chosenSublevel}${toSuperscript(electrons)} · distribuição: ${userConfigStr} · elemento: ${guessedElObj ? guessedElObj.sym : '—'} · ${isFullyCorrect ? 'correto' : (matchesOrderAndTerms || matchesElement) ? 'parcial' : 'revisar'}`);
+    }
+
+    function renderHistoryLog() {
+      const listEl = document.getElementById('roundHistoryList');
+      const badgeEl = document.getElementById('historyCountBadge');
+      if (!listEl || !badgeEl) return;
+
+      badgeEl.textContent = `${state.history.length} registro(s)`;
+      if (state.history.length === 0) {
+        listEl.innerHTML = '<p class="text-slate-500 italic">Nenhuma rodada validada ainda.</p>';
+        return;
+      }
+
+      listEl.innerHTML = state.history.map(h => `
+        <div class="p-3 rounded-xl border ${h.passed ? 'border-emerald-200 bg-emerald-50/40' : 'border-slate-200 bg-slate-50'} flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <span class="font-extrabold text-slate-900">[Rodada #${h.roundNum} • ${escapeHtml(h.actor)}]</span>
+            <span class="ml-1.5 font-bold text-blue-700">Termo: ${escapeHtml(h.term)}</span>
+            <span class="ml-1.5 text-slate-700">→ Elemento: <strong>${escapeHtml(h.elementLabel)}</strong></span>
+            <div class="text-xs text-slate-600 mt-0.5 font-mono">Dist.: ${escapeHtml(h.userConfig)}</div>
+          </div>
+          <span class="text-xs font-extrabold px-2.5 py-1 rounded-full self-start sm:self-center ${h.passed ? 'bg-emerald-600 text-white' : 'bg-amber-200 text-amber-950'}">
+            ${h.passed ? 'Correto' : 'Revisar'}
+          </span>
+        </div>
+      `).join('');
+    }
+
+    // =====================================================================
+    // 7. TAB 2: INTERACTIVE PAULING DIAGRAM & PERIODIC TABLE
+    // =====================================================================
+    function renderPaulingDiagram() {
+      const container = document.getElementById('paulingDiagramGrid');
+      if (!container) return;
+
+      const levels = [1, 2, 3, 4, 5, 6, 7];
+      const subs = ['s', 'p', 'd', 'f'];
+
+      container.innerHTML = levels.map(n => {
+        const shellInfo = SHELL_INFO[n];
+        return `
+          <div class="grid grid-cols-5 gap-2 items-center">
+            <div class="text-xs font-extrabold text-slate-700 bg-slate-100 px-2.5 py-2 rounded-xl border border-slate-200 text-center">
+              n = ${n} (${shellInfo.shell})
+            </div>
+            ${subs.map(sub => {
+              const exists = shellInfo.sublevels.includes(sub);
+              const key = `${n}${sub}`;
+              const orderIdx = PAULING_ORDER.findIndex(p => p.key === key);
+              if (!exists) {
+                return `<div class="h-10 rounded-xl bg-slate-50 border border-dashed border-slate-200 flex items-center justify-center text-[11px] text-slate-300">—</div>`;
+              }
+              const meta = SUBLEVEL_META[sub];
+              const isSelected = state.selectedInspectorKey === key;
+              return `
+                <button
+                  type="button"
+                  onclick="inspectPaulingSublevel('${key}')"
+                  class="h-10 rounded-xl font-extrabold text-xs sm:text-sm text-white ${meta.bgClass} hover:opacity-90 transition cursor-pointer flex items-center justify-center gap-1 shadow-2xs ${
+                    isSelected ? 'ring-4 ring-slate-900 scale-[1.03]' : ''
+                  }"
+                >
+                  <span>${key}</span>
+                  <span class="text-[10px] bg-black/20 px-1.5 py-0.5 rounded-full">#${orderIdx + 1}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }).join('');
+
+      inspectPaulingSublevel(state.selectedInspectorKey);
+    }
+
+    function inspectPaulingSublevel(key) {
+      state.selectedInspectorKey = key;
+      const orderIdx = PAULING_ORDER.findIndex(p => p.key === key);
+      if (orderIdx === -1) return;
+
+      const item = PAULING_ORDER[orderIdx];
+      const meta = SUBLEVEL_META[item.sub];
+      const shell = SHELL_INFO[item.n];
+
+      // Cumulative electrons up to full capacity of this sublevel in Pauling order
+      let cumE = 0;
+      const parts = [];
+      for (let i = 0; i <= orderIdx; i++) {
+        const p = PAULING_ORDER[i];
+        cumE += p.cap;
+        parts.push(`${p.key}${toSuperscript(p.cap)}`);
+      }
+      const el = ELEMENTS_DATA.find(e => e.z === cumE);
+
+      document.getElementById('inspectorEnergyRank').textContent = `Ordem Energética #${orderIdx + 1} de ${PAULING_ORDER.length}`;
+      document.getElementById('inspectorTitle').textContent = `${key}${toSuperscript(item.cap)} (Nível n = ${item.n} • Camada ${shell.shell} • ${meta.name})`;
+      document.getElementById('inspectorDescription').textContent =
+        `O subnível ${meta.name} (cor ${subColorName(item.sub)}) comporta no máximo ${item.cap} elétrons. A camada ${shell.shell} (n=${item.n}) suporta até ${shell.maxElectrons} elétrons no total.`;
+      document.getElementById('inspectorCumulativeConfig').textContent =
+        `Preenchimento acumulado até ${key}${toSuperscript(item.cap)}: ${parts.join(' ')} (Z acumulado = ${cumE}${el ? ` → ${el.name}, ${el.sym}` : ''})`;
+
+      // Re-render highlight ring
+      const grid = document.getElementById('paulingDiagramGrid');
+      if (grid) {
+        grid.querySelectorAll('button').forEach(btn => {
+          btn.classList.remove('ring-4', 'ring-slate-900', 'scale-[1.03]');
+          if (btn.textContent.trim().startsWith(key)) {
+            btn.classList.add('ring-4', 'ring-slate-900', 'scale-[1.03]');
+          }
+        });
+      }
+    }
+
+    function subColorName(sub) {
+      return { s: 'azul', p: 'vermelho', d: 'verde', f: 'laranja' }[sub] || '';
+    }
+
+    function renderPeriodicSection() {
+      renderSelectedElementCard(state.selectedElementZ);
+      filterPeriodicElements();
+    }
+
+    function renderSelectedElementCard(z) {
+      const el = ELEMENTS_DATA.find(item => item.z === z) || ELEMENTS_DATA[25];
+      state.selectedElementZ = el.z;
+      const cfg = getPaulingConfigForZ(el.z);
+
+      // Count electrons per shell (1..7)
+      const shellCounts = {};
+      cfg.terms.forEach(t => {
+        shellCounts[t.n] = (shellCounts[t.n] || 0) + t.e;
+      });
+      const shellsSummary = Object.entries(shellCounts)
+        .map(([n, count]) => `${SHELL_INFO[n].shell}(n=${n}): ${count}e⁻`)
+        .join(' • ');
+
+      const card = document.getElementById('selectedElementCard');
+      if (!card) return;
+      card.innerHTML = `
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-blue-700">Cartão Informativo</span>
+            <h3 class="text-2xl font-extrabold text-slate-900 mt-0.5">${escapeHtml(el.name)} <span class="text-slate-500 font-bold">(${escapeHtml(el.sym)})</span></h3>
+          </div>
+          <div class="w-14 h-14 rounded-2xl bg-slate-900 text-white flex flex-col items-center justify-center shrink-0">
+            <span class="text-[10px] text-slate-300 font-bold">Z</span>
+            <span class="text-xl font-extrabold leading-none">${el.z}</span>
+          </div>
+        </div>
+        <div class="text-xs text-slate-700 bg-white p-3 rounded-xl border border-slate-200 space-y-1.5">
+          <div><strong class="text-slate-900">Distribuição Eletrônica (Pauling):</strong><br/><span class="font-mono text-xs text-blue-900 font-semibold">${escapeHtml(cfg.text)}</span></div>
+          <div><strong class="text-slate-900">Distribuição por Camadas:</strong> ${escapeHtml(shellsSummary)}</div>
+        </div>
+      `;
+    }
+
+    function filterPeriodicElements() {
+      const q = (document.getElementById('elementSearchInput')?.value || '').trim().toLowerCase();
+      const grid = document.getElementById('periodicMiniGrid');
+      if (!grid) return;
+
+      const filtered = ELEMENTS_DATA.filter(el => {
+        if (!q) return true;
+        return (
+          String(el.z) === q ||
+          String(el.z).includes(q) ||
+          el.sym.toLowerCase().includes(q) ||
+          el.name.toLowerCase().includes(q)
+        );
+      });
+
+      grid.innerHTML = filtered.map(el => {
+        const active = el.z === state.selectedElementZ;
+        return `
+          <button
+            type="button"
+            onclick="renderSelectedElementCard(${el.z})"
+            class="p-1.5 rounded-xl border text-center transition cursor-pointer ${
+              active ? 'bg-slate-900 text-white border-slate-900' : 'bg-white hover:bg-blue-50 text-slate-900 border-slate-200'
+            }"
+            title="${el.name} (Z = ${el.z})"
+          >
+            <div class="text-[10px] font-bold opacity-75">${el.z}</div>
+            <div class="text-xs font-extrabold leading-tight">${el.sym}</div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    // =====================================================================
+    // 8. TAB 3: CHAPTER EXERCISES & PRACTICE QUESTION GENERATOR
+    // =====================================================================
+    const CHAPTER_EXERCISES = [
+      {
+        id: 'q1',
+        title: '1ª Questão — Distribuição Eletrônica de Elementos (⁶C, ⁹F, ¹⁹K e ³¹Ga)',
+        prompt: 'Realize a distribuição eletrônica no Diagrama de Linus Pauling para os átomos neutros de Carbono (⁶C), Flúor (⁹F), Potássio (¹⁹K) e Gálio (³¹Ga).',
+        expectedDisplay: '⁶C: 1s² 2s² 2p² | ⁹F: 1s² 2s² 2p⁵ | ¹⁹K: 1s² 2s² 2p⁶ 3s² 3p⁶ 4s¹ | ³¹Ga: 1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d¹⁰ 4p¹',
+        checkFn: (raw) => {
+          const norm = normalizeConfigString(raw);
+          return norm.includes('1s22s22p2') && norm.includes('1s22s22p5') && norm.includes('4s1') && norm.includes('3d104p1');
+        },
+        commentary:
+          'Seguindo o Diagrama de Pauling: ⁶C = 1s² 2s² 2p² (2+2+2 = 6 e⁻); ⁹F = 1s² 2s² 2p⁵ (2+2+5 = 9 e⁻); ¹⁹K = 1s² 2s² 2p⁶ 3s² 3p⁶ 4s¹ (19 e⁻, preenchendo 4s antes de 3d); ³¹Ga = 1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d¹⁰ 4p¹ (31 e⁻).'
+      },
+      {
+        id: 'q2',
+        title: '2ª Questão — Distribuição Eletrônica do Átomo ²⁶Fe⁵⁶',
+        prompt: 'Qual é a distribuição eletrônica do átomo de ferro (Z = 26, massa 56) segundo o Diagrama de Linus Pauling?',
+        expectedDisplay: '1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d⁶',
+        checkFn: (raw) => {
+          const norm = normalizeConfigString(raw);
+          return norm === '1s22s22p63s23p64s23d6';
+        },
+        commentary:
+          'Para Z = 26 elétrons: 1s² (2) → 2s² (4) → 2p⁶ (10) → 3s² (12) → 3p⁶ (18) → 4s² (20, menor energia que 3d) → 3d⁶ (26). Total = 26 elétrons.'
+      },
+      {
+        id: 'q3',
+        title: '3ª Questão — Bromo (³⁵Br⁸⁰) e Níveis de Energia',
+        prompt: 'O bromo (³⁵Br⁸⁰), líquido nas condições ambientes, tem Z = 35. Escreva sua distribuição eletrônica e informe quantos níveis de energia (camadas) ele possui.',
+        expectedDisplay: '1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d¹⁰ 4p⁵ — 4 níveis de energia (camadas K, L, M, N)',
+        checkFn: (raw) => {
+          const norm = normalizeConfigString(raw);
+          return norm.includes('1s22s22p63s23p64s23d104p5') && (raw.includes('4') || raw.toLowerCase().includes('quatro'));
+        },
+        commentary:
+          'A distribuição do ³⁵Br é 1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d¹⁰ 4p⁵ (soma = 35 e⁻). O maior número quântico principal (n) presente na distribuição é 4, portanto o átomo possui 4 níveis de energia (camadas K, L, M e N). O elemento é o Bromo (Br). Obs.: no texto impresso do capítulo, a resposta desta questão aparece como "Potássio (K)" por engano; aqui ela está corrigida.'
+      },
+      {
+        id: 'q4',
+        title: '4ª Questão — Distribuição até o Subnível 4s¹ e Elemento Químico',
+        prompt: 'Faça a distribuição eletrônica até o subnível 4s¹, determine a quantidade total de elétrons e informe o nome e o símbolo do elemento químico.',
+        expectedDisplay: '1s² 2s² 2p⁶ 3s² 3p⁶ 4s¹ — 19 elétrons (Z = 19) — Potássio (K)',
+        checkFn: (raw) => {
+          const norm = normalizeConfigString(raw);
+          return norm.includes('1s22s22p63s23p64s1') && (raw.includes('19') || raw.toLowerCase().includes('potassio') || raw.toLowerCase().includes('potássio') || /\bk\b/i.test(raw));
+        },
+        commentary:
+          'Somando os elétrons até 4s¹: 2 + 2 + 6 + 2 + 6 + 1 = 19 elétrons (Z = 19). Na Tabela Periódica, Z = 19 corresponde ao Potássio, de símbolo K.'
+      },
+      {
+        id: 'q5',
+        title: '5ª Questão — Análise do Subnível 3p⁵',
+        prompt: 'Quantos elétrons possui o subnível 3p⁵? Qual é a distribuição eletrônica completa até 3p⁵ e qual é o elemento químico neutro correspondente?',
+        expectedDisplay: '5 elétrons no subnível 3p⁵ | Distribuição: 1s² 2s² 2p⁶ 3s² 3p⁵ | Z = 17 — Cloro (Cl)',
+        checkFn: (raw) => {
+          const norm = normalizeConfigString(raw);
+          return norm.includes('1s22s22p63s23p5') && (raw.includes('17') || raw.toLowerCase().includes('cloro') || /\bcl\b/i.test(raw));
+        },
+        commentary:
+          'O expoente indica os elétrons do subnível: 3p⁵ tem 5 elétrons. A distribuição completa até 3p⁵ é 1s² 2s² 2p⁶ 3s² 3p⁵, somando 2 + 2 + 6 + 2 + 5 = 17 elétrons. Como o átomo é neutro, Z = 17: Cloro (Cl).'
+      }
+    ];
+
+    function normalizeConfigString(str) {
+      const supMap = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '^': '' };
+      return String(str || '')
+        .split('')
+        .map(ch => supMap[ch] !== undefined ? supMap[ch] : ch)
+        .join('')
+        .toLowerCase()
+        .replace(/\s+/g, '');
+    }
+
+    function renderChapterExercises() {
+      const container = document.getElementById('chapterExercisesList');
+      if (!container) return;
+
+      container.innerHTML = CHAPTER_EXERCISES.map((ex, index) => {
+        const isDone = !!state.completedExercises[ex.id];
+        return `
+          <div class="bg-white border-2 ${isDone ? 'border-emerald-300' : 'border-slate-200'} rounded-2xl p-5 shadow-2xs space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-sm sm:text-base font-extrabold text-slate-900">${escapeHtml(ex.title)}</h3>
+              <span id="badge-${ex.id}" class="text-xs font-bold px-2.5 py-0.5 rounded-full ${
+                isDone ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-600'
+              }">
+                ${isDone ? '✓ Verificada' : 'Pendente'}
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${escapeHtml(ex.prompt)}</p>
+
+            <div>
+              <label for="input-${ex.id}" class="block text-xs font-bold text-slate-600 mb-1">Sua resposta:</label>
+              <input
+                id="input-${ex.id}"
+                type="text"
+                placeholder="Digite a distribuição eletrônica e/ou o elemento/quantidade..."
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-900 focus:ring-2 focus:ring-blue-500 outline-none"
+              />
+            </div>
+
+            <div class="flex flex-wrap gap-2">
+              <button
+                type="button"
+                onclick="checkChapterExercise(${index})"
+                class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-800 text-white transition cursor-pointer"
+              >
+                Verificar Resposta
+              </button>
+              <button
+                type="button"
+                onclick="toggleExerciseSolution('${ex.id}')"
+                class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 transition cursor-pointer"
+              >
+                Ver Gabarito Comentado
+              </button>
+            </div>
+
+            <div id="feedback-${ex.id}" class="hidden p-3.5 rounded-xl border text-xs sm:text-sm leading-relaxed"></div>
+          </div>
+        `;
+      }).join('');
+
+      updateExercisesProgressText();
+    }
+
+    function checkChapterExercise(idx) {
+      const ex = CHAPTER_EXERCISES[idx];
+      const inputEl = document.getElementById(`input-${ex.id}`);
+      const fbEl = document.getElementById(`feedback-${ex.id}`);
+      if (!ex || !inputEl || !fbEl) return;
+
+      const ok = ex.checkFn(inputEl.value);
+      state.completedExercises[ex.id] = ok;
+      updateExercisesProgressText();
+      registrarResposta(`Questão ${idx + 1}: "${inputEl.value.trim() || '(em branco)'}" · ${ok ? 'correta' : 'revisar'}`);
+
+      const badge = document.getElementById(`badge-${ex.id}`);
+      if (badge) {
+        badge.className = `text-xs font-bold px-2.5 py-0.5 rounded-full ${ok ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-900'}`;
+        badge.textContent = ok ? '✓ Correta' : 'Revisar';
+      }
+
+      fbEl.classList.remove('hidden');
+      fbEl.className = `p-3.5 rounded-xl border text-xs sm:text-sm leading-relaxed ${
+        ok ? 'bg-emerald-50 border-emerald-200 text-emerald-950' : 'bg-amber-50 border-amber-200 text-amber-950'
+      }`;
+      fbEl.innerHTML = `
+        <div class="font-extrabold mb-1">${ok ? '✓ Resposta coerente com o gabarito!' : '• Veja o gabarito e o comentário didático:'}</div>
+        <div><strong>Gabarito:</strong> ${escapeHtml(ex.expectedDisplay)}</div>
+        <div class="mt-1">${escapeHtml(ex.commentary)}</div>
+      `;
+    }
+
+    function toggleExerciseSolution(exId) {
+      const ex = CHAPTER_EXERCISES.find(item => item.id === exId);
+      const fbEl = document.getElementById(`feedback-${exId}`);
+      if (!ex || !fbEl) return;
+
+      fbEl.classList.remove('hidden');
+      fbEl.className = 'p-3.5 rounded-xl border bg-blue-50 border-blue-200 text-blue-950 text-xs sm:text-sm leading-relaxed';
+      fbEl.innerHTML = `
+        <div class="font-extrabold mb-1">Gabarito Comentado:</div>
+        <div><strong>Resposta:</strong> ${escapeHtml(ex.expectedDisplay)}</div>
+        <div class="mt-1">${escapeHtml(ex.commentary)}</div>
+      `;
+    }
+
+    function updateExercisesProgressText() {
+      const doneCount = Object.values(state.completedExercises).filter(Boolean).length;
+      const el = document.getElementById('exercisesScoreText');
+      if (el) el.textContent = `${doneCount} / ${CHAPTER_EXERCISES.length} concluídas`;
+    }
+
+    function generateNewPracticeQuestion() {
+      // Pick an element between Z=3 and Z=38 for clear high-school practice
+      const z = Math.floor(Math.random() * 36) + 3;
+      const el = ELEMENTS_DATA.find(item => item.z === z);
+      const cfg = getPaulingConfigForZ(z);
+      const highestN = Math.max(...cfg.terms.map(t => t.n));
+
+      state.generatedQuestion = {
+        z,
+        sym: el.sym,
+        name: el.name,
+        config: cfg.text,
+        shells: highestN
+      };
+
+      const container = document.getElementById('generatedQuestionContainer');
+      container.classList.remove('hidden');
+      container.innerHTML = `
+        <div class="bg-indigo-50/70 border-2 border-indigo-300 rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-800">Questão Gerada de Revisão</span>
+            <button type="button" onclick="generateNewPracticeQuestion()" class="text-xs font-bold text-indigo-700 underline cursor-pointer">Sortear Outra</button>
+          </div>
+          <p class="text-sm font-bold text-slate-900">
+            Considere o átomo neutro de <strong>${escapeHtml(el.name)} (${escapeHtml(el.sym)})</strong> com número atômico <strong>Z = ${el.z}</strong>.
+            Qual é a distribuição eletrônica segundo o Diagrama de Linus Pauling e quantos níveis de energia (camadas) ele possui?
+          </p>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input
+              id="genQuestionInput"
+              type="text"
+              placeholder="Ex.: ${escapeHtml(cfg.text)} • ${highestN} camadas"
+              class="flex-1 rounded-xl border border-indigo-300 bg-white px-3.5 py-2 text-sm text-slate-900 focus:ring-2 focus:ring-indigo-500 outline-none"
+            />
+            <button
+              type="button"
+              onclick="checkGeneratedQuestion()"
+              class="px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white cursor-pointer"
+            >
+              Verificar
+            </button>
+          </div>
+          <div id="genQuestionFeedback" class="hidden p-3 rounded-xl bg-white border border-indigo-200 text-xs sm:text-sm text-slate-800"></div>
+        </div>
+      `;
+    }
+
+    function checkGeneratedQuestion() {
+      const q = state.generatedQuestion;
+      const inputEl = document.getElementById('genQuestionInput');
+      const fbEl = document.getElementById('genQuestionFeedback');
+      if (!q || !inputEl || !fbEl) return;
+
+      const userNorm = normalizeConfigString(inputEl.value);
+      const expectedNorm = normalizeConfigString(q.config);
+      const matched = userNorm.includes(expectedNorm);
+      if (!q.verificada) {
+        q.verificada = true;
+        state.generatedStats.tentativas += 1;
+        if (matched) state.generatedStats.acertos += 1;
+        registrarResposta(`Questão gerada (${q.sym}, Z = ${q.z}): "${inputEl.value.trim() || '(em branco)'}" · ${matched ? 'correta' : 'revisar'}`);
+      }
+
+      fbEl.classList.remove('hidden');
+      fbEl.innerHTML = `
+        <div class="font-extrabold ${matched ? 'text-emerald-700' : 'text-indigo-900'}">
+          ${matched ? '✓ Excelente! Distribuição correta!' : 'Gabarito da questão gerada:'}
+        </div>
+        <div class="mt-1"><strong>Distribuição (Z = ${q.z}, ${q.name} — ${q.sym}):</strong> <code>${escapeHtml(q.config)}</code></div>
+        <div><strong>Níveis de energia (camadas):</strong> ${q.shells} camada(s).</div>
+      `;
+    }
+
+    // =====================================================================
+    // 9. TAB 4: RELATÓRIO DA PARTIDA (autoavaliação fica no kit GEPTEC)
+    // =====================================================================
+    function textoDesempenho() {
+      if (state.executionMode === 'professor') {
+        return state.professorConfig.groups
+          .map(g => `  - ${g.name}: ${g.score} pts | ${g.validDistributions} distribuições válidas | ${g.elementsFound} elementos | ${g.roundsPlayed}/${state.professorConfig.minRounds} rodada(s)`)
+          .join('\n');
+      }
+      return `  - Rodadas jogadas: ${state.soloStats.rounds} | Acertos completos: ${state.soloStats.correct} | Pontuação: ${state.soloStats.points} pts`;
+    }
+
+    function buildSelfEvaluationReportString() {
+      const doneEx = Object.values(state.completedExercises).filter(Boolean).length;
+      const modeLabel = state.executionMode === 'professor' ? 'Modo Professor (Grupos)' : 'Modo Estudante Solo';
+      const hist = state.history.length
+        ? state.history.slice().reverse().map(h => `  - Rodada #${h.roundNum} • ${h.actor} • termo ${h.term} • ${h.userConfig} • ${h.elementLabel} • ${h.passed ? 'correto' : 'revisar'}`).join('\n')
+        : '  - Nenhuma rodada validada.';
+      return [
+        '============================================================',
+        'RELATÓRIO DA PARTIDA — DADOS PAULING (DISTRIBUIÇÃO ELETRÔNICA)',
+        'GEPTEC · IFAL Campus Batalha',
+        'Referência: Nascimento & Viana (DOI: 10.31692/978-85-85074-05-0.1-15)',
+        '============================================================',
+        `Data: ${new Date().toLocaleString('pt-BR')}`,
+        `Modo de Execução: ${modeLabel}`,
+        '',
+        '[1] DESEMPENHO NO JOGO',
+        textoDesempenho(),
+        '',
+        '[2] QUESTÕES',
+        `  - Questões do capítulo corretas: ${doneEx} de ${CHAPTER_EXERCISES.length}`,
+        `  - Questões geradas: ${state.generatedStats.acertos} acerto(s) em ${state.generatedStats.tentativas}`,
+        '',
+        '[3] HISTÓRICO DE RODADAS',
+        hist,
+        '============================================================'
+      ].join('\n');
+    }
+
+    function generateSelfEvaluationSummary() {
+      const reportStr = buildSelfEvaluationReportString();
+      const card = document.getElementById('selfEvalReportCard');
+      const textEl = document.getElementById('selfEvalSummaryText');
+      if (card && textEl) {
+        textEl.textContent = reportStr;
+        card.classList.remove('hidden');
+        card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
+    function copySelfEvalSummary() {
+      const reportStr = buildSelfEvaluationReportString();
+      const textEl = document.getElementById('selfEvalSummaryText');
+      if (textEl) textEl.textContent = reportStr;
+      document.getElementById('selfEvalReportCard')?.classList.remove('hidden');
+
+      const tempArea = document.createElement('textarea');
+      tempArea.value = reportStr;
+      tempArea.setAttribute('readonly', '');
+      tempArea.style.position = 'absolute';
+      tempArea.style.left = '-9999px';
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      try {
+        document.execCommand('copy');
+        showStatusBanner('Resumo de autoavaliação copiado para a área de transferência!', 'success');
+      } catch (e) {
+        showStatusBanner('Não foi possível copiar automaticamente. Selecione o texto do resumo e copie.', 'info');
+      }
+      document.body.removeChild(tempArea);
+    }
+
+    function downloadSelfEvalReport() {
+      const reportStr = buildSelfEvaluationReportString();
+      const blob = new Blob([reportStr], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'autoavaliacao-dados-pauling.txt';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+      showStatusBanner('Relatório de autoavaliação baixado como autoavaliacao-dados-pauling.txt.', 'success');
+    }
+
+    // =====================================================================
+    // 10. UTILITY: SAFE HTML ESCAPING
+    // =====================================================================
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // =====================================================================
+    // 11. GEPTEC · IFAL BATALHA: respostas, progresso salvo por aluno, regras e autoavaliação
+    // =====================================================================
+    function registrarResposta(texto) {
+      state.respostas.push(texto);
+      if (state.respostas.length > 200) state.respostas.shift();
+      salvarProgresso();
+    }
+
+    function salvarProgresso() {
+      if (window.GEPTEC_AUTH) GEPTEC_AUTH.salvarProgresso('dadospauling');
+    }
+
+    if (window.GEPTEC_AUTH) GEPTEC_AUTH.progresso('dadospauling', {
+      obter: () => ({
+        soloStats: state.soloStats,
+        history: state.history.slice(0, 100),
+        completedExercises: state.completedExercises,
+        generatedStats: state.generatedStats,
+        respostas: state.respostas
+      }),
+      aplicar: dados => {
+        if (!dados) return;
+        if (dados.soloStats) state.soloStats = Object.assign({ rounds: 0, correct: 0, points: 0 }, dados.soloStats);
+        if (Array.isArray(dados.history)) state.history = dados.history;
+        if (dados.completedExercises) state.completedExercises = dados.completedExercises;
+        if (dados.generatedStats) state.generatedStats = Object.assign({ tentativas: 0, acertos: 0 }, dados.generatedStats);
+        if (Array.isArray(dados.respostas)) state.respostas = dados.respostas;
+        renderHistoryLog();
+        renderChapterExercises();
+        CHAPTER_EXERCISES.forEach(ex => {
+          if (!(ex.id in state.completedExercises)) return;
+          const ok = state.completedExercises[ex.id];
+          const badge = document.getElementById(`badge-${ex.id}`);
+          if (badge && !ok) { badge.className = 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900'; badge.textContent = 'Revisar'; }
+        });
+        updateRoundUI();
+      }
+    });
+
+    if (window.GEPTEC) GEPTEC.init({
+      jogo: 'Dados Pauling',
+      subtitulo: 'Dados Pauling · Distribuição Eletrônica',
+      linhas: [[1, 'Tecnologias Educacionais e Jogos'], [4, 'Recursos Didáticos e Inovação Pedagógica']],
+      cor: '#0F172A', corTexto: '#FFFFFF', corTitulo: '#1E3A8A', corSuave: '#F1F5F9',
+      fonte: "Inter, system-ui, sans-serif", fonteTitulo: "Inter, system-ui, sans-serif",
+      regras: {
+        titulo: '🎲 Regras do Dados Pauling',
+        rotuloBotao: 'Regras',
+        lembrar: 'dadospauling_regras',
+        intro: 'Seis dados de seis faces para montar a <b>distribuição eletrônica</b> pelo Diagrama de Linus Pauling e descobrir o <b>elemento químico</b>. Baseado no Cap. 01 de Nascimento &amp; Viana e em Peruzzo &amp; Canto (2006).',
+        blocos: [
+          { t: '🎯 Objetivo', html: '<ul><li>Formar o termo sorteado (ex.: <b>3s²</b>), fazer a distribuição até ele, somar os elétrons (Z) e achar o elemento.</li><li>O intuito não é só vencer, mas <b>aprender mais</b>.</li></ul>' },
+          { t: '👥 Em sala (Modo Professor)', html: '<ul><li>40 alunos: 8 grupos de 5 ou 10 de 4 · 30: 6 de 5 ou 10 de 3 · 20: 4 de 5 ou 10 de 2 · 10: 2 de 5 ou 5 de 2.</li><li>Cada grupo indica um <b>líder</b>; a ordem sai no "zerinho ou um" ou por numeração.</li><li>Cada grupo joga no mínimo <b>5 rodadas</b>.</li></ul>' },
+          { t: '🎲 Dados 01 e 02', html: '<ol><li><b>Dado 01</b> (nível n): faces 1, 2|7, 3, 4, 5, 6. Na face dupla, o líder escolhe 2 ou 7. K=2, L=8, M=18, N=32, O=32, P=18, Q=8 e⁻.</li><li><b>Dado 02</b> (subnível): s (azul), p (vermelho), d (verde), f (laranja) e duas faces <b>Escolha</b>. Se o subnível não existe no nível (ex.: 3f), <b>jogue de novo</b>.</li></ol>' },
+          { t: '🔢 Dados 03 a 06 (elétrons)', html: '<ul><li><b>Dado 03</b> s: 1 ou 2 e⁻.</li><li><b>Dado 04</b> p: 1 a 6 e⁻.</li><li><b>Dado 05</b> d: 1, 2–3, 4–5, 6–7, 8–9, 10.</li><li><b>Dado 06</b> f: 1–3, 4–6, 7–9, 10–12, 13–14 e Escolha.</li><li>Nas faces com vários valores, o jogador escolhe um.</li></ul>' },
+          { t: '🏆 Pontos', wide: true, html: '<p>Distribuição e elemento corretos: <b>+10</b>. Só um dos dois: <b>+5</b>. Ganham as equipes que formarem mais distribuições e acharem mais elementos corretos. No fim, faça a <b>📝 Autoavaliação</b> e envie ao professor.</p>' }
+        ],
+        botao: 'Entendi, vamos rolar os dados! 🎲'
+      },
+      onAceite: () => showStatusBanner('Regras combinadas! Comece rolando o Dado 01.', 'success'),
+      itens: [
+        'Consigo ler e aplicar o Diagrama de Linus Pauling na ordem energética correta das setas.',
+        'Compreendo a relação entre o número quântico principal (n), as camadas (K a Q) e os subníveis (s, p, d, f).',
+        'Sei quantos elétrons cabem em cada subnível (s=2, p=6, d=10, f=14) e reconheço subníveis que não existem num nível.',
+        'Sei somar os elétrons distribuídos e identificar o elemento químico na Tabela Periódica.',
+        'Sei descobrir quantos níveis de energia (camadas) um átomo tem pela sua distribuição.',
+        'O jogo Dados Pauling me ajudou a fixar o conteúdo de distribuição eletrônica.',
+        'Joguei com atenção e colaborei com meu grupo.'
+      ],
+      perguntaAprendi: 'O que você aprendeu sobre distribuição eletrônica e o que quer revisar?',
+      semDados: () => (state.history.length || Object.keys(state.completedExercises).length) ? '' : 'Você ainda não validou nenhuma rodada nem respondeu questões. Se puder, jogue um pouco antes de se autoavaliar!',
+      stats: () => {
+        const doneEx = Object.values(state.completedExercises).filter(Boolean).length;
+        const s = state.soloStats;
+        const base = [
+          ['Modo', state.executionMode === 'professor' ? 'Professor (grupos)' : 'Estudante (solo)'],
+          ['Rodadas (solo)', s.rounds],
+          ['Acertos completos (solo)', `${s.correct}${s.rounds ? ` (${Math.round(s.correct / s.rounds * 100)}%)` : ''}`],
+          ['Pontos (solo)', s.points],
+          ['Questões do capítulo', `${doneEx} de ${CHAPTER_EXERCISES.length}`],
+          ['Questões geradas', `${state.generatedStats.acertos} de ${state.generatedStats.tentativas}`]
+        ];
+        if (state.executionMode === 'professor') {
+          state.professorConfig.groups.forEach(g => base.push([g.name, `${g.score} pts · ${g.roundsPlayed} rodada(s)`]));
+        }
+        return base;
+      },
+      detalhe: () => state.history.length
+        ? state.history.slice(0, 20).map(h => `#${h.roundNum} ${h.term} → ${h.elementLabel} (${h.passed ? 'ok' : 'revisar'})`).join('; ')
+        : 'nenhuma rodada validada',
+      respostas: () => state.respostas
+    });
+  </script>
+</body>
+</html>
