@@ -39,6 +39,9 @@ export async function montar(el, ctx, params){
           <b>🍎 RA no iPhone/iPad</b><small>${cap.quicklook ? "Abre no AR Quick Look (Safari)." : cap.ios ? "Atualize o iOS e use o Safari." : "Só em iPhone/iPad com Safari."}</small></button>
         <button type="button" class="modo" id="raCam" ${cap.camera && cap.webgl ? "" : "disabled"}>
           <b>📷 Câmera sobreposta</b><small>${cap.camera ? "O modelo aparece sobre a câmera, mas <u>não</u> fica preso ao ambiente." : "Sem acesso à câmera neste navegador."}</small></button>
+        <button type="button" class="modo" id="raCartao" ${cap.camera && cap.webgl ? "" : "disabled"}>
+          <b>🃏 Cartão impresso</b><small>${cap.camera ? "Aponte a câmera para o cartão: a molécula aparece em pé sobre ele." : "Sem acesso à câmera neste navegador."}</small></button>
+        <button type="button" class="btn peq" id="raImpCartao">🖨️ Imprimir o cartão desta molécula</button>
         <a class="modo" id="raRV" href="#/rv/${esc(ini)}"><b>🥽 Óculos de RV (VR Box)</b><small>Abre o modo Realidade Virtual: tela dividida para óculos de celular.</small></a>
         <button type="button" class="modo" id="ra3D" ${cap.webgl ? "" : "disabled"}>
           <b>🧊 3D na tela</b><small>${cap.webgl ? "Funciona em qualquer aparelho com WebGL." : "WebGL indisponível: use a descrição em texto."}</small></button>
@@ -64,7 +67,7 @@ export async function montar(el, ctx, params){
   </div>`;
 
   const { Visor, descricao } = await import("./visor3d.js");
-  let visor = null, stream = null, sessaoXR = null;
+  let visor = null, stream = null, sessaoXR = null, leitor = null;
   if (cap.webgl) { visor = new Visor($("#raVisor"), { autoGirar: true }); ligarControles($("#raCtrl"), visor, { G }); }
   const modo = (txt, cls = "") => { $("#raModo").innerHTML = `Modo atual: <b>${txt}</b>`; $("#raModo").className = "modo-atual " + cls; };
   const mol = () => ctx.molecula($("#raMol").value);
@@ -95,6 +98,17 @@ export async function montar(el, ctx, params){
       G.registrar("ra", { real: false });
     } catch (e) { msgErro(new Error("Não foi possível abrir a câmera: " + (e.name === "NotAllowedError" ? "permissão negada." : e.message))); }
   });
+  $("#raCartao").addEventListener("click", async () => {
+    try {
+      const { abrirLeitor } = await import("./marcador.js?v=20261210h");
+      pararCamera();
+      leitor = await abrirLeitor(ctx, { G });
+    } catch (e) { msgErro(new Error("Não foi possível abrir o leitor de cartões: " + e.message)); }
+  });
+  $("#raImpCartao").addEventListener("click", async () => {
+    const { mostrarCartao } = await import("./marcador.js?v=20261210h");
+    mostrarCartao(mol());
+  });
   $("#raQL").addEventListener("click", async () => {
     if (!visor) return;
     try {
@@ -117,7 +131,7 @@ export async function montar(el, ctx, params){
       G.registrar("ra", { real: true });
     } catch (e) { msgErro(new Error("Não foi possível iniciar a RA: " + (e.message || e))); }
   });
-  return { desmontar(){ pararCamera(); if (sessaoXR) sessaoXR.end().catch(() => {}); if (visor) visor.destruir(); } };
+  return { desmontar(){ pararCamera(); if (leitor) leitor.fechar(); if (sessaoXR) sessaoXR.end().catch(() => {}); if (visor) visor.destruir(); } };
 }
 
 /* ---------- sessão WebXR (immersive-ar + hit-test + dom-overlay) ---------- */

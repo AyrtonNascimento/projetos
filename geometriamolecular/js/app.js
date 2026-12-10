@@ -77,9 +77,10 @@ async function trocarNivel(){
 const ROTAS = {
   inicio: () => ({ montar: montarInicio }),
   sobre: () => ({ montar: montarSobre }),
-  ra: () => import("./ra.js"),
+  ra: () => import("./ra.js?v=20261210h"),
   rv: () => import("./rv.js?v=20261210f"),
   cartoes: () => import("./cartoes.js?v=20261210g"),
+  "cartoes-ra": () => import("./cartoesra.js?v=20261210h"),
   laboratorio: () => import("./lab.js"),
   construtor: () => import("./construtor.js"),
   biblioteca: () => import("./biblioteca.js"),
@@ -150,6 +151,7 @@ function montarInicio(el){
       <a class="amb" href="#/biblioteca"><span class="amb-ic" aria-hidden="true">📐</span><h3>Biblioteca de geometrias</h3><p>As 12 formas, comparadas lado a lado.</p></a>
       <a class="amb" href="#/salas"><span class="amb-ic" aria-hidden="true">👥</span><h3>Salas ao vivo</h3><p>Entre com o código da sala ou, se for professor(a), seja o host.</p></a>
       <a class="amb" href="#/rv"><span class="amb-ic" aria-hidden="true">🥽</span><h3>Realidade Virtual</h3><p>Veja a molécula ao seu redor com óculos VR Box ou Cardboard.</p></a>
+      <a class="amb" href="#/cartoes-ra"><span class="amb-ic" aria-hidden="true">🃏</span><h3>Cartões de RA</h3><p>Aponte a câmera para o cartão impresso e a molécula 3D aparece em cima dele.</p></a>
       <a class="amb" href="#/cartoes"><span class="amb-ic" aria-hidden="true">🔳</span><h3>Cartões com QR Code</h3><p>Imprima um cartão por molécula: o celular lê o código e abre em RA ou RV.</p></a>
     </div>
 
