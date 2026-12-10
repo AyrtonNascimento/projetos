@@ -8,7 +8,7 @@
 <link rel="icon" href="geptec-circulo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="geptec-site.css?v=20261209b">
+<link rel="stylesheet" href="geptec-site.css?v=20261210a">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
 </head>
 <body>
@@ -286,9 +286,12 @@ const rotuloPonta = { id: "rotuloPonta", afterDatasetsDraw(ch) {
   ch.getDatasetMeta(0).data.forEach((bar, i) => { const v = ch.data.datasets[0].data[i]; ctx.fillText(String(v), bar.x + 6, bar.y); });
   ctx.restore();
 } };
+/* no celular, rótulos longos do eixo viram 2–3 linhas em vez de serem cortados */
+const quebra = (s, n) => { const out = []; let lin = ""; String(s).split(" ").forEach((w) => { if (lin && (lin + " " + w).length > n) { out.push(lin); lin = w; } else lin = lin ? lin + " " + w : w; }); if (lin) out.push(lin); return out; };
+function rotuloEixoY(v) { const l = this.getLabelForValue(v); return innerWidth < 600 ? quebra(l, 15) : l; }
 const eixos = (horiz) => ({
   x: { grid: { display: !!horiz, color: GRADE }, border: { display: false }, ticks: horiz ? { precision: 0 } : {}, beginAtZero: true, grace: horiz ? "12%" : 0 },
-  y: { grid: { display: !horiz, color: GRADE }, border: { display: false }, ticks: horiz ? { autoSkip: false } : { precision: 0 }, beginAtZero: true },
+  y: { grid: { display: !horiz, color: GRADE }, border: { display: false }, ticks: horiz ? { autoSkip: false, callback: rotuloEixoY } : { precision: 0 }, beginAtZero: true },
 });
 const graficos = {}, tabelas = {}, modoTabela = {};
 function montar(chave, cfg, tabela, vazioMsg) {

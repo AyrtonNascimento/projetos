@@ -160,3 +160,19 @@ footer.rod a{color:#fff}
 .jogo h3{margin:0;font-size:1.15rem;color:var(--navy)}
 .jogo p{margin:0;font-size:.92rem;color:#38424e}
 .jogo .btn{margin-top:auto;align-self:flex-start}
+/* ===== Celular: nada pode passar da largura da tela ===== */
+img,video,canvas,iframe{max-width:100%}
+.hero .wrap>*{min-width:0}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .logo{width:100%;height:auto;box-sizing:border-box;padding:12px}}
+@media(max-width:760px){
+  .inst .wrap{gap:6px 12px}
+  .inst nav{overflow:visible;flex-wrap:wrap;gap:2px;justify-content:flex-start}
+  .inst nav a{padding:6px 9px;font-size:.85rem}
+  .inst .menu{display:contents!important}.inst .submenu{display:none!important}
+  .selo{white-space:normal;line-height:1.25}
+  .hero{padding:30px 0 34px}
+  .hero p{font-size:.98rem}
+  .hero .acoes>*{flex:1 1 100%;text-align:center;justify-content:center}
+}
+.filtros select,.filtros input{max-width:100%;min-width:0}
+@media(max-width:600px){.filtros{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 10px}.filtros select,.filtros input{width:100%;box-sizing:border-box}.filtros input[type=search]{grid-column:1/-1}.ch.baixo{height:520px}}

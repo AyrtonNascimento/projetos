@@ -50,6 +50,7 @@ button,select,input{font-family:inherit}
 .card p.d{margin:0 0 10px;font-size:.8rem;color:var(--text-secondary);font-weight:700}
 .c12{grid-column:span 12}.c8{grid-column:span 8}.c6{grid-column:span 6}.c4{grid-column:span 4}
 @media(max-width:1000px){.c8,.c6,.c4{grid-column:span 12}}
+@media(max-width:600px){.wrap{padding:10px}.inst{padding:8px 12px}.inst img{height:44px}.bar{gap:8px}.bar select,.bar input[type=search]{flex:1 1 140px;min-width:0;max-width:100%}.kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.kpi{padding:10px 12px}.kpi b{font-size:1.6rem}.card{padding:12px}.tbl{max-height:70vh}}
 .ch{position:relative;height:280px}
 .ch.tall{height:420px}
 .cloud{position:relative;height:320px}
@@ -69,6 +70,7 @@ tr.novo{animation:flash 3s ease-out}
 .toast.on{transform:none}
 /* login */
 .login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:#0a1f3d}
+.login[hidden],#painel[hidden]{display:none}
 .login form{width:min(420px,100%);background:#fff;border-radius:20px;padding:24px}
 .login h1{margin:8px 0 4px;color:var(--navy);text-align:center;font-size:1.4rem}
 .login p{margin:0 0 14px;text-align:center;color:var(--text-secondary);font-weight:700;font-size:.9rem}
@@ -260,6 +262,11 @@ const eixoY = (extra = {}) => ({ beginAtZero: true, grid: { color: css("--line")
 const eixoX = (extra = {}) => ({ grid: { display: false }, border: { color: css("--line") }, ...extra });
 const barra = (cor) => ({ backgroundColor: cor, borderRadius: 4, borderSkipped: "start", maxBarThickness: 34, categoryPercentage: .8, barPercentage: .9 });
 
+/* no celular, rótulos longos do eixo Y viram até 3 linhas curtas (em vez de espremer o gráfico) */
+const CEL = () => innerWidth < 600;
+function quebraRot(s, n){ const out = []; let lin = ""; String(s).split(" ").forEach(w => { if (lin && (lin + " " + w).length > n){ out.push(lin); lin = w; } else lin = lin ? lin + " " + w : w; }); if (lin) out.push(lin); if (out.length > 3){ out.length = 3; out[2] = out[2].slice(0, n - 1) + "…"; } return out; }
+function rotY(v){ const l = this.getLabelForValue(v); return CEL() ? quebraRot(l, 18) : l; }
+
 function barrasSimples(id, rotulos, valores, { horizontal = false, rotuloValor = "Alunos", cor = SERIES[0], max } = {}){
   const valEixo = horizontal ? eixoX : eixoY, catEixo = horizontal ? eixoY : eixoX;
   grafico(id, {
@@ -269,7 +276,7 @@ function barrasSimples(id, rotulos, valores, { horizontal = false, rotuloValor =
       indexAxis: horizontal ? "y" : "x",
       plugins: { legend: { display: false } },
       scales: horizontal
-        ? { x: { ...eixoY(), ...(max ? { max } : {}) }, y: { grid: { display: false }, border: { display: false }, ticks: { autoSkip: false } } }
+        ? { x: { ...eixoY(), ...(max ? { max } : {}) }, y: { grid: { display: false }, border: { display: false }, ticks: { autoSkip: false, callback: rotY } } }
         : { x: eixoX(), y: { ...eixoY(), ...(max ? { max } : {}) } }
     }
   });
@@ -408,7 +415,7 @@ function render(){
   // itens
   const itens = D.itens.slice().sort((a,b) => a.atividade.localeCompare(b.atividade));
   const variosJogos = new Set(itens.map(i => i.atividade)).size > 1;
-  $("boxItens").style.height = Math.max(280, itens.length * 30 + 60) + "px";
+  $("boxItens").style.height = Math.max(280, itens.length * (CEL() ? 54 : 30) + 60) + "px";
   const curto = t => t.length > 70 ? t.slice(0, 68) + "…" : t;
   grafico("gItens", {
     type: "bar",
@@ -421,7 +428,7 @@ function render(){
     options: { indexAxis: "y",
       plugins: { legend: { display: variosJogos, position: "top", align: "start", labels: { boxWidth: 12, boxHeight: 12, useBorderRadius: true, borderRadius: 3 } },
         tooltip: { callbacks: { title: c => itens[c[0].dataIndex].item, label: c => ` Média ${fmtM(c.raw)} · ${itens[c.dataIndex].n} respostas` } } },
-      scales: { x: { ...eixoY(), min: 0, max: 5, ticks: { stepSize: 1 } }, y: { grid: { display: false }, border: { display: false }, ticks: { autoSkip: false, font: { size: 11 } } } } }
+      scales: { x: { ...eixoY(), min: 0, max: 5, ticks: { stepSize: 1 } }, y: { grid: { display: false }, border: { display: false }, ticks: { autoSkip: false, font: { size: 11 }, callback: rotY } } } }
   });
   $("dItens").textContent = variosJogos ? "Nota média (1 a 5) em cada item, com a cor de cada jogo. Escolha um jogo no filtro para ver só os itens dele." : "Nota média (1 a 5) que os alunos deram a si mesmos em cada item";
 

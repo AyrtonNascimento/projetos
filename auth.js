@@ -77,6 +77,8 @@ const CSS = `
   border-radius:999px;padding:6px 6px 6px 14px;box-shadow:0 6px 18px rgba(0,0,0,.25);font:800 .85rem 'Nunito','Segoe UI',system-ui,sans-serif}
 .ga-user button,.ga-user a{text-decoration:none;border:0;border-radius:999px;padding:6px 12px;background:#eef2f6;color:#0d3b66;font-weight:800;font-size:.8rem;font-family:inherit;cursor:pointer}
 .ga-user button:hover,.ga-user a:hover{background:#dde4ec}
+@media(max-width:600px){.ga-user{right:8px;bottom:8px;padding:4px 4px 4px 10px;font-size:.78rem;gap:5px}.ga-user button,.ga-user a{padding:5px 9px}}
+body.ga-com-barra::after{content:"";display:block;height:64px}
 @media print{.ga-user{display:none}}
 `;
 
@@ -96,8 +98,11 @@ async function chamar(nome, corpo){
 
 function logo(nome){ return new URL(nome, location.href).href; }
 
+let cssPosto = false;
+function garantirCss(){ if (cssPosto) return; cssPosto = true; const st = document.createElement("style"); st.textContent = CSS; document.head.appendChild(st); }
+
 function montar(){
-  const st = document.createElement("style"); st.textContent = CSS; document.head.appendChild(st);
+  garantirCss();
   ov = document.createElement("div");
   ov.className = "ga-ov"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.setAttribute("aria-labelledby", "gaTitulo");
   ov.innerHTML = `
@@ -281,7 +286,7 @@ function montar(){
 function mostrarLogin(){
   if (!ov) montar();
   ov.hidden = false; document.documentElement.style.overflow = "hidden";
-  if (chip) chip.hidden = true;
+  if (chip) { chip.hidden = true; document.body.classList.remove("ga-com-barra"); }
   setTimeout(() => { const i = document.getElementById("gaLEmail"); if (i) i.focus(); }, 60);
 }
 
@@ -289,11 +294,12 @@ function entrou(u){
   usuario = u; window.GEPTEC_AUTH.usuario = u;
   if (window.GEPTEC_A11Y) GEPTEC_A11Y.doUsuario(u); // adaptações salvas na conta valem em qualquer aparelho
   if (ov){ ov.hidden = true; document.documentElement.style.overflow = ""; }
+  garantirCss();
   if (!chip){
     chip = document.createElement("div"); chip.className = "ga-user";
     document.body.appendChild(chip);
   }
-  chip.hidden = false;
+  chip.hidden = false; document.body.classList.add("ga-com-barra");
   chip.innerHTML = `<span>👤 ${esc(u.nome.split(" ")[0])}</span>${u.admin ? `<a href="${new URL("admin/", BASE).href}">📊 Painel</a>` : ""}<button type="button" id="gaSair">Sair</button>`;
   document.getElementById("gaSair").onclick = sair;
   const fila = espera; espera = [];

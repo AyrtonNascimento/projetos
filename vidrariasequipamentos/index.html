@@ -314,7 +314,7 @@ main{max-width:1320px;margin:0 auto;padding:1rem 1.25rem 3rem;width:100%;flex:1}
 .ranking div{display:flex;justify-content:space-between;padding:.5rem .8rem;border-bottom:1.5px dashed var(--line);font-weight:600}
 
 /* ============ TOAST / CONFETE ============ */
-.toast-wrap{position:fixed;bottom:1.2rem;right:1.2rem;z-index:300;display:grid;gap:.5rem}
+.toast-wrap{position:fixed;bottom:4.6rem;right:1.2rem;z-index:300;display:grid;gap:.5rem}
 .toast{background:var(--ink);color:#fff;border-radius:14px;padding:.7rem 1rem;font-weight:700;box-shadow:0 4px 0 var(--teal);animation:toastIn .35s cubic-bezier(.3,1.5,.5,1);display:flex;gap:.6rem;align-items:center}
 .toast b{color:var(--sun)}
 @keyframes toastIn{from{transform:translateY(20px) scale(.9);opacity:0}}
@@ -342,6 +342,10 @@ footer{border-top:2px solid var(--ink);background:#fff;padding:1.2rem;text-align
   .specs{grid-template-columns:1fr}
   .mtab{padding:.45rem .6rem;font-size:.8rem}
   .modal-head h2{font-size:1.2rem}
+  .explore-bar{grid-template-columns:minmax(0,1fr)}.explore-bar>*{min-width:0}
+  .progress-line .lbl{white-space:normal}.pbar{min-width:0;flex-basis:100%}
+  .panel{padding:1rem}
+  .hero{grid-template-columns:minmax(0,1fr)}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -513,7 +517,7 @@ footer{border-top:2px solid var(--ink);background:#fff;padding:1.2rem;text-align
 <div class="toast-wrap" id="toasts"></div>
 
 <script src="../acessibilidade.js?v=2"></script>
-<script src="../auth.js?v=4"></script>
+<script src="../auth.js?v=5"></script>
 <script src="geptec-kit.js?v=20261209c"></script>
 <script>
 /* =========================================================

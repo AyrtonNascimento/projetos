@@ -106,6 +106,7 @@ button:focus-visible, select:focus-visible, .cell:focus-visible{outline:3px soli
 .cell .minus{position:absolute; bottom:-9px; right:-9px; width:22px; height:22px; border-radius:50%; background:#fff; border:2px solid var(--c); color:var(--c); font-weight:900; font-size:.9rem; line-height:16px; text-align:center; display:none}
 .cell.partial .minus, .cell.full .minus{display:block}
 .locked .cell .minus{display:none !important}
+@media (pointer:coarse){ .cell .minus{width:30px; height:30px; line-height:24px; font-size:1.15rem; bottom:-13px; right:-13px} }
 .cell.partial{background:var(--cbg)}
 .cell.full{background:var(--c); }
 .cell.full .lbl, .cell.full .cnt{color:#fff}
@@ -294,7 +295,9 @@ footer{color:#8ea3c0; text-align:center; font-size:.82rem; font-weight:700; marg
   .tile{width:100%}
   .qrow{grid-template-columns:1fr}
   .prof img{height:80px}
-  .score .stat{min-width:64px; padding:5px 8px}
+  .score{flex-wrap:wrap; justify-content:center; width:100%}
+  .score .stat{min-width:0; flex:1 1 28%; padding:5px 8px}
+  .score .txt-btn{flex:1 1 auto}
 }
 
 /* ---------- Faixa institucional (IFAL + GEPTEC) ---------- */
@@ -422,7 +425,7 @@ footer .partners{display:block; margin-top:4px; color:#b9c8de}
         <h2>Diagrama de Linus Pauling</h2>
         <div class="legend"><span class="s">s · 2</span><span class="p">p · 6</span><span class="d">d · 10</span><span class="f">f · 14</span></div>
       </div>
-      <p class="howto">Clique no subnível para <b>adicionar</b> um elétron · <kbd>botão direito</kbd> ou <b>−</b> para remover · siga as setas do diagrama</p>
+      <p class="howto">Toque ou clique no subnível para <b>adicionar</b> um elétron · toque no <b>−</b> (ou <kbd>botão direito</kbd>) para remover · siga as setas do diagrama</p>
 
       <div class="diagram-fit" id="diagramFit">
         <div class="diagram" id="diagram"><svg id="arrows" aria-hidden="true"></svg></div>
@@ -686,7 +689,7 @@ footer .partners{display:block; margin-top:4px; color:#b9c8de}
 </div>
 
 <script src="../acessibilidade.js?v=2"></script>
-<script src="../auth.js?v=4"></script>
+<script src="../auth.js?v=5"></script>
 <script>
 /* =========================================================
    DADOS
