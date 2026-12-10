@@ -1,0 +1,173 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/montserrat';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------- Tokens da marca ---------- */
+:root {
+  --marinho: #102b50;
+  --azul: #2475c7;
+  --turquesa: #55d6d0;
+  --destaque: #ffb84d;
+
+  /* Superfícies semânticas (modo claro) */
+  --fundo: #f3f6fa;
+  --superficie: #ffffff;
+  --superficie-2: #e8eef6;
+  --texto: #102b50;
+  --texto-suave: #4a5d78;
+  --borda: #d3dce8;
+  --primaria: #1f68b3; /* azul tecnológico escurecido p/ contraste AA em texto branco */
+  --primaria-texto: #ffffff;
+  --foco: #2475c7;
+  --erro: #b42318;
+  --sucesso: #146c43;
+}
+
+.dark {
+  --fundo: #0a1a31;
+  --superficie: #102b50;
+  --superficie-2: #173a66;
+  --texto: #f3f6fa;
+  --texto-suave: #b8c6da;
+  --borda: #2a4a75;
+  --primaria: #55d6d0;
+  --primaria-texto: #0a1a31;
+  --foco: #ffb84d;
+  --erro: #ff8a80;
+  --sucesso: #7ee2a8;
+}
+
+/* Alto contraste (sobrepõe claro/escuro) */
+.contraste {
+  --fundo: #000000;
+  --superficie: #000000;
+  --superficie-2: #111111;
+  --texto: #ffffff;
+  --texto-suave: #ffffff;
+  --borda: #ffffff;
+  --primaria: #ffff00;
+  --primaria-texto: #000000;
+  --foco: #00ffff;
+  --erro: #ff6b6b;
+  --sucesso: #00ff7f;
+  --turquesa: #00ffff;
+  --destaque: #ffff00;
+}
+.contraste a { text-decoration: underline; }
+
+@theme inline {
+  --color-marinho: var(--marinho);
+  --color-azul: var(--azul);
+  --color-turquesa: var(--turquesa);
+  --color-destaque: var(--destaque);
+  --color-fundo: var(--fundo);
+  --color-superficie: var(--superficie);
+  --color-superficie-2: var(--superficie-2);
+  --color-texto: var(--texto);
+  --color-texto-suave: var(--texto-suave);
+  --color-borda: var(--borda);
+  --color-primaria: var(--primaria);
+  --color-primaria-texto: var(--primaria-texto);
+  --color-erro: var(--erro);
+  --color-sucesso: var(--sucesso);
+  --font-titulo: 'Montserrat Variable', 'Poppins', system-ui, sans-serif;
+  --font-texto: 'Inter Variable', 'Open Sans', system-ui, sans-serif;
+}
+
+/* ---------- Base ---------- */
+html {
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: var(--font-texto);
+  line-height: 1.55;
+  overflow-x: hidden;
+}
+h1, h2, h3, h4 {
+  font-family: var(--font-titulo);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+[hidden] { display: none !important; }
+
+:focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Reduzir movimento: preferência do sistema OU escolha do usuário */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+.sem-movimento *, .sem-movimento *::before, .sem-movimento *::after {
+  animation: none !important; transition: none !important; scroll-behavior: auto !important;
+}
+
+/* ---------- Componentes reutilizáveis ---------- */
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 font-semibold min-h-11
+           transition-colors disabled:opacity-60 disabled:cursor-not-allowed;
+  }
+  /* usar junto com .btn:  className="btn btn-primario" */
+  .btn-primario { @apply bg-primaria text-primaria-texto hover:brightness-110; }
+  .btn-destaque { @apply bg-destaque text-marinho hover:brightness-105; }
+  .btn-secundario { @apply border-2 border-borda bg-superficie text-texto hover:bg-superficie-2; }
+  .btn-texto { @apply px-3 text-texto hover:bg-superficie-2; }
+
+  .campo { @apply flex flex-col gap-1.5 min-w-0; }
+  .rotulo { @apply text-sm font-semibold; }
+  .entrada {
+    @apply w-full min-h-11 rounded-xl border-2 border-borda bg-superficie px-3.5 py-2.5 text-base text-texto
+           placeholder:text-texto-suave/70 focus:border-primaria focus:outline-none;
+  }
+  .ajuda { @apply text-sm text-texto-suave; }
+  .erro-campo { @apply text-sm font-medium text-erro; }
+
+  .cartao { @apply rounded-2xl border border-borda bg-superficie p-5 sm:p-6; }
+  .container-app { @apply mx-auto w-full max-w-6xl px-4 sm:px-6; }
+}
+
+/* ---------- Texto das questões (Markdown + KaTeX) ---------- */
+.texto-questao { overflow-wrap: anywhere; }
+.texto-questao > * + * { margin-top: 0.75em; }
+.texto-questao strong { font-weight: 700; }
+.texto-questao ul { list-style: disc; padding-left: 1.4em; }
+.texto-questao ol { list-style: decimal; padding-left: 1.4em; }
+.texto-questao table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; font-size: 0.95em; }
+.texto-questao th, .texto-questao td { border: 1px solid var(--borda); padding: 0.35em 0.6em; text-align: left; vertical-align: top; }
+.texto-questao th { background: var(--superficie-2); font-weight: 700; }
+.texto-questao .formula-bloco { overflow-x: auto; overflow-y: hidden; padding: 0.25em 0; }
+.texto-questao .katex { font-size: 1.05em; }
+.texto-questao figure.img-questao { margin: 0.75em 0; }
+.texto-questao figure.img-questao img { max-width: 100%; height: auto; border-radius: 8px; background: #fff; }
+.texto-questao figcaption { font-size: 0.85em; color: var(--texto-suave); margin-top: 0.25em; }
+.texto-questao .img-faltando { color: var(--erro); font-weight: 600; }
+.texto-questao code { background: var(--superficie-2); padding: 0 0.3em; border-radius: 4px; }
+
+/* ---------- Folha de impressão (listas em PDF) ---------- */
+/* A folha é sempre clara, mesmo com tema escuro ou alto contraste na tela */
+.folha {
+  --texto: #102b50; --texto-suave: #4a5d78; --borda: #d3dce8; --superficie: #ffffff; --superficie-2: #eef2f7;
+  --erro: #b42318; --sucesso: #146c43;
+  color: var(--texto);
+  line-height: 1.45;
+}
+.folha .texto-questao figure.img-questao img { max-height: 90mm; width: auto; }
+
+@page {
+  size: A4;
+  margin: 15mm 14mm 16mm;
+  @bottom-right { content: "Página " counter(page) " de " counter(pages); font-family: 'Inter Variable', sans-serif; font-size: 8.5pt; color: #4a5d78; }
+}
+@media print {
+  html, body { background: #fff !important; }
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  #botao-acessibilidade, [data-sem-impressao] { display: none !important; }
+}

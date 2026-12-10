@@ -1,0 +1,11 @@
+node_modules
+dist
+.env
+.env.local
+.env.*.local
+*.log
+# PDFs de terceiros: não versionar
+quimicapdf/
+
+*.tsbuildinfo
+# site/ (build) é versionado de propósito: a Hostinger não roda npm run build
