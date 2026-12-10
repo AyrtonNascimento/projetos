@@ -1,10 +1,10 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
-import { supabase, traduzirErro } from '../../lib/supabase'
+import { api, traduzirErro } from '../../lib/servidor'
 import { useAuth } from '../../lib/auth'
 import { emailValido, idadeEm, problemasSenha } from '../../lib/validacao'
 import { buscarMunicipios, UFS, type Municipio } from '../../lib/localidades'
-import { VERSAO_TERMOS } from '../../lib/tipos'
+import { VERSAO_TERMOS, type Profile } from '../../lib/tipos'
 import { Alerta } from '../../components/Alerta'
 import { CampoSenha } from '../../components/CampoSenha'
 import { CaixaAuth } from './CaixaAuth'
@@ -12,7 +12,7 @@ import { CaixaAuth } from './CaixaAuth'
 type Erros = Partial<Record<string, string>>
 
 export default function Cadastro() {
-  const { session } = useAuth()
+  const { profile, definirPerfil } = useAuth()
   const navigate = useNavigate()
 
   const [perfil, setPerfil] = useState<'estudante' | 'professor'>('estudante')
@@ -35,7 +35,6 @@ export default function Cadastro() {
   const [erros, setErros] = useState<Erros>({})
   const [erroGeral, setErroGeral] = useState('')
   const [enviando, setEnviando] = useState(false)
-  const [confirmarEmail, setConfirmarEmail] = useState(false)
 
   const idade = idadeEm(nasc)
   const crianca = idade !== null && idade < 12
@@ -48,7 +47,7 @@ export default function Cadastro() {
     return () => { ativo = false }
   }, [uf])
 
-  if (session && !confirmarEmail) return <Navigate to="/app" replace />
+  if (profile) return <Navigate to="/app" replace />
 
   function validar(): Erros {
     const e: Erros = {}
@@ -85,47 +84,27 @@ export default function Cadastro() {
     }
     const mun = municipios.find((m) => String(m.id) === municipioId)
     setEnviando(true)
-    const { data, error } = await supabase.auth.signUp({
-      email: email.trim(),
-      password: senha,
-      options: {
-        emailRedirectTo: `${window.location.origin}${import.meta.env.BASE_URL}app`,
-        data: {
-          nome_completo: nome.trim().replace(/\s+/g, ' '),
-          perfil,
-          data_nascimento: nasc,
-          instituicao: instituicao.trim(),
-          uf,
-          municipio: mun?.nome ?? municipioTexto.trim(),
-          municipio_ibge: mun?.id ?? null,
-          responsavel_nome: crianca ? respNome.trim() : '',
-          responsavel_email: crianca ? respEmail.trim() : '',
-          termos_versao: VERSAO_TERMOS,
-        },
-      },
-    })
-    setEnviando(false)
-    if (error) return setErroGeral(traduzirErro(error.message))
-    // Supabase devolve usuário sem identidades quando o e-mail já existe (proteção contra enumeração)
-    if (data.user && data.user.identities?.length === 0) {
-      return setErroGeral('Já existe uma conta com este e-mail. Tente entrar ou recuperar a senha.')
+    try {
+      const r = await api<{ perfil: Profile }>('cadastrar', {
+        email: email.trim(),
+        senha,
+        nome_completo: nome.trim().replace(/\s+/g, ' '),
+        perfil,
+        data_nascimento: nasc,
+        instituicao: instituicao.trim(),
+        uf,
+        municipio: mun?.nome ?? municipioTexto.trim(),
+        municipio_ibge: mun?.id ?? null,
+        responsavel_nome: crianca ? respNome.trim() : '',
+        responsavel_email: crianca ? respEmail.trim() : '',
+        termos_versao: VERSAO_TERMOS,
+      })
+      definirPerfil(r.perfil)
+      navigate('/app', { replace: true })
+    } catch (err) {
+      setEnviando(false)
+      setErroGeral(traduzirErro((err as Error).message))
     }
-    if (data.session) navigate('/app', { replace: true })
-    else setConfirmarEmail(true)
-  }
-
-  if (confirmarEmail) {
-    return (
-      <CaixaAuth titulo="Confirme seu e-mail">
-        <div className="flex flex-col gap-4">
-          <Alerta tipo="sucesso">
-            Enviamos um link de confirmação para <strong>{email.trim()}</strong>. Abra o e-mail e clique no link para ativar sua conta.
-          </Alerta>
-          <p className="text-sm text-texto-suave">Não chegou? Confira a caixa de spam e aguarde alguns minutos.</p>
-          <Link to="/entrar" className="btn btn-secundario">Ir para entrar</Link>
-        </div>
-      </CaixaAuth>
-    )
   }
 
   return (

@@ -2,7 +2,7 @@
 
 > Seu conhecimento abre caminhos. Sua aprovação começa aqui!
 
-React + TypeScript + Tailwind CSS + Supabase (PostgreSQL, Auth, Row Level Security).
+React + TypeScript + Tailwind CSS no navegador; API em PHP (`api/`) e o **mesmo banco MySQL dos outros projetos da pasta `projetos`** (tabelas com prefixo `aprovae_`).
 
 ## O que a Fase 1 entrega
 
@@ -11,12 +11,12 @@ React + TypeScript + Tailwind CSS + Supabase (PostgreSQL, Auth, Row Level Securi
 | Marca (logotipo, ícone, paleta, tipografia Montserrat/Inter) | `src/components/Logo.tsx`, `public/icone.svg`, `src/index.css` |
 | Página institucional (proposta, como funciona, estudantes, professores, simulados, acessibilidade, planos, FAQ, contato) | `src/pages/publico/Inicio.tsx` |
 | Cadastro completo (nome, e-mail, senha, nascimento, perfil, instituição, UF/município via IBGE, termos, responsável legal p/ < 12 anos) | `src/pages/publico/Cadastro.tsx` |
-| Login, confirmação de e-mail, recuperação e redefinição de senha, sessão persistente | `src/pages/publico/*`, `src/lib/auth.tsx` |
+| Login, recuperação e redefinição de senha por e-mail, sessão persistente (cookie HttpOnly) | `src/pages/publico/*`, `src/lib/auth.tsx`, `api/_conta.php` |
 | Perfis: estudante, professor, instituição, administrador, com rotas protegidas | `src/components/Rotas.tsx` |
 | Painel do administrador: visão geral, usuários (busca, perfil, ativar/desativar), disciplinas, registro de atividades | `src/pages/app/admin/*` |
 | Meu Perfil, troca de senha, download dos próprios dados (LGPD) | `src/pages/app/*` |
 | Acessibilidade em todas as telas: tamanho do texto, tema claro/escuro, alto contraste, reduzir animações, navegação por teclado, “pular para o conteúdo” | `src/components/BotaoAcessibilidade.tsx`, `src/lib/acessibilidade.tsx` |
-| Banco de dados + RLS + auditoria | `supabase/migrations/0001_fase1.sql` |
+| Banco de dados, permissões e auditoria | `api/_esquema.php`, `api/_conta.php` |
 
 Os painéis de estudante e professor mostram estados vazios honestos: não há dados fictícios.
 
@@ -30,9 +30,9 @@ Os painéis de estudante e professor mostram estados vazios honestos: não há d
 | Resolução em 5 partes (interpretação, fundamentação, passo a passo, análise das alternativas, síntese) | mesmo editor |
 | Fórmulas e equações químicas (`$...$`, `$$...$$`, `\ce{...}`), tabelas e negrito em Markdown, com pré-visualização | `src/lib/questoes/render.ts` |
 | Banco com filtros combináveis (disciplina, série, conteúdo, competência, habilidade, dificuldade, origem, status, importação, texto) | `/app/questoes` |
-| Fluxo de qualidade: rascunho → em revisão → aprovada (só admin, e só se completa) → arquivada | função `aprovar_questao` + gatilho `proteger_questao` |
+| Fluxo de qualidade: rascunho → em revisão → aprovada (só admin, e só se completa) → arquivada | `acao_questao_aprovar` e `pendencias()` em `api/_questoes.php` |
 | Importação dos PDFs da pasta `quimicapdf` com revisão do administrador | Admin → Importar PDF |
-| Banco, RLS e armazenamento privado | `supabase/migrations/0002_fase2_banco_questoes.sql` |
+| Permissões e imagens guardadas no banco | `api/_questoes.php`, `api/imagem.php` |
 
 A habilidade **nunca** é atribuída automaticamente: quem classifica escolhe e marca como validada. Uma questão só é aprovada se tiver gabarito, 5 alternativas, resolução completa, conteúdo principal e ao menos uma habilidade validada.
 
@@ -48,34 +48,30 @@ A habilidade **nunca** é atribuída automaticamente: quem classifica escolhe e 
 | Histórico de respostas (filtro acertos/erros) e botão para apagar todo o histórico | `/app/historico` |
 | Listas em PDF: escolhe filtros e quantidade, sorteia as questões e gera a folha A4 com cabeçalho, espaço de resposta, folha de respostas e gabarito. Versão do professor traz as resoluções | `/app/listas` → "Imprimir" → **Salvar como PDF** |
 | Importação das listas em Word (.docx) da pasta `quimicapdf` | Admin → **Importar Word** |
-| Funções seguras no banco | `supabase/migrations/0003_fase3_estudante.sql` |
+| Regras do estudante no servidor | `api/_estudo.php` |
 
-O estudante nunca recebe gabarito nem resolução antes de responder: tudo passa por funções do banco (`estudo_*`, `responder_questao`), e a correção é feita no servidor. Questões de "uso interno" nunca entram em listas, prática ou PDFs.
+O estudante nunca recebe gabarito nem resolução antes de responder: tudo passa pela API (`estudo_*`, `responder`), e a correção é feita no servidor. Questões de "uso interno" nunca entram em listas, prática ou PDFs.
 
 O administrador vê a área do estudante pelo grupo **Área do estudante (prévia)** do menu.
 
-## Configuração (uma vez)
+## Banco de dados e API
 
-### 1. Criar o projeto no Supabase
-1. Crie uma conta em https://supabase.com e um projeto novo (região *South America (São Paulo)*).
-2. Em **SQL Editor**, cole e execute todo o conteúdo de `supabase/migrations/0001_fase1.sql` depois o de `supabase/migrations/0002_fase2_banco_questoes.sql` (ela cria também os *buckets* privados `questoes` e `importacoes`) e por fim o de `supabase/migrations/0003_fase3_estudante.sql`. A 0002 e a 0003 podem ser executadas de novo sem estragar nada.
-3. Em **Authentication → URL Configuration**:
-   - *Site URL*: `http://localhost:5173` (troque pelo domínio quando publicar);
-   - *Redirect URLs*: `http://localhost:5173/**` e, depois, `https://SEU-DOMINIO/**`.
-4. Em **Authentication → Sign In / Providers → Email**: deixe *Confirm email* **ligado**.
-5. (Recomendado) **Authentication → Emails**: traduza os modelos de e-mail para português e configure um SMTP próprio antes do lançamento (o SMTP padrão do Supabase tem limite baixo de envios).
+- O APROVAÊ usa o banco MySQL da pasta `projetos` (o mesmo dos jogos), lido de `../segredos.php` (fora do GitHub). Não há `.env` com senhas.
+- As tabelas `aprovae_*` nascem sozinhas no primeiro acesso à API (`api/_esquema.php`), já com a matriz do ENEM (CN) e os 48 conteúdos de Química. Para mudar a estrutura, altere o arquivo e suba `ESQUEMA_VERSAO`.
+- As contas do APROVAÊ são separadas das contas dos jogos (`aprovae_usuarios`).
+- Imagens das questões e páginas dos PDFs importados ficam no próprio banco (`aprovae_arquivos`) e só saem por `api/imagem.php`, que confere quem pode vê-las.
+- E-mails (recuperar senha) usam o SMTP do `config.php` da pasta `projetos`, com o remetente “APROVAÊ”.
 
-### 2. Preencher o `.env.local`
-Em **Project Settings → API** copie *Project URL*, a chave `anon` e a chave `service_role` para o `.env.local` (já existe, com os dados do administrador preenchidos).
+### Administrador
+No primeiro acesso, a API cria a conta de administrador com `APROVAE_ADMIN_EMAIL` e `APROVAE_ADMIN_SENHA` do `segredos.php`. Se essas chaves não existirem, usa `ADMIN_EMAIL` e `ADMIN_SENHA` (as mesmas do painel dos jogos). A senha serve só para o primeiro acesso: o sistema pede uma nova logo ao entrar.
 
-> A `service_role` ignora todas as regras de segurança: ela fica **só** no `.env.local` da sua máquina, nunca no navegador nem no Git.
-
-### 3. Instalar e criar o administrador
+### Desenvolver na sua máquina
 ```bash
 npm install
-npm run criar-admin   # cria a conta de administrador e exige troca de senha no 1º acesso
-npm run dev           # abre em http://localhost:5173
+php -S 127.0.0.1:8765 -t ..   # na pasta aprovae: API local usando o segredos.php de projetos
+npm run dev                   # em outro terminal: http://localhost:5173 (o /api vai para o PHP local)
 ```
+Com `APROVAE_SEM_EMAIL=1` no ambiente do PHP, os e-mails não são enviados (só aparecem no log).
 
 ## Importar as questões da pasta `quimicapdf`
 
@@ -106,7 +102,6 @@ Entre como administrador → **Importar PDF**. Para cada caderno:
 ## Testes
 ```bash
 npm run build                        # checagem de tipos + build
-node scripts/testes/testar-sql.mjs   # roda as migrações num PostgreSQL embutido e testa as regras de segurança
 node scripts/testes/testar-indicadores.ts      # regras de domínio/reforço e recomendações
 node scripts/importacao/verificar-docx.ts      # resumo do que a importação lê em cada .docx da pasta quimicapdf (--detalhe N mostra a questão N)
 ```
@@ -117,27 +112,26 @@ O APROVAÊ fica na pasta `projetos/aprovae` e vai para o ar junto com os outros 
 
 Como a Hostinger não roda `npm run build`, o site pronto é gerado na sua máquina e **versionado** na pasta `site/`. O `.htaccess` desta pasta serve só o `site/` (o código-fonte não abre pelo navegador) e faz todas as rotas (`/app`, `/entrar`…) abrirem o aplicativo.
 
+O `.htaccess` deixa passar a pasta `api/` (PHP); nela, os arquivos `_*.php` são internos e não abrem pelo navegador.
+
 Para publicar uma mudança:
 ```bash
-npm run build                 # gera site/ com as chaves VITE_ do .env.local
+npm run build                 # gera site/
 git add aprovae && git commit -m "…" -- aprovae && git push   # na pasta projetos
 ```
 
-No Supabase (**Authentication → URL Configuration**): *Site URL* `https://institutoidv.org/geptec/aprovae/` e, em *Redirect URLs*, `https://institutoidv.org/geptec/aprovae/**` (mantenha `http://localhost:5173/**` para desenvolver).
-
-Só as chaves públicas (`VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`) entram no `site/`. A `service_role` e a senha do administrador nunca entram no build.
+Nenhuma senha entra no `site/` nem no Git: o banco é lido do `segredos.php`, que fica só no servidor.
 
 ## Segurança — resumo
-- Senhas só como hash (Supabase Auth); regras mínimas: 8+ caracteres com maiúscula, minúscula, número e símbolo.
-- RLS em todas as tabelas: cada usuário lê/edita só o próprio perfil; administrador lê/edita todos.
-- Gatilho `proteger_profile` impede que um usuário mude o próprio perfil para admin, se reative, altere e-mail ou termos; impede o admin de remover o próprio acesso.
-- O cadastro público só aceita os perfis estudante e professor.
-- Questões: o professor vê e edita as próprias e lê as já publicadas; não aprova nem publica. Estudantes não leem a tabela de questões: recebem só o que as funções `estudo_*` entregam (sem gabarito nem resolução antes de responder), e só de questões aprovadas, públicas e de licença que permite uso.
-- Respostas, metas e listas: cada estudante só vê as próprias; respostas e listas só são gravadas por funções que validam tudo no servidor.
-- Imagens de questões e páginas importadas ficam em *buckets* privados, servidos por links temporários.
-- `registro_atividades` guarda cadastro, login/logout, trocas de senha, mudanças de perfil e (des)ativações. Só administradores leem.
+- Senhas só como hash (`password_hash`); regras mínimas: 8+ caracteres com maiúscula, minúscula, número e símbolo. Limite de tentativas em entrar, cadastrar e recuperar senha.
+- Sessão em cookie HttpOnly e SameSite; toda chamada à API exige o cabeçalho `X-Aprovae`, que outro site não consegue enviar. Trocar ou redefinir a senha, ou ter a conta desativada, derruba as sessões abertas em outros aparelhos.
+- Cada usuário lê e edita só o próprio perfil e não muda o próprio perfil, e-mail, termos nem situação; o admin não remove o próprio acesso. O cadastro público só aceita estudante e professor.
+- Questões: o professor vê e edita as próprias e lê as já publicadas; não aprova nem publica. O estudante recebe só o que as ações `estudo_*` entregam (sem gabarito nem resolução antes de responder), e só de questões aprovadas, públicas e de licença que permite uso. A correção é feita no servidor.
+- Respostas, metas e listas: cada estudante só vê as próprias.
+- Imagens enviadas são conferidas pelo conteúdo (PNG, JPG, WEBP, SVG); SVG é servido com CSP que impede scripts.
+- `aprovae_registro` guarda cadastro, login/logout, trocas de senha, mudanças de perfil, (des)ativações e aprovações. Só administradores leem.
 
 ## Pendências antes do lançamento comercial
 - Preencher razão social, CNPJ, encarregado (DPO) e foro em `Termos.tsx` e `Privacidade.tsx` e passar por revisão jurídica.
-- SMTP próprio e modelos de e-mail em português.
+- Confirmação de e-mail no cadastro (hoje a conta é liberada na hora).
 - Ativar 2FA (MFA) para a conta de administrador.

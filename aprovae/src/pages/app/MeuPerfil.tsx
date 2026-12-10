@@ -1,13 +1,13 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
-import { supabase, traduzirErro } from '../../lib/supabase'
+import { api, traduzirErro } from '../../lib/servidor'
 import { useAuth } from '../../lib/auth'
 import { buscarMunicipios, UFS, type Municipio } from '../../lib/localidades'
 import { NOME_PERFIL } from '../../lib/tipos'
 import { Alerta } from '../../components/Alerta'
 
 export default function MeuPerfil() {
-  const { profile, session, recarregarPerfil } = useAuth()
+  const { profile, recarregarPerfil } = useAuth()
   const [nome, setNome] = useState(profile?.nome_completo ?? '')
   const [instituicao, setInstituicao] = useState(profile?.instituicao ?? '')
   const [uf, setUf] = useState(profile?.uf ?? '')
@@ -32,30 +32,27 @@ export default function MeuPerfil() {
     if (!uf || municipio.trim().length < 2) return setMsg({ tipo: 'erro', texto: 'Informe estado e município.' })
     const mun = municipios.find((m) => m.nome === municipio)
     setSalvando(true)
-    const { error } = await supabase.from('profiles').update({
-      nome_completo: nome.trim().replace(/\s+/g, ' '),
-      instituicao: instituicao.trim() || null,
-      uf,
-      municipio: municipio.trim(),
-      municipio_ibge: mun?.id ?? null,
-    }).eq('id', profile!.id)
-    setSalvando(false)
-    if (error) return setMsg({ tipo: 'erro', texto: traduzirErro(error.message) })
+    try {
+      await api('atualizar_perfil', {
+        nome_completo: nome.trim().replace(/\s+/g, ' '),
+        instituicao: instituicao.trim(),
+        uf,
+        municipio: municipio.trim(),
+        municipio_ibge: mun?.id ?? null,
+      })
+    } catch (err) {
+      return setMsg({ tipo: 'erro', texto: traduzirErro((err as Error).message) })
+    } finally {
+      setSalvando(false)
+    }
     await recarregarPerfil()
     setMsg({ tipo: 'sucesso', texto: 'Dados atualizados.' })
   }
 
   async function baixarDados() {
     // Tudo o que a plataforma guarda sobre a pessoa (LGPD, art. 18)
-    const [respostas, metas, listas] = await Promise.all([
-      supabase.from('respostas').select('questao_id,alternativa,correta,tempo_segundos,criado_em').eq('estudante_id', profile!.id).order('criado_em'),
-      supabase.from('metas_estudo').select('questoes_semana,minutos_semana,atualizado_em').eq('estudante_id', profile!.id),
-      supabase.from('listas').select('titulo,filtros,questoes,criado_em').eq('autor_id', profile!.id),
-    ])
-    const dados = {
-      conta: { email: session?.user.email, criada_em: session?.user.created_at }, perfil: profile,
-      respostas: respostas.data ?? [], metas_estudo: metas.data ?? [], listas: listas.data ?? [],
-    }
+    let dados: unknown
+    try { dados = await api('meus_dados') } catch (err) { return setMsg({ tipo: 'erro', texto: traduzirErro((err as Error).message) }) }
     const url = URL.createObjectURL(new Blob([JSON.stringify(dados, null, 2)], { type: 'application/json' }))
     const a = Object.assign(document.createElement('a'), { href: url, download: 'meus-dados-aprovae.json' })
     a.click()

@@ -4,7 +4,7 @@ import { carregarImpressao, imagensParaTexto, type ListaImpressa, type QuestaoIm
 import { useAuth } from '../../../lib/auth'
 import { useCatalogos } from '../../../lib/questoes/catalogos'
 import { LETRAS, NOME_ORIGEM } from '../../../lib/questoes/tipos'
-import { traduzirErro } from '../../../lib/supabase'
+import { traduzirErro } from '../../../lib/servidor'
 import { Alerta } from '../../../components/Alerta'
 import { Carregando } from '../../../components/Rotas'
 import { Logo } from '../../../components/Logo'

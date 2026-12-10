@@ -14,7 +14,7 @@ const secoes = [
 ]
 
 export function LayoutPublico() {
-  const { session } = useAuth()
+  const { profile } = useAuth()
   const [menu, setMenu] = useState(false)
   return (
     <div className="flex min-h-dvh flex-col">
@@ -32,7 +32,7 @@ export function LayoutPublico() {
             </ul>
           </nav>
           <div className="flex items-center gap-2">
-            {session ? (
+            {profile ? (
               <Link to="/app" className="btn btn-primario">Meu painel</Link>
             ) : (
               <>
@@ -57,7 +57,7 @@ export function LayoutPublico() {
             {secoes.map((s) => (
               <li key={s.href}><a href={s.href} onClick={() => setMenu(false)} className="block rounded-lg px-3 py-3 font-semibold hover:bg-superficie-2">{s.rotulo}</a></li>
             ))}
-            {!session && <li><Link to="/entrar" onClick={() => setMenu(false)} className="block rounded-lg px-3 py-3 font-semibold hover:bg-superficie-2">Entrar</Link></li>}
+            {!profile && <li><Link to="/entrar" onClick={() => setMenu(false)} className="block rounded-lg px-3 py-3 font-semibold hover:bg-superficie-2">Entrar</Link></li>}
           </ul>
         </nav>
       </header>

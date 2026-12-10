@@ -4,7 +4,7 @@ import { useAuth } from '../../../lib/auth'
 import { salvarMeta } from '../../../lib/estudo/api'
 import { formatarTempo } from '../../../lib/estudo/indicadores'
 import { useDadosEstudo } from '../../../lib/estudo/useDadosEstudo'
-import { traduzirErro } from '../../../lib/supabase'
+import { traduzirErro } from '../../../lib/servidor'
 import { Alerta } from '../../../components/Alerta'
 import { Carregando } from '../../../components/Rotas'
 import { GraficoSemanal, ListaRecomendacoes, NumerosGerais } from '../../../components/estudo/Indicadores'
@@ -35,7 +35,6 @@ export default function PainelEstudante() {
 
           <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
             <MetaSemanal
-              estudanteId={profile!.id}
               meta={dados.des.meta}
               feitas={dados.des.semana_atual.total}
               tempo={dados.des.semana_atual.tempo_segundos}
@@ -90,8 +89,7 @@ export default function PainelEstudante() {
   )
 }
 
-function MetaSemanal({ estudanteId, meta, feitas, tempo, aoSalvar }: {
-  estudanteId: string
+function MetaSemanal({ meta, feitas, tempo, aoSalvar }: {
   meta: { questoes_semana: number; minutos_semana: number | null } | null
   feitas: number; tempo: number
   aoSalvar: () => Promise<void>
@@ -108,7 +106,7 @@ function MetaSemanal({ estudanteId, meta, feitas, tempo, aoSalvar }: {
     if (!Number.isInteger(nq) || nq < 1 || nq > 500) return setErro('Meta de questões: de 1 a 500.')
     if (nm !== null && (!Number.isInteger(nm) || nm < 10 || nm > 3000)) return setErro('Meta de minutos: de 10 a 3000 (ou deixe em branco).')
     setSalvando(true); setErro('')
-    try { await salvarMeta(estudanteId, nq, nm); await aoSalvar(); setEditando(false) }
+    try { await salvarMeta(nq, nm); await aoSalvar(); setEditando(false) }
     catch (x) { setErro(traduzirErro((x as Error).message)) }
     finally { setSalvando(false) }
   }

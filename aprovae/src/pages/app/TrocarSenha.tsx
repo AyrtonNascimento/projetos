@@ -1,13 +1,14 @@
 import { useState, type FormEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { supabase, traduzirErro } from '../../lib/supabase'
+import { api, traduzirErro } from '../../lib/servidor'
 import { useAuth } from '../../lib/auth'
 import { problemasSenha } from '../../lib/validacao'
+import type { Profile } from '../../lib/tipos'
 import { Alerta } from '../../components/Alerta'
 import { CampoSenha } from '../../components/CampoSenha'
 
 export default function TrocarSenha() {
-  const { profile, recarregarPerfil } = useAuth()
+  const { profile, definirPerfil } = useAuth()
   const navigate = useNavigate()
   const [senha, setSenha] = useState('')
   const [conf, setConf] = useState('')
@@ -22,12 +23,14 @@ export default function TrocarSenha() {
     if (problemasSenha(senha).length) return setErro('A senha não atende aos requisitos.')
     if (senha !== conf) return setErro('As senhas não conferem.')
     setEnviando(true)
-    const { error } = await supabase.auth.updateUser({ password: senha })
-    if (error) { setEnviando(false); return setErro(traduzirErro(error.message)) }
-    const { error: e2 } = await supabase.rpc('concluir_troca_senha')
-    setEnviando(false)
-    if (e2) return setErro(traduzirErro(e2.message))
-    await recarregarPerfil()
+    try {
+      const r = await api<{ perfil: Profile }>('trocar_senha', { senha })
+      definirPerfil(r.perfil)
+    } catch (err) {
+      return setErro(traduzirErro((err as Error).message))
+    } finally {
+      setEnviando(false)
+    }
     setSenha(''); setConf('')
     if (obrigatorio) navigate('/app', { replace: true })
     else setOk(true)

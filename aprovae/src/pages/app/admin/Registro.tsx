@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { supabase, traduzirErro } from '../../../lib/supabase'
+import { api, traduzirErro } from '../../../lib/servidor'
 import { Alerta } from '../../../components/Alerta'
 
 interface Evento { id: number; ator_id: string | null; acao: string; alvo_id: string | null; detalhes: Record<string, unknown>; criado_em: string }
@@ -24,16 +24,12 @@ export default function Registro() {
   useEffect(() => {
     let ativo = true
     ;(async () => {
-      const { data, error } = await supabase.from('registro_atividades').select('*').order('criado_em', { ascending: false }).limit(100)
-      if (error) { if (ativo) setErro(traduzirErro(error.message)); return }
-      const evs = data as Evento[]
-      const ids = [...new Set(evs.flatMap((e) => [e.ator_id, e.alvo_id]).filter(Boolean))] as string[]
-      const mapa: Record<string, string> = {}
-      if (ids.length) {
-        const { data: ps } = await supabase.from('profiles').select('id,nome_completo').in('id', ids)
-        for (const p of ps ?? []) mapa[p.id] = p.nome_completo
+      try {
+        const r = await api<{ eventos: Evento[]; nomes: Record<string, string> }>('admin_registro')
+        if (ativo) { setEventos(r.eventos); setNomes(r.nomes) }
+      } catch (e) {
+        if (ativo) setErro(traduzirErro((e as Error).message))
       }
-      if (ativo) { setEventos(evs); setNomes(mapa) }
     })()
     return () => { ativo = false }
   }, [])

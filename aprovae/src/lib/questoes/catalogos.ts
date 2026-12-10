@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { supabase } from '../supabase'
+import { api } from '../servidor'
 import type { Competencia, Conteudo, Disciplina, Habilidade } from './tipos'
 
 export interface Catalogos {
@@ -13,17 +13,7 @@ let cache: Promise<Catalogos> | null = null
 
 export function carregarCatalogos(forcar = false): Promise<Catalogos> {
   if (!cache || forcar) {
-    cache = (async () => {
-      const [d, c, k, h] = await Promise.all([
-        supabase.from('disciplinas').select('*').order('ordem'),
-        supabase.from('conteudos').select('*').order('serie').order('ordem'),
-        supabase.from('competencias').select('*').order('area').order('numero'),
-        supabase.from('habilidades').select('*').order('area').order('numero'),
-      ])
-      const erro = d.error || c.error || k.error || h.error
-      if (erro) { cache = null; throw erro }
-      return { disciplinas: d.data, conteudos: c.data, competencias: k.data, habilidades: h.data } as Catalogos
-    })()
+    cache = api<Catalogos>('catalogos').catch((e) => { cache = null; throw e })
   }
   return cache
 }

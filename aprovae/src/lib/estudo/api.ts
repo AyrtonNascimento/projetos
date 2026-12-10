@@ -1,5 +1,5 @@
-import { supabase } from '../supabase'
-import { BUCKET_QUESTOES } from '../questoes/dados'
+import { api } from '../servidor'
+import { comUrls } from '../questoes/dados'
 import type { Dificuldade, Letra, Origem } from '../questoes/tipos'
 import type { ImagemResolvida } from '../questoes/render'
 
@@ -67,10 +67,8 @@ export function limpar(f: FiltrosEstudo): FiltrosEstudo {
   return Object.fromEntries(Object.entries(f).filter(([, v]) => v !== undefined && v !== '')) as FiltrosEstudo
 }
 
-async function chamar<T>(fn: string, args: Record<string, unknown> = {}): Promise<T> {
-  const { data, error } = await supabase.rpc(fn, args)
-  if (error) throw error
-  return data as T
+async function chamar<T>(acao: string, args: Record<string, unknown> = {}): Promise<T> {
+  return api<T>(acao, args)
 }
 
 const fuso = () => Intl.DateTimeFormat().resolvedOptions().timeZone || 'America/Sao_Paulo'
@@ -79,61 +77,45 @@ export const buscarBanco = (f: FiltrosEstudo, limite: number, deslocamento: numb
   chamar<{ total: number; itens: ItemBanco[] }>('estudo_buscar', { p: { ...limpar(f), limite, deslocamento } })
 
 export const idsSessao = (f: FiltrosEstudo, quantidade: number) =>
-  chamar<string[]>('estudo_sessao', { p: limpar(f), p_quantidade: quantidade })
+  chamar<string[]>('estudo_sessao', { p: limpar(f), quantidade })
 
 export async function carregarQuestaoEstudo(id: string): Promise<QuestaoEstudo> {
-  const q = await chamar<QuestaoEstudo>('estudo_questao', { p_id: id })
-  return { ...q, imagens: await assinarImagens(q.imagens) }
+  const q = await chamar<QuestaoEstudo>('estudo_questao', { id })
+  return { ...q, imagens: comUrls(q.imagens) }
 }
 
-export const carregarResolucao = (id: string) => chamar<Resolucao>('estudo_resolucao', { p_id: id })
+export const carregarResolucao = (id: string) => chamar<Resolucao>('estudo_resolucao', { id })
 
 export const responder = (id: string, alternativa: Letra, tempo: number) =>
-  chamar<Resolucao & { correta: boolean; alternativa: Letra }>('responder_questao', { p_questao: id, p_alternativa: alternativa, p_tempo: tempo })
+  chamar<Resolucao & { correta: boolean; alternativa: Letra }>('responder', { questao: id, alternativa, tempo })
 
-export const carregarDesempenho = () => chamar<Desempenho>('meu_desempenho', { p_fuso: fuso() })
+export const carregarDesempenho = () => chamar<Desempenho>('meu_desempenho', { fuso: fuso() })
 export const carregarMapa = () => chamar<MapaEstudo>('mapa_estudo')
 
 export const carregarHistorico = (resultado: 'todas' | 'acertos' | 'erros', limite: number, deslocamento: number) =>
   chamar<{ total: number; itens: ItemHistorico[] }>('meu_historico', { p: { resultado, limite, deslocamento } })
 
-export async function apagarHistorico(estudanteId: string) {
-  const { error } = await supabase.from('respostas').delete().eq('estudante_id', estudanteId)
-  if (error) throw error
+/** Apaga todo o histórico de quem está conectado. */
+export async function apagarHistorico() {
+  await chamar('apagar_historico')
 }
 
-export async function salvarMeta(estudanteId: string, questoes: number, minutos: number | null) {
-  const { error } = await supabase.from('metas_estudo').upsert({
-    estudante_id: estudanteId, questoes_semana: questoes, minutos_semana: minutos, atualizado_em: new Date().toISOString(),
-  })
-  if (error) throw error
+export async function salvarMeta(questoes: number, minutos: number | null) {
+  await chamar('salvar_meta', { questoes, minutos })
 }
 
-export async function minhasListas(): Promise<Lista[]> {
-  const { data, error } = await supabase.from('listas').select('id,titulo,filtros,questoes,criado_em').order('criado_em', { ascending: false })
-  if (error) throw error
-  return (data ?? []) as Lista[]
-}
+export const minhasListas = () => chamar<Lista[]>('minhas_listas')
 
-export const montarLista = (titulo: string, filtros: FiltrosEstudo, quantidade: number) =>
-  chamar<string>('montar_lista', { p_titulo: titulo, p_filtros: limpar(filtros), p_quantidade: quantidade })
+export const montarLista = async (titulo: string, filtros: FiltrosEstudo, quantidade: number) =>
+  (await chamar<{ id: string }>('montar_lista', { titulo, filtros: limpar(filtros), quantidade })).id
 
 export async function apagarLista(id: string) {
-  const { error } = await supabase.from('listas').delete().eq('id', id)
-  if (error) throw error
+  await chamar('apagar_lista', { id })
 }
 
 export async function carregarImpressao(id: string, versao: 'estudante' | 'professor'): Promise<ListaImpressa> {
-  const l = await chamar<ListaImpressa>('lista_impressao', { p_lista: id, p_versao: versao })
-  const todas = await assinarImagens(l.questoes.flatMap((q) => q.imagens))
-  const porCaminho = new Map(todas.map((i) => [i.caminho, i.url]))
-  return { ...l, questoes: l.questoes.map((q) => ({ ...q, imagens: q.imagens.map((i) => ({ ...i, url: porCaminho.get(i.caminho) })) })) }
-}
-
-async function assinarImagens<T extends { caminho: string }>(imgs: T[]): Promise<(T & { url?: string })[]> {
-  if (!imgs.length) return imgs
-  const { data } = await supabase.storage.from(BUCKET_QUESTOES).createSignedUrls(imgs.map((i) => i.caminho), 3600)
-  return imgs.map((i) => ({ ...i, url: data?.find((d) => d.path === i.caminho)?.signedUrl ?? undefined }))
+  const l = await chamar<ListaImpressa>('lista_impressao', { id, versao })
+  return { ...l, questoes: l.questoes.map((q) => ({ ...q, imagens: comUrls(q.imagens) })) }
 }
 
 export function imagensParaTexto(q: Pick<QuestaoEstudo, 'imagens'>): ImagemResolvida[] {

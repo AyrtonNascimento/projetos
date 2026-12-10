@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { supabase, traduzirErro } from '../../lib/supabase'
+import { api, traduzirErro } from '../../lib/servidor'
 import { useAuth } from '../../lib/auth'
 import { useAcessibilidade } from '../../lib/acessibilidade'
 import { PainelAcessibilidade } from '../../components/PainelAcessibilidade'
@@ -12,8 +12,7 @@ export default function MinhaAcessibilidade() {
 
   async function salvar() {
     if (!profile) return
-    const { error } = await supabase.from('profiles').update({ preferencias_acessibilidade: prefs }).eq('id', profile.id)
-    if (error) return setMsg({ tipo: 'erro', texto: traduzirErro(error.message) })
+    try { await api('salvar_acessibilidade', { preferencias: prefs }) } catch (err) { return setMsg({ tipo: 'erro', texto: traduzirErro((err as Error).message) }) }
     await recarregarPerfil()
     setMsg({ tipo: 'sucesso', texto: 'Preferências salvas na sua conta. Elas serão aplicadas quando você entrar em outro aparelho.' })
   }

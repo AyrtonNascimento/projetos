@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react'
-import { supabase, traduzirErro } from '../../../lib/supabase'
+import { api, traduzirErro } from '../../../lib/servidor'
 import { Alerta } from '../../../components/Alerta'
 
 interface Disciplina { id: number; slug: string; nome: string; area: string; ativa: boolean; ordem: number }
@@ -20,15 +20,13 @@ export default function Disciplinas() {
   const [area, setArea] = useState(AREAS[0])
 
   const carregar = useCallback(async () => {
-    const { data, error } = await supabase.from('disciplinas').select('*').order('ordem')
-    if (error) return setMsg({ tipo: 'erro', texto: traduzirErro(error.message) })
-    setLista(data as Disciplina[])
+    try { setLista((await api<{ disciplinas: Disciplina[] }>('catalogos')).disciplinas) }
+    catch (e) { setMsg({ tipo: 'erro', texto: traduzirErro((e as Error).message) }) }
   }, [])
   useEffect(() => { void carregar() }, [carregar])
 
   async function alternar(d: Disciplina) {
-    const { error } = await supabase.from('disciplinas').update({ ativa: !d.ativa }).eq('id', d.id)
-    if (error) return setMsg({ tipo: 'erro', texto: traduzirErro(error.message) })
+    try { await api('disciplina_atualizar', { id: d.id, ativa: !d.ativa }) } catch (e) { return setMsg({ tipo: 'erro', texto: traduzirErro((e as Error).message) }) }
     setMsg({ tipo: 'sucesso', texto: `${d.nome} ${d.ativa ? 'desativada' : 'ativada'}.` })
     void carregar()
   }
@@ -36,9 +34,8 @@ export default function Disciplinas() {
   async function criar(e: FormEvent) {
     e.preventDefault()
     if (nome.trim().length < 3) return setMsg({ tipo: 'erro', texto: 'Informe o nome da disciplina.' })
-    const ordem = (lista.at(-1)?.ordem ?? 0) + 1
-    const { error } = await supabase.from('disciplinas').insert({ nome: nome.trim(), slug: slugify(nome), area, ordem, ativa: false })
-    if (error) return setMsg({ tipo: 'erro', texto: error.code === '23505' ? 'Já existe uma disciplina com esse nome.' : traduzirErro(error.message) })
+    try { await api('disciplina_criar', { nome: nome.trim(), slug: slugify(nome), area }) }
+    catch (e) { return setMsg({ tipo: 'erro', texto: traduzirErro((e as Error).message) }) }
     setNome('')
     setMsg({ tipo: 'sucesso', texto: 'Disciplina criada (inativa até você ativá-la).' })
     void carregar()

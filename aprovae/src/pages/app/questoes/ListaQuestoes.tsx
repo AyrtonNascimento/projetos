@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { supabase, traduzirErro } from '../../../lib/supabase'
+import { api, traduzirErro } from '../../../lib/servidor'
 import { useAuth } from '../../../lib/auth'
 import { areaDaDisciplina, useCatalogos } from '../../../lib/questoes/catalogos'
 import { NOME_DIFICULDADE, NOME_ORIGEM, NOME_STATUS, type Dificuldade, type Origem, type Status } from '../../../lib/questoes/tipos'
@@ -48,26 +48,19 @@ export default function ListaQuestoes() {
   const carregar = useCallback(async () => {
     if (!cat) return
     setCarregando(true); setErro('')
-    const temHab = habilidadesFiltro.length > 0
-    const sel = `id,enunciado,contexto,serie,dificuldade,origem,status,visibilidade,fonte,gabarito,disciplina_id,numero_origem,` +
-      `questao_habilidades${temHab ? '!inner' : ''}(habilidade_id,validada),questao_conteudos${f.conteudo ? '!inner' : ''}(conteudo_id,principal)`
-    let q = supabase.from('questoes').select(sel, { count: 'exact' })
-    if (f.disciplina) q = q.eq('disciplina_id', Number(f.disciplina))
-    if (f.serie) q = q.eq('serie', Number(f.serie))
-    if (f.dificuldade) q = q.eq('dificuldade', f.dificuldade)
-    if (f.origem) q = q.eq('origem', f.origem)
-    if (f.status) q = q.eq('status', f.status)
-    if (f.importacao) q = q.eq('importacao_id', f.importacao)
-    if (f.conteudo) q = q.eq('questao_conteudos.conteudo_id', Number(f.conteudo))
-    if (temHab) q = q.in('questao_habilidades.habilidade_id', habilidadesFiltro)
-    const termo = f.busca.trim().replace(/[%,()]/g, ' ')
-    if (termo) q = q.or(`enunciado.ilike.%${termo}%,contexto.ilike.%${termo}%,fonte.ilike.%${termo}%`)
-    q = f.importacao ? q.order('numero_origem') : q.order('atualizado_em', { ascending: false })
-    const { data, count, error } = await q.range(pagina * POR_PAGINA, pagina * POR_PAGINA + POR_PAGINA - 1)
-    setCarregando(false)
-    if (error) return setErro(traduzirErro(error.message))
-    setLinhas((data as unknown as Linha[]) ?? [])
-    setTotal(count ?? 0)
+    try {
+      const r = await api<{ total: number; itens: Linha[] }>('questoes_listar', {
+        disciplina: f.disciplina, serie: f.serie, dificuldade: f.dificuldade, origem: f.origem, status: f.status,
+        importacao: f.importacao, conteudo: f.conteudo, habilidades: habilidadesFiltro, busca: f.busca.trim(),
+        pagina, por_pagina: POR_PAGINA,
+      })
+      setLinhas(r.itens)
+      setTotal(r.total)
+    } catch (e) {
+      setErro(traduzirErro((e as Error).message))
+    } finally {
+      setCarregando(false)
+    }
   }, [cat, f.disciplina, f.serie, f.dificuldade, f.origem, f.status, f.importacao, f.conteudo, f.busca, habilidadesFiltro, pagina])
 
   useEffect(() => { const t = setTimeout(() => void carregar(), 250); return () => clearTimeout(t) }, [carregar])

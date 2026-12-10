@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { supabase } from '../../../lib/supabase'
+import { api } from '../../../lib/servidor'
 import { NOME_PERFIL, type Perfil } from '../../../lib/tipos'
 import { Alerta } from '../../../components/Alerta'
 
@@ -12,18 +12,9 @@ export default function VisaoGeral() {
 
   useEffect(() => {
     let ativo = true
-    ;(async () => {
-      const r: Record<string, number> = {}
-      for (const p of PERFIS) {
-        const { count, error } = await supabase.from('profiles').select('id', { count: 'exact', head: true }).eq('perfil', p)
-        if (error) { if (ativo) setErro(error.message); return }
-        r[p] = count ?? 0
-      }
-      const seteDias = new Date(Date.now() - 7 * 864e5).toISOString()
-      const { count } = await supabase.from('profiles').select('id', { count: 'exact', head: true }).gte('criado_em', seteDias)
-      r.novos = count ?? 0
-      if (ativo) setContagens(r)
-    })()
+    api<Record<string, number>>('admin_contagens')
+      .then((r) => ativo && setContagens(r))
+      .catch((e) => ativo && setErro((e as Error).message))
     return () => { ativo = false }
   }, [])
 

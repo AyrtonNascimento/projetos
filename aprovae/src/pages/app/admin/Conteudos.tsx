@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react'
-import { supabase, traduzirErro } from '../../../lib/supabase'
+import { api, traduzirErro } from '../../../lib/servidor'
 import { useCatalogos } from '../../../lib/questoes/catalogos'
 import type { Conteudo } from '../../../lib/questoes/tipos'
 import { Alerta } from '../../../components/Alerta'
@@ -17,10 +17,9 @@ export default function Conteudos() {
   const disciplina = discId ?? cat.disciplinas.find((d) => d.slug === 'quimica')?.id ?? cat.disciplinas[0]?.id
   const lista = cat.conteudos.filter((c) => c.disciplina_id === disciplina)
 
-  async function executar(acao: PromiseLike<{ error: { message: string } | null }>, ok: string) {
+  async function executar(acao: string, dados: Record<string, unknown>, ok: string) {
     setMsg(null)
-    const { error } = await acao
-    if (error) return setMsg({ tipo: 'erro', texto: error.message.includes('duplicate') ? 'Já existe um conteúdo com esse nome nesta disciplina.' : traduzirErro(error.message) })
+    try { await api(acao, dados) } catch (e) { return setMsg({ tipo: 'erro', texto: traduzirErro((e as Error).message) }) }
     setMsg({ tipo: 'sucesso', texto: ok })
     await recarregar()
   }
@@ -36,8 +35,7 @@ export default function Conteudos() {
     setMsg(null)
     for (const [k, x] of nova.entries()) {
       if (x.ordem !== k + 1) {
-        const { error } = await supabase.from('conteudos').update({ ordem: k + 1 }).eq('id', x.id)
-        if (error) return setMsg({ tipo: 'erro', texto: traduzirErro(error.message) })
+        try { await api('conteudo_atualizar', { id: x.id, ordem: k + 1 }) } catch (e) { return setMsg({ tipo: 'erro', texto: traduzirErro((e as Error).message) }) }
       }
     }
     await recarregar()
@@ -46,8 +44,7 @@ export default function Conteudos() {
   function criar(e: FormEvent) {
     e.preventDefault()
     if (novoNome.trim().length < 2) return setMsg({ tipo: 'erro', texto: 'Informe o nome do conteúdo.' })
-    const ordem = Math.max(0, ...lista.filter((c) => c.serie === novaSerie).map((c) => c.ordem)) + 1
-    void executar(supabase.from('conteudos').insert({ disciplina_id: disciplina, serie: novaSerie, nome: novoNome.trim(), ordem }), 'Conteúdo criado.').then(() => setNovoNome(''))
+    void executar('conteudo_criar', { disciplina_id: disciplina, serie: novaSerie, nome: novoNome.trim() }, 'Conteúdo criado.').then(() => setNovoNome(''))
   }
 
   return (
@@ -73,7 +70,7 @@ export default function Conteudos() {
                   {editando?.id === c.id ? (
                     <form className="flex flex-1 flex-col gap-2 sm:flex-row" onSubmit={(e) => {
                       e.preventDefault()
-                      void executar(supabase.from('conteudos').update({ nome: editando.nome.trim() }).eq('id', c.id), 'Nome atualizado.').then(() => setEditando(null))
+                      void executar('conteudo_atualizar', { id: c.id, nome: editando.nome.trim() }, 'Nome atualizado.').then(() => setEditando(null))
                     }}>
                       <label className="sr-only" htmlFor={`ed-${c.id}`}>Nome do conteúdo</label>
                       <input id={`ed-${c.id}`} className="entrada" value={editando.nome} onChange={(e) => setEditando({ id: c.id, nome: e.target.value })} autoFocus />
@@ -89,11 +86,11 @@ export default function Conteudos() {
                       <button type="button" className="btn btn-texto px-2" disabled={i === daSerie.length - 1} onClick={() => void mover(c, 1)} aria-label={`Descer ${c.nome}`}>↓</button>
                       <label className="sr-only" htmlFor={`mv-${c.id}`}>Mudar série de {c.nome}</label>
                       <select id={`mv-${c.id}`} className="entrada min-h-9 w-auto py-1 text-sm" value={c.serie}
-                        onChange={(e) => void executar(supabase.from('conteudos').update({ serie: Number(e.target.value), ordem: 99 }).eq('id', c.id), 'Conteúdo movido de série.')}>
+                        onChange={(e) => void executar('conteudo_atualizar', { id: c.id, serie: Number(e.target.value), ordem: 99 }, 'Conteúdo movido de série.')}>
                         {[1, 2, 3].map((x) => <option key={x} value={x}>{x}º ano</option>)}
                       </select>
                       <button type="button" className="btn btn-texto" onClick={() => setEditando({ id: c.id, nome: c.nome })}>Renomear</button>
-                      <button type="button" className="btn btn-texto" onClick={() => void executar(supabase.from('conteudos').update({ ativo: !c.ativo }).eq('id', c.id), c.ativo ? 'Conteúdo desativado.' : 'Conteúdo ativado.')}>
+                      <button type="button" className="btn btn-texto" onClick={() => void executar('conteudo_atualizar', { id: c.id, ativo: !c.ativo }, c.ativo ? 'Conteúdo desativado.' : 'Conteúdo ativado.')}>
                         {c.ativo ? 'Desativar' : 'Ativar'}
                       </button>
                     </div>

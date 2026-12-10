@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { carregarQuestaoEstudo, type QuestaoEstudo as Q } from '../../../lib/estudo/api'
-import { traduzirErro } from '../../../lib/supabase'
+import { traduzirErro } from '../../../lib/servidor'
 import { Alerta } from '../../../components/Alerta'
 import { Carregando } from '../../../components/Rotas'
 import { ResponderQuestao } from '../../../components/estudo/ResponderQuestao'

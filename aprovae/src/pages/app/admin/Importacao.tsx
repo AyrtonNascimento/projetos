@@ -1,8 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
-import { supabase, traduzirErro } from '../../../lib/supabase'
+import { api, enviarArquivo, traduzirErro } from '../../../lib/servidor'
 import { useCatalogos } from '../../../lib/questoes/catalogos'
-import { BUCKET_IMPORTACOES } from '../../../lib/questoes/dados'
 import { NOME_LICENCA, type Licenca } from '../../../lib/questoes/tipos'
 import { abrirPdf, paginaComoPng, textoDasPaginas, type DocPdf } from '../../../lib/importacao/pdf'
 import { segmentar, type DisciplinaSugerida, type QuestaoExtraida } from '../../../lib/importacao/segmentar'
@@ -10,7 +9,7 @@ import { Alerta } from '../../../components/Alerta'
 import { Carregando } from '../../../components/Rotas'
 
 interface Item extends QuestaoExtraida { importar: boolean; disciplinaEscolhida: string }
-interface ImportacaoSalva { id: string; fonte: string; arquivo_caderno: string; arquivo_gabarito: string | null; criado_em: string; questoes: { count: number }[] }
+interface ImportacaoSalva { id: string; fonte: string; arquivo_caderno: string; arquivo_gabarito: string | null; criado_em: string; n_questoes: number }
 
 const NOME_SUGESTAO: Record<DisciplinaSugerida, string> = { quimica: 'Química', fisica: 'Física', biologia: 'Biologia', matematica: 'Matemática', indefinida: '?' }
 
@@ -30,8 +29,7 @@ export default function Importacao() {
   const [historico, setHistorico] = useState<ImportacaoSalva[]>([])
 
   const carregarHistorico = () =>
-    supabase.from('importacoes').select('id,fonte,arquivo_caderno,arquivo_gabarito,criado_em,questoes(count)').order('criado_em', { ascending: false })
-      .then(({ data }) => setHistorico((data as ImportacaoSalva[]) ?? []))
+    api<ImportacaoSalva[]>('importacoes_listar').then(setHistorico).catch(() => setHistorico([]))
   useEffect(() => { void carregarHistorico() }, [])
 
   async function analisar(e: FormEvent) {
@@ -79,33 +77,28 @@ export default function Importacao() {
     if (escolhidas.some((i) => !i.disciplinaEscolhida)) return setMsg({ tipo: 'erro', texto: 'Defina a disciplina de todas as questões selecionadas.' })
     setOcupado(true); setMsg(null)
     try {
-      const { data: imp, error } = await supabase.from('importacoes')
-        .insert({ fonte: fonte.trim(), arquivo_caderno: caderno.name, arquivo_gabarito: gabarito?.name ?? null, total_paginas: doc.numPages })
-        .select('id').single()
-      if (error) throw error
+      const imp = await api<{ id: string }>('importacao_criar', { fonte: fonte.trim(), arquivo_caderno: caderno.name, arquivo_gabarito: gabarito?.name ?? null, total_paginas: doc.numPages, tipo: 'pdf' })
 
       const paginas = [...new Set(escolhidas.flatMap((i) => i.paginas))].sort((a, b) => a - b)
       for (const [k, p] of paginas.entries()) {
         setProgresso(`Guardando imagem da página ${p} (${k + 1}/${paginas.length})…`)
         const png = await paginaComoPng(doc, p)
-        const up = await supabase.storage.from(BUCKET_IMPORTACOES).upload(`${imp.id}/p${p}.png`, png, { contentType: 'image/png', upsert: true })
-        if (up.error) throw up.error
+        await enviarArquivo('importacoes', { importacao_id: imp.id, pagina: String(p) }, png)
       }
 
       for (const [k, i] of escolhidas.entries()) {
         setProgresso(`Criando questão ${i.numero} (${k + 1}/${escolhidas.length})…`)
         const disc = cat.disciplinas.find((d) => d.slug === i.disciplinaEscolhida)
         if (!disc) throw new Error(`Disciplina ${i.disciplinaEscolhida} não cadastrada`)
-        const { data: q, error: e1 } = await supabase.from('questoes').insert({
-          disciplina_id: disc.id, origem: 'terceiros', licenca, fonte: `${fonte.trim()} — questão ${i.numero}`,
-          contexto: i.contexto, enunciado: i.enunciado, gabarito: i.gabarito, resolucao_original: i.resolucaoOriginal,
-          status: 'rascunho', visibilidade: 'privada', importacao_id: imp.id, numero_origem: i.numero, paginas_origem: i.paginas,
-        }).select('id').single()
-        if (e1) throw e1
-        const { error: e2 } = await supabase.from('questao_alternativas').insert(
-          (['A', 'B', 'C', 'D', 'E'] as const).map((l) => ({ questao_id: q.id, letra: l, texto: i.alternativas[l] })),
-        )
-        if (e2) throw e2
+        await api('questao_salvar', {
+          questao: {
+            disciplina_id: disc.id, origem: 'terceiros', licenca, fonte: `${fonte.trim()} — questão ${i.numero}`,
+            contexto: i.contexto, enunciado: i.enunciado, gabarito: i.gabarito, resolucao_original: i.resolucaoOriginal,
+            status: 'rascunho', visibilidade: 'privada', importacao_id: imp.id, numero_origem: i.numero, paginas_origem: i.paginas,
+          },
+          alternativas: (['A', 'B', 'C', 'D', 'E'] as const).map((l) => ({ letra: l, texto: i.alternativas[l], comentario: '' })),
+          conteudos: [], habilidades: [], imagens: [],
+        })
       }
       setMsg({ tipo: 'sucesso', texto: `${escolhidas.length} questões importadas como rascunho. Revise cada uma: texto, fórmulas, imagens, conteúdos, habilidades e resolução.` })
       setItens(null); setDoc(null); setCaderno(null); setGabarito(null)
@@ -208,7 +201,7 @@ export default function Importacao() {
             <li key={h.id} className="cartao flex flex-col gap-2 py-3 sm:flex-row sm:items-center sm:justify-between">
               <div className="min-w-0">
                 <p className="font-semibold">{h.fonte}</p>
-                <p className="text-sm text-texto-suave">{h.arquivo_caderno}{h.arquivo_gabarito ? ` + ${h.arquivo_gabarito}` : ''} · {new Date(h.criado_em).toLocaleString('pt-BR')} · {h.questoes[0]?.count ?? 0} questões</p>
+                <p className="text-sm text-texto-suave">{h.arquivo_caderno}{h.arquivo_gabarito ? ` + ${h.arquivo_gabarito}` : ''} · {new Date(h.criado_em).toLocaleString('pt-BR')} · {h.n_questoes} questões</p>
               </div>
               <Link to={`/app/questoes?importacao=${h.id}`} className="btn btn-secundario shrink-0">Revisar questões</Link>
             </li>

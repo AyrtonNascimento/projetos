@@ -1,6 +1,5 @@
 // Importação de listas em Word para o banco (navegador, só administrador).
-import { supabase } from '../supabase'
-import { BUCKET_QUESTOES } from '../questoes/dados'
+import { api, enviarArquivo } from '../servidor'
 import type { Conteudo, Disciplina, Letra } from '../questoes/tipos'
 import { lerDocx, type ImagemDocx } from './docx'
 import { segmentarDocx, sugerirConteudo, sugerirDisciplina, type QuestaoDocx } from './segmentarDocx'
@@ -78,9 +77,8 @@ export async function marcarRepetidas(itens: ItemImport[]): Promise<void> {
   const todas = [...grupos.keys()]
   const existentes = new Set<string>()
   for (let i = 0; i < todas.length; i += 400) {
-    const { data, error } = await supabase.rpc('assinaturas_existentes', { p_assinaturas: todas.slice(i, i + 400) })
-    if (error) throw error
-    for (const a of (data as string[]) ?? []) existentes.add(a)
+    const data = await api<string[]>('assinaturas_existentes', { assinaturas: todas.slice(i, i + 400) })
+    for (const a of data) existentes.add(a)
   }
   for (const i of itens) if (existentes.has(i.assinatura)) { i.situacao = 'no_banco'; i.selecionada = false }
 }
@@ -130,32 +128,26 @@ export async function gravarQuestao(item: ItemImport, lido: ArquivoLido, importa
   const alternativas = (q.alternativas ?? ['', '', '', '', '']).map(trocar)
   if (pendentes) notas.push(`${pendentes} figura(s) em formato EMF/WMF não importada(s).`)
 
-  const { data, error } = await supabase.from('questoes').insert({
-    disciplina_id: item.disciplinaId,
-    serie: serieDoConteudo ?? lido.serie,
-    origem: cls.origem, fonte: cls.fonte, ano_aplicacao: cls.ano, licenca: cls.licenca,
-    contexto, enunciado, gabarito: q.gabarito,
-    status: 'rascunho', visibilidade: 'privada',
-    importacao_id: importacaoId, numero_origem: q.numero, assinatura: item.assinatura,
-    notas_importacao: notas.join('\n'),
-  }).select('id').single()
-  if (error) throw error
-  const id = data.id as string
-
-  const r1 = await supabase.from('questao_alternativas').insert(LETRAS.map((letra, i) => ({ questao_id: id, letra, texto: alternativas[i] ?? '', comentario: '' })))
-  if (r1.error) throw r1.error
-  if (item.conteudoId) {
-    const r2 = await supabase.from('questao_conteudos').insert({ questao_id: id, conteudo_id: item.conteudoId, principal: true })
-    if (r2.error) throw r2.error
-  }
+  // A questão nasce com alternativas e conteúdo sugerido numa só transação; as imagens vêm depois (precisam do id)
+  const { id } = await api<{ id: string }>('questao_salvar', {
+    questao: {
+      disciplina_id: item.disciplinaId,
+      serie: serieDoConteudo ?? lido.serie,
+      origem: cls.origem, fonte: cls.fonte, ano_aplicacao: cls.ano, licenca: cls.licenca,
+      contexto, enunciado, gabarito: q.gabarito,
+      status: 'rascunho', visibilidade: 'privada',
+      importacao_id: importacaoId, numero_origem: q.numero, assinatura: item.assinatura,
+      notas_importacao: notas.join('\n'),
+    },
+    alternativas: LETRAS.map((letra, i) => ({ letra, texto: alternativas[i] ?? '', comentario: '' })),
+    conteudos: item.conteudoId ? [{ conteudo_id: item.conteudoId, principal: true }] : [],
+    habilidades: [],
+    imagens: [],
+  })
   for (const [k, o] of ordem) {
-    const img = lido.imagens.get(k)!
-    const { blob, ext } = await paraPngSePreciso(img)
-    const caminho = `${id}/${crypto.randomUUID()}.${ext}`
-    const up = await supabase.storage.from(BUCKET_QUESTOES).upload(caminho, blob, { contentType: blob.type })
-    if (up.error) throw up.error
-    const r3 = await supabase.from('questao_imagens').insert({ questao_id: id, ordem: o, caminho, alt: 'PENDENTE: descrever a imagem', legenda: '' })
-    if (r3.error) throw r3.error
+    const { blob } = await paraPngSePreciso(lido.imagens.get(k)!)
+    const caminho = await enviarArquivo('questoes', { questao_id: id }, blob)
+    await api('questao_imagem_adicionar', { questao_id: id, ordem: o, caminho, alt: 'PENDENTE: descrever a imagem', legenda: '' })
   }
   return id
 }

@@ -2,7 +2,6 @@ import { lazy, Suspense, useEffect, useRef } from 'react'
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
 import { AuthProvider, useAuth } from './lib/auth'
 import { AcessibilidadeProvider, useAcessibilidade, type PrefsAcess } from './lib/acessibilidade'
-import { supabaseConfigurado } from './lib/supabase'
 import { BotaoAcessibilidade } from './components/BotaoAcessibilidade'
 import { LayoutPublico } from './components/LayoutPublico'
 import { LayoutApp } from './components/LayoutApp'
@@ -14,7 +13,7 @@ import EsqueciSenha from './pages/publico/EsqueciSenha'
 import RedefinirSenha from './pages/publico/RedefinirSenha'
 import Termos from './pages/publico/Termos'
 import Privacidade from './pages/publico/Privacidade'
-import { ConfigPendente, ContaDesativada, NaoEncontrada } from './pages/publico/Simples'
+import { ContaDesativada, NaoEncontrada } from './pages/publico/Simples'
 import { PainelProfessor } from './pages/app/Paineis'
 import MeuPerfil from './pages/app/MeuPerfil'
 import TrocarSenha from './pages/app/TrocarSenha'
@@ -82,26 +81,15 @@ export default function App() {
               <Route index element={<Inicio />} />
               <Route path="termos" element={<Termos />} />
               <Route path="privacidade" element={<Privacidade />} />
-              {supabaseConfigurado ? (
-                <>
-                  <Route path="entrar" element={<Entrar />} />
-                  <Route path="cadastro" element={<Cadastro />} />
-                  <Route path="esqueci-senha" element={<EsqueciSenha />} />
-                  <Route path="redefinir-senha" element={<RedefinirSenha />} />
-                  <Route path="conta-desativada" element={<ContaDesativada />} />
-                </>
-              ) : (
-                <>
-                  {['entrar', 'cadastro', 'esqueci-senha', 'redefinir-senha', 'app/*'].map((p) => (
-                    <Route key={p} path={p} element={<ConfigPendente />} />
-                  ))}
-                </>
-              )}
+              <Route path="entrar" element={<Entrar />} />
+              <Route path="cadastro" element={<Cadastro />} />
+              <Route path="esqueci-senha" element={<EsqueciSenha />} />
+              <Route path="redefinir-senha" element={<RedefinirSenha />} />
+              <Route path="conta-desativada" element={<ContaDesativada />} />
               <Route path="*" element={<NaoEncontrada />} />
             </Route>
 
-            {supabaseConfigurado && (
-              <Route path="app" element={<RotaAutenticada />}>
+            <Route path="app" element={<RotaAutenticada />}>
                 <Route element={<LayoutApp />}>
                   <Route index element={<RedirecionarPainel />} />
                   <Route path="perfil" element={<MeuPerfil />} />
@@ -142,7 +130,6 @@ export default function App() {
                 {/* Folha de impressão: sem menu lateral */}
                 <Route path="listas/:id/imprimir" element={ate(<ImprimirLista />)} />
               </Route>
-            )}
           </Routes>
           <BotaoAcessibilidade />
         </BrowserRouter>

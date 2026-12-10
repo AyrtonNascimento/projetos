@@ -3,6 +3,8 @@
 Options -Indexes
 RewriteEngine On
 RewriteRule ^site/ - [L]
+# API em PHP (banco MySQL da pasta projetos)
+RewriteRule ^api/ - [L]
 RewriteRule ^(assets/.+|icone\.svg)$ site/$1 [L]
 # Qualquer outra rota (/app, /entrar, /listas/…) abre o aplicativo
 RewriteRule ^ site/index.html [L]

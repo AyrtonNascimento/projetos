@@ -1,0 +1,6 @@
+# APROVAÊ: só index.php e imagem.php são abertos; os arquivos "_*.php" são internos.
+Options -Indexes
+<FilesMatch "^_">
+  Require all denied
+</FilesMatch>
+DirectoryIndex index.php

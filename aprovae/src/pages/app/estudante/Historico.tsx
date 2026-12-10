@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { apagarHistorico, carregarHistorico, type ItemHistorico } from '../../../lib/estudo/api'
 import { formatarTempo } from '../../../lib/estudo/indicadores'
 import { useAuth } from '../../../lib/auth'
-import { traduzirErro } from '../../../lib/supabase'
+import { traduzirErro } from '../../../lib/servidor'
 import { Alerta } from '../../../components/Alerta'
 import { TextoQuestao } from '../../../components/questoes/TextoQuestao'
 import { previa } from './Banco'
@@ -32,7 +32,7 @@ export default function Historico() {
   async function apagarTudo() {
     if (!profile || !confirm('Apagar todo o seu histórico de respostas? Seus indicadores voltam a zero. Esta ação não pode ser desfeita.')) return
     try {
-      await apagarHistorico(profile.id)
+      await apagarHistorico()
       setMsg({ tipo: 'sucesso', texto: 'Histórico apagado.' })
       setPagina(0); setVersao((v) => v + 1)
     } catch (e) { setMsg({ tipo: 'erro', texto: traduzirErro((e as Error).message) }) }

@@ -24,15 +24,3 @@ export function NaoEncontrada() {
     </CaixaAuth>
   )
 }
-
-export function ConfigPendente() {
-  return (
-    <CaixaAuth titulo="Configuração pendente" largura="max-w-xl">
-      <div className="flex flex-col gap-3 text-texto-suave">
-        <p>O banco de dados ainda não foi conectado. Copie <code>.env.example</code> para <code>.env.local</code> e preencha <code>VITE_SUPABASE_URL</code> e <code>VITE_SUPABASE_ANON_KEY</code>.</p>
-        <p>Os passos completos estão no arquivo <code>README.md</code>.</p>
-        <Link to="/" className="btn btn-secundario">Voltar</Link>
-      </div>
-    </CaixaAuth>
-  )
-}

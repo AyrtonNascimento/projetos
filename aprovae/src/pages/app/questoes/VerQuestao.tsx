@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { traduzirErro } from '../../../lib/supabase'
+import { traduzirErro } from '../../../lib/servidor'
 import { useCatalogos } from '../../../lib/questoes/catalogos'
 import { carregarQuestao } from '../../../lib/questoes/dados'
 import { NOME_DIFICULDADE, NOME_LICENCA, NOME_ORIGEM, NOME_STATUS, type QuestaoCompleta } from '../../../lib/questoes/tipos'

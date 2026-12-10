@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { buscarBanco, carregarDesempenho, carregarMapa, type Desempenho, type MapaEstudo } from './api'
 import { recomendar, type Recomendacao } from './indicadores'
 import { useCatalogos, type Catalogos } from '../questoes/catalogos'
-import { traduzirErro } from '../supabase'
+import { traduzirErro } from '../servidor'
 
 export interface DadosEstudo { des: Desempenho; mapa: MapaEstudo; erradas: number; cat: Catalogos; recs: Recomendacao[] }
 

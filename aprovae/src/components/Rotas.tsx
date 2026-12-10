@@ -13,11 +13,10 @@ export function Carregando() {
 
 /** Exige sessão + perfil ativo. Força a troca de senha quando pedida. */
 export function RotaAutenticada() {
-  const { carregando, session, profile } = useAuth()
+  const { carregando, profile } = useAuth()
   const local = useLocation()
   if (carregando) return <Carregando />
-  if (!session) return <Navigate to="/entrar" replace state={{ de: local.pathname }} />
-  if (!profile) return <Carregando />
+  if (!profile) return <Navigate to="/entrar" replace state={{ de: local.pathname }} />
   if (!profile.ativo) return <Navigate to="/conta-desativada" replace />
   if (profile.deve_trocar_senha && local.pathname !== '/app/trocar-senha') return <Navigate to="/app/trocar-senha" replace />
   return <Outlet />

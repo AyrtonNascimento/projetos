@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { supabase, traduzirErro } from '../../../lib/supabase'
+import { api, traduzirErro } from '../../../lib/servidor'
 import { useAuth } from '../../../lib/auth'
 import { NOME_PERFIL, type Perfil, type Profile } from '../../../lib/tipos'
 import { Alerta } from '../../../components/Alerta'
@@ -19,19 +19,15 @@ export default function Usuarios() {
 
   const carregar = useCallback(async () => {
     setCarregando(true)
-    let q = supabase
-      .from('profiles')
-      .select('id,nome_completo,email,perfil,ativo,uf,municipio,instituicao,criado_em', { count: 'exact' })
-      .order('criado_em', { ascending: false })
-      .range(pagina * POR_PAGINA, pagina * POR_PAGINA + POR_PAGINA - 1)
-    if (filtroPerfil) q = q.eq('perfil', filtroPerfil)
-    const termo = busca.trim().replace(/[%,()]/g, ' ')
-    if (termo) q = q.or(`nome_completo.ilike.%${termo}%,email.ilike.%${termo}%`)
-    const { data, count, error } = await q
-    setCarregando(false)
-    if (error) return setMsg({ tipo: 'erro', texto: traduzirErro(error.message) })
-    setLinhas((data as Linha[]) ?? [])
-    setTotal(count ?? 0)
+    try {
+      const r = await api<{ total: number; itens: Linha[] }>('admin_usuarios', { perfil: filtroPerfil, busca: busca.trim(), pagina, por_pagina: POR_PAGINA })
+      setLinhas(r.itens)
+      setTotal(r.total)
+    } catch (e) {
+      setMsg({ tipo: 'erro', texto: traduzirErro((e as Error).message) })
+    } finally {
+      setCarregando(false)
+    }
   }, [busca, filtroPerfil, pagina])
 
   useEffect(() => {
@@ -41,8 +37,7 @@ export default function Usuarios() {
 
   async function atualizar(id: string, mudanca: Partial<Linha>, descricao: string) {
     setMsg(null)
-    const { error } = await supabase.from('profiles').update(mudanca).eq('id', id)
-    if (error) return setMsg({ tipo: 'erro', texto: traduzirErro(error.message) })
+    try { await api('admin_atualizar_usuario', { id, ...mudanca }) } catch (e) { return setMsg({ tipo: 'erro', texto: traduzirErro((e as Error).message) }) }
     setMsg({ tipo: 'sucesso', texto: descricao })
     void carregar()
   }

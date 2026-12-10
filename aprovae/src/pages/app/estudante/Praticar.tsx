@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { carregarQuestaoEstudo, idsSessao, type FiltrosEstudo, type QuestaoEstudo } from '../../../lib/estudo/api'
-import { traduzirErro } from '../../../lib/supabase'
+import { traduzirErro } from '../../../lib/servidor'
 import { useCatalogos } from '../../../lib/questoes/catalogos'
 import { Alerta } from '../../../components/Alerta'
 import { Carregando } from '../../../components/Rotas'

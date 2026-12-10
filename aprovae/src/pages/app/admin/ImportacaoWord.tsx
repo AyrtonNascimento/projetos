@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { supabase, traduzirErro } from '../../../lib/supabase'
+import { api, traduzirErro } from '../../../lib/servidor'
 import { useCatalogos } from '../../../lib/questoes/catalogos'
 import { classificar, gravarQuestao, lerArquivo, marcarRepetidas, previaComImagens, type ArquivoLido, type ItemImport, type SemFonte } from '../../../lib/importacao/importarDocx'
 import type { TipoQuestaoDocx } from '../../../lib/importacao/segmentarDocx'
@@ -87,10 +87,10 @@ export default function ImportacaoWord() {
     for (const nome of new Set(selecionadas.map((i) => i.arquivo))) {
       const lido = arquivos.get(nome)!
       const doArq = selecionadas.filter((i) => i.arquivo === nome)
-      const { data, error } = await supabase.from('importacoes').insert({
-        fonte: nome.replace(/\.docx$/i, ''), arquivo_caderno: nome, tipo: 'docx', total_paginas: 0,
-      }).select('id').single()
-      if (error) { erros.push(`${nome}: ${traduzirErro(error.message)}`); feitas += doArq.length; continue }
+      let data: { id: string }
+      try {
+        data = await api<{ id: string }>('importacao_criar', { fonte: nome.replace(/\.docx$/i, ''), arquivo_caderno: nome, tipo: 'docx', total_paginas: 0 })
+      } catch (e) { erros.push(`${nome}: ${traduzirErro((e as Error).message)}`); feitas += doArq.length; continue }
       let ok = 0
       // 3 em paralelo: rápido sem sobrecarregar o servidor
       for (let i = 0; i < doArq.length; i += 3) {

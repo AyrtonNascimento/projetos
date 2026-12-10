@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
-import { supabase, traduzirErro } from '../../lib/supabase'
+import { api, traduzirErro } from '../../lib/servidor'
 import { emailValido } from '../../lib/validacao'
 import { Alerta } from '../../components/Alerta'
 import { CaixaAuth } from './CaixaAuth'
@@ -16,11 +16,13 @@ export default function EsqueciSenha() {
     setErro('')
     if (!emailValido(email)) return setErro('Informe um e-mail válido.')
     setEnviando(true)
-    const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), {
-      redirectTo: `${window.location.origin}${import.meta.env.BASE_URL}redefinir-senha`,
-    })
-    setEnviando(false)
-    if (error) return setErro(traduzirErro(error.message))
+    try {
+      await api('esqueci_senha', { email: email.trim() })
+    } catch (err) {
+      return setErro(traduzirErro((err as Error).message))
+    } finally {
+      setEnviando(false)
+    }
     setEnviado(true)
   }
 

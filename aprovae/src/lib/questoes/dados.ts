@@ -1,8 +1,5 @@
-import { supabase } from '../supabase'
-import { LETRAS, type Alternativa, type ImagemQuestao, type Questao, type QuestaoCompleta } from './tipos'
-
-export const BUCKET_QUESTOES = 'questoes'
-export const BUCKET_IMPORTACOES = 'importacoes'
+import { api, enviarArquivo, urlImagem } from '../servidor'
+import { LETRAS, type ImagemQuestao, type QuestaoCompleta } from './tipos'
 
 export function questaoVazia(disciplina_id: number): QuestaoCompleta {
   return {
@@ -19,97 +16,32 @@ export function questaoVazia(disciplina_id: number): QuestaoCompleta {
 }
 
 export async function carregarQuestao(id: string): Promise<QuestaoCompleta> {
-  const [q, a, c, h, i] = await Promise.all([
-    supabase.from('questoes').select('*').eq('id', id).single(),
-    supabase.from('questao_alternativas').select('letra,texto,comentario').eq('questao_id', id),
-    supabase.from('questao_conteudos').select('conteudo_id,principal').eq('questao_id', id),
-    supabase.from('questao_habilidades').select('habilidade_id,validada,validada_por,validada_em').eq('questao_id', id),
-    supabase.from('questao_imagens').select('*').eq('questao_id', id).order('ordem'),
-  ])
-  const erro = q.error || a.error || c.error || h.error || i.error
-  if (erro) throw erro
-  const alts = LETRAS.map((letra) => (a.data as Alternativa[]).find((x) => x.letra === letra) ?? { letra, texto: '', comentario: '' })
-  const imagens = await comUrls(i.data as ImagemQuestao[])
-  return { questao: q.data as Questao, alternativas: alts, conteudos: c.data ?? [], habilidades: h.data ?? [], imagens }
+  const qc = await api<QuestaoCompleta>('questao_carregar', { id })
+  return { ...qc, imagens: comUrls(qc.imagens) }
 }
 
-/** Gera URLs temporárias (1 h) para as imagens privadas. */
-export async function comUrls(imagens: ImagemQuestao[]): Promise<ImagemQuestao[]> {
-  if (!imagens.length) return imagens
-  const { data } = await supabase.storage.from(BUCKET_QUESTOES).createSignedUrls(imagens.map((x) => x.caminho), 3600)
-  return imagens.map((img) => ({ ...img, url: data?.find((d) => d.path === img.caminho)?.signedUrl ?? undefined }))
+/** Endereço de cada imagem (servida pela API, que confere a permissão). */
+export function comUrls<T extends { caminho: string }>(imagens: T[]): (T & { url: string })[] {
+  return imagens.map((img) => ({ ...img, url: urlImagem('questoes', img.caminho) }))
 }
 
-/** Salva a questão e todos os vínculos. Devolve o id. */
+/** Salva a questão e todos os vínculos (numa transação, no servidor). Devolve o id. */
 export async function salvarQuestao(qc: QuestaoCompleta): Promise<string> {
-  const q = { ...qc.questao }
-  delete q.criado_em; delete q.atualizado_em; delete q.revisado_em
-  // status 'aprovada' só muda pela ação Aprovar; aqui nunca enviamos a aprovação
-  const linha = {
-    ...q,
-    fonte: q.fonte?.trim() || null,
-    ano_aplicacao: q.ano_aplicacao || null,
-  }
-
-  let id = q.id
-  if (id) {
-    const { error } = await supabase.from('questoes').update(linha).eq('id', id)
-    if (error) throw error
-  } else {
-    const { data, error } = await supabase.from('questoes').insert(linha).select('id').single()
-    if (error) throw error
-    id = data.id as string
-  }
-
-  const r1 = await supabase.from('questao_alternativas').upsert(
-    qc.alternativas.map((a) => ({ questao_id: id, letra: a.letra, texto: a.texto, comentario: a.comentario })),
-  )
-  if (r1.error) throw r1.error
-
-  // conteúdos: substitui o conjunto
-  const r2 = await supabase.from('questao_conteudos').delete().eq('questao_id', id)
-  if (r2.error) throw r2.error
-  if (qc.conteudos.length) {
-    const r3 = await supabase.from('questao_conteudos').insert(qc.conteudos.map((c) => ({ questao_id: id, ...c })))
-    if (r3.error) throw r3.error
-  }
-
-  // habilidades: upsert (preserva quem validou) + remove as desmarcadas
-  const manter = qc.habilidades.map((h) => h.habilidade_id)
-  if (manter.length) {
-    const r4 = await supabase.from('questao_habilidades').upsert(
-      qc.habilidades.map((h) => ({ questao_id: id, habilidade_id: h.habilidade_id, validada: h.validada })),
-    )
-    if (r4.error) throw r4.error
-  }
-  let del = supabase.from('questao_habilidades').delete().eq('questao_id', id)
-  if (manter.length) del = del.not('habilidade_id', 'in', `(${manter.join(',')})`)
-  const r5 = await del
-  if (r5.error) throw r5.error
-
-  // imagens: metadados (o arquivo é enviado por enviarImagem)
-  const r6 = await supabase.from('questao_imagens').delete().eq('questao_id', id).not('ordem', 'in', `(${[0, ...qc.imagens.map((i) => i.ordem)].join(',')})`)
-  if (r6.error) throw r6.error
-  if (qc.imagens.length) {
-    const r7 = await supabase.from('questao_imagens').upsert(
-      qc.imagens.map((i) => ({ questao_id: id, ordem: i.ordem, caminho: i.caminho, alt: i.alt, legenda: i.legenda, largura: i.largura ?? null, altura: i.altura ?? null })),
-      { onConflict: 'questao_id,ordem' },
-    )
-    if (r7.error) throw r7.error
-  }
-  return id!
+  const r = await api<{ id: string }>('questao_salvar', {
+    questao: qc.questao,
+    alternativas: qc.alternativas,
+    conteudos: qc.conteudos,
+    habilidades: qc.habilidades.map((h) => ({ habilidade_id: h.habilidade_id, validada: h.validada })),
+    imagens: qc.imagens.map((i: ImagemQuestao) => ({ ordem: i.ordem, caminho: i.caminho, alt: i.alt, legenda: i.legenda, largura: i.largura ?? null, altura: i.altura ?? null })),
+  })
+  return r.id
 }
 
-/** Envia um arquivo de imagem para <questao_id>/<nome>. */
-export async function enviarImagem(questaoId: string, arquivo: Blob, extensao = 'png'): Promise<string> {
-  const caminho = `${questaoId}/${crypto.randomUUID()}.${extensao}`
-  const { error } = await supabase.storage.from(BUCKET_QUESTOES).upload(caminho, arquivo, { contentType: arquivo.type || `image/${extensao}` })
-  if (error) throw error
-  return caminho
+/** Envia um arquivo de imagem da questão. Devolve o caminho guardado. */
+export function enviarImagem(questaoId: string, arquivo: Blob): Promise<string> {
+  return enviarArquivo('questoes', { questao_id: questaoId }, arquivo)
 }
 
-export async function pendencias(id: string): Promise<string[]> {
-  const { data, error } = await supabase.rpc('pendencias_questao', { q: id })
-  if (error) throw error
-  return (data as string[]) ?? []
-}
+export const pendencias = (id: string) => api<string[]>('questao_pendencias', { id })
+export const aprovarQuestao = (id: string, publicar: boolean) => api('questao_aprovar', { id, publicar })
+export const excluirQuestao = (id: string) => api('questao_excluir', { id })

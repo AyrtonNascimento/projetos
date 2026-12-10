@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
-import { supabase, traduzirErro } from '../../../lib/supabase'
+import { traduzirErro } from '../../../lib/servidor'
 import { useAuth } from '../../../lib/auth'
 import { areaDaDisciplina, useCatalogos } from '../../../lib/questoes/catalogos'
-import { carregarQuestao, comUrls, enviarImagem, pendencias, questaoVazia, salvarQuestao } from '../../../lib/questoes/dados'
+import { aprovarQuestao, carregarQuestao, comUrls, enviarImagem, excluirQuestao, pendencias, questaoVazia, salvarQuestao } from '../../../lib/questoes/dados'
 import {
   LETRAS, NOME_DIFICULDADE, NOME_LICENCA, NOME_ORIGEM, NOME_STATUS, habCodigo,
   type Dificuldade, type Letra, type Licenca, type Origem, type QuestaoCompleta, type Questao,
@@ -80,8 +80,7 @@ export default function EditorQuestao() {
   async function aprovar(publicar: boolean) {
     const qid = await salvar()
     if (!qid) return
-    const { error } = await supabase.rpc('aprovar_questao', { q: qid, publicar })
-    if (error) return setMsg({ tipo: 'erro', texto: traduzirErro(error.message) })
+    try { await aprovarQuestao(qid, publicar) } catch (e) { return setMsg({ tipo: 'erro', texto: traduzirErro((e as Error).message) }) }
     const r = await carregarQuestao(qid)
     setQc(r)
     setMsg({ tipo: 'sucesso', texto: publicar ? 'Questão aprovada e publicada no banco.' : 'Questão aprovada (privada).' })
@@ -89,18 +88,17 @@ export default function EditorQuestao() {
 
   async function excluir() {
     if (!q.id || !confirm('Excluir esta questão definitivamente?')) return
-    const { error } = await supabase.from('questoes').delete().eq('id', q.id)
-    if (error) return setMsg({ tipo: 'erro', texto: traduzirErro(error.message) })
+    try { await excluirQuestao(q.id) } catch (e) { return setMsg({ tipo: 'erro', texto: traduzirErro((e as Error).message) }) }
     navigate('/app/questoes', { replace: true })
   }
 
-  async function adicionarImagem(arquivo: Blob, largura?: number, altura?: number, ext = 'png') {
+  async function adicionarImagem(arquivo: Blob, largura?: number, altura?: number) {
     let qid = q.id
     if (!qid) { qid = (await salvar()) ?? undefined; if (!qid) return }
     try {
-      const caminho = await enviarImagem(qid, arquivo, ext)
+      const caminho = await enviarImagem(qid, arquivo)
       const ordem = Math.max(0, ...qc!.imagens.map((i) => i.ordem)) + 1
-      const [nova] = await comUrls([{ ordem, caminho, alt: '', legenda: '', largura, altura }])
+      const [nova] = comUrls([{ ordem, caminho, alt: '', legenda: '', largura, altura }])
       setQc((x) => x && { ...x, imagens: [...x.imagens, nova] })
       setMsg({ tipo: 'info', texto: `Imagem ${ordem} adicionada. Escreva o texto alternativo e use ![descrição](img:${ordem}) onde ela deve aparecer; depois salve.` })
     } catch (e) {
@@ -224,7 +222,7 @@ export default function EditorQuestao() {
                   <input id="nova-img" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" className="entrada"
                     onChange={(e) => {
                       const f = e.target.files?.[0]
-                      if (f) void adicionarImagem(f, undefined, undefined, f.name.split('.').pop()?.toLowerCase() || 'png')
+                      if (f) void adicionarImagem(f)
                       e.target.value = ''
                     }} />
                 </div>

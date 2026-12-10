@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { carregarResolucao, imagensParaTexto, responder, type QuestaoEstudo, type Resolucao } from '../../lib/estudo/api'
-import { traduzirErro } from '../../lib/supabase'
+import { traduzirErro } from '../../lib/servidor'
 import type { ImagemResolvida } from '../../lib/questoes/render'
 import { LETRAS, NOME_DIFICULDADE, NOME_ORIGEM, type Letra } from '../../lib/questoes/tipos'
 import { Alerta } from '../Alerta'

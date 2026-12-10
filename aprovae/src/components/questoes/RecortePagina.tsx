@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState, type PointerEvent as RPointerEvent } from 'react'
-import { supabase } from '../../lib/supabase'
-import { BUCKET_IMPORTACOES } from '../../lib/questoes/dados'
+import { urlImagem } from '../../lib/servidor'
 
 interface Ret { x: number; y: number; w: number; h: number } // em % da imagem
 
@@ -29,12 +28,15 @@ export function RecortePagina({ importacaoId, paginas, onRecorte, podeRecortar }
     let ativo = true
     let objUrl: string | null = null
     setUrl(null); setErro(''); setRet(null)
-    supabase.storage.from(BUCKET_IMPORTACOES).download(`${importacaoId}/p${pagina}.png`).then(({ data, error }) => {
-      if (!ativo) return
-      if (error || !data) return setErro('Imagem da página não encontrada.')
-      objUrl = URL.createObjectURL(data)
-      setUrl(objUrl)
-    })
+    fetch(urlImagem('importacoes', `${importacaoId}/p${pagina}.png`), { credentials: 'same-origin' })
+      .then((r) => (r.ok ? r.blob() : null))
+      .catch(() => null)
+      .then((data) => {
+        if (!ativo) return
+        if (!data) return setErro('Imagem da página não encontrada.')
+        objUrl = URL.createObjectURL(data)
+        setUrl(objUrl)
+      })
     return () => { ativo = false; if (objUrl) URL.revokeObjectURL(objUrl) }
   }, [importacaoId, pagina])
 

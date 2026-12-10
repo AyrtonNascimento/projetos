@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
-import { supabase, traduzirErro } from '../../lib/supabase'
+import { api, traduzirErro } from '../../lib/servidor'
+import type { Profile } from '../../lib/tipos'
 import { useAuth } from '../../lib/auth'
 import { emailValido } from '../../lib/validacao'
 import { Alerta } from '../../components/Alerta'
@@ -8,7 +9,7 @@ import { CampoSenha } from '../../components/CampoSenha'
 import { CaixaAuth } from './CaixaAuth'
 
 export default function Entrar() {
-  const { session } = useAuth()
+  const { profile, definirPerfil } = useAuth()
   const navigate = useNavigate()
   const local = useLocation()
   const de = (local.state as { de?: string } | null)?.de ?? '/app'
@@ -17,17 +18,21 @@ export default function Entrar() {
   const [erro, setErro] = useState('')
   const [enviando, setEnviando] = useState(false)
 
-  if (session) return <Navigate to={de} replace />
+  if (profile) return <Navigate to={de} replace />
 
   async function enviar(e: FormEvent) {
     e.preventDefault()
     setErro('')
     if (!emailValido(email)) return setErro('Informe um e-mail válido.')
     setEnviando(true)
-    const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password: senha })
-    if (error) { setEnviando(false); return setErro(traduzirErro(error.message)) }
-    void supabase.rpc('registrar_evento', { p_acao: 'login' })
-    navigate(de, { replace: true })
+    try {
+      const r = await api<{ perfil: Profile }>('entrar', { email: email.trim(), senha })
+      definirPerfil(r.perfil)
+      navigate(de, { replace: true })
+    } catch (err) {
+      setEnviando(false)
+      setErro(traduzirErro((err as Error).message))
+    }
   }
 
   return (
