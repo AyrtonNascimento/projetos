@@ -79,13 +79,13 @@ const ROTAS = {
   sobre: () => ({ montar: montarSobre }),
   ra: () => import("./ra.js"),
   rv: () => import("./rv.js?v=20261210f"),
-  cartoes: () => import("./cartoes.js?v=20261210f"),
+  cartoes: () => import("./cartoes.js?v=20261210g"),
   laboratorio: () => import("./lab.js"),
   construtor: () => import("./construtor.js"),
   biblioteca: () => import("./biblioteca.js"),
   arena: () => import("./arena.js"),
-  salas: () => import("./salas.js"),
-  sala: () => import("./salas.js"),
+  salas: () => import("./salas.js?v=20261210g"),
+  sala: () => import("./salas.js?v=20261210g"),
   estudante: () => import("./estudante.js"),
   professor: () => import("./professor.js?v=20261210e")
 };

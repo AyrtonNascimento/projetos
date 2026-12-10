@@ -288,7 +288,7 @@ async function salaAoVivo(el, ctx, codigo){
 
     raiz.innerHTML = `<section class="painel sv ${host ? "host" : "aluno"}">${cabecalho()}${controles}${corpo}${st.estado !== "lobby" ? placarHtml() : ""}${participantesHtml(host)}</section>`;
 
-    if ($("#svQr")) import("../vendor/qrcode/qrcode.mjs").then(({ default: qrcode }) => {
+    if ($("#svQr")) import("../vendor/qrcode/qrcode.js").then(({ default: qrcode }) => {
       const q = qrcode(0, "M"); q.addData(link); q.make();
       $("#svQr").innerHTML = q.createSvgTag({ cellSize: 6, margin: 2, scalable: true });
     });

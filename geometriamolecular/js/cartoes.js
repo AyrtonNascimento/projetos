@@ -39,7 +39,7 @@ export async function montar(el, ctx){
 
   if (!suporta3D()) $("#ctProg").textContent = "Este navegador não desenha 3D (WebGL): os cartões sairão sem a foto do modelo.";
   let visor = null, gerando = false, cartoes = [], cancelado = false;
-  const [logo, qrMod] = await Promise.all([carregarImg("geptec-circulo.png"), import("../vendor/qrcode/qrcode.mjs")]);
+  const [logo, qrMod] = await Promise.all([carregarImg("geptec-circulo.png"), import("../vendor/qrcode/qrcode.js")]);
   const qrcode = qrMod.default;
 
   async function gerar(){
