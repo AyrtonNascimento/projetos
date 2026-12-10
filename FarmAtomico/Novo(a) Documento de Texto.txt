@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farm Atômico: O Caminho da Aura</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Roboto', sans-serif; background: radial-gradient(circle, #064e3b 0%, #000000 100%); color: white; height: 100vh; overflow: hidden; }
+        .option-btn { background: linear-gradient(to right, #064e3b, #065f46); border: 2px solid #22c55e; transition: all 0.2s; }
+        .option-btn:hover:not(:disabled) { background: #22c55e; color: black; transform: scale(1.01); cursor: pointer; }
+        .option-correct { background: #16a34a !important; color: white !important; border-color: #bef264 !important; }
+        .option-wrong { background: #991b1b !important; color: white !important; }
+        .life-heart { color: #ef4444; font-size: 1.2rem; filter: drop-shadow(0 0 5px rgba(239, 68, 68, 0.5)); }
+        .aura-text { text-shadow: 0 0 10px #22c55e; }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-center p-2 md:p-4">
+
+    <div id="start-screen" class="text-center w-full max-w-3xl flex flex-col items-center">
+        <div class="flex items-center justify-center gap-4 mb-2">
+            <img src="minhalogo_2.png" alt="Prof. Ayrton" class="h-16 md:h-20 object-contain drop-shadow-xl">
+            <img src="alquimiacomayrton_2.jpg" alt="Alquimia" class="h-14 md:h-18 object-contain rounded-lg drop-shadow-xl">
+        </div>
+        <div class="relative">
+            <h1 class="text-4xl md:text-6xl font-black text-[#22c55e] mb-1 italic tracking-tighter aura-text">FARM<br><span class="text-white">ATÔMICO</span></h1>
+            <span class="absolute -top-2 -right-4 md:-right-8 bg-green-700 text-white text-xs px-2 py-1 rounded-full font-bold uppercase">O Caminho da Aura</span>
+        </div>
+        <button onclick="startGame()" class="bg-[#22c55e] hover:bg-[#16a34a] text-black font-bold py-3 px-10 rounded-full text-lg md:text-xl shadow-2xl transform transition hover:scale-105">INICIAR FARM</button>
+    </div>
+
+    <div id="game-screen" class="hidden w-full max-w-4xl h-full flex flex-col gap-2">
+        <div class="bg-slate-900 p-2 px-4 rounded-xl border-2 border-[#22c55e] flex justify-between items-center">
+            <img src="logoquimica_2.png" class="h-10 w-10 object-contain">
+            <div class="text-center">
+                <div class="text-xs text-green-400">Aura Total</div>
+                <div class="text-xl font-black text-[#22c55e]" id="current-aura-display">0</div>
+            </div>
+            <div id="lives-container" class="flex gap-1"></div>
+        </div>
+        <div class="bg-slate-800 p-4 rounded-xl border-2 border-slate-700 flex-grow shadow-lg">
+            <div id="question-text" class="text-lg font-bold mb-4 text-center"></div>
+            <div class="grid grid-cols-1 gap-2" id="alternatives"></div>
+            <button id="btn-next" class="hidden mt-4 w-full bg-[#22c55e] text-black font-bold py-3 rounded-lg">PRÓXIMA ETAPA ➡️</button>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            { q: "Qual modelo atômico explica o teste de chama?", a: ["Dalton", "Thomson", "Rutherford-Bohr", "Demócrito"], c: 2 },
+            { q: "Quem propôs o átomo como 'pudim de passas'?", a: ["Dalton", "Thomson", "Rutherford", "Bohr"], c: 1 },
+            { q: "O primeiro modelo atômico a considerar a existência do nêutron foi?", a: ["Bohr", "Dalton", "Thomson", "Rutherford"], c: 3 },
+            { q: "O átomo no modelo de Thomson é constituído por?", a: ["Orbitais", "Níveis de energia", "Cargas negativas e positivas", "Núcleo e eletrosfera"], c: 2 },
+            { q: "A mudança de cor no teste de chama está relacionada com?", a: ["Absorção e liberação de energia pelos elétrons", "Calor da chama", "Combustão", "Temperatura"], c: 0 },
+            { q: "Qual modelo explica os fogos de artifício?", a: ["Bohr", "Dalton", "Thomson", "Rutherford"], c: 0 },
+            { q: "Partículas alfa foram usadas em qual experimento?", a: ["Lâmina de ouro", "Raios catódicos", "Difração", "Espectro"], c: 0 },
+            { q: "A existência de isótopos invalida qual postulado de Dalton?", a: ["I", "II", "III", "IV"], c: 1 },
+            { q: "O que é um heteroátomo?", a: ["Qualquer átomo exceto C e H", "Átomo diferente de C e H entre carbonos", "Hidrogênio", "Carbono"], c: 1 },
+            { q: "Cadeias alifáticas são sinônimo de?", a: ["Aromáticas", "Não-aromáticas", "Fechadas", "Saturadas"], c: 1 },
+            { q: "Fórmula geral dos Alcanos?", a: ["CnH2n", "CnH2n-2", "CnH2n+2", "CnHn"], c: 2 },
+            { q: "O que caracteriza uma cadeia insaturada?", a: ["Simples", "Oxigênio", "Ramificação", "Duplas ou triplas"], c: 3 },
+            { q: "Qual a tetravalência do carbono?", a: ["1", "2", "3", "4"], c: 3 },
+            { q: "Quem é o Pai da Orgânica?", a: ["Lavoisier", "Dalton", "Kekulé", "Bohr"], c: 2 },
+            { q: "O que é cadeia homogênea?", a: ["Fechada só com carbonos", "Com heteroátomo", "Aberta", "Ramificada"], c: 0 },
+            { q: "Isótonos têm mesmo número de?", a: ["Prótons", "Massa", "Nêutrons", "Elétrons"], c: 2 },
+            { q: "Isóbaros têm mesmo número de?", a: ["Massa", "Prótons", "Nêutrons", "Elétrons"], c: 0 },
+            { q: "Íon Al³⁺ (Z=13) tem quantos elétrons?", a: ["10", "13", "16", "14"], c: 0 },
+            { q: "Cadeia aromática base?", a: ["Metano", "Benzeno", "Eteno", "Etino"], c: 1 },
+            { q: "O que é um carbono terciário?", a: ["Ligado a 1 C", "Ligado a 2 C", "Ligado a 3 C", "Ligado a 4 C"], c: 2 },
+            { q: "Cadeias que possuem O entre carbonos são?", a: ["Homogêneas", "Heterogêneas", "Saturadas", "Aromáticas"], c: 1 },
+            { q: "Ácido acético é um composto?", a: ["Orgânico", "Inorgânico", "Simples", "Elementar"], c: 0 },
+            { q: "A hibridização de ligações simples é?", a: ["sp", "sp2", "sp3", "sp3d"], c: 2 },
+            { q: "Hidrocarboneto C5H12?", a: ["Alcano", "Alqueno", "Alcino", "Aromático"], c: 0 },
+            { q: "O Naftaleno possui quantos anéis?", a: ["1", "2", "3", "4"], c: 1 },
+            { q: "O que caracteriza uma cadeia saturada?", a: ["Ligação dupla", "Ligação tripla", "Apenas ligação simples", "Heteroátomo"], c: 2 },
+            { q: "O carbono sp² faz?", a: ["4 simples", "1 dupla", "1 tripla", "2 duplas"], c: 1 },
+            { q: "O radical CH3 é?", a: ["Etil", "Metil", "Propil", "Butil"], c: 1 },
+            { q: "Quem propôs órbitas estacionárias?", a: ["Bohr", "Dalton", "Thomson", "Rutherford"], c: 0 },
+            { q: "O efeito termiônico foi importante para?", a: ["Massa/Carga e-", "Núcleo", "Alfa", "Próton"], c: 0 },
+            { q: "Os átomos são indivisíveis?", a: ["Sim (Dalton)", "Não (Atual)", "Depende", "Nunca"], c: 0 },
+            { q: "Cadeias cíclicas possuem?", a: ["Anel", "Ponta", "Linha", "Ramificação"], c: 0 },
+            { q: "O que são isômeros?", a: ["Mesma fórmula, estruturas diferentes", "Massas iguais", "Neutrons iguais", "Protons diferentes"], c: 0 },
+            { q: "Cadeia acíclica é?", a: ["Aberta", "Fechada", "Aromática", "Mista"], c: 0 },
+            { q: "O carbono em ligação tripla é?", a: ["sp", "sp2", "sp3", "sp3d"], c: 0 },
+            { q: "O éter tem heteroátomo?", a: ["Sim", "Não", "Só em aromáticos", "Nunca"], c: 0 },
+            { q: "Cadeia mista tem?", a: ["Cíclica e acíclica", "Só aberta", "Só fechada", "Apenas aromáticos"], c: 0 },
+            { q: "O que é massa atômica?", a: ["P+N", "P+E", "N+E", "P"], c: 0 },
+            { q: "Elétron tem carga?", a: ["Positiva", "Negativa", "Neutra", "Variável"], c: 1 },
+            { q: "Fórmula molecular do metano?", a: ["CH4", "C2H6", "C3H8", "C4H10"], c: 0 }
+        ];
+
+        let currentQ = 0, lives = 3, totalAura = 0;
+
+        function startGame() { document.getElementById('start-screen').classList.add('hidden'); document.getElementById('game-screen').classList.remove('hidden'); loadQuestion(); }
+        
+        function loadQuestion() {
+            if(currentQ >= questions.length) { document.getElementById('game-screen').innerHTML = `<h1 class='text-4xl text-center text-white'>FARM FINALIZADO! TOTAL: ${totalAura}</h1>`; return; }
+            const q = questions[currentQ];
+            document.getElementById('question-text').innerText = q.q;
+            const altBox = document.getElementById('alternatives'); altBox.innerHTML = '';
+            q.a.forEach((text, i) => {
+                let btn = document.createElement('button'); btn.className = "option-btn p-3 rounded-lg text-left font-bold w-full";
+                btn.innerText = text; btn.onclick = () => checkAnswer(i); altBox.appendChild(btn);
+            });
+            updateLives();
+        }
+
+        function checkAnswer(idx) {
+            if(idx === questions[currentQ].c) totalAura += 100; else lives--;
+            currentQ++;
+            if(lives > 0) loadQuestion(); else document.getElementById('game-screen').innerHTML = `<h1 class='text-4xl text-center text-red-500'>FIM DE JOGO! TOTAL: ${totalAura}</h1>`;
+        }
+
+        function updateLives() {
+            const container = document.getElementById('lives-container'); container.innerHTML = '';
+            for(let i=0; i<lives; i++) container.innerHTML += '<span class="life-heart">❤️</span>';
+        }
+    </script>
+</body>
+</html>

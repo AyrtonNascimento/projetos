@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farm Atômico: O Caminho da Aura</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: radial-gradient(circle, #1a1a2e 0%, #000000 100%);
+            color: white;
+            height: 100vh;
+            overflow: hidden; 
+        }
+        .option-btn {
+            background: linear-gradient(to right, #16213e, #0f3460);
+            border: 2px solid #4ecca3;
+            transition: all 0.2s;
+        }
+        .option-btn:hover:not(:disabled) {
+            background: #4ecca3;
+            color: black;
+            transform: scale(1.01);
+            cursor: pointer;
+        }
+        .option-correct {
+            background: #48bb78 !important;
+            color: white !important;
+            border-color: #f6e05e !important;
+        }
+        .option-wrong {
+            background: #f56565 !important;
+            color: white !important;
+        }
+        .life-heart {
+            color: #f56565;
+            font-size: 1.2rem;
+            filter: drop-shadow(0 0 5px rgba(245, 101, 101, 0.5));
+        }
+        .aura-text {
+            text-shadow: 0 0 10px #4ecca3;
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-center p-2 md:p-4">
+
+    <!-- Container Oculto para a Música -->
+    <div id="audio-container" class="hidden"></div>
+
+    <!-- START SCREEN -->
+    <div id="start-screen" class="text-center w-full max-w-3xl flex flex-col items-center">
+        
+        <!-- Logos na Tela Inicial -->
+        <div class="flex items-center justify-center gap-4 mb-2">
+            <img src="minhalogo.png" alt="Prof. Ayrton" class="h-16 md:h-20 object-contain drop-shadow-xl">
+            <img src="alquimiacomayrton.jpg" alt="Alquimia com o Prof. Ayrton" class="h-14 md:h-18 object-contain rounded-lg drop-shadow-xl">
+        </div>
+
+        <div class="relative">
+            <h1 class="text-4xl md:text-6xl font-black text-[#4ecca3] mb-1 italic tracking-tighter aura-text">FARM Atômico<br><span class="text-white">O Caminho da Aura</span></h1>
+            <span class="absolute -top-2 -right-4 md:-right-8 bg-red-600 text-white text-xs px-2 py-1 rounded-full font-bold uppercase">Edição Química</span>
+        </div>
+        
+        <p class="text-sm md:text-lg mb-3 text-blue-200 mt-1">Prove seu conhecimento e farme até 10.000 de Aura</p>
+        
+        <div class="bg-slate-900 bg-opacity-80 border-2 border-[#4ecca3] rounded-xl p-3 mb-4 text-left max-w-2xl shadow-xl w-full">
+            <h2 class="text-base md:text-lg font-bold text-[#4ecca3] mb-2 text-center border-b border-[#4ecca3] pb-1 uppercase">Protocolo de Farm</h2>
+            <ul class="space-y-2 text-xs md:text-sm text-gray-100">
+                <li class="flex items-start gap-2">
+                    <span class="text-lg">⚡</span>
+                    <p><strong class="text-[#4ecca3]">Acúmulo:</strong> Cada resposta certa gera Aura. Perguntas fáceis rendem pouco, complexas rendem muito.</p>
+                </li>
+                <li class="flex items-start gap-2">
+                    <span class="text-lg">❤️</span>
+                    <p><strong class="text-red-400">Vidas:</strong> Você pode errar até <strong class="text-red-400">3 vezes</strong>. No quarto erro, o farm é encerrado.</p>
+                </li>
+                <li class="flex items-start gap-2">
+                    <span class="text-lg">⏭️</span>
+                    <p><strong class="text-purple-400">Ajudas:</strong> Você possui 3 pulos e 1 consulta aos universitários.</p>
+                </li>
+            </ul>
+        </div>
+
+        <button onclick="startGame()" class="bg-[#4ecca3] hover:bg-[#45b391] text-black font-bold py-3 px-10 rounded-full text-lg md:text-xl shadow-2xl transform transition hover:scale-105">
+            INICIAR FARM
+        </button>
+    </div>
+
+    <!-- GAME SCREEN -->
+    <div id="game-screen" class="hidden w-full max-w-4xl h-full flex flex-col gap-2">
+        
+        <!-- TOP STATS BAR COM AS LOGOS -->
+        <div class="bg-slate-900 p-2 px-4 rounded-xl border-2 border-[#4ecca3] shadow-lg flex flex-row justify-between items-center gap-2">
+            
+            <!-- Logos Compactas no Topo -->
+            <div class="flex items-center gap-2 w-1/4">
+                <img src="minhalogo.png" alt="Prof. Ayrton" class="h-10 w-10 object-contain rounded bg-slate-800 p-0.5 border border-[#4ecca3]">
+                <img src="alquimiacomayrton.jpg" alt="Alquimia" class="h-10 max-w-[80px] object-contain rounded bg-white p-0.5 hidden sm:block">
+            </div>
+
+            <!-- Informações da Fase e Aura Total Centralizadas -->
+            <div class="flex items-center justify-center gap-4 w-2/4 text-center">
+                <div>
+                    <div class="flex items-center justify-center gap-1.5">
+                        <span class="bg-[#4ecca3] text-black px-2 py-0.5 rounded-full font-black text-xs">Q-<span id="q-num">1</span></span>
+                        <span class="text-[9px] font-bold text-gray-400 uppercase" id="difficulty-label">Iniciante</span>
+                    </div>
+                    <div class="text-[#4ecca3] font-bold text-[10px] mt-0.5">
+                        Vale: +<span id="current-q-value">10</span> Aura
+                    </div>
+                </div>
+                
+                <div class="border-l border-slate-700 pl-4">
+                    <div class="text-[9px] text-gray-400 uppercase leading-none mb-0.5">Aura Total</div>
+                    <div class="text-xl md:text-2xl font-black text-[#4ecca3] aura-text leading-none" id="current-aura-display">0</div>
+                </div>
+            </div>
+
+            <!-- Vidas e Ajudas -->
+            <div class="flex flex-col items-end w-1/4">
+                <div class="flex gap-1 mb-1" id="lives-container">
+                    <span class="life-heart">❤️</span>
+                    <span class="life-heart">❤️</span>
+                    <span class="life-heart">❤️</span>
+                </div>
+                <div class="flex gap-1">
+                    <button id="btn-help" onclick="useHelp()" class="bg-blue-900 hover:bg-blue-800 px-2 py-0.5 rounded font-bold border border-blue-400 transition-colors text-[9px] text-white">AJUDA</button>
+                    <button id="btn-skip" onclick="useSkip()" class="bg-purple-900 hover:bg-purple-800 px-2 py-0.5 rounded font-bold border border-purple-400 transition-colors text-[9px] text-white">PULAR (<span id="skip-count">3</span>)</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- MAIN QUESTION AREA -->
+        <div class="bg-slate-800 bg-opacity-70 p-3 md:p-4 rounded-xl border-2 border-slate-700 flex flex-col justify-center flex-grow shadow-2xl relative">
+            
+            <img id="question-img" class="max-h-36 md:max-h-48 w-auto object-contain bg-white rounded-lg p-1.5 mb-1.5 mx-auto hidden shadow-md" alt="Estrutura">
+
+            <div id="question-text" class="text-sm md:text-lg font-bold mb-2 text-center leading-tight">
+                Inicializando...
+            </div>
+
+            <div class="grid grid-cols-1 gap-1.5" id="alternatives"></div>
+
+            <button id="btn-next" class="hidden mt-2 w-full text-white font-bold py-2 rounded-lg text-sm md:text-base shadow-lg border-2 border-transparent transition-all transform">
+                PRÓXIMA ETAPA ➡️
+            </button>
+
+            <!-- Help Visualizer -->
+            <div id="uni-help-box" class="hidden absolute inset-0 bg-black bg-opacity-95 flex flex-col items-center justify-center p-6 z-10 rounded-xl">
+                <h3 class="text-[#4ecca3] text-xl font-bold mb-4 italic text-center">ANÁLISE DOS ESPECIALISTAS</h3>
+                <div id="bars" class="flex items-end justify-center gap-3 h-32 w-full max-w-sm"></div>
+                <button onclick="closeHelp()" class="mt-6 bg-[#4ecca3] text-black px-6 py-2 rounded-full font-bold hover:bg-white transition-colors">VOLTAR AO FARM</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL FIM -->
+    <div id="modal" class="hidden fixed inset-0 bg-black bg-opacity-90 flex items-center justify-center p-4 z-50">
+        <div class="bg-slate-900 border-4 border-[#4ecca3] p-8 rounded-3xl max-w-sm w-full text-center shadow-[0_0_50px_rgba(78,204,163,0.3)]">
+            <h2 id="modal-title" class="text-4xl font-black text-[#4ecca3] mb-3 italic">FARM OVER</h2>
+            <div class="text-gray-400 mb-1 uppercase text-sm tracking-tighter">Aura Total Acumulada</div>
+            <p id="modal-msg" class="text-5xl font-black text-white mb-6 aura-text">0</p>
+            <button onclick="location.reload()" class="bg-white text-black font-bold py-3 px-6 rounded-full hover:bg-[#4ecca3] transition-colors uppercase tracking-widest text-sm w-full">Reiniciar Protocolo</button>
+        </div>
+    </div>
+
+    <script>
+        const auraLevels = [
+            10, 20, 30, 40, 50, 60, 70, 80, 90, 100, // Nível Iniciante
+            150, 200, 250, 300, 350, 400, 450, 500, 600, 750, // Nível Intermediário
+            1000, 1250, 1500, 1750, 2000, 2500, 3000, 3500, 4000, 4500, // Nível Avançado
+            5000, 5500, 6000, 7000, 7500, 8000, 8500, 9000, 9500, 10000 // Nível Mestre
+        ];
+
+        const questions = [
+             { 
+                q: "A representação <sub>19</sub>K<sup>41</sup> indica que o átomo do elemento químico Potássio apresenta a seguinte composição nuclear:",   img: "P38.potassio.GIF", 
+                a: [
+                    "19 prótons, 19 elétrons e 22 nêutrons.", 
+                    "19 elétrons e 22 nêutrons.", 
+                    "19 prótons, 19 elétrons e 22 nêutrons.", 
+                    "19 prótons e 19 elétrons.", 
+                    "19 prótons e 22 nêutrons."
+                ], 
+                c: 4 
+            },
+	    { q: "Qual modelo atômico explica o teste de chama?",  img: "P1.testedechama.GIF", a: ["Dalton", "Thomson", "Rutherford-Bohr", "Demócrito", "Sommerfeld"], c: 2 },
+            { q: "Quem propôs o átomo como 'pudim de passas'?", img: "P2.pudimcompassas.JPG", a: ["Dalton", "Thomson", "Rutherford", "Bohr", "Chadwick"], c: 1 },
+            { q: "O primeiro modelo atômico a considerar o nêutron foi?", a: ["Bohr", "Dalton", "Thomson", "Rutherford", "Rutherford-Chadwick"], c: 3 },
+            { q: "O átomo no modelo de Thomson é constituído por?", img: "P4.pudimcompassas.JPG", a: ["Orbitais", "Níveis de energia", "Cargas negativas e positivas", "Núcleo e eletrosfera", "Subníveis quânticos"], c: 2 },
+            { q: "A mudança de cor no teste de chama está relacionada com?", img: "P5.testedechama.GIF", a: ["Absorção e liberação de energia pelos elétrons", "Calor da chama", "Combustão", "Temperatura", "Fusão nuclear"], c: 0 },
+            { q: "Qual modelo explica os fogos de artifício?", img: "P6.fogosdeartificio.GIF", a: ["Bohr", "Dalton", "Thomson", "Rutherford", "Lavoisier"], c: 0 },
+            { q: "Partículas alfa foram usadas em qual experimento?", img: "P7.laminadeouro.GIF", a: ["Lâmina de ouro", "Raios catódicos", "Difração", "Espectro", "Eletrólise"], c: 0 },
+            { 
+                q: "Um fato corriqueiro ao se cozinhar arroz é o derramamento de parte da água de cozimento sobre a chama azul do fogo, mudando-a para uma chama amarela. Cientificamente, sabe-se que essa mudança de cor da chama ocorre pela", 
+                img: "P1.testedechama.GIF", 
+                a: [
+                    "reação do gás de cozinha com o sal, volatilizando gás cloro.", 
+                    "emissão de fótons pelo sódio, excitado por causa da chama.", 
+                    "produção de derivado amarelo, pela reação com o carboidrato.", 
+                    "reação do gás de cozinha com a água, formando gás hidrogênio.", 
+                    "excitação das moléculas de proteínas, com formação de luz amarela."
+                ], 
+                c: 1 
+            },
+            { q: "Qual dos modelos atômicos a seguir oferece melhores fundamentos para a escolha de um equipamento a ser utilizado na busca por evidências de 'balas perdidas' marcadas com corantes fluorescentes?",  img: "P9.bala.PNG", a: ["Modelo de Dalton", "Modelo de Thomson", "Modelo de Rutherford-Bohr", "Modelo de Dalton-Thompson", "Modelo de Rutherford-Thompson"], c: 2 },
+            { q: "As estudantes Eugênia e Lolita estão discutindo histórico e modelos atômicos. Qual alternativa correlaciona corretamente ideias clássicas?",   img: "P10.eugeneiaelolita.JPG",a: ["Dalton e Thomson", "Dalton e Rutherford-Bohr", "Thomson e Rutherford-Bohr", "Modelo Quântico e Thomson", "Rutherford e Dalton"], c: 1 },
+            { q: "O primeiro modelo atômico a considerar expressamente o nêutron em sua estrutura nuclear foi o de:", a: ["Bohr", "Dalton", "Thomson", "Demócrito", "Rutherford"], c: 4 },
+            { q: "As investigações realizadas pelos cientistas ao longo da história introduziram a concepção do átomo como uma estrutura divisível, levando à proposição de diferentes modelos que descrevem a estrutura atômica. O modelo que abordou essa ideia pela primeira vez foi o de", a: ["Bohr", "Dalton", "Thomson", "Rutherford", "Sommerfield"], c: 2 },
+            { q: "A figura a seguir representa o experimento da folha de ouro realizado por Rutherford em seus estudos sobre a radioatividade. Com base nas informações da figura e do texto, pode-se afirmar que os resultados das observações do cientista o permitiram concluir que o átomo",  img: "P13.ouro.PNG", a: ["não poderia ser maciço e apresentaria um núcleo muito pequeno e denso em comparação ao seu tamanho total.", "era uma esfera positiva e eletricamente neutra devido às cargas negativas espalhadas por toda a sua extensão.", "não poderia ser maciço e apresentaria uma eletrosfera muito pequena e densa em comparação ao seu tamanho total.", "era uma esfera negativa e eletricamente neutra devido às cargas positivas espalhadas por toda a sua extensão.", "carga nuclear efetivamente eficaz"], c: 0 },
+            { q: "O modelo atômico de Thomson foi proposto no ano de 1898 pelo físico inglês J. J. Thomson, sendo o segundo modelo proposto para o átomo. Ele é constituído por:", a: ["Bolha de Bilhar", "Raios Católicos", "Passas no Bolo", "Pudim com Passas", "Sistema Solar"], c: 3 },
+            { q: "A mudança de cor observada durante o teste de chama está relacionada com o(a):",   img: "P15.testedechama.GIF", a: ["Absorção e liberação de energia pelos elétrons dos íons presentes na amostra", "Calor gerado pela combustão da alça de platina", "Mistura dos gases da amostra com o ar atmosférico", "Quantidade de oxigênio presente na atmosfera do laboratório", "Temperatura ambiente durante a execução do experimento"], c: 0 },
+            { q: "O modelo atômico que explica o fenômeno de emissão de cores em shows pirotécnicos quando elétrons ganham energia e retornam ao estado original é o de:",   img: "P16.cores.PNG", a: ["Niels Bohr", "John Dalton", "John Thomson", "Ernest Rutherford", "Arnold Sommerfeld"], c: 0 },
+            { q: "A primeira teoria atômica descrita por Epicuro (341 a.C.-271 a.C.) na carta a Heródoto e resgatada por Titus Lucretius Carus (94 a.C.-50 a.C.) na obra De Rerum Natura (séc. I a.C.) afirma que “alguns corpos são compostos, enquanto outros são elementos de que se compõem os corpos compostos”. Esses elementos são os átomos, indivisíveis e imutáveis. Alguns séculos depois esse postulado foi admitido por :", a: ["Robert Boyle.", "John Dalton.", "Antoine Lavoisier.", "Niels Bohr.", "J. J. Thomson"], c: 1 },
+            { q: "As representações gráficas de alguns modelos atômicos correspondem corretamente a qual sequência histórica clássica?", a: ["I - Thomson, II - Dalton, III - Rutherford-Bohr", "I - Rutherford-Bohr, II - Thomson, III - Dalton", "I - Dalton, II - Rutherford-Bohr, III - Thomson", "I - Dalton, II - Thomson, III - Rutherford-Bohr", "I - Bohr, II - Rutherford, III - Thomson"], c: 3 },
+            { q: "Os atomistas defendiam que a matéria era composta por átomos e vazio, perfeitos e indestrutíveis. O texto descreve o conceito proposto por:", a: ["Proust", "Lavoisier", "Thomson", "Demócrito", "Rutherford"], c: 3 },
+            { q: "A existência do elétron e sua natureza corpuscular foram comprovadas por meio de:", a: ["Análises de raios X, originando o modelo de átomo descontínuo", "Experimentos com gotículas de óleo, originando o conceito de orbital", "Experimentos com partículas alfa, originando o conceito de eletrosfera", "Experimentos com raios catódicos, originando o modelo de átomo divisível", "Análises de espectros de hidrogênio, originando o nível de energia"], c: 3 },
+            { q: "A teoria atômica de Dalton é composta por postulados fundamentais. A existência de isótopos invalida qual dos postulados descritos?", a: ["Postulado I", "Postulado II", "Postulado III", "Postulado IV", "Postulado V"], c: 1 },
+            { q: "Com base nos resultados obtidos pelo experimento da folha de ouro de Rutherford, as observações do cientista podem ser explicadas pelo fato de que os(as):", a: ["Átomos apresentam uma estrutura maciça e rígida", "Átomos são esferas positivas eletricamente neutras", "Partículas sofrem atração eletrostática pelo núcleo atômico", "Átomos apresentam um núcleo de diâmetro muito pequeno", "Partículas colidem diretamente com os elétrons"], c: 3 },
+            { q: "Com base nas informações do experimento de dispersão de partículas alfa, conclui-se que o átomo:", a: ["Não poderia ser maciço e apresentaria um núcleo muito pequeno e denso em comparação ao seu tamanho total", "Era uma esfera positiva e eletricamente neutra devido às cargas negativas espalhadas", "Não poderia ser maciço e apresentaria eletrosfera muito densa", "Era uma esfera negativa e eletricamente neutra", "Possui massa uniformemente distribuída"], c: 0 },
+            { q: "O princípio de funcionamento de um aparelho eletrônico de limpeza por indução eletrostática pôde ser explicado, inicialmente, pelas ideias de:", a: ["Thomson, que propôs um modelo no qual os átomos eram formados por cargas positivas e negativas", "Rutherford, que propôs um núcleo positivo e eletrosfera", "Bohr, que propôs órbitas estacionárias", "Dalton, que propôs átomos indivisíveis", "Sommerfeld, que propôs órbitas elípticas"], c: 0 },
+            { q: "A primeira teoria atômica descrita por Epicuro e resgatada por Lucrecio afirmando que os elementos compostos são formados por átomos indivisíveis e imutáveis foi admitida por:", a: ["Robert Boyle", "John Dalton", "Antoine Lavoisier", "Niels Bohr", "J. J. Thomson"], c: 1 },
+            { q: "As investigações científicas introduziram a concepção do átomo como estrutura divisível. O modelo que abordou essa ideia pela primeira vez foi o de:", a: ["Bohr", "Dalton", "Thomson", "Rutherford", "Schrödinger"], c: 2 },
+            { q: "Considerando os modelos atômicos mais relevantes sob uma perspectiva histórica, assinale a correta sobre a transição entre Dalton e os modelos seguintes:", a: ["Até a radioatividade o átomo era indivisível (Dalton); sucedeu-se por Thomson", "No modelo de Dalton o átomo possuía núcleo positivo e eletrosfera", "O modelo de Dalton já considerava os orbitais de energia", "O modelo de Rutherford precedeu o de Dalton", "Thomson propôs o núcleo atômico denso"], c: 0 },
+            { q: "O poema que retrata a névoa em torno do núcleo e as partículas de elétron faz referência direta ao conceito introduzido por:", a: ["Bohr", "Rutherford", "Thomson", "Dalton", "Sommerfeld"], c: 1 },
+            { q: "A natureza da luz emitida pelas lâmpadas de neon com gases rarefeitos e elétrons colidindo pode ser explicada pelos modelos atômicos de:", a: ["Rutherford e Bohr", "Dalton e Rutherford", "Bohr e Dalton", "Dalton e Thomson", "Thomson e Bohr"], c: 0 },
+            { q: "Qual modelo atômico introduziu a quantização da energia e as órbitas estacionárias para os elétrons?", a: ["Dalton", "Thomson", "Rutherford", "Bohr", "Demócrito"], c: 3 },
+            { q: "O modelo atômico atual (Mecânica Quântica) substituiu o conceito de órbita circular fixa por:", a: ["Órbita elíptica", "Orbital (região de máxima probabilidade)", "Pudim de passas", "Esfera maciça", "Eletrosfera sem regras"], c: 1 },
+            { q: "Qual partícula subatômica possui carga elétrica positiva e localiza-se no núcleo?", a: ["Elétron", "Nêutron", "Próton", "Pósitron", "Neutrino"], c: 2 },
+            { q: "Qual partícula subatômica possui carga elétrica nula e massa similar à do próton?", a: ["Elétron", "Nêutron", "Próton", "Fóton", "Pósitron"], c: 1 },
+            { q: "O número atômico (Z) de um elemento químico representa a quantidade de:", a: ["Nêutrons", "Prótons no núcleo", "Elétrons na camada de valência", "Massa total", "Nucleons fundamentais"], c: 1 },
+            { q: "O número de massa (A) de um átomo é calculado pela soma de:", a: ["Prótons e elétrons", "Prótons e nêutrons", "Elétrons e nêutrons", "Apenas nêutrons", "Massa e carga"], c: 1 },
+            { q: "Os isótopos radioativos do cobalto apresentam grande importância na medicina, sendo utilizados na destruição de células cancerosas. O isótopo na forma de cátion bivalente, <sub>27</sub>Co<sup>60</sup>  apresenta os seguintes números de prótons, elétrons e nêutrons, respectivamente: ", a: ["27 - 27 - 35", "27 - 25 - 33", "60 - 29 - 33", "60 - 27 - 35", "60 - 27 - 35"], c: 1 },
+            { 
+                q: "A representação <sub>19</sub>K<sup>41</sup> indica que o átomo do elemento químico Potássio apresenta a seguinte composição nuclear:",   img: "P38.potassio.GIF", 
+                a: [
+                    "19 prótons, 19 elétrons e 22 nêutrons.", 
+                    "19 elétrons e 22 nêutrons.", 
+                    "19 prótons, 19 elétrons e 22 nêutrons.", 
+                    "19 prótons e 19 elétrons.", 
+                    "19 prótons e 22 nêutrons."
+                ], 
+                c: 4 
+            },
+            { 
+                q: "A representação <sub>26</sub>Fe<sup>56</sup> indica que o átomo do elemento químico ferro apresenta a seguinte composição nuclear:", 
+                a: [
+                    "26 prótons, 26 elétrons e 30 nêutrons.", 
+                    "26 elétrons e 30 nêutrons.", 
+                    "26 prótons, 26 elétrons e 56 nêutrons.", 
+                    "26 prótons e 26 elétrons.", 
+                    "26 prótons e 30 nêutrons."
+                ], 
+                c: 4 
+            },,
+            { 
+                q: "O átomo mais abundante do alumínio é o <sub>13</sub>Al<sup>27</sup>. Os números de prótons, nêutrons e elétrons do íon Al<sup>3+</sup> deste isótopo são, respectivamente:", 
+                a: [
+                    "13, 14 e 10.", 
+                    "13, 14 e 13.", 
+                    "10, 14 e 13.", 
+                    "16, 14 e 10.", 
+                    "13, 13 e 10."
+                ], 
+                c: 0 
+            },
+            { q: "Qual cientista é amplamente creditado pela descoberta do elétron através dos raios catódicos?", img: "P40.raioscatodicos.GIF", a: ["John Dalton", "J. J. Thomson", "Ernest Rutherford", "Niels Bohr", "James Chadwick"], c: 1 }
+        ];
+
+        let currentQ = 0;
+        let skips = 3;
+        let helpUsed = false;
+        let lives = 3;
+        let totalAura = 0;
+
+        function startGame() {
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('game-screen').classList.remove('hidden');
+            loadQuestion();
+        }
+
+        function updateUI() {
+            document.getElementById('current-aura-display').innerText = totalAura.toLocaleString();
+            document.getElementById('current-q-value').innerText = auraLevels[currentQ];
+
+            const diffLabel = document.getElementById('difficulty-label');
+            if(currentQ < 10) diffLabel.innerText = "Nível: Iniciante";
+            else if(currentQ < 20) diffLabel.innerText = "Nível: Intermediário";
+            else if(currentQ < 30) diffLabel.innerText = "Nível: Avançado";
+            else diffLabel.innerText = "Nível: Mestre";
+
+            const container = document.getElementById('lives-container');
+            container.innerHTML = '';
+            for(let i=0; i<3; i++) {
+                let span = document.createElement('span');
+                span.className = "life-heart";
+                span.innerText = i < lives ? "❤️" : "🖤";
+                container.appendChild(span);
+            }
+        }
+
+        function loadQuestion() {
+            if(currentQ >= questions.length) {
+                endGame(true);
+                return;
+            }
+
+            updateUI();
+            
+            const q = questions[currentQ];
+            document.getElementById('q-num').innerText = currentQ + 1;
+            document.getElementById('question-text').innerHTML = q.q; 
+            
+            const btnNext = document.getElementById('btn-next');
+            btnNext.classList.add('hidden');
+            
+            const imgEl = document.getElementById('question-img');
+            if(q.img) {
+                imgEl.src = q.img;
+                imgEl.classList.remove('hidden');
+            } else {
+                imgEl.classList.add('hidden');
+            }
+            
+            const altBox = document.getElementById('alternatives');
+            altBox.innerHTML = '';
+            
+            q.a.forEach((text, i) => {
+                let btn = document.createElement('button');
+                btn.className = "option-btn p-1.5 md:p-2.5 rounded-lg text-left font-bold flex items-center gap-2.5 text-xs md:text-sm";
+                btn.innerHTML = `<span class="bg-[#4ecca3] text-black w-6 h-6 md:w-7 md:h-7 rounded-full flex flex-shrink-0 items-center justify-center font-black text-xs">${String.fromCharCode(65+i)}</span> <span>${text}</span>`;
+                btn.onclick = () => checkAnswer(i);
+                altBox.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(idx) {
+            const q = questions[currentQ];
+            const btns = document.querySelectorAll('.option-btn');
+            
+            btns.forEach(b => {
+                b.onclick = null;
+                b.disabled = true;
+            }); 
+            
+            const btnNext = document.getElementById('btn-next');
+            btnNext.classList.remove('hidden');
+            
+            if(idx === q.c) {
+                totalAura += auraLevels[currentQ];
+                btns[idx].classList.add('option-correct');
+                btnNext.innerText = "AURA COLETADA! CONTINUAR ➡️";
+                btnNext.className = "mt-2 w-full bg-green-600 hover:bg-green-500 text-white font-bold py-2 rounded-lg text-sm md:text-base shadow-lg transition-all border-2 border-green-400";
+                btnNext.onclick = () => {
+                    currentQ++;
+                    loadQuestion();
+                };
+            } else {
+                lives--;
+                btns[idx].classList.add('option-wrong');
+                btns[q.c].classList.add('option-correct');
+                
+                if(lives > 0) {
+                    btnNext.innerText = `ERROU! MAS VOCÊ TEM +${lives} VIDAS 🔄`;
+                    btnNext.className = "mt-2 w-full bg-orange-600 hover:bg-orange-500 text-white font-bold py-2 rounded-lg text-sm md:text-base shadow-lg transition-all border-2 border-orange-400";
+                    btnNext.onclick = () => {
+                        currentQ++;
+                        loadQuestion();
+                    };
+                } else {
+                    btnNext.innerText = "SEM VIDAS! FINALIZAR PROTOCOLO 💀";
+                    btnNext.className = "mt-2 w-full bg-red-600 hover:bg-red-500 text-white font-bold py-2 rounded-lg text-sm md:text-base shadow-lg transition-all border-2 border-red-400";
+                    btnNext.onclick = () => endGame(false);
+                }
+            }
+        }
+
+        function useSkip() {
+            if(skips > 0) {
+                skips--;
+                document.getElementById('skip-count').innerText = skips;
+                currentQ++;
+                loadQuestion();
+                if(skips === 0) {
+                    document.getElementById('btn-skip').classList.add('opacity-30', 'cursor-not-allowed');
+                }
+            }
+        }
+
+        function useHelp() {
+            if(!helpUsed) {
+                helpUsed = true;
+                document.getElementById('btn-help').classList.add('opacity-30', 'cursor-not-allowed');
+                const q = questions[currentQ];
+                const box = document.getElementById('uni-help-box');
+                const bars = document.getElementById('bars');
+                box.classList.remove('hidden');
+                bars.innerHTML = '';
+
+                let votes = [0, 0, 0, 0, 0];
+                votes[q.c] = 55 + Math.random() * 25; 
+                let remain = 100 - votes[q.c];
+                
+                for(let i=0; i<5; i++) {
+                    if(i !== q.c) {
+                        let v = Math.random() * (remain / 1.5);
+                        votes[i] = v;
+                        remain -= v;
+                    }
+                }
+
+                votes.forEach((v, i) => {
+                    let container = document.createElement('div');
+                    container.className = "flex-grow flex flex-col items-center gap-1.5";
+                    container.innerHTML = `
+                        <span class="text-[10px] text-[#4ecca3] font-bold">${Math.round(v)}%</span>
+                        <div class="bg-[#4ecca3] w-full rounded-t-sm transition-all duration-1000 shadow-[0_0_10px_rgba(78,204,163,0.5)]" style="height: ${v}%"></div>
+                        <span class="font-bold text-white text-xs bg-slate-800 w-6 h-6 flex items-center justify-center rounded-full">${String.fromCharCode(65+i)}</span>
+                    `;
+                    bars.appendChild(container);
+                });
+            }
+        }
+
+        function closeHelp() {
+            document.getElementById('uni-help-box').classList.add('hidden');
+        }
+
+        function endGame(win) {
+            const modal = document.getElementById('modal');
+            const msg = document.getElementById('modal-msg');
+            modal.classList.remove('hidden');
+            msg.innerText = totalAura.toLocaleString();
+            
+            if(win) {
+                document.getElementById('modal-title').innerText = "MESTRE DA AURA";
+                document.getElementById('modal-title').style.color = "#f6e05e";
+            }
+        }
+    </script>
+</body>
+</html>
