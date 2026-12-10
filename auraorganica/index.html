@@ -157,6 +157,12 @@ h3{font:600 1.05rem var(--f-title);color:var(--navy);margin:0 0 6px}
 .alt.sel{border-color:var(--navy);background:var(--info-bg)}
 .alt.certa{border-color:var(--ok);background:var(--ok-bg)}.alt.certa .l{background:var(--ok)}
 .alt.errada{border-color:var(--bad);background:var(--bad-bg)}.alt.errada .l{background:var(--bad)}
+/* acessibilidade: daltonismo (certa/errada não só pela cor) e apoios que o host acompanha */
+html.a11y-cores .alt.certa::after{content:"✔ certa";margin-left:auto;font-weight:900;color:var(--ok)}
+html.a11y-cores .alt.errada::after{content:"✖ errada";margin-left:auto;font-weight:900;color:var(--bad)}
+.apoios{font-size:1rem;margin-left:4px;cursor:help}
+.apoios-card ul{margin:6px 0 0;padding-left:18px}
+.apoios-card li{margin:3px 0}
 .alt.fora{opacity:.35;text-decoration:line-through}
 .alt.apagada{opacity:.6}
 .alt .cont{margin-left:auto;font-weight:900;white-space:nowrap;color:var(--navy)}
@@ -347,7 +353,8 @@ body.prova.protegido .cortina{display:grid}
   </div>
 </div>
 
-<script src="../auth.js?v=3"></script>
+<script src="../acessibilidade.js?v=1"></script>
+<script src="../auth.js?v=4"></script>
 <script src="geptec-kit.js?v=20261209c"></script>
 <script>
 (function(){
@@ -362,7 +369,9 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt
 const fmt = n => Number(n || 0).toLocaleString("pt-BR");
 const plural = (n, s, p) => n + " " + (n === 1 ? s : p);
 const NIVEIS = ["Iniciante","Intermediário","Avançado","Mestre"];
-const reduz = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+let reduz = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) || !!(window.GEPTEC_A11Y && GEPTEC_A11Y.tem("movimento"));
+document.addEventListener("geptec:a11y", e => { reduz = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) || e.detail.ajustes.includes("movimento"); });
+const A11Y = window.GEPTEC_A11Y || { tem: () => false, legenda(){}, ICONE_AJUSTE: {}, NOMES_AJUSTE: {} };
 const textoLimpo = html => { const d = document.createElement("div"); d.innerHTML = String(html || ""); return d.textContent.replace(/\s+/g, " ").trim(); };
 
 /* ---------------- som (sintetizado, sem arquivos), vibração e avisos para leitor de tela ---------------- */
@@ -393,7 +402,12 @@ const SONS = {
   ajuda:    () => { nota(587, 0, .12, "sine"); nota(880, .1, .2, "sine"); },
   alerta:   () => { for (let k = 0; k < 3; k++){ nota(880, k * .22, .11, "square", .11); nota(620, k * .22 + .11, .1, "square", .11); } }
 };
-function som(n){ if (!somOn) return; try { SONS[n] && SONS[n](); } catch(e){} }
+// legendas dos sons (para quem é surdo ou prefere ler): aparecem mesmo com o som desligado
+const LEGENDAS = { marcar: "🔔 [clique: resposta marcada]", certo: "🎉 [som de acerto]", errado: "❌ [som de erro]",
+  tique: "⏱️ [tique-taque: faltam poucos segundos]", fimTempo: "⏰ [alarme: o tempo acabou]", proxima: "➡️ [som: próxima questão]",
+  revelar: "🎯 [som: resposta revelada]", nivel: "⬆️ [som: subiu de nível]", vitoria: "🏆 [fanfarra de vitória]",
+  ajuda: "🛟 [som: ajuda usada]", alerta: "🚨 [alarme: alerta de saída da tela]" };
+function som(n){ A11Y.legenda(LEGENDAS[n]); if (!somOn) return; try { SONS[n] && SONS[n](); } catch(e){} }
 function vibrar(p){ try { if (navigator.vibrate) navigator.vibrate(p); } catch(e){} }
 function anunciar(t){ const a = $("anuncio"); a.textContent = ""; setTimeout(() => { a.textContent = t; }, 40); }
 function pintarSom(){
@@ -708,12 +722,33 @@ function timesHtml(s){
   return `<div class="times">${CORES.map((n, i) => {
     const ps = s.participantes.filter(p => p.grupo === i);
     return `<div class="time" style="${tv(i)}"><h3><span><i></i>${n}</span><span class="qtd">${ps.length}</span></h3>
-      <ul>${ps.map(p => `<li class="${p.eu ? "eu" : ""}">${p.dupla ? "👥" : "👤"} ${esc(p.nome)}${p.eu ? " (você)" : ""}</li>`).join("") || `<li class="nota">ninguém ainda</li>`}</ul></div>`;
+      <ul>${ps.map(p => `<li class="${p.eu ? "eu" : ""}">${p.dupla ? "👥" : "👤"} ${esc(p.nome)}${p.eu ? " (você)" : ""}${apoiosHtml(p)}</li>`).join("") || `<li class="nota">ninguém ainda</li>`}</ul></div>`;
   }).join("")}</div>`;
 }
+/* acessibilidade: o host vê os apoios de cada aluno (só os ajustes, nunca o tipo de deficiência) */
+function apoiosHtml(p){
+  if (!p.ajustes || !p.ajustes.length) return "";
+  const nomes = p.ajustes.map(k => A11Y.NOMES_AJUSTE[k] || k).join(", ");
+  return ` <span class="apoios" title="Apoios: ${esc(nomes)}" aria-label="Apoios de acessibilidade: ${esc(nomes)}">♿${p.ajustes.map(k => A11Y.ICONE_AJUSTE[k] || "").join("")}</span>`;
+}
+function apoiosCard(s){
+  const com = s.participantes.filter(p => p.ajustes && p.ajustes.length);
+  if (!s.sou_host || !com.length) return "";
+  const extra = com.filter(p => p.ajustes.includes("tempo")).length;
+  return `<div class="card apoios-card"><h3>♿ Apoios de acessibilidade nesta sala</h3>
+    <p class="nota">As adaptações já estão ligadas na tela de cada aluno.${s.tempo_limite && extra ? ` ${plural(extra, "aluno tem", "alunos têm")} +50% de tempo: a revelação automática espera por ${extra > 1 ? "eles" : "ele"}.` : ""}</p>
+    <ul>${com.map(p => `<li><b>${esc(p.nome)}</b> · grupo ${CORES[p.grupo]}: ${p.ajustes.map(k => esc(A11Y.NOMES_AJUSTE[k] || k)).join(", ")}</li>`).join("")}</ul></div>`;
+}
+/* tempo desta questão para quem está vendo: o aluno com "mais tempo" tem +50%; o host espera o maior */
+function limiteSala(s){
+  if (!s || !s.tempo_limite) return 0;
+  if (s.sou_host) return s.tempo_maximo || s.tempo_limite;
+  return Math.ceil(s.tempo_limite * ((s.eu && s.eu.fator_tempo) || 1));
+}
 function restante(s){
-  if (!s || !s.tempo_limite) return null;
-  return Math.max(0, Math.ceil(s.tempo_limite - (Date.now() + offset - s.q_inicio_ms) / 1000));
+  const lim = limiteSala(s);
+  if (!lim) return null;
+  return Math.max(0, Math.ceil(lim - (Date.now() + offset - s.q_inicio_ms) / 1000));
 }
 
 /* ---------------- telas da sala ---------------- */
@@ -741,7 +776,7 @@ function lobbyHost(s){
     <div class="row fim" style="margin-top:16px">
       <button class="btn perigo" data-a="host" data-acao="encerrar">Fechar sala</button>
       <button class="btn pri grande" data-a="host" data-acao="iniciar" ${n ? "" : "disabled"}>▶ Iniciar partida · ${plural(n, "jogador", "jogadores")}</button></div>
-  </div>`;
+  </div>${apoiosCard(s)}`;
 }
 
 function lobbyJogador(s){
@@ -792,7 +827,7 @@ function perguntaHost(s){
                  <button class="btn navy grande" data-a="host" data-acao="revelar">🎯 Revelar resposta</button>`}
       </div></div>
   </div>
-  <div class="card"><h3>Placar</h3>${placarHtml(s, rev)}</div>`;
+  <div class="card"><h3>Placar</h3>${placarHtml(s, rev)}</div>${apoiosCard(s)}`;
 }
 
 function perguntaJogador(s){
@@ -927,7 +962,7 @@ function tick(){
   const r = restante(S);
   if ($("tTxt") && r !== null){
     $("tTxt").textContent = r + " s";
-    $("tFill").style.width = Math.round(100 * r / S.tempo_limite) + "%";
+    $("tFill").style.width = Math.round(100 * r / limiteSala(S)) + "%";
     $("tBox").classList.toggle("urg", r <= 5);
   }
   if (r !== null){

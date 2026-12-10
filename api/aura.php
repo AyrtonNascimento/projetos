@@ -210,7 +210,7 @@ case 'estado': {
     if ((int)($_GET['v'] ?? 0) === $s['versao']) ok(['mudou' => false, 'agora_ms' => agoraMs()]);
 
     $souHost = $s['host_id'] === $u['id'];
-    $st = $pdo->prepare('SELECT p.usuario_id, p.grupo, p.modo, p.infracoes, p.penalidade, u.nome, pu.nome parceiro
+    $st = $pdo->prepare('SELECT p.usuario_id, p.grupo, p.modo, p.infracoes, p.penalidade, u.nome, u.acess_ajustes, pu.nome parceiro
                          FROM aura_participantes p JOIN usuarios u ON u.id = p.usuario_id
                          LEFT JOIN usuarios pu ON pu.id = p.parceiro_id
                          WHERE p.sala_id = ? ORDER BY p.entrou_em');
@@ -228,7 +228,10 @@ case 'estado': {
         'pos' => $s['pos'], 'total' => $total, 'tempo_limite' => $s['tempo_limite'], 'q_inicio_ms' => $s['q_inicio_ms'],
         'pulos' => $s['pulos'], 'placar' => $s['placar']['t'], 'ultimo_ganho' => $s['placar']['u'], 'membros' => $membros,
         'eu' => $eu ? ['grupo' => (int)$eu['grupo'], 'modo' => $eu['modo'], 'parceiro' => $eu['parceiro'] ? nomeCurto($eu['parceiro']) : null,
-                       'alertas' => (int)$eu['infracoes'], 'penalidade' => (int)$eu['penalidade']] : null,
+                       'alertas' => (int)$eu['infracoes'], 'penalidade' => (int)$eu['penalidade'],
+                       'fator_tempo' => fatorTempo((string)$eu['acess_ajustes'])] : null,
+        // o host espera também quem joga com mais tempo antes de revelar sozinho
+        'tempo_maximo' => (int)ceil($s['tempo_limite'] * max(array_merge([1.0], array_map(fn($p) => fatorTempo((string)$p['acess_ajustes']), $parts)))),
     ];
 
     // respostas da questão atual
@@ -241,11 +244,13 @@ case 'estado': {
         foreach ($st->fetchAll() as $r) $resp[(int)$r['usuario_id']] = $r;
     }
 
-    $out['participantes'] = array_map(function ($p) use ($resp, $u) {
+    $out['participantes'] = array_map(function ($p) use ($resp, $u, $souHost) {
         return ['nome' => nomeCurto($p['nome']) . ($p['parceiro'] ? ' + ' . nomeCurto($p['parceiro']) : ''),
                 'grupo' => (int)$p['grupo'], 'dupla' => $p['modo'] === 'dupla',
                 'respondeu' => isset($resp[(int)$p['usuario_id']]), 'eu' => (int)$p['usuario_id'] === $u['id'],
-                'alertas' => (int)$p['infracoes']];
+                'alertas' => (int)$p['infracoes'],
+                // só o host vê as adaptações (nunca o tipo de deficiência), para acompanhar quem precisa de apoio
+                'ajustes' => $souHost ? lista((string)$p['acess_ajustes']) : []];
     }, $parts);
     $respondidas = [0, 0, 0, 0];
     foreach ($resp as $r) $respondidas[(int)$r['grupo']]++;
@@ -312,7 +317,8 @@ case 'responder': {
     $escolha = (int)($in['escolha'] ?? -1);
     if ($escolha < 0 || $escolha >= count($q['a'])) erro(422, 'Alternativa inválida.');
     $tempo = max(0, agoraMs() - $s['q_inicio_ms']);
-    if ($s['tempo_limite'] > 0 && $tempo > ($s['tempo_limite'] + 3) * 1000) erro(409, 'O tempo desta questão acabou.');
+    $fator = in_array('tempo', $u['acessibilidade']['ajustes'], true) ? FATOR_TEMPO_EXTRA : 1.0; // mais tempo para quem precisa
+    if ($s['tempo_limite'] > 0 && $tempo > ($s['tempo_limite'] * $fator + 3) * 1000) erro(409, 'O tempo desta questão acabou.');
     $st = $pdo->prepare('INSERT IGNORE INTO aura_sala_respostas (sala_id, pos, usuario_id, grupo, questao, escolha, acertou, tempo_ms) VALUES (?, ?, ?, ?, ?, ?, ?, ?)');
     $st->execute([$s['id'], $s['pos'], $u['id'], $p['grupo'], $qi, $escolha, $escolha === $q['c'] ? 1 : 0, min($tempo, 4000000000)]);
     if ($st->rowCount() === 0) erro(409, 'Você já respondeu esta questão.');
@@ -540,11 +546,11 @@ case 'enviar': {
     $pdo->beginTransaction();
     try {
         $pdo->prepare('INSERT INTO aura_resultados (usuario_id, parceiro_id, contexto, modo, sala_id, sala_codigo, host_id, grupo,
-                         total, respondidas, acertos, pontos, aura_grupo, colocacao_grupo, ajudas, pulos, infracoes, penalidade)
-                       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
+                         total, respondidas, acertos, pontos, aura_grupo, colocacao_grupo, ajudas, pulos, infracoes, penalidade, ajustes)
+                       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
             ->execute([$u['id'], $reg['parceiro_id'], $reg['contexto'], $reg['modo'], $reg['sala_id'], $reg['sala_codigo'], $reg['host_id'],
                        $reg['grupo'], count($itens), $respondidas, $acertos, $pontos, $reg['aura_grupo'], $reg['colocacao'], $reg['ajudas'], $reg['pulos'],
-                       min(255, $reg['alertas']), $reg['penalidade']]);
+                       min(255, $reg['alertas']), $reg['penalidade'], implode(',', $u['acessibilidade']['ajustes'])]);
         $rid = (int)$pdo->lastInsertId();
         $ins = $pdo->prepare('INSERT INTO aura_resultado_itens (resultado_id, ordem, questao, escolha, correta, acertou, ajuda, tempo_ms) VALUES (?, ?, ?, ?, ?, ?, ?, ?)');
         foreach ($itens as $k => $it) $ins->execute([$rid, $k, $it['q'], $it['e'], $todas[$it['q']]['c'], $it['ok'], $it['aj'], $it['t']]);

@@ -67,6 +67,10 @@ const CSS = `
 .ga-lista li.ga-info{cursor:default;color:#5d6e85;background:none}
 .ga-dica{display:block;font-size:.76rem;color:#6b7a8a;font-weight:600;margin-top:4px}
 .ga-f[hidden]{display:none}
+.ga-a11y{border:2px solid #cfe7d6;background:#f4fbf6;border-radius:14px;padding:10px 12px}
+.ga-a11y summary{font-weight:900;color:#0d3b66;cursor:pointer;font-size:.95rem;min-height:32px;display:flex;align-items:center}
+.ga-a11y[open] summary{margin-bottom:6px}
+.ga-a11y.err{border-color:#d93636}
 .ga-esqueci{display:block;text-align:center;margin-top:14px;font-weight:800;color:#0d3b66}
 .ga-note{font-size:.78rem;color:#6b7a8a;text-align:center;margin-top:12px}
 .ga-user{position:fixed;right:12px;bottom:12px;z-index:2147482000;display:flex;align-items:center;gap:8px;background:#fff;color:#0d3b66;
@@ -129,6 +133,11 @@ function montar(){
         <div class="ga-f ga-full" data-c="email"><label for="gaEmail">E-mail *</label><input id="gaEmail" type="email" autocomplete="email" maxlength="160"></div>
         <div class="ga-f" data-c="senha"><label for="gaSenha">Senha * (mín. 6)</label><input id="gaSenha" type="password" autocomplete="new-password"></div>
         <div class="ga-f" data-c="senha2"><label for="gaSenha2">Repita a senha *</label><input id="gaSenha2" type="password" autocomplete="new-password"></div>
+        ${window.GEPTEC_A11Y ? `<details class="ga-full ga-a11y" id="gaA11y" data-c="pcd"><summary>♿ Acessibilidade (opcional): como podemos adaptar o jogo para você?</summary>
+          <p class="ga-dica">Marque o que ajuda você a jogar. As adaptações começam a funcionar na hora e você pode mudá-las depois no botão ♿.</p>
+          ${GEPTEC_A11Y.htmlNecessidades("c", GEPTEC_A11Y.necessidades)}
+          ${GEPTEC_A11Y.htmlPcd("c", [], false)}
+        </details>` : ""}
         <label class="ga-ck ga-full" data-c="consentimento"><input type="checkbox" id="gaOk">
           <span>Autorizo o GEPTEC/IFAL Campus Batalha a usar meus dados e respostas para fins de ensino e pesquisa. Se tenho menos de 18 anos, meu responsável está ciente.</span></label>
       </div>
@@ -148,6 +157,10 @@ function montar(){
   $("gaTabEntrar").onclick = () => aba(false);
   $("gaTabCriar").onclick = () => aba(true);
   $("gaPais").onchange = () => { if ($("gaPais").value !== "Brasil") $("gaEstado").value = "Fora do Brasil"; else if ($("gaEstado").value === "Fora do Brasil") $("gaEstado").value = ""; };
+  // acessibilidade no cadastro: ao marcar o que ajuda, as adaptações já valem nesta tela
+  if ($("gaA11y")) $("gaA11y").addEventListener("change", e => {
+    if (e.target.dataset && e.target.dataset.nec !== undefined) GEPTEC_A11Y.definir(GEPTEC_A11Y.lerForm($("gaA11y")).necessidades);
+  });
 
   /* ---- instituição: busca na lista fixa do MEC (api/instituicoes.php) ---- */
   let inst = null;            // instituição escolhida, "outra" ou null
@@ -235,14 +248,24 @@ function montar(){
       campus: inst && inst !== "outra" ? $("gaCampus").value.trim() : "",
       senha: $("gaSenha").value, consentimento: $("gaOk").checked
     };
+    let pcdSemAutorizacao = false;
+    if (window.GEPTEC_A11Y && $("gaA11y")){
+      const f = GEPTEC_A11Y.lerForm($("gaA11y"));
+      Object.assign(d, { necessidades: f.necessidades, ajustes: GEPTEC_A11Y.ajustes, pcd: f.pcd, pcd_consentimento: f.pcd_consentimento });
+      pcdSemAutorizacao = f.pcd.length > 0 && !f.pcd.includes("nao_informar") && !f.pcd_consentimento;
+    }
     const erros = {
+      pcd: pcdSemAutorizacao,
       nome: d.nome.length < 5 || !d.nome.includes(" "), idade: !(+d.idade >= 5 && +d.idade <= 120), escolaridade: !d.escolaridade,
       pais: !d.pais, estado: !d.estado, instituicao: !inst, outra: inst === "outra" && d.instituicao.length < 3,
       campus: exigeCampus() && !d.campus, email: !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email),
       senha: d.senha.length < 6, senha2: d.senha !== $("gaSenha2").value, consentimento: !d.consentimento
     };
     ov.querySelectorAll("#gaCriar [data-c]").forEach(f => f.classList.toggle("err", !!erros[f.dataset.c]));
+    if (erros.pcd) $("gaA11y").open = true;
     if (Object.values(erros).some(Boolean)){
+      if (erros.pcd && Object.values(erros).filter(Boolean).length === 1)
+        return msg("⚠️ Para informar o tipo de deficiência, marque a autorização logo abaixo dos tipos (ou desmarque os tipos). Essa parte é opcional.");
       msg(erros.senha2 && !erros.senha ? "⚠️ As duas senhas não são iguais." : "⚠️ Preencha os campos destacados em vermelho" + (erros.nome ? " (nome <b>completo</b>, com sobrenome)" : "") + (erros.instituicao ? " (escolha a instituição na lista)" : "") + (erros.consentimento ? " e marque a autorização" : "") + ".");
       return;
     }
@@ -264,6 +287,7 @@ function mostrarLogin(){
 
 function entrou(u){
   usuario = u; window.GEPTEC_AUTH.usuario = u;
+  if (window.GEPTEC_A11Y) GEPTEC_A11Y.doUsuario(u); // adaptações salvas na conta valem em qualquer aparelho
   if (ov){ ov.hidden = true; document.documentElement.style.overflow = ""; }
   if (!chip){
     chip = document.createElement("div"); chip.className = "ga-user";
@@ -281,6 +305,7 @@ async function sair(){
   for (const j of Object.keys(jogos)){ clearTimeout(jogos[j].timer); await enviarProgresso(j, false); }
   try { await chamar("logout.php", {}); } catch(e){}
   usuario = null; window.GEPTEC_AUTH.usuario = null;
+  if (window.GEPTEC_A11Y) GEPTEC_A11Y.definir([], []); // computador compartilhado: o próximo aluno não herda as adaptações
   location.reload();
 }
 

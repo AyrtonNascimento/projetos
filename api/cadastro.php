@@ -47,10 +47,13 @@ $st = $pdo->prepare('SELECT 1 FROM usuarios WHERE email = ?');
 $st->execute([$campos['email']]);
 if ($st->fetchColumn()) erro(409, 'Este e-mail já tem cadastro. Use "Entrar".');
 
-$pdo->prepare('INSERT INTO usuarios (nome, idade, estado, escolaridade, instituicao, instituicao_codigo, campus, pais, email, senha_hash, consentimento, ultimo_acesso)
-               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW(), NOW())')
+$a = acessibilidadeDe($d); // opcional: necessidades, ajustes e (com consentimento) tipo de deficiência
+$pdo->prepare('INSERT INTO usuarios (nome, idade, estado, escolaridade, instituicao, instituicao_codigo, campus, pais, email, senha_hash,
+                                     acess_necessidades, acess_ajustes, pcd, pcd_consentimento, consentimento, ultimo_acesso)
+               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW(), NOW())')
     ->execute([$campos['nome'], $campos['idade'], $campos['estado'], $campos['escolaridade'], $campos['instituicao'], $codigo, $campus,
-               $campos['pais'], $campos['email'], password_hash($senha, PASSWORD_DEFAULT)]);
+               $campos['pais'], $campos['email'], password_hash($senha, PASSWORD_DEFAULT),
+               $a['acess_necessidades'], $a['acess_ajustes'], $a['pcd'], $a['pcd_consentimento']]);
 
 iniciarSessao();
 session_regenerate_id(true);

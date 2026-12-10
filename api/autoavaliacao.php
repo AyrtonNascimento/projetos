@@ -54,8 +54,8 @@ $st = $pdo->prepare("SELECT COUNT(*) FROM autoavaliacoes WHERE usuario_id = ? AN
 $st->execute([$u['id']]);
 if ((int)$st->fetchColumn() > 0) erro(429, 'Você acabou de enviar. Aguarde alguns segundos.');
 
-$pdo->prepare('INSERT INTO autoavaliacoes (usuario_id, atividade, turma, media, humor, dificil, aprendi, itens, stats, respostas, linhas, dados)
-               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
+$pdo->prepare('INSERT INTO autoavaliacoes (usuario_id, atividade, turma, media, humor, dificil, aprendi, itens, stats, respostas, linhas, dados, ajustes)
+               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
     ->execute([
         $u['id'], $atividade, $turma, $media,
         texto($e['humor'] ?? '', 40),
@@ -66,6 +66,7 @@ $pdo->prepare('INSERT INTO autoavaliacoes (usuario_id, atividade, turma, media, 
         json_encode($respostas, JSON_UNESCAPED_UNICODE),
         texto($e['linhas'] ?? ($dados['Linhas de Pesquisa'] ?? ''), 400),
         json_encode($dadosLimpos, JSON_UNESCAPED_UNICODE),
+        implode(',', $u['acessibilidade']['ajustes'] ?? []), // adaptações com que o aluno jogou (para a pesquisa)
     ]);
 $id = (int)$pdo->lastInsertId();
 

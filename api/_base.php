@@ -13,7 +13,7 @@ header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
 header('X-Content-Type-Options: nosniff');
 
-const SCHEMA_VERSAO = 7;
+const SCHEMA_VERSAO = 8;
 
 function responder(int $status, array $corpo): void {
     http_response_code($status);
@@ -279,6 +279,13 @@ function garantirEstrutura(PDO $pdo): void {
         // v7: instituição escolhida da lista do MEC (NULL = "Outra", digitada) e campus
         ['usuarios', 'instituicao_codigo', 'INT UNSIGNED NULL'],
         ['usuarios', 'campus', "VARCHAR(80) NOT NULL DEFAULT ''"],
+        // v8: acessibilidade — necessidades funcionais, ajustes ativos e (opcional, com consentimento) o tipo de deficiência
+        ['usuarios', 'acess_necessidades', "VARCHAR(400) NOT NULL DEFAULT ''"],
+        ['usuarios', 'acess_ajustes', "VARCHAR(400) NOT NULL DEFAULT ''"],
+        ['usuarios', 'pcd', "VARCHAR(300) NOT NULL DEFAULT ''"],
+        ['usuarios', 'pcd_consentimento', 'DATETIME NULL'],
+        ['autoavaliacoes', 'ajustes', "VARCHAR(400) NOT NULL DEFAULT ''"],
+        ['aura_resultados', 'ajustes', "VARCHAR(400) NOT NULL DEFAULT ''"],
     ];
     $existe = $pdo->prepare('SELECT COUNT(*) FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND COLUMN_NAME = ?');
     foreach ($colunas as [$tab, $col, $def]) {
@@ -390,13 +397,47 @@ function iniciarSessao(): void {
 function usuarioAtual(): ?array {
     iniciarSessao();
     if (empty($_SESSION['uid'])) return null;
-    $st = db()->prepare('SELECT id, nome, idade, estado, escolaridade, instituicao, pais, email, admin FROM usuarios WHERE id = ?');
+    $st = db()->prepare('SELECT id, nome, idade, estado, escolaridade, instituicao, pais, email, admin,
+                                acess_necessidades, acess_ajustes, pcd FROM usuarios WHERE id = ?');
     $st->execute([(int)$_SESSION['uid']]);
     $u = $st->fetch();
     if (!$u) { $_SESSION = []; return null; }
     $u['id'] = (int)$u['id']; $u['idade'] = (int)$u['idade']; $u['admin'] = (bool)(int)$u['admin'];
+    $u['acessibilidade'] = ['necessidades' => lista($u['acess_necessidades']), 'ajustes' => lista($u['acess_ajustes']), 'pcd' => lista($u['pcd'])];
+    unset($u['acess_necessidades'], $u['acess_ajustes'], $u['pcd']);
     return $u;
 }
+
+/* ---------- Acessibilidade ----------
+   Abordagem funcional (o que ajuda a pessoa a jogar), não diagnóstico. O tipo de deficiência (nomenclatura da LBI)
+   é opcional, separado e só é gravado com consentimento específico (dado pessoal sensível, LGPD art. 11).
+   As mesmas chaves existem no auth.js. */
+const ACESS_NECESSIDADES = ['leitor_tela', 'baixa_visao', 'daltonismo', 'sensivel_luz', 'surdez', 'prefere_ler',
+    'cliques_precisos', 'so_teclado', 'fadiga_motora', 'instrucoes_diretas', 'distracao', 'dislexia', 'mais_tempo'];
+const ACESS_AJUSTES = ['fonte', 'contraste', 'brilho', 'cores', 'movimento', 'leitura', 'voz', 'libras', 'legendas', 'alvos', 'foco', 'tempo'];
+const PCD_TIPOS = ['fisica', 'auditiva', 'visual', 'intelectual', 'tea', 'multipla', 'aprendizagem', 'nao_informar'];
+
+function lista(?string $csv): array { return $csv === null || $csv === '' ? [] : array_values(array_filter(explode(',', $csv), 'strlen')); }
+/* Mantém só as chaves permitidas, sem repetir, como texto "a,b,c" para gravar. */
+function listaValida($v, array $permitidas): string {
+    if (!is_array($v)) return '';
+    return implode(',', array_values(array_unique(array_filter(array_map('strval', $v), fn($k) => in_array($k, $permitidas, true)))));
+}
+/* Lê o que veio do navegador e devolve as colunas a gravar em usuarios. */
+function acessibilidadeDe(array $d): array {
+    $pcd = listaValida($d['pcd'] ?? [], PCD_TIPOS);
+    if ($pcd !== 'nao_informar') $pcd = implode(',', array_diff(lista($pcd), ['nao_informar']));
+    $consentiu = !empty($d['pcd_consentimento']);
+    if ($pcd === 'nao_informar') return ['acess_necessidades' => listaValida($d['necessidades'] ?? [], ACESS_NECESSIDADES),
+        'acess_ajustes' => listaValida($d['ajustes'] ?? [], ACESS_AJUSTES), 'pcd' => 'nao_informar', 'pcd_consentimento' => null];
+    if ($pcd !== '' && !$consentiu) erro(422, 'Para informar o tipo de deficiência, marque a autorização específica (ou deixe essa parte em branco).');
+    return ['acess_necessidades' => listaValida($d['necessidades'] ?? [], ACESS_NECESSIDADES),
+            'acess_ajustes' => listaValida($d['ajustes'] ?? [], ACESS_AJUSTES),
+            'pcd' => $pcd, 'pcd_consentimento' => $pcd !== '' ? date('Y-m-d H:i:s') : null];
+}
+/* O aluno joga com mais tempo? (fator aplicado aos cronômetros) */
+const FATOR_TEMPO_EXTRA = 1.5;
+function fatorTempo(string $ajustesCsv): float { return in_array('tempo', lista($ajustesCsv), true) ? FATOR_TEMPO_EXTRA : 1.0; }
 function exigirLogin(): array {
     $u = usuarioAtual();
     if (!$u) erro(401, 'Faça login para continuar.');

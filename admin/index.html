@@ -156,6 +156,8 @@ tr.novo{animation:flash 3s ease-out}
     <section class="card c6"><h2>Faixa etária</h2><p class="d">Alunos que responderam, por idade</p><div class="ch"><canvas id="gIdade"></canvas></div></section>
     <section class="card c6"><h2>Estado</h2><p class="d">Alunos que responderam, por estado (10 maiores)</p><div class="ch"><canvas id="gEstado"></canvas></div></section>
     <section class="card c6"><h2>Instituição</h2><p class="d">Alunos que responderam, por instituição e campus (10 maiores)</p><div class="ch"><canvas id="gInst"></canvas></div></section>
+    <section class="card c6"><h2>♿ Tipo de deficiência declarado</h2><p class="d">Alunos cadastrados que informaram (opcional, com autorização; LBI)</p><div class="ch"><canvas id="gPcd"></canvas></div></section>
+    <section class="card c6"><h2>♿ Adaptações em uso</h2><p class="d">Alunos cadastrados com cada adaptação ligada</p><div class="ch"><canvas id="gAj"></canvas></div></section>
 
     <section class="card c12">
       <h2>Resumo por jogo</h2><p class="d">Linhas de Pesquisa, envios e média de cada jogo</p>
@@ -175,7 +177,7 @@ tr.novo{animation:flash 3s ease-out}
     <section class="card c12">
       <h2>Alunos cadastrados</h2><p class="d">Todos os cadastros, inclusive quem ainda não enviou autoavaliação</p>
       <div class="tbl"><table id="tUsu"><thead><tr>
-        <th>Nome</th><th>E-mail</th><th class="n">Idade</th><th>Estado</th><th>País</th><th>Escolaridade</th><th>Instituição</th><th>Campus</th><th>Cadastro</th><th>Último acesso</th><th class="n">Envios</th><th>Progresso salvo</th><th>Senha</th>
+        <th>Nome</th><th>E-mail</th><th class="n">Idade</th><th>Estado</th><th>País</th><th>Escolaridade</th><th>Instituição</th><th>Campus</th><th>Acessibilidade</th><th>Cadastro</th><th>Último acesso</th><th class="n">Envios</th><th>Progresso salvo</th><th>Senha</th>
       </tr></thead><tbody></tbody></table></div>
     </section>
   </div>
@@ -184,6 +186,7 @@ tr.novo{animation:flash 3s ease-out}
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTit"><div class="box" id="mBox"></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="../acessibilidade.js?v=1"></script>
 <script>
 "use strict";
 const API = n => new URL("../api/" + n, location.href).href;
@@ -295,6 +298,18 @@ function nuvem(id, lista){
   });
 }
 
+/* ---------- acessibilidade (rótulos vêm do ../acessibilidade.js) ---------- */
+const A11 = window.GEPTEC_A11Y || { NOMES_AJUSTE: {}, NOMES_PCD: {}, NOMES_NEC: {}, ICONE_AJUSTE: {}, AJUSTES: [], PCD: [] };
+const chaves = v => String(v || "").split(",").filter(Boolean);
+const nomesAj = v => chaves(v).map(k => A11.NOMES_AJUSTE[k] || k).join(", ");
+const nomesPcd = v => chaves(v).map(k => A11.NOMES_PCD[k] || k).join(", ");
+const nomesNec = v => chaves(v).map(k => A11.NOMES_NEC[k] || k).join(", ");
+function acessHtml(u){
+  const pcd = nomesPcd(u.pcd), aj = chaves(u.ajustes);
+  if (!pcd && !aj.length) return "–";
+  return (pcd ? `<b>${esc(pcd)}</b>` : "") + (aj.length ? `${pcd ? "<br>" : ""}<span title="${esc(nomesAj(u.ajustes) + (u.necessidades ? " · Necessidades: " + nomesNec(u.necessidades) : ""))}">♿ ${aj.map(k => A11.ICONE_AJUSTE[k] || k).join(" ")}</span>` : "");
+}
+
 /* ---------- tabelas ---------- */
 let D = null, ordem = { k: "criado_em", asc: false }, idsVistos = new Set(), primeiraCarga = true;
 function renderAval(){
@@ -324,7 +339,7 @@ function detalhe(id){
     <p style="margin:0;color:var(--text-secondary);font-weight:700">Enviado em ${fmtData(a.criado_em)} · Turma ${esc(a.turma)} · Média <b>${fmtM(a.media)}</b> · ${esc(a.humor || "humor não informado")}</p>
     ${a.linhas ? `<p style="margin:6px 0 0">${a.linhas.split(" · ").map(l => `<span class="tag">${esc(l)}</span>`).join("")}</p>` : ""}
     <h4>Aluno</h4>
-    <div class="prof">${[["E-mail",a.email],["Idade",a.idade],["Estado",a.estado],["País",a.pais],["Escolaridade",a.escolaridade],["Instituição",a.instituicao],["Campus",a.campus || "–"]]
+    <div class="prof">${[["E-mail",a.email],["Idade",a.idade],["Estado",a.estado],["País",a.pais],["Escolaridade",a.escolaridade],["Instituição",a.instituicao],["Campus",a.campus || "–"],["Adaptações no envio",nomesAj(a.ajustes) || "nenhuma"]]
       .map(([k,v]) => `<div><b>${k}</b>${esc(v)}</div>`).join("")}</div>
     <h4>Notas da autoavaliação</h4>
     <ol>${a.itens.map(i => `<li><span class="nota">${i.nota}</span>${esc(i.item)}</li>`).join("")}</ol>
@@ -424,6 +439,12 @@ function render(){
   barrasSimples("gEsc", D.perfil.escolaridade.map(x => x.rotulo), D.perfil.escolaridade.map(x => +x.n), { horizontal: true });
   barrasSimples("gIdade", D.perfil.idade.map(x => x.rotulo), D.perfil.idade.map(x => +x.n));
   barrasSimples("gEstado", top(D.perfil.estado).map(x => x.rotulo), top(D.perfil.estado).map(x => +x.n), { horizontal: true });
+  // acessibilidade: entre os alunos cadastrados
+  const contar = campo => { const c = {}; D.usuarios.forEach(u => chaves(u[campo]).forEach(k => { c[k] = (c[k] || 0) + 1; })); return c; };
+  const cPcd = contar("pcd"), cAj = contar("ajustes");
+  const lPcd = A11.PCD.map(p => p[0]).filter(k => cPcd[k]), lAj = A11.AJUSTES.map(a => a[0]).filter(k => cAj[k]);
+  barrasSimples("gPcd", lPcd.length ? lPcd.map(k => A11.NOMES_PCD[k]) : ["Ninguém informou ainda"], lPcd.length ? lPcd.map(k => cPcd[k]) : [0], { horizontal: true });
+  barrasSimples("gAj", lAj.length ? lAj.map(k => A11.NOMES_AJUSTE[k]) : ["Nenhuma adaptação ligada ainda"], lAj.length ? lAj.map(k => cAj[k]) : [0], { horizontal: true });
   barrasSimples("gInst", top(D.perfil.instituicao).map(x => x.rotulo.length > 42 ? x.rotulo.slice(0,41) + "…" : x.rotulo), top(D.perfil.instituicao).map(x => +x.n), { horizontal: true });
 
   // nuvens
@@ -439,10 +460,10 @@ function render(){
   renderAval();
   $("tUsu").tBodies[0].innerHTML = D.usuarios.length ? D.usuarios.map(u => `<tr>
     <td><b>${esc(u.nome)}</b></td><td>${esc(u.email)}</td><td class="n">${u.idade}</td><td>${esc(u.estado)}</td><td>${esc(u.pais)}</td>
-    <td>${esc(u.escolaridade)}</td><td>${esc(u.instituicao)}</td><td>${esc(u.campus || "–")}</td><td>${fmtData(u.criado_em)}</td><td>${fmtData(u.ultimo_acesso)}</td><td class="n">${u.avaliacoes}</td>
+    <td>${esc(u.escolaridade)}</td><td>${esc(u.instituicao)}</td><td>${esc(u.campus || "–")}</td><td>${acessHtml(u)}</td><td>${fmtData(u.criado_em)}</td><td>${fmtData(u.ultimo_acesso)}</td><td class="n">${u.avaliacoes}</td>
     <td>${u.jogos ? u.jogos.split(", ").map(j => `<span class="tag">${esc(NOME_JOGO[j] || j)}</span>`).join("") + `<br><small>${fmtData(u.progresso_em)}</small>` : "–"}</td>
     <td><button class="btn" type="button" data-senha="${u.id}" data-nome="${esc(u.nome)}">🔑 Nova senha</button></td></tr>`).join("")
-    : `<tr><td colspan="13" style="text-align:center;color:var(--text-secondary)">Nenhum aluno cadastrado ainda.</td></tr>`;
+    : `<tr><td colspan="14" style="text-align:center;color:var(--text-secondary)">Nenhum aluno cadastrado ainda.</td></tr>`;
 
   D.avaliacoes.forEach(a => idsVistos.add(a.id));
   primeiraCarga = false;
@@ -493,16 +514,16 @@ function baixarCsv(nome, cab, linhas){
 $("bCsvA").onclick = () => {
   if (!D) return;
   baixarCsv(`autoavaliacoes_${new Date().toISOString().slice(0,10)}.csv`,
-    ["ID","Data","Jogo","Linhas de Pesquisa","Aluno","E-mail","Idade","Estado","País","Escolaridade","Instituição","Campus","Turma","Média","Como se sentiu","O que foi mais difícil","O que aprendeu","Notas por item","Desempenho","Respostas"],
-    D.avaliacoes.map(a => [a.id, fmtData(a.criado_em), a.atividade, a.linhas, a.nome, a.email, a.idade, a.estado, a.pais, a.escolaridade, a.instituicao, a.campus, a.turma,
+    ["ID","Data","Jogo","Linhas de Pesquisa","Aluno","E-mail","Idade","Estado","País","Escolaridade","Instituição","Campus","Adaptações no envio","Turma","Média","Como se sentiu","O que foi mais difícil","O que aprendeu","Notas por item","Desempenho","Respostas"],
+    D.avaliacoes.map(a => [a.id, fmtData(a.criado_em), a.atividade, a.linhas, a.nome, a.email, a.idade, a.estado, a.pais, a.escolaridade, a.instituicao, a.campus, nomesAj(a.ajustes), a.turma,
       a.media == null ? "" : String(a.media).replace(".", ","), a.humor, a.dificil, a.aprendi,
       a.itens.map(i => `${i.item} = ${i.nota}`).join(" | "), a.stats.map(([k,v]) => `${k}: ${v}`).join(" | "), a.respostas.join(" | ")]));
 };
 $("bCsvU").onclick = () => {
   if (!D) return;
   baixarCsv(`alunos_${new Date().toISOString().slice(0,10)}.csv`,
-    ["Nome","E-mail","Idade","Estado","País","Escolaridade","Instituição","Campus","Cadastro","Último acesso","Envios"],
-    D.usuarios.map(u => [u.nome, u.email, u.idade, u.estado, u.pais, u.escolaridade, u.instituicao, u.campus, fmtData(u.criado_em), fmtData(u.ultimo_acesso), u.avaliacoes]));
+    ["Nome","E-mail","Idade","Estado","País","Escolaridade","Instituição","Campus","Tipo de deficiência (LBI)","Necessidades","Adaptações","Cadastro","Último acesso","Envios"],
+    D.usuarios.map(u => [u.nome, u.email, u.idade, u.estado, u.pais, u.escolaridade, u.instituicao, u.campus, nomesPcd(u.pcd), nomesNec(u.necessidades), nomesAj(u.ajustes), fmtData(u.criado_em), fmtData(u.ultimo_acesso), u.avaliacoes]));
 };
 
 /* ---------- início ---------- */

@@ -45,7 +45,7 @@ $porInstituicao = q($pdo, "SELECT " . SQL_INST_CURTA . " rotulo, COUNT(DISTINCT 
 usort($idades, function ($x, $y) use ($ordemIdade) { return array_search($x['rotulo'], $ordemIdade) <=> array_search($y['rotulo'], $ordemIdade); });
 
 // ---------- linhas detalhadas (tabela, itens, palavras) ----------
-$linhas = q($pdo, "SELECT a.id, a.atividade, a.turma, a.media, a.humor, a.dificil, a.aprendi, a.itens, a.stats, a.respostas, a.linhas,
+$linhas = q($pdo, "SELECT a.id, a.atividade, a.turma, a.media, a.humor, a.dificil, a.aprendi, a.itens, a.stats, a.respostas, a.linhas, a.ajustes,
                    DATE_FORMAT(a.criado_em, '%Y-%m-%d %H:%i') criado_em,
                    u.nome, u.email, u.idade, u.estado, u.pais, u.escolaridade, " . SQL_INST . " instituicao, u.campus
                    FROM autoavaliacoes a JOIN usuarios u ON u.id = a.usuario_id " . JOIN_INST . " WHERE $W ORDER BY a.id DESC LIMIT 2000", $par);
@@ -90,6 +90,7 @@ function palavras(string $txt): array {
 
 // ---------- cadastros ----------
 $usuarios = q($pdo, "SELECT u.id, u.nome, u.email, u.idade, u.estado, u.pais, u.escolaridade, " . SQL_INST . " instituicao, u.campus,
+                     u.acess_ajustes ajustes, u.acess_necessidades necessidades, u.pcd,
                      DATE_FORMAT(u.criado_em, '%Y-%m-%d %H:%i') criado_em, DATE_FORMAT(u.ultimo_acesso, '%Y-%m-%d %H:%i') ultimo_acesso,
                      (SELECT COUNT(*) FROM autoavaliacoes a WHERE a.usuario_id = u.id) avaliacoes,
                      (SELECT GROUP_CONCAT(p.jogo ORDER BY p.jogo SEPARATOR ', ') FROM progresso p WHERE p.usuario_id = u.id) jogos,

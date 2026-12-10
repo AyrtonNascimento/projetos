@@ -685,7 +685,8 @@ footer .partners{display:block; margin-top:4px; color:#b9c8de}
   </div>
 </div>
 
-<script src="../auth.js?v=3"></script>
+<script src="../acessibilidade.js?v=1"></script>
+<script src="../auth.js?v=4"></script>
 <script>
 /* =========================================================
    DADOS
@@ -811,15 +812,19 @@ function beep(freq=600, dur=.12, type="sine", vol=.18, delay=0){
     o.connect(g); g.connect(audioCtx.destination); o.start(t); o.stop(t + dur);
   }catch(e){}
 }
+// legendas dos sons (acessibilidade: surdez / prefere ler), aparecem mesmo com o som desligado
+const LEGENDA_SFX = { win: "🏆 [fanfarra: acertou tudo]", ok: "✅ [som de acerto]", bad: "❌ [som de erro]",
+  alarm: "⏱️ [alarme: faltam poucos segundos]", end: "⏰ [alarme: o tempo acabou]" };
+const legendar = n => { if (window.GEPTEC_A11Y && LEGENDA_SFX[n]) GEPTEC_A11Y.legenda(LEGENDA_SFX[n]); };
 const sfx = {
   add: () => beep(520 + Math.random()*80, .06, "triangle", .12),
   remove: () => beep(300, .06, "triangle", .1),
   tick: () => beep(900, .03, "square", .05),
-  win: () => [523,659,784,1047].forEach((f,i) => beep(f, .18, "triangle", .2, i*.11)),
-  ok: () => [523,784].forEach((f,i) => beep(f, .15, "triangle", .18, i*.1)),
-  bad: () => [300,220].forEach((f,i) => beep(f, .18, "sawtooth", .12, i*.13)),
-  alarm: () => beep(820, .18, "square", .15),
-  end: () => beep(380, .8, "sawtooth", .16)
+  win: () => legendar("win") || [523,659,784,1047].forEach((f,i) => beep(f, .18, "triangle", .2, i*.11)),
+  ok: () => legendar("ok") || [523,784].forEach((f,i) => beep(f, .15, "triangle", .18, i*.1)),
+  bad: () => legendar("bad") || [300,220].forEach((f,i) => beep(f, .18, "sawtooth", .12, i*.13)),
+  alarm: () => legendar("alarm") || beep(820, .18, "square", .15),
+  end: () => legendar("end") || beep(380, .8, "sawtooth", .16)
 };
 
 /* =========================================================
@@ -1054,7 +1059,8 @@ function startChallenge(){
 const CIRC = 2 * Math.PI * 25;
 function startTimer(){
   clearInterval(timer.id);
-  timer.total = timer.left = settings.time;
+  // acessibilidade: quem precisa de mais tempo ganha +50% no cronômetro
+  timer.total = timer.left = Math.round(settings.time * (window.GEPTEC_A11Y ? GEPTEC_A11Y.fatorTempo() : 1));
   $("timer").classList.remove("alert");
   renderTimer();
   if (!settings.time){ timer.running = false; return; }
@@ -1412,7 +1418,7 @@ function renderSettings(){
     });
   };
   mk("setTime", [[120,"2 min"],[240,"4 min"],[360,"6 min"],[0,"Sem tempo"]], "time", () => {
-    if (!state.target || state.graded){ timer.left = timer.total = settings.time; renderTimer(); }
+    if (!state.target || state.graded){ timer.left = timer.total = Math.round(settings.time * (window.GEPTEC_A11Y ? GEPTEC_A11Y.fatorTempo() : 1)); renderTimer(); }
   });
   mk("setSpin", [[1,"↑ = +½"],[-1,"↑ = −½"]], "spinFirst", () => {
     if (state.solving) openResolution();
@@ -1661,7 +1667,7 @@ renderChips();
 renderSettings();
 renderDiagram();
 renderScore();
-timer.left = timer.total = settings.time; renderTimer();
+timer.left = timer.total = Math.round(settings.time * (window.GEPTEC_A11Y ? GEPTEC_A11Y.fatorTempo() : 1)); renderTimer();
 buildAuto();
 
 // progresso salvo no banco (por aluno): pontos, sequências, rodadas e histórico com as respostas
