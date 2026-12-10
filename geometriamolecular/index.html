@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Missão Geometria Molecular · GEPTEC</title>
+<meta name="description" content="Plataforma de Realidade Aumentada, modelagem 3D, construção de moléculas e quizzes para aprender geometria molecular (VSEPR).">
+<meta name="theme-color" content="#0b1230">
+<link rel="icon" href="geptec-circulo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/gm.css?v=20261210a">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three/three.module.min.js" } }
+</script>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<div class="topo-inst"><div id="gkBar"></div></div>
+
+<header class="app-topo">
+  <a class="marca" href="#/inicio" aria-label="Missão Geometria Molecular: início">
+    <span class="marca-ic" aria-hidden="true">
+      <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="7" fill="#37d5ff"/><g stroke="#b48cff" stroke-width="3"><line x1="24" y1="24" x2="24" y2="5"/><line x1="24" y1="24" x2="41" y2="34"/><line x1="24" y1="24" x2="7" y2="34"/></g><circle cx="24" cy="5" r="4.5" fill="#ff7ad9"/><circle cx="41" cy="34" r="4.5" fill="#ffd166"/><circle cx="7" cy="34" r="4.5" fill="#7cf29c"/></svg>
+    </span>
+    <span><b>Missão Geometria Molecular</b><small>RA · 3D · VSEPR</small></span>
+  </a>
+  <div class="topo-status">
+    <button type="button" class="chip nivel-chip" id="chipNivel" title="Nível de ensino">Ensino Médio</button>
+    <a class="chip xp-chip" id="chipXp" href="#/estudante" title="Sua experiência (XP)">⭐ 0 XP</a>
+  </div>
+  <nav class="abas" aria-label="Ambientes">
+    <a href="#/inicio" data-r="inicio">🏠 <span>Início</span></a>
+    <a href="#/ra" data-r="ra">🕶️ <span>Realidade Aumentada</span></a>
+    <a href="#/laboratorio" data-r="laboratorio">🧪 <span>Laboratório 3D</span></a>
+    <a href="#/construtor" data-r="construtor">🏗️ <span>Construtor</span></a>
+    <a href="#/biblioteca" data-r="biblioteca">📐 <span>Geometrias</span></a>
+    <a href="#/arena" data-r="arena">🎯 <span>Arena Quiz</span></a>
+    <a href="#/salas" data-r="salas">👥 <span>Salas ao vivo</span></a>
+    <a href="#/estudante" data-r="estudante">🎒 <span>Meu espaço</span></a>
+    <a href="#/professor" data-r="professor" id="abaProf" hidden>🧑‍🏫 <span>Professor</span></a>
+  </nav>
+</header>
+
+<main id="conteudo" tabindex="-1" aria-live="polite">
+  <div class="carregando"><span class="spin" aria-hidden="true"></span> Carregando a plataforma…</div>
+</main>
+
+<footer class="rodape">
+  <p><b>Missão Geometria Molecular</b> · GEPTEC – IFAL Campus Batalha. Conteúdo químico baseado em Atkins &amp; Jones, <i>Princípios de Química</i>, cap. 3 (VSEPR),
+    com ângulos e momentos de dipolo de referência (CRC Handbook, NIST). <a href="#/sobre">Sobre, privacidade e requisitos</a>.</p>
+</footer>
+
+<noscript><p class="noscript">Esta plataforma precisa de JavaScript ativado.</p></noscript>
+
+<script src="../acessibilidade.js?v=2"></script>
+<script src="../auth.js?v=5"></script>
+<script src="geptec-kit.js?v=20261209c"></script>
+<script>
+GEPTEC.init({
+  jogo: "Missão Geometria Molecular",
+  subtitulo: "Missão Geometria Molecular · RA e VSEPR",
+  linhas: [[1, "Tecnologias Educacionais e Jogos"], [2, "Cultura Maker e Fabricação Digital"], [4, "Recursos Didáticos e Inovação Pedagógica"]],
+  cor: "#3b5bdb", corTexto: "#fff", corTitulo: "#0b1230", corSuave: "#eef2ff",
+  fonte: "Nunito,'Segoe UI',system-ui,sans-serif", fonteTitulo: "'Space Grotesk',Nunito,system-ui,sans-serif",
+  regras: {
+    titulo: "🧭 Como funciona a Missão Geometria Molecular",
+    intro: "Uma plataforma para <b>ver, montar e testar</b> a forma das moléculas pelo modelo <b>VSEPR (TRPECV)</b>. Use os ambientes na ordem que quiser.",
+    lembrar: "geomol_regras_ok",
+    blocos: [
+      { t: "🕶️ Realidade Aumentada", html: "<ul><li>Coloque a molécula na sua mesa (Android com ARCore ou iPhone/iPad com AR Quick Look).</li><li>Sem RA no aparelho? Use a <b>câmera sobreposta</b> ou o <b>3D</b>: o conteúdo é o mesmo.</li></ul>" },
+      { t: "🏗️ Construtor", html: "<ul><li>Escolha o átomo central na tabela periódica, ligue átomos e coloque pares isolados.</li><li>A plataforma mostra a notação AXE, as geometrias e avisa quando a estrutura não é possível.</li></ul>" },
+      { t: "🎯 Arena e salas", html: "<ul><li>Quizzes com explicação de cada resposta, sozinho(a) ou em grupo.</li><li>Nas <b>salas ao vivo</b>, o(a) professor(a) é o host: mostra o código e controla as perguntas.</li></ul>" },
+      { t: "⭐ XP e conquistas", html: "<ul><li>Ganhe XP explorando, construindo e acertando. Há missões diárias, medalhas e uma história em capítulos.</li><li>Seu nome só aparece no ranking se você permitir.</li></ul>" },
+      { t: "♿ Acessível", html: "<ul><li>Botão ♿ (canto inferior esquerdo): fonte, contraste, leitura em voz alta, Libras, mais tempo.</li><li>Todo modelo 3D tem descrição em texto e controle pelo teclado (setas, + e −).</li></ul>" }
+    ],
+    botao: "Entendi, começar a missão! 🚀"
+  },
+  itens: [
+    "Diferencio geometria eletrônica (arranjo dos pares) de geometria molecular (posição dos átomos).",
+    "Identifico pares ligantes e pares isolados no átomo central.",
+    "Uso a notação AXE para prever a forma de uma molécula.",
+    "Explico por que os ângulos reais podem ser menores que os ideais.",
+    "Reconheço que uma ligação múltipla conta como uma única região de elétrons.",
+    "Relaciono a forma da molécula com a sua polaridade.",
+    "Consigo montar e interpretar modelos 3D de moléculas."
+  ],
+  perguntaAprendi: "O que você aprendeu sobre a geometria das moléculas?",
+  stats: () => (window.GM_STATS ? window.GM_STATS() : []),
+  detalhe: () => (window.GM_DETALHE ? window.GM_DETALHE() : "")
+});
+</script>
+<script type="module" src="js/app.js?v=20261210a"></script>
+</body>
+</html>

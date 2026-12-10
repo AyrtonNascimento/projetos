@@ -1,0 +1,747 @@
+{
+ "gerado_por": "scripts/gerar-dados.mjs",
+ "fonte_principal": "ATKINS, P.; JONES, L. Princípios de Química: questionando a vida moderna e o meio ambiente. Porto Alegre: Bookman. Cap. 3 – Forma e Estrutura das Moléculas, seções 3.1 a 3.3, p. 197–207.",
+ "aviso": "Ângulos 'ideal' vêm do modelo VSEPR; 'experimental' são valores medidos de referência (ver fonte). Coordenadas aproximadas (raios covalentes).",
+ "geometrias": [
+  {
+   "id": "linear",
+   "nome": "Linear",
+   "tipos": [
+    {
+     "n": 2,
+     "E": 0,
+     "axe": "AX₂",
+     "axeHtml": "AX<sub>2</sub>",
+     "geo_eletronica": {
+      "id": "linear",
+      "nome": "Linear"
+     },
+     "angulos_ideais": [
+      "180°"
+     ],
+     "ligantes": [
+      [
+       -1,
+       0,
+       0
+      ],
+      [
+       1,
+       0,
+       0
+      ]
+     ],
+     "pares": []
+    },
+    {
+     "n": 2,
+     "E": 3,
+     "axe": "AX₂E₃",
+     "axeHtml": "AX<sub>2</sub>E<sub>3</sub>",
+     "geo_eletronica": {
+      "id": "bipiramidal_trigonal",
+      "nome": "Bipiramidal trigonal"
+     },
+     "angulos_ideais": [
+      "180°"
+     ],
+     "ligantes": [
+      [
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       -1,
+       0
+      ]
+     ],
+     "pares": [
+      [
+       1,
+       0,
+       0
+      ],
+      [
+       -0.5,
+       0,
+       0.866
+      ],
+      [
+       -0.5,
+       0,
+       -0.866
+      ]
+     ]
+    }
+   ],
+   "exemplos": [
+    "co2",
+    "becl2",
+    "c2h2",
+    "n2o",
+    "i3-",
+    "xef2"
+   ],
+   "texto": "Os átomos ligados ficam em lados opostos do átomo central (180°). Aparece com 2 regiões (AX₂) e também com 5 regiões quando três pares isolados ocupam o equador da bipirâmide (AX₂E₃).",
+   "sinonimos": []
+  },
+  {
+   "id": "angular",
+   "nome": "Angular",
+   "tipos": [
+    {
+     "n": 2,
+     "E": 1,
+     "axe": "AX₂E",
+     "axeHtml": "AX<sub>2</sub>E",
+     "geo_eletronica": {
+      "id": "trigonal_plana",
+      "nome": "Trigonal plana"
+     },
+     "angulos_ideais": [
+      "< 120°"
+     ],
+     "ligantes": [
+      [
+       -0.866,
+       -0.5,
+       0
+      ],
+      [
+       0.866,
+       -0.5,
+       0
+      ]
+     ],
+     "pares": [
+      [
+       0,
+       1,
+       0
+      ]
+     ]
+    },
+    {
+     "n": 2,
+     "E": 2,
+     "axe": "AX₂E₂",
+     "axeHtml": "AX<sub>2</sub>E<sub>2</sub>",
+     "geo_eletronica": {
+      "id": "tetraedrica",
+      "nome": "Tetraédrica"
+     },
+     "angulos_ideais": [
+      "< 109,5°"
+     ],
+     "ligantes": [
+      [
+       -0.816,
+       -0.333,
+       -0.471
+      ],
+      [
+       0.816,
+       -0.333,
+       -0.471
+      ]
+     ],
+     "pares": [
+      [
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       -0.333,
+       0.943
+      ]
+     ]
+    }
+   ],
+   "exemplos": [
+    "h2o",
+    "so2",
+    "o3",
+    "no2-",
+    "no2",
+    "clo2-"
+   ],
+   "texto": "Dois átomos ligados e um ou dois pares isolados. Com 1 par (AX₂E) o arranjo é trigonal plano e o ângulo fica abaixo de 120°; com 2 pares (AX₂E₂) o arranjo é tetraédrico e o ângulo fica abaixo de 109,5°.",
+   "sinonimos": [
+    "dobrada",
+    "em V"
+   ]
+  },
+  {
+   "id": "trigonal_plana",
+   "nome": "Trigonal plana",
+   "tipos": [
+    {
+     "n": 3,
+     "E": 0,
+     "axe": "AX₃",
+     "axeHtml": "AX<sub>3</sub>",
+     "geo_eletronica": {
+      "id": "trigonal_plana",
+      "nome": "Trigonal plana"
+     },
+     "angulos_ideais": [
+      "120°"
+     ],
+     "ligantes": [
+      [
+       0,
+       1,
+       0
+      ],
+      [
+       -0.866,
+       -0.5,
+       0
+      ],
+      [
+       0.866,
+       -0.5,
+       0
+      ]
+     ],
+     "pares": []
+    }
+   ],
+   "exemplos": [
+    "bf3",
+    "so3",
+    "no3-",
+    "co3-2",
+    "ch2o",
+    "cocl2"
+   ],
+   "texto": "Três regiões nos vértices de um triângulo equilátero, todas no mesmo plano do átomo central (120°).",
+   "sinonimos": [
+    "trigonal planar"
+   ]
+  },
+  {
+   "id": "piramidal_trigonal",
+   "nome": "Piramidal trigonal",
+   "tipos": [
+    {
+     "n": 3,
+     "E": 1,
+     "axe": "AX₃E",
+     "axeHtml": "AX<sub>3</sub>E",
+     "geo_eletronica": {
+      "id": "tetraedrica",
+      "nome": "Tetraédrica"
+     },
+     "angulos_ideais": [
+      "< 109,5°"
+     ],
+     "ligantes": [
+      [
+       0,
+       -0.333,
+       0.943
+      ],
+      [
+       -0.816,
+       -0.333,
+       -0.471
+      ],
+      [
+       0.816,
+       -0.333,
+       -0.471
+      ]
+     ],
+     "pares": [
+      [
+       0,
+       1,
+       0
+      ]
+     ]
+    }
+   ],
+   "exemplos": [
+    "nh3",
+    "nf3",
+    "so3-2"
+   ],
+   "texto": "Arranjo tetraédrico em que um vértice é ocupado por um par isolado: os três átomos formam a base de uma pirâmide e o ângulo fica abaixo de 109,5°.",
+   "sinonimos": [
+    "pirâmide trigonal"
+   ]
+  },
+  {
+   "id": "tetraedrica",
+   "nome": "Tetraédrica",
+   "tipos": [
+    {
+     "n": 4,
+     "E": 0,
+     "axe": "AX₄",
+     "axeHtml": "AX<sub>4</sub>",
+     "geo_eletronica": {
+      "id": "tetraedrica",
+      "nome": "Tetraédrica"
+     },
+     "angulos_ideais": [
+      "109,5°"
+     ],
+     "ligantes": [
+      [
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       -0.333,
+       0.943
+      ],
+      [
+       -0.816,
+       -0.333,
+       -0.471
+      ],
+      [
+       0.816,
+       -0.333,
+       -0.471
+      ]
+     ],
+     "pares": []
+    }
+   ],
+   "exemplos": [
+    "ch4",
+    "ccl4",
+    "chcl3",
+    "ch3cl"
+   ],
+   "texto": "Quatro regiões nos vértices de um tetraedro regular, com ângulos de 109,5° (o \"ângulo do tetraedro\").",
+   "sinonimos": []
+  },
+  {
+   "id": "gangorra",
+   "nome": "Gangorra",
+   "tipos": [
+    {
+     "n": 4,
+     "E": 1,
+     "axe": "AX₄E",
+     "axeHtml": "AX<sub>4</sub>E",
+     "geo_eletronica": {
+      "id": "bipiramidal_trigonal",
+      "nome": "Bipiramidal trigonal"
+     },
+     "angulos_ideais": [
+      "< 90°",
+      "< 120°",
+      "< 180°"
+     ],
+     "ligantes": [
+      [
+       -0.5,
+       0,
+       0.866
+      ],
+      [
+       -0.5,
+       0,
+       -0.866
+      ],
+      [
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       -1,
+       0
+      ]
+     ],
+     "pares": [
+      [
+       1,
+       0,
+       0
+      ]
+     ]
+    }
+   ],
+   "exemplos": [
+    "sf4",
+    "if4+"
+   ],
+   "texto": "Bipirâmide trigonal com um par isolado no equador. O par equatorial repele só dois pares a 90° (no eixo repeliria três), por isso é a posição de menor energia.",
+   "sinonimos": [
+    "balanço",
+    "tetraedro distorcido"
+   ]
+  },
+  {
+   "id": "em_t",
+   "nome": "Em T",
+   "tipos": [
+    {
+     "n": 3,
+     "E": 2,
+     "axe": "AX₃E₂",
+     "axeHtml": "AX<sub>3</sub>E<sub>2</sub>",
+     "geo_eletronica": {
+      "id": "bipiramidal_trigonal",
+      "nome": "Bipiramidal trigonal"
+     },
+     "angulos_ideais": [
+      "< 90°",
+      "< 180°"
+     ],
+     "ligantes": [
+      [
+       -0.5,
+       0,
+       -0.866
+      ],
+      [
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       -1,
+       0
+      ]
+     ],
+     "pares": [
+      [
+       1,
+       0,
+       0
+      ],
+      [
+       -0.5,
+       0,
+       0.866
+      ]
+     ]
+    }
+   ],
+   "exemplos": [
+    "clf3",
+    "if3"
+   ],
+   "texto": "Bipirâmide trigonal com dois pares isolados no equador. Sobram dois átomos nos eixos e um no equador: forma de T, levemente dobrada.",
+   "sinonimos": []
+  },
+  {
+   "id": "bipiramidal_trigonal",
+   "nome": "Bipiramidal trigonal",
+   "tipos": [
+    {
+     "n": 5,
+     "E": 0,
+     "axe": "AX₅",
+     "axeHtml": "AX<sub>5</sub>",
+     "geo_eletronica": {
+      "id": "bipiramidal_trigonal",
+      "nome": "Bipiramidal trigonal"
+     },
+     "angulos_ideais": [
+      "90°",
+      "120°",
+      "180°"
+     ],
+     "ligantes": [
+      [
+       1,
+       0,
+       0
+      ],
+      [
+       -0.5,
+       0,
+       0.866
+      ],
+      [
+       -0.5,
+       0,
+       -0.866
+      ],
+      [
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       -1,
+       0
+      ]
+     ],
+     "pares": []
+    }
+   ],
+   "exemplos": [
+    "pcl5",
+    "pf5",
+    "asf5"
+   ],
+   "texto": "Três átomos no equador (120° entre si) e dois nos eixos (90° com o equador e 180° entre eles). As posições axiais e equatoriais não são equivalentes.",
+   "sinonimos": [
+    "bipirâmide trigonal"
+   ]
+  },
+  {
+   "id": "quadrado_planar",
+   "nome": "Quadrado planar",
+   "tipos": [
+    {
+     "n": 4,
+     "E": 2,
+     "axe": "AX₄E₂",
+     "axeHtml": "AX<sub>4</sub>E<sub>2</sub>",
+     "geo_eletronica": {
+      "id": "octaedrica",
+      "nome": "Octaédrica"
+     },
+     "angulos_ideais": [
+      "90°",
+      "180°"
+     ],
+     "ligantes": [
+      [
+       1,
+       0,
+       0
+      ],
+      [
+       -1,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       1
+      ],
+      [
+       0,
+       0,
+       -1
+      ]
+     ],
+     "pares": [
+      [
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       -1,
+       0
+      ]
+     ]
+    }
+   ],
+   "exemplos": [
+    "xef4"
+   ],
+   "texto": "Octaedro com dois pares isolados em posições opostas (o mais longe possível um do outro): os quatro átomos ficam num quadrado, a 90°.",
+   "sinonimos": [
+    "quadrática plana"
+   ]
+  },
+  {
+   "id": "piramidal_quadrada",
+   "nome": "Piramidal quadrada",
+   "tipos": [
+    {
+     "n": 5,
+     "E": 1,
+     "axe": "AX₅E",
+     "axeHtml": "AX<sub>5</sub>E",
+     "geo_eletronica": {
+      "id": "octaedrica",
+      "nome": "Octaédrica"
+     },
+     "angulos_ideais": [
+      "< 90°"
+     ],
+     "ligantes": [
+      [
+       0,
+       -1,
+       0
+      ],
+      [
+       1,
+       0,
+       0
+      ],
+      [
+       -1,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       1
+      ],
+      [
+       0,
+       0,
+       -1
+      ]
+     ],
+     "pares": [
+      [
+       0,
+       1,
+       0
+      ]
+     ]
+    }
+   ],
+   "exemplos": [
+    "if5"
+   ],
+   "texto": "Octaedro com um par isolado: cinco átomos formam uma pirâmide de base quadrada. Os átomos da base se inclinam para longe do par isolado.",
+   "sinonimos": [
+    "pirâmide quadrada"
+   ]
+  },
+  {
+   "id": "octaedrica",
+   "nome": "Octaédrica",
+   "tipos": [
+    {
+     "n": 6,
+     "E": 0,
+     "axe": "AX₆",
+     "axeHtml": "AX<sub>6</sub>",
+     "geo_eletronica": {
+      "id": "octaedrica",
+      "nome": "Octaédrica"
+     },
+     "angulos_ideais": [
+      "90°",
+      "180°"
+     ],
+     "ligantes": [
+      [
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       -1,
+       0
+      ],
+      [
+       1,
+       0,
+       0
+      ],
+      [
+       -1,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       1
+      ],
+      [
+       0,
+       0,
+       -1
+      ]
+     ],
+     "pares": []
+    }
+   ],
+   "exemplos": [
+    "sf6"
+   ],
+   "texto": "Seis regiões: quatro num quadrado e duas acima e abaixo do plano. Todas as posições são equivalentes (90° e 180°).",
+   "sinonimos": []
+  },
+  {
+   "id": "bipiramidal_pentagonal",
+   "nome": "Bipiramidal pentagonal",
+   "tipos": [
+    {
+     "n": 7,
+     "E": 0,
+     "axe": "AX₇",
+     "axeHtml": "AX<sub>7</sub>",
+     "geo_eletronica": {
+      "id": "bipiramidal_pentagonal",
+      "nome": "Bipiramidal pentagonal"
+     },
+     "angulos_ideais": [
+      "72°",
+      "90°",
+      "180°"
+     ],
+     "ligantes": [
+      [
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       -1,
+       0
+      ],
+      [
+       1,
+       0,
+       0
+      ],
+      [
+       0.309,
+       0,
+       0.951
+      ],
+      [
+       -0.809,
+       0,
+       0.588
+      ],
+      [
+       -0.809,
+       0,
+       -0.588
+      ],
+      [
+       0.309,
+       0,
+       -0.951
+      ]
+     ],
+     "pares": []
+    }
+   ],
+   "exemplos": [
+    "if7"
+   ],
+   "texto": "Sete regiões: cinco num pentágono (72° entre vizinhos) e duas nos eixos (90° com o pentágono).",
+   "sinonimos": [
+    "bipirâmide pentagonal"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,10700 @@
+{
+ "gerado_por": "scripts/gerar-dados.mjs",
+ "fonte_principal": "ATKINS, P.; JONES, L. Princípios de Química: questionando a vida moderna e o meio ambiente. Porto Alegre: Bookman. Cap. 3 – Forma e Estrutura das Moléculas, seções 3.1 a 3.3, p. 197–207.",
+ "aviso": "Ângulos 'ideal' vêm do modelo VSEPR; 'experimental' são valores medidos de referência (ver fonte). Coordenadas aproximadas (raios covalentes).",
+ "referencias": {
+  "AJ": "ATKINS, P.; JONES, L. Princípios de Química: questionando a vida moderna e o meio ambiente. Porto Alegre: Bookman. Cap. 3 – Forma e Estrutura das Moléculas, seções 3.1 a 3.3, p. 197–207.",
+  "CRC": "HAYNES, W. M. (ed.). CRC Handbook of Chemistry and Physics. Boca Raton: CRC Press. Seções: Structure of Free Molecules in the Gas Phase; Dipole Moments.",
+  "NIST": "NIST Computational Chemistry Comparison and Benchmark Database (CCCBDB), Release 22. Geometrias experimentais. https://cccbdb.nist.gov/",
+  "HS": "HOUSECROFT, C. E.; SHARPE, A. G. Química Inorgânica. 4. ed. Rio de Janeiro: LTC.",
+  "GH": "GILLESPIE, R. J.; HARGITTAI, I. The VSEPR Model of Molecular Geometry. Boston: Allyn and Bacon, 1991."
+ },
+ "moleculas": [
+  {
+   "id": "co2",
+   "formula": "CO₂",
+   "nome": "Dióxido de carbono",
+   "carga": 0,
+   "destaque_medio": true,
+   "multicentro": false,
+   "centros": [
+    {
+     "atomo": 0,
+     "n": 2,
+     "E": 0,
+     "radical": 0,
+     "axe": "AX₂",
+     "axeHtml": "AX<sub>2</sub>",
+     "D": 2,
+     "geo_eletronica": {
+      "id": "linear",
+      "nome": "Linear"
+     },
+     "geo_molecular": {
+      "id": "linear",
+      "nome": "Linear"
+     }
+    }
+   ],
+   "axe": "AX₂",
+   "axeHtml": "AX<sub>2</sub>",
+   "geo_eletronica": {
+    "id": "linear",
+    "nome": "Linear"
+   },
+   "geo_molecular": {
+    "id": "linear",
+    "nome": "Linear"
+   },
+   "elemento_central": "C",
+   "n_atomos": 3,
+   "dominios": 2,
+   "pares_ligantes": 2,
+   "pares_isolados_central": 0,
+   "eletron_desemparelhado": false,
+   "atomos": [
+    {
+     "el": "C",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "central": true,
+     "pares": 0,
+     "radical": 0,
+     "fc": 0
+    },
+    {
+     "el": "O",
+     "pos": [
+      -1.235,
+      0,
+      0
+     ],
+     "central": false,
+     "pares": 2,
+     "fc": 0
+    },
+    {
+     "el": "O",
+     "pos": [
+      1.235,
+      0,
+      0
+     ],
+     "central": false,
+     "pares": 2,
+     "fc": 0
+    }
+   ],
+   "ligacoes": [
+    {
+     "a": 0,
+     "b": 1,
+     "ordem": 2
+    },
+    {
+     "a": 0,
+     "b": 2,
+     "ordem": 2
+    }
+   ],
+   "pares_isolados": [
+    {
+     "atomo": 1,
+     "dir": [
+      -0.5,
+      0,
+      -0.866
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 1,
+     "dir": [
+      -0.5,
+      0,
+      0.866
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 2,
+     "dir": [
+      0.5,
+      0,
+      0.866
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 2,
+     "dir": [
+      0.5,
+      0,
+      -0.866
+     ],
+     "eletrons": 2
+    }
+   ],
+   "angulos": [
+    {
+     "rotulo": "O–C–O",
+     "ideal": 180,
+     "experimental": 180,
+     "fonte": "AJ"
+    }
+   ],
+   "polaridade": {
+    "polar": false,
+    "dipolo_D": 0,
+    "fonte": "AJ"
+   },
+   "ressonancia": false,
+   "lewis": {
+    "atomos2d": [
+     [
+      0,
+      0
+     ],
+     [
+      -1,
+      0
+     ],
+     [
+      1,
+      0
+     ]
+    ],
+    "pares": [
+     {
+      "atomo": 0,
+      "angulos": [],
+      "radical": []
+     },
+     {
+      "atomo": 1,
+      "angulos": [
+       270,
+       90
+      ],
+      "radical": []
+     },
+     {
+      "atomo": 2,
+      "angulos": [
+       90,
+       270
+      ],
+      "radical": []
+     }
+    ],
+    "obs": null
+   },
+   "pdf": "p. 199–200 (estrutura 9) e p. 205 (26, 27)",
+   "cotidiano": "É o gás que expiramos, que dá as bolhas dos refrigerantes e que participa do efeito estufa.",
+   "detalhe": "As duas ligações duplas contam como duas regiões de elétrons (regra 2 do VSEPR). As ligações C=O são polares, mas os dois dipolos apontam em sentidos opostos e se anulam: a molécula é apolar.",
+   "referencias": [
+    "AJ"
+   ]
+  },
+  {
+   "id": "h2o",
+   "formula": "H₂O",
+   "nome": "Água",
+   "carga": 0,
+   "destaque_medio": true,
+   "multicentro": false,
+   "centros": [
+    {
+     "atomo": 0,
+     "n": 2,
+     "E": 2,
+     "radical": 0,
+     "axe": "AX₂E₂",
+     "axeHtml": "AX<sub>2</sub>E<sub>2</sub>",
+     "D": 4,
+     "geo_eletronica": {
+      "id": "tetraedrica",
+      "nome": "Tetraédrica"
+     },
+     "geo_molecular": {
+      "id": "angular",
+      "nome": "Angular"
+     }
+    }
+   ],
+   "axe": "AX₂E₂",
+   "axeHtml": "AX<sub>2</sub>E<sub>2</sub>",
+   "geo_eletronica": {
+    "id": "tetraedrica",
+    "nome": "Tetraédrica"
+   },
+   "geo_molecular": {
+    "id": "angular",
+    "nome": "Angular"
+   },
+   "elemento_central": "O",
+   "n_atomos": 3,
+   "dominios": 4,
+   "pares_ligantes": 2,
+   "pares_isolados_central": 2,
+   "eletron_desemparelhado": false,
+   "atomos": [
+    {
+     "el": "O",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "central": true,
+     "pares": 2,
+     "radical": 0,
+     "fc": 0
+    },
+    {
+     "el": "H",
+     "pos": [
+      -0.767,
+      -0.594,
+      0
+     ],
+     "central": false,
+     "pares": 0,
+     "fc": 0
+    },
+    {
+     "el": "H",
+     "pos": [
+      0.767,
+      -0.594,
+      0
+     ],
+     "central": false,
+     "pares": 0,
+     "fc": 0
+    }
+   ],
+   "ligacoes": [
+    {
+     "a": 0,
+     "b": 1,
+     "ordem": 1
+    },
+    {
+     "a": 0,
+     "b": 2,
+     "ordem": 1
+    }
+   ],
+   "pares_isolados": [
+    {
+     "atomo": 0,
+     "dir": [
+      0,
+      0.537,
+      0.843
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 0,
+     "dir": [
+      0,
+      0.537,
+      -0.843
+     ],
+     "eletrons": 2
+    }
+   ],
+   "angulos": [
+    {
+     "rotulo": "H–O–H",
+     "ideal": 109.5,
+     "experimental": 104.5,
+     "fonte": "AJ"
+    }
+   ],
+   "polaridade": {
+    "polar": true,
+    "dipolo_D": 1.85,
+    "fonte": "AJ"
+   },
+   "ressonancia": false,
+   "lewis": {
+    "atomos2d": [
+     [
+      0,
+      0
+     ],
+     [
+      -1,
+      0
+     ],
+     [
+      1,
+      0
+     ]
+    ],
+    "pares": [
+     {
+      "atomo": 0,
+      "angulos": [
+       90,
+       270
+      ],
+      "radical": []
+     },
+     {
+      "atomo": 1,
+      "angulos": [],
+      "radical": []
+     },
+     {
+      "atomo": 2,
+      "angulos": [],
+      "radical": []
+     }
+    ],
+    "obs": null
+   },
+   "pdf": "p. 199 e p. 205 (28; Tabela 3.1)",
+   "cotidiano": "A forma angular faz a água ser polar: por isso ela dissolve o sal de cozinha e o açúcar.",
+   "detalhe": "Quatro regiões em arranjo tetraédrico, mas só dois átomos ligados: a forma é angular. Os dois pares isolados repelem mais que os pares ligantes e fecham o ângulo de 109,5° para 104,5°.",
+   "referencias": [
+    "AJ"
+   ]
+  },
+  {
+   "id": "nh3",
+   "formula": "NH₃",
+   "nome": "Amônia",
+   "carga": 0,
+   "destaque_medio": true,
+   "multicentro": false,
+   "centros": [
+    {
+     "atomo": 0,
+     "n": 3,
+     "E": 1,
+     "radical": 0,
+     "axe": "AX₃E",
+     "axeHtml": "AX<sub>3</sub>E",
+     "D": 4,
+     "geo_eletronica": {
+      "id": "tetraedrica",
+      "nome": "Tetraédrica"
+     },
+     "geo_molecular": {
+      "id": "piramidal_trigonal",
+      "nome": "Piramidal trigonal"
+     }
+    }
+   ],
+   "axe": "AX₃E",
+   "axeHtml": "AX<sub>3</sub>E",
+   "geo_eletronica": {
+    "id": "tetraedrica",
+    "nome": "Tetraédrica"
+   },
+   "geo_molecular": {
+    "id": "piramidal_trigonal",
+    "nome": "Piramidal trigonal"
+   },
+   "elemento_central": "N",
+   "n_atomos": 4,
+   "dominios": 4,
+   "pares_ligantes": 3,
+   "pares_isolados_central": 1,
+   "eletron_desemparelhado": false,
+   "atomos": [
+    {
+     "el": "N",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "central": true,
+     "pares": 1,
+     "radical": 0,
+     "fc": 0
+    },
+    {
+     "el": "H",
+     "pos": [
+      0,
+      -0.379,
+      0.947
+     ],
+     "central": false,
+     "pares": 0,
+     "fc": 0
+    },
+    {
+     "el": "H",
+     "pos": [
+      -0.82,
+      -0.379,
+      -0.473
+     ],
+     "central": false,
+     "pares": 0,
+     "fc": 0
+    },
+    {
+     "el": "H",
+     "pos": [
+      0.82,
+      -0.379,
+      -0.473
+     ],
+     "central": false,
+     "pares": 0,
+     "fc": 0
+    }
+   ],
+   "ligacoes": [
+    {
+     "a": 0,
+     "b": 1,
+     "ordem": 1
+    },
+    {
+     "a": 0,
+     "b": 2,
+     "ordem": 1
+    },
+    {
+     "a": 0,
+     "b": 3,
+     "ordem": 1
+    }
+   ],
+   "pares_isolados": [
+    {
+     "atomo": 0,
+     "dir": [
+      0,
+      1,
+      0
+     ],
+     "eletrons": 2
+    }
+   ],
+   "angulos": [
+    {
+     "rotulo": "H–N–H",
+     "ideal": 109.5,
+     "experimental": 107,
+     "fonte": "AJ"
+    }
+   ],
+   "polaridade": {
+    "polar": true,
+    "dipolo_D": 1.47,
+    "fonte": "AJ"
+   },
+   "ressonancia": false,
+   "lewis": {
+    "atomos2d": [
+     [
+      0,
+      0
+     ],
+     [
+      -1,
+      0
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      0,
+      -1
+     ]
+    ],
+    "pares": [
+     {
+      "atomo": 0,
+      "angulos": [
+       90
+      ],
+      "radical": []
+     },
+     {
+      "atomo": 1,
+      "angulos": [],
+      "radical": []
+     },
+     {
+      "atomo": 2,
+      "angulos": [],
+      "radical": []
+     },
+     {
+      "atomo": 3,
+      "angulos": [],
+      "radical": []
+     }
+    ],
+    "obs": null
+   },
+   "pdf": "p. 199 e p. 203 (22; Teste 3.3A)",
+   "cotidiano": "Presente em produtos de limpeza e na fabricação de fertilizantes nitrogenados.",
+   "detalhe": "Arranjo eletrônico tetraédrico com um par isolado no topo: os três H formam a base de uma pirâmide. O par isolado comprime os ângulos H–N–H para cerca de 107°.",
+   "referencias": [
+    "AJ"
+   ]
+  },
+  {
+   "id": "ch4",
+   "formula": "CH₄",
+   "nome": "Metano",
+   "carga": 0,
+   "destaque_medio": true,
+   "multicentro": false,
+   "centros": [
+    {
+     "atomo": 0,
+     "n": 4,
+     "E": 0,
+     "radical": 0,
+     "axe": "AX₄",
+     "axeHtml": "AX<sub>4</sub>",
+     "D": 4,
+     "geo_eletronica": {
+      "id": "tetraedrica",
+      "nome": "Tetraédrica"
+     },
+     "geo_molecular": {
+      "id": "tetraedrica",
+      "nome": "Tetraédrica"
+     }
+    }
+   ],
+   "axe": "AX₄",
+   "axeHtml": "AX<sub>4</sub>",
+   "geo_eletronica": {
+    "id": "tetraedrica",
+    "nome": "Tetraédrica"
+   },
+   "geo_molecular": {
+    "id": "tetraedrica",
+    "nome": "Tetraédrica"
+   },
+   "elemento_central": "C",
+   "n_atomos": 5,
+   "dominios": 4,
+   "pares_ligantes": 4,
+   "pares_isolados_central": 0,
+   "eletron_desemparelhado": false,
+   "atomos": [
+    {
+     "el": "C",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "central": true,
+     "pares": 0,
+     "radical": 0,
+     "fc": 0
+    },
+    {
+     "el": "H",
+     "pos": [
+      0,
+      1.07,
+      0
+     ],
+     "central": false,
+     "pares": 0,
+     "fc": 0
+    },
+    {
+     "el": "H",
+     "pos": [
+      0,
+      -0.357,
+      1.009
+     ],
+     "central": false,
+     "pares": 0,
+     "fc": 0
+    },
+    {
+     "el": "H",
+     "pos": [
+      -0.874,
+      -0.357,
+      -0.504
+     ],
+     "central": false,
+     "pares": 0,
+     "fc": 0
+    },
+    {
+     "el": "H",
+     "pos": [
+      0.874,
+      -0.357,
+      -0.504
+     ],
+     "central": false,
+     "pares": 0,
+     "fc": 0
+    }
+   ],
+   "ligacoes": [
+    {
+     "a": 0,
+     "b": 1,
+     "ordem": 1
+    },
+    {
+     "a": 0,
+     "b": 2,
+     "ordem": 1
+    },
+    {
+     "a": 0,
+     "b": 3,
+     "ordem": 1
+    },
+    {
+     "a": 0,
+     "b": 4,
+     "ordem": 1
+    }
+   ],
+   "pares_isolados": [],
+   "angulos": [
+    {
+     "rotulo": "H–C–H",
+     "ideal": 109.5,
+     "experimental": 109.5,
+     "fonte": "AJ"
+    }
+   ],
+   "polaridade": {
+    "polar": false,
+    "dipolo_D": 0,
+    "fonte": "AJ"
+   },
+   "ressonancia": false,
+   "lewis": {
+    "atomos2d": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      -1,
+      0
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      0,
+      -1
+     ]
+    ],
+    "pares": [
+     {
+      "atomo": 0,
+      "angulos": [],
+      "radical": []
+     },
+     {
+      "atomo": 1,
+      "angulos": [],
+      "radical": []
+     },
+     {
+      "atomo": 2,
+      "angulos": [],
+      "radical": []
+     },
+     {
+      "atomo": 3,
+      "angulos": [],
+      "radical": []
+     },
+     {
+      "atomo": 4,
+      "angulos": [],
+      "radical": []
+     }
+    ],
+    "obs": null
+   },
+   "pdf": "p. 198–200 (estrutura 1)",
+   "cotidiano": "Principal componente do gás natural e do biogás.",
+   "detalhe": "Quatro pares ligantes e nenhum par isolado: as regiões se afastam ao máximo nos vértices de um tetraedro, com ângulos de 109,5° fixados pela simetria.",
+   "referencias": [
+    "AJ"
+   ]
+  },
+  {
+   "id": "bf3",
+   "formula": "BF₃",
+   "nome": "Trifluoreto de boro",
+   "carga": 0,
+   "destaque_medio": true,
+   "multicentro": false,
+   "centros": [
+    {
+     "atomo": 0,
+     "n": 3,
+     "E": 0,
+     "radical": 0,
+     "axe": "AX₃",
+     "axeHtml": "AX<sub>3</sub>",
+     "D": 3,
+     "geo_eletronica": {
+      "id": "trigonal_plana",
+      "nome": "Trigonal plana"
+     },
+     "geo_molecular": {
+      "id": "trigonal_plana",
+      "nome": "Trigonal plana"
+     }
+    }
+   ],
+   "axe": "AX₃",
+   "axeHtml": "AX<sub>3</sub>",
+   "geo_eletronica": {
+    "id": "trigonal_plana",
+    "nome": "Trigonal plana"
+   },
+   "geo_molecular": {
+    "id": "trigonal_plana",
+    "nome": "Trigonal plana"
+   },
+   "elemento_central": "B",
+   "n_atomos": 4,
+   "dominios": 3,
+   "pares_ligantes": 3,
+   "pares_isolados_central": 0,
+   "eletron_desemparelhado": false,
+   "atomos": [
+    {
+     "el": "B",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "central": true,
+     "pares": 0,
+     "radical": 0,
+     "fc": 0
+    },
+    {
+     "el": "F",
+     "pos": [
+      0,
+      1.41,
+      0
+     ],
+     "central": false,
+     "pares": 3,
+     "fc": 0
+    },
+    {
+     "el": "F",
+     "pos": [
+      -1.221,
+      -0.705,
+      0
+     ],
+     "central": false,
+     "pares": 3,
+     "fc": 0
+    },
+    {
+     "el": "F",
+     "pos": [
+      1.221,
+      -0.705,
+      0
+     ],
+     "central": false,
+     "pares": 3,
+     "fc": 0
+    }
+   ],
+   "ligacoes": [
+    {
+     "a": 0,
+     "b": 1,
+     "ordem": 1
+    },
+    {
+     "a": 0,
+     "b": 2,
+     "ordem": 1
+    },
+    {
+     "a": 0,
+     "b": 3,
+     "ordem": 1
+    }
+   ],
+   "pares_isolados": [
+    {
+     "atomo": 1,
+     "dir": [
+      0,
+      0.333,
+      -0.943
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 1,
+     "dir": [
+      -0.817,
+      0.333,
+      0.471
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 1,
+     "dir": [
+      0.817,
+      0.333,
+      0.471
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 2,
+     "dir": [
+      -0.289,
+      -0.167,
+      -0.943
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 2,
+     "dir": [
+      0.12,
+      -0.874,
+      0.471
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 2,
+     "dir": [
+      -0.697,
+      0.54,
+      0.471
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 3,
+     "dir": [
+      0.289,
+      -0.167,
+      0.943
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 3,
+     "dir": [
+      -0.12,
+      -0.874,
+      -0.471
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 3,
+     "dir": [
+      0.697,
+      0.54,
+      -0.471
+     ],
+     "eletrons": 2
+    }
+   ],
+   "angulos": [
+    {
+     "rotulo": "F–B–F",
+     "ideal": 120,
+     "experimental": 120,
+     "fonte": "AJ"
+    }
+   ],
+   "polaridade": {
+    "polar": false,
+    "dipolo_D": 0,
+    "fonte": "AJ"
+   },
+   "ressonancia": false,
+   "lewis": {
+    "atomos2d": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      -0.866,
+      -0.5
+     ],
+     [
+      0.866,
+      -0.5
+     ]
+    ],
+    "pares": [
+     {
+      "atomo": 0,
+      "angulos": [],
+      "radical": []
+     },
+     {
+      "atomo": 1,
+      "angulos": [
+       90,
+       180,
+       0
+      ],
+      "radical": []
+     },
+     {
+      "atomo": 2,
+      "angulos": [
+       210,
+       300,
+       120
+      ],
+      "radical": []
+     },
+     {
+      "atomo": 3,
+      "angulos": [
+       330,
+       60,
+       240
+      ],
+      "radical": []
+     }
+    ],
+    "obs": null
+   },
+   "pdf": "p. 199–200 (5, 6) e Exemplo 3.4",
+   "cotidiano": "Usado como catalisador em reações da indústria química.",
+   "detalhe": "O boro fica com apenas 6 elétrons (octeto incompleto). Três regiões nos vértices de um triângulo equilátero: forma trigonal plana, e os três dipolos B–F se cancelam.",
+   "referencias": [
+    "AJ"
+   ]
+  },
+  {
+   "id": "pf5",
+   "formula": "PF₅",
+   "nome": "Pentafluoreto de fósforo",
+   "carga": 0,
+   "destaque_medio": false,
+   "multicentro": false,
+   "centros": [
+    {
+     "atomo": 0,
+     "n": 5,
+     "E": 0,
+     "radical": 0,
+     "axe": "AX₅",
+     "axeHtml": "AX<sub>5</sub>",
+     "D": 5,
+     "geo_eletronica": {
+      "id": "bipiramidal_trigonal",
+      "nome": "Bipiramidal trigonal"
+     },
+     "geo_molecular": {
+      "id": "bipiramidal_trigonal",
+      "nome": "Bipiramidal trigonal"
+     }
+    }
+   ],
+   "axe": "AX₅",
+   "axeHtml": "AX<sub>5</sub>",
+   "geo_eletronica": {
+    "id": "bipiramidal_trigonal",
+    "nome": "Bipiramidal trigonal"
+   },
+   "geo_molecular": {
+    "id": "bipiramidal_trigonal",
+    "nome": "Bipiramidal trigonal"
+   },
+   "elemento_central": "P",
+   "n_atomos": 6,
+   "dominios": 5,
+   "pares_ligantes": 5,
+   "pares_isolados_central": 0,
+   "eletron_desemparelhado": false,
+   "atomos": [
+    {
+     "el": "P",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "central": true,
+     "pares": 0,
+     "radical": 0,
+     "fc": 0
+    },
+    {
+     "el": "F",
+     "pos": [
+      1.64,
+      0,
+      0
+     ],
+     "central": false,
+     "pares": 3,
+     "fc": 0
+    },
+    {
+     "el": "F",
+     "pos": [
+      -0.82,
+      0,
+      1.42
+     ],
+     "central": false,
+     "pares": 3,
+     "fc": 0
+    },
+    {
+     "el": "F",
+     "pos": [
+      -0.82,
+      0,
+      -1.42
+     ],
+     "central": false,
+     "pares": 3,
+     "fc": 0
+    },
+    {
+     "el": "F",
+     "pos": [
+      0,
+      1.64,
+      0
+     ],
+     "central": false,
+     "pares": 3,
+     "fc": 0
+    },
+    {
+     "el": "F",
+     "pos": [
+      0,
+      -1.64,
+      0
+     ],
+     "central": false,
+     "pares": 3,
+     "fc": 0
+    }
+   ],
+   "ligacoes": [
+    {
+     "a": 0,
+     "b": 1,
+     "ordem": 1
+    },
+    {
+     "a": 0,
+     "b": 2,
+     "ordem": 1
+    },
+    {
+     "a": 0,
+     "b": 3,
+     "ordem": 1
+    },
+    {
+     "a": 0,
+     "b": 4,
+     "ordem": 1
+    },
+    {
+     "a": 0,
+     "b": 5,
+     "ordem": 1
+    }
+   ],
+   "pares_isolados": [
+    {
+     "atomo": 1,
+     "dir": [
+      0.333,
+      0,
+      0.943
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 1,
+     "dir": [
+      0.333,
+      -0.817,
+      -0.471
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 1,
+     "dir": [
+      0.333,
+      0.817,
+      -0.471
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 2,
+     "dir": [
+      -0.983,
+      0,
+      -0.183
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 2,
+     "dir": [
+      0.242,
+      -0.817,
+      0.524
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 2,
+     "dir": [
+      0.242,
+      0.817,
+      0.524
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 3,
+     "dir": [
+      0.65,
+      0,
+      -0.76
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 3,
+     "dir": [
+      -0.575,
+      -0.817,
+      -0.053
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 3,
+     "dir": [
+      -0.575,
+      0.817,
+      -0.053
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 4,
+     "dir": [
+      0,
+      0.333,
+      -0.943
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 4,
+     "dir": [
+      -0.817,
+      0.333,
+      0.471
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 4,
+     "dir": [
+      0.817,
+      0.333,
+      0.471
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 5,
+     "dir": [
+      0,
+      -0.333,
+      0.943
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 5,
+     "dir": [
+      -0.817,
+      -0.333,
+      -0.471
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 5,
+     "dir": [
+      0.817,
+      -0.333,
+      -0.471
+     ],
+     "eletrons": 2
+    }
+   ],
+   "angulos": [
+    {
+     "rotulo": "F(eq)–P–F(eq)",
+     "ideal": 120,
+     "experimental": 120,
+     "fonte": "CRC"
+    },
+    {
+     "rotulo": "F(ax)–P–F(eq)",
+     "ideal": 90,
+     "experimental": 90,
+     "fonte": "CRC"
+    },
+    {
+     "rotulo": "F(ax)–P–F(ax)",
+     "ideal": 180,
+     "experimental": 180,
+     "fonte": "CRC"
+    }
+   ],
+   "polaridade": {
+    "polar": false,
+    "dipolo_D": 0,
+    "fonte": "CRC"
+   },
+   "ressonancia": false,
+   "lewis": {
+    "atomos2d": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      -1,
+      0
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      -0.574,
+      -0.819
+     ],
+     [
+      0.574,
+      -0.819
+     ]
+    ],
+    "pares": [
+     {
+      "atomo": 0,
+      "angulos": [],
+      "radical": []
+     },
+     {
+      "atomo": 1,
+      "angulos": [
+       90,
+       180,
+       0
+      ],
+      "radical": []
+     },
+     {
+      "atomo": 2,
+      "angulos": [
+       180,
+       270,
+       90
+      ],
+      "radical": []
+     },
+     {
+      "atomo": 3,
+      "angulos": [
+       0,
+       90,
+       270
+      ],
+      "radical": []
+     },
+     {
+      "atomo": 4,
+      "angulos": [
+       235,
+       325,
+       145
+      ],
+      "radical": []
+     },
+     {
+      "atomo": 5,
+      "angulos": [
+       305,
+       35,
+       215
+      ],
+      "radical": []
+     }
+    ],
+    "obs": null
+   },
+   "pdf": "análogo ao PCl₅ (p. 198–200, estruturas 3 e 7)",
+   "cotidiano": "Reagente da indústria de fluorados.",
+   "detalhe": "Cinco pares ligantes (camada expandida, possível porque o P está no 3º período). Três átomos no equador (120°) e dois nos eixos (90° com o equador).",
+   "referencias": [
+    "AJ",
+    "CRC"
+   ]
+  },
+  {
+   "id": "sf6",
+   "formula": "SF₆",
+   "nome": "Hexafluoreto de enxofre",
+   "carga": 0,
+   "destaque_medio": false,
+   "multicentro": false,
+   "centros": [
+    {
+     "atomo": 0,
+     "n": 6,
+     "E": 0,
+     "radical": 0,
+     "axe": "AX₆",
+     "axeHtml": "AX<sub>6</sub>",
+     "D": 6,
+     "geo_eletronica": {
+      "id": "octaedrica",
+      "nome": "Octaédrica"
+     },
+     "geo_molecular": {
+      "id": "octaedrica",
+      "nome": "Octaédrica"
+     }
+    }
+   ],
+   "axe": "AX₆",
+   "axeHtml": "AX<sub>6</sub>",
+   "geo_eletronica": {
+    "id": "octaedrica",
+    "nome": "Octaédrica"
+   },
+   "geo_molecular": {
+    "id": "octaedrica",
+    "nome": "Octaédrica"
+   },
+   "elemento_central": "S",
+   "n_atomos": 7,
+   "dominios": 6,
+   "pares_ligantes": 6,
+   "pares_isolados_central": 0,
+   "eletron_desemparelhado": false,
+   "atomos": [
+    {
+     "el": "S",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "central": true,
+     "pares": 0,
+     "radical": 0,
+     "fc": 0
+    },
+    {
+     "el": "F",
+     "pos": [
+      0,
+      1.62,
+      0
+     ],
+     "central": false,
+     "pares": 3,
+     "fc": 0
+    },
+    {
+     "el": "F",
+     "pos": [
+      0,
+      -1.62,
+      0
+     ],
+     "central": false,
+     "pares": 3,
+     "fc": 0
+    },
+    {
+     "el": "F",
+     "pos": [
+      1.62,
+      0,
+      0
+     ],
+     "central": false,
+     "pares": 3,
+     "fc": 0
+    },
+    {
+     "el": "F",
+     "pos": [
+      -1.62,
+      0,
+      0
+     ],
+     "central": false,
+     "pares": 3,
+     "fc": 0
+    },
+    {
+     "el": "F",
+     "pos": [
+      0,
+      0,
+      1.62
+     ],
+     "central": false,
+     "pares": 3,
+     "fc": 0
+    },
+    {
+     "el": "F",
+     "pos": [
+      0,
+      0,
+      -1.62
+     ],
+     "central": false,
+     "pares": 3,
+     "fc": 0
+    }
+   ],
+   "ligacoes": [
+    {
+     "a": 0,
+     "b": 1,
+     "ordem": 1
+    },
+    {
+     "a": 0,
+     "b": 2,
+     "ordem": 1
+    },
+    {
+     "a": 0,
+     "b": 3,
+     "ordem": 1
+    },
+    {
+     "a": 0,
+     "b": 4,
+     "ordem": 1
+    },
+    {
+     "a": 0,
+     "b": 5,
+     "ordem": 1
+    },
+    {
+     "a": 0,
+     "b": 6,
+     "ordem": 1
+    }
+   ],
+   "pares_isolados": [
+    {
+     "atomo": 1,
+     "dir": [
+      0,
+      0.333,
+      -0.943
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 1,
+     "dir": [
+      -0.817,
+      0.333,
+      0.471
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 1,
+     "dir": [
+      0.817,
+      0.333,
+      0.471
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 2,
+     "dir": [
+      0,
+      -0.333,
+      0.943
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 2,
+     "dir": [
+      -0.817,
+      -0.333,
+      -0.471
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 2,
+     "dir": [
+      0.817,
+      -0.333,
+      -0.471
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 3,
+     "dir": [
+      0.333,
+      0,
+      0.943
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 3,
+     "dir": [
+      0.333,
+      -0.817,
+      -0.471
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 3,
+     "dir": [
+      0.333,
+      0.817,
+      -0.471
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 4,
+     "dir": [
+      -0.333,
+      0,
+      -0.943
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 4,
+     "dir": [
+      -0.333,
+      -0.817,
+      0.471
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 4,
+     "dir": [
+      -0.333,
+      0.817,
+      0.471
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 5,
+     "dir": [
+      -0.943,
+      0,
+      0.333
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 5,
+     "dir": [
+      0.471,
+      -0.817,
+      0.333
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 5,
+     "dir": [
+      0.471,
+      0.817,
+      0.333
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 6,
+     "dir": [
+      0.943,
+      0,
+      -0.333
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 6,
+     "dir": [
+      -0.471,
+      -0.817,
+      -0.333
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 6,
+     "dir": [
+      -0.471,
+      0.817,
+      -0.333
+     ],
+     "eletrons": 2
+    }
+   ],
+   "angulos": [
+    {
+     "rotulo": "F–S–F (vizinhos)",
+     "ideal": 90,
+     "experimental": 90,
+     "fonte": "AJ"
+    },
+    {
+     "rotulo": "F–S–F (opostos)",
+     "ideal": 180,
+     "experimental": 180,
+     "fonte": "AJ"
+    }
+   ],
+   "polaridade": {
+    "polar": false,
+    "dipolo_D": 0,
+    "fonte": "CRC"
+   },
+   "ressonancia": false,
+   "lewis": {
+    "atomos2d": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      -1
+     ],
+     [
+      0.866,
+      0.5
+     ],
+     [
+      -0.866,
+      0.5
+     ],
+     [
+      -0.866,
+      -0.5
+     ],
+     [
+      0.866,
+      -0.5
+     ]
+    ],
+    "pares": [
+     {
+      "atomo": 0,
+      "angulos": [],
+      "radical": []
+     },
+     {
+      "atomo": 1,
+      "angulos": [
+       90,
+       180,
+       0
+      ],
+      "radical": []
+     },
+     {
+      "atomo": 2,
+      "angulos": [
+       270,
+       0,
+       180
+      ],
+      "radical": []
+     },
+     {
+      "atomo": 3,
+      "angulos": [
+       30,
+       120,
+       300
+      ],
+      "radical": []
+     },
+     {
+      "atomo": 4,
+      "angulos": [
+       150,
+       240,
+       60
+      ],
+      "radical": []
+     },
+     {
+      "atomo": 5,
+      "angulos": [
+       210,
+       300,
+       120
+      ],
+      "radical": []
+     },
+     {
+      "atomo": 6,
+      "angulos": [
+       330,
+       60,
+       240
+      ],
+      "radical": []
+     }
+    ],
+    "obs": null
+   },
+   "pdf": "p. 198–200 (estruturas 2 e 8)",
+   "cotidiano": "Gás isolante usado em disjuntores e subestações de energia elétrica.",
+   "detalhe": "Seis regiões nos vértices de um octaedro; todos os F são equivalentes e os dipolos se anulam.",
+   "referencias": [
+    "AJ"
+   ]
+  },
+  {
+   "id": "sf4",
+   "formula": "SF₄",
+   "nome": "Tetrafluoreto de enxofre",
+   "carga": 0,
+   "destaque_medio": false,
+   "multicentro": false,
+   "centros": [
+    {
+     "atomo": 0,
+     "n": 4,
+     "E": 1,
+     "radical": 0,
+     "axe": "AX₄E",
+     "axeHtml": "AX<sub>4</sub>E",
+     "D": 5,
+     "geo_eletronica": {
+      "id": "bipiramidal_trigonal",
+      "nome": "Bipiramidal trigonal"
+     },
+     "geo_molecular": {
+      "id": "gangorra",
+      "nome": "Gangorra"
+     }
+    }
+   ],
+   "axe": "AX₄E",
+   "axeHtml": "AX<sub>4</sub>E",
+   "geo_eletronica": {
+    "id": "bipiramidal_trigonal",
+    "nome": "Bipiramidal trigonal"
+   },
+   "geo_molecular": {
+    "id": "gangorra",
+    "nome": "Gangorra"
+   },
+   "elemento_central": "S",
+   "n_atomos": 5,
+   "dominios": 5,
+   "pares_ligantes": 4,
+   "pares_isolados_central": 1,
+   "eletron_desemparelhado": false,
+   "atomos": [
+    {
+     "el": "S",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "central": true,
+     "pares": 1,
+     "radical": 0,
+     "fc": 0
+    },
+    {
+     "el": "F",
+     "pos": [
+      -0.097,
+      1.617,
+      0
+     ],
+     "central": false,
+     "pares": 3,
+     "fc": 0
+    },
+    {
+     "el": "F",
+     "pos": [
+      -0.097,
+      -1.617,
+      0
+     ],
+     "central": false,
+     "pares": 3,
+     "fc": 0
+    },
+    {
+     "el": "F",
+     "pos": [
+      -1.024,
+      0,
+      1.255
+     ],
+     "central": false,
+     "pares": 3,
+     "fc": 0
+    },
+    {
+     "el": "F",
+     "pos": [
+      -1.024,
+      0,
+      -1.255
+     ],
+     "central": false,
+     "pares": 3,
+     "fc": 0
+    }
+   ],
+   "ligacoes": [
+    {
+     "a": 0,
+     "b": 1,
+     "ordem": 1
+    },
+    {
+     "a": 0,
+     "b": 2,
+     "ordem": 1
+    },
+    {
+     "a": 0,
+     "b": 3,
+     "ordem": 1
+    },
+    {
+     "a": 0,
+     "b": 4,
+     "ordem": 1
+    }
+   ],
+   "pares_isolados": [
+    {
+     "atomo": 1,
+     "dir": [
+      -0.02,
+      0.333,
+      -0.943
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 1,
+     "dir": [
+      -0.835,
+      0.284,
+      0.471
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 1,
+     "dir": [
+      0.795,
+      0.382,
+      0.471
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 2,
+     "dir": [
+      -0.02,
+      -0.333,
+      0.943
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 2,
+     "dir": [
+      -0.835,
+      -0.284,
+      -0.471
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 2,
+     "dir": [
+      0.795,
+      -0.382,
+      -0.471
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 3,
+     "dir": [
+      -0.941,
+      0,
+      -0.338
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 3,
+     "dir": [
+      0.155,
+      -0.817,
+      0.556
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 3,
+     "dir": [
+      0.155,
+      0.817,
+      0.556
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 4,
+     "dir": [
+      0.52,
+      0,
+      -0.854
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 4,
+     "dir": [
+      -0.576,
+      -0.817,
+      0.04
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 4,
+     "dir": [
+      -0.576,
+      0.817,
+      0.04
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 0,
+     "dir": [
+      1,
+      0,
+      0
+     ],
+     "eletrons": 2
+    }
+   ],
+   "angulos": [
+    {
+     "rotulo": "F(ax)–S–F(ax)",
+     "ideal": 180,
+     "experimental": 173.1,
+     "fonte": "CRC"
+    },
+    {
+     "rotulo": "F(eq)–S–F(eq)",
+     "ideal": 120,
+     "experimental": 101.6,
+     "fonte": "CRC"
+    }
+   ],
+   "polaridade": {
+    "polar": true,
+    "dipolo_D": 0.63,
+    "fonte": "CRC"
+   },
+   "ressonancia": false,
+   "lewis": {
+    "atomos2d": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      -1
+     ],
+     [
+      0.866,
+      0.5
+     ],
+     [
+      0.866,
+      -0.5
+     ]
+    ],
+    "pares": [
+     {
+      "atomo": 0,
+      "angulos": [
+       180
+      ],
+      "radical": []
+     },
+     {
+      "atomo": 1,
+      "angulos": [
+       90,
+       180,
+       0
+      ],
+      "radical": []
+     },
+     {
+      "atomo": 2,
+      "angulos": [
+       270,
+       0,
+       180
+      ],
+      "radical": []
+     },
+     {
+      "atomo": 3,
+      "angulos": [
+       30,
+       120,
+       300
+      ],
+      "radical": []
+     },
+     {
+      "atomo": 4,
+      "angulos": [
+       330,
+       60,
+       240
+      ],
+      "radical": []
+     }
+    ],
+    "obs": null
+   },
+   "pdf": "p. 204–205 (Exemplo 3.3) e Teste 3.5A",
+   "cotidiano": "Reagente usado para introduzir flúor em moléculas orgânicas.",
+   "detalhe": "Cinco regiões (bipirâmide trigonal). O par isolado fica no equador, onde repele só dois pares a 90° (Fig. 3.4). Os átomos se afastam um pouco do par isolado: forma de gangorra (balanço) e molécula polar.",
+   "referencias": [
+    "AJ",
+    "CRC"
+   ]
+  },
+  {
+   "id": "xef4",
+   "formula": "XeF₄",
+   "nome": "Tetrafluoreto de xenônio",
+   "carga": 0,
+   "destaque_medio": false,
+   "multicentro": false,
+   "centros": [
+    {
+     "atomo": 0,
+     "n": 4,
+     "E": 2,
+     "radical": 0,
+     "axe": "AX₄E₂",
+     "axeHtml": "AX<sub>4</sub>E<sub>2</sub>",
+     "D": 6,
+     "geo_eletronica": {
+      "id": "octaedrica",
+      "nome": "Octaédrica"
+     },
+     "geo_molecular": {
+      "id": "quadrado_planar",
+      "nome": "Quadrado planar"
+     }
+    }
+   ],
+   "axe": "AX₄E₂",
+   "axeHtml": "AX<sub>4</sub>E<sub>2</sub>",
+   "geo_eletronica": {
+    "id": "octaedrica",
+    "nome": "Octaédrica"
+   },
+   "geo_molecular": {
+    "id": "quadrado_planar",
+    "nome": "Quadrado planar"
+   },
+   "elemento_central": "Xe",
+   "n_atomos": 5,
+   "dominios": 6,
+   "pares_ligantes": 4,
+   "pares_isolados_central": 2,
+   "eletron_desemparelhado": false,
+   "atomos": [
+    {
+     "el": "Xe",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "central": true,
+     "pares": 2,
+     "radical": 0,
+     "fc": 0
+    },
+    {
+     "el": "F",
+     "pos": [
+      1.97,
+      0,
+      0
+     ],
+     "central": false,
+     "pares": 3,
+     "fc": 0
+    },
+    {
+     "el": "F",
+     "pos": [
+      -1.97,
+      0,
+      0
+     ],
+     "central": false,
+     "pares": 3,
+     "fc": 0
+    },
+    {
+     "el": "F",
+     "pos": [
+      0,
+      0,
+      1.97
+     ],
+     "central": false,
+     "pares": 3,
+     "fc": 0
+    },
+    {
+     "el": "F",
+     "pos": [
+      0,
+      0,
+      -1.97
+     ],
+     "central": false,
+     "pares": 3,
+     "fc": 0
+    }
+   ],
+   "ligacoes": [
+    {
+     "a": 0,
+     "b": 1,
+     "ordem": 1
+    },
+    {
+     "a": 0,
+     "b": 2,
+     "ordem": 1
+    },
+    {
+     "a": 0,
+     "b": 3,
+     "ordem": 1
+    },
+    {
+     "a": 0,
+     "b": 4,
+     "ordem": 1
+    }
+   ],
+   "pares_isolados": [
+    {
+     "atomo": 1,
+     "dir": [
+      0.333,
+      0,
+      0.943
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 1,
+     "dir": [
+      0.333,
+      -0.817,
+      -0.471
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 1,
+     "dir": [
+      0.333,
+      0.817,
+      -0.471
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 2,
+     "dir": [
+      -0.333,
+      0,
+      -0.943
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 2,
+     "dir": [
+      -0.333,
+      -0.817,
+      0.471
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 2,
+     "dir": [
+      -0.333,
+      0.817,
+      0.471
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 3,
+     "dir": [
+      -0.943,
+      0,
+      0.333
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 3,
+     "dir": [
+      0.471,
+      -0.817,
+      0.333
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 3,
+     "dir": [
+      0.471,
+      0.817,
+      0.333
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 4,
+     "dir": [
+      0.943,
+      0,
+      -0.333
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 4,
+     "dir": [
+      -0.471,
+      -0.817,
+      -0.333
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 4,
+     "dir": [
+      -0.471,
+      0.817,
+      -0.333
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 0,
+     "dir": [
+      0,
+      1,
+      0
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 0,
+     "dir": [
+      0,
+      -1,
+      0
+     ],
+     "eletrons": 2
+    }
+   ],
+   "angulos": [
+    {
+     "rotulo": "F–Xe–F (vizinhos)",
+     "ideal": 90,
+     "experimental": 90,
+     "fonte": "HS"
+    },
+    {
+     "rotulo": "F–Xe–F (opostos)",
+     "ideal": 180,
+     "experimental": 180,
+     "fonte": "HS"
+    }
+   ],
+   "polaridade": {
+    "polar": false,
+    "dipolo_D": 0,
+    "fonte": "CRC"
+   },
+   "ressonancia": false,
+   "lewis": {
+    "atomos2d": [
+     [
+      0,
+      0
+     ],
+     [
+      0.707,
+      0.707
+     ],
+     [
+      -0.707,
+      0.707
+     ],
+     [
+      -0.707,
+      -0.707
+     ],
+     [
+      0.707,
+      -0.707
+     ]
+    ],
+    "pares": [
+     {
+      "atomo": 0,
+      "angulos": [
+       90,
+       270
+      ],
+      "radical": []
+     },
+     {
+      "atomo": 1,
+      "angulos": [
+       45,
+       135,
+       315
+      ],
+      "radical": []
+     },
+     {
+      "atomo": 2,
+      "angulos": [
+       135,
+       225,
+       45
+      ],
+      "radical": []
+     },
+     {
+      "atomo": 3,
+      "angulos": [
+       225,
+       315,
+       135
+      ],
+      "radical": []
+     },
+     {
+      "atomo": 4,
+      "angulos": [
+       315,
+       45,
+       225
+      ],
+      "radical": []
+     }
+    ],
+    "obs": null
+   },
+   "pdf": "p. 204 (Fig. 3.6), Teste 3.4B e Fig. 3.7",
+   "cotidiano": "Mostrou que gases nobres também podem formar compostos.",
+   "detalhe": "Seis regiões (octaedro) com dois pares isolados em posições opostas, o mais longe possível um do outro: os quatro F ficam num quadrado. Os pares opostos se anulam e a molécula é apolar.",
+   "referencias": [
+    "AJ",
+    "HS"
+   ]
+  },
+  {
+   "id": "clf3",
+   "formula": "ClF₃",
+   "nome": "Trifluoreto de cloro",
+   "carga": 0,
+   "destaque_medio": false,
+   "multicentro": false,
+   "centros": [
+    {
+     "atomo": 0,
+     "n": 3,
+     "E": 2,
+     "radical": 0,
+     "axe": "AX₃E₂",
+     "axeHtml": "AX<sub>3</sub>E<sub>2</sub>",
+     "D": 5,
+     "geo_eletronica": {
+      "id": "bipiramidal_trigonal",
+      "nome": "Bipiramidal trigonal"
+     },
+     "geo_molecular": {
+      "id": "em_t",
+      "nome": "Em T"
+     }
+    }
+   ],
+   "axe": "AX₃E₂",
+   "axeHtml": "AX<sub>3</sub>E<sub>2</sub>",
+   "geo_eletronica": {
+    "id": "bipiramidal_trigonal",
+    "nome": "Bipiramidal trigonal"
+   },
+   "geo_molecular": {
+    "id": "em_t",
+    "nome": "Em T"
+   },
+   "elemento_central": "Cl",
+   "n_atomos": 4,
+   "dominios": 5,
+   "pares_ligantes": 3,
+   "pares_isolados_central": 2,
+   "eletron_desemparelhado": false,
+   "atomos": [
+    {
+     "el": "Cl",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "central": true,
+     "pares": 2,
+     "radical": 0,
+     "fc": 0
+    },
+    {
+     "el": "F",
+     "pos": [
+      -0.069,
+      1.588,
+      0
+     ],
+     "central": false,
+     "pares": 3,
+     "fc": 0
+    },
+    {
+     "el": "F",
+     "pos": [
+      -0.069,
+      -1.588,
+      0
+     ],
+     "central": false,
+     "pares": 3,
+     "fc": 0
+    },
+    {
+     "el": "F",
+     "pos": [
+      -1.59,
+      0,
+      0
+     ],
+     "central": false,
+     "pares": 3,
+     "fc": 0
+    }
+   ],
+   "ligacoes": [
+    {
+     "a": 0,
+     "b": 1,
+     "ordem": 1
+    },
+    {
+     "a": 0,
+     "b": 2,
+     "ordem": 1
+    },
+    {
+     "a": 0,
+     "b": 3,
+     "ordem": 1
+    }
+   ],
+   "pares_isolados": [
+    {
+     "atomo": 1,
+     "dir": [
+      -0.015,
+      0.333,
+      -0.943
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 1,
+     "dir": [
+      -0.83,
+      0.297,
+      0.471
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 1,
+     "dir": [
+      0.801,
+      0.369,
+      0.471
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 2,
+     "dir": [
+      -0.015,
+      -0.333,
+      0.943
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 2,
+     "dir": [
+      -0.83,
+      -0.297,
+      -0.471
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 2,
+     "dir": [
+      0.801,
+      -0.369,
+      -0.471
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 3,
+     "dir": [
+      -0.333,
+      0,
+      -0.943
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 3,
+     "dir": [
+      -0.333,
+      -0.817,
+      0.471
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 3,
+     "dir": [
+      -0.333,
+      0.817,
+      0.471
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 0,
+     "dir": [
+      0.5,
+      0,
+      0.866
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 0,
+     "dir": [
+      0.5,
+      0,
+      -0.866
+     ],
+     "eletrons": 2
+    }
+   ],
+   "angulos": [
+    {
+     "rotulo": "F(ax)–Cl–F(eq)",
+     "ideal": 90,
+     "experimental": 87.5,
+     "fonte": "CRC"
+    }
+   ],
+   "polaridade": {
+    "polar": true,
+    "dipolo_D": 0.6,
+    "fonte": "CRC"
+   },
+   "ressonancia": false,
+   "lewis": {
+    "atomos2d": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      -1
+     ],
+     [
+      1,
+      0
+     ]
+    ],
+    "pares": [
+     {
+      "atomo": 0,
+      "angulos": [
+       150,
+       210
+      ],
+      "radical": []
+     },
+     {
+      "atomo": 1,
+      "angulos": [
+       90,
+       180,
+       0
+      ],
+      "radical": []
+     },
+     {
+      "atomo": 2,
+      "angulos": [
+       270,
+       0,
+       180
+      ],
+      "radical": []
+     },
+     {
+      "atomo": 3,
+      "angulos": [
+       0,
+       90,
+       270
+      ],
+      "radical": []
+     }
+    ],
+    "obs": null
+   },
+   "pdf": "p. 203 (Fig. 3.5) e Fig. 3.7",
+   "cotidiano": "Agente fluorante muito reativo, usado na indústria de semicondutores.",
+   "detalhe": "Cinco regiões; os dois pares isolados ocupam posições equatoriais. Os três F formam um T, levemente dobrado para longe dos pares isolados (ângulo de cerca de 87,5°).",
+   "referencias": [
+    "AJ",
+    "CRC"
+   ]
+  },
+  {
+   "id": "so2",
+   "formula": "SO₂",
+   "nome": "Dióxido de enxofre",
+   "carga": 0,
+   "destaque_medio": true,
+   "multicentro": false,
+   "centros": [
+    {
+     "atomo": 0,
+     "n": 2,
+     "E": 1,
+     "radical": 0,
+     "axe": "AX₂E",
+     "axeHtml": "AX<sub>2</sub>E",
+     "D": 3,
+     "geo_eletronica": {
+      "id": "trigonal_plana",
+      "nome": "Trigonal plana"
+     },
+     "geo_molecular": {
+      "id": "angular",
+      "nome": "Angular"
+     }
+    }
+   ],
+   "axe": "AX₂E",
+   "axeHtml": "AX<sub>2</sub>E",
+   "geo_eletronica": {
+    "id": "trigonal_plana",
+    "nome": "Trigonal plana"
+   },
+   "geo_molecular": {
+    "id": "angular",
+    "nome": "Angular"
+   },
+   "elemento_central": "S",
+   "n_atomos": 3,
+   "dominios": 3,
+   "pares_ligantes": 2,
+   "pares_isolados_central": 1,
+   "eletron_desemparelhado": false,
+   "atomos": [
+    {
+     "el": "S",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "central": true,
+     "pares": 1,
+     "radical": 0,
+     "fc": 1
+    },
+    {
+     "el": "O",
+     "pos": [
+      -1.476,
+      -0.864,
+      0
+     ],
+     "central": false,
+     "pares": 3,
+     "fc": -1
+    },
+    {
+     "el": "O",
+     "pos": [
+      1.284,
+      -0.752,
+      0
+     ],
+     "central": false,
+     "pares": 2,
+     "fc": 0
+    }
+   ],
+   "ligacoes": [
+    {
+     "a": 0,
+     "b": 1,
+     "ordem": 1,
+     "ordem_media": 1.5
+    },
+    {
+     "a": 0,
+     "b": 2,
+     "ordem": 2,
+     "ordem_media": 1.5
+    }
+   ],
+   "pares_isolados": [
+    {
+     "atomo": 1,
+     "dir": [
+      -0.288,
+      -0.168,
+      -0.943
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 1,
+     "dir": [
+      0.125,
+      -0.873,
+      0.471
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 1,
+     "dir": [
+      -0.7,
+      0.536,
+      0.471
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 2,
+     "dir": [
+      0.431,
+      -0.253,
+      0.866
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 2,
+     "dir": [
+      0.431,
+      -0.253,
+      -0.866
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 0,
+     "dir": [
+      0,
+      1,
+      0
+     ],
+     "eletrons": 2
+    }
+   ],
+   "angulos": [
+    {
+     "rotulo": "O–S–O",
+     "ideal": 120,
+     "experimental": 119.3,
+     "fonte": "NIST"
+    }
+   ],
+   "polaridade": {
+    "polar": true,
+    "dipolo_D": 1.63,
+    "fonte": "CRC"
+   },
+   "ressonancia": true,
+   "lewis": {
+    "atomos2d": [
+     [
+      0,
+      0
+     ],
+     [
+      -1,
+      0
+     ],
+     [
+      1,
+      0
+     ]
+    ],
+    "pares": [
+     {
+      "atomo": 0,
+      "angulos": [
+       90
+      ],
+      "radical": []
+     },
+     {
+      "atomo": 1,
+      "angulos": [
+       180,
+       270,
+       90
+      ],
+      "radical": []
+     },
+     {
+      "atomo": 2,
+      "angulos": [
+       90,
+       270
+      ],
+      "radical": []
+     }
+    ],
+    "obs": null
+   },
+   "pdf": "p. 204 (25), Teste 3.2B e Fig. 3.7",
+   "cotidiano": "Liberado na queima de combustíveis com enxofre, contribui para a chuva ácida; também é conservante de vinhos.",
+   "detalhe": "Três regiões (duas ligações e um par isolado): arranjo trigonal plano e forma angular. As duas ligações S–O são equivalentes (ressonância).",
+   "referencias": [
+    "AJ",
+    "NIST"
+   ]
+  },
+  {
+   "id": "so3",
+   "formula": "SO₃",
+   "nome": "Trióxido de enxofre",
+   "carga": 0,
+   "destaque_medio": true,
+   "multicentro": false,
+   "centros": [
+    {
+     "atomo": 0,
+     "n": 3,
+     "E": 0,
+     "radical": 0,
+     "axe": "AX₃",
+     "axeHtml": "AX<sub>3</sub>",
+     "D": 3,
+     "geo_eletronica": {
+      "id": "trigonal_plana",
+      "nome": "Trigonal plana"
+     },
+     "geo_molecular": {
+      "id": "trigonal_plana",
+      "nome": "Trigonal plana"
+     }
+    }
+   ],
+   "axe": "AX₃",
+   "axeHtml": "AX<sub>3</sub>",
+   "geo_eletronica": {
+    "id": "trigonal_plana",
+    "nome": "Trigonal plana"
+   },
+   "geo_molecular": {
+    "id": "trigonal_plana",
+    "nome": "Trigonal plana"
+   },
+   "elemento_central": "S",
+   "n_atomos": 4,
+   "dominios": 3,
+   "pares_ligantes": 3,
+   "pares_isolados_central": 0,
+   "eletron_desemparelhado": false,
+   "atomos": [
+    {
+     "el": "S",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "central": true,
+     "pares": 0,
+     "radical": 0,
+     "fc": 0
+    },
+    {
+     "el": "O",
+     "pos": [
+      0,
+      1.488,
+      0
+     ],
+     "central": false,
+     "pares": 2,
+     "fc": 0
+    },
+    {
+     "el": "O",
+     "pos": [
+      -1.289,
+      -0.744,
+      0
+     ],
+     "central": false,
+     "pares": 2,
+     "fc": 0
+    },
+    {
+     "el": "O",
+     "pos": [
+      1.289,
+      -0.744,
+      0
+     ],
+     "central": false,
+     "pares": 2,
+     "fc": 0
+    }
+   ],
+   "ligacoes": [
+    {
+     "a": 0,
+     "b": 1,
+     "ordem": 2,
+     "ordem_media": 2
+    },
+    {
+     "a": 0,
+     "b": 2,
+     "ordem": 2,
+     "ordem_media": 2
+    },
+    {
+     "a": 0,
+     "b": 3,
+     "ordem": 2,
+     "ordem_media": 2
+    }
+   ],
+   "pares_isolados": [
+    {
+     "atomo": 1,
+     "dir": [
+      0,
+      0.5,
+      -0.866
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 1,
+     "dir": [
+      0,
+      0.5,
+      0.866
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 2,
+     "dir": [
+      -0.433,
+      -0.25,
+      -0.866
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 2,
+     "dir": [
+      -0.433,
+      -0.25,
+      0.866
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 3,
+     "dir": [
+      0.433,
+      -0.25,
+      0.866
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 3,
+     "dir": [
+      0.433,
+      -0.25,
+      -0.866
+     ],
+     "eletrons": 2
+    }
+   ],
+   "angulos": [
+    {
+     "rotulo": "O–S–O",
+     "ideal": 120,
+     "experimental": 120,
+     "fonte": "NIST"
+    }
+   ],
+   "polaridade": {
+    "polar": false,
+    "dipolo_D": 0,
+    "fonte": "CRC"
+   },
+   "ressonancia": true,
+   "lewis": {
+    "atomos2d": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      -0.866,
+      -0.5
+     ],
+     [
+      0.866,
+      -0.5
+     ]
+    ],
+    "pares": [
+     {
+      "atomo": 0,
+      "angulos": [],
+      "radical": []
+     },
+     {
+      "atomo": 1,
+      "angulos": [
+       180,
+       0
+      ],
+      "radical": []
+     },
+     {
+      "atomo": 2,
+      "angulos": [
+       300,
+       120
+      ],
+      "radical": []
+     },
+     {
+      "atomo": 3,
+      "angulos": [
+       60,
+       240
+      ],
+      "radical": []
+     }
+    ],
+    "obs": "Mostrada a estrutura com cargas formais nulas (camada expandida do S). A estrutura com uma S=O e duas S–O (cargas formais) também leva a AX₃."
+   },
+   "pdf": "não ilustrado no capítulo; segue a regra das ligações múltiplas (p. 200)",
+   "cotidiano": "Reage com a água e forma o ácido sulfúrico; participa da chuva ácida.",
+   "detalhe": "Três regiões sem par isolado: trigonal plana. Qualquer estrutura de Lewis escolhida (com cargas formais ou com camada expandida) dá AX₃, porque cada ligação múltipla conta como uma região.",
+   "referencias": [
+    "AJ",
+    "NIST"
+   ]
+  },
+  {
+   "id": "no2-",
+   "formula": "NO₂⁻",
+   "nome": "Íon nitrito",
+   "carga": -1,
+   "destaque_medio": true,
+   "multicentro": false,
+   "centros": [
+    {
+     "atomo": 0,
+     "n": 2,
+     "E": 1,
+     "radical": 0,
+     "axe": "AX₂E",
+     "axeHtml": "AX<sub>2</sub>E",
+     "D": 3,
+     "geo_eletronica": {
+      "id": "trigonal_plana",
+      "nome": "Trigonal plana"
+     },
+     "geo_molecular": {
+      "id": "angular",
+      "nome": "Angular"
+     }
+    }
+   ],
+   "axe": "AX₂E",
+   "axeHtml": "AX<sub>2</sub>E",
+   "geo_eletronica": {
+    "id": "trigonal_plana",
+    "nome": "Trigonal plana"
+   },
+   "geo_molecular": {
+    "id": "angular",
+    "nome": "Angular"
+   },
+   "elemento_central": "N",
+   "n_atomos": 3,
+   "dominios": 3,
+   "pares_ligantes": 2,
+   "pares_isolados_central": 1,
+   "eletron_desemparelhado": false,
+   "atomos": [
+    {
+     "el": "N",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "central": true,
+     "pares": 1,
+     "radical": 0,
+     "fc": 0
+    },
+    {
+     "el": "O",
+     "pos": [
+      -1.155,
+      -0.736,
+      0
+     ],
+     "central": false,
+     "pares": 3,
+     "fc": -1
+    },
+    {
+     "el": "O",
+     "pos": [
+      1.005,
+      -0.64,
+      0
+     ],
+     "central": false,
+     "pares": 2,
+     "fc": 0
+    }
+   ],
+   "ligacoes": [
+    {
+     "a": 0,
+     "b": 1,
+     "ordem": 1,
+     "ordem_media": 1.5
+    },
+    {
+     "a": 0,
+     "b": 2,
+     "ordem": 2,
+     "ordem_media": 1.5
+    }
+   ],
+   "pares_isolados": [
+    {
+     "atomo": 1,
+     "dir": [
+      -0.281,
+      -0.179,
+      -0.943
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 1,
+     "dir": [
+      0.158,
+      -0.868,
+      0.471
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 1,
+     "dir": [
+      -0.72,
+      0.51,
+      0.471
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 2,
+     "dir": [
+      0.422,
+      -0.269,
+      0.866
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 2,
+     "dir": [
+      0.422,
+      -0.269,
+      -0.866
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 0,
+     "dir": [
+      0,
+      1,
+      0
+     ],
+     "eletrons": 2
+    }
+   ],
+   "angulos": [
+    {
+     "rotulo": "O–N–O",
+     "ideal": 120,
+     "experimental": 115,
+     "fonte": "HS"
+    }
+   ],
+   "polaridade": {
+    "polar": null,
+    "dipolo_D": null,
+    "fonte": null
+   },
+   "ressonancia": true,
+   "lewis": {
+    "atomos2d": [
+     [
+      0,
+      0
+     ],
+     [
+      -1,
+      0
+     ],
+     [
+      1,
+      0
+     ]
+    ],
+    "pares": [
+     {
+      "atomo": 0,
+      "angulos": [
+       90
+      ],
+      "radical": []
+     },
+     {
+      "atomo": 1,
+      "angulos": [
+       180,
+       270,
+       90
+      ],
+      "radical": []
+     },
+     {
+      "atomo": 2,
+      "angulos": [
+       90,
+       270
+      ],
+      "radical": []
+     }
+    ],
+    "obs": null
+   },
+   "pdf": "p. 204 (24)",
+   "cotidiano": "O nitrito de sódio é usado como conservante em embutidos (salsicha, presunto).",
+   "detalhe": "Mesma fórmula VSEPR do O₃ e do SO₂ (AX₂E): arranjo trigonal plano e forma angular.",
+   "referencias": [
+    "AJ",
+    "HS"
+   ]
+  },
+  {
+   "id": "no3-",
+   "formula": "NO₃⁻",
+   "nome": "Íon nitrato",
+   "carga": -1,
+   "destaque_medio": true,
+   "multicentro": false,
+   "centros": [
+    {
+     "atomo": 0,
+     "n": 3,
+     "E": 0,
+     "radical": 0,
+     "axe": "AX₃",
+     "axeHtml": "AX<sub>3</sub>",
+     "D": 3,
+     "geo_eletronica": {
+      "id": "trigonal_plana",
+      "nome": "Trigonal plana"
+     },
+     "geo_molecular": {
+      "id": "trigonal_plana",
+      "nome": "Trigonal plana"
+     }
+    }
+   ],
+   "axe": "AX₃",
+   "axeHtml": "AX<sub>3</sub>",
+   "geo_eletronica": {
+    "id": "trigonal_plana",
+    "nome": "Trigonal plana"
+   },
+   "geo_molecular": {
+    "id": "trigonal_plana",
+    "nome": "Trigonal plana"
+   },
+   "elemento_central": "N",
+   "n_atomos": 4,
+   "dominios": 3,
+   "pares_ligantes": 3,
+   "pares_isolados_central": 0,
+   "eletron_desemparelhado": false,
+   "atomos": [
+    {
+     "el": "N",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "central": true,
+     "pares": 0,
+     "radical": 0,
+     "fc": 1
+    },
+    {
+     "el": "O",
+     "pos": [
+      0,
+      1.192,
+      0
+     ],
+     "central": false,
+     "pares": 2,
+     "fc": 0
+    },
+    {
+     "el": "O",
+     "pos": [
+      -1.186,
+      -0.685,
+      0
+     ],
+     "central": false,
+     "pares": 3,
+     "fc": -1
+    },
+    {
+     "el": "O",
+     "pos": [
+      1.186,
+      -0.685,
+      0
+     ],
+     "central": false,
+     "pares": 3,
+     "fc": -1
+    }
+   ],
+   "ligacoes": [
+    {
+     "a": 0,
+     "b": 1,
+     "ordem": 2,
+     "ordem_media": 1.33
+    },
+    {
+     "a": 0,
+     "b": 2,
+     "ordem": 1,
+     "ordem_media": 1.33
+    },
+    {
+     "a": 0,
+     "b": 3,
+     "ordem": 1,
+     "ordem_media": 1.33
+    }
+   ],
+   "pares_isolados": [
+    {
+     "atomo": 1,
+     "dir": [
+      0,
+      0.5,
+      -0.866
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 1,
+     "dir": [
+      0,
+      0.5,
+      0.866
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 2,
+     "dir": [
+      -0.289,
+      -0.167,
+      -0.943
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 2,
+     "dir": [
+      0.12,
+      -0.874,
+      0.471
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 2,
+     "dir": [
+      -0.697,
+      0.54,
+      0.471
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 3,
+     "dir": [
+      0.289,
+      -0.167,
+      0.943
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 3,
+     "dir": [
+      -0.12,
+      -0.874,
+      -0.471
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 3,
+     "dir": [
+      0.697,
+      0.54,
+      -0.471
+     ],
+     "eletrons": 2
+    }
+   ],
+   "angulos": [
+    {
+     "rotulo": "O–N–O",
+     "ideal": 120,
+     "experimental": 120,
+     "fonte": "AJ"
+    }
+   ],
+   "polaridade": {
+    "polar": null,
+    "dipolo_D": null,
+    "fonte": null
+   },
+   "ressonancia": true,
+   "lewis": {
+    "atomos2d": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      -0.866,
+      -0.5
+     ],
+     [
+      0.866,
+      -0.5
+     ]
+    ],
+    "pares": [
+     {
+      "atomo": 0,
+      "angulos": [],
+      "radical": []
+     },
+     {
+      "atomo": 1,
+      "angulos": [
+       180,
+       0
+      ],
+      "radical": []
+     },
+     {
+      "atomo": 2,
+      "angulos": [
+       210,
+       300,
+       120
+      ],
+      "radical": []
+     },
+     {
+      "atomo": 3,
+      "angulos": [
+       330,
+       60,
+       240
+      ],
+      "radical": []
+     }
+    ],
+    "obs": null
+   },
+   "pdf": "p. 201 (15, 16)",
+   "cotidiano": "Os nitratos estão em fertilizantes e na pólvora.",
+   "detalhe": "Há várias estruturas de Lewis (ressonância), mas todas têm 3 regiões no N: trigonal plana. As três ligações N–O são iguais em comprimento e os ângulos são todos de 120°.",
+   "referencias": [
+    "AJ"
+   ]
+  },
+  {
+   "id": "i3-",
+   "formula": "I₃⁻",
+   "nome": "Íon tri-iodeto",
+   "carga": -1,
+   "destaque_medio": false,
+   "multicentro": false,
+   "centros": [
+    {
+     "atomo": 0,
+     "n": 2,
+     "E": 3,
+     "radical": 0,
+     "axe": "AX₂E₃",
+     "axeHtml": "AX<sub>2</sub>E<sub>3</sub>",
+     "D": 5,
+     "geo_eletronica": {
+      "id": "bipiramidal_trigonal",
+      "nome": "Bipiramidal trigonal"
+     },
+     "geo_molecular": {
+      "id": "linear",
+      "nome": "Linear"
+     }
+    }
+   ],
+   "axe": "AX₂E₃",
+   "axeHtml": "AX<sub>2</sub>E<sub>3</sub>",
+   "geo_eletronica": {
+    "id": "bipiramidal_trigonal",
+    "nome": "Bipiramidal trigonal"
+   },
+   "geo_molecular": {
+    "id": "linear",
+    "nome": "Linear"
+   },
+   "elemento_central": "I",
+   "n_atomos": 3,
+   "dominios": 5,
+   "pares_ligantes": 2,
+   "pares_isolados_central": 3,
+   "eletron_desemparelhado": false,
+   "atomos": [
+    {
+     "el": "I",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "central": true,
+     "pares": 3,
+     "radical": 0,
+     "fc": -1
+    },
+    {
+     "el": "I",
+     "pos": [
+      0,
+      2.78,
+      0
+     ],
+     "central": false,
+     "pares": 3,
+     "fc": 0
+    },
+    {
+     "el": "I",
+     "pos": [
+      0,
+      -2.78,
+      0
+     ],
+     "central": false,
+     "pares": 3,
+     "fc": 0
+    }
+   ],
+   "ligacoes": [
+    {
+     "a": 0,
+     "b": 1,
+     "ordem": 1
+    },
+    {
+     "a": 0,
+     "b": 2,
+     "ordem": 1
+    }
+   ],
+   "pares_isolados": [
+    {
+     "atomo": 1,
+     "dir": [
+      0,
+      0.333,
+      -0.943
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 1,
+     "dir": [
+      -0.817,
+      0.333,
+      0.471
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 1,
+     "dir": [
+      0.817,
+      0.333,
+      0.471
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 2,
+     "dir": [
+      0,
+      -0.333,
+      0.943
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 2,
+     "dir": [
+      -0.817,
+      -0.333,
+      -0.471
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 2,
+     "dir": [
+      0.817,
+      -0.333,
+      -0.471
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 0,
+     "dir": [
+      1,
+      0,
+      0
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 0,
+     "dir": [
+      -0.5,
+      0,
+      0.866
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 0,
+     "dir": [
+      -0.5,
+      0,
+      -0.866
+     ],
+     "eletrons": 2
+    }
+   ],
+   "angulos": [
+    {
+     "rotulo": "I–I–I",
+     "ideal": 180,
+     "experimental": 180,
+     "fonte": "HS"
+    }
+   ],
+   "polaridade": {
+    "polar": null,
+    "dipolo_D": null,
+    "fonte": null
+   },
+   "ressonancia": false,
+   "lewis": {
+    "atomos2d": [
+     [
+      0,
+      0
+     ],
+     [
+      -1,
+      0
+     ],
+     [
+      1,
+      0
+     ]
+    ],
+    "pares": [
+     {
+      "atomo": 0,
+      "angulos": [
+       90,
+       225,
+       315
+      ],
+      "radical": []
+     },
+     {
+      "atomo": 1,
+      "angulos": [
+       180,
+       270,
+       90
+      ],
+      "radical": []
+     },
+     {
+      "atomo": 2,
+      "angulos": [
+       0,
+       90,
+       270
+      ],
+      "radical": []
+     }
+    ],
+    "obs": null
+   },
+   "pdf": "p. 205 (Teste 3.4A) e Fig. 3.7",
+   "cotidiano": "Está na solução de iodo que fica azul-escura com o amido (teste do amido).",
+   "detalhe": "Cinco regiões: três pares isolados ocupam as posições equatoriais e os dois átomos ficam nos eixos. Resultado: forma linear (AX₂E₃).",
+   "referencias": [
+    "AJ",
+    "HS"
+   ]
+  },
+  {
+   "id": "o3",
+   "formula": "O₃",
+   "nome": "Ozônio",
+   "carga": 0,
+   "destaque_medio": true,
+   "multicentro": false,
+   "centros": [
+    {
+     "atomo": 0,
+     "n": 2,
+     "E": 1,
+     "radical": 0,
+     "axe": "AX₂E",
+     "axeHtml": "AX<sub>2</sub>E",
+     "D": 3,
+     "geo_eletronica": {
+      "id": "trigonal_plana",
+      "nome": "Trigonal plana"
+     },
+     "geo_molecular": {
+      "id": "angular",
+      "nome": "Angular"
+     }
+    }
+   ],
+   "axe": "AX₂E",
+   "axeHtml": "AX<sub>2</sub>E",
+   "geo_eletronica": {
+    "id": "trigonal_plana",
+    "nome": "Trigonal plana"
+   },
+   "geo_molecular": {
+    "id": "angular",
+    "nome": "Angular"
+   },
+   "elemento_central": "O",
+   "n_atomos": 3,
+   "dominios": 3,
+   "pares_ligantes": 2,
+   "pares_isolados_central": 1,
+   "eletron_desemparelhado": false,
+   "atomos": [
+    {
+     "el": "O",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "central": true,
+     "pares": 1,
+     "radical": 0,
+     "fc": 1
+    },
+    {
+     "el": "O",
+     "pos": [
+      -1.124,
+      -0.692,
+      0
+     ],
+     "central": false,
+     "pares": 3,
+     "fc": -1
+    },
+    {
+     "el": "O",
+     "pos": [
+      0.978,
+      -0.602,
+      0
+     ],
+     "central": false,
+     "pares": 2,
+     "fc": 0
+    }
+   ],
+   "ligacoes": [
+    {
+     "a": 0,
+     "b": 1,
+     "ordem": 1,
+     "ordem_media": 1.5
+    },
+    {
+     "a": 0,
+     "b": 2,
+     "ordem": 2,
+     "ordem_media": 1.5
+    }
+   ],
+   "pares_isolados": [
+    {
+     "atomo": 1,
+     "dir": [
+      -0.284,
+      -0.175,
+      -0.943
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 1,
+     "dir": [
+      0.144,
+      -0.87,
+      0.471
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 1,
+     "dir": [
+      -0.712,
+      0.521,
+      0.471
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 2,
+     "dir": [
+      0.426,
+      -0.262,
+      0.866
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 2,
+     "dir": [
+      0.426,
+      -0.262,
+      -0.866
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 0,
+     "dir": [
+      0,
+      1,
+      0
+     ],
+     "eletrons": 2
+    }
+   ],
+   "angulos": [
+    {
+     "rotulo": "O–O–O",
+     "ideal": 120,
+     "experimental": 116.8,
+     "fonte": "CRC"
+    }
+   ],
+   "polaridade": {
+    "polar": true,
+    "dipolo_D": 0.53,
+    "fonte": "AJ"
+   },
+   "ressonancia": true,
+   "lewis": {
+    "atomos2d": [
+     [
+      0,
+      0
+     ],
+     [
+      -1,
+      0
+     ],
+     [
+      1,
+      0
+     ]
+    ],
+    "pares": [
+     {
+      "atomo": 0,
+      "angulos": [
+       90
+      ],
+      "radical": []
+     },
+     {
+      "atomo": 1,
+      "angulos": [
+       180,
+       270,
+       90
+      ],
+      "radical": []
+     },
+     {
+      "atomo": 2,
+      "angulos": [
+       90,
+       270
+      ],
+      "radical": []
+     }
+    ],
+    "obs": null
+   },
+   "pdf": "p. 204 (23), Exemplo 3.4 e Tabela 3.1",
+   "cotidiano": "Forma a camada de ozônio, que filtra parte da radiação ultravioleta do Sol.",
+   "detalhe": "Molécula formada por um só elemento e, mesmo assim, polar: a forma é angular (AX₂E) e o átomo central tem carga diferente dos terminais.",
+   "referencias": [
+    "AJ",
+    "CRC"
+   ]
+  },
+  {
+   "id": "co3-2",
+   "formula": "CO₃²⁻",
+   "nome": "Íon carbonato",
+   "carga": -2,
+   "destaque_medio": true,
+   "multicentro": false,
+   "centros": [
+    {
+     "atomo": 0,
+     "n": 3,
+     "E": 0,
+     "radical": 0,
+     "axe": "AX₃",
+     "axeHtml": "AX<sub>3</sub>",
+     "D": 3,
+     "geo_eletronica": {
+      "id": "trigonal_plana",
+      "nome": "Trigonal plana"
+     },
+     "geo_molecular": {
+      "id": "trigonal_plana",
+      "nome": "Trigonal plana"
+     }
+    }
+   ],
+   "axe": "AX₃",
+   "axeHtml": "AX<sub>3</sub>",
+   "geo_eletronica": {
+    "id": "trigonal_plana",
+    "nome": "Trigonal plana"
+   },
+   "geo_molecular": {
+    "id": "trigonal_plana",
+    "nome": "Trigonal plana"
+   },
+   "elemento_central": "C",
+   "n_atomos": 4,
+   "dominios": 3,
+   "pares_ligantes": 3,
+   "pares_isolados_central": 0,
+   "eletron_desemparelhado": false,
+   "atomos": [
+    {
+     "el": "C",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "central": true,
+     "pares": 0,
+     "radical": 0,
+     "fc": 0
+    },
+    {
+     "el": "O",
+     "pos": [
+      0,
+      1.235,
+      0
+     ],
+     "central": false,
+     "pares": 2,
+     "fc": 0
+    },
+    {
+     "el": "O",
+     "pos": [
+      -1.23,
+      -0.71,
+      0
+     ],
+     "central": false,
+     "pares": 3,
+     "fc": -1
+    },
+    {
+     "el": "O",
+     "pos": [
+      1.23,
+      -0.71,
+      0
+     ],
+     "central": false,
+     "pares": 3,
+     "fc": -1
+    }
+   ],
+   "ligacoes": [
+    {
+     "a": 0,
+     "b": 1,
+     "ordem": 2,
+     "ordem_media": 1.33
+    },
+    {
+     "a": 0,
+     "b": 2,
+     "ordem": 1,
+     "ordem_media": 1.33
+    },
+    {
+     "a": 0,
+     "b": 3,
+     "ordem": 1,
+     "ordem_media": 1.33
+    }
+   ],
+   "pares_isolados": [
+    {
+     "atomo": 1,
+     "dir": [
+      0,
+      0.5,
+      -0.866
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 1,
+     "dir": [
+      0,
+      0.5,
+      0.866
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 2,
+     "dir": [
+      -0.289,
+      -0.167,
+      -0.943
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 2,
+     "dir": [
+      0.12,
+      -0.874,
+      0.471
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 2,
+     "dir": [
+      -0.697,
+      0.54,
+      0.471
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 3,
+     "dir": [
+      0.289,
+      -0.167,
+      0.943
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 3,
+     "dir": [
+      -0.12,
+      -0.874,
+      -0.471
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 3,
+     "dir": [
+      0.697,
+      0.54,
+      -0.471
+     ],
+     "eletrons": 2
+    }
+   ],
+   "angulos": [
+    {
+     "rotulo": "O–C–O",
+     "ideal": 120,
+     "experimental": 120,
+     "fonte": "AJ"
+    }
+   ],
+   "polaridade": {
+    "polar": null,
+    "dipolo_D": null,
+    "fonte": null
+   },
+   "ressonancia": true,
+   "lewis": {
+    "atomos2d": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      -0.866,
+      -0.5
+     ],
+     [
+      0.866,
+      -0.5
+     ]
+    ],
+    "pares": [
+     {
+      "atomo": 0,
+      "angulos": [],
+      "radical": []
+     },
+     {
+      "atomo": 1,
+      "angulos": [
+       180,
+       0
+      ],
+      "radical": []
+     },
+     {
+      "atomo": 2,
+      "angulos": [
+       210,
+       300,
+       120
+      ],
+      "radical": []
+     },
+     {
+      "atomo": 3,
+      "angulos": [
+       330,
+       60,
+       240
+      ],
+      "radical": []
+     }
+    ],
+    "obs": null
+   },
+   "pdf": "p. 200 (10, 11)",
+   "cotidiano": "Presente no calcário, no mármore, nas conchas e em antiácidos.",
+   "detalhe": "Os dois pares da ligação dupla são tratados como uma unidade: 3 regiões em torno do C, forma trigonal plana.",
+   "referencias": [
+    "AJ"
+   ]
+  },
+  {
+   "id": "c2h4",
+   "formula": "C₂H₄",
+   "nome": "Eteno (etileno)",
+   "carga": 0,
+   "destaque_medio": true,
+   "multicentro": true,
+   "centros": [
+    {
+     "atomo": 0,
+     "n": 3,
+     "E": 0,
+     "radical": 0,
+     "axe": "AX₃",
+     "axeHtml": "AX<sub>3</sub>",
+     "D": 3,
+     "geo_eletronica": {
+      "id": "trigonal_plana",
+      "nome": "Trigonal plana"
+     },
+     "geo_molecular": {
+      "id": "trigonal_plana",
+      "nome": "Trigonal plana"
+     }
+    },
+    {
+     "atomo": 1,
+     "n": 3,
+     "E": 0,
+     "radical": 0,
+     "axe": "AX₃",
+     "axeHtml": "AX<sub>3</sub>",
+     "D": 3,
+     "geo_eletronica": {
+      "id": "trigonal_plana",
+      "nome": "Trigonal plana"
+     },
+     "geo_molecular": {
+      "id": "trigonal_plana",
+      "nome": "Trigonal plana"
+     }
+    }
+   ],
+   "axe": "AX₃ + AX₃",
+   "axeHtml": "AX<sub>3</sub> em cada C",
+   "geo_eletronica": {
+    "id": "trigonal_plana",
+    "nome": "Trigonal plana em cada C"
+   },
+   "geo_molecular": {
+    "id": "trigonal_plana",
+    "nome": "Plana (trigonal plana em cada C)"
+   },
+   "elemento_central": "C (dois átomos centrais)",
+   "n_atomos": 6,
+   "dominios": 3,
+   "pares_ligantes": 3,
+   "pares_isolados_central": 0,
+   "eletron_desemparelhado": false,
+   "atomos": [
+    {
+     "el": "C",
+     "pos": [
+      -0.661,
+      0,
+      0
+     ],
+     "central": true,
+     "pares": 0,
+     "fc": 0
+    },
+    {
+     "el": "C",
+     "pos": [
+      0.661,
+      0,
+      0
+     ],
+     "central": true,
+     "pares": 0,
+     "fc": 0
+    },
+    {
+     "el": "H",
+     "pos": [
+      -1.217,
+      0.914,
+      0
+     ],
+     "central": false,
+     "pares": 0,
+     "fc": 0
+    },
+    {
+     "el": "H",
+     "pos": [
+      -1.217,
+      -0.914,
+      0
+     ],
+     "central": false,
+     "pares": 0,
+     "fc": 0
+    },
+    {
+     "el": "H",
+     "pos": [
+      1.217,
+      0.914,
+      0
+     ],
+     "central": false,
+     "pares": 0,
+     "fc": 0
+    },
+    {
+     "el": "H",
+     "pos": [
+      1.217,
+      -0.914,
+      0
+     ],
+     "central": false,
+     "pares": 0,
+     "fc": 0
+    }
+   ],
+   "ligacoes": [
+    {
+     "a": 0,
+     "b": 1,
+     "ordem": 2
+    },
+    {
+     "a": 0,
+     "b": 2,
+     "ordem": 1
+    },
+    {
+     "a": 0,
+     "b": 3,
+     "ordem": 1
+    },
+    {
+     "a": 1,
+     "b": 4,
+     "ordem": 1
+    },
+    {
+     "a": 1,
+     "b": 5,
+     "ordem": 1
+    }
+   ],
+   "pares_isolados": [],
+   "angulos": [
+    {
+     "rotulo": "H–C–H",
+     "ideal": 120,
+     "experimental": 117.4,
+     "fonte": "CRC"
+    },
+    {
+     "rotulo": "H–C=C",
+     "ideal": 120,
+     "experimental": 121.3,
+     "fonte": "CRC"
+    }
+   ],
+   "polaridade": {
+    "polar": false,
+    "dipolo_D": 0,
+    "fonte": "CRC"
+   },
+   "ressonancia": false,
+   "lewis": {
+    "atomos2d": [
+     [
+      -0.529,
+      0
+     ],
+     [
+      0.529,
+      0
+     ],
+     [
+      -0.974,
+      0.731
+     ],
+     [
+      -0.974,
+      -0.731
+     ],
+     [
+      0.974,
+      0.731
+     ],
+     [
+      0.974,
+      -0.731
+     ]
+    ],
+    "pares": [
+     {
+      "atomo": 0,
+      "angulos": [],
+      "radical": []
+     },
+     {
+      "atomo": 1,
+      "angulos": [],
+      "radical": []
+     },
+     {
+      "atomo": 2,
+      "angulos": [],
+      "radical": []
+     },
+     {
+      "atomo": 3,
+      "angulos": [],
+      "radical": []
+     },
+     {
+      "atomo": 4,
+      "angulos": [],
+      "radical": []
+     },
+     {
+      "atomo": 5,
+      "angulos": [],
+      "radical": []
+     }
+    ],
+    "obs": null
+   },
+   "pdf": "p. 200 (12, 13; terceira regra do VSEPR)",
+   "cotidiano": "Gás que faz as frutas amadurecerem e matéria-prima do polietileno (sacolas plásticas).",
+   "detalhe": "Dois átomos centrais: cada C é tratado separadamente (regra 3). Cada C tem 3 regiões (duas simples e uma dupla), então o arranjo em volta de cada carbono é trigonal plano e a molécula toda é plana.",
+   "referencias": [
+    "AJ",
+    "CRC"
+   ]
+  },
+  {
+   "id": "becl2",
+   "formula": "BeCl₂",
+   "nome": "Cloreto de berílio (gás)",
+   "carga": 0,
+   "destaque_medio": true,
+   "multicentro": false,
+   "centros": [
+    {
+     "atomo": 0,
+     "n": 2,
+     "E": 0,
+     "radical": 0,
+     "axe": "AX₂",
+     "axeHtml": "AX<sub>2</sub>",
+     "D": 2,
+     "geo_eletronica": {
+      "id": "linear",
+      "nome": "Linear"
+     },
+     "geo_molecular": {
+      "id": "linear",
+      "nome": "Linear"
+     }
+    }
+   ],
+   "axe": "AX₂",
+   "axeHtml": "AX<sub>2</sub>",
+   "geo_eletronica": {
+    "id": "linear",
+    "nome": "Linear"
+   },
+   "geo_molecular": {
+    "id": "linear",
+    "nome": "Linear"
+   },
+   "elemento_central": "Be",
+   "n_atomos": 3,
+   "dominios": 2,
+   "pares_ligantes": 2,
+   "pares_isolados_central": 0,
+   "eletron_desemparelhado": false,
+   "atomos": [
+    {
+     "el": "Be",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "central": true,
+     "pares": 0,
+     "radical": 0,
+     "fc": 0
+    },
+    {
+     "el": "Cl",
+     "pos": [
+      -1.98,
+      0,
+      0
+     ],
+     "central": false,
+     "pares": 3,
+     "fc": 0
+    },
+    {
+     "el": "Cl",
+     "pos": [
+      1.98,
+      0,
+      0
+     ],
+     "central": false,
+     "pares": 3,
+     "fc": 0
+    }
+   ],
+   "ligacoes": [
+    {
+     "a": 0,
+     "b": 1,
+     "ordem": 1
+    },
+    {
+     "a": 0,
+     "b": 2,
+     "ordem": 1
+    }
+   ],
+   "pares_isolados": [
+    {
+     "atomo": 1,
+     "dir": [
+      -0.333,
+      0,
+      -0.943
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 1,
+     "dir": [
+      -0.333,
+      -0.817,
+      0.471
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 1,
+     "dir": [
+      -0.333,
+      0.817,
+      0.471
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 2,
+     "dir": [
+      0.333,
+      0,
+      0.943
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 2,
+     "dir": [
+      0.333,
+      -0.817,
+      -0.471
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 2,
+     "dir": [
+      0.333,
+      0.817,
+      -0.471
+     ],
+     "eletrons": 2
+    }
+   ],
+   "angulos": [
+    {
+     "rotulo": "Cl–Be–Cl",
+     "ideal": 180,
+     "experimental": 180,
+     "fonte": "AJ"
+    }
+   ],
+   "polaridade": {
+    "polar": false,
+    "dipolo_D": 0,
+    "fonte": "CRC"
+   },
+   "ressonancia": false,
+   "lewis": {
+    "atomos2d": [
+     [
+      0,
+      0
+     ],
+     [
+      -1,
+      0
+     ],
+     [
+      1,
+      0
+     ]
+    ],
+    "pares": [
+     {
+      "atomo": 0,
+      "angulos": [],
+      "radical": []
+     },
+     {
+      "atomo": 1,
+      "angulos": [
+       180,
+       270,
+       90
+      ],
+      "radical": []
+     },
+     {
+      "atomo": 2,
+      "angulos": [
+       0,
+       90,
+       270
+      ],
+      "radical": []
+     }
+    ],
+    "obs": null
+   },
+   "pdf": "p. 199 (estrutura 4)",
+   "cotidiano": "Exemplo clássico de molécula linear (na fase gasosa).",
+   "detalhe": "Só dois pares ligantes e nenhum par isolado: os átomos de Cl ficam em lados opostos do Be (180°). O berílio fica com 4 elétrons (octeto incompleto).",
+   "referencias": [
+    "AJ"
+   ]
+  },
+  {
+   "id": "pcl5",
+   "formula": "PCl₅",
+   "nome": "Pentacloreto de fósforo",
+   "carga": 0,
+   "destaque_medio": false,
+   "multicentro": false,
+   "centros": [
+    {
+     "atomo": 0,
+     "n": 5,
+     "E": 0,
+     "radical": 0,
+     "axe": "AX₅",
+     "axeHtml": "AX<sub>5</sub>",
+     "D": 5,
+     "geo_eletronica": {
+      "id": "bipiramidal_trigonal",
+      "nome": "Bipiramidal trigonal"
+     },
+     "geo_molecular": {
+      "id": "bipiramidal_trigonal",
+      "nome": "Bipiramidal trigonal"
+     }
+    }
+   ],
+   "axe": "AX₅",
+   "axeHtml": "AX<sub>5</sub>",
+   "geo_eletronica": {
+    "id": "bipiramidal_trigonal",
+    "nome": "Bipiramidal trigonal"
+   },
+   "geo_molecular": {
+    "id": "bipiramidal_trigonal",
+    "nome": "Bipiramidal trigonal"
+   },
+   "elemento_central": "P",
+   "n_atomos": 6,
+   "dominios": 5,
+   "pares_ligantes": 5,
+   "pares_isolados_central": 0,
+   "eletron_desemparelhado": false,
+   "atomos": [
+    {
+     "el": "P",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "central": true,
+     "pares": 0,
+     "radical": 0,
+     "fc": 0
+    },
+    {
+     "el": "Cl",
+     "pos": [
+      2.09,
+      0,
+      0
+     ],
+     "central": false,
+     "pares": 3,
+     "fc": 0
+    },
+    {
+     "el": "Cl",
+     "pos": [
+      -1.045,
+      0,
+      1.81
+     ],
+     "central": false,
+     "pares": 3,
+     "fc": 0
+    },
+    {
+     "el": "Cl",
+     "pos": [
+      -1.045,
+      0,
+      -1.81
+     ],
+     "central": false,
+     "pares": 3,
+     "fc": 0
+    },
+    {
+     "el": "Cl",
+     "pos": [
+      0,
+      2.09,
+      0
+     ],
+     "central": false,
+     "pares": 3,
+     "fc": 0
+    },
+    {
+     "el": "Cl",
+     "pos": [
+      0,
+      -2.09,
+      0
+     ],
+     "central": false,
+     "pares": 3,
+     "fc": 0
+    }
+   ],
+   "ligacoes": [
+    {
+     "a": 0,
+     "b": 1,
+     "ordem": 1
+    },
+    {
+     "a": 0,
+     "b": 2,
+     "ordem": 1
+    },
+    {
+     "a": 0,
+     "b": 3,
+     "ordem": 1
+    },
+    {
+     "a": 0,
+     "b": 4,
+     "ordem": 1
+    },
+    {
+     "a": 0,
+     "b": 5,
+     "ordem": 1
+    }
+   ],
+   "pares_isolados": [
+    {
+     "atomo": 1,
+     "dir": [
+      0.333,
+      0,
+      0.943
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 1,
+     "dir": [
+      0.333,
+      -0.817,
+      -0.471
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 1,
+     "dir": [
+      0.333,
+      0.817,
+      -0.471
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 2,
+     "dir": [
+      -0.983,
+      0,
+      -0.183
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 2,
+     "dir": [
+      0.242,
+      -0.817,
+      0.524
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 2,
+     "dir": [
+      0.242,
+      0.817,
+      0.524
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 3,
+     "dir": [
+      0.65,
+      0,
+      -0.76
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 3,
+     "dir": [
+      -0.575,
+      -0.817,
+      -0.053
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 3,
+     "dir": [
+      -0.575,
+      0.817,
+      -0.053
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 4,
+     "dir": [
+      0,
+      0.333,
+      -0.943
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 4,
+     "dir": [
+      -0.817,
+      0.333,
+      0.471
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 4,
+     "dir": [
+      0.817,
+      0.333,
+      0.471
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 5,
+     "dir": [
+      0,
+      -0.333,
+      0.943
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 5,
+     "dir": [
+      -0.817,
+      -0.333,
+      -0.471
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 5,
+     "dir": [
+      0.817,
+      -0.333,
+      -0.471
+     ],
+     "eletrons": 2
+    }
+   ],
+   "angulos": [
+    {
+     "rotulo": "Cl(eq)–P–Cl(eq)",
+     "ideal": 120,
+     "experimental": 120,
+     "fonte": "AJ"
+    },
+    {
+     "rotulo": "Cl(ax)–P–Cl(eq)",
+     "ideal": 90,
+     "experimental": 90,
+     "fonte": "AJ"
+    },
+    {
+     "rotulo": "Cl(ax)–P–Cl(ax)",
+     "ideal": 180,
+     "experimental": 180,
+     "fonte": "AJ"
+    }
+   ],
+   "polaridade": {
+    "polar": false,
+    "dipolo_D": 0,
+    "fonte": "CRC"
+   },
+   "ressonancia": false,
+   "lewis": {
+    "atomos2d": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      -1,
+      0
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      -0.574,
+      -0.819
+     ],
+     [
+      0.574,
+      -0.819
+     ]
+    ],
+    "pares": [
+     {
+      "atomo": 0,
+      "angulos": [],
+      "radical": []
+     },
+     {
+      "atomo": 1,
+      "angulos": [
+       90,
+       180,
+       0
+      ],
+      "radical": []
+     },
+     {
+      "atomo": 2,
+      "angulos": [
+       180,
+       270,
+       90
+      ],
+      "radical": []
+     },
+     {
+      "atomo": 3,
+      "angulos": [
+       0,
+       90,
+       270
+      ],
+      "radical": []
+     },
+     {
+      "atomo": 4,
+      "angulos": [
+       235,
+       325,
+       145
+      ],
+      "radical": []
+     },
+     {
+      "atomo": 5,
+      "angulos": [
+       305,
+       35,
+       215
+      ],
+      "radical": []
+     }
+    ],
+    "obs": null
+   },
+   "pdf": "p. 198–200 (3, 7) e Fig. 3.7",
+   "cotidiano": "Usado para preparar outros compostos de fósforo e cloro.",
+   "detalhe": "Exemplo do livro para a bipirâmide trigonal: três ângulos de ligação diferentes (120°, 90° e 180°).",
+   "referencias": [
+    "AJ"
+   ]
+  },
+  {
+   "id": "c2h2",
+   "formula": "C₂H₂",
+   "nome": "Etino (acetileno)",
+   "carga": 0,
+   "destaque_medio": true,
+   "multicentro": true,
+   "centros": [
+    {
+     "atomo": 0,
+     "n": 2,
+     "E": 0,
+     "radical": 0,
+     "axe": "AX₂",
+     "axeHtml": "AX<sub>2</sub>",
+     "D": 2,
+     "geo_eletronica": {
+      "id": "linear",
+      "nome": "Linear"
+     },
+     "geo_molecular": {
+      "id": "linear",
+      "nome": "Linear"
+     }
+    },
+    {
+     "atomo": 1,
+     "n": 2,
+     "E": 0,
+     "radical": 0,
+     "axe": "AX₂",
+     "axeHtml": "AX<sub>2</sub>",
+     "D": 2,
+     "geo_eletronica": {
+      "id": "linear",
+      "nome": "Linear"
+     },
+     "geo_molecular": {
+      "id": "linear",
+      "nome": "Linear"
+     }
+    }
+   ],
+   "axe": "AX₂ + AX₂",
+   "axeHtml": "AX<sub>2</sub> em cada C",
+   "geo_eletronica": {
+    "id": "linear",
+    "nome": "Linear em cada C"
+   },
+   "geo_molecular": {
+    "id": "linear",
+    "nome": "Linear"
+   },
+   "elemento_central": "C (dois átomos centrais)",
+   "n_atomos": 4,
+   "dominios": 2,
+   "pares_ligantes": 2,
+   "pares_isolados_central": 0,
+   "eletron_desemparelhado": false,
+   "atomos": [
+    {
+     "el": "C",
+     "pos": [
+      -0.593,
+      0,
+      0
+     ],
+     "central": true,
+     "pares": 0,
+     "fc": 0
+    },
+    {
+     "el": "C",
+     "pos": [
+      0.593,
+      0,
+      0
+     ],
+     "central": true,
+     "pares": 0,
+     "fc": 0
+    },
+    {
+     "el": "H",
+     "pos": [
+      -1.663,
+      0,
+      0
+     ],
+     "central": false,
+     "pares": 0,
+     "fc": 0
+    },
+    {
+     "el": "H",
+     "pos": [
+      1.663,
+      0,
+      0
+     ],
+     "central": false,
+     "pares": 0,
+     "fc": 0
+    }
+   ],
+   "ligacoes": [
+    {
+     "a": 0,
+     "b": 1,
+     "ordem": 3
+    },
+    {
+     "a": 0,
+     "b": 2,
+     "ordem": 1
+    },
+    {
+     "a": 1,
+     "b": 3,
+     "ordem": 1
+    }
+   ],
+   "pares_isolados": [],
+   "angulos": [
+    {
+     "rotulo": "H–C≡C",
+     "ideal": 180,
+     "experimental": 180,
+     "fonte": "AJ"
+    }
+   ],
+   "polaridade": {
+    "polar": false,
+    "dipolo_D": 0,
+    "fonte": "CRC"
+   },
+   "ressonancia": false,
+   "lewis": {
+    "atomos2d": [
+     [
+      -0.474,
+      0
+     ],
+     [
+      0.474,
+      0
+     ],
+     [
+      -1.33,
+      0
+     ],
+     [
+      1.33,
+      0
+     ]
+    ],
+    "pares": [
+     {
+      "atomo": 0,
+      "angulos": [],
+      "radical": []
+     },
+     {
+      "atomo": 1,
+      "angulos": [],
+      "radical": []
+     },
+     {
+      "atomo": 2,
+      "angulos": [],
+      "radical": []
+     },
+     {
+      "atomo": 3,
+      "angulos": [],
+      "radical": []
+     }
+    ],
+    "obs": null
+   },
+   "pdf": "p. 201 (Exemplo 3.1, estrutura 14)",
+   "cotidiano": "Combustível do maçarico oxiacetilênico, usado em solda.",
+   "detalhe": "Cada carbono tem 2 regiões (uma ligação simples com H e a tripla com o outro C): arranjo linear em volta de cada C.",
+   "referencias": [
+    "AJ"
+   ]
+  },
+  {
+   "id": "ch2o",
+   "formula": "CH₂O",
+   "nome": "Formaldeído (metanal)",
+   "carga": 0,
+   "destaque_medio": true,
+   "multicentro": false,
+   "centros": [
+    {
+     "atomo": 0,
+     "n": 3,
+     "E": 0,
+     "radical": 0,
+     "axe": "AX₃",
+     "axeHtml": "AX<sub>3</sub>",
+     "D": 3,
+     "geo_eletronica": {
+      "id": "trigonal_plana",
+      "nome": "Trigonal plana"
+     },
+     "geo_molecular": {
+      "id": "trigonal_plana",
+      "nome": "Trigonal plana"
+     }
+    }
+   ],
+   "axe": "AX₃",
+   "axeHtml": "AX<sub>3</sub>",
+   "geo_eletronica": {
+    "id": "trigonal_plana",
+    "nome": "Trigonal plana"
+   },
+   "geo_molecular": {
+    "id": "trigonal_plana",
+    "nome": "Trigonal plana"
+   },
+   "elemento_central": "C",
+   "n_atomos": 4,
+   "dominios": 3,
+   "pares_ligantes": 3,
+   "pares_isolados_central": 0,
+   "eletron_desemparelhado": false,
+   "atomos": [
+    {
+     "el": "C",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "central": true,
+     "pares": 0,
+     "radical": 0,
+     "fc": 0
+    },
+    {
+     "el": "O",
+     "pos": [
+      0,
+      1.235,
+      0
+     ],
+     "central": false,
+     "pares": 2,
+     "fc": 0
+    },
+    {
+     "el": "H",
+     "pos": [
+      -0.91,
+      -0.563,
+      0
+     ],
+     "central": false,
+     "pares": 0,
+     "fc": 0
+    },
+    {
+     "el": "H",
+     "pos": [
+      0.91,
+      -0.563,
+      0
+     ],
+     "central": false,
+     "pares": 0,
+     "fc": 0
+    }
+   ],
+   "ligacoes": [
+    {
+     "a": 0,
+     "b": 1,
+     "ordem": 2
+    },
+    {
+     "a": 0,
+     "b": 2,
+     "ordem": 1
+    },
+    {
+     "a": 0,
+     "b": 3,
+     "ordem": 1
+    }
+   ],
+   "pares_isolados": [
+    {
+     "atomo": 1,
+     "dir": [
+      0,
+      0.5,
+      -0.866
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 1,
+     "dir": [
+      0,
+      0.5,
+      0.866
+     ],
+     "eletrons": 2
+    }
+   ],
+   "angulos": [
+    {
+     "rotulo": "H–C–H",
+     "ideal": 120,
+     "experimental": 116.5,
+     "fonte": "CRC"
+    }
+   ],
+   "polaridade": {
+    "polar": true,
+    "dipolo_D": 2.33,
+    "fonte": "CRC"
+   },
+   "ressonancia": false,
+   "lewis": {
+    "atomos2d": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      -0.866,
+      -0.5
+     ],
+     [
+      0.866,
+      -0.5
+     ]
+    ],
+    "pares": [
+     {
+      "atomo": 0,
+      "angulos": [],
+      "radical": []
+     },
+     {
+      "atomo": 1,
+      "angulos": [
+       180,
+       0
+      ],
+      "radical": []
+     },
+     {
+      "atomo": 2,
+      "angulos": [],
+      "radical": []
+     },
+     {
+      "atomo": 3,
+      "angulos": [],
+      "radical": []
+     }
+    ],
+    "obs": null
+   },
+   "pdf": "p. 201 (Teste 3.1B)",
+   "cotidiano": "Em solução aquosa é o formol, usado para conservar peças anatômicas.",
+   "detalhe": "Três regiões no C (a dupla C=O conta uma vez): trigonal plana. Os ligantes são diferentes (O e H), então os dipolos não se anulam: polar.",
+   "referencias": [
+    "AJ",
+    "CRC"
+   ]
+  },
+  {
+   "id": "so3-2",
+   "formula": "SO₃²⁻",
+   "nome": "Íon sulfito",
+   "carga": -2,
+   "destaque_medio": false,
+   "multicentro": false,
+   "centros": [
+    {
+     "atomo": 0,
+     "n": 3,
+     "E": 1,
+     "radical": 0,
+     "axe": "AX₃E",
+     "axeHtml": "AX<sub>3</sub>E",
+     "D": 4,
+     "geo_eletronica": {
+      "id": "tetraedrica",
+      "nome": "Tetraédrica"
+     },
+     "geo_molecular": {
+      "id": "piramidal_trigonal",
+      "nome": "Piramidal trigonal"
+     }
+    }
+   ],
+   "axe": "AX₃E",
+   "axeHtml": "AX<sub>3</sub>E",
+   "geo_eletronica": {
+    "id": "tetraedrica",
+    "nome": "Tetraédrica"
+   },
+   "geo_molecular": {
+    "id": "piramidal_trigonal",
+    "nome": "Piramidal trigonal"
+   },
+   "elemento_central": "S",
+   "n_atomos": 4,
+   "dominios": 4,
+   "pares_ligantes": 3,
+   "pares_isolados_central": 1,
+   "eletron_desemparelhado": false,
+   "atomos": [
+    {
+     "el": "S",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "central": true,
+     "pares": 1,
+     "radical": 0,
+     "fc": 1
+    },
+    {
+     "el": "O",
+     "pos": [
+      0,
+      -0.661,
+      1.577
+     ],
+     "central": false,
+     "pares": 3,
+     "fc": -1
+    },
+    {
+     "el": "O",
+     "pos": [
+      -1.366,
+      -0.661,
+      -0.788
+     ],
+     "central": false,
+     "pares": 3,
+     "fc": -1
+    },
+    {
+     "el": "O",
+     "pos": [
+      1.366,
+      -0.661,
+      -0.788
+     ],
+     "central": false,
+     "pares": 3,
+     "fc": -1
+    }
+   ],
+   "ligacoes": [
+    {
+     "a": 0,
+     "b": 1,
+     "ordem": 1
+    },
+    {
+     "a": 0,
+     "b": 2,
+     "ordem": 1
+    },
+    {
+     "a": 0,
+     "b": 3,
+     "ordem": 1
+    }
+   ],
+   "pares_isolados": [
+    {
+     "atomo": 1,
+     "dir": [
+      -0.943,
+      -0.129,
+      0.307
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 1,
+     "dir": [
+      0.471,
+      -0.882,
+      -0.008
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 1,
+     "dir": [
+      0.471,
+      0.624,
+      0.623
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 2,
+     "dir": [
+      0.205,
+      -0.129,
+      -0.97
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 2,
+     "dir": [
+      -0.228,
+      -0.882,
+      0.412
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 2,
+     "dir": [
+      -0.775,
+      0.624,
+      0.097
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 3,
+     "dir": [
+      0.738,
+      -0.129,
+      0.663
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 3,
+     "dir": [
+      -0.243,
+      -0.882,
+      -0.404
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 3,
+     "dir": [
+      0.304,
+      0.624,
+      -0.72
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 0,
+     "dir": [
+      0,
+      1,
+      0
+     ],
+     "eletrons": 2
+    }
+   ],
+   "angulos": [
+    {
+     "rotulo": "O–S–O",
+     "ideal": 109.5,
+     "experimental": 106,
+     "fonte": "AJ"
+    }
+   ],
+   "polaridade": {
+    "polar": null,
+    "dipolo_D": null,
+    "fonte": null
+   },
+   "ressonancia": false,
+   "lewis": {
+    "atomos2d": [
+     [
+      0,
+      0
+     ],
+     [
+      -1,
+      0
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      0,
+      -1
+     ]
+    ],
+    "pares": [
+     {
+      "atomo": 0,
+      "angulos": [
+       90
+      ],
+      "radical": []
+     },
+     {
+      "atomo": 1,
+      "angulos": [
+       180,
+       270,
+       90
+      ],
+      "radical": []
+     },
+     {
+      "atomo": 2,
+      "angulos": [
+       0,
+       90,
+       270
+      ],
+      "radical": []
+     },
+     {
+      "atomo": 3,
+      "angulos": [
+       270,
+       0,
+       180
+      ],
+      "radical": []
+     }
+    ],
+    "obs": null
+   },
+   "pdf": "p. 201–203 (17, 18, 21)",
+   "cotidiano": "Sulfitos são conservantes de alimentos e bebidas.",
+   "detalhe": "Exemplo do livro para AX₃E: arranjo tetraédrico e forma de pirâmide trigonal. O ângulo medido (106°) é menor que 109,5° por causa do par isolado.",
+   "referencias": [
+    "AJ"
+   ]
+  },
+  {
+   "id": "no2",
+   "formula": "NO₂",
+   "nome": "Dióxido de nitrogênio (radical)",
+   "carga": 0,
+   "destaque_medio": false,
+   "multicentro": false,
+   "centros": [
+    {
+     "atomo": 0,
+     "n": 2,
+     "E": 0,
+     "radical": 1,
+     "axe": "AX₂E",
+     "axeHtml": "AX<sub>2</sub>E",
+     "D": 3,
+     "geo_eletronica": {
+      "id": "trigonal_plana",
+      "nome": "Trigonal plana"
+     },
+     "geo_molecular": {
+      "id": "angular",
+      "nome": "Angular"
+     }
+    }
+   ],
+   "axe": "AX₂E",
+   "axeHtml": "AX<sub>2</sub>E",
+   "geo_eletronica": {
+    "id": "trigonal_plana",
+    "nome": "Trigonal plana"
+   },
+   "geo_molecular": {
+    "id": "angular",
+    "nome": "Angular"
+   },
+   "elemento_central": "N",
+   "n_atomos": 3,
+   "dominios": 3,
+   "pares_ligantes": 2,
+   "pares_isolados_central": 0,
+   "eletron_desemparelhado": true,
+   "atomos": [
+    {
+     "el": "N",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "central": true,
+     "pares": 0,
+     "radical": 1,
+     "fc": 1
+    },
+    {
+     "el": "O",
+     "pos": [
+      -1.262,
+      -0.534,
+      0
+     ],
+     "central": false,
+     "pares": 3,
+     "fc": -1
+    },
+    {
+     "el": "O",
+     "pos": [
+      1.098,
+      -0.465,
+      0
+     ],
+     "central": false,
+     "pares": 2,
+     "fc": 0
+    }
+   ],
+   "ligacoes": [
+    {
+     "a": 0,
+     "b": 1,
+     "ordem": 1,
+     "ordem_media": 1.5
+    },
+    {
+     "a": 0,
+     "b": 2,
+     "ordem": 2,
+     "ordem_media": 1.5
+    }
+   ],
+   "pares_isolados": [
+    {
+     "atomo": 1,
+     "dir": [
+      -0.307,
+      -0.13,
+      -0.943
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 1,
+     "dir": [
+      0.011,
+      -0.882,
+      0.471
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 1,
+     "dir": [
+      -0.625,
+      0.622,
+      0.471
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 2,
+     "dir": [
+      0.46,
+      -0.195,
+      0.866
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 2,
+     "dir": [
+      0.46,
+      -0.195,
+      -0.866
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 0,
+     "dir": [
+      0,
+      1,
+      0
+     ],
+     "eletrons": 1
+    }
+   ],
+   "angulos": [
+    {
+     "rotulo": "O–N–O",
+     "ideal": 120,
+     "experimental": 134.1,
+     "fonte": "CRC"
+    }
+   ],
+   "polaridade": {
+    "polar": true,
+    "dipolo_D": 0.32,
+    "fonte": "CRC"
+   },
+   "ressonancia": true,
+   "lewis": {
+    "atomos2d": [
+     [
+      0,
+      0
+     ],
+     [
+      -1,
+      0
+     ],
+     [
+      1,
+      0
+     ]
+    ],
+    "pares": [
+     {
+      "atomo": 0,
+      "angulos": [],
+      "radical": [
+       90
+      ]
+     },
+     {
+      "atomo": 1,
+      "angulos": [
+       180,
+       270,
+       90
+      ],
+      "radical": []
+     },
+     {
+      "atomo": 2,
+      "angulos": [
+       90,
+       270
+      ],
+      "radical": []
+     }
+    ],
+    "obs": null
+   },
+   "pdf": "p. 202 (19, 20)",
+   "cotidiano": "Gás castanho da poluição urbana, formado nos motores a combustão.",
+   "detalhe": "Um elétron desemparelhado também é uma região de elétrons: o arranjo é trigonal plano e a forma é angular. Como um elétron sozinho repele menos que um par, o ângulo (≈134°) fica MAIOR que 120°.",
+   "referencias": [
+    "AJ",
+    "CRC"
+   ]
+  },
+  {
+   "id": "nf3",
+   "formula": "NF₃",
+   "nome": "Trifluoreto de nitrogênio",
+   "carga": 0,
+   "destaque_medio": false,
+   "multicentro": false,
+   "centros": [
+    {
+     "atomo": 0,
+     "n": 3,
+     "E": 1,
+     "radical": 0,
+     "axe": "AX₃E",
+     "axeHtml": "AX<sub>3</sub>E",
+     "D": 4,
+     "geo_eletronica": {
+      "id": "tetraedrica",
+      "nome": "Tetraédrica"
+     },
+     "geo_molecular": {
+      "id": "piramidal_trigonal",
+      "nome": "Piramidal trigonal"
+     }
+    }
+   ],
+   "axe": "AX₃E",
+   "axeHtml": "AX<sub>3</sub>E",
+   "geo_eletronica": {
+    "id": "tetraedrica",
+    "nome": "Tetraédrica"
+   },
+   "geo_molecular": {
+    "id": "piramidal_trigonal",
+    "nome": "Piramidal trigonal"
+   },
+   "elemento_central": "N",
+   "n_atomos": 4,
+   "dominios": 4,
+   "pares_ligantes": 3,
+   "pares_isolados_central": 1,
+   "eletron_desemparelhado": false,
+   "atomos": [
+    {
+     "el": "N",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "central": true,
+     "pares": 1,
+     "radical": 0,
+     "fc": 0
+    },
+    {
+     "el": "F",
+     "pos": [
+      0,
+      -0.562,
+      1.15
+     ],
+     "central": false,
+     "pares": 3,
+     "fc": 0
+    },
+    {
+     "el": "F",
+     "pos": [
+      -0.996,
+      -0.562,
+      -0.575
+     ],
+     "central": false,
+     "pares": 3,
+     "fc": 0
+    },
+    {
+     "el": "F",
+     "pos": [
+      0.996,
+      -0.562,
+      -0.575
+     ],
+     "central": false,
+     "pares": 3,
+     "fc": 0
+    }
+   ],
+   "ligacoes": [
+    {
+     "a": 0,
+     "b": 1,
+     "ordem": 1
+    },
+    {
+     "a": 0,
+     "b": 2,
+     "ordem": 1
+    },
+    {
+     "a": 0,
+     "b": 3,
+     "ordem": 1
+    }
+   ],
+   "pares_isolados": [
+    {
+     "atomo": 1,
+     "dir": [
+      -0.943,
+      -0.146,
+      0.3
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 1,
+     "dir": [
+      0.471,
+      -0.88,
+      -0.059
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 1,
+     "dir": [
+      0.471,
+      0.588,
+      0.658
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 2,
+     "dir": [
+      0.212,
+      -0.146,
+      -0.966
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 2,
+     "dir": [
+      -0.185,
+      -0.88,
+      0.438
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 2,
+     "dir": [
+      -0.805,
+      0.588,
+      0.079
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 3,
+     "dir": [
+      0.731,
+      -0.146,
+      0.667
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 3,
+     "dir": [
+      -0.287,
+      -0.88,
+      -0.379
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 3,
+     "dir": [
+      0.334,
+      0.588,
+      -0.737
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 0,
+     "dir": [
+      0,
+      1,
+      0
+     ],
+     "eletrons": 2
+    }
+   ],
+   "angulos": [
+    {
+     "rotulo": "F–N–F",
+     "ideal": 109.5,
+     "experimental": 102.2,
+     "fonte": "CRC"
+    }
+   ],
+   "polaridade": {
+    "polar": true,
+    "dipolo_D": 0.23,
+    "fonte": "CRC"
+   },
+   "ressonancia": false,
+   "lewis": {
+    "atomos2d": [
+     [
+      0,
+      0
+     ],
+     [
+      -1,
+      0
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      0,
+      -1
+     ]
+    ],
+    "pares": [
+     {
+      "atomo": 0,
+      "angulos": [
+       90
+      ],
+      "radical": []
+     },
+     {
+      "atomo": 1,
+      "angulos": [
+       180,
+       270,
+       90
+      ],
+      "radical": []
+     },
+     {
+      "atomo": 2,
+      "angulos": [
+       0,
+       90,
+       270
+      ],
+      "radical": []
+     },
+     {
+      "atomo": 3,
+      "angulos": [
+       270,
+       0,
+       180
+      ],
+      "radical": []
+     }
+    ],
+    "obs": null
+   },
+   "pdf": "p. 202 (Exemplo 3.2)",
+   "cotidiano": "Usado na limpeza de equipamentos da fabricação de chips.",
+   "detalhe": "Mesma fórmula VSEPR da amônia (AX₃E): pirâmide trigonal. O momento de dipolo é pequeno porque o par isolado e as ligações N–F puxam a densidade eletrônica em sentidos opostos.",
+   "referencias": [
+    "AJ",
+    "CRC"
+   ]
+  },
+  {
+   "id": "if5",
+   "formula": "IF₅",
+   "nome": "Pentafluoreto de iodo",
+   "carga": 0,
+   "destaque_medio": false,
+   "multicentro": false,
+   "centros": [
+    {
+     "atomo": 0,
+     "n": 5,
+     "E": 1,
+     "radical": 0,
+     "axe": "AX₅E",
+     "axeHtml": "AX<sub>5</sub>E",
+     "D": 6,
+     "geo_eletronica": {
+      "id": "octaedrica",
+      "nome": "Octaédrica"
+     },
+     "geo_molecular": {
+      "id": "piramidal_quadrada",
+      "nome": "Piramidal quadrada"
+     }
+    }
+   ],
+   "axe": "AX₅E",
+   "axeHtml": "AX<sub>5</sub>E",
+   "geo_eletronica": {
+    "id": "octaedrica",
+    "nome": "Octaédrica"
+   },
+   "geo_molecular": {
+    "id": "piramidal_quadrada",
+    "nome": "Piramidal quadrada"
+   },
+   "elemento_central": "I",
+   "n_atomos": 6,
+   "dominios": 6,
+   "pares_ligantes": 5,
+   "pares_isolados_central": 1,
+   "eletron_desemparelhado": false,
+   "atomos": [
+    {
+     "el": "I",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "central": true,
+     "pares": 1,
+     "radical": 0,
+     "fc": 0
+    },
+    {
+     "el": "F",
+     "pos": [
+      0,
+      1.96,
+      0
+     ],
+     "central": false,
+     "pares": 3,
+     "fc": 0
+    },
+    {
+     "el": "F",
+     "pos": [
+      1.94,
+      0.276,
+      0
+     ],
+     "central": false,
+     "pares": 3,
+     "fc": 0
+    },
+    {
+     "el": "F",
+     "pos": [
+      0,
+      0.276,
+      1.94
+     ],
+     "central": false,
+     "pares": 3,
+     "fc": 0
+    },
+    {
+     "el": "F",
+     "pos": [
+      -1.94,
+      0.276,
+      0
+     ],
+     "central": false,
+     "pares": 3,
+     "fc": 0
+    },
+    {
+     "el": "F",
+     "pos": [
+      0,
+      0.276,
+      -1.94
+     ],
+     "central": false,
+     "pares": 3,
+     "fc": 0
+    }
+   ],
+   "ligacoes": [
+    {
+     "a": 0,
+     "b": 1,
+     "ordem": 1
+    },
+    {
+     "a": 0,
+     "b": 2,
+     "ordem": 1
+    },
+    {
+     "a": 0,
+     "b": 3,
+     "ordem": 1
+    },
+    {
+     "a": 0,
+     "b": 4,
+     "ordem": 1
+    },
+    {
+     "a": 0,
+     "b": 5,
+     "ordem": 1
+    }
+   ],
+   "pares_isolados": [
+    {
+     "atomo": 1,
+     "dir": [
+      0,
+      0.333,
+      -0.943
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 1,
+     "dir": [
+      -0.817,
+      0.333,
+      0.471
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 1,
+     "dir": [
+      0.817,
+      0.333,
+      0.471
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 2,
+     "dir": [
+      0.33,
+      0.047,
+      0.943
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 2,
+     "dir": [
+      0.445,
+      -0.761,
+      -0.471
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 2,
+     "dir": [
+      0.215,
+      0.855,
+      -0.471
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 3,
+     "dir": [
+      -0.943,
+      0.047,
+      0.33
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 3,
+     "dir": [
+      0.471,
+      -0.761,
+      0.445
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 3,
+     "dir": [
+      0.471,
+      0.855,
+      0.215
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 4,
+     "dir": [
+      -0.33,
+      0.047,
+      -0.943
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 4,
+     "dir": [
+      -0.445,
+      -0.761,
+      0.471
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 4,
+     "dir": [
+      -0.215,
+      0.855,
+      0.471
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 5,
+     "dir": [
+      0.943,
+      0.047,
+      -0.33
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 5,
+     "dir": [
+      -0.471,
+      -0.761,
+      -0.445
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 5,
+     "dir": [
+      -0.471,
+      0.855,
+      -0.215
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 0,
+     "dir": [
+      0,
+      -1,
+      0
+     ],
+     "eletrons": 2
+    }
+   ],
+   "angulos": [
+    {
+     "rotulo": "F(ax)–I–F(base)",
+     "ideal": 90,
+     "experimental": 81.9,
+     "fonte": "CRC"
+    }
+   ],
+   "polaridade": {
+    "polar": true,
+    "dipolo_D": 2.18,
+    "fonte": "CRC"
+   },
+   "ressonancia": false,
+   "lewis": {
+    "atomos2d": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      -1,
+      0
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      -0.819,
+      -0.574
+     ],
+     [
+      0.819,
+      -0.574
+     ]
+    ],
+    "pares": [
+     {
+      "atomo": 0,
+      "angulos": [
+       270
+      ],
+      "radical": []
+     },
+     {
+      "atomo": 1,
+      "angulos": [
+       90,
+       180,
+       0
+      ],
+      "radical": []
+     },
+     {
+      "atomo": 2,
+      "angulos": [
+       180,
+       270,
+       90
+      ],
+      "radical": []
+     },
+     {
+      "atomo": 3,
+      "angulos": [
+       0,
+       90,
+       270
+      ],
+      "radical": []
+     },
+     {
+      "atomo": 4,
+      "angulos": [
+       215,
+       305,
+       125
+      ],
+      "radical": []
+     },
+     {
+      "atomo": 5,
+      "angulos": [
+       325,
+       55,
+       235
+      ],
+      "radical": []
+     }
+    ],
+    "obs": null
+   },
+   "pdf": "p. 202 (Teste 3.2A) e Fig. 3.7",
+   "cotidiano": "Composto inter-halogênio usado como agente fluorante.",
+   "detalhe": "Seis regiões (octaedro) e um par isolado: os cinco F formam uma pirâmide de base quadrada. Os F da base se inclinam para longe do par isolado (ângulo menor que 90°).",
+   "referencias": [
+    "AJ",
+    "CRC"
+   ]
+  },
+  {
+   "id": "clo2-",
+   "formula": "ClO₂⁻",
+   "nome": "Íon clorito",
+   "carga": -1,
+   "destaque_medio": false,
+   "multicentro": false,
+   "centros": [
+    {
+     "atomo": 0,
+     "n": 2,
+     "E": 2,
+     "radical": 0,
+     "axe": "AX₂E₂",
+     "axeHtml": "AX<sub>2</sub>E<sub>2</sub>",
+     "D": 4,
+     "geo_eletronica": {
+      "id": "tetraedrica",
+      "nome": "Tetraédrica"
+     },
+     "geo_molecular": {
+      "id": "angular",
+      "nome": "Angular"
+     }
+    }
+   ],
+   "axe": "AX₂E₂",
+   "axeHtml": "AX<sub>2</sub>E<sub>2</sub>",
+   "geo_eletronica": {
+    "id": "tetraedrica",
+    "nome": "Tetraédrica"
+   },
+   "geo_molecular": {
+    "id": "angular",
+    "nome": "Angular"
+   },
+   "elemento_central": "Cl",
+   "n_atomos": 3,
+   "dominios": 4,
+   "pares_ligantes": 2,
+   "pares_isolados_central": 2,
+   "eletron_desemparelhado": false,
+   "atomos": [
+    {
+     "el": "Cl",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "central": true,
+     "pares": 2,
+     "radical": 0,
+     "fc": 1
+    },
+    {
+     "el": "O",
+     "pos": [
+      -1.372,
+      -0.56,
+      -0.792
+     ],
+     "central": false,
+     "pares": 3,
+     "fc": -1
+    },
+    {
+     "el": "O",
+     "pos": [
+      1.372,
+      -0.56,
+      -0.792
+     ],
+     "central": false,
+     "pares": 3,
+     "fc": -1
+    }
+   ],
+   "ligacoes": [
+    {
+     "a": 0,
+     "b": 1,
+     "ordem": 1
+    },
+    {
+     "a": 0,
+     "b": 2,
+     "ordem": 1
+    }
+   ],
+   "pares_isolados": [
+    {
+     "atomo": 1,
+     "dir": [
+      0.199,
+      -0.111,
+      -0.974
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 1,
+     "dir": [
+      -0.272,
+      -0.881,
+      0.387
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 1,
+     "dir": [
+      -0.744,
+      0.659,
+      0.115
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 2,
+     "dir": [
+      0.744,
+      -0.111,
+      0.659
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 2,
+     "dir": [
+      -0.199,
+      -0.881,
+      -0.429
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 2,
+     "dir": [
+      0.272,
+      0.659,
+      -0.701
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 0,
+     "dir": [
+      0,
+      1,
+      0
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 0,
+     "dir": [
+      0,
+      -0.333,
+      0.943
+     ],
+     "eletrons": 2
+    }
+   ],
+   "angulos": [
+    {
+     "rotulo": "O–Cl–O",
+     "ideal": 109.5,
+     "experimental": null,
+     "fonte": null
+    }
+   ],
+   "polaridade": {
+    "polar": null,
+    "dipolo_D": null,
+    "fonte": null
+   },
+   "ressonancia": false,
+   "lewis": {
+    "atomos2d": [
+     [
+      0,
+      0
+     ],
+     [
+      -1,
+      0
+     ],
+     [
+      1,
+      0
+     ]
+    ],
+    "pares": [
+     {
+      "atomo": 0,
+      "angulos": [
+       90,
+       270
+      ],
+      "radical": []
+     },
+     {
+      "atomo": 1,
+      "angulos": [
+       180,
+       270,
+       90
+      ],
+      "radical": []
+     },
+     {
+      "atomo": 2,
+      "angulos": [
+       0,
+       90,
+       270
+      ],
+      "radical": []
+     }
+    ],
+    "obs": "Estrutura com octeto (cargas formais). Estruturas com camada expandida também levam a AX₂E₂."
+   },
+   "pdf": "p. 203 (Teste 3.3B)",
+   "cotidiano": "O clorito de sódio é usado no tratamento de água e no branqueamento.",
+   "detalhe": "AX₂E₂, como a água: arranjo tetraédrico e forma angular.",
+   "referencias": [
+    "AJ"
+   ]
+  },
+  {
+   "id": "if4+",
+   "formula": "IF₄⁺",
+   "nome": "Cátion tetrafluoroiodo(V)",
+   "carga": 1,
+   "destaque_medio": false,
+   "multicentro": false,
+   "centros": [
+    {
+     "atomo": 0,
+     "n": 4,
+     "E": 1,
+     "radical": 0,
+     "axe": "AX₄E",
+     "axeHtml": "AX<sub>4</sub>E",
+     "D": 5,
+     "geo_eletronica": {
+      "id": "bipiramidal_trigonal",
+      "nome": "Bipiramidal trigonal"
+     },
+     "geo_molecular": {
+      "id": "gangorra",
+      "nome": "Gangorra"
+     }
+    }
+   ],
+   "axe": "AX₄E",
+   "axeHtml": "AX<sub>4</sub>E",
+   "geo_eletronica": {
+    "id": "bipiramidal_trigonal",
+    "nome": "Bipiramidal trigonal"
+   },
+   "geo_molecular": {
+    "id": "gangorra",
+    "nome": "Gangorra"
+   },
+   "elemento_central": "I",
+   "n_atomos": 5,
+   "dominios": 5,
+   "pares_ligantes": 4,
+   "pares_isolados_central": 1,
+   "eletron_desemparelhado": false,
+   "atomos": [
+    {
+     "el": "I",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "central": true,
+     "pares": 1,
+     "radical": 0,
+     "fc": 1
+    },
+    {
+     "el": "F",
+     "pos": [
+      -0.98,
+      0,
+      1.697
+     ],
+     "central": false,
+     "pares": 3,
+     "fc": 0
+    },
+    {
+     "el": "F",
+     "pos": [
+      -0.98,
+      0,
+      -1.697
+     ],
+     "central": false,
+     "pares": 3,
+     "fc": 0
+    },
+    {
+     "el": "F",
+     "pos": [
+      0,
+      1.96,
+      0
+     ],
+     "central": false,
+     "pares": 3,
+     "fc": 0
+    },
+    {
+     "el": "F",
+     "pos": [
+      0,
+      -1.96,
+      0
+     ],
+     "central": false,
+     "pares": 3,
+     "fc": 0
+    }
+   ],
+   "ligacoes": [
+    {
+     "a": 0,
+     "b": 1,
+     "ordem": 1
+    },
+    {
+     "a": 0,
+     "b": 2,
+     "ordem": 1
+    },
+    {
+     "a": 0,
+     "b": 3,
+     "ordem": 1
+    },
+    {
+     "a": 0,
+     "b": 4,
+     "ordem": 1
+    }
+   ],
+   "pares_isolados": [
+    {
+     "atomo": 1,
+     "dir": [
+      -0.983,
+      0,
+      -0.183
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 1,
+     "dir": [
+      0.242,
+      -0.817,
+      0.524
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 1,
+     "dir": [
+      0.242,
+      0.817,
+      0.524
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 2,
+     "dir": [
+      0.65,
+      0,
+      -0.76
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 2,
+     "dir": [
+      -0.575,
+      -0.817,
+      -0.053
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 2,
+     "dir": [
+      -0.575,
+      0.817,
+      -0.053
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 3,
+     "dir": [
+      0,
+      0.333,
+      -0.943
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 3,
+     "dir": [
+      -0.817,
+      0.333,
+      0.471
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 3,
+     "dir": [
+      0.817,
+      0.333,
+      0.471
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 4,
+     "dir": [
+      0,
+      -0.333,
+      0.943
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 4,
+     "dir": [
+      -0.817,
+      -0.333,
+      -0.471
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 4,
+     "dir": [
+      0.817,
+      -0.333,
+      -0.471
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 0,
+     "dir": [
+      1,
+      0,
+      0
+     ],
+     "eletrons": 2
+    }
+   ],
+   "angulos": [
+    {
+     "rotulo": "F(ax)–I–F(ax)",
+     "ideal": 180,
+     "experimental": null,
+     "fonte": null
+    },
+    {
+     "rotulo": "F(eq)–I–F(eq)",
+     "ideal": 120,
+     "experimental": null,
+     "fonte": null
+    }
+   ],
+   "polaridade": {
+    "polar": null,
+    "dipolo_D": null,
+    "fonte": null
+   },
+   "ressonancia": false,
+   "lewis": {
+    "atomos2d": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      -1
+     ],
+     [
+      0.866,
+      0.5
+     ],
+     [
+      0.866,
+      -0.5
+     ]
+    ],
+    "pares": [
+     {
+      "atomo": 0,
+      "angulos": [
+       180
+      ],
+      "radical": []
+     },
+     {
+      "atomo": 1,
+      "angulos": [
+       90,
+       180,
+       0
+      ],
+      "radical": []
+     },
+     {
+      "atomo": 2,
+      "angulos": [
+       270,
+       0,
+       180
+      ],
+      "radical": []
+     },
+     {
+      "atomo": 3,
+      "angulos": [
+       30,
+       120,
+       300
+      ],
+      "radical": []
+     },
+     {
+      "atomo": 4,
+      "angulos": [
+       330,
+       60,
+       240
+      ],
+      "radical": []
+     }
+    ],
+    "obs": null
+   },
+   "pdf": "p. 203 (exemplo de AX₄E)",
+   "cotidiano": "Espécie estudada em química dos halogênios.",
+   "detalhe": "Mesmo caso do SF₄: o par isolado fica no equador e a forma é de gangorra.",
+   "referencias": [
+    "AJ"
+   ]
+  },
+  {
+   "id": "asf5",
+   "formula": "AsF₅",
+   "nome": "Pentafluoreto de arsênio",
+   "carga": 0,
+   "destaque_medio": false,
+   "multicentro": false,
+   "centros": [
+    {
+     "atomo": 0,
+     "n": 5,
+     "E": 0,
+     "radical": 0,
+     "axe": "AX₅",
+     "axeHtml": "AX<sub>5</sub>",
+     "D": 5,
+     "geo_eletronica": {
+      "id": "bipiramidal_trigonal",
+      "nome": "Bipiramidal trigonal"
+     },
+     "geo_molecular": {
+      "id": "bipiramidal_trigonal",
+      "nome": "Bipiramidal trigonal"
+     }
+    }
+   ],
+   "axe": "AX₅",
+   "axeHtml": "AX<sub>5</sub>",
+   "geo_eletronica": {
+    "id": "bipiramidal_trigonal",
+    "nome": "Bipiramidal trigonal"
+   },
+   "geo_molecular": {
+    "id": "bipiramidal_trigonal",
+    "nome": "Bipiramidal trigonal"
+   },
+   "elemento_central": "As",
+   "n_atomos": 6,
+   "dominios": 5,
+   "pares_ligantes": 5,
+   "pares_isolados_central": 0,
+   "eletron_desemparelhado": false,
+   "atomos": [
+    {
+     "el": "As",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "central": true,
+     "pares": 0,
+     "radical": 0,
+     "fc": 0
+    },
+    {
+     "el": "F",
+     "pos": [
+      1.76,
+      0,
+      0
+     ],
+     "central": false,
+     "pares": 3,
+     "fc": 0
+    },
+    {
+     "el": "F",
+     "pos": [
+      -0.88,
+      0,
+      1.524
+     ],
+     "central": false,
+     "pares": 3,
+     "fc": 0
+    },
+    {
+     "el": "F",
+     "pos": [
+      -0.88,
+      0,
+      -1.524
+     ],
+     "central": false,
+     "pares": 3,
+     "fc": 0
+    },
+    {
+     "el": "F",
+     "pos": [
+      0,
+      1.76,
+      0
+     ],
+     "central": false,
+     "pares": 3,
+     "fc": 0
+    },
+    {
+     "el": "F",
+     "pos": [
+      0,
+      -1.76,
+      0
+     ],
+     "central": false,
+     "pares": 3,
+     "fc": 0
+    }
+   ],
+   "ligacoes": [
+    {
+     "a": 0,
+     "b": 1,
+     "ordem": 1
+    },
+    {
+     "a": 0,
+     "b": 2,
+     "ordem": 1
+    },
+    {
+     "a": 0,
+     "b": 3,
+     "ordem": 1
+    },
+    {
+     "a": 0,
+     "b": 4,
+     "ordem": 1
+    },
+    {
+     "a": 0,
+     "b": 5,
+     "ordem": 1
+    }
+   ],
+   "pares_isolados": [
+    {
+     "atomo": 1,
+     "dir": [
+      0.333,
+      0,
+      0.943
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 1,
+     "dir": [
+      0.333,
+      -0.817,
+      -0.471
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 1,
+     "dir": [
+      0.333,
+      0.817,
+      -0.471
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 2,
+     "dir": [
+      -0.983,
+      0,
+      -0.183
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 2,
+     "dir": [
+      0.242,
+      -0.817,
+      0.524
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 2,
+     "dir": [
+      0.242,
+      0.817,
+      0.524
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 3,
+     "dir": [
+      0.65,
+      0,
+      -0.76
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 3,
+     "dir": [
+      -0.575,
+      -0.817,
+      -0.053
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 3,
+     "dir": [
+      -0.575,
+      0.817,
+      -0.053
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 4,
+     "dir": [
+      0,
+      0.333,
+      -0.943
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 4,
+     "dir": [
+      -0.817,
+      0.333,
+      0.471
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 4,
+     "dir": [
+      0.817,
+      0.333,
+      0.471
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 5,
+     "dir": [
+      0,
+      -0.333,
+      0.943
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 5,
+     "dir": [
+      -0.817,
+      -0.333,
+      -0.471
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 5,
+     "dir": [
+      0.817,
+      -0.333,
+      -0.471
+     ],
+     "eletrons": 2
+    }
+   ],
+   "angulos": [
+    {
+     "rotulo": "F(eq)–As–F(eq)",
+     "ideal": 120,
+     "experimental": 120,
+     "fonte": "HS"
+    },
+    {
+     "rotulo": "F(ax)–As–F(eq)",
+     "ideal": 90,
+     "experimental": 90,
+     "fonte": "HS"
+    }
+   ],
+   "polaridade": {
+    "polar": false,
+    "dipolo_D": 0,
+    "fonte": "CRC"
+   },
+   "ressonancia": false,
+   "lewis": {
+    "atomos2d": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      -1,
+      0
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      -0.574,
+      -0.819
+     ],
+     [
+      0.574,
+      -0.819
+     ]
+    ],
+    "pares": [
+     {
+      "atomo": 0,
+      "angulos": [],
+      "radical": []
+     },
+     {
+      "atomo": 1,
+      "angulos": [
+       90,
+       180,
+       0
+      ],
+      "radical": []
+     },
+     {
+      "atomo": 2,
+      "angulos": [
+       180,
+       270,
+       90
+      ],
+      "radical": []
+     },
+     {
+      "atomo": 3,
+      "angulos": [
+       0,
+       90,
+       270
+      ],
+      "radical": []
+     },
+     {
+      "atomo": 4,
+      "angulos": [
+       235,
+       325,
+       145
+      ],
+      "radical": []
+     },
+     {
+      "atomo": 5,
+      "angulos": [
+       305,
+       35,
+       215
+      ],
+      "radical": []
+     }
+    ],
+    "obs": null
+   },
+   "pdf": "p. 201 (Teste 3.1A)",
+   "cotidiano": "Ácido de Lewis forte usado em síntese.",
+   "detalhe": "AX₅: bipirâmide trigonal, como PCl₅.",
+   "referencias": [
+    "AJ",
+    "HS"
+   ]
+  },
+  {
+   "id": "ccl4",
+   "formula": "CCl₄",
+   "nome": "Tetracloreto de carbono (tetraclorometano)",
+   "carga": 0,
+   "destaque_medio": true,
+   "multicentro": false,
+   "centros": [
+    {
+     "atomo": 0,
+     "n": 4,
+     "E": 0,
+     "radical": 0,
+     "axe": "AX₄",
+     "axeHtml": "AX<sub>4</sub>",
+     "D": 4,
+     "geo_eletronica": {
+      "id": "tetraedrica",
+      "nome": "Tetraédrica"
+     },
+     "geo_molecular": {
+      "id": "tetraedrica",
+      "nome": "Tetraédrica"
+     }
+    }
+   ],
+   "axe": "AX₄",
+   "axeHtml": "AX<sub>4</sub>",
+   "geo_eletronica": {
+    "id": "tetraedrica",
+    "nome": "Tetraédrica"
+   },
+   "geo_molecular": {
+    "id": "tetraedrica",
+    "nome": "Tetraédrica"
+   },
+   "elemento_central": "C",
+   "n_atomos": 5,
+   "dominios": 4,
+   "pares_ligantes": 4,
+   "pares_isolados_central": 0,
+   "eletron_desemparelhado": false,
+   "atomos": [
+    {
+     "el": "C",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "central": true,
+     "pares": 0,
+     "radical": 0,
+     "fc": 0
+    },
+    {
+     "el": "Cl",
+     "pos": [
+      0,
+      1.78,
+      0
+     ],
+     "central": false,
+     "pares": 3,
+     "fc": 0
+    },
+    {
+     "el": "Cl",
+     "pos": [
+      0,
+      -0.593,
+      1.678
+     ],
+     "central": false,
+     "pares": 3,
+     "fc": 0
+    },
+    {
+     "el": "Cl",
+     "pos": [
+      -1.453,
+      -0.593,
+      -0.839
+     ],
+     "central": false,
+     "pares": 3,
+     "fc": 0
+    },
+    {
+     "el": "Cl",
+     "pos": [
+      1.453,
+      -0.593,
+      -0.839
+     ],
+     "central": false,
+     "pares": 3,
+     "fc": 0
+    }
+   ],
+   "ligacoes": [
+    {
+     "a": 0,
+     "b": 1,
+     "ordem": 1
+    },
+    {
+     "a": 0,
+     "b": 2,
+     "ordem": 1
+    },
+    {
+     "a": 0,
+     "b": 3,
+     "ordem": 1
+    },
+    {
+     "a": 0,
+     "b": 4,
+     "ordem": 1
+    }
+   ],
+   "pares_isolados": [
+    {
+     "atomo": 1,
+     "dir": [
+      0,
+      0.333,
+      -0.943
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 1,
+     "dir": [
+      -0.817,
+      0.333,
+      0.471
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 1,
+     "dir": [
+      0.817,
+      0.333,
+      0.471
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 2,
+     "dir": [
+      -0.943,
+      -0.111,
+      0.314
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 2,
+     "dir": [
+      0.471,
+      -0.881,
+      0.042
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 2,
+     "dir": [
+      0.471,
+      0.659,
+      0.586
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 3,
+     "dir": [
+      0.199,
+      -0.111,
+      -0.974
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 3,
+     "dir": [
+      -0.272,
+      -0.881,
+      0.387
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 3,
+     "dir": [
+      -0.744,
+      0.659,
+      0.115
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 4,
+     "dir": [
+      0.744,
+      -0.111,
+      0.659
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 4,
+     "dir": [
+      -0.199,
+      -0.881,
+      -0.429
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 4,
+     "dir": [
+      0.272,
+      0.659,
+      -0.701
+     ],
+     "eletrons": 2
+    }
+   ],
+   "angulos": [
+    {
+     "rotulo": "Cl–C–Cl",
+     "ideal": 109.5,
+     "experimental": 109.5,
+     "fonte": "CRC"
+    }
+   ],
+   "polaridade": {
+    "polar": false,
+    "dipolo_D": 0,
+    "fonte": "CRC"
+   },
+   "ressonancia": false,
+   "lewis": {
+    "atomos2d": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      -1,
+      0
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      0,
+      -1
+     ]
+    ],
+    "pares": [
+     {
+      "atomo": 0,
+      "angulos": [],
+      "radical": []
+     },
+     {
+      "atomo": 1,
+      "angulos": [
+       90,
+       180,
+       0
+      ],
+      "radical": []
+     },
+     {
+      "atomo": 2,
+      "angulos": [
+       180,
+       270,
+       90
+      ],
+      "radical": []
+     },
+     {
+      "atomo": 3,
+      "angulos": [
+       0,
+       90,
+       270
+      ],
+      "radical": []
+     },
+     {
+      "atomo": 4,
+      "angulos": [
+       270,
+       0,
+       180
+      ],
+      "radical": []
+     }
+    ],
+    "obs": null
+   },
+   "pdf": "p. 206 (31)",
+   "cotidiano": "Já foi solvente e extintor de incêndio; hoje é proibido por ser tóxico e danificar a camada de ozônio.",
+   "detalhe": "Quatro ligações C–Cl polares, arranjadas de forma simétrica: a soma vetorial dos dipolos é zero e a molécula é apolar.",
+   "referencias": [
+    "AJ",
+    "CRC"
+   ]
+  },
+  {
+   "id": "chcl3",
+   "formula": "CHCl₃",
+   "nome": "Clorofórmio (triclorometano)",
+   "carga": 0,
+   "destaque_medio": true,
+   "multicentro": false,
+   "centros": [
+    {
+     "atomo": 0,
+     "n": 4,
+     "E": 0,
+     "radical": 0,
+     "axe": "AX₄",
+     "axeHtml": "AX<sub>4</sub>",
+     "D": 4,
+     "geo_eletronica": {
+      "id": "tetraedrica",
+      "nome": "Tetraédrica"
+     },
+     "geo_molecular": {
+      "id": "tetraedrica",
+      "nome": "Tetraédrica"
+     }
+    }
+   ],
+   "axe": "AX₄",
+   "axeHtml": "AX<sub>4</sub>",
+   "geo_eletronica": {
+    "id": "tetraedrica",
+    "nome": "Tetraédrica"
+   },
+   "geo_molecular": {
+    "id": "tetraedrica",
+    "nome": "Tetraédrica"
+   },
+   "elemento_central": "C",
+   "n_atomos": 5,
+   "dominios": 4,
+   "pares_ligantes": 4,
+   "pares_isolados_central": 0,
+   "eletron_desemparelhado": false,
+   "atomos": [
+    {
+     "el": "C",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "central": true,
+     "pares": 0,
+     "radical": 0,
+     "fc": 0
+    },
+    {
+     "el": "H",
+     "pos": [
+      0,
+      1.07,
+      0
+     ],
+     "central": false,
+     "pares": 0,
+     "fc": 0
+    },
+    {
+     "el": "Cl",
+     "pos": [
+      0,
+      -0.537,
+      1.697
+     ],
+     "central": false,
+     "pares": 3,
+     "fc": 0
+    },
+    {
+     "el": "Cl",
+     "pos": [
+      -1.47,
+      -0.537,
+      -0.848
+     ],
+     "central": false,
+     "pares": 3,
+     "fc": 0
+    },
+    {
+     "el": "Cl",
+     "pos": [
+      1.47,
+      -0.537,
+      -0.848
+     ],
+     "central": false,
+     "pares": 3,
+     "fc": 0
+    }
+   ],
+   "ligacoes": [
+    {
+     "a": 0,
+     "b": 1,
+     "ordem": 1
+    },
+    {
+     "a": 0,
+     "b": 2,
+     "ordem": 1
+    },
+    {
+     "a": 0,
+     "b": 3,
+     "ordem": 1
+    },
+    {
+     "a": 0,
+     "b": 4,
+     "ordem": 1
+    }
+   ],
+   "pares_isolados": [
+    {
+     "atomo": 2,
+     "dir": [
+      -0.943,
+      -0.101,
+      0.318
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 2,
+     "dir": [
+      0.471,
+      -0.879,
+      0.071
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 2,
+     "dir": [
+      0.471,
+      0.678,
+      0.564
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 3,
+     "dir": [
+      0.196,
+      -0.101,
+      -0.975
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 3,
+     "dir": [
+      -0.297,
+      -0.879,
+      0.373
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 3,
+     "dir": [
+      -0.724,
+      0.678,
+      0.126
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 4,
+     "dir": [
+      0.747,
+      -0.101,
+      0.658
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 4,
+     "dir": [
+      -0.174,
+      -0.879,
+      -0.444
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 4,
+     "dir": [
+      0.253,
+      0.678,
+      -0.69
+     ],
+     "eletrons": 2
+    }
+   ],
+   "angulos": [
+    {
+     "rotulo": "Cl–C–Cl",
+     "ideal": 109.5,
+     "experimental": 111.3,
+     "fonte": "CRC"
+    }
+   ],
+   "polaridade": {
+    "polar": true,
+    "dipolo_D": 1.04,
+    "fonte": "CRC"
+   },
+   "ressonancia": false,
+   "lewis": {
+    "atomos2d": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      -1,
+      0
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      0,
+      -1
+     ]
+    ],
+    "pares": [
+     {
+      "atomo": 0,
+      "angulos": [],
+      "radical": []
+     },
+     {
+      "atomo": 1,
+      "angulos": [],
+      "radical": []
+     },
+     {
+      "atomo": 2,
+      "angulos": [
+       180,
+       270,
+       90
+      ],
+      "radical": []
+     },
+     {
+      "atomo": 3,
+      "angulos": [
+       0,
+       90,
+       270
+      ],
+      "radical": []
+     },
+     {
+      "atomo": 4,
+      "angulos": [
+       270,
+       0,
+       180
+      ],
+      "radical": []
+     }
+    ],
+    "obs": null
+   },
+   "pdf": "p. 206 (32)",
+   "cotidiano": "Foi usado como anestésico no século XIX; hoje é solvente de laboratório.",
+   "detalhe": "Também é tetraédrico, mas um dos átomos ligados é diferente (H): os dipolos não se cancelam e a molécula é polar.",
+   "referencias": [
+    "AJ",
+    "CRC"
+   ]
+  },
+  {
+   "id": "ch3cl",
+   "formula": "CH₃Cl",
+   "nome": "Clorometano",
+   "carga": 0,
+   "destaque_medio": false,
+   "multicentro": false,
+   "centros": [
+    {
+     "atomo": 0,
+     "n": 4,
+     "E": 0,
+     "radical": 0,
+     "axe": "AX₄",
+     "axeHtml": "AX<sub>4</sub>",
+     "D": 4,
+     "geo_eletronica": {
+      "id": "tetraedrica",
+      "nome": "Tetraédrica"
+     },
+     "geo_molecular": {
+      "id": "tetraedrica",
+      "nome": "Tetraédrica"
+     }
+    }
+   ],
+   "axe": "AX₄",
+   "axeHtml": "AX<sub>4</sub>",
+   "geo_eletronica": {
+    "id": "tetraedrica",
+    "nome": "Tetraédrica"
+   },
+   "geo_molecular": {
+    "id": "tetraedrica",
+    "nome": "Tetraédrica"
+   },
+   "elemento_central": "C",
+   "n_atomos": 5,
+   "dominios": 4,
+   "pares_ligantes": 4,
+   "pares_isolados_central": 0,
+   "eletron_desemparelhado": false,
+   "atomos": [
+    {
+     "el": "C",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "central": true,
+     "pares": 0,
+     "radical": 0,
+     "fc": 0
+    },
+    {
+     "el": "Cl",
+     "pos": [
+      0,
+      1.78,
+      0
+     ],
+     "central": false,
+     "pares": 3,
+     "fc": 0
+    },
+    {
+     "el": "H",
+     "pos": [
+      0,
+      -0.357,
+      1.009
+     ],
+     "central": false,
+     "pares": 0,
+     "fc": 0
+    },
+    {
+     "el": "H",
+     "pos": [
+      -0.874,
+      -0.357,
+      -0.504
+     ],
+     "central": false,
+     "pares": 0,
+     "fc": 0
+    },
+    {
+     "el": "H",
+     "pos": [
+      0.874,
+      -0.357,
+      -0.504
+     ],
+     "central": false,
+     "pares": 0,
+     "fc": 0
+    }
+   ],
+   "ligacoes": [
+    {
+     "a": 0,
+     "b": 1,
+     "ordem": 1
+    },
+    {
+     "a": 0,
+     "b": 2,
+     "ordem": 1
+    },
+    {
+     "a": 0,
+     "b": 3,
+     "ordem": 1
+    },
+    {
+     "a": 0,
+     "b": 4,
+     "ordem": 1
+    }
+   ],
+   "pares_isolados": [
+    {
+     "atomo": 1,
+     "dir": [
+      0,
+      0.333,
+      -0.943
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 1,
+     "dir": [
+      -0.817,
+      0.333,
+      0.471
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 1,
+     "dir": [
+      0.817,
+      0.333,
+      0.471
+     ],
+     "eletrons": 2
+    }
+   ],
+   "angulos": [
+    {
+     "rotulo": "H–C–Cl",
+     "ideal": 109.5,
+     "experimental": null,
+     "fonte": null
+    }
+   ],
+   "polaridade": {
+    "polar": true,
+    "dipolo_D": 1.89,
+    "fonte": "CRC"
+   },
+   "ressonancia": false,
+   "lewis": {
+    "atomos2d": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      -1,
+      0
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      0,
+      -1
+     ]
+    ],
+    "pares": [
+     {
+      "atomo": 0,
+      "angulos": [],
+      "radical": []
+     },
+     {
+      "atomo": 1,
+      "angulos": [
+       90,
+       180,
+       0
+      ],
+      "radical": []
+     },
+     {
+      "atomo": 2,
+      "angulos": [],
+      "radical": []
+     },
+     {
+      "atomo": 3,
+      "angulos": [],
+      "radical": []
+     },
+     {
+      "atomo": 4,
+      "angulos": [],
+      "radical": []
+     }
+    ],
+    "obs": null
+   },
+   "pdf": "Fig. 3.7 (AX₄ polar)",
+   "cotidiano": "Usado na produção de silicones.",
+   "detalhe": "Tetraédrico com um ligante diferente: polar.",
+   "referencias": [
+    "AJ"
+   ]
+  },
+  {
+   "id": "cis-c2h2cl2",
+   "formula": "cis-C₂H₂Cl₂",
+   "nome": "cis-1,2-Dicloroeteno",
+   "carga": 0,
+   "destaque_medio": false,
+   "multicentro": true,
+   "centros": [
+    {
+     "atomo": 0,
+     "n": 3,
+     "E": 0,
+     "radical": 0,
+     "axe": "AX₃",
+     "axeHtml": "AX<sub>3</sub>",
+     "D": 3,
+     "geo_eletronica": {
+      "id": "trigonal_plana",
+      "nome": "Trigonal plana"
+     },
+     "geo_molecular": {
+      "id": "trigonal_plana",
+      "nome": "Trigonal plana"
+     }
+    },
+    {
+     "atomo": 1,
+     "n": 3,
+     "E": 0,
+     "radical": 0,
+     "axe": "AX₃",
+     "axeHtml": "AX<sub>3</sub>",
+     "D": 3,
+     "geo_eletronica": {
+      "id": "trigonal_plana",
+      "nome": "Trigonal plana"
+     },
+     "geo_molecular": {
+      "id": "trigonal_plana",
+      "nome": "Trigonal plana"
+     }
+    }
+   ],
+   "axe": "AX₃ + AX₃",
+   "axeHtml": "AX<sub>3</sub> em cada C",
+   "geo_eletronica": {
+    "id": "trigonal_plana",
+    "nome": "Trigonal plana em cada C"
+   },
+   "geo_molecular": {
+    "id": "trigonal_plana",
+    "nome": "Plana (trigonal plana em cada C)"
+   },
+   "elemento_central": "C (dois átomos centrais)",
+   "n_atomos": 6,
+   "dominios": 3,
+   "pares_ligantes": 3,
+   "pares_isolados_central": 0,
+   "eletron_desemparelhado": false,
+   "atomos": [
+    {
+     "el": "C",
+     "pos": [
+      -0.661,
+      0,
+      0
+     ],
+     "central": true,
+     "pares": 0,
+     "fc": 0
+    },
+    {
+     "el": "C",
+     "pos": [
+      0.661,
+      0,
+      0
+     ],
+     "central": true,
+     "pares": 0,
+     "fc": 0
+    },
+    {
+     "el": "Cl",
+     "pos": [
+      -1.551,
+      1.542,
+      0
+     ],
+     "central": false,
+     "pares": 3,
+     "fc": 0
+    },
+    {
+     "el": "H",
+     "pos": [
+      -1.196,
+      -0.927,
+      0
+     ],
+     "central": false,
+     "pares": 0,
+     "fc": 0
+    },
+    {
+     "el": "Cl",
+     "pos": [
+      1.551,
+      1.542,
+      0
+     ],
+     "central": false,
+     "pares": 3,
+     "fc": 0
+    },
+    {
+     "el": "H",
+     "pos": [
+      1.196,
+      -0.927,
+      0
+     ],
+     "central": false,
+     "pares": 0,
+     "fc": 0
+    }
+   ],
+   "ligacoes": [
+    {
+     "a": 0,
+     "b": 1,
+     "ordem": 2
+    },
+    {
+     "a": 0,
+     "b": 2,
+     "ordem": 1
+    },
+    {
+     "a": 0,
+     "b": 3,
+     "ordem": 1
+    },
+    {
+     "a": 1,
+     "b": 4,
+     "ordem": 1
+    },
+    {
+     "a": 1,
+     "b": 5,
+     "ordem": 1
+    }
+   ],
+   "pares_isolados": [
+    {
+     "atomo": 2,
+     "dir": [
+      -0.167,
+      0.289,
+      -0.943
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 2,
+     "dir": [
+      -0.874,
+      -0.12,
+      0.471
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 2,
+     "dir": [
+      0.54,
+      0.697,
+      0.471
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 4,
+     "dir": [
+      0.167,
+      0.289,
+      0.943
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 4,
+     "dir": [
+      0.874,
+      -0.12,
+      -0.471
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 4,
+     "dir": [
+      -0.54,
+      0.697,
+      -0.471
+     ],
+     "eletrons": 2
+    }
+   ],
+   "angulos": [
+    {
+     "rotulo": "Cl–C=C",
+     "ideal": 120,
+     "experimental": null,
+     "fonte": null
+    }
+   ],
+   "polaridade": {
+    "polar": true,
+    "dipolo_D": 1.9,
+    "fonte": "AJ"
+   },
+   "ressonancia": false,
+   "lewis": {
+    "atomos2d": [
+     [
+      -0.529,
+      0
+     ],
+     [
+      0.529,
+      0
+     ],
+     [
+      -1.241,
+      1.234
+     ],
+     [
+      -0.957,
+      -0.742
+     ],
+     [
+      1.241,
+      1.234
+     ],
+     [
+      0.957,
+      -0.742
+     ]
+    ],
+    "pares": [
+     {
+      "atomo": 0,
+      "angulos": [],
+      "radical": []
+     },
+     {
+      "atomo": 1,
+      "angulos": [],
+      "radical": []
+     },
+     {
+      "atomo": 2,
+      "angulos": [
+       120,
+       210,
+       30
+      ],
+      "radical": []
+     },
+     {
+      "atomo": 3,
+      "angulos": [],
+      "radical": []
+     },
+     {
+      "atomo": 4,
+      "angulos": [
+       60,
+       150,
+       330
+      ],
+      "radical": []
+     },
+     {
+      "atomo": 5,
+      "angulos": [],
+      "radical": []
+     }
+    ],
+    "obs": null
+   },
+   "pdf": "p. 205–206 (29; Tabela 3.1)",
+   "cotidiano": "Solvente industrial.",
+   "detalhe": "Os dois Cl estão do mesmo lado da ligação dupla: os dipolos C–Cl não se anulam e a molécula é polar.",
+   "referencias": [
+    "AJ"
+   ]
+  },
+  {
+   "id": "trans-c2h2cl2",
+   "formula": "trans-C₂H₂Cl₂",
+   "nome": "trans-1,2-Dicloroeteno",
+   "carga": 0,
+   "destaque_medio": false,
+   "multicentro": true,
+   "centros": [
+    {
+     "atomo": 0,
+     "n": 3,
+     "E": 0,
+     "radical": 0,
+     "axe": "AX₃",
+     "axeHtml": "AX<sub>3</sub>",
+     "D": 3,
+     "geo_eletronica": {
+      "id": "trigonal_plana",
+      "nome": "Trigonal plana"
+     },
+     "geo_molecular": {
+      "id": "trigonal_plana",
+      "nome": "Trigonal plana"
+     }
+    },
+    {
+     "atomo": 1,
+     "n": 3,
+     "E": 0,
+     "radical": 0,
+     "axe": "AX₃",
+     "axeHtml": "AX<sub>3</sub>",
+     "D": 3,
+     "geo_eletronica": {
+      "id": "trigonal_plana",
+      "nome": "Trigonal plana"
+     },
+     "geo_molecular": {
+      "id": "trigonal_plana",
+      "nome": "Trigonal plana"
+     }
+    }
+   ],
+   "axe": "AX₃ + AX₃",
+   "axeHtml": "AX<sub>3</sub> em cada C",
+   "geo_eletronica": {
+    "id": "trigonal_plana",
+    "nome": "Trigonal plana em cada C"
+   },
+   "geo_molecular": {
+    "id": "trigonal_plana",
+    "nome": "Plana (trigonal plana em cada C)"
+   },
+   "elemento_central": "C (dois átomos centrais)",
+   "n_atomos": 6,
+   "dominios": 3,
+   "pares_ligantes": 3,
+   "pares_isolados_central": 0,
+   "eletron_desemparelhado": false,
+   "atomos": [
+    {
+     "el": "C",
+     "pos": [
+      -0.661,
+      0,
+      0
+     ],
+     "central": true,
+     "pares": 0,
+     "fc": 0
+    },
+    {
+     "el": "C",
+     "pos": [
+      0.661,
+      0,
+      0
+     ],
+     "central": true,
+     "pares": 0,
+     "fc": 0
+    },
+    {
+     "el": "Cl",
+     "pos": [
+      -1.551,
+      1.542,
+      0
+     ],
+     "central": false,
+     "pares": 3,
+     "fc": 0
+    },
+    {
+     "el": "H",
+     "pos": [
+      -1.196,
+      -0.927,
+      0
+     ],
+     "central": false,
+     "pares": 0,
+     "fc": 0
+    },
+    {
+     "el": "H",
+     "pos": [
+      1.196,
+      0.927,
+      0
+     ],
+     "central": false,
+     "pares": 0,
+     "fc": 0
+    },
+    {
+     "el": "Cl",
+     "pos": [
+      1.551,
+      -1.542,
+      0
+     ],
+     "central": false,
+     "pares": 3,
+     "fc": 0
+    }
+   ],
+   "ligacoes": [
+    {
+     "a": 0,
+     "b": 1,
+     "ordem": 2
+    },
+    {
+     "a": 0,
+     "b": 2,
+     "ordem": 1
+    },
+    {
+     "a": 0,
+     "b": 3,
+     "ordem": 1
+    },
+    {
+     "a": 1,
+     "b": 4,
+     "ordem": 1
+    },
+    {
+     "a": 1,
+     "b": 5,
+     "ordem": 1
+    }
+   ],
+   "pares_isolados": [
+    {
+     "atomo": 2,
+     "dir": [
+      -0.167,
+      0.289,
+      -0.943
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 2,
+     "dir": [
+      -0.874,
+      -0.12,
+      0.471
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 2,
+     "dir": [
+      0.54,
+      0.697,
+      0.471
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 5,
+     "dir": [
+      0.167,
+      -0.289,
+      0.943
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 5,
+     "dir": [
+      -0.54,
+      -0.697,
+      -0.471
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 5,
+     "dir": [
+      0.874,
+      0.12,
+      -0.471
+     ],
+     "eletrons": 2
+    }
+   ],
+   "angulos": [
+    {
+     "rotulo": "Cl–C=C",
+     "ideal": 120,
+     "experimental": null,
+     "fonte": null
+    }
+   ],
+   "polaridade": {
+    "polar": false,
+    "dipolo_D": 0,
+    "fonte": "AJ"
+   },
+   "ressonancia": false,
+   "lewis": {
+    "atomos2d": [
+     [
+      -0.529,
+      0
+     ],
+     [
+      0.529,
+      0
+     ],
+     [
+      -1.241,
+      1.234
+     ],
+     [
+      -0.957,
+      -0.742
+     ],
+     [
+      0.957,
+      0.742
+     ],
+     [
+      1.241,
+      -1.234
+     ]
+    ],
+    "pares": [
+     {
+      "atomo": 0,
+      "angulos": [],
+      "radical": []
+     },
+     {
+      "atomo": 1,
+      "angulos": [],
+      "radical": []
+     },
+     {
+      "atomo": 2,
+      "angulos": [
+       120,
+       210,
+       30
+      ],
+      "radical": []
+     },
+     {
+      "atomo": 3,
+      "angulos": [],
+      "radical": []
+     },
+     {
+      "atomo": 4,
+      "angulos": [],
+      "radical": []
+     },
+     {
+      "atomo": 5,
+      "angulos": [
+       300,
+       30,
+       210
+      ],
+      "radical": []
+     }
+    ],
+    "obs": null
+   },
+   "pdf": "p. 205–206 (30; Tabela 3.1)",
+   "cotidiano": "Solvente industrial.",
+   "detalhe": "Mesmos átomos e ligações do isômero cis, mas os Cl estão em lados opostos: os dipolos se cancelam e a molécula é apolar. A forma define a polaridade.",
+   "referencias": [
+    "AJ"
+   ]
+  },
+  {
+   "id": "xef2",
+   "formula": "XeF₂",
+   "nome": "Difluoreto de xenônio",
+   "carga": 0,
+   "destaque_medio": false,
+   "multicentro": false,
+   "centros": [
+    {
+     "atomo": 0,
+     "n": 2,
+     "E": 3,
+     "radical": 0,
+     "axe": "AX₂E₃",
+     "axeHtml": "AX<sub>2</sub>E<sub>3</sub>",
+     "D": 5,
+     "geo_eletronica": {
+      "id": "bipiramidal_trigonal",
+      "nome": "Bipiramidal trigonal"
+     },
+     "geo_molecular": {
+      "id": "linear",
+      "nome": "Linear"
+     }
+    }
+   ],
+   "axe": "AX₂E₃",
+   "axeHtml": "AX<sub>2</sub>E<sub>3</sub>",
+   "geo_eletronica": {
+    "id": "bipiramidal_trigonal",
+    "nome": "Bipiramidal trigonal"
+   },
+   "geo_molecular": {
+    "id": "linear",
+    "nome": "Linear"
+   },
+   "elemento_central": "Xe",
+   "n_atomos": 3,
+   "dominios": 5,
+   "pares_ligantes": 2,
+   "pares_isolados_central": 3,
+   "eletron_desemparelhado": false,
+   "atomos": [
+    {
+     "el": "Xe",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "central": true,
+     "pares": 3,
+     "radical": 0,
+     "fc": 0
+    },
+    {
+     "el": "F",
+     "pos": [
+      0,
+      1.97,
+      0
+     ],
+     "central": false,
+     "pares": 3,
+     "fc": 0
+    },
+    {
+     "el": "F",
+     "pos": [
+      0,
+      -1.97,
+      0
+     ],
+     "central": false,
+     "pares": 3,
+     "fc": 0
+    }
+   ],
+   "ligacoes": [
+    {
+     "a": 0,
+     "b": 1,
+     "ordem": 1
+    },
+    {
+     "a": 0,
+     "b": 2,
+     "ordem": 1
+    }
+   ],
+   "pares_isolados": [
+    {
+     "atomo": 1,
+     "dir": [
+      0,
+      0.333,
+      -0.943
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 1,
+     "dir": [
+      -0.817,
+      0.333,
+      0.471
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 1,
+     "dir": [
+      0.817,
+      0.333,
+      0.471
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 2,
+     "dir": [
+      0,
+      -0.333,
+      0.943
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 2,
+     "dir": [
+      -0.817,
+      -0.333,
+      -0.471
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 2,
+     "dir": [
+      0.817,
+      -0.333,
+      -0.471
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 0,
+     "dir": [
+      1,
+      0,
+      0
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 0,
+     "dir": [
+      -0.5,
+      0,
+      0.866
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 0,
+     "dir": [
+      -0.5,
+      0,
+      -0.866
+     ],
+     "eletrons": 2
+    }
+   ],
+   "angulos": [
+    {
+     "rotulo": "F–Xe–F",
+     "ideal": 180,
+     "experimental": 180,
+     "fonte": "HS"
+    }
+   ],
+   "polaridade": {
+    "polar": false,
+    "dipolo_D": 0,
+    "fonte": "CRC"
+   },
+   "ressonancia": false,
+   "lewis": {
+    "atomos2d": [
+     [
+      0,
+      0
+     ],
+     [
+      -1,
+      0
+     ],
+     [
+      1,
+      0
+     ]
+    ],
+    "pares": [
+     {
+      "atomo": 0,
+      "angulos": [
+       90,
+       225,
+       315
+      ],
+      "radical": []
+     },
+     {
+      "atomo": 1,
+      "angulos": [
+       180,
+       270,
+       90
+      ],
+      "radical": []
+     },
+     {
+      "atomo": 2,
+      "angulos": [
+       0,
+       90,
+       270
+      ],
+      "radical": []
+     }
+    ],
+    "obs": null
+   },
+   "pdf": "Fig. 3.7 (AX₂E₃)",
+   "cotidiano": "Agente fluorante usado em laboratório.",
+   "detalhe": "Como o I₃⁻: três pares isolados no equador e forma linear, apolar.",
+   "referencias": [
+    "AJ",
+    "HS"
+   ]
+  },
+  {
+   "id": "n2o",
+   "formula": "N₂O",
+   "nome": "Óxido nitroso",
+   "carga": 0,
+   "destaque_medio": false,
+   "multicentro": false,
+   "centros": [
+    {
+     "atomo": 0,
+     "n": 2,
+     "E": 0,
+     "radical": 0,
+     "axe": "AX₂",
+     "axeHtml": "AX<sub>2</sub>",
+     "D": 2,
+     "geo_eletronica": {
+      "id": "linear",
+      "nome": "Linear"
+     },
+     "geo_molecular": {
+      "id": "linear",
+      "nome": "Linear"
+     }
+    }
+   ],
+   "axe": "AX₂",
+   "axeHtml": "AX<sub>2</sub>",
+   "geo_eletronica": {
+    "id": "linear",
+    "nome": "Linear"
+   },
+   "geo_molecular": {
+    "id": "linear",
+    "nome": "Linear"
+   },
+   "elemento_central": "N",
+   "n_atomos": 3,
+   "dominios": 2,
+   "pares_ligantes": 2,
+   "pares_isolados_central": 0,
+   "eletron_desemparelhado": false,
+   "atomos": [
+    {
+     "el": "N",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "central": true,
+     "pares": 0,
+     "radical": 0,
+     "fc": 1
+    },
+    {
+     "el": "N",
+     "pos": [
+      -1.235,
+      0,
+      0
+     ],
+     "central": false,
+     "pares": 2,
+     "fc": -1
+    },
+    {
+     "el": "O",
+     "pos": [
+      1.192,
+      0,
+      0
+     ],
+     "central": false,
+     "pares": 2,
+     "fc": 0
+    }
+   ],
+   "ligacoes": [
+    {
+     "a": 0,
+     "b": 1,
+     "ordem": 2
+    },
+    {
+     "a": 0,
+     "b": 2,
+     "ordem": 2
+    }
+   ],
+   "pares_isolados": [
+    {
+     "atomo": 1,
+     "dir": [
+      -0.5,
+      0,
+      -0.866
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 1,
+     "dir": [
+      -0.5,
+      0,
+      0.866
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 2,
+     "dir": [
+      0.5,
+      0,
+      0.866
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 2,
+     "dir": [
+      0.5,
+      0,
+      -0.866
+     ],
+     "eletrons": 2
+    }
+   ],
+   "angulos": [
+    {
+     "rotulo": "N–N–O",
+     "ideal": 180,
+     "experimental": 180,
+     "fonte": "CRC"
+    }
+   ],
+   "polaridade": {
+    "polar": true,
+    "dipolo_D": 0.16,
+    "fonte": "CRC"
+   },
+   "ressonancia": false,
+   "lewis": {
+    "atomos2d": [
+     [
+      0,
+      0
+     ],
+     [
+      -1,
+      0
+     ],
+     [
+      1,
+      0
+     ]
+    ],
+    "pares": [
+     {
+      "atomo": 0,
+      "angulos": [],
+      "radical": []
+     },
+     {
+      "atomo": 1,
+      "angulos": [
+       270,
+       90
+      ],
+      "radical": []
+     },
+     {
+      "atomo": 2,
+      "angulos": [
+       90,
+       270
+      ],
+      "radical": []
+     }
+    ],
+    "obs": null
+   },
+   "pdf": "Fig. 3.7 (AX₂ polar)",
+   "cotidiano": "O \"gás hilariante\", usado como anestésico leve em odontologia.",
+   "detalhe": "Linear como o CO₂, mas os átomos terminais são diferentes (N e O): os dipolos não se anulam totalmente e a molécula é (pouco) polar.",
+   "referencias": [
+    "AJ",
+    "CRC"
+   ]
+  },
+  {
+   "id": "cocl2",
+   "formula": "COCl₂",
+   "nome": "Fosgênio (dicloreto de carbonila)",
+   "carga": 0,
+   "destaque_medio": false,
+   "multicentro": false,
+   "centros": [
+    {
+     "atomo": 0,
+     "n": 3,
+     "E": 0,
+     "radical": 0,
+     "axe": "AX₃",
+     "axeHtml": "AX<sub>3</sub>",
+     "D": 3,
+     "geo_eletronica": {
+      "id": "trigonal_plana",
+      "nome": "Trigonal plana"
+     },
+     "geo_molecular": {
+      "id": "trigonal_plana",
+      "nome": "Trigonal plana"
+     }
+    }
+   ],
+   "axe": "AX₃",
+   "axeHtml": "AX<sub>3</sub>",
+   "geo_eletronica": {
+    "id": "trigonal_plana",
+    "nome": "Trigonal plana"
+   },
+   "geo_molecular": {
+    "id": "trigonal_plana",
+    "nome": "Trigonal plana"
+   },
+   "elemento_central": "C",
+   "n_atomos": 4,
+   "dominios": 3,
+   "pares_ligantes": 3,
+   "pares_isolados_central": 0,
+   "eletron_desemparelhado": false,
+   "atomos": [
+    {
+     "el": "C",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "central": true,
+     "pares": 0,
+     "radical": 0,
+     "fc": 0
+    },
+    {
+     "el": "O",
+     "pos": [
+      0,
+      1.235,
+      0
+     ],
+     "central": false,
+     "pares": 2,
+     "fc": 0
+    },
+    {
+     "el": "Cl",
+     "pos": [
+      -1.474,
+      -0.998,
+      0
+     ],
+     "central": false,
+     "pares": 3,
+     "fc": 0
+    },
+    {
+     "el": "Cl",
+     "pos": [
+      1.474,
+      -0.998,
+      0
+     ],
+     "central": false,
+     "pares": 3,
+     "fc": 0
+    }
+   ],
+   "ligacoes": [
+    {
+     "a": 0,
+     "b": 1,
+     "ordem": 2
+    },
+    {
+     "a": 0,
+     "b": 2,
+     "ordem": 1
+    },
+    {
+     "a": 0,
+     "b": 3,
+     "ordem": 1
+    }
+   ],
+   "pares_isolados": [
+    {
+     "atomo": 1,
+     "dir": [
+      0,
+      0.5,
+      -0.866
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 1,
+     "dir": [
+      0,
+      0.5,
+      0.866
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 2,
+     "dir": [
+      -0.276,
+      -0.187,
+      -0.943
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 2,
+     "dir": [
+      0.182,
+      -0.863,
+      0.471
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 2,
+     "dir": [
+      -0.734,
+      0.489,
+      0.471
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 3,
+     "dir": [
+      0.276,
+      -0.187,
+      0.943
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 3,
+     "dir": [
+      -0.182,
+      -0.863,
+      -0.471
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 3,
+     "dir": [
+      0.734,
+      0.489,
+      -0.471
+     ],
+     "eletrons": 2
+    }
+   ],
+   "angulos": [
+    {
+     "rotulo": "Cl–C–Cl",
+     "ideal": 120,
+     "experimental": 111.8,
+     "fonte": "CRC"
+    }
+   ],
+   "polaridade": {
+    "polar": true,
+    "dipolo_D": 1.17,
+    "fonte": "CRC"
+   },
+   "ressonancia": false,
+   "lewis": {
+    "atomos2d": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      -0.866,
+      -0.5
+     ],
+     [
+      0.866,
+      -0.5
+     ]
+    ],
+    "pares": [
+     {
+      "atomo": 0,
+      "angulos": [],
+      "radical": []
+     },
+     {
+      "atomo": 1,
+      "angulos": [
+       180,
+       0
+      ],
+      "radical": []
+     },
+     {
+      "atomo": 2,
+      "angulos": [
+       210,
+       300,
+       120
+      ],
+      "radical": []
+     },
+     {
+      "atomo": 3,
+      "angulos": [
+       330,
+       60,
+       240
+      ],
+      "radical": []
+     }
+    ],
+    "obs": null
+   },
+   "pdf": "Fig. 3.7 (AX₃ polar)",
+   "cotidiano": "Gás tóxico usado como arma na 1ª Guerra Mundial; hoje é matéria-prima de plásticos (policarbonatos).",
+   "detalhe": "Trigonal plano como o BF₃, mas com ligantes diferentes: polar.",
+   "referencias": [
+    "AJ",
+    "CRC"
+   ]
+  },
+  {
+   "id": "if3",
+   "formula": "IF₃",
+   "nome": "Trifluoreto de iodo",
+   "carga": 0,
+   "destaque_medio": false,
+   "multicentro": false,
+   "centros": [
+    {
+     "atomo": 0,
+     "n": 3,
+     "E": 2,
+     "radical": 0,
+     "axe": "AX₃E₂",
+     "axeHtml": "AX<sub>3</sub>E<sub>2</sub>",
+     "D": 5,
+     "geo_eletronica": {
+      "id": "bipiramidal_trigonal",
+      "nome": "Bipiramidal trigonal"
+     },
+     "geo_molecular": {
+      "id": "em_t",
+      "nome": "Em T"
+     }
+    }
+   ],
+   "axe": "AX₃E₂",
+   "axeHtml": "AX<sub>3</sub>E<sub>2</sub>",
+   "geo_eletronica": {
+    "id": "bipiramidal_trigonal",
+    "nome": "Bipiramidal trigonal"
+   },
+   "geo_molecular": {
+    "id": "em_t",
+    "nome": "Em T"
+   },
+   "elemento_central": "I",
+   "n_atomos": 4,
+   "dominios": 5,
+   "pares_ligantes": 3,
+   "pares_isolados_central": 2,
+   "eletron_desemparelhado": false,
+   "atomos": [
+    {
+     "el": "I",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "central": true,
+     "pares": 2,
+     "radical": 0,
+     "fc": 0
+    },
+    {
+     "el": "F",
+     "pos": [
+      -0.98,
+      0,
+      -1.697
+     ],
+     "central": false,
+     "pares": 3,
+     "fc": 0
+    },
+    {
+     "el": "F",
+     "pos": [
+      0,
+      1.96,
+      0
+     ],
+     "central": false,
+     "pares": 3,
+     "fc": 0
+    },
+    {
+     "el": "F",
+     "pos": [
+      0,
+      -1.96,
+      0
+     ],
+     "central": false,
+     "pares": 3,
+     "fc": 0
+    }
+   ],
+   "ligacoes": [
+    {
+     "a": 0,
+     "b": 1,
+     "ordem": 1
+    },
+    {
+     "a": 0,
+     "b": 2,
+     "ordem": 1
+    },
+    {
+     "a": 0,
+     "b": 3,
+     "ordem": 1
+    }
+   ],
+   "pares_isolados": [
+    {
+     "atomo": 1,
+     "dir": [
+      0.65,
+      0,
+      -0.76
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 1,
+     "dir": [
+      -0.575,
+      -0.817,
+      -0.053
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 1,
+     "dir": [
+      -0.575,
+      0.817,
+      -0.053
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 2,
+     "dir": [
+      0,
+      0.333,
+      -0.943
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 2,
+     "dir": [
+      -0.817,
+      0.333,
+      0.471
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 2,
+     "dir": [
+      0.817,
+      0.333,
+      0.471
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 3,
+     "dir": [
+      0,
+      -0.333,
+      0.943
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 3,
+     "dir": [
+      -0.817,
+      -0.333,
+      -0.471
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 3,
+     "dir": [
+      0.817,
+      -0.333,
+      -0.471
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 0,
+     "dir": [
+      1,
+      0,
+      0
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 0,
+     "dir": [
+      -0.5,
+      0,
+      0.866
+     ],
+     "eletrons": 2
+    }
+   ],
+   "angulos": [
+    {
+     "rotulo": "F(ax)–I–F(eq)",
+     "ideal": 90,
+     "experimental": null,
+     "fonte": null
+    }
+   ],
+   "polaridade": {
+    "polar": true,
+    "dipolo_D": null,
+    "fonte": null
+   },
+   "ressonancia": false,
+   "lewis": {
+    "atomos2d": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      -1
+     ],
+     [
+      1,
+      0
+     ]
+    ],
+    "pares": [
+     {
+      "atomo": 0,
+      "angulos": [
+       150,
+       210
+      ],
+      "radical": []
+     },
+     {
+      "atomo": 1,
+      "angulos": [
+       90,
+       180,
+       0
+      ],
+      "radical": []
+     },
+     {
+      "atomo": 2,
+      "angulos": [
+       270,
+       0,
+       180
+      ],
+      "radical": []
+     },
+     {
+      "atomo": 3,
+      "angulos": [
+       0,
+       90,
+       270
+      ],
+      "radical": []
+     }
+    ],
+    "obs": null
+   },
+   "pdf": "p. 206 (Teste 3.5B)",
+   "cotidiano": "Inter-halogênio instável, estudado em laboratório.",
+   "detalhe": "AX₃E₂, como o ClF₃: forma em T e molécula polar.",
+   "referencias": [
+    "AJ"
+   ]
+  },
+  {
+   "id": "if7",
+   "formula": "IF₇",
+   "nome": "Heptafluoreto de iodo",
+   "carga": 0,
+   "destaque_medio": false,
+   "multicentro": false,
+   "centros": [
+    {
+     "atomo": 0,
+     "n": 7,
+     "E": 0,
+     "radical": 0,
+     "axe": "AX₇",
+     "axeHtml": "AX<sub>7</sub>",
+     "D": 7,
+     "geo_eletronica": {
+      "id": "bipiramidal_pentagonal",
+      "nome": "Bipiramidal pentagonal"
+     },
+     "geo_molecular": {
+      "id": "bipiramidal_pentagonal",
+      "nome": "Bipiramidal pentagonal"
+     }
+    }
+   ],
+   "axe": "AX₇",
+   "axeHtml": "AX<sub>7</sub>",
+   "geo_eletronica": {
+    "id": "bipiramidal_pentagonal",
+    "nome": "Bipiramidal pentagonal"
+   },
+   "geo_molecular": {
+    "id": "bipiramidal_pentagonal",
+    "nome": "Bipiramidal pentagonal"
+   },
+   "elemento_central": "I",
+   "n_atomos": 8,
+   "dominios": 7,
+   "pares_ligantes": 7,
+   "pares_isolados_central": 0,
+   "eletron_desemparelhado": false,
+   "atomos": [
+    {
+     "el": "I",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "central": true,
+     "pares": 0,
+     "radical": 0,
+     "fc": 0
+    },
+    {
+     "el": "F",
+     "pos": [
+      0,
+      1.96,
+      0
+     ],
+     "central": false,
+     "pares": 3,
+     "fc": 0
+    },
+    {
+     "el": "F",
+     "pos": [
+      0,
+      -1.96,
+      0
+     ],
+     "central": false,
+     "pares": 3,
+     "fc": 0
+    },
+    {
+     "el": "F",
+     "pos": [
+      1.96,
+      0,
+      0
+     ],
+     "central": false,
+     "pares": 3,
+     "fc": 0
+    },
+    {
+     "el": "F",
+     "pos": [
+      0.606,
+      0,
+      1.864
+     ],
+     "central": false,
+     "pares": 3,
+     "fc": 0
+    },
+    {
+     "el": "F",
+     "pos": [
+      -1.586,
+      0,
+      1.152
+     ],
+     "central": false,
+     "pares": 3,
+     "fc": 0
+    },
+    {
+     "el": "F",
+     "pos": [
+      -1.586,
+      0,
+      -1.152
+     ],
+     "central": false,
+     "pares": 3,
+     "fc": 0
+    },
+    {
+     "el": "F",
+     "pos": [
+      0.606,
+      0,
+      -1.864
+     ],
+     "central": false,
+     "pares": 3,
+     "fc": 0
+    }
+   ],
+   "ligacoes": [
+    {
+     "a": 0,
+     "b": 1,
+     "ordem": 1
+    },
+    {
+     "a": 0,
+     "b": 2,
+     "ordem": 1
+    },
+    {
+     "a": 0,
+     "b": 3,
+     "ordem": 1
+    },
+    {
+     "a": 0,
+     "b": 4,
+     "ordem": 1
+    },
+    {
+     "a": 0,
+     "b": 5,
+     "ordem": 1
+    },
+    {
+     "a": 0,
+     "b": 6,
+     "ordem": 1
+    },
+    {
+     "a": 0,
+     "b": 7,
+     "ordem": 1
+    }
+   ],
+   "pares_isolados": [
+    {
+     "atomo": 1,
+     "dir": [
+      0,
+      0.333,
+      -0.943
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 1,
+     "dir": [
+      -0.817,
+      0.333,
+      0.471
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 1,
+     "dir": [
+      0.817,
+      0.333,
+      0.471
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 2,
+     "dir": [
+      0,
+      -0.333,
+      0.943
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 2,
+     "dir": [
+      -0.817,
+      -0.333,
+      -0.471
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 2,
+     "dir": [
+      0.817,
+      -0.333,
+      -0.471
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 3,
+     "dir": [
+      0.333,
+      0,
+      0.943
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 3,
+     "dir": [
+      0.333,
+      -0.817,
+      -0.471
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 3,
+     "dir": [
+      0.333,
+      0.817,
+      -0.471
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 4,
+     "dir": [
+      -0.794,
+      0,
+      0.608
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 4,
+     "dir": [
+      0.551,
+      -0.817,
+      0.171
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 4,
+     "dir": [
+      0.551,
+      0.817,
+      0.171
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 5,
+     "dir": [
+      -0.824,
+      0,
+      -0.567
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 5,
+     "dir": [
+      0.007,
+      -0.817,
+      0.577
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 5,
+     "dir": [
+      0.007,
+      0.817,
+      0.577
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 6,
+     "dir": [
+      0.285,
+      0,
+      -0.959
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 6,
+     "dir": [
+      -0.547,
+      -0.817,
+      0.185
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 6,
+     "dir": [
+      -0.547,
+      0.817,
+      0.185
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 7,
+     "dir": [
+      1,
+      0,
+      -0.026
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 7,
+     "dir": [
+      -0.345,
+      -0.817,
+      -0.463
+     ],
+     "eletrons": 2
+    },
+    {
+     "atomo": 7,
+     "dir": [
+      -0.345,
+      0.817,
+      -0.463
+     ],
+     "eletrons": 2
+    }
+   ],
+   "angulos": [
+    {
+     "rotulo": "F(eq)–I–F(eq)",
+     "ideal": 72,
+     "experimental": null,
+     "fonte": null
+    },
+    {
+     "rotulo": "F(ax)–I–F(eq)",
+     "ideal": 90,
+     "experimental": null,
+     "fonte": null
+    },
+    {
+     "rotulo": "F(ax)–I–F(ax)",
+     "ideal": 180,
+     "experimental": null,
+     "fonte": null
+    }
+   ],
+   "polaridade": {
+    "polar": false,
+    "dipolo_D": 0,
+    "fonte": "CRC"
+   },
+   "ressonancia": false,
+   "lewis": {
+    "atomos2d": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      -0.782,
+      0.623
+     ],
+     [
+      -0.975,
+      -0.223
+     ],
+     [
+      -0.434,
+      -0.901
+     ],
+     [
+      0.434,
+      -0.901
+     ],
+     [
+      0.975,
+      -0.223
+     ],
+     [
+      0.782,
+      0.623
+     ]
+    ],
+    "pares": [
+     {
+      "atomo": 0,
+      "angulos": [],
+      "radical": []
+     },
+     {
+      "atomo": 1,
+      "angulos": [
+       90,
+       180,
+       0
+      ],
+      "radical": []
+     },
+     {
+      "atomo": 2,
+      "angulos": [
+       141.42857142857144,
+       231.42857142857144,
+       51.428571428571445
+      ],
+      "radical": []
+     },
+     {
+      "atomo": 3,
+      "angulos": [
+       192.8571428571429,
+       282.8571428571429,
+       102.85714285714289
+      ],
+      "radical": []
+     },
+     {
+      "atomo": 4,
+      "angulos": [
+       244.28571428571422,
+       334.2857142857142,
+       154.28571428571422
+      ],
+      "radical": []
+     },
+     {
+      "atomo": 5,
+      "angulos": [
+       295.7142857142858,
+       25.714285714285722,
+       205.71428571428578
+      ],
+      "radical": []
+     },
+     {
+      "atomo": 6,
+      "angulos": [
+       347.1428571428571,
+       77.14285714285717,
+       257.1428571428571
+      ],
+      "radical": []
+     },
+     {
+      "atomo": 7,
+      "angulos": [
+       38.571428571428555,
+       128.57142857142856,
+       308.57142857142856
+      ],
+      "radical": []
+     }
+    ],
+    "obs": null
+   },
+   "pdf": "a forma aparece na Fig. 3.1 (bipirâmide pentagonal); o exemplo IF₇ vem de HS",
+   "cotidiano": "Um dos poucos compostos com sete átomos ligados a um átomo central.",
+   "detalhe": "Sete regiões: cinco átomos num pentágono (72°) e dois nos eixos (90°). A estrutura real é levemente distorcida e flexível; os ângulos mostrados são os ideais.",
+   "referencias": [
+    "AJ",
+    "HS"
+   ]
+  }
+ ]
+}
