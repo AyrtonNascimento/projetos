@@ -394,7 +394,7 @@ case 'painel': {
     $idsSalas = array_map('intval', array_column($minhasSalas, 'id'));
     // tentativas individuais dos alunos acompanhados + participações nas salas do professor
     $condSala = $idsSalas ? ' OR t.sala_id IN (' . implode(',', $idsSalas) . ')' : '';
-    $linhas = gmQ($pdo, "SELECT t.usuario_id, t.tipo, t.total, t.acertos, t.tempo_s, t.detalhes, t.sala_id, DATE_FORMAT(t.criado_em, '%Y-%m-%d') dia, YEARWEEK(t.criado_em, 3) semana,
+    $linhas = gmQ($pdo, "SELECT t.usuario_id, t.tipo, t.nivel, t.total, t.acertos, t.tempo_s, t.detalhes, t.sala_id, DATE_FORMAT(t.criado_em, '%Y-%m-%d') dia, YEARWEEK(t.criado_em, 3) semana,
                                 u.nome, DATE_FORMAT(t.criado_em, '%Y-%m-%d %H:%i') quando
                          FROM geomol_tentativas t JOIN usuarios u ON u.id = t.usuario_id
                          WHERE ((t.tipo <> 'sala' AND $fa)" . ($turma ? '' : $condSala) . ")$fd ORDER BY t.id DESC LIMIT 5000", $pa);
@@ -412,6 +412,26 @@ case 'painel': {
     $historico = array_map(fn($l) => ['quando' => $l['quando'], 'aluno' => $l['nome'], 'tipo' => $l['tipo'], 'total' => (int)$l['total'],
                                       'acertos' => (int)$l['acertos'], 'tempo_s' => (int)$l['tempo_s']], array_slice($linhas, 0, 80));
     $qs = porQuestao($linhas);
+    // agregados para os gráficos do painel
+    $agrupar = function (string $campo) use ($linhas): array {
+        $g = [];
+        foreach ($linhas as $l) {
+            $k = (string)$l[$campo];
+            $g[$k] = $g[$k] ?? [$campo => $k, 'n' => 0, 'total' => 0, 'acertos' => 0];
+            $g[$k]['n']++; $g[$k]['total'] += (int)$l['total']; $g[$k]['acertos'] += (int)$l['acertos'];
+        }
+        ksort($g);
+        return array_values(array_map(fn($x) => $x + ['pct' => $x['total'] ? (int)round(100 * $x['acertos'] / $x['total']) : null], $g));
+    };
+    $faixas = array_fill(0, 10, 0);
+    $dispersao = [];
+    foreach ($linhas as $l) {
+        if (!(int)$l['total']) continue;
+        $p = 100 * (int)$l['acertos'] / (int)$l['total'];
+        $faixas[min(9, (int)floor($p / 10))]++;
+        if (count($dispersao) < 400 && (int)$l['tempo_s'] > 0)
+            $dispersao[] = ['s' => round((int)$l['tempo_s'] / (int)$l['total'], 1), 'pct' => (int)round($p), 'nivel' => $l['nivel'], 'tipo' => $l['tipo']];
+    }
     $out = [
         'resumo' => ['estudantes' => $estudantes, 'atividades' => count($linhas), 'salas' => count($minhasSalas),
                      'individuais' => count($indiv), 'coletivas' => count($colet),
@@ -419,6 +439,11 @@ case 'painel': {
                      'aproveitamento' => array_sum(array_column($linhas, 'total')) ? (int)round(100 * array_sum(array_column($linhas, 'acertos')) / array_sum(array_column($linhas, 'total'))) : null],
         'topicos' => porTopico($linhas),
         'questoes' => array_slice($qs, 0, 60),
+        'por_tipo' => $agrupar('tipo'),
+        'por_nivel' => $agrupar('nivel'),
+        'por_dia' => array_slice($agrupar('dia'), -60),
+        'faixas' => $faixas,
+        'dispersao' => $dispersao,
         'dificuldades' => array_slice(array_values(array_filter($qs, fn($q) => $q['n'] >= 3 && $q['pct'] < 60)), 0, 8),
         'evolucao' => array_slice($evol, -16),
         'historico' => $historico,

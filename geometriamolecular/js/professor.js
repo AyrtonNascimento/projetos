@@ -3,13 +3,23 @@
    Métricas, desempenho por conteúdo e por questão, dificuldades, evolução,
    histórico, turmas, atividades (quizzes e desafios), salas e relatórios (CSV e PDF).
    ========================================================= */
-import { $, $$, esc, api, urlApi, msgErro, toast, confirmar, NIVEIS, TOPICOS, barras, linhaSvg } from "./util.js";
+import { $, $$, esc, api, urlApi, msgErro, toast, confirmar, NIVEIS, TOPICOS } from "./util.js";
+import { carregarChart, criarConjunto, cartaoGrafico } from "./graficos.js?v=20261210e";
 import { gerarQuestoes } from "./arena.js";
 import { DESAFIOS_PADRAO, NOMES_FORMA } from "./construtor.js";
 
 const AJ = { tempo: "⏳ mais tempo", voz: "🔊 voz", libras: "🤟 Libras", legendas: "💬 legendas", fonte: "🔠 fonte maior", contraste: "◐ contraste", alvos: "👆 botões grandes", leitura: "📖 leitura facilitada", foco: "⌨️ teclado", movimento: "🧘 sem animação", cores: "🔷 cores", brilho: "🌙 menos brilho" };
 const TIPO_T = { quiz: "Quiz", desafio: "Desafios", grupo: "Quiz em grupo", sala: "Sala ao vivo" };
 const FORMAS_ALVO = [...new Set(Object.keys(NOMES_FORMA))];
+/* cor fixa por entidade (slot da paleta), para a mesma categoria ter a mesma cor em todos os gráficos */
+const ORDEM_TIPO = ["quiz", "desafio", "grupo", "sala"];
+const SLOT_TIPO = { quiz: 0, desafio: 1, grupo: 2, sala: 3 };
+const SLOT_NIVEL = { medio: 6, superior: 4 };
+const NOME_NIVEL = { medio: "Ensino Médio", superior: "Ensino Superior" };
+/* rótulo longo em linhas curtas (eixos e radar) */
+const linhas = (t, max = 16) => { const out = []; let a = ""; String(t).split(" ").forEach(p => { if ((a + " " + p).trim().length > max && a) { out.push(a); a = p; } else a = (a + " " + p).trim(); }); if (a) out.push(a); return out; };
+const corta = (t, n) => (t = String(t || "")).length > n ? t.slice(0, n - 1) + "…" : t;
+const pctEixo = T => ({ min: 0, max: 100, ticks: { callback: v => v + "%", color: T.txt2 }, grid: { color: T.linha } });
 
 export async function montar(el, ctx, params){
   const { D, S } = ctx;
@@ -20,6 +30,11 @@ export async function montar(el, ctx, params){
     return;
   }
   const admin = S.papel === "admin";
+  const conj = criarConjunto({ prefixo: "geomol-quest", filtros: () => {
+    const t = $("#pfTurma"), d = $("#pfDias");
+    if (!t || !d) return [];
+    return [t.value ? "Turma " + t.options[t.selectedIndex].text : "Todas as turmas e salas", d.value === "0" ? "Todo o período" : "Últimos " + d.options[d.selectedIndex].text];
+  } });
   let aba = params[0] || "geral", turmas = [];
   el.innerHTML = `
   <div class="tit-linha"><h1>🧑‍🏫 Painel do professor</h1><p class="sub">Acompanhe a turma, crie atividades e conduza salas ao vivo.</p></div>
@@ -46,7 +61,7 @@ export async function montar(el, ctx, params){
       <label class="sel">Turma <select id="pfTurma"><option value="">todas as minhas turmas e salas</option>${turmas.map(t => `<option value="${t.id}">${esc(t.nome)}</option>`).join("")}</select></label>
       <label class="sel">Período <select id="pfDias"><option value="7">7 dias</option><option value="30" selected>30 dias</option><option value="90">90 dias</option><option value="0">tudo</option></select></label>
       <span class="exportar">Exportar: <a class="btn peq" id="csvT">CSV atividades</a> <a class="btn peq" id="csvA">CSV estudantes</a> <a class="btn peq" id="csvQ">CSV questões</a>
-        <button type="button" class="btn peq" id="pfPdf">🖨️ PDF</button></span>
+        <button type="button" class="btn peq" id="pfPdf">🖨️ PDF</button> <button type="button" class="btn peq" id="pfPngs" title="Baixa uma imagem PNG de cada gráfico">🖼️ Salvar todos os gráficos</button></span>
     </div><div id="pfDados"><div class="carregando"><span class="spin"></span> Carregando…</div></div>`;
     const atualizar = async () => {
       const t = $("#pfTurma").value, d = $("#pfDias").value;
@@ -66,9 +81,16 @@ export async function montar(el, ctx, params){
           <div class="kpi"><b>${R.salas}</b><span>salas criadas</span></div>
         </div>
         ${r.geral ? `<p class="dica">Plataforma: ${r.geral.usuarios} usuários · ${r.geral.perfis} perfis na missão · ${r.geral.professores} professores · ${r.geral.salas} salas · ${r.geral.tentativas} atividades.</p>` : ""}
-        <div class="grade2">
-          <section class="painel"><h3>Desempenho por conteúdo</h3>${barras(r.topicos.map(x => ({ rotulo: esc(TOPICOS[x.topico] || x.topico), valor: x.pct, extra: `${x.acertos}/${x.n}` })))}</section>
-          <section class="painel"><h3>Evolução semanal</h3>${linhaSvg(r.evolucao.map(e => ({ rotulo: "sem. " + String(e.semana).slice(4), valor: e.pct })))}</section>
+        <div class="grade-graf">
+          ${cartaoGrafico("gTipoN", "Atividades por tipo", "Quantas atividades foram concluídas em cada formato")}
+          ${cartaoGrafico("gTipoAc", "Aproveitamento por tipo", "% de itens corretos em cada formato de atividade")}
+          ${cartaoGrafico("gNivel", "Atividades por nível de ensino", "Ensino Médio ou Superior, conforme o nível em que a atividade foi feita")}
+          ${cartaoGrafico("gConteudo", "Aproveitamento por conteúdo", "% de acerto em cada conteúdo de geometria molecular", "alta")}
+          ${cartaoGrafico("gEvol", "Evolução semanal", "% de acerto de todas as atividades de cada semana")}
+          ${cartaoGrafico("gDia", "Atividades por dia", "Volume de participação (até os últimos 60 dias com atividade)")}
+          ${cartaoGrafico("gFaixas", "Distribuição do aproveitamento", "Quantas atividades ficaram em cada faixa de % de acerto")}
+          ${cartaoGrafico("gTempo", "Tempo por item × aproveitamento", "Cada ponto é uma atividade: tempo médio por item e % de acerto")}
+          ${cartaoGrafico("gQuestoes", "Acertos e erros nas questões mais difíceis", "As até 12 questões com menor % de acerto · passe o dedo ou o mouse para ver o enunciado", "larga")}
         </div>
         <section class="painel"><h3>⚠️ Principais dificuldades</h3>
           ${r.dificuldades.length ? `<ul class="lst dif">${r.dificuldades.map(q => `<li><b>${q.pct}%</b> de acerto em ${q.n} respostas · <small>${esc(TOPICOS[q.topico] || q.topico)}</small><br>${esc(q.enun || q.q)}</li>`).join("")}</ul>
@@ -80,11 +102,95 @@ export async function montar(el, ctx, params){
         <section class="painel"><h3>Histórico recente</h3>
           ${r.historico.length ? `<div class="tab-rol"><table class="tab"><thead><tr><th>Quando</th><th>Estudante</th><th>Tipo</th><th>Acertos</th><th>Tempo</th></tr></thead><tbody>
           ${r.historico.map(h => `<tr><td>${esc(h.quando.slice(5).replace("-", "/"))}</td><td>${esc(h.aluno)}</td><td>${esc(TIPO_T[h.tipo] || h.tipo)}</td><td>${h.acertos}/${h.total}</td><td>${Math.round(h.tempo_s / 60)} min</td></tr>`).join("")}</tbody></table></div>` : `<p class="dica">Sem atividades no período.</p>`}</section>`;
+        await desenharGraficos(r);
       } catch (e) { $("#pfDados").innerHTML = `<p class="dica">${esc(e.message)}</p>`; }
     };
     $("#pfTurma").onchange = atualizar; $("#pfDias").onchange = atualizar;
-    $("#pfPdf").onclick = () => { document.body.classList.add("imprimindo"); window.print(); setTimeout(() => document.body.classList.remove("imprimindo"), 500); };
+    $("#pfPdf").onclick = () => {
+      document.body.classList.add("imprimindo"); conj.tema("claro"); // sem animação: o PDF sai com os gráficos completos
+      window.print();
+      setTimeout(() => { document.body.classList.remove("imprimindo"); conj.tema("tela"); }, 500);
+    };
+    $("#pfPngs").onclick = e => conj.salvarTodos(e.currentTarget);
     atualizar();
+  }
+
+  /* ---------- gráficos da visão geral ---------- */
+  async function desenharGraficos(r){
+    try { await carregarChart(); }
+    catch (e) { $$(".graf-area", el).forEach(a => a.innerHTML = `<p class="graf-vazio">${esc(e.message)}</p>`); return; }
+    const des = conj.desenhar;
+    const ntot = arr => arr.reduce((a, x) => a + x.n, 0);
+    const pctTxt = (n, tot) => tot ? Math.round(100 * n / tot) + "%" : "—";
+
+    // tipo (rosca: quantidade · área polar: aproveitamento) — mesma cor por tipo nos dois
+    const Tp = ORDEM_TIPO.map(k => r.por_tipo.find(x => x.tipo === k)).filter(Boolean), totTp = ntot(Tp);
+    des("gTipoN", T => ({ type: "doughnut",
+      data: { labels: Tp.map(x => TIPO_T[x.tipo]), datasets: [{ data: Tp.map(x => x.n), backgroundColor: Tp.map(x => T.serie[SLOT_TIPO[x.tipo]]), borderColor: T.fundo, borderWidth: 2 }] },
+      options: { cutout: "58%", plugins: { legend: { position: "bottom", labels: { color: T.txt } }, tooltip: { callbacks: { label: c => ` ${c.label}: ${c.raw} atividades (${pctTxt(c.raw, totTp)})` } } } } }), !Tp.length);
+    const TpA = Tp.filter(x => x.pct !== null);
+    des("gTipoAc", T => ({ type: "polarArea",
+      data: { labels: TpA.map(x => TIPO_T[x.tipo]), datasets: [{ data: TpA.map(x => x.pct), backgroundColor: TpA.map(x => T.serie[SLOT_TIPO[x.tipo]] + "cc"), borderColor: T.fundo, borderWidth: 2 }] },
+      options: { plugins: { legend: { position: "bottom", labels: { color: T.txt } }, tooltip: { callbacks: { label: c => ` ${c.label}: ${c.raw}% de acerto · ${TpA[c.dataIndex].acertos}/${TpA[c.dataIndex].total} itens` } } },
+        scales: { r: { min: 0, max: 100, ticks: { stepSize: 25, callback: v => v + "%", backdropColor: "transparent", color: T.txt2 }, grid: { color: T.linha }, angleLines: { color: T.linha } } } } }), !TpA.length);
+
+    // nível de ensino (pizza)
+    const Nv = ["medio", "superior"].map(k => r.por_nivel.find(x => x.nivel === k)).filter(Boolean), totNv = ntot(Nv);
+    des("gNivel", T => ({ type: "pie",
+      data: { labels: Nv.map(x => NOME_NIVEL[x.nivel]), datasets: [{ data: Nv.map(x => x.n), backgroundColor: Nv.map(x => T.serie[SLOT_NIVEL[x.nivel]]), borderColor: T.fundo, borderWidth: 2 }] },
+      options: { plugins: { legend: { position: "bottom", labels: { color: T.txt } }, tooltip: { callbacks: { label: c => { const x = Nv[c.dataIndex]; return [` ${c.label}: ${c.raw} atividades (${pctTxt(c.raw, totNv)})`, ` Aproveitamento: ${x.pct === null ? "—" : x.pct + "%"}`]; } } } } } }), !Nv.length);
+
+    // conteúdo (radar), na ordem fixa dos conteúdos
+    const Ct = Object.keys(TOPICOS).map(k => r.topicos.find(x => x.topico === k)).filter(Boolean);
+    des("gConteudo", T => ({ type: "radar",
+      data: { labels: Ct.map(x => linhas(TOPICOS[x.topico], 14)), datasets: [{ label: "% de acerto", data: Ct.map(x => x.pct), borderColor: T.serie[5], backgroundColor: T.serie[5] + "33", pointBackgroundColor: T.serie[5], pointBorderColor: T.fundo, pointBorderWidth: 2 }] },
+      options: { plugins: { legend: { display: false }, tooltip: { callbacks: { title: c => TOPICOS[Ct[c[0].dataIndex].topico], label: c => ` ${c.raw}% de acerto · ${Ct[c.dataIndex].acertos}/${Ct[c.dataIndex].n} respostas` } } },
+        scales: { r: { min: 0, max: 100, ticks: { stepSize: 25, callback: v => v + "%", backdropColor: "transparent", color: T.txt2 }, grid: { color: T.linha }, angleLines: { color: T.linha },
+          pointLabels: { font: { size: 11, weight: 800 }, color: T.txt } } } } }), Ct.length < 3);
+
+    // evolução semanal (linha com área)
+    const Ev = r.evolucao;
+    des("gEvol", T => ({ type: "line",
+      data: { labels: Ev.map(e => "sem. " + String(e.semana).slice(4)), datasets: [{ label: "% de acerto", data: Ev.map(e => e.pct), borderColor: T.serie[2], backgroundColor: T.serie[2] + "33", fill: true, tension: .25, pointBackgroundColor: T.serie[2], pointBorderColor: T.fundo, pointBorderWidth: 2 }] },
+      options: { interaction: { mode: "index", intersect: false }, plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => ` ${c.raw}% de acerto · ${Ev[c.dataIndex].n} atividades` } } },
+        scales: { y: pctEixo(T), x: { grid: { display: false }, ticks: { color: T.txt2 } } } } }), !Ev.length);
+
+    // por dia (barras)
+    const Dd = r.por_dia;
+    des("gDia", T => ({ type: "bar",
+      data: { labels: Dd.map(d => d.dia.split("-").reverse().slice(0, 2).join("/")), datasets: [{ label: "Atividades", data: Dd.map(d => d.n), backgroundColor: T.serie[3], maxBarThickness: 30 }] },
+      options: { plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => { const d = Dd[c.dataIndex]; return [` ${c.raw} atividades`, ` ${d.pct === null ? "—" : d.pct + "%"} de acerto`]; } } } },
+        scales: { y: { beginAtZero: true, ticks: { precision: 0, color: T.txt2 }, grid: { color: T.linha } }, x: { grid: { display: false }, ticks: { color: T.txt2 } } } } }), !Dd.length);
+
+    // histograma das faixas de aproveitamento
+    const Fx = r.faixas;
+    des("gFaixas", T => ({ type: "bar",
+      data: { labels: Fx.map((_, i) => `${i * 10}–${i === 9 ? 100 : i * 10 + 9}%`), datasets: [{ label: "Atividades", data: Fx, backgroundColor: T.serie[6], barPercentage: 1, categoryPercentage: .94 }] },
+      options: { plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => ` ${c.raw} atividades` } } },
+        scales: { y: { beginAtZero: true, ticks: { precision: 0, color: T.txt2 }, grid: { color: T.linha } }, x: { grid: { display: false }, ticks: { color: T.txt2 } } } } }), !Fx.some(Boolean));
+
+    // tempo × aproveitamento (dispersão; um conjunto por nível, para a legenda)
+    const Ds = r.dispersao;
+    des("gTempo", T => ({ type: "scatter",
+      data: { datasets: ["medio", "superior"].map(nv => ({ label: NOME_NIVEL[nv], data: Ds.filter(p => p.nivel === nv).map(p => ({ x: p.s, y: p.pct, p })),
+        backgroundColor: T.serie[SLOT_NIVEL[nv]], borderColor: T.fundo, borderWidth: 2, pointRadius: 6, pointHoverRadius: 8 })).filter(d => d.data.length) },
+      options: { plugins: { legend: { position: "bottom", labels: { color: T.txt } }, tooltip: { callbacks: { label: c => [` ${TIPO_T[c.raw.p.tipo] || c.raw.p.tipo}`, ` ${c.raw.y}% de acerto · ${String(c.raw.x).replace(".", ",")} s por item`] } } },
+        scales: { x: { beginAtZero: true, title: { display: true, text: "Tempo médio por item (s)", color: T.txt2 }, ticks: { color: T.txt2 }, grid: { color: T.linha } },
+          y: { ...pctEixo(T), title: { display: true, text: "% de acerto", color: T.txt2 } } } } }), !Ds.length);
+
+    // questões mais difíceis (barras horizontais empilhadas: acertos × erros)
+    const Q = r.questoes.slice(0, 12);
+    const area = $("#gQuestoes")?.parentElement;
+    if (area) area.style.height = Math.max(220, 46 + Q.length * 34) + "px";
+    des("gQuestoes", T => ({ type: "bar",
+      data: { labels: Q.map(q => corta(q.enun || q.q, 34)), datasets: [
+        { label: "Acertos", data: Q.map(q => q.acertos), backgroundColor: T.serie[0], borderColor: T.fundo, borderWidth: { right: 2 }, maxBarThickness: 22 },
+        { label: "Erros", data: Q.map(q => q.n - q.acertos), backgroundColor: T.serie[1], borderColor: T.fundo, borderWidth: { right: 2 }, maxBarThickness: 22 }] },
+      options: { indexAxis: "y", plugins: { legend: { position: "top", align: "end", labels: { color: T.txt } },
+        tooltip: { mode: "index", intersect: false, callbacks: { title: c => linhas(Q[c[0].dataIndex].enun || Q[c[0].dataIndex].q, 48), afterBody: c => ` ${Q[c[0].dataIndex].pct}% de acerto · ${TOPICOS[Q[c[0].dataIndex].topico] || ""}` } } },
+        scales: { x: { stacked: true, beginAtZero: true, ticks: { precision: 0, color: T.txt2 }, grid: { color: T.linha } }, y: { stacked: true, grid: { display: false }, ticks: { color: T.txt } } } } }), !Q.length);
+
+    conj.botoes(el);
   }
 
   /* ---------- turmas ---------- */
@@ -240,4 +346,5 @@ export async function montar(el, ctx, params){
   }
 
   abrir(["geral", "turmas", "atividades", "salas", "admin"].includes(aba) && (aba !== "admin" || admin) ? aba : "geral");
+  return { desmontar(){ conj.destruir(); } };
 }

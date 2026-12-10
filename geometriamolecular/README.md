@@ -1,7 +1,8 @@
-# GeoMol Quest – Geometria Molecular em Realidade Aumentada
+# GeoMol Quest – Geometria Molecular em Realidade Aumentada e Virtual
 
 Plataforma do GEPTEC (IFAL Campus Batalha) para ensinar geometria molecular pelo modelo VSEPR (TRPECV), nos níveis médio e superior.
-Tem Realidade Aumentada, modelos 3D, construtor de moléculas, quizzes, gamificação, salas ao vivo com o professor como host e painel do professor.
+Tem Realidade Aumentada, Realidade Virtual (óculos de celular), cartões com QR Code, modelos 3D, construtor de moléculas, quizzes, gamificação, salas ao vivo com o professor como host e painel do professor com gráficos.
+O visual segue a identidade do LABQUIM: fundo de caderno quadriculado, tinta azul-marinho, bordas grossas, verde-azulado como cor principal e as fontes Bricolage Grotesque e Plus Jakarta Sans.
 
 **Linhas de Pesquisa:**
 - Linha 1 – Tecnologias Educacionais e Jogos: ambiente virtual, gamificação, salas multijogador, acessibilidade.
@@ -14,13 +15,15 @@ Tem Realidade Aumentada, modelos 3D, construtor de moléculas, quizzes, gamifica
 |---|---|
 | `#/inicio` | Narrativa, os 3 ambientes principais (RA, Construção, Quiz), progresso e missões do dia |
 | `#/ra/<id>` | Realidade Aumentada: WebXR, AR Quick Look, câmera sobreposta e 3D |
+| `#/rv/<id>` | Realidade Virtual: óculos VR Box/Cardboard (tela dividida + giroscópio), visor WebXR e tela inteira |
+| `#/cartoes` | Cartões com QR Code (um por molécula) que abrem a molécula em RA e/ou RV; imprimir (4 por A4) ou baixar em PNG |
 | `#/laboratorio/<id>` | 39 moléculas e íons com Lewis, AXE, geometrias, ângulos ideal × real, polaridade e fontes |
 | `#/construtor` | Tabela periódica, ligações simples/duplas/triplas, pares isolados, validação ao vivo e desafios |
 | `#/biblioteca/<id>` | As 12 geometrias e a comparação lado a lado |
 | `#/arena` | Quiz individual ou em grupo, com explicação por alternativa, histórico e autoavaliação |
 | `#/salas` · `#/sala/<código>` | Salas ao vivo: o professor cria a sala, mostra código e QR Code e controla o ritmo |
 | `#/estudante` | Perfil, nível, conquistas, turmas, atividades, ranking (opcional), conta e dados (LGPD) |
-| `#/professor` | Métricas, conteúdos, questões, dificuldades, evolução, turmas, atividades, salas, CSV/PDF e aprovações (admin) |
+| `#/professor` | Métricas, 9 gráficos (rosca, área polar, pizza, radar, linha, barras, histograma, dispersão e barras empilhadas), cada um salvo em PNG; dificuldades, turmas, atividades, salas, CSV/PDF e aprovações (admin) |
 
 ## Arquitetura
 
@@ -51,13 +54,16 @@ Os testes conferem a forma de cada fórmula AXE com o livro, a diferença entre 
 |---|---|---|
 | RA com rastreamento (WebXR `immersive-ar` + hit-test) | Android 8+ com Google Play Services para RA (ARCore), Chrome atualizado, página em HTTPS | botão desativado, com o motivo |
 | RA no iPhone/iPad (AR Quick Look; o USDZ é gerado na hora) | iOS 12+ e Safari | botão desativado |
+| RV com óculos de celular (VR Box, Cardboard) | celular com giroscópio, página em HTTPS; no iPhone, permissão de movimento no Safari. Tela cheia e giro para a horizontal dependem do navegador | a molécula gira sozinha e pode ser girada com o dedo |
+| RV em visor (WebXR `immersive-vr`) | visor com navegador compatível (Meta Quest, Pico…) | botão desativado, com o motivo |
+| Cartões com QR Code | leitor de QR Code (a câmera do celular); o código aponta para o endereço em que a página foi aberta | — |
 | Câmera sobreposta | navegador com câmera e permissão do usuário. **Não é RA com rastreamento**: o modelo não fica preso ao ambiente, e a tela avisa isso | usar o 3D |
 | 3D | WebGL | descrição em texto e estrutura de Lewis |
 | Salas ao vivo, XP, histórico e painel | servidor PHP/MySQL do GEPTEC e internet | o conteúdo de estudo continua funcionando |
 | Leitura em voz alta | Web Speech API (pt-BR) | texto na tela |
 | Libras | VLibras, pelo `acessibilidade.js` | legendas e texto |
 
-As bibliotecas ficam em `vendor/` (nenhuma CDN em tempo de execução): Three.js r170 (MIT, `vendor/three/LICENSE`) e qrcode-generator 2.0.4 (MIT, de Kazuhiko Arase; o pacote não traz arquivo LICENSE e a licença está declarada no cabeçalho de `qrcode.mjs`). As fontes vêm do Google Fonts; se não carregarem, o navegador usa as fontes do sistema.
+As bibliotecas ficam em `vendor/` (nenhuma CDN em tempo de execução): Three.js r170 (MIT, `vendor/three/LICENSE`), Chart.js 4.4.4 (MIT, `vendor/chartjs/LICENSE.md`; gráficos do painel) e qrcode-generator 2.0.4 (MIT, de Kazuhiko Arase; o pacote não traz arquivo LICENSE e a licença está declarada no cabeçalho de `qrcode.mjs`). As fontes vêm do Google Fonts; se não carregarem, o navegador usa as fontes do sistema.
 
 ## Perfis e privacidade
 

@@ -39,6 +39,7 @@ export async function montar(el, ctx, params){
           <b>🍎 RA no iPhone/iPad</b><small>${cap.quicklook ? "Abre no AR Quick Look (Safari)." : cap.ios ? "Atualize o iOS e use o Safari." : "Só em iPhone/iPad com Safari."}</small></button>
         <button type="button" class="modo" id="raCam" ${cap.camera && cap.webgl ? "" : "disabled"}>
           <b>📷 Câmera sobreposta</b><small>${cap.camera ? "O modelo aparece sobre a câmera, mas <u>não</u> fica preso ao ambiente." : "Sem acesso à câmera neste navegador."}</small></button>
+        <a class="modo" id="raRV" href="#/rv/${esc(ini)}"><b>🥽 Óculos de RV (VR Box)</b><small>Abre o modo Realidade Virtual: tela dividida para óculos de celular.</small></a>
         <button type="button" class="modo" id="ra3D" ${cap.webgl ? "" : "disabled"}>
           <b>🧊 3D na tela</b><small>${cap.webgl ? "Funciona em qualquer aparelho com WebGL." : "WebGL indisponível: use a descrição em texto."}</small></button>
       </div>
@@ -75,7 +76,8 @@ export async function montar(el, ctx, params){
     history.replaceState(null, "", "#/ra/" + m.id);
   };
   $("#raMol").addEventListener("change", carregar);
-  $$(".chips-rapidos [data-mol]", el).forEach(b => b.addEventListener("click", () => { $("#raMol").value = b.dataset.mol; carregar(); }));
+  $("#raMol").addEventListener("change", () => { const a = $("#raRV"); if (a) a.href = "#/rv/" + $("#raMol").value; });
+  $$(".chips-rapidos [data-mol]", el).forEach(b => b.addEventListener("click", () => { $("#raMol").value = b.dataset.mol; carregar(); const a = $("#raRV"); if (a) a.href = "#/rv/" + b.dataset.mol; }));
   carregar();
 
   const pararCamera = () => {

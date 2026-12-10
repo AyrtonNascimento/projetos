@@ -30,7 +30,7 @@ export function controlesHtml({ animacao = true, exportar = true, ra = true } = 
     <label class="sel">Velocidade <select data-acao-vel><option value="0.4">lenta</option><option value="1" selected>normal</option><option value="2.2">rápida</option></select></label>` : ""}
     <button type="button" class="btn peq" data-acao="vista">↺ Vista inicial</button>
     <button type="button" class="btn peq" data-acao="ouvir">🔊 Ouvir descrição</button>
-    ${ra ? `<a class="btn peq" data-acao="ra" href="#/ra">🕶️ Ver em RA</a>` : ""}
+    ${ra ? `<a class="btn peq" data-acao="ra" href="#/ra">🕶️ Ver em RA</a> <a class="btn peq" data-acao="rv" href="#/rv">🥽 Ver em RV</a>` : ""}
     ${exportar ? `<button type="button" class="btn peq" data-acao="glb" title="Modelo 3D para outros programas">⬇️ GLB</button>
     <button type="button" class="btn peq" data-acao="stl" title="Arquivo para impressão 3D (escala 1 Å = 10 mm)">🖨️ STL</button>` : ""}
   </div>
@@ -193,7 +193,7 @@ export async function montar(el, ctx, params){
     atual = id;
     $("#lbFicha").innerHTML = fichaHtml(mol, D, S.nivel);
     $("#lbDesc").textContent = descricao(mol);
-    if (visor) { visor.mostrar(mol); visor.enquadrar(); const ra = $("[data-acao=ra]", el); if (ra) ra.href = "#/ra/" + encodeURIComponent(id); }
+    if (visor) { visor.mostrar(mol); visor.enquadrar(); const ra = $("[data-acao=ra]", el); if (ra) ra.href = "#/ra/" + encodeURIComponent(id); const rv = $("[data-acao=rv]", el); if (rv) rv.href = "#/rv/" + encodeURIComponent(id); }
     $$("#lbItens a").forEach(a => a.toggleAttribute("aria-current", a.dataset.id === id));
     clearTimeout(timer);
     timer = setTimeout(() => { G.registrar("explorar", { id }); filtrar(); }, 2500);

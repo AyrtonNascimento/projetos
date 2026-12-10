@@ -78,6 +78,8 @@ const ROTAS = {
   inicio: () => ({ montar: montarInicio }),
   sobre: () => ({ montar: montarSobre }),
   ra: () => import("./ra.js"),
+  rv: () => import("./rv.js?v=20261210f"),
+  cartoes: () => import("./cartoes.js?v=20261210f"),
   laboratorio: () => import("./lab.js"),
   construtor: () => import("./construtor.js"),
   biblioteca: () => import("./biblioteca.js"),
@@ -85,7 +87,7 @@ const ROTAS = {
   salas: () => import("./salas.js"),
   sala: () => import("./salas.js"),
   estudante: () => import("./estudante.js"),
-  professor: () => import("./professor.js")
+  professor: () => import("./professor.js?v=20261210e")
 };
 let atual = null, seqRota = 0;
 async function rotear(){
@@ -147,6 +149,8 @@ function montarInicio(el){
       <a class="amb" href="#/laboratorio"><span class="amb-ic" aria-hidden="true">🧪</span><h3>Laboratório 3D</h3><p>${D.moleculas.length} moléculas e íons com Lewis, AXE, ângulos e polaridade.</p></a>
       <a class="amb" href="#/biblioteca"><span class="amb-ic" aria-hidden="true">📐</span><h3>Biblioteca de geometrias</h3><p>As 12 formas, comparadas lado a lado.</p></a>
       <a class="amb" href="#/salas"><span class="amb-ic" aria-hidden="true">👥</span><h3>Salas ao vivo</h3><p>Entre com o código da sala ou, se for professor(a), seja o host.</p></a>
+      <a class="amb" href="#/rv"><span class="amb-ic" aria-hidden="true">🥽</span><h3>Realidade Virtual</h3><p>Veja a molécula ao seu redor com óculos VR Box ou Cardboard.</p></a>
+      <a class="amb" href="#/cartoes"><span class="amb-ic" aria-hidden="true">🔳</span><h3>Cartões com QR Code</h3><p>Imprima um cartão por molécula: o celular lê o código e abre em RA ou RV.</p></a>
     </div>
 
     <div class="grade2">
@@ -189,6 +193,9 @@ function montarSobre(el){
     <ul>
       <li><b>RA com rastreamento (WebXR):</b> Android 8+ com Google Play Services para RA (ARCore) e Chrome atualizado. A página precisa estar em HTTPS.</li>
       <li><b>RA no iPhone/iPad:</b> AR Quick Look (iOS 12+, Safari). O modelo é gerado na hora em formato USDZ.</li>
+      <li><b>Realidade Virtual com óculos de celular (VR Box, Cardboard):</b> celular com giroscópio e página em HTTPS. A tela é dividida em duas imagens (uma para cada olho). No iPhone, o Safari pede permissão para usar o movimento do aparelho. Sem giroscópio, a molécula gira sozinha.</li>
+      <li><b>Visor de RV (WebXR immersive-vr):</b> visores com navegador compatível (por exemplo, Meta Quest e Pico).</li>
+      <li><b>Cartões com QR Code:</b> qualquer leitor de QR Code (a câmera do celular já lê). O código abre a molécula em RA ou RV nesta plataforma.</li>
       <li><b>Câmera sobreposta:</b> qualquer navegador com câmera. O modelo aparece sobre a imagem, mas <b>não fica preso</b> ao ambiente (não é RA com rastreamento).</li>
       <li><b>3D:</b> qualquer navegador com WebGL. Sem WebGL, use a descrição em texto e a estrutura de Lewis.</li>
       <li><b>Salas ao vivo:</b> internet estável; a atualização acontece a cada 1,5 s.</li>

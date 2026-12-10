@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>GeoMol Quest · Geometria Molecular em RA · GEPTEC</title>
 <meta name="description" content="Plataforma de Realidade Aumentada, modelagem 3D, construção de moléculas e quizzes para aprender geometria molecular (VSEPR).">
-<meta name="theme-color" content="#0b1230">
+<meta name="theme-color" content="#F6F3EC">
 <link rel="icon" href="geptec-circulo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/gm.css?v=20261210c">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/gm.css?v=20261210f">
 <script type="importmap">
 { "imports": { "three": "./vendor/three/three.module.min.js" } }
 </script>
@@ -22,7 +22,7 @@
 <header class="app-topo">
   <a class="marca" href="#/inicio" aria-label="GeoMol Quest: início">
     <span class="marca-ic" aria-hidden="true">
-      <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="7" fill="#37d5ff"/><g stroke="#b48cff" stroke-width="3"><line x1="24" y1="24" x2="24" y2="5"/><line x1="24" y1="24" x2="41" y2="34"/><line x1="24" y1="24" x2="7" y2="34"/></g><circle cx="24" cy="5" r="4.5" fill="#ff7ad9"/><circle cx="41" cy="34" r="4.5" fill="#ffd166"/><circle cx="7" cy="34" r="4.5" fill="#7cf29c"/></svg>
+      <svg viewBox="0 0 48 48"><g stroke="#14213D" stroke-width="3"><line x1="24" y1="24" x2="24" y2="5"/><line x1="24" y1="24" x2="41" y2="34"/><line x1="24" y1="24" x2="7" y2="34"/></g><circle cx="24" cy="24" r="7" fill="#fff" stroke="#14213D" stroke-width="2"/><circle cx="24" cy="5" r="4.5" fill="#FFC845" stroke="#14213D" stroke-width="2"/><circle cx="41" cy="34" r="4.5" fill="#FF6B4A" stroke="#14213D" stroke-width="2"/><circle cx="7" cy="34" r="4.5" fill="#F2559A" stroke="#14213D" stroke-width="2"/></svg>
     </span>
     <span><b>GeoMol Quest</b><small>Geometria Molecular · RA · 3D</small></span>
   </a>
@@ -33,6 +33,7 @@
   <nav class="abas" aria-label="Ambientes">
     <a href="#/inicio" data-r="inicio">🏠 <span>Início</span></a>
     <a href="#/ra" data-r="ra">🕶️ <span>Realidade Aumentada</span></a>
+    <a href="#/rv" data-r="rv">🥽 <span>Realidade Virtual</span></a>
     <a href="#/laboratorio" data-r="laboratorio">🧪 <span>Laboratório 3D</span></a>
     <a href="#/construtor" data-r="construtor">🏗️ <span>Construtor</span></a>
     <a href="#/biblioteca" data-r="biblioteca">📐 <span>Geometrias</span></a>
@@ -91,6 +92,6 @@ GEPTEC.init({
   detalhe: () => (window.GM_DETALHE ? window.GM_DETALHE() : "")
 });
 </script>
-<script type="module" src="js/app.js?v=20261210c"></script>
+<script type="module" src="js/app.js?v=20261210f"></script>
 </body>
 </html>
