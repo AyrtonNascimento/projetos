@@ -1,5 +1,5 @@
 /* =========================================================
-   GeometRA · aplicação (roteador, sessão e início)
+   GeoMol Quest · aplicação (roteador, sessão e início)
    Ambientes: #/ra · #/laboratorio · #/construtor · #/biblioteca · #/arena · #/salas
    Espaços:   #/estudante · #/professor · #/sobre
    ========================================================= */
@@ -104,7 +104,7 @@ async function rotear(){
     const r = await mod.montar(main, ctx, partes.slice(1).map(decodeURIComponent), nome);
     if (minha !== seqRota) { if (r && r.desmontar) r.desmontar(); return; }
     atual = r || null;
-    const h = main.querySelector("h1"); document.title = (h ? h.textContent.trim() + " · " : "") + "GeometRA";
+    const h = main.querySelector("h1"); document.title = (h ? h.textContent.trim() + " · " : "") + "GeoMol Quest";
     if (!sessionStorage.getItem("gm_primeiro")) sessionStorage.setItem("gm_primeiro", "1"); else main.focus({ preventScroll: true });
     window.scrollTo(0, 0);
   } catch (e) {
@@ -127,7 +127,7 @@ function montarInicio(el){
     <section class="heroi">
       <div class="heroi-txt">
         <p class="sobre-t">${nome ? `Olá, ${esc(nome)}!` : "Bem-vindo(a)!"} · ${esc(NIVEIS[S.nivel])}</p>
-        <h1>GeometRA <small class="h1-sub">Missão Atlas Molecular</small></h1>
+        <h1>GeoMol Quest <small class="h1-sub">Missão Atlas Molecular</small></h1>
         <p class="lead">Uma tempestade de elétrons embaralhou o <b>Atlas Molecular</b>. Para restaurá-lo, você vai <b>ver</b> as moléculas no seu espaço,
           <b>montar</b> estruturas átomo por átomo e <b>provar</b> o que aprendeu. Tudo com o modelo VSEPR: os pares de elétrons se repelem e decidem a forma.</p>
       </div>
@@ -177,7 +177,7 @@ function montarInicio(el){
 function montarSobre(el){
   el.innerHTML = `<section class="painel texto">
     <h1>Sobre a plataforma</h1>
-    <p>A <b>GeometRA</b> (Geometria Molecular em Realidade Aumentada) é um recurso do GEPTEC (IFAL Campus Batalha) para o ensino de geometria molecular pelo modelo VSEPR,
+    <p>A <b>GeoMol Quest</b> (Geometria Molecular em Realidade Aumentada) é um recurso do GEPTEC (IFAL Campus Batalha) para o ensino de geometria molecular pelo modelo VSEPR,
       nos níveis médio e superior. Linhas de Pesquisa: <b>Linha 1 – Tecnologias Educacionais e Jogos</b> (ambientes virtuais, gamificação, acessibilidade),
       <b>Linha 2 – Cultura Maker e Fabricação Digital</b> (modelagem 3D e exportação para impressão 3D) e <b>Linha 4 – Recursos Didáticos e Inovação Pedagógica</b>
       (modelos 3D e recursos interativos com avaliação).</p>

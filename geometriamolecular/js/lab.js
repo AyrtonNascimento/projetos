@@ -1,5 +1,5 @@
 /* =========================================================
-   GeometRA · Laboratório 3D (explorar moléculas)
+   GeoMol Quest · Laboratório 3D (explorar moléculas)
    ========================================================= */
 import { $, $$, esc, num, ler, baixar, msgErro, toast } from "./util.js";
 import { lewisSvg } from "./lewis.js";

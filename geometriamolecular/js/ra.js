@@ -1,5 +1,5 @@
 /* =========================================================
-   GeometRA · Realidade Aumentada
+   GeoMol Quest · Realidade Aumentada
    Modos (sempre identificados na tela):
      1. RA com rastreamento (WebXR immersive-ar + hit-test) — Android/Chrome com ARCore.
      2. RA no iPhone/iPad (AR Quick Look, arquivo USDZ gerado na hora).

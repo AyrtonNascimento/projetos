@@ -1,5 +1,5 @@
 /* =========================================================
-   GeometRA · motor VSEPR (TRPECV)
+   GeoMol Quest · motor VSEPR (TRPECV)
    Sem DOM: usado no navegador e no script que gera/valida os dados (scripts/).
    Referência: Atkins & Jones, Princípios de Química, cap. 3, seções 3.1–3.3
    (Figuras 3.1, 3.2 e 3.7; Caixa de Ferramentas 3.1).

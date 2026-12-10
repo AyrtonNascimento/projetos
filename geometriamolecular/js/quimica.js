@@ -1,5 +1,5 @@
 /* =========================================================
-   GeometRA · regras químicas (sem DOM)
+   GeoMol Quest · regras químicas (sem DOM)
    Contagem de elétrons, cargas formais, validação didática das estruturas
    montadas no Construtor, polaridade e identificação de moléculas conhecidas.
    ========================================================= */

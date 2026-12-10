@@ -1,5 +1,5 @@
 /* =========================================================
-   GeometRA · Painel do Professor
+   GeoMol Quest · Painel do Professor
    Métricas, desempenho por conteúdo e por questão, dificuldades, evolução,
    histórico, turmas, atividades (quizzes e desafios), salas e relatórios (CSV e PDF).
    ========================================================= */
@@ -57,7 +57,7 @@ export async function montar(el, ctx, params){
         const R = r.resumo;
         $("#pfDados").innerHTML = `
         <div class="relatorio-cab"><h2>Relatório · ${esc(t ? turmas.find(x => x.id == t)?.nome || "" : "todas as turmas e salas")} · ${d === "0" ? "todo o período" : "últimos " + d + " dias"}</h2>
-          <p class="dica">Gerado em ${new Date().toLocaleString("pt-BR")} · GeometRA – Geometria Molecular (GEPTEC/IFAL)</p></div>
+          <p class="dica">Gerado em ${new Date().toLocaleString("pt-BR")} · GeoMol Quest – Geometria Molecular (GEPTEC/IFAL)</p></div>
         <div class="kpis">
           <div class="kpi"><b>${R.estudantes}</b><span>estudantes acompanhados</span></div>
           <div class="kpi"><b>${R.alunos_ativos}</b><span>estudantes ativos no período</span></div>

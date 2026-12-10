@@ -1,5 +1,5 @@
 /* =========================================================
-   GeometRA · utilidades de interface
+   GeoMol Quest · utilidades de interface
    ========================================================= */
 export const $ = (s, el = document) => el.querySelector(s);
 export const $$ = (s, el = document) => [...el.querySelectorAll(s)];

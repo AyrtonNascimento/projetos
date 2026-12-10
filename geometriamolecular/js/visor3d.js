@@ -1,5 +1,5 @@
 /* =========================================================
-   GeometRA · visor 3D (Three.js)
+   GeoMol Quest · visor 3D (Three.js)
    Átomos, ligações (simples, duplas, triplas e ressonância), pares isolados,
    ângulos (ideal × experimental), poliedros da geometria eletrônica e molecular,
    vetores de polaridade, animação da repulsão e exportação (GLB, USDZ, STL).

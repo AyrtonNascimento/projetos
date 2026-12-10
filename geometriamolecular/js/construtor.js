@@ -1,5 +1,5 @@
 /* =========================================================
-   GeometRA · Construtor de moléculas
+   GeoMol Quest · Construtor de moléculas
    Tabela periódica, biblioteca de átomos, ligações simples/duplas/triplas,
    pares isolados, validação científica ao vivo, reconhecimento de moléculas
    conhecidas e modo desafio (inclusive atividades do professor).

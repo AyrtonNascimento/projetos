@@ -1,5 +1,5 @@
 /* =========================================================
-   GeometRA · Arena Quiz
+   GeoMol Quest · Arena Quiz
    Questões do banco (dados/questoes.json) + questões geradas a partir dos dados
    validados das moléculas. Modo individual ou em grupo no mesmo aparelho.
    ========================================================= */

@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>GeometRA · Geometria Molecular em RA · GEPTEC</title>
+<title>GeoMol Quest · Geometria Molecular em RA · GEPTEC</title>
 <meta name="description" content="Plataforma de Realidade Aumentada, modelagem 3D, construção de moléculas e quizzes para aprender geometria molecular (VSEPR).">
 <meta name="theme-color" content="#0b1230">
 <link rel="icon" href="geptec-circulo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/gm.css?v=20261210b">
+<link rel="stylesheet" href="css/gm.css?v=20261210c">
 <script type="importmap">
 { "imports": { "three": "./vendor/three/three.module.min.js" } }
 </script>
@@ -20,11 +20,11 @@
 <div class="topo-inst"><div id="gkBar"></div></div>
 
 <header class="app-topo">
-  <a class="marca" href="#/inicio" aria-label="GeometRA: início">
+  <a class="marca" href="#/inicio" aria-label="GeoMol Quest: início">
     <span class="marca-ic" aria-hidden="true">
       <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="7" fill="#37d5ff"/><g stroke="#b48cff" stroke-width="3"><line x1="24" y1="24" x2="24" y2="5"/><line x1="24" y1="24" x2="41" y2="34"/><line x1="24" y1="24" x2="7" y2="34"/></g><circle cx="24" cy="5" r="4.5" fill="#ff7ad9"/><circle cx="41" cy="34" r="4.5" fill="#ffd166"/><circle cx="7" cy="34" r="4.5" fill="#7cf29c"/></svg>
     </span>
-    <span><b>GeometRA</b><small>Geometria Molecular · RA · 3D</small></span>
+    <span><b>GeoMol Quest</b><small>Geometria Molecular · RA · 3D</small></span>
   </a>
   <div class="topo-status">
     <button type="button" class="chip nivel-chip" id="chipNivel" title="Nível de ensino">Ensino Médio</button>
@@ -48,7 +48,7 @@
 </main>
 
 <footer class="rodape">
-  <p><b>GeometRA</b> – Geometria Molecular em Realidade Aumentada · GEPTEC – IFAL Campus Batalha. Conteúdo químico baseado em Atkins &amp; Jones, <i>Princípios de Química</i>, cap. 3 (VSEPR),
+  <p><b>GeoMol Quest</b> – Geometria Molecular em Realidade Aumentada · GEPTEC – IFAL Campus Batalha. Conteúdo químico baseado em Atkins &amp; Jones, <i>Princípios de Química</i>, cap. 3 (VSEPR),
     com ângulos e momentos de dipolo de referência (CRC Handbook, NIST). <a href="#/sobre">Sobre, privacidade e requisitos</a>.</p>
 </footer>
 
@@ -59,13 +59,13 @@
 <script src="geptec-kit.js?v=20261209c"></script>
 <script>
 GEPTEC.init({
-  jogo: "GeometRA – Geometria Molecular",
-  subtitulo: "GeometRA · Geometria Molecular em RA e VSEPR",
+  jogo: "GeoMol Quest – Geometria Molecular",
+  subtitulo: "GeoMol Quest · Geometria Molecular em RA e VSEPR",
   linhas: [[1, "Tecnologias Educacionais e Jogos"], [2, "Cultura Maker e Fabricação Digital"], [4, "Recursos Didáticos e Inovação Pedagógica"]],
   cor: "#3b5bdb", corTexto: "#fff", corTitulo: "#0b1230", corSuave: "#eef2ff",
   fonte: "Nunito,'Segoe UI',system-ui,sans-serif", fonteTitulo: "'Space Grotesk',Nunito,system-ui,sans-serif",
   regras: {
-    titulo: "🧭 Como funciona a GeometRA",
+    titulo: "🧭 Como funciona a GeoMol Quest",
     intro: "Uma plataforma para <b>ver, montar e testar</b> a forma das moléculas pelo modelo <b>VSEPR (TRPECV)</b>. Use os ambientes na ordem que quiser.",
     lembrar: "geomol_regras_ok",
     blocos: [
@@ -91,6 +91,6 @@ GEPTEC.init({
   detalhe: () => (window.GM_DETALHE ? window.GM_DETALHE() : "")
 });
 </script>
-<script type="module" src="js/app.js?v=20261210b"></script>
+<script type="module" src="js/app.js?v=20261210c"></script>
 </body>
 </html>

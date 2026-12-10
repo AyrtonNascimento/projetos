@@ -1,5 +1,5 @@
 /* =========================================================
-   GeometRA · narrativa, níveis, medalhas e missões diárias
+   GeoMol Quest · narrativa, níveis, medalhas e missões diárias
    O XP é calculado e guardado no servidor (com teto diário). As conquistas e a
    narrativa ficam no progresso do aluno (GEPTEC_AUTH.progresso("geomol")).
    ========================================================= */
