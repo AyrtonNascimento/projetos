@@ -1,5 +1,5 @@
 /* =========================================================
-   Missão Geometria Molecular · regras químicas (sem DOM)
+   GeometRA · regras químicas (sem DOM)
    Contagem de elétrons, cargas formais, validação didática das estruturas
    montadas no Construtor, polaridade e identificação de moléculas conhecidas.
    ========================================================= */

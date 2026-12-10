@@ -1,5 +1,5 @@
 /* =========================================================
-   Missão Geometria Molecular · Espaço do Estudante
+   GeometRA · Espaço do Estudante
    Perfil, nível, narrativa, missões, conquistas, turmas, atividades,
    histórico, ranking (opcional), dados pessoais (LGPD) e pedido de perfil de professor.
    ========================================================= */

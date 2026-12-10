@@ -1,5 +1,5 @@
 /* =========================================================
-   Missão Geometria Molecular · estrutura de Lewis em SVG
+   GeometRA · estrutura de Lewis em SVG
    Usa mol.lewis = { atomos2d:[[x,y]], pares:[{atomo, angulos:[graus], radical:[graus]}], obs }
    ========================================================= */
 import { esc } from "./util.js";

@@ -1,4 +1,4 @@
-# Missão Geometria Molecular
+# GeometRA – Geometria Molecular em Realidade Aumentada
 
 Plataforma do GEPTEC (IFAL Campus Batalha) para ensinar geometria molecular pelo modelo VSEPR (TRPECV), nos níveis médio e superior.
 Tem Realidade Aumentada, modelos 3D, construtor de moléculas, quizzes, gamificação, salas ao vivo com o professor como host e painel do professor.

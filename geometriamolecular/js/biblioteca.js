@@ -1,5 +1,5 @@
 /* =========================================================
-   Missão Geometria Molecular · Biblioteca das 12 geometrias + comparação
+   GeometRA · Biblioteca das 12 geometrias + comparação
    ========================================================= */
 import { $, $$, esc } from "./util.js";
 import { controlesHtml, ligarControles, suporta3D } from "./lab.js";

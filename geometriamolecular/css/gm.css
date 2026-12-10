@@ -113,6 +113,7 @@ legend{font-weight:900;padding:0 6px;color:var(--txt)}
 .heroi-txt{padding:8px 2px}
 .heroi .sobre-t{color:var(--ciano);font-weight:900;text-transform:uppercase;letter-spacing:.08em;font-size:.8rem}
 .heroi h1{font-size:clamp(1.8rem,6vw,2.8rem);background:linear-gradient(90deg,#fff,var(--ciano) 60%,var(--violeta));-webkit-background-clip:text;background-clip:text;color:transparent}
+.heroi h1 .h1-sub{display:block;font-size:.42em;letter-spacing:.04em;color:var(--txt2);-webkit-text-fill-color:var(--txt2);margin-top:4px}
 .lead{font-size:1.05rem;color:var(--txt2);max-width:62ch}
 .heroi-cap{background:linear-gradient(160deg,#1d2b6b,#2b1a5c);border:1px solid #4a3a9a;border-radius:var(--raio);padding:16px;box-shadow:var(--sombra)}
 .cap-num{color:var(--amarelo);font-weight:900;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;margin:0}

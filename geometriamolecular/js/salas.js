@@ -1,5 +1,5 @@
 /* =========================================================
-   Missão Geometria Molecular · Salas ao vivo
+   GeometRA · Salas ao vivo
    O professor é o HOST: cria a sala, mostra código e QR Code, inicia, pausa,
    revela, avança e encerra. Os estudantes entram com o código no próprio aparelho.
    Sincronização: consulta a cada 1,5 s; o servidor só envia dados quando a versão muda.
