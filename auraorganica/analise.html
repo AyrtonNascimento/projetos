@@ -35,7 +35,19 @@ button,select{font-family:inherit}
 .lines span{background:#eef6f0;border:1px solid #cfe7d6;border-radius:999px;padding:2px 10px;font-size:.74rem;font-weight:800;color:#14324f}
 .bar{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px;margin:14px 0}
 .bar label{display:flex;flex-direction:column;gap:3px;font-weight:800;font-size:.78rem;color:var(--text-secondary)}
-.bar select{padding:8px 10px;border-radius:10px;border:2px solid var(--line);background:#fff;font-weight:700;font-size:.92rem;color:var(--text-primary)}
+.bar select,.bar input{padding:8px 10px;border-radius:10px;border:2px solid var(--line);background:#fff;font-weight:700;font-size:.92rem;color:var(--text-primary);font-family:inherit;max-width:100%}
+.bar select.largo{max-width:280px}
+.bar.acoes{margin-top:-4px;align-items:center}
+.bar [hidden]{display:none}
+.filtros{margin:0;font-size:.84rem;font-weight:700;color:var(--text-secondary);flex:1 1 320px}
+.filtros b{color:var(--navy)}
+.card{position:relative}
+.card h2{padding-right:78px}
+.salvar{position:absolute;top:10px;right:10px;border:2px solid var(--line);background:#fff;color:var(--navy);border-radius:9px;padding:4px 8px;font-weight:800;font-size:.76rem;cursor:pointer}
+.salvar:hover{border-color:var(--navy)}
+.salvar:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--navy);color:#fff;font-weight:800;padding:10px 16px;border-radius:12px;z-index:50;box-shadow:0 6px 18px rgba(0,0,0,.2);max-width:92vw;text-align:center}
+@media(max-width:640px){.bar label{flex:1 1 140px}.bar select.largo{max-width:none}.bar .btn{flex:1 1 auto;text-align:center}}
 .btn{border:2px solid var(--line);background:#fff;color:var(--navy);border-radius:10px;padding:8px 12px;font-weight:800;font-size:.88rem;cursor:pointer;text-decoration:none;display:inline-block}
 .btn:hover{border-color:var(--navy)}
 .btn.pri{background:var(--navy);color:#fff;border-color:var(--navy)}
@@ -74,13 +86,25 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}
     <img src="geptec-horizontal.png" alt="GEPTEC">
   </div>
 
-  <div class="bar">
+  <div class="bar" role="search" aria-label="Filtros dos dados">
     <label>Sala<select id="fSala"><option value="">Todas</option></select></label>
-    <label>Período<select id="fDias"><option value="0">Tudo</option><option value="7">7 dias</option><option value="30">30 dias</option><option value="90">90 dias</option><option value="365">1 ano</option></select></label>
+    <label>Período<select id="fDias"><option value="0">Tudo</option><option value="7">7 dias</option><option value="30">30 dias</option><option value="90">90 dias</option><option value="365">1 ano</option><option value="custom">Escolher datas…</option></select></label>
+    <label id="lDe" hidden>De<input type="date" id="fDe"></label>
+    <label id="lAte" hidden>Até<input type="date" id="fAte"></label>
     <label>Contexto<select id="fCtx"><option value="">Sala e treino</option><option value="sala">Só salas</option><option value="treino">Só treino</option></select></label>
     <label>Modo<select id="fModo"><option value="">Individual e dupla</option><option value="individual">Individual</option><option value="dupla">Dupla</option></select></label>
+    <label>Grupo<select id="fGrupo"><option value="">Todos</option><option value="0">Amarelo</option><option value="1">Vermelho</option><option value="2">Verde</option><option value="3">Azul</option></select></label>
+    <label>Função orgânica<select id="fTema"><option value="">Todas</option></select></label>
+    <label>Nível<select id="fNivel"><option value="">Todos</option><option>Iniciante</option><option>Intermediário</option><option>Avançado</option><option>Mestre</option></select></label>
+    <label>Escolaridade<select id="fEsc"><option value="">Todas</option></select></label>
+    <label>Instituição<select id="fInst" class="largo"><option value="">Todas</option></select></label>
     <button class="btn pri" id="bAtualizar">Atualizar</button>
+    <button class="btn" id="bLimpar" type="button">✖ Limpar filtros</button>
+  </div>
+  <div class="bar acoes">
+    <p class="filtros" id="filtrosTxt" aria-live="polite">Mostrando todos os dados.</p>
     <span class="sp"></span>
+    <button class="btn" id="bTodas" type="button" title="Baixa uma imagem PNG de cada gráfico">🖼️ Salvar todos os gráficos</button>
     <a class="btn" id="bCsv" href="#">⬇️ Planilha (CSV)</a>
     <a class="btn" href="./">⚗️ Voltar ao jogo</a>
   </div>
@@ -151,9 +175,10 @@ Chart.defaults.elements.line.borderWidth = 2;
 Chart.defaults.elements.point.radius = 4;
 Chart.defaults.elements.point.hoverRadius = 6;
 
-const graf = {};
+const graf = {}, cfgs = {};
 function grafico(id, cfg, vazio){
   if (graf[id]) { graf[id].destroy(); delete graf[id]; }
+  cfgs[id] = vazio ? null : cfg;
   const cv = $(id), box = cv.parentElement;
   box.querySelectorAll(".empty").forEach(e => e.remove());
   if (vazio){ cv.hidden = true; box.insertAdjacentHTML("beforeend", `<div class="empty">Sem dados para este filtro ainda.</div>`); return; }
@@ -165,13 +190,45 @@ const semGrade = { grid: { display: false } };
 
 let D = null;
 
+/* filtros: id do campo → nome do parâmetro na API (e na URL, para compartilhar a análise já filtrada) */
+const FILTROS = { fSala:"sala", fCtx:"contexto", fModo:"modo", fGrupo:"grupo", fTema:"tema", fNivel:"nivel", fEsc:"escolaridade", fInst:"instituicao" };
 function params(){
   const p = new URLSearchParams();
-  if ($("fSala").value) p.set("sala", $("fSala").value);
-  if ($("fDias").value !== "0") p.set("dias", $("fDias").value);
-  if ($("fCtx").value) p.set("contexto", $("fCtx").value);
-  if ($("fModo").value) p.set("modo", $("fModo").value);
+  for (const [id, k] of Object.entries(FILTROS)) if ($(id).value) p.set(k, $(id).value);
+  const d = $("fDias").value;
+  if (d === "custom"){ if ($("fDe").value) p.set("de", $("fDe").value); if ($("fAte").value) p.set("ate", $("fAte").value); }
+  else if (d !== "0") p.set("dias", d);
   return p;
+}
+const dataBr = s => s.split("-").reverse().join("/");
+/* texto dos filtros ativos (aparece na página e na imagem salva de cada gráfico) */
+function filtrosAtivos(){
+  const t = [], txt = id => { const s = $(id); return s.options[s.selectedIndex].text; };
+  if ($("fSala").value) t.push("Sala " + $("fSala").value);
+  const d = $("fDias").value;
+  if (d === "custom"){
+    const de = $("fDe").value, ate = $("fAte").value;
+    if (de || ate) t.push(de && ate ? `${dataBr(de)} a ${dataBr(ate)}` : de ? "desde " + dataBr(de) : "até " + dataBr(ate));
+  } else if (d !== "0") t.push("Últimos " + txt("fDias"));
+  if ($("fCtx").value) t.push(txt("fCtx"));
+  if ($("fModo").value) t.push(txt("fModo"));
+  if ($("fGrupo").value) t.push("Grupo " + txt("fGrupo"));
+  if ($("fTema").value) t.push("Função: " + $("fTema").value);
+  if ($("fNivel").value) t.push("Nível " + $("fNivel").value);
+  if ($("fEsc").value) t.push($("fEsc").value);
+  if ($("fInst").value) t.push($("fInst").value);
+  return t;
+}
+function mostrarFiltros(){
+  const t = filtrosAtivos();
+  $("filtrosTxt").innerHTML = t.length ? "Filtros: " + t.map(x => `<b>${esc(x)}</b>`).join(" · ") : "Mostrando todos os dados.";
+  $("bLimpar").hidden = !t.length;
+}
+function preencherOpcoes(id, lista){
+  const sel = $(id), atual = sel.value || new URLSearchParams(location.search).get(FILTROS[id]) || "";
+  sel.innerHTML = `<option value="">${sel.options[0].text}</option>` + lista.map(v => `<option value="${esc(v)}">${esc(v)}</option>`).join("");
+  if (atual && !lista.includes(atual)) sel.insertAdjacentHTML("beforeend", `<option value="${esc(atual)}">${esc(atual)}</option>`);
+  sel.value = atual;
 }
 
 async function carregar(){
@@ -185,6 +242,8 @@ async function carregar(){
   if (!r.ok || String(j.success) !== "true") return aviso("🔒 " + esc(j.message || "Não foi possível carregar."));
   D = j; $("aviso").hidden = true; $("painel").hidden = false;
   preencherSalas(j.salas);
+  if (j.opcoes){ preencherOpcoes("fTema", j.opcoes.temas); preencherOpcoes("fEsc", j.opcoes.escolaridades); preencherOpcoes("fInst", j.opcoes.instituicoes); }
+  mostrarFiltros();
   desenhar();
 }
 function aviso(t){ $("painel").hidden = true; const a = $("aviso"); a.hidden = false; a.innerHTML = t; }
@@ -306,15 +365,147 @@ function distratores(){
       scales: { x: { beginAtZero: true, ticks: { precision: 0 } }, y: { grid: { display: false }, ticks: { color: css("--text-primary") } } } } }, !tot);
 }
 
+/* =================== salvar gráfico como imagem (PNG) ===================
+   Redesenha o gráfico fora da tela em alta resolução (3×), com título, descrição, filtros ativos
+   e o rodapé GEPTEC · IFAL, pronto para divulgação. Séries escondidas na legenda continuam escondidas. */
+const ESCALA = 3;
+function toast(t){
+  let el = document.querySelector(".toast");
+  if (!el){ el = document.createElement("div"); el.className = "toast"; el.setAttribute("role", "status"); document.body.appendChild(el); }
+  el.textContent = t; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => el.hidden = true, 3200);
+}
+function quebrar(ctx, texto, larg){
+  const linhas = []; let atual = "";
+  String(texto).split(/\s+/).forEach(p => { const tent = atual ? atual + " " + p : p;
+    if (ctx.measureText(tent).width > larg && atual){ linhas.push(atual); atual = p; } else atual = tent; });
+  if (atual) linhas.push(atual);
+  return linhas;
+}
+const carregarImg = src => new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = src; });
+const slug = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 50);
+
+async function imagemGrafico(id){
+  const orig = graf[id], cfg = cfgs[id];
+  if (!orig || !cfg) return null;
+  const card = $(id).closest(".card");
+  const titulo = card.querySelector("h2").textContent.trim();
+  const desc = id === "gDistr" ? $("qTexto").textContent : (card.querySelector("p.d") || {}).textContent || "";
+  const w = Math.max(320, Math.round(orig.width)), h = Math.max(220, Math.round(orig.height));
+
+  // cópia do gráfico fora da tela, sem animação e em alta resolução
+  const box = document.createElement("div");
+  box.style.cssText = `position:fixed;left:-10000px;top:0;width:${w}px;height:${h}px`;
+  const cv = document.createElement("canvas"); cv.width = w; cv.height = h; cv.style.width = w + "px"; cv.style.height = h + "px";
+  box.appendChild(cv); document.body.appendChild(box);
+  const off = new Chart(cv, { type: cfg.type, data: cfg.data,
+    options: { ...cfg.options, responsive: false, animation: false, devicePixelRatio: ESCALA, onClick: undefined, onHover: undefined } });
+  orig.data.datasets.forEach((_, i) => { if (!orig.isDatasetVisible(i)) off.hide(i); });
+  if (["pie", "doughnut", "polarArea"].includes(cfg.type)) (orig.data.labels || []).forEach((_, i) => { if (!orig.getDataVisibility(i)) off.toggleDataVisibility(i); });
+  off.update("none");
+
+  // composição: cabeçalho + gráfico + rodapé
+  await document.fonts.ready;
+  const pad = 24, F = "'Nunito','Segoe UI',system-ui,sans-serif";
+  const med = document.createElement("canvas").getContext("2d");
+  const larg = w;
+  med.font = `700 13px ${F}`; const lDesc = desc ? quebrar(med, desc, larg) : [];
+  const filt = filtrosAtivos(); med.font = `700 11.5px ${F}`;
+  const lFilt = quebrar(med, filt.length ? "Filtros: " + filt.join(" · ") : "Todos os dados", larg);
+  const topo = pad + 24 + lDesc.length * 18 + 4 + lFilt.length * 16 + 12, rodape = 54;
+  const W = w + pad * 2, H = topo + h + rodape;
+  const out = document.createElement("canvas"); out.width = W * ESCALA; out.height = H * ESCALA;
+  const c = out.getContext("2d"); c.scale(ESCALA, ESCALA);
+  c.fillStyle = "#fff"; c.fillRect(0, 0, W, H);
+  c.fillStyle = css("--navy"); c.fillRect(0, 0, W, 6);
+  let y = pad + 16;
+  c.textBaseline = "alphabetic";
+  c.fillStyle = css("--navy"); c.font = `900 19px ${F}`; c.fillText(titulo, pad, y); y += 8;
+  c.fillStyle = css("--text-secondary"); c.font = `700 13px ${F}`; lDesc.forEach(l => { y += 18; c.fillText(l, pad, y); });
+  y += 4; c.fillStyle = css("--green"); c.font = `700 11.5px ${F}`; lFilt.forEach(l => { y += 16; c.fillText(l, pad, y); });
+  c.drawImage(cv, pad, topo, w, h);
+  off.destroy(); box.remove();
+
+  const yR = topo + h + 10;
+  c.strokeStyle = css("--line"); c.lineWidth = 1; c.beginPath(); c.moveTo(pad, yR); c.lineTo(W - pad, yR); c.stroke();
+  const [ifal, geptec] = await Promise.all([carregarImg("ifal-horizontal.png"), carregarImg("geptec-horizontal.png")]);
+  let x = pad;
+  for (const im of [ifal, geptec]) if (im){ const ih = 30, iw = im.width * ih / im.height; c.drawImage(im, x, yR + 8, iw, ih); x += iw + 12; }
+  c.fillStyle = css("--text-secondary"); c.font = `800 11px ${F}`; c.textAlign = "right";
+  c.fillText("Aura Orgânica · GEPTEC · IFAL Campus Batalha", W - pad, yR + 20);
+  c.font = `700 10.5px ${F}`; c.fillText("Gerado em " + new Date().toLocaleDateString("pt-BR"), W - pad, yR + 35);
+  return { canvas: out, nome: `aura-organica-${slug(titulo)}-${new Date().toISOString().slice(0, 10)}.png` };
+}
+function baixar(canvas, nome){
+  return new Promise(ok => {
+    let fim = () => ok(true);
+    try {
+      canvas.toBlob(b => {
+        if (!b) return ok(false);
+        const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = nome;
+        document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); fim();
+      }, "image/png");
+    } catch(e){ ok(false); }
+  });
+}
+async function salvarGrafico(id, btn){
+  if (btn) btn.disabled = true;
+  try {
+    const r = await imagemGrafico(id);
+    if (!r) toast("Este gráfico não tem dados para salvar com o filtro atual.");
+    else if (await baixar(r.canvas, r.nome)) toast("🖼️ Imagem salva: " + r.nome);
+    else toast("⚠️ O navegador não deixou gerar a imagem.");
+  } catch(e){ toast("⚠️ Não foi possível gerar a imagem."); }
+  if (btn) btn.disabled = false;
+}
+// um botão “Salvar PNG” em cada cartão que tem gráfico
+document.querySelectorAll(".card canvas").forEach(cv => {
+  const card = cv.closest(".card"), nome = card.querySelector("h2").textContent.trim();
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "salvar"; b.textContent = "⬇️ PNG";
+  b.title = "Salvar este gráfico como imagem"; b.setAttribute("aria-label", "Salvar o gráfico “" + nome + "” como imagem PNG");
+  b.onclick = () => salvarGrafico(cv.id, b);
+  card.appendChild(b);
+});
+$("bTodas").onclick = async () => {
+  const b = $("bTodas"), ids = Object.keys(cfgs).filter(id => cfgs[id] && graf[id]);
+  if (!ids.length) return toast("Nenhum gráfico com dados neste filtro.");
+  b.disabled = true; let n = 0;
+  for (const id of ids){
+    b.textContent = `🖼️ Salvando ${++n}/${ids.length}…`;
+    const r = await imagemGrafico(id).catch(() => null);
+    if (r) await baixar(r.canvas, r.nome);
+    await new Promise(ok => setTimeout(ok, 350));   // espaço entre downloads (o navegador pode pedir permissão uma vez)
+  }
+  b.disabled = false; b.textContent = "🖼️ Salvar todos os gráficos";
+  toast(`🖼️ ${ids.length} imagens salvas na pasta de downloads.`);
+};
+
+/* =================== filtros =================== */
 $("fQuestao").onchange = distratores;
 $("bAtualizar").onclick = carregar;
-["fSala","fDias","fCtx","fModo"].forEach(id => $(id).onchange = carregar);
+function datasVisiveis(){ const c = $("fDias").value === "custom"; $("lDe").hidden = !c; $("lAte").hidden = !c; }
+$("fDias").onchange = () => { datasVisiveis(); if ($("fDias").value !== "custom" || $("fDe").value || $("fAte").value) carregar(); };
+["fDe","fAte"].forEach(id => $(id).onchange = () => {
+  if ($("fDe").value && $("fAte").value && $("fDe").value > $("fAte").value) return toast("A data inicial precisa ser antes da final.");
+  carregar();
+});
+Object.keys(FILTROS).forEach(id => $(id).onchange = carregar);
+$("bLimpar").onclick = () => {
+  Object.keys(FILTROS).forEach(id => $(id).value = "");
+  $("fDias").value = "0"; $("fDe").value = ""; $("fAte").value = ""; datasVisiveis();
+  carregar();
+};
 
 const ini = new URLSearchParams(location.search);
 if (ini.get("sala")){ const c = ini.get("sala").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6); $("fSala").insertAdjacentHTML("beforeend", `<option value="${c}">${c}</option>`); $("fSala").value = c; }
 if (ini.get("dias")) $("fDias").value = ini.get("dias");
+if (ini.get("de") || ini.get("ate")){ $("fDias").value = "custom"; $("fDe").value = ini.get("de") || ""; $("fAte").value = ini.get("ate") || ""; }
+datasVisiveis();
 if (ini.get("contexto")) $("fCtx").value = ini.get("contexto");
 if (ini.get("modo")) $("fModo").value = ini.get("modo");
+if (ini.get("grupo")) $("fGrupo").value = ini.get("grupo");
+if (ini.get("nivel")) $("fNivel").value = ini.get("nivel");
+// tema, escolaridade e instituição entram quando as opções chegarem do servidor (preencherOpcoes lê a URL)
 GEPTEC_AUTH.pronto(carregar);
 })();
 </script>

@@ -13,7 +13,7 @@ header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
 header('X-Content-Type-Options: nosniff');
 
-const SCHEMA_VERSAO = 8;
+const SCHEMA_VERSAO = 9;
 
 function responder(int $status, array $corpo): void {
     http_response_code($status);
@@ -268,6 +268,61 @@ function garantirEstrutura(PDO $pdo): void {
         PRIMARY KEY (resultado_id, ordem),
         INDEX idx_questao (questao),
         CONSTRAINT fk_auraitem_res FOREIGN KEY (resultado_id) REFERENCES aura_resultados(id) ON DELETE CASCADE
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+
+    // ---------- LABQUIM: Quiz da Turma em sala ao vivo (apagadas após 2 dias) ----------
+    $pdo->exec("CREATE TABLE IF NOT EXISTS labquim_salas (
+        id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+        codigo CHAR(6) NOT NULL UNIQUE,
+        host_id INT UNSIGNED NOT NULL,
+        estado VARCHAR(10) NOT NULL DEFAULT 'lobby',
+        perguntas MEDIUMTEXT NOT NULL,
+        grupos TEXT NOT NULL,
+        pos SMALLINT NOT NULL DEFAULT -1,
+        tempo_limite SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+        q_inicio_ms BIGINT NOT NULL DEFAULT 0,
+        pulos TINYINT UNSIGNED NOT NULL DEFAULT 3,
+        placar VARCHAR(200) NOT NULL DEFAULT '',
+        versao INT UNSIGNED NOT NULL DEFAULT 1,
+        criada_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        atualizada_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+        INDEX idx_atual (atualizada_em),
+        CONSTRAINT fk_lq_host FOREIGN KEY (host_id) REFERENCES usuarios(id) ON DELETE CASCADE
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
+
+    $pdo->exec("CREATE TABLE IF NOT EXISTS labquim_participantes (
+        sala_id INT UNSIGNED NOT NULL,
+        usuario_id INT UNSIGNED NOT NULL,
+        grupo TINYINT UNSIGNED NOT NULL,
+        modo VARCHAR(10) NOT NULL DEFAULT 'individual',
+        parceiro_id INT UNSIGNED NULL,
+        infracoes TINYINT UNSIGNED NOT NULL DEFAULT 0,
+        penalidade INT UNSIGNED NOT NULL DEFAULT 0,
+        entrou_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        PRIMARY KEY (sala_id, usuario_id),
+        CONSTRAINT fk_lqp_sala FOREIGN KEY (sala_id) REFERENCES labquim_salas(id) ON DELETE CASCADE,
+        CONSTRAINT fk_lqp_usuario FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE CASCADE
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
+
+    $pdo->exec("CREATE TABLE IF NOT EXISTS labquim_ajudas (
+        sala_id INT UNSIGNED NOT NULL,
+        grupo TINYINT UNSIGNED NOT NULL,
+        pos SMALLINT NOT NULL,
+        eliminadas VARCHAR(20) NOT NULL,
+        PRIMARY KEY (sala_id, grupo),
+        CONSTRAINT fk_lqa_sala FOREIGN KEY (sala_id) REFERENCES labquim_salas(id) ON DELETE CASCADE
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+
+    $pdo->exec("CREATE TABLE IF NOT EXISTS labquim_respostas (
+        sala_id INT UNSIGNED NOT NULL,
+        pos SMALLINT NOT NULL,
+        usuario_id INT UNSIGNED NOT NULL,
+        grupo TINYINT UNSIGNED NOT NULL,
+        escolha TINYINT UNSIGNED NOT NULL,
+        acertou TINYINT(1) NOT NULL,
+        tempo_ms INT UNSIGNED NOT NULL,
+        PRIMARY KEY (sala_id, pos, usuario_id),
+        CONSTRAINT fk_lqr_sala FOREIGN KEY (sala_id) REFERENCES labquim_salas(id) ON DELETE CASCADE
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
 
     // v6: alertas de "saiu da tela / print" e Aura perdida por isso (acrescenta as colunas se faltarem)

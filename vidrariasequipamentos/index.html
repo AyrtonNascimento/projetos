@@ -313,6 +313,50 @@ main{max-width:1320px;margin:0 auto;padding:1rem 1.25rem 3rem;width:100%;flex:1}
 .ranking{max-width:520px;margin:0 auto}
 .ranking div{display:flex;justify-content:space-between;padding:.5rem .8rem;border-bottom:1.5px dashed var(--line);font-weight:600}
 
+/* ============ QUIZ · SALA AO VIVO ============ */
+.quiz-modos{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:1.2rem}
+.quiz-modos .game-card{padding:1rem 1.1rem}
+.quiz-modos .game-card h3{font-size:1.12rem}
+.quiz-modos .game-card p{font-size:.86rem}
+.quiz-modos .game-card.on{background:var(--sun-l);box-shadow:0 4px 0 var(--teal-d);border-color:var(--teal-d);transform:translateY(-2px)}
+.lq-codigo-box{text-align:center;background:var(--ink);color:#fff;border-radius:var(--r);padding:1.2rem 1rem}
+.lq-codigo-box small{color:#cfd6e6;font-weight:600}
+.lq-codigo{font-family:var(--display);font-weight:800;font-size:clamp(2.6rem,11vw,5.5rem);letter-spacing:.14em;color:var(--sun);line-height:1.1;margin:.3rem 0 .6rem}
+.lq-codigo-input{width:100%;max-width:280px;border:2px solid var(--ink);border-radius:14px;padding:.7rem 1rem;font-family:var(--display);font-weight:800;font-size:1.6rem;letter-spacing:.2em;text-transform:uppercase;text-align:center}
+.lq-grupos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.5rem}
+.lq-grupos button{border:2px solid var(--ink);border-left:12px solid var(--tc);border-radius:12px;background:#fff;padding:.6rem .7rem;font-weight:700;text-align:left}
+.lq-grupos button[aria-pressed="true"]{background:var(--tc);color:#fff}
+.lq-faixa{display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap;background:var(--tc);color:#fff;border-radius:12px;padding:.5rem .9rem;font-weight:800;margin-bottom:1rem}
+.lq-faixa .btn{color:var(--ink)}
+.team ul{list-style:none;font-size:.86rem;display:grid;gap:.15rem}
+.team li.eu{font-weight:800}
+.team .barra{height:8px;border-radius:99px;background:var(--paper-2);overflow:hidden;margin-top:.35rem}
+.team .barra i{display:block;height:100%;background:var(--tc)}
+.status{border:2px solid var(--ink);border-radius:12px;padding:.65rem .9rem;font-weight:700;margin-top:1rem}
+.status.ok{background:var(--ok-l);border-color:var(--ok)}.status.bad{background:var(--bad-l);border-color:var(--bad)}.status.wait{background:var(--sky-l);border-color:var(--sky)}
+button.opt{font-size:1rem;color:var(--ink);width:100%}
+button.opt:not(:disabled):hover{background:var(--paper-2)}
+button.opt:disabled{cursor:default}
+.opt.sel{background:var(--sky-l);border-color:var(--sky)}
+.opt.errada{background:var(--bad-l);border-color:var(--bad)}
+.opt.fora{opacity:.3;text-decoration:line-through}
+.opt .cont{margin-left:auto;font-size:.82rem;font-weight:800;white-space:nowrap}
+.ganho{color:var(--ok);font-weight:800;font-size:.85rem;margin-left:.3rem}
+.lq-rank{max-width:560px;margin:1rem auto 0;text-align:left}
+.lq-rank div{display:flex;gap:.6rem;align-items:center;padding:.45rem .8rem;border-bottom:1.5px dashed var(--line);font-weight:600}
+.lq-rank div.eu{background:var(--sun-l);border-radius:10px}
+.lq-rank i{width:12px;height:12px;border-radius:50%;flex-shrink:0}
+.lq-rank span:last-child{margin-left:auto;font-family:var(--display);font-weight:800}
+body.lq-prova #view-quiz{-webkit-user-select:none;user-select:none}
+@media (max-width:720px){
+  .quiz-modos{grid-template-columns:minmax(0,1fr)}
+  .quiz-modos .game-card{flex-direction:row;align-items:center;flex-wrap:wrap}
+  .quiz-modos .game-card .gi{margin:0;width:44px;height:44px;font-size:1.2rem}
+  .quiz-modos .game-card p{flex-basis:100%}
+  .quiz-modos .game-card:not(.on) p{display:none}
+  .quiz-modos{gap:.6rem}
+}
+
 /* ============ TOAST / CONFETE ============ */
 .toast-wrap{position:fixed;bottom:4.6rem;right:1.2rem;z-index:300;display:grid;gap:.5rem}
 .toast{background:var(--ink);color:#fff;border-radius:14px;padding:.7rem 1rem;font-weight:700;box-shadow:0 4px 0 var(--teal);animation:toastIn .35s cubic-bezier(.3,1.5,.5,1);display:flex;gap:.6rem;align-items:center}
@@ -1067,7 +1111,7 @@ function confete(n=70){
    PROGRESSO (XP salvo no navegador)
    ========================================================= */
 const KEY = "labquim_progresso_v2";
-const P0 = () => ({ xp:0, vistos:[], previsoes:{}, bancadas:[], escada:false, fogoRecorde:0, respostas:[] });
+const P0 = () => ({ xp:0, vistos:[], previsoes:{}, bancadas:[], escada:false, fogoRecorde:0, respostas:[], salas:[] });
 let P = P0();
 try { Object.assign(P, JSON.parse(localStorage.getItem(KEY)) || {}); } catch(e) {}
 const salvar = () => {
@@ -1113,7 +1157,7 @@ function sairQuiz(btn){
 }
 function zerarProgresso(btn){
   if (btn && !confirmar(btn, "Clique de novo para apagar tudo")) return;
-  P = { xp:0, vistos:[], previsoes:{}, bancadas:[], escada:false, fogoRecorde:0 };
+  P = P0();
   salvar(); renderXP(); renderGrid(); renderHubTags(); toast("Progresso zerado. Bora recomeçar! 🧪");
 }
 
@@ -1125,7 +1169,7 @@ function irPara(v){
   document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.tab === v));
   $("#hero").style.display = v === "explorar" ? "" : "none";
   if (v === "desafios") voltarHub();
-  if (v === "quiz" && !Q.ativo) renderQuizSetup();
+  if (v === "quiz"){ if (R.codigo) renderSala(); else if (!Q.ativo) renderQuizSetup(); }
   $("#explorarTop").scrollIntoView({ behavior:"smooth", block:"start" });
 }
 
@@ -1515,31 +1559,48 @@ function fimFogo(){
    ========================================================= */
 const CORES_GRUPO = ["#0E9F8E","#FF6B4A","#6C5CE7","#2F9BF0","#E5A50A","#F2559A"];
 const LETRAS = ["A","B","C","D","E"];
-let Q = { ativo:false, cfg:{ grupos:5, total:20, tempo:0, nomes:["Grupo 1","Grupo 2","Grupo 3","Grupo 4","Grupo 5","Grupo 6"] }, perguntas:[], i:0, votos:{}, pontos:[], corrigido:false, timer:null, resta:0 };
+let Q = { ativo:false, tela:"lousa", cfg:{ grupos:5, total:20, tempo:0, nomes:["Grupo 1","Grupo 2","Grupo 3","Grupo 4","Grupo 5","Grupo 6"] }, perguntas:[], i:0, votos:{}, pontos:[], corrigido:false, timer:null, resta:0 };
 
 function renderQuizSetup(){
-  const c = Q.cfg;
+  const c = Q.cfg, sala = Q.tela === "criar";
   const seg = (k, vals, fmt) => vals.map(v => `<button class="${c[k]===v?'on':''}" onclick="Q.cfg.${k}=${v};renderQuizSetup()">${fmt(v)}</button>`).join("");
-  $("#quizArea").innerHTML = `
-    <div class="section-title"><div><h2>🏁 Quiz da Turma</h2><p>Projete na lousa, divida a turma em grupos e deixe a disputa começar. As perguntas variam a cada partida.</p></div></div>
+  const modo = (t, gi, cor, titulo, txt) => `<button class="game-card ${Q.tela===t?'on':''}" aria-pressed="${Q.tela===t}" onclick="Q.tela='${t}';renderQuizSetup()">
+      <div class="gi" style="background:${cor}">${gi}</div><h3>${titulo}</h3><p>${txt}</p></button>`;
+  const topo = `
+    <div class="section-title"><div><h2>🏁 Quiz da Turma</h2><p>Jogue numa tela só, projetada na lousa, ou crie uma sala ao vivo: cada aluno entra pelo celular com um código, sozinho(a) ou em dupla, dentro de um grupo.</p></div></div>
+    <div class="hub quiz-modos">
+      ${modo("lousa","📺","var(--sky-l)","Na lousa","Uma tela só: o professor marca a letra escolhida por cada grupo.")}
+      ${modo("criar","🏠","var(--teal-l)","Criar sala ao vivo","Docente (host): gera um código e conduz a partida. Os alunos respondem no próprio aparelho.")}
+      ${modo("entrar","🔑","var(--sun-l)","Entrar com código","Aluno(a): digite o código do professor, escolha seu grupo e jogue individual ou em dupla.")}
+    </div>`;
+  if (Q.tela === "entrar"){ $("#quizArea").innerHTML = topo + entrarHtml(); return; }
+  $("#quizArea").innerHTML = topo + `
     <div class="quiz-setup">
       <div class="panel">
         <div class="field"><label>Quantos grupos?</label><div class="seg">${seg("grupos",[1,2,3,4,5,6],v=>v)}</div></div>
         <div class="field"><label>Quantas perguntas?</label><div class="seg">${seg("total",[10,20,30],v=>v)}</div></div>
-        <div class="field"><label>Cronômetro por pergunta</label><div class="seg">${seg("tempo",[0,30,60],v=>v? v+" s":"Sem tempo")}</div></div>
+        <div class="field"><label>Cronômetro por pergunta</label><div class="seg">${seg("tempo",[0,30,60,90],v=>v? v+" s":"Sem tempo")}</div></div>
         <div class="field"><label>Nomes dos grupos <small style="color:var(--muted);font-weight:500">(vale ser criativo: “Os Erlenmeyers”, “Turma da Bureta”…)</small></label>
           <div class="group-names">${Array.from({length:c.grupos},(_,g)=>`<input style="border-left-color:${CORES_GRUPO[g]}" value="${c.nomes[g].replace(/"/g,'&quot;')}" maxlength="22" oninput="Q.cfg.nomes[${g}]=this.value||'Grupo ${g+1}'">`).join("")}</div>
         </div>
-        <button class="btn btn-ink" onclick="iniciarQuiz()"><i class="fa-solid fa-play"></i> Começar o quiz</button>
+        ${sala ? `<button class="btn btn-ink" id="btnCriarSala" onclick="lqCriar(this)"><i class="fa-solid fa-door-open"></i> Criar sala e gerar código</button>
+                  <p class="fb tip" id="lqMsgCriar" style="display:none;margin-top:.8rem"></p>`
+               : `<button class="btn btn-ink" onclick="iniciarQuiz()"><i class="fa-solid fa-play"></i> Começar o quiz</button>`}
       </div>
       <div class="panel how">
-        <h3 style="margin-bottom:.6rem">📋 Como funciona</h3>
-        <ol>
+        <h3 style="margin-bottom:.6rem">📋 Como funciona${sala ? " a sala ao vivo" : ""}</h3>
+        ${sala ? `<ol>
+          <li>Você cria a sala e projeta o <b>código de 6 letras</b>.</li>
+          <li>Cada aluno abre o LABQUIM → Quiz → <b>Entrar com código</b>, escolhe o grupo e se joga <b>individual</b> ou <b>em dupla</b>.</li>
+          <li>Todos respondem no próprio aparelho. Ao revelar, o grupo ganha <b>10 pontos × a fração dos membros que acertaram</b>: grupos grandes e pequenos disputam de igual para igual.</li>
+          <li>Cada grupo tem <b>1 ajuda</b> (elimina 2 alternativas) e você tem <b>3 pulos</b>.</li>
+          <li>Sair da tela durante a pergunta gera alerta; do 2º em diante, o grupo perde pontos.</li>
+        </ol>` : `<ol>
           <li>O professor lê a pergunta em voz alta.</li>
           <li>Cada grupo discute e escolhe uma letra (A–E) no seu cartão.</li>
           <li>Clique em <b>Corrigir</b>: todos são corrigidos juntos e quem acerta ganha <b>+10 pontos</b>.</li>
           <li>Leia a explicação com a turma antes de passar para a próxima.</li>
-        </ol>
+        </ol>`}
         <p style="margin-top:.8rem;font-size:.9rem;color:var(--ink-2)">São 4 tipos de pergunta: <b>identificar pela imagem</b>, <b>descobrir pela função</b>, <b>para que serve</b> e <b>pode aquecer?</b></p>
       </div>
     </div>`;
@@ -1665,6 +1726,444 @@ function podio(){
 }
 
 /* =========================================================
+   QUIZ DA TURMA · SALA AO VIVO (mesma lógica das salas da Aura Orgânica)
+   O host gera as perguntas aqui e envia ao servidor, que guarda o gabarito;
+   os alunos só recebem a pergunta sem a resposta. API: ../api/labquim.php
+   ========================================================= */
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const plural = (n, um, varios) => n + " " + (n === 1 ? um : varios);
+const R = { codigo:null, S:null, poll:null, offset:0, ocupado:false, auto:true, revelouPos:-1,
+            entrada:{ codigo:"", grupo:null, modo:"individual", parceiro_email:"", parceiroNome:null, previa:null } };
+
+async function apiLQ(acao, corpo, extra){
+  try {
+    const r = await fetch("../api/labquim.php?acao=" + acao + (extra || ""), {
+      method: corpo ? "POST" : "GET", credentials:"same-origin",
+      headers: corpo ? {"Content-Type":"application/json","Accept":"application/json"} : {"Accept":"application/json"},
+      body: corpo ? JSON.stringify(corpo) : undefined });
+    const j = await r.json().catch(() => ({}));
+    if (r.status === 401 && window.GEPTEC_AUTH) GEPTEC_AUTH.mostrarLogin();
+    return { ok: r.ok && String(j.success) === "true", status:r.status, j, msg: j.message || ("Erro " + r.status) };
+  } catch(e){ return { ok:false, status:0, j:{}, msg:"Sem conexão com o servidor. Verifique a internet." }; }
+}
+function lqMsg(id, t){ const m = $("#" + id); if (!m) return; m.style.display = t ? "" : "none"; m.innerHTML = t || ""; }
+function guardarSala(c){ R.codigo = c; try { c ? localStorage.setItem("labquim_sala", c) : localStorage.removeItem("labquim_sala"); } catch(e){} }
+
+/* ---------- criar (host) ---------- */
+async function lqCriar(b){
+  const perguntas = gerarPerguntas(Q.cfg.total).map(p => ({ tipo:p.tipo, rotulo:p.rotulo, enun:p.enun, opcoes:p.opcoes,
+    certa:LETRAS.indexOf(p.certa), item:p.item.id, img:p.item.imagem, mostrarImg:p.mostrarImg }));
+  b.disabled = true; b.innerHTML = "Criando…";
+  const r = await apiLQ("criar", { perguntas, grupos:Q.cfg.nomes.slice(0, Q.cfg.grupos), tempo:Q.cfg.tempo });
+  if (!r.ok){ b.disabled = false; b.innerHTML = `<i class="fa-solid fa-door-open"></i> Criar sala e gerar código`; return lqMsg("lqMsgCriar", "⚠️ " + esc(r.msg)); }
+  guardarSala(r.j.codigo); R.S = null; R.revelouPos = -1; renderSala(); iniciarPolling();
+}
+
+/* ---------- entrar (aluno) ---------- */
+function entrarHtml(){
+  const e = R.entrada, pv = e.previa;
+  const grupos = pv ? `
+    <p style="margin:.2rem 0 1rem;color:var(--ink-2)">Sala <b>${esc(pv.codigo)}</b> · host <b>${esc(pv.host)}</b> · ${plural(pv.total, "pergunta", "perguntas")}${pv.estado !== "lobby" ? " · <b>já começou</b>" : ""}</p>
+    <div class="field"><label>Seu grupo</label><div class="lq-grupos">${pv.grupos.map((n, g) =>
+      `<button style="--tc:${CORES_GRUPO[g]}" aria-pressed="${e.grupo === g}" onclick="R.entrada.grupo=${g};lqLerForm();renderQuizSetup()">${esc(n)} <small>(${pv.membros[g] || 0})</small></button>`).join("")}</div></div>
+    <div class="field"><label>Vou jogar</label><div class="seg">
+      <button class="${e.modo==='individual'?'on':''}" onclick="lqLerForm();R.entrada.modo='individual';renderQuizSetup()">👤 Individual</button>
+      <button class="${e.modo==='dupla'?'on':''}" onclick="lqLerForm();R.entrada.modo='dupla';renderQuizSetup()">👥 Em dupla</button></div></div>
+    ${e.modo === "dupla" ? `<div class="field"><label for="lqParceiro">E-mail da conta do(a) colega de dupla</label>
+      <div class="actions" style="margin:0"><input class="search" id="lqParceiro" type="email" autocomplete="off" value="${esc(e.parceiro_email)}" placeholder="colega@email.com"
+        style="flex:1 1 220px;border:2px solid var(--ink);border-radius:12px;padding:.6rem .8rem;font:inherit">
+      <button class="btn btn-sm" onclick="lqConferirParceiro(this)">Conferir</button></div>
+      <p style="font-size:.85rem;color:var(--muted);margin-top:.3rem">Os dois jogam no mesmo aparelho; o(a) colega também precisa ter conta.
+        ${e.parceiroNome ? `<b style="color:var(--ok)">✔ Dupla com ${esc(e.parceiroNome)}</b>` : ""}</p></div>` : ""}
+    <button class="btn btn-ink" onclick="lqEntrar(this)"><i class="fa-solid fa-right-to-bracket"></i> Entrar no jogo</button>` : `
+    <button class="btn btn-ink" onclick="lqBuscar(this)"><i class="fa-solid fa-magnifying-glass"></i> Buscar sala</button>`;
+  return `<div class="quiz-setup"><div class="panel">
+      <div class="field"><label for="lqCodigo">Código da sala</label>
+        <input class="lq-codigo-input" id="lqCodigo" maxlength="6" autocomplete="off" autocapitalize="characters" value="${esc(e.codigo)}" placeholder="ABC123"
+          oninput="this.value=this.value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(R.entrada.previa&&this.value!==R.entrada.previa.codigo){R.entrada.previa=null;R.entrada.codigo=this.value;renderQuizSetup();$('#lqCodigo').focus()}"
+          onkeydown="if(event.key==='Enter'&&!R.entrada.previa)lqBuscar()"></div>
+      ${grupos}
+      <p class="fb bad" id="lqMsgEntrar" style="display:none;margin-top:.8rem"></p>
+    </div>
+    <div class="panel how"><h3 style="margin-bottom:.6rem">🔑 Como entrar</h3><ol>
+      <li>Digite o código que o professor está mostrando.</li><li>Escolha o seu grupo.</li>
+      <li>Jogue <b>individual</b> (sozinho no seu aparelho) ou <b>em dupla</b> (dois colegas no mesmo aparelho).</li>
+      <li>Durante a pergunta, fique nesta tela: sair dela gera alerta e pode custar pontos ao seu grupo.</li></ol></div></div>`;
+}
+function lqLerForm(){
+  const c = $("#lqCodigo"); if (c) R.entrada.codigo = c.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6);
+  const p = $("#lqParceiro"); if (p) R.entrada.parceiro_email = p.value.trim();
+}
+async function lqBuscar(b){
+  lqLerForm();
+  const cod = R.entrada.codigo;
+  if (cod.length !== 6) return lqMsg("lqMsgEntrar", "⚠️ O código tem 6 letras/números.");
+  if (b) b.disabled = true;
+  const r = await apiLQ("estado", null, "&codigo=" + cod + "&v=0");
+  if (b) b.disabled = false;
+  if (!r.ok) return lqMsg("lqMsgEntrar", "⚠️ " + esc(r.msg));
+  if (r.j.sou_host || r.j.eu){ guardarSala(cod); R.S = r.j; R.offset = r.j.agora_ms - Date.now(); renderSala(); return iniciarPolling(); }
+  if (r.j.estado === "fim") return lqMsg("lqMsgEntrar", "⚠️ Esta partida já terminou.");
+  R.entrada.previa = r.j; R.entrada.grupo = null; renderQuizSetup();
+}
+async function lqConferirParceiro(b){
+  lqLerForm(); b.disabled = true;
+  const r = await apiLQ("parceiro", { email:R.entrada.parceiro_email });
+  R.entrada.parceiroNome = r.ok ? r.j.nome : null;
+  renderQuizSetup();
+  if (!r.ok) lqMsg("lqMsgEntrar", "⚠️ " + esc(r.msg));
+}
+async function lqEntrar(b){
+  lqLerForm();
+  const e = R.entrada;
+  if (e.grupo === null) return lqMsg("lqMsgEntrar", "⚠️ Escolha o seu grupo.");
+  if (e.modo === "dupla" && !e.parceiro_email) return lqMsg("lqMsgEntrar", "⚠️ Informe o e-mail da conta do(a) colega de dupla.");
+  b.disabled = true;
+  const r = await apiLQ("entrar", { codigo:e.codigo, grupo:e.grupo, modo:e.modo, parceiro_email:e.parceiro_email });
+  if (!r.ok){ b.disabled = false; return lqMsg("lqMsgEntrar", "⚠️ " + esc(r.msg)); }
+  if (r.j.aviso) toast(esc(r.j.aviso));
+  guardarSala(e.codigo); e.previa = null; R.S = null; renderSala(); iniciarPolling();
+}
+async function lqTrocarGrupo(g){
+  const S = R.S; if (!S.eu || S.eu.grupo === g) return;
+  if (S.eu.modo === "dupla" && !R.entrada.parceiro_email) return toast("Em dupla: toque em “Sair da sala” e entre de novo no grupo desejado.");
+  const r = await apiLQ("entrar", { codigo:R.codigo, grupo:g, modo:S.eu.modo, parceiro_email:R.entrada.parceiro_email });
+  if (!r.ok) toast("⚠️ " + esc(r.msg)); else atualizarSala(true);
+}
+async function lqSair(btn){
+  if (!confirmar(btn, "Clique de novo para sair")) return;
+  const r = await apiLQ("sair", { codigo:R.codigo });
+  if (!r.ok) return toast("⚠️ " + esc(r.msg));
+  lqFechar();
+}
+function lqFechar(){ pararPolling(); guardarSala(null); R.S = null; document.body.classList.remove("lq-prova"); renderQuizSetup(); }
+
+/* ---------- tempo ---------- */
+function limiteSala(S){
+  if (!S || !S.tempo_limite) return 0;
+  if (S.sou_host) return S.tempo_maximo || S.tempo_limite;
+  return Math.ceil(S.tempo_limite * ((S.eu && S.eu.fator_tempo) || 1));   // +50% para quem precisa de mais tempo
+}
+function restante(S){
+  const lim = limiteSala(S); if (!lim) return null;
+  return Math.max(0, Math.ceil(lim - (Date.now() + R.offset - S.q_inicio_ms) / 1000));
+}
+
+/* ---------- peças ---------- */
+function apoiosHtml(p){
+  if (!p.ajustes || !p.ajustes.length || !window.A11Y) return "";
+  const nomes = p.ajustes.map(k => (A11Y.NOMES_AJUSTE || {})[k] || k).join(", ");
+  return ` <span title="Apoios: ${esc(nomes)}" aria-label="Apoios de acessibilidade: ${esc(nomes)}">♿${p.ajustes.map(k => (A11Y.ICONE_AJUSTE || {})[k] || "").join("")}</span>`;
+}
+function gruposLobbyHtml(S){
+  return `<div class="teams">${S.grupos.map((n, g) => {
+    const ps = S.participantes.filter(p => p.grupo === g);
+    return `<div class="team" style="--tc:${CORES_GRUPO[g]}"><div class="team-h"><b title="${esc(n)}">${esc(n)}</b><span>${ps.length}</span></div>
+      <ul>${ps.map(p => `<li class="${p.eu ? "eu" : ""}">${p.dupla ? "👥" : "👤"} ${esc(p.nome)}${p.eu ? " (você)" : ""}${S.sou_host ? apoiosHtml(p) : ""}</li>`).join("")
+        || `<li style="color:var(--muted)">ninguém ainda</li>`}</ul></div>`; }).join("")}</div>`;
+}
+function placarSalaHtml(S, comGanho){
+  return `<div class="teams">${S.grupos.map((n, g) => (!S.membros[g] && !S.placar[g]) ? "" :
+    `<div class="team" style="--tc:${CORES_GRUPO[g]}"><div class="team-h"><b title="${esc(n)}">${esc(n)}</b>
+      <span>${S.placar[g]}${comGanho && S.ultimo_ganho[g] ? `<span class="ganho">+${S.ultimo_ganho[g]}</span>` : ""}</span></div></div>`).join("")}</div>`;
+}
+function topoPerguntaHtml(S, rev){
+  const comTempo = !rev && S.tempo_limite;
+  return `<div class="quiz-top">
+      <span class="count">Pergunta ${S.pos + 1}/${S.total}</span>
+      <div class="qdots">${Array.from({length:S.total}, (_, k) => `<i class="${k < S.pos ? 'done' : k === S.pos ? 'now' : ''}"></i>`).join("")}</div>
+      ${comTempo ? `<span class="tag" style="font-size:.9rem">⏱️ <span id="lqTTxt">–</span></span>` : ""}
+      <span class="tag" style="font-size:.85rem">Sala ${esc(S.codigo)}</span>
+    </div>
+    ${comTempo ? `<div class="timer"><i id="lqTFill" style="width:100%"></i></div>` : ""}`;
+}
+function enunciadoHtml(q){
+  const m = q.item ? byId(q.item) : null;
+  const foto = q.img ? `<div class="qimg"><img src="${src(q.img)}" alt="${m ? esc(m.nome) : "Material de laboratório"}" onerror="this.onerror=null;this.src='${FALLBACK}'"></div>` : "";
+  return `<div class="question" style="${foto ? "" : "grid-template-columns:1fr"}">${foto}
+    <div><span class="qtype">${esc(q.rotulo)}</span><h3>${esc(q.enun)}</h3></div></div>`;
+}
+function explicacaoHtml(q){
+  const m = q.item ? byId(q.item) : null; if (!m) return "";
+  return `<div class="explain show"><b>📘 Por quê?</b> <b>${m.nome}</b>: ${m.funcao}
+    ${q.tipo === "fogo" ? ` Os outros não vão ao fogo (vidrarias volumétricas, materiais de paredes grossas ou finas e plásticos podem trincar, derreter ou perder a calibração).` : ""}
+    ${m.curiosidade ? `<div style="margin-top:.4rem">💡 ${m.curiosidade}</div>` : ""}</div>`;
+}
+
+/* ---------- telas da sala ---------- */
+function renderSala(){
+  const area = $("#quizArea"), S = R.S;
+  if (!S){ area.innerHTML = `<div class="panel"><p>Conectando à sala…</p></div>`; return; }
+  if (!S.sou_host && !S.eu && S.estado !== "fim"){
+    // ainda não está na sala (ex.: abriu pelo link): mostra a tela de entrada já com a sala encontrada
+    pararPolling(); guardarSala(null);
+    Object.assign(R.entrada, { codigo:S.codigo, previa:S, grupo:null }); R.S = null; Q.tela = "entrar";
+    return renderQuizSetup();
+  }
+  const html = S.estado === "lobby" ? (S.sou_host ? lobbyHost(S) : lobbyAluno(S))
+             : S.estado === "fim" ? fimSalaHtml(S)
+             : (S.sou_host ? perguntaHost(S) : perguntaAluno(S));
+  area.innerHTML = html;
+  document.body.classList.toggle("lq-prova", emProvaLQ());
+  tickSala();
+}
+
+function lobbyHost(S){
+  const link = location.origin + location.pathname + "?sala=" + S.codigo, n = S.participantes.length;
+  const comApoio = S.participantes.filter(p => p.ajustes && p.ajustes.length);
+  return `<div class="panel">
+    <div class="lq-codigo-box">
+      <small>Abra o LABQUIM → Quiz → “Entrar com código”</small>
+      <div class="lq-codigo">${esc(S.codigo)}</div>
+      <div class="actions" style="justify-content:center;margin:0">
+        <button class="btn btn-sm" onclick="lqCopiar('${esc(link)}')"><i class="fa-solid fa-link"></i> Copiar link</button>
+        <button class="btn btn-sm" onclick="lqTelaCheia()"><i class="fa-solid fa-expand"></i> Tela cheia</button></div>
+    </div>
+    <div class="section-title" style="margin:1.1rem 0 .3rem"><h2 style="font-size:1.4rem">Grupos</h2>
+      <p>${plural(S.total, "pergunta", "perguntas")} · ${S.tempo_limite ? S.tempo_limite + " s por pergunta" : "sem cronômetro"} · 3 pulos</p></div>
+    ${gruposLobbyHtml(S)}
+    ${comApoio.length ? `<div class="fb tip" style="margin-top:1rem">♿ <b>Apoios de acessibilidade nesta sala:</b> já estão ligados na tela de cada aluno.
+      ${comApoio.some(p => p.ajustes.includes("tempo")) && S.tempo_limite ? "Quem tem +50% de tempo é esperado antes da revelação automática." : ""}</div>` : ""}
+    <div class="actions" style="justify-content:flex-end">
+      <button class="btn btn-ghost" onclick="lqHost('encerrar', this, 'Clique de novo para fechar a sala')"><i class="fa-solid fa-xmark"></i> Fechar sala</button>
+      <button class="btn btn-primary" onclick="lqHost('iniciar')" ${n ? "" : "disabled"}><i class="fa-solid fa-play"></i> Iniciar partida · ${plural(n, "aluno", "alunos")}</button>
+    </div></div>`;
+}
+
+function lobbyAluno(S){
+  const g = S.eu.grupo;
+  return `<div class="panel">
+    <div class="lq-faixa" style="--tc:${CORES_GRUPO[g]}"><span>● ${esc(S.grupos[g])}</span><span>${S.eu.modo === "dupla" ? "👥 Dupla com " + esc(S.eu.parceiro) : "👤 Individual"}</span></div>
+    <div class="status wait">⏳ Aguardando ${esc(S.host)} iniciar a partida da sala <b>${esc(S.codigo)}</b>…</div>
+    <div class="curio" style="margin-top:1rem">💡 ${esc(DICAS[Math.floor(Date.now() / 20000) % DICAS.length])}</div>
+    <p style="font-size:.88rem;color:var(--muted);margin:.8rem 0">🔒 Durante a pergunta, fique nesta tela: sair dela gera alerta e pode custar pontos ao seu grupo.</p>
+    <div class="field"><label>Trocar de grupo</label><div class="lq-grupos">${S.grupos.map((n, k) =>
+      `<button style="--tc:${CORES_GRUPO[k]}" aria-pressed="${k === g}" onclick="lqTrocarGrupo(${k})">${esc(n)}</button>`).join("")}</div></div>
+    ${gruposLobbyHtml(S)}
+    <div class="actions" style="justify-content:flex-end"><button class="btn btn-ghost" onclick="lqSair(this)"><i class="fa-solid fa-door-open"></i> Sair da sala</button></div>
+  </div>`;
+}
+
+function perguntaHost(S){
+  const q = S.pergunta, rev = S.estado === "revelada";
+  const tot = rev ? S.distribuicao.reduce((a, b) => a + b, 0) : 0;
+  const opts = q.opcoes.map((o, k) => `<div class="opt ${rev ? (k === S.correta ? "correct" : "dim") : ""}"><span class="L">${LETRAS[k]}</span><span>${esc(o)}</span>
+    ${rev ? `<span class="cont">${S.distribuicao[k]} · ${tot ? Math.round(100 * S.distribuicao[k] / tot) : 0}%</span>` : ""}</div>`).join("");
+  const grupos = S.grupos.map((n, g) => {
+    const m = S.membros[g]; if (!m) return "";
+    const pct = rev ? S.acertos_grupo[g] / m : S.respondidas[g] / m;
+    const alertas = S.participantes.filter(p => p.grupo === g && p.alertas > 0);
+    return `<div class="team" style="--tc:${CORES_GRUPO[g]}"><div class="team-h"><b title="${esc(n)}">${esc(n)}</b>${S.ajuda_usada[g] ? `<span style="font-size:.8rem">🛟</span>` : ""}</div>
+      <div style="font-size:.85rem;font-weight:600">${rev ? `${S.acertos_grupo[g]}/${m} acertaram · <b>+${S.ultimo_ganho[g]}</b>` : `${S.respondidas[g]}/${m} responderam`}</div>
+      <div class="barra"><i style="width:${Math.round(100 * pct)}%"></i></div>
+      ${alertas.length ? `<div style="font-size:.8rem;color:var(--bad);margin-top:.3rem">⚠️ ${alertas.map(p => esc(p.nome) + " ×" + p.alertas).join(", ")}</div>` : ""}</div>`;
+  }).join("");
+  const ultimo = S.pos + 1 >= S.total;
+  return `${topoPerguntaHtml(S, rev)}
+    <div class="panel">${enunciadoHtml(q)}<div class="opts">${opts}</div>${rev ? explicacaoHtml(q) : ""}</div>
+    <div class="teams">${grupos}</div>
+    <div class="actions" style="justify-content:space-between;margin-top:1.2rem">
+      ${rev ? "<span></span>" : `<label style="font-size:.88rem;font-weight:600"><input type="checkbox" ${R.auto ? "checked" : ""} onchange="R.auto=this.checked"> revelar sozinho quando todos responderem${S.tempo_limite ? " ou o tempo acabar" : ""}</label>`}
+      <div class="actions" style="margin:0">
+        <button class="btn btn-ghost" onclick="lqHost('encerrar', this, 'Clique de novo: a pergunta aberta não conta')"><i class="fa-solid fa-flag-checkered"></i> Encerrar</button>
+        ${rev ? `<button class="btn btn-ink" onclick="lqHost('proxima')">${ultimo ? "🏁 Resultado final" : "Próxima pergunta"} <i class="fa-solid fa-arrow-right"></i></button>`
+              : `<button class="btn" onclick="lqHost('pular')" ${S.pulos ? "" : "disabled"}>⏭ Pular (${S.pulos})</button>
+                 <button class="btn btn-primary" onclick="lqHost('revelar')"><i class="fa-solid fa-circle-check"></i> Revelar resposta</button>`}
+      </div></div>
+    <h3 style="margin-top:1.4rem">Placar</h3>${placarSalaHtml(S, rev)}`;
+}
+
+function perguntaAluno(S){
+  const q = S.pergunta, rev = S.estado === "revelada", g = S.eu.grupo, minha = q.minha;
+  const acabou = S.tempo_limite && restante(S) === 0;
+  const travado = rev || minha !== null || acabou || R.ocupado;
+  const opts = q.opcoes.map((o, k) => {
+    const fora = q.eliminadas.includes(k);
+    let cls = "";
+    if (rev) cls = k === S.correta ? "correct" : k === minha ? "errada" : "dim";
+    else { if (k === minha) cls = "sel"; if (fora) cls += " fora"; }
+    return `<button class="opt ${cls}" onclick="lqResponder(${k})" ${travado || fora ? "disabled" : ""}><span class="L">${LETRAS[k]}</span><span>${esc(o)}</span></button>`;
+  }).join("");
+  let status = "";
+  if (rev) status = minha === null ? `<div class="status bad">⌛ Você não respondeu. A certa era ${LETRAS[S.correta]}.</div>`
+    : minha === S.correta ? `<div class="status ok">🎉 Acertou! ${esc(S.grupos[g])} ganhou +${S.ultimo_ganho[g]} pontos.</div>`
+    : `<div class="status bad">Não foi dessa vez: a certa era ${LETRAS[S.correta]}. Seu grupo ganhou +${S.ultimo_ganho[g]}.</div>`;
+  else if (minha !== null) status = `<div class="status wait">✔ Resposta enviada. ${esc(S.grupos[g])}: ${S.respondidas[g]}/${S.membros[g]} responderam.</div>`;
+  else if (acabou) status = `<div class="status bad">⌛ O tempo acabou.</div>`;
+  const ajuda = (!rev && minha === null && !S.ajuda_usada[g] && !acabou && q.opcoes.length > 2)
+    ? `<button class="btn btn-sm" onclick="lqAjuda(this)">🛟 Ajuda do grupo</button>` : (S.ajuda_usada[g] ? `<span style="font-size:.85rem">🛟 ajuda usada</span>` : "");
+  return `<div class="lq-faixa" style="--tc:${CORES_GRUPO[g]}"><span>● ${esc(S.grupos[g])}${S.eu.modo === "dupla" ? " · dupla com " + esc(S.eu.parceiro) : ""}</span>
+      <span class="actions" style="margin:0">${S.eu.alertas ? `<span title="Alertas de tela">⚠️ ${S.eu.alertas}</span>` : ""}${ajuda}</span></div>
+    ${topoPerguntaHtml(S, rev)}
+    <div class="panel">${enunciadoHtml(q)}<div class="opts">${opts}</div>${status}${rev ? explicacaoHtml(q) : ""}</div>
+    <h3 style="margin-top:1.4rem">Placar</h3>${placarSalaHtml(S, rev)}`;
+}
+
+function fimSalaHtml(S){
+  const rank = S.grupos.map((nome, g) => ({ g, nome, p:S.placar[g] })).filter(r => S.membros[r.g] || r.p).sort((a, b) => b.p - a.p);
+  const ordem = [rank[1], rank[0], rank[2]].filter(Boolean), alt = { 0:170, 1:125, 2:95 }, med = ["🥇","🥈","🥉"];
+  const podio = rank.length ? `<div class="podium">${ordem.map(r => { const pos = rank.indexOf(r);
+      return `<div class="pod"><div style="font-size:2rem">${med[pos]}</div><b>${esc(r.nome)}</b><div class="bar" style="height:${alt[pos]}px;background:${CORES_GRUPO[r.g]}">${r.p}</div></div>`; }).join("")}</div>
+    ${rank.length > 3 ? `<div class="ranking">${rank.slice(3).map((r, k) => `<div><span>${k + 4}º ${esc(r.nome)}</span><span>${r.p} pts</span></div>`).join("")}</div>` : ""}`
+    : `<p style="color:var(--muted)">Nenhum grupo pontuou.</p>`;
+  const alunos = S.ranking_alunos || [];
+  const lista = alunos.filter((a, k) => k < 10 || a.eu);
+  const individual = alunos.length ? `<h3 style="margin-top:1.4rem">🎯 Acertos por aluno${S.sou_host ? "" : " (top 10)"}</h3>
+    <div class="lq-rank">${(S.sou_host ? alunos : lista).map(a => `<div class="${a.eu ? "eu" : ""}"><span>${alunos.indexOf(a) + 1}º</span><i style="background:${CORES_GRUPO[a.grupo]}"></i>
+      <span>${esc(a.nome)}${a.eu ? " (você)" : ""}</span><span>${a.acertos}/${S.total}</span></div>`).join("")}</div>` : "";
+  let meu = "";
+  if (S.eu && S.meu){
+    const m = S.meu;
+    meu = `<div class="panel" style="margin-top:1rem">
+      <div class="lq-faixa" style="--tc:${CORES_GRUPO[S.eu.grupo]}"><span>Seu desempenho · ${esc(S.grupos[S.eu.grupo])}</span>${rank[0] && rank[0].g === S.eu.grupo && rank[0].p > 0 ? "<span>🏆 Campeão!</span>" : ""}</div>
+      <div class="hud"><span>✅ ${m.acertos}/${S.total} acertos</span><span>📊 ${S.total ? Math.round(100 * m.acertos / S.total) : 0}% de aproveitamento</span>
+        ${m.alertas ? `<span style="color:var(--bad)">⚠️ ${plural(m.alertas, "alerta", "alertas")}${m.penalidade ? " · −" + m.penalidade + " pts" : ""}</span>` : ""}</div>
+      <div class="feedback">${m.detalhes.filter(d => !d.acertou).slice(0, 8).map(d => `<div class="fb miss">⚠️ ${esc(d.enun)} <b>Certa: ${esc(d.certa)}</b>${d.escolha ? ` · você marcou: ${esc(d.escolha)}` : " · sem resposta"}</div>`).join("")
+        || `<div class="fb ok">🎉 Você acertou todas as perguntas que respondeu!</div>`}</div>
+      <div class="actions"><button class="btn" onclick="GEPTEC && GEPTEC.autoavaliacao && GEPTEC.autoavaliacao()">📝 Autoavaliação</button></div></div>`;
+  }
+  return `<div class="panel" style="text-align:center">
+      <h2 style="font-size:2.2rem">🏆 Resultado final</h2>
+      <p style="color:var(--muted)">Sala ${esc(S.codigo)} · ${plural(S.total, "pergunta valeu", "perguntas valeram")} · ${S.total * S.pontos_pergunta} pontos possíveis por grupo</p>
+      ${podio}${individual}
+      <div class="actions" style="justify-content:center;margin-top:1.4rem"><button class="btn btn-primary" onclick="lqFechar()"><i class="fa-solid fa-arrow-left"></i> Voltar ao Quiz</button></div>
+    </div>${meu}`;
+}
+
+/* ---------- ações ---------- */
+async function lqHost(acao, btn, conf){
+  if (btn && conf && !confirmar(btn, conf)) return;
+  if (R.ocupado) return;
+  R.ocupado = true;
+  const r = await apiLQ(acao, { codigo:R.codigo });
+  R.ocupado = false;
+  if (!r.ok) toast("⚠️ " + esc(r.msg));
+  await atualizarSala(true);
+}
+async function lqResponder(k){
+  if (R.ocupado) return;
+  R.ocupado = true;
+  document.querySelectorAll("#quizArea button.opt").forEach(b => b.disabled = true);
+  const r = await apiLQ("responder", { codigo:R.codigo, escolha:k });
+  R.ocupado = false;
+  if (!r.ok) toast("⚠️ " + esc(r.msg));
+  atualizarSala(true);
+}
+async function lqAjuda(b){
+  b.disabled = true;
+  const r = await apiLQ("ajuda", { codigo:R.codigo });
+  if (!r.ok) toast("⚠️ " + esc(r.msg)); else toast("🛟 Duas alternativas erradas foram eliminadas para o seu grupo.");
+  atualizarSala(true);
+}
+function lqCopiar(l){ (navigator.clipboard ? navigator.clipboard.writeText(l) : Promise.reject()).then(() => toast("🔗 Link copiado!"), () => prompt("Copie o link da sala:", l)); }
+function lqTelaCheia(){ if (document.fullscreenElement) document.exitFullscreen(); else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen(); }
+
+/* ---------- atualização a cada 2 s ---------- */
+async function atualizarSala(forcar){
+  if (!R.codigo) return;
+  const r = await apiLQ("estado", null, "&codigo=" + encodeURIComponent(R.codigo) + "&v=" + (forcar || !R.S ? 0 : R.S.v));
+  if (!r.ok){ if (r.status === 404){ toast("⚠️ " + esc(r.msg)); lqFechar(); } return; }
+  R.offset = r.j.agora_ms - Date.now();
+  if (!r.j.mudou) return;
+  const antes = R.S; R.S = r.j;
+  if (antes && (antes.estado !== R.S.estado || antes.pos !== R.S.pos) && $("#view-quiz").classList.contains("active")) $("#explorarTop").scrollIntoView({ block:"start" });
+  renderSala();
+  eventosSala(antes, R.S);
+}
+function iniciarPolling(){ pararPolling(); atualizarSala(true); R.poll = setInterval(() => { if (!document.hidden) atualizarSala(false); }, 2000); }
+function pararPolling(){ clearInterval(R.poll); R.poll = null; }
+
+function eventosSala(a, s){
+  if (!a || !s || !R.codigo) return;
+  if (s.estado === "revelada" && a.estado !== "revelada" && s.eu && !s.sou_host){
+    if (s.pergunta.minha === s.correta) confete(60);
+  }
+  if (s.estado === "fim" && a.estado !== "fim"){
+    confete(160);
+    // XP e registro das respostas para a autoavaliação (uma vez por sala)
+    if (s.eu && s.meu && !(P.salas || []).includes(s.codigo)){
+      P.salas = [...(P.salas || []), s.codigo].slice(-50);
+      s.meu.detalhes.forEach(d => registrar(`Sala ${s.codigo} – ${d.enun}: ${d.escolha ? `marcou "${d.escolha}"` : "não respondeu"} ${d.acertou ? "✅" : `❌ (certa: ${d.certa})`}`));
+      if (s.meu.acertos) ganharXP(s.meu.acertos * 2, `por ${plural(s.meu.acertos, "acerto", "acertos")} na sala ${s.codigo}`);
+      else salvar();
+    }
+  }
+}
+
+/* relógio da pergunta + revelação automática do host */
+function tickSala(){
+  const S = R.S;
+  if (!R.codigo || !S || S.estado !== "pergunta") return;
+  const r = restante(S);
+  if (r !== null && $("#lqTTxt")){
+    $("#lqTTxt").textContent = r + " s";
+    $("#lqTFill").style.width = Math.round(100 * r / limiteSala(S)) + "%";
+  }
+  if (!S.sou_host && r === 0 && S.pergunta.minha === null && document.querySelector("#quizArea button.opt:not([disabled])")) renderSala();
+  if (S.sou_host && R.auto && R.revelouPos !== S.pos && !R.ocupado){
+    const membros = S.membros.reduce((a, b) => a + b, 0), resp = S.respondidas.reduce((a, b) => a + b, 0);
+    if ((membros > 0 && resp >= membros) || r === 0){ R.revelouPos = S.pos; lqHost("revelar"); }
+  }
+}
+setInterval(tickSala, 500);
+
+/* ---------- foco na tela durante a pergunta (alertas, como na Aura Orgânica) ---------- */
+function emProvaLQ(){ const S = R.S; return !!(R.codigo && S && !S.sou_host && S.eu && (S.estado === "pergunta" || S.estado === "revelada")); }
+let lqUltimaInfr = 0, lqAlertaPendente = null;
+async function lqInfracao(tipo){
+  if (!emProvaLQ() || Date.now() - lqUltimaInfr < 4000) return;   // blur e aba oculta chegam juntos: conta uma vez
+  lqUltimaInfr = Date.now();
+  const r = await apiLQ("infracao", { codigo:R.codigo, tipo });
+  if (!r.ok || r.j.ignorado) return;
+  if (R.S && R.S.eu) R.S.eu.alertas = r.j.alertas;
+  lqAlertaPendente = r.j;
+  if (!document.hidden) lqMostrarAlerta();
+}
+function lqMostrarAlerta(){
+  const d = lqAlertaPendente; if (!d) return;
+  lqAlertaPendente = null;
+  const ord = d.alertas + "º alerta";
+  const txt = d.perdeu ? `Você ${esc(d.motivo)} (${ord}). <b>Seu grupo perdeu ${d.perdeu} pontos.</b> Se acontecer de novo, perde ${d.proxima}.`
+                       : `Você ${esc(d.motivo)}. Este é o <b>${ord}</b>: por enquanto, só um aviso. Se acontecer de novo, seu grupo perde ${d.proxima} pontos.`;
+  const el = document.createElement("div");
+  el.className = "overlay open"; el.setAttribute("role", "alertdialog");
+  el.innerHTML = `<div class="modal" style="width:min(460px,100%);padding:1.4rem;text-align:center"><div style="font-size:2.6rem">⚠️</div>
+    <h2 style="margin:.3rem 0 .6rem">Fique na tela do jogo</h2><p>${txt}</p>
+    <div class="actions" style="justify-content:center"><button class="btn btn-primary">Entendi</button></div></div>`;
+  el.querySelector("button").onclick = () => el.remove();
+  document.body.appendChild(el); el.querySelector("button").focus();
+  renderSala();
+}
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) lqInfracao("saiu");
+  else { lqMostrarAlerta(); if (R.poll) atualizarSala(true); }
+});
+window.addEventListener("blur", () => { if (emProvaLQ()) setTimeout(() => { if (!document.hasFocus()) lqInfracao("saiu"); }, 1200); });
+window.addEventListener("focus", lqMostrarAlerta);
+document.addEventListener("keydown", e => {
+  if (!emProvaLQ()) return;
+  const k = (e.key || "").toLowerCase();
+  if (e.key === "PrintScreen"){ e.preventDefault(); return lqInfracao("print"); }
+  if ((e.ctrlKey || e.metaKey) && ["p","s","u"].includes(k)){ e.preventDefault(); return lqInfracao("atalho"); }
+  if ((e.ctrlKey || e.metaKey) && ["c","x"].includes(k)){ e.preventDefault(); toast("🔒 Copiar está bloqueado durante a partida."); }
+});
+document.addEventListener("keyup", e => { if (e.key === "PrintScreen") lqInfracao("print"); });
+["contextmenu","copy","cut"].forEach(ev => document.addEventListener(ev, e => { if (emProvaLQ()) e.preventDefault(); }));
+
+/* abre a sala pelo link (?sala=CODIGO) ou volta para a sala em que o aluno/host estava */
+async function retomarSala(){
+  const url = new URLSearchParams(location.search).get("sala");
+  let salvo = null; try { salvo = localStorage.getItem("labquim_sala"); } catch(e){}
+  const alvo = (url || salvo || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6);
+  if (alvo.length !== 6) return;
+  const r = await apiLQ("estado", null, "&codigo=" + alvo + "&v=0");
+  if (r.ok && (r.j.sou_host || r.j.eu)){ guardarSala(alvo); R.S = r.j; R.offset = r.j.agora_ms - Date.now(); irPara("quiz"); iniciarPolling(); return; }
+  if (!url) guardarSala(null);
+  if (r.ok && r.j.estado !== "fim"){ Object.assign(R.entrada, { codigo:alvo, previa:r.j, grupo:null }); Q.tela = "entrar"; irPara("quiz"); return; }
+  if (url && !r.ok) toast("⚠️ " + esc(r.msg));
+}
+
+/* =========================================================
    INÍCIO
    ========================================================= */
 document.addEventListener("DOMContentLoaded", () => {
@@ -1684,6 +2183,8 @@ document.addEventListener("DOMContentLoaded", () => {
       renderXP(); renderChips(); renderGrid(); renderHubTags();
     }
   });
+  // sala ao vivo do Quiz da Turma (precisa do login)
+  if (window.GEPTEC_AUTH) GEPTEC_AUTH.pronto(retomarSala);
 });
 
 /* =========================================================
@@ -1707,7 +2208,7 @@ function iniciarGeptec(){
       blocos: [
         { t:"🔍 Explorar", html:"<ul><li>Abra cada material para ver a <b>ficha</b>, as imagens e os vídeos.</li><li>Antes de ler, <b>faça sua previsão</b>: “vai ao fogo?”. Acertar vale XP.</li><li>Cada material novo visto também vale XP.</li></ul>" },
         { t:"🧩 Desafios", html:"<ul><li><b>Monte a Bancada</b>: escolha os materiais certos para situações reais.</li><li><b>Escada da Precisão</b>: ordene do menos ao mais preciso.</li><li><b>Vai ao Fogo?</b>: 10 rodadas rápidas, bata seu recorde.</li></ul>" },
-        { t:"👥 Quiz da Turma", html:"<ul><li>Disputa em grupos, com tempo por pergunta.</li><li>O professor projeta a tela e cada grupo responde na sua vez.</li><li>No fim, aparece o pódio.</li></ul>" },
+        { t:"👥 Quiz da Turma", html:"<ul><li><b>Na lousa</b>: o professor projeta a tela e marca a letra de cada grupo.</li><li><b>Sala ao vivo</b>: o professor cria a sala e mostra um código; cada aluno entra pelo celular, escolhe o grupo e joga individual ou em dupla.</li><li>No fim, aparece o pódio dos grupos e os acertos de cada aluno.</li></ul>" },
         { t:"🏅 Progresso e níveis", html:"<table><tr><td>Material visto pela 1ª vez</td><td>+2</td></tr><tr><td>Previsão certa</td><td>+5</td></tr><tr><td>Missão de bancada</td><td>+15</td></tr><tr><td>Escada da Precisão</td><td>+20</td></tr><tr><td>Novo recorde no Vai ao Fogo</td><td>+2 por acerto</td></tr></table><p>Do 🥼 Calouro(a) ao 🏆 Cientista-Chefe. O progresso fica salvo neste navegador.</p>" },
         { t:"🤝 Combinados", wide:true, html:"<ul><li>Faça a previsão <b>de verdade</b> antes de ler: errar também ensina.</li><li>Segurança vem primeiro: preste atenção aos <b>cuidados</b> de cada material.</li><li>Ao terminar, faça a <b>📝 Autoavaliação</b> e envie ao professor.</li></ul>" }
       ],
