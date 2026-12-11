@@ -12,6 +12,14 @@ import { JOGOS } from "./_gdd_jogos.mjs";
 
 const AQUI = dirname(fileURLToPath(import.meta.url));
 const DATA = "11/12/2026";
+/* Histórico comum a todos os GDDs de jogo. Cada mudança pedida num jogo entra no "historico" da ficha dele
+   (em _gdd_jogos.mjs); mudanças que valem para todos entram aqui. A capa mostra a última versão. */
+const HIST_TODOS = [
+  ["1.0", "11/12/2026", "Primeira versão deste GDD, separada do GDD geral do GEPTEC (que continua valendo para o que é comum a todos os jogos)."],
+  ["1.1", "11/12/2026", "Tabelas e quadros ganharam o botão “Salvar em imagem”; o texto passou a ser editável pelo administrador na própria página."],
+];
+const historico = (g) => [...HIST_TODOS, ...(g.historico || [])];
+const ultima = (g) => historico(g).at(-1);
 const LINHAS = {
   1: "Tecnologias Educacionais e Jogos",
   2: "Cultura Maker e Fabricação Digital",
@@ -130,7 +138,7 @@ function doc(g) {
     ["Linhas de Pesquisa", g.linhas.map((l) => `Linha ${l} – ${LINHAS[l]}`).join("<br>")],
     ["Plataforma", g.plataforma || "Navegador (celular, tablet e computador), sem instalação"],
     ["Público", g.publico], ["Duração típica", g.duracao], ["Quem lê este GDD", "Administrador, coordenação do GEPTEC, professores que vão aplicar o jogo e desenvolvedores que vão mantê-lo"]
-  ]) + `<h3>Histórico de versões</h3>` + tabela(["Versão", "Data", "O que mudou"], [["1.0", DATA, "Primeira versão deste GDD, separada do GDD geral do GEPTEC (que continua valendo para o que é comum a todos os jogos)."]]) +
+  ]) + `<h3>Histórico de versões</h3>` + tabela(["Versão", "Data", "O que mudou"], historico(g)) +
     `<p class="nota">Este documento descreve o que está no código em ${DATA}. O que é proposta ou estimativa está marcado no próprio trecho.</p>`);
 
   sec("Visão geral e conceito", `<p class="lead">${g.pitch}</p>` +
@@ -193,7 +201,7 @@ function doc(g) {
   <p class="capa-sup">GDD · Game Design Document · Documento de Design de Jogo</p>
   <h1>${g.emoji} ${g.nome}</h1>
   <p class="capa-sub">${g.subtitulo}</p>
-  <div class="capa-meta"><div><b>Versão</b>1.0</div><div><b>Data</b>${DATA}</div><div><b>Pasta</b>${g.pasta}/</div><div><b>Acesso</b>Restrito ao administrador</div></div>
+  <div class="capa-meta"><div><b>Versão</b>${ultima(g)[0]}</div><div><b>Data</b>${ultima(g)[1]}</div><div><b>Pasta</b>${g.pasta}/</div><div><b>Acesso</b>Restrito ao administrador</div></div>
   ${selos(g.linhas)}
   <p class="nota">GDD específico deste jogo. O GDD geral do GEPTEC descreve o que é comum a todos (site, conta, acessibilidade, autoavaliação, área do administrador, infraestrutura).</p>
 </header>`;

@@ -6,6 +6,8 @@
  *        Se o administrador editou o texto na página, a versão editada (tabela site_conteudo,
  *        chave "gdd-<p>") vem no lugar do arquivo.
  *   POST { p, html }            → grava a versão editada (a anterior fica em "gddant-<p>")
+ *        Guarda também a impressão (md5) do arquivo original daquele momento: se o arquivo for
+ *        atualizado depois (o GDD acompanha cada mudança nos jogos), o GET avisa com original_mudou.
  *   POST { p, desfazer: true }  → volta para a versão salva antes da última
  *   POST { p, restaurar: true } → apaga a edição e volta ao arquivo original
  * Os arquivos começam com "_": o .htaccess desta pasta bloqueia o acesso direto.
@@ -22,12 +24,12 @@ function gdd_ler(string $chave): ?array {
     $l = $st->fetch();
     if (!$l) return null;
     $d = json_decode($l['dados'], true);
-    return is_array($d) && isset($d['html']) ? ['html' => (string)$d['html'], 'em' => $l['atualizado_em']] : null;
+    return is_array($d) && isset($d['html']) ? ['html' => (string)$d['html'], 'em' => $l['atualizado_em'], 'base' => (string)($d['base'] ?? '')] : null;
 }
-function gdd_gravar(string $chave, string $html, int $por): void {
+function gdd_gravar(string $chave, string $html, int $por, string $base = ''): void {
     db()->prepare('INSERT INTO site_conteudo (chave, dados, atualizado_por) VALUES (?, ?, ?)
                    ON DUPLICATE KEY UPDATE dados = VALUES(dados), atualizado_por = VALUES(atualizado_por), atualizado_em = NOW()')
-        ->execute([$chave, json_encode(['html' => $html], JSON_UNESCAPED_UNICODE), $por]);
+        ->execute([$chave, json_encode(['html' => $html, 'base' => $base], JSON_UNESCAPED_UNICODE), $por]);
 }
 function gdd_apagar(string $chave): void { db()->prepare('DELETE FROM site_conteudo WHERE chave = ?')->execute([$chave]); }
 /* tira o que pode rodar código (a página só é vista pelo admin, mas o texto pode vir colado de fora) */
@@ -44,8 +46,9 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'GET') {
     header('Cache-Control: no-store');
     $ed = gdd_ler('gdd-' . $p);
     $pode = (bool)gdd_ler('gddant-' . $p);
-    if ($ed) ok(['html' => $ed['html'], 'p' => $p, 'editado_em' => $ed['em'], 'pode_desfazer' => $pode]);
     $html = @file_get_contents(__DIR__ . '/' . GDDS[$p]);
+    if ($ed) ok(['html' => $ed['html'], 'p' => $p, 'editado_em' => $ed['em'], 'pode_desfazer' => $pode,
+                 'original_mudou' => $html !== false && $ed['base'] !== '' && $ed['base'] !== md5($html)]);
     if ($html === false) erro(500, 'O arquivo do GDD não foi encontrado no servidor.');
     ok(['html' => $html, 'p' => $p, 'editado_em' => null, 'pode_desfazer' => $pode]);
 }
@@ -57,6 +60,7 @@ if (!isset(GDDS[$p])) erro(404, 'GDD não encontrado.');
 $chave = 'gdd-' . $p;
 $atual = gdd_ler($chave);
 $original = fn() => (string)@file_get_contents(__DIR__ . '/' . GDDS[$p]);
+$md5 = md5($original());
 
 if (($in['restaurar'] ?? false) === true) {
     if ($atual) gdd_gravar('gddant-' . $p, $atual['html'], $adm['id']); // dá para desfazer a restauração
@@ -67,7 +71,7 @@ if (($in['desfazer'] ?? false) === true) {
     $ant = gdd_ler('gddant-' . $p);
     if (!$ant) erro(409, 'Não há versão anterior para voltar.');
     gdd_gravar('gddant-' . $p, $atual ? $atual['html'] : $original(), $adm['id']); // desfazer de novo = refazer
-    gdd_gravar($chave, $ant['html'], $adm['id']);
+    gdd_gravar($chave, $ant['html'], $adm['id'], $md5);
     ok(['p' => $p]);
 }
 
@@ -75,5 +79,5 @@ $html = is_string($in['html'] ?? null) ? trim($in['html']) : '';
 if (strlen($html) < 200) erro(422, 'O documento veio vazio. Nada foi salvo.');
 if (strlen($html) > 5000000) erro(413, 'O documento ficou grande demais para salvar.');
 gdd_gravar('gddant-' . $p, $atual ? $atual['html'] : $original(), $adm['id']);
-gdd_gravar($chave, gdd_limpo($html), $adm['id']);
+gdd_gravar($chave, gdd_limpo($html), $adm['id'], $md5);
 ok(['p' => $p, 'editado_em' => date('Y-m-d H:i:s')]);

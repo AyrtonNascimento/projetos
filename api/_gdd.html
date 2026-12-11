@@ -13,7 +13,7 @@
   <h1>Ecossistema GEPTEC de Jogos e Laboratórios Virtuais para o Ensino de Ciências</h1>
   <p class="capa-sub">Site do grupo, 8 jogos e laboratórios digitais, camada comum de conta, acessibilidade e autoavaliação, área do administrador e infraestrutura</p>
   <div class="capa-meta">
-    <div><b>Versão</b>1.0</div><div><b>Data</b>11/12/2026</div><div><b>Responsável</b>Coordenação do GEPTEC (líder do grupo)</div><div><b>Acesso</b>Restrito ao administrador</div>
+    <div><b>Versão</b>1.1</div><div><b>Data</b>11/12/2026</div><div><b>Responsável</b>Coordenação do GEPTEC (líder do grupo)</div><div><b>Acesso</b>Restrito ao administrador</div>
   </div>
   <div class="selos-g"><span class="lp l1">Linha 1 – Tecnologias Educacionais e Jogos</span><span class="lp l2">Linha 2 – Cultura Maker e Fabricação Digital</span><span class="lp l3">Linha 3 – Experimentação Científica e Tecnológica</span><span class="lp l4">Linha 4 – Recursos Didáticos e Inovação Pedagógica</span></div>
   <p class="nota">Este documento descreve o que está implementado no código em 11/12/2026. Quando algo é proposta ou estimativa de design, isso está escrito no próprio trecho.</p>
@@ -38,6 +38,7 @@
   <h3>Histórico de versões</h3>
   <table class="t"><thead><tr><th>Versão</th><th>Data</th><th>O que mudou</th></tr></thead><tbody>
     <tr><td>1.0</td><td>11/12/2026</td><td>Primeira versão. Inclui também as novidades do dia: seção <b>Eventos científicos</b>, seção <b>Notícias</b> e controle <b>Ativo / Desativado / Oculto</b> de cada botão do site.</td></tr>
+    <tr><td>1.1</td><td>11/12/2026</td><td>Um <b>GDD separado para cada jogo</b> (este passa a ser o geral); figuras, <b>tabelas e quadros</b> com “Salvar em imagem”; GDD em <b>Word e PDF</b>; <b>texto editável</b> pelo administrador (salvar, desfazer, restaurar original); link do GDD na área de administrador de todos os jogos; LABQUIM com Acessos e Contato na barra de abas; cabeçalho do site reorganizado (logos e menu alinhados). A partir desta versão, cada mudança pedida nos jogos ou no site é registrada aqui e no GDD do jogo.</td></tr>
   </tbody></table>
 </section>
 
@@ -459,7 +460,7 @@
   </figure>
   <details><summary>Catálogo completo dos 35 botões controláveis</summary>
     <table class="t"><thead><tr><th>Grupo</th><th>Botões</th></tr></thead><tbody>
-      <tr><td>Menu do topo</td><td>Sobre, Linhas, Equipe, Produção, Publicações, Eventos, Notícias, Jogos Digitais, Acessos, Contato, Participar →</td></tr>
+      <tr><td>Menu do topo</td><td>Sobre, Linhas, Equipe, Produção, Publicações, Eventos, Notícias, Jogos Digitais, Acessos, Contato, Participar →. Em tela larga (1280 px ou mais), logos do IFAL e do GEPTEC à esquerda e menu à direita na mesma linha; em notebook menor e tablet, logos centralizadas em cima e menu centralizado embaixo; no celular, o menu quebra em linhas.</td></tr>
       <tr><td>Topo da página</td><td>Escolher minha linha de pesquisa →, Conhecer as linhas, Compartilhar o GEPTEC</td></tr>
       <tr><td>Linhas de Pesquisa</td><td>Ver publicações, Participar desta linha</td></tr>
       <tr><td>Gráficos</td><td>Tabela/Gráfico, Salvar imagem</td></tr>
@@ -535,6 +536,9 @@
   </ul>
   <h3>12.5 Este GDD (<code>admin/gdd.html</code>)</h3>
   <p>O GDD geral fica em <code>api/_gdd.html</code> e o de cada jogo em <code>api/_gdd-&lt;jogo&gt;.html</code> (gerados por <code>api/_gdd_gerar.mjs</code>), todos bloqueados ao público, e só é entregue por <code>api/admin-gdd.php</code> depois de conferir a conta de administrador. A página tem sumário lateral, gráficos (estáticos e ao vivo) os botões <b>📝 Baixar Word</b> (documento com todas as figuras e gráficos como imagens) e <b>📄 Baixar PDF</b> (pela janela de impressão: “Salvar como PDF”), e cada figura e gráfico tem o botão <b>⬇️ Salvar imagem</b> (PNG em alta resolução, com legenda).</p>
+  <p>Também: <b>seletor</b> no alto para trocar entre o GDD geral e os 8 GDDs de jogo (a lista também está no Painel, e cada jogo abre o seu pelo link 📘 GDD); <b>⬇️ Salvar tabela/quadro em imagem</b> embaixo de cada tabela e quadro (legenda numerada “Tabela N – …”/“Quadro N – …”).</p>
+  <p><b>Edição.</b> “✏️ Editar texto” deixa clicar em qualquer texto (títulos, parágrafos, listas, células, quadros, legendas, capa) e escrever; nos desenhos, um clique numa palavra abre a caixa para trocá-la; texto colado entra sem formatação. “💾 Salvar” grava no banco (tabela <code>site_conteudo</code>, chave <code>gdd-&lt;id&gt;</code>; a versão anterior fica em <code>gddant-&lt;id&gt;</code>), “↶ Desfazer última” troca pela anterior e “↩️ Restaurar original” volta ao arquivo. O servidor remove scripts e atributos <code>on…</code> do que é salvo.</p>
+  <p><b>Atualização contínua.</b> Toda mudança pedida num jogo ou no site atualiza o GDD correspondente (ficha em <code>api/_gdd_jogos.mjs</code> + <code>node api/_gdd_gerar.mjs</code>, ou este arquivo) e ganha uma linha no histórico de versões. Se o administrador já tinha editado aquele GDD na página, a edição continua aparecendo e a faixa avisa que o texto padrão foi atualizado (o servidor compara a impressão md5 do arquivo); “↩️ Restaurar original” mostra a versão nova sem perder a edição, que fica em “↶ Desfazer última”.</p>
 </section>
 
 <!-- ===================================================== 13 -->

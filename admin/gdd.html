@@ -480,8 +480,8 @@ function atualizarBarraEdicao() {
   $("faixaEd").hidden = !editando && !estado.editado_em;
   $("faixaEd").textContent = editando
     ? "✏️ Modo de edição: clique em qualquer texto (títulos, parágrafos, tabelas, quadros, legendas) e escreva. Nos desenhos, clique numa palavra para trocá-la. Depois clique em “💾 Salvar”."
-    : "✏️ Este GDD foi editado na página em " + new Date(String(estado.editado_em).replace(" ", "T")).toLocaleString("pt-BR") + ". “↩️ Restaurar original” volta ao texto padrão.";
-  $("faixaEd").classList.toggle("on", editando);
+    : "✏️ Este GDD foi editado na página em " + new Date(String(estado.editado_em).replace(" ", "T")).toLocaleString("pt-BR") + ". “↩️ Restaurar original” volta ao texto padrão." + (estado.original_mudou ? " 📢 O texto padrão foi ATUALIZADO depois da sua edição (mudanças nos jogos): use “↩️ Restaurar original” para ver a versão nova — suas edições ficam guardadas em “↶ Desfazer última”." : "");
+  $("faixaEd").classList.toggle("on", editando || estado.original_mudou);
 }
 function htmlParaSalvar() {
   const cl = $("doc").cloneNode(true);
@@ -617,7 +617,7 @@ async function abrir() {
     if (r && (r.status === 401 || r.status === 403)) return telaLogin("Entre com a conta do administrador.");
     $("doc").innerHTML = `<section><p>Não foi possível carregar o GDD: ${(r && r.j.message) || "sem conexão"}.</p></section>`; return;
   }
-  editando = false; sujo = false; estado = { editado_em: r.j.editado_em || null, pode_desfazer: !!r.j.pode_desfazer };
+  editando = false; sujo = false; estado = { editado_em: r.j.editado_em || null, pode_desfazer: !!r.j.pode_desfazer, original_mudou: !!r.j.original_mudou };
   $("doc").classList.remove("editando");
   $("doc").innerHTML = r.j.html;
   document.title = "GDD · " + nomeGdd(); $("tituloBarra").textContent = "📘 GDD";
