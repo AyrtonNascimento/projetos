@@ -30,6 +30,15 @@ img{max-width:100%}
 .inst nav a.cta:hover{background:#18722f}
 /* menu Jogos Digitais */
 .inst nav{align-items:center}
+/* cabeçalho: uma linha em tela larga; logos em cima e menu embaixo, centralizados, no resto */
+.inst .wrap{max-width:1320px}
+.inst nav{gap:2px}
+.inst nav a{padding:7px 9px}
+@media(max-width:1279px) and (min-width:761px){
+  .inst .wrap{justify-content:center;row-gap:6px}
+  .inst nav{flex-basis:100%;justify-content:center;margin-left:0;border-top:1px solid var(--surface-0);padding-top:6px}
+  .inst .submenu{right:auto;left:0}
+}
 .inst .menu{position:relative;display:flex}
 .inst .submenu{display:none;position:absolute;right:0;top:100%;background:var(--surface-1);border-radius:12px;box-shadow:0 10px 30px rgba(13,59,102,.18);padding:6px;min-width:200px;z-index:30}
 .inst .submenu a{display:block}
