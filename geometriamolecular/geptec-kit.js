@@ -30,6 +30,9 @@ const CSS = `
 .gk-bar .gk-acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 .gk-btn{min-height:40px;padding:0 14px;border-radius:12px;border:2px solid var(--gk-cor);background:#fff;color:var(--gk-cor-ink2);font:800 .88rem var(--gk-font);cursor:pointer;white-space:nowrap}
 .gk-btn:hover{background:var(--gk-soft)}
+.gk-link{display:inline-flex;align-items:center;min-height:40px;padding:0 10px;color:#14324f;font:800 .95rem var(--gk-font);text-decoration:none;border-radius:10px}
+.gk-link:hover{color:#1f8a3b;background:var(--gk-soft)}
+.gk-link:focus-visible{outline:3px solid var(--gk-cor);outline-offset:2px}
 .gk-btn.fill{background:var(--gk-cor);color:var(--gk-cor-ink)}
 .gk-btn:focus-visible{outline:3px solid var(--gk-cor);outline-offset:2px}
 @media(max-width:700px){.gk-bar{justify-content:center}.gk-bar img{height:56px}.gk-bar .gk-txt{order:3;flex-basis:100%}.gk-bar .gk-acts{order:4;flex-basis:100%}}
@@ -128,6 +131,8 @@ function montar(){
       <div class="gk-txt"><b>${esc(C.subtitulo || "Projeto de ensino")}</b>GEPTEC · IFAL Campus Batalha${linhasHtml()}</div>
       <img src="geptec-horizontal.png" alt="GEPTEC – Grupo de Estudos e Pesquisas em Tecnologia, Educação e Ciência">
       <div class="gk-acts">
+        <a class="gk-link" href="../geptec/#acessos">Acessos</a>
+        <a class="gk-link" href="../geptec/contato.html">Contato</a>
         <button type="button" class="gk-btn" id="gkBtnRegras">📜 ${esc(C.regras.rotuloBotao || "Regras")}</button>
         <button type="button" class="gk-btn fill" id="gkBtnAuto">📝 Autoavaliação</button>
       </div>`;
