@@ -1,0 +1,284 @@
+{
+  "versao": 1,
+  "nota": "Banco institucional do NUCLEO LAB. Fica em api/dados/ (bloqueado ao navegador): a API entrega as questões sem gabarito e corrige no servidor.",
+  "questoes": [
+    {
+      "id": "n01", "trilha": 1, "tipo": "multipla", "dificuldade": "basico",
+      "assunto": "Número atômico e número de massa", "competencia": "CA1 / EM13CNT301", "habilidade": "H17",
+      "enunciado": "O isótopo urânio-238 tem número atômico Z = 92 e número de massa A = 238. Quantos nêutrons existem no seu núcleo?",
+      "alternativas": [{"k": "A", "t": "92"}, {"k": "B", "t": "146"}, {"k": "C", "t": "238"}, {"k": "D", "t": "330"}],
+      "gabarito": "B",
+      "justificativa": "O número de nêutrons é N = A − Z = 238 − 92 = 146.",
+      "distratores": {"A": "92 é o número de prótons (Z), não de nêutrons.", "C": "238 é o número de massa: prótons + nêutrons juntos.", "D": "Somar A e Z não tem significado físico: o certo é subtrair."},
+      "xp": 20
+    },
+    {
+      "id": "n02", "trilha": 1, "tipo": "vf", "dificuldade": "basico",
+      "assunto": "Partículas do átomo e força nuclear", "competencia": "CA1 / EM13CNT101", "habilidade": "H17",
+      "enunciado": "Classifique cada afirmativa sobre a estrutura do átomo como verdadeira (V) ou falsa (F).",
+      "afirmativas": [
+        {"k": "I", "t": "Prótons e nêutrons ficam no núcleo e concentram quase toda a massa do átomo."},
+        {"k": "II", "t": "O número de massa (A) é a soma do número de prótons com o número de elétrons."},
+        {"k": "III", "t": "A interação nuclear forte atua a distâncias muito curtas e mantém os núcleons unidos, apesar da repulsão elétrica entre os prótons."}
+      ],
+      "gabarito": {"I": true, "II": false, "III": true},
+      "justificativa": "I e III estão corretas. O número de massa soma prótons e nêutrons (A = Z + N); os elétrons quase não contribuem para a massa.",
+      "distratores": {"II": "A soma prótons + nêutrons, os núcleons. Elétrons não entram no número de massa."},
+      "xp": 25
+    },
+    {
+      "id": "n03", "trilha": 2, "tipo": "associacao", "dificuldade": "intermediario",
+      "assunto": "Isótopos do hidrogênio", "competencia": "CA1 / EM13CNT101", "habilidade": "H17",
+      "enunciado": "Associe cada núcleo (coluna I) à sua composição e característica (coluna II).",
+      "colunaA": [{"k": "1", "t": "Prótio (¹H)"}, {"k": "2", "t": "Deutério (²H)"}, {"k": "3", "t": "Trítio (³H)"}, {"k": "4", "t": "Hélio-4 (⁴He)"}],
+      "colunaB": [
+        {"k": "a", "t": "1 próton e 2 nêutrons; radioativo (emissor β⁻), meia-vida de cerca de 12,3 anos"},
+        {"k": "b", "t": "1 próton e nenhum nêutron"},
+        {"k": "c", "t": "2 prótons e 2 nêutrons; produto da fusão D–T"},
+        {"k": "d", "t": "1 próton e 1 nêutron; estável"}
+      ],
+      "gabarito": {"1": "b", "2": "d", "3": "a", "4": "c"},
+      "justificativa": "Os três isótopos do hidrogênio têm Z = 1 e diferem no número de nêutrons (0, 1 e 2). Só o trítio é instável. O hélio-4 tem Z = 2 e é o núcleo formado na fusão deutério–trítio.",
+      "distratores": {"geral": "Lembre: isótopos têm o mesmo número de prótons e números de nêutrons diferentes."},
+      "xp": 30
+    },
+    {
+      "id": "n04", "trilha": 2, "tipo": "multipla", "dificuldade": "basico",
+      "assunto": "Conceito de isótopo", "competencia": "CA1 / EM13CNT101", "habilidade": "H17",
+      "enunciado": "Átomos isótopos de um mesmo elemento químico apresentam:",
+      "alternativas": [
+        {"k": "A", "t": "o mesmo número de massa e diferente número de prótons."},
+        {"k": "B", "t": "o mesmo número de prótons e diferente número de nêutrons."},
+        {"k": "C", "t": "o mesmo número de nêutrons e diferente número de prótons."},
+        {"k": "D", "t": "números atômicos diferentes e a mesma massa."}
+      ],
+      "gabarito": "B",
+      "justificativa": "O número de prótons (Z) define o elemento. Isótopos têm o mesmo Z e diferem no número de nêutrons, por isso têm números de massa diferentes.",
+      "distratores": {"A": "Mesmo número de massa com Z diferente define isóbaros.", "C": "Mesmo número de nêutrons com Z diferente define isótonos.", "D": "Z diferente significa elementos químicos diferentes."},
+      "xp": 20
+    },
+    {
+      "id": "n05", "trilha": 3, "tipo": "enem", "dificuldade": "intermediario",
+      "assunto": "Radioatividade e meia-vida", "competencia": "CA1 / EM13CNT105", "habilidade": "H05",
+      "enunciado": "Em um serviço de medicina nuclear, uma amostra de 640 mg de um radioisótopo usado em diagnóstico tem meia-vida de 6 horas. Para o descarte seguro, a equipe acompanha o decaimento até que a massa restante seja de 20 mg. Quantas horas são necessárias para chegar exatamente a 20 mg?",
+      "alternativas": [{"k": "A", "t": "18 horas"}, {"k": "B", "t": "24 horas"}, {"k": "C", "t": "30 horas"}, {"k": "D", "t": "36 horas"}, {"k": "E", "t": "192 horas"}],
+      "gabarito": "C",
+      "justificativa": "A cada 6 horas a massa cai pela metade: 640 → 320 (6 h) → 160 (12 h) → 80 (18 h) → 40 (24 h) → 20 mg (30 h). São 5 meias-vidas: 5 × 6 h = 30 horas.",
+      "distratores": {"A": "Corresponde a 3 meias-vidas (18 h): ainda restam 80 mg.", "B": "Corresponde a 4 meias-vidas (24 h): ainda restam 40 mg.", "D": "Corresponde a 6 meias-vidas (36 h): restariam 10 mg.", "E": "Divisão linear (640 ÷ 20 = 32 × 6 h) em vez de decaimento exponencial."},
+      "xp": 40
+    },
+    {
+      "id": "n06", "trilha": 3, "tipo": "vf", "dificuldade": "basico",
+      "assunto": "Grandezas radiológicas e proteção", "competencia": "CA1 / EM13CNT309", "habilidade": "H03",
+      "enunciado": "Analise as afirmativas sobre grandezas da radioatividade e proteção radiológica.",
+      "afirmativas": [
+        {"k": "I", "t": "O becquerel (Bq) mede a atividade da fonte (desintegrações por segundo) e o gray (Gy) mede a dose absorvida (J/kg)."},
+        {"k": "II", "t": "Reduzir o tempo de exposição, aumentar a distância da fonte e usar blindagem adequada são pilares da radioproteção."},
+        {"k": "III", "t": "Partículas alfa atravessam chapas grossas de chumbo com mais facilidade do que os raios gama."}
+      ],
+      "gabarito": {"I": true, "II": true, "III": false},
+      "justificativa": "1 Bq = 1 desintegração por segundo; 1 Gy = 1 J de energia absorvida por quilograma. Tempo, distância e blindagem reduzem a exposição. Partículas alfa param em uma folha de papel ou na pele; raios gama exigem chumbo ou concreto espessos.",
+      "distratores": {"III": "Inverte o poder de penetração: alfa é a menos penetrante e gama a mais penetrante."},
+      "xp": 35
+    },
+    {
+      "id": "n07", "trilha": 3, "tipo": "grafico", "dificuldade": "intermediario",
+      "assunto": "Leitura de curva de decaimento", "competencia": "CA1 / EM13CNT105", "habilidade": "H05",
+      "enunciado": "O gráfico mostra a massa de um radioisótopo ao longo do tempo em um laboratório. Qual é a meia-vida e qual será a massa restante após 20 dias?",
+      "grafico": {"titulo": "Massa remanescente do radioisótopo", "eixoX": "Tempo (dias)", "eixoY": "Massa (g)", "pontos": [{"x": 0, "y": 800}, {"x": 4, "y": 400}, {"x": 8, "y": 200}, {"x": 12, "y": 100}]},
+      "alternativas": [
+        {"k": "A", "t": "Meia-vida de 4 dias; massa restante de 25 g."},
+        {"k": "B", "t": "Meia-vida de 4 dias; massa restante de 50 g."},
+        {"k": "C", "t": "Meia-vida de 8 dias; massa restante de 100 g."},
+        {"k": "D", "t": "Meia-vida de 2 dias; massa restante de 12,5 g."}
+      ],
+      "gabarito": "A",
+      "justificativa": "A massa cai pela metade a cada 4 dias (T½ = 4 d). Em 20 dias ocorrem 5 meias-vidas: 800 ÷ 2⁵ = 25 g.",
+      "distratores": {"B": "50 g corresponde a 4 meias-vidas (16 dias), não 20.", "C": "Em 8 dias a massa cai a um quarto: 8 dias são duas meias-vidas.", "D": "Não há dado no gráfico que indique meia-vida de 2 dias."},
+      "xp": 40
+    },
+    {
+      "id": "n08", "trilha": 3, "tipo": "multipla", "dificuldade": "intermediario",
+      "assunto": "Emissão alfa", "competencia": "CA1 / EM13CNT105", "habilidade": "H17",
+      "enunciado": "O urânio-238 (Z = 92) emite uma partícula alfa (⁴He, com 2 prótons e 2 nêutrons). Qual núcleo se forma?",
+      "alternativas": [
+        {"k": "A", "t": "Tório-234 (Z = 90)"},
+        {"k": "B", "t": "Urânio-234 (Z = 92)"},
+        {"k": "C", "t": "Protactínio-238 (Z = 91)"},
+        {"k": "D", "t": "Protactínio-234 (Z = 91)"}
+      ],
+      "gabarito": "A",
+      "justificativa": "Na emissão alfa o núcleo perde 2 prótons e 2 nêutrons: Z cai 2 (92 → 90, tório) e A cai 4 (238 → 234). ²³⁸U → ²³⁴Th + ⁴He.",
+      "distratores": {"B": "Se Z não muda, o elemento continua o mesmo; na emissão alfa Z diminui 2.", "C": "Z diminuir 1 com A constante é típico de outros processos, não da emissão alfa.", "D": "A cai 4, mas Z cai 2 (e não 1)."},
+      "xp": 30
+    },
+    {
+      "id": "n09", "trilha": 4, "tipo": "multipla", "dificuldade": "intermediario",
+      "assunto": "Fator de multiplicação e reação em cadeia", "competencia": "CA1 / EM13CNT106", "habilidade": "H06",
+      "enunciado": "Em um reator nuclear operando com potência constante (regime crítico), o fator de multiplicação efetivo de nêutrons (k) vale:",
+      "alternativas": [{"k": "A", "t": "k < 1"}, {"k": "B", "t": "k = 1"}, {"k": "C", "t": "k > 1"}, {"k": "D", "t": "k = 0"}],
+      "gabarito": "B",
+      "justificativa": "Com k = 1, cada geração de nêutrons provoca, em média, o mesmo número de fissões da geração anterior: a taxa de fissões, e portanto a potência, fica estável.",
+      "distratores": {"A": "k < 1 é o regime subcrítico: a reação em cadeia vai se apagando (é o que acontece ao inserir as barras de controle).", "C": "k > 1 é supercrítico: o número de fissões cresce a cada geração.", "D": "k = 0 significa que nenhum nêutron gera nova fissão: não há reação em cadeia."},
+      "xp": 30
+    },
+    {
+      "id": "n10", "trilha": 4, "tipo": "ordenacao", "dificuldade": "intermediario",
+      "assunto": "Etapas da fissão do urânio-235", "competencia": "CA1 / EM13CNT106", "habilidade": "H06",
+      "enunciado": "Coloque em ordem as etapas da fissão induzida do urânio-235 em um reator.",
+      "itens": [
+        {"k": "a", "t": "Um nêutron lento é absorvido pelo núcleo de ²³⁵U."},
+        {"k": "b", "t": "Forma-se o ²³⁶U em estado excitado e instável."},
+        {"k": "c", "t": "O núcleo se deforma e se divide em dois fragmentos menores."},
+        {"k": "d", "t": "São liberados 2 ou 3 nêutrons e cerca de 200 MeV, a maior parte como energia cinética dos fragmentos."},
+        {"k": "e", "t": "Os nêutrons liberados, desacelerados pelo moderador, podem provocar novas fissões."}
+      ],
+      "gabarito": ["a", "b", "c", "d", "e"],
+      "justificativa": "Absorção do nêutron → núcleo composto instável (²³⁶U) → divisão em fragmentos → liberação de nêutrons e energia → novos nêutrons sustentam a reação em cadeia.",
+      "distratores": {"geral": "A energia e os nêutrons só aparecem depois da divisão do núcleo; a reação em cadeia é a última etapa."},
+      "xp": 35
+    },
+    {
+      "id": "n11", "trilha": 5, "tipo": "multipla", "dificuldade": "intermediario",
+      "assunto": "Fusão nuclear (deutério–trítio)", "competencia": "CA1 / EM13CNT106", "habilidade": "H06",
+      "enunciado": "Na fusão entre deutério e trítio (²H + ³H → ⁴He + n), liberam-se cerca de 17,6 MeV como energia cinética dos produtos (cerca de 3,5 MeV no hélio-4 e 14,1 MeV no nêutron). Em uma usina de fusão para gerar eletricidade, qual etapa física permite aproveitar essa energia?",
+      "alternativas": [
+        {"k": "A", "t": "Captura eletrostática direta dos nêutrons livres em placas metálicas frias."},
+        {"k": "B", "t": "Conversão da energia cinética dos produtos em energia térmica para acionar um ciclo de geração elétrica."},
+        {"k": "C", "t": "Detonação termonuclear pulsada em câmara aberta, sem fluido de trabalho."},
+        {"k": "D", "t": "Ionização direta da rede elétrica de alta tensão pela radiação alfa."}
+      ],
+      "gabarito": "B",
+      "justificativa": "A energia cinética das partículas vira calor no revestimento do reator (blanket), que aquece um fluido de trabalho; o vapor aciona turbinas e geradores, como em outras usinas térmicas.",
+      "distratores": {"A": "Nêutrons não têm carga elétrica: não podem ser captados por atração eletrostática.", "C": "Fusão controlada para eletricidade é conversão térmica contínua, não detonação.", "D": "Radiação ionizante não é etapa da geração elétrica em ciclos térmicos."},
+      "xp": 35
+    },
+    {
+      "id": "n12", "trilha": 5, "tipo": "multipla", "dificuldade": "basico",
+      "assunto": "Partilha de energia na fusão D–T", "competencia": "CA1 / EM13CNT106", "habilidade": "H06",
+      "enunciado": "Dos 17,6 MeV liberados em cada fusão D–T, cerca de 14,1 MeV ficam com o nêutron. Isso corresponde a aproximadamente:",
+      "alternativas": [{"k": "A", "t": "20% da energia"}, {"k": "B", "t": "50% da energia"}, {"k": "C", "t": "80% da energia"}, {"k": "D", "t": "100% da energia"}],
+      "gabarito": "C",
+      "justificativa": "14,1 ÷ 17,6 ≈ 0,80, ou seja, cerca de 80%. O restante (3,5 MeV, cerca de 20%) fica com o núcleo de hélio-4.",
+      "distratores": {"A": "20% é a parte do hélio-4 (3,5 MeV).", "B": "A energia não se divide igualmente: o nêutron, mais leve, sai mais rápido.", "D": "O hélio-4 também recebe parte da energia."},
+      "xp": 20
+    },
+    {
+      "id": "n13", "trilha": 6, "tipo": "associacao", "dificuldade": "basico",
+      "assunto": "Componentes de uma usina nuclear (PWR)", "competencia": "CA1 / EM13CNT106", "habilidade": "H07",
+      "enunciado": "Associe cada componente de uma usina nuclear (coluna I) à sua função na geração de eletricidade (coluna II).",
+      "colunaA": [{"k": "1", "t": "Gerador de vapor"}, {"k": "2", "t": "Turbina"}, {"k": "3", "t": "Gerador elétrico"}, {"k": "4", "t": "Condensador"}],
+      "colunaB": [
+        {"k": "a", "t": "Converte a energia térmica e de pressão do vapor em energia mecânica de rotação"},
+        {"k": "b", "t": "Resfria o vapor depois da turbina, devolvendo-o ao estado líquido"},
+        {"k": "c", "t": "Transfere calor do circuito primário para produzir vapor no circuito secundário"},
+        {"k": "d", "t": "Transforma a energia mecânica do eixo em energia elétrica para a rede"}
+      ],
+      "gabarito": {"1": "c", "2": "a", "3": "d", "4": "b"},
+      "justificativa": "Em um reator PWR, o gerador de vapor separa o circuito primário do secundário; o vapor gira a turbina, que aciona o gerador elétrico; o condensador fecha o ciclo térmico.",
+      "distratores": {"geral": "Siga o caminho da energia: calor → vapor → rotação → eletricidade → o vapor volta a ser água."},
+      "xp": 40
+    },
+    {
+      "id": "n14", "trilha": 6, "tipo": "enem", "dificuldade": "avancado",
+      "assunto": "Energia em kWh e residências atendidas", "competencia": "CA2 / EM13CNT106", "habilidade": "H08",
+      "enunciado": "Uma usina nuclear com potência elétrica de 1.350 MW opera 24 horas por dia durante 30 dias. Considere perdas de 5% na transmissão e consumo médio de 160 kWh por residência por mês. Quantas residências, aproximadamente, essa energia pode abastecer no mês?",
+      "alternativas": [
+        {"k": "A", "t": "Cerca de 0,19 milhão"},
+        {"k": "B", "t": "Cerca de 1,35 milhão"},
+        {"k": "C", "t": "Cerca de 5,8 milhões"},
+        {"k": "D", "t": "Cerca de 6,1 milhões"},
+        {"k": "E", "t": "Cerca de 58 milhões"}
+      ],
+      "gabarito": "C",
+      "justificativa": "E = 1.350.000 kW × 720 h = 972.000.000 kWh. Descontando 5% de perdas: 972.000.000 × 0,95 = 923.400.000 kWh. Dividindo por 160 kWh: ≈ 5.771.000 residências (cerca de 5,8 milhões).",
+      "distratores": {"A": "Considera só 24 horas de operação em vez de 30 dias.", "B": "Confunde a potência (1.350 MW) com o número de residências.", "D": "Esquece de descontar as perdas de 5% na transmissão.", "E": "Erro de uma ordem de grandeza na conversão de MW para kW."},
+      "xp": 45
+    },
+    {
+      "id": "n15", "trilha": 6, "tipo": "ordenacao", "dificuldade": "basico",
+      "assunto": "Cadeia de transformações de energia", "competencia": "CA1 / EM13CNT106", "habilidade": "H07",
+      "enunciado": "Ordene as transformações de energia em uma usina nuclear, do combustível até a sua casa.",
+      "itens": [
+        {"k": "a", "t": "Fissão do ²³⁵U nas pastilhas de combustível (energia nuclear)"},
+        {"k": "b", "t": "Aquecimento da água do circuito primário (energia térmica)"},
+        {"k": "c", "t": "O vapor gira as pás da turbina (energia mecânica)"},
+        {"k": "d", "t": "O gerador converte a rotação em eletricidade (energia elétrica)"},
+        {"k": "e", "t": "Transformadores e linhas levam a energia às residências (distribuição)"}
+      ],
+      "gabarito": ["a", "b", "c", "d", "e"],
+      "justificativa": "Nuclear → térmica → mecânica → elétrica → distribuição. A eletricidade vem do gerador acionado pela turbina, não diretamente da radiação.",
+      "distratores": {"geral": "A radiação não gera eletricidade diretamente: primeiro vira calor."},
+      "xp": 30
+    },
+    {
+      "id": "n16", "trilha": 7, "tipo": "multipla", "dificuldade": "intermediario",
+      "assunto": "Radioisótopos na medicina", "competencia": "CA3 / EM13CNT309", "habilidade": "H09",
+      "enunciado": "O tecnécio-99m é o radioisótopo mais usado em cintilografias (exames de imagem). Por que ele é adequado para diagnóstico?",
+      "alternativas": [
+        {"k": "A", "t": "Tem meia-vida de milhares de anos, o que garante um exame contínuo."},
+        {"k": "B", "t": "Emite radiação gama, detectável fora do corpo, e tem meia-vida curta (cerca de 6 horas)."},
+        {"k": "C", "t": "Emite partículas alfa, que atravessam o corpo e chegam ao detector."},
+        {"k": "D", "t": "Não é radioativo e por isso não oferece nenhum risco."}
+      ],
+      "gabarito": "B",
+      "justificativa": "Os raios gama atravessam o corpo e são captados pela câmera de cintilação. A meia-vida curta permite fazer o exame e reduz a exposição do paciente.",
+      "distratores": {"A": "Meia-vida longa prolongaria a exposição do paciente sem necessidade.", "C": "Partículas alfa param em poucos micrômetros de tecido: não chegariam ao detector.", "D": "Se não fosse radioativo, não haveria sinal para formar a imagem."},
+      "xp": 30
+    },
+    {
+      "id": "n17", "trilha": 7, "tipo": "vf", "dificuldade": "intermediario",
+      "assunto": "Aplicações na saúde e na alimentação", "competencia": "CA3 / EM13CNT309", "habilidade": "H09",
+      "enunciado": "Classifique as afirmativas sobre aplicações da tecnologia nuclear.",
+      "afirmativas": [
+        {"k": "I", "t": "Um alimento irradiado para conservação não se torna radioativo."},
+        {"k": "II", "t": "A irradiação pode reduzir microrganismos e aumentar o tempo de conservação de alimentos."},
+        {"k": "III", "t": "Todo exame de medicina nuclear deixa o paciente radioativo pelo resto da vida."}
+      ],
+      "gabarito": {"I": true, "II": true, "III": false},
+      "justificativa": "A irradiação de alimentos usa radiação gama ou feixes de elétrons em doses controladas: elimina microrganismos sem tornar o alimento radioativo. Nos exames, os radioisótopos têm meia-vida curta e são eliminados em horas ou dias.",
+      "distratores": {"III": "Os radiofármacos de diagnóstico decaem e são eliminados pelo organismo em pouco tempo."},
+      "xp": 30
+    },
+    {
+      "id": "n18", "trilha": 8, "tipo": "multipla", "dificuldade": "basico",
+      "assunto": "Rejeitos radioativos", "competencia": "CA3 / EM13CNT310", "habilidade": "H10",
+      "enunciado": "Qual é o principal desafio dos rejeitos radioativos de alta atividade gerados em usinas nucleares?",
+      "alternativas": [
+        {"k": "A", "t": "Emitem grandes quantidades de gás carbônico durante o armazenamento."},
+        {"k": "B", "t": "Mantêm atividade por longos períodos e exigem isolamento seguro e monitoramento contínuo."},
+        {"k": "C", "t": "Podem ir para aterros comuns depois de uma semana."},
+        {"k": "D", "t": "São iguais ao lixo doméstico e podem ser reciclados da mesma forma."}
+      ],
+      "gabarito": "B",
+      "justificativa": "Alguns radionuclídeos dos rejeitos têm meia-vida longa. Por isso exigem armazenamento em barreiras de engenharia, monitorado e fiscalizado (no Brasil, pela CNEN), por muitas gerações.",
+      "distratores": {"A": "O armazenamento de rejeitos não emite CO₂: o desafio é a radioatividade.", "C": "Rejeitos de alta atividade levam muito mais que uma semana para decair.", "D": "Rejeitos radioativos seguem normas específicas, nunca as do lixo comum."},
+      "xp": 20
+    },
+    {
+      "id": "n19", "trilha": 8, "tipo": "discursiva", "dificuldade": "avancado",
+      "assunto": "Matriz energética e impactos", "competencia": "CA3 / EM13CNT306", "habilidade": "H10",
+      "enunciado": "Compare a geração nuclear com outra fonte da matriz elétrica brasileira (por exemplo, hidrelétrica ou termelétrica a gás), considerando emissões de gases de efeito estufa, gestão de resíduos e segurança. Apresente pelo menos uma vantagem e um desafio da energia nuclear.",
+      "esperado": "Vantagens: baixa emissão de gases de efeito estufa na operação; geração contínua (firme), que não depende de chuvas; ocupa pouca área. Desafios: rejeitos de alta atividade com meia-vida longa exigem armazenamento seguro e monitorado; custo e prazo de construção altos; necessidade de cultura de segurança, fiscalização (CNEN) e transparência com a sociedade.",
+      "justificativa": "Uma boa resposta compara as duas fontes em pelo menos dois critérios e equilibra vantagens e desafios, com argumentos científicos.",
+      "xp": 50
+    },
+    {
+      "id": "n20", "trilha": 5, "tipo": "discursiva", "dificuldade": "intermediario",
+      "assunto": "Fusão para energia e armas: diferenças", "competencia": "CA3 / EM13CNT306", "habilidade": "H10",
+      "enunciado": "Explique por que a fusão nuclear controlada, estudada para gerar eletricidade, é diferente de uma arma termonuclear. Considere a finalidade, o controle do processo e a forma de aproveitar a energia.",
+      "esperado": "Na fusão controlada, uma quantidade muito pequena de combustível (gramas de deutério e trítio) é mantida como plasma confinado; a reação é contínua e se apaga sozinha se o confinamento falhar; a energia vira calor e aciona turbinas. Numa arma, a liberação é instantânea, descontrolada e destrutiva, com graves consequências humanitárias e ambientais.",
+      "justificativa": "Pontos-chave: finalidade (eletricidade × destruição), controle (contínuo e autolimitado × explosivo) e conversão da energia (térmica, em ciclo de usina).",
+      "xp": 45
+    }
+  ],
+  "avaliacoes": [
+    {
+      "id": "diag",
+      "titulo": "Avaliação diagnóstica: fundamentos nucleares, radioatividade e usinas",
+      "descricao": "Atividade aberta a todos os estudantes: meia-vida, grandezas radiológicas (Bq e Gy), fusão D–T e componentes de uma usina nuclear.",
+      "tempo_min": null,
+      "questoes": [{"q": "n05", "pontos": 2.5}, {"q": "n11", "pontos": 2.5}, {"q": "n06", "pontos": 2.5}, {"q": "n13", "pontos": 2.5}]
+    }
+  ]
+}

@@ -39,6 +39,7 @@
           <a href="../geometriamolecular/">GeoMol Quest</a>
           <a href="../dadospauling/">Dados Pauling</a>
           <a href="../FarmAtomico/">Farm Atômico</a>
+          <a href="../NucleoLab/">NUCLEO LAB</a>
         </div>
       </div>
       <a href="#acessos">Acessos</a>
@@ -176,6 +177,13 @@
         <p>O Caminho da Aura: modelos atômicos e estrutura do átomo em um jogo de perguntas com vidas, pulos e ajuda, Laboratório da Aura com animações, desafio diário, revisão por tema, simulados e salas ao vivo com o professor.</p>
         <div class="selos"><span class="selo" style="--c:var(--l1)"><i></i>Linha 1 – Tecnologias Educacionais e Jogos</span><span class="selo" style="--c:var(--l4)"><i></i>Linha 4 – Recursos Didáticos e Inovação Pedagógica</span></div>
         <a class="btn pri" href="../FarmAtomico/">Jogar →</a>
+      </article>
+      <article class="jogo" style="--c:var(--l3)">
+        <div class="ic" aria-hidden="true">☢️</div>
+        <h3>NUCLEO LAB</h3>
+        <p>Laboratório virtual de física e química nuclear: 8 trilhas BNCC/ENEM, simuladores de fusão, fissão, meia-vida e usina nuclear, átomo e reações em 3D com RA e RV, glossário com Libras, questões comentadas e painel do professor com turmas e avaliações.</p>
+        <div class="selos"><span class="selo" style="--c:var(--l1)"><i></i>Linha 1 – Tecnologias Educacionais e Jogos</span><span class="selo" style="--c:var(--l3)"><i></i>Linha 3 – Experimentação Científica e Tecnológica</span><span class="selo" style="--c:var(--l4)"><i></i>Linha 4 – Recursos Didáticos e Inovação Pedagógica</span></div>
+        <a class="btn pri" href="../NucleoLab/">Jogar →</a>
       </article>
     </div>
   </section>
@@ -484,7 +492,7 @@ function desenharPubs() {
 $("#p-busca").addEventListener("input", desenharPubs);
 
 /* ---------- jogos: o painel do administrador escolhe quais aparecem ---------- */
-const PASTA_JOGO = { diagramadelinuspauling: "roleta", vidrariasequipamentos: "labquim", auraorganica: "auraorganica", geometriamolecular: "geomol", dadospauling: "dadospauling", farmatomico: "farm" };
+const PASTA_JOGO = { diagramadelinuspauling: "roleta", vidrariasequipamentos: "labquim", auraorganica: "auraorganica", geometriamolecular: "geomol", dadospauling: "dadospauling", farmatomico: "farm", nucleolab: "nucleo" };
 const idJogo = (href) => PASTA_JOGO[((String(href).match(/\.\.\/([^/]+)\//) || [])[1] || "").toLowerCase()];
 const visivel = (id) => !(G.jogos && G.jogos[id] === false);
 document.querySelectorAll(".submenu a").forEach((a) => { const id = idJogo(a.getAttribute("href")); if (id && !visivel(id)) a.hidden = true; });
@@ -501,7 +509,7 @@ $("#citacao").textContent = citacao;
 $("#bCitar").addEventListener("click", async () => { try { await navigator.clipboard.writeText($("#citacao").textContent); $("#bCitar").textContent = "Citação copiada ✓"; } catch (_) { $("#bCitar").textContent = "Selecione o texto acima e copie"; } });
 
 /* ---------- acessos (dados de ../contador.js) ---------- */
-const NOME_PAGINA = { farmatomico: "Farm Atômico", geometriamolecular: "GeoMol Quest", auraorganica: "Aura Orgânica", dadospauling: "Dados Pauling", diagramadelinuspauling: "Roleta Pauling", vidrariasequipamentos: "LABQUIM" };
+const NOME_PAGINA = { farmatomico: "Farm Atômico", nucleolab: "NUCLEO LAB", geometriamolecular: "GeoMol Quest", auraorganica: "Aura Orgânica", dadospauling: "Dados Pauling", diagramadelinuspauling: "Roleta Pauling", vidrariasequipamentos: "LABQUIM" };
 const TEMA = window.GEPTEC_GRAF ? GEPTEC_GRAF.tema("coral") : null;
 const grAc = {};
 function desenharAcessos(d) {

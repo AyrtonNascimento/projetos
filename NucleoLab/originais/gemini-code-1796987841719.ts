@@ -1,0 +1,1 @@
+supabase.from('profiles').select('id, full_name').in('id', teacherIds)

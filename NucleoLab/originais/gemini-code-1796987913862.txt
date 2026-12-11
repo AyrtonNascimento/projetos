@@ -1,0 +1,56 @@
+nucleo-lab/
+├── src/
+│   ├── App.tsx
+│   ├── main.tsx
+│   ├── context/
+│   │   └── AccessibilityContext.tsx
+│   ├── lib/
+│   │   └── supabaseClient.ts
+│   ├── types/
+│   │   └── accessibility.ts
+│   ├── styles/
+│   │   └── nucleo-theme.css
+│   ├── services/
+│   │   ├── authService.ts
+│   │   ├── assessmentService.ts
+│   │   ├── progressService.ts
+│   │   ├── studentAssessmentService.ts
+│   │   └── xpService.ts
+│   ├── pages/
+│   │   ├── HomePage.tsx
+│   │   └── StudentAssessmentsPage.tsx
+│   └── components/
+│       ├── accessibility/
+│       │   └── InclusiveOnboardingModal.tsx
+│       ├── assessments/
+│       │   ├── AssessmentRunner.tsx
+│       │   ├── QuestionBuilderForm.tsx
+│       │   └── QuestionBankManager.tsx
+│       ├── auth/
+│       │   └── AuthScreen.tsx
+│       ├── classes/
+│       │   ├── JoinClassByInviteCard.tsx
+│       │   └── StudentClassesAndInviteSection.tsx
+│       ├── dashboards/
+│       │   ├── AdminDashboard.tsx
+│       │   ├── AuthenticatedStudentPortal.tsx
+│       │   └── TeacherDashboard.tsx
+│       ├── glossary/
+│       │   ├── index.ts
+│       │   └── NuclearGlossaryModule.tsx
+│       ├── routing/
+│       │   └── ProtectedRoute.tsx
+│       ├── simulators/
+│       │   ├── FissionAndCompareSimulator.tsx
+│       │   ├── FusionSimulator.tsx
+│       │   └── RadioactivityAndPlantSimulator.tsx
+│       ├── tracks/
+│       │   └── PedagogicalTracksModule.tsx
+│       └── xr/
+│           └── NuclearXRViewer.tsx
+└── supabase/
+    └── migrations/
+        ├── nucleo_lab_student_assessments_rls.sql
+        ├── nucleo_lab_teacher_admin_rls.sql
+        ├── nucleo_lab_join_class_rpc.sql
+        └── nucleo_lab_student_read_teacher_profile.sql
