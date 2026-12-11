@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LABQUIM · Realidade Aumentada e Virtual</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="rarv.css?v=20261211">
+<script type="importmap">{ "imports": { "three": "./lib/three/three.module.min.js" } }</script>
+</head>
+<body class="rp">
+<header class="rp-top"><div class="rp-top-in">
+  <a class="rp-marca" href="index.html"><span>⚗️</span> LABQUIM</a>
+  <nav class="rp-nav" aria-label="Seções">
+    <a href="index.html">🔍 Explorar</a>
+    <a href="ra.html" class="on" aria-current="page">🕶️ RA e RV</a>
+    <a href="cartoes.html">🔳 Cartões QR</a>
+  </nav>
+</div></header>
+<div class="rp-inst"><div id="gkBar"></div></div>
+
+<main class="rp-main">
+  <div class="rp-tit">
+    <h1>🕶️ Realidade Aumentada e Virtual</h1>
+    <p>Coloque a vidraria ou o equipamento na sua mesa em <b>tamanho real</b>, ande em volta dele ou entre numa bancada virtual com óculos de RV.</p>
+  </div>
+  <div class="rp-grade">
+    <section class="rp-painel">
+      <label class="rp-sel">Material <select id="sel"></select></label>
+      <div class="rp-modos">
+        <h3>Realidade Aumentada</h3>
+        <button type="button" class="modo ra" id="mXR" disabled><b>📱 RA com rastreamento</b><small id="tXR">Verificando o aparelho…</small></button>
+        <button type="button" class="modo ra" id="mQL" disabled><b>🍎 RA no iPhone/iPad</b><small id="tQL"></small></button>
+        <button type="button" class="modo ra" id="mCam"><b>📷 Câmera sobreposta</b><small>O modelo aparece sobre a câmera, mas <u>não</u> fica preso à mesa. Funciona em quase todo celular.</small></button>
+        <button type="button" class="modo qr" id="mCartao"><b>🃏 Cartão impresso</b><small>Aponte a câmera para o quadrado do cartão: o material aparece em pé sobre ele.</small></button>
+        <h3>Realidade Virtual</h3>
+        <button type="button" class="modo rv" id="mBox"><b>🥽 Óculos VR Box / Cardboard</b><small>Tela dividida e giroscópio. Você fica diante de uma bancada; um toque passa para o próximo material.</small></button>
+        <button type="button" class="modo rv" id="mVR" disabled><b>🕶️ Visor de RV (WebXR)</b><small id="tVR">Verificando…</small></button>
+        <button type="button" class="modo rv" id="mTela"><b>📱 Bancada em tela inteira</b><small>Sem óculos: mova o celular ou arraste o dedo.</small></button>
+        <h3>Na tela</h3>
+        <button type="button" class="modo" id="m3D"><b>🧊 3D na tela</b><small>Arraste para girar, pinça ou roda do mouse para aproximar.</small></button>
+      </div>
+      <details><summary>Como usar a VR Box</summary><ol>
+        <li>Toque em <b>Óculos VR Box</b>. A tela fica cheia e deitada.</li>
+        <li>Encaixe o celular com a linha do meio alinhada à divisória das lentes.</li>
+        <li><b>Um toque</b> (ou o botão da caixa) passa para o próximo material da mesma categoria; <b>dois toques</b> centralizam a bancada.</li>
+        <li>Use por poucos minutos; se sentir enjoo, tire os óculos.</li></ol></details>
+      <details><summary>Requisitos e privacidade</summary><ul>
+        <li>RA com rastreamento: Chrome no Android com “Google Play Services para RA”.</li>
+        <li>iPhone/iPad: Safari (AR Quick Look).</li>
+        <li>A câmera é processada só no seu aparelho: nada é gravado nem enviado.</li></ul></details>
+    </section>
+    <section>
+      <p class="modo-atual" id="modoAtual" role="status">Modo atual: <b>3D na tela</b></p>
+      <div class="palco" id="palco">
+        <video id="video" playsinline muted hidden></video>
+        <div class="visor" id="visor"></div>
+        <span class="selo-cam" id="seloCam" hidden>CÂMERA SOBREPOSTA · sem rastreamento</span>
+      </div>
+      <div class="rp-info" id="info"></div>
+    </section>
+  </div>
+</main>
+
+<script src="../acessibilidade.js?v=2"></script>
+<script src="../contador.js?v=1" defer></script>
+<script src="../auth.js?v=8"></script>
+<script src="geptec-kit.js?v=20261211b"></script>
+<script src="acervo.js?v=20261211"></script>
+<script type="module" src="js/ra-pagina.js?v=20261211"></script>
+</body>
+</html>

@@ -13,7 +13,7 @@
   <h1>Ecossistema GEPTEC de Jogos e Laboratórios Virtuais para o Ensino de Ciências</h1>
   <p class="capa-sub">Site do grupo, 8 jogos e laboratórios digitais, camada comum de conta, acessibilidade e autoavaliação, área do administrador e infraestrutura</p>
   <div class="capa-meta">
-    <div><b>Versão</b>1.1</div><div><b>Data</b>11/12/2026</div><div><b>Responsável</b>Coordenação do GEPTEC (líder do grupo)</div><div><b>Acesso</b>Restrito ao administrador</div>
+    <div><b>Versão</b>1.2</div><div><b>Data</b>11/12/2026</div><div><b>Responsável</b>Coordenação do GEPTEC (líder do grupo)</div><div><b>Acesso</b>Restrito ao administrador</div>
   </div>
   <div class="selos-g"><span class="lp l1">Linha 1 – Tecnologias Educacionais e Jogos</span><span class="lp l2">Linha 2 – Cultura Maker e Fabricação Digital</span><span class="lp l3">Linha 3 – Experimentação Científica e Tecnológica</span><span class="lp l4">Linha 4 – Recursos Didáticos e Inovação Pedagógica</span></div>
   <p class="nota">Este documento descreve o que está implementado no código em 11/12/2026. Quando algo é proposta ou estimativa de design, isso está escrito no próprio trecho.</p>
@@ -39,6 +39,7 @@
   <table class="t"><thead><tr><th>Versão</th><th>Data</th><th>O que mudou</th></tr></thead><tbody>
     <tr><td>1.0</td><td>11/12/2026</td><td>Primeira versão. Inclui também as novidades do dia: seção <b>Eventos científicos</b>, seção <b>Notícias</b> e controle <b>Ativo / Desativado / Oculto</b> de cada botão do site.</td></tr>
     <tr><td>1.1</td><td>11/12/2026</td><td>Um <b>GDD separado para cada jogo</b> (este passa a ser o geral); figuras, <b>tabelas e quadros</b> com “Salvar em imagem”; GDD em <b>Word e PDF</b>; <b>texto editável</b> pelo administrador (salvar, desfazer, restaurar original); link do GDD na área de administrador de todos os jogos; LABQUIM com Acessos e Contato na barra de abas; cabeçalho do site reorganizado (logos e menu alinhados). A partir desta versão, cada mudança pedida nos jogos ou no site é registrada aqui e no GDD do jogo.</td></tr>
+    <tr><td>1.2</td><td>11/12/2026</td><td><b>Painel do administrador por projeto</b> (<code>admin/projetos.html</code> + <code>api/admin-projetos.php</code>): cada projeto tem o seu painel, com a cor do projeto, e há a visão <b>Todos os projetos juntos</b>. Gráficos coloridos e variados (barras, linhas com degradê, rosca, radar, bolhas, área polar, escala 1–5 empilhada), <b>fluxograma</b> de participação, <b>quadro de calor</b> dia × hora, quadro comparativo, nuvens de palavras, indicadores do jogo e a <b>ficha de cada aluno</b> (progresso salvo, evolução das médias, cada autoavaliação). Botão “Texturas” para leitura sem cor, salvar cada gráfico em imagem, CSV e PDF. O “📊 Painel” do chip do administrador em cada jogo abre o painel daquele projeto. LABQUIM ganhou 3D, RA, RV e cartões QR (ver GDD do LABQUIM 1.2).</td></tr>
   </tbody></table>
 </section>
 
@@ -144,6 +145,7 @@
     <tr><td><code>geptec/contato.html</code></td><td>Contato do grupo (dados vindos do editor)</td><td>Público</td></tr>
     <tr><td><code>geptec/editar.html</code></td><td>Editor do conteúdo do site</td><td>Administrador</td></tr>
     <tr><td><code>admin/</code></td><td>Painel de autoavaliações e alunos, ao vivo</td><td>Administrador</td></tr>
+    <tr><td><code>admin/projetos.html</code></td><td>Painel de cada projeto (<code>?p=labquim</code>, <code>geomol</code>…) e de todos juntos (<code>?p=todos</code>): gráficos, fluxograma, quadro de calor e ficha de cada aluno</td><td>Administrador</td></tr>
     <tr><td><code>admin/gdd.html</code></td><td>Este documento</td><td>Administrador</td></tr>
     <tr><td><code>auraorganica/analise.html</code></td><td>Análise dos resultados da Aura Orgânica</td><td>Administrador</td></tr>
     <tr><td><code>redefinir-senha.html</code></td><td>Recuperação de senha por código enviado por e-mail</td><td>Qualquer conta</td></tr>
@@ -268,6 +270,7 @@
     <tr><td><code>contador.js</code> ↔ <code>visitas.php</code></td><td>Todas as páginas ao contador</td><td>Número aleatório do navegador (só o hash vai ao banco); “online” = visto nos últimos segundos</td></tr>
     <tr><td>Editor ↔ <code>geptec-conteudo.php</code>, <code>geptec-foto.php</code></td><td>Administrador ao site</td><td>Conteúdo salvo como JSON na tabela <code>site_conteudo</code>; fotos na <code>site_fotos</code></td></tr>
     <tr><td>Painel ↔ <code>admin-dados.php</code>, <code>admin-senha.php</code></td><td>Administrador aos dados</td><td>Consulta a cada 10 s; só com conta admin</td></tr>
+    <tr><td>Painéis por projeto ↔ <code>admin-projetos.php</code></td><td>Administrador aos dados de cada projeto</td><td>Ao abrir / Atualizar; filtro de período; só com conta admin</td></tr>
     <tr><td>Salas ↔ <code>aura.php</code>, <code>labquim.php</code>, <code>geomol-sala.php</code>, <code>farm-sala.php</code></td><td>Host e alunos</td><td>Consulta a cada ~1,5 s com número de versão; o servidor só manda dados quando algo muda</td></tr>
     <tr><td><code>farm.php</code>, <code>geomol.php</code>, <code>nucleo.php</code></td><td>Jogos completos</td><td>Perfil, XP, turmas, atividades, painel do professor, aprovação de professores</td></tr>
     <tr><td><code>instituicoes.php</code></td><td>Cadastro</td><td>Lista de instituições e campi (arquivos CSV em <code>api/dados/</code>)</td></tr>

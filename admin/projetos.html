@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Painéis dos projetos · GEPTEC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Bricolage+Grotesque:opsz,wght@12..96,800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script src="../graficos.js?v=2"></script>
+<script src="https://cdn.jsdelivr.net/npm/wordcloud@1.2.2/src/wordcloud2.js"></script>
+<style>
+:root{--bg:#f4f1fb;--card:#fff;--ink:#1b1f3b;--muted:#646b86;--line:#e7e3f3;--tema:#6C5CE7;--tema2:#FF6B4A;--r:20px;
+  --t:'Nunito','Segoe UI',system-ui,sans-serif;--d:'Bricolage Grotesque','Nunito',system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--t);color:var(--ink);background:var(--bg);
+  background-image:radial-gradient(circle at 8% 0%,color-mix(in srgb,var(--tema) 22%,transparent) 0,transparent 38%),radial-gradient(circle at 100% 30%,color-mix(in srgb,var(--tema2) 18%,transparent) 0,transparent 35%);background-attachment:fixed}
+a{color:inherit}
+.wrap{max-width:1400px;margin:0 auto;padding:16px}
+.topo{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:linear-gradient(120deg,var(--tema),color-mix(in srgb,var(--tema) 55%,var(--tema2)));color:#fff;border-radius:24px;padding:18px 22px;box-shadow:0 18px 40px -18px var(--tema)}
+.topo .em{font-size:2.6rem;line-height:1;background:rgba(255,255,255,.18);border-radius:18px;width:64px;height:64px;display:grid;place-items:center}
+.topo h1{margin:0;font-family:var(--d);font-size:clamp(1.4rem,3vw,2rem)}
+.topo p{margin:2px 0 0;font-weight:700;opacity:.92}
+.topo .logos{margin-left:auto;display:flex;gap:8px;background:#fff;border-radius:14px;padding:6px 10px}
+.topo .logos img{height:44px}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.nav a{text-decoration:none;font-weight:900;font-size:.88rem;padding:8px 13px;border-radius:999px;background:#fff;border:2px solid var(--line);display:inline-flex;gap:6px;align-items:center}
+.nav a.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.nav a:hover{border-color:var(--ink)}
+.barra{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.barra select,.barra input{padding:8px 10px;border-radius:12px;border:2px solid var(--line);font:800 .9rem var(--t);background:#fff;color:var(--ink)}
+.btn{border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:12px;padding:8px 13px;font:900 .86rem var(--t);cursor:pointer;text-decoration:none;display:inline-flex;gap:6px;align-items:center}
+.btn.pri{background:var(--ink);color:#fff}
+.btn[aria-pressed="true"]{background:var(--tema);color:#fff;border-color:var(--tema)}
+.sp{flex:1}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.kpi{border-radius:var(--r);padding:16px;color:#fff;position:relative;overflow:hidden;box-shadow:0 12px 26px -16px rgba(0,0,0,.45)}
+.kpi::after{content:"";position:absolute;right:-24px;top:-24px;width:90px;height:90px;border-radius:50%;background:rgba(255,255,255,.16)}
+.kpi span{display:block;font-weight:900;font-size:.76rem;text-transform:uppercase;letter-spacing:.4px;opacity:.95}
+.kpi b{display:block;font-family:var(--d);font-size:2.2rem;line-height:1.1;margin-top:4px}
+.kpi small{font-weight:800;opacity:.92}
+.kpi .ic{position:absolute;right:12px;bottom:8px;font-size:1.8rem;opacity:.85}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px;margin-top:14px}
+.card{background:var(--card);border-radius:var(--r);padding:16px 18px;box-shadow:0 10px 30px -22px rgba(27,31,59,.5);position:relative;min-width:0;border-top:6px solid var(--c,var(--tema))}
+.card h2{margin:0;font-family:var(--d);font-size:1.08rem;padding-right:110px}
+.card p.d{margin:2px 0 10px;color:var(--muted);font-weight:700;font-size:.82rem}
+.png{position:absolute;top:12px;right:12px;border:2px solid var(--line);background:#fff;border-radius:10px;padding:3px 8px;font:800 .74rem var(--t);cursor:pointer}
+.png:hover{border-color:var(--ink)}
+.c12{grid-column:span 12}.c8{grid-column:span 8}.c7{grid-column:span 7}.c6{grid-column:span 6}.c5{grid-column:span 5}.c4{grid-column:span 4}
+@media(max-width:1050px){.c8,.c7,.c6,.c5,.c4{grid-column:span 12}}
+.ch{position:relative;height:300px}.ch.alto{height:440px}.ch.baixo{height:240px}
+.vazio{display:grid;place-items:center;height:100%;color:var(--muted);font-weight:800;text-align:center}
+.fluxo{width:100%;min-width:640px;height:auto;display:block}#fxT,#fxP{overflow-x:auto}
+.calor{width:100%;border-collapse:separate;border-spacing:3px;font-size:.72rem}
+.calor th{color:var(--muted);font-weight:900}
+.calor td{height:26px;border-radius:6px;text-align:center;font-weight:900;color:#1b1f3b}
+.tblw{overflow:auto;max-height:560px;border-radius:14px;border:2px solid var(--line)}
+table.t{width:100%;border-collapse:collapse;font-size:.86rem}
+table.t th{position:sticky;top:0;background:var(--ink);color:#fff;text-align:left;padding:9px;cursor:pointer;white-space:nowrap;z-index:1}
+table.t td{padding:8px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+table.t tr:nth-child(even) td{background:#faf8ff}
+table.t tr:hover td{background:color-mix(in srgb,var(--tema) 10%,#fff)}
+.pill{display:inline-block;border-radius:999px;padding:1px 9px;font-weight:900;font-size:.76rem;color:#fff}
+.mini{display:inline-block;height:9px;border-radius:9px;vertical-align:middle}
+.chips{display:flex;flex-wrap:wrap;gap:5px}.chips span{background:#f1eefb;border-radius:999px;padding:2px 9px;font-size:.76rem;font-weight:800}
+.cloud{height:260px;position:relative}
+.projs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.pc{border-radius:var(--r);padding:14px;color:#fff;text-decoration:none;display:block;box-shadow:0 14px 28px -18px rgba(0,0,0,.6);transition:transform .15s}
+.pc:hover{transform:translateY(-3px)}
+.pc .em{font-size:1.8rem}.pc h3{margin:4px 0 8px;font-family:var(--d);font-size:1.1rem}
+.pc .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center}
+.pc .nums div{background:rgba(255,255,255,.18);border-radius:12px;padding:6px 2px}
+.pc .nums b{display:block;font-size:1.25rem}.pc .nums small{font-size:.68rem;font-weight:800}
+.pc .ir{display:block;margin-top:8px;font-weight:900;font-size:.82rem}
+.modal{position:fixed;inset:0;background:rgba(15,18,40,.6);display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:24px 12px;z-index:50}
+.modal.on{display:flex}
+.modal .box{background:#fff;border-radius:24px;max-width:960px;width:100%;padding:20px;position:relative;border-top:10px solid var(--tema)}
+.modal .x{position:absolute;right:14px;top:14px}
+.av{border:2px solid var(--line);border-radius:16px;padding:12px;margin-top:12px}
+.av h4{margin:0 0 6px;font-family:var(--d)}
+.login{max-width:420px;margin:12vh auto;background:#fff;border-radius:24px;padding:24px;box-shadow:0 20px 50px -25px #000}
+.login input{display:block;width:100%;padding:10px;border:2px solid var(--line);border-radius:12px;margin:4px 0 12px;font:700 1rem var(--t)}
+.err{color:#c62828;font-weight:800}
+.legenda-ac{font-size:.78rem;color:var(--muted);font-weight:700}
+@media(max-width:600px){.wrap{padding:10px}.topo{padding:14px}.topo .logos{display:none}.kpi b{font-size:1.8rem}.ch{height:260px}.ch.alto{height:380px}.card h2{padding-right:0}.kpi .ic{display:none}.png{position:static;margin-bottom:6px}}
+@media print{.nav,.barra,.png,.a11y-btn{display:none!important}body{background:#fff}.card{break-inside:avoid;box-shadow:none;border:1px solid #ddd}}
+</style>
+</head>
+<body>
+<div class="login" id="telaLogin" hidden>
+  <h1 style="font-family:var(--d);margin:0 0 4px">📊 Painéis dos projetos</h1>
+  <p style="color:var(--muted);font-weight:700;margin:0 0 14px">Só o administrador entra aqui.</p>
+  <form id="formLogin">
+    <label>E-mail<input id="lEmail" type="email" autocomplete="username" required></label>
+    <label>Senha<input id="lSenha" type="password" autocomplete="current-password" required></label>
+    <button class="btn pri" type="submit">Entrar</button> <p class="err" id="lErr" hidden></p>
+  </form>
+</div>
+
+<div class="wrap" id="painel" hidden>
+  <header class="topo">
+    <div class="em" id="tEm">📊</div>
+    <div><h1 id="tTit">Todos os projetos</h1><p id="tSub">GEPTEC · IFAL Campus Batalha</p></div>
+    <div class="logos"><img src="ifal-horizontal.png" alt="IFAL Campus Batalha"><img src="geptec-horizontal.png" alt="GEPTEC"></div>
+  </header>
+  <nav class="nav" id="nav" aria-label="Projetos"></nav>
+  <div class="barra" role="toolbar" aria-label="Filtros">
+    <label for="fDias" style="font-weight:900">Período</label>
+    <select id="fDias"><option value="0">Tudo</option><option value="7">Últimos 7 dias</option><option value="30">Últimos 30 dias</option><option value="90">Últimos 90 dias</option><option value="365">Último ano</option></select>
+    <button class="btn" id="bAtual" type="button">↻ Atualizar</button>
+    <button class="btn" id="bTex" type="button" aria-pressed="false" title="Desenha texturas nas barras e fatias: o gráfico continua legível sem cor (daltonismo, impressão em preto e branco)">♿ Texturas</button>
+    <span class="sp"></span>
+    <span class="legenda-ac" id="gerado"></span>
+    <button class="btn" type="button" onclick="print()">🖨️ PDF</button>
+    <a class="btn" href="./">⬅ Painel de autoavaliações</a>
+  </div>
+  <main id="conteudo"></main>
+</div>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="box" id="mBox"></div></div>
+
+<script src="../acessibilidade.js?v=2"></script>
+<script>
+"use strict";
+/* ---------- projetos (mesma lista de api/admin-projetos.php) ---------- */
+const PROJ = {
+  labquim:       { nome: "LABQUIM", sub: "Vidrarias e equipamentos · 3D, RA e RV", em: "⚗️", cor: "#0E9F8E", cor2: "#FFC845", pasta: "vidrariasequipamentos" },
+  geomol:        { nome: "GeoMol Quest", sub: "Geometria molecular", em: "🕶️", cor: "#6C5CE7", cor2: "#2F9BF0", pasta: "geometriamolecular" },
+  roleta:        { nome: "Roleta de Pauling", sub: "Diagrama de Linus Pauling", em: "🎡", cor: "#F2559A", cor2: "#FFC845", pasta: "diagramadelinuspauling" },
+  dadospauling:  { nome: "Dados Pauling", sub: "Distribuição eletrônica com dados", em: "🎲", cor: "#FF8A00", cor2: "#6C5CE7", pasta: "dadospauling" },
+  probabilidade: { nome: "Roleta da Probabilidade", sub: "Probabilidade e genética", em: "🎰", cor: "#2F9BF0", cor2: "#F2559A", pasta: "roleta" },
+  auraorganica:  { nome: "Aura Orgânica", sub: "Funções oxigenadas", em: "🧪", cor: "#14A44D", cor2: "#FF6B4A", pasta: "auraorganica" },
+  farm:          { nome: "Farm Atômico", sub: "O Caminho da Aura", em: "⚛️", cor: "#D98E04", cor2: "#0E9F8E", pasta: "FarmAtomico" },
+  nucleo:        { nome: "NUCLEO LAB", sub: "Física e Química Nuclear", em: "☢️", cor: "#E5484D", cor2: "#1b1f3b", pasta: "NucleoLab" }
+};
+/* paleta viva (contrastes distintos entre vizinhas) */
+const VIVA = ["#6C5CE7", "#FF6B4A", "#0E9F8E", "#FFC845", "#2F9BF0", "#F2559A", "#14A44D", "#FF8A00", "#8338EC", "#00B4D8", "#E5484D", "#7CB518"];
+const LIKERT = ["#E5484D", "#FF8A00", "#FFC845", "#7CB518", "#14A44D"];
+const HUMOR_COR = { "😄 Confiante": "#14A44D", "🙂 Tranquilo(a)": "#00B4D8", "😐 Mais ou menos": "#FFC845", "😟 Com dificuldade": "#FF8A00", "😵 Perdido(a)": "#E5484D" };
+const DIAS = ["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom"];
+
+const API = n => new URL("../api/" + n, location.href).href;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const fmtN = n => Number(n || 0).toLocaleString("pt-BR");
+const fmtM = n => n == null ? "–" : Number(n).toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const fmtD = s => s ? s.slice(8, 10) + "/" + s.slice(5, 7) + "/" + s.slice(0, 4) + (s.length > 10 ? " " + s.slice(11, 16) : "") : "–";
+const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
+const P = new URLSearchParams(location.search).get("p") || "todos";
+const PR = PROJ[P];
+let texturas = false, dados = null;
+
+async function chamar(nome, corpo){
+  const r = await fetch(API(nome), { method: corpo ? "POST" : "GET", credentials: "same-origin", headers: corpo ? { "Content-Type": "application/json" } : {}, body: corpo ? JSON.stringify(corpo) : undefined });
+  const j = await r.json().catch(() => ({}));
+  return { ok: r.ok && String(j.success) === "true", status: r.status, j };
+}
+
+/* ---------- tema ---------- */
+if (PR) {
+  document.documentElement.style.setProperty("--tema", PR.cor); document.documentElement.style.setProperty("--tema2", PR.cor2);
+  $("tEm").textContent = PR.em; $("tTit").textContent = "Painel · " + PR.nome; $("tSub").textContent = PR.sub + " · GEPTEC · IFAL Campus Batalha";
+  document.title = "Painel · " + PR.nome + " · GEPTEC";
+}
+$("nav").innerHTML = `<a href="?p=todos" class="${P === "todos" ? "on" : ""}">🌈 Todos juntos</a>` +
+  Object.entries(PROJ).map(([k, v]) => `<a href="?p=${k}" class="${P === k ? "on" : ""}" style="${P === k ? `background:${v.cor};border-color:${v.cor}` : `border-color:${v.cor}55`}">${v.em} ${esc(v.nome)}</a>`).join("");
+
+/* ---------- gráficos ---------- */
+Chart.defaults.font.family = "'Nunito','Segoe UI',system-ui,sans-serif"; Chart.defaults.font.weight = 800;
+Chart.defaults.color = "#646b86"; Chart.defaults.borderColor = "#ece8f6"; Chart.defaults.maintainAspectRatio = false;
+Chart.defaults.plugins.tooltip.backgroundColor = "#1b1f3b"; Chart.defaults.plugins.tooltip.padding = 10; Chart.defaults.plugins.tooltip.cornerRadius = 10;
+Chart.defaults.plugins.legend.labels.usePointStyle = true;
+const graf = {};
+const tex = (cor, i) => texturas && window.GEPTEC_GRAF ? GEPTEC_GRAF.textura(cor, GEPTEC_GRAF.TEXTURAS[i % GEPTEC_GRAF.TEXTURAS.length]) : cor;
+const cores = (n, base = VIVA) => Array.from({ length: n }, (_, i) => tex(base[i % base.length], i));
+function degrade(ctx, cor){
+  const g = ctx.chart.ctx.createLinearGradient(0, ctx.chart.chartArea ? ctx.chart.chartArea.top : 0, 0, ctx.chart.chartArea ? ctx.chart.chartArea.bottom : 300);
+  g.addColorStop(0, cor + "cc"); g.addColorStop(1, cor + "10"); return g;
+}
+function card(id, titulo, desc, classe = "c6", alto = "", cor = ""){
+  return `<section class="card ${classe}" style="${cor ? "--c:" + cor : ""}"><h2>${titulo}</h2><p class="d">${desc}</p><button class="png" type="button" data-png="${id}" data-t="${esc(titulo)}">⬇ Salvar imagem</button><div class="ch ${alto}"><canvas id="${id}" role="img" aria-label="${esc(titulo)}"></canvas></div></section>`;
+}
+function grafico(id, cfg){
+  const cv = $(id); if (!cv) return;
+  if (graf[id]) graf[id].destroy();
+  const vazio = !cfg.data.datasets.some(d => (d.data || []).some(v => v != null && (typeof v === "object" ? (v.r ?? v.y ?? v.x) : v)));
+  if (vazio) { cv.parentElement.innerHTML = `<div class="vazio">Ainda sem dados neste período 🌱</div>`; return; }
+  graf[id] = new Chart(cv, cfg);
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-png]"); if (!b) return;
+  const g = graf[b.dataset.png];
+  if (g && window.GEPTEC_GRAF) GEPTEC_GRAF.salvar(g, b.dataset.png, { titulo: b.dataset.t, fonte: "Fonte: GEPTEC · IFAL Campus Batalha · " + new Date().toLocaleDateString("pt-BR") });
+  else { const svg = document.querySelector(`#${b.dataset.png} svg, svg#${b.dataset.png}`); if (svg) salvarSvg(svg, b.dataset.png); }
+});
+function salvarSvg(svg, nome){
+  const s = new XMLSerializer().serializeToString(svg), img = new Image(), vb = svg.viewBox.baseVal;
+  img.onload = () => { const c = document.createElement("canvas"); c.width = vb.width * 2; c.height = vb.height * 2; const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+    c.toBlob(b => { const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = nome + ".png"; a.click(); }); };
+  img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(s);
+}
+function nuvem(el, lista, base){
+  if (!el) return;
+  if (!lista.length || !window.WordCloud) { el.innerHTML = `<div class="vazio">Ainda sem respostas escritas 🌱</div>`; return; }
+  const max = lista[0][1];
+  el.innerHTML = ""; const cv = document.createElement("canvas"); cv.width = el.clientWidth * 2 || 800; cv.height = 520; cv.style.width = "100%"; cv.style.height = "260px"; el.appendChild(cv);
+  WordCloud(cv, { list: lista, weightFactor: n => 18 + 70 * n / max, fontFamily: "Nunito, sans-serif", fontWeight: 900, color: () => base[Math.floor(Math.random() * base.length)], rotateRatio: 0.25, backgroundColor: "#fff", shrinkToFit: true });
+}
+
+/* ---------- fluxograma (SVG): etapas com contagens ---------- */
+function fluxograma(etapas, titulo){
+  const W = 1100, H = 200, n = etapas.length, gap = 34, w = (W - gap * (n - 1) - 20) / n;
+  let s = `<svg class="fluxo" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(titulo)}"><defs>`;
+  etapas.forEach((e, i) => { s += `<linearGradient id="fg${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${e.cor}"/><stop offset="1" stop-color="${e.cor}" stop-opacity=".72"/></linearGradient>`; });
+  s += `<marker id="seta" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1b1f3b"/></marker></defs>`;
+  etapas.forEach((e, i) => {
+    const x = 10 + i * (w + gap), base = etapas[0].n || 1, h = 70 + 70 * Math.min(1, e.n / base), y = (H - h) / 2;
+    s += `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="18" fill="url(#fg${i})"/>`;
+    s += `<text x="${x + w / 2}" y="${H / 2 - 8}" text-anchor="middle" font-family="Bricolage Grotesque,Nunito,sans-serif" font-weight="800" font-size="30" fill="#fff">${fmtN(e.n)}</text>`;
+    s += `<text x="${x + w / 2}" y="${H / 2 + 16}" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="13" fill="#fff">${esc(e.rot)}</text>`;
+    if (i && e.n <= etapas[i - 1].n) s += `<text x="${x + w / 2}" y="${H / 2 + 34}" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="12" fill="#fff" opacity=".95">${pct(e.n, etapas[i - 1].n)}% da etapa anterior</text>`;
+    if (i < n - 1) s += `<line x1="${x + w + 3}" y1="${H / 2}" x2="${x + w + gap - 4}" y2="${H / 2}" stroke="#1b1f3b" stroke-width="3" marker-end="url(#seta)"/>`;
+  });
+  return s + `</svg>`;
+}
+
+/* ---------- quadro de calor dia × hora ---------- */
+function quadroCalor(m, cor){
+  const max = Math.max(1, ...m.flat());
+  const c = v => { if (!v) return "#f3f1f9"; const t = v / max; return `color-mix(in srgb, ${cor} ${Math.round(18 + 82 * t)}%, #fff)`; };
+  let h = `<div style="overflow:auto"><table class="calor"><tr><th></th>${Array.from({ length: 24 }, (_, i) => `<th>${i}h</th>`).join("")}</tr>`;
+  m.forEach((lin, d) => { h += `<tr><th>${DIAS[d]}</th>${lin.map(v => `<td style="background:${c(v)};color:${v / max > .55 ? "#fff" : "#1b1f3b"}" title="${DIAS[d]}: ${v}">${v || ""}</td>`).join("")}</tr>`; });
+  return h + `</table></div>`;
+}
+
+/* ===================== TODOS JUNTOS ===================== */
+function renderTodos(d){
+  const L = d.projetos, cor = id => PROJ[id].cor, nome = id => PROJ[id].em + " " + PROJ[id].nome;
+  const tot = k => L.reduce((s, p) => s + (p[k] || 0), 0);
+  const medias = L.filter(p => p.media != null), mediaG = medias.length ? medias.reduce((s, p) => s + p.media * p.avaliacoes, 0) / Math.max(1, medias.reduce((s, p) => s + p.avaliacoes, 0)) : null;
+  $("conteudo").innerHTML = `
+  <section class="kpis">
+    ${kpi("Cadastrados", fmtN(d.cadastrados), "em todo o GEPTEC", "#6C5CE7", "#8338EC", "👥")}
+    ${kpi("Participações", fmtN(tot("participantes")), "somando os projetos", "#FF6B4A", "#FF8A00", "🚀")}
+    ${kpi("Autoavaliações", fmtN(tot("avaliacoes")), "no período", "#0E9F8E", "#14A44D", "📝")}
+    ${kpi("Média geral", fmtM(mediaG), "escala de 1 a 5", "#2F9BF0", "#00B4D8", "⭐")}
+    ${kpi("Progresso salvo", fmtN(tot("alunos_prog")), "alunos com jogo salvo", "#F2559A", "#E5484D", "💾")}
+    ${kpi("Projetos ativos", L.filter(p => p.participantes).length + "/" + L.length, "com participantes", "#FFC845", "#FF8A00", "🎯", true)}
+  </section>
+  <div class="grid">
+    <section class="card c12" style="--c:#6C5CE7"><h2>🌈 Os projetos</h2><p class="d">Toque num projeto para abrir o painel dele, com os resultados de cada aluno.</p>
+      <div class="projs">${L.map(p => `<a class="pc" href="?p=${p.id}" style="background:linear-gradient(135deg,${cor(p.id)},${PROJ[p.id].cor2})">
+        <span class="em">${PROJ[p.id].em}</span><h3>${esc(PROJ[p.id].nome)}</h3>
+        <div class="nums"><div><b>${fmtN(p.participantes)}</b><small>alunos</small></div><div><b>${fmtN(p.avaliacoes)}</b><small>autoaval.</small></div><div><b>${fmtM(p.media)}</b><small>média</small></div></div>
+        <span class="ir">Abrir painel →${p.ultima ? ` · último uso ${fmtD(p.ultima).slice(0, 10)}` : ""}</span></a>`).join("")}</div></section>
+    <section class="card c12" style="--c:#FF6B4A"><h2>🔀 Fluxograma do ecossistema</h2><p class="d">Do cadastro único no GEPTEC até a autoavaliação: quanto da turma chega a cada etapa.</p><button class="png" type="button" data-png="fxT" data-t="Fluxograma do ecossistema">⬇ Salvar imagem</button>
+      <div id="fxT">${fluxograma([
+        { rot: "Cadastrados no GEPTEC", n: d.cadastrados, cor: "#6C5CE7" },
+        { rot: "Usaram algum projeto", n: d.cadastrados - d.sem_projeto, cor: "#2F9BF0" },
+        { rot: "Usaram 2 ou mais", n: d.cruzado.filter(x => x.k >= 2).reduce((s, x) => s + x.n, 0), cor: "#0E9F8E" },
+        { rot: "Fizeram autoavaliação", n: d.alunos_avaliaram, cor: "#FF8A00" },
+        { rot: "Tiraram média ≥ 4", n: d.alunos_media_alta, cor: "#F2559A" }], "Fluxograma do ecossistema")}</div></section>
+    ${card("gComp", "📊 Comparação entre projetos", "Alunos participantes, autoavaliações e alunos com progresso salvo em cada projeto", "c8", "alto", "#2F9BF0")}
+    ${card("gCruz", "🧩 Quantos projetos cada aluno usou", "Alunos cadastrados por número de projetos em que participaram", "c4", "alto", "#0E9F8E")}
+    ${card("gBolha", "🫧 Alcance × satisfação", "Cada bolha é um projeto: mais à direita = mais alunos; mais alto = média maior; bolha maior = mais autoavaliações", "c6", "", "#8338EC")}
+    ${card("gRadar", "🕸️ Perfil dos projetos", "Cada eixo vai de 0 a 100% do maior valor entre os projetos", "c6", "", "#F2559A")}
+    ${card("gSemana", "📈 Atividade por semana", "Autoavaliações + gravações de progresso por semana, em cada projeto", "c12", "", "#FF6B4A")}
+    ${card("gHumorP", "😄 Como os alunos se sentiram, por projeto", "Porcentagem de cada resposta na autoavaliação", "c7", "alto", "#14A44D")}
+    ${card("gFaixaItens", "🎯 Itens da autoavaliação por faixa de média", "Quantos itens ficaram abaixo de 3, entre 3 e 4 e acima de 4 em cada projeto", "c5", "alto", "#FFC845")}
+    ${card("gCad", "🆕 Novos cadastros por dia", "Alunos que criaram conta no GEPTEC", "c6", "", "#00B4D8")}
+    ${card("gEscT", "🎓 Escolaridade dos cadastrados", "Todos os alunos do GEPTEC", "c6", "", "#7CB518")}
+    <section class="card c12" style="--c:#1b1f3b"><h2>🧾 Quadro comparativo</h2><p class="d">Cores mais fortes = valores maiores em cada coluna. Clique no projeto para abrir o painel dele.</p>
+      <div class="tblw">${quadroComparativo(L)}</div></section>
+  </div>`;
+  const ids = L.map(p => p.id);
+  grafico("gComp", { type: "bar", data: { labels: ids.map(nome), datasets: [
+    { label: "Alunos participantes", data: L.map(p => p.participantes), backgroundColor: tex("#6C5CE7", 0), borderRadius: 8 },
+    { label: "Autoavaliações", data: L.map(p => p.avaliacoes), backgroundColor: tex("#FF6B4A", 1), borderRadius: 8 },
+    { label: "Com progresso salvo", data: L.map(p => p.alunos_prog), backgroundColor: tex("#0E9F8E", 2), borderRadius: 8 }] }, options: { indexAxis: "y", scales: { x: { beginAtZero: true, ticks: { precision: 0 } } } } });
+  const cz = [...d.cruzado]; if (d.sem_projeto) cz.unshift({ k: 0, n: d.sem_projeto });
+  grafico("gCruz", { type: "doughnut", data: { labels: cz.map(x => x.k === 0 ? "Nenhum ainda" : x.k + (x.k > 1 ? " projetos" : " projeto")), datasets: [{ data: cz.map(x => x.n), backgroundColor: cores(cz.length, ["#cfd3e6", "#2F9BF0", "#0E9F8E", "#FFC845", "#FF6B4A", "#F2559A", "#6C5CE7", "#8338EC", "#E5484D"]), borderWidth: 3, borderColor: "#fff" }] }, options: { cutout: "55%" } });
+  grafico("gBolha", { type: "bubble", data: { datasets: L.filter(p => p.participantes || p.avaliacoes).map((p, i) => ({ label: nome(p.id), data: [{ x: p.participantes, y: p.media ?? 0, r: 8 + Math.sqrt(p.avaliacoes) * 5 }], backgroundColor: PROJ[p.id].cor + "bb", borderColor: PROJ[p.id].cor, borderWidth: 2 })) },
+    options: { scales: { x: { title: { display: true, text: "Alunos participantes" }, beginAtZero: true }, y: { title: { display: true, text: "Média da autoavaliação" }, min: 0, max: 5.5 } } } });
+  const eixos = [["Alunos", "participantes"], ["Autoavaliações", "avaliacoes"], ["Média", "media"], ["Progresso salvo", "alunos_prog"], ["Médias ≥ 4", "medias_altas"]];
+  const mx = eixos.map(([, k]) => Math.max(1e-9, ...L.map(p => p[k] || 0)));
+  grafico("gRadar", { type: "radar", data: { labels: eixos.map(e => e[0]), datasets: L.filter(p => p.participantes).map(p => ({ label: nome(p.id), data: eixos.map(([, k], j) => Math.round((p[k] || 0) / mx[j] * 100)), borderColor: PROJ[p.id].cor, backgroundColor: PROJ[p.id].cor + "22", pointBackgroundColor: PROJ[p.id].cor, borderWidth: 2.5 })) },
+    options: { scales: { r: { min: 0, max: 100, ticks: { stepSize: 25, backdropColor: "transparent" }, pointLabels: { font: { size: 12, weight: 900 } } } } } });
+  const sems = [...new Set(Object.values(d.semanas).flatMap(o => Object.keys(o)))].sort();
+  grafico("gSemana", { type: "line", data: { labels: sems.map(s => s.replace("-S", " · sem ")), datasets: ids.filter(id => d.semanas[id]).map(id => ({ label: nome(id), data: sems.map(s => d.semanas[id][s] || 0), borderColor: cor(id), backgroundColor: cor(id), tension: .35, borderWidth: 3, pointRadius: 4 })) }, options: { scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } } });
+  const hp = ids.filter(id => d.humor[id]);
+  grafico("gHumorP", { type: "bar", data: { labels: hp.map(nome), datasets: d.humor_ordem.map((h, i) => ({ label: h, data: hp.map(id => { const t = Object.values(d.humor[id]).reduce((a, b) => a + b, 0); return pct(d.humor[id][h] || 0, t); }), backgroundColor: tex(HUMOR_COR[h], i), borderRadius: 4 })) },
+    options: { indexAxis: "y", scales: { x: { stacked: true, max: 100, ticks: { callback: v => v + "%" } }, y: { stacked: true } }, plugins: { tooltip: { callbacks: { label: c => ` ${c.dataset.label}: ${c.raw}%` } } } } });
+  const fi = ids.filter(id => (d.itens_faixa[id] || []).some(Boolean));
+  grafico("gFaixaItens", { type: "bar", data: { labels: fi.map(nome), datasets: [["Abaixo de 3", "#E5484D"], ["De 3 a 4", "#FFC845"], ["4 ou mais", "#14A44D"]].map(([l, c], i) => ({ label: l, data: fi.map(id => d.itens_faixa[id][i]), backgroundColor: tex(c, i), borderRadius: 4 })) },
+    options: { scales: { x: { stacked: true }, y: { stacked: true, ticks: { precision: 0 } } } } });
+  grafico("gCad", { type: "line", data: { labels: d.cadastros_dia.map(x => fmtD(x.dia).slice(0, 5)), datasets: [{ label: "Cadastros", data: d.cadastros_dia.map(x => +x.n), borderColor: "#00B4D8", backgroundColor: c => degrade(c, "#00B4D8"), fill: true, tension: .35, borderWidth: 3 }] }, options: { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } } });
+  grafico("gEscT", { type: "pie", data: { labels: d.escolaridade.map(x => x.rotulo || "Não informado"), datasets: [{ data: d.escolaridade.map(x => +x.n), backgroundColor: cores(d.escolaridade.length), borderColor: "#fff", borderWidth: 3 }] }, options: { plugins: { legend: { position: "right" } } } });
+}
+function quadroComparativo(L){
+  const cols = [["Alunos", "participantes"], ["Autoavaliações", "avaliacoes"], ["Alunos que avaliaram", "alunos_aval"], ["Média (1–5)", "media"], ["Médias ≥ 4", "medias_altas"], ["Progresso salvo", "alunos_prog"]];
+  const mx = cols.map(([, k]) => Math.max(1e-9, ...L.map(p => p[k] || 0)));
+  return `<table class="t"><tr><th>Projeto</th>${cols.map(c => `<th>${c[0]}</th>`).join("")}<th>Último uso</th></tr>${L.map(p => `<tr><td><a href="?p=${p.id}" style="font-weight:900;text-decoration:none">${PROJ[p.id].em} ${esc(PROJ[p.id].nome)}</a></td>${cols.map(([, k], j) => {
+    const v = p[k], t = (v || 0) / mx[j];
+    return `<td style="background:color-mix(in srgb, ${PROJ[p.id].cor} ${Math.round(6 + 60 * t)}%, #fff);font-weight:900;color:${t > .6 ? "#fff" : "#1b1f3b"}">${k === "media" ? fmtM(v) : fmtN(v)}${k !== "media" && p.participantes && ["alunos_aval", "alunos_prog"].includes(k) ? ` <small>(${pct(v, p.participantes)}%)</small>` : ""}</td>`; }).join("")}<td>${fmtD(p.ultima)}</td></tr>`).join("")}</table>`;
+}
+function kpi(rot, val, sub, c1, c2, ic, escuro){
+  return `<div class="kpi" style="background:linear-gradient(135deg,${c1},${c2});${escuro ? "color:#1b1f3b" : ""}"><span>${rot}</span><b>${val}</b><small>${sub}</small><span class="ic">${ic}</span></div>`;
+}
+
+/* ===================== UM PROJETO ===================== */
+let alunosOrd = { k: "nome", dir: 1 }, busca = "";
+function renderProjeto(d){
+  const r = d.resumo, C = PR.cor, C2 = PR.cor2;
+  const corI = i => VIVA[(VIVA.indexOf(C) + 1 + i) % VIVA.length];
+  $("conteudo").innerHTML = `
+  <section class="kpis">
+    ${kpi("Alunos participantes", fmtN(r.participantes), pct(r.participantes, d.cadastrados) + "% dos cadastrados", C, C2, "👥")}
+    ${kpi("Autoavaliações", fmtN(r.avaliacoes), fmtN(r.alunos_aval) + " alunos responderam", "#FF6B4A", "#FF8A00", "📝")}
+    ${kpi("Média", fmtM(r.media), "autoavaliação de 1 a 5", "#2F9BF0", "#6C5CE7", "⭐")}
+    ${kpi("Médias ≥ 4", pct(r.medias_altas, r.avaliacoes) + "%", fmtN(r.medias_altas) + " autoavaliações", "#14A44D", "#0E9F8E", "🏆")}
+    ${kpi("Progresso salvo", r.tem_progresso ? fmtN(r.alunos_prog) : "—", r.tem_progresso ? "alunos com jogo salvo" : "o jogo usa tabelas próprias", "#F2559A", "#8338EC", "💾")}
+    ${kpi("Último uso", r.ultima ? fmtD(r.ultima).slice(0, 10) : "—", r.ultima ? fmtD(r.ultima).slice(11) : "sem uso no período", "#FFC845", "#FF8A00", "🕒", true)}
+  </section>
+  <div class="grid">
+    <section class="card c12"><h2>🔀 Fluxograma de participação</h2><p class="d">Caminho dos alunos neste projeto: do cadastro no GEPTEC até uma autoavaliação com média alta.</p><button class="png" type="button" data-png="fxP" data-t="Fluxograma de participação · ${esc(PR.nome)}">⬇ Salvar imagem</button>
+      <div id="fxP">${fluxograma([
+        { rot: "Cadastrados no GEPTEC", n: d.cadastrados, cor: "#8a90ad" },
+        { rot: "Participaram de " + PR.nome, n: r.participantes, cor: C },
+        ...(r.tem_progresso ? [{ rot: "Salvaram progresso", n: r.alunos_prog, cor: "#2F9BF0" }] : []),
+        { rot: "Fizeram autoavaliação", n: r.alunos_aval, cor: "#FF6B4A" },
+        { rot: "Tiraram média ≥ 4", n: r.alunos_altas, cor: "#14A44D" }], "Fluxograma de participação")}</div></section>
+    ${card("gTempo", "📈 Linha do tempo", "Barras: autoavaliações e gravações de progresso por dia · Linha: média da autoavaliação do dia", "c8", "", C)}
+    ${card("gHumor", "😄 Como se sentiram", "Última resposta de humor de cada autoavaliação", "c4", "", "#14A44D")}
+    ${card("gLikert", "🎯 Respostas de cada item (escala 1 a 5)", "Cada barra é um item da autoavaliação: vermelho = 1 (discordo) … verde = 5 (concordo totalmente)", "c12", "alto", "#FFC845")}
+    ${card("gRadar", "🕸️ Radar dos itens", "Média de cada item (1 a 5)", "c6", "alto", C)}
+    ${card("gFaixa", "🍩 Faixas de média", "Quantas autoavaliações em cada faixa da média final", "c6", "alto", "#8338EC")}
+    <section class="card c12" style="--c:${C2}"><h2>🗓️ Quadro de calor: quando os alunos usam</h2><p class="d">Dia da semana × hora (autoavaliações + gravações de progresso). Cor mais forte = mais uso.</p>${quadroCalor(d.calor, C)}</section>
+    <section class="card c12" style="--c:#2F9BF0"><h2>🎮 Indicadores do jogo</h2><p class="d">Números que o próprio jogo envia na autoavaliação (média, menor, mediana e maior entre os alunos).</p><div id="ind"></div></section>
+    ${card("gEsc", "🎓 Escolaridade", "Alunos participantes", "c4", "", "#7CB518")}
+    ${card("gIdade", "🎂 Faixa etária", "Alunos participantes", "c4", "", "#FF8A00")}
+    ${card("gEstado", "📍 Estado", "Alunos participantes (12 maiores)", "c4", "", "#00B4D8")}
+    ${card("gInst", "🏫 Instituição e campus", "Alunos participantes (12 maiores)", "c12", "", "#6C5CE7")}
+    <section class="card c6" style="--c:#E5484D"><h2>🧩 O que foi mais difícil</h2><p class="d">Palavras mais citadas (maior = mais vezes)</p><div class="cloud" id="nD"></div></section>
+    <section class="card c6" style="--c:#14A44D"><h2>💡 O que aprenderam</h2><p class="d">Palavras mais citadas (maior = mais vezes)</p><div class="cloud" id="nA"></div></section>
+    <section class="card c12" style="--c:#1b1f3b"><h2>🧑‍🎓 Resultados de cada aluno</h2><p class="d">Clique no nome para ver tudo o que o aluno fez: progresso salvo, cada autoavaliação, itens, indicadores e respostas.</p>
+      <div class="barra"><input type="search" id="bAl" placeholder="Buscar aluno, e-mail ou instituição…" style="flex:1 1 240px"><button class="btn" id="csvAl" type="button">⬇ CSV dos alunos</button></div>
+      <div class="tblw" id="tAl"></div></section>
+  </div>`;
+
+  // linha do tempo
+  const dias = [...new Set([...d.por_dia.map(x => x.dia), ...d.progresso_dia.map(x => x.dia)])].sort();
+  const mapa = (arr, k) => Object.fromEntries(arr.map(x => [x.dia, +x[k]]));
+  const av = mapa(d.por_dia, "n"), md = mapa(d.por_dia, "media"), pg = mapa(d.progresso_dia, "n");
+  grafico("gTempo", { data: { labels: dias.map(x => fmtD(x).slice(0, 5)), datasets: [
+    { type: "bar", label: "Autoavaliações", data: dias.map(x => av[x] || 0), backgroundColor: tex("#FF6B4A", 1), borderRadius: 6, yAxisID: "y" },
+    { type: "bar", label: "Progresso salvo", data: dias.map(x => pg[x] || 0), backgroundColor: tex(C, 0), borderRadius: 6, yAxisID: "y" },
+    { type: "line", label: "Média do dia", data: dias.map(x => md[x] ?? null), borderColor: "#6C5CE7", backgroundColor: "#6C5CE7", tension: .35, borderWidth: 3, spanGaps: true, yAxisID: "y2" }] },
+    options: { scales: { y: { beginAtZero: true, ticks: { precision: 0 }, stacked: false }, y2: { position: "right", min: 1, max: 5, grid: { display: false } } } } });
+  const hum = d.humor_ordem.map(h => (d.humor.find(x => x.humor === h) || {}).n || 0);
+  grafico("gHumor", { type: "doughnut", data: { labels: d.humor_ordem, datasets: [{ data: hum, backgroundColor: d.humor_ordem.map((h, i) => tex(HUMOR_COR[h], i)), borderColor: "#fff", borderWidth: 3 }] }, options: { cutout: "58%", plugins: { legend: { position: "bottom" } } } });
+  const it = d.itens, rot = it.map(x => x.item.length > 60 ? x.item.slice(0, 58) + "…" : x.item);
+  grafico("gLikert", { type: "bar", data: { labels: rot, datasets: [1, 2, 3, 4, 5].map((n, i) => ({ label: "Nota " + n, data: it.map(x => pct(x.dist[i], x.n)), backgroundColor: tex(LIKERT[i], i), borderRadius: 3 })) },
+    options: { indexAxis: "y", scales: { x: { stacked: true, max: 100, ticks: { callback: v => v + "%" } }, y: { stacked: true, ticks: { autoSkip: false, font: { size: 11 } } } }, plugins: { tooltip: { callbacks: { label: c => ` ${c.dataset.label}: ${c.raw}%`, footer: c => "Média do item: " + fmtM(it[c[0].dataIndex].media) } } } } });
+  grafico("gRadar", { type: "radar", data: { labels: it.map((x, i) => "Item " + (i + 1)), datasets: [{ label: "Média", data: it.map(x => x.media), borderColor: C, backgroundColor: C + "33", pointBackgroundColor: it.map((x, i) => VIVA[i % VIVA.length]), pointRadius: 6, borderWidth: 3 }] },
+    options: { scales: { r: { min: 0, max: 5, ticks: { stepSize: 1, backdropColor: "transparent" } } }, plugins: { tooltip: { callbacks: { title: c => it[c[0].dataIndex].item } } } } });
+  const fx = [1, 2, 3, 4, 5].map(f => +((d.faixa.find(x => +x.faixa === f) || {}).n || 0));
+  grafico("gFaixa", { type: "polarArea", data: { labels: ["1 a 1,9", "2 a 2,9", "3 a 3,9", "4 a 4,9", "5"], datasets: [{ data: fx, backgroundColor: LIKERT.map((c, i) => tex(c + "cc", i)), borderColor: "#fff", borderWidth: 2 }] }, options: { scales: { r: { ticks: { backdropColor: "transparent", precision: 0 } } } } });
+  // indicadores
+  $("ind").innerHTML = d.indicadores.length ? `<div class="tblw"><table class="t"><tr><th>Indicador</th><th>Alunos</th><th>Média</th><th>Menor</th><th>Mediana</th><th>Maior</th><th style="min-width:180px">Distribuição</th></tr>${d.indicadores.map((x, i) => {
+    const cor = VIVA[i % VIVA.length], esc1 = v => x.max ? Math.round(v / x.max * 100) : 0;
+    return `<tr><td><b>${esc(x.rotulo)}</b></td><td>${x.n}</td><td><b style="color:${cor}">${fmtM(x.media)}</b></td><td>${fmtM(x.min)}</td><td>${fmtM(x.mediana)}</td><td>${fmtM(x.max)}</td>
+      <td><span class="mini" style="width:${esc1(x.min)}%;background:#e7e3f3"></span><span class="mini" style="width:${Math.max(2, esc1(x.media) - esc1(x.min))}%;background:${cor}"></span></td></tr>`; }).join("")}</table></div>`
+    : `<div class="vazio" style="height:80px">Este jogo ainda não enviou indicadores numéricos 🌱</div>`;
+  const pz = (id, arr, tipo = "bar", base = VIVA) => grafico(id, { type: tipo, data: { labels: arr.map(x => x.rotulo || "Não informado"), datasets: [{ label: "Alunos", data: arr.map(x => +x.n), backgroundColor: cores(arr.length, base), borderColor: "#fff", borderWidth: tipo === "bar" ? 0 : 3, borderRadius: tipo === "bar" ? 8 : 0 }] },
+    options: { ...(tipo === "bar" ? { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } } : { plugins: { legend: { position: "bottom" } } }) } });
+  pz("gEsc", d.perfil.escolaridade, "pie");
+  const ordI = ["até 14", "15 a 17", "18 a 24", "25 a 39", "40 ou mais"]; pz("gIdade", [...d.perfil.idade].sort((a, b) => ordI.indexOf(a.rotulo) - ordI.indexOf(b.rotulo)), "bar", ["#FFC845", "#FF8A00", "#FF6B4A", "#F2559A", "#8338EC"]);
+  pz("gEstado", d.perfil.estado, "doughnut");
+  grafico("gInst", { type: "bar", data: { labels: d.perfil.instituicao.map(x => x.rotulo || "Não informada"), datasets: [{ label: "Alunos", data: d.perfil.instituicao.map(x => +x.n), backgroundColor: cores(d.perfil.instituicao.length), borderRadius: 8 }] }, options: { indexAxis: "y", plugins: { legend: { display: false } }, scales: { x: { beginAtZero: true, ticks: { precision: 0 } } } } });
+  nuvem($("nD"), d.palavras.dificil, ["#E5484D", "#FF8A00", "#F2559A", "#8338EC", "#1b1f3b"]);
+  nuvem($("nA"), d.palavras.aprendi, ["#14A44D", "#0E9F8E", "#2F9BF0", "#6C5CE7", "#FF8A00"]);
+  $("bAl").oninput = e => { busca = e.target.value.toLowerCase(); tabelaAlunos(); };
+  $("csvAl").onclick = csvAlunos;
+  tabelaAlunos();
+}
+function tabelaAlunos(){
+  const d = dados, avl = Object.fromEntries(d.avaliacoes.map(a => [a.id, a]));
+  let L = d.alunos.filter(u => !busca || [u.nome, u.email, u.instituicao].join(" ").toLowerCase().includes(busca));
+  const k = alunosOrd.k; L.sort((a, b) => ((a[k] ?? -1) > (b[k] ?? -1) ? 1 : (a[k] ?? -1) < (b[k] ?? -1) ? -1 : 0) * alunosOrd.dir);
+  const cab = [["nome", "Aluno"], ["escolaridade", "Escolaridade"], ["instituicao", "Instituição"], ["n_aval", "Autoaval."], ["media", "Média"], ["humor", "Humor"], ["progresso", "Progresso salvo"], ["ultimo_acesso", "Último acesso"]];
+  $("tAl").innerHTML = `<table class="t"><tr>${cab.map(([c, t]) => `<th data-ord="${c}">${t}${alunosOrd.k === c ? (alunosOrd.dir > 0 ? " ▲" : " ▼") : ""}</th>`).join("")}</tr>${L.map(u => {
+    const m = u.media, cor = m == null ? "#cfd3e6" : LIKERT[Math.max(0, Math.min(4, Math.round(m) - 1))];
+    const pr = u.progresso ? `<div class="chips">${Object.entries(u.progresso.resumo).slice(0, 4).map(([a, b]) => `<span>${esc(a)}: ${esc(b)}</span>`).join("")}</div><small>${fmtD(u.progresso.em)}</small>` : "—";
+    return `<tr><td><a href="#" data-al="${u.id}" style="font-weight:900">${esc(u.nome)}</a><br><small>${esc(u.email)}</small></td><td>${esc(u.escolaridade)}</td><td>${esc(u.instituicao)}</td>
+      <td>${u.n_aval}</td><td>${m == null ? "—" : `<span class="pill" style="background:${cor};color:${m >= 2.5 && m < 3.5 ? "#1b1f3b" : "#fff"}">${fmtM(m)}</span> <span class="mini" style="width:${m * 12}px;background:${cor}"></span>`}</td>
+      <td>${esc(u.humor || "—")}</td><td>${pr}</td><td>${fmtD(u.ultimo_acesso)}</td></tr>`; }).join("") || `<tr><td colspan="8">Nenhum aluno encontrado.</td></tr>`}</table>`;
+  $("tAl").querySelectorAll("[data-ord]").forEach(th => th.onclick = () => { alunosOrd = { k: th.dataset.ord, dir: alunosOrd.k === th.dataset.ord ? -alunosOrd.dir : 1 }; tabelaAlunos(); });
+  $("tAl").querySelectorAll("[data-al]").forEach(a => a.onclick = e => { e.preventDefault(); abrirAluno(+a.dataset.al); });
+}
+let grafAluno = [];
+function abrirAluno(id){
+  const d = dados, u = d.alunos.find(x => x.id === id); if (!u) return;
+  const avs = u.avaliacoes.map(i => d.avaliacoes.find(a => a.id === i)).filter(Boolean);
+  grafAluno.forEach(g => g.destroy()); grafAluno = [];
+  $("mBox").innerHTML = `<button class="btn x" type="button" onclick="fecharModal()">✕ Fechar</button>
+    <h2 style="font-family:var(--d);margin:0 0 4px">${PR.em} ${esc(u.nome)}</h2>
+    <p style="margin:0;color:var(--muted);font-weight:700">${esc(u.email)} · ${u.idade || "?"} anos · ${esc(u.escolaridade)} · ${esc(u.instituicao)} · ${esc(u.estado)}</p>
+    <div class="kpis" style="margin-top:12px">${kpi("Autoavaliações", u.n_aval, "neste projeto", "#FF6B4A", "#FF8A00", "📝")}${kpi("Média", fmtM(u.media), "de todas as autoavaliações", "#2F9BF0", "#6C5CE7", "⭐")}${kpi("Último acesso", fmtD(u.ultimo_acesso).slice(0, 10), fmtD(u.ultimo_acesso).slice(11), PR.cor, PR.cor2, "🕒")}</div>
+    ${u.progresso ? `<div class="av"><h4>💾 Progresso salvo no jogo · ${fmtD(u.progresso.em)}</h4><div class="chips">${Object.entries(u.progresso.resumo).map(([a, b]) => `<span>${esc(a)}: <b>${esc(b)}</b></span>`).join("") || "<span>sem campos numéricos</span>"}</div></div>` : ""}
+    ${avs.length > 1 ? `<div class="av"><h4>📈 Evolução das médias</h4><div class="ch baixo"><canvas id="alEvo"></canvas></div></div>` : ""}
+    ${avs.map((a, k) => `<div class="av"><h4>📝 ${esc(a.atividade)} · ${fmtD(a.criado_em)} · média ${fmtM(a.media)} ${esc(a.humor)}</h4>
+      <div class="ch baixo" style="height:${60 + 34 * a.itens.length}px"><canvas id="alIt${k}"></canvas></div>
+      ${a.stats.length ? `<p><b>🎮 Indicadores:</b></p><div class="chips">${a.stats.map(s => `<span>${esc(s[0])}: <b>${esc(s[1])}</b></span>`).join("")}</div>` : ""}
+      ${a.dificil ? `<p><b>🧩 Difícil:</b> ${esc(a.dificil)}</p>` : ""}${a.aprendi ? `<p><b>💡 Aprendeu:</b> ${esc(a.aprendi)}</p>` : ""}
+      ${a.respostas.length ? `<details><summary><b>Respostas registradas no jogo (${a.respostas.length})</b></summary><ol>${a.respostas.map(x => `<li>${esc(x)}</li>`).join("")}</ol></details>` : ""}</div>`).join("") || `<p>Este aluno ainda não fez autoavaliação neste projeto.</p>`}`;
+  $("modal").classList.add("on");
+  if (avs.length > 1) { const ord = [...avs].reverse(); grafAluno.push(new Chart($("alEvo"), { type: "line", data: { labels: ord.map(a => fmtD(a.criado_em).slice(0, 5)), datasets: [{ label: "Média", data: ord.map(a => a.media), borderColor: PR.cor, backgroundColor: c => degrade(c, PR.cor), fill: true, tension: .35, borderWidth: 3, pointRadius: 5 }] }, options: { plugins: { legend: { display: false } }, scales: { y: { min: 1, max: 5 } } } })); }
+  avs.forEach((a, k) => grafAluno.push(new Chart($("alIt" + k), { type: "bar", data: { labels: a.itens.map(x => x.item.length > 55 ? x.item.slice(0, 53) + "…" : x.item), datasets: [{ label: "Nota", data: a.itens.map(x => x.nota), backgroundColor: a.itens.map((x, i) => tex(LIKERT[x.nota - 1], i)), borderRadius: 6 }] },
+    options: { indexAxis: "y", plugins: { legend: { display: false } }, scales: { x: { min: 0, max: 5, ticks: { stepSize: 1 } }, y: { ticks: { autoSkip: false, font: { size: 11 } } } } } })));
+}
+function fecharModal(){ $("modal").classList.remove("on"); grafAluno.forEach(g => g.destroy()); grafAluno = []; }
+$("modal").addEventListener("click", e => { if (e.target.id === "modal") fecharModal(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") fecharModal(); });
+function csvAlunos(){
+  const cel = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+  const linhas = dados.alunos.map(u => [u.nome, u.email, u.idade, u.escolaridade, u.instituicao, u.estado, u.n_aval, u.media, u.humor, u.progresso ? Object.entries(u.progresso.resumo).map(([a, b]) => a + ": " + b).join(" | ") : "", u.ultimo_acesso].map(cel).join(";"));
+  const b = new Blob(["﻿" + ["Nome;E-mail;Idade;Escolaridade;Instituição;Estado;Autoavaliações;Média;Humor;Progresso;Último acesso", ...linhas].join("\n")], { type: "text/csv" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = `alunos-${P}.csv`; a.click();
+}
+
+/* ---------- carregar ---------- */
+async function carregar(){
+  const r = await chamar(`admin-projetos.php?p=${encodeURIComponent(P)}&dias=${$("fDias").value}`).catch(() => null);
+  if (!r) { $("conteudo").innerHTML = `<div class="card c12">Sem conexão com o servidor.</div>`; return; }
+  if (r.status === 401 || r.status === 403) return telaLogin("Entre com a conta do administrador.");
+  if (!r.ok) { $("conteudo").innerHTML = `<div class="card c12">${esc(r.j.message || "Erro ao carregar.")}</div>`; return; }
+  dados = r.j;
+  $("gerado").textContent = "Atualizado " + fmtD(r.j.gerado_em);
+  Object.values(graf).forEach(g => g.destroy()); for (const k in graf) delete graf[k];
+  if (P === "todos" || !PR) renderTodos(r.j); else renderProjeto(r.j);
+}
+$("fDias").onchange = carregar; $("bAtual").onclick = carregar;
+$("bTex").onclick = () => { texturas = !texturas; $("bTex").setAttribute("aria-pressed", texturas); if (dados) (P === "todos" || !PR) ? renderTodos(dados) : renderProjeto(dados); };
+function telaLogin(msg){ $("painel").hidden = true; $("telaLogin").hidden = false; if (msg) { $("lErr").hidden = false; $("lErr").textContent = msg; } }
+$("formLogin").onsubmit = async e => {
+  e.preventDefault();
+  const r = await chamar("login.php", { email: $("lEmail").value, senha: $("lSenha").value }).catch(() => null);
+  if (!r || !r.ok) return telaLogin((r && r.j.message) || "Não foi possível entrar.");
+  if (!r.j.usuario.admin) return telaLogin("Esta conta não é de administrador.");
+  abrir();
+};
+function abrir(){ $("telaLogin").hidden = true; $("painel").hidden = false; carregar(); }
+(async () => {
+  if (window.__DEMO) return abrir();
+  const r = await chamar("me.php").catch(() => null);
+  if (r && r.ok && r.j.usuario && r.j.usuario.admin) abrir(); else telaLogin(r && r.j.usuario ? "Esta conta não é de administrador." : "");
+})();
+</script>
+</body>
+</html>

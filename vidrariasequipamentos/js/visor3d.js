@@ -1,0 +1,91 @@
+/* =========================================================
+   LABQUIM · visor 3D (Three.js + OrbitControls)
+   Mostra o modelo de um material, girando, com sombra suave e reflexos (RoomEnvironment).
+   Usado na ficha do material (index.html), em ra.html e para gerar imagens.
+   ========================================================= */
+import * as THREE from "three";
+import { OrbitControls } from "../lib/three/addons/controls/OrbitControls.js";
+import { RoomEnvironment } from "../lib/three/addons/environments/RoomEnvironment.js";
+import { construir, medidaTxt } from "./modelos3d.js?v=20261211";
+
+export function suporta3D(){
+  try { const c = document.createElement("canvas"); return !!(window.WebGLRenderingContext && (c.getContext("webgl2") || c.getContext("webgl"))); }
+  catch (e) { return false; }
+}
+export const semMovimento = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+export function luzes(cena, renderer){
+  const pm = new THREE.PMREMGenerator(renderer);
+  cena.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
+  cena.add(new THREE.HemisphereLight(0xffffff, 0x8899aa, 0.6));
+  const d = new THREE.DirectionalLight(0xffffff, 1.2); d.position.set(0.6, 1.2, 0.8); cena.add(d);
+}
+/* sombra de contato (disco escuro com borda suave) */
+export function sombra(raio){
+  const cv = document.createElement("canvas"); cv.width = cv.height = 128;
+  const c = cv.getContext("2d"), gr = c.createRadialGradient(64, 64, 0, 64, 64, 64);
+  gr.addColorStop(0, "rgba(0,0,0,.35)"); gr.addColorStop(1, "rgba(0,0,0,0)");
+  c.fillStyle = gr; c.fillRect(0, 0, 128, 128);
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(raio * 2, raio * 2), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(cv), transparent: true, depthWrite: false }));
+  m.rotation.x = -Math.PI / 2; m.position.y = 0.0005; m.userData.sombra = true;
+  return m;
+}
+
+export class Visor {
+  constructor(el, { autoGirar = true, fundo = null, foto = false } = {}){
+    this.el = el;
+    this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: foto });
+    this.renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    this.renderer.outputColorSpace = THREE.SRGBColorSpace;
+    this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    if (fundo !== null) this.renderer.setClearColor(fundo, 1); else this.renderer.setClearColor(0x000000, 0);
+    el.appendChild(this.renderer.domElement);
+    this.renderer.domElement.style.cssText = "display:block;width:100%;height:100%;touch-action:none";
+    this.cena = new THREE.Scene();
+    luzes(this.cena, this.renderer);
+    this.camera = new THREE.PerspectiveCamera(35, 1, 0.005, 50);
+    this.controles = new OrbitControls(this.camera, this.renderer.domElement);
+    this.controles.enableDamping = true; this.controles.autoRotate = autoGirar && !semMovimento(); this.controles.autoRotateSpeed = 1.6;
+    this.controles.enablePan = false;
+    this.ro = new ResizeObserver(() => this.redimensionar()); this.ro.observe(el);
+    this.redimensionar();
+    this.quadro = () => { this.controles.update(); this.renderer.render(this.cena, this.camera); };
+    this.renderer.setAnimationLoop(this.quadro);
+  }
+  redimensionar(){
+    const w = this.el.clientWidth || 300, h = this.el.clientHeight || 300;
+    this.renderer.setSize(w, h, false); this.camera.aspect = w / h; this.camera.updateProjectionMatrix();
+  }
+  mostrar(id){
+    if (this.obj) { this.cena.remove(this.obj); this.cena.remove(this.sombraM); }
+    this.id = id;
+    this.obj = construir(id);
+    if (!this.obj) return false;
+    this.cena.add(this.obj);
+    const t = this.obj.userData.tamanho;
+    this.sombraM = sombra(Math.max(t.x, t.z) * 0.75 + 0.01); this.cena.add(this.sombraM);
+    this.enquadrar();
+    return true;
+  }
+  medida(){ return this.obj ? medidaTxt(this.obj) : ""; }
+  enquadrar(){
+    if (!this.obj) return;
+    const t = this.obj.userData.tamanho, alvo = new THREE.Vector3(0, t.y / 2, 0);
+    const r = Math.hypot(t.x, t.y, t.z) / 2;
+    const dist = r / Math.sin(THREE.MathUtils.degToRad(this.camera.fov / 2)) * (this.camera.aspect < 1 ? 1.25 / this.camera.aspect * 0.8 : 1.05);
+    this.camera.near = dist / 100; this.camera.far = dist * 20; this.camera.updateProjectionMatrix();
+    this.camera.position.set(alvo.x + dist * 0.55, alvo.y + dist * 0.35, alvo.z + dist * 0.76);
+    this.controles.target.copy(alvo);
+    this.controles.minDistance = dist * 0.3; this.controles.maxDistance = dist * 3;
+    this.controles.update();
+  }
+  /* USDZ para o AR Quick Look (iPhone/iPad): metros, tamanho real × escala */
+  async exportarUSDZ(escala = 1){
+    const { USDZExporter } = await import("../lib/three/addons/exporters/USDZExporter.js");
+    const cena = new THREE.Scene(), g = construir(this.id);
+    g.scale.setScalar(escala); cena.add(g); cena.updateMatrixWorld(true);
+    const arr = await new USDZExporter().parseAsync(cena, { quickLookCompatible: true });
+    return new Blob([arr], { type: "model/vnd.usdz+zip" });
+  }
+  destruir(){ this.renderer.setAnimationLoop(null); this.ro.disconnect(); this.controles.dispose(); this.renderer.dispose(); this.renderer.domElement.remove(); }
+}

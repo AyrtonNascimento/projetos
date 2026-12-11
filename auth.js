@@ -304,7 +304,7 @@ function entrou(u){
     document.body.appendChild(chip);
   }
   chip.hidden = false; document.body.classList.add("ga-com-barra");
-  chip.innerHTML = `<span>👤 ${esc(u.nome.split(" ")[0])}</span>${u.admin ? `<a href="${new URL("admin/", BASE).href}">📊 Painel</a><a href="${new URL("admin/gdd.html?p=" + gddAqui(), BASE).href}" title="GDD deste jogo – Documento de Design de Jogo (só administrador)">📘 GDD</a>` : ""}<button type="button" id="gaSair">Sair</button>`;
+  chip.innerHTML = `<span>👤 ${esc(u.nome.split(" ")[0])}</span>${u.admin ? `<a href="${new URL(gddAqui() === "geral" ? "admin/" : "admin/projetos.html?p=" + gddAqui(), BASE).href}" title="Painel de resultados deste projeto (só administrador)">📊 Painel</a><a href="${new URL("admin/gdd.html?p=" + gddAqui(), BASE).href}" title="GDD deste jogo – Documento de Design de Jogo (só administrador)">📘 GDD</a>` : ""}<button type="button" id="gaSair">Sair</button>`;
   document.getElementById("gaSair").onclick = sair;
   const fila = espera; espera = [];
   fila.forEach(fn => { try { fn(u); } catch(e){ console.error(e); } });
