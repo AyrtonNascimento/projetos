@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contato · GEPTEC – IFAL Campus Batalha</title>
+<meta name="description" content="Fale com o GEPTEC (IFAL Campus Batalha): parcerias, oficinas, visitas, uso dos jogos digitais em sala de aula e participação em pesquisa.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Contato · GEPTEC – IFAL Campus Batalha">
+<meta property="og:description" content="Parcerias, oficinas, visitas e uso dos jogos digitais do GEPTEC em sala de aula.">
+<meta property="og:image" content="https://institutoidv.org/geptec/geptec/geptec-horizontal.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="geptec-circulo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="geptec-site.css?v=20261211a">
+<style>
+.ct-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;align-items:start}
+@media(max-width:860px){.ct-grid{grid-template-columns:1fr}}
+.ct-lista{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.ct-item{display:flex;gap:12px;align-items:center;border:2px solid var(--line);border-radius:14px;padding:10px 14px;background:#fff;min-width:0}
+.ct-item .ic{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:1.25rem;background:var(--surface-0)}
+.ct-item div{flex:1;min-width:0}
+.ct-item small{display:block;font-weight:800;font-size:.78rem;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.4px}
+.ct-item b,.ct-item a.v{display:block;font-weight:800;color:var(--navy);overflow-wrap:anywhere;text-decoration:none}
+.ct-item a.v:hover{text-decoration:underline}
+.ct-item .falta{color:var(--text-secondary);font-weight:700;font-style:italic}
+.ct-form .cp{margin-bottom:10px}
+.ct-form label{display:block;font-weight:800;font-size:.85rem;color:var(--text-secondary);margin-bottom:3px}
+.ct-form input,.ct-form select,.ct-form textarea{width:100%;padding:10px 12px;border-radius:10px;border:2px solid var(--line);font-size:.95rem;font-weight:700;color:var(--text-primary);background:#fff}
+.ct-form textarea{min-height:130px;font-weight:600;resize:vertical}
+.ct-form .acoes{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.ct-form .btn[disabled]{opacity:.5;cursor:not-allowed}
+.ct-nota{font-size:.85rem;color:var(--text-secondary);margin:10px 0 0}
+.ct-motivos{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.ct-motivos .card h3{margin:6px 0 4px;color:var(--navy);font-size:1.05rem}
+.ct-motivos .card p{margin:0;color:var(--text-secondary);font-weight:600;font-size:.92rem}
+.ct-motivos .card span{font-size:1.6rem}
+.hero.mini{padding:40px 0 34px}
+.hero.mini .wrap{grid-template-columns:1fr}
+</style>
+</head>
+<body>
+
+<header class="inst">
+  <div class="wrap">
+    <a href="./"><img src="ifal-horizontal.png" alt="Instituto Federal de Alagoas"></a>
+    <a href="./"><img src="geptec-horizontal.png" alt="GEPTEC – página inicial"></a>
+    <nav aria-label="Seções">
+      <a href="./#sobre">Sobre</a>
+      <a href="./#linhas">Linhas</a>
+      <a href="./#equipe">Equipe</a>
+      <a href="./#publicacoes">Publicações</a>
+      <a href="./#jogos">Jogos Digitais</a>
+      <a href="contato.html" aria-current="page">Contato</a>
+      <a href="formulario.html" class="cta">Participar →</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero mini">
+  <div class="wrap">
+    <div>
+      <small>GEPTEC · IFAL Campus Batalha</small>
+      <h1>Fale com o GEPTEC</h1>
+      <p id="ct-apres">Parcerias, oficinas, visitas, uso dos jogos digitais em sala de aula, dúvidas sobre as pesquisas ou vontade de participar: escreva para a gente.</p>
+      <div data-compartilhar data-rotulo="Compartilhar esta página:" data-texto="Fale com o GEPTEC (IFAL Campus Batalha): parcerias, oficinas e jogos digitais para o ensino de Química."></div>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <section aria-labelledby="t-ct" style="padding-top:30px">
+    <div class="ct-grid">
+      <div class="card">
+        <h2 id="t-ct" style="margin:0 0 12px;color:var(--navy)">Onde nos encontrar</h2>
+        <ul class="ct-lista" id="ct-lista"></ul>
+      </div>
+      <div class="card">
+        <h2 style="margin:0 0 4px;color:var(--navy)">Enviar mensagem</h2>
+        <p class="d" style="margin:0 0 12px;color:var(--text-secondary);font-weight:600">A mensagem abre no seu WhatsApp ou no seu e-mail, já escrita. Nada fica guardado neste site.</p>
+        <form class="ct-form" id="ct-form" novalidate>
+          <div class="cp"><label for="fNome">Seu nome</label><input id="fNome" autocomplete="name" maxlength="100" required></div>
+          <div class="cp"><label for="fVinc">Você é</label>
+            <select id="fVinc"><option>Estudante</option><option>Professor(a)</option><option>Pesquisador(a)</option><option>Escola ou instituição</option><option>Empresa ou parceiro</option><option>Outro</option></select></div>
+          <div class="cp"><label for="fAss">Assunto</label>
+            <select id="fAss"><option>Usar os jogos em sala de aula</option><option>Parceria ou projeto</option><option>Oficina, palestra ou visita</option><option>Participar do grupo</option><option>Dúvida sobre uma pesquisa</option><option>Encontrei um erro no site ou num jogo</option><option>Outro assunto</option></select></div>
+          <div class="cp"><label for="fMsg">Mensagem</label><textarea id="fMsg" maxlength="1500" required></textarea></div>
+          <div class="acoes">
+            <button class="btn pri" type="button" id="bZap">💬 Enviar pelo WhatsApp</button>
+            <button class="btn" type="button" id="bMail">✉️ Enviar por e-mail</button>
+          </div>
+          <p class="ct-nota" id="ct-nota" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-mot">
+    <div class="tit"><div><h2 id="t-mot">Como podemos ajudar</h2></div></div>
+    <div class="ct-motivos">
+      <div class="card"><span aria-hidden="true">🎮</span><h3>Jogos em sala de aula</h3><p>Orientação para usar os jogos digitais com turmas, com sugestões de sequência didática.</p></div>
+      <div class="card"><span aria-hidden="true">🤝</span><h3>Parcerias</h3><p>Projetos de pesquisa, extensão e inovação com escolas, universidades e empresas.</p></div>
+      <div class="card"><span aria-hidden="true">🧑‍🏫</span><h3>Oficinas e visitas</h3><p>Formação de professores, oficinas para estudantes e visitas ao campus.</p></div>
+      <div class="card"><span aria-hidden="true">🔬</span><h3>Participar</h3><p>Estudantes e pesquisadores podem escolher uma Linha de Pesquisa e entrar no grupo.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer class="rod">
+  <div class="wrap">
+    <span>GEPTEC – Grupo de Estudos e Pesquisas em Tecnologia, Educação e Ciência</span>
+    <span>Instituto Federal de Alagoas · Campus Batalha · <a href="./">Página do grupo</a></span>
+    <span data-contador="mini"></span>
+  </div>
+</footer>
+
+<script src="../acessibilidade.js?v=2"></script>
+<script src="../contador.js?v=1" defer></script>
+<script src="../compartilhar.js?v=1" defer></script>
+<script>
+(async () => {
+"use strict";
+const $ = (s) => document.querySelector(s);
+const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+let C = {};
+try {
+  const r = await fetch("../api/geptec-conteudo.php", { cache: "no-cache" });
+  const j = await r.json();
+  if (j && j.dados && j.dados.contato) C = j.dados.contato;
+} catch (_) { /* sem servidor: mostra "a preencher" */ }
+
+if (C.apresentacao) $("#ct-apres").textContent = C.apresentacao;
+const digitos = (s) => String(s || "").replace(/\D/g, "");
+const zap = digitos(C.whatsapp);
+const zapNum = zap ? (zap.length <= 11 ? "55" + zap : zap) : "";
+const insta = String(C.instagram || "").replace(/^@/, "").trim();
+const linkSeguro = (u) => /^https?:\/\//i.test(u || "") ? u : "";
+
+const ITENS = [
+  ["✉️", "E-mail", C.email, C.email ? "mailto:" + C.email : ""],
+  ["💬", "WhatsApp", C.whatsapp, zapNum ? "https://wa.me/" + zapNum : ""],
+  ["📞", "Telefone", C.telefone, digitos(C.telefone) ? "tel:+55" + digitos(C.telefone) : ""],
+  ["📸", "Instagram", insta ? "@" + insta : "", insta ? "https://instagram.com/" + encodeURIComponent(insta) : ""],
+  ["▶️", "YouTube", C.youtube ? "Canal do GEPTEC" : "", linkSeguro(C.youtube)],
+  ["👍", "Facebook", C.facebook ? "Página do GEPTEC" : "", linkSeguro(C.facebook)],
+  ["🏛️", "Site institucional", C.site ? C.site.replace(/^https?:\/\//, "").replace(/\/$/, "") : "", linkSeguro(C.site)],
+  ["📚", "Diretório de Grupos (CNPq)", C.dgp ? "Espelho do grupo no DGP" : "", linkSeguro(C.dgp)],
+  ["📍", "Endereço", C.endereco, linkSeguro(C.mapa)],
+  ["🕘", "Atendimento", C.horario, ""],
+];
+$("#ct-lista").innerHTML = ITENS.map(([ic, rot, val, href]) => `<li class="ct-item"><span class="ic" aria-hidden="true">${ic}</span><div><small>${rot}</small>${
+  !val ? `<span class="falta">a preencher</span>`
+  : href ? `<a class="v" href="${esc(href)}"${/^https?:/.test(href) ? ' target="_blank" rel="noopener"' : ""}>${esc(val)}${rot === "Endereço" ? " · ver no mapa" : ""}</a>`
+  : `<b>${esc(val)}</b>`}</div></li>`).join("");
+
+/* formulário: monta o texto e abre WhatsApp ou e-mail */
+const bZap = $("#bZap"), bMail = $("#bMail"), nota = $("#ct-nota");
+if (!zapNum) { bZap.disabled = true; bZap.title = "WhatsApp ainda não cadastrado"; }
+if (!C.email) { bMail.disabled = true; bMail.title = "E-mail ainda não cadastrado"; }
+if (!zapNum && !C.email) nota.textContent = "Os canais de contato ainda estão sendo cadastrados. Volte em breve!";
+function texto() {
+  const nome = $("#fNome").value.trim(), msg = $("#fMsg").value.trim();
+  if (!nome || !msg) { nota.textContent = "Preencha seu nome e a mensagem."; (nome ? $("#fMsg") : $("#fNome")).focus(); return null; }
+  return { assunto: "[Site GEPTEC] " + $("#fAss").value, corpo: `Olá, GEPTEC! Sou ${nome} (${$("#fVinc").value}).\nAssunto: ${$("#fAss").value}\n\n${msg}` };
+}
+bZap.addEventListener("click", () => { const t = texto(); if (!t) return; window.open("https://wa.me/" + zapNum + "?text=" + encodeURIComponent(t.corpo), "_blank", "noopener"); nota.textContent = "Abrimos o WhatsApp com a mensagem pronta. É só enviar."; });
+bMail.addEventListener("click", () => { const t = texto(); if (!t) return; location.href = "mailto:" + C.email + "?subject=" + encodeURIComponent(t.assunto) + "&body=" + encodeURIComponent(t.corpo); nota.textContent = "Abrimos o seu e-mail com a mensagem pronta."; });
+})();
+</script>
+</body>
+</html>

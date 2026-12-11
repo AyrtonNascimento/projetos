@@ -1,0 +1,256 @@
+{
+  "versao": 1,
+  "nota": "Jornada 3D dos Modelos Atômicos. Textos próprios do projeto. As falas dos cientistas são criadas para a plataforma (baseadas na história), não são citações. Retratos: Wikimedia Commons, domínio público.",
+  "modelos": [
+    {
+      "id": "democrito",
+      "ano": "c. 450 a.C.",
+      "nome": "Atomismo grego",
+      "apelido": "O átomo indivisível",
+      "cor": "#f6c453",
+      "eixos": ["atomismo"],
+      "cientistas": [
+        { "nome": "Demócrito de Abdera", "vida": "c. 460 – c. 370 a.C.", "foto": "img/cientistas/democrito.jpg",
+          "credito": "Demócrito, pintura de Jusepe de Ribera (1630), Museo del Prado. Domínio público, via Wikimedia Commons.",
+          "nota": "Retrato imaginado: ninguém sabe como Demócrito era. A pintura foi feita 2.000 anos depois." }
+      ],
+      "fala": "Olá! Eu sou Demócrito, da Grécia Antiga. Junto com meu mestre Leucipo, fiz uma pergunta simples: se eu cortar uma pedra ao meio, e de novo, e de novo… isso acaba algum dia? Eu acho que sim. Deve existir uma partícula tão pequena que não dá mais para cortar. Chamei essa partícula de átomo, que quer dizer indivisível. Eu não tinha laboratório: cheguei a essa ideia só pensando.",
+      "contexto": "Na Grécia Antiga, filósofos tentavam explicar do que o mundo é feito usando a razão. Ainda não existiam experimentos científicos como os de hoje.",
+      "ideias": [
+        "Toda matéria é formada por partículas minúsculas e invisíveis: os <b>átomos</b>.",
+        "Átomo vem do grego <i>a-tomos</i>: “não divisível”.",
+        "Entre os átomos existe o <b>vazio</b>.",
+        "Átomos de formas diferentes explicariam materiais diferentes."
+      ],
+      "experimento": {
+        "titulo": "Experimento mental: cortar o ouro até o fim",
+        "cena": "divisao",
+        "texto": "Demócrito não fez experimentos, mas podemos imaginar o dele. Comece com um cubo de ouro de 1 cm e corte ao meio quantas vezes quiser. Em quantos cortes você chega ao tamanho de um átomo?"
+      },
+      "desafio": "Não havia nenhuma prova experimental. Aristóteles, muito mais influente, defendia que tudo era feito de terra, água, ar e fogo, e a ideia do átomo ficou quase esquecida por cerca de 2.000 anos.",
+      "avancou": "Foi a primeira vez que alguém disse que a matéria é <b>descontínua</b>: feita de partículas e não de uma massa contínua. A palavra “átomo” é usada até hoje.",
+      "diaadia": [
+        { "ic": "🌸", "t": "Perfume que se espalha", "txt": "Você sente o cheiro do perfume do outro lado da sala porque partículas dele viajam pelo ar até o seu nariz." },
+        { "ic": "☕", "t": "Açúcar no café", "txt": "O açúcar “some”, mas o café fica doce: as partículas de açúcar continuam lá, espalhadas entre as da água." },
+        { "ic": "🧂", "t": "Grãos cada vez menores", "txt": "Moer sal ou café deixa os grãos menores, mas cada pedacinho continua sendo sal ou café." }
+      ],
+      "curiosidade": "Demócrito era chamado de “o filósofo que ri”, porque achava graça das bobagens humanas.",
+      "pergunta": { "q": "Como Demócrito chegou à ideia de átomo?", "alts": ["Com um microscópio", "Pelo raciocínio, sem experimentos", "Com o experimento da lâmina de ouro", "Medindo a massa das substâncias"], "certa": 1,
+        "exp": "Demócrito era filósofo: a ideia veio do raciocínio. Os experimentos só vieram muitos séculos depois." }
+    },
+    {
+      "id": "dalton",
+      "ano": "1808",
+      "nome": "Modelo de Dalton",
+      "apelido": "Bola de bilhar",
+      "cor": "#cfd8e3",
+      "eixos": ["dalton"],
+      "cientistas": [
+        { "nome": "John Dalton", "vida": "1766 – 1844", "foto": "img/cientistas/dalton.jpg",
+          "credito": "John Dalton, pintura de Thomas Phillips (1835). Domínio público, via Wikimedia Commons." }
+      ],
+      "fala": "Muito prazer, sou John Dalton, professor na Inglaterra. Eu pesava as substâncias antes e depois das reações e percebi algo curioso: elas sempre se combinam em proporções fixas, de números inteiros. A melhor explicação é que tudo é feito de átomos, esferas maciças e indivisíveis, como bolinhas de bilhar. Numa reação, os átomos não somem nem aparecem: só trocam de parceiro.",
+      "contexto": "Lavoisier (conservação da massa, 1789) e Proust (proporções definidas, 1799) já tinham mostrado leis das reações químicas. Faltava uma explicação para elas.",
+      "ideias": [
+        "O átomo é uma <b>esfera maciça, indivisível e indestrutível</b>.",
+        "Átomos do mesmo elemento são <b>iguais</b>; de elementos diferentes, são diferentes.",
+        "Nas reações, os átomos <b>se rearranjam</b>: não são criados nem destruídos.",
+        "Os átomos se combinam em proporções de números inteiros e pequenos."
+      ],
+      "experimento": {
+        "titulo": "Reação em 3D: os átomos só trocam de lugar",
+        "cena": "reacao",
+        "texto": "Veja 2 H₂ + O₂ → 2 H₂O. Conte os átomos antes e depois: a balança não muda, porque nenhum átomo some ou aparece."
+      },
+      "desafio": "O modelo não tem cargas elétricas, então não explica a eletricidade, o choque de estática nem os raios. Também não explica os isótopos (átomos do mesmo elemento com massas diferentes).",
+      "avancou": "Foi o primeiro modelo atômico <b>científico</b>, apoiado em experimentos e medidas de massa. Explicou a conservação da massa e as proporções fixas das reações.",
+      "diaadia": [
+        { "ic": "🔥", "t": "Gás de cozinha", "txt": "Quando o gás queima, os átomos de carbono, hidrogênio e oxigênio se rearranjam em CO₂ e água. Nenhum átomo some." },
+        { "ic": "💧", "t": "Água é sempre H₂O", "txt": "Da torneira, da chuva ou do mar: a água pura sempre tem 2 hidrogênios para 1 oxigênio. É a proporção fixa." },
+        { "ic": "🔩", "t": "Ferrugem", "txt": "O prego enferrujado fica mais pesado porque os átomos de ferro se juntaram com átomos de oxigênio do ar." }
+      ],
+      "curiosidade": "Dalton não enxergava o vermelho e o verde e foi o primeiro a descrever isso cientificamente. Por isso a condição se chama <b>daltonismo</b>.",
+      "pergunta": { "q": "No modelo de Dalton, o que acontece com os átomos numa reação química?", "alts": ["São destruídos", "Viram outros elementos", "Se rearranjam, sem serem criados nem destruídos", "Perdem elétrons"], "certa": 2,
+        "exp": "Para Dalton, os átomos apenas trocam de parceiros. Ele nem sabia que existiam elétrons." }
+    },
+    {
+      "id": "thomson",
+      "ano": "1897 · 1904",
+      "nome": "Modelo de Thomson",
+      "apelido": "Pudim de passas",
+      "cor": "#ff8fb1",
+      "eixos": ["thomson", "catodicos"],
+      "cientistas": [
+        { "nome": "Joseph John Thomson", "vida": "1856 – 1940", "foto": "img/cientistas/thomson.jpg",
+          "credito": "J. J. Thomson, fotografia. Domínio público, via Wikimedia Commons." }
+      ],
+      "fala": "Boa tarde! Sou J. J. Thomson, da Universidade de Cambridge. Em 1897, fiz uma corrente elétrica passar por um tubo de vidro quase sem ar. Saiu um feixe, os raios catódicos, que se desviava na direção da placa positiva. Conclusão: o feixe é feito de partículas negativas, muito mais leves que qualquer átomo. Descobri o elétron! Então o átomo tem partes. Imaginei uma massa positiva com os elétrons espalhados, como passas num pudim.",
+      "contexto": "No fim do século XIX, cientistas estudavam descargas elétricas em tubos de vidro com gás rarefeito (tubos de Crookes). Ninguém sabia do que eram feitos os raios catódicos.",
+      "ideias": [
+        "O átomo <b>é divisível</b>: tem partículas negativas, os <b>elétrons</b>.",
+        "O átomo seria uma esfera de carga <b>positiva</b> com elétrons incrustados.",
+        "As cargas se equilibram: o átomo é <b>neutro</b>.",
+        "Apelido: pudim de passas (ou panetone, para nós brasileiros)."
+      ],
+      "experimento": {
+        "titulo": "Tubo de raios catódicos em 3D",
+        "cena": "catodico",
+        "texto": "Ligue a alta tensão e veja o feixe sair do cátodo (−). Depois carregue as placas elétricas e aproxime o ímã: para onde o feixe se desvia? Isso revela a carga dos elétrons."
+      },
+      "desafio": "O modelo previa que partículas alfa atravessariam a lâmina de ouro quase sem desvio. Em 1909, o experimento de Geiger e Marsden mostrou algumas voltando para trás, o que o pudim de passas não consegue explicar.",
+      "avancou": "Mostrou que o átomo tem partes e carga elétrica. A descoberta do elétron abriu caminho para toda a eletrônica.",
+      "diaadia": [
+        { "ic": "📺", "t": "TV de tubo", "txt": "As TVs e monitores antigos (os “de tubo”) eram tubos de raios catódicos: um feixe de elétrons desenhava a imagem na tela." },
+        { "ic": "⚡", "t": "Choque na maçaneta", "txt": "Ao andar no tapete, elétrons passam para o seu corpo. Ao tocar no metal, eles saltam de volta: é o choquinho." },
+        { "ic": "🩻", "t": "Raio-X", "txt": "O aparelho de raio-X do hospital é um tubo onde elétrons acelerados batem num metal, parente do tubo de Thomson." }
+      ],
+      "curiosidade": "O filho dele, George Paget Thomson, ganhou o Nobel em 1937 por mostrar que o elétron também se comporta como onda.",
+      "pergunta": { "q": "Por que o feixe de raios catódicos se desvia para a placa positiva?", "alts": ["Porque é feito de partículas negativas", "Porque é luz", "Porque é feito de prótons", "Porque o vidro atrai o feixe"], "certa": 0,
+        "exp": "Cargas opostas se atraem: o feixe vai para a placa positiva porque é formado por elétrons, que são negativos." }
+    },
+    {
+      "id": "rutherford",
+      "ano": "1911",
+      "nome": "Modelo de Rutherford",
+      "apelido": "Modelo planetário",
+      "cor": "#ffb347",
+      "eixos": ["rutherford", "laminaouro"],
+      "cientistas": [
+        { "nome": "Ernest Rutherford", "vida": "1871 – 1937", "foto": "img/cientistas/rutherford.jpg",
+          "credito": "Ernest Rutherford, fotografia de 1908. Domínio público, via Wikimedia Commons." }
+      ],
+      "fala": "Olá, sou Ernest Rutherford, nascido na Nova Zelândia. Meus alunos Geiger e Marsden lançaram partículas alfa contra uma folha de ouro finíssima. Quase todas atravessaram, mas algumas voltaram! Foi como atirar uma bala de canhão num lenço de papel e ver a bala ricochetear. Só havia uma explicação: o átomo é quase todo vazio, e quase toda a massa fica num núcleo minúsculo e positivo, com os elétrons girando em volta.",
+      "contexto": "Rutherford estudava a radioatividade. Ele usava as partículas alfa (positivas e rápidas) como “projéteis” para investigar a matéria.",
+      "ideias": [
+        "O átomo tem um <b>núcleo</b> pequeno, denso e positivo.",
+        "Os elétrons giram ao redor do núcleo, numa região chamada <b>eletrosfera</b>.",
+        "O átomo é <b>quase todo espaço vazio</b>.",
+        "O núcleo é cerca de 10.000 a 100.000 vezes menor que o átomo."
+      ],
+      "experimento": {
+        "titulo": "Lâmina de ouro em 3D",
+        "cena": "lamina",
+        "texto": "Dispare as partículas alfa contra a lâmina de ouro e observe os flashes na tela fluorescente. Depois use o zoom atômico para ver por que algumas voltam."
+      },
+      "desafio": "Pela física da época, um elétron girando deveria perder energia, espiralar e cair no núcleo em uma fração de segundo. Os átomos seriam instáveis, mas não são. O modelo também não explicava as cores de luz que cada elemento emite.",
+      "avancou": "Descobriu o <b>núcleo</b> e mostrou que o átomo é quase todo vazio. Separou o átomo em núcleo e eletrosfera.",
+      "diaadia": [
+        { "ic": "🚨", "t": "Detector de fumaça", "txt": "Muitos detectores de fumaça usam um pouquinho de amerício, que emite partículas alfa, as mesmas do experimento de Rutherford." },
+        { "ic": "🏟️", "t": "Uma formiga no Maracanã", "txt": "Se o átomo fosse do tamanho do Maracanã, o núcleo seria como uma formiga no meio do campo. O resto é vazio!" },
+        { "ic": "🏥", "t": "Radioterapia", "txt": "Tratamentos contra o câncer usam radiação para atingir os núcleos e as células doentes, uma aplicação direta do estudo do núcleo." }
+      ],
+      "curiosidade": "Rutherford aparece na nota de 100 dólares da Nova Zelândia, e o elemento 104 se chama rutherfórdio (Rf) em sua homenagem.",
+      "pergunta": { "q": "Por que a maioria das partículas alfa atravessou a lâmina de ouro?", "alts": ["Porque o ouro é mole", "Porque o átomo é quase todo espaço vazio", "Porque as partículas alfa não têm carga", "Porque os elétrons são positivos"], "certa": 1,
+        "exp": "Como o núcleo é minúsculo, quase todas as partículas passam longe dele. Só as que chegam muito perto são desviadas." }
+    },
+    {
+      "id": "bohr",
+      "ano": "1913",
+      "nome": "Modelo de Rutherford-Bohr",
+      "apelido": "Níveis de energia",
+      "cor": "#7cc7ff",
+      "eixos": ["bohr", "chama"],
+      "cientistas": [
+        { "nome": "Niels Bohr", "vida": "1885 – 1962", "foto": "img/cientistas/bohr.jpg",
+          "credito": "Niels Bohr, fotografia de c. 1922. Domínio público, via Wikimedia Commons." }
+      ],
+      "fala": "Hej! Sou Niels Bohr, da Dinamarca. Trabalhei com Rutherford e resolvi o problema do elétron que deveria cair no núcleo. Propus que o elétron só pode ficar em certas órbitas, os níveis de energia, e nelas não perde energia. Quando recebe energia, ele pula para um nível mais alto. Quando volta, devolve essa energia como luz de uma cor bem definida. É por isso que cada elemento tem a sua cor no fogo!",
+      "contexto": "Já se sabia que cada elemento, aquecido, emite luz de cores específicas (o espectro). O modelo de Rutherford não explicava isso.",
+      "ideias": [
+        "Os elétrons giram em <b>órbitas circulares</b> com energia definida: os <b>níveis</b> (K, L, M, N…).",
+        "Na sua órbita, o elétron <b>não perde energia</b>.",
+        "Ao receber energia, o elétron <b>salta</b> para um nível mais externo.",
+        "Ao voltar, ele <b>emite luz</b> com energia igual à diferença entre os níveis."
+      ],
+      "experimento": {
+        "titulo": "Teste de chama e saltos quânticos em 3D",
+        "cena": "chama",
+        "texto": "Escolha um elemento e leve-o à chama. Veja o elétron saltar de nível, voltar e emitir um fóton da cor característica, com as linhas do espectro abaixo."
+      },
+      "desafio": "Funcionava muito bem para o hidrogênio (1 elétron), mas falhava para átomos com muitos elétrons. Além disso, dizer que o elétron tem uma órbita exata, como um planeta, não combina com o que a Mecânica Quântica descobriu depois.",
+      "avancou": "Trouxe a ideia de <b>energia quantizada</b> (em “pacotes”) para dentro do átomo e explicou os espectros e o teste de chama.",
+      "diaadia": [
+        { "ic": "🎆", "t": "Fogos de artifício", "txt": "As cores dos fogos vêm de sais metálicos: estrôncio dá vermelho, bário dá verde, sódio dá amarelo. São elétrons voltando de nível." },
+        { "ic": "🛣️", "t": "Lâmpada amarela da rua", "txt": "As lâmpadas de vapor de sódio, alaranjadas, brilham com a luz típica do sódio, a mesma do teste de chama." },
+        { "ic": "✨", "t": "Brilha no escuro", "txt": "Adesivos e ponteiros que brilham no escuro guardam energia da luz e a devolvem aos poucos, com elétrons voltando de nível." }
+      ],
+      "curiosidade": "Bohr era goleiro de futebol na juventude. O irmão dele, Harald, foi medalhista de prata pela Dinamarca nas Olimpíadas de 1908.",
+      "pergunta": { "q": "O que acontece quando um elétron volta de um nível mais externo para um mais interno?", "alts": ["Absorve energia", "Emite energia na forma de luz", "Sai do átomo", "Vira um próton"], "certa": 1,
+        "exp": "Ao voltar para um nível de menor energia, o elétron libera a diferença de energia como um fóton de luz." }
+    },
+    {
+      "id": "chadwick",
+      "ano": "1932",
+      "nome": "Descoberta do nêutron",
+      "apelido": "O núcleo completo",
+      "cor": "#b8c1cc",
+      "eixos": ["particulas", "numeros", "isotopos"],
+      "cientistas": [
+        { "nome": "James Chadwick", "vida": "1891 – 1974", "foto": "img/cientistas/chadwick.jpg",
+          "credito": "James Chadwick na Conferência Solvay de 1933 (recorte). Domínio público, via Wikimedia Commons." }
+      ],
+      "fala": "Bom dia, sou James Chadwick, aluno de Rutherford. O núcleo tinha massa demais para ser feito só de prótons. Faltava alguma coisa. Em 1932, bombardeei berílio com partículas alfa e saiu uma radiação invisível, sem carga, capaz de arrancar prótons da parafina. Era uma partícula neutra, com massa parecida com a do próton: o nêutron! Ele explica a massa dos átomos e a existência dos isótopos.",
+      "contexto": "Rutherford já tinha identificado o próton (1919) e imaginado que poderia existir uma partícula neutra no núcleo, mas ninguém a tinha encontrado.",
+      "ideias": [
+        "O núcleo tem <b>prótons</b> (positivos) e <b>nêutrons</b> (sem carga).",
+        "Número atômico <b>Z</b> = número de prótons. Número de massa <b>A</b> = prótons + nêutrons.",
+        "<b>Isótopos</b>: mesmo número de prótons, número diferente de nêutrons.",
+        "Os nêutrons ajudam a manter o núcleo estável."
+      ],
+      "experimento": {
+        "titulo": "Caçando a partícula invisível",
+        "cena": "neutron",
+        "texto": "Partículas alfa atingem o berílio. Sai algo que não aparece nos detectores, porque não tem carga, mas que arranca prótons da parafina. Depois monte núcleos e compare isótopos."
+      },
+      "desafio": "O nêutron completou o núcleo, mas ainda faltava entender como os elétrons se organizam de verdade. Isso exigiu a Mecânica Quântica.",
+      "avancou": "Explicou a massa dos átomos e os <b>isótopos</b>, e abriu caminho para a energia nuclear e a medicina nuclear.",
+      "diaadia": [
+        { "ic": "🏭", "t": "Usinas de Angra", "txt": "As usinas nucleares de Angra dos Reis (RJ) produzem energia quebrando núcleos de urânio com nêutrons." },
+        { "ic": "🦴", "t": "Carbono-14", "txt": "O carbono-14 tem 2 nêutrons a mais que o carbono-12. Medindo quanto dele resta, cientistas descobrem a idade de fósseis." },
+        { "ic": "💉", "t": "Medicina nuclear", "txt": "Exames como a cintilografia usam isótopos radioativos para fazer imagens de órgãos por dentro." }
+      ],
+      "curiosidade": "Chadwick estava estudando na Alemanha quando começou a Primeira Guerra e passou quatro anos num campo de prisioneiros, onde continuou fazendo experimentos improvisados.",
+      "pergunta": { "q": "Dois átomos de carbono, um com 6 e outro com 8 nêutrons, são:", "alts": ["Íons", "Isótopos", "Elementos diferentes", "Moléculas"], "certa": 1,
+        "exp": "Os dois têm 6 prótons (são carbono), mas números diferentes de nêutrons: são isótopos (C-12 e C-14)." }
+    },
+    {
+      "id": "quantico",
+      "ano": "1924 – 1927",
+      "nome": "Modelo quântico",
+      "apelido": "Nuvem eletrônica",
+      "cor": "#b48cff",
+      "eixos": ["atual"],
+      "cientistas": [
+        { "nome": "Erwin Schrödinger", "vida": "1887 – 1961", "foto": "img/cientistas/schrodinger.jpg",
+          "credito": "Erwin Schrödinger, fotografia de 1933. Domínio público, via Wikimedia Commons." },
+        { "nome": "Werner Heisenberg", "vida": "1901 – 1976", "foto": "img/cientistas/heisenberg.jpg",
+          "credito": "Werner Heisenberg, fotografia de Max Löhrich (1933), Smithsonian Institution Libraries. Sem restrições conhecidas, via Wikimedia Commons." },
+        { "nome": "Louis de Broglie", "vida": "1892 – 1987", "foto": "img/cientistas/debroglie.jpg",
+          "credito": "Louis de Broglie, fotografia de c. 1929. Domínio público, via Wikimedia Commons." }
+      ],
+      "fala": "Olá, somos três! Eu, de Broglie, propus em 1924 que o elétron também se comporta como onda. Eu, Heisenberg, mostrei que não dá para saber ao mesmo tempo, com precisão, onde o elétron está e com que velocidade ele anda. E eu, Schrödinger, escrevi a equação que diz onde é mais provável encontrar o elétron. Por isso, hoje não desenhamos órbitas: desenhamos nuvens de probabilidade, os orbitais.",
+      "contexto": "O modelo de Bohr falhava para átomos com vários elétrons. Uma nova física, a Mecânica Quântica, nasceu na década de 1920 para explicar o mundo muito pequeno.",
+      "ideias": [
+        "O elétron tem comportamento de <b>partícula e de onda</b> (de Broglie).",
+        "Não é possível saber posição e velocidade exatas ao mesmo tempo: <b>princípio da incerteza</b> (Heisenberg).",
+        "O <b>orbital</b> é a região onde é mais provável encontrar o elétron (Schrödinger).",
+        "Os orbitais têm formas: <b>s</b> (esfera), <b>p</b> (halteres), <b>d</b> (trevos)…"
+      ],
+      "experimento": {
+        "titulo": "Dupla fenda com elétrons e orbitais 3D",
+        "cena": "fenda",
+        "texto": "Lance elétrons, um de cada vez, contra duas fendas. Cada um chega num ponto, mas juntos eles desenham faixas de interferência, como ondas. Depois tente “espiar” por qual fenda passam e veja o que muda."
+      },
+      "desafio": "É o modelo aceito hoje, mas não pode ser visto como uma figura simples: a matemática é complexa e o átomo não é uma “miniatura” de nada do nosso mundo. A ciência continua: o próprio próton é feito de partículas menores, os quarks.",
+      "avancou": "Explica a tabela periódica, as ligações químicas e o formato das moléculas. É a base de toda a química e da tecnologia moderna.",
+      "diaadia": [
+        { "ic": "📱", "t": "Celular e computador", "txt": "Os chips têm bilhões de transistores, projetados com Mecânica Quântica. Sem ela, não existiria o celular na sua mão." },
+        { "ic": "🔦", "t": "Laser", "txt": "Leitor de código de barras, ponteira laser e cirurgias de vista usam o laser, inventado a partir da física quântica." },
+        { "ic": "🧲", "t": "Ressonância magnética", "txt": "O exame de ressonância “conversa” com o comportamento quântico dos núcleos de hidrogênio do seu corpo." }
+      ],
+      "curiosidade": "Schrödinger criou o famoso “gato de Schrödinger” (1935) para mostrar como a Mecânica Quântica parece estranha quando levada para o nosso mundo.",
+      "pergunta": { "q": "No modelo atual, o que é um orbital?", "alts": ["A trajetória circular exata do elétron", "A região de maior probabilidade de encontrar o elétron", "O núcleo do átomo", "Uma partícula positiva"], "certa": 1,
+        "exp": "No modelo quântico não há trajetória exata: o orbital indica onde é mais provável encontrar o elétron." }
+    }
+  ]
+}

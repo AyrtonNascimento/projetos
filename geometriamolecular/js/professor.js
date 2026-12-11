@@ -4,7 +4,7 @@
    histórico, turmas, atividades (quizzes e desafios), salas e relatórios (CSV e PDF).
    ========================================================= */
 import { $, $$, esc, api, urlApi, msgErro, toast, confirmar, NIVEIS, TOPICOS } from "./util.js";
-import { carregarChart, criarConjunto, cartaoGrafico } from "./graficos.js?v=20261210e";
+import { carregarChart, criarConjunto, cartaoGrafico } from "./graficos.js?v=20261211a";
 import { gerarQuestoes } from "./arena.js";
 import { DESAFIOS_PADRAO, NOMES_FORMA } from "./construtor.js";
 

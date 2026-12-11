@@ -2,7 +2,7 @@
 /*
  * Conteúdo editável da página do GEPTEC (geptec/).
  *   GET  → público: { dados: {...} | null, atualizado_em }  (null = a página usa o dados.js)
- *   POST → só admin: { dados: { objetivo, membros, indicadores, publicacoes } }  ou  { restaurar: true }
+ *   POST → só admin: { dados: { objetivo, membros, indicadores, publicacoes, jogos, contato } }  ou  { restaurar: true }
  */
 require __DIR__ . '/_base.php';
 const CHAVE = 'geptec';
@@ -70,11 +70,36 @@ foreach (array_slice((array)($ind['itens'] ?? []), 0, 30) as $it) {
     if (is_array($it) && count($it) >= 2 && ($r = texto($it[0], 80)) !== '') $itens[] = [$r, max(0, min(100000, (int)$it[1]))];
 }
 
+const JOGOS_IDS = ['roleta', 'labquim', 'auraorganica', 'geomol', 'dadospauling', 'farm'];
+$jg = is_array($d['jogos'] ?? null) ? $d['jogos'] : [];
+$jogos = [];
+foreach (JOGOS_IDS as $id) $jogos[$id] = !array_key_exists($id, $jg) || (bool)$jg[$id];
+
+$c = is_array($d['contato'] ?? null) ? $d['contato'] : [];
+$email = texto($c['email'] ?? '', 160);
+$contato = [
+    'apresentacao' => mb_substr(trim((string)($c['apresentacao'] ?? '')), 0, 2000),
+    'email' => filter_var($email, FILTER_VALIDATE_EMAIL) ? $email : '',
+    'telefone' => texto($c['telefone'] ?? '', 40),
+    'whatsapp' => substr(preg_replace('/\D/', '', (string)($c['whatsapp'] ?? '')), 0, 15),
+    'instagram' => ltrim(preg_replace('#^https?://(www\.)?instagram\.com/#i', '', texto($c['instagram'] ?? '', 80)), '@/'),
+    'youtube' => url_ok(texto($c['youtube'] ?? '', 200)),
+    'facebook' => url_ok(texto($c['facebook'] ?? '', 200)),
+    'site' => url_ok(texto($c['site'] ?? '', 200)),
+    'dgp' => url_ok(texto($c['dgp'] ?? '', 200)),
+    'endereco' => texto($c['endereco'] ?? '', 300),
+    'horario' => texto($c['horario'] ?? '', 200),
+    'mapa' => url_ok(texto($c['mapa'] ?? '', 400)),
+];
+if (!preg_match('/^[A-Za-z0-9._]{1,30}$/', $contato['instagram'])) $contato['instagram'] = '';
+
 $limpo = [
     'objetivo' => mb_substr(trim((string)($d['objetivo'] ?? '')), 0, 4000),
     'membros' => $membros,
     'indicadores' => ['periodo' => texto($ind['periodo'] ?? '', 160), 'itens' => $itens],
     'publicacoes' => $pubs,
+    'jogos' => $jogos,
+    'contato' => $contato,
 ];
 if ($limpo['objetivo'] === '') unset($limpo['objetivo']);
 

@@ -8,7 +8,7 @@
 <link rel="icon" href="geptec-circulo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="geptec-site.css?v=20261210a">
+<link rel="stylesheet" href="geptec-site.css?v=20261211a">
 <style>
 .barra{position:sticky;top:0;z-index:30;background:var(--navy);color:#fff;box-shadow:0 2px 12px rgba(0,0,0,.15)}
 .barra .wrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
@@ -35,6 +35,15 @@
 .chk{display:flex;flex-wrap:wrap;gap:6px}
 .chk label{white-space:nowrap;display:inline-flex;align-items:center;gap:5px;border:2px solid var(--line);border-radius:999px;padding:3px 10px 3px 6px;font-weight:800;font-size:.8rem;color:var(--navy);cursor:pointer;background:#fff}
 .chk label:has(input:checked){border-color:var(--navy);background:#f1f6fc}
+.jg-lista{display:grid;gap:10px}
+.jg-item{position:relative;display:flex;align-items:center;gap:14px;background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px 16px;cursor:pointer}
+.jg-item span{flex:1;min-width:0}.jg-item b{display:block;color:var(--navy)}.jg-item small{color:var(--text-secondary);font-weight:600}
+.jg-item em{font-style:normal;font-weight:800;font-size:.8rem;color:#15803d}.jg-item.off{background:#f6f7f9}.jg-item.off em{color:var(--text-secondary)}
+.jg-item input{position:absolute;opacity:0;width:1px;height:1px}
+.jg-item .sw{flex:none;width:46px;height:26px;border-radius:99px;background:#9aa4b2;position:relative;transition:background .2s}
+.jg-item .sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .2s}
+.jg-item input:checked+.sw{background:#16a34a}.jg-item input:checked+.sw::after{transform:translateX(20px)}
+.jg-item input:focus-visible+.sw{outline:3px solid var(--navy);outline-offset:2px}
 .chk i{width:10px;height:10px;border-radius:50%;background:var(--c)}
 .acoes-m{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
 .btn.perigo{color:var(--critical);border-color:#f1c4c4}
@@ -96,6 +105,8 @@ details.pb .corpo{padding:14px}
       <button class="aba" role="tab" data-aba="equipe" aria-selected="true">Equipe</button>
       <button class="aba" role="tab" data-aba="pubs" aria-selected="false">Publicações</button>
       <button class="aba" role="tab" data-aba="textos" aria-selected="false">Texto e indicadores</button>
+      <button class="aba" role="tab" data-aba="jogos" aria-selected="false">Jogos</button>
+      <button class="aba" role="tab" data-aba="contato" aria-selected="false">Contato</button>
     </div>
 
     <section id="aba-equipe" style="padding:0">
@@ -130,6 +141,16 @@ details.pb .corpo{padding:14px}
         <p class="d" style="margin:0 0 10px">Apaga tudo o que foi salvo por aqui e a página volta a usar o arquivo dados.js do GitHub.</p>
         <button class="btn perigo" id="bRestaurar" type="button">Restaurar conteúdo original</button>
       </div>
+    </section>
+
+    <section id="aba-jogos" hidden style="padding:0">
+      <p class="ajuda-top">Escolha quais jogos aparecem no menu "Jogos digitais" e na seção de jogos da página do GEPTEC. Um jogo desligado some da página, mas continua no ar pelo endereço direto. Clique em "Salvar alterações" depois de mudar.</p>
+      <div id="lista-j" class="jg-lista"></div>
+    </section>
+
+    <section id="aba-contato" hidden style="padding:0">
+      <p class="ajuda-top">Informações da página de Contato (contato.html). Campo vazio aparece como "a preencher" e não mostra botão.</p>
+      <div class="card"><div class="cps" id="lista-c"></div></div>
     </section>
   </main>
 </div>
@@ -191,15 +212,16 @@ async function abrir() {
   S = JSON.parse(JSON.stringify({ ...base, ...salvo }));
   S.membros.forEach((m) => { m.linhas = m.linhas || []; });
   S.publicacoes.forEach((p) => { p.linhas = p.linhas || []; });
+  S.jogos = S.jogos || {}; S.contato = S.contato || {};
   $("#telaLogin").hidden = true; $("#telaEditor").hidden = false;
   $("#estado").textContent = r && r.j && r.j.atualizado_em ? "Salvo em " + r.j.atualizado_em.slice(8, 10) + "/" + r.j.atualizado_em.slice(5, 7) + " " + r.j.atualizado_em.slice(11, 16) : "Usando o conteúdo original (dados.js)";
-  desenharM(); desenharP(); desenharT();
+  desenharM(); desenharP(); desenharT(); desenharJ(); desenharC();
 }
 
 /* ---------- abas ---------- */
 document.querySelectorAll(".aba").forEach((b) => b.addEventListener("click", () => {
   document.querySelectorAll(".aba").forEach((x) => x.setAttribute("aria-selected", x === b));
-  ["equipe", "pubs", "textos"].forEach((a) => { $("#aba-" + a).hidden = a !== b.dataset.aba; });
+  ["equipe", "pubs", "textos", "jogos", "contato"].forEach((a) => { $("#aba-" + a).hidden = a !== b.dataset.aba; });
 }));
 
 const chkLinhas = (attr, i, marcadas) => `<div class="chk">${LINHAS.map((l) =>
@@ -374,6 +396,50 @@ $("#bRestaurar").addEventListener("click", async () => {
   if (!r || !r.ok) return alert("Não foi possível restaurar: " + ((r && r.j.message) || "sem conexão"));
   sujo = false; location.reload();
 });
+
+/* ---------- jogos ---------- */
+const JOGOS = [
+  ["roleta", "🎡 Roleta Pauling", "Diagrama de Linus Pauling com roleta."],
+  ["labquim", "⚗️ LABQUIM", "Vidrarias e equipamentos de laboratório."],
+  ["auraorganica", "🌿 Aura Orgânica", "Funções orgânicas e nomenclatura."],
+  ["geomol", "🔷 GeoMol Quest", "Moléculas em 3D, VSEPR e polaridade."],
+  ["dadospauling", "🎲 Dados Pauling", "Distribuição eletrônica com dados."],
+  ["farm", "⚛️ Farm Atômico", "Modelos atômicos, Jornada 3D, RA e RV."],
+];
+function desenharJ() {
+  $("#lista-j").innerHTML = JOGOS.map(([id, nome, d]) => {
+    const on = S.jogos[id] !== false;
+    return `<label class="jg-item${on ? "" : " off"}"><input type="checkbox" role="switch" data-jogo="${id}" ${on ? "checked" : ""}><i class="sw" aria-hidden="true"></i>
+      <span><b>${nome}</b><small>${d}</small></span><em>${on ? "Visível" : "Oculto"}</em></label>`;
+  }).join("");
+}
+$("#lista-j").addEventListener("change", (e) => {
+  const t = e.target; if (!t.dataset.jogo) return;
+  S.jogos[t.dataset.jogo] = t.checked; marcar(); desenharJ();
+  const novo = $(`[data-jogo="${t.dataset.jogo}"]`); if (novo) novo.focus();
+});
+
+/* ---------- contato ---------- */
+const CONTATO = [
+  ["apresentacao", "Texto de apresentação", "textarea", "Fale com o GEPTEC: parcerias, oficinas, visitas…", true],
+  ["email", "E-mail", "email", "geptec@exemplo.edu.br"],
+  ["telefone", "Telefone", "tel", "(82) 0000-0000"],
+  ["whatsapp", "WhatsApp (com DDD)", "tel", "82 90000-0000"],
+  ["instagram", "Instagram (usuário)", "text", "@geptec"],
+  ["youtube", "Canal do YouTube (link)", "url", "https://youtube.com/@…"],
+  ["facebook", "Facebook (link)", "url", "https://facebook.com/…"],
+  ["site", "Site institucional (link)", "url", "https://…"],
+  ["dgp", "Espelho do grupo no DGP/CNPq (link)", "url", "http://dgp.cnpq.br/dgp/espelhogrupo/…"],
+  ["mapa", "Link do mapa (Google Maps)", "url", "https://maps.google.com/…"],
+  ["endereco", "Endereço", "text", "IFAL Campus Batalha, …", true],
+  ["horario", "Horário de atendimento", "text", "Segunda a sexta, 8h às 17h", true],
+];
+function desenharC() {
+  $("#lista-c").innerHTML = CONTATO.map(([k, rot, tipo, ph, f]) => `<div class="cp${f ? " f" : ""}"><label for="c_${k}">${rot}</label>${tipo === "textarea"
+    ? `<textarea id="c_${k}" data-c="${k}" maxlength="1200" placeholder="${esc(ph)}">${esc(S.contato[k])}</textarea>`
+    : `<input id="c_${k}" data-c="${k}" type="${tipo}" maxlength="300" placeholder="${esc(ph)}" value="${esc(S.contato[k])}">`}</div>`).join("");
+}
+$("#lista-c").addEventListener("input", (e) => { const t = e.target; if (t.dataset.c) { S.contato[t.dataset.c] = t.value.trim(); marcar(); } });
 
 /* ---------- salvar ---------- */
 $("#bSalvar").addEventListener("click", async () => {

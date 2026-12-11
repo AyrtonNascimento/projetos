@@ -8,7 +8,7 @@
    #/professor/aprovacoes pedidos de perfil de professor (admin)
    ========================================================= */
 import { $, $$, esc, rico, semTags, num, api, urlApi, msgErro, toast, confirmar, dialogo, LETRAS, MODOS, tempoTxt, barras, avatar, embaralhar } from "./util.js";
-import { carregarChart, criarConjunto, cartaoGrafico } from "./graficos.js";
+import { carregarChart, criarConjunto, cartaoGrafico } from "./graficos.js?v=20261211c";
 import { questaoHTML, AUTO_PERGUNTAS } from "./jogo.js";
 
 const NOME_AJ = { tempo: "⏳ mais tempo", foco: "🎯 foco visível", contraste: "🌓 contraste", fonte: "🔠 texto maior", leitura: "📖 leitura fácil", voz: "🔊 leitura em voz", legendas: "💬 legendas", libras: "🤟 Libras", movimento: "🧘 sem animações", alvos: "👆 botões maiores", cores: "🎨 cores com símbolos", brilho: "🔅 menos brilho" };

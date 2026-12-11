@@ -19,11 +19,11 @@ export function carregarChart(){
   return carregando;
 }
 
-/* slots: 1 azul · 2 laranja · 3 água · 4 amarelo · 5 magenta · 6 verde · 7 violeta · 8 vermelho */
+/* paleta Lavanda (segura para daltonismo; ver ../graficos.js). Slot 6 = acerto, slot 8 = erro. */
 export const TEMAS = {
-  escuro: { serie: ["#338ced", "#e76624", "#00a888", "#d28e05", "#e24d8b", "#0aac23", "#9887ef", "#eb6263"],
+  escuro: { serie: ["#C48CB3", "#83A6CE", "#E5C9D7", "#F2C46B", "#B9C7FF", "#9FD3C7", "#E3B6B1", "#FDA481"],
             txt: "#eef2ff", txt2: "#b9c3ea", linha: "#2b3b7d", fundo: "#16214f", dica: "#0b1230" },
-  claro:  { serie: ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"],
+  claro:  { serie: ["#0D1E4C", "#C48CB3", "#26415E", "#83A6CE", "#8E5C84", "#3E8E7E", "#0D1B32", "#B4182D"],
             txt: "#14213D", txt2: "#3A4766", linha: "#e3e8ef", fundo: "#ffffff", dica: "#14213D" }
 };
 const TELA = TEMAS.claro; // na tela os cartões são brancos (identidade LABQUIM)
@@ -45,6 +45,32 @@ function aplicarTema(Chart, T){
   tt.borderColor = T.linha; tt.borderWidth = 1;
 }
 
+/* texturas nas barras/fatias, traço e marcador nas linhas (../graficos.js): legível sem cor e para daltônicos */
+function estilizar(cfg){
+  const g = window.GEPTEC_GRAF; if (!g || !cfg || !cfg.data) return cfg;
+  const ordem = new Map();
+  const tex = c => {
+    if (typeof c !== "string" || !/^#[0-9a-f]{6}$/i.test(c)) return c;
+    if (!ordem.has(c)) ordem.set(c, ordem.size);
+    return g.textura(c, g.TEXTURAS[ordem.get(c) % g.TEXTURAS.length]);
+  };
+  let temLinha = false;
+  (cfg.data.datasets || []).forEach((ds, i) => {
+    const t = ds.type || cfg.type;
+    if (t === "line" || t === "radar") {
+      temLinha = true;
+      if (ds.borderDash === undefined) ds.borderDash = g.TRACOS[i % g.TRACOS.length];
+      if (!ds.pointStyle) ds.pointStyle = g.MARCADORES[i % g.MARCADORES.length];
+    } else if (Array.isArray(ds.backgroundColor)) ds.backgroundColor = ds.backgroundColor.map(tex);
+    else ds.backgroundColor = tex(ds.backgroundColor);
+  });
+  if (temLinha) {
+    const o = cfg.options = cfg.options || {}, p = o.plugins = o.plugins || {}, l = p.legend = p.legend || {};
+    l.labels = { usePointStyle: true, pointStyleWidth: 28, ...(l.labels || {}) };
+  }
+  return cfg;
+}
+
 /* Conjunto de gráficos de uma tela: registra, desenha, salva um ou todos. */
 export function criarConjunto({ filtros = () => [], prefixo = "geomol-quest" } = {}){
   const graf = {}, fab = {};
@@ -59,7 +85,7 @@ export function criarConjunto({ filtros = () => [], prefixo = "geomol-quest" } =
     if (vazio) { cv.hidden = true; box.insertAdjacentHTML("beforeend", `<p class="graf-vazio">Sem dados suficientes para este filtro.</p>`); return; }
     cv.hidden = false;
     aplicarTema(window.Chart, TELA);
-    graf[id] = new window.Chart(cv, fabrica(TELA));
+    graf[id] = new window.Chart(cv, estilizar(fabrica(TELA)));
   }
 
   async function imagem(id){
@@ -76,13 +102,13 @@ export function criarConjunto({ filtros = () => [], prefixo = "geomol-quest" } =
     const cv = document.createElement("canvas"); cv.width = w; cv.height = h; cv.style.width = w + "px"; cv.style.height = h + "px";
     box.appendChild(cv); document.body.appendChild(box);
     aplicarTema(window.Chart, T);
-    const cfg = fabrica(T);
+    const cfg = estilizar(fabrica(T));
     const off = new window.Chart(cv, { ...cfg, options: { ...cfg.options, responsive: false, animation: false, devicePixelRatio: ESC, onClick: undefined, onHover: undefined } });
-    aplicarTema(window.Chart, TELA);
     // o que foi escondido na legenda continua escondido na imagem
     orig.data.datasets.forEach((_, i) => { if (!orig.isDatasetVisible(i)) off.hide(i); });
     if (["pie", "doughnut", "polarArea"].includes(cfg.type)) (orig.data.labels || []).forEach((_, i) => { if (!orig.getDataVisibility(i)) off.toggleDataVisibility(i); });
     off.update("none");
+    aplicarTema(window.Chart, TELA); // só depois de desenhar: a legenda da imagem usa as cores do tema claro
 
     await document.fonts.ready;
     const pad = 24, med = document.createElement("canvas").getContext("2d");
@@ -107,9 +133,14 @@ export function criarConjunto({ filtros = () => [], prefixo = "geomol-quest" } =
     const logos = await Promise.all(["ifal-horizontal.png", "geptec-horizontal.png"].map(carregarImg));
     let x = pad;
     for (const im of logos) if (im) { const ih = 30, iw = im.width * ih / im.height; c.drawImage(im, x, yR + 8, iw, ih); x += iw + 12; }
-    c.fillStyle = T.txt2; c.font = `800 11px ${FONTE}`; c.textAlign = "right";
-    c.fillText("GeoMol Quest · GEPTEC · IFAL Campus Batalha", W - pad, yR + 20);
-    c.font = `700 10.5px ${FONTE}`; c.fillText("Gerado em " + new Date().toLocaleDateString("pt-BR"), W - pad, yR + 35);
+    c.fillStyle = T.txt2; c.textAlign = "right";
+    const credito = "GeoMol Quest · GEPTEC · IFAL Campus Batalha", livre = W - pad - x - 8, gerado = "Gerado em " + new Date().toLocaleDateString("pt-BR");
+    c.font = `800 11px ${FONTE}`;
+    if (c.measureText(credito).width <= livre) { c.fillText(credito, W - pad, yR + 20); c.font = `700 10.5px ${FONTE}`; c.fillText(gerado, W - pad, yR + 35); }
+    else { // gráfico estreito: crédito em duas linhas menores, sem cobrir os logos
+      c.font = `800 9.5px ${FONTE}`; const [a, ...b] = credito.split(" · ");
+      c.fillText(a, W - pad, yR + 16); c.fillText(b.join(" · "), W - pad, yR + 28); c.font = `700 9px ${FONTE}`; c.fillText(gerado, W - pad, yR + 40);
+    }
     return { canvas: out, nome: `${prefixo}-${slug(titulo)}-${new Date().toISOString().slice(0, 10)}.png` };
   }
 
@@ -161,7 +192,7 @@ export function criarConjunto({ filtros = () => [], prefixo = "geomol-quest" } =
       if (!fab[id] || !graf[id]) continue;
       graf[id].destroy();
       aplicarTema(window.Chart, T);
-      const cfg = fab[id](T);
+      const cfg = estilizar(fab[id](T));
       graf[id] = new window.Chart(document.getElementById(id), nome === "claro" ? { ...cfg, options: { ...cfg.options, animation: false } } : cfg);
     }
     aplicarTema(window.Chart, TELA);

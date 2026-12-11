@@ -3,7 +3,7 @@
    ========================================================= */
 import { $, $$, esc, rico, api, msgErro, toast, pref, salvarPref, semMovimento, avatar, num, dialogo, ler, fatorA11y } from "./util.js";
 
-const V = "20261211a";
+const V = "20261211c";
 const main = $("#conteudo");
 const D = { eixos: [], questoes: [], porId: {}, extras: [], dificuldades: [], degraus: [], auditoria: null };
 const S = { pronto: false, perfil: null, nivel: null, papel: "estudante", turmas: [], atividades: [], missoes: null, sequencia: null, adaptacoes: {}, fator_tempo: 1,
@@ -70,6 +70,7 @@ const ROTAS = {
   config: () => ({ montar: montarConfig }),
   sobre: () => ({ montar: montarSobre }),
   laboratorio: () => import("./lab.js" + v),
+  jornada: () => import("./jornada.js" + v), moleculas: () => import("./jornada.js" + v),
   farm: () => import("./jogo.js" + v), diario: () => import("./jogo.js" + v), revisao: () => import("./jogo.js" + v),
   simulados: () => import("./jogo.js" + v), atividade: () => import("./jogo.js" + v),
   arena: () => import("./arena.js" + v), sala: () => import("./arena.js" + v),
@@ -87,6 +88,7 @@ async function rotear(){
   if (atual && atual.desmontar) { try { atual.desmontar(); } catch (e) { console.error(e); } }
   atual = null;
   $$(".abas a").forEach(a => a.toggleAttribute("aria-current", a.dataset.r === (ABA[nome] || nome)));
+  fecharMenu();
   main.innerHTML = `<div class="carregando"><span class="spin" aria-hidden="true"></span> Carregando…</div>`;
   try {
     const mod = await ROTAS[nome]();
@@ -97,7 +99,6 @@ async function rotear(){
     atual = r || null;
     const h = main.querySelector("h1"); document.title = (h ? h.textContent.trim() + " · " : "") + "Farm Atômico — O Caminho da Aura";
     if (sessionStorage.getItem("fa_primeiro")) main.focus({ preventScroll: true }); else sessionStorage.setItem("fa_primeiro", "1");
-    const a = $(".abas a[aria-current]"); if (a) a.scrollIntoView({ block: "nearest", inline: "center" });
     window.scrollTo(0, 0);
   } catch (e) {
     console.error(e);
@@ -119,7 +120,7 @@ function montarInicio(el){
         <p class="slogan">Aprenda Química, conquiste conhecimento e evolua sua Aura.</p>
         <p>${nome ? `Olá, <b>${esc(nome)}</b>! ` : ""}Sua jornada começa no <b>Módulo 01 — A Evolução dos Modelos Atômicos</b>: do átomo indivisível dos gregos à nuvem de probabilidade da Mecânica Quântica.
           Cada resposta certa, cada revisão e cada dúvida compartilhada fazem sua <b class="aura-txt">Aura</b> crescer.</p>
-        <p class="btns"><a class="btn pri grande" href="#/farm">⚡ INICIAR FARM</a> <a class="btn grande" href="#/laboratorio">🔬 Laboratório da Aura</a></p>
+        <p class="btns"><a class="btn pri grande" href="#/farm">⚡ INICIAR FARM</a> <a class="btn grande" href="#/laboratorio">🔬 Laboratório da Aura</a> <a class="btn grande brilho-3d" href="#/jornada">🧬 Jornada 3D · RA · RV</a></p>
       </div>
       <section class="painel brilho" aria-label="Sua Aura">
         ${p ? `<div class="perfil-cab">${avatar(p.avatar, p.cor, 64)}<div><b style="font-size:1.1rem">${esc(p.apelido || p.nome)}</b><br>
@@ -133,6 +134,8 @@ function montarInicio(el){
     </section>
 
     ${ativ.length ? `<section class="painel brilho"><h2>📌 Atividades do(a) professor(a) para você</h2><ul class="lst">${ativ.slice(0, 5).map(a => `<li><a href="#/atividade/${a.id}"><b>${esc(a.titulo)}</b></a> · ${a.n} questões${a.prazo ? ` · prazo ${esc(a.prazo.slice(0, 16))}` : ""}</li>`).join("")}</ul></section>` : ""}
+
+    <a class="faixa-3d" href="#/jornada"><span class="f3-ic" aria-hidden="true">🧬</span><span><b>NOVO: Jornada 3D dos Modelos Atômicos</b><small>Converse com Demócrito, Dalton, Thomson, Rutherford, Bohr, Chadwick e Schrödinger. Experimentos em 3D (raios catódicos, lâmina de ouro, teste de chama), Realidade Aumentada, Realidade Virtual e moléculas 3D.</small></span><span class="f3-ir" aria-hidden="true">→</span></a>
 
     <h2>🎮 Modos de jogo</h2>
     <div class="ambientes">
@@ -360,4 +363,16 @@ document.addEventListener("geptec:a11y", particulas);
   if (window.GEPTEC_AUTH) GEPTEC_AUTH.pronto(() => ctx.recarregar());
   const gk = document.getElementById("gkBtnAuto");
   if (gk) gk.onclick = () => { location.hash = "#/autoavaliacao"; };   // a autoavaliação do Farm tem as 6 perguntas do módulo
+})();
+
+/* ---------- menu das abas (no celular vira botão ☰) ---------- */
+function fecharMenu(){ const t = $(".app-topo"), b = $("#menuBtn"); if (t) t.classList.remove("menu-aberto"); if (b) { b.setAttribute("aria-expanded", "false"); b.textContent = "☰ Menu"; } }
+(() => {
+  const b = $("#menuBtn"); if (!b) return;
+  b.addEventListener("click", () => {
+    const aberto = $(".app-topo").classList.toggle("menu-aberto");
+    b.setAttribute("aria-expanded", String(aberto)); b.textContent = aberto ? "✕ Fechar" : "☰ Menu";
+    if (aberto) { const a = $(".abas a[aria-current]") || $(".abas a"); if (a) a.focus(); }
+  });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && $(".app-topo").classList.contains("menu-aberto")) { fecharMenu(); b.focus(); } });
 })();

@@ -55,7 +55,7 @@ export function midiaHTML(m){
   const desc = m.alt ? `<details class="transcricao"><summary>📝 Descrição da ${m.tipo === "video" ? "animação" : "imagem"}</summary>${esc(m.alt)}</details>` : "";
   if (m.tipo === "video") {
     const auto = semMovimento() ? "" : "autoplay";
-    return `<figure class="q-midia"><video src="${esc(m.src)}" ${m.poster ? `poster="${esc(m.poster)}"` : ""} ${auto} muted loop playsinline controls preload="metadata" aria-label="${esc(m.alt || "Animação da questão")}"></video>${leg}${desc}</figure>`;
+    return `<figure class="q-midia"><video src="${esc(m.src)}" ${m.poster ? `poster="${esc(m.poster)}"` : ""} ${auto} muted loop playsinline controls preload="metadata" aria-label="${esc(m.alt || "Animação da questão")}"></video>${leg}${desc}<div data-compartilhar data-compacta data-rotulo="Compartilhar a animação:" data-url="${esc(m.src)}" data-titulo="${esc(m.legenda || "Animação · Farm Atômico")}" data-texto="🎬 ${esc(m.legenda || "Animação de Química")} · Farm Atômico (GEPTEC)"></div></figure>`;
   }
   return `<figure class="q-midia zoom"><img src="${esc(m.src)}" alt="${esc(m.alt || "")}" loading="lazy" tabindex="0" data-zoom>${leg}${desc}</figure>`;
 }

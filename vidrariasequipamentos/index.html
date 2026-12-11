@@ -561,6 +561,8 @@ footer{border-top:2px solid var(--ink);background:#fff;padding:1.2rem;text-align
 <div class="toast-wrap" id="toasts"></div>
 
 <script src="../acessibilidade.js?v=2"></script>
+<script src="../contador.js?v=1" defer></script>
+<script src="../compartilhar.js?v=1" defer></script>
 <script src="../auth.js?v=5"></script>
 <script src="geptec-kit.js?v=20261209c"></script>
 <script>
@@ -1355,6 +1357,7 @@ function mTab(p){
   if (p === "v3d"){
     $("#p-v3d").innerHTML = m.video ? `
       <div class="media-box"><video src="${src(m.video)}" autoplay loop muted playsinline controls></video></div>
+      <div data-compartilhar data-compacta data-rotulo="Compartilhar o vídeo:" data-url="${src(m.video)}" data-titulo="${m.nome} · LABQUIM" data-texto="🎬 ${m.nome} em 3D · LABQUIM (GEPTEC)" style="justify-content:center;margin-top:.6rem"></div>
       <p style="text-align:center;color:var(--muted);margin-top:.7rem">Gire mentalmente com o vídeo: como ele ficaria preso a um suporte?</p>` : `
       <div class="media-box">
         <div>

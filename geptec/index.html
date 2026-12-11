@@ -5,11 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GEPTEC · Grupo de Estudos e Pesquisas em Tecnologia, Educação e Ciência</title>
 <meta name="description" content="GEPTEC – IFAL Campus Batalha: linhas de pesquisa, equipe, publicações e produção científica do grupo.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="GEPTEC · Grupo de Estudos e Pesquisas em Tecnologia, Educação e Ciência">
+<meta property="og:description" content="IFAL Campus Batalha: linhas de pesquisa, equipe, publicações e jogos digitais para o ensino de Química.">
+<meta property="og:image" content="https://institutoidv.org/geptec/geptec/geptec-horizontal.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="geptec-circulo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="geptec-site.css?v=20261210a">
+<link rel="stylesheet" href="geptec-site.css?v=20261211a">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script src="../graficos.js?v=2"></script>
 </head>
 <body>
 
@@ -34,6 +41,8 @@
           <a href="../FarmAtomico/">Farm Atômico</a>
         </div>
       </div>
+      <a href="#acessos">Acessos</a>
+      <a href="contato.html">Contato</a>
       <a href="formulario.html" class="cta">Participar →</a>
     </nav>
   </div>
@@ -50,6 +59,7 @@
         <a class="btn pri" href="formulario.html">Escolher minha linha de pesquisa →</a>
         <a class="btn ghost" href="#linhas">Conhecer as linhas</a>
       </div>
+      <div data-compartilhar data-rotulo="Compartilhar o GEPTEC:" data-texto="Conheça o GEPTEC (IFAL Campus Batalha): pesquisa, equipe e jogos digitais para o ensino de Química."></div>
     </div>
     <img class="logo" src="geptec-horizontal.png" alt="">
   </div>
@@ -170,6 +180,20 @@
     </div>
   </section>
 
+  <section id="acessos" aria-labelledby="t-ac">
+    <div class="tit"><div><h2 id="t-ac">Acessos ao site e aos jogos</h2><p>Números ao vivo de todo o site do GEPTEC e dos jogos. Não guardamos nome, e-mail nem IP de quem visita: cada navegador recebe só um número aleatório.</p></div></div>
+    <div class="kpis" id="ac-kpis" data-contador="completo"><div class="kpi"><span>Carregando…</span><b>–</b><small>&nbsp;</small></div></div>
+    <div class="grid" style="margin-top:16px">
+      <div class="card c7"><div class="hd"><div><h3>Acessos nos últimos 30 dias</h3><p class="d">Visualizações e visitantes por dia</p></div><button class="btn sm" data-salvar="ac-dias">Salvar imagem</button></div><div class="ch" id="ac-dias"></div></div>
+      <div class="card c5"><div class="hd"><div><h3>Jogos mais acessados</h3><p class="d">Visualizações desde o início da contagem</p></div><button class="btn sm" data-salvar="ac-jogos">Salvar imagem</button></div><div class="ch" id="ac-jogos"></div></div>
+    </div>
+  </section>
+
+  <section id="citar" aria-labelledby="t-cit">
+    <div class="tit"><div><h2 id="t-cit">Como citar o GEPTEC</h2><p>Use em trabalhos, apresentações e relatórios que usarem os jogos ou materiais do grupo.</p></div></div>
+    <div class="card"><p id="citacao" style="font-weight:700;margin:0 0 10px"></p><button class="btn sm" type="button" id="bCitar">Copiar citação</button></div>
+  </section>
+
   <div class="chamada">
     <div>
       <h2>Quer pesquisar com o GEPTEC?</h2>
@@ -182,11 +206,14 @@
 <footer class="rod">
   <div class="wrap">
     <span id="rod-nome"></span>
-    <span>Instituto Federal de Alagoas · Campus Batalha · <a href="editar.html">Área do administrador</a></span>
+    <span>Instituto Federal de Alagoas · Campus Batalha · <a href="contato.html">Contato</a> · <a href="editar.html">Área do administrador</a></span>
+    <span data-contador="mini"></span>
   </div>
 </footer>
 
 <script src="../acessibilidade.js?v=2"></script>
+<script src="../contador.js?v=1" defer></script>
+<script src="../compartilhar.js?v=1" defer></script>
 <script src="dados.js?v=20261209d"></script>
 <script>
 (async () => {
@@ -195,7 +222,7 @@
 try {
   const r = await fetch("../api/geptec-conteudo.php", { cache: "no-cache" });
   const j = await r.json();
-  if (j && j.dados) ["objetivo", "membros", "indicadores", "publicacoes"].forEach((k) => { if (j.dados[k]) window.GEPTEC[k] = j.dados[k]; });
+  if (j && j.dados) ["objetivo", "membros", "indicadores", "publicacoes", "jogos", "contato"].forEach((k) => { if (j.dados[k]) window.GEPTEC[k] = j.dados[k]; });
 } catch (_) { /* sem servidor (ou abrindo o arquivo direto): usa o dados.js */ }
 const G = window.GEPTEC;
 const $ = (s) => document.querySelector(s);
@@ -373,7 +400,7 @@ function desenharGraficos() {
   montar("linha", {
     type: "bar", rotulo: "Total de produções por linha de pesquisa", plugins: [rotuloPonta],
     data: { labels: LINHAS.map((l) => `Linha ${l.n}`), datasets: [{ label: "Produções", data: totLinha,
-      ...barra(LINHAS.map((l) => (!fl || fl === l.n) ? corLinha(l.n) : "#d5dbe3")) }] },
+      ...barra(LINHAS.map((l, i) => (!fl || fl === l.n) ? (window.GEPTEC_GRAF ? GEPTEC_GRAF.textura(corLinha(l.n), GEPTEC_GRAF.TEXTURAS[i % 6]) : corLinha(l.n)) : "#d5dbe3")) }] },
     options: { indexAxis: "y", responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false },
       tooltip: { callbacks: { title: (it) => `Linha ${LINHAS[it[0].dataIndex].n} – ${LINHAS[it[0].dataIndex].nome}` } } }, scales: eixos(true) },
   }, [["Linha", "Produções"], LINHAS.map((l, i) => [`Linha ${l.n} – ${l.nome}`, totLinha[i]])], !PUBS.length ? VAZIO : (!selT.length ? VAZIO_FILTRO : ""));
@@ -382,13 +409,14 @@ function desenharGraficos() {
   const series = LINHAS.filter((l) => !fl || fl === l.n).map((l) => ({
     label: `Linha ${l.n}`, data: anos.map((a) => selT.filter((p) => p.ano === a && p.linhas.includes(l.n)).length),
     borderColor: corLinha(l.n), backgroundColor: corLinha(l.n), borderWidth: 2, pointRadius: 4, pointHoverRadius: 6,
+    borderDash: window.GEPTEC_GRAF ? GEPTEC_GRAF.TRACOS[(l.n - 1) % 6] : [], pointStyle: window.GEPTEC_GRAF ? GEPTEC_GRAF.MARCADORES[(l.n - 1) % 6] : "circle",
     pointBorderColor: SURF, pointBorderWidth: 2, tension: 0,
   }));
   montar("linhasAno", {
     type: "line", rotulo: "Produções por ano em cada linha de pesquisa",
     data: { labels: anos, datasets: series },
     options: { responsive: true, maintainAspectRatio: false, interaction: { mode: "index", intersect: false },
-      plugins: { legend: { display: series.length > 1, position: "bottom", labels: { usePointStyle: true, pointStyle: "circle", boxWidth: 8, color: TXT1 } },
+      plugins: { legend: { display: series.length > 1, position: "bottom", labels: { usePointStyle: true, pointStyleWidth: 30, boxWidth: 8, color: TXT1 } },
         tooltip: { callbacks: { label: (c) => ` ${c.dataset.label} – ${nomeLinha(+c.dataset.label.split(" ")[1])}: ${c.parsed.y}` } } },
       scales: eixos(false) },
   }, [["Ano", ...series.map((s) => s.label)], anos.map((a, i) => [a, ...series.map((s) => s.data[i])])], !PUBS.length ? VAZIO : (!selT.length ? VAZIO_FILTRO : ""));
@@ -454,6 +482,71 @@ function desenharPubs() {
 ["#f-linha", "#f-tipo"].forEach((s) => $(s).addEventListener("change", desenharGraficos));
 ["#p-linha", "#p-tipo", "#p-ano"].forEach((s) => $(s).addEventListener("change", desenharPubs));
 $("#p-busca").addEventListener("input", desenharPubs);
+
+/* ---------- jogos: o painel do administrador escolhe quais aparecem ---------- */
+const PASTA_JOGO = { diagramadelinuspauling: "roleta", vidrariasequipamentos: "labquim", auraorganica: "auraorganica", geometriamolecular: "geomol", dadospauling: "dadospauling", farmatomico: "farm" };
+const idJogo = (href) => PASTA_JOGO[((String(href).match(/\.\.\/([^/]+)\//) || [])[1] || "").toLowerCase()];
+const visivel = (id) => !(G.jogos && G.jogos[id] === false);
+document.querySelectorAll(".submenu a").forEach((a) => { const id = idJogo(a.getAttribute("href")); if (id && !visivel(id)) a.hidden = true; });
+document.querySelectorAll(".jogos .jogo").forEach((card) => {
+  const a = card.querySelector("a.btn.pri"); const id = a && idJogo(a.getAttribute("href"));
+  if (id && !visivel(id)) { card.hidden = true; return; }
+  if (a) card.insertAdjacentHTML("beforeend", `<div data-compartilhar data-compacta data-rotulo="" data-url="${esc(a.getAttribute("href"))}" data-titulo="${esc(card.querySelector("h3").textContent)} · GEPTEC" data-texto="${esc(card.querySelector("h3").textContent)}: ${esc(card.querySelector("p").textContent.slice(0, 140))}"></div>`);
+});
+if (![...document.querySelectorAll(".jogos .jogo")].some((c) => !c.hidden)) $(".jogos").innerHTML = `<div class="vazio-box">Os jogos estão em atualização. Volte em breve!</div>`;
+
+/* ---------- como citar ---------- */
+const citacao = `${G.nome} – ${G.nomeCompleto}. ${G.instituicao}. Disponível em: ${location.origin}${location.pathname.replace(/index\.html$/, "")}. Acesso em: ${new Date().toLocaleDateString("pt-BR", { day: "2-digit", month: "short", year: "numeric" })}.`;
+$("#citacao").textContent = citacao;
+$("#bCitar").addEventListener("click", async () => { try { await navigator.clipboard.writeText($("#citacao").textContent); $("#bCitar").textContent = "Citação copiada ✓"; } catch (_) { $("#bCitar").textContent = "Selecione o texto acima e copie"; } });
+
+/* ---------- acessos (dados de ../contador.js) ---------- */
+const NOME_PAGINA = { farmatomico: "Farm Atômico", geometriamolecular: "GeoMol Quest", auraorganica: "Aura Orgânica", dadospauling: "Dados Pauling", diagramadelinuspauling: "Roleta Pauling", vidrariasequipamentos: "LABQUIM" };
+const TEMA = window.GEPTEC_GRAF ? GEPTEC_GRAF.tema("coral") : null;
+const grAc = {};
+function desenharAcessos(d) {
+  const fmt = (n) => Number(n || 0).toLocaleString("pt-BR");
+  $("#ac-kpis").innerHTML = [
+    [`<i class="ponto-on" aria-hidden="true"></i>${fmt(d.online)}`, "Online agora", "pessoas no site e nos jogos"],
+    [fmt(d.visualizacoes), "Visualizações", "desde o início da contagem"],
+    [fmt(d.visitantes), "Visitantes", "navegadores diferentes"],
+    [fmt(d.hoje_visualizacoes), "Hoje", `${fmt(d.hoje_visitantes)} visitantes`],
+  ].map(([v, t, s]) => `<div class="kpi"><span>${esc(t)}</span><b>${v}</b><small>${esc(s)}</small></div>`).join("");
+  if (!window.Chart || !TEMA) return;
+  const dias = [], hoje = new Date();
+  for (let i = 29; i >= 0; i--) { const x = new Date(hoje); x.setDate(x.getDate() - i); dias.push(x.toISOString().slice(0, 10)); }
+  const porDia = Object.fromEntries((d.dias || []).map((l) => [l[0], l]));
+  const cfgDias = { type: "line", data: { labels: dias.map((x) => x.slice(8, 10) + "/" + x.slice(5, 7)), datasets: [
+      TEMA.serie(0, { label: "Visualizações", data: dias.map((x) => (porDia[x] || [0, 0, 0])[1]) }, "line"),
+      TEMA.serie(3, { label: "Visitantes", data: dias.map((x) => (porDia[x] || [0, 0, 0])[2]) }, "line") ] },
+    options: TEMA.opcoes(TEMA.legendaLinhas()) };
+  const jogos = (d.paginas || []).filter((p) => NOME_PAGINA[p[0]]).slice(0, 6);
+  const cfgJogos = { type: "bar", data: { labels: jogos.map((p) => NOME_PAGINA[p[0]]), datasets: [{ label: "Visualizações", data: jogos.map((p) => p[1]), ...TEMA.porItem(jogos.length) }] },
+    options: TEMA.opcoes({ indexAxis: "y", plugins: { legend: { display: false } }, scales: { x: { beginAtZero: true }, y: { grid: { display: false } } } }) };
+  [["ac-dias", cfgDias, "Acessos nos últimos 30 dias"], ["ac-jogos", cfgJogos, jogos.length ? "Jogos mais acessados" : ""]].forEach(([id, cfg, rot]) => {
+    const box = $("#" + id);
+    if (!rot) { box.innerHTML = `<div class="vazio-graf">Ainda sem acessos aos jogos.</div>`; return; }
+    if (grAc[id]) { grAc[id].data = cfg.data; grAc[id].update("none"); return; }
+    box.innerHTML = `<canvas role="img" aria-label="${esc(rot)}"></canvas>`; grAc[id] = new Chart(box.firstChild, cfg);
+  });
+}
+document.addEventListener("geptec:acessos", (e) => desenharAcessos(e.detail));
+if (window.GEPTEC_ACESSOS) desenharAcessos(window.GEPTEC_ACESSOS);
+setTimeout(() => { if (!window.GEPTEC_ACESSOS) $("#ac-kpis").innerHTML = `<div class="vazio-box">O contador de acessos aparece quando a página está no servidor.</div>`; }, 6000);
+
+/* ---------- salvar qualquer gráfico como imagem ---------- */
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-salvar]"); if (!b || !window.GEPTEC_GRAF) return;
+  const id = b.dataset.salvar, ch = grAc[id] || graficos[id.replace(/^g-/, "")];
+  if (!ch) { alert("Este gráfico ainda não tem dados para salvar."); return; }
+  const card = b.closest(".card"); GEPTEC_GRAF.salvar(ch, "geptec-" + id, { titulo: card.querySelector("h3").textContent, fonte: "Fonte: GEPTEC – IFAL Campus Batalha · " + new Date().toLocaleDateString("pt-BR") });
+});
+document.querySelectorAll("#producao .card .hd").forEach((hd) => {
+  const tab = hd.querySelector("[data-tab]"); if (!tab) return;
+  const bts = document.createElement("span"); bts.className = "bts"; tab.before(bts);
+  bts.innerHTML = `<button class="btn sm" type="button" data-salvar="g-${tab.dataset.tab}" title="Salvar o gráfico como imagem PNG">Salvar imagem</button>`;
+  bts.append(tab);
+});
 
 desenharGraficos(); desenharSparks(); desenharPubs();
 })();

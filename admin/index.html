@@ -8,14 +8,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script src="../graficos.js?v=2"></script>
 <script src="https://cdn.jsdelivr.net/npm/wordcloud@1.2.2/src/wordcloud2.js"></script>
 <style>
 .viz-root{
   color-scheme:light;
   --surface-0:#f3f5f9; --surface-1:#ffffff; --line:#e3e8ef;
   --text-primary:#191919; --text-secondary:#5f6b7a; --navy:#0d3b66; --green:#1f8a3b;
-  --series-1:#257de0; --series-2:#f47230; --series-3:#00b894; --series-4:#f2a600;
-  --series-5:#ee7fac; --series-6:#008a17; --series-7:#6a4ce2; --series-8:#ec4647;
+  /* paleta Noite e coral (segura para daltonismo; ver ../graficos.js) */
+  --series-1:#242E49; --series-2:#FDA481; --series-3:#B4182D; --series-4:#5C6B8F;
+  --series-5:#54162B; --series-6:#E8836A; --series-7:#181A2F; --series-8:#9AA6C2;
   --good:#0aac23; --critical:#dc3c3d;
 }
 *{box-sizing:border-box}
@@ -47,6 +49,8 @@ button,select,input{font-family:inherit}
 .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px;margin-top:12px}
 .card{background:var(--surface-1);border-radius:14px;padding:14px 16px;box-shadow:0 2px 8px rgba(13,59,102,.06);min-width:0}
 .card h2{margin:0 0 2px;font-size:1rem;color:var(--navy);font-weight:900}
+.salvar-png{position:absolute;top:10px;right:10px;border:2px solid var(--line);background:#fff;color:var(--navy);border-radius:9px;padding:3px 8px;font-weight:800;font-size:.75rem;cursor:pointer}
+.salvar-png:hover{border-color:var(--navy)}.card:has(.salvar-png) h2{padding-right:120px}
 .card p.d{margin:0 0 10px;font-size:.8rem;color:var(--text-secondary);font-weight:700}
 .c12{grid-column:span 12}.c8{grid-column:span 8}.c6{grid-column:span 6}.c4{grid-column:span 4}
 @media(max-width:1000px){.c8,.c6,.c4{grid-column:span 12}}
@@ -251,13 +255,52 @@ function grafico(id, cfg){
     return;
   }
   canvas.hidden = false; if (aviso) aviso.remove();
+  estilizar(cfg);
   if (graf[id] && graf[id].config.type === cfg.type){
     graf[id].data = cfg.data; graf[id].options = cfg.options; graf[id].update("none");
   } else {
     if (graf[id]) graf[id].destroy();
     graf[id] = new Chart(canvas, cfg);
+    botaoSalvar(canvas, id);
   }
 }
+/* texturas nas barras/fatias, traço e marcador nas linhas (../graficos.js): legível sem cor e para daltônicos */
+function estilizar(cfg){
+  const g = window.GEPTEC_GRAF; if (!g || !cfg || !cfg.data) return cfg;
+  const ordem = new Map();
+  const tex = c => {
+    if (typeof c !== "string" || !/^#[0-9a-f]{6}$/i.test(c)) return c;
+    if (!ordem.has(c)) ordem.set(c, ordem.size);
+    return g.textura(c, g.TEXTURAS[ordem.get(c) % g.TEXTURAS.length]);
+  };
+  let temLinha = false;
+  (cfg.data.datasets || []).forEach((ds, i) => {
+    const t = ds.type || cfg.type;
+    if (t === "line" || t === "radar") {
+      temLinha = true;
+      if (ds.borderDash === undefined) ds.borderDash = g.TRACOS[i % g.TRACOS.length];
+      if (!ds.pointStyle) ds.pointStyle = g.MARCADORES[i % g.MARCADORES.length];
+    } else if (Array.isArray(ds.backgroundColor)) ds.backgroundColor = ds.backgroundColor.map(tex);
+    else ds.backgroundColor = tex(ds.backgroundColor);
+  });
+  if (temLinha) {
+    const o = cfg.options = cfg.options || {}, p = o.plugins = o.plugins || {}, l = p.legend = p.legend || {};
+    l.labels = { usePointStyle: true, pointStyleWidth: 28, ...(l.labels || {}) };
+  }
+  return cfg;
+}
+/* botão "Salvar imagem" em cada cartão com gráfico (PNG com título e fonte) */
+function botaoSalvar(canvas, id){
+  const card = canvas.closest(".card"); if (!card || card.querySelector(".salvar-png") || !window.GEPTEC_GRAF) return;
+  const titulo = card.querySelector("h2").textContent.trim();
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "salvar-png"; b.textContent = "⬇️ Salvar imagem";
+  b.setAttribute("aria-label", `Salvar o gráfico “${titulo}” como imagem PNG`);
+  b.onclick = () => GEPTEC_GRAF.salvar(graf[id], "geptec-admin-" + titulo.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""),
+    { titulo, fonte: "Painel do administrador · GEPTEC · IFAL Campus Batalha · " + new Date().toLocaleDateString("pt-BR") });
+  card.style.position = "relative"; card.appendChild(b);
+}
+
 const eixoY = (extra = {}) => ({ beginAtZero: true, grid: { color: css("--line") }, border: { display: false }, ticks: { precision: 0 }, ...extra });
 const eixoX = (extra = {}) => ({ grid: { display: false }, border: { color: css("--line") }, ...extra });
 const barra = (cor) => ({ backgroundColor: cor, borderRadius: 4, borderSkipped: "start", maxBarThickness: 34, categoryPercentage: .8, barPercentage: .9 });

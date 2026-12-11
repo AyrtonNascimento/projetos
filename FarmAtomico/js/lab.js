@@ -7,6 +7,7 @@ import { $, $$, esc, rico, api, msgErro, toast, estouro, celebrar, embed, embara
 import { animar } from "./anim.js";
 import { rodar, midiaHTML } from "./jogo.js";
 
+const MAPA3D = { atomismo: "democrito", dalton: "dalton", thomson: "thomson", catodicos: "thomson", rutherford: "rutherford", laminaouro: "rutherford", bohr: "bohr", chama: "bohr", particulas: "chadwick", numeros: "chadwick", isotopos: "chadwick", atual: "quantico" };
 let LAB = null;
 async function carregar(ctx){
   if (LAB) return LAB;
@@ -38,6 +39,7 @@ export async function montar(el, ctx, args){
   el.innerHTML = `
     <nav class="dica" aria-label="Caminho"><a href="#/laboratorio">Laboratório da Aura</a> › Eixo ${eixo.n}</nav>
     <header class="lab-cab"><span class="e-ic" aria-hidden="true">${eixo.ic}</span><div><p class="dica" style="margin:0">EIXO ${eixo.n} DE 12</p><h1 style="margin:0">${esc(eixo.nome)}</h1></div></header>
+    ${MAPA3D[id] ? `<a class="faixa-3d peq" href="#/jornada/${MAPA3D[id]}"><span class="f3-ic" aria-hidden="true">🧬</span><span><b>Ver em 3D, RA e RV</b><small>Retrato vivo do cientista, modelo 3D, experimento interativo e Química no dia a dia.</small></span><span class="f3-ir" aria-hidden="true">→</span></a>` : ""}
     <div class="grade2" style="margin-top:12px">
       <section class="painel texto-lab" aria-labelledby="lbExp"><h2 id="lbExp">📖 Explicação</h2>${(c.resumo || []).map(p => `<p>${rico(p)}</p>`).join("")}
         ${c.conceitos ? `<h3>Conceitos-chave</h3><div class="conceitos">${c.conceitos.map(k => `<span class="selo aura">${esc(k)}</span>`).join("")}</div>` : ""}
@@ -76,7 +78,7 @@ export async function montar(el, ctx, args){
       const e = m.tipo === "video" && embed(m.url), lib = m.libras_url && embed(m.libras_url);
       return `<article class="post"><h3>${m.tipo === "video" ? "🎬" : m.tipo === "texto" ? "📄" : "🔗"} ${esc(m.titulo)}</h3>
         ${m.legendado ? `<span class="selo ok">CC com legendas</span>` : ""}${m.libras_url ? `<span class="selo aura">🤟 Libras</span>` : ""}
-        ${e ? `<div class="video-ext"><iframe src="${esc(e)}" title="${esc(m.titulo)}" loading="lazy" allow="fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>` : m.url ? `<p><a href="${esc(m.url)}" target="_blank" rel="noopener">Abrir: ${esc(m.url)}</a></p>` : ""}
+        ${e ? `<div class="video-ext"><iframe src="${esc(e)}" title="${esc(m.titulo)}" loading="lazy" allow="fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe></div><div data-compartilhar data-compacta data-rotulo="Compartilhar o vídeo:" data-url="${esc(m.url)}" data-titulo="${esc(m.titulo)}" data-texto="🎬 ${esc(m.titulo)} (indicado no Farm Atômico · GEPTEC)"></div>` : m.url ? `<p><a href="${esc(m.url)}" target="_blank" rel="noopener">Abrir: ${esc(m.url)}</a></p>` : ""}
         ${m.texto ? `<p class="corpo">${esc(m.texto)}</p>` : ""}
         ${m.libras_url ? (lib ? `<details class="transcricao"><summary>🤟 Ver em Libras</summary><div class="video-ext"><iframe src="${esc(lib)}" title="${esc(m.titulo)} em Libras" loading="lazy" allow="fullscreen"></iframe></div></details>` : `<p><a href="${esc(m.libras_url)}" target="_blank" rel="noopener">🤟 Versão em Libras</a></p>`) : ""}
         <p class="dica">Indicado por ${esc(m.autor)} · ${esc(m.criado_em.split("-").reverse().join("/"))}</p></article>`;

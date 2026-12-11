@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script src="../graficos.js?v=2"></script>
 <style>
 .viz-root{
   color-scheme:light;
@@ -15,10 +16,10 @@
   --text-primary:#191919; --text-secondary:#5f6b7a; --navy:#0d3b66; --green:#1f8a3b;
   /* grupos (identidade): tons da paleta categórica validada */
   --g-amarelo:#f2a600; --g-vermelho:#ec4647; --g-verde:#008a17; --g-azul:#257de0;
-  /* formatos (identidade, sem repetir os tons dos grupos) */
-  --f-1:#6a4ce2; --f-2:#00b894; --f-3:#f47230; --f-4:#ee7fac;
+  /* formatos: paleta Ameixa (segura para daltonismo; ver ../graficos.js) */
+  --f-1:#522C5D; --f-2:#845162; --f-3:#E3B6B1; --f-4:#29104A;
   /* níveis (magnitude ordenada): um só tom, do claro ao escuro */
-  --seq-1:#a9cdf5; --seq-2:#5fa0ea; --seq-3:#257de0; --seq-4:#164f8f;
+  --seq-1:#E3B6B1; --seq-2:#B07A86; --seq-3:#6E3F66; --seq-4:#29104A;
   /* estado: reservado para acertou / errou */
   --good:#0aac23; --critical:#dc3c3d; --neutral:#b8c0cc;
 }
@@ -175,6 +176,32 @@ Chart.defaults.elements.line.borderWidth = 2;
 Chart.defaults.elements.point.radius = 4;
 Chart.defaults.elements.point.hoverRadius = 6;
 
+/* texturas nas barras/fatias, traço e marcador nas linhas (../graficos.js): legível sem cor e para daltônicos */
+function estilizar(cfg){
+  const g = window.GEPTEC_GRAF; if (!g || !cfg || !cfg.data) return cfg;
+  const ordem = new Map();
+  const tex = c => {
+    if (typeof c !== "string" || !/^#[0-9a-f]{6}$/i.test(c)) return c;
+    if (!ordem.has(c)) ordem.set(c, ordem.size);
+    return g.textura(c, g.TEXTURAS[ordem.get(c) % g.TEXTURAS.length]);
+  };
+  let temLinha = false;
+  (cfg.data.datasets || []).forEach((ds, i) => {
+    const t = ds.type || cfg.type;
+    if (t === "line" || t === "radar") {
+      temLinha = true;
+      if (ds.borderDash === undefined) ds.borderDash = g.TRACOS[i % g.TRACOS.length];
+      if (!ds.pointStyle) ds.pointStyle = g.MARCADORES[i % g.MARCADORES.length];
+    } else if (Array.isArray(ds.backgroundColor)) ds.backgroundColor = ds.backgroundColor.map(tex);
+    else ds.backgroundColor = tex(ds.backgroundColor);
+  });
+  if (temLinha) {
+    const o = cfg.options = cfg.options || {}, p = o.plugins = o.plugins || {}, l = p.legend = p.legend || {};
+    l.labels = { usePointStyle: true, pointStyleWidth: 28, ...(l.labels || {}) };
+  }
+  return cfg;
+}
+
 const graf = {}, cfgs = {};
 function grafico(id, cfg, vazio){
   if (graf[id]) { graf[id].destroy(); delete graf[id]; }
@@ -183,7 +210,7 @@ function grafico(id, cfg, vazio){
   box.querySelectorAll(".empty").forEach(e => e.remove());
   if (vazio){ cv.hidden = true; box.insertAdjacentHTML("beforeend", `<div class="empty">Sem dados para este filtro ainda.</div>`); return; }
   cv.hidden = false;
-  graf[id] = new Chart(cv, cfg);
+  graf[id] = new Chart(cv, estilizar(cfg));
 }
 const pctEixo = { min: 0, max: 100, ticks: { callback: v => v + "%" }, grid: { color: css("--line") } };
 const semGrade = { grid: { display: false } };

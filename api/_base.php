@@ -13,7 +13,7 @@ header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
 header('X-Content-Type-Options: nosniff');
 
-const SCHEMA_VERSAO = 9;
+const SCHEMA_VERSAO = 10;
 
 function responder(int $status, array $corpo): void {
     http_response_code($status);
@@ -152,6 +152,23 @@ function garantirEstrutura(PDO $pdo): void {
         dados LONGTEXT NOT NULL,
         atualizado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
         atualizado_por INT UNSIGNED NULL
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
+
+    // contador de acessos (sem dados pessoais: o visitante é um número aleatório do navegador, guardado só como hash)
+    $pdo->exec("CREATE TABLE IF NOT EXISTS site_visitas (
+        dia DATE NOT NULL,
+        pagina VARCHAR(80) NOT NULL,
+        visitante CHAR(32) NOT NULL,
+        views INT UNSIGNED NOT NULL DEFAULT 1,
+        PRIMARY KEY (dia, pagina, visitante),
+        INDEX idx_pagina (pagina, dia),
+        INDEX idx_visitante (visitante)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
+    $pdo->exec("CREATE TABLE IF NOT EXISTS site_online (
+        visitante CHAR(32) NOT NULL PRIMARY KEY,
+        pagina VARCHAR(80) NOT NULL,
+        visto_em DATETIME NOT NULL,
+        INDEX idx_visto (visto_em)
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
 
     // fotos da equipe (já reduzidas no navegador)

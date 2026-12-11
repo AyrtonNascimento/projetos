@@ -16,6 +16,9 @@ Estudante:
 - Atividades da turma.
 - Arena de Química ao vivo, nos modos individual, equipes ou cooperativo.
 - Laboratório da Aura, com 12 eixos: explicação, linha do tempo, animações com legenda, mídias e fixação.
+- **Jornada 3D dos Modelos Atômicos** (`#/jornada`): linha do tempo de Demócrito ao modelo quântico, com retrato "vivo" de cada cientista (movimento, luz e voz com legenda sincronizada), modelo em 3D, experimento interativo em 3D (divisão da matéria, reação de Dalton, tubo de raios catódicos, lâmina de ouro com zoom atômico, teste de chama com espectro, descoberta do nêutron e dupla fenda), desafio e avanço de cada modelo, Química no dia a dia, pergunta relâmpago, Passaporte Atômico e jogo "Quem disse?".
+- **Moléculas 3D** (`#/moleculas`): água, CO₂, O₂, metano, amônia, etanol e o cristal de NaCl.
+- **Realidade Aumentada** em toda cena 3D: WebXR com rastreamento (Android/Chrome com ARCore), AR Quick Look (iPhone/iPad, arquivo USDZ gerado na hora) e câmera sobreposta (qualquer celular). **Realidade Virtual**: óculos de celular (VR Box/Cardboard), visor WebXR (Quest, Pico) e tela inteira.
 - Fórum.
 - Conquistas, missões e ranking (opcional).
 - Central de Evolução, com 6 gráficos.
@@ -44,6 +47,9 @@ Acessibilidade:
 | `dados/questoes.json` | Banco auditado (gerado por `scripts/gerar-banco.mjs`) |
 | `dados/laboratorio.json` | Conteúdo dos 12 eixos |
 | `midia/` | Imagens e animações das questões |
+| `js/jornada.js`, `js/cenas.js`, `js/cena3d.js`, `dados/jornada.json` | Jornada 3D, cenas 3D e motor de RA/RV |
+| `lib/three/` | Three.js r170 (licença MIT) |
+| `img/cientistas/` | Retratos de domínio público (Wikimedia Commons); créditos em `dados/jornada.json` e na página de cada modelo. O de Demócrito é uma pintura de Ribera (1630): não existe retrato real dele. |
 | `originais/` | O jogo original (`FarmAtomico.HTML`) e as mídias, guardados sem alteração |
 | `../api/farm.php`, `farm-sala.php`, `farm-arquivo.php`, `_farm.php` | API PHP + MySQL |
 

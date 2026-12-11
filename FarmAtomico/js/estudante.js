@@ -4,7 +4,7 @@
    #/evolucao (Central de Evolução da Aura: 6 gráficos com dados reais) · #/autoavaliacao
    ========================================================= */
 import { $, $$, esc, num, api, msgErro, toast, avatar, NOMES_AVATAR, MODOS, tempoTxt, barras, confirmar } from "./util.js";
-import { carregarChart, criarConjunto, cartaoGrafico } from "./graficos.js";
+import { carregarChart, criarConjunto, cartaoGrafico } from "./graficos.js?v=20261211c";
 import { formAutoavaliacao, AUTO_PERGUNTAS } from "./jogo.js";
 
 export async function montar(el, ctx, args, nome){
