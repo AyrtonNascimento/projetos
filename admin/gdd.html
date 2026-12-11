@@ -60,7 +60,10 @@ table.mat td{text-align:center;font-weight:900;color:var(--green)}table.mat tbod
 @media(max-width:800px){.grid2,.grid3{grid-template-columns:minmax(0,1fr)}}
 .card-s,.persona{background:var(--surface-0);border-radius:12px;padding:12px 14px}
 .persona .av{font-size:2rem}.persona p{margin:4px 0}.persona small{color:var(--text-secondary);font-weight:700}
-.fig{margin:14px 0;text-align:center}
+.fig{margin:14px 0;text-align:center;position:relative}
+.fig>.salvar{position:absolute;top:6px;right:6px;font-size:.72rem;padding:2px 8px;background:rgba(255,255,255,.92)}
+.aviso{position:fixed;inset:0;z-index:60;background:rgba(10,31,61,.55);display:flex;align-items:center;justify-content:center;padding:16px}.aviso[hidden]{display:none}
+.aviso>div{background:#fff;border-radius:16px;padding:20px;max-width:420px;text-align:center}.aviso p{margin:6px 0 14px;font-weight:700}
 .fig svg{width:100%;height:auto;max-width:960px;background:#fbfcfe;border:1px solid var(--line);border-radius:12px}
 .fig figcaption{font-size:.82rem;color:var(--text-secondary);font-weight:700;margin-top:6px}
 svg .bx{stroke-width:2}svg .bx.a{fill:#e0ecff;stroke:#257de0}svg .bx.g{fill:#e8f5ec;stroke:#1f8a3b}svg .bx.y{fill:#fff4cc;stroke:#f2a600}svg .bx.r{fill:#fdecec;stroke:#dc3c3d}
@@ -124,7 +127,7 @@ details summary{cursor:pointer;font-weight:900;color:var(--navy);margin:10px 0}
 .err{margin-top:12px;background:#fdecec;border:2px solid #f3b1b1;border-radius:10px;padding:8px 10px;font-weight:700}
 /* impressão / PDF */
 @media print{
-  .barra,nav.toc,.login,.salvar{display:none!important}
+  .barra,nav.toc,.login,.salvar,.aviso{display:none!important}
   body{background:#fff}.lay{display:block;padding:0;max-width:none}
   main.doc section,.capa{box-shadow:none;border:0;padding:0 0 10px;break-inside:auto}
   section{break-before:page}.capa{break-after:page}
@@ -153,7 +156,8 @@ details summary{cursor:pointer;font-weight:900;color:var(--navy);margin:10px 0}
     <b>📘 GDD · Ecossistema GEPTEC</b><span class="sp"></span>
     <a class="btn" href="./">Painel</a>
     <a class="btn" href="../geptec/editar.html">Editor do site</a>
-    <button class="btn" type="button" id="bImprimir">🖨️ Imprimir / PDF</button>
+    <button class="btn" type="button" id="bWord">📝 Baixar Word</button>
+    <button class="btn" type="button" id="bPdf">📄 Baixar PDF</button>
     <button class="btn" type="button" id="bSair">Sair</button>
   </div>
   <div class="lay">
@@ -161,6 +165,7 @@ details summary{cursor:pointer;font-weight:900;color:var(--navy);margin:10px 0}
       <button class="btn" type="button" id="bToc" style="width:100%;margin-bottom:8px" aria-expanded="false">☰ Sumário</button>
       <div class="lista"><label for="tocBusca" class="sr" style="position:absolute;left:-9999px">Buscar no sumário</label><input id="tocBusca" type="search" placeholder="Buscar seção…"><div id="tocLinks"></div></div>
     </nav>
+    <div class="aviso" id="avisoPdf" hidden role="dialog" aria-modal="true" aria-labelledby="avPdfT"><div><b id="avPdfT" style="color:var(--navy);font-size:1.1rem">📄 Baixar o GDD em PDF</b><p>Na janela que vai abrir, em <b>Destino</b> (ou <b>Impressora</b>), escolha <b>“Salvar como PDF”</b> e clique em <b>Salvar</b>.</p><button class="btn" type="button" id="bPdfOk" style="background:var(--navy);color:#fff;border-color:var(--navy)">Entendi, abrir</button> <button class="btn" type="button" id="bPdfNao">Cancelar</button></div></div>
     <main class="doc" id="doc"><section><p>Carregando o documento…</p></section></main>
   </div>
 </div>
@@ -186,7 +191,10 @@ $("formLogin").onsubmit = async (e) => {
   abrir();
 };
 $("bSair").onclick = async () => { await chamar("logout.php", {}).catch(() => {}); location.reload(); };
-$("bImprimir").onclick = () => { document.querySelectorAll("main.doc details").forEach((d) => { d.open = true; }); setTimeout(() => print(), 300); };
+$("bPdf").onclick = () => { $("avisoPdf").hidden = false; $("bPdfOk").focus(); };
+$("bPdfNao").onclick = () => { $("avisoPdf").hidden = true; };
+$("bPdfOk").onclick = () => { $("avisoPdf").hidden = true; document.querySelectorAll("main.doc details").forEach((d) => { d.open = true; }); const t = document.title; document.title = "GDD-GEPTEC"; setTimeout(() => { print(); document.title = t; }, 300); };
+$("bWord").onclick = baixarWord;
 $("bToc").onclick = () => { const t = $("toc"), a = !t.classList.contains("aberta"); t.classList.toggle("aberta", a); $("bToc").setAttribute("aria-expanded", a); };
 
 /* ---------- gráficos ---------- */
@@ -255,6 +263,179 @@ async function graficosVivos() {
   else vazio("vivoSite", "O site ainda usa o conteúdo original (dados.js).");
 }
 
+/* ---------- figuras → imagem PNG, e GDD → Word ---------- */
+let vivos = Promise.resolve();
+const ESC = 2;
+const carregarImg = (url) => new Promise((ok, erro) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => erro(new Error("imagem")); i.src = url; });
+const paraDataUrl = (blob) => new Promise((ok) => { const r = new FileReader(); r.onload = () => ok(r.result); r.readAsDataURL(blob); });
+let fonteCss = null;
+async function fonteEmbutida() { // Nunito dentro da imagem (sem ela o desenho sai com outra letra)
+  if (fonteCss !== null) return fonteCss;
+  fonteCss = "";
+  try {
+    const css = await (await fetch("https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap")).text();
+    const cache = {};
+    for (const b of css.split("/*").filter((x) => /^\s*latin \*\//.test(x))) {
+      const u = (b.match(/url\(([^)]+)\)/) || [])[1]; if (!u) continue;
+      if (!cache[u]) cache[u] = await paraDataUrl(await (await fetch(u)).blob());
+      fonteCss += b.slice(b.indexOf("*/") + 2).replace(u, cache[u]);
+    }
+  } catch (e) { fonteCss = ""; }
+  return fonteCss;
+}
+const PROPS_SVG = ["fill", "fill-opacity", "stroke", "stroke-width", "stroke-dasharray", "stroke-linecap", "stroke-linejoin", "stroke-opacity", "opacity",
+  "font-family", "font-size", "font-weight", "font-style", "text-anchor", "dominant-baseline", "letter-spacing", "marker-start", "marker-end", "visibility", "display"];
+async function svgParaCanvas(svg) {
+  const vb = svg.viewBox.baseVal, w = vb && vb.width ? vb.width : svg.clientWidth, h = vb && vb.height ? vb.height : svg.clientHeight;
+  const cl = svg.cloneNode(true), orig = [svg, ...svg.querySelectorAll("*")], cop = [cl, ...cl.querySelectorAll("*")];
+  orig.forEach((el, i) => {
+    const cs = getComputedStyle(el);
+    cop[i].setAttribute("style", PROPS_SVG.map((p) => { const v = cs.getPropertyValue(p); return v ? `${p}:${v.replace(/url\((["']?)[^#)"']*#([^"')]+)\1\)/g, "url(#$2)")}` : ""; }).filter(Boolean).join(";"));
+  });
+  cl.setAttribute("xmlns", "http://www.w3.org/2000/svg"); cl.setAttribute("width", w); cl.setAttribute("height", h);
+  cl.removeAttribute("class");
+  const defs = document.createElementNS("http://www.w3.org/2000/svg", "defs");
+  document.querySelectorAll("marker").forEach((m) => defs.appendChild(m.cloneNode(true)));
+  const est = document.createElementNS("http://www.w3.org/2000/svg", "style"); est.textContent = await fonteEmbutida();
+  const fundo = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+  fundo.setAttribute("x", vb ? vb.x : 0); fundo.setAttribute("y", vb ? vb.y : 0); fundo.setAttribute("width", w); fundo.setAttribute("height", h); fundo.setAttribute("fill", "#fbfcfe");
+  cl.insertBefore(fundo, cl.firstChild); cl.insertBefore(defs, cl.firstChild); cl.insertBefore(est, cl.firstChild);
+  const img = await carregarImg("data:image/svg+xml;charset=utf-8," + encodeURIComponent(new XMLSerializer().serializeToString(cl)));
+  const cv = document.createElement("canvas"); cv.width = Math.round(w * ESC); cv.height = Math.round(h * ESC);
+  const g = cv.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, cv.width, cv.height); g.drawImage(img, 0, 0, cv.width, cv.height);
+  return cv;
+}
+async function htmlParaCanvas(el) { // desenhos feitos em HTML (wireframes)
+  const r = el.getBoundingClientRect(), w = Math.ceil(r.width), h = Math.ceil(r.height);
+  const cl = el.cloneNode(true), orig = [el, ...el.querySelectorAll("*")], cop = [cl, ...cl.querySelectorAll("*")];
+  orig.forEach((o, i) => { const cs = getComputedStyle(o); let t = ""; for (let k = 0; k < cs.length; k++) t += `${cs[k]}:${cs.getPropertyValue(cs[k])};`; cop[i].setAttribute("style", t); });
+  cl.style.margin = "0";
+  const txt = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><style>${await fonteEmbutida()}</style><foreignObject x="0" y="0" width="100%" height="100%">${new XMLSerializer().serializeToString(cl)}</foreignObject></svg>`;
+  const img = await carregarImg("data:image/svg+xml;charset=utf-8," + encodeURIComponent(txt));
+  const cv = document.createElement("canvas"); cv.width = w * ESC; cv.height = h * ESC;
+  const g = cv.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, cv.width, cv.height); g.drawImage(img, 0, 0, cv.width, cv.height);
+  cv.toDataURL(); // falha aqui se o navegador bloquear este tipo de desenho
+  return cv;
+}
+async function desenhoDaFigura(fig) {
+  const svg = fig.querySelector(":scope > svg");
+  if (svg) return svgParaCanvas(svg);
+  const alvo = [...fig.children].find((c) => c.tagName !== "FIGCAPTION" && !c.classList.contains("salvar"));
+  return alvo ? htmlParaCanvas(alvo) : null;
+}
+function comLegenda(cv, legenda) { // margem branca + legenda + fonte, como nos gráficos
+  const m = 24 * ESC, larg = Math.max(cv.width + 2 * m, 600 * ESC), fL = `700 ${13 * ESC}px Nunito, sans-serif`, fF = `600 ${11 * ESC}px Nunito, sans-serif`;
+  const med = document.createElement("canvas").getContext("2d"); med.font = fL;
+  const linhas = []; let lin = "";
+  String(legenda || "").split(/\s+/).filter(Boolean).forEach((p) => { const t = lin ? lin + " " + p : p; if (med.measureText(t).width > larg - 2 * m && lin) { linhas.push(lin); lin = p; } else lin = t; });
+  if (lin) linhas.push(lin);
+  const lh = 18 * ESC, out = document.createElement("canvas");
+  out.width = larg; out.height = cv.height + 2 * m + linhas.length * lh + 26 * ESC;
+  const g = out.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, out.width, out.height);
+  g.drawImage(cv, (larg - cv.width) / 2, m);
+  g.fillStyle = "#1f2937"; g.font = fL; g.textAlign = "center"; g.textBaseline = "top";
+  linhas.forEach((l, i) => g.fillText(l, larg / 2, cv.height + m + 10 * ESC + i * lh));
+  g.font = fF; g.globalAlpha = .7; g.textBaseline = "bottom"; g.fillText("GDD · GEPTEC · IFAL Campus Batalha · " + new Date().toLocaleDateString("pt-BR"), larg / 2, out.height - m / 2);
+  return out;
+}
+function baixarCanvas(cv, nome) {
+  cv.toBlob((b) => { if (!b) return; const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = nome + ".png"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }, "image/png");
+}
+const nomeArquivo = (t, i) => { const m = String(t || "").match(/Figura\s*(\d+)/i); return "gdd-figura-" + (m ? m[1] : i + 1); };
+function prepararFiguras() {
+  $("doc").querySelectorAll("figure.fig").forEach((fig, i) => {
+    if (fig.querySelector(":scope > .salvar")) return;
+    const leg = fig.querySelector("figcaption"), titulo = leg ? leg.textContent.trim() : "";
+    const b = document.createElement("button"); b.type = "button"; b.className = "btn salvar"; b.textContent = "⬇️ Salvar imagem";
+    b.setAttribute("aria-label", "Salvar como imagem PNG: " + (titulo || "figura " + (i + 1)));
+    b.onclick = async () => {
+      const t0 = b.textContent; b.disabled = true; b.textContent = "Gerando…";
+      try { const cv = await desenhoDaFigura(fig); if (!cv) throw 0; baixarCanvas(comLegenda(cv, titulo), nomeArquivo(titulo, i)); }
+      catch (e) { alert("Este navegador não conseguiu gerar a imagem desta figura. Tente no Chrome ou no Edge, ou use “Baixar PDF”."); }
+      b.disabled = false; b.textContent = t0;
+    };
+    fig.appendChild(b);
+  });
+}
+
+/* Word: documento .doc (MHTML) com as figuras e os gráficos como imagens; o Word abre e permite salvar como .docx */
+function b64Utf8(txt) { const by = new TextEncoder().encode(txt); let s = ""; for (let i = 0; i < by.length; i += 0x8000) s += String.fromCharCode.apply(null, by.subarray(i, i + 0x8000)); return btoa(s); }
+const quebrar76 = (b) => b.replace(/.{76}/g, "$&\r\n");
+async function baixarWord() {
+  const bt = $("bWord"), t0 = bt.textContent; bt.disabled = true; bt.textContent = "⏳ Gerando Word…";
+  try {
+    await vivos;
+    document.querySelectorAll("main.doc details").forEach((d) => { d.open = true; });
+    const orig = $("doc"); orig.querySelectorAll("img").forEach((im, i) => { im.dataset.wi = i; });
+    const doc = orig.cloneNode(true), partes = [];
+    const anexar = (dataUrl, largCss, alt, altCss) => {
+      const n = partes.length + 1, [cab, dados] = dataUrl.split(","), tipo = (cab.match(/data:([^;]+)/) || [])[1] || "image/png";
+      const loc = `file:///C:/gdd/img${n}.${tipo.split("/")[1] || "png"}`; partes.push({ loc, tipo, dados });
+      const img = document.createElement("img"); img.src = loc; img.alt = alt || "";
+      const w = Math.min(600, Math.round(largCss)), h = Math.round(altCss * w / largCss);
+      img.setAttribute("width", w); img.setAttribute("height", h); img.style.cssText = `width:${w}px;height:${h}px`; return img;
+    };
+    const figsO = orig.querySelectorAll("figure.fig"), figsC = doc.querySelectorAll("figure.fig");
+    for (let i = 0; i < figsO.length; i++) {
+      let cv = null; try { cv = await desenhoDaFigura(figsO[i]); } catch (e) { cv = null; }
+      if (!cv) continue;
+      const fc = figsC[i], leg = fc.querySelector("figcaption");
+      [...fc.children].forEach((c) => { if (c !== leg) c.remove(); });
+      fc.insertBefore(anexar(cv.toDataURL("image/png"), cv.width / ESC, leg ? leg.textContent : "", cv.height / ESC), leg);
+    }
+    const cvO = orig.querySelectorAll("canvas[data-graf]"), cvC = doc.querySelectorAll("canvas[data-graf]");
+    cvO.forEach((c, i) => {
+      const out = document.createElement("canvas"); out.width = c.width; out.height = c.height;
+      const g = out.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, out.width, out.height); g.drawImage(c, 0, 0);
+      const caixa = cvC[i].closest(".ch") || cvC[i], p = document.createElement("p"); p.style.textAlign = "center";
+      p.appendChild(anexar(out.toDataURL("image/png"), c.clientWidth || 600, c.getAttribute("aria-label"), c.clientHeight || 300));
+      caixa.replaceWith(p);
+    });
+    const imgsO = [...orig.querySelectorAll("img")];
+    for (const im of doc.querySelectorAll("img[data-wi]")) {
+      const o = imgsO[+im.dataset.wi];
+      try { const d = await paraDataUrl(await (await fetch(im.src)).blob()); const r = o ? o.getBoundingClientRect() : { width: 200, height: 70 }; im.replaceWith(anexar(d, r.width || 200, im.alt, r.height || 70)); }
+      catch (e) { im.remove(); }
+    }
+    doc.querySelectorAll(".salvar, button, svg, script").forEach((x) => x.remove());
+    doc.querySelectorAll("details").forEach((d) => { const s = d.querySelector("summary"); if (s) { const p = document.createElement("p"); p.innerHTML = "<b>" + s.innerHTML + "</b>"; s.replaceWith(p); } const div = document.createElement("div"); div.innerHTML = d.innerHTML; d.replaceWith(div); });
+    const trocar = (el, tag, cls) => { const n = document.createElement(tag); if (cls) n.className = cls; else if (el.className) n.className = el.className; n.innerHTML = el.innerHTML; el.replaceWith(n); return n; };
+    doc.querySelectorAll("dl").forEach((dl) => { // o Word desalinha <dl>: vira tabela de 2 colunas
+      const t = document.createElement("table"); t.className = "dl"; let tr = null;
+      [...dl.children].forEach((c) => { if (c.tagName === "DT") { tr = t.insertRow(); const th = document.createElement("th"); th.innerHTML = c.innerHTML; tr.appendChild(th); }
+        else if (c.tagName === "DD") { if (!tr || tr.cells.length > 1) { tr = t.insertRow(); tr.insertCell(); } tr.insertCell().innerHTML = c.innerHTML; } });
+      dl.replaceWith(t); });
+    doc.querySelectorAll("h2 > span").forEach((x) => { x.textContent = x.textContent.trim() + ". "; });
+    doc.querySelectorAll(".selos-g, .chips, .w-top").forEach((g) => [...g.children].slice(0, -1).forEach((c) => c.after(" · ")));
+    doc.querySelectorAll(".capa-meta b").forEach((b) => b.after(": "));
+    doc.querySelectorAll("figcaption").forEach((x) => trocar(x, "p", "leg"));
+    doc.querySelectorAll("figure").forEach((x) => { const n = trocar(x, "div", "figura"); n.setAttribute("align", "center"); });
+    doc.querySelectorAll("section,article,header,footer,aside,nav,main").forEach((x) => trocar(x, "div"));
+    doc.querySelectorAll("[style]").forEach((x) => { if (x.tagName !== "IMG") x.removeAttribute("style"); });
+    doc.querySelectorAll("img").forEach((im) => { const p = im.parentElement; if (p && p.classList.contains("figura")) { const q = document.createElement("p"); q.setAttribute("align", "center"); im.replaceWith(q); q.appendChild(im); } });
+    doc.querySelectorAll(".cores i").forEach((x) => x.remove());
+    const css = `@page WordSection1{size:21cm 29.7cm;margin:2cm 2cm 2cm 2cm}div.WordSection1{page:WordSection1}
+body{font-family:Calibri,Arial,sans-serif;font-size:11pt;color:#191919;line-height:1.35}
+h1{color:#0d3b66;font-size:22pt;text-align:center}h2{color:#0d3b66;font-size:16pt;border-bottom:2px solid #0d3b66;page-break-before:always;margin-top:0}
+h3{color:#0d3b66;font-size:13pt}h4{color:#0d3b66}p{margin:4pt 0 6pt}
+table{border-collapse:collapse;width:100%;margin:6pt 0}td,th{border:1px solid #c6cfdb;padding:3pt 5pt;font-size:9.5pt;vertical-align:top;text-align:left}thead th{background:#eef3fb;color:#0d3b66}
+div.figura{margin:10pt 0;text-align:center}p.leg{color:#5f6b7a;font-size:9pt;text-align:center;margin-bottom:10pt}.nota{color:#5f6b7a;font-size:9pt}td p,th p{margin:0}table.dl th{width:28%;background:#f6f9fd;color:#0d3b66;text-align:left}
+code{font-family:Consolas,monospace;font-size:9.5pt;background:#eef3fb}dt{font-weight:bold;color:#0d3b66;margin-top:4pt}dd{margin:0 0 4pt 12pt}
+.capa{text-align:center}.capa-sup{color:#1f8a3b;font-weight:bold;text-transform:uppercase}.lp,.chips span{font-weight:bold;color:#0d3b66}
+.kpi{border:1px solid #c6cfdb;padding:4pt;margin:2pt 0}.kpi b{font-size:14pt;color:#0d3b66}`;
+    const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>GDD – Ecossistema GEPTEC</title>
+<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom></w:WordDocument></xml><![endif]--><style>${css}</style></head>
+<body><div class="WordSection1">${doc.innerHTML}</div></body></html>`;
+    const B = "----=_GDD_GEPTEC_" + Date.now();
+    let mht = `MIME-Version: 1.0\r\nContent-Type: multipart/related; boundary="${B}"; type="text/html"\r\n\r\n--${B}\r\nContent-Type: text/html; charset="utf-8"\r\nContent-Transfer-Encoding: base64\r\nContent-Location: file:///C:/gdd/gdd.htm\r\n\r\n${quebrar76(b64Utf8(html))}\r\n`;
+    partes.forEach((p) => { mht += `\r\n--${B}\r\nContent-Type: ${p.tipo}\r\nContent-Transfer-Encoding: base64\r\nContent-Location: ${p.loc}\r\n\r\n${quebrar76(p.dados)}\r\n`; });
+    mht += `\r\n--${B}--\r\n`;
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([mht], { type: "application/msword" }));
+    a.download = "GDD-GEPTEC-" + new Date().toISOString().slice(0, 10) + ".doc"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 8000);
+  } catch (e) { alert("Não foi possível gerar o arquivo do Word: " + (e && e.message ? e.message : e)); }
+  bt.disabled = false; bt.textContent = t0;
+}
+
 /* ---------- sumário ---------- */
 function montarSumario() {
   const secs = [...document.querySelectorAll("main.doc section[id] > h2")];
@@ -275,7 +456,7 @@ async function abrir() {
     $("doc").innerHTML = `<section><p>Não foi possível carregar o GDD: ${(r && r.j.message) || "sem conexão"}.</p></section>`; return;
   }
   $("doc").innerHTML = r.j.html;
-  montarSumario(); graficosFixos(); graficosVivos();
+  montarSumario(); graficosFixos(); vivos = graficosVivos().catch(() => {}); prepararFiguras();
   if (location.hash) { const alvo = document.querySelector(location.hash); if (alvo) alvo.scrollIntoView(); }
 }
 (async () => {

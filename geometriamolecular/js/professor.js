@@ -37,7 +37,7 @@ export async function montar(el, ctx, params){
   } });
   let aba = params[0] || "geral", turmas = [];
   el.innerHTML = `
-  <div class="tit-linha"><h1>🧑‍🏫 Painel do professor</h1><p class="sub">Acompanhe a turma, crie atividades e conduza salas ao vivo.</p></div>
+  <div class="tit-linha"><h1>🧑‍🏫 Painel do professor</h1><p class="sub">Acompanhe a turma, crie atividades e conduza salas ao vivo.</p>${admin ? `<a class="btn" href="../admin/gdd.html" title="Documento de Design de Jogo (só administrador)">📘 GDD</a>` : ""}</div>
   <div class="abas-int" role="tablist">
     ${[["geral", "📊 Visão geral"], ["turmas", "🏫 Turmas"], ["atividades", "📝 Atividades"], ["salas", "👥 Salas"], ...(admin ? [["admin", "🛡️ Administração"]] : [])]
       .map(([k, t]) => `<button type="button" role="tab" data-aba="${k}" aria-selected="${k === aba}">${t}</button>`).join("")}

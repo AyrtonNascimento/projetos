@@ -50,6 +50,10 @@ img{max-width:100%}
 .tabs{display:flex;gap:.35rem;margin-left:auto;background:var(--white);border:2px solid var(--ink);border-radius:999px;padding:4px}
 .tab{border:0;background:transparent;color:var(--ink-2);font-weight:700;font-size:.92rem;padding:.55rem 1rem;border-radius:999px;display:flex;align-items:center;gap:.45rem;transition:.2s}
 .tab:hover{background:var(--paper-2)}
+a.tab{text-decoration:none}
+.gk-acts .gk-link{display:none!important} /* Acessos e Contato ficam na barra de abas */
+.tab{white-space:nowrap}
+@media (max-width:1120px){.tab .t-long{display:none}.tab .t-ext{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}a.tab{padding:.55rem .75rem}}
 .tab.active{background:var(--ink);color:#fff}
 .xp-pill{display:flex;align-items:center;gap:.6rem;background:var(--white);border:2px solid var(--ink);border-radius:999px;padding:.3rem .8rem .3rem .35rem;box-shadow:0 3px 0 var(--ink);cursor:pointer}
 .xp-ring{--p:0;width:36px;height:36px;border-radius:50%;background:conic-gradient(var(--sun) calc(var(--p)*1%),var(--paper-2) 0);display:grid;place-items:center;font-size:1.05rem}
@@ -380,6 +384,8 @@ footer{border-top:2px solid var(--ink);background:#fff;padding:1.2rem;text-align
   .tabs{order:3;width:100%;margin-left:0;justify-content:space-between}
   .tab{flex:1;justify-content:center;padding:.5rem .4rem;font-size:.8rem}
   .tab .t-long{display:none}
+  .tab .t-ext{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  a.tab{flex:0 0 auto;padding:.5rem .7rem}
   .xp-pill{margin-left:auto}
   .opts{grid-template-columns:1fr}
   .ladder{grid-template-columns:repeat(2,1fr)}
@@ -409,6 +415,8 @@ footer{border-top:2px solid var(--ink);background:#fff;padding:1.2rem;text-align
       <button class="tab active" data-tab="explorar" onclick="irPara('explorar')"><i class="fa-solid fa-magnifying-glass"></i> <span>Explorar</span></button>
       <button class="tab" data-tab="desafios" onclick="irPara('desafios')"><i class="fa-solid fa-puzzle-piece"></i> <span>Desafios</span></button>
       <button class="tab" data-tab="quiz" onclick="irPara('quiz')"><i class="fa-solid fa-people-group"></i> <span>Quiz<span class="t-long"> da Turma</span></span></button>
+      <a class="tab" href="../geptec/#acessos" title="Acessos"><i class="fa-solid fa-chart-column"></i> <span class="t-ext">Acessos</span></a>
+      <a class="tab" href="../geptec/contato.html" title="Contato"><i class="fa-solid fa-envelope"></i> <span class="t-ext">Contato</span></a>
     </nav>
     <button class="xp-pill" onclick="mostrarNivel()" title="Seu progresso">
       <div class="xp-ring" id="xpRing"><span id="xpIcon">🥼</span></div>
@@ -563,7 +571,7 @@ footer{border-top:2px solid var(--ink);background:#fff;padding:1.2rem;text-align
 <script src="../acessibilidade.js?v=2"></script>
 <script src="../contador.js?v=1" defer></script>
 <script src="../compartilhar.js?v=1" defer></script>
-<script src="../auth.js?v=5"></script>
+<script src="../auth.js?v=6"></script>
 <script src="geptec-kit.js?v=20261211b"></script>
 <script>
 /* =========================================================

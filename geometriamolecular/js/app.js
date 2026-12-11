@@ -88,7 +88,7 @@ const ROTAS = {
   salas: () => import("./salas.js?v=20261210g"),
   sala: () => import("./salas.js?v=20261210g"),
   estudante: () => import("./estudante.js"),
-  professor: () => import("./professor.js?v=20261211a")
+  professor: () => import("./professor.js?v=20261211b")
 };
 let atual = null, seqRota = 0;
 async function rotear(){
