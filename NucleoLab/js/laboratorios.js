@@ -61,7 +61,7 @@ function botaoPausa(bt, l, rotulo = "animação"){
 /* =========================================================
    01 · FUSÃO D–T
    ========================================================= */
-function simFusao(area, usar){
+function simFusao(area, usar, ctx){
   area.innerHTML = `
   <section class="painel sim" aria-labelledby="tFus">
     <span class="selo lar">Simulador 01 · Fusão nuclear controlada</span>
@@ -83,6 +83,7 @@ function simFusao(area, usar){
     <div class="ctrl"><span class="rot"><span>Produto triplo n·T·τ em relação ao critério de ignição (Lawson)</span><span class="val" id="oLaw"></span></span>
       <div class="progresso" role="progressbar" aria-labelledby="oLaw" aria-valuemin="0" aria-valuemax="100" id="pLaw"><i></i></div></div>
     <p id="fStatus"></p>
+    <div class="bloco" id="fV3"></div>
   </section>
 
   <section class="painel sim">
@@ -99,6 +100,9 @@ function simFusao(area, usar){
       "Em um reator de fusão há poucos gramas de combustível no plasma; a reação é contínua, controlada e se extingue sozinha se o confinamento falhar, e a energia é aproveitada como calor. Uma arma termonuclear libera energia de forma instantânea e descontrolada, com consequências humanitárias e ambientais devastadoras."}</p></div>
   </section>`;
 
+  function opc3(){ return { Tm: +$("#fT").value, n: +$("#fN").value, tau: +$("#fTau").value }; }
+  const v3 = visorLab(ctx, usar, $("#fV3"), { titulo: "Plasma de fusão no tokamak", construtor: "construirPlasma", opcoes: opc3,
+    texto: simples() ? "Os controles acima mudam o plasma 3D: mais quente, mais rápido e mais fusões. Use 🕶️ RA para pôr o tokamak na mesa e 🥽 RV para olhar de dentro." : "A cena 3D segue a temperatura, a densidade e o confinamento escolhidos acima: a taxa de fusões acompanha ⟨σv⟩, o hélio fica preso no campo e o nêutron escapa até a parede. Em RA e RV, ⏭ (ou um toque nos óculos) alterna entre plasma frio, operação e ignição." });
   const cv = $("#cvFus");
   let ctxCv = prepararCanvas(cv, 0.62, 230);
   const ro = new ResizeObserver(() => { ctxCv = prepararCanvas(cv, 0.62, 230); }); ro.observe(cv.parentElement);
@@ -109,6 +113,7 @@ function simFusao(area, usar){
   for (let i = 0; i < 26; i++) P.push(nova(i % 2 ? "T" : "D"));
 
   function calcular(){
+    if (v3.cena) v3.cena.ajustar(opc3());
     const Tm = +$("#fT").value;                  // milhões de K
     const TkeV = Tm * 1e6 / F.KEV_K;
     const n = +$("#fN").value * 1e20, tau = +$("#fTau").value;
@@ -185,13 +190,13 @@ function simFusao(area, usar){
   });
   botaoPausa($("#fPausa"), l);
   $("#fOuvir").onclick = () => ler(`Plasma a ${num(st.Tm)} milhões de kelvins. Reatividade ${cient(st.r.sv)} metros cúbicos por segundo. ${st.r.ignicao ? "Condição de ignição atingida." : "Abaixo da ignição."} Na animação, núcleos de deutério e trítio colidem; quando se fundem, saem um núcleo de hélio-4 e um nêutron rápido.`);
-  return { parar(){ l.parar(); ro.disconnect(); }, texto: calcular };
+  return { parar(){ l.parar(); ro.disconnect(); v3.parar(); }, texto: calcular };
 }
 
 /* =========================================================
    02 · FISSÃO E REAÇÃO EM CADEIA
    ========================================================= */
-function simFissao(area, usar){
+function simFissao(area, usar, ctx){
   area.innerHTML = `
   <section class="painel sim" aria-labelledby="tFis">
     <span class="selo lar">Simulador 02 · Fissão do urânio-235</span>
@@ -212,6 +217,7 @@ function simFissao(area, usar){
     </div>
     <div class="kpis" id="xRes" aria-live="polite"></div>
     <p id="xRegime" aria-live="polite"></p>
+    <div class="bloco" id="xV3"></div>
     <h3>Fissões em cada geração (a partir de 100 nêutrons)</h3>
     <div class="tela" style="background:#061224"><canvas id="cvGer" role="img" aria-label="Gráfico de barras das fissões por geração"></canvas></div>
     <p class="formula">Modelo didático: k = ν · p, com ν = 2,43 nêutrons por fissão e p = probabilidade de um nêutron causar nova fissão (depende do moderador, do enriquecimento e das barras; o restante escapa ou é absorvido). Energia: 200 MeV = 3,2 × 10⁻¹¹ J por fissão.</p>
@@ -230,6 +236,9 @@ function simFissao(area, usar){
       </tbody></table></div>
   </section>`;
 
+  function opc3(){ return { barras: +$("#xBar").value / 100, enr: +$("#xEnr").value, moderador: $("#xMod").checked }; }
+  const v3 = visorLab(ctx, usar, $("#xV3"), { titulo: "Reação em cadeia", construtor: "construirCadeia", opcoes: opc3,
+    texto: simples() ? "Os mesmos controles acima mexem no reator 3D: veja os nêutrons quebrando os núcleos e as barras descendo. Use 🕶️ RA para pôr o reator na mesa e 🥽 RV para entrar nele." : "A cena 3D segue as barras, o enriquecimento e o moderador escolhidos acima: cada nêutron causa nova fissão com probabilidade k/ν. Em RA e RV, ⏭ (ou um toque nos óculos) alterna entre crítico, supercrítico, SCRAM e sem moderador." });
   const cv = $("#cvFis"), cvG = $("#cvGer");
   let c1 = prepararCanvas(cv, 0.62, 230), c2 = prepararCanvas(cvG, 0.36, 170);
   const ro = new ResizeObserver(() => { c1 = prepararCanvas(cv, 0.62, 230); c2 = prepararCanvas(cvG, 0.36, 170); grafico(); }); ro.observe(cv.parentElement);
@@ -250,7 +259,7 @@ function simFissao(area, usar){
                   crit: ["crit", "Crítico (k = 1)", simples() ? "A reação fica constante: é assim que a usina funciona." : "Cada geração mantém o mesmo número de fissões: potência constante. É o regime normal de operação."],
                   super: ["super", "Supercrítico (k > 1)", simples() ? "A reação cresce a cada geração. Os operadores inserem as barras para controlar." : "O número de fissões cresce a cada geração. Em reatores, isso é corrigido em segundos pelas barras e pelo efeito de temperatura do moderador."] }[reg];
     $("#xRegime").innerHTML = `<span class="regime ${txt[0]}">${txt[1]}</span> ${esc(txt[2])}${!mod ? ` <b>Sem moderador, os nêutrons continuam rápidos e quase não fissionam o ²³⁵U: a reação não se sustenta.</b>` : ""}`;
-    grafico();
+    grafico(); if (v3.cena) v3.cena.ajustar(opc3());
   }
   function grafico(){
     const { g, w, h } = c2;
@@ -331,7 +340,7 @@ function simFissao(area, usar){
   botaoPausa($("#xPausa"), l);
   $("#xReinicia").onclick = reiniciar;
   $("#xOuvir").onclick = () => ler(`Fator de multiplicação ${num(k, 3)}. ${$("#xRegime").textContent} Na animação, núcleos de urânio em verde se dividem em dois fragmentos laranja e liberam nêutrons; as barras cinzas descem conforme a inserção.`);
-  return { parar(){ l.parar(); ro.disconnect(); }, texto: calcular };
+  return { parar(){ l.parar(); ro.disconnect(); v3.parar(); }, texto: calcular };
 }
 
 /* =========================================================
@@ -342,7 +351,7 @@ function unidadeTempo(h){
   const d = h / 24; if (d < 730) return `${num(d, 1)} dias`;
   return `${num(d / 365.25, d / 365.25 < 100 ? 1 : 0)} anos`;
 }
-function simRadio(area, usar){
+function simRadio(area, usar, ctx){
   area.innerHTML = `
   <section class="painel sim" aria-labelledby="tRad">
     <span class="selo lar">Simulador 03 · Decaimento radioativo</span>
@@ -372,10 +381,23 @@ function simRadio(area, usar){
     </div>
     <div id="rSvg"></div>
     <div class="blindagem" id="rBlind" aria-live="polite"></div>
+    <div class="bloco" id="rV3"></div>
     <div class="bloco"><h3>🛡️ Os três pilares da proteção radiológica</h3>
       <ul class="lista"><li><b>Tempo:</b> quanto menos tempo perto da fonte, menor a dose.</li><li><b>Distância:</b> a intensidade de uma fonte pontual cai com o quadrado da distância (dobrar a distância reduz a um quarto).</li><li><b>Blindagem:</b> o material certo entre você e a fonte.</li></ul></div>
   </section>`;
 
+  // blindagem em 3D, RA e RV (rad é declarado mais abaixo; opcoes só é lida depois)
+  const barr3 = { papel: true, aluminio: true, chumbo: true }, TIPOS3 = ["alfa", "beta", "gama"];
+  const todas3 = () => $("[data-bar3=todas]").getAttribute("aria-pressed") === "true";
+  const v3 = visorLab(ctx, usar, $("#rV3"), { titulo: "Blindagem α β γ", construtor: "construirBlindagem",
+    texto: simples() ? "Veja as partículas saindo da fonte e batendo nas barreiras. Tire uma barreira para ver até onde cada radiação chega. Use 🕶️ RA para pôr na mesa e 🥽 RV para ver com óculos de celular." : "A fonte emite a radiação escolhida acima e o detector conta o que atravessa. Tire ou recoloque cada barreira para comparar os alcances. Em RA e RV, ⏭ (ou um toque nos óculos) troca o tipo de radiação.",
+    extra: `<div class="btns" role="group" aria-label="Barreiras na cena 3D">${[["papel", "📄 Papel"], ["aluminio", "🥫 Alumínio"], ["chumbo", "🧱 Chumbo"]].map(([k, t]) => `<button type="button" class="btn peq" data-bar3="${k}" aria-pressed="true">${t}</button>`).join("")}<button type="button" class="btn peq" data-bar3="todas" aria-pressed="false">α β γ Todas juntas</button></div>`,
+    opcoes: () => ({ tipo: todas3() ? 3 : TIPOS3.indexOf(rad), barreiras: { ...barr3 } }) });
+  $$("[data-bar3]").forEach(b => b.onclick = () => {
+    const on = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", String(on)); usar();
+    if (b.dataset.bar3 === "todas") { if (v3.cena) v3.cena.irEtapa(on ? 3 : TIPOS3.indexOf(rad)); return; }
+    barr3[b.dataset.bar3] = on; if (v3.cena) v3.cena.barreira(b.dataset.bar3, on);
+  });
   const cvN = $("#cvNuc"), cvC = $("#cvCurva");
   let cN = prepararCanvas(cvN, 0.62, 220), cC = prepararCanvas(cvC, 0.42, 200);
   const ro = new ResizeObserver(() => { cN = prepararCanvas(cvN, 0.62, 220); cC = prepararCanvas(cvC, 0.42, 200); curva(); nucleos(); }); ro.observe(cvN.parentElement);
@@ -454,10 +476,11 @@ function simRadio(area, usar){
     $("#rBlind").innerHTML = [["papel", "📄 Folha de papel"], ["aluminio", "🥫 Placa de alumínio (3 mm)"], ["chumbo", "🧱 Chumbo ou concreto"]]
       .map(([k, t]) => `<div class="cartao ${B[k][0] ? "para" : "passa"}"><b>${t}</b>${B[k][0] ? "✅ " : "⚠️ "}${esc(B[k][1])}</div>`).join("");
     $$("[data-rad]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.rad === rad)));
+    if (v3.cena) { $("[data-bar3=todas]").setAttribute("aria-pressed", "false"); v3.cena.irEtapa(TIPOS3.indexOf(rad)); }
   }
   $$("[data-rad]").forEach(b => b.onclick = () => { rad = b.dataset.rad; blindagem(); usar(); });
   blindagem();
-  return { parar(){ ro.disconnect(); }, texto: calcular };
+  return { parar(){ ro.disconnect(); v3.parar(); }, texto: calcular };
 }
 
 /* =========================================================
@@ -551,6 +574,27 @@ function simUsina(area, usar, ctx){
   $$("#uP,#uEf,#uH,#uPerd,#uCasa,#uPes").forEach(i => i.addEventListener("input", () => { calcular(); usar(); }));
   calcular();
   return { parar(){ u3.parar(); }, texto(){ etapa(); calcular(); } };
+}
+/* visor 3D genérico de um laboratório (fusão, fissão, blindagem): palco + botões RA/RV.
+   A cena segue os controles do laboratório (opcoes()); RA e RV abrem com o estado atual. */
+function visorLab(ctx, usar, el, { titulo, texto, construtor, opcoes = () => ({}), extra = "" }){
+  const st = { palco: null, cena: null, parado: false };
+  el.innerHTML = `<h3>🥽 ${esc(titulo)} em 3D, RA e RV</h3><p class="muted">${texto}</p>${extra}<div class="palco-box" data-v="palco"></div><div data-v="barra"></div>`;
+  const semVisor = m => { const p = el.querySelector('[data-v="palco"]'); if (p) p.outerHTML = `<div class="sem3d"><p>${m}</p></div>`; };
+  (async () => {
+    if (!ctx || !ctx.simAtivo("visor-nuclear-xr")) return semVisor("O visor 3D está desativado pelo administrador no momento.");
+    const vv = new URL(import.meta.url).search, C3 = await import("./cena3d.js" + vv), X = await import("./xr.js" + vv);
+    if (st.parado) return;
+    if (!C3.suporta3D()) return semVisor("<b>Este aparelho ou navegador não exibe 3D (WebGL).</b> A animação 2D acima mostra o mesmo fenômeno.");
+    const construir = (o = {}) => X[construtor](C3, { tour: false, ...opcoes(), ...o });
+    st.palco = new C3.Palco(el.querySelector('[data-v="palco"]'), { rotuloAria: titulo });
+    st.cena = st.palco.mostrar(construir());
+    const barra = el.querySelector('[data-v="barra"]');
+    barra.innerHTML = C3.barraPalco({});
+    C3.ligarBarra(barra.querySelector(".palco-barra"), st.palco, { construir, titulo, descrever: () => ler(st.cena.descricao) });
+    barra.addEventListener("click", usar);
+  })().catch(e => { console.error(e); semVisor("Não foi possível carregar o visor 3D."); });
+  return { get cena(){ return st.cena; }, parar(){ st.parado = true; if (st.palco) st.palco.destruir(); } };
 }
 /* visor 3D da usina completa (mesmo motor da aba 3D · RA · RV), carregado só quando o laboratório abre */
 function visorUsina(ctx, usar){
