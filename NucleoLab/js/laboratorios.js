@@ -37,7 +37,7 @@ export async function montar(el, ctx, args){
     area.innerHTML = `<section class="painel"><h2>${atual.ic} ${atual.nome}</h2><p>Este laboratório está desativado pelo administrador no momento. Escolha outro acima.</p></section>`;
     return {};
   }
-  const sim = { fusao: simFusao, fissao: simFissao, radioatividade: simRadio, usina: simUsina }[atual.id](area, () => registrarUso(atual.slug));
+  const sim = { fusao: simFusao, fissao: simFissao, radioatividade: simRadio, usina: simUsina }[atual.id](area, () => registrarUso(atual.slug), ctx);
   return { desmontar(){ sim && sim.parar && sim.parar(); }, redesenhar(){ sim && sim.texto && sim.texto(); } };
 }
 
@@ -475,7 +475,7 @@ const ETAPAS = [
   { id: "rede", nome: "5. Subestação, rede e residências", etapa: "Distribuição da eletricidade",
     det: "Transformadores elevam a tensão para a transmissão a longa distância; perto das cidades, outras subestações a reduzem até chegar às casas." }
 ];
-function simUsina(area, usar){
+function simUsina(area, usar, ctx){
   area.innerHTML = `
   <section class="painel sim" aria-labelledby="tUs">
     <span class="selo lar">Simulador 04 · Usina nuclear virtual (PWR)</span>
@@ -484,6 +484,16 @@ function simUsina(area, usar){
     <div class="tela" style="padding:6px;overflow-x:auto"><div style="min-width:640px">${svgUsina()}</div></div><p class="dica">No celular, arraste o esquema para o lado.</p>
     <div class="bloco" id="uEtapa" aria-live="polite"></div>
     <div class="btns"><button type="button" class="btn peq" id="uOuvir">🔊 Ouvir o caminho da energia</button></div>
+  </section>
+  <section class="painel sim" aria-labelledby="tUs3">
+    <span class="selo">🥽 3D · RA · RV · Linha 4: tecnologias imersivas</span>
+    <h2 id="tUs3">A usina inteira em 3D, RA e RV</h2>
+    <p class="muted">${simples() ? "Veja todo o caminho: do núcleo do urânio até a luz acesa na tomada. O passeio anda sozinho. Toque 🕶️ RA para pôr a usina na mesa ou 🥽 RV para entrar nela com óculos de celular." : "O caminho completo da energia: fissão no núcleo do ²³⁵U, reator, gerador de vapor, turbina e gerador, condensador, transformador, linhas de transmissão, poste e tomada. O passeio guiado avança a cada 8 s; os botões abaixo (ou as partes do esquema acima) levam a câmera direto a uma etapa. 🕶️ RA coloca a maquete sobre a mesa; 🥽 RV abre em óculos de celular ou visor WebXR, onde um toque ou o gatilho do controle passa para a próxima parte."}</p>
+    <div class="btns" id="u3dEtapas" role="group" aria-label="Ir para uma parte da usina em 3D"></div>
+    <div class="palco-box alto" id="u3d"></div>
+    <div id="u3dBarra"></div>
+    <p class="bloco" id="u3dTxt" style="margin-top:6px"></p>
+    <p class="formula">Maquete didática, fora de escala: a lupa acima da contenção amplia um único núcleo de urânio; numa usina real há trilhões de fissões por segundo em cada vareta.</p>
   </section>
   <section class="painel sim" aria-labelledby="tUs2">
     <h2 id="tUs2">Balanço de energia em kWh</h2>
@@ -508,8 +518,9 @@ function simUsina(area, usar){
     $("#uEtapa").innerHTML = `<span class="selo">${esc(e.etapa)}</span><h3 style="margin-top:6px">${esc(e.nome)}</h3><p>${esc(e.det)}</p>`;
     $$(".usina-svg .etapa").forEach(g => g.setAttribute("aria-pressed", String(g.dataset.e === sel)));
   }
+  const u3 = visorUsina(ctx, usar);
   $$(".usina-svg .etapa").forEach(g => {
-    const ir = () => { sel = g.dataset.e; etapa(); usar(); };
+    const ir = () => { sel = g.dataset.e; etapa(); usar(); u3.ir(sel); };
     g.addEventListener("click", ir);
     g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); ir(); } });
   });
@@ -539,7 +550,60 @@ function simUsina(area, usar){
   }
   $$("#uP,#uEf,#uH,#uPerd,#uCasa,#uPes").forEach(i => i.addEventListener("input", () => { calcular(); usar(); }));
   calcular();
-  return { parar(){}, texto(){ etapa(); calcular(); } };
+  return { parar(){ u3.parar(); }, texto(){ etapa(); calcular(); } };
+}
+/* visor 3D da usina completa (mesmo motor da aba 3D · RA · RV), carregado só quando o laboratório abre */
+function visorUsina(ctx, usar){
+  let palco = null, cena = null, parado = false, anim = 0, pendente = null;
+  const caixa = $("#u3d"), txt = $("#u3dTxt"), nav = $("#u3dEtapas");
+  const semVisor = m => { caixa.outerHTML = `<div class="sem3d"><p>${m}</p></div>`; nav.remove(); txt.remove(); };
+  /* leva a câmera até a parte escolhida (instantâneo com "menos movimento") */
+  function focar(e){
+    if (!palco) return;
+    const C = palco.controles, alvo = e ? e.mundo : [0, 1.2, 0];
+    const d = e ? e.dist : 21, fim = e ? [alvo[0] + d * 0.35, alvo[1] + d * 0.45, alvo[2] + d * 0.85] : [0, 8, 21];
+    const a0 = C.target.clone(), c0 = palco.camera.position.clone(), t0 = performance.now(), dur = semMovimento() ? 0 : 800;
+    cancelAnimationFrame(anim);
+    const passo = agora => {
+      const k = dur ? Math.min(1, (agora - t0) / dur) : 1, s = k * k * (3 - 2 * k);
+      C.target.set(a0.x + (alvo[0] - a0.x) * s, a0.y + (alvo[1] - a0.y) * s, a0.z + (alvo[2] - a0.z) * s);
+      palco.camera.position.set(c0.x + (fim[0] - c0.x) * s, c0.y + (fim[1] - c0.y) * s, c0.z + (fim[2] - c0.z) * s);
+      if (k < 1) anim = requestAnimationFrame(passo);
+    };
+    anim = requestAnimationFrame(passo);
+  }
+  function mostrarEtapa(i, e){
+    $$("[data-u3]", nav).forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.u3 === i)));
+    txt.innerHTML = `<b>${esc(e.curto)} · ${esc(e.titulo)}.</b> ${esc(e.texto)}`;
+  }
+  function ir(i){ if (!cena) { pendente = i; return; } cena.irEtapa(i, true); focar(cena.etapas[i]); }
+  (async () => {
+    if (!ctx || !ctx.simAtivo("visor-nuclear-xr")) return semVisor("O visor 3D está desativado pelo administrador no momento.");
+    const vv = new URL(import.meta.url).search, C3 = await import("./cena3d.js" + vv), X = await import("./xr.js" + vv);
+    if (parado) return;
+    if (!C3.suporta3D()) return semVisor("<b>Este aparelho ou navegador não exibe 3D (WebGL).</b> O esquema e o texto acima mostram o mesmo caminho da energia.");
+    nav.innerHTML = X.ETAPAS_USINA.map((e, i) => `<button type="button" class="btn peq" data-u3="${i}" aria-pressed="false">${esc(e.curto)}</button>`).join("")
+      + `<button type="button" class="btn peq" data-u3="geral">🔭 Visão geral</button>`;
+    const construir = (o = {}) => X.construirUsina(C3, o);
+    palco = new C3.Palco(caixa, { rotuloAria: "Usina nuclear em 3D, do núcleo do átomo à tomada" });
+    cena = palco.mostrar(construir());
+    cena.aoMudar = mostrarEtapa; mostrarEtapa(cena.etapaAtual, X.ETAPAS_USINA[cena.etapaAtual]);
+    $("#u3dBarra").innerHTML = C3.barraPalco({});
+    C3.ligarBarra($("#u3dBarra .palco-barra"), palco, { construir, titulo: "Do núcleo do átomo à tomada", descrever: () => ler(X.ETAPAS_USINA.map(e => `${e.titulo}. ${e.texto}`).join(" ")) });
+    $("#u3dBarra").addEventListener("click", usar);
+    nav.addEventListener("click", ev => {
+      const b = ev.target.closest("[data-u3]"); if (!b) return;
+      usar();
+      if (b.dataset.u3 === "geral") return focar(null);
+      ir(+b.dataset.u3);
+    });
+    if (pendente !== null) ir(pendente);
+  })().catch(e => { console.error(e); semVisor("Não foi possível carregar o visor 3D."); });
+  const MAPA = { reator: 1, vapor: 2, turbina: 3, condensador: 4, rede: 5 };
+  return {
+    ir(id){ ir(MAPA[id] ?? 1); },
+    parar(){ parado = true; cancelAnimationFrame(anim); if (palco) palco.destruir(); }
+  };
 }
 function svgUsina(){
   const caixa = (id, x, y, w, h, cor, t1, t2) => `<g class="etapa" data-e="${id}" tabindex="0" role="button" aria-label="${esc(t1)}">

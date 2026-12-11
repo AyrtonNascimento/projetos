@@ -6,7 +6,7 @@
    Uso:
      <div id="gkBar"></div>   (onde a faixa com as logos deve aparecer)
      <script src="geptec-kit.js"></script>
-     GEPTEC.init({ jogo, cor, linhas:[[1,"Nome da linha"],...], regras:{...}, itens:[...], stats:()=>[[rótulo,valor]], detalhe:()=>texto,
+     GEPTEC.init({ jogo, cor, semLinksTopo (true = sem Acessos/Contato na faixa), linhas:[[1,"Nome da linha"],...], regras:{...}, itens:[...], stats:()=>[[rótulo,valor]], detalhe:()=>texto,
                    respostas:()=>["resposta 1", "resposta 2", ...] })   // respostas: lista do que o aluno respondeu, vai no e-mail
    Login obrigatório: ../auth.js. A autoavaliação vai para ../api/autoavaliacao.php
    (grava no banco para o painel do admin e manda e-mail via PHPMailer). O destinatário e a
@@ -131,8 +131,8 @@ function montar(){
       <div class="gk-txt"><b>${esc(C.subtitulo || "Projeto de ensino")}</b>GEPTEC · IFAL Campus Batalha${linhasHtml()}</div>
       <img src="img/geptec-horizontal.png" alt="GEPTEC – Grupo de Estudos e Pesquisas em Tecnologia, Educação e Ciência">
       <div class="gk-acts">
-        <a class="gk-link" href="../geptec/#acessos">Acessos</a>
-        <a class="gk-link" href="../geptec/contato.html">Contato</a>
+        ${C.semLinksTopo ? "" : `<a class="gk-link" href="../geptec/#acessos">Acessos</a>
+        <a class="gk-link" href="../geptec/contato.html">Contato</a>`}
         <button type="button" class="gk-btn" id="gkBtnRegras">📜 ${esc(C.regras.rotuloBotao || "Regras")}</button>
         <button type="button" class="gk-btn fill" id="gkBtnAuto">📝 Autoavaliação</button>
       </div>`;

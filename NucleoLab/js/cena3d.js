@@ -262,6 +262,8 @@ function sessao(modo, construir, titulo){
   const DOE = window.DeviceOrientationEvent;
   const pPerm = usaGiro && DOE && typeof DOE.requestPermission === "function" ? DOE.requestPermission().catch(() => "denied") : Promise.resolve("granted");
   const pCam = camera ? navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: "environment" } }, audio: false }) : null;
+  const conteudo = construir({});
+  const etapas = typeof conteudo.irEtapa === "function";
 
   const ov = document.createElement("div");
   ov.className = "imv" + (estereo ? " estereo" : "") + (camera ? " com-camera" : "");
@@ -272,10 +274,10 @@ function sessao(modo, construir, titulo){
     ${estereo ? `<div class="imv-div" aria-hidden="true"></div>` : ""}
     <p class="imv-selo">${esc(nomeModo)} · ${esc(titulo)}</p>
     <p class="imv-msg" role="status"></p>
-    ${xrAR || camera ? `<div class="imv-bot">
+    ${xrAR || camera || (etapas && modo === "tela") ? `<div class="imv-bot">
       <button type="button" data-x="girarE" aria-label="Girar para a esquerda">⟲</button><button type="button" data-x="girarD" aria-label="Girar para a direita">⟳</button>
       <button type="button" data-x="menor" aria-label="Diminuir">−</button><button type="button" data-x="maior" aria-label="Aumentar">+</button>
-      ${xrAR ? `<button type="button" data-x="mover">Mover</button>` : ""}<button type="button" data-x="pausa">⏸</button></div>` : ""}`;
+      ${xrAR ? `<button type="button" data-x="mover">Mover</button>` : ""}<button type="button" data-x="pausa">⏸</button>${etapas ? `<button type="button" data-x="prox" aria-label="Próxima parte">⏭ Próxima</button>` : ""}</div>` : ""}`;
   document.body.appendChild(ov);
   ov.addEventListener("beforexrselect", e => e.preventDefault());
   const msg = (t, ms = 3500) => { const m = ov.querySelector(".imv-msg"); m.textContent = t; m.classList.add("vis"); clearTimeout(msg.t); if (ms) msg.t = setTimeout(() => m.classList.remove("vis"), ms); };
@@ -291,7 +293,7 @@ function sessao(modo, construir, titulo){
   cena.environment = ambiente(renderer); luzes(cena);
   if (!xrAR && !camera) { cena.background = new THREE.Color(0x071326); cena.add(estrelas(900, 80)); const grade = new THREE.GridHelper(60, 60, 0x1f4675, 0x0f2240); grade.position.y = xrVR ? 0 : -5; cena.add(grade); }
 
-  const conteudo = construir({});
+  if (etapas) conteudo.aoMudar = (i, e) => { if (!estereo) msg(`${e.titulo}: ${e.texto}`, 7000); };
   const r = conteudo.raio || 4;
   const suporte = new THREE.Group(), pivo = new THREE.Group(); suporte.add(pivo); pivo.add(conteudo.grupo); cena.add(suporte);
   let escala = 1;
@@ -319,7 +321,15 @@ function sessao(modo, construir, titulo){
   const cv = renderer.domElement;
   cv.addEventListener("pointerdown", e => { arr = { x: e.clientX, y: e.clientY, rx: pivo.rotation.x, ry: pivo.rotation.y }; });
   cv.addEventListener("pointermove", e => { if (!arr) return; pivo.rotation.y = arr.ry + (e.clientX - arr.x) * 0.01; pivo.rotation.x = arr.rx + (e.clientY - arr.y) * 0.01; });
-  cv.addEventListener("pointerup", () => { arr = null; const ag = performance.now(); if (ag - ultimoToque < 320) { recentrar(); msg("Modelo centralizado"); } ultimoToque = ag; });
+  let toqueSimples = 0;
+  cv.addEventListener("pointerup", e => {
+    const parado = arr && Math.hypot(e.clientX - arr.x, e.clientY - arr.y) < 10; arr = null; const ag = performance.now();
+    clearTimeout(toqueSimples);
+    if (ag - ultimoToque < 320) { recentrar(); msg("Modelo centralizado"); ultimoToque = 0; return; }
+    ultimoToque = ag;
+    // óculos de celular: um toque (ou o botão do Cardboard) avança a parte do passeio
+    if (etapas && estereo && parado) toqueSimples = setTimeout(() => conteudo.irEtapa(conteudo.etapaAtual + 1), 340);
+  });
   const tecla = e => { if (e.key === "Escape") sair(); if (e.key === "r" || e.key === "R") recentrar(); if (e.key === " ") { e.preventDefault(); pausa = !pausa; } };
   document.addEventListener("keydown", tecla);
 
@@ -331,6 +341,7 @@ function sessao(modo, construir, titulo){
     if (x === "maior") { escala *= 1.25; suporte.scale.setScalar(escala); }
     if (x === "menor") { escala /= 1.25; suporte.scale.setScalar(escala); }
     if (x === "pausa") { pausa = !pausa; b.textContent = pausa ? "▶" : "⏸"; }
+    if (x === "prox") conteudo.irEtapa(conteudo.etapaAtual + 1);
     if (x === "mover") { posicionar = true; msg("Aponte para outro lugar e toque para colocar.", 0); }
   });
 
@@ -379,16 +390,20 @@ function sessao(modo, construir, titulo){
         anel.matrixAutoUpdate = false; anel.visible = false; cena.add(anel);
         const ctrl = renderer.xr.getController(0);
         ctrl.addEventListener("select", () => {
-          if (!anel.visible || !posicionar) return;
+          if (!posicionar) { if (etapas) conteudo.irEtapa(conteudo.etapaAtual + 1); return; }
+          if (!anel.visible) return;
           const p = new THREE.Vector3(); anel.matrix.decompose(p, new THREE.Quaternion(), new THREE.Vector3());
           suporte.position.copy(p).add(new THREE.Vector3(0, 0.16, 0)); suporte.visible = true; posicionar = false; anel.visible = false;
           msg("Ande em volta do modelo. Use os botões para girar ou mudar o tamanho.");
         });
         cena.add(ctrl);
         msg("Aponte para a mesa ou o chão e mova o celular devagar. Quando o anel verde aparecer, toque para colocar o modelo.", 0);
-      } else msg("Olhe em volta. O modelo está na sua frente.");
+      } else {
+        msg(etapas ? "Olhe em volta. Aperte o gatilho do controle para ir à próxima parte." : "Olhe em volta. O modelo está na sua frente.");
+        if (etapas) { const c0 = renderer.xr.getController(0); c0.addEventListener("select", () => conteudo.irEtapa(conteudo.etapaAtual + 1)); cena.add(c0); }
+      }
     }).catch(e => { toast("Não foi possível abrir o modo imersivo: " + esc(e.message || e), "erro"); sair(); });
-  } else msg(estereo ? "Encaixe o celular na caixa. Dois toques recentralizam." : "Mova o celular ou arraste. Dois toques recentralizam.");
+  } else msg(estereo ? "Encaixe o celular na caixa. Dois toques recentralizam." : "Mova o celular ou arraste. Dois toques recentralizam." + (etapas ? " ⏭ mostra a próxima parte." : ""));
   renderer.setAnimationLoop(quadro);
 
   const aoSairTela = () => { if (!document.fullscreenElement && !document.webkitFullscreenElement && estereo) sair(); };
@@ -400,6 +415,7 @@ function sessao(modo, construir, titulo){
     if (saiu) return; saiu = true;
     window.removeEventListener("deviceorientation", aoGiro); window.removeEventListener("resize", redim); document.removeEventListener("keydown", tecla);
     document.removeEventListener("fullscreenchange", aoSairTela); document.removeEventListener("webkitfullscreenchange", aoSairTela);
+    clearTimeout(toqueSimples); if (etapas) conteudo.aoMudar = null;
     if (sessaoXR) sessaoXR.end().catch(() => {});
     try { if (fonteHit) fonteHit.cancel(); } catch (e) { /* nada */ }
     if (stream) stream.getTracks().forEach(tr => tr.stop());
