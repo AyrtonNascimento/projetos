@@ -26,7 +26,7 @@ export async function montar(el, ctx, args){
   const admin = ctx.S.papel === "admin";
   el.innerHTML = `<div class="tit-linha"><h1>🧑‍🏫 Painel do professor</h1></div>
     <nav class="btns nao-imprimir" aria-label="Seções do painel do professor">${ABAS.filter(([k]) => k !== "aprovacoes" || admin).map(([k, n]) => `<a class="btn peq ${k === aba ? "pri" : ""}" href="#/professor${k ? "/" + k : ""}" ${k === aba ? 'aria-current="page"' : ""}>${n}</a>`).join("")}
-      <a class="btn peq" href="#/arena">🏟️ Arena</a>${admin ? `<a class="btn peq" href="../admin/gdd.html" title="Documento de Design de Jogo (só administrador)">📘 GDD</a>` : ""}</nav><div id="pfCorpo"></div>`;
+      <a class="btn peq" href="#/arena">🏟️ Arena</a>${admin ? `<a class="btn peq" href="../admin/gdd.html?p=farm" title="Documento de Design de Jogo (só administrador)">📘 GDD</a>` : ""}</nav><div id="pfCorpo"></div>`;
   const box = $("#pfCorpo", el);
   const S = { turmas: [] };
   try { S.turmas = (await api("turmas")).turmas; } catch (e) { msgErro(e); }

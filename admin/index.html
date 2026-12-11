@@ -52,6 +52,7 @@ button,select,input{font-family:inherit}
 .salvar-png{position:absolute;top:10px;right:10px;border:2px solid var(--line);background:#fff;color:var(--navy);border-radius:9px;padding:3px 8px;font-weight:800;font-size:.75rem;cursor:pointer}
 .salvar-png:hover{border-color:var(--navy)}.card:has(.salvar-png) h2{padding-right:120px}
 .card p.d{margin:0 0 10px;font-size:.8rem;color:var(--text-secondary);font-weight:700}
+.gdd-lista{display:flex;flex-wrap:wrap;gap:8px}.gdd-lista .btn{text-decoration:none}.gdd-lista .btn.pri{background:var(--navy);color:#fff;border-color:var(--navy)}
 .c12{grid-column:span 12}.c8{grid-column:span 8}.c6{grid-column:span 6}.c4{grid-column:span 4}
 @media(max-width:1000px){.c8,.c6,.c4{grid-column:span 12}}
 @media(max-width:600px){.wrap{padding:10px}.inst{padding:8px 12px}.inst img{height:44px}.bar{gap:8px}.bar select,.bar input[type=search]{flex:1 1 140px;min-width:0;max-width:100%}.kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.kpi{padding:10px 12px}.kpi b{font-size:1.6rem}.card{padding:12px}.tbl{max-height:70vh}}
@@ -139,6 +140,12 @@ tr.novo{animation:flash 3s ease-out}
     <a class="btn" href="gdd.html">📘 GDD</a>
     <button class="btn" id="bSair" type="button">Sair</button>
   </div>
+
+  <section class="card gdds" aria-labelledby="tGdds" style="margin-bottom:14px">
+    <h2 id="tGdds" style="margin:0 0 4px">📘 Documentos de Design de Jogo (GDD)</h2>
+    <p class="d" style="margin:0 0 10px">Só o administrador vê. O geral descreve o ecossistema; cada jogo tem o seu. Em todos: figuras em imagem, Word e PDF.</p>
+    <div class="gdd-lista"><a class="btn pri" href="gdd.html?p=geral">📘 Geral – Ecossistema GEPTEC</a><a class="btn" href="gdd.html?p=roleta">🎡 Roleta Pauling</a><a class="btn" href="gdd.html?p=labquim">⚗️ LABQUIM</a><a class="btn" href="gdd.html?p=auraorganica">🧪 Aura Orgânica</a><a class="btn" href="gdd.html?p=geomol">🕶️ GeoMol Quest</a><a class="btn" href="gdd.html?p=dadospauling">🎲 Dados Pauling</a><a class="btn" href="gdd.html?p=farm">⚛️ Farm Atômico</a><a class="btn" href="gdd.html?p=nucleo">☢️ NUCLEO LAB</a><a class="btn" href="gdd.html?p=probabilidade">🎰 Roleta da Probabilidade</a></div>
+  </section>
 
   <section class="kpis" aria-label="Resumo">
     <div class="kpi"><span>Autoavaliações</span><b id="kAval">–</b><small id="kAvalS"></small></div>

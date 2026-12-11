@@ -534,12 +534,13 @@
     <li><b>NUCLEO LAB</b> – Administração: pedidos de professor (pendente/aprovado/recusado), ligar e desligar simuladores, números gerais e trilha de auditoria (quem fez o quê).</li>
   </ul>
   <h3>12.5 Este GDD (<code>admin/gdd.html</code>)</h3>
-  <p>O conteúdo fica em <code>api/_gdd.html</code>, bloqueado ao público, e só é entregue por <code>api/admin-gdd.php</code> depois de conferir a conta de administrador. A página tem sumário lateral, gráficos (estáticos e ao vivo) os botões <b>📝 Baixar Word</b> (documento com todas as figuras e gráficos como imagens) e <b>📄 Baixar PDF</b> (pela janela de impressão: “Salvar como PDF”), e cada figura e gráfico tem o botão <b>⬇️ Salvar imagem</b> (PNG em alta resolução, com legenda).</p>
+  <p>O GDD geral fica em <code>api/_gdd.html</code> e o de cada jogo em <code>api/_gdd-&lt;jogo&gt;.html</code> (gerados por <code>api/_gdd_gerar.mjs</code>), todos bloqueados ao público, e só é entregue por <code>api/admin-gdd.php</code> depois de conferir a conta de administrador. A página tem sumário lateral, gráficos (estáticos e ao vivo) os botões <b>📝 Baixar Word</b> (documento com todas as figuras e gráficos como imagens) e <b>📄 Baixar PDF</b> (pela janela de impressão: “Salvar como PDF”), e cada figura e gráfico tem o botão <b>⬇️ Salvar imagem</b> (PNG em alta resolução, com legenda).</p>
 </section>
 
 <!-- ===================================================== 13 -->
 <section id="s13">
   <h2><span>13</span>Fichas dos jogos</h2>
+  <p class="nota">Cada jogo tem também um <b>GDD próprio</b>, mais detalhado (ciclo de jogo, mapa de telas, botões, regras, dados, pedagogia, acessibilidade, tecnologia, API e banco). Escolha no seletor do topo desta página ou na lista do painel do administrador.</p>
   <h3>Recursos por jogo</h3>
   <div class="tbl-wrap"><table class="t mat"><thead><tr><th>Recurso</th><th>🎡 Roleta Pauling</th><th>⚗️ LABQUIM</th><th>🧪 Aura</th><th>🕶️ GeoMol</th><th>🎲 Dados</th><th>⚛️ Farm</th><th>☢️ NUCLEO</th><th>🎰 Roleta Prob.</th></tr></thead><tbody>
     <tr><th>Conta GEPTEC + ♿</th><td>●</td><td>●</td><td>●</td><td>●</td><td>●</td><td>●</td><td>●</td><td>●</td></tr>
@@ -578,7 +579,7 @@
       <dt>Objetivos</dt><dd>Reconhecer vidrarias e equipamentos; saber para que servem; diferenciar volumétricas de aproximadas; saber o que vai ao fogo; segurança; escolher materiais para um experimento.</dd>
       <dt>Mecânicas</dt><dd><b>Explorar</b>: ficha, foto, imagem 2D e vídeo de cada material, com previsão “vai ao fogo?” antes de ler. <b>Desafios</b>: Monte a Bancada (materiais certos para situações reais), Escada da Precisão (ordenar do menos ao mais preciso), Vai ao Fogo? (10 rodadas rápidas, recorde). <b>Quiz da Turma</b>: na lousa ou em sala ao vivo, individual ou em dupla, pódio dos grupos.</dd>
       <dt>Progressão</dt><dd>Material novo +2 · previsão certa +5 · missão de bancada +15 · Escada +20 · recorde +2 por acerto; níveis de 🥼 Calouro(a) a 🏆 Cientista-Chefe.</dd>
-      <dt>Mídia</dt><dd>Fotos reais (JPG), imagens 2D e vídeos MP4 de dezenas de materiais (almofariz, balança analítica, balões, béquer, bico de Bunsen, bureta, cadinho, centrífuga, dessecador, erlenmeyer, estufa, funis…).</dd>
+      <dt>Mídia</dt><dd>47 materiais em 8 categorias, todos com foto real (JPG); 4 têm também imagem 2D e 5 têm vídeo MP4 (almofariz, argola, balança analítica, balões de destilação e de fundo chato…).</dd>
     </dl>
   </article>
 
