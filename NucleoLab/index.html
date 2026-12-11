@@ -39,6 +39,8 @@
     <a href="#/painel" data-r="painel">🧑‍🎓 Meu painel</a>
     <a href="#/professor" data-r="professor" id="abaProf" hidden>🧑‍🏫 Professor</a>
     <a href="#/admin" data-r="admin" id="abaAdmin" hidden>🛡️ Admin</a>
+    <a href="../geptec/#acessos">🔑 Acessos</a>
+    <a href="../geptec/contato.html">✉️ Contato</a>
     <a href="#/sobre" data-r="sobre">ℹ️ Sobre</a>
   </nav>
 </header>
@@ -60,6 +62,7 @@
 <script src="geptec-kit.js?v=20261211c"></script>
 <script>
 GEPTEC.init({
+  semLinksTopo: true,                 // Acessos e Contato ficam no menu, entre Admin e Sobre
   jogo: "NUCLEO LAB – Física e Química Nuclear",
   subtitulo: "NUCLEO LAB · Física e Química Nuclear",
   linhas: [[1, "Tecnologias Educacionais e Jogos"], [3, "Experimentação Científica e Tecnológica"], [4, "Recursos Didáticos e Inovação Pedagógica"]],
