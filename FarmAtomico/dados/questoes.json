@@ -1,0 +1,2038 @@
+{
+ "versao": "2026-12-10",
+ "gerado_por": "scripts/gerar-banco.mjs a partir de originais/FarmAtomico.HTML",
+ "modulos": [
+  {
+   "id": "m01",
+   "nome": "Módulo 01 — A Evolução dos Modelos Atômicos",
+   "ativo": true
+  }
+ ],
+ "eixos": [
+  {
+   "id": "atomismo",
+   "n": 1,
+   "nome": "Atomismo de Demócrito e Leucipo",
+   "curto": "Atomismo grego",
+   "ic": "🏛️"
+  },
+  {
+   "id": "dalton",
+   "n": 2,
+   "nome": "Modelo atômico de Dalton",
+   "curto": "Dalton",
+   "ic": "⚪"
+  },
+  {
+   "id": "thomson",
+   "n": 3,
+   "nome": "Modelo atômico de Thomson",
+   "curto": "Thomson",
+   "ic": "🍮"
+  },
+  {
+   "id": "rutherford",
+   "n": 4,
+   "nome": "Modelo atômico de Rutherford",
+   "curto": "Rutherford",
+   "ic": "🎯"
+  },
+  {
+   "id": "bohr",
+   "n": 5,
+   "nome": "Modelo atômico de Rutherford-Bohr",
+   "curto": "Rutherford-Bohr",
+   "ic": "🪐"
+  },
+  {
+   "id": "atual",
+   "n": 6,
+   "nome": "Modelo atual e introdução à Mecânica Quântica",
+   "curto": "Modelo atual",
+   "ic": "☁️"
+  },
+  {
+   "id": "laminaouro",
+   "n": 7,
+   "nome": "Experimento da lâmina de ouro",
+   "curto": "Lâmina de ouro",
+   "ic": "🥇"
+  },
+  {
+   "id": "catodicos",
+   "n": 8,
+   "nome": "Raios catódicos e descoberta do elétron",
+   "curto": "Raios catódicos",
+   "ic": "⚡"
+  },
+  {
+   "id": "chama",
+   "n": 9,
+   "nome": "Teste de chama e transições eletrônicas",
+   "curto": "Teste de chama",
+   "ic": "🔥"
+  },
+  {
+   "id": "particulas",
+   "n": 10,
+   "nome": "Estrutura atômica: prótons, nêutrons e elétrons",
+   "curto": "Partículas",
+   "ic": "⚛️"
+  },
+  {
+   "id": "numeros",
+   "n": 11,
+   "nome": "Número atômico e número de massa",
+   "curto": "Z e A",
+   "ic": "🔢"
+  },
+  {
+   "id": "isotopos",
+   "n": 12,
+   "nome": "Isótopos e formação de íons",
+   "curto": "Isótopos e íons",
+   "ic": "➕"
+  }
+ ],
+ "dificuldades": [
+  "Iniciante",
+  "Intermediário",
+  "Avançado",
+  "Mestre"
+ ],
+ "aura_degraus": [
+  10,
+  20,
+  30,
+  40,
+  50,
+  60,
+  70,
+  80,
+  90,
+  100,
+  150,
+  200,
+  250,
+  300,
+  350,
+  400,
+  450,
+  500,
+  600,
+  750,
+  1000,
+  1250,
+  1500,
+  1750,
+  2000,
+  2500,
+  3000,
+  3500,
+  4000,
+  4500,
+  5000,
+  5500,
+  6000,
+  7000,
+  7500,
+  8000,
+  8500,
+  9000,
+  9500,
+  10000
+ ],
+ "resumo_auditoria": {
+  "objetos_no_array": 41,
+  "posicoes_vazias": [
+   40
+  ],
+  "questoes_unicas": 40,
+  "duplicatas_exatas": [
+   {
+    "id": "q01",
+    "posicoes": [
+     1,
+     38
+    ]
+   }
+  ],
+  "variantes": [
+   {
+    "id": "q12",
+    "de": "q04"
+   },
+   {
+    "id": "q16",
+    "de": "q06"
+   },
+   {
+    "id": "q17",
+    "de": "q07"
+   },
+   {
+    "id": "q24",
+    "de": "q14"
+   },
+   {
+    "id": "q26",
+    "de": "q18"
+   },
+   {
+    "id": "q27",
+    "de": "q13"
+   }
+  ],
+  "gabaritos_alterados": [
+   {
+    "id": "q11",
+    "de": "B",
+    "para": "C"
+   }
+  ],
+  "alternativas_alteradas": [
+   "q01",
+   "q10",
+   "q13",
+   "q15",
+   "q37"
+  ],
+  "para_revisao_do_professor": [
+   "q04",
+   "q19",
+   "q22",
+   "q29"
+  ]
+ },
+ "questoes": [
+  {
+   "id": "q01",
+   "modulo": "m01",
+   "eixo": "numeros",
+   "eixos_relacionados": [
+    "particulas",
+    "isotopos"
+   ],
+   "dificuldade": 2,
+   "enunciado": "A representação <sub>19</sub>K<sup>41</sup> indica que o átomo do elemento químico Potássio apresenta a seguinte composição nuclear:",
+   "contexto": "",
+   "alternativas": [
+    "19 prótons, 19 elétrons e 22 nêutrons.",
+    "19 elétrons e 22 nêutrons.",
+    "19 prótons, 19 elétrons e 41 nêutrons.",
+    "19 prótons e 19 elétrons.",
+    "19 prótons e 22 nêutrons."
+   ],
+   "correta": 4,
+   "midia": {
+    "id": "potassio",
+    "tipo": "video",
+    "src": "midia/potassio-39.mp4",
+    "poster": "midia/potassio-39.jpg",
+    "original": "P38.potassio.gif",
+    "alt": "Animação 3D de um átomo de potássio: núcleo com prótons e nêutrons e 19 elétrons girando em 4 camadas. O rótulo indica Z = 19, massa 39,098, p:19 e n:20.",
+    "legenda": "Atenção: a animação mostra o potássio-39 (19 prótons e 20 nêutrons), o isótopo mais comum. A questão trata do potássio-41."
+   },
+   "explicacao": "“Composição nuclear” é o que existe no núcleo: prótons e nêutrons. Z = 19 → 19 prótons; nêutrons = A − Z = 41 − 19 = 22. Os elétrons ficam na eletrosfera, fora do núcleo.",
+   "porque": [
+    "Os números estão certos para o átomo neutro, mas elétrons não fazem parte do núcleo. A pergunta é sobre a composição nuclear.",
+    "Elétrons não estão no núcleo, e faltaram os 19 prótons.",
+    "41 é o número de massa (A = prótons + nêutrons), não o número de nêutrons. E elétrons não estão no núcleo.",
+    "Faltaram os nêutrons, e os elétrons não estão no núcleo.",
+    null
+   ],
+   "curiosidade": "O potássio natural tem 93,3% de K-39, 6,7% de K-41 e 0,012% de K-40, que é radioativo e está presente até na banana.",
+   "variante_de": null,
+   "fonte": "",
+   "revisar": false,
+   "auditoria": [
+    {
+     "tipo": "duplicada",
+     "nota": "A questão aparecia duas vezes no array (posições 1 e 38), idêntica. Foi mantida uma vez; é por isso que o banco tem 40 questões, uma para cada degrau da escala de Aura."
+    },
+    {
+     "tipo": "alternativa_repetida",
+     "nota": "As alternativas A e C eram idênticas ('19 prótons, 19 elétrons e 22 nêutrons.'). A C foi trocada por '19 prótons, 19 elétrons e 41 nêutrons.', o mesmo distrator da questão do ferro (que usa o número de massa como se fosse de nêutrons)."
+    },
+    {
+     "tipo": "imagem",
+     "nota": "A animação mostra o potássio-39 (n = 20), não o potássio-41 da questão. Mantida com legenda explícita, para não induzir o erro de contar 20 nêutrons."
+    }
+   ],
+   "original": {
+    "posicoes": [
+     1,
+     38
+    ],
+    "imagem": "P38.potassio.GIF",
+    "correta": 4,
+    "alternativas": [
+     "19 prótons, 19 elétrons e 22 nêutrons.",
+     "19 elétrons e 22 nêutrons.",
+     "19 prótons, 19 elétrons e 22 nêutrons.",
+     "19 prótons e 19 elétrons.",
+     "19 prótons e 22 nêutrons."
+    ]
+   }
+  },
+  {
+   "id": "q02",
+   "modulo": "m01",
+   "eixo": "chama",
+   "eixos_relacionados": [
+    "bohr"
+   ],
+   "dificuldade": 1,
+   "enunciado": "Qual modelo atômico explica o teste de chama?",
+   "contexto": "",
+   "alternativas": [
+    "Dalton",
+    "Thomson",
+    "Rutherford-Bohr",
+    "Demócrito",
+    "Sommerfeld"
+   ],
+   "correta": 2,
+   "midia": {
+    "id": "chama",
+    "tipo": "video",
+    "src": "midia/teste-de-chama.mp4",
+    "poster": "midia/teste-de-chama.jpg",
+    "original": "P1/P5/P15.testedechama.gif (3 arquivos idênticos)",
+    "alt": "Vídeo curto de cinco chamas lado a lado, cada uma com sais de um elemento: lítio (vermelho), estrôncio (vermelho), sódio (amarelo-alaranjado), cobre (verde-azulado) e potássio (lilás).",
+    "legenda": "Teste de chama: Li, Sr, Na, Cu e K. Cada elemento emite luz de cor característica."
+   },
+   "explicacao": "No modelo de Rutherford-Bohr, os elétrons ocupam níveis de energia definidos. A chama fornece energia, o elétron salta para um nível mais externo e, ao voltar, libera essa energia como luz de cor característica de cada elemento.",
+   "porque": [
+    "Para Dalton, o átomo é uma esfera maciça e indivisível, sem elétrons: não há como explicar emissão de luz.",
+    "Thomson já tinha elétrons, mas sem níveis de energia; o modelo não explica por que cada elemento emite cores específicas.",
+    null,
+    "O atomismo de Demócrito é filosófico: não descreve estrutura interna do átomo.",
+    "Sommerfeld refinou o modelo de Bohr (órbitas elípticas, subníveis). A explicação das cores pelos saltos entre níveis nasce com Bohr, por isso a resposta esperada é Rutherford-Bohr."
+   ],
+   "curiosidade": "Cada elemento tem um espectro de emissão próprio, como uma impressão digital: lítio (vermelho), sódio (amarelo), potássio (lilás), cobre (verde-azulado).",
+   "variante_de": null,
+   "fonte": "",
+   "revisar": false,
+   "auditoria": [],
+   "original": {
+    "posicoes": [
+     2
+    ],
+    "imagem": "P1.testedechama.GIF",
+    "correta": 2
+   }
+  },
+  {
+   "id": "q03",
+   "modulo": "m01",
+   "eixo": "thomson",
+   "eixos_relacionados": [],
+   "dificuldade": 1,
+   "enunciado": "Quem propôs o átomo como 'pudim de passas'?",
+   "contexto": "",
+   "alternativas": [
+    "Dalton",
+    "Thomson",
+    "Rutherford",
+    "Bohr",
+    "Chadwick"
+   ],
+   "correta": 1,
+   "midia": {
+    "id": "pudim",
+    "tipo": "imagem",
+    "src": "midia/pudim-de-passas.jpg",
+    "original": "P2/P4.pudimcompassas.jpg (2 arquivos idênticos)",
+    "alt": "Ilustração de um pudim com passas ao lado de uma esfera azul (fluido positivo) com pontos vermelhos (elétrons) espalhados: o modelo do pudim de passas.",
+    "legenda": "Modelo de Thomson: esfera de carga positiva com elétrons incrustados."
+   },
+   "explicacao": "J. J. Thomson, depois de identificar o elétron (1897), propôs o átomo como uma esfera de carga positiva com elétrons incrustados, neutra no total: o “pudim de passas” (1904).",
+   "porque": [
+    "Dalton propôs o átomo como esfera maciça e indivisível, a “bola de bilhar”.",
+    null,
+    "Rutherford propôs o modelo nuclear: núcleo pequeno e denso com elétrons ao redor.",
+    "Bohr organizou os elétrons em níveis de energia (órbitas estacionárias).",
+    "Chadwick descobriu o nêutron (1932); não propôs o pudim de passas."
+   ],
+   "curiosidade": "As “passas” são os elétrons; a “massa do pudim” é a carga positiva espalhada por todo o átomo.",
+   "variante_de": null,
+   "fonte": "",
+   "revisar": false,
+   "auditoria": [],
+   "original": {
+    "posicoes": [
+     3
+    ],
+    "imagem": "P2.pudimcompassas.JPG",
+    "correta": 1
+   }
+  },
+  {
+   "id": "q04",
+   "modulo": "m01",
+   "eixo": "rutherford",
+   "eixos_relacionados": [
+    "particulas"
+   ],
+   "dificuldade": 3,
+   "enunciado": "O primeiro modelo atômico a considerar o nêutron foi?",
+   "contexto": "",
+   "alternativas": [
+    "Bohr",
+    "Dalton",
+    "Thomson",
+    "Rutherford",
+    "Rutherford-Chadwick"
+   ],
+   "correta": 3,
+   "midia": null,
+   "explicacao": "Rutherford propôs o núcleo atômico (1911) e, em 1920, previu que nele haveria uma partícula sem carga, com massa parecida com a do próton. Chadwick confirmou essa partícula, o nêutron, em 1932. Por isso os livros tratam o nêutron como uma previsão do modelo de Rutherford.",
+   "porque": [
+    "Bohr (1913) tratou da organização dos elétrons em níveis de energia, não do conteúdo do núcleo.",
+    "No modelo de Dalton não há partículas subatômicas.",
+    "No modelo de Thomson não existe núcleo.",
+    null,
+    "“Rutherford-Chadwick” aparece em alguns materiais para o modelo nuclear já com o nêutron confirmado. A questão segue a convenção de atribuir a primeira consideração do nêutron ao modelo de Rutherford (previsão de 1920)."
+   ],
+   "curiosidade": "Chadwick recebeu o Nobel de Física de 1935 pela descoberta do nêutron.",
+   "variante_de": null,
+   "fonte": "",
+   "revisar": true,
+   "auditoria": [
+    {
+     "tipo": "conceito",
+     "nota": "Alternativas ambíguas: há 'Rutherford' (gabarito) e 'Rutherford-Chadwick'. Rutherford previu o nêutron em 1920 e Chadwick o descobriu em 1932. O gabarito foi mantido porque segue a tradição didática (o nêutron como previsão do modelo de Rutherford; ver apostila Química I, CECIERJ), mas um estudante que conheça a história pode marcar a E com razão. Sugestão ao professor: trocar a alternativa E (por exemplo, por 'Sommerfeld') ou aceitar as duas."
+    },
+    {
+     "tipo": "duplicada",
+     "nota": "Mesmo assunto da questão q12 (variante com outras alternativas). As duas foram mantidas; os modos de revisão não sorteiam as duas juntas."
+    }
+   ],
+   "original": {
+    "posicoes": [
+     4
+    ],
+    "imagem": null,
+    "correta": 3
+   }
+  },
+  {
+   "id": "q05",
+   "modulo": "m01",
+   "eixo": "thomson",
+   "eixos_relacionados": [],
+   "dificuldade": 1,
+   "enunciado": "O átomo no modelo de Thomson é constituído por?",
+   "contexto": "",
+   "alternativas": [
+    "Orbitais",
+    "Níveis de energia",
+    "Cargas negativas e positivas",
+    "Núcleo e eletrosfera",
+    "Subníveis quânticos"
+   ],
+   "correta": 2,
+   "midia": {
+    "id": "pudim",
+    "tipo": "imagem",
+    "src": "midia/pudim-de-passas.jpg",
+    "original": "P2/P4.pudimcompassas.jpg (2 arquivos idênticos)",
+    "alt": "Ilustração de um pudim com passas ao lado de uma esfera azul (fluido positivo) com pontos vermelhos (elétrons) espalhados: o modelo do pudim de passas.",
+    "legenda": "Modelo de Thomson: esfera de carga positiva com elétrons incrustados."
+   },
+   "explicacao": "No modelo de Thomson, o átomo é uma esfera com carga positiva distribuída e elétrons (cargas negativas) incrustados, de modo que o total é neutro. Foi o primeiro modelo com natureza elétrica.",
+   "porque": [
+    "Orbitais pertencem ao modelo atual (Mecânica Quântica).",
+    "Níveis de energia são de Bohr.",
+    null,
+    "Núcleo e eletrosfera surgem com Rutherford.",
+    "Subníveis vêm de Sommerfeld e do modelo atual."
+   ],
+   "curiosidade": "Thomson recebeu o Nobel de Física de 1906 pelos estudos de condução elétrica em gases.",
+   "variante_de": null,
+   "fonte": "",
+   "revisar": false,
+   "auditoria": [],
+   "original": {
+    "posicoes": [
+     5
+    ],
+    "imagem": "P4.pudimcompassas.JPG",
+    "correta": 2
+   }
+  },
+  {
+   "id": "q06",
+   "modulo": "m01",
+   "eixo": "chama",
+   "eixos_relacionados": [
+    "bohr"
+   ],
+   "dificuldade": 1,
+   "enunciado": "A mudança de cor no teste de chama está relacionada com?",
+   "contexto": "",
+   "alternativas": [
+    "Absorção e liberação de energia pelos elétrons",
+    "Calor da chama",
+    "Combustão",
+    "Temperatura",
+    "Fusão nuclear"
+   ],
+   "correta": 0,
+   "midia": {
+    "id": "chama",
+    "tipo": "video",
+    "src": "midia/teste-de-chama.mp4",
+    "poster": "midia/teste-de-chama.jpg",
+    "original": "P1/P5/P15.testedechama.gif (3 arquivos idênticos)",
+    "alt": "Vídeo curto de cinco chamas lado a lado, cada uma com sais de um elemento: lítio (vermelho), estrôncio (vermelho), sódio (amarelo-alaranjado), cobre (verde-azulado) e potássio (lilás).",
+    "legenda": "Teste de chama: Li, Sr, Na, Cu e K. Cada elemento emite luz de cor característica."
+   },
+   "explicacao": "A chama fornece energia; elétrons a absorvem e saltam para níveis mais externos (estado excitado). Ao voltar, liberam a energia como luz de comprimento de onda definido, que vemos como uma cor.",
+   "porque": [
+    null,
+    "O calor da chama fornece a energia, mas a cor depende do elemento, não da chama.",
+    "A cor característica não vem da combustão do material, e sim da emissão de luz pelos elétrons.",
+    "Mudar a temperatura não muda a cor característica de cada elemento, que tem comprimentos de onda fixos.",
+    "No teste de chama os núcleos não mudam: só os elétrons trocam de nível."
+   ],
+   "curiosidade": "A luz amarela do sódio tem comprimento de onda de cerca de 589 nm, a mesma das antigas lâmpadas de vapor de sódio das ruas.",
+   "variante_de": null,
+   "fonte": "",
+   "revisar": false,
+   "auditoria": [],
+   "original": {
+    "posicoes": [
+     6
+    ],
+    "imagem": "P5.testedechama.GIF",
+    "correta": 0
+   }
+  },
+  {
+   "id": "q07",
+   "modulo": "m01",
+   "eixo": "bohr",
+   "eixos_relacionados": [
+    "chama"
+   ],
+   "dificuldade": 2,
+   "enunciado": "Qual modelo explica os fogos de artifício?",
+   "contexto": "",
+   "alternativas": [
+    "Bohr",
+    "Dalton",
+    "Thomson",
+    "Rutherford",
+    "Lavoisier"
+   ],
+   "correta": 0,
+   "midia": {
+    "id": "fogos",
+    "tipo": "video",
+    "src": "midia/fogos-de-artificio.mp4",
+    "poster": "midia/fogos-de-artificio.jpg",
+    "original": "P6.fogosdeartificio.gif",
+    "alt": "Vídeo de fogos de artifício no céu noturno, com explosões em vermelho, azul, branco e verde, em formas de anéis e coração.",
+    "legenda": "As cores dos fogos vêm de sais metálicos cujos elétrons, excitados pelo calor, emitem luz ao voltar aos níveis de menor energia."
+   },
+   "explicacao": "As cores dos fogos de artifício são explicadas pelo modelo de Bohr: o calor da explosão excita os elétrons dos sais metálicos, que emitem luz de cor característica ao voltar a níveis de menor energia.",
+   "porque": [
+    null,
+    "Dalton não considerava elétrons nem níveis de energia.",
+    "Thomson tinha elétrons, mas sem níveis de energia definidos.",
+    "Rutherford descreveu o núcleo, mas seu modelo não explica as cores de emissão.",
+    "Lavoisier formulou a lei de conservação das massas; não propôs modelo atômico."
+   ],
+   "curiosidade": "Sais de estrôncio dão o vermelho, de bário o verde, de sódio o amarelo e de cobre o azul.",
+   "variante_de": null,
+   "fonte": "",
+   "revisar": false,
+   "auditoria": [],
+   "original": {
+    "posicoes": [
+     7
+    ],
+    "imagem": "P6.fogosdeartificio.GIF",
+    "correta": 0
+   }
+  },
+  {
+   "id": "q08",
+   "modulo": "m01",
+   "eixo": "laminaouro",
+   "eixos_relacionados": [
+    "rutherford"
+   ],
+   "dificuldade": 1,
+   "enunciado": "Partículas alfa foram usadas em qual experimento?",
+   "contexto": "",
+   "alternativas": [
+    "Lâmina de ouro",
+    "Raios catódicos",
+    "Difração",
+    "Espectro",
+    "Eletrólise"
+   ],
+   "correta": 0,
+   "midia": {
+    "id": "lamina",
+    "tipo": "video",
+    "src": "midia/lamina-de-ouro.mp4",
+    "poster": "midia/lamina-de-ouro.jpg",
+    "original": "P7.laminadeouro.gif",
+    "alt": "Animação 3D do experimento de Rutherford: bloco de chumbo com fonte radioativa, placa com orifício, lâmina de ouro amarela no centro e anteparo verde circular onde surgem pontos de luz.",
+    "legenda": "Experimento da lâmina de ouro: partículas alfa atravessam a lâmina e marcam o anteparo; poucas são desviadas."
+   },
+   "explicacao": "No experimento da lâmina de ouro (Geiger, Marsden e Rutherford, 1909–1911), partículas alfa foram lançadas contra uma lâmina finíssima de ouro, e os desvios revelaram o núcleo atômico.",
+   "porque": [
+    null,
+    "Raios catódicos são feixes de elétrons; levaram Thomson à descoberta do elétron.",
+    "Difração é um fenômeno ondulatório (raios X, luz), não o experimento com partículas alfa.",
+    "Espectros são a luz decomposta em cores; ligados ao modelo de Bohr.",
+    "Eletrólise é uma reação química provocada pela corrente elétrica (Faraday)."
+   ],
+   "curiosidade": "A lâmina de ouro tinha cerca de 0,0004 mm, o equivalente a uns mil átomos de espessura.",
+   "variante_de": null,
+   "fonte": "",
+   "revisar": false,
+   "auditoria": [],
+   "original": {
+    "posicoes": [
+     8
+    ],
+    "imagem": "P7.laminadeouro.GIF",
+    "correta": 0
+   }
+  },
+  {
+   "id": "q09",
+   "modulo": "m01",
+   "eixo": "chama",
+   "eixos_relacionados": [
+    "bohr"
+   ],
+   "dificuldade": 3,
+   "enunciado": "Um fato corriqueiro ao se cozinhar arroz é o derramamento de parte da água de cozimento sobre a chama azul do fogo, mudando-a para uma chama amarela. Cientificamente, sabe-se que essa mudança de cor da chama ocorre pela",
+   "contexto": "",
+   "alternativas": [
+    "reação do gás de cozinha com o sal, volatilizando gás cloro.",
+    "emissão de fótons pelo sódio, excitado por causa da chama.",
+    "produção de derivado amarelo, pela reação com o carboidrato.",
+    "reação do gás de cozinha com a água, formando gás hidrogênio.",
+    "excitação das moléculas de proteínas, com formação de luz amarela."
+   ],
+   "correta": 1,
+   "midia": {
+    "id": "chama",
+    "tipo": "video",
+    "src": "midia/teste-de-chama.mp4",
+    "poster": "midia/teste-de-chama.jpg",
+    "original": "P1/P5/P15.testedechama.gif (3 arquivos idênticos)",
+    "alt": "Vídeo curto de cinco chamas lado a lado, cada uma com sais de um elemento: lítio (vermelho), estrôncio (vermelho), sódio (amarelo-alaranjado), cobre (verde-azulado) e potássio (lilás).",
+    "legenda": "Teste de chama: Li, Sr, Na, Cu e K. Cada elemento emite luz de cor característica."
+   },
+   "explicacao": "A água de cozimento contém sal (NaCl). Na chama, os elétrons do sódio são excitados e, ao voltar ao estado fundamental, emitem fótons de luz amarela (cerca de 589 nm).",
+   "porque": [
+    "Não há formação de gás cloro nessa situação, e o cloro não produz chama amarela.",
+    null,
+    "Carboidratos não geram essa cor; a luz amarela é a emissão característica do sódio.",
+    "Água e gás de cozinha não formam hidrogênio nessa situação.",
+    "Proteínas não emitem luz amarela na chama."
+   ],
+   "curiosidade": "Bastam traços de sódio para a chama ficar amarela: por isso esse teste é tão sensível.",
+   "variante_de": null,
+   "fonte": "",
+   "revisar": false,
+   "auditoria": [],
+   "original": {
+    "posicoes": [
+     9
+    ],
+    "imagem": "P1.testedechama.GIF",
+    "correta": 1
+   }
+  },
+  {
+   "id": "q10",
+   "modulo": "m01",
+   "eixo": "bohr",
+   "eixos_relacionados": [
+    "chama"
+   ],
+   "dificuldade": 3,
+   "enunciado": "Qual dos modelos atômicos a seguir oferece melhores fundamentos para a escolha de um equipamento a ser utilizado na busca por evidências de 'balas perdidas' marcadas com corantes fluorescentes?",
+   "contexto": "",
+   "alternativas": [
+    "Modelo de Dalton",
+    "Modelo de Thomson",
+    "Modelo de Rutherford-Bohr",
+    "Modelo de Dalton-Thomson",
+    "Modelo de Rutherford-Thomson"
+   ],
+   "correta": 2,
+   "midia": {
+    "id": "balas",
+    "tipo": "imagem",
+    "src": "midia/balas-perdidas.jpg",
+    "original": "P9.bala.png",
+    "alt": "Cena noturna de uma rua com um rastro luminoso verde-azulado mostrando a trajetória de uma bala até a parede; um perito usa um tablet e um scanner em tripé.",
+    "legenda": "Ilustração: perícia de trajetória com marcação fluorescente."
+   },
+   "explicacao": "Corantes fluorescentes absorvem radiação ultravioleta e emitem luz visível quando seus elétrons voltam a níveis de menor energia. O modelo de Rutherford-Bohr (níveis de energia) explica por que uma lâmpada de luz negra (UV) revela as marcas.",
+   "porque": [
+    "Dalton não considerava elétrons nem níveis de energia.",
+    "Thomson tinha elétrons, mas sem níveis de energia.",
+    null,
+    "Não existe um modelo “Dalton-Thomson”: são propostas diferentes e incompatíveis (indivisível × divisível).",
+    "Não existe um modelo “Rutherford-Thomson”: Rutherford substituiu o modelo de Thomson."
+   ],
+   "curiosidade": "A fluorescência para assim que a luz UV é desligada; a fosforescência continua brilhando por mais tempo.",
+   "variante_de": null,
+   "fonte": "",
+   "revisar": false,
+   "auditoria": [
+    {
+     "tipo": "ortografia",
+     "nota": "Nos distratores D e E, 'Thompson' foi corrigido para 'Thomson' (J. J. Thomson)."
+    }
+   ],
+   "original": {
+    "posicoes": [
+     10
+    ],
+    "imagem": "P9.bala.PNG",
+    "correta": 2,
+    "alternativas": [
+     "Modelo de Dalton",
+     "Modelo de Thomson",
+     "Modelo de Rutherford-Bohr",
+     "Modelo de Dalton-Thompson",
+     "Modelo de Rutherford-Thompson"
+    ]
+   }
+  },
+  {
+   "id": "q11",
+   "modulo": "m01",
+   "eixo": "thomson",
+   "eixos_relacionados": [
+    "bohr"
+   ],
+   "dificuldade": 3,
+   "enunciado": "As estudantes Eugênia e Lolita estão discutindo histórico e modelos atômicos. Qual alternativa correlaciona corretamente ideias clássicas?",
+   "contexto": "",
+   "alternativas": [
+    "Dalton e Thomson",
+    "Dalton e Rutherford-Bohr",
+    "Thomson e Rutherford-Bohr",
+    "Modelo Quântico e Thomson",
+    "Rutherford e Dalton"
+   ],
+   "correta": 2,
+   "midia": {
+    "id": "tirinha",
+    "tipo": "imagem",
+    "src": "midia/eugenia-e-lolita.jpg",
+    "original": "P10.eugeneiaelolita.jpg",
+    "alt": "Tirinha em 3 quadros. Quadro 1: Eugênia diz 'Entendi, então o átomo é um tipo de pudim ou bolo!' e Lolita responde 'Não, Eugênia. É uma cebola.' Quadro 2: o professor diz 'Esqueça o que eu disse, Lolita! Vamos pensar em energia.' Quadro 3: uma aluna diz 'Haaa... Então é só ligar os dois na tomada.'",
+    "legenda": "Charge usada na UPE 2016."
+   },
+   "explicacao": "Eugênia fala em “pudim ou bolo”: o modelo de Thomson (pudim de passas). Lolita fala em “cebola”: camadas, ou seja, os níveis de energia do modelo de Rutherford-Bohr.",
+   "porque": [
+    "Dalton não é o pudim (Dalton é a “bola de bilhar”), e a cebola em camadas não combina com Thomson.",
+    "O pudim de Eugênia é o modelo de Thomson, não o de Dalton (esfera maciça).",
+    null,
+    "O modelo quântico não é o pudim; e a cebola (camadas) não é Thomson.",
+    "A ordem e os modelos não combinam: o pudim é Thomson e a cebola, Rutherford-Bohr."
+   ],
+   "curiosidade": "No 2º quadro o professor pede para “pensar em energia”: é exatamente o que diferencia o modelo de Bohr.",
+   "variante_de": null,
+   "fonte": "UPE 2016 (SSA 1, 2º dia, questão 15)",
+   "revisar": false,
+   "auditoria": [
+    {
+     "tipo": "gabarito",
+     "nota": "Gabarito corrigido de B ('Dalton e Rutherford-Bohr') para C ('Thomson e Rutherford-Bohr'). Na charge, Eugênia compara o átomo a um pudim (modelo de Thomson) e Lolita a uma cebola, em camadas (níveis de energia de Rutherford-Bohr). As alternativas são as da UPE 2016, cuja resposta é a C."
+    }
+   ],
+   "original": {
+    "posicoes": [
+     11
+    ],
+    "imagem": "P10.eugeneiaelolita.JPG",
+    "correta": 1
+   }
+  },
+  {
+   "id": "q12",
+   "modulo": "m01",
+   "eixo": "rutherford",
+   "eixos_relacionados": [
+    "particulas"
+   ],
+   "dificuldade": 2,
+   "enunciado": "O primeiro modelo atômico a considerar expressamente o nêutron em sua estrutura nuclear foi o de:",
+   "contexto": "",
+   "alternativas": [
+    "Bohr",
+    "Dalton",
+    "Thomson",
+    "Demócrito",
+    "Rutherford"
+   ],
+   "correta": 4,
+   "midia": null,
+   "explicacao": "Entre as alternativas, só o modelo de Rutherford tem núcleo. Rutherford previu, em 1920, uma partícula neutra no núcleo; Chadwick a descobriu em 1932.",
+   "porque": [
+    "Bohr tratou da distribuição dos elétrons em níveis de energia.",
+    "Dalton não admitia partículas subatômicas.",
+    "No modelo de Thomson não há núcleo.",
+    "Demócrito propôs uma ideia filosófica, sem partículas subatômicas.",
+    null
+   ],
+   "curiosidade": "Sem o nêutron, a massa dos núcleos não fechava: o hélio tem 2 prótons, mas massa de cerca de 4 u.",
+   "variante_de": "q04",
+   "fonte": "",
+   "revisar": false,
+   "auditoria": [],
+   "original": {
+    "posicoes": [
+     12
+    ],
+    "imagem": null,
+    "correta": 4
+   }
+  },
+  {
+   "id": "q13",
+   "modulo": "m01",
+   "eixo": "thomson",
+   "eixos_relacionados": [
+    "catodicos"
+   ],
+   "dificuldade": 2,
+   "enunciado": "As investigações realizadas pelos cientistas ao longo da história introduziram a concepção do átomo como uma estrutura divisível, levando à proposição de diferentes modelos que descrevem a estrutura atômica. O modelo que abordou essa ideia pela primeira vez foi o de",
+   "contexto": "",
+   "alternativas": [
+    "Bohr",
+    "Dalton",
+    "Thomson",
+    "Rutherford",
+    "Sommerfeld"
+   ],
+   "correta": 2,
+   "midia": null,
+   "explicacao": "Thomson foi o primeiro a propor um átomo divisível, porque o elétron é uma partícula menor que o átomo e faz parte dele.",
+   "porque": [
+    "Bohr veio depois (1913), quando o átomo já era considerado divisível.",
+    "Dalton defendia o átomo indivisível.",
+    null,
+    "Rutherford (1911) também veio depois de Thomson.",
+    "Sommerfeld (1916) ampliou o modelo de Bohr."
+   ],
+   "curiosidade": "A palavra “átomo” vem do grego e significa “indivisível”: o nome ficou, mesmo depois de Thomson.",
+   "variante_de": null,
+   "fonte": "",
+   "revisar": false,
+   "auditoria": [
+    {
+     "tipo": "ortografia",
+     "nota": "'Sommerfield' corrigido para 'Sommerfeld' (Arnold Sommerfeld)."
+    }
+   ],
+   "original": {
+    "posicoes": [
+     13
+    ],
+    "imagem": null,
+    "correta": 2,
+    "alternativas": [
+     "Bohr",
+     "Dalton",
+     "Thomson",
+     "Rutherford",
+     "Sommerfield"
+    ]
+   }
+  },
+  {
+   "id": "q14",
+   "modulo": "m01",
+   "eixo": "laminaouro",
+   "eixos_relacionados": [
+    "rutherford"
+   ],
+   "dificuldade": 3,
+   "enunciado": "A figura a seguir representa o experimento da folha de ouro realizado por Rutherford em seus estudos sobre a radioatividade. Com base nas informações da figura e do texto, pode-se afirmar que os resultados das observações do cientista o permitiram concluir que o átomo",
+   "contexto": "",
+   "alternativas": [
+    "não poderia ser maciço e apresentaria um núcleo muito pequeno e denso em comparação ao seu tamanho total.",
+    "era uma esfera positiva e eletricamente neutra devido às cargas negativas espalhadas por toda a sua extensão.",
+    "não poderia ser maciço e apresentaria uma eletrosfera muito pequena e densa em comparação ao seu tamanho total.",
+    "era uma esfera negativa e eletricamente neutra devido às cargas positivas espalhadas por toda a sua extensão.",
+    "carga nuclear efetivamente eficaz"
+   ],
+   "correta": 0,
+   "midia": {
+    "id": "folhaOuro",
+    "tipo": "imagem",
+    "src": "midia/folha-de-ouro.png",
+    "original": "P13.ouro.png",
+    "alt": "Esquema do experimento: bloco de chumbo com polônio emite um feixe de partículas alfa, que passa por uma placa de chumbo com orifício e atinge uma lâmina finíssima de ouro. Um papel fotográfico em arco registra a maioria dos pontos em frente à lâmina e alguns pontos desviados para os lados e para trás.",
+    "legenda": "Montagem do experimento de Rutherford (Geiger e Marsden, 1909–1911)."
+   },
+   "explicacao": "Como a maioria das partículas alfa atravessou a lâmina sem desvio, o átomo tem muito espaço vazio. Como poucas foram desviadas ou refletidas, há um núcleo muito pequeno, denso e positivo.",
+   "porque": [
+    null,
+    "Essa é a descrição do modelo de Thomson, que o experimento contrariou: ele não explica os grandes desvios.",
+    "Troca núcleo por eletrosfera: a eletrosfera é grande e pouco densa.",
+    "Inverte as cargas: a carga positiva fica concentrada no núcleo.",
+    "“Carga nuclear efetiva” é um conceito posterior, não uma conclusão do experimento."
+   ],
+   "curiosidade": "O núcleo é de 10 mil a 100 mil vezes menor que o átomo: um grão de areia no centro de um estádio.",
+   "variante_de": null,
+   "fonte": "",
+   "revisar": false,
+   "auditoria": [],
+   "original": {
+    "posicoes": [
+     14
+    ],
+    "imagem": "P13.ouro.PNG",
+    "correta": 0
+   }
+  },
+  {
+   "id": "q15",
+   "modulo": "m01",
+   "eixo": "thomson",
+   "eixos_relacionados": [],
+   "dificuldade": 1,
+   "enunciado": "O modelo atômico de Thomson foi proposto no ano de 1898 pelo físico inglês J. J. Thomson, sendo o segundo modelo proposto para o átomo. Ele é constituído por:",
+   "contexto": "",
+   "alternativas": [
+    "Bola de Bilhar",
+    "Raios Catódicos",
+    "Passas no Bolo",
+    "Pudim com Passas",
+    "Sistema Solar"
+   ],
+   "correta": 3,
+   "midia": {
+    "id": "pudim",
+    "tipo": "imagem",
+    "src": "midia/pudim-de-passas.jpg",
+    "original": "P2/P4.pudimcompassas.jpg (2 arquivos idênticos)",
+    "alt": "Ilustração de um pudim com passas ao lado de uma esfera azul (fluido positivo) com pontos vermelhos (elétrons) espalhados: o modelo do pudim de passas.",
+    "legenda": "Modelo de Thomson: esfera de carga positiva com elétrons incrustados."
+   },
+   "explicacao": "O modelo de Thomson ficou conhecido como “pudim de passas”: uma massa positiva com elétrons incrustados. Ele foi publicado em 1904, alguns anos depois da descoberta do elétron (1897).",
+   "porque": [
+    "“Bola de bilhar” é a analogia do modelo de Dalton (esfera maciça).",
+    "Raios catódicos foram o experimento que revelou o elétron, não o modelo em si.",
+    "A imagem é parecida, mas a analogia consagrada é o pudim de passas.",
+    null,
+    "“Sistema solar” é a analogia do modelo de Rutherford (elétrons girando ao redor do núcleo)."
+   ],
+   "curiosidade": "Thomson foi o primeiro modelo atômico a explicar a natureza elétrica da matéria.",
+   "variante_de": null,
+   "fonte": "",
+   "revisar": false,
+   "auditoria": [
+    {
+     "tipo": "ortografia",
+     "nota": "'Bolha de Bilhar' corrigido para 'Bola de Bilhar' e 'Raios Católicos' para 'Raios Catódicos'."
+    },
+    {
+     "tipo": "conceito",
+     "nota": "O enunciado data o modelo de 1898. Thomson já discutia a ideia desde 1897–1899, mas o modelo foi publicado em 1904. O enunciado foi preservado e o feedback esclarece a data."
+    }
+   ],
+   "original": {
+    "posicoes": [
+     15
+    ],
+    "imagem": null,
+    "correta": 3,
+    "alternativas": [
+     "Bolha de Bilhar",
+     "Raios Católicos",
+     "Passas no Bolo",
+     "Pudim com Passas",
+     "Sistema Solar"
+    ]
+   }
+  },
+  {
+   "id": "q16",
+   "modulo": "m01",
+   "eixo": "chama",
+   "eixos_relacionados": [
+    "bohr"
+   ],
+   "dificuldade": 2,
+   "enunciado": "A mudança de cor observada durante o teste de chama está relacionada com o(a):",
+   "contexto": "",
+   "alternativas": [
+    "Absorção e liberação de energia pelos elétrons dos íons presentes na amostra",
+    "Calor gerado pela combustão da alça de platina",
+    "Mistura dos gases da amostra com o ar atmosférico",
+    "Quantidade de oxigênio presente na atmosfera do laboratório",
+    "Temperatura ambiente durante a execução do experimento"
+   ],
+   "correta": 0,
+   "midia": {
+    "id": "chama",
+    "tipo": "video",
+    "src": "midia/teste-de-chama.mp4",
+    "poster": "midia/teste-de-chama.jpg",
+    "original": "P1/P5/P15.testedechama.gif (3 arquivos idênticos)",
+    "alt": "Vídeo curto de cinco chamas lado a lado, cada uma com sais de um elemento: lítio (vermelho), estrôncio (vermelho), sódio (amarelo-alaranjado), cobre (verde-azulado) e potássio (lilás).",
+    "legenda": "Teste de chama: Li, Sr, Na, Cu e K. Cada elemento emite luz de cor característica."
+   },
+   "explicacao": "Os íons da amostra absorvem energia da chama; seus elétrons saltam para níveis mais externos e, ao retornar, liberam essa energia na forma de luz de cor característica.",
+   "porque": [
+    null,
+    "A alça (platina ou níquel-cromo) é escolhida justamente por não colorir a chama.",
+    "A mistura com o ar não define a cor; a cor é do elemento presente na amostra.",
+    "O oxigênio do ambiente mantém a chama, mas não determina a cor característica.",
+    "A temperatura ambiente não influencia a cor emitida."
+   ],
+   "curiosidade": "Antes da espectroscopia moderna, o teste de chama era uma das formas mais rápidas de identificar metais.",
+   "variante_de": "q06",
+   "fonte": "",
+   "revisar": false,
+   "auditoria": [],
+   "original": {
+    "posicoes": [
+     16
+    ],
+    "imagem": "P15.testedechama.GIF",
+    "correta": 0
+   }
+  },
+  {
+   "id": "q17",
+   "modulo": "m01",
+   "eixo": "bohr",
+   "eixos_relacionados": [
+    "chama"
+   ],
+   "dificuldade": 2,
+   "enunciado": "O modelo atômico que explica o fenômeno de emissão de cores em shows pirotécnicos quando elétrons ganham energia e retornam ao estado original é o de:",
+   "contexto": "",
+   "alternativas": [
+    "Niels Bohr",
+    "John Dalton",
+    "John Thomson",
+    "Ernest Rutherford",
+    "Arnold Sommerfeld"
+   ],
+   "correta": 0,
+   "midia": {
+    "id": "cores",
+    "tipo": "imagem",
+    "src": "midia/cores-pirotecnia.jpg",
+    "original": "P16.cores.png",
+    "alt": "Infográfico 'O Fenômeno da Emissão de Cores em Shows Pirotécnicos'. À esquerda, níveis de energia n = 1 a 4 e um esquema: o elétron absorve o calor da reação, vai ao estado excitado e, ao voltar, emite um fóton de energia específica (cor). À direita, sais e suas cores: vermelho (nitrato ou cloreto de estrôncio), laranja (cloreto de cálcio), amarelo (nitrato de sódio), verde (cloreto de bário), azul (cloreto de cobre) e roxo (mistura de estrôncio e cobre).",
+    "legenda": "Cores dos fogos e os sais que as produzem."
+   },
+   "explicacao": "Niels Bohr (1913) propôs que os elétrons ocupam níveis de energia definidos. Ao ganhar energia, o elétron vai para um nível mais externo; ao voltar, emite um fóton de energia específica, ou seja, de cor definida.",
+   "porque": [
+    null,
+    "Dalton não considerava elétrons.",
+    "J. J. Thomson (Joseph John Thomson) não propôs níveis de energia.",
+    "Rutherford descreveu o núcleo, mas não os níveis de energia.",
+    "Sommerfeld ampliou o modelo de Bohr depois; a explicação original das emissões é de Bohr."
+   ],
+   "curiosidade": "O azul é a cor mais difícil de obter nos fogos: depende de compostos de cobre em uma faixa estreita de temperatura.",
+   "variante_de": "q07",
+   "fonte": "",
+   "revisar": false,
+   "auditoria": [
+    {
+     "tipo": "imagem",
+     "nota": "O infográfico original tinha um trecho de texto corrompido em inglês ('absorbat therção absorbat energir from a pyrotecnic reaction'). Na versão otimizada, esse trecho foi coberto pela legenda correta em português; o arquivo original está em originais/P16.cores.png."
+    }
+   ],
+   "original": {
+    "posicoes": [
+     17
+    ],
+    "imagem": "P16.cores.PNG",
+    "correta": 0
+   }
+  },
+  {
+   "id": "q18",
+   "modulo": "m01",
+   "eixo": "atomismo",
+   "eixos_relacionados": [
+    "dalton"
+   ],
+   "dificuldade": 3,
+   "enunciado": "A primeira teoria atômica descrita por Epicuro (341 a.C.-271 a.C.) na carta a Heródoto e resgatada por Titus Lucretius Carus (94 a.C.-50 a.C.) na obra De Rerum Natura (séc. I a.C.) afirma que “alguns corpos são compostos, enquanto outros são elementos de que se compõem os corpos compostos”. Esses elementos são os átomos, indivisíveis e imutáveis. Alguns séculos depois esse postulado foi admitido por :",
+   "contexto": "",
+   "alternativas": [
+    "Robert Boyle.",
+    "John Dalton.",
+    "Antoine Lavoisier.",
+    "Niels Bohr.",
+    "J. J. Thomson"
+   ],
+   "correta": 1,
+   "midia": null,
+   "explicacao": "John Dalton (1803–1808) retomou a ideia dos átomos indivisíveis e imutáveis e a transformou em teoria científica, apoiada nas leis das combinações químicas.",
+   "porque": [
+    "Boyle ajudou a definir elemento químico, mas não formulou a teoria atômica moderna.",
+    null,
+    "Lavoisier formulou a lei de conservação das massas, não uma teoria atômica.",
+    "Bohr trabalhou com átomos divisíveis, com elétrons em níveis.",
+    "Thomson mostrou que o átomo é divisível."
+   ],
+   "curiosidade": "Dalton também estudou o daltonismo, condição que ele próprio tinha e que leva o seu nome.",
+   "variante_de": null,
+   "fonte": "",
+   "revisar": false,
+   "auditoria": [],
+   "original": {
+    "posicoes": [
+     18
+    ],
+    "imagem": null,
+    "correta": 1
+   }
+  },
+  {
+   "id": "q19",
+   "modulo": "m01",
+   "eixo": "dalton",
+   "eixos_relacionados": [
+    "thomson",
+    "bohr"
+   ],
+   "dificuldade": 2,
+   "enunciado": "As representações gráficas de alguns modelos atômicos correspondem corretamente a qual sequência histórica clássica?",
+   "contexto": "",
+   "alternativas": [
+    "I - Thomson, II - Dalton, III - Rutherford-Bohr",
+    "I - Rutherford-Bohr, II - Thomson, III - Dalton",
+    "I - Dalton, II - Rutherford-Bohr, III - Thomson",
+    "I - Dalton, II - Thomson, III - Rutherford-Bohr",
+    "I - Bohr, II - Rutherford, III - Thomson"
+   ],
+   "correta": 3,
+   "midia": {
+    "id": "sequencia",
+    "tipo": "imagem",
+    "src": "midia/sequencia-modelos.svg",
+    "original": "(figura ausente no original; criada para a auditoria)",
+    "alt": "Três representações numeradas. I: uma esfera maciça e lisa. II: uma esfera positiva com pequenas cargas negativas espalhadas. III: um núcleo pequeno no centro com elétrons em órbitas circulares ao redor.",
+    "legenda": "Figura reconstruída: a questão citava 'representações gráficas', mas o original não tinha imagem."
+   },
+   "explicacao": "A sequência histórica clássica é: Dalton (1808, esfera maciça) → Thomson (1904, pudim de passas) → Rutherford-Bohr (1911–1913, núcleo e níveis de energia).",
+   "porque": [
+    "A figura I é a esfera maciça de Dalton, não o modelo de Thomson.",
+    "A ordem está invertida: Rutherford-Bohr é o mais recente dos três.",
+    "A figura II é o pudim de Thomson e a III, o átomo com órbitas.",
+    null,
+    "A figura I é a esfera maciça de Dalton, não o modelo de Bohr."
+   ],
+   "curiosidade": "Cada modelo não “apagou” o anterior: aproveitou o que funcionava e corrigiu o que os experimentos contrariavam.",
+   "variante_de": null,
+   "fonte": "",
+   "revisar": false,
+   "auditoria": [
+    {
+     "tipo": "texto_apoio",
+     "nota": "O enunciado cita 'representações gráficas', mas o original não tinha imagem. Foi criada uma figura simples (I: esfera maciça; II: esfera positiva com elétrons; III: núcleo com elétrons em órbitas), coerente com o gabarito. Confira se corresponde à figura da fonte original."
+    }
+   ],
+   "original": {
+    "posicoes": [
+     19
+    ],
+    "imagem": null,
+    "correta": 3
+   }
+  },
+  {
+   "id": "q20",
+   "modulo": "m01",
+   "eixo": "atomismo",
+   "eixos_relacionados": [],
+   "dificuldade": 1,
+   "enunciado": "Os atomistas defendiam que a matéria era composta por átomos e vazio, perfeitos e indestrutíveis. O texto descreve o conceito proposto por:",
+   "contexto": "",
+   "alternativas": [
+    "Proust",
+    "Lavoisier",
+    "Thomson",
+    "Demócrito",
+    "Rutherford"
+   ],
+   "correta": 3,
+   "midia": null,
+   "explicacao": "Leucipo e seu discípulo Demócrito (século V a.C.) defenderam que tudo é formado por átomos indivisíveis e pelo vazio. Era uma ideia filosófica, sem experimentos.",
+   "porque": [
+    "Proust formulou a lei das proporções constantes (1799).",
+    "Lavoisier formulou a lei de conservação das massas (século XVIII).",
+    "Thomson propôs o átomo divisível, com elétrons (século XX).",
+    null,
+    "Rutherford propôs o modelo nuclear (1911)."
+   ],
+   "curiosidade": "Aristóteles discordava dos atomistas, e sua opinião prevaleceu por quase dois mil anos.",
+   "variante_de": null,
+   "fonte": "",
+   "revisar": false,
+   "auditoria": [],
+   "original": {
+    "posicoes": [
+     20
+    ],
+    "imagem": null,
+    "correta": 3
+   }
+  },
+  {
+   "id": "q21",
+   "modulo": "m01",
+   "eixo": "catodicos",
+   "eixos_relacionados": [
+    "thomson"
+   ],
+   "dificuldade": 3,
+   "enunciado": "A existência do elétron e sua natureza corpuscular foram comprovadas por meio de:",
+   "contexto": "",
+   "alternativas": [
+    "Análises de raios X, originando o modelo de átomo descontínuo",
+    "Experimentos com gotículas de óleo, originando o conceito de orbital",
+    "Experimentos com partículas alfa, originando o conceito de eletrosfera",
+    "Experimentos com raios catódicos, originando o modelo de átomo divisível",
+    "Análises de espectros de hidrogênio, originando o nível de energia"
+   ],
+   "correta": 3,
+   "midia": null,
+   "explicacao": "Com os raios catódicos, Thomson (1897) mostrou que o feixe é formado por partículas negativas, com razão carga/massa fixa, presentes em qualquer material: o elétron. O átomo passou a ser considerado divisível.",
+   "porque": [
+    "Os raios X (Röntgen, 1895) não comprovaram o elétron.",
+    "Millikan, com as gotículas de óleo (1909), mediu a carga do elétron; isso não originou o conceito de orbital.",
+    "Os experimentos com partículas alfa revelaram o núcleo (Rutherford).",
+    null,
+    "Os espectros do hidrogênio levaram aos níveis de energia (Bohr), não à comprovação do elétron."
+   ],
+   "curiosidade": "As antigas TVs de tubo funcionavam com um feixe de raios catódicos varrendo a tela.",
+   "variante_de": null,
+   "fonte": "",
+   "revisar": false,
+   "auditoria": [],
+   "original": {
+    "posicoes": [
+     21
+    ],
+    "imagem": null,
+    "correta": 3
+   }
+  },
+  {
+   "id": "q22",
+   "modulo": "m01",
+   "eixo": "dalton",
+   "eixos_relacionados": [
+    "isotopos"
+   ],
+   "dificuldade": 4,
+   "enunciado": "A teoria atômica de Dalton é composta por postulados fundamentais. A existência de isótopos invalida qual dos postulados descritos?",
+   "contexto": "<p>Postulados da teoria atômica de Dalton:</p><ol type=\"I\"><li>Toda matéria é formada por átomos, partículas maciças e indivisíveis.</li><li>Átomos de um mesmo elemento químico são idênticos entre si, inclusive na massa.</li><li>Átomos de elementos diferentes têm massas e propriedades diferentes.</li><li>As substâncias compostas se formam pela combinação de átomos em proporções fixas de números inteiros e pequenos.</li><li>Nas reações químicas, os átomos não são criados nem destruídos: apenas se rearranjam.</li></ol>",
+   "alternativas": [
+    "Postulado I",
+    "Postulado II",
+    "Postulado III",
+    "Postulado IV",
+    "Postulado V"
+   ],
+   "correta": 1,
+   "midia": null,
+   "explicacao": "Isótopos são átomos do mesmo elemento (mesmo número de prótons) com massas diferentes (números de nêutrons diferentes). Isso contraria o postulado II, segundo o qual todos os átomos de um elemento seriam idênticos, inclusive na massa.",
+   "porque": [
+    "O postulado I (indivisibilidade) foi contrariado pela descoberta do elétron, não pelos isótopos.",
+    null,
+    "O postulado III continua válido na essência: elementos diferentes têm átomos diferentes.",
+    "O postulado IV (proporções fixas) continua válido para as substâncias compostas.",
+    "O postulado V continua válido para as reações químicas (não para as nucleares)."
+   ],
+   "curiosidade": "Os isótopos foram nomeados por Frederick Soddy em 1913: “iso” (mesmo) + “topos” (lugar) na tabela periódica.",
+   "variante_de": null,
+   "fonte": "",
+   "revisar": false,
+   "auditoria": [
+    {
+     "tipo": "texto_apoio",
+     "nota": "O enunciado cita 'postulados descritos', mas o original não trazia a lista. Os postulados foram escritos na ordem clássica dos livros didáticos, com o II sobre átomos idênticos, coerente com o gabarito. Confira com a fonte original."
+    }
+   ],
+   "original": {
+    "posicoes": [
+     22
+    ],
+    "imagem": null,
+    "correta": 1
+   }
+  },
+  {
+   "id": "q23",
+   "modulo": "m01",
+   "eixo": "laminaouro",
+   "eixos_relacionados": [
+    "rutherford"
+   ],
+   "dificuldade": 3,
+   "enunciado": "Com base nos resultados obtidos pelo experimento da folha de ouro de Rutherford, as observações do cientista podem ser explicadas pelo fato de que os(as):",
+   "contexto": "",
+   "alternativas": [
+    "Átomos apresentam uma estrutura maciça e rígida",
+    "Átomos são esferas positivas eletricamente neutras",
+    "Partículas sofrem atração eletrostática pelo núcleo atômico",
+    "Átomos apresentam um núcleo de diâmetro muito pequeno",
+    "Partículas colidem diretamente com os elétrons"
+   ],
+   "correta": 3,
+   "midia": {
+    "id": "lamina",
+    "tipo": "video",
+    "src": "midia/lamina-de-ouro.mp4",
+    "poster": "midia/lamina-de-ouro.jpg",
+    "original": "P7.laminadeouro.gif",
+    "alt": "Animação 3D do experimento de Rutherford: bloco de chumbo com fonte radioativa, placa com orifício, lâmina de ouro amarela no centro e anteparo verde circular onde surgem pontos de luz.",
+    "legenda": "Experimento da lâmina de ouro: partículas alfa atravessam a lâmina e marcam o anteparo; poucas são desviadas."
+   },
+   "explicacao": "Como só uma pequena fração das partículas alfa sofreu grandes desvios, a região que as desvia (o núcleo) tem diâmetro muito pequeno em comparação ao átomo.",
+   "porque": [
+    "Se o átomo fosse maciço e rígido, a maioria das partículas seria barrada ou desviada.",
+    "Essa é a ideia de Thomson, que não explica os grandes desvios.",
+    "Partículas alfa são positivas, como o núcleo: há repulsão, não atração.",
+    null,
+    "Elétrons têm massa cerca de 7 300 vezes menor que a da partícula alfa; não causariam os grandes desvios."
+   ],
+   "curiosidade": "Rutherford comparou: foi como disparar um projétil de canhão contra uma folha de papel e vê-lo voltar.",
+   "variante_de": null,
+   "fonte": "",
+   "revisar": false,
+   "auditoria": [],
+   "original": {
+    "posicoes": [
+     23
+    ],
+    "imagem": null,
+    "correta": 3
+   }
+  },
+  {
+   "id": "q24",
+   "modulo": "m01",
+   "eixo": "laminaouro",
+   "eixos_relacionados": [
+    "rutherford"
+   ],
+   "dificuldade": 3,
+   "enunciado": "Com base nas informações do experimento de dispersão de partículas alfa, conclui-se que o átomo:",
+   "contexto": "",
+   "alternativas": [
+    "Não poderia ser maciço e apresentaria um núcleo muito pequeno e denso em comparação ao seu tamanho total",
+    "Era uma esfera positiva e eletricamente neutra devido às cargas negativas espalhadas",
+    "Não poderia ser maciço e apresentaria eletrosfera muito densa",
+    "Era uma esfera negativa e eletricamente neutra",
+    "Possui massa uniformemente distribuída"
+   ],
+   "correta": 0,
+   "midia": null,
+   "explicacao": "A maioria das partículas atravessou sem desvio (muito espaço vazio) e poucas foram desviadas ou refletidas (núcleo pequeno, denso e positivo).",
+   "porque": [
+    null,
+    "Descreve o modelo de Thomson, contrariado pelo experimento.",
+    "A eletrosfera é grande e pouco densa; o denso é o núcleo.",
+    "As cargas estão invertidas: o positivo fica no núcleo.",
+    "Massa uniformemente distribuída é a ideia de Thomson; os desvios mostram a massa concentrada no núcleo."
+   ],
+   "curiosidade": "Geiger e Marsden contaram os pontos de luz um a um, no escuro, olhando por um microscópio.",
+   "variante_de": "q14",
+   "fonte": "",
+   "revisar": false,
+   "auditoria": [
+    {
+     "tipo": "duplicada",
+     "nota": "Mesma pergunta da q14 (sem a figura) e quase as mesmas alternativas. Mantida como variante; os modos de revisão não sorteiam as duas juntas."
+    }
+   ],
+   "original": {
+    "posicoes": [
+     24
+    ],
+    "imagem": null,
+    "correta": 0
+   }
+  },
+  {
+   "id": "q25",
+   "modulo": "m01",
+   "eixo": "thomson",
+   "eixos_relacionados": [],
+   "dificuldade": 4,
+   "enunciado": "O princípio de funcionamento de um aparelho eletrônico de limpeza por indução eletrostática pôde ser explicado, inicialmente, pelas ideias de:",
+   "contexto": "",
+   "alternativas": [
+    "Thomson, que propôs um modelo no qual os átomos eram formados por cargas positivas e negativas",
+    "Rutherford, que propôs um núcleo positivo e eletrosfera",
+    "Bohr, que propôs órbitas estacionárias",
+    "Dalton, que propôs átomos indivisíveis",
+    "Sommerfeld, que propôs órbitas elípticas"
+   ],
+   "correta": 0,
+   "midia": null,
+   "explicacao": "A limpeza por indução eletrostática depende de cargas elétricas positivas e negativas na matéria. O primeiro modelo a admitir essas cargas foi o de Thomson.",
+   "porque": [
+    null,
+    "Rutherford também tem cargas, mas a pergunta pede quem explicou primeiro (“inicialmente”): Thomson.",
+    "Bohr veio depois e tratou de níveis de energia.",
+    "Para Dalton, o átomo não tinha cargas elétricas.",
+    "Sommerfeld é posterior e tratou de órbitas elípticas."
+   ],
+   "curiosidade": "A eletrização por atrito, conhecida desde a Grécia antiga com o âmbar, só foi explicada depois que o elétron foi descoberto.",
+   "variante_de": null,
+   "fonte": "",
+   "revisar": false,
+   "auditoria": [],
+   "original": {
+    "posicoes": [
+     25
+    ],
+    "imagem": null,
+    "correta": 0
+   }
+  },
+  {
+   "id": "q26",
+   "modulo": "m01",
+   "eixo": "atomismo",
+   "eixos_relacionados": [
+    "dalton"
+   ],
+   "dificuldade": 3,
+   "enunciado": "A primeira teoria atômica descrita por Epicuro e resgatada por Lucrecio afirmando que os elementos compostos são formados por átomos indivisíveis e imutáveis foi admitida por:",
+   "contexto": "",
+   "alternativas": [
+    "Robert Boyle",
+    "John Dalton",
+    "Antoine Lavoisier",
+    "Niels Bohr",
+    "J. J. Thomson"
+   ],
+   "correta": 1,
+   "midia": null,
+   "explicacao": "Dalton retomou a ideia dos átomos indivisíveis e imutáveis, agora com base em experimentos e nas leis das combinações químicas.",
+   "porque": [
+    "Boyle contribuiu com o conceito de elemento, mas não com a teoria atômica.",
+    null,
+    "Lavoisier formulou a conservação das massas.",
+    "Bohr trabalhou com átomos divisíveis.",
+    "Thomson mostrou que o átomo é divisível."
+   ],
+   "curiosidade": "Dalton era professor de escola e fez muitas medições do tempo (meteorologia) ao longo da vida.",
+   "variante_de": "q18",
+   "fonte": "",
+   "revisar": false,
+   "auditoria": [
+    {
+     "tipo": "duplicada",
+     "nota": "Versão resumida da q18 (mesmas alternativas e gabarito). Mantida como variante."
+    }
+   ],
+   "original": {
+    "posicoes": [
+     26
+    ],
+    "imagem": null,
+    "correta": 1
+   }
+  },
+  {
+   "id": "q27",
+   "modulo": "m01",
+   "eixo": "thomson",
+   "eixos_relacionados": [
+    "catodicos"
+   ],
+   "dificuldade": 2,
+   "enunciado": "As investigações científicas introduziram a concepção do átomo como estrutura divisível. O modelo que abordou essa ideia pela primeira vez foi o de:",
+   "contexto": "",
+   "alternativas": [
+    "Bohr",
+    "Dalton",
+    "Thomson",
+    "Rutherford",
+    "Schrödinger"
+   ],
+   "correta": 2,
+   "midia": null,
+   "explicacao": "Com a descoberta do elétron, Thomson foi o primeiro a propor um átomo formado por partes menores: um átomo divisível.",
+   "porque": [
+    "Bohr é posterior a Thomson.",
+    "Dalton defendia o átomo indivisível.",
+    null,
+    "Rutherford é posterior a Thomson.",
+    "Schrödinger (1926) é do modelo quântico, bem posterior."
+   ],
+   "curiosidade": "Thomson foi orientador de Rutherford no laboratório Cavendish, em Cambridge.",
+   "variante_de": "q13",
+   "fonte": "",
+   "revisar": false,
+   "auditoria": [
+    {
+     "tipo": "duplicada",
+     "nota": "Versão resumida da q13. Mantida como variante."
+    }
+   ],
+   "original": {
+    "posicoes": [
+     27
+    ],
+    "imagem": null,
+    "correta": 2
+   }
+  },
+  {
+   "id": "q28",
+   "modulo": "m01",
+   "eixo": "dalton",
+   "eixos_relacionados": [
+    "thomson"
+   ],
+   "dificuldade": 4,
+   "enunciado": "Considerando os modelos atômicos mais relevantes sob uma perspectiva histórica, assinale a correta sobre a transição entre Dalton e os modelos seguintes:",
+   "contexto": "",
+   "alternativas": [
+    "Até a radioatividade o átomo era indivisível (Dalton); sucedeu-se por Thomson",
+    "No modelo de Dalton o átomo possuía núcleo positivo e eletrosfera",
+    "O modelo de Dalton já considerava os orbitais de energia",
+    "O modelo de Rutherford precedeu o de Dalton",
+    "Thomson propôs o núcleo atômico denso"
+   ],
+   "correta": 0,
+   "midia": null,
+   "explicacao": "Para Dalton, o átomo era indivisível. As descobertas do fim do século XIX (radioatividade e elétron) mostraram que ele tinha partes, e o modelo de Thomson sucedeu o de Dalton.",
+   "porque": [
+    null,
+    "Núcleo positivo e eletrosfera surgem com Rutherford.",
+    "Dalton não considerava níveis nem orbitais de energia.",
+    "A ordem está invertida: Dalton (1808) veio antes de Rutherford (1911).",
+    "O núcleo denso foi proposto por Rutherford, não por Thomson."
+   ],
+   "curiosidade": "A radioatividade foi descoberta por Becquerel em 1896, um ano antes do elétron.",
+   "variante_de": null,
+   "fonte": "",
+   "revisar": false,
+   "auditoria": [],
+   "original": {
+    "posicoes": [
+     28
+    ],
+    "imagem": null,
+    "correta": 0
+   }
+  },
+  {
+   "id": "q29",
+   "modulo": "m01",
+   "eixo": "rutherford",
+   "eixos_relacionados": [],
+   "dificuldade": 3,
+   "enunciado": "O poema que retrata a névoa em torno do núcleo e as partículas de elétron faz referência direta ao conceito introduzido por:",
+   "contexto": "",
+   "alternativas": [
+    "Bohr",
+    "Rutherford",
+    "Thomson",
+    "Dalton",
+    "Sommerfeld"
+   ],
+   "correta": 1,
+   "midia": null,
+   "explicacao": "Um núcleo central com elétrons ao redor (a “névoa”) é a imagem do modelo de Rutherford: núcleo pequeno e denso e uma eletrosfera grande.",
+   "porque": [
+    "Bohr também tem núcleo, mas o centro da ideia dele são os níveis de energia definidos.",
+    null,
+    "O modelo de Thomson não tem núcleo.",
+    "O modelo de Dalton não tem núcleo nem elétrons.",
+    "Sommerfeld trata de órbitas elípticas e subníveis."
+   ],
+   "curiosidade": "A palavra “névoa” lembra a nuvem eletrônica do modelo atual, que veio depois, nos anos 1920.",
+   "variante_de": null,
+   "fonte": "",
+   "revisar": false,
+   "auditoria": [
+    {
+     "tipo": "texto_apoio",
+     "nota": "O poema citado não está no original. A questão continua respondível pela descrição (núcleo central com elétrons ao redor), mas vale incluir o poema se a fonte for encontrada."
+    }
+   ],
+   "original": {
+    "posicoes": [
+     29
+    ],
+    "imagem": null,
+    "correta": 1
+   }
+  },
+  {
+   "id": "q30",
+   "modulo": "m01",
+   "eixo": "bohr",
+   "eixos_relacionados": [
+    "chama",
+    "catodicos"
+   ],
+   "dificuldade": 4,
+   "enunciado": "A natureza da luz emitida pelas lâmpadas de neon com gases rarefeitos e elétrons colidindo pode ser explicada pelos modelos atômicos de:",
+   "contexto": "",
+   "alternativas": [
+    "Rutherford e Bohr",
+    "Dalton e Rutherford",
+    "Bohr e Dalton",
+    "Dalton e Thomson",
+    "Thomson e Bohr"
+   ],
+   "correta": 0,
+   "midia": null,
+   "explicacao": "No tubo com gás rarefeito, elétrons acelerados colidem com os átomos de neônio e excitam seus elétrons; ao voltar a níveis de menor energia, eles emitem luz vermelho-alaranjada. O modelo de Rutherford-Bohr explica essa emissão.",
+   "porque": [
+    null,
+    "Dalton não considerava elétrons nem níveis de energia.",
+    "Dalton não explica emissão de luz.",
+    "Nenhum dos dois modelos tem níveis de energia.",
+    "Thomson explica a natureza elétrica do feixe, mas a emissão de luz de cor definida é explicada pelos níveis de Bohr."
+   ],
+   "curiosidade": "Só o neônio dá o vermelho-alaranjado; os letreiros de outras cores usam outros gases ou tubos com pó fluorescente.",
+   "variante_de": null,
+   "fonte": "",
+   "revisar": false,
+   "auditoria": [],
+   "original": {
+    "posicoes": [
+     30
+    ],
+    "imagem": null,
+    "correta": 0
+   }
+  },
+  {
+   "id": "q31",
+   "modulo": "m01",
+   "eixo": "bohr",
+   "eixos_relacionados": [],
+   "dificuldade": 1,
+   "enunciado": "Qual modelo atômico introduziu a quantização da energia e as órbitas estacionárias para os elétrons?",
+   "contexto": "",
+   "alternativas": [
+    "Dalton",
+    "Thomson",
+    "Rutherford",
+    "Bohr",
+    "Demócrito"
+   ],
+   "correta": 3,
+   "midia": null,
+   "explicacao": "Bohr (1913) propôs que o elétron gira em órbitas estacionárias, de energia fixa (quantizada), e só emite ou absorve energia ao saltar de uma órbita para outra.",
+   "porque": [
+    "Dalton não considerava elétrons.",
+    "Thomson não propôs níveis de energia.",
+    "Rutherford não explicou por que o elétron não perde energia e cai no núcleo; foi isso que Bohr resolveu.",
+    null,
+    "Demócrito propôs uma ideia filosófica."
+   ],
+   "curiosidade": "Bohr recebeu o Nobel de Física de 1922.",
+   "variante_de": null,
+   "fonte": "",
+   "revisar": false,
+   "auditoria": [],
+   "original": {
+    "posicoes": [
+     31
+    ],
+    "imagem": null,
+    "correta": 3
+   }
+  },
+  {
+   "id": "q32",
+   "modulo": "m01",
+   "eixo": "atual",
+   "eixos_relacionados": [],
+   "dificuldade": 2,
+   "enunciado": "O modelo atômico atual (Mecânica Quântica) substituiu o conceito de órbita circular fixa por:",
+   "contexto": "",
+   "alternativas": [
+    "Órbita elíptica",
+    "Orbital (região de máxima probabilidade)",
+    "Pudim de passas",
+    "Esfera maciça",
+    "Eletrosfera sem regras"
+   ],
+   "correta": 1,
+   "midia": null,
+   "explicacao": "No modelo atual, não se fala em trajetória definida do elétron: fala-se em orbital, a região onde é maior a probabilidade de encontrá-lo (Schrödinger, 1926, e o princípio da incerteza de Heisenberg).",
+   "porque": [
+    "Órbitas elípticas são de Sommerfeld.",
+    null,
+    "O pudim de passas é o modelo de Thomson.",
+    "A esfera maciça é o modelo de Dalton.",
+    "Os orbitais seguem regras bem definidas (números quânticos)."
+   ],
+   "curiosidade": "Um orbital comporta no máximo dois elétrons, com spins opostos (princípio de exclusão de Pauli).",
+   "variante_de": null,
+   "fonte": "",
+   "revisar": false,
+   "auditoria": [],
+   "original": {
+    "posicoes": [
+     32
+    ],
+    "imagem": null,
+    "correta": 1
+   }
+  },
+  {
+   "id": "q33",
+   "modulo": "m01",
+   "eixo": "particulas",
+   "eixos_relacionados": [],
+   "dificuldade": 1,
+   "enunciado": "Qual partícula subatômica possui carga elétrica positiva e localiza-se no núcleo?",
+   "contexto": "",
+   "alternativas": [
+    "Elétron",
+    "Nêutron",
+    "Próton",
+    "Pósitron",
+    "Neutrino"
+   ],
+   "correta": 2,
+   "midia": null,
+   "explicacao": "O próton tem carga positiva e fica no núcleo, junto com os nêutrons.",
+   "porque": [
+    "O elétron tem carga negativa e fica na eletrosfera.",
+    "O nêutron não tem carga.",
+    null,
+    "O pósitron tem carga positiva, mas é a antipartícula do elétron e não faz parte do núcleo.",
+    "O neutrino não tem carga e quase não tem massa."
+   ],
+   "curiosidade": "A massa do próton é cerca de 1 836 vezes a do elétron.",
+   "variante_de": null,
+   "fonte": "",
+   "revisar": false,
+   "auditoria": [],
+   "original": {
+    "posicoes": [
+     33
+    ],
+    "imagem": null,
+    "correta": 2
+   }
+  },
+  {
+   "id": "q34",
+   "modulo": "m01",
+   "eixo": "particulas",
+   "eixos_relacionados": [],
+   "dificuldade": 1,
+   "enunciado": "Qual partícula subatômica possui carga elétrica nula e massa similar à do próton?",
+   "contexto": "",
+   "alternativas": [
+    "Elétron",
+    "Nêutron",
+    "Próton",
+    "Fóton",
+    "Pósitron"
+   ],
+   "correta": 1,
+   "midia": null,
+   "explicacao": "O nêutron não tem carga elétrica e tem massa muito parecida com a do próton (um pouco maior).",
+   "porque": [
+    "O elétron tem carga negativa e massa muito menor.",
+    null,
+    "O próton tem carga positiva.",
+    "O fóton é uma partícula de luz, sem massa de repouso.",
+    "O pósitron tem carga positiva e a massa do elétron."
+   ],
+   "curiosidade": "Fora do núcleo, um nêutron livre se desintegra em cerca de 15 minutos.",
+   "variante_de": null,
+   "fonte": "",
+   "revisar": false,
+   "auditoria": [],
+   "original": {
+    "posicoes": [
+     34
+    ],
+    "imagem": null,
+    "correta": 1
+   }
+  },
+  {
+   "id": "q35",
+   "modulo": "m01",
+   "eixo": "numeros",
+   "eixos_relacionados": [],
+   "dificuldade": 1,
+   "enunciado": "O número atômico (Z) de um elemento químico representa a quantidade de:",
+   "contexto": "",
+   "alternativas": [
+    "Nêutrons",
+    "Prótons no núcleo",
+    "Elétrons na camada de valência",
+    "Massa total",
+    "Nucleons fundamentais"
+   ],
+   "correta": 1,
+   "midia": null,
+   "explicacao": "O número atômico (Z) é o número de prótons do núcleo. Ele identifica o elemento químico.",
+   "porque": [
+    "O número de nêutrons é n = A − Z.",
+    null,
+    "Os elétrons de valência dependem da distribuição eletrônica, não definem Z.",
+    "A massa (aproximada) é dada pelo número de massa A.",
+    "Prótons e nêutrons juntos (nucleons) somam o número de massa A."
+   ],
+   "curiosidade": "Moseley mostrou em 1913 que a tabela periódica deve ser ordenada por Z, não pela massa.",
+   "variante_de": null,
+   "fonte": "",
+   "revisar": false,
+   "auditoria": [],
+   "original": {
+    "posicoes": [
+     35
+    ],
+    "imagem": null,
+    "correta": 1
+   }
+  },
+  {
+   "id": "q36",
+   "modulo": "m01",
+   "eixo": "numeros",
+   "eixos_relacionados": [],
+   "dificuldade": 1,
+   "enunciado": "O número de massa (A) de um átomo é calculado pela soma de:",
+   "contexto": "",
+   "alternativas": [
+    "Prótons e elétrons",
+    "Prótons e nêutrons",
+    "Elétrons e nêutrons",
+    "Apenas nêutrons",
+    "Massa e carga"
+   ],
+   "correta": 1,
+   "midia": null,
+   "explicacao": "O número de massa (A) é a soma de prótons e nêutrons: A = Z + n. Os elétrons têm massa desprezível.",
+   "porque": [
+    "Elétrons têm massa desprezível e não entram no cálculo de A.",
+    null,
+    "Faltaram os prótons, e os elétrons não entram.",
+    "Faltaram os prótons.",
+    "Massa e carga não se somam; A é uma contagem de partículas do núcleo."
+   ],
+   "curiosidade": "A é sempre um número inteiro; a massa atômica da tabela (ex.: 39,098 para o K) é uma média dos isótopos.",
+   "variante_de": null,
+   "fonte": "",
+   "revisar": false,
+   "auditoria": [],
+   "original": {
+    "posicoes": [
+     36
+    ],
+    "imagem": null,
+    "correta": 1
+   }
+  },
+  {
+   "id": "q37",
+   "modulo": "m01",
+   "eixo": "isotopos",
+   "eixos_relacionados": [
+    "numeros"
+   ],
+   "dificuldade": 4,
+   "enunciado": "Os isótopos radioativos do cobalto apresentam grande importância na medicina, sendo utilizados na destruição de células cancerosas. O isótopo na forma de cátion bivalente, <sub>27</sub>Co<sup>60</sup>  apresenta os seguintes números de prótons, elétrons e nêutrons, respectivamente:",
+   "contexto": "",
+   "alternativas": [
+    "27 - 27 - 35",
+    "27 - 25 - 33",
+    "60 - 29 - 33",
+    "60 - 27 - 35",
+    "27 - 29 - 33"
+   ],
+   "correta": 1,
+   "midia": null,
+   "explicacao": "Co²⁺ com Z = 27 e A = 60: prótons = 27; elétrons = 27 − 2 = 25 (o cátion bivalente perdeu 2 elétrons); nêutrons = 60 − 27 = 33.",
+   "porque": [
+    "27 elétrons é o átomo neutro, e o número de nêutrons está errado (60 − 27 = 33).",
+    null,
+    "60 é o número de massa, não o de prótons; e 29 elétrons seria um ânion.",
+    "60 é o número de massa, não o de prótons.",
+    "29 elétrons seria um ânion (ganhou 2 elétrons). O cátion Co²⁺ perdeu 2: tem 25."
+   ],
+   "curiosidade": "O cobalto-60 emite radiação gama e tem meia-vida de cerca de 5,3 anos; foi usado nas “bombas de cobalto” da radioterapia.",
+   "variante_de": null,
+   "fonte": "",
+   "revisar": false,
+   "auditoria": [
+    {
+     "tipo": "alternativa_repetida",
+     "nota": "As alternativas D e E eram idênticas ('60 - 27 - 35'). A E foi trocada por '27 - 29 - 33', que testa a confusão entre cátion (perde elétrons) e ânion (ganha elétrons)."
+    }
+   ],
+   "original": {
+    "posicoes": [
+     37
+    ],
+    "imagem": null,
+    "correta": 1,
+    "alternativas": [
+     "27 - 27 - 35",
+     "27 - 25 - 33",
+     "60 - 29 - 33",
+     "60 - 27 - 35",
+     "60 - 27 - 35"
+    ]
+   }
+  },
+  {
+   "id": "q38",
+   "modulo": "m01",
+   "eixo": "numeros",
+   "eixos_relacionados": [
+    "particulas"
+   ],
+   "dificuldade": 2,
+   "enunciado": "A representação <sub>26</sub>Fe<sup>56</sup> indica que o átomo do elemento químico ferro apresenta a seguinte composição nuclear:",
+   "contexto": "",
+   "alternativas": [
+    "26 prótons, 26 elétrons e 30 nêutrons.",
+    "26 elétrons e 30 nêutrons.",
+    "26 prótons, 26 elétrons e 56 nêutrons.",
+    "26 prótons e 26 elétrons.",
+    "26 prótons e 30 nêutrons."
+   ],
+   "correta": 4,
+   "midia": null,
+   "explicacao": "Composição nuclear: prótons e nêutrons. Z = 26 → 26 prótons; nêutrons = 56 − 26 = 30. Elétrons ficam fora do núcleo.",
+   "porque": [
+    "Os números valem para o átomo neutro, mas elétrons não ficam no núcleo.",
+    "Elétrons não estão no núcleo, e faltaram os prótons.",
+    "56 é o número de massa, não o de nêutrons.",
+    "Faltaram os nêutrons, e elétrons não são nucleares.",
+    null
+   ],
+   "curiosidade": "O ferro-56 é um dos núcleos mais estáveis que existem e é o isótopo mais abundante do ferro (cerca de 92%).",
+   "variante_de": null,
+   "fonte": "",
+   "revisar": false,
+   "auditoria": [],
+   "original": {
+    "posicoes": [
+     39
+    ],
+    "imagem": null,
+    "correta": 4
+   }
+  },
+  {
+   "id": "q39",
+   "modulo": "m01",
+   "eixo": "isotopos",
+   "eixos_relacionados": [
+    "numeros"
+   ],
+   "dificuldade": 3,
+   "enunciado": "O átomo mais abundante do alumínio é o <sub>13</sub>Al<sup>27</sup>. Os números de prótons, nêutrons e elétrons do íon Al<sup>3+</sup> deste isótopo são, respectivamente:",
+   "contexto": "",
+   "alternativas": [
+    "13, 14 e 10.",
+    "13, 14 e 13.",
+    "10, 14 e 13.",
+    "16, 14 e 10.",
+    "13, 13 e 10."
+   ],
+   "correta": 0,
+   "midia": null,
+   "explicacao": "Al³⁺ com Z = 13 e A = 27: prótons = 13; nêutrons = 27 − 13 = 14; elétrons = 13 − 3 = 10 (o cátion trivalente perdeu 3 elétrons).",
+   "porque": [
+    null,
+    "13 elétrons é o átomo neutro; o íon Al³⁺ perdeu 3.",
+    "Prótons e elétrons foram trocados.",
+    "16 prótons seria outro elemento (enxofre).",
+    "Nêutrons = 27 − 13 = 14, não 13."
+   ],
+   "curiosidade": "O alumínio natural tem um único isótopo estável, o alumínio-27.",
+   "variante_de": null,
+   "fonte": "",
+   "revisar": false,
+   "auditoria": [],
+   "original": {
+    "posicoes": [
+     41
+    ],
+    "imagem": null,
+    "correta": 0
+   }
+  },
+  {
+   "id": "q40",
+   "modulo": "m01",
+   "eixo": "catodicos",
+   "eixos_relacionados": [
+    "thomson"
+   ],
+   "dificuldade": 1,
+   "enunciado": "Qual cientista é amplamente creditado pela descoberta do elétron através dos raios catódicos?",
+   "contexto": "",
+   "alternativas": [
+    "John Dalton",
+    "J. J. Thomson",
+    "Ernest Rutherford",
+    "Niels Bohr",
+    "James Chadwick"
+   ],
+   "correta": 1,
+   "midia": {
+    "id": "catodicos",
+    "tipo": "video",
+    "src": "midia/raios-catodicos.mp4",
+    "poster": "midia/raios-catodicos.jpg",
+    "original": "P40.raioscatodicos.mp4 e .gif",
+    "alt": "Animação de um tubo de vidro com gás rarefeito, com um eletrodo negativo (cátodo) à esquerda e um positivo (ânodo) embaixo; ao ligar a fonte, um feixe sai do cátodo e o tubo brilha.",
+    "legenda": "Tubo de raios catódicos: o feixe sai do cátodo (–). Thomson mostrou que ele é formado por partículas negativas, os elétrons. (Vídeo sem som.)"
+   },
+   "explicacao": "J. J. Thomson (1897) mostrou que os raios catódicos são partículas negativas, muito mais leves que o átomo: os elétrons.",
+   "porque": [
+    "Dalton propôs o átomo indivisível, sem elétrons.",
+    null,
+    "Rutherford descobriu o núcleo.",
+    "Bohr propôs os níveis de energia.",
+    "Chadwick descobriu o nêutron (1932)."
+   ],
+   "curiosidade": "Thomson mediu a razão carga/massa do elétron desviando o feixe com campos elétricos e magnéticos.",
+   "variante_de": null,
+   "fonte": "",
+   "revisar": false,
+   "auditoria": [],
+   "original": {
+    "posicoes": [
+     42
+    ],
+    "imagem": "P40.raioscatodicos.GIF",
+    "correta": 1
+   }
+  }
+ ]
+}

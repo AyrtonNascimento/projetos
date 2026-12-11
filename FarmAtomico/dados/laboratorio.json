@@ -1,0 +1,215 @@
+{
+  "versao": 1,
+  "nota": "Conteúdo do Laboratório da Aura (Módulo 01). Textos próprios do projeto; mídias do jogo original em midia/. Simulações PhET (Universidade do Colorado, licença CC-BY) abrem em nova aba.",
+  "eixos": {
+    "atomismo": {
+      "anim": "divisao",
+      "midias": ["sequencia"],
+      "resumo": [
+        "Por volta de 450 a.C., os filósofos gregos <b>Leucipo</b> e seu discípulo <b>Demócrito</b> propuseram que a matéria não pode ser dividida infinitamente. Cortando um pedaço de qualquer material várias vezes, chegaríamos a uma partícula mínima, que não poderia mais ser partida: o <b>átomo</b> (do grego <i>a</i> = não, <i>tomos</i> = divisão, ou seja, “indivisível”).",
+        "Para os atomistas, tudo seria formado por átomos e vazio. Átomos de formas e tamanhos diferentes explicariam as diferentes substâncias. Era uma ideia <b>filosófica</b>, baseada no raciocínio, e não em experimentos.",
+        "Aristóteles defendia outra visão (a matéria formada pelos quatro elementos: terra, água, ar e fogo) e, por sua grande influência, a ideia do átomo ficou quase esquecida por cerca de 2.000 anos, até ser retomada por cientistas como Dalton, agora com base experimental."
+      ],
+      "historia": [
+        { "ano": "c. 450 a.C.", "txt": "Leucipo propõe que a matéria tem um limite de divisão." },
+        { "ano": "c. 420 a.C.", "txt": "Demócrito desenvolve a ideia: átomos indivisíveis, eternos, movendo-se no vazio." },
+        { "ano": "c. 350 a.C.", "txt": "Aristóteles rejeita o vazio e defende os quatro elementos; o atomismo perde espaço." },
+        { "ano": "1808", "txt": "John Dalton retoma a palavra “átomo” em uma teoria científica, apoiada em leis experimentais." }
+      ],
+      "conceitos": ["átomo = indivisível", "matéria descontínua", "átomos e vazio", "proposta filosófica, sem experimentos"],
+      "equivoco": "O atomismo grego não foi um “modelo atômico” científico: não havia experimentos. Ele é o ponto de partida filosófico da ideia de átomo.",
+      "phet": null
+    },
+    "dalton": {
+      "anim": "dalton",
+      "midias": ["sequencia"],
+      "resumo": [
+        "Em 1808, o inglês <b>John Dalton</b> propôs a primeira teoria atômica com base científica, apoiada nas leis das combinações químicas (Lavoisier e Proust). Seu modelo ficou conhecido como <b>bola de bilhar</b>: o átomo seria uma esfera <b>maciça, indivisível e indestrutível</b>.",
+        "Principais ideias: (1) toda matéria é formada por átomos; (2) átomos de um mesmo elemento são iguais em massa e propriedades; (3) elementos diferentes têm átomos diferentes; (4) nas reações químicas os átomos <b>não são criados nem destruídos</b>, apenas se rearranjam; (5) os átomos se combinam em proporções de números inteiros e pequenos para formar as substâncias compostas.",
+        "O modelo explicava a conservação da massa e as proporções fixas, mas não falava de cargas elétricas. Hoje sabemos que o átomo é divisível (tem partículas menores) e que existem isótopos, átomos do mesmo elemento com massas diferentes."
+      ],
+      "historia": [
+        { "ano": "1789", "txt": "Lavoisier: lei da conservação da massa." },
+        { "ano": "1799", "txt": "Proust: lei das proporções definidas." },
+        { "ano": "1808", "txt": "Dalton publica sua teoria atômica (modelo da bola de bilhar)." },
+        { "ano": "1897", "txt": "A descoberta do elétron mostra que o átomo não é indivisível." }
+      ],
+      "conceitos": ["esfera maciça e indivisível", "bola de bilhar", "átomos iguais no mesmo elemento", "rearranjo nas reações", "proporções inteiras"],
+      "equivoco": "Dalton não propôs prótons, elétrons nem núcleo. No modelo dele o átomo não tem partes.",
+      "phet": null
+    },
+    "thomson": {
+      "anim": "thomson",
+      "midias": ["pudim", "tirinha", "catodicos"],
+      "resumo": [
+        "Em 1897, estudando os <b>raios catódicos</b>, <b>J. J. Thomson</b> descobriu o <b>elétron</b>, partícula com carga negativa e muito mais leve que o átomo. Se o átomo tem partes negativas e é neutro, precisa ter também carga positiva.",
+        "Em 1904, Thomson propôs o modelo do <b>pudim de passas</b>: uma esfera de carga <b>positiva</b>, com os elétrons (negativos) espalhados nela, como passas em um pudim. As cargas se compensam e o átomo fica neutro.",
+        "O modelo trouxe uma ideia nova: o átomo é <b>divisível</b> e tem natureza elétrica. Também explica a formação de íons: um átomo que perde elétrons fica positivo (cátion) e um que ganha elétrons fica negativo (ânion)."
+      ],
+      "historia": [
+        { "ano": "1897", "txt": "Thomson mede a razão carga/massa dos raios catódicos e descobre o elétron." },
+        { "ano": "1904", "txt": "Thomson publica o modelo do pudim de passas." },
+        { "ano": "1906", "txt": "Thomson recebe o Prêmio Nobel de Física pelos estudos da condução elétrica em gases." },
+        { "ano": "1911", "txt": "O experimento de Rutherford mostra que a carga positiva não está espalhada." }
+      ],
+      "conceitos": ["descoberta do elétron", "pudim de passas", "esfera positiva com elétrons", "átomo divisível", "natureza elétrica da matéria"],
+      "equivoco": "No modelo de Thomson ainda não há núcleo nem prótons como partículas: a carga positiva é uma “massa” contínua.",
+      "phet": null
+    },
+    "rutherford": {
+      "anim": "rutherford",
+      "midias": ["lamina", "sequencia"],
+      "resumo": [
+        "Em 1911, a partir do experimento da lâmina de ouro, <b>Ernest Rutherford</b> propôs o <b>modelo planetário</b> (ou nuclear): o átomo tem um <b>núcleo</b> muito pequeno, denso e <b>positivo</b>, onde está quase toda a sua massa, e os <b>elétrons</b> giram ao redor, na <b>eletrosfera</b>.",
+        "A maior parte do átomo é <b>espaço vazio</b>. O núcleo é de 10.000 a 100.000 vezes menor que o átomo: se o átomo fosse um estádio de futebol, o núcleo seria uma formiga no centro do campo.",
+        "Problema do modelo: pela física clássica, um elétron girando perderia energia, emitiria radiação e cairia no núcleo em uma fração de segundo. Como os átomos são estáveis, faltava algo, e foi Bohr quem propôs a correção."
+      ],
+      "historia": [
+        { "ano": "1909", "txt": "Geiger e Marsden, orientados por Rutherford, bombardeiam uma lâmina de ouro com partículas alfa." },
+        { "ano": "1911", "txt": "Rutherford propõe o modelo nuclear (planetário)." },
+        { "ano": "1919", "txt": "Rutherford identifica o próton." },
+        { "ano": "1932", "txt": "James Chadwick descobre o nêutron, também no núcleo." }
+      ],
+      "conceitos": ["núcleo pequeno, denso e positivo", "eletrosfera", "espaço vazio", "modelo planetário", "instabilidade clássica"],
+      "equivoco": "Rutherford não descobriu o nêutron (foi Chadwick, 1932) e seu modelo não tinha níveis de energia (isso é de Bohr).",
+      "phet": { "nome": "Espalhamento de Rutherford", "url": "https://phet.colorado.edu/pt_BR/simulations/rutherford-scattering" }
+    },
+    "bohr": {
+      "anim": "bohr",
+      "midias": ["fogos", "cores", "balas"],
+      "resumo": [
+        "Em 1913, <b>Niels Bohr</b> corrigiu o modelo de Rutherford usando a ideia de <b>quantização</b> da energia (Planck). No modelo de <b>Rutherford-Bohr</b>, os elétrons giram em <b>órbitas circulares</b> com energia definida, os <b>níveis</b> ou <b>camadas</b> (K, L, M, N, O, P, Q).",
+        "Enquanto está em um nível permitido, o elétron <b>não perde energia</b>. Ao <b>absorver</b> uma quantidade exata de energia (um <i>quantum</i>), ele salta para um nível mais externo (estado excitado). Ao <b>voltar</b> para um nível mais interno, ele <b>emite</b> essa energia como luz, um fóton de cor bem definida.",
+        "Isso explica os <b>espectros descontínuos</b> (linhas de cores) dos elementos, o teste de chama, as cores dos fogos de artifício e a luminosidade de letreiros de neon e de objetos fosforescentes."
+      ],
+      "historia": [
+        { "ano": "1900", "txt": "Max Planck propõe que a energia é emitida em pacotes (quanta)." },
+        { "ano": "1905", "txt": "Einstein explica o efeito fotoelétrico com fótons." },
+        { "ano": "1913", "txt": "Bohr publica o modelo com níveis de energia para o átomo de hidrogênio." },
+        { "ano": "1922", "txt": "Bohr recebe o Prêmio Nobel de Física." }
+      ],
+      "conceitos": ["níveis de energia (camadas)", "energia quantizada", "absorve → salta para fora", "volta → emite luz", "espectro de linhas"],
+      "equivoco": "O elétron não emite luz ao ser excitado: ele absorve energia ao subir e emite luz ao voltar para um nível mais interno.",
+      "phet": { "nome": "Modelos do Átomo de Hidrogênio", "url": "https://phet.colorado.edu/pt_BR/simulations/models-of-the-hydrogen-atom" }
+    },
+    "atual": {
+      "anim": "orbital",
+      "midias": ["sequencia"],
+      "resumo": [
+        "A Mecânica Quântica mudou a forma de ver o elétron. <b>Louis de Broglie</b> (1924) propôs que o elétron também se comporta como <b>onda</b>. <b>Heisenberg</b> (1927) mostrou que não dá para saber, ao mesmo tempo e com precisão, a posição e a velocidade de um elétron (<b>princípio da incerteza</b>).",
+        "Por isso, no <b>modelo atual</b> (de <b>Schrödinger</b>, 1926), não existem trajetórias definidas. Fala-se em <b>orbital</b>: a região do espaço onde é <b>mais provável</b> encontrar o elétron. O conjunto dessas regiões forma a <b>nuvem eletrônica</b>.",
+        "Os níveis de energia continuam existindo, mas são divididos em <b>subníveis</b> (s, p, d, f), cada um com orbitais de formas características: o s é esférico, o p tem forma de halteres."
+      ],
+      "historia": [
+        { "ano": "1924", "txt": "De Broglie: dualidade onda-partícula do elétron." },
+        { "ano": "1926", "txt": "Schrödinger cria a equação que descreve o elétron como onda." },
+        { "ano": "1927", "txt": "Heisenberg formula o princípio da incerteza." },
+        { "ano": "1932", "txt": "Chadwick descobre o nêutron e completa a ideia de núcleo com prótons e nêutrons." }
+      ],
+      "conceitos": ["orbital = região de maior probabilidade", "nuvem eletrônica", "dualidade onda-partícula", "princípio da incerteza", "subníveis s, p, d, f"],
+      "equivoco": "Orbital não é órbita! Órbita é um caminho definido (Bohr); orbital é uma região de probabilidade.",
+      "phet": { "nome": "Modelos do Átomo de Hidrogênio", "url": "https://phet.colorado.edu/pt_BR/simulations/models-of-the-hydrogen-atom" }
+    },
+    "laminaouro": {
+      "anim": "lamina",
+      "midias": ["lamina", "folhaOuro"],
+      "resumo": [
+        "No experimento (1909–1911), uma amostra de <b>polônio</b> radioativo emitia <b>partículas alfa</b> (positivas) contra uma <b>lâmina de ouro</b> finíssima. Uma tela de <b>sulfeto de zinco</b> brilhava onde cada partícula batia, mostrando o caminho delas.",
+        "Observações: (1) a <b>maioria</b> das partículas atravessou a lâmina <b>sem desviar</b>; (2) <b>algumas</b> sofreram <b>desvios</b>; (3) <b>pouquíssimas</b> (cerca de uma em cada vários milhares) <b>voltaram</b>.",
+        "Conclusões: (1) o átomo tem muito <b>espaço vazio</b>; (2) existe uma região <b>positiva</b> que repele as partículas alfa que passam perto; (3) essa região, o <b>núcleo</b>, é <b>muito pequena e densa</b>, pois poucas partículas batem nela. Rutherford comparou: “foi como disparar uma bala de canhão contra uma folha de papel e vê-la voltar”."
+      ],
+      "historia": [
+        { "ano": "1909", "txt": "Geiger e Marsden observam partículas alfa voltando da lâmina de ouro." },
+        { "ano": "1911", "txt": "Rutherford interpreta os resultados e propõe o núcleo." }
+      ],
+      "conceitos": ["partículas alfa (+)", "lâmina de ouro", "maioria atravessa → vazio", "desvios → núcleo positivo", "poucas voltam → núcleo pequeno e denso"],
+      "equivoco": "As partículas que desviam não “batem nos elétrons”: elas são repelidas pelo núcleo positivo. Os elétrons são leves demais para desviar uma partícula alfa.",
+      "phet": { "nome": "Espalhamento de Rutherford", "url": "https://phet.colorado.edu/pt_BR/simulations/rutherford-scattering" }
+    },
+    "catodicos": {
+      "anim": "catodico",
+      "midias": ["catodicos"],
+      "resumo": [
+        "O <b>tubo de raios catódicos</b> (ampola de Crookes) é um tubo de vidro com gás a pressão muito baixa e dois eletrodos: o <b>cátodo</b> (polo negativo) e o <b>ânodo</b> (polo positivo). Com alta tensão elétrica, surge um feixe que sai do cátodo: os <b>raios catódicos</b>.",
+        "Thomson observou que o feixe: se propaga em linha reta, movimenta um pequeno molinete (tem massa e energia) e é <b>desviado em direção à placa positiva</b> de um campo elétrico. Conclusão: o feixe é formado por partículas <b>negativas</b>, iguais para qualquer gás ou metal do cátodo, presentes em toda a matéria: os <b>elétrons</b>.",
+        "A mesma tecnologia funcionou por décadas nas antigas televisões e monitores de tubo, em que um feixe de elétrons fazia a tela brilhar."
+      ],
+      "historia": [
+        { "ano": "1875", "txt": "William Crookes aperfeiçoa o tubo de descarga a vácuo." },
+        { "ano": "1886", "txt": "Goldstein observa os raios canais (positivos), no sentido oposto." },
+        { "ano": "1897", "txt": "Thomson mede a razão carga/massa e identifica o elétron." },
+        { "ano": "1909", "txt": "Millikan mede a carga do elétron (experimento da gota de óleo)." }
+      ],
+      "conceitos": ["cátodo (−) e ânodo (+)", "gás rarefeito", "feixe desvia para o polo +", "partículas negativas", "descoberta do elétron"],
+      "equivoco": "O feixe é atraído pela placa positiva (cargas opostas se atraem), por isso se conclui que ele é negativo.",
+      "phet": null
+    },
+    "chama": {
+      "anim": "chama",
+      "midias": ["chama", "fogos", "cores"],
+      "resumo": [
+        "No <b>teste de chama</b>, um fio limpo com um pouco de sal é levado à chama. O calor fornece energia aos elétrons, que saltam para níveis mais externos. Ao voltar, eles <b>liberam essa energia como luz</b> de cor característica de cada elemento.",
+        "Cada elemento tem níveis de energia próprios, portanto emite cores próprias: <b>sódio</b> amarelo intenso, <b>potássio</b> lilás, <b>lítio</b> e <b>estrôncio</b> vermelho, <b>cálcio</b> vermelho-alaranjado, <b>bário</b> verde-amarelado e <b>cobre</b> verde. O teste ajuda a identificar elementos em uma amostra.",
+        "É o mesmo fenômeno dos <b>fogos de artifício</b> (sais metálicos na pólvora) e das lâmpadas de vapor de sódio da iluminação pública, explicado pelo <b>modelo de Bohr</b>."
+      ],
+      "historia": [
+        { "ano": "1859", "txt": "Bunsen e Kirchhoff criam a espectroscopia e usam as cores das chamas para identificar elementos." },
+        { "ano": "1860–61", "txt": "Com o espectroscópio, descobrem o césio e o rubídio." },
+        { "ano": "1913", "txt": "O modelo de Bohr explica por que cada elemento emite cores definidas." }
+      ],
+      "conceitos": ["excitação pelo calor", "retorno → emissão de luz", "cor característica do elemento", "fogos de artifício", "identificação de elementos"],
+      "equivoco": "A cor não vem da “queima” do metal: vem da energia que os elétrons liberam ao voltar para níveis mais internos.",
+      "phet": null
+    },
+    "particulas": {
+      "anim": "montador",
+      "midias": ["potassio"],
+      "resumo": [
+        "O átomo é formado por três partículas fundamentais. No <b>núcleo</b> ficam os <b>prótons</b> (carga +1) e os <b>nêutrons</b> (sem carga), que têm massas quase iguais. Na <b>eletrosfera</b> ficam os <b>elétrons</b> (carga −1), cerca de <b>1.836 vezes mais leves</b> que um próton.",
+        "Por isso, praticamente <b>toda a massa</b> do átomo está no núcleo, enquanto a eletrosfera ocupa quase todo o volume. Em um <b>átomo neutro</b>, o número de prótons é igual ao de elétrons.",
+        "Os nêutrons ajudam a manter o núcleo estável, “diluindo” a repulsão entre os prótons. Use o montador ao lado: acrescente e retire partículas e veja o que muda."
+      ],
+      "historia": [
+        { "ano": "1897", "txt": "Thomson descobre o elétron." },
+        { "ano": "1919", "txt": "Rutherford identifica o próton." },
+        { "ano": "1932", "txt": "Chadwick descobre o nêutron." }
+      ],
+      "conceitos": ["próton: +1, no núcleo", "nêutron: 0, no núcleo", "elétron: −1, na eletrosfera", "massa concentrada no núcleo", "átomo neutro: p = e"],
+      "equivoco": "Elétrons não fazem parte do núcleo. “Composição nuclear” = prótons e nêutrons.",
+      "phet": { "nome": "Monte um Átomo", "url": "https://phet.colorado.edu/pt_BR/simulations/build-an-atom" }
+    },
+    "numeros": {
+      "anim": "montador",
+      "midias": ["potassio"],
+      "resumo": [
+        "O <b>número atômico (Z)</b> é o número de <b>prótons</b> do núcleo. Ele <b>identifica o elemento</b>: todo átomo com 26 prótons é ferro, com 19 é potássio. Mudou Z, mudou o elemento.",
+        "O <b>número de massa (A)</b> é a soma de prótons e nêutrons: <b>A = Z + N</b>. Logo, o número de nêutrons é <b>N = A − Z</b>. Os elétrons não entram na conta, porque têm massa desprezível.",
+        "Na representação <sub>Z</sub>X<sup>A</sup> (ou <sup>A</sup><sub>Z</sub>X), o número de baixo é Z e o de cima é A. Exemplo: <sub>19</sub>K<sup>41</sup> tem 19 prótons e 41 − 19 = 22 nêutrons; se for neutro, tem 19 elétrons."
+      ],
+      "historia": [
+        { "ano": "1913", "txt": "Henry Moseley mostra que o número atômico (carga do núcleo) organiza a tabela periódica." },
+        { "ano": "1932", "txt": "Com o nêutron, o número de massa passa a ser entendido como prótons + nêutrons." }
+      ],
+      "conceitos": ["Z = prótons", "A = Z + N", "N = A − Z", "átomo neutro: e = Z", "Z identifica o elemento"],
+      "equivoco": "O número de massa não é o número de nêutrons. N = A − Z.",
+      "phet": { "nome": "Monte um Átomo", "url": "https://phet.colorado.edu/pt_BR/simulations/build-an-atom" }
+    },
+    "isotopos": {
+      "anim": "montador",
+      "midias": ["potassio"],
+      "resumo": [
+        "<b>Isótopos</b> são átomos do <b>mesmo elemento</b> (mesmo Z) com <b>números de massa diferentes</b>, ou seja, com quantidades diferentes de <b>nêutrons</b>. Exemplos: hidrogênio (prótio <sup>1</sup>H, deutério <sup>2</sup>H e trítio <sup>3</sup>H) e carbono (<sup>12</sup>C e <sup>14</sup>C, usado na datação de fósseis). Também existem <b>isóbaros</b> (mesmo A) e <b>isótonos</b> (mesmo N).",
+        "<b>Íons</b> se formam quando o átomo <b>ganha ou perde elétrons</b>, enquanto o núcleo fica igual. Perdeu elétrons: <b>cátion</b> (carga positiva), como Na<sup>+</sup> e Fe<sup>3+</sup>. Ganhou elétrons: <b>ânion</b> (carga negativa), como Cl<sup>−</sup> e O<sup>2−</sup>.",
+        "Para contar os elétrons de um íon: <b>e = Z − carga</b>. Fe<sup>3+</sup> (Z = 26) tem 26 − 3 = 23 elétrons; O<sup>2−</sup> (Z = 8) tem 8 + 2 = 10 elétrons."
+      ],
+      "historia": [
+        { "ano": "1913", "txt": "Frederick Soddy cria o termo “isótopo” (mesmo lugar na tabela periódica)." },
+        { "ano": "1919", "txt": "Aston constrói o espectrógrafo de massa e identifica dezenas de isótopos." },
+        { "ano": "1949", "txt": "Willard Libby desenvolve a datação por carbono-14." }
+      ],
+      "conceitos": ["isótopos: mesmo Z, A diferente", "isóbaros: mesmo A", "isótonos: mesmo N", "cátion: perdeu elétrons", "ânion: ganhou elétrons"],
+      "equivoco": "Ao formar um íon, o número de prótons não muda: só o de elétrons. Cátion é positivo porque perdeu elétrons, não porque ganhou prótons.",
+      "phet": { "nome": "Isótopos e Massa Atômica", "url": "https://phet.colorado.edu/pt_BR/simulations/isotopes-and-atomic-mass" }
+    }
+  }
+}

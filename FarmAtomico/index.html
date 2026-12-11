@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Farm Atômico — O Caminho da Aura</title>
+<meta name="description" content="Plataforma gamificada e acessível para aprender Modelos Atômicos: Farm de Aura, Laboratório com animações, Arena ao vivo, simulados, revisão e autoavaliação.">
+<meta name="theme-color" content="#03130e">
+<link rel="icon" href="img/logoquimica.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;0,900;1,900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/farm.css?v=20261211a">
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<canvas id="particulas" aria-hidden="true"></canvas>
+<div class="topo-inst"><div id="gkBar"></div></div>
+
+<header class="app-topo">
+  <div class="wrap">
+    <a class="marca" href="#/inicio" aria-label="Farm Atômico, página inicial">
+      <img src="img/logoquimica.png" alt=""><span><b>FARM ATÔMICO</b><small>O Caminho da Aura</small></span>
+    </a>
+    <div class="topo-status" aria-label="Seu progresso">
+      <a class="chip aura" id="chipAura" href="#/evolucao">⚡ —</a>
+      <a class="chip" id="chipNivel" href="#/conquistas">—</a>
+      <a id="chipAvatar" href="#/estudante" aria-label="Meu painel"></a>
+    </div>
+  </div>
+  <nav class="abas" aria-label="Áreas da plataforma">
+    <a href="#/inicio" data-r="inicio">🏠 Início</a>
+    <a href="#/estudante" data-r="estudante">🧑‍🎓 Meu painel</a>
+    <a href="#/professor" data-r="professor" id="abaProf" hidden>🧑‍🏫 Professor</a>
+    <a href="#/modulo" data-r="modulo">⚛️ Módulo 01</a>
+    <a href="#/laboratorio" data-r="laboratorio">🔬 Laboratório</a>
+    <a href="#/farm" data-r="farm">⚡ Farm</a>
+    <a href="#/diario" data-r="diario">📅 Diário</a>
+    <a href="#/arena" data-r="arena">🏟️ Arena</a>
+    <a href="#/revisao" data-r="revisao">🎯 Revisão</a>
+    <a href="#/simulados" data-r="simulados">📝 Simulados</a>
+    <a href="#/forum" data-r="forum">💬 Dúvidas</a>
+    <a href="#/conquistas" data-r="conquistas">🏅 Conquistas</a>
+    <a href="#/evolucao" data-r="evolucao">📈 Evolução</a>
+    <a href="#/autoavaliacao" data-r="autoavaliacao">🪞 Autoavaliação</a>
+    <a href="#/acessibilidade" data-r="acessibilidade">♿ Acessibilidade</a>
+    <a href="#/config" data-r="config">⚙️ Configurações</a>
+    <a href="#/sobre" data-r="sobre">ℹ️ Sobre</a>
+  </nav>
+</header>
+
+<main id="conteudo" tabindex="-1">
+  <div class="carregando"><span class="spin" aria-hidden="true"></span> Carregando o Farm Atômico…</div>
+</main>
+
+<footer class="rodape">
+  <p><img src="img/minhalogo.png" alt="Professor Ayrton"><img src="img/alquimiacomayrton.jpg" alt="Alquimia com o Professor Ayrton"></p>
+  <p>Farm Atômico — O Caminho da Aura · Alquimia com o Professor Ayrton · GEPTEC · IFAL Campus Batalha<br>
+    Linhas de Pesquisa 1 (Tecnologias Educacionais e Jogos) e 4 (Recursos Didáticos e Inovação Pedagógica) · <a href="#/sobre">Sobre, privacidade e auditoria</a></p>
+</footer>
+<noscript><p class="painel" style="max-width:600px;margin:20px auto">Esta plataforma precisa de JavaScript ativado.</p></noscript>
+
+<script src="../acessibilidade.js?v=2"></script>
+<script src="../auth.js?v=5"></script>
+<script src="geptec-kit.js?v=20261211a"></script>
+<script>
+GEPTEC.init({
+  jogo: "Farm Atômico – O Caminho da Aura",
+  subtitulo: "Farm Atômico · Modelos Atômicos",
+  linhas: [[1, "Tecnologias Educacionais e Jogos"], [4, "Recursos Didáticos e Inovação Pedagógica"]],
+  cor: "#4ecca3", corTexto: "#04130e", corTitulo: "#04130e", corSuave: "#e8fbf3",
+  fonte: "Roboto,'Segoe UI',system-ui,sans-serif", fonteTitulo: "Roboto,'Segoe UI',system-ui,sans-serif",
+  regras: {
+    titulo: "⚛️ Como funciona o Farm Atômico",
+    intro: "Uma jornada pelos <b>modelos atômicos</b>, do átomo indivisível dos gregos à nuvem eletrônica. Cada resposta, revisão e colaboração faz sua <b>Aura</b> crescer.",
+    lembrar: "farm_regras_ok",
+    blocos: [
+      { t: "⚡ Farm Individual", html: "<ul><li>40 degraus de Aura. <b>3 vidas</b>: no 3º erro o farm termina (a Aura fica guardada).</li><li><b>3 pulos</b> e <b>1 ajuda dos universitários</b>. Cada resposta vem explicada.</li></ul>" },
+      { t: "🔬 Laboratório da Aura", html: "<ul><li>12 eixos com explicação, linha do tempo, animações com legenda, mídias e questões de fixação.</li></ul>" },
+      { t: "🏟️ Arena e modos", html: "<ul><li>Desafio Diário, Revisão por eixo, Simulados com tempo e as salas ao vivo do(a) professor(a), também em equipes.</li></ul>" },
+      { t: "📈 Evolução", html: "<ul><li>Aura, níveis, missões e conquistas que valorizam persistência e colaboração.</li><li>Depois de cada atividade, uma autoavaliação rápida. O ranking é opcional.</li></ul>" },
+      { t: "♿ Acessível", html: "<ul><li>Botão ♿: texto maior, contraste, leitura em voz alta, Libras, legendas e mais tempo. Tudo funciona pelo teclado.</li></ul>" }
+    ],
+    botao: "Bora farmar Aura! ⚡"
+  },
+  itens: [
+    "Consegui compreender o conteúdo.",
+    "Identifico os conceitos que foram mais difíceis.",
+    "Consigo explicar os modelos atômicos estudados.",
+    "Sei o que preciso revisar.",
+    "Participei ativamente.",
+    "Aprendi com esta atividade."
+  ],
+  perguntaAprendi: "O que você aprendeu sobre os modelos atômicos?",
+  stats: () => [],
+  detalhe: () => ""
+});
+</script>
+<script type="module" src="js/app.js?v=20261211a"></script>
+</body>
+</html>

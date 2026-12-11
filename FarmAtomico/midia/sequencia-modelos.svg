@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 220" role="img" aria-labelledby="t d">
+  <title id="t">Representações de três modelos atômicos, numeradas I, II e III</title>
+  <desc id="d">I: esfera maciça e lisa. II: esfera de carga positiva com pequenas cargas negativas espalhadas. III: núcleo pequeno no centro com elétrons em órbitas circulares.</desc>
+  <rect width="600" height="220" fill="#fff"/>
+  <defs>
+    <radialGradient id="g1" cx="35%" cy="35%" r="70%"><stop offset="0" stop-color="#e8eef6"/><stop offset="1" stop-color="#7d8ea6"/></radialGradient>
+    <radialGradient id="g2" cx="35%" cy="35%" r="70%"><stop offset="0" stop-color="#ffd2c8"/><stop offset="1" stop-color="#e0735c"/></radialGradient>
+  </defs>
+  <g font-family="Arial, sans-serif" font-weight="700" fill="#14213d" text-anchor="middle">
+    <text x="100" y="205" font-size="22">I</text>
+    <text x="300" y="205" font-size="22">II</text>
+    <text x="500" y="205" font-size="22">III</text>
+  </g>
+  <circle cx="100" cy="95" r="62" fill="url(#g1)" stroke="#14213d" stroke-width="2"/>
+  <circle cx="300" cy="95" r="62" fill="url(#g2)" stroke="#14213d" stroke-width="2"/>
+  <g fill="#1f3a93" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle">
+    <text x="275" y="70">−</text><text x="318" y="60">−</text><text x="340" y="95">−</text><text x="262" y="110">−</text>
+    <text x="300" y="100">−</text><text x="285" y="138">−</text><text x="325" y="128">−</text><text x="300" y="45">−</text>
+  </g>
+  <g fill="#8a1c1c" font-family="Arial, sans-serif" font-size="13" font-weight="700" text-anchor="middle" opacity=".75">
+    <text x="292" y="82">+</text><text x="320" y="110">+</text><text x="272" y="92">+</text><text x="310" y="78">+</text><text x="305" y="140">+</text>
+  </g>
+  <g fill="none" stroke="#14213d" stroke-width="1.6">
+    <circle cx="500" cy="95" r="30"/><circle cx="500" cy="95" r="50"/><circle cx="500" cy="95" r="68"/>
+  </g>
+  <circle cx="500" cy="95" r="8" fill="#e0735c" stroke="#14213d" stroke-width="1.5"/>
+  <g fill="#1f3a93"><circle cx="530" cy="95" r="5"/><circle cx="465" cy="60" r="5"/><circle cx="535" cy="140" r="5"/><circle cx="432" cy="95" r="5"/></g>
+</svg>
