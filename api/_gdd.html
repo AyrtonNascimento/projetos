@@ -1,0 +1,930 @@
+<!-- GDD do GEPTEC. Servido só ao administrador por admin-gdd.php (arquivos "_*" são bloqueados pelo .htaccess da api/). -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0d3b66"/></marker>
+    <marker id="setaV" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f8a3b"/></marker>
+    <marker id="setaR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc3c3d"/></marker>
+  </defs>
+</svg>
+
+<header class="capa" id="inicio">
+  <div class="capa-logos"><img src="../geptec/ifal-horizontal.png" alt="IFAL Campus Batalha"><img src="../geptec/geptec-horizontal.png" alt="GEPTEC"></div>
+  <p class="capa-sup">GDD · Game Design Document · Documento de Design de Jogo</p>
+  <h1>Ecossistema GEPTEC de Jogos e Laboratórios Virtuais para o Ensino de Ciências</h1>
+  <p class="capa-sub">Site do grupo, 8 jogos e laboratórios digitais, camada comum de conta, acessibilidade e autoavaliação, área do administrador e infraestrutura</p>
+  <div class="capa-meta">
+    <div><b>Versão</b>1.0</div><div><b>Data</b>11/12/2026</div><div><b>Responsável</b>Coordenação do GEPTEC (líder do grupo)</div><div><b>Acesso</b>Restrito ao administrador</div>
+  </div>
+  <div class="selos-g"><span class="lp l1">Linha 1 – Tecnologias Educacionais e Jogos</span><span class="lp l2">Linha 2 – Cultura Maker e Fabricação Digital</span><span class="lp l3">Linha 3 – Experimentação Científica e Tecnológica</span><span class="lp l4">Linha 4 – Recursos Didáticos e Inovação Pedagógica</span></div>
+  <p class="nota">Este documento descreve o que está implementado no código em 11/12/2026. Quando algo é proposta ou estimativa de design, isso está escrito no próprio trecho.</p>
+</header>
+
+<!-- ===================================================== 1 -->
+<section id="s1">
+  <h2><span>1</span>Identificação e controle do documento</h2>
+  <table class="t">
+    <tbody>
+      <tr><th>Projeto</th><td>Ecossistema digital do GEPTEC – Grupo de Estudos e Pesquisas em Tecnologia, Educação e Ciência</td></tr>
+      <tr><th>Instituição</th><td>Instituto Federal de Alagoas (IFAL) – Campus Batalha</td></tr>
+      <tr><th>Endereço público</th><td><code>https://institutoidv.org/geptec/</code> (site do grupo em <code>/geptec/geptec/</code>; cada jogo numa subpasta)</td></tr>
+      <tr><th>Código-fonte</th><td>Repositório público no GitHub: <code>AyrtonNascimento/projetos</code>, ramo <code>main</code></td></tr>
+      <tr><th>Gênero</th><td>Jogos sérios (<i>serious games</i>) educacionais, laboratórios virtuais, simuladores e quizzes multijogador para sala de aula</td></tr>
+      <tr><th>Plataforma</th><td>Navegador (web), em celular, tablet e computador; sem instalação. RA e RV pelo próprio navegador</td></tr>
+      <tr><th>Idioma</th><td>Português do Brasil, com Libras (VLibras) e leitura em voz alta</td></tr>
+      <tr><th>Público</th><td>Estudantes do ensino médio, técnico e superior; professores de Química e de Ciências da Natureza; pesquisadores do grupo</td></tr>
+      <tr><th>Quem lê este GDD</th><td>Administrador do sistema, coordenação do GEPTEC, bolsistas e desenvolvedores que vão manter ou ampliar os jogos</td></tr>
+    </tbody>
+  </table>
+  <h3>Histórico de versões</h3>
+  <table class="t"><thead><tr><th>Versão</th><th>Data</th><th>O que mudou</th></tr></thead><tbody>
+    <tr><td>1.0</td><td>11/12/2026</td><td>Primeira versão. Inclui também as novidades do dia: seção <b>Eventos científicos</b>, seção <b>Notícias</b> e controle <b>Ativo / Desativado / Oculto</b> de cada botão do site.</td></tr>
+  </tbody></table>
+</section>
+
+<!-- ===================================================== 2 -->
+<section id="s2">
+  <h2><span>2</span>Visão geral e conceito</h2>
+  <p class="lead">O GEPTEC mantém um <b>ecossistema</b> de jogos e laboratórios virtuais que compartilham <b>uma só conta</b>, <b>um só painel de acessibilidade</b>, <b>uma só autoavaliação</b> e <b>um só painel do administrador</b>. Cada jogo ensina um conteúdo de Química ou de Ciências com uma mecânica diferente (roleta, dados, duelo em grupos, laboratório, construção 3D, simulação), mas todos seguem as mesmas regras de projeto: funcionar no celular, ser acessível, respeitar a LGPD e devolver dados úteis ao professor.</p>
+  <div class="quadro"><b>Frase-conceito (pitch).</b> “Aprender Química jogando, no celular de cada aluno, com o professor no comando da sala e ninguém deixado para trás.”</div>
+  <h3>Objetivos do ecossistema</h3>
+  <ol>
+    <li><b>Ensinar</b> conteúdos difíceis e abstratos (distribuição eletrônica, geometria molecular, funções orgânicas, modelos atômicos, física nuclear, probabilidade) com experiência concreta: girar, rolar, montar, observar em 3D.</li>
+    <li><b>Avaliar para aprender</b>: cada jogo termina numa autoavaliação formativa; o professor recebe as respostas por e-mail e no painel.</li>
+    <li><b>Incluir</b>: o aluno diz o que o ajuda (sem laudo) e o jogo se adapta.</li>
+    <li><b>Produzir pesquisa</b>: os dados (anônimos nos gráficos, com consentimento) alimentam as Linhas de Pesquisa do grupo.</li>
+    <li><b>Divulgar</b> o grupo: página institucional com equipe, publicações, eventos, notícias e números de acesso.</li>
+  </ol>
+  <h3>Escopo deste documento</h3>
+  <div class="grid2">
+    <div class="card-s"><b>Dentro</b><ul><li>Site do GEPTEC e páginas ligadas (formulário de linhas, contato)</li><li>Os 8 jogos e laboratórios</li><li>Camada comum (conta, acessibilidade, autoavaliação, contador, compartilhar, gráficos)</li><li>Área do administrador inteira</li><li>Servidor, banco, segurança, publicação</li></ul></div>
+    <div class="card-s"><b>Fora</b><ul><li>Outros sistemas hospedados no mesmo servidor que não pertencem ao GEPTEC.</li><li>Materiais impressos (e-book DUA), salvo quando os jogos os usam.</li></ul></div>
+  </div>
+</section>
+
+<!-- ===================================================== 3 -->
+<section id="s3">
+  <h2><span>3</span>Público, contexto de uso e plataformas</h2>
+  <div class="grid3">
+    <div class="persona"><div class="av">🧑‍🎓</div><b>Estudante</b><p>15 a 25 anos, ensino médio, técnico ou superior. Joga no próprio celular, às vezes com internet fraca. Pode ter deficiência ou necessidade específica e não quer se expor.</p><small>Precisa de: telas simples, botões grandes, progresso salvo, adaptação discreta.</small></div>
+    <div class="persona"><div class="av">👩‍🏫</div><b>Professor</b><p>Projeta o jogo na lousa ou cria uma sala com código. Quer controlar o ritmo, ver quem errou o quê e levar relatórios para a coordenação.</p><small>Precisa de: salas ao vivo, placar, painel com gráficos, CSV/PDF.</small></div>
+    <div class="persona"><div class="av">🛡️</div><b>Administrador</b><p>Coordena o GEPTEC. Aprova professores, edita o site, acompanha autoavaliações e acessos, troca senhas de alunos sem e-mail.</p><small>Precisa de: painel ao vivo, editor sem programação, controle do que aparece no site.</small></div>
+  </div>
+  <h3>Contextos de uso</h3>
+  <table class="t"><thead><tr><th>Contexto</th><th>Como acontece</th><th>Jogos que suportam</th></tr></thead><tbody>
+    <tr><td>Sala de aula com projetor</td><td>O professor projeta e os grupos respondem em voz alta ou com cartões; o professor marca a letra de cada grupo.</td><td>LABQUIM (Quiz na lousa), Dados Pauling (Modo Professor), Roleta Pauling</td></tr>
+    <tr><td>Sala ao vivo, cada aluno no celular</td><td>O host cria a sala, mostra código de 6 caracteres e QR Code; os alunos entram, escolhem o grupo e respondem no aparelho. Atualização a cada ~1,5 s.</td><td>Aura Orgânica, LABQUIM, GeoMol Quest, Farm Atômico (Arena)</td></tr>
+    <tr><td>Estudo individual</td><td>Treino, revisão, desafio diário, simulados, laboratórios e trilhas, com XP e progresso salvo.</td><td>Todos</td></tr>
+    <tr><td>Laboratório e prática (RA/RV)</td><td>Modelo 3D sobre a mesa (RA), óculos de papelão/VR Box (RV), cartões impressos com QR Code.</td><td>GeoMol Quest, Farm Atômico, NUCLEO LAB; Aura Orgânica tem 3D</td></tr>
+  </tbody></table>
+  <h3>Plataformas e requisitos mínimos</h3>
+  <ul>
+    <li><b>Navegador moderno</b> (Chrome, Edge, Firefox, Safari) com JavaScript. Testado em 390 px (celular) e 1280 px (computador).</li>
+    <li><b>3D</b>: WebGL. Sem WebGL, os jogos mostram texto e imagens.</li>
+    <li><b>RA com rastreamento</b>: Android 8+ com ARCore e Chrome, em HTTPS; no iPhone, AR Quick Look (Safari, iOS 12+).</li>
+    <li><b>RV</b>: celular com giroscópio + óculos VR Box/Cardboard, ou visor com WebXR (Meta Quest, Pico).</li>
+    <li><b>Internet</b>: necessária para conta, salas e envio; o conteúdo de estudo de vários jogos continua funcionando com conexão ruim.</li>
+  </ul>
+</section>
+
+<!-- ===================================================== 4 -->
+<section id="s4">
+  <h2><span>4</span>Pilares de design</h2>
+  <figure class="fig">
+    <svg viewBox="0 0 900 330" role="img" aria-labelledby="f4t"><title id="f4t">Os quatro pilares de design apoiando o ecossistema GEPTEC</title>
+      <rect x="40" y="20" width="820" height="56" rx="12" fill="#0d3b66"/><text x="450" y="55" class="tb" fill="#fff" text-anchor="middle">Ecossistema GEPTEC: aprender Química jogando, com todos</text>
+      <g class="pil"><rect x="60" y="96" width="180" height="170" rx="14" fill="#e0ecff"/><text x="150" y="128" text-anchor="middle" class="tb">📚 Pedagógico</text><text x="150" y="156" text-anchor="middle" class="ts">Objetivos claros</text><text x="150" y="176" text-anchor="middle" class="ts">Feedback imediato</text><text x="150" y="196" text-anchor="middle" class="ts">Resolução comentada</text><text x="150" y="216" text-anchor="middle" class="ts">Autoavaliação</text><text x="150" y="236" text-anchor="middle" class="ts">Dados para o professor</text></g>
+      <g class="pil"><rect x="260" y="96" width="180" height="170" rx="14" fill="#fff4cc"/><text x="350" y="128" text-anchor="middle" class="tb">🎲 Lúdico</text><text x="350" y="156" text-anchor="middle" class="ts">Sorte + estratégia</text><text x="350" y="176" text-anchor="middle" class="ts">Desafio e tempo</text><text x="350" y="196" text-anchor="middle" class="ts">XP, níveis, conquistas</text><text x="350" y="216" text-anchor="middle" class="ts">Grupos e placar</text><text x="350" y="236" text-anchor="middle" class="ts">Narrativa e 3D</text></g>
+      <g class="pil"><rect x="460" y="96" width="180" height="170" rx="14" fill="#e8f5ec"/><text x="550" y="128" text-anchor="middle" class="tb">♿ Inclusivo</text><text x="550" y="156" text-anchor="middle" class="ts">12 ajustes</text><text x="550" y="176" text-anchor="middle" class="ts">Sem exigir laudo</text><text x="550" y="196" text-anchor="middle" class="ts">Libras e voz</text><text x="550" y="216" text-anchor="middle" class="ts">Mais tempo validado</text><text x="550" y="236" text-anchor="middle" class="ts">LGPD (dado sensível)</text></g>
+      <g class="pil"><rect x="660" y="96" width="180" height="170" rx="14" fill="#f3e8ff"/><text x="750" y="128" text-anchor="middle" class="tb">⚙️ Tecnológico</text><text x="750" y="156" text-anchor="middle" class="ts">Web, sem instalar</text><text x="750" y="176" text-anchor="middle" class="ts">Celular primeiro</text><text x="750" y="196" text-anchor="middle" class="ts">RA, RV e 3D</text><text x="750" y="216" text-anchor="middle" class="ts">PHP + MySQL simples</text><text x="750" y="236" text-anchor="middle" class="ts">Correção no servidor</text></g>
+      <rect x="40" y="282" width="820" height="36" rx="10" fill="#1f8a3b"/><text x="450" y="306" class="tb" fill="#fff" text-anchor="middle">Base: Linhas de Pesquisa 1–5 · BNCC · DUA · WCAG 2.2 · LBI · LGPD</text>
+    </svg>
+    <figcaption>Figura 1 – Os quatro pilares e a base comum.</figcaption>
+  </figure>
+  <h3>Regras de ouro (valem para qualquer jogo novo)</h3>
+  <ol>
+    <li><b>Celular primeiro.</b> Toda tela deve funcionar a 390 px sem rolagem horizontal, com botões tocáveis.</li>
+    <li><b>Conta GEPTEC.</b> Carregar <code>../acessibilidade.js</code> e depois <code>../auth.js</code>; não criar cadastro próprio.</li>
+    <li><b>Faixa institucional</b> com IFAL + GEPTEC e os selos das Linhas de Pesquisa do jogo (via <code>geptec-kit.js</code>).</li>
+    <li><b>Regras antes de jogar</b> (janela de regras com “Entendi”) e <b>autoavaliação</b> no fim.</li>
+    <li><b>O gabarito fica no servidor</b> quando há pontuação que vale nota (NUCLEO LAB, Farm, salas).</li>
+    <li><b>Acessível por padrão</b>: respeitar <code>GEPTEC_A11Y</code> (fator de tempo, legendas, voz, movimento reduzido).</li>
+    <li><b>Gráficos acessíveis</b>: usar <code>../graficos.js</code> (texturas, traços e marcadores, não só cor).</li>
+    <li><b>Linhas de Pesquisa sempre visíveis</b> no próprio jogo e registradas no site.</li>
+  </ol>
+</section>
+
+<!-- ===================================================== 5 -->
+<section id="s5">
+  <h2><span>5</span>Mapa do ecossistema</h2>
+  <figure class="fig">
+    <svg viewBox="0 0 960 520" role="img" aria-labelledby="f5t"><title id="f5t">Mapa: site, jogos, camada comum, API e banco de dados</title>
+      <rect x="20" y="20" width="250" height="140" rx="14" class="bx a"/><text x="145" y="48" text-anchor="middle" class="tb">🌐 Site do GEPTEC</text>
+      <text x="145" y="72" text-anchor="middle" class="ts">Sobre · Linhas · Equipe · Produção</text><text x="145" y="92" text-anchor="middle" class="ts">Publicações · Eventos · Notícias</text><text x="145" y="112" text-anchor="middle" class="ts">Jogos · Acessos · Citar</text><text x="145" y="132" text-anchor="middle" class="ts">formulario.html · contato.html</text>
+      <rect x="20" y="190" width="250" height="150" rx="14" class="bx r"/><text x="145" y="218" text-anchor="middle" class="tb">🛡️ Área do administrador</text>
+      <text x="145" y="242" text-anchor="middle" class="ts">admin/ (painel ao vivo)</text><text x="145" y="262" text-anchor="middle" class="ts">geptec/editar.html (editor)</text><text x="145" y="282" text-anchor="middle" class="ts">auraorganica/analise.html</text><text x="145" y="302" text-anchor="middle" class="ts">admin/gdd.html (este GDD)</text><text x="145" y="322" text-anchor="middle" class="ts">aprovações dentro dos jogos</text>
+      <rect x="330" y="20" width="300" height="320" rx="14" class="bx g"/><text x="480" y="48" text-anchor="middle" class="tb">🎮 Jogos e laboratórios</text>
+      <text x="480" y="78" text-anchor="middle" class="ts">🎡 Roleta Pauling</text><text x="480" y="104" text-anchor="middle" class="ts">⚗️ LABQUIM</text><text x="480" y="130" text-anchor="middle" class="ts">🧪 Aura Orgânica</text><text x="480" y="156" text-anchor="middle" class="ts">🕶️ GeoMol Quest</text><text x="480" y="182" text-anchor="middle" class="ts">🎲 Dados Pauling</text><text x="480" y="208" text-anchor="middle" class="ts">⚛️ Farm Atômico</text><text x="480" y="234" text-anchor="middle" class="ts">☢️ NUCLEO LAB</text><text x="480" y="260" text-anchor="middle" class="ts">🎰 Roleta da Probabilidade</text>
+      <text x="480" y="300" text-anchor="middle" class="ts">HTML + CSS + JavaScript no navegador</text>
+      <rect x="690" y="20" width="250" height="320" rx="14" class="bx y"/><text x="815" y="48" text-anchor="middle" class="tb">🧩 Camada comum</text>
+      <text x="815" y="80" text-anchor="middle" class="ts">auth.js – conta e login</text><text x="815" y="106" text-anchor="middle" class="ts">acessibilidade.js – ♿</text><text x="815" y="132" text-anchor="middle" class="ts">geptec-kit.js – faixa,</text><text x="815" y="150" text-anchor="middle" class="ts">regras e autoavaliação</text><text x="815" y="176" text-anchor="middle" class="ts">contador.js – acessos</text><text x="815" y="202" text-anchor="middle" class="ts">compartilhar.js – redes</text><text x="815" y="228" text-anchor="middle" class="ts">graficos.js – Chart.js</text><text x="815" y="246" text-anchor="middle" class="ts">acessível</text>
+      <rect x="180" y="390" width="600" height="56" rx="14" fill="#0d3b66"/><text x="480" y="424" text-anchor="middle" class="tb" fill="#fff">🔌 API em PHP 8 – pasta api/ (32 arquivos)</text>
+      <rect x="300" y="468" width="360" height="44" rx="12" fill="#1f8a3b"/><text x="480" y="496" text-anchor="middle" class="tb" fill="#fff">🗄️ MySQL / MariaDB – 67 tabelas</text>
+      <path d="M145 340 V 380 H 300 V 390" class="ar"/><path d="M480 340 V 390" class="ar"/><path d="M815 340 V 380 H 660 V 390" class="ar"/><path d="M145 160 V 175 " class="ar"/>
+      <path d="M270 90 H 330" class="ar"/><path d="M630 180 H 690" class="ar" style="marker-start:url(#seta)"/>
+      <path d="M480 446 V 468" class="ar" style="marker-start:url(#seta)"/>
+      <text x="300" y="82" class="ts">links</text><text x="640" y="172" class="ts">usam</text>
+    </svg>
+    <figcaption>Figura 2 – Mapa do ecossistema: tudo que é visível no navegador conversa com uma única API e um único banco.</figcaption>
+  </figure>
+  <h3>Inventário de páginas</h3>
+  <table class="t"><thead><tr><th>Endereço (a partir de /geptec/)</th><th>O que é</th><th>Quem vê</th></tr></thead><tbody>
+    <tr><td><code>geptec/</code></td><td>Página institucional do grupo</td><td>Público</td></tr>
+    <tr><td><code>geptec/formulario.html</code></td><td>Formulário para escolher Linha(s) de Pesquisa e enviar interesse (grava em <code>inscricoes_linhas</code>)</td><td>Público</td></tr>
+    <tr><td><code>geptec/contato.html</code></td><td>Contato do grupo (dados vindos do editor)</td><td>Público</td></tr>
+    <tr><td><code>geptec/editar.html</code></td><td>Editor do conteúdo do site</td><td>Administrador</td></tr>
+    <tr><td><code>admin/</code></td><td>Painel de autoavaliações e alunos, ao vivo</td><td>Administrador</td></tr>
+    <tr><td><code>admin/gdd.html</code></td><td>Este documento</td><td>Administrador</td></tr>
+    <tr><td><code>auraorganica/analise.html</code></td><td>Análise dos resultados da Aura Orgânica</td><td>Administrador</td></tr>
+    <tr><td><code>redefinir-senha.html</code></td><td>Recuperação de senha por código enviado por e-mail</td><td>Qualquer conta</td></tr>
+    <tr><td><code>diagramadelinuspauling/</code>, <code>vidrariasequipamentos/</code>, <code>auraorganica/</code>, <code>geometriamolecular/</code>, <code>dadospauling/</code>, <code>FarmAtomico/</code>, <code>NucleoLab/</code>, <code>roleta/</code></td><td>Os jogos</td><td>Quem tem conta (login obrigatório)</td></tr>
+  </tbody></table>
+</section>
+
+<!-- ===================================================== 6 -->
+<section id="s6">
+  <h2><span>6</span>Arquitetura técnica</h2>
+  <p>O ecossistema usa uma arquitetura <b>cliente–servidor simples</b>, escolhida porque a hospedagem compartilhada (Hostinger) roda PHP e MySQL, mas não roda Node.js em produção. As páginas são arquivos estáticos (HTML, CSS, JavaScript) entregues pelo Apache; os dados passam por uma API PHP que responde em JSON.</p>
+  <figure class="fig">
+    <svg viewBox="0 0 960 300" role="img" aria-labelledby="f6t"><title id="f6t">Camadas da arquitetura</title>
+      <rect x="20" y="20" width="200" height="260" rx="14" class="bx a"/><text x="120" y="50" text-anchor="middle" class="tb">Navegador</text>
+      <text x="120" y="80" text-anchor="middle" class="ts">HTML5 + CSS3</text><text x="120" y="102" text-anchor="middle" class="ts">JavaScript (ES2020+,</text><text x="120" y="120" text-anchor="middle" class="ts">módulos ES, sem build)</text><text x="120" y="146" text-anchor="middle" class="ts">Three.js · Chart.js</text><text x="120" y="168" text-anchor="middle" class="ts">WebXR · WebGL</text><text x="120" y="190" text-anchor="middle" class="ts">Web Speech · Câmera</text><text x="120" y="212" text-anchor="middle" class="ts">localStorage</text><text x="120" y="240" text-anchor="middle" class="ts">VLibras (gov.br)</text>
+      <rect x="270" y="20" width="200" height="260" rx="14" class="bx y"/><text x="370" y="50" text-anchor="middle" class="tb">HTTPS / Apache</text>
+      <text x="370" y="80" text-anchor="middle" class="ts">Hostinger</text><text x="370" y="102" text-anchor="middle" class="ts">.htaccess bloqueia</text><text x="370" y="120" text-anchor="middle" class="ts">arquivos “_*”, originais</text><text x="370" y="146" text-anchor="middle" class="ts">Cookie de sessão</text><text x="370" y="164" text-anchor="middle" class="ts">(same-origin)</text><text x="370" y="190" text-anchor="middle" class="ts">fetch() + JSON</text><text x="370" y="212" text-anchor="middle" class="ts">consulta a cada 1,5 s</text><text x="370" y="230" text-anchor="middle" class="ts">nas salas ao vivo</text>
+      <rect x="520" y="20" width="200" height="260" rx="14" class="bx g"/><text x="620" y="50" text-anchor="middle" class="tb">API PHP 8</text>
+      <text x="620" y="80" text-anchor="middle" class="ts">_base.php (PDO, sessão,</text><text x="620" y="98" text-anchor="middle" class="ts">validação, tabelas)</text><text x="620" y="124" text-anchor="middle" class="ts">um arquivo por recurso</text><text x="620" y="150" text-anchor="middle" class="ts">PHPMailer (SMTP)</text><text x="620" y="176" text-anchor="middle" class="ts">segredos.php (fora</text><text x="620" y="194" text-anchor="middle" class="ts">do Git)</text><text x="620" y="220" text-anchor="middle" class="ts">correção no servidor</text>
+      <rect x="770" y="20" width="170" height="260" rx="14" class="bx r"/><text x="855" y="50" text-anchor="middle" class="tb">MySQL</text>
+      <text x="855" y="80" text-anchor="middle" class="ts">utf8mb4 · InnoDB</text><text x="855" y="106" text-anchor="middle" class="ts">tabelas criadas</text><text x="855" y="124" text-anchor="middle" class="ts">sozinhas (CREATE</text><text x="855" y="142" text-anchor="middle" class="ts">IF NOT EXISTS)</text><text x="855" y="168" text-anchor="middle" class="ts">prefixos: aura_,</text><text x="855" y="186" text-anchor="middle" class="ts">labquim_, farm_,</text><text x="855" y="204" text-anchor="middle" class="ts">geomol_, nucleo_,</text><text x="855" y="222" text-anchor="middle" class="ts">site_</text>
+      <path d="M220 150 H 270" class="ar" style="marker-start:url(#seta)"/><path d="M470 150 H 520" class="ar" style="marker-start:url(#seta)"/><path d="M720 150 H 770" class="ar" style="marker-start:url(#seta)"/>
+    </svg>
+    <figcaption>Figura 3 – Camadas: navegador → servidor web → API PHP → banco.</figcaption>
+  </figure>
+  <h3>Ciclo de uma requisição (exemplo: enviar autoavaliação)</h3>
+  <figure class="fig">
+    <svg viewBox="0 0 960 200" role="img" aria-labelledby="f6bt"><title id="f6bt">Sequência de envio da autoavaliação</title>
+      <g class="ts">
+      <rect x="10" y="60" width="150" height="70" rx="12" class="bx a"/><text x="85" y="90" text-anchor="middle" class="tb">Aluno</text><text x="85" y="112" text-anchor="middle">marca notas 1–5</text>
+      <rect x="200" y="60" width="150" height="70" rx="12" class="bx y"/><text x="275" y="90" text-anchor="middle" class="tb">geptec-kit.js</text><text x="275" y="112" text-anchor="middle">monta o JSON</text>
+      <rect x="390" y="60" width="170" height="70" rx="12" class="bx g"/><text x="475" y="86" text-anchor="middle" class="tb">autoavaliacao.php</text><text x="475" y="106" text-anchor="middle">confere a sessão,</text><text x="475" y="122" text-anchor="middle">valida e limita</text>
+      <rect x="600" y="20" width="160" height="60" rx="12" class="bx r"/><text x="680" y="48" text-anchor="middle" class="tb">MySQL</text><text x="680" y="68" text-anchor="middle">autoavaliacoes</text>
+      <rect x="600" y="110" width="160" height="60" rx="12" class="bx r"/><text x="680" y="138" text-anchor="middle" class="tb">PHPMailer</text><text x="680" y="158" text-anchor="middle">e-mail ao professor</text>
+      <rect x="800" y="60" width="150" height="70" rx="12" class="bx a"/><text x="875" y="90" text-anchor="middle" class="tb">Painel admin</text><text x="875" y="112" text-anchor="middle">aviso em ≤ 10 s</text>
+      </g>
+      <path d="M160 95 H 200" class="ar"/><path d="M350 95 H 390" class="ar"/><path d="M560 85 L 600 55" class="ar"/><path d="M560 105 L 600 140" class="ar"/><path d="M760 55 L 800 85" class="ar"/>
+    </svg>
+    <figcaption>Figura 4 – Da resposta do aluno ao aviso no painel do administrador.</figcaption>
+  </figure>
+  <h3>Por que não React, Supabase ou Node em produção?</h3>
+  <p>Algumas especificações originais (por exemplo, a do NUCLEO LAB, feita no Gemini, e a do GeoMol) pediam React, TypeScript e Supabase. O GEPTEC <b>reconstruiu tudo na infraestrutura própria</b>: a hospedagem não roda Node, e o grupo quis <b>uma só conta</b> para todos os jogos, com os dados de alunos (inclusive menores de idade) num banco sob controle do grupo. Os originais ficam guardados em pastas <code>originais/</code>, bloqueadas ao público.</p>
+</section>
+
+<!-- ===================================================== 7 -->
+<section id="s7">
+  <h2><span>7</span>Linguagens, programas, sites, bibliotecas, plugins, extensões e conectores</h2>
+  <div class="grid2">
+    <div><h3>Linguagens de programação e marcação</h3>
+      <table class="t"><thead><tr><th>Linguagem</th><th>Uso</th></tr></thead><tbody>
+        <tr><td><b>JavaScript</b> (ES2020+, módulos ES)</td><td>Toda a lógica dos jogos no navegador, 3D, RA/RV, gráficos, editor e painéis</td></tr>
+        <tr><td><b>HTML5</b></td><td>Estrutura das páginas, semântica acessível (landmarks, ARIA, <code>&lt;dialog&gt;</code>)</td></tr>
+        <tr><td><b>CSS3</b></td><td>Layout responsivo (grid, flex), temas, alto contraste, <code>prefers-reduced-motion</code></td></tr>
+        <tr><td><b>PHP 8</b></td><td>API, sessões, validação, correção no servidor, e-mails</td></tr>
+        <tr><td><b>SQL</b> (MySQL/MariaDB)</td><td>Banco de dados relacional</td></tr>
+        <tr><td><b>JSON</b></td><td>Bancos de questões, moléculas, conteúdo dos laboratórios, troca de dados com a API</td></tr>
+        <tr><td><b>SVG</b></td><td>Diagramas e ícones vetoriais (inclusive neste GDD)</td></tr>
+        <tr><td><b>Node.js</b> (.mjs, só no desenvolvimento)</td><td>Scripts que geram e testam os dados científicos (ex.: 3.005 verificações do GeoMol)</td></tr>
+        <tr><td><b>Apache .htaccess</b></td><td>Bloqueio de arquivos internos, controle de cache</td></tr>
+        <tr><td><b>Markdown</b></td><td>Documentação técnica (README de cada jogo)</td></tr>
+      </tbody></table>
+    </div>
+    <div><h3>Tamanho do código (linhas, sem bibliotecas de terceiros)</h3>
+      <div class="ch"><canvas data-graf="loc" aria-label="Linhas de código por linguagem"></canvas></div>
+      <p class="nota">Contagem feita em 11/12/2026 nos arquivos do repositório, sem as pastas <code>vendor/</code>, <code>lib/</code>, <code>originais/</code>, PHPMailer e sistemas que não são do GEPTEC. JSON são dados (questões, moléculas, conteúdo), não programação.</p>
+    </div>
+  </div>
+
+  <h3>Bibliotecas e plugins (código de terceiros)</h3>
+  <table class="t"><thead><tr><th>Biblioteca / plugin</th><th>Versão</th><th>Licença</th><th>Onde</th><th>Para que serve</th></tr></thead><tbody>
+    <tr><td><b>Chart.js</b></td><td>4.4.4</td><td>MIT</td><td>Site, painel admin, análise Aura, GeoMol, Farm</td><td>Gráficos de barras, linhas, rosca, radar, dispersão, área polar</td></tr>
+    <tr><td><b>wordcloud2.js</b></td><td>1.2.2</td><td>MIT</td><td>Painel admin</td><td>Nuvens de palavras das respostas abertas da autoavaliação</td></tr>
+    <tr><td><b>Three.js</b> (+ addons, ex.: exportador USDZ, controles)</td><td>r170</td><td>MIT</td><td>GeoMol, Farm, NUCLEO LAB (cópia local)</td><td>Cenas 3D, moléculas, átomos, usina nuclear, RA e RV</td></tr>
+    <tr><td><b>3Dmol.js</b></td><td>2.5.5</td><td>BSD</td><td>Aura Orgânica</td><td>“Ver em 3D”: moléculas orgânicas giráveis</td></tr>
+    <tr><td><b>qrcode-generator</b></td><td>2.0.4</td><td>MIT</td><td>GeoMol, Farm</td><td>QR Code das salas e dos cartões de RA</td></tr>
+    <tr><td><b>js-aruco2</b></td><td>—</td><td>MIT</td><td>GeoMol</td><td>Detecção de marcadores ArUco nos cartões impressos (molécula 3D sobre o cartão)</td></tr>
+    <tr><td><b>PHPMailer</b></td><td>6.9.3</td><td>LGPL 2.1</td><td>API</td><td>Envio de e-mail por SMTP (autoavaliação, recuperação de senha)</td></tr>
+    <tr><td><b>Tailwind CSS</b> (Play CDN)</td><td>3.x</td><td>MIT</td><td>Dados Pauling</td><td>Utilitários de estilo</td></tr>
+    <tr><td><b>Font Awesome</b></td><td>6.4.0</td><td>Ícones CC BY 4.0 / código MIT</td><td>LABQUIM</td><td>Ícones</td></tr>
+    <tr><td><b>VLibras</b> (plugin do governo federal)</td><td>atual</td><td>LGPL</td><td>Todos, pelo ♿</td><td>Avatar que traduz o texto da página para Libras</td></tr>
+  </tbody></table>
+
+  <h3>APIs do navegador usadas</h3>
+  <div class="chips">
+    <span>WebGL</span><span>WebXR Device API (immersive-ar, immersive-vr, hit-test)</span><span>DeviceOrientation (giroscópio)</span><span>getUserMedia (câmera)</span><span>Web Speech API (síntese de voz pt-BR)</span><span>Web Audio (sons)</span><span>Canvas 2D (imagens, PNG dos gráficos, redução de fotos)</span><span>localStorage</span><span>Fetch API</span><span>Clipboard API</span><span>Web Share API (“Mais…” no celular)</span><span>Fullscreen API</span><span>Screen Orientation</span><span>Page Visibility (alerta de foco na tela)</span><span>&lt;dialog&gt;</span><span>Blob / download de CSV, PNG e .ics</span><span>crypto.getRandomValues</span><span>prefers-reduced-motion</span>
+  </div>
+
+  <h3>Sites e serviços externos</h3>
+  <table class="t"><thead><tr><th>Serviço</th><th>Endereço</th><th>Função</th></tr></thead><tbody>
+    <tr><td>Hostinger</td><td>institutoidv.org</td><td>Hospedagem (Apache, PHP, MySQL, SMTP)</td></tr>
+    <tr><td>GitHub</td><td>github.com/AyrtonNascimento/projetos</td><td>Repositório público e origem da publicação</td></tr>
+    <tr><td>jsDelivr</td><td>cdn.jsdelivr.net</td><td>Chart.js, wordcloud2, 3Dmol (onde não há cópia local)</td></tr>
+    <tr><td>cdnjs (Cloudflare)</td><td>cdnjs.cloudflare.com</td><td>Font Awesome</td></tr>
+    <tr><td>Tailwind Play CDN</td><td>cdn.tailwindcss.com</td><td>Estilos do Dados Pauling</td></tr>
+    <tr><td>Google Fonts</td><td>fonts.googleapis.com</td><td>Fontes Nunito, Bricolage Grotesque, Plus Jakarta Sans e outras</td></tr>
+    <tr><td>VLibras (gov.br)</td><td>vlibras.gov.br</td><td>Tradução para Libras</td></tr>
+    <tr><td>Redes sociais (só links de compartilhar)</td><td>wa.me, facebook.com, x.com, t.me, linkedin.com</td><td>Botões de compartilhar (nenhum rastreador é carregado)</td></tr>
+    <tr><td>Plataforma Lattes, ORCID, DGP/CNPq</td><td>lattes.cnpq.br, orcid.org, dgp.cnpq.br</td><td>Links da equipe e do grupo</td></tr>
+    <tr><td>PhET (Univ. do Colorado)</td><td>phet.colorado.edu</td><td>Simulações indicadas nos eixos do Farm Atômico</td></tr>
+    <tr><td>Wikimedia Commons</td><td>commons.wikimedia.org</td><td>Retratos de cientistas em domínio público (Farm)</td></tr>
+    <tr><td>Google Maps / YouTube</td><td>—</td><td>Links opcionais (contato, vídeos cadastrados pelo professor)</td></tr>
+  </tbody></table>
+
+  <h3>Programas, extensões e ferramentas de desenvolvimento</h3>
+  <table class="t"><thead><tr><th>Ferramenta</th><th>Tipo</th><th>Uso no projeto</th></tr></thead><tbody>
+    <tr><td>Visual Studio Code</td><td>Editor de código</td><td>Edição de todos os arquivos</td></tr>
+    <tr><td>Claude Code (extensão do VS Code, Anthropic)</td><td>Assistente de programação com IA</td><td>Escrita, revisão e teste de código, documentação (inclui este GDD)</td></tr>
+    <tr><td>Google Gemini</td><td>IA generativa</td><td>Especificações iniciais (ex.: NUCLEO LAB) e uma imagem ilustrativa do LABQUIM; o código final foi refeito na infraestrutura do GEPTEC</td></tr>
+    <tr><td>Git + GitHub</td><td>Controle de versão</td><td>Histórico, publicação</td></tr>
+    <tr><td>Node.js</td><td>Ambiente JavaScript</td><td>Geração e testes dos dados (GeoMol, Farm); não roda no servidor</td></tr>
+    <tr><td>PHP 8 + MariaDB 11 locais</td><td>Servidor de teste</td><td>Testes da API sem tocar no banco de produção</td></tr>
+    <tr><td>Microsoft Edge em modo <i>headless</i></td><td>Navegador automatizado</td><td>Capturas de tela a 390 px e 1280 px para conferir o celular</td></tr>
+    <tr><td>Microsoft Word / PDF</td><td>Documentos</td><td>Anexo I do grupo (IFAL/PRPPI), capítulos usados como base (Dados Pauling, Geometria Molecular)</td></tr>
+  </tbody></table>
+
+  <h3>Conectores (integrações)</h3>
+  <p>“Conector”, aqui, é cada ponto em que uma parte do sistema se liga a outra. Não há conector de IA rodando no site: nenhuma resposta de aluno é enviada a serviços de inteligência artificial.</p>
+  <table class="t"><thead><tr><th>Conector</th><th>Liga</th><th>Como funciona</th></tr></thead><tbody>
+    <tr><td><code>auth.js</code> ↔ <code>login.php</code>, <code>cadastro.php</code>, <code>me.php</code>, <code>logout.php</code>, <code>progresso.php</code></td><td>Todos os jogos à conta única</td><td>Cookie de sessão PHP; <code>GEPTEC_AUTH.pronto(fn)</code> libera o jogo depois do login</td></tr>
+    <tr><td><code>acessibilidade.js</code> ↔ <code>acessibilidade.php</code></td><td>Ajustes do aluno ao banco</td><td>Ajustes salvos na conta e no navegador; evento <code>geptec:a11y</code> avisa os jogos</td></tr>
+    <tr><td><code>geptec-kit.js</code> ↔ <code>autoavaliacao.php</code> ↔ PHPMailer</td><td>Autoavaliação ao banco e ao e-mail do professor</td><td>JSON com notas, textos, desempenho e respostas</td></tr>
+    <tr><td><code>contador.js</code> ↔ <code>visitas.php</code></td><td>Todas as páginas ao contador</td><td>Número aleatório do navegador (só o hash vai ao banco); “online” = visto nos últimos segundos</td></tr>
+    <tr><td>Editor ↔ <code>geptec-conteudo.php</code>, <code>geptec-foto.php</code></td><td>Administrador ao site</td><td>Conteúdo salvo como JSON na tabela <code>site_conteudo</code>; fotos na <code>site_fotos</code></td></tr>
+    <tr><td>Painel ↔ <code>admin-dados.php</code>, <code>admin-senha.php</code></td><td>Administrador aos dados</td><td>Consulta a cada 10 s; só com conta admin</td></tr>
+    <tr><td>Salas ↔ <code>aura.php</code>, <code>labquim.php</code>, <code>geomol-sala.php</code>, <code>farm-sala.php</code></td><td>Host e alunos</td><td>Consulta a cada ~1,5 s com número de versão; o servidor só manda dados quando algo muda</td></tr>
+    <tr><td><code>farm.php</code>, <code>geomol.php</code>, <code>nucleo.php</code></td><td>Jogos completos</td><td>Perfil, XP, turmas, atividades, painel do professor, aprovação de professores</td></tr>
+    <tr><td><code>instituicoes.php</code></td><td>Cadastro</td><td>Lista de instituições e campi (arquivos CSV em <code>api/dados/</code>)</td></tr>
+    <tr><td><code>inscricao-linhas.php</code></td><td>Formulário de linhas</td><td>Interesse de novos pesquisadores, com consentimento</td></tr>
+    <tr><td><code>senha-esqueci.php</code> / <code>senha-redefinir.php</code></td><td>Recuperação de senha</td><td>Código por e-mail (só o hash é guardado), com validade</td></tr>
+  </tbody></table>
+</section>
+
+<!-- ===================================================== 8 -->
+<section id="s8">
+  <h2><span>8</span>Banco de dados</h2>
+  <div class="grid2">
+    <div class="ch"><canvas data-graf="tabelas" aria-label="Tabelas por módulo"></canvas></div>
+    <div>
+      <p>São <b>67 tabelas</b>, criadas automaticamente na primeira chamada de cada módulo (<code>CREATE TABLE IF NOT EXISTS</code>). Não é preciso rodar script de instalação. Codificação <code>utf8mb4</code> (acentos e emojis) e motor InnoDB (chaves estrangeiras).</p>
+      <p>Toda tabela de jogo liga-se à tabela <code>usuarios</code>: <b>uma pessoa, uma conta, todos os jogos</b>.</p>
+    </div>
+  </div>
+  <figure class="fig">
+    <svg viewBox="0 0 960 300" role="img" aria-labelledby="f8t"><title id="f8t">Relação simplificada das tabelas</title>
+      <rect x="380" y="110" width="200" height="80" rx="14" fill="#0d3b66"/><text x="480" y="145" text-anchor="middle" class="tb" fill="#fff">usuarios</text><text x="480" y="168" text-anchor="middle" class="ts" fill="#fff">id, nome, e-mail, admin, ajustes</text>
+      <g class="ts">
+      <rect x="20" y="20" width="220" height="60" rx="10" class="bx a"/><text x="130" y="46" text-anchor="middle" class="tb">autoavaliacoes</text><text x="130" y="66" text-anchor="middle">notas, textos, jogo</text>
+      <rect x="20" y="120" width="220" height="60" rx="10" class="bx a"/><text x="130" y="146" text-anchor="middle" class="tb">progresso</text><text x="130" y="166" text-anchor="middle">estado salvo por jogo</text>
+      <rect x="20" y="220" width="220" height="60" rx="10" class="bx a"/><text x="130" y="246" text-anchor="middle" class="tb">senha_tokens</text><text x="130" y="266" text-anchor="middle">hash do código, validade</text>
+      <rect x="720" y="20" width="220" height="60" rx="10" class="bx g"/><text x="830" y="46" text-anchor="middle" class="tb">aura_* · labquim_*</text><text x="830" y="66" text-anchor="middle">salas, participantes, respostas</text>
+      <rect x="720" y="120" width="220" height="60" rx="10" class="bx g"/><text x="830" y="146" text-anchor="middle" class="tb">farm_* · geomol_*</text><text x="830" y="166" text-anchor="middle">perfil, turmas, atividades, XP</text>
+      <rect x="720" y="220" width="220" height="60" rx="10" class="bx g"/><text x="830" y="246" text-anchor="middle" class="tb">nucleo_*</text><text x="830" y="266" text-anchor="middle">trilhas, avaliações, auditoria</text>
+      <rect x="380" y="230" width="200" height="56" rx="10" class="bx y"/><text x="480" y="254" text-anchor="middle" class="tb">site_*</text><text x="480" y="274" text-anchor="middle">conteúdo, fotos, visitas</text>
+      <rect x="380" y="14" width="200" height="56" rx="10" class="bx y"/><text x="480" y="38" text-anchor="middle" class="tb">inscricoes_linhas</text><text x="480" y="58" text-anchor="middle">interesse por linha</text>
+      </g>
+      <path d="M240 50 L 380 130" class="ar"/><path d="M240 150 H 380" class="ar"/><path d="M240 250 L 380 170" class="ar"/>
+      <path d="M720 50 L 580 130" class="ar"/><path d="M720 150 H 580" class="ar"/><path d="M720 250 L 580 170" class="ar"/>
+    </svg>
+    <figcaption>Figura 5 – Todas as tabelas de jogo apontam para <code>usuarios</code> (chave estrangeira, apagamento em cascata onde cabe).</figcaption>
+  </figure>
+  <details><summary>Lista completa das 67 tabelas</summary>
+    <p><b>Comuns (12):</b> usuarios, autoavaliacoes, tentativas_login, progresso, inscricoes_linhas, site_conteudo, site_visitas, site_online, site_fotos, senha_tokens, instituicoes, instituicoes_campi.</p>
+    <p><b>Aura Orgânica (6):</b> aura_salas, aura_participantes, aura_ajudas, aura_sala_respostas, aura_resultados, aura_resultado_itens.</p>
+    <p><b>LABQUIM (4):</b> labquim_salas, labquim_participantes, labquim_ajudas, labquim_respostas.</p>
+    <p><b>Farm Atômico (21):</b> farm_perfil, farm_aura_dia, farm_professores, farm_turmas, farm_turma_alunos, farm_adaptacoes, farm_arquivos, farm_questoes, farm_atividades, farm_tentativas, farm_respostas, farm_visitas, farm_diario, farm_missoes, farm_autoavaliacoes, farm_medalhas, farm_forum, farm_materiais, farm_salas, farm_sala_part, farm_sala_resp.</p>
+    <p><b>GeoMol Quest (10):</b> geomol_perfil, geomol_xp_dia, geomol_professores, geomol_turmas, geomol_turma_alunos, geomol_atividades, geomol_tentativas, geomol_salas, geomol_sala_part, geomol_sala_resp.</p>
+    <p><b>NUCLEO LAB (14):</b> nucleo_perfil, nucleo_professores, nucleo_trilhas, nucleo_sim_uso, nucleo_simuladores, nucleo_turmas, nucleo_turma_alunos, nucleo_questoes, nucleo_avaliacoes, nucleo_tentativas, nucleo_respostas, nucleo_xp_questoes, nucleo_medalhas, nucleo_auditoria.</p>
+  </details>
+  <h3>Onde fica o conteúdo do site</h3>
+  <p>A tabela <code>site_conteudo</code> guarda, na chave <code>geptec</code>, um JSON com: <code>objetivo</code>, <code>membros</code>, <code>indicadores</code>, <code>publicacoes</code>, <code>jogos</code> (visível/oculto), <code>contato</code>, <code>eventos</code>, <code>noticias</code> e <code>botoes</code> (estado de cada botão). Se a chave não existir, o site usa o arquivo <code>geptec/dados.js</code> do GitHub. “Restaurar conteúdo original” no editor apaga a chave.</p>
+</section>
+
+<!-- ===================================================== 9 -->
+<section id="s9">
+  <h2><span>9</span>Segurança, privacidade e LGPD</h2>
+  <div class="grid2">
+    <div>
+      <h3>Medidas implementadas</h3>
+      <ul>
+        <li><b>Senhas</b> guardadas só como <i>hash</i> (função <code>password_hash</code> do PHP).</li>
+        <li><b>Limite de tentativas</b> de login e de “esqueci a senha” (tabela <code>tentativas_login</code>).</li>
+        <li><b>Sessão</b> por cookie do próprio domínio; toda rota de administrador chama <code>exigirAdmin()</code> no servidor (não basta esconder o botão).</li>
+        <li><b>Segredos</b> (senha do banco, admin inicial, SMTP) em <code>segredos.php</code>, fora do Git e enviado à mão ao servidor.</li>
+        <li><b>Arquivos internos</b> (<code>api/_*.php</code>, <code>api/_gdd.html</code>, <code>api/dados/</code>, pastas <code>originais/</code>) bloqueados por <code>.htaccess</code>.</li>
+        <li><b>Gabaritos no servidor</b> nos jogos que pontuam (NUCLEO LAB, Farm, salas); o aluno não vê a resposta antes da hora.</li>
+        <li><b>Validação</b> de tudo o que chega: tamanho, formato de data, URL só <code>http(s)</code>, ORCID, linhas 1–5, imagens só JPG/PNG/WebP ≤ 1 MB.</li>
+        <li><b>Escape de HTML</b> em tudo o que é mostrado (função <code>esc()</code>), contra injeção de código.</li>
+        <li><b>Rascunhos</b> de eventos e notícias não saem pela API pública.</li>
+        <li><b>Contador de acessos</b> sem nome, e-mail ou IP: só o hash de um número aleatório.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Quem vê o quê</h3>
+      <figure class="fig" style="margin:0">
+        <svg viewBox="0 0 440 330" role="img" aria-labelledby="f9t"><title id="f9t">Visibilidade dos dados de acessibilidade por papel</title>
+          <rect x="10" y="10" width="420" height="60" rx="12" class="bx r"/><text x="220" y="36" text-anchor="middle" class="tb">🛡️ Administrador</text><text x="220" y="56" text-anchor="middle" class="ts">tudo, inclusive tipo de deficiência (se autorizado)</text>
+          <rect x="40" y="90" width="360" height="60" rx="12" class="bx y"/><text x="220" y="116" text-anchor="middle" class="tb">👩‍🏫 Professor / host da sala</text><text x="220" y="136" text-anchor="middle" class="ts">só os ajustes ligados (ícones ♿), da sua turma</text>
+          <rect x="70" y="170" width="300" height="60" rx="12" class="bx a"/><text x="220" y="196" text-anchor="middle" class="tb">🧑‍🎓 Colegas</text><text x="220" y="216" text-anchor="middle" class="ts">nome só se o aluno autorizar</text>
+          <rect x="100" y="250" width="240" height="60" rx="12" class="bx g"/><text x="220" y="276" text-anchor="middle" class="tb">🌐 Público</text><text x="220" y="296" text-anchor="middle" class="ts">números agregados de acesso</text>
+        </svg>
+      </figure>
+    </div>
+  </div>
+  <div class="quadro"><b>LGPD.</b> O tipo de deficiência é <b>dado pessoal sensível</b> (art. 11). Ele é opcional, fica separado das necessidades funcionais e só é gravado com consentimento específico. Qualquer aluno pode ser host de sala, por isso o host nunca vê o tipo de deficiência. O aluno pode baixar os próprios dados nos jogos que têm “Meu espaço”. Há alunos menores de idade: não publicar listas com nomes sem autorização.</div>
+  <div class="quadro alerta"><b>Atenção:</b> o repositório do GitHub é público. Este GDD só aparece no site para o administrador, mas o arquivo-fonte fica visível no GitHub. Ele não contém senhas nem dados de alunos.</div>
+</section>
+
+<!-- ===================================================== 10 -->
+<section id="s10">
+  <h2><span>10</span>Fluxos do usuário</h2>
+  <h3>10.1 Entrar em qualquer jogo</h3>
+  <figure class="fig">
+    <svg viewBox="0 0 960 330" role="img" aria-labelledby="f10t"><title id="f10t">Fluxograma de login e cadastro</title>
+      <g class="ts">
+      <rect x="20" y="140" width="130" height="50" rx="25" fill="#0d3b66"/><text x="85" y="170" text-anchor="middle" fill="#fff" class="tb">Abre o jogo</text>
+      <polygon points="250,115 330,165 250,215 170,165" class="bx y"/><text x="250" y="161" text-anchor="middle">Tem sessão</text><text x="250" y="177" text-anchor="middle">ativa?</text>
+      <rect x="380" y="30" width="170" height="56" rx="10" class="bx a"/><text x="465" y="54" text-anchor="middle" class="tb">Tela de login</text><text x="465" y="74" text-anchor="middle">e-mail + senha</text>
+      <rect x="380" y="110" width="170" height="70" rx="10" class="bx a"/><text x="465" y="134" text-anchor="middle" class="tb">Cadastro</text><text x="465" y="152" text-anchor="middle">idade, estado, instituição,</text><text x="465" y="168" text-anchor="middle">escolaridade, aceite LGPD</text>
+      <rect x="380" y="200" width="170" height="56" rx="10" class="bx a"/><text x="465" y="224" text-anchor="middle" class="tb">Esqueci a senha</text><text x="465" y="244" text-anchor="middle">código por e-mail</text>
+      <rect x="600" y="140" width="150" height="56" rx="10" class="bx g"/><text x="675" y="164" text-anchor="middle" class="tb">Ajustes ♿</text><text x="675" y="184" text-anchor="middle">aplicados</text>
+      <rect x="790" y="140" width="150" height="56" rx="10" class="bx g"/><text x="865" y="164" text-anchor="middle" class="tb">Regras → Jogar</text><text x="865" y="184" text-anchor="middle">progresso carregado</text>
+      <text x="290" y="110">não</text><text x="270" y="240">sim</text>
+      </g>
+      <path d="M150 165 H 170" class="ar"/><path d="M250 115 V 58 H 380" class="ar"/><path d="M550 58 H 575 V 160 H 600" class="ar"/><path d="M550 145 H 600" class="ar"/><path d="M465 200 V 186" class="ar" style="marker-start:url(#seta)"/>
+      <path d="M250 215 V 290 H 675 V 196" class="ar"/><path d="M750 168 H 790" class="ar"/>
+    </svg>
+    <figcaption>Figura 6 – Login, cadastro e recuperação de senha (feitos pelo <code>auth.js</code>, iguais em todos os jogos).</figcaption>
+  </figure>
+  <h3>10.2 Laço de uma sessão de jogo</h3>
+  <figure class="fig">
+    <svg viewBox="0 0 960 220" role="img" aria-labelledby="f10bt"><title id="f10bt">Laço da sessão de jogo</title>
+      <g class="ts">
+      <rect x="20" y="80" width="140" height="60" rx="12" class="bx a"/><text x="90" y="106" text-anchor="middle" class="tb">📜 Regras</text><text x="90" y="126" text-anchor="middle">“Entendi”</text>
+      <rect x="200" y="80" width="140" height="60" rx="12" class="bx y"/><text x="270" y="106" text-anchor="middle" class="tb">🎯 Desafio</text><text x="270" y="126" text-anchor="middle">questão, sorteio</text>
+      <rect x="380" y="80" width="140" height="60" rx="12" class="bx y"/><text x="450" y="106" text-anchor="middle" class="tb">🕹️ Ação</text><text x="450" y="126" text-anchor="middle">responde, monta</text>
+      <rect x="560" y="80" width="140" height="60" rx="12" class="bx g"/><text x="630" y="106" text-anchor="middle" class="tb">💡 Feedback</text><text x="630" y="126" text-anchor="middle">pontos + resolução</text>
+      <rect x="740" y="80" width="200" height="60" rx="12" class="bx r"/><text x="840" y="106" text-anchor="middle" class="tb">📝 Autoavaliação</text><text x="840" y="126" text-anchor="middle">envia ao professor</text>
+      <text x="450" y="200" text-anchor="middle">repete por rodada/questão · XP, sequência 🔥, conquistas 🏅</text>
+      </g>
+      <path d="M160 110 H 200" class="ar"/><path d="M340 110 H 380" class="ar"/><path d="M520 110 H 560" class="ar"/><path d="M700 110 H 740" class="ar"/>
+      <path d="M630 140 V 175 H 270 V 140" class="ar" style="stroke:#1f8a3b;marker-end:url(#setaV)"/>
+    </svg>
+    <figcaption>Figura 7 – Ciclo principal (<i>core loop</i>) comum aos jogos.</figcaption>
+  </figure>
+  <h3>10.3 Sala ao vivo (host e alunos)</h3>
+  <figure class="fig">
+    <svg viewBox="0 0 960 250" role="img" aria-labelledby="f10ct"><title id="f10ct">Fluxo da sala ao vivo</title>
+      <g class="ts">
+      <rect x="20" y="20" width="160" height="56" rx="10" class="bx r"/><text x="100" y="44" text-anchor="middle" class="tb">Host cria sala</text><text x="100" y="64" text-anchor="middle">código + QR Code</text>
+      <rect x="220" y="20" width="160" height="56" rx="10" class="bx a"/><text x="300" y="44" text-anchor="middle" class="tb">Alunos entram</text><text x="300" y="64" text-anchor="middle">escolhem grupo/cor</text>
+      <rect x="420" y="20" width="160" height="56" rx="10" class="bx r"/><text x="500" y="44" text-anchor="middle" class="tb">Host inicia</text><text x="500" y="64" text-anchor="middle">questão 1</text>
+      <rect x="620" y="20" width="160" height="56" rx="10" class="bx a"/><text x="700" y="44" text-anchor="middle" class="tb">Alunos respondem</text><text x="700" y="64" text-anchor="middle">uma vez só</text>
+      <rect x="620" y="130" width="160" height="56" rx="10" class="bx r"/><text x="700" y="154" text-anchor="middle" class="tb">Host revela</text><text x="700" y="174" text-anchor="middle">placar + resolução</text>
+      <rect x="420" y="130" width="160" height="56" rx="10" class="bx r"/><text x="500" y="154" text-anchor="middle" class="tb">Próxima / pular</text><text x="500" y="174" text-anchor="middle">pausar</text>
+      <rect x="220" y="130" width="160" height="56" rx="10" class="bx g"/><text x="300" y="154" text-anchor="middle" class="tb">Encerrar</text><text x="300" y="174" text-anchor="middle">pódio dos grupos</text>
+      <rect x="20" y="130" width="160" height="56" rx="10" class="bx g"/><text x="100" y="154" text-anchor="middle" class="tb">Envio opcional</text><text x="100" y="174" text-anchor="middle">para análise</text>
+      <text x="840" y="110">a cada ~1,5 s todos</text><text x="840" y="126">consultam a versão</text>
+      </g>
+      <path d="M180 48 H 220" class="ar"/><path d="M380 48 H 420" class="ar"/><path d="M580 48 H 620" class="ar"/><path d="M700 76 V 130" class="ar"/><path d="M620 158 H 580" class="ar"/><path d="M420 158 H 380" class="ar"/><path d="M220 158 H 180" class="ar"/>
+      <path d="M500 130 V 100 H 640 V 76" class="ar" style="stroke:#1f8a3b;marker-end:url(#setaV)"/>
+    </svg>
+    <figcaption>Figura 8 – Sala ao vivo (Aura Orgânica, LABQUIM, GeoMol, Farm Arena). Quem tem “mais tempo” recebe +50% e o host espera o maior tempo.</figcaption>
+  </figure>
+</section>
+
+<!-- ===================================================== 11 -->
+<section id="s11">
+  <h2><span>11</span>Site do GEPTEC: seções e botões</h2>
+  <p>Página única com menu no topo (em celular, o menu quebra em linhas). Tudo o que vem do editor (equipe, publicações, eventos, notícias, contato, botões) é lido de <code>geptec-conteudo.php</code>; sem servidor, a página usa <code>dados.js</code>.</p>
+  <figure class="fig">
+    <div class="wire">
+      <div class="w-top">IFAL | GEPTEC &nbsp; <span>Sobre</span><span>Linhas</span><span>Equipe</span><span>Produção</span><span>Publicações</span><span>Eventos</span><span>Notícias</span><span>Jogos ▾</span><span>Acessos</span><span>Contato</span><b>Participar →</b></div>
+      <div class="w-hero"><div><small>IFAL · Campus Batalha</small><h4>GEPTEC – Grupo de Estudos e Pesquisas em Tecnologia, Educação e Ciência</h4><p>Objetivo do grupo…</p><span class="w-selo l1"></span><span class="w-selo l2"></span><span class="w-selo l3"></span><span class="w-selo l4"></span><span class="w-selo l5"></span><br><b class="w-btn">Escolher minha linha →</b> <i class="w-btn g">Conhecer as linhas</i><div class="w-share">Compartilhar: 🟢 📷 🔵 ✖ ✈ in ✉ 🔗</div></div><div class="w-logo">GEPTEC</div></div>
+      <div class="w-row"><div>Números (KPIs)</div><div>5 Linhas</div><div>Equipe</div><div>Gráficos de produção</div></div>
+      <div class="w-row"><div>Publicações + filtros</div><div>📅 Eventos científicos</div><div>📰 Notícias</div><div>🎮 Jogos</div></div>
+      <div class="w-row"><div>Acessos ao vivo</div><div>Como citar</div><div>Chamada “Participar”</div><div>Rodapé</div></div>
+    </div>
+    <figcaption>Figura 9 – Desenho esquemático (wireframe) da página do GEPTEC, de cima para baixo.</figcaption>
+  </figure>
+  <h3>Seções</h3>
+  <table class="t"><thead><tr><th>Seção</th><th>Conteúdo</th><th>Interações</th></tr></thead><tbody>
+    <tr><td>Topo (hero)</td><td>Instituição, nome, objetivo do grupo, selos das 5 linhas, logo</td><td>Escolher linha, Conhecer as linhas, Compartilhar</td></tr>
+    <tr><td>O grupo em números</td><td>Pesquisadores (e doutores), linhas, artigos, anais, livros (do Anexo I) e produções desde a criação</td><td>—</td></tr>
+    <tr><td>Linhas de Pesquisa</td><td>Um cartão por linha: ícone, nome, descrição, nº de publicações e de pesquisadores, minigráfico por ano</td><td>Ver publicações (filtra a lista), Participar desta linha (abre o formulário já marcado)</td></tr>
+    <tr><td>Equipe</td><td>Foto (ou iniciais), papel, titulação, instituição, selos das linhas, Lattes e ORCID</td><td>Links externos (cinza quando não cadastrados)</td></tr>
+    <tr><td>Produção ao longo dos anos</td><td>5 gráficos: por ano, por linha, cada linha por ano, por tipo, indicadores do Anexo I</td><td>Filtros de linha e tipo; Tabela/Gráfico; Salvar imagem (PNG)</td></tr>
+    <tr><td>Publicações</td><td>Lista com data, tipo, título (com link), autores, veículo, selos</td><td>Filtros de linha, tipo, ano e busca</td></tr>
+    <tr><td><b>Eventos científicos</b> (novo)</td><td>Cartão com data grande, situação (Acontecendo agora, Inscrições abertas, Submissões abertas, Em N dias, Encerrado), tipo, modalidade, papel do GEPTEC, local, organização, descrição, prazos, selos, cartaz</td><td>Próximos / Realizados / Todos; filtros de linha, tipo e modalidade; Site do evento; Inscrição (só antes do fim); Adicionar à agenda (.ics)</td></tr>
+    <tr><td><b>Notícias</b> (novo)</td><td>Cartões com foto (ou ícone do assunto), assunto, data, título, resumo, selos; destaques primeiro</td><td>Filtros de assunto, linha e busca; Ler notícia (janela com texto completo, foto e legenda, participantes); Saiba mais; Ver mais notícias (6 por vez)</td></tr>
+    <tr><td>Jogos Digitais</td><td>Cartão por jogo: ícone, nome, descrição, selos</td><td>Jogar →; compartilhar o jogo. Jogos desligados no editor somem do cartão e do menu</td></tr>
+    <tr><td>Acessos</td><td>Online agora, visualizações, visitantes, hoje; gráficos de 30 dias e jogos mais acessados</td><td>Salvar imagem</td></tr>
+    <tr><td>Como citar</td><td>Referência pronta do GEPTEC com a data de acesso</td><td>Copiar citação</td></tr>
+    <tr><td>Chamada final e rodapé</td><td>Convite para pesquisar; nome, instituição, contato, área do administrador, contador mini</td><td>Ir para o formulário; links</td></tr>
+  </tbody></table>
+
+  <h3>Controle dos botões: Ativo, Desativado e Oculto</h3>
+  <p>Cada botão do site tem uma chave (atributo <code>data-bt</code>). No editor, aba <b>Botões</b>, o administrador escolhe um de três estados:</p>
+  <div class="grid3">
+    <div class="estado on"><span class="bt-demo">Participar →</span><b>Ativo</b><p>Funciona normalmente. É o padrão.</p></div>
+    <div class="estado off"><span class="bt-demo">Participar →</span><b>Desativado</b><p>Continua visível, em cinza; o clique e o Enter são bloqueados e aparece “Indisponível no momento”. Útil para manutenção ou inscrições encerradas.</p></div>
+    <div class="estado oc"><span class="bt-demo">Participar →</span><b>Oculto</b><p>Some da página (inclusive no celular). Útil para recursos que ainda não estão prontos.</p></div>
+  </div>
+  <figure class="fig">
+    <svg viewBox="0 0 960 170" role="img" aria-labelledby="f11t"><title id="f11t">Como o estado do botão chega à página</title>
+      <g class="ts">
+      <rect x="20" y="50" width="170" height="64" rx="10" class="bx r"/><text x="105" y="76" text-anchor="middle" class="tb">Editor → Botões</text><text x="105" y="96" text-anchor="middle">escolhe o estado</text>
+      <rect x="230" y="50" width="170" height="64" rx="10" class="bx g"/><text x="315" y="76" text-anchor="middle" class="tb">geptec-conteudo.php</text><text x="315" y="96" text-anchor="middle">valida e guarda</text>
+      <rect x="440" y="50" width="170" height="64" rx="10" class="bx y"/><text x="525" y="76" text-anchor="middle" class="tb">site_conteudo</text><text x="525" y="96" text-anchor="middle">botoes: {chave: estado}</text>
+      <rect x="650" y="50" width="290" height="64" rx="10" class="bx a"/><text x="795" y="76" text-anchor="middle" class="tb">index.html → aplicarBotoes()</text><text x="795" y="96" text-anchor="middle">CSS gerado + bloqueio de clique</text>
+      </g>
+      <path d="M190 82 H 230" class="ar"/><path d="M400 82 H 440" class="ar"/><path d="M610 82 H 650" class="ar"/>
+    </svg>
+    <figcaption>Figura 10 – Caminho do estado de um botão. Só o que não é “Ativo” é gravado.</figcaption>
+  </figure>
+  <details><summary>Catálogo completo dos 35 botões controláveis</summary>
+    <table class="t"><thead><tr><th>Grupo</th><th>Botões</th></tr></thead><tbody>
+      <tr><td>Menu do topo</td><td>Sobre, Linhas, Equipe, Produção, Publicações, Eventos, Notícias, Jogos Digitais, Acessos, Contato, Participar →</td></tr>
+      <tr><td>Topo da página</td><td>Escolher minha linha de pesquisa →, Conhecer as linhas, Compartilhar o GEPTEC</td></tr>
+      <tr><td>Linhas de Pesquisa</td><td>Ver publicações, Participar desta linha</td></tr>
+      <tr><td>Gráficos</td><td>Tabela/Gráfico, Salvar imagem</td></tr>
+      <tr><td>Eventos</td><td>Site do evento, Inscrição, Adicionar à agenda</td></tr>
+      <tr><td>Notícias</td><td>Ler notícia completa, Saiba mais</td></tr>
+      <tr><td>Jogos</td><td>Jogar (um por jogo: 7), Compartilhar cada jogo</td></tr>
+      <tr><td>Final da página</td><td>Copiar citação, Ir para o formulário, Contato (rodapé), Área do administrador (rodapé)</td></tr>
+    </tbody></table>
+    <p class="nota">Para incluir um botão novo no controle: dê a ele o atributo <code>data-bt="chave"</code> no HTML e acrescente <code>["chave", "Rótulo", "Grupo"]</code> em <code>botoesCatalogo</code> no <code>dados.js</code>.</p>
+  </details>
+</section>
+
+<!-- ===================================================== 12 -->
+<section id="s12">
+  <h2><span>12</span>Área do administrador</h2>
+  <p>O administrador é a conta com <code>usuarios.admin = 1</code> (a conta inicial vem de <code>ADMIN_EMAIL</code>/<code>ADMIN_SENHA</code> do <code>segredos.php</code>). Toda página da área confere a conta no navegador <b>e</b> no servidor.</p>
+  <figure class="fig">
+    <svg viewBox="0 0 960 260" role="img" aria-labelledby="f12t"><title id="f12t">Mapa da área do administrador</title>
+      <rect x="380" y="20" width="200" height="56" rx="14" fill="#dc3c3d"/><text x="480" y="54" text-anchor="middle" class="tb" fill="#fff">🛡️ Conta admin</text>
+      <g class="ts">
+      <rect x="10" y="130" width="175" height="110" rx="12" class="bx a"/><text x="97" y="156" text-anchor="middle" class="tb">Painel (admin/)</text><text x="97" y="178" text-anchor="middle">autoavaliações ao vivo</text><text x="97" y="196" text-anchor="middle">alunos, CSV, 14 gráficos</text><text x="97" y="214" text-anchor="middle">nova senha</text>
+      <rect x="200" y="130" width="175" height="110" rx="12" class="bx g"/><text x="287" y="156" text-anchor="middle" class="tb">Editor do site</text><text x="287" y="178" text-anchor="middle">8 abas: equipe, pubs,</text><text x="287" y="196" text-anchor="middle">textos, eventos, notícias,</text><text x="287" y="214" text-anchor="middle">jogos, botões, contato</text>
+      <rect x="390" y="130" width="175" height="110" rx="12" class="bx y"/><text x="477" y="156" text-anchor="middle" class="tb">Análise Aura</text><text x="477" y="178" text-anchor="middle">acerto por tema, nível,</text><text x="477" y="196" text-anchor="middle">questão, distratores,</text><text x="477" y="214" text-anchor="middle">tempo × acerto</text>
+      <rect x="580" y="130" width="175" height="110" rx="12" class="bx r"/><text x="667" y="156" text-anchor="middle" class="tb">Dentro dos jogos</text><text x="667" y="178" text-anchor="middle">aprovar professores</text><text x="667" y="196" text-anchor="middle">(GeoMol, Farm, NUCLEO)</text><text x="667" y="214" text-anchor="middle">auditoria, simuladores</text>
+      <rect x="770" y="130" width="180" height="110" rx="12" class="bx a"/><text x="860" y="156" text-anchor="middle" class="tb">📘 GDD</text><text x="860" y="178" text-anchor="middle">este documento,</text><text x="860" y="196" text-anchor="middle">com dados ao vivo</text><text x="860" y="214" text-anchor="middle">e versão para PDF</text>
+      </g>
+      <path d="M430 76 L 97 130" class="ar"/><path d="M455 76 L 287 130" class="ar"/><path d="M480 76 V 130" class="ar"/><path d="M505 76 L 667 130" class="ar"/><path d="M530 76 L 860 130" class="ar"/>
+    </svg>
+    <figcaption>Figura 11 – As cinco partes da área do administrador.</figcaption>
+  </figure>
+
+  <h3>12.1 Painel do administrador (<code>admin/</code>)</h3>
+  <p><b>Entrada:</b> tela com logos, e-mail, senha, “Entrar” e “Esqueci minha senha”. Se a conta não for admin, aparece “Esta conta não é de administrador”.</p>
+  <table class="t"><thead><tr><th>Controle</th><th>O que faz</th></tr></thead><tbody>
+    <tr><td>Filtro <b>Jogo</b></td><td>Mostra só os dados de um jogo (lista montada a partir dos envios)</td></tr>
+    <tr><td>Filtro <b>Período</b></td><td>Tudo, 7, 30 ou 90 dias</td></tr>
+    <tr><td><b>↻ Atualizar</b></td><td>Recarrega na hora</td></tr>
+    <tr><td>Indicador <b>Ao vivo</b> (ponto verde pulsando)</td><td>Atualização automática a cada 10 s (para quando a aba está escondida)</td></tr>
+    <tr><td><b>⏸ Pausar / ▶ Retomar</b></td><td>Liga e desliga a atualização automática</td></tr>
+    <tr><td><b>⬇ Autoavaliações (CSV)</b></td><td>Planilha com 21 colunas: data, jogo, linhas, aluno, perfil, adaptações, notas por item, textos, desempenho e respostas</td></tr>
+    <tr><td><b>⬇ Alunos (CSV)</b></td><td>Planilha com todos os cadastros, inclusive tipo de deficiência (quando autorizado), necessidades e adaptações</td></tr>
+    <tr><td><b>⚗️ Análise Aura Orgânica</b></td><td>Abre a página de análise da Aura</td></tr>
+    <tr><td><b>Editar página GEPTEC</b></td><td>Abre o editor</td></tr>
+    <tr><td><b>📘 GDD</b></td><td>Abre este documento</td></tr>
+    <tr><td><b>Sair</b></td><td>Encerra a sessão</td></tr>
+    <tr><td>Aviso (toast) “📥 Nova autoavaliação recebida!”</td><td>Aparece quando chega envio novo; a linha nova pisca em amarelo na tabela</td></tr>
+  </tbody></table>
+  <p><b>Indicadores (KPIs):</b> Autoavaliações (e quantas hoje), Alunos que responderam (e % dos cadastrados), Média da autoavaliação (1–5), Alunos cadastrados.</p>
+  <p><b>Gráficos (14), cada um com “⬇️ Salvar imagem”:</b> autoavaliações por dia (linha), envios por jogo (barras), média de cada item (barras horizontais, cor por jogo), como os alunos se sentiram (5 humores), distribuição das médias (faixas), nuvem “o que foi mais difícil”, nuvem “o que aprenderam”, escolaridade, faixa etária, estado (10 maiores), instituição (10 maiores), ♿ tipo de deficiência declarado, ♿ adaptações em uso.</p>
+  <p><b>Tabelas:</b> Resumo por jogo (linhas, envios, média); Autoavaliações (ordenável por coluna, busca; clicar ou Enter abre a ficha completa com perfil, notas, textos, desempenho e todas as respostas); Alunos cadastrados (14 colunas, com ícones ♿ e o botão <b>🔑 Nova senha</b>, para quem não acessa o próprio e-mail; mínimo de 6 caracteres).</p>
+
+  <h3>12.2 Editor do site (<code>geptec/editar.html</code>)</h3>
+  <p>Barra fixa com o estado (“Tudo salvo”, “Alterações não salvas” em amarelo, “Salvo às…”), <b>Ver página ↗</b>, <b>Painel</b>, <b>📘 GDD</b>, <b>Salvar alterações</b> e <b>Sair</b>. Nada vai ao ar antes de “Salvar alterações”; ao fechar a aba com alteração pendente, o navegador pergunta.</p>
+  <table class="t"><thead><tr><th>Aba</th><th>Campos e botões</th><th>Regras</th></tr></thead><tbody>
+    <tr><td><b>Equipe</b></td><td>Foto (📷 Trocar foto, Tirar foto), nome, papel, titulação, instituição, Lattes, ORCID, linhas; ↑ Subir, ↓ Descer, Remover; + Adicionar integrante</td><td>Foto cortada em quadrado 480×480; ORCID no formato 0000-0000-0000-0000; ao menos 1 pessoa</td></tr>
+    <tr><td><b>Publicações</b></td><td>+ Nova publicação; busca; filtro por linha (inclui “Sem linha”); cada item: data, tipo, título, autores, veículo, link, linhas; Excluir</td><td>Só a partir de 07/12/2026 (criação do grupo); título obrigatório</td></tr>
+    <tr><td><b>Texto e indicadores</b></td><td>Objetivo do grupo; período e itens do gráfico de indicadores (+ Indicador, ✕); Restaurar conteúdo original</td><td>Restaurar apaga tudo o que foi salvo pelo editor</td></tr>
+    <tr><td><b>📅 Eventos</b> (novo)</td><td>+ Novo evento; busca; Todos/Próximos/Realizados; nome, sigla, tipo (14 opções), início, término, horário, modalidade, local, cidade/UF, organização, papel do GEPTEC (7 opções), prazos de submissão e inscrição, site, link de inscrição, descrição, linhas, imagem/cartaz, Publicado, ★ Destaque; Duplicar; Excluir</td><td>Nome e início obrigatórios; término vazio = um dia; rascunho não aparece no site</td></tr>
+    <tr><td><b>📰 Notícias</b> (novo)</td><td>+ Nova notícia; busca; filtro por assunto; título, data, assunto (12 opções: reunião do grupo, participação em evento, banca, apresentação, publicação, premiação, projeto aprovado, oficina, visita técnica, parceria, extensão, outro), resumo, texto completo, local, autor, participantes (sugere nomes da equipe), link, linhas, foto, legenda da foto, Publicado, ★ Destaque; Excluir</td><td>Título e data obrigatórios; foto reduzida a no máximo 1280 px; legenda serve aos leitores de tela</td></tr>
+    <tr><td><b>Jogos</b></td><td>Interruptor por jogo (Visível/Oculto)</td><td>Jogo oculto some do site, mas continua no ar pelo endereço direto</td></tr>
+    <tr><td><b>🔘 Botões</b> (novo)</td><td>Para cada um dos 35 botões: Ativo / Desativado / Oculto, com amostra do visual; Ativar todos; Desativar todos; resumo da contagem</td><td>Ver seção 11</td></tr>
+    <tr><td><b>Contato</b></td><td>Apresentação, e-mail, telefone, WhatsApp, Instagram, YouTube, Facebook, site, DGP, mapa, endereço, horário</td><td>Campo vazio aparece como “a preencher” e não mostra botão</td></tr>
+  </tbody></table>
+
+  <h3>12.3 Análise da Aura Orgânica (<code>auraorganica/analise.html</code>)</h3>
+  <p>Gráficos: participação por grupo de cor, acerto por grupo, formato de jogo (individual/dupla, sala/treino), acerto por função orgânica, acerto por nível (Iniciante → Mestre), acerto por questão (clicar mostra as alternativas marcadas), acertos/erros/sem resposta por questão, análise de distratores, tempo de resposta × acerto (dispersão), partidas por dia, acerto por dia, distribuição do aproveitamento; tabela das 3.000 partidas mais recentes; CSV com todas as respostas; “🖼️ Salvar todos os gráficos”.</p>
+
+  <h3>12.4 Funções de administrador dentro dos jogos</h3>
+  <ul>
+    <li><b>GeoMol Quest</b> – Painel → Administração: aprovar ou recusar pedidos de professor.</li>
+    <li><b>Farm Atômico</b> – Professor → Aprovações; “revisar original” publica uma versão corrigida de uma questão e preserva a original. Professor aprovado no GeoMol também vale no Farm.</li>
+    <li><b>NUCLEO LAB</b> – Administração: pedidos de professor (pendente/aprovado/recusado), ligar e desligar simuladores, números gerais e trilha de auditoria (quem fez o quê).</li>
+  </ul>
+  <h3>12.5 Este GDD (<code>admin/gdd.html</code>)</h3>
+  <p>O conteúdo fica em <code>api/_gdd.html</code>, bloqueado ao público, e só é entregue por <code>api/admin-gdd.php</code> depois de conferir a conta de administrador. A página tem sumário lateral, gráficos (estáticos e ao vivo) e o botão <b>🖨️ Imprimir / PDF</b>.</p>
+</section>
+
+<!-- ===================================================== 13 -->
+<section id="s13">
+  <h2><span>13</span>Fichas dos jogos</h2>
+  <h3>Recursos por jogo</h3>
+  <div class="tbl-wrap"><table class="t mat"><thead><tr><th>Recurso</th><th>🎡 Roleta Pauling</th><th>⚗️ LABQUIM</th><th>🧪 Aura</th><th>🕶️ GeoMol</th><th>🎲 Dados</th><th>⚛️ Farm</th><th>☢️ NUCLEO</th><th>🎰 Roleta Prob.</th></tr></thead><tbody>
+    <tr><th>Conta GEPTEC + ♿</th><td>●</td><td>●</td><td>●</td><td>●</td><td>●</td><td>●</td><td>●</td><td>●</td></tr>
+    <tr><th>Regras + autoavaliação</th><td>●</td><td>●</td><td>●</td><td>●</td><td>●</td><td>●</td><td>●</td><td>●</td></tr>
+    <tr><th>Progresso salvo</th><td>●</td><td>●</td><td>no aparelho</td><td>●</td><td>●</td><td>●</td><td>●</td><td>●</td></tr>
+    <tr><th>Sala ao vivo (celulares)</th><td></td><td>●</td><td>●</td><td>●</td><td></td><td>●</td><td></td><td></td></tr>
+    <tr><th>Modo lousa / professor</th><td>●</td><td>●</td><td></td><td></td><td>●</td><td></td><td></td><td></td></tr>
+    <tr><th>3D</th><td></td><td></td><td>●</td><td>●</td><td></td><td>●</td><td>●</td><td></td></tr>
+    <tr><th>Realidade Aumentada</th><td></td><td></td><td></td><td>●</td><td></td><td>●</td><td>●</td><td></td></tr>
+    <tr><th>Realidade Virtual</th><td></td><td></td><td></td><td>●</td><td></td><td>●</td><td>●</td><td></td></tr>
+    <tr><th>Painel do professor / turmas</th><td></td><td></td><td>análise</td><td>●</td><td>relatório</td><td>●</td><td>●</td><td></td></tr>
+    <tr><th>XP, níveis, conquistas</th><td>sequência</td><td>●</td><td>●</td><td>●</td><td>pontos</td><td>●</td><td>●</td><td>saldo</td></tr>
+    <tr><th>Simulador</th><td></td><td></td><td></td><td>construtor</td><td></td><td>animações</td><td>●</td><td>●</td></tr>
+    <tr><th>Mais tempo (+50%)</th><td>●</td><td>● (servidor)</td><td>● (servidor)</td><td>●</td><td>—</td><td>●</td><td>●</td><td>—</td></tr>
+  </tbody></table></div>
+  <div class="ch alto"><canvas data-graf="recursos" aria-label="Quantidade de recursos por jogo"></canvas></div>
+
+  <article class="ficha" style="--c:#257de0">
+    <h3>🎡 Roleta Pauling <small>pasta <code>diagramadelinuspauling/</code></small></h3>
+    <div class="selos-g"><span class="lp l1">Linha 1</span><span class="lp l4">Linha 4</span></div>
+    <dl>
+      <dt>Conceito</dt><dd>Uma roleta sorteia um elemento químico; o aluno monta a distribuição eletrônica no Diagrama de Linus Pauling, indica a família e os 4 números quânticos do elétron de diferenciação.</dd>
+      <dt>Objetivos de aprendizagem</dt><dd>Aplicar a ordem energética (setas diagonais), Princípio de Pauli e Regra de Hund; relacionar subnível final com família; determinar n, ℓ, mℓ e ms.</dd>
+      <dt>Mecânicas</dt><dd>Escolher nível (Z 1–50, 51–80, 81–118) → Girar a roleta → Começar desafio → clicar no subnível para pôr elétrons (botão direito ou − tira) → família e números quânticos → Verificar. Dicas custam pontos; ver a resolução antes de verificar zera a rodada.</dd>
+      <dt>Pontuação</dt><dd>Distribuição +40 · Família +20 · cada número quântico +10 (até 40) · bônus de tempo até +20 (só com tudo certo) · cada dica −10. Sequência de acertos perfeitos.</dd>
+      <dt>Tempo</dt><dd>4 min por rodada (o professor muda em ⚙ Configurações). Acabou o tempo: pode verificar, sem bônus.</dd>
+      <dt>Interface</dt><dd>Roleta animada, diagrama clicável, painéis de família e números quânticos, “Relembre antes de jogar”, resolução comentada.</dd>
+    </dl>
+  </article>
+
+  <article class="ficha" style="--c:#00b894">
+    <h3>⚗️ LABQUIM <small>pasta <code>vidrariasequipamentos/</code></small></h3>
+    <div class="selos-g"><span class="lp l1">Linha 1</span><span class="lp l3">Linha 3</span><span class="lp l4">Linha 4</span></div>
+    <dl>
+      <dt>Conceito</dt><dd>Laboratório virtual de vidrarias e equipamentos: conhecer cada ferramenta da bancada antes da aula prática.</dd>
+      <dt>Objetivos</dt><dd>Reconhecer vidrarias e equipamentos; saber para que servem; diferenciar volumétricas de aproximadas; saber o que vai ao fogo; segurança; escolher materiais para um experimento.</dd>
+      <dt>Mecânicas</dt><dd><b>Explorar</b>: ficha, foto, imagem 2D e vídeo de cada material, com previsão “vai ao fogo?” antes de ler. <b>Desafios</b>: Monte a Bancada (materiais certos para situações reais), Escada da Precisão (ordenar do menos ao mais preciso), Vai ao Fogo? (10 rodadas rápidas, recorde). <b>Quiz da Turma</b>: na lousa ou em sala ao vivo, individual ou em dupla, pódio dos grupos.</dd>
+      <dt>Progressão</dt><dd>Material novo +2 · previsão certa +5 · missão de bancada +15 · Escada +20 · recorde +2 por acerto; níveis de 🥼 Calouro(a) a 🏆 Cientista-Chefe.</dd>
+      <dt>Mídia</dt><dd>Fotos reais (JPG), imagens 2D e vídeos MP4 de dezenas de materiais (almofariz, balança analítica, balões, béquer, bico de Bunsen, bureta, cadinho, centrífuga, dessecador, erlenmeyer, estufa, funis…).</dd>
+    </dl>
+  </article>
+
+  <article class="ficha" style="--c:#f2a600">
+    <h3>🧪 Aura Orgânica <small>pasta <code>auraorganica/</code></small></h3>
+    <div class="selos-g"><span class="lp l1">Linha 1</span><span class="lp l4">Linha 4</span></div>
+    <dl>
+      <dt>Conceito</dt><dd>Duelo de funções orgânicas oxigenadas entre 4 grupos de cores, cada aluno no próprio aparelho.</dd>
+      <dt>Objetivos</dt><dd>Reconhecer álcool, fenol, éter, éster, aldeído, cetona e ácido carboxílico; identificar várias funções numa mesma molécula (eugenol, vanilina, AAS…).</dd>
+      <dt>Mecânicas</dt><dd>Sala com código de 6 caracteres; grupo ganha o valor da questão × fração de membros que acertaram (quem não responde conta como erro). Questões de 10 a 10.000 de Aura conforme o nível. 1 ajuda por grupo (elimina 2 alternativas); o host tem 3 pulos. Treino individual.</dd>
+      <dt>Foco na tela</dt><dd>Sair do jogo gera alerta: 1º só aviso; 2º o grupo perde metade da Aura da questão; do 3º em diante, o valor inteiro. O host vê os alertas.</dd>
+      <dt>Recursos</dt><dd>Sons (silenciáveis), 🔈 Ouvir questão, 🧊 Ver em 3D (3Dmol.js), 💡 resolução, sequências 🔥 e conquistas 🏅; envio opcional para análise (em dupla, e-mail do colega).</dd>
+      <dt>Imagens</dt><dd>Estruturas das moléculas em PNG (P2–P29), produzidas para o jogo.</dd>
+    </dl>
+  </article>
+
+  <article class="ficha" style="--c:#f47230">
+    <h3>🕶️ GeoMol Quest <small>pasta <code>geometriamolecular/</code></small></h3>
+    <div class="selos-g"><span class="lp l1">Linha 1</span><span class="lp l2">Linha 2</span><span class="lp l4">Linha 4</span></div>
+    <dl>
+      <dt>Conceito</dt><dd>Geometria molecular pelo modelo VSEPR (TRPECV) em Realidade Aumentada e Virtual, nos níveis médio e superior.</dd>
+      <dt>Ambientes</dt><dd>Início (narrativa, missões do dia) · RA · RV · Cartões com QR Code (4 por A4 ou PNG) · Laboratório (39 moléculas e íons com Lewis, AXE, geometrias, ângulo ideal × real, polaridade, fontes) · Construtor (tabela periódica, ligações simples/duplas/triplas, pares isolados, validação ao vivo) · Biblioteca (12 geometrias lado a lado) · Arena (quiz com explicação por alternativa) · Salas ao vivo · Meu espaço (perfil, nível, conquistas, LGPD) · Professor (métricas, 9 tipos de gráfico, CSV/PDF).</dd>
+      <dt>Fabricação digital</dt><dd>Exportação STL para impressão 3D (Linha 2).</dd>
+      <dt>Validação</dt><dd>Atkins &amp; Jones, <i>Princípios de Química</i>, cap. 3; ângulos e dipolos do CRC Handbook e NIST CCCBDB; 3.005 verificações automáticas.</dd>
+    </dl>
+  </article>
+
+  <article class="ficha" style="--c:#257de0">
+    <h3>🎲 Dados Pauling <small>pasta <code>dadospauling/</code></small></h3>
+    <div class="selos-g"><span class="lp l1">Linha 1</span><span class="lp l4">Linha 4</span></div>
+    <dl>
+      <dt>Conceito</dt><dd>Seis dados de seis faces sorteiam nível, subnível e elétrons; o aluno forma o termo (ex.: 3s²), faz a distribuição até ele, soma os elétrons (Z) e descobre o elemento. Base: Cap. 01 de Nascimento &amp; Viana e Peruzzo &amp; Canto (2006).</dd>
+      <dt>Dados</dt><dd>01 nível (faces 1, 2|7, 3–6); 02 subnível (s, p, d, f e duas “Escolha”; subnível inexistente = joga de novo); 03 s (1–2 e⁻); 04 p (1–6); 05 d (1 a 10, em faixas); 06 f (1 a 14, em faixas).</dd>
+      <dt>Modo Professor</dt><dd>Grupos sugeridos por tamanho de turma (ex.: 40 alunos → 8 grupos de 5); líder por grupo; mínimo de 5 rodadas; placar; relatório da partida para imprimir.</dd>
+      <dt>Pontos</dt><dd>Distribuição e elemento corretos +10; só um dos dois +5.</dd>
+      <dt>Extras</dt><dd>Cartão informativo do elemento, tabela periódica, questões complementares.</dd>
+    </dl>
+  </article>
+
+  <article class="ficha" style="--c:#257de0">
+    <h3>⚛️ Farm Atômico – O Caminho da Aura <small>pasta <code>FarmAtomico/</code></small></h3>
+    <div class="selos-g"><span class="lp l1">Linha 1</span><span class="lp l4">Linha 4</span></div>
+    <dl>
+      <dt>Conceito</dt><dd>Módulo 01 – Modelos Atômicos e Estrutura Atômica, em 12 eixos, num jogo de perguntas com 3 vidas, 3 pulos e 1 ajuda dos universitários.</dd>
+      <dt>Estudante</dt><dd>Farm individual, Desafio Diário, Revisão por eixo, Simulados (quantidade e tempo configuráveis), Atividades da turma, Arena ao vivo (individual, equipes ou cooperativo), Laboratório da Aura (12 eixos com animações legendadas), <b>Jornada 3D</b> (Demócrito ao modelo quântico, retratos “vivos” com voz e legenda, experimentos 3D: tubo de raios catódicos, lâmina de ouro, teste de chama, nêutron, dupla fenda; Passaporte Atômico, “Quem disse?”), Moléculas 3D, Fórum, conquistas, ranking opcional, Central de Evolução (6 gráficos).</dd>
+      <dt>Professor</dt><dd>Turmas com adaptação por estudante (×2 ou ×3 de tempo), atividades, questões com imagem, materiais e vídeos (inclusive em Libras), salas, moderação do fórum, painel com 7 gráficos e CSV/PNG/PDF.</dd>
+      <dt>Qualidade</dt><dd>Banco original auditado (1 gabarito corrigido, 5 alternativas ajustadas, variantes marcadas); 78 checagens de API e 83 telas testadas em 390 e 1280 px.</dd>
+    </dl>
+  </article>
+
+  <article class="ficha" style="--c:#00b894">
+    <h3>☢️ NUCLEO LAB <small>pasta <code>NucleoLab/</code></small></h3>
+    <div class="selos-g"><span class="lp l1">Linha 1</span><span class="lp l3">Linha 3</span><span class="lp l4">Linha 4</span></div>
+    <dl>
+      <dt>Conceito</dt><dd>Laboratório virtual de física e química nuclear, alinhado à BNCC e ao ENEM.</dd>
+      <dt>Rotas</dt><dd>Início · Trilhas (8) · Laboratórios · Praticar · Avaliação · Glossário (com Libras) · RA/RV (#/xr) · Painel · Professor · Administração.</dd>
+      <dt>Conteúdos</dt><dd>Estrutura atômica e núcleo; isótopos e estabilidade; radioatividade e meia-vida; blindagem; fissão e reação em cadeia; fusão D–T; usinas nucleares; aplicações (ex.: radioisótopo para diagnóstico); energia nuclear ≠ radioatividade.</dd>
+      <dt>Simuladores</dt><dd>Fusão D–T; Fissão e reação em cadeia; Meia-vida e blindagem; Usina nuclear PWR em 5 etapas (vaso do reator e combustível UO₂ → gerador de vapor → turbina e gerador → condensador → subestação, rede e residências), em 3D, RA e RV.</dd>
+      <dt>Avaliação</dt><dd>Questões comentadas com gabarito só no servidor (<code>api/dados/nucleo_questoes.json</code>), turmas e avaliações do professor, medalhas, auditoria.</dd>
+    </dl>
+  </article>
+
+  <article class="ficha" style="--c:#ee7fac">
+    <h3>🎰 Roleta da Probabilidade <small>pasta <code>roleta/</code> · fora da vitrine do site</small></h3>
+    <div class="selos-g"><span class="lp l1">Linha 1</span><span class="lp l4">Linha 4</span></div>
+    <dl>
+      <dt>Conceito</dt><dd>A roleta como laboratório de probabilidade, com fichas fictícias: descobrir por que a banca sempre leva vantagem.</dd>
+      <dt>Mecânicas</dt><dd>Fichas de 1, 5, 25, 100 ou 500; apostas em números, cores, par/ímpar, metades, dúzias, colunas; Desfazer, Limpar, Dobrar, Repetir; pelo menos 10 giros.</dd>
+      <dt>Matemática</dt><dd>Número 35:1 (2,7%); dúzia/coluna 2:1 (32,4%); cor, par/ímpar, metade 1:1 (48,6%); vantagem da banca ≈ 2,7% (o zero). Eventos independentes e valor esperado negativo.</dd>
+      <dt>Ética</dt><dd>Aviso explícito: jogos de azar com dinheiro são proibidos a menores e podem causar dependência.</dd>
+    </dl>
+  </article>
+</section>
+
+<!-- ===================================================== 14 -->
+<section id="s14">
+  <h2><span>14</span>Design pedagógico</h2>
+  <h3>Fundamentos</h3>
+  <table class="t"><thead><tr><th>Referência</th><th>Ideia central</th><th>Como aparece nos jogos</th></tr></thead><tbody>
+    <tr><td>Aprendizagem significativa (Ausubel)</td><td>Ancorar o novo no que o aluno já sabe</td><td>“Relembre antes de jogar”, Laboratório da Aura, glossário, retomada de conceitos na resolução</td></tr>
+    <tr><td>Sociointeracionismo e ZDP (Vygotsky)</td><td>Aprender com o outro, com apoio que vai sendo retirado</td><td>Grupos, duplas, líder de grupo, ajuda do grupo, dicas que custam pontos</td></tr>
+    <tr><td>Avaliação formativa</td><td>Avaliar para ajustar o ensino, não só para dar nota</td><td>Feedback imediato, resolução comentada, autoavaliação ao fim, painel por item</td></tr>
+    <tr><td>Metacognição</td><td>Pensar sobre o próprio aprender</td><td>Autoavaliação de 1 a 5 em itens do conteúdo, “o que foi mais difícil” e “o que aprendi”, humor</td></tr>
+    <tr><td>Aprendizagem baseada em jogos e gamificação</td><td>Motivação por desafio, meta e retorno</td><td>XP, níveis, conquistas, missões diárias, placar</td></tr>
+    <tr><td>Ensino por investigação</td><td>Prever, testar, explicar</td><td>“Vai ao fogo?” (prever antes de ler), simuladores do NUCLEO LAB, experimentos 3D da Jornada</td></tr>
+    <tr><td>Desenho Universal para a Aprendizagem (DUA)</td><td>Múltiplos meios de representação, ação/expressão e engajamento</td><td>Texto + voz + Libras + 3D + imagem; teclado e toque; individual, grupo e sala</td></tr>
+    <tr><td>BNCC e Matriz do ENEM</td><td>Competências da área de Ciências da Natureza e suas Tecnologias</td><td>Trilhas do NUCLEO LAB, questões no estilo ENEM, conteúdos do ensino médio</td></tr>
+  </tbody></table>
+  <h3>Autoavaliação (igual em todos os jogos)</h3>
+  <figure class="fig">
+    <div class="wire wire-auto">
+      <b>📝 Autoavaliação</b>
+      <div>Turma: <i class="w-in"></i></div>
+      <div>1. Reconheço o grupo funcional do álcool… <span class="w-n">1</span><span class="w-n">2</span><span class="w-n">3</span><span class="w-n on">4</span><span class="w-n">5</span></div>
+      <div>2. Diferencio fenol de álcool… <span class="w-n">1</span><span class="w-n">2</span><span class="w-n on">3</span><span class="w-n">4</span><span class="w-n">5</span></div>
+      <div>Como você se sentiu? 😄 🙂 <u>😐</u> 😟 😵</div>
+      <div>O que foi mais difícil? <i class="w-in"></i></div>
+      <div>O que você aprendeu / quer melhorar? <i class="w-in"></i></div>
+      <b class="w-btn">Enviar ao professor</b>
+    </div>
+    <figcaption>Figura 12 – Desenho da autoavaliação: 7 itens de 1 a 5 específicos do jogo, humor, duas perguntas abertas. Vai junto: desempenho no jogo e respostas dadas.</figcaption>
+  </figure>
+  <h3>Papel do professor</h3>
+  <ul><li>Antes: escolher o jogo e o modo; projetar as regras; formar grupos.</li><li>Durante: mediar (host), pausar, revelar, discutir a resolução, observar ajustes ♿ da turma.</li><li>Depois: ler as autoavaliações (e-mail e painel), olhar os itens com média baixa e retomar em aula.</li></ul>
+</section>
+
+<!-- ===================================================== 15 -->
+<section id="s15">
+  <h2><span>15</span>Design lúdico</h2>
+  <p>Usamos o modelo <b>MDA</b> (Mecânicas → Dinâmicas → Estéticas): as regras (mecânicas) geram comportamentos durante o jogo (dinâmicas), que produzem a experiência sentida (estéticas).</p>
+  <table class="t"><thead><tr><th>Jogo</th><th>Mecânicas</th><th>Dinâmicas</th><th>Estéticas (experiência)</th></tr></thead><tbody>
+    <tr><td>Roleta Pauling</td><td>sorteio, tempo, pontos por acerto, dicas com custo</td><td>gerenciar tempo e risco de pedir dica</td><td>desafio, descoberta</td></tr>
+    <tr><td>LABQUIM</td><td>previsão, XP, missões, recordes</td><td>explorar e testar hipóteses</td><td>descoberta, competência</td></tr>
+    <tr><td>Aura Orgânica</td><td>grupos de cor, Aura, ajuda, pulos, alertas de foco</td><td>cooperar no grupo e competir entre grupos</td><td>companheirismo, tensão, desafio</td></tr>
+    <tr><td>GeoMol Quest</td><td>construção, RA/RV, quiz, missões</td><td>manipular e observar no espaço</td><td>sensação (3D), descoberta, expressão</td></tr>
+    <tr><td>Dados Pauling</td><td>6 dados, escolhas em faces duplas, pontos</td><td>sorte + decisão do líder, debate no grupo</td><td>companheirismo, surpresa</td></tr>
+    <tr><td>Farm Atômico</td><td>vidas, pulos, ajuda, diário, conquistas, jornada</td><td>persistir, voltar todo dia</td><td>narrativa, desafio, progresso</td></tr>
+    <tr><td>NUCLEO LAB</td><td>simuladores com parâmetros, trilhas, medalhas</td><td>experimentar “e se?”</td><td>descoberta, sensação</td></tr>
+    <tr><td>Roleta da Probabilidade</td><td>apostas, pagamentos, saldo</td><td>ver o saldo cair no longo prazo</td><td>surpresa → reflexão crítica</td></tr>
+  </tbody></table>
+  <h3>Perfil lúdico (estimativa de design)</h3>
+  <div class="ch alto"><canvas data-graf="ludico" aria-label="Perfil lúdico estimado de cada jogo"></canvas></div>
+  <p class="nota">Notas de 0 a 3 atribuídas pela equipe de design a partir das mecânicas de cada jogo (não são medidas com alunos). Servem para comparar intenções e equilibrar o portfólio.</p>
+  <h3>Sistemas de recompensa</h3>
+  <ul><li><b>Imediata</b>: som, cor, pontos e resolução logo após responder.</li><li><b>Curto prazo</b>: sequências 🔥, recordes, pódio da sala.</li><li><b>Longo prazo</b>: XP e níveis, conquistas 🏅, missões e desafio diário, passaporte atômico.</li><li><b>Social opcional</b>: ranking só com autorização do aluno.</li></ul>
+  <h3>Equilíbrio sorte × habilidade</h3>
+  <p>Roleta e dados trazem <b>sorte</b> para baixar a ansiedade e nivelar a turma; a pontuação, porém, depende de <b>habilidade</b> (distribuição correta). Nos duelos, o grupo ganha pela fração de acertos, o que valoriza a participação de todos e não só do aluno mais rápido.</p>
+</section>
+
+<!-- ===================================================== 16 -->
+<section id="s16">
+  <h2><span>16</span>Inclusão e acessibilidade</h2>
+  <p>O botão <b>♿</b> (canto inferior esquerdo, em todas as páginas) abre o painel comum. A abordagem é <b>funcional</b>: o aluno marca o que o ajuda, e isso liga os ajustes. Não se pede laudo nem CID.</p>
+  <figure class="fig">
+    <svg viewBox="0 0 960 400" role="img" aria-labelledby="f16t"><title id="f16t">Das necessidades aos ajustes</title>
+      <g class="ts">
+      <text x="140" y="24" text-anchor="middle" class="tb">O que me ajuda (necessidades)</text>
+      <rect x="20" y="36" width="240" height="78" rx="10" class="bx a"/><text x="30" y="56">👁️ Visão: leitor de tela, baixa</text><text x="30" y="74">visão, daltonismo, sensibilidade</text><text x="30" y="92">à luz</text>
+      <rect x="20" y="124" width="240" height="60" rx="10" class="bx a"/><text x="30" y="146">👂 Audição: surdez, prefiro</text><text x="30" y="164">ler a ouvir</text>
+      <rect x="20" y="194" width="240" height="78" rx="10" class="bx a"/><text x="30" y="214">✋ Motora: cliques precisos,</text><text x="30" y="232">só teclado/acionadores,</text><text x="30" y="250">fadiga motora</text>
+      <rect x="20" y="282" width="240" height="96" rx="10" class="bx a"/><text x="30" y="302">🧠 Cognição: instruções diretas,</text><text x="30" y="320">distração, dislexia, mais</text><text x="30" y="338">tempo</text>
+      <text x="780" y="24" text-anchor="middle" class="tb">O que muda (ajustes)</text>
+      <rect x="640" y="36" width="300" height="342" rx="12" class="bx g"/>
+      <text x="656" y="62">🔠 Texto maior</text><text x="656" y="88">◐ Alto contraste</text><text x="656" y="114">🌙 Menos brilho</text><text x="656" y="140">🔷 Cores com símbolos</text><text x="656" y="166">🧘 Sem animações e flashes</text><text x="656" y="192">📖 Fonte de fácil leitura</text><text x="656" y="218">🔊 Leitura em voz alta</text><text x="656" y="244">🤟 Libras (VLibras)</text><text x="656" y="270">💬 Legendas dos sons</text><text x="656" y="296">👆 Botões maiores</text><text x="656" y="322">⌨️ Foco do teclado visível</text><text x="656" y="348">⏳ Mais tempo (+50%)</text>
+      <rect x="350" y="160" width="200" height="80" rx="14" fill="#0d3b66"/><text x="450" y="194" text-anchor="middle" class="tb" fill="#fff">acessibilidade.js</text><text x="450" y="216" text-anchor="middle" fill="#fff">liga e salva na conta</text>
+      </g>
+      <path d="M260 75 L 350 180" class="ar"/><path d="M260 154 L 350 190" class="ar"/><path d="M260 233 L 350 210" class="ar"/><path d="M260 330 L 350 225" class="ar"/><path d="M550 200 H 640" class="ar"/>
+    </svg>
+    <figcaption>Figura 13 – 13 necessidades em 4 grupos ligam 12 ajustes. O aluno também pode ligar ou desligar ajustes à mão.</figcaption>
+  </figure>
+  <div class="grid2">
+    <div class="ch"><canvas data-graf="ajustes" aria-label="Quantas necessidades ligam cada ajuste"></canvas></div>
+    <div>
+      <h3>Normas e guias seguidos</h3>
+      <ul><li>Lei Brasileira de Inclusão (Lei 13.146/2015)</li><li>eMAG – Modelo de Acessibilidade em Governo Eletrônico</li><li>WCAG 2.2 (W3C)</li><li>Game Accessibility Guidelines</li><li>Xbox Accessibility Guidelines</li><li>Desenho Universal para a Aprendizagem (DUA)</li><li>LGPD (Lei 13.709/2018), art. 11 para dados sensíveis</li></ul>
+    </div>
+  </div>
+  <h3>Para os desenvolvedores: API <code>GEPTEC_A11Y</code></h3>
+  <table class="t"><tbody>
+    <tr><th><code>tem("tempo")</code></th><td>diz se um ajuste está ligado</td></tr>
+    <tr><th><code>fatorTempo()</code></th><td>1,5 com “mais tempo”; multiplica os cronômetros (o servidor também aplica nos jogos que validam)</td></tr>
+    <tr><th><code>legenda("texto")</code></th><td>mostra a legenda de um som (se ligado)</td></tr>
+    <tr><th><code>ler("texto")</code></th><td>lê em voz alta (pt-BR)</td></tr>
+    <tr><th>evento <code>geptec:a11y</code></th><td>avisa o jogo quando os ajustes mudam</td></tr>
+  </tbody></table>
+  <h3>Gráficos acessíveis (<code>graficos.js</code>)</h3>
+  <p>Quatro paletas seguras para daltonismo (Noite e coral, Ameixa, Petróleo, Lavanda). As séries também se distinguem por <b>textura</b> (sólido, listras, pontos, xadrez, horizontal, diagonal), <b>traço</b> e <b>marcador</b>, e cada gráfico pode virar <b>tabela</b> ou ser salvo em PNG com título e fonte.</p>
+  <h3>Outras decisões inclusivas</h3>
+  <ul><li>Tudo funciona por teclado (ex.: Farm: A–E, P, setas; tabelas do painel abrem com Enter).</li><li>Modo sem movimento respeita <code>prefers-reduced-motion</code>.</li><li>Textos alternativos e legendas de imagem (inclusive nas notícias).</li><li>Diversidade: as linhas 1, 3 e 4 incluem relações étnico-raciais, culturas afro-brasileiras e indígenas e saberes tradicionais; parcerias com NEABI e NAPNE.</li></ul>
+</section>
+
+<!-- ===================================================== 17 -->
+<section id="s17">
+  <h2><span>17</span>Realidade Aumentada (RA) e Realidade Virtual (RV)</h2>
+  <table class="t"><thead><tr><th>Modo</th><th>Tecnologia</th><th>Precisa de</th><th>Jogos</th></tr></thead><tbody>
+    <tr><td>RA com rastreamento</td><td>WebXR <code>immersive-ar</code> + <code>hit-test</code> (Three.js)</td><td>Android 8+ com ARCore, Chrome, HTTPS</td><td>GeoMol, Farm, NUCLEO LAB</td></tr>
+    <tr><td>RA no iPhone/iPad</td><td>AR Quick Look; arquivo USDZ gerado na hora pelo exportador do Three.js</td><td>iOS 12+ e Safari</td><td>GeoMol, Farm, NUCLEO LAB</td></tr>
+    <tr><td>Câmera sobreposta</td><td><code>getUserMedia</code> + 3D por cima (sem rastreamento; a tela avisa)</td><td>qualquer celular com câmera</td><td>GeoMol, Farm, NUCLEO LAB</td></tr>
+    <tr><td>RA com marcador</td><td>Cartão impresso com marcador ArUco (js-aruco2): a molécula aparece sobre o cartão</td><td>câmera + cartão impresso</td><td>GeoMol</td></tr>
+    <tr><td>Cartões com QR Code</td><td>QR abre a molécula direto em RA ou RV</td><td>leitor de QR (câmera)</td><td>GeoMol</td></tr>
+    <tr><td>RV com óculos de celular</td><td>Tela dividida estereoscópica + giroscópio</td><td>VR Box/Cardboard; no iPhone, permissão de movimento</td><td>GeoMol, Farm, NUCLEO LAB</td></tr>
+    <tr><td>RV em visor</td><td>WebXR <code>immersive-vr</code></td><td>Meta Quest, Pico…</td><td>GeoMol, Farm, NUCLEO LAB</td></tr>
+    <tr><td>Tela inteira / 3D</td><td>WebGL</td><td>qualquer aparelho com WebGL</td><td>todos os com 3D</td></tr>
+  </tbody></table>
+  <figure class="fig">
+    <svg viewBox="0 0 960 300" role="img" aria-labelledby="f17t"><title id="f17t">Como o jogo escolhe o modo de RA</title>
+      <g class="ts">
+      <rect x="20" y="120" width="140" height="56" rx="28" fill="#0d3b66"/><text x="90" y="153" text-anchor="middle" fill="#fff" class="tb">Toca em RA</text>
+      <polygon points="270,98 350,148 270,198 190,148" class="bx y"/><text x="270" y="144" text-anchor="middle">WebXR AR</text><text x="270" y="160" text-anchor="middle">disponível?</text>
+      <polygon points="470,170 550,220 470,270 390,220" class="bx y"/><text x="470" y="216" text-anchor="middle">iOS com</text><text x="470" y="232" text-anchor="middle">Quick Look?</text>
+      <polygon points="670,200 750,250 670,300 590,250" class="bx y" transform="translate(0,-30)"/><text x="670" y="216" text-anchor="middle">Tem câmera</text><text x="670" y="232" text-anchor="middle">e permissão?</text>
+      <rect x="390" y="30" width="200" height="50" rx="10" class="bx g"/><text x="490" y="60" text-anchor="middle" class="tb">RA com rastreamento</text>
+      <rect x="600" y="100" width="170" height="50" rx="10" class="bx g"/><text x="685" y="130" text-anchor="middle" class="tb">AR Quick Look</text>
+      <rect x="800" y="150" width="150" height="50" rx="10" class="bx g"/><text x="875" y="180" text-anchor="middle" class="tb">Câmera + 3D</text>
+      <rect x="800" y="240" width="150" height="50" rx="10" class="bx a"/><text x="875" y="270" text-anchor="middle" class="tb">Só 3D + aviso</text>
+      <text x="330" y="70">sim</text><text x="300" y="214">não</text><text x="540" y="160">sim</text><text x="560" y="250">não</text><text x="760" y="190">sim</text><text x="760" y="262">não</text>
+      </g>
+      <path d="M160 148 H 190" class="ar"/><path d="M270 98 V 55 H 390" class="ar"/><path d="M270 198 V 220 H 390" class="ar"/><path d="M470 170 V 125 H 600" class="ar"/><path d="M550 220 H 590" class="ar"/><path d="M750 220 L 800 178" class="ar"/><path d="M670 250 V 265 H 800" class="ar"/>
+    </svg>
+    <figcaption>Figura 14 – Escolha automática do melhor modo de RA. Botões indisponíveis aparecem desativados com o motivo.</figcaption>
+  </figure>
+  <p><b>Uso pedagógico.</b> RA leva a molécula ou o átomo para a mesa do aluno (escala, ângulo, pares isolados); RV isola o aluno dentro da cena (usina nuclear por dentro, experimento da lâmina de ouro). Os cartões impressos permitem aula sem projetor: cada grupo aponta o celular para o seu cartão.</p>
+</section>
+
+<!-- ===================================================== 18 -->
+<section id="s18">
+  <h2><span>18</span>Identidade visual, imagens e sons</h2>
+  <h3>Cores das Linhas de Pesquisa (ordem fixa)</h3>
+  <div class="cores">
+    <div><i style="background:#257de0"></i><b>Linha 1</b><code>#257de0</code></div>
+    <div><i style="background:#f47230"></i><b>Linha 2</b><code>#f47230</code></div>
+    <div><i style="background:#00b894"></i><b>Linha 3</b><code>#00b894</code></div>
+    <div><i style="background:#f2a600"></i><b>Linha 4</b><code>#f2a600</code></div>
+    <div><i style="background:#ee7fac"></i><b>Linha 5</b><code>#ee7fac</code></div>
+    <div><i style="background:#0d3b66"></i><b>Azul-marinho</b><code>#0d3b66</code></div>
+    <div><i style="background:#1f8a3b"></i><b>Verde GEPTEC</b><code>#1f8a3b</code></div>
+    <div><i style="background:#dc3c3d"></i><b>Alerta</b><code>#dc3c3d</code></div>
+  </div>
+  <h3>Tipografia</h3>
+  <p><b>Nunito</b> (site, painel, editor, maioria dos jogos); <b>Bricolage Grotesque</b> e <b>Plus Jakarta Sans</b> (GeoMol, identidade do LABQUIM); fontes do sistema como reserva. Com o ajuste “fácil leitura”, a fonte e o espaçamento mudam.</p>
+  <h3>Logos</h3>
+  <div class="logos-g"><figure><img src="../geptec/geptec-horizontal.png" alt="Logo horizontal do GEPTEC"><figcaption>geptec-horizontal.png</figcaption></figure><figure><img src="../geptec/geptec-circulo.png" alt="Logo circular do GEPTEC"><figcaption>geptec-circulo.png (ícone)</figcaption></figure><figure><img src="../geptec/ifal-horizontal.png" alt="Logo do IFAL"><figcaption>ifal-horizontal.png</figcaption></figure></div>
+  <p>Variantes guardadas: “Ciência e Agroinovação” e “Ciência, Educação e Tecnologia”. Todos os jogos mostram IFAL + GEPTEC na faixa institucional.</p>
+  <h3>Componentes de interface (botões padrão)</h3>
+  <div class="comp">
+    <div><span class="c-btn pri">Botão principal</span><small><code>.btn.pri</code> – ação mais importante da tela</small></div>
+    <div><span class="c-btn">Botão comum</span><small><code>.btn</code> – ações secundárias</small></div>
+    <div><span class="c-btn ghost">Botão fantasma</span><small><code>.btn.ghost</code> – sobre fundo escuro</small></div>
+    <div><span class="c-btn sm">Pequeno</span><small><code>.btn.sm</code> – dentro de cartões</small></div>
+    <div><span class="c-btn perigo">Excluir</span><small><code>.btn.perigo</code> – ação destrutiva, pede confirmação</small></div>
+    <div><span class="c-btn" style="opacity:.45;filter:grayscale(1)">Desativado</span><small>estado “Desativado” do controle de botões</small></div>
+    <div><span class="c-sel"><i></i>Linha 1 – Tecnologias…</span><small>selo de Linha de Pesquisa</small></div>
+    <div><span class="c-sw"></span><small>interruptor (jogos visível/oculto)</small></div>
+    <div><span class="c-a11y">♿</span><small>botão de acessibilidade (fixo, canto inferior esquerdo)</small></div>
+  </div>
+  <h3>Inventário de imagens e mídia</h3>
+  <table class="t"><thead><tr><th>Onde</th><th>Tipo</th><th>Origem</th></tr></thead><tbody>
+    <tr><td>Logos IFAL e GEPTEC</td><td>PNG</td><td>Identidade do grupo e do instituto</td></tr>
+    <tr><td>Fotos da equipe, de eventos e notícias</td><td>JPEG no banco (<code>site_fotos</code>)</td><td>Enviadas pelo administrador; reduzidas no navegador</td></tr>
+    <tr><td>LABQUIM</td><td>JPG, 2D e MP4 de cada material</td><td>Acervo do grupo; uma imagem gerada por IA (Gemini)</td></tr>
+    <tr><td>Aura Orgânica</td><td>PNG das estruturas (P2–P29), logos do canal “Alquimia com o Prof. Ayrton”</td><td>Produzidas para o jogo</td></tr>
+    <tr><td>Farm Atômico</td><td>Retratos de cientistas; mídias das questões</td><td>Wikimedia Commons (domínio público; créditos no jogo); originais preservados</td></tr>
+    <tr><td>GeoMol, Farm, NUCLEO</td><td>Modelos 3D gerados por código</td><td>Coordenadas calculadas (VSEPR) ou cenas montadas em Three.js</td></tr>
+    <tr><td>Gráficos e diagramas</td><td>Canvas e SVG</td><td>Gerados na hora</td></tr>
+  </tbody></table>
+  <h3>Sons</h3>
+  <p>Efeitos curtos ao marcar, nos 5 últimos segundos e ao trocar de questão (Aura), sempre com botão de silenciar e legenda visual quando “Legendas dos sons” está ligado; vozes dos cientistas com legenda sincronizada (Farm).</p>
+</section>
+
+<!-- ===================================================== 19 -->
+<section id="s19">
+  <h2><span>19</span>Dados ao vivo</h2>
+  <p>Os gráficos abaixo são lidos agora do banco (mesmos dados do painel).</p>
+  <div class="kpis" id="gddKpis"><div class="kpi"><span>Carregando…</span><b>–</b></div></div>
+  <div class="grid2">
+    <div class="ch"><canvas data-graf="vivoJogos" aria-label="Autoavaliações por jogo"></canvas></div>
+    <div class="ch"><canvas data-graf="vivoMedia" aria-label="Média da autoavaliação por jogo"></canvas></div>
+    <div class="ch"><canvas data-graf="vivoAjustes" aria-label="Adaptações em uso"></canvas></div>
+    <div class="ch"><canvas data-graf="vivoSite" aria-label="Conteúdo do site"></canvas></div>
+  </div>
+</section>
+
+<!-- ===================================================== 20 -->
+<section id="s20">
+  <h2><span>20</span>Publicação, versionamento e operação</h2>
+  <figure class="fig">
+    <svg viewBox="0 0 960 180" role="img" aria-labelledby="f20t"><title id="f20t">Fluxo de publicação</title>
+      <g class="ts">
+      <rect x="20" y="60" width="160" height="60" rx="10" class="bx a"/><text x="100" y="86" text-anchor="middle" class="tb">VS Code</text><text x="100" y="106" text-anchor="middle">edita e testa local</text>
+      <rect x="220" y="60" width="160" height="60" rx="10" class="bx y"/><text x="300" y="86" text-anchor="middle" class="tb">Teste 390 px</text><text x="300" y="106" text-anchor="middle">Edge headless</text>
+      <rect x="420" y="60" width="160" height="60" rx="10" class="bx a"/><text x="500" y="86" text-anchor="middle" class="tb">git commit</text><text x="500" y="106" text-anchor="middle">só arquivos alterados</text>
+      <rect x="620" y="60" width="140" height="60" rx="10" class="bx g"/><text x="690" y="86" text-anchor="middle" class="tb">GitHub</text><text x="690" y="106" text-anchor="middle">git push (main)</text>
+      <rect x="800" y="60" width="150" height="60" rx="10" class="bx r"/><text x="875" y="86" text-anchor="middle" class="tb">Hostinger</text><text x="875" y="106" text-anchor="middle">acompanha o GitHub</text>
+      <rect x="760" y="140" width="190" height="34" rx="8" class="bx y"/><text x="855" y="162" text-anchor="middle">segredos.php enviado à mão</text>
+      </g>
+      <path d="M180 90 H 220" class="ar"/><path d="M380 90 H 420" class="ar"/><path d="M580 90 H 620" class="ar"/><path d="M760 90 H 800" class="ar"/><path d="M855 140 V 120" class="ar"/>
+    </svg>
+    <figcaption>Figura 15 – Do editor de código ao site no ar.</figcaption>
+  </figure>
+  <h3>Lista de conferência antes de publicar</h3>
+  <ol>
+    <li>Testar a página em ~390 px (sem rolagem horizontal) e em 1280 px.</li>
+    <li>Se mudou <code>auth.js</code>, <code>acessibilidade.js</code>, <code>geptec-kit.js</code>, CSS ou <code>dados.js</code>: trocar o <code>?v=</code> nos HTML que os carregam (cache do navegador).</li>
+    <li>Nunca commitar <code>segredos.php</code>; se o código depende de segredo novo, enviar o arquivo ao servidor antes do push.</li>
+    <li>Commitar só os arquivos alterados (<code>git commit -- caminhos</code>).</li>
+    <li>Registrar o jogo novo no site (cartão, menu, <code>PASTA_JOGO</code>, editor “Jogos” e <code>JOGOS_IDS</code> no PHP) e no catálogo de botões.</li>
+    <li>Indicar as Linhas de Pesquisa dentro do próprio jogo.</li>
+  </ol>
+  <h3>Rotina do administrador</h3>
+  <ul><li><b>Semanal</b>: ler autoavaliações novas, aprovar professores, publicar notícias da semana.</li><li><b>Mensal</b>: exportar CSV, conferir eventos (prazos), atualizar publicações e indicadores.</li><li><b>Por semestre</b>: revisar a equipe, os botões e os jogos visíveis; atualizar este GDD.</li></ul>
+</section>
+
+<!-- ===================================================== 21 -->
+<section id="s21">
+  <h2><span>21</span>Riscos, limitações e próximos passos</h2>
+  <table class="t"><thead><tr><th>Item</th><th>Situação</th><th>Ação sugerida</th></tr></thead><tbody>
+    <tr><td>Salas ao vivo com turma grande em celulares diferentes</td><td>Funciona por consulta a cada ~1,5 s; ainda não testado com turma real no Farm</td><td>Teste-piloto com uma turma e registrar tempos</td></tr>
+    <tr><td>Leitor de tela real (NVDA/TalkBack)</td><td>Não testado ponta a ponta</td><td>Rodada de testes com usuários com deficiência visual (parceria NAPNE)</td></tr>
+    <tr><td>Bibliotecas por CDN (Chart.js, Tailwind, Font Awesome, 3Dmol)</td><td>Sem internet ou se a CDN cair, partes não carregam</td><td>Copiar para pastas locais como já foi feito com Three.js</td></tr>
+    <tr><td>RA/RV dependem do aparelho</td><td>Há alternativas (câmera, 3D), com aviso</td><td>Manter cartões impressos e 3D como plano B</td></tr>
+    <tr><td>Revisão científica</td><td>Questões e dados foram auditados, mas pedem revisão docente</td><td>Professor de Química revisa bancos antes de cada uso avaliativo</td></tr>
+    <tr><td>Repositório público</td><td>Código e este GDD visíveis no GitHub</td><td>Manter segredos e dados pessoais fora do Git</td></tr>
+  </tbody></table>
+  <h3>Próximos passos sugeridos</h3>
+  <ul><li>Linha 5: um jogo ou simulador de Ciências Agrárias, Agroindústria ou Veterinária (hoje nenhum jogo está nessa linha).</li><li>Calendário visual dos eventos e assinatura por e-mail das notícias.</li><li>Relatório anual automático (publicações, eventos, notícias, uso dos jogos) para o DGP/CNPq.</li></ul>
+</section>
+
+<!-- ===================================================== 22 -->
+<section id="s22">
+  <h2><span>22</span>Glossário</h2>
+  <dl class="glos">
+    <dt>API</dt><dd>Conjunto de endereços do servidor que recebem e devolvem dados (aqui, em JSON).</dd>
+    <dt>ARCore / AR Quick Look</dt><dd>Recursos de RA do Android (Google) e do iPhone (Apple).</dd>
+    <dt>ArUco</dt><dd>Marcador quadrado em preto e branco que a câmera reconhece para posicionar o 3D.</dd>
+    <dt>CDN</dt><dd>Rede que entrega arquivos de bibliotecas rapidamente pela internet.</dd>
+    <dt>CSV</dt><dd>Planilha em texto, abre no Excel, LibreOffice ou Google Planilhas.</dd>
+    <dt>GDD</dt><dd>Game Design Document: documento que descreve como o jogo é e funciona.</dd>
+    <dt>Hash</dt><dd>“Impressão digital” de um dado; não dá para voltar ao original (usado em senhas).</dd>
+    <dt>Host</dt><dd>Quem cria e conduz a sala ao vivo.</dd>
+    <dt>.ics</dt><dd>Arquivo de agenda que Google Agenda, Outlook e o celular importam.</dd>
+    <dt>LGPD</dt><dd>Lei Geral de Proteção de Dados Pessoais (Lei 13.709/2018).</dd>
+    <dt>MDA</dt><dd>Mecânicas, Dinâmicas e Estéticas: modelo para analisar jogos.</dd>
+    <dt>RA / RV</dt><dd>Realidade Aumentada (3D sobre o mundo real) / Realidade Virtual (imersão total na cena).</dd>
+    <dt>USDZ</dt><dd>Formato 3D usado pela Apple para RA.</dd>
+    <dt>VSEPR / TRPECV</dt><dd>Teoria da repulsão dos pares de elétrons da camada de valência.</dd>
+    <dt>WebGL / WebXR</dt><dd>Tecnologias do navegador para 3D e para RA/RV.</dd>
+  </dl>
+</section>
+
+<!-- ===================================================== 23 -->
+<section id="s23">
+  <h2><span>23</span>Referências</h2>
+  <ul class="refs">
+    <li>ATKINS, P.; JONES, L. <i>Princípios de Química</i>. Porto Alegre: Bookman (cap. 3, base do GeoMol Quest).</li>
+    <li>AUSUBEL, D. P. <i>Aquisição e retenção de conhecimentos: uma perspectiva cognitiva</i>. Lisboa: Plátano, 2003.</li>
+    <li>BRASIL. Lei nº 13.146, de 6 de julho de 2015 (Lei Brasileira de Inclusão).</li>
+    <li>BRASIL. Lei nº 13.709, de 14 de agosto de 2018 (LGPD).</li>
+    <li>BRASIL. Ministério da Educação. <i>Base Nacional Comum Curricular</i>. Brasília, 2018.</li>
+    <li>BRASIL. <i>eMAG – Modelo de Acessibilidade em Governo Eletrônico</i>, versão 3.1.</li>
+    <li>CAST. <i>Universal Design for Learning Guidelines</i>, versão 3.0, 2024.</li>
+    <li>HUNICKE, R.; LEBLANC, M.; ZUBEK, R. MDA: A Formal Approach to Game Design and Game Research. <i>AAAI Workshop on Challenges in Game AI</i>, 2004.</li>
+    <li>KAPP, K. M. <i>The Gamification of Learning and Instruction</i>. San Francisco: Pfeiffer, 2012.</li>
+    <li>PERUZZO, F. M.; CANTO, E. L. <i>Química na abordagem do cotidiano</i>. São Paulo: Moderna, 2006.</li>
+    <li>VYGOTSKY, L. S. <i>A formação social da mente</i>. São Paulo: Martins Fontes.</li>
+    <li>W3C. <i>Web Content Accessibility Guidelines (WCAG) 2.2</i>, 2023.</li>
+    <li>Game Accessibility Guidelines – gameaccessibilityguidelines.com.</li>
+    <li>Microsoft. <i>Xbox Accessibility Guidelines</i>.</li>
+  </ul>
+</section>

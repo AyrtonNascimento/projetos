@@ -8,7 +8,7 @@
 <link rel="icon" href="geptec-circulo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="geptec-site.css?v=20261211a">
+<link rel="stylesheet" href="geptec-site.css?v=20261211e">
 <style>
 .barra{position:sticky;top:0;z-index:30;background:var(--navy);color:#fff;box-shadow:0 2px 12px rgba(0,0,0,.15)}
 .barra .wrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
@@ -68,6 +68,20 @@ details.pb .corpo{padding:14px}
 .login-box .cp{margin-bottom:10px}
 .login-box .btn{width:100%;justify-content:center;margin-top:8px}
 .erro-msg{background:#fdecec;color:#8f1d1e;border:2px solid #f3b9b9;border-radius:10px;padding:10px 12px;font-weight:800;margin-top:10px}
+.cp.chk label{white-space:normal}
+.bt-linha{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;padding:8px 0;border-top:1px solid var(--line)}
+.bt-nome{flex:1 1 220px;min-width:0}
+.bt-amostra{display:inline-block;border:2px solid var(--navy);border-radius:10px;padding:4px 10px;font-weight:800;font-size:.86rem;color:var(--navy);background:#fff}
+.bt-amostra.off{opacity:.45;filter:grayscale(1);border-style:dashed}
+.bt-amostra.oculto{opacity:.35;text-decoration:line-through;border-style:dotted}
+.seg3{display:inline-flex;border:2px solid var(--line);border-radius:10px;overflow:hidden}
+.seg3 label{display:inline-flex;align-items:center;padding:6px 10px;font-weight:800;font-size:.82rem;cursor:pointer;color:var(--text-secondary)}
+.seg3 label+label{border-left:2px solid var(--line)}
+.seg3 input{position:absolute;opacity:0;width:1px;height:1px}
+.seg3 label:has(input:checked).on{background:#16a34a;color:#fff}
+.seg3 label:has(input:checked).off{background:#9aa4b2;color:#fff}
+.seg3 label:has(input:checked).oculto{background:var(--critical);color:#fff}
+.seg3 label:has(input:focus-visible){outline:3px solid var(--navy);outline-offset:-3px}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#191919;color:#fff;padding:10px 16px;border-radius:12px;font-weight:800;z-index:50}
 </style>
 </head>
@@ -95,6 +109,7 @@ details.pb .corpo{padding:14px}
       <span class="sp"></span>
       <a class="btn ghost" href="index.html" target="_blank" rel="noopener">Ver página ↗</a>
       <a class="btn ghost" href="../admin/">Painel</a>
+      <a class="btn ghost" href="../admin/gdd.html">📘 GDD</a>
       <button class="btn pri" id="bSalvar" type="button">Salvar alterações</button>
       <button class="btn ghost" id="bSair" type="button">Sair</button>
     </div>
@@ -105,7 +120,10 @@ details.pb .corpo{padding:14px}
       <button class="aba" role="tab" data-aba="equipe" aria-selected="true">Equipe</button>
       <button class="aba" role="tab" data-aba="pubs" aria-selected="false">Publicações</button>
       <button class="aba" role="tab" data-aba="textos" aria-selected="false">Texto e indicadores</button>
+      <button class="aba" role="tab" data-aba="eventos" aria-selected="false">📅 Eventos</button>
+      <button class="aba" role="tab" data-aba="noticias" aria-selected="false">📰 Notícias</button>
       <button class="aba" role="tab" data-aba="jogos" aria-selected="false">Jogos</button>
+      <button class="aba" role="tab" data-aba="botoes" aria-selected="false">🔘 Botões</button>
       <button class="aba" role="tab" data-aba="contato" aria-selected="false">Contato</button>
     </div>
 
@@ -143,6 +161,36 @@ details.pb .corpo{padding:14px}
       </div>
     </section>
 
+    <section id="aba-eventos" hidden style="padding:0">
+      <p class="ajuda-top">Eventos científicos que o GEPTEC organiza, divulga ou de que participa. Aparecem na seção “Eventos científicos” da página, com contagem de dias, prazos, inscrição e “adicionar à agenda”. Desmarque “Publicado” para guardar como rascunho.</p>
+      <div class="ferr">
+        <button class="btn pri" id="bNovoE" type="button">+ Novo evento</button>
+        <input type="search" id="eBusca" placeholder="Buscar nome, sigla, local…" aria-label="Buscar eventos">
+        <select id="eQuando" aria-label="Quando"><option value="">Todos</option><option value="prox">Próximos</option><option value="real">Realizados</option></select>
+        <span class="contador" id="eCont"></span>
+      </div>
+      <div id="lista-e"></div>
+    </section>
+
+    <section id="aba-noticias" hidden style="padding:0">
+      <p class="ajuda-top">Notícias do grupo: reuniões, participação em eventos, bancas, apresentações, prêmios, projetos aprovados… Cada notícia tem resumo (no cartão) e texto completo (abre numa janela). Desmarque “Publicado” para guardar como rascunho.</p>
+      <div class="ferr">
+        <button class="btn pri" id="bNovaN" type="button">+ Nova notícia</button>
+        <input type="search" id="nBusca" placeholder="Buscar nas notícias…" aria-label="Buscar notícias">
+        <select id="nCat" aria-label="Filtrar por assunto"><option value="">Todos os assuntos</option></select>
+        <span class="contador" id="nCont"></span>
+      </div>
+      <div id="lista-n"></div>
+    </section>
+
+    <section id="aba-botoes" hidden style="padding:0">
+      <p class="ajuda-top">Escolha o estado de cada botão da página do GEPTEC. <b>Ativo</b>: funciona normalmente. <b>Desativado</b>: continua aparecendo, em cinza, e não funciona ao clicar (mostra “Indisponível no momento”). <b>Oculto</b>: some da página. Clique em “Salvar alterações” depois de mudar.</p>
+      <div class="ferr"><span class="contador" id="bResumo"></span><span style="flex:1"></span>
+        <button class="btn sm" type="button" data-todos="on">Ativar todos</button>
+        <button class="btn sm" type="button" data-todos="off">Desativar todos</button></div>
+      <div id="lista-b"></div>
+    </section>
+
     <section id="aba-jogos" hidden style="padding:0">
       <p class="ajuda-top">Escolha quais jogos aparecem no menu "Jogos digitais" e na seção de jogos da página do GEPTEC. Um jogo desligado some da página, mas continua no ar pelo endereço direto. Clique em "Salvar alterações" depois de mudar.</p>
       <div id="lista-j" class="jg-lista"></div>
@@ -156,7 +204,8 @@ details.pb .corpo{padding:14px}
 </div>
 
 <script src="../acessibilidade.js?v=2"></script>
-<script src="dados.js?v=20261209d"></script>
+<script src="dados.js?v=20261211e"></script>
+<datalist id="nomesEquipe"></datalist>
 <script>
 (() => {
 "use strict";
@@ -213,15 +262,21 @@ async function abrir() {
   S.membros.forEach((m) => { m.linhas = m.linhas || []; });
   S.publicacoes.forEach((p) => { p.linhas = p.linhas || []; });
   S.jogos = S.jogos || {}; S.contato = S.contato || {};
+  S.eventos = Array.isArray(S.eventos) ? S.eventos : (G.eventos || []).slice();
+  S.noticias = Array.isArray(S.noticias) ? S.noticias : (G.noticias || []).slice();
+  S.botoes = S.botoes && !Array.isArray(S.botoes) ? S.botoes : {};
+  S.eventos.forEach((e) => { e.linhas = e.linhas || []; e.id = e.id || novoId(); });
+  S.noticias.forEach((n) => { n.linhas = n.linhas || []; n.id = n.id || novoId(); });
+  document.getElementById("nomesEquipe").innerHTML = S.membros.map((m) => `<option value="${esc(m.nome)}">`).join("");
   $("#telaLogin").hidden = true; $("#telaEditor").hidden = false;
   $("#estado").textContent = r && r.j && r.j.atualizado_em ? "Salvo em " + r.j.atualizado_em.slice(8, 10) + "/" + r.j.atualizado_em.slice(5, 7) + " " + r.j.atualizado_em.slice(11, 16) : "Usando o conteúdo original (dados.js)";
-  desenharM(); desenharP(); desenharT(); desenharJ(); desenharC();
+  desenharM(); desenharP(); desenharT(); desenharE(); desenharN(); desenharJ(); desenharB(); desenharC();
 }
 
 /* ---------- abas ---------- */
 document.querySelectorAll(".aba").forEach((b) => b.addEventListener("click", () => {
   document.querySelectorAll(".aba").forEach((x) => x.setAttribute("aria-selected", x === b));
-  ["equipe", "pubs", "textos", "jogos", "contato"].forEach((a) => { $("#aba-" + a).hidden = a !== b.dataset.aba; });
+  ["equipe", "pubs", "textos", "eventos", "noticias", "jogos", "botoes", "contato"].forEach((a) => { $("#aba-" + a).hidden = a !== b.dataset.aba; });
 }));
 
 const chkLinhas = (attr, i, marcadas) => `<div class="chk">${LINHAS.map((l) =>
@@ -420,6 +475,218 @@ $("#lista-j").addEventListener("change", (e) => {
   const novo = $(`[data-jogo="${t.dataset.jogo}"]`); if (novo) novo.focus();
 });
 
+/* ---------- utilidades de eventos e notícias ---------- */
+const novoId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const opcoes = (lista, atual) => [...new Set([...lista, atual].filter(Boolean))].map((t) => `<option ${t === atual ? "selected" : ""}>${esc(t)}</option>`).join("");
+/* imagem de evento/notícia: mantém a proporção, no máximo 1280 px de largura */
+function reduzirPaisagem(arquivo) {
+  return new Promise((ok, falha) => {
+    const url = URL.createObjectURL(arquivo), img = new Image();
+    img.onload = () => {
+      const esc2 = Math.min(1, 1280 / img.width, 1280 / img.height), c = document.createElement("canvas");
+      c.width = Math.round(img.width * esc2); c.height = Math.round(img.height * esc2);
+      const ctx = c.getContext("2d"); ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, c.width, c.height); ctx.drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url); ok(c.toDataURL("image/jpeg", 0.82));
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); falha(new Error("arquivo não é uma imagem")); };
+    img.src = url;
+  });
+}
+async function enviarImagem(arquivo) {
+  aviso("Enviando imagem…");
+  const r = await chamar("geptec-foto.php", { imagem: await reduzirPaisagem(arquivo) });
+  if (!r.ok) throw new Error(r.j.message || "erro " + r.status);
+  return r.j.foto;
+}
+const estadoItem = (x) => x.publicado === false ? `<span class="tp" style="color:var(--critical)">Rascunho</span>` : "";
+
+/* ---------- eventos ---------- */
+const TIPOS_EV = G.tiposEvento || ["Congresso", "Outro"], PAPEIS_EV = G.papeisEvento || ["Participação"];
+function resumoE(e) {
+  return `<span class="a">${esc(dataBR(e.inicio))}</span><span class="t">${e.destaque ? "★ " : ""}${esc(e.titulo || "(sem título)")}</span>${estadoItem(e)}<span class="tp">${esc(e.tipo)}</span>
+    <span class="dots">${(e.linhas || []).map((n) => `<i style="--c:var(--l${n})" title="Linha ${n}"></i>`).join("")}</span>`;
+}
+function formE(e, i) {
+  return `<div class="cps">
+    <div class="cp f"><label>Nome do evento</label><input data-e="${i}" data-f="titulo" value="${esc(e.titulo)}" maxlength="300" placeholder="Ex.: Congresso Nacional de Educação"></div>
+    <div class="cp"><label>Sigla</label><input data-e="${i}" data-f="sigla" value="${esc(e.sigla)}" maxlength="40" placeholder="Ex.: CONEDU"></div>
+    <div class="cp"><label>Tipo</label><select data-e="${i}" data-f="tipo">${opcoes(TIPOS_EV, e.tipo)}</select></div>
+    <div class="cp"><label>Início</label><input type="date" data-e="${i}" data-f="inicio" value="${esc(e.inicio)}" required></div>
+    <div class="cp"><label>Término (vazio = um dia só)</label><input type="date" data-e="${i}" data-f="fim" value="${esc(e.fim)}"></div>
+    <div class="cp"><label>Horário (opcional)</label><input type="time" data-e="${i}" data-f="hora" value="${esc(e.hora)}"></div>
+    <div class="cp"><label>Modalidade</label><select data-e="${i}" data-f="modalidade">${opcoes(["Presencial", "On-line", "Híbrido"], e.modalidade)}</select></div>
+    <div class="cp"><label>Local</label><input data-e="${i}" data-f="local" value="${esc(e.local)}" maxlength="200" placeholder="Ex.: IFAL Campus Batalha, auditório"></div>
+    <div class="cp"><label>Cidade / UF</label><input data-e="${i}" data-f="cidade" value="${esc(e.cidade)}" maxlength="120" placeholder="Ex.: Batalha – AL"></div>
+    <div class="cp"><label>Quem organiza</label><input data-e="${i}" data-f="organizacao" value="${esc(e.organizacao)}" maxlength="200"></div>
+    <div class="cp"><label>Papel do GEPTEC</label><select data-e="${i}" data-f="papel"><option value="">—</option>${opcoes(PAPEIS_EV, e.papel)}</select></div>
+    <div class="cp"><label>Prazo de submissão de trabalhos</label><input type="date" data-e="${i}" data-f="submissao" value="${esc(e.submissao)}"></div>
+    <div class="cp"><label>Prazo de inscrição</label><input type="date" data-e="${i}" data-f="prazoInscricao" value="${esc(e.prazoInscricao)}"></div>
+    <div class="cp"><label>Site do evento</label><input type="url" data-e="${i}" data-f="site" value="${esc(e.site)}" pattern="https?://.+" placeholder="https://…"></div>
+    <div class="cp"><label>Link de inscrição</label><input type="url" data-e="${i}" data-f="inscricao" value="${esc(e.inscricao)}" pattern="https?://.+" placeholder="https://…"></div>
+    <div class="cp f"><label>Descrição</label><textarea data-e="${i}" data-f="descricao" maxlength="3000" placeholder="Tema, público, eixos temáticos, como participar…">${esc(e.descricao)}</textarea></div>
+    <div class="cp f"><label>Linhas de pesquisa</label>${chkLinhas("data-el", i, e.linhas || [])}</div>
+    <div class="cp f"><label>Imagem / cartaz (opcional)</label>
+      <div class="acoes-m" style="margin:0;align-items:center">${e.imagem ? `<img src="${esc(e.imagem)}" alt="" style="height:70px;border-radius:8px">` : ""}
+        <label class="btn sm" style="cursor:pointer">🖼️ ${e.imagem ? "Trocar" : "Enviar"} imagem<input type="file" accept="image/*" data-eimg="${i}" hidden></label>
+        ${e.imagem ? `<button class="btn sm perigo" type="button" data-esemimg="${i}">Tirar imagem</button>` : ""}</div></div>
+    <div class="cp f chk">
+      <label><input type="checkbox" data-e="${i}" data-b="publicado" ${e.publicado !== false ? "checked" : ""}>Publicado (desmarque para deixar como rascunho)</label>
+      <label><input type="checkbox" data-e="${i}" data-b="destaque" ${e.destaque ? "checked" : ""}>★ Destaque (aparece primeiro)</label>
+    </div>
+  </div>
+  <div class="acoes-m"><button class="btn sm" type="button" data-dupe="${i}">Duplicar</button><button class="btn sm perigo" type="button" data-dele="${i}">Excluir evento</button></div>`;
+}
+function desenharE(abrirIdx) {
+  const q = $("#eBusca").value.trim().toLowerCase(), qd = $("#eQuando").value, h = hoje();
+  const idx = S.eventos.map((e, i) => i).filter((i) => {
+    const e = S.eventos[i];
+    if (qd === "prox" && (e.fim || e.inicio) < h) return false;
+    if (qd === "real" && (e.fim || e.inicio) >= h) return false;
+    return !q || [e.titulo, e.sigla, e.local, e.cidade, e.organizacao].join(" ").toLowerCase().includes(q);
+  }).sort((a, b) => String(S.eventos[b].inicio).localeCompare(String(S.eventos[a].inicio)));
+  $("#eCont").textContent = `${idx.length} de ${S.eventos.length}`;
+  $("#lista-e").innerHTML = idx.map((i) => `<details class="pb" data-i="${i}" ${i === abrirIdx ? "open" : ""}><summary>${resumoE(S.eventos[i])}</summary><div class="corpo">${i === abrirIdx ? formE(S.eventos[i], i) : ""}</div></details>`).join("")
+    || `<div class="vazio-box">Nenhum evento. Clique em “+ Novo evento”.</div>`;
+}
+$("#eBusca").addEventListener("input", () => desenharE());
+$("#eQuando").addEventListener("change", () => desenharE());
+$("#lista-e").addEventListener("toggle", (ev) => {
+  const d = ev.target; if (!d.open) return;
+  const c = d.querySelector(".corpo"); if (!c.innerHTML) c.innerHTML = formE(S.eventos[+d.dataset.i], +d.dataset.i);
+}, true);
+function reabrirE(i) { desenharE(i); }
+$("#lista-e").addEventListener("input", (ev) => {
+  const t = ev.target; if (t.dataset.e === undefined || !t.dataset.f) return;
+  const e = S.eventos[+t.dataset.e]; e[t.dataset.f] = t.tagName === "TEXTAREA" ? t.value : t.value.trim();
+  t.closest("details").querySelector("summary").innerHTML = resumoE(e); marcar();
+});
+$("#lista-e").addEventListener("change", async (ev) => {
+  const t = ev.target;
+  if (t.dataset.el !== undefined) { const e = S.eventos[+t.dataset.el]; e.linhas = alternaLinha(e.linhas || [], +t.dataset.linha, t.checked); }
+  else if (t.dataset.b) S.eventos[+t.dataset.e][t.dataset.b] = t.checked;
+  else if (t.tagName === "SELECT" && t.dataset.e !== undefined) S.eventos[+t.dataset.e][t.dataset.f] = t.value;
+  else if (t.dataset.eimg !== undefined && t.files[0]) {
+    try { S.eventos[+t.dataset.eimg].imagem = await enviarImagem(t.files[0]); aviso("Imagem pronta. Clique em Salvar alterações."); reabrirE(+t.dataset.eimg); }
+    catch (err) { alert("Não foi possível enviar a imagem: " + err.message); return; }
+  } else return;
+  const d = t.closest("details"); if (d) d.querySelector("summary").innerHTML = resumoE(S.eventos[+d.dataset.i]);
+  marcar();
+});
+$("#lista-e").addEventListener("click", (ev) => {
+  const b = ev.target.closest("button"); if (!b) return;
+  if (b.dataset.dele !== undefined) { const i = +b.dataset.dele; if (confirm(`Excluir “${S.eventos[i].titulo || "este evento"}”?`)) { S.eventos.splice(i, 1); marcar(); desenharE(); } }
+  if (b.dataset.dupe !== undefined) { const c = JSON.parse(JSON.stringify(S.eventos[+b.dataset.dupe])); c.id = novoId(); c.titulo += " (cópia)"; S.eventos.push(c); marcar(); desenharE(S.eventos.length - 1); }
+  if (b.dataset.esemimg !== undefined) { S.eventos[+b.dataset.esemimg].imagem = ""; marcar(); reabrirE(+b.dataset.esemimg); }
+});
+$("#bNovoE").addEventListener("click", () => {
+  S.eventos.push({ id: novoId(), titulo: "", sigla: "", tipo: "Congresso", modalidade: "Presencial", inicio: hoje(), fim: "", hora: "", local: "", cidade: "", organizacao: "", papel: "Participação", descricao: "", site: "", inscricao: "", submissao: "", prazoInscricao: "", linhas: [], imagem: "", destaque: false, publicado: true });
+  $("#eBusca").value = ""; $("#eQuando").value = "";
+  const i = S.eventos.length - 1; marcar(); desenharE(i);
+  const d = document.querySelector(`#lista-e details[data-i="${i}"]`); d.scrollIntoView({ block: "center" }); d.querySelector('[data-f="titulo"]').focus();
+});
+
+/* ---------- notícias ---------- */
+const CATS_NT = G.categoriasNoticia || ["Outro"];
+function resumoN(n) {
+  return `<span class="a">${esc(dataBR(n.data))}</span><span class="t">${n.destaque ? "★ " : ""}${esc(n.titulo || "(sem título)")}</span>${estadoItem(n)}<span class="tp">${esc(n.categoria)}</span>
+    <span class="dots">${(n.linhas || []).map((x) => `<i style="--c:var(--l${x})" title="Linha ${x}"></i>`).join("")}</span>`;
+}
+function formN(n, i) {
+  return `<div class="cps">
+    <div class="cp f"><label>Título</label><input data-n="${i}" data-f="titulo" value="${esc(n.titulo)}" maxlength="300" placeholder="Ex.: GEPTEC realiza 1ª reunião ordinária"></div>
+    <div class="cp"><label>Data</label><input type="date" data-n="${i}" data-f="data" value="${esc(n.data)}" required></div>
+    <div class="cp"><label>Assunto</label><select data-n="${i}" data-f="categoria">${opcoes(CATS_NT, n.categoria)}</select></div>
+    <div class="cp f"><label>Resumo (aparece no cartão, até 400 caracteres)</label><input data-n="${i}" data-f="resumo" value="${esc(n.resumo)}" maxlength="400"></div>
+    <div class="cp f"><label>Texto completo (deixe uma linha em branco entre os parágrafos)</label><textarea data-n="${i}" data-f="texto" maxlength="12000" style="min-height:200px">${esc(n.texto)}</textarea></div>
+    <div class="cp"><label>Local</label><input data-n="${i}" data-f="local" value="${esc(n.local)}" maxlength="200" placeholder="Ex.: Sala de reuniões, on-line…"></div>
+    <div class="cp"><label>Quem escreveu</label><input data-n="${i}" data-f="autor" value="${esc(n.autor)}" maxlength="160"></div>
+    <div class="cp f"><label>Participantes (integrantes, banca, convidados…)</label><input data-n="${i}" data-f="envolvidos" value="${esc(n.envolvidos)}" maxlength="600" list="nomesEquipe"></div>
+    <div class="cp f"><label>Link para saber mais</label><input type="url" data-n="${i}" data-f="link" value="${esc(n.link)}" pattern="https?://.+" placeholder="https://…"></div>
+    <div class="cp f"><label>Linhas de pesquisa</label>${chkLinhas("data-nl", i, n.linhas || [])}</div>
+    <div class="cp f"><label>Foto (opcional)</label>
+      <div class="acoes-m" style="margin:0;align-items:center">${n.imagem ? `<img src="${esc(n.imagem)}" alt="" style="height:70px;border-radius:8px">` : ""}
+        <label class="btn sm" style="cursor:pointer">📷 ${n.imagem ? "Trocar" : "Enviar"} foto<input type="file" accept="image/*" data-nimg="${i}" hidden></label>
+        ${n.imagem ? `<button class="btn sm perigo" type="button" data-nsemimg="${i}">Tirar foto</button>` : ""}</div></div>
+    <div class="cp f"><label>Legenda / descrição da foto (para leitores de tela)</label><input data-n="${i}" data-f="legenda" value="${esc(n.legenda)}" maxlength="300" placeholder="Ex.: Integrantes do GEPTEC reunidos no laboratório"></div>
+    <div class="cp f chk">
+      <label><input type="checkbox" data-n="${i}" data-b="publicado" ${n.publicado !== false ? "checked" : ""}>Publicado (desmarque para deixar como rascunho)</label>
+      <label><input type="checkbox" data-n="${i}" data-b="destaque" ${n.destaque ? "checked" : ""}>★ Destaque (aparece primeiro)</label>
+    </div>
+  </div>
+  <div class="acoes-m"><button class="btn sm perigo" type="button" data-deln="${i}">Excluir notícia</button></div>`;
+}
+function desenharN(abrirIdx) {
+  const q = $("#nBusca").value.trim().toLowerCase(), fc = $("#nCat").value;
+  const idx = S.noticias.map((n, i) => i).filter((i) => {
+    const n = S.noticias[i];
+    return (!fc || n.categoria === fc) && (!q || [n.titulo, n.resumo, n.texto, n.envolvidos].join(" ").toLowerCase().includes(q));
+  }).sort((a, b) => String(S.noticias[b].data).localeCompare(String(S.noticias[a].data)));
+  $("#nCont").textContent = `${idx.length} de ${S.noticias.length}`;
+  $("#lista-n").innerHTML = idx.map((i) => `<details class="pb" data-i="${i}" ${i === abrirIdx ? "open" : ""}><summary>${resumoN(S.noticias[i])}</summary><div class="corpo">${i === abrirIdx ? formN(S.noticias[i], i) : ""}</div></details>`).join("")
+    || `<div class="vazio-box">Nenhuma notícia. Clique em “+ Nova notícia”.</div>`;
+}
+$("#nCat").insertAdjacentHTML("beforeend", CATS_NT.map((c) => `<option>${esc(c)}</option>`).join(""));
+$("#nBusca").addEventListener("input", () => desenharN());
+$("#nCat").addEventListener("change", () => desenharN());
+$("#lista-n").addEventListener("toggle", (ev) => {
+  const d = ev.target; if (!d.open) return;
+  const c = d.querySelector(".corpo"); if (!c.innerHTML) c.innerHTML = formN(S.noticias[+d.dataset.i], +d.dataset.i);
+}, true);
+$("#lista-n").addEventListener("input", (ev) => {
+  const t = ev.target; if (t.dataset.n === undefined || !t.dataset.f) return;
+  const n = S.noticias[+t.dataset.n]; n[t.dataset.f] = t.tagName === "TEXTAREA" ? t.value : t.value.trim();
+  t.closest("details").querySelector("summary").innerHTML = resumoN(n); marcar();
+});
+$("#lista-n").addEventListener("change", async (ev) => {
+  const t = ev.target;
+  if (t.dataset.nl !== undefined) { const n = S.noticias[+t.dataset.nl]; n.linhas = alternaLinha(n.linhas || [], +t.dataset.linha, t.checked); }
+  else if (t.dataset.b) S.noticias[+t.dataset.n][t.dataset.b] = t.checked;
+  else if (t.tagName === "SELECT" && t.dataset.n !== undefined) S.noticias[+t.dataset.n][t.dataset.f] = t.value;
+  else if (t.dataset.nimg !== undefined && t.files[0]) {
+    try { S.noticias[+t.dataset.nimg].imagem = await enviarImagem(t.files[0]); aviso("Foto pronta. Clique em Salvar alterações."); desenharN(+t.dataset.nimg); }
+    catch (err) { alert("Não foi possível enviar a foto: " + err.message); return; }
+  } else return;
+  const d = t.closest("details"); if (d) d.querySelector("summary").innerHTML = resumoN(S.noticias[+d.dataset.i]);
+  marcar();
+});
+$("#lista-n").addEventListener("click", (ev) => {
+  const b = ev.target.closest("button"); if (!b) return;
+  if (b.dataset.deln !== undefined) { const i = +b.dataset.deln; if (confirm(`Excluir “${S.noticias[i].titulo || "esta notícia"}”?`)) { S.noticias.splice(i, 1); marcar(); desenharN(); } }
+  if (b.dataset.nsemimg !== undefined) { S.noticias[+b.dataset.nsemimg].imagem = ""; marcar(); desenharN(+b.dataset.nsemimg); }
+});
+$("#bNovaN").addEventListener("click", () => {
+  S.noticias.push({ id: novoId(), titulo: "", data: hoje(), categoria: "Reunião do grupo", resumo: "", texto: "", autor: "", envolvidos: "", local: "", link: "", imagem: "", legenda: "", linhas: [], destaque: false, publicado: true });
+  $("#nBusca").value = ""; $("#nCat").value = "";
+  const i = S.noticias.length - 1; marcar(); desenharN(i);
+  const d = document.querySelector(`#lista-n details[data-i="${i}"]`); d.scrollIntoView({ block: "center" }); d.querySelector('[data-f="titulo"]').focus();
+});
+
+/* ---------- botões (ativo / desativado / oculto) ---------- */
+const CAT_BT = G.botoesCatalogo || [];
+const ESTADOS_BT = [["on", "Ativo"], ["off", "Desativado"], ["oculto", "Oculto"]];
+function desenharB() {
+  const grupos = [...new Set(CAT_BT.map((b) => b[2]))];
+  const cont = { on: 0, off: 0, oculto: 0 };
+  CAT_BT.forEach(([k]) => { cont[S.botoes[k] || "on"]++; });
+  $("#bResumo").textContent = `${cont.on} ativos · ${cont.off} desativados · ${cont.oculto} ocultos`;
+  $("#lista-b").innerHTML = grupos.map((g) => `<div class="card" style="margin-bottom:12px"><h3 style="margin:0 0 8px">${esc(g)}</h3>
+    ${CAT_BT.filter((b) => b[2] === g).map(([k, rot]) => {
+      const v = S.botoes[k] || "on";
+      return `<div class="bt-linha"><span class="bt-nome"><span class="bt-amostra ${v}">${esc(rot)}</span></span>
+        <div class="seg3" role="radiogroup" aria-label="${esc(rot)}">${ESTADOS_BT.map(([ev, er]) =>
+          `<label class="${ev}"><input type="radio" name="bt_${k}" value="${ev}" data-bt="${k}" ${v === ev ? "checked" : ""}>${er}</label>`).join("")}</div></div>`;
+    }).join("")}</div>`).join("");
+}
+$("#lista-b").addEventListener("change", (e) => {
+  const t = e.target; if (!t.dataset.bt) return;
+  if (t.value === "on") delete S.botoes[t.dataset.bt]; else S.botoes[t.dataset.bt] = t.value;
+  marcar(); desenharB(); const n = document.querySelector(`input[name="bt_${t.dataset.bt}"][value="${t.value}"]`); if (n) n.focus();
+});
+document.querySelectorAll("[data-todos]").forEach((b) => b.addEventListener("click", () => {
+  const v = b.dataset.todos; CAT_BT.forEach(([k]) => { if (v === "on") delete S.botoes[k]; else S.botoes[k] = v; });
+  marcar(); desenharB();
+}));
+
 /* ---------- contato ---------- */
 const CONTATO = [
   ["apresentacao", "Texto de apresentação", "textarea", "Fale com o GEPTEC: parcerias, oficinas, visitas…", true],
@@ -450,6 +717,10 @@ $("#bSalvar").addEventListener("click", async () => {
   if (foraData) { alert(`A publicação “${foraData.titulo || "sem título"}” está sem data ou com data anterior à criação do GEPTEC (${dataBR(CRIACAO)}). Corrija antes de salvar.`); return; }
   const semTitulo = S.publicacoes.find((p) => !p.titulo);
   if (semTitulo) { alert("Há uma publicação sem título. Preencha ou exclua antes de salvar."); return; }
+  const evRuim = S.eventos.find((e) => !e.titulo || !e.inicio);
+  if (evRuim) { alert(`Há um evento sem nome ou sem data de início (“${evRuim.titulo || "sem nome"}”). Preencha ou exclua antes de salvar.`); return; }
+  const ntRuim = S.noticias.find((n) => !n.titulo || !n.data);
+  if (ntRuim) { alert(`Há uma notícia sem título ou sem data (“${ntRuim.titulo || "sem título"}”). Preencha ou exclua antes de salvar.`); return; }
   const b = $("#bSalvar"); b.disabled = true; b.textContent = "Salvando…";
   const r = await chamar("geptec-conteudo.php", { dados: S }).catch(() => null);
   b.disabled = false; b.textContent = "Salvar alterações";
@@ -458,7 +729,7 @@ $("#bSalvar").addEventListener("click", async () => {
   if (!r.ok) return alert("Não foi possível salvar: " + (r.j.message || "erro " + r.status));
   sujo = false; $("#estado").classList.remove("sujo");
   $("#estado").textContent = "Salvo às " + new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
-  aviso(`Salvo: ${r.j.membros} integrantes e ${r.j.publicacoes} publicações.`);
+  aviso(`Salvo: ${r.j.membros} integrantes, ${r.j.publicacoes} publicações, ${r.j.eventos} eventos e ${r.j.noticias} notícias.`);
 });
 
 /* ---------- início ---------- */

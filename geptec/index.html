@@ -14,7 +14,7 @@
 <link rel="icon" href="geptec-circulo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="geptec-site.css?v=20261211a">
+<link rel="stylesheet" href="geptec-site.css?v=20261211e">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
 <script src="../graficos.js?v=2"></script>
 </head>
@@ -25,12 +25,14 @@
     <img src="ifal-horizontal.png" alt="Instituto Federal de Alagoas">
     <img src="geptec-horizontal.png" alt="GEPTEC – IFAL Campus Batalha">
     <nav aria-label="Seções">
-      <a href="#sobre">Sobre</a>
-      <a href="#linhas">Linhas</a>
-      <a href="#equipe">Equipe</a>
-      <a href="#producao">Produção</a>
-      <a href="#publicacoes">Publicações</a>
-      <div class="menu">
+      <a href="#sobre" data-bt="menu-sobre">Sobre</a>
+      <a href="#linhas" data-bt="menu-linhas">Linhas</a>
+      <a href="#equipe" data-bt="menu-equipe">Equipe</a>
+      <a href="#producao" data-bt="menu-producao">Produção</a>
+      <a href="#publicacoes" data-bt="menu-publicacoes">Publicações</a>
+      <a href="#eventos" data-bt="menu-eventos">Eventos</a>
+      <a href="#noticias" data-bt="menu-noticias">Notícias</a>
+      <div class="menu" data-bt="menu-jogos">
         <a href="#jogos" class="menu-bt" aria-haspopup="true">Jogos Digitais <span aria-hidden="true">▾</span></a>
         <div class="submenu">
           <a href="../diagramadelinuspauling/">Roleta Pauling</a>
@@ -42,9 +44,9 @@
           <a href="../NucleoLab/">NUCLEO LAB</a>
         </div>
       </div>
-      <a href="#acessos">Acessos</a>
-      <a href="contato.html">Contato</a>
-      <a href="formulario.html" class="cta">Participar →</a>
+      <a href="#acessos" data-bt="menu-acessos">Acessos</a>
+      <a href="contato.html" data-bt="menu-contato">Contato</a>
+      <a href="formulario.html" class="cta" data-bt="menu-participar">Participar →</a>
     </nav>
   </div>
 </header>
@@ -57,10 +59,10 @@
       <p id="h-obj"></p>
       <div class="selos" id="h-selos" style="margin-bottom:20px" aria-label="Linhas de Pesquisa"></div>
       <div class="acoes">
-        <a class="btn pri" href="formulario.html">Escolher minha linha de pesquisa →</a>
-        <a class="btn ghost" href="#linhas">Conhecer as linhas</a>
+        <a class="btn pri" href="formulario.html" data-bt="hero-participar">Escolher minha linha de pesquisa →</a>
+        <a class="btn ghost" href="#linhas" data-bt="hero-linhas">Conhecer as linhas</a>
       </div>
-      <div data-compartilhar data-rotulo="Compartilhar o GEPTEC:" data-texto="Conheça o GEPTEC (IFAL Campus Batalha): pesquisa, equipe e jogos digitais para o ensino de Química."></div>
+      <div data-bt="compartilhar" data-compartilhar data-rotulo="Compartilhar o GEPTEC:" data-texto="Conheça o GEPTEC (IFAL Campus Batalha): pesquisa, equipe e jogos digitais para o ensino de Química."></div>
     </div>
     <img class="logo" src="geptec-horizontal.png" alt="">
   </div>
@@ -133,6 +135,44 @@
     <div class="pubs" id="lista-pubs"></div>
   </section>
 
+  <section id="eventos" aria-labelledby="t-ev">
+    <div class="tit">
+      <div><h2 id="t-ev">Eventos científicos</h2><p>Congressos, simpósios, semanas acadêmicas, oficinas e outros eventos que o GEPTEC organiza, divulga ou de que participa. Veja datas, prazos de submissão e inscrição.</p></div>
+      <span class="contador" id="ev-cont" aria-live="polite"></span>
+    </div>
+    <div class="filtros" role="group" aria-label="Filtros dos eventos">
+      <div class="seg" role="group" aria-label="Quando">
+        <button type="button" class="seg-b" data-evq="proximos" aria-pressed="true">Próximos</button>
+        <button type="button" class="seg-b" data-evq="realizados" aria-pressed="false">Realizados</button>
+        <button type="button" class="seg-b" data-evq="todos" aria-pressed="false">Todos</button>
+      </div>
+      <label for="ev-linha">Linha</label>
+      <select id="ev-linha"><option value="">Todas as linhas</option></select>
+      <label for="ev-tipo">Tipo</label>
+      <select id="ev-tipo"><option value="">Todos os tipos</option></select>
+      <label for="ev-mod">Modalidade</label>
+      <select id="ev-mod"><option value="">Todas</option><option>Presencial</option><option>On-line</option><option>Híbrido</option></select>
+    </div>
+    <div class="eventos" id="lista-ev"></div>
+  </section>
+
+  <section id="noticias" aria-labelledby="t-not">
+    <div class="tit">
+      <div><h2 id="t-not">Notícias do GEPTEC</h2><p>Reuniões do grupo, participação em eventos, bancas, apresentações de trabalhos, prêmios, projetos e tudo o que acontece no grupo.</p></div>
+      <span class="contador" id="nt-cont" aria-live="polite"></span>
+    </div>
+    <div class="filtros" role="group" aria-label="Filtros das notícias">
+      <label for="nt-cat">Assunto</label>
+      <select id="nt-cat"><option value="">Todos os assuntos</option></select>
+      <label for="nt-linha">Linha</label>
+      <select id="nt-linha"><option value="">Todas as linhas</option></select>
+      <label for="nt-busca" class="sr">Buscar</label>
+      <input id="nt-busca" type="search" placeholder="Buscar nas notícias…">
+    </div>
+    <div class="noticias" id="lista-nt"></div>
+    <div style="text-align:center;margin-top:14px"><button class="btn" type="button" id="nt-mais" hidden>Ver mais notícias</button></div>
+  </section>
+
   <section id="jogos" aria-labelledby="t-jog">
     <div class="tit"><div><h2 id="t-jog">Jogos Digitais</h2><p>Jogos e laboratórios virtuais produzidos pelo GEPTEC para o ensino de Química. Para jogar, entre com a sua conta do GEPTEC. ♿ Todos são acessíveis: no botão do canto inferior esquerdo você escolhe texto maior, alto contraste, leitura em voz alta, Libras (VLibras), legendas dos sons, mais tempo e outras adaptações.</p></div></div>
     <div class="jogos">
@@ -199,7 +239,7 @@
 
   <section id="citar" aria-labelledby="t-cit">
     <div class="tit"><div><h2 id="t-cit">Como citar o GEPTEC</h2><p>Use em trabalhos, apresentações e relatórios que usarem os jogos ou materiais do grupo.</p></div></div>
-    <div class="card"><p id="citacao" style="font-weight:700;margin:0 0 10px"></p><button class="btn sm" type="button" id="bCitar">Copiar citação</button></div>
+    <div class="card"><p id="citacao" style="font-weight:700;margin:0 0 10px"></p><button class="btn sm" type="button" id="bCitar" data-bt="citar-copiar">Copiar citação</button></div>
   </section>
 
   <div class="chamada">
@@ -207,22 +247,27 @@
       <h2>Quer pesquisar com o GEPTEC?</h2>
       <p>Escolha a(s) linha(s) de pesquisa que combinam com você e envie seu interesse.</p>
     </div>
-    <a class="btn" href="formulario.html">Ir para o formulário →</a>
+    <a class="btn" href="formulario.html" data-bt="chamada-formulario">Ir para o formulário →</a>
   </div>
 </main>
 
 <footer class="rod">
   <div class="wrap">
     <span id="rod-nome"></span>
-    <span>Instituto Federal de Alagoas · Campus Batalha · <a href="contato.html">Contato</a> · <a href="editar.html">Área do administrador</a></span>
+    <span>Instituto Federal de Alagoas · Campus Batalha<span data-bt="rodape-contato"> · <a href="contato.html">Contato</a></span><span data-bt="rodape-admin"> · <a href="editar.html">Área do administrador</a></span></span>
     <span data-contador="mini"></span>
   </div>
 </footer>
 
+<dialog class="dlg" id="dlgNoticia" aria-labelledby="dlgTit">
+  <button class="btn sm dlg-x" type="button" aria-label="Fechar">✕ Fechar</button>
+  <div id="dlgCorpo"></div>
+</dialog>
+
 <script src="../acessibilidade.js?v=2"></script>
 <script src="../contador.js?v=1" defer></script>
 <script src="../compartilhar.js?v=1" defer></script>
-<script src="dados.js?v=20261209d"></script>
+<script src="dados.js?v=20261211e"></script>
 <script>
 (async () => {
 "use strict";
@@ -230,7 +275,7 @@
 try {
   const r = await fetch("../api/geptec-conteudo.php", { cache: "no-cache" });
   const j = await r.json();
-  if (j && j.dados) ["objetivo", "membros", "indicadores", "publicacoes", "jogos", "contato"].forEach((k) => { if (j.dados[k]) window.GEPTEC[k] = j.dados[k]; });
+  if (j && j.dados) ["objetivo", "membros", "indicadores", "publicacoes", "jogos", "contato", "eventos", "noticias", "botoes"].forEach((k) => { if (j.dados[k]) window.GEPTEC[k] = j.dados[k]; });
 } catch (_) { /* sem servidor (ou abrindo o arquivo direto): usa o dados.js */ }
 const G = window.GEPTEC;
 const $ = (s) => document.querySelector(s);
@@ -287,8 +332,8 @@ $("#lista-linhas").innerHTML = LINHAS.map((l) => {
     <div class="meta"><span><b>${contaLinha(l.n)}</b> publicações</span><span><b>${pesq}</b> pesquisadores</span></div>
     <div class="spark" id="spark-${l.n}" aria-hidden="true"></div>
     <footer>
-      <a class="btn sm" href="#publicacoes" data-verlinha="${l.n}">Ver publicações</a>
-      <a class="btn sm pri" href="formulario.html?linha=${l.n}">Participar desta linha</a>
+      <a class="btn sm" href="#publicacoes" data-verlinha="${l.n}" data-bt="linha-verpubs">Ver publicações</a>
+      <a class="btn sm pri" href="formulario.html?linha=${l.n}" data-bt="linha-participar">Participar desta linha</a>
     </footer>
   </article>`;
 }).join("");
@@ -499,9 +544,167 @@ document.querySelectorAll(".submenu a").forEach((a) => { const id = idJogo(a.get
 document.querySelectorAll(".jogos .jogo").forEach((card) => {
   const a = card.querySelector("a.btn.pri"); const id = a && idJogo(a.getAttribute("href"));
   if (id && !visivel(id)) { card.hidden = true; return; }
-  if (a) card.insertAdjacentHTML("beforeend", `<div data-compartilhar data-compacta data-rotulo="" data-url="${esc(a.getAttribute("href"))}" data-titulo="${esc(card.querySelector("h3").textContent)} · GEPTEC" data-texto="${esc(card.querySelector("h3").textContent)}: ${esc(card.querySelector("p").textContent.slice(0, 140))}"></div>`);
+  if (a && id) a.dataset.bt = "jogar-" + id;
+  if (a) card.insertAdjacentHTML("beforeend", `<div data-bt="compartilhar-jogo" data-compartilhar data-compacta data-rotulo="" data-url="${esc(a.getAttribute("href"))}" data-titulo="${esc(card.querySelector("h3").textContent)} · GEPTEC" data-texto="${esc(card.querySelector("h3").textContent)}: ${esc(card.querySelector("p").textContent.slice(0, 140))}"></div>`);
 });
 if (![...document.querySelectorAll(".jogos .jogo")].some((c) => !c.hidden)) $(".jogos").innerHTML = `<div class="vazio-box">Os jogos estão em atualização. Volte em breve!</div>`;
+
+/* ---------- eventos científicos ---------- */
+const hojeISO = (() => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); })();
+const MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+const diasAte = (iso) => Math.round((new Date(iso + "T12:00:00") - new Date(hojeISO + "T12:00:00")) / 864e5);
+const EVENTOS = (G.eventos || []).filter((e) => e && e.titulo && /^\d{4}-\d{2}-\d{2}$/.test(e.inicio || "") && e.publicado !== false)
+  .map((e) => ({ ...e, fim: e.fim && e.fim >= e.inicio ? e.fim : e.inicio, linhas: (e.linhas || []).map(Number) }));
+let evQuando = "proximos";
+function statusEv(e) {
+  if (e.fim < hojeISO) return ["enc", "Encerrado"];
+  if (e.inicio <= hojeISO) return ["agora", "Acontecendo agora"];
+  if (e.prazoInscricao && e.prazoInscricao >= hojeISO) return ["insc", "Inscrições abertas"];
+  if (e.submissao && e.submissao >= hojeISO) return ["sub", "Submissões abertas"];
+  const d = diasAte(e.inicio); return ["breve", d === 1 ? "Amanhã" : `Em ${d} dias`];
+}
+function periodoEv(e) {
+  const a = e.inicio, b = e.fim;
+  if (a === b) return dataBR(a);
+  if (a.slice(0, 7) === b.slice(0, 7)) return `${a.slice(8, 10)} a ${dataBR(b)}`;
+  return `${dataBR(a)} a ${dataBR(b)}`;
+}
+function icsEvento(e) {
+  const d = (iso) => iso.replace(/-/g, "");
+  const fimMais1 = new Date(e.fim + "T12:00:00"); fimMais1.setDate(fimMais1.getDate() + 1);
+  const fimIso = fimMais1.getFullYear() + String(fimMais1.getMonth() + 1).padStart(2, "0") + String(fimMais1.getDate()).padStart(2, "0");
+  const t = (s) => String(s || "").replace(/[\;,]/g, (c) => "\\" + c).replace(/\n/g, "\\n");
+  const txt = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//GEPTEC//Eventos//PT", "BEGIN:VEVENT",
+    `UID:${e.id || d(e.inicio)}@geptec`, `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, "").slice(0, 15)}Z`,
+    `DTSTART;VALUE=DATE:${d(e.inicio)}`, `DTEND;VALUE=DATE:${fimIso}`, `SUMMARY:${t(e.titulo)}`,
+    `LOCATION:${t([e.local, e.cidade].filter(Boolean).join(" – ") || e.modalidade)}`,
+    `DESCRIPTION:${t((e.descricao || "") + (e.site ? "\n" + e.site : ""))}`, "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([txt], { type: "text/calendar;charset=utf-8" }));
+  a.download = (e.sigla || e.titulo).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^\w]+/g, "-").slice(0, 40) + ".ics";
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+function desenharEventos() {
+  const fl = +$("#ev-linha").value || 0, ft = $("#ev-tipo").value, fm = $("#ev-mod").value;
+  let sel = EVENTOS.filter((e) => (!fl || e.linhas.includes(fl)) && (!ft || e.tipo === ft) && (!fm || e.modalidade === fm));
+  if (evQuando === "proximos") sel = sel.filter((e) => e.fim >= hojeISO).sort((a, b) => (b.destaque - a.destaque) || a.inicio.localeCompare(b.inicio));
+  else if (evQuando === "realizados") sel = sel.filter((e) => e.fim < hojeISO).sort((a, b) => b.inicio.localeCompare(a.inicio));
+  else sel.sort((a, b) => b.inicio.localeCompare(a.inicio));
+  $("#ev-cont").textContent = EVENTOS.length ? `${sel.length} de ${EVENTOS.length} eventos` : "";
+  if (!EVENTOS.length) { $("#lista-ev").innerHTML = `<div class="vazio-box">Ainda não há eventos cadastrados. Em breve, os eventos científicos do GEPTEC aparecem aqui.</div>`; return; }
+  if (!sel.length) { $("#lista-ev").innerHTML = `<div class="vazio-box">${evQuando === "proximos" ? "Nenhum evento programado com esses filtros. Veja os eventos já realizados." : "Nenhum evento com esses filtros."}</div>`; return; }
+  $("#lista-ev").innerHTML = sel.map((e) => {
+    const [cls, st] = statusEv(e), site = urlSegura(e.site), insc = urlSegura(e.inscricao);
+    const prazos = [e.submissao ? `📝 Submissão até <b>${dataBR(e.submissao)}</b>` : "", e.prazoInscricao ? `🎟️ Inscrição até <b>${dataBR(e.prazoInscricao)}</b>` : ""].filter(Boolean);
+    return `<article class="evento${e.destaque ? " dest" : ""}">
+      <div class="ev-data" aria-hidden="true"><b>${e.inicio.slice(8, 10)}</b><span>${MESES[+e.inicio.slice(5, 7) - 1]}</span><small>${e.inicio.slice(0, 4)}</small></div>
+      <div class="ev-corpo">
+        <div class="ev-tags"><span class="ev-st ${cls}">${st}</span><span class="ev-tp">${esc(e.tipo)}</span><span class="ev-tp">${esc(e.modalidade)}</span>${e.papel ? `<span class="ev-tp papel">GEPTEC: ${esc(e.papel)}</span>` : ""}${e.destaque ? `<span class="ev-tp dest">★ Destaque</span>` : ""}</div>
+        <h3>${esc(e.titulo)}${e.sigla ? ` <small>(${esc(e.sigla)})</small>` : ""}</h3>
+        <p class="ev-meta">📅 ${periodoEv(e)}${e.hora ? " · " + esc(e.hora) : ""}${e.local || e.cidade ? ` · 📍 ${esc([e.local, e.cidade].filter(Boolean).join(", "))}` : ""}${e.organizacao ? ` · Organização: ${esc(e.organizacao)}` : ""}</p>
+        ${e.imagem ? `<img class="ev-img" src="${esc(e.imagem)}" alt="" loading="lazy">` : ""}
+        ${e.descricao ? `<p class="ev-desc">${esc(e.descricao)}</p>` : ""}
+        ${prazos.length ? `<p class="ev-prazos">${prazos.join(" · ")}</p>` : ""}
+        ${e.linhas.length ? `<div class="selos">${e.linhas.map((n) => selo(n)).join("")}</div>` : ""}
+        <div class="ev-acoes">
+          ${site ? `<a class="btn sm" href="${esc(site)}" target="_blank" rel="noopener" data-bt="evento-site">Site do evento ↗</a>` : ""}
+          ${insc && e.fim >= hojeISO ? `<a class="btn sm pri" href="${esc(insc)}" target="_blank" rel="noopener" data-bt="evento-inscricao">Inscrição ↗</a>` : ""}
+          ${e.fim >= hojeISO ? `<button class="btn sm" type="button" data-ics="${esc(e.id || e.inicio)}" data-bt="evento-agenda">📅 Adicionar à agenda</button>` : ""}
+        </div>
+      </div>
+    </article>`;
+  }).join("");
+}
+opc($("#ev-linha"), opLinhas);
+opc($("#ev-tipo"), [...new Set([...(G.tiposEvento || []), ...EVENTOS.map((e) => e.tipo)])].map((t) => [t, t]));
+["#ev-linha", "#ev-tipo", "#ev-mod"].forEach((s) => $(s).addEventListener("change", desenharEventos));
+document.querySelectorAll("[data-evq]").forEach((b) => b.addEventListener("click", () => {
+  evQuando = b.dataset.evq; document.querySelectorAll("[data-evq]").forEach((x) => x.setAttribute("aria-pressed", x === b)); desenharEventos();
+}));
+$("#lista-ev").addEventListener("click", (ev) => {
+  const b = ev.target.closest("[data-ics]"); if (!b) return;
+  const e = EVENTOS.find((x) => (x.id || x.inicio) === b.dataset.ics); if (e) icsEvento(e);
+});
+if (!EVENTOS.some((e) => e.fim >= hojeISO) && EVENTOS.length) { evQuando = "realizados"; document.querySelectorAll("[data-evq]").forEach((x) => x.setAttribute("aria-pressed", x.dataset.evq === "realizados")); }
+
+/* ---------- notícias ---------- */
+const NOTICIAS = (G.noticias || []).filter((n) => n && n.titulo && /^\d{4}-\d{2}-\d{2}$/.test(n.data || "") && n.publicado !== false)
+  .map((n) => ({ ...n, linhas: (n.linhas || []).map(Number) }))
+  .sort((a, b) => (b.destaque - a.destaque) || b.data.localeCompare(a.data));
+const ICONE_CAT = { "Reunião do grupo": "🗣️", "Participação em evento": "🎤", "Banca": "🎓", "Apresentação de trabalho": "📊", "Publicação": "📄", "Premiação": "🏆", "Projeto aprovado": "✅", "Oficina ou minicurso": "🛠️", "Visita técnica": "🚌", "Parceria": "🤝", "Extensão": "🌱" };
+let ntMostrar = 6;
+const paragrafos = (t) => String(t || "").split(/\n{2,}|\n/).filter((p) => p.trim()).map((p) => `<p>${esc(p)}</p>`).join("");
+function desenharNoticias() {
+  const fc = $("#nt-cat").value, fl = +$("#nt-linha").value || 0, q = $("#nt-busca").value.trim().toLowerCase();
+  const sel = NOTICIAS.filter((n) => (!fc || n.categoria === fc) && (!fl || n.linhas.includes(fl)) &&
+    (!q || [n.titulo, n.resumo, n.texto, n.envolvidos, n.local].join(" ").toLowerCase().includes(q)));
+  $("#nt-cont").textContent = NOTICIAS.length ? `${sel.length} de ${NOTICIAS.length} notícias` : "";
+  $("#nt-mais").hidden = sel.length <= ntMostrar;
+  if (!NOTICIAS.length) { $("#lista-nt").innerHTML = `<div class="vazio-box">Ainda não há notícias publicadas. Reuniões, eventos, bancas e conquistas do grupo vão aparecer aqui.</div>`; return; }
+  if (!sel.length) { $("#lista-nt").innerHTML = `<div class="vazio-box">Nenhuma notícia com esses filtros.</div>`; return; }
+  $("#lista-nt").innerHTML = sel.slice(0, ntMostrar).map((n) => `<article class="noticia${n.destaque ? " dest" : ""}">
+    ${n.imagem ? `<img class="nt-img" src="${esc(n.imagem)}" alt="${esc(n.legenda || "")}" loading="lazy">` : `<div class="nt-img nt-ic" aria-hidden="true">${ICONE_CAT[n.categoria] || "📰"}</div>`}
+    <div class="nt-corpo">
+      <div class="ev-tags"><span class="ev-tp">${ICONE_CAT[n.categoria] || "📰"} ${esc(n.categoria)}</span><span class="nt-data">${dataBR(n.data)}</span>${n.destaque ? `<span class="ev-tp dest">★ Destaque</span>` : ""}</div>
+      <h3>${esc(n.titulo)}</h3>
+      ${n.resumo ? `<p>${esc(n.resumo)}</p>` : ""}
+      ${n.linhas.length ? `<div class="selos">${n.linhas.map((x) => selo(x, true)).join("")}</div>` : ""}
+      <div class="ev-acoes">
+        ${n.texto || n.envolvidos ? `<button class="btn sm pri" type="button" data-ler="${esc(n.id || n.data)}" data-bt="noticia-ler">Ler notícia</button>` : ""}
+        ${urlSegura(n.link) ? `<a class="btn sm" href="${esc(urlSegura(n.link))}" target="_blank" rel="noopener" data-bt="noticia-link">Saiba mais ↗</a>` : ""}
+      </div>
+    </div>
+  </article>`).join("");
+}
+function abrirNoticia(n) {
+  const dlg = $("#dlgNoticia");
+  $("#dlgCorpo").innerHTML = `
+    <div class="ev-tags"><span class="ev-tp">${ICONE_CAT[n.categoria] || "📰"} ${esc(n.categoria)}</span><span class="nt-data">${dataBR(n.data)}${n.local ? " · " + esc(n.local) : ""}</span></div>
+    <h2 id="dlgTit">${esc(n.titulo)}</h2>
+    ${n.imagem ? `<figure><img src="${esc(n.imagem)}" alt="${esc(n.legenda || "")}">${n.legenda ? `<figcaption>${esc(n.legenda)}</figcaption>` : ""}</figure>` : ""}
+    ${n.resumo ? `<p class="nt-lead">${esc(n.resumo)}</p>` : ""}
+    ${paragrafos(n.texto)}
+    ${n.envolvidos ? `<p class="nt-env"><b>Participantes:</b> ${esc(n.envolvidos)}</p>` : ""}
+    ${n.linhas.length ? `<div class="selos">${n.linhas.map((x) => selo(x)).join("")}</div>` : ""}
+    <p class="nt-env">${n.autor ? "Texto: " + esc(n.autor) + " · " : ""}GEPTEC – IFAL Campus Batalha</p>
+    ${urlSegura(n.link) ? `<a class="btn sm" href="${esc(urlSegura(n.link))}" target="_blank" rel="noopener" data-bt="noticia-link">Saiba mais ↗</a>` : ""}`;
+  if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
+  dlg.querySelector(".dlg-x").focus();
+}
+opc($("#nt-cat"), [...new Set([...(G.categoriasNoticia || []), ...NOTICIAS.map((n) => n.categoria)])].filter((c) => NOTICIAS.some((n) => n.categoria === c)).map((c) => [c, c]));
+opc($("#nt-linha"), opLinhas);
+["#nt-cat", "#nt-linha"].forEach((s) => $(s).addEventListener("change", () => { ntMostrar = 6; desenharNoticias(); }));
+$("#nt-busca").addEventListener("input", () => { ntMostrar = 6; desenharNoticias(); });
+$("#nt-mais").addEventListener("click", () => { ntMostrar += 6; desenharNoticias(); });
+$("#lista-nt").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-ler]"); if (!b) return;
+  const n = NOTICIAS.find((x) => (x.id || x.data) === b.dataset.ler); if (n) abrirNoticia(n);
+});
+$("#dlgNoticia").addEventListener("click", (e) => { if (e.target.id === "dlgNoticia" || e.target.closest(".dlg-x")) $("#dlgNoticia").close(); });
+
+/* ---------- botões: ativo, desativado (cinza, não clica) ou oculto, conforme o editor ---------- */
+function aplicarBotoes() {
+  document.querySelectorAll("[data-tab]").forEach((b) => { b.dataset.bt = "graf-tabela"; });
+  document.querySelectorAll("[data-salvar]").forEach((b) => { b.dataset.bt = "graf-salvar"; });
+  const B = G.botoes || {}, regras = [];
+  Object.entries(B).forEach(([k, v]) => {
+    if (!/^[a-z0-9-]+$/.test(k)) return;
+    if (v === "oculto") regras.push(`[data-bt="${k}"][data-bt][data-bt]{display:none!important}`);
+    if (v === "off") regras.push(`[data-bt="${k}"]{opacity:.45;filter:grayscale(1);cursor:not-allowed!important}[data-bt="${k}"] *{pointer-events:none}`);
+  });
+  let st = document.getElementById("estiloBotoes");
+  if (!st) { st = document.createElement("style"); st.id = "estiloBotoes"; document.head.appendChild(st); }
+  st.textContent = regras.join("\n");
+  document.querySelectorAll("[data-bt]").forEach((el) => {
+    const off = B[el.dataset.bt] === "off";
+    if (off) { el.setAttribute("aria-disabled", "true"); el.title = "Indisponível no momento"; }
+  });
+}
+/* bloqueia clique e teclado nos botões desativados (também nos que aparecem depois) */
+document.addEventListener("click", (e) => {
+  const el = e.target.closest("[data-bt]");
+  if (el && (G.botoes || {})[el.dataset.bt] === "off") { e.preventDefault(); e.stopImmediatePropagation(); el.setAttribute("aria-disabled", "true"); }
+}, true);
 
 /* ---------- como citar ---------- */
 const citacao = `${G.nome} – ${G.nomeCompleto}. ${G.instituicao}. Disponível em: ${location.origin}${location.pathname.replace(/index\.html$/, "")}. Acesso em: ${new Date().toLocaleDateString("pt-BR", { day: "2-digit", month: "short", year: "numeric" })}.`;
@@ -556,7 +759,7 @@ document.querySelectorAll("#producao .card .hd").forEach((hd) => {
   bts.append(tab);
 });
 
-desenharGraficos(); desenharSparks(); desenharPubs();
+desenharGraficos(); desenharSparks(); desenharPubs(); desenharEventos(); desenharNoticias(); aplicarBotoes();
 })();
 </script>
 </body>

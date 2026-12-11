@@ -90,5 +90,38 @@ window.GEPTEC = {
      "linhas" pode ter mais de uma linha. "link" pode ficar vazio ("").
      ------------------------------------------------------------------- */
   publicacoes: [
-  ]
+  ],
+
+  /* -------------------------------------------------------------------
+     EVENTOS CIENTÍFICOS e NOTÍCIAS: cadastre pelo editor (editar.html → abas Eventos e Notícias).
+     ------------------------------------------------------------------- */
+  tiposEvento: ["Congresso", "Simpósio", "Seminário", "Encontro", "Jornada", "Semana acadêmica", "Feira de ciências", "Workshop", "Oficina", "Minicurso", "Palestra", "Mesa-redonda", "Webinário", "Outro"],
+  papeisEvento: ["Organização", "Apresentação de trabalho", "Palestra ou mesa", "Minicurso ministrado", "Participação", "Avaliação de trabalhos", "Divulgação"],
+  eventos: [],
+  categoriasNoticia: ["Reunião do grupo", "Participação em evento", "Banca", "Apresentação de trabalho", "Publicação", "Premiação", "Projeto aprovado", "Oficina ou minicurso", "Visita técnica", "Parceria", "Extensão", "Outro"],
+  noticias: [],
+
+  /* -------------------------------------------------------------------
+     BOTÕES DA PÁGINA: cada um pode ficar "on" (ativo), "off" (aparece cinza e não clica) ou "oculto".
+     O estado é escolhido no editor (editar.html → aba Botões). Aqui fica só o catálogo.
+     [chave, rótulo, grupo]
+     ------------------------------------------------------------------- */
+  botoesCatalogo: [
+    ["menu-sobre", "Sobre", "Menu do topo"], ["menu-linhas", "Linhas", "Menu do topo"], ["menu-equipe", "Equipe", "Menu do topo"],
+    ["menu-producao", "Produção", "Menu do topo"], ["menu-publicacoes", "Publicações", "Menu do topo"], ["menu-eventos", "Eventos", "Menu do topo"],
+    ["menu-noticias", "Notícias", "Menu do topo"], ["menu-jogos", "Jogos Digitais (menu)", "Menu do topo"], ["menu-acessos", "Acessos", "Menu do topo"],
+    ["menu-contato", "Contato", "Menu do topo"], ["menu-participar", "Participar →", "Menu do topo"],
+    ["hero-participar", "Escolher minha linha de pesquisa →", "Topo da página"], ["hero-linhas", "Conhecer as linhas", "Topo da página"],
+    ["compartilhar", "Compartilhar o GEPTEC (redes sociais)", "Topo da página"],
+    ["linha-verpubs", "Ver publicações (cartões das linhas)", "Linhas de Pesquisa"], ["linha-participar", "Participar desta linha", "Linhas de Pesquisa"],
+    ["graf-tabela", "Tabela / Gráfico", "Gráficos"], ["graf-salvar", "Salvar imagem", "Gráficos"],
+    ["evento-site", "Site do evento", "Eventos"], ["evento-inscricao", "Inscrição", "Eventos"], ["evento-agenda", "Adicionar à agenda", "Eventos"],
+    ["noticia-ler", "Ler notícia completa", "Notícias"], ["noticia-link", "Saiba mais (link externo)", "Notícias"],
+    ["jogar-roleta", "Jogar – Roleta Pauling", "Jogos"], ["jogar-labquim", "Jogar – LABQUIM", "Jogos"], ["jogar-auraorganica", "Jogar – Aura Orgânica", "Jogos"],
+    ["jogar-geomol", "Jogar – GeoMol Quest", "Jogos"], ["jogar-dadospauling", "Jogar – Dados Pauling", "Jogos"], ["jogar-farm", "Jogar – Farm Atômico", "Jogos"],
+    ["jogar-nucleo", "Jogar – NUCLEO LAB", "Jogos"], ["compartilhar-jogo", "Compartilhar cada jogo", "Jogos"],
+    ["citar-copiar", "Copiar citação", "Final da página"], ["chamada-formulario", "Ir para o formulário →", "Final da página"],
+    ["rodape-contato", "Contato (rodapé)", "Final da página"], ["rodape-admin", "Área do administrador (rodapé)", "Final da página"]
+  ],
+  botoes: {}
 };
