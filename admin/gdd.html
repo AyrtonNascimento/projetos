@@ -64,6 +64,17 @@ table.mat td{text-align:center;font-weight:900;color:var(--green)}table.mat tbod
 .fig>.salvar{display:inline-block;margin-top:6px;font-size:.8rem;padding:5px 12px;background:#fff;color:var(--navy);border:2px solid var(--navy)}
 .fig>.salvar:hover{background:var(--navy);color:#fff}
 .ch .salvar{z-index:2}
+.salvar-b{display:inline-block;margin:-4px 0 14px;font-size:.78rem;padding:4px 11px;background:#fff;color:var(--navy);border:2px solid var(--navy)}
+.salvar-b:hover{background:var(--navy);color:#fff}
+.barra [hidden],.faixa-ed[hidden]{display:none!important}
+.barra .ed-sal{background:var(--green,#1f8a3b);border-color:var(--green,#1f8a3b)}
+.faixa-ed{background:#eef6f0;color:#14532d;font-weight:800;font-size:.88rem;padding:8px 16px;border-bottom:2px solid #c9e6d2}
+.faixa-ed.on{background:#fff7e0;color:#7a4b00;border-color:#f2d58a}
+main.doc.editando .ed{outline:1px dashed #c8d2e0;outline-offset:2px;border-radius:4px;cursor:text}
+main.doc.editando .ed:hover{outline-color:#257de0}
+main.doc.editando .ed:focus{outline:2px solid #257de0;background:#f3f8ff}
+main.doc.editando svg text{cursor:pointer}
+main.doc.editando .salvar{display:none!important}
 .barra select{font:inherit;font-weight:800;font-size:.88rem;border-radius:10px;padding:6px 8px;border:2px solid rgba(255,255,255,.4);background:#0d3b66;color:#fff;max-width:100%}
 .aviso{position:fixed;inset:0;z-index:60;background:rgba(10,31,61,.55);display:flex;align-items:center;justify-content:center;padding:16px}.aviso[hidden]{display:none}
 .aviso>div{background:#fff;border-radius:16px;padding:20px;max-width:420px;text-align:center}.aviso p{margin:6px 0 14px;font-weight:700}
@@ -130,7 +141,7 @@ details summary{cursor:pointer;font-weight:900;color:var(--navy);margin:10px 0}
 .err{margin-top:12px;background:#fdecec;border:2px solid #f3b1b1;border-radius:10px;padding:8px 10px;font-weight:700}
 /* impressão / PDF */
 @media print{
-  .barra,nav.toc,.login,.salvar,.aviso{display:none!important}
+  .barra,nav.toc,.login,.salvar,.aviso,.faixa-ed{display:none!important}
   body{background:#fff}.lay{display:block;padding:0;max-width:none}
   main.doc section,.capa{box-shadow:none;border:0;padding:0 0 10px;break-inside:auto}
   section{break-before:page}.capa{break-after:page}
@@ -161,10 +172,16 @@ details summary{cursor:pointer;font-weight:900;color:var(--navy);margin:10px 0}
     <select id="selGdd" aria-label="Escolher o GDD"></select><span class="sp"></span>
     <a class="btn" href="./">Painel</a>
     <a class="btn" href="../geptec/editar.html">Editor do site</a>
+    <button class="btn" type="button" id="bEditar">✏️ Editar texto</button>
+    <button class="btn ed-sal" type="button" id="bSalvarEd" hidden>💾 Salvar</button>
+    <button class="btn" type="button" id="bCancelarEd" hidden>✖ Cancelar</button>
+    <button class="btn" type="button" id="bDesfazerEd" hidden>↶ Desfazer última</button>
+    <button class="btn" type="button" id="bRestaurarEd" hidden>↩️ Restaurar original</button>
     <button class="btn" type="button" id="bWord">📝 Baixar Word</button>
     <button class="btn" type="button" id="bPdf">📄 Baixar PDF</button>
     <button class="btn" type="button" id="bSair">Sair</button>
   </div>
+  <div class="faixa-ed" id="faixaEd" role="status" hidden></div>
   <div class="lay">
     <nav class="toc" id="toc" aria-label="Sumário">
       <button class="btn" type="button" id="bToc" style="width:100%;margin-bottom:8px" aria-expanded="false">☰ Sumário</button>
@@ -275,7 +292,7 @@ let P = new URLSearchParams(location.search).get("p") || "geral";
 if (!GDDS.some(([k]) => k === P)) P = "geral";
 const nomeGdd = () => (GDDS.find(([k]) => k === P) || GDDS[0])[1].replace(/^\S+\s/, "");
 $("selGdd").innerHTML = GDDS.map(([k, t]) => `<option value="${k}"${k === P ? " selected" : ""}>${t}</option>`).join("");
-$("selGdd").onchange = () => { location.search = "?p=" + $("selGdd").value; };
+$("selGdd").onchange = () => { if (editando && sujo && !confirm("Há mudanças não salvas neste GDD. Trocar mesmo assim?")) { $("selGdd").value = P; return; } location.search = "?p=" + $("selGdd").value; };
 const prefixo = () => "GDD-" + (P === "geral" ? "GEPTEC" : P);
 
 /* gráficos descritos no próprio GDD do jogo: <canvas data-cfg='{"tipo":"barras",...}'> */
@@ -396,6 +413,108 @@ function prepararFiguras() {
   });
 }
 
+/* ---------- tabelas e quadros também viram imagem ---------- */
+function tituloPerto(el) { // o h3 logo acima (ou o título da seção) dá nome à imagem
+  for (let a = el.previousElementSibling; a; a = a.previousElementSibling) { if (/^H[2-4]$/.test(a.tagName)) return rotuloSecao(a); if (a.matches("figure,.tbl-wrap,table")) break; }
+  const s = el.closest("section"), h = s && s.querySelector("h2");
+  return h ? rotuloSecao(h) : "";
+}
+function prepararBlocos() {
+  const doc = $("doc"); let nT = 0, nQ = 0;
+  const blocos = [...doc.querySelectorAll(".tbl-wrap, table.t, .quadro, .persona, .card-s, dl, .kpis")]
+    .filter((el) => !(el.matches("table") && el.closest(".tbl-wrap")) && !el.parentElement.closest(".tbl-wrap, .quadro, .persona, .card-s, dl, figure, .capa-meta"));
+  blocos.forEach((el) => {
+    if (el.nextElementSibling && el.nextElementSibling.classList.contains("salvar-b")) return;
+    const ehTab = el.matches(".tbl-wrap, table"), num = ehTab ? ++nT : ++nQ;
+    const tipo = ehTab ? "Tabela" : "Quadro", nome = tituloPerto(el);
+    const b = document.createElement("button"); b.type = "button"; b.className = "btn salvar salvar-b"; b.textContent = "⬇️ Salvar " + tipo.toLowerCase() + " em imagem";
+    b.setAttribute("aria-label", `Salvar como imagem PNG: ${tipo} ${num}${nome ? " – " + nome : ""}`);
+    b.onclick = async () => {
+      const t0 = b.textContent; b.disabled = true; b.textContent = "Gerando…";
+      try {
+        const alvo = el.matches(".tbl-wrap") ? el.querySelector("table") || el : el;
+        const cv = await htmlParaCanvas(alvo);
+        baixarCanvas(comLegenda(cv, `${tipo} ${num}${nome ? " – " + nome : ""}`), prefixo().toLowerCase() + "-" + tipo.toLowerCase() + "-" + num);
+      } catch (e) { alert("Este navegador não conseguiu gerar a imagem. Tente no Chrome ou no Edge, ou use “Baixar PDF”."); }
+      b.disabled = false; b.textContent = t0;
+    };
+    el.after(b);
+  });
+}
+
+/* ---------- edição do texto (só admin) ---------- */
+let editando = false, sujo = false, estado = { editado_em: null, pode_desfazer: false };
+const NAO_EDITA = "svg, canvas, .ch, button, script, style, select, input, .salvar";
+function blocosDeTexto() {
+  const doc = $("doc"), achados = new Set();
+  const w = document.createTreeWalker(doc, NodeFilter.SHOW_TEXT, { acceptNode: (n) => n.nodeValue.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT });
+  for (let n; (n = w.nextNode());) {
+    let el = n.parentElement; if (!el || el.closest(NAO_EDITA)) continue;
+    while (el !== doc && getComputedStyle(el).display === "inline") el = el.parentElement;
+    if (el !== doc) achados.add(el);
+  }
+  return [...achados].filter((el) => { for (let a = el.parentElement; a && a !== doc; a = a.parentElement) if (achados.has(a)) return false; return true; });
+}
+function svgTexto(e) {
+  if (!editando) return;
+  const t = e.target.closest("tspan") || e.target.closest("text"); if (!t || !t.closest("#doc svg")) return;
+  e.preventDefault();
+  const novo = prompt("Texto deste trecho do desenho:", t.textContent);
+  if (novo !== null && novo !== t.textContent) { t.textContent = novo; sujo = true; }
+}
+function colarTexto(e) { // colar sempre como texto simples (sem estilos de outro site/programa)
+  if (!editando) return;
+  e.preventDefault(); const t = (e.clipboardData || window.clipboardData).getData("text/plain");
+  document.execCommand("insertText", false, t);
+}
+function modoEdicao(on) {
+  editando = on; sujo = false;
+  $("doc").classList.toggle("editando", on);
+  blocosDeTexto().forEach((el) => { if (on) { el.setAttribute("contenteditable", "true"); el.classList.add("ed"); } else { el.removeAttribute("contenteditable"); el.classList.remove("ed"); } });
+  if (!on) $("doc").querySelectorAll("[contenteditable]").forEach((el) => { el.removeAttribute("contenteditable"); el.classList.remove("ed"); });
+  atualizarBarraEdicao();
+}
+function atualizarBarraEdicao() {
+  $("bEditar").hidden = editando; $("bSalvarEd").hidden = !editando; $("bCancelarEd").hidden = !editando;
+  $("bDesfazerEd").hidden = editando || !estado.pode_desfazer; $("bRestaurarEd").hidden = editando || !estado.editado_em;
+  $("faixaEd").hidden = !editando && !estado.editado_em;
+  $("faixaEd").textContent = editando
+    ? "✏️ Modo de edição: clique em qualquer texto (títulos, parágrafos, tabelas, quadros, legendas) e escreva. Nos desenhos, clique numa palavra para trocá-la. Depois clique em “💾 Salvar”."
+    : "✏️ Este GDD foi editado na página em " + new Date(String(estado.editado_em).replace(" ", "T")).toLocaleString("pt-BR") + ". “↩️ Restaurar original” volta ao texto padrão.";
+  $("faixaEd").classList.toggle("on", editando);
+}
+function htmlParaSalvar() {
+  const cl = $("doc").cloneNode(true);
+  cl.querySelectorAll(".salvar, button").forEach((x) => x.remove());
+  cl.querySelectorAll("[contenteditable]").forEach((x) => x.removeAttribute("contenteditable"));
+  cl.querySelectorAll(".ed").forEach((x) => { x.classList.remove("ed"); if (!x.classList.length) x.removeAttribute("class"); });
+  cl.querySelectorAll("[data-wi]").forEach((x) => x.removeAttribute("data-wi"));
+  cl.querySelectorAll("canvas").forEach((c) => { ["style", "width", "height"].forEach((a) => c.removeAttribute(a)); if (c.dataset.cfg) c.removeAttribute("data-graf"); });
+  return cl.innerHTML;
+}
+async function salvarEdicao() {
+  const b = $("bSalvarEd"), t0 = b.textContent; b.disabled = true; b.textContent = "⏳ Salvando…";
+  const r = await chamar("admin-gdd.php", { p: P, html: htmlParaSalvar() }).catch(() => null);
+  b.disabled = false; b.textContent = t0;
+  if (!r || !r.ok) return alert("Não foi possível salvar: " + ((r && r.j.message) || "sem conexão") + ". Suas mudanças continuam na tela.");
+  sujo = false; editando = false; await abrir(); alert("✅ GDD salvo.");
+}
+async function acaoEdicao(corpo, pergunta) {
+  if (!confirm(pergunta)) return;
+  const r = await chamar("admin-gdd.php", { p: P, ...corpo }).catch(() => null);
+  if (!r || !r.ok) return alert("Não foi possível: " + ((r && r.j.message) || "sem conexão") + ".");
+  await abrir();
+}
+$("bEditar").onclick = () => modoEdicao(true);
+$("bCancelarEd").onclick = async () => { if (sujo && !confirm("Descartar as mudanças que ainda não foram salvas?")) return; editando = false; await abrir(); };
+$("bSalvarEd").onclick = salvarEdicao;
+$("bDesfazerEd").onclick = () => acaoEdicao({ desfazer: true }, "Voltar para a versão salva antes da última? (Clicar de novo refaz.)");
+$("bRestaurarEd").onclick = () => acaoEdicao({ restaurar: true }, "Apagar as edições e voltar ao texto original deste GDD? (Dá para desfazer em seguida.)");
+$("doc").addEventListener("input", () => { if (editando) sujo = true; });
+$("doc").addEventListener("click", svgTexto);
+$("doc").addEventListener("paste", colarTexto);
+addEventListener("beforeunload", (e) => { if (editando && sujo) { e.preventDefault(); e.returnValue = ""; } });
+
 /* Word: documento .doc (MHTML) com as figuras e os gráficos como imagens; o Word abre e permite salvar como .docx */
 function b64Utf8(txt) { const by = new TextEncoder().encode(txt); let s = ""; for (let i = 0; i < by.length; i += 0x8000) s += String.fromCharCode.apply(null, by.subarray(i, i + 0x8000)); return btoa(s); }
 const quebrar76 = (b) => b.replace(/.{76}/g, "$&\r\n");
@@ -475,9 +594,14 @@ code{font-family:Consolas,monospace;font-size:9.5pt;background:#eef3fb}dt{font-w
 }
 
 /* ---------- sumário ---------- */
+function rotuloSecao(h) { // "13" + "3D, RA…" → "13. 3D, RA…" (o número fica num <span>)
+  const n = h.querySelector("span"), num = n ? n.textContent.trim() : "";
+  const resto = n ? h.textContent.slice(n.textContent.length).trim() : h.textContent.trim();
+  return num ? num + ". " + resto : resto;
+}
 function montarSumario() {
   const secs = [...document.querySelectorAll("main.doc section[id] > h2")];
-  $("tocLinks").innerHTML = `<a href="#inicio">Capa</a>` + secs.map((h) => `<a href="#${h.parentElement.id}">${h.textContent.replace(/^(\d+)/, "$1. ")}</a>`).join("");
+  $("tocLinks").innerHTML = `<a href="#inicio">Capa</a>` + secs.map((h) => `<a href="#${h.parentElement.id}">${rotuloSecao(h)}</a>`).join("");
   $("tocBusca").oninput = () => { const q = $("tocBusca").value.toLowerCase(); $("tocLinks").querySelectorAll("a").forEach((a) => { a.hidden = q && !a.textContent.toLowerCase().includes(q); }); };
   $("tocLinks").onclick = (e) => { if (e.target.closest("a") && innerWidth <= 900) { $("toc").classList.remove("aberta"); $("bToc").setAttribute("aria-expanded", "false"); } };
   if ("IntersectionObserver" in window) {
@@ -493,11 +617,13 @@ async function abrir() {
     if (r && (r.status === 401 || r.status === 403)) return telaLogin("Entre com a conta do administrador.");
     $("doc").innerHTML = `<section><p>Não foi possível carregar o GDD: ${(r && r.j.message) || "sem conexão"}.</p></section>`; return;
   }
+  editando = false; sujo = false; estado = { editado_em: r.j.editado_em || null, pode_desfazer: !!r.j.pode_desfazer };
+  $("doc").classList.remove("editando");
   $("doc").innerHTML = r.j.html;
   document.title = "GDD · " + nomeGdd(); $("tituloBarra").textContent = "📘 GDD";
   montarSumario();
   if (P === "geral") { graficosFixos(); vivos = graficosVivos().catch(() => {}); } else graficosCfg();
-  prepararFiguras();
+  prepararFiguras(); prepararBlocos(); atualizarBarraEdicao();
   if (location.hash) { const alvo = document.querySelector(location.hash); if (alvo) alvo.scrollIntoView(); }
 }
 (async () => {
