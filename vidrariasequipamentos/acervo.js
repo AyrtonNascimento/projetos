@@ -438,7 +438,7 @@ const ACERVO = [
     curiosidade:"Usado como tampa, evita que poeira caia no béquer e diminui a evaporação." },
 
   /* ---- materiais acrescentados em 11/12/2026 (imagem gerada do modelo 3D) ---- */
-  { id:"termometro", nome:"Termômetro de laboratório", categoria:"Outros Materiais", imagem:"modelos/termometro.png", novo:true,
+  { id:"termometro", nome:"Termômetro de laboratório", categoria:"Outros Materiais", imagem:"termometro.jpg", img2d:"modelos/termometro.png", novo:true,
     resumo:"Mede a temperatura de líquidos e banhos.",
     descricao:"Haste de vidro fina com um bulbo na ponta cheio de líquido (álcool colorido ou mercúrio) e uma escala gravada, geralmente de −10 °C a 110 °C.",
     funcao:"Medir a temperatura de líquidos, banhos e do vapor numa destilação.",
@@ -447,7 +447,7 @@ const ACERVO = [
     aquece:"Não", graduacao:"Sim", precisao:"Média",
     curiosidade:"Os termômetros de álcool colorido substituíram os de mercúrio na maioria das escolas por serem mais seguros." },
 
-  { id:"agitador", nome:"Agitador magnético com aquecimento", categoria:"Aquecimento", imagem:"modelos/agitador.png", novo:true,
+  { id:"agitador", nome:"Agitador magnético com aquecimento", categoria:"Aquecimento", imagem:"agitador.jpg", img2d:"modelos/agitador.png", novo:true,
     resumo:"Aquece e mistura soluções ao mesmo tempo.",
     descricao:"Aparelho com uma placa lisa no topo, um botão para a temperatura e outro para a velocidade. Um ímã gira por dentro e faz girar a barra magnética colocada no frasco.",
     funcao:"Agitar soluções de forma contínua e, se preciso, aquecê-las sem chama.",
@@ -456,7 +456,7 @@ const ACERVO = [
     aquece:"Fonte de calor", graduacao:"Não", precisao:"—",
     curiosidade:"Por não ter chama, é a escolha certa para aquecer solventes inflamáveis (dentro da capela)." },
 
-  { id:"barra-magnetica", nome:"Barra magnética (peixinho)", categoria:"Outros Materiais", imagem:"modelos/barra-magnetica.png", novo:true,
+  { id:"barra-magnetica", nome:"Barra magnética (peixinho)", categoria:"Outros Materiais", imagem:"barramagnetica.jpg", img2d:"modelos/barra-magnetica.png", novo:true,
     resumo:"Gira dentro do frasco para misturar.",
     descricao:"Pequeno ímã revestido de teflon (PTFE), em forma de cápsula. Vai dentro do béquer ou do erlenmeyer, sobre o agitador magnético.",
     funcao:"Misturar o líquido por dentro do frasco, sem bastão e sem contato da mão.",
@@ -465,7 +465,7 @@ const ACERVO = [
     aquece:"Não se aplica", graduacao:"Não", precisao:"—",
     curiosidade:"O apelido “peixinho” vem do jeito como a barra “nada” girando no fundo do frasco." },
 
-  { id:"phmetro", nome:"pHmetro de bancada", categoria:"Equipamentos", imagem:"modelos/phmetro.png", novo:true,
+  { id:"phmetro", nome:"pHmetro de bancada", categoria:"Equipamentos", imagem:"phdebancada.jpg", img2d:"modelos/phmetro.png", novo:true,
     resumo:"Mede o pH de soluções com precisão.",
     descricao:"Aparelho com visor digital ligado a um eletrodo de vidro, mergulhado na solução. O eletrodo fica preso num braço articulado.",
     funcao:"Medir o pH (acidez ou basicidade) de uma solução com muito mais precisão que o papel indicador.",
@@ -474,7 +474,7 @@ const ACERVO = [
     aquece:"Não se aplica", graduacao:"Não", precisao:"Alta",
     curiosidade:"O bulbo do eletrodo é uma membrana de vidro tão fina que pode quebrar com um toque no fundo do béquer." },
 
-  { id:"capela", nome:"Capela de exaustão", categoria:"Equipamentos", imagem:"modelos/capela.png", novo:true,
+  { id:"capela", nome:"Capela de exaustão", categoria:"Equipamentos", imagem:"capeladeexaustao.jpg", img2d:"modelos/capela.png", novo:true,
     resumo:"Retira vapores tóxicos da bancada.",
     descricao:"Cabine com janela de vidro corrediça (guilhotina) e um exaustor que puxa o ar de dentro para fora do prédio. É um equipamento de proteção coletiva (EPC).",
     funcao:"Trabalhar com reagentes voláteis, tóxicos ou de cheiro forte sem respirar os vapores.",
@@ -483,7 +483,7 @@ const ACERVO = [
     aquece:"Não se aplica", graduacao:"Não", precisao:"—",
     curiosidade:"Diluir ácido concentrado, como no Monte a Bancada, deve ser feito dentro da capela." },
 
-  { id:"micropipeta", nome:"Micropipeta", categoria:"Outros Materiais", imagem:"modelos/micropipeta.png", novo:true,
+  { id:"micropipeta", nome:"Micropipeta", categoria:"Outros Materiais", imagem:"micropipeta.png", img2d:"modelos/micropipeta.png", novo:true,
     resumo:"Mede volumes muito pequenos (µL).",
     descricao:"Pipeta de plástico com êmbolo e um visor onde se ajusta o volume. Usa ponteiras descartáveis encaixadas na ponta.",
     funcao:"Transferir volumes muito pequenos, de microlitros (µL), com alta exatidão.",
@@ -492,7 +492,7 @@ const ACERVO = [
     aquece:"Não se aplica", graduacao:"Sim", precisao:"Muito alta",
     curiosidade:"1 µL é a milésima parte de 1 mL: uma gota comum tem cerca de 50 µL." },
 
-  { id:"jaleco", nome:"Jaleco", categoria:"EPIs", imagem:"modelos/jaleco.png", novo:true,
+  { id:"jaleco", nome:"Jaleco", categoria:"EPIs", imagem:"jaleco.jpg", img2d:"modelos/jaleco.png", novo:true,
     resumo:"Protege a roupa e a pele de respingos.",
     descricao:"Avental comprido de algodão, de manga longa e abotoado na frente.",
     funcao:"Proteger o corpo e a roupa de respingos de reagentes e de pequenas chamas.",
@@ -501,7 +501,7 @@ const ACERVO = [
     aquece:"Não se aplica", graduacao:"Não", precisao:"—",
     curiosidade:"Tecido sintético derrete e gruda na pele no fogo; por isso o algodão é o preferido." },
 
-  { id:"banho-maria", nome:"Banho-maria", categoria:"Aquecimento", imagem:"modelos/banho-maria.png", novo:true,
+  { id:"banho-maria", nome:"Banho-maria", categoria:"Aquecimento", imagem:"banho.jpg", img2d:"modelos/banho-maria.png", novo:true,
     resumo:"Aquece de forma suave e uniforme.",
     descricao:"Cuba de aço inox com água aquecida por uma resistência e um termostato que mantém a temperatura escolhida.",
     funcao:"Aquecer frascos de forma suave e constante, até cerca de 100 °C, sem chama.",
@@ -510,7 +510,7 @@ const ACERVO = [
     aquece:"Fonte de calor", graduacao:"Não", precisao:"—",
     curiosidade:"O nome vem de Maria, a Judia, alquimista da Antiguidade a quem se atribui a invenção do método." },
 
-  { id:"microscopio", nome:"Microscópio óptico", categoria:"Equipamentos", imagem:"modelos/microscopio.png", novo:true,
+  { id:"microscopio", nome:"Microscópio óptico", categoria:"Equipamentos", imagem:"microscopio.jpg", img2d:"modelos/microscopio.png", novo:true,
     resumo:"Amplia o que é pequeno demais para o olho.",
     descricao:"Equipamento com ocular, objetivas de vários aumentos num revólver, platina para a lâmina, fonte de luz e parafusos de foco.",
     funcao:"Observar células, cristais e microrganismos ampliados de 40 a 1000 vezes.",
@@ -521,3 +521,44 @@ const ACERVO = [
 ];
 const byId = id => ACERVO.find(m => m.id === id);
 window.LABQUIM_ACERVO = ACERVO; window.LABQUIM_CATS = CATS;
+
+/* ---------- edições do administrador (api/labquim-conteudo.php) ----------
+   O acervo acima é o ORIGINAL. As edições (textos e imagens) ficam no servidor e são aplicadas por cima,
+   no próprio objeto de cada material. Primeiro vale a cópia guardada no aparelho (abre sem esperar a rede);
+   quando chega a versão do servidor e ela é diferente, as páginas recebem o evento "labquim:conteudo" e redesenham. */
+(function(){
+  const CAMPOS = ["nome","categoria","resumo","descricao","funcao","caracteristicas","cuidados","aquece","graduacao","precisao","curiosidade","imagem","img2d"];
+  const ORIGINAL = JSON.parse(JSON.stringify(ACERVO));
+  const API = new URL("../api/labquim-conteudo.php", document.currentScript ? document.currentScript.src : location.href).href;
+  const CACHE = "labquim_edicoes_v1";
+  let mapa = {};
+  function aplicar(novo){
+    mapa = novo && typeof novo === "object" ? novo : {};
+    ACERVO.forEach((m, k) => {
+      const o = ORIGINAL[k];
+      CAMPOS.forEach(c => { if (c in o) m[c] = JSON.parse(JSON.stringify(o[c])); else delete m[c]; });
+      const e = mapa[m.id]; if (!e) return;
+      CAMPOS.forEach(c => {
+        if (e[c] === undefined || e[c] === "" || (Array.isArray(e[c]) && !e[c].length)) return;
+        if (c === "categoria" && !CATS[e[c]]) return;
+        m[c] = e[c];
+      });
+    });
+  }
+  try { aplicar(JSON.parse(localStorage.getItem(CACHE) || "{}")); } catch (e) { aplicar({}); }
+  const avisar = () => document.dispatchEvent(new CustomEvent("labquim:conteudo"));
+  const pronto = fetch(API, { credentials: "same-origin", cache: "no-store" }).then(r => r.ok ? r.json() : null).then(j => {
+    if (!j || String(j.success) !== "true") return;
+    const novo = j.materiais || {};
+    if (JSON.stringify(novo) !== JSON.stringify(mapa)) { aplicar(novo); try { localStorage.setItem(CACHE, JSON.stringify(novo)); } catch (e) {} avisar(); }
+  }).catch(() => {});
+  async function salvar(novo){
+    const r = await fetch(API, { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify(novo === null ? { restaurar: true } : { materiais: novo }) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || String(j.success) !== "true") throw new Error(j.message || "Não foi possível salvar.");
+    aplicar(j.materiais || {}); try { localStorage.setItem(CACHE, JSON.stringify(mapa)); } catch (e) {}
+    avisar();
+    return mapa;
+  }
+  window.LABQUIM_EDICOES = { CAMPOS, ORIGINAL, pronto, salvar, mapa: () => JSON.parse(JSON.stringify(mapa)), original: id => ORIGINAL.find(m => m.id === id) };
+})();

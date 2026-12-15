@@ -18,6 +18,7 @@ const visor = tem3D ? new Visor($("#visor")) : null;
 if (!tem3D) $("#visor").innerHTML = `<p style="padding:1rem">Este aparelho não exibe gráficos 3D (WebGL). Veja a ficha com fotos em <a href="index.html?m=${id}">Explorar</a>.</p>`;
 const modo = (txt, cls = "") => { $("#modoAtual").innerHTML = `Modo atual: <b>${txt}</b>`; $("#modoAtual").className = "modo-atual " + cls; };
 
+document.addEventListener("labquim:conteudo", () => carregar());
 function carregar(){
   const m = mat(), c = CATS[m.categoria];
   $("#sel").value = id;

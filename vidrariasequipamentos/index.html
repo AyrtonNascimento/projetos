@@ -98,6 +98,7 @@ a.tab{text-decoration:none}
 .btn-sun{background:var(--sun)}
 .btn-ink{background:var(--ink);color:#fff;box-shadow:0 4px 0 var(--teal)}
 .btn-sm{padding:.45rem .8rem;font-size:.85rem;border-radius:11px}
+.lq-ed{display:none!important}body.lq-admin .lq-ed{display:inline-flex!important}
 .btn-ghost{background:transparent;box-shadow:none;border-color:transparent;color:var(--ink-2)}
 .btn-ghost:hover{background:var(--paper-2);box-shadow:none;transform:none}
 
@@ -563,6 +564,7 @@ footer{border-top:2px solid var(--ink);background:#fff;padding:1.2rem;text-align
     <div class="modal-head">
       <span class="cat" id="mCat"></span>
       <h2 id="mTitulo"></h2>
+      <button class="btn btn-sm lq-ed" type="button" onclick="abrirEditorLabquim(atual.id)" title="Editar textos e imagens deste material (só administrador)">✏️ Editar</button>
       <button class="icon-btn" onclick="fecharModal()" aria-label="Fechar"><i class="fa-solid fa-xmark"></i></button>
     </div>
     <div class="mtabs-wrap"><div class="mtabs">
@@ -589,6 +591,7 @@ footer{border-top:2px solid var(--ink);background:#fff;padding:1.2rem;text-align
 <script src="../contador.js?v=1" defer></script>
 <script src="../compartilhar.js?v=1" defer></script>
 <script src="../auth.js?v=8"></script>
+<script src="js/editor.js?v=20261215" defer></script>
 <script src="geptec-kit.js?v=20261211b"></script>
 <script src="acervo.js?v=20261215"></script>
 <script>
@@ -1778,6 +1781,15 @@ async function retomarSala(){
 /* =========================================================
    INÍCIO
    ========================================================= */
+/* o administrador editou o acervo (ou chegou a versão do servidor): redesenha o que está na tela */
+document.addEventListener("labquim:conteudo", () => {
+  renderChips(); renderGrid();
+  if (atual && $("#overlay").classList.contains("open")) {
+    $("#mTitulo").textContent = atual.nome; $("#mCat").textContent = atual.categoria;
+    $("#mCat").style.background = (CATS[atual.categoria] || {}).claro || "#fff";
+    renderFicha(); const ativa = document.querySelector(".mtab.active"); mTab(ativa ? ativa.dataset.p : "ficha");
+  }
+});
 document.addEventListener("DOMContentLoaded", () => {
   $("#statItens").textContent = ACERVO.length;
   $("#statCenarios").textContent = CENARIOS.length;

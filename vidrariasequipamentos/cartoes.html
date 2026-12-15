@@ -58,6 +58,7 @@ $("#cat").innerHTML = (so ? `<option value="um">Só: ${esc((ACERVO.find(m => m.i
 const lista = () => { const v = $("#cat").value; return v === "um" ? ACERVO.filter(m => m.id === so) : v === "novos" ? ACERVO.filter(m => m.novo) : v ? ACERVO.filter(m => m.categoria === v) : ACERVO; };
 
 let pngs = [], vez = 0;
+document.addEventListener("labquim:conteudo", () => gerar());
 async function gerar(){
   const minha = ++vez;
   pngs.forEach(u => URL.revokeObjectURL(u)); pngs = [];
