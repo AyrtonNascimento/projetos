@@ -8,8 +8,8 @@
    cresce no fim: não reordene, ou os cartões já impressos passam a mostrar outro material.
    ========================================================= */
 import * as THREE from "three";
-import { construir, medidaTxt } from "./modelos3d.js?v=20261211";
-import { luzes } from "./visor3d.js?v=20261211";
+import { construir, medidaTxt } from "./modelos3d.js?v=20261215";
+import { luzes, placaLogo } from "./visor3d.js?v=20261215";
 import qrcode from "../lib/qrcode/qrcode.js";
 
 const ACERVO = () => window.LABQUIM_ACERVO;
@@ -157,6 +157,7 @@ export async function abrirLeitor({ aoVer } = {}){
       const pe = new THREE.Group(); pe.rotation.x = Math.PI / 2; // y do modelo → para fora do cartão
       const giro = new THREE.Group(); pe.add(giro); raiz.add(pe);
       const obj = construir(mat.id); giro.add(obj);
+      const lg = placaLogo(1.3); lg.position.set(0, 0.32, -0.8); pe.add(lg); // logo do GEPTEC em pé, atrás do material
       const sombraM = new THREE.Mesh(new THREE.CircleGeometry(0.5, 40), new THREE.MeshBasicMaterial({ color: 0, transparent: true, opacity: 0.18, depthWrite: false }));
       sombraM.position.z = 0.005; raiz.add(sombraM);
       cena.add(raiz);

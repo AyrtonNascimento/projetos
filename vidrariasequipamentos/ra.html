@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="rarv.css?v=20261211">
+<link rel="stylesheet" href="rarv.css?v=20261215">
 <script type="importmap">{ "imports": { "three": "./lib/three/three.module.min.js" } }</script>
 </head>
 <body class="rp">
@@ -36,7 +36,7 @@
         <button type="button" class="modo ra" id="mCam"><b>📷 Câmera sobreposta</b><small>O modelo aparece sobre a câmera, mas <u>não</u> fica preso à mesa. Funciona em quase todo celular.</small></button>
         <button type="button" class="modo qr" id="mCartao"><b>🃏 Cartão impresso</b><small>Aponte a câmera para o quadrado do cartão: o material aparece em pé sobre ele.</small></button>
         <h3>Realidade Virtual</h3>
-        <button type="button" class="modo rv" id="mBox"><b>🥽 Óculos VR Box / Cardboard</b><small>Tela dividida e giroscópio. Você fica diante de uma bancada; um toque passa para o próximo material.</small></button>
+        <button type="button" class="modo rv" id="mBox"><b>🥽 Óculos VR Box / Cardboard</b><small>Tela dividida e giroscópio. Você fica diante de uma bancada; troca o material pelo menu, só com o olhar.</small></button>
         <button type="button" class="modo rv" id="mVR" disabled><b>🕶️ Visor de RV (WebXR)</b><small id="tVR">Verificando…</small></button>
         <button type="button" class="modo rv" id="mTela"><b>📱 Bancada em tela inteira</b><small>Sem óculos: mova o celular ou arraste o dedo.</small></button>
         <h3>Na tela</h3>
@@ -45,7 +45,8 @@
       <details><summary>Como usar a VR Box</summary><ol>
         <li>Toque em <b>Óculos VR Box</b>. A tela fica cheia e deitada.</li>
         <li>Encaixe o celular com a linha do meio alinhada à divisória das lentes.</li>
-        <li><b>Um toque</b> (ou o botão da caixa) passa para o próximo material da mesma categoria; <b>dois toques</b> centralizam a bancada.</li>
+        <li>Na frente da bancada há um <b>painel de botões</b>. Mire o <b>ponto branco</b> do centro da visão num botão e <b>segure o olhar</b> até o círculo laranja fechar: o botão é acionado sem tirar o celular dos óculos. Dá para trocar o material (◀ ▶), pular de <b>categoria</b>, girar, ver em <b>tamanho real</b>, centralizar e sair.</li>
+        <li>O botão da caixa (um toque na tela) aciona na hora o botão mirado; <b>dois toques</b> fora do painel centralizam a bancada.</li>
         <li>Use por poucos minutos; se sentir enjoo, tire os óculos.</li></ol></details>
       <details><summary>Requisitos e privacidade</summary><ul>
         <li>RA com rastreamento: Chrome no Android com “Google Play Services para RA”.</li>
@@ -68,7 +69,7 @@
 <script src="../contador.js?v=1" defer></script>
 <script src="../auth.js?v=8"></script>
 <script src="geptec-kit.js?v=20261211b"></script>
-<script src="acervo.js?v=20261211"></script>
-<script type="module" src="js/ra-pagina.js?v=20261211"></script>
+<script src="acervo.js?v=20261215"></script>
+<script type="module" src="js/ra-pagina.js?v=20261215"></script>
 </body>
 </html>

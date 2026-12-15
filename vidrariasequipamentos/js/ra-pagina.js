@@ -1,7 +1,7 @@
 /* LABQUIM · página de RA e RV (ra.html?m=<id>) — é o endereço que o QR Code dos cartões abre. */
-import { Visor, suporta3D } from "./visor3d.js?v=20261211";
-import { suportaXR, iniciarWebXR, iniciarRV } from "./rarv.js?v=20261211";
-import { qrSvg, enderecoMaterial } from "./marcador.js?v=20261211";
+import { Visor, suporta3D } from "./visor3d.js?v=20261215";
+import { suportaXR, iniciarWebXR, iniciarRV } from "./rarv.js?v=20261215";
+import { qrSvg, enderecoMaterial } from "./marcador.js?v=20261215";
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -58,7 +58,7 @@ $("#mCam").onclick = async () => {
   } catch (e) { erro("Não foi possível abrir a câmera: " + (e.name === "NotAllowedError" ? "permissão negada." : e.message)); }
 };
 $("#mCartao").onclick = async () => {
-  try { pararCamera(); const { abrirLeitor } = await import("./marcador.js?v=20261211"); await abrirLeitor(); }
+  try { pararCamera(); const { abrirLeitor } = await import("./marcador.js?v=20261215"); await abrirLeitor(); }
   catch (e) { erro("Não foi possível abrir o leitor de cartões: " + e.message); }
 };
 
@@ -89,16 +89,16 @@ $("#mXR").onclick = async () => {
 };
 suportaXR("immersive-vr").then(ok => {
   $("#mVR").disabled = !ok;
-  $("#tVR").textContent = ok ? "Para visores com navegador (Quest, Pico…). O gatilho passa para o próximo material." : "Este navegador não oferece RV imersiva. Use o modo VR Box.";
+  $("#tVR").textContent = ok ? "Para visores com navegador (Quest, Pico…). Mire os botões com o olhar ou use o gatilho." : "Este navegador não oferece RV imersiva. Use o modo VR Box.";
 });
 
-// RV: percorre os materiais da mesma categoria
+// RV: começa no material escolhido; o menu pelo olhar percorre todos (e pula de categoria em categoria)
 let sessaoRV = null;
 const abrirRV = tipo => {
   if (sessaoRV || !tem3D) return;
   pararCamera();
   if (visor) visor.renderer.setAnimationLoop(null);
-  const lista = ACERVO.filter(m => m.categoria === mat().categoria).map(m => m.id);
+  const lista = ACERVO.map(m => m.id);
   sessaoRV = iniciarRV(lista, id, tipo, ultimo => {
     sessaoRV = null; if (visor) visor.renderer.setAnimationLoop(visor.quadro);
     if (ultimo && ultimo !== id) { id = ultimo; carregar(); }

@@ -6,7 +6,7 @@
 import * as THREE from "three";
 import { OrbitControls } from "../lib/three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "../lib/three/addons/environments/RoomEnvironment.js";
-import { construir, medidaTxt } from "./modelos3d.js?v=20261211";
+import { construir, medidaTxt } from "./modelos3d.js?v=20261215";
 
 export function suporta3D(){
   try { const c = document.createElement("canvas"); return !!(window.WebGLRenderingContext && (c.getContext("webgl2") || c.getContext("webgl"))); }
@@ -28,6 +28,23 @@ export function sombra(raio){
   c.fillStyle = gr; c.fillRect(0, 0, 128, 128);
   const m = new THREE.Mesh(new THREE.PlaneGeometry(raio * 2, raio * 2), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(cv), transparent: true, depthWrite: false }));
   m.rotation.x = -Math.PI / 2; m.position.y = 0.0005; m.userData.sombra = true;
+  return m;
+}
+
+/* placa com a logo do GEPTEC (fundo branco arredondado), "largura" em unidades da cena.
+   A imagem carrega depois; até lá a placa aparece só branca. */
+const LOGO_URL = new URL("../geptec-horizontal.png", import.meta.url).href;
+export function placaLogo(largura){
+  const W = 1024, H = 480, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+  const c = cv.getContext("2d"), tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
+  const fundo = () => {
+    c.clearRect(0, 0, W, H); c.fillStyle = "#ffffff"; c.beginPath(); c.roundRect(6, 6, W - 12, H - 12, 48); c.fill();
+    c.lineWidth = 10; c.strokeStyle = "#0e9f8e"; c.stroke();
+  };
+  fundo();
+  const img = new Image(); img.onload = () => { fundo(); const w = W - 120, h = w * img.height / img.width; c.drawImage(img, 60, (H - h) / 2, w, h); tex.needsUpdate = true; }; img.src = LOGO_URL;
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(largura, largura * H / W), new THREE.MeshBasicMaterial({ map: tex, transparent: true, side: THREE.DoubleSide, toneMapped: false }));
+  m.name = "logoGEPTEC";
   return m;
 }
 
