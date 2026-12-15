@@ -256,6 +256,7 @@ const GEOMOL = {
 <tr><td>Câmera sobreposta</td><td>Câmera e permissão (não é RA com rastreamento; a tela avisa)</td><td>Usar o 3D</td></tr>
 <tr><td>RV com óculos de celular (VR Box, Cardboard)</td><td>Giroscópio, HTTPS; no iPhone, permissão de movimento</td><td>Molécula gira sozinha e com o dedo</td></tr>
 <tr><td>Menu pelo olhar na RV (mira no centro da visão; segurar o olhar 1,2 s aciona o botão)</td><td>Nada além da RV; o botão da caixa / o gatilho aciona na hora</td><td>Sem óculos: tocar direto no botão; teclado (setas, A, P, L, I, G, R)</td></tr>
+<tr><td>Logo do GEPTEC ao fundo da RV (placa acima e atrás da molécula)</td><td>—</td><td>—</td></tr>
 <tr><td>Ficha da molécula na RV (à direita: AXE, ligantes e pares, geometrias, ângulos ideal × real, polaridade)</td><td>—</td><td>Pode ser escondida pelo menu</td></tr>
 <tr><td>RV em visor (WebXR immersive-vr)</td><td>Meta Quest, Pico…</td><td>Botão desativado</td></tr>
 <tr><td>Cartões com marcador / QR</td><td>Câmera do celular</td><td>—</td></tr>
@@ -269,7 +270,7 @@ const GEOMOL = {
     api: [["geomol.php", "eu, nivel, evento, historico, tentativa, ranking, ranking_publico, turmas, turma_criar/editar/entrar/sair/excluir, turma_alunos, turma_remover_aluno, atividades, atividade, atividade_salvar/excluir, painel, relatorio_csv, professor_solicitar, admin_professores, admin_professor_decidir, conta_atualizar, senha_trocar, meus_dados"], ["geomol-sala.php", "criar, entrar, equipes_auto, iniciar, estado, responder, pausar, retomar, revelar, proxima, remover, sair, encerrar, excluir, minhas"]],
     tabelas: ["geomol_perfil", "geomol_xp_dia", "geomol_professores", "geomol_turmas", "geomol_turma_alunos", "geomol_atividades", "geomol_tentativas", "geomol_salas", "geomol_sala_part", "geomol_sala_resp", "progresso", "autoavaliacoes"] },
   lgpd: LGPD_COMUNS.concat(["O professor só vê estudantes das turmas dele e quem entrou nas salas que ele criou.", "Ranking e nome na sala dependem de autorização do estudante.", "“Baixar meus dados” no Meu espaço."]),
-  historico: [["1.2", "15/12/2026", "RV: menu pelo olhar (mira + tempo de olhar) para trocar a molécula e ligar/desligar pares isolados, ângulos, poliedros, rótulos e giro sem tirar o celular dos óculos; ficha da molécula dentro da RV."]],
+  historico: [["1.2", "15/12/2026", "RV: menu pelo olhar (mira + tempo de olhar) para trocar a molécula e ligar/desligar pares isolados, ângulos, poliedros, rótulos e giro sem tirar o celular dos óculos; ficha da molécula dentro da RV."], ["1.3", "15/12/2026", "Logo do GEPTEC ao fundo da RV, acima e atrás da molécula."]],
   testes: ["3.005 verificações automáticas dos dados (scripts/testar.mjs).", "Botões de RA/RV testados sem suporte: aparecem desativados com o motivo."],
   riscos: [["Aparelho sem ARCore", "Quick Look, câmera sobreposta ou 3D."], ["Enjoo na RV", "Sessões curtas; trocar por tela inteira."], ["Erro científico", "Fontes (Atkins & Jones, CRC, NIST) e revisão de um professor antes do uso com turmas."]],
   melhorias: ["Modo offline (PWA) para escolas sem internet.", "Mais moléculas orgânicas.", "Relatório por habilidade AXE no painel."],

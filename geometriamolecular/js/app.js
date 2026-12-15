@@ -78,7 +78,7 @@ const ROTAS = {
   inicio: () => ({ montar: montarInicio }),
   sobre: () => ({ montar: montarSobre }),
   ra: () => import("./ra.js?v=20261210h"),
-  rv: () => import("./rv.js?v=20261211a"),
+  rv: () => import("./rv.js?v=20261215a"),
   cartoes: () => import("./cartoes.js?v=20261210g"),
   "cartoes-ra": () => import("./cartoesra.js?v=20261210h"),
   laboratorio: () => import("./lab.js"),

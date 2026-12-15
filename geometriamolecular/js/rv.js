@@ -224,6 +224,19 @@ function iniciarRV(lista, molInicial, modo, aoSair){
     m.position.set(0, -1.75, -6); mundo.add(m); return m;
   })();
 
+  /* ---------- logo do GEPTEC ao fundo, acima e atrás da molécula ---------- */
+  const logo = (() => {
+    const p = painelCanvas(1024, 480), g = p.g;
+    const fundo = () => { g.clearRect(0, 0, 1024, 480); retRedondo(g, 6, 6, 1012, 468, 48); g.fillStyle = "#ffffff"; g.fill(); g.lineWidth = 10; g.strokeStyle = "#8338EC"; g.stroke(); p.tex.needsUpdate = true; };
+    fundo();
+    const img = new Image();
+    img.onload = () => { fundo(); const w = 904, h = w * img.height / img.width; g.drawImage(img, 60, (480 - h) / 2, w, h); p.tex.needsUpdate = true; };
+    img.src = new URL("../geptec-horizontal.png", import.meta.url).href;
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 4.6 * 480 / 1024), new THREE.MeshBasicMaterial({ map: p.tex, transparent: true }));
+    m.position.set(0, 5.3, -15); m.lookAt(0, 0, 0); mundo.add(m);
+    return { p };
+  })();
+
   /* ---------- ficha da molécula (à direita) ---------- */
   const fp = painelCanvas(1024, 900);
   const ficha = new THREE.Mesh(new THREE.PlaneGeometry(4.4, 3.87), new THREE.MeshBasicMaterial({ map: fp.tex, transparent: true }));
@@ -421,7 +434,7 @@ function iniciarRV(lista, molInicial, modo, aoSair){
     if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
     else if (document.webkitFullscreenElement && document.webkitExitFullscreen) document.webkitExitFullscreen();
     renderer.setAnimationLoop(null);
-    B.forEach(b => b.p.tex.dispose()); fp.tex.dispose();
+    B.forEach(b => b.p.tex.dispose()); fp.tex.dispose(); logo.p.tex.dispose();
     renderer.dispose();
     ov.remove();
     aoSair(mol);
