@@ -515,11 +515,27 @@ export const CONSTRUTORES = {
   "jaleco": jaleco, "banho-maria": banhoMaria, "microscopio": microscopio
 };
 export const temModelo = id => id in CONSTRUTORES;
+/* material sem modelo próprio (criado pelo administrador): a foto numa placa em pé sobre uma base,
+   na altura real informada no editor (padrão 20 cm) */
+function placaFoto(id){
+  const m = (window.LABQUIM_ACERVO || []).find(x => x.id === id) || {};
+  const h = Math.min(3, Math.max(0.02, (+m.altura_cm || 20) / 100));
+  const g = grupo();
+  const mat = new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide, transparent: true });
+  const placa = new THREE.Mesh(new THREE.PlaneGeometry(h, h), mat); placa.position.y = h / 2 + h * 0.03; g.add(placa);
+  const base = new THREE.Mesh(new THREE.CylinderGeometry(h * 0.32, h * 0.36, h * 0.03, 40), new THREE.MeshStandardMaterial({ color: 0x2c3646, roughness: 0.6 }));
+  base.position.y = h * 0.015; g.add(base);
+  if (m.imagem) new THREE.TextureLoader().load(encodeURI(new URL(m.imagem, location.href).href), t => {
+    t.colorSpace = THREE.SRGBColorSpace; mat.map = t; mat.needsUpdate = true;
+    const a = t.image.width / t.image.height || 1; placa.scale.x = a;
+  });
+  return g;
+}
 
 /* Constrói o material em tamanho real: base em y = 0, centrado em x/z. */
 export function construir(id){
-  const f = CONSTRUTORES[id]; if (!f) return null;
-  const interno = f();
+  const f = CONSTRUTORES[id];
+  const interno = f ? f() : placaFoto(id);
   const caixaB = new THREE.Box3().setFromObject(interno);
   const c = caixaB.getCenter(new V3());
   interno.position.x -= c.x; interno.position.z -= c.z; interno.position.y -= caixaB.min.y;

@@ -8,12 +8,13 @@
    cresce no fim: não reordene, ou os cartões já impressos passam a mostrar outro material.
    ========================================================= */
 import * as THREE from "three";
-import { construir, medidaTxt } from "./modelos3d.js?v=20261215";
-import { luzes, placaLogo } from "./visor3d.js?v=20261215";
+import { construir, medidaTxt } from "./modelos3d.js?v=20261215b";
+import { luzes, placaLogo } from "./visor3d.js?v=20261215b";
 import qrcode from "../lib/qrcode/qrcode.js";
 
 const ACERVO = () => window.LABQUIM_ACERVO;
-export const marcadorDe = id => ACERVO().findIndex(m => m.id === id);
+export const marcadorDe = id => { const L = ACERVO(), k = L.findIndex(m => m.id === id); return k < 0 ? -1 : (L[k].marcador ?? k); };
+const doMarcador = n => ACERVO().find((m, k) => (m.marcador ?? k) === n);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 const MM = 300 / 25.4, LARG = 105, ALT = 148, LADO_MM = 62;
@@ -152,7 +153,7 @@ export async function abrirLeitor({ aoVer } = {}){
     }
     function ancora(n){
       if (ancoras.has(n)) return ancoras.get(n);
-      const mat = ACERVO()[n]; if (!mat) return null;
+      const mat = doMarcador(n); if (!mat) return null;
       const raiz = new THREE.Group(); raiz.matrixAutoUpdate = false; raiz.visible = false;
       const pe = new THREE.Group(); pe.rotation.x = Math.PI / 2; // y do modelo → para fora do cartão
       const giro = new THREE.Group(); pe.add(giro); raiz.add(pe);

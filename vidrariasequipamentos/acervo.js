@@ -523,42 +523,59 @@ const byId = id => ACERVO.find(m => m.id === id);
 window.LABQUIM_ACERVO = ACERVO; window.LABQUIM_CATS = CATS;
 
 /* ---------- edições do administrador (api/labquim-conteudo.php) ----------
-   O acervo acima é o ORIGINAL. As edições (textos e imagens) ficam no servidor e são aplicadas por cima,
-   no próprio objeto de cada material. Primeiro vale a cópia guardada no aparelho (abre sem esperar a rede);
-   quando chega a versão do servidor e ela é diferente, as páginas recebem o evento "labquim:conteudo" e redesenham. */
+   O acervo acima é o ORIGINAL. O servidor guarda { materiais: { <id>: campos editados }, novos: [materiais criados] }.
+   As edições são aplicadas por cima de cada material; os criados entram no fim da lista.
+   Cada material tem um número de marcador fixo (cartão de RA): os originais usam a posição na lista;
+   os criados guardam o seu, e um criado que foi excluído continua reservando o número (removido: true).
+   Primeiro vale a cópia guardada no aparelho; quando chega a versão do servidor e ela é diferente,
+   as páginas recebem o evento "labquim:conteudo" e redesenham. */
 (function(){
   const CAMPOS = ["nome","categoria","resumo","descricao","funcao","caracteristicas","cuidados","aquece","graduacao","precisao","curiosidade","imagem","img2d"];
+  ACERVO.forEach((m, k) => { m.marcador = k; });
+  const BASE_N = ACERVO.length;
   const ORIGINAL = JSON.parse(JSON.stringify(ACERVO));
   const API = new URL("../api/labquim-conteudo.php", document.currentScript ? document.currentScript.src : location.href).href;
-  const CACHE = "labquim_edicoes_v1";
-  let mapa = {};
+  const CACHE = "labquim_edicoes_v2";
+  let dados = { materiais: {}, novos: [] };
+  const limpar = d => ({ materiais: d && typeof d.materiais === "object" && !Array.isArray(d.materiais) ? d.materiais : {}, novos: Array.isArray(d && d.novos) ? d.novos : [] });
   function aplicar(novo){
-    mapa = novo && typeof novo === "object" ? novo : {};
+    dados = limpar(novo);
+    ACERVO.length = BASE_N;
     ACERVO.forEach((m, k) => {
       const o = ORIGINAL[k];
       CAMPOS.forEach(c => { if (c in o) m[c] = JSON.parse(JSON.stringify(o[c])); else delete m[c]; });
-      const e = mapa[m.id]; if (!e) return;
+      const e = dados.materiais[m.id]; if (!e) return;
       CAMPOS.forEach(c => {
         if (e[c] === undefined || e[c] === "" || (Array.isArray(e[c]) && !e[c].length)) return;
         if (c === "categoria" && !CATS[e[c]]) return;
         m[c] = e[c];
       });
     });
+    dados.novos.forEach(n => {
+      if (!n || n.removido || !n.id || !n.nome || ACERVO.some(m => m.id === n.id)) return;
+      ACERVO.push({ imagem: "sem-foto.svg", aquece: "Não se aplica", graduacao: "Não", precisao: "—", resumo: "", descricao: "", funcao: "", curiosidade: "",
+        caracteristicas: [], cuidados: [], ...JSON.parse(JSON.stringify(n)), categoria: CATS[n.categoria] ? n.categoria : "Outros Materiais", novo: true, criado: true });
+    });
   }
   try { aplicar(JSON.parse(localStorage.getItem(CACHE) || "{}")); } catch (e) { aplicar({}); }
   const avisar = () => document.dispatchEvent(new CustomEvent("labquim:conteudo"));
+  const guardar = () => { try { localStorage.setItem(CACHE, JSON.stringify(dados)); } catch (e) {} };
   const pronto = fetch(API, { credentials: "same-origin", cache: "no-store" }).then(r => r.ok ? r.json() : null).then(j => {
     if (!j || String(j.success) !== "true") return;
-    const novo = j.materiais || {};
-    if (JSON.stringify(novo) !== JSON.stringify(mapa)) { aplicar(novo); try { localStorage.setItem(CACHE, JSON.stringify(novo)); } catch (e) {} avisar(); }
+    const novo = limpar(j);
+    if (JSON.stringify(novo) !== JSON.stringify(dados)) { aplicar(novo); guardar(); avisar(); }
   }).catch(() => {});
   async function salvar(novo){
-    const r = await fetch(API, { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify(novo === null ? { restaurar: true } : { materiais: novo }) });
+    const r = await fetch(API, { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify(novo === null ? { restaurar: true } : limpar(novo)) });
     const j = await r.json().catch(() => ({}));
     if (!r.ok || String(j.success) !== "true") throw new Error(j.message || "Não foi possível salvar.");
-    aplicar(j.materiais || {}); try { localStorage.setItem(CACHE, JSON.stringify(mapa)); } catch (e) {}
-    avisar();
-    return mapa;
+    aplicar(j); guardar(); avisar();
+    return dados;
   }
-  window.LABQUIM_EDICOES = { CAMPOS, ORIGINAL, pronto, salvar, mapa: () => JSON.parse(JSON.stringify(mapa)), original: id => ORIGINAL.find(m => m.id === id) };
+  /* próximo número de marcador livre (o dicionário dos cartões tem 250) */
+  const proximoMarcador = () => Math.max(BASE_N - 1, ...dados.novos.map(n => +n.marcador || 0)) + 1;
+  window.LABQUIM_EDICOES = { CAMPOS, ORIGINAL, pronto, salvar, proximoMarcador,
+    dados: () => JSON.parse(JSON.stringify(dados)),
+    original: id => ORIGINAL.find(m => m.id === id),
+    criado: id => dados.novos.find(n => n.id === id && !n.removido) };
 })();

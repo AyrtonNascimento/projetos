@@ -3,6 +3,8 @@
    Botão "✏️ Editar" na ficha do material: muda textos, categoria, propriedades, a foto principal e a
    imagem 2D. As fotos novas são reduzidas no navegador e enviadas para api/geptec-foto.php; as edições
    vão para api/labquim-conteudo.php e valem para todos. "Restaurar original" desfaz só este material.
+   abrirEditorLabquim(null) cria um material novo (ganha um número de marcador fixo para o cartão de RA);
+   um material criado pode ser excluído.
    ========================================================= */
 (function(){
   const E = () => window.LABQUIM_EDICOES;
@@ -62,23 +64,26 @@
   window.abrirEditorLabquim = function(id){
     if (!E()) return;
     garantirCss();
-    const m = window.LABQUIM_ACERVO.find(x => x.id === id), o = E().original(id); if (!m || !o) return;
-    const CATS = window.LABQUIM_CATS;
+    const CATS = window.LABQUIM_CATS, criando = !id, criado = !criando && !!E().criado(id);
+    const m = criando ? { nome: "", categoria: Object.keys(CATS)[0], aquece: "Não se aplica", graduacao: "Não" } : window.LABQUIM_ACERVO.find(x => x.id === id);
+    const o = criando || criado ? {} : E().original(id); if (!m || !o) return;
+    const base = !criando && !criado;
     const val = c => Array.isArray(m[c]) ? m[c].join("\n") : (m[c] ?? "");
-    const mud = c => JSON.stringify(m[c] ?? "") !== JSON.stringify(o[c] ?? "") ? `<span class="ed-mud">editado</span>` : "";
+    const mud = c => base && JSON.stringify(m[c] ?? "") !== JSON.stringify(o[c] ?? "") ? `<span class="ed-mud">editado</span>` : "";
     const campo = ([c, rot, tipo, cls]) => `<label class="${cls || ""}">${rot}${mud(c)}${tipo === "input"
       ? `<input data-c="${c}" value="${esc(val(c))}">` : `<textarea data-c="${c}" ${tipo === "lista" ? 'data-lista="1"' : ""}>${esc(val(c))}</textarea>`}</label>`;
     const sel = (c, rot, opcoes) => { const v = m[c] ?? ""; const ops = opcoes.includes(v) || v === "" ? opcoes : [v, ...opcoes];
       return `<label>${rot}${mud(c)}<select data-c="${c}">${ops.map(x => `<option ${x === v ? "selected" : ""}>${esc(x)}</option>`).join("")}</select></label>`; };
     const imgCampo = (c, rot, dica) => `<label class="tudo">${rot}${mud(c)} <small class="d">${dica}</small>
-      <div class="ed-img"><img data-prev="${c}" src="${esc(encodeURI(m[c] || o[c] || ""))}" alt="">
+      <div class="ed-img"><img data-prev="${c}" src="${esc(encodeURI(m[c] || o[c] || "sem-foto.svg"))}" alt="">
         <div class="b"><span><button type="button" class="ed-bt" data-trocar="${c}">📷 Trocar imagem</button>
-          <button type="button" class="ed-bt" data-orig="${c}">↩️ Usar a original</button></span>
+          ${base ? `<button type="button" class="ed-bt" data-orig="${c}">↩️ Usar a original</button>` : ""}</span>
           <input type="file" accept="image/jpeg,image/png,image/webp" data-arq="${c}" hidden><small class="d" data-info="${c}"></small></div></div></label>`;
     const ov = document.createElement("div");
-    ov.className = "ed-ov"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.setAttribute("aria-label", "Editar " + m.nome);
+    ov.className = "ed-ov"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.setAttribute("aria-label", criando ? "Novo material" : "Editar " + m.nome);
     ov.innerHTML = `<form class="ed-box">
-      <h2>✏️ Editar material</h2><p class="sub">${esc(o.nome)} · as mudanças valem para todos os alunos. Só o administrador vê este botão.</p>
+      <h2>${criando ? "➕ Novo material" : "✏️ Editar material"}</h2><p class="sub">${criando ? "Preencha pelo menos o nome. O material entra no acervo, na RA, na RV e nos cartões QR para todos os alunos."
+        : esc(base ? o.nome : m.nome) + " · as mudanças valem para todos os alunos. Só o administrador vê este botão."}</p>
       <div class="ed-grid">
         ${campo(TXT[0])}
         <label>Categoria${mud("categoria")}<select data-c="categoria">${Object.keys(CATS).map(k => `<option ${k === m.categoria ? "selected" : ""}>${esc(k)}</option>`).join("")}</select></label>
@@ -86,9 +91,11 @@
         ${imgCampo("img2d", "Imagem da aba Visão 2D", "desenho ou esquema")}
         ${TXT.slice(1).map(campo).join("")}
         ${sel("aquece", "Vai ao aquecimento?", OPC.aquece)}${sel("graduacao", "Tem graduação?", OPC.graduacao)}
+        ${base ? "" : `<label>Altura real (cm) <small class="d">tamanho real 1:1 na RA e na RV</small><input type="number" min="1" max="300" data-alt value="${esc(m.altura_cm ?? 20)}"></label>`}
       </div>
       <div class="ed-pe"><button type="submit" class="ed-bt pri">💾 Salvar</button><button type="button" class="ed-bt" data-x="cancelar">Cancelar</button>
-        <span class="sp"></span><button type="button" class="ed-bt per" data-x="restaurar">↩️ Restaurar original deste material</button></div>
+        <span class="sp"></span>${base ? `<button type="button" class="ed-bt per" data-x="restaurar">↩️ Restaurar original deste material</button>`
+          : criado ? `<button type="button" class="ed-bt per" data-x="excluir">🗑️ Excluir material</button>` : ""}</div>
       <p class="ed-msg" role="status" aria-live="polite"></p></form>`;
     document.body.appendChild(ov);
     const msg = (t, tipo = "") => { const p = ov.querySelector(".ed-msg"); p.textContent = t; p.className = "ed-msg " + tipo; };
@@ -104,8 +111,14 @@
       if (t.dataset.x === "cancelar") fechar();
       if (t.dataset.x === "restaurar") {
         if (!confirm(`Voltar "${o.nome}" ao texto e às imagens originais?`)) return;
-        const novo = E().mapa(); delete novo[id];
+        const novo = E().dados(); delete novo.materiais[id];
         try { await E().salvar(novo); fechar(); avisarOk("Material restaurado ao original."); } catch (err) { msg(err.message, "erro"); }
+      }
+      if (t.dataset.x === "excluir") {
+        if (!confirm(`Excluir "${m.nome}" do acervo? Os cartões QR impressos dele deixam de funcionar.`)) return;
+        const novo = E().dados(), n = novo.novos.find(x => x.id === id);
+        Object.keys(n).forEach(k => { if (k !== "id" && k !== "marcador") delete n[k]; }); n.removido = true;
+        try { await E().salvar(novo); fechar(); window.fecharModal?.(); avisarOk("Material excluído."); } catch (err) { msg(err.message, "erro"); }
       }
     });
     ov.addEventListener("change", async e => {
@@ -121,14 +134,28 @@
       const ed = {};
       ov.querySelectorAll("[data-c]").forEach(x => {
         const c = x.dataset.c, v = x.dataset.lista ? x.value.split("\n").map(s => s.trim()).filter(Boolean) : x.value.trim();
-        if (JSON.stringify(v) !== JSON.stringify(o[c] ?? (x.dataset.lista ? [] : ""))) ed[c] = v;
+        if (!base ? (Array.isArray(v) ? v.length : v !== "") : JSON.stringify(v) !== JSON.stringify(o[c] ?? (x.dataset.lista ? [] : ""))) ed[c] = v;
       });
       ["imagem", "img2d"].forEach(c => { if (img[c] && img[c] !== (o[c] ?? "")) ed[c] = img[c]; });
-      if (!ed.nome && ov.querySelector('[data-c="nome"]').value.trim() === "") return msg("O nome não pode ficar vazio.", "erro");
-      const novo = E().mapa();
-      if (Object.keys(ed).length) novo[id] = ed; else delete novo[id];
+      if (ov.querySelector('[data-c="nome"]').value.trim() === "") return msg("O nome não pode ficar vazio.", "erro");
+      const novo = E().dados();
+      let alvo = id;
+      if (base) { if (Object.keys(ed).length) novo.materiais[id] = ed; else delete novo.materiais[id]; }
+      else {
+        const alt = +ov.querySelector("[data-alt]").value; if (alt >= 1 && alt <= 300) ed.altura_cm = Math.round(alt);
+        if (criando) {
+          const usados = new Set([...E().ORIGINAL.map(x => x.id), ...novo.novos.map(x => x.id)]);
+          const raiz = (ed.nome.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "material").slice(0, 34);
+          alvo = raiz; for (let k = 2; usados.has(alvo); k++) alvo = raiz + "-" + k;
+          novo.novos.push({ id: alvo, marcador: E().proximoMarcador(), ...ed });
+        } else {
+          const k = novo.novos.findIndex(x => x.id === id);
+          novo.novos[k] = { id, marcador: novo.novos[k].marcador, ...ed };
+        }
+      }
       const b = ov.querySelector("[type=submit]"); b.disabled = true; msg("Salvando…");
-      try { await E().salvar(novo); fechar(); avisarOk("Material salvo. Todos já veem a versão nova."); }
+      try { await E().salvar(novo); fechar(); avisarOk(criando ? "Material criado. Ele já aparece no acervo, na RA e nos cartões QR." : "Material salvo. Todos já veem a versão nova.");
+        if (criando) window.abrirMaterial?.(alvo); }
       catch (err) { msg(err.message, "erro"); b.disabled = false; }
     });
     ov.querySelector('[data-c="nome"]').focus();

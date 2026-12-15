@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<link rel="stylesheet" href="rarv.css?v=20261215">
+<link rel="stylesheet" href="rarv.css?v=20261215b">
 <script type="importmap">{ "imports": { "three": "./lib/three/three.module.min.js" } }</script>
 <style>
 :root{
@@ -509,6 +509,7 @@ footer{border-top:2px solid var(--ink);background:#fff;padding:1.2rem;text-align
       <div class="rarv-faixa">
         <a class="btn btn-sm btn-primary" href="ra.html"><i class="fa-solid fa-vr-cardboard"></i> Ver em RA e RV</a>
         <a class="btn btn-sm" href="cartoes.html"><i class="fa-solid fa-qrcode"></i> Cartões QR para imprimir</a>
+        <button class="btn btn-sm lq-ed" type="button" onclick="abrirEditorLabquim(null)">➕ Novo material</button>
         <span>Todos os materiais têm modelo 3D em tamanho real.</span>
       </div>
     </div>
@@ -591,9 +592,9 @@ footer{border-top:2px solid var(--ink);background:#fff;padding:1.2rem;text-align
 <script src="../contador.js?v=1" defer></script>
 <script src="../compartilhar.js?v=1" defer></script>
 <script src="../auth.js?v=8"></script>
-<script src="js/editor.js?v=20261215" defer></script>
+<script src="js/editor.js?v=20261215b" defer></script>
 <script src="geptec-kit.js?v=20261211b"></script>
-<script src="acervo.js?v=20261215"></script>
+<script src="acervo.js?v=20261215b"></script>
 <script>
 /* =========================================================
    DADOS
@@ -858,7 +859,7 @@ function fechar3D(){ if (visor3d){ visor3d.destruir(); visor3d = null; } }
 async function abrir3D(id){
   fechar3D();
   try {
-    const { Visor, suporta3D } = await import("./js/visor3d.js?v=20261215");
+    const { Visor, suporta3D } = await import("./js/visor3d.js?v=20261215b");
     const palco = $("#v3dPalco"); if (!palco || !atual || atual.id !== id) return;
     if (!suporta3D()) { palco.innerHTML = '<span class="carregando">Este aparelho não exibe 3D (WebGL). Veja as fotos na Ficha.</span>'; return; }
     palco.innerHTML = ""; visor3d = new Visor(palco); visor3d.mostrar(id);
@@ -1783,7 +1784,7 @@ async function retomarSala(){
    ========================================================= */
 /* o administrador editou o acervo (ou chegou a versão do servidor): redesenha o que está na tela */
 document.addEventListener("labquim:conteudo", () => {
-  renderChips(); renderGrid();
+  renderChips(); renderGrid(); $("#statItens").textContent = ACERVO.length;
   if (atual && $("#overlay").classList.contains("open")) {
     $("#mTitulo").textContent = atual.nome; $("#mCat").textContent = atual.categoria;
     $("#mCat").style.background = (CATS[atual.categoria] || {}).claro || "#fff";

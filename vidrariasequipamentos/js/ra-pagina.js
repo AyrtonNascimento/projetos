@@ -1,7 +1,7 @@
 /* LABQUIM · página de RA e RV (ra.html?m=<id>) — é o endereço que o QR Code dos cartões abre. */
-import { Visor, suporta3D } from "./visor3d.js?v=20261215";
-import { suportaXR, iniciarWebXR, iniciarRV } from "./rarv.js?v=20261215";
-import { qrSvg, enderecoMaterial } from "./marcador.js?v=20261215";
+import { Visor, suporta3D } from "./visor3d.js?v=20261215b";
+import { suportaXR, iniciarWebXR, iniciarRV } from "./rarv.js?v=20261215b";
+import { qrSvg, enderecoMaterial } from "./marcador.js?v=20261215b";
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -11,14 +11,15 @@ let id = ACERVO.some(m => m.id === params.get("m")) ? params.get("m") : "bequer"
 const mat = () => ACERVO.find(m => m.id === id);
 
 // seletor agrupado por categoria
-$("#sel").innerHTML = Object.keys(CATS).map(c => `<optgroup label="${esc(c)}">${ACERVO.filter(m => m.categoria === c).map(m => `<option value="${m.id}">${esc(m.nome)}${m.novo ? " ✨" : ""}</option>`).join("")}</optgroup>`).join("");
+const listarSel = () => $("#sel").innerHTML = Object.keys(CATS).map(c => `<optgroup label="${esc(c)}">${ACERVO.filter(m => m.categoria === c).map(m => `<option value="${m.id}">${esc(m.nome)}${m.novo ? " ✨" : ""}</option>`).join("")}</optgroup>`).join("");
+listarSel();
 
 const tem3D = suporta3D();
 const visor = tem3D ? new Visor($("#visor")) : null;
 if (!tem3D) $("#visor").innerHTML = `<p style="padding:1rem">Este aparelho não exibe gráficos 3D (WebGL). Veja a ficha com fotos em <a href="index.html?m=${id}">Explorar</a>.</p>`;
 const modo = (txt, cls = "") => { $("#modoAtual").innerHTML = `Modo atual: <b>${txt}</b>`; $("#modoAtual").className = "modo-atual " + cls; };
 
-document.addEventListener("labquim:conteudo", () => carregar());
+document.addEventListener("labquim:conteudo", () => { listarSel(); if (!ACERVO.some(m => m.id === id)) id = ACERVO[0].id; $("#sel").value = id; carregar(); });
 function carregar(){
   const m = mat(), c = CATS[m.categoria];
   $("#sel").value = id;
@@ -59,7 +60,7 @@ $("#mCam").onclick = async () => {
   } catch (e) { erro("Não foi possível abrir a câmera: " + (e.name === "NotAllowedError" ? "permissão negada." : e.message)); }
 };
 $("#mCartao").onclick = async () => {
-  try { pararCamera(); const { abrirLeitor } = await import("./marcador.js?v=20261215"); await abrirLeitor(); }
+  try { pararCamera(); const { abrirLeitor } = await import("./marcador.js?v=20261215b"); await abrirLeitor(); }
   catch (e) { erro("Não foi possível abrir o leitor de cartões: " + e.message); }
 };
 
@@ -123,7 +124,7 @@ if (window.GEPTEC) GEPTEC.init({
     rotuloBotao: "Como funciona", oQue: "como a RA e a RV funcionam", lembrar: "labquim_rarv_ok",
     blocos: [
       { t: "📱 RA", html: "<ul><li><b>Com rastreamento</b> (Android) ou <b>Quick Look</b> (iPhone): o material fica na mesa, em <b>tamanho real</b>.</li><li><b>Câmera sobreposta</b>: funciona em quase todo celular, sem prender à mesa.</li><li><b>Cartão impresso</b>: aponte para o quadrado do cartão.</li></ul>" },
-      { t: "🥽 RV", html: "<ul><li><b>VR Box</b>: tela dividida e giroscópio.</li><li>Um toque: próximo material. Dois toques: centralizar.</li><li>Use por poucos minutos de cada vez.</li></ul>" },
+      { t: "🥽 RV", html: "<ul><li><b>VR Box</b>: tela dividida e giroscópio.</li><li>Troque o material com os óculos: mire um botão com o ponto branco e segure o olhar (ou toque).</li><li>Use por poucos minutos de cada vez.</li></ul>" },
       { t: "🔳 Cartões QR", wide: true, html: "<p>Na página <b>Cartões QR</b> o professor imprime os cartões. O QR Code abre o material aqui; o quadrado preto faz o material aparecer sobre o cartão.</p>" }
     ],
     botao: "Vamos ver em 3D! 🕶️"
