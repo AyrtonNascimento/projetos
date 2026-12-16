@@ -339,6 +339,17 @@ body.prova.protegido .cortina{display:grid}
     <div class="row fim"><button class="btn pri grande" type="button" id="alOk">Voltar ao jogo</button></div>
   </div>
 </div>
+<div class="modal" id="modalSair" hidden role="alertdialog" aria-modal="true" aria-labelledby="saT" aria-describedby="saD">
+  <div class="card">
+    <h2 id="saT">🚪 Sair da partida?</h2>
+    <p class="lead" id="saD">Seu grupo continua jogando e mantém a Aura que já ganhou. Você deixa de contar nas próximas questões.</p>
+    <p class="nota">Enquanto a partida não terminar, dá para voltar ao mesmo grupo com o código <b id="saCod"></b>. Seus alertas de tela continuam valendo.</p>
+    <div class="row fim" style="margin-top:16px">
+      <button class="btn perigo" type="button" id="saSim">Sair da partida</button>
+      <button class="btn pri grande" type="button" id="saNao">Continuar jogando</button>
+    </div>
+  </div>
+</div>
 <div class="toast" id="toast" role="status" hidden></div>
 <div class="modal" id="modalEnvio" hidden role="dialog" aria-modal="true" aria-labelledby="envT">
   <div class="card">
@@ -756,7 +767,7 @@ function restante(s){
 /* ---------------- telas da sala ---------------- */
 function telaSala(){
   const s = S;
-  if (!s){ hero(true); return `<div class="card"><p class="nota">Conectando à sala…</p></div>`; }
+  if (!s){ hero(true); return `<div class="card"><p class="nota">Conectando à sala…</p><div class="row fim"><button class="btn" data-a="sairDaPartida">Voltar ao início</button></div></div>`; }
   hero(true, "Sala " + s.codigo + (s.sou_host ? " · host" : ""));
   if (!s.sou_host && !s.eu && s.estado !== "fim"){ entrada.codigo = s.codigo; return telaEntrar(); }
   if (s.estado === "lobby") return s.sou_host ? lobbyHost(s) : lobbyJogador(s);
@@ -857,7 +868,7 @@ function perguntaJogador(s){
               + (eu.alertas ? `<span class="alerta-selo" title="Alertas de tela">⚠️ ${eu.alertas}</span>` : "");
   const tipoM = !rev ? "" : minha === null ? "vazio" : minha === s.correta ? "certo" : "errado";
   return `<div class="card" style="${tv(g)}">
-    <div class="faixa-grupo"><span>● Grupo ${CORES[g]}${eu.modo === "dupla" ? " · dupla com " + esc(eu.parceiro) : ""}</span><span class="row">${selos}${ajuda}</span></div>
+    <div class="faixa-grupo"><span>● Grupo ${CORES[g]}${eu.modo === "dupla" ? " · dupla com " + esc(eu.parceiro) : ""}</span><span class="row">${selos}${ajuda}<button class="btn mini perigo" data-a="pedirSaida">🚪 Sair</button></span></div>
     ${trilhaHtml(q.nivel)}
     ${qtopoHtml(`Questão ${s.pos + 1}/${s.total}`, q, !rev && s.tempo_limite)}
     ${enunHtml(q)}${ferramentasHtml(q, rev ? (s.mol_todas || q.mol) : q.mol, rev ? s.resolucao : "")}<div class="alts">${alts}</div>${status}
@@ -990,7 +1001,9 @@ setInterval(tick, 500);
 function guardarSala(c){ codigo = c; try { c ? localStorage.setItem("aura_sala", c) : localStorage.removeItem("aura_sala"); } catch(e){} }
 async function atualizar(forcar){
   if (!codigo) return;
-  const r = await api("estado", null, "&codigo=" + encodeURIComponent(codigo) + "&v=" + (forcar || !S ? 0 : S.v));
+  const c = codigo;
+  const r = await api("estado", null, "&codigo=" + encodeURIComponent(c) + "&v=" + (forcar || !S ? 0 : S.v));
+  if (c !== codigo) return;   // saiu da sala enquanto a resposta vinha
   if (!r.ok){
     if (r.status === 404){ pararPolling(); guardarSala(null); S = null; toast("⚠️ " + r.msg); if (tela === "sala") ir("inicio"); }
     else falhasSala++;
@@ -1030,6 +1043,7 @@ function eventosSala(a, s){
     return;
   }
   if (s.estado === "fim" && a.estado !== "fim"){
+    $("modalSair").hidden = true;
     calar(); som("vitoria"); confete(220);
     const lider = s.placar.indexOf(Math.max(...s.placar));
     anunciar("Fim do duelo! " + (Math.max(...s.placar) > 0 ? "Grupo " + CORES[lider] + " na liderança." : ""));
@@ -1132,6 +1146,22 @@ $("envSim").onclick = async () => {
 /* ---------------- ações (cliques) ---------------- */
 function lerDupla(cfg, pref){ const i = $(pref + "Email"); if (i) cfg.parceiro_email = i.value.trim(); }
 function lerCodigo(){ const i = $("eCodigo"); if (i) entrada.codigo = i.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6); }
+/* esquece a sala neste aparelho e volta ao início */
+function largarSala(){
+  pararPolling(); guardarSala(null); S = null; calar();
+  $("modalSair").hidden = true; $("modalAlerta").hidden = true; alertaPendente = null;
+  if (location.search) history.replaceState(null, "", location.pathname);   // senão o ?sala= do link traria de volta ao recarregar
+  ir("inicio");
+}
+/* sai na hora, mesmo com a internet ruim: ninguém fica preso esperando o servidor */
+async function sairDaSala(){
+  const c = codigo;
+  largarSala();
+  const r = await api("sair", { codigo: c });
+  toast(r.ok || r.status === 404 ? "🚪 Você saiu da sala " + c + "." : "⚠️ Você saiu neste aparelho, mas o servidor não confirmou: " + r.msg);
+}
+$("saSim").onclick = sairDaSala;
+$("saNao").onclick = () => { $("modalSair").hidden = true; };
 const acoes = {
   irInicio(){ ir("inicio"); }, irCriar(){ ir("criar"); }, irTreino(){ ir("treino"); }, irEntrar(){ ir("entrar"); },
   chip(b){
@@ -1175,12 +1205,9 @@ const acoes = {
     const r = await api("entrar", { codigo, grupo: g, modo: S.eu.modo, parceiro_email: entrada.parceiro_email });
     if (!r.ok) toast("⚠️ " + r.msg); else atualizar(true);
   },
-  async sairSala(){
-    const r = await api("sair", { codigo });
-    if (!r.ok) return toast("⚠️ " + r.msg);
-    pararPolling(); guardarSala(null); S = null; ir("inicio");
-  },
-  sairDaPartida(){ pararPolling(); guardarSala(null); S = null; ir("inicio"); },
+  sairSala(){ sairDaSala(); },
+  pedirSaida(){ $("saCod").textContent = codigo; $("modalSair").hidden = false; setTimeout(() => $("saNao").focus(), 30); },
+  sairDaPartida(){ largarSala(); },
   host(b){
     const a = b.dataset.acao;
     if (b.dataset.conf && !confirm("Encerrar a partida agora? A questão aberta não vai contar.")) return;
@@ -1291,7 +1318,7 @@ app.addEventListener("input", e => {
   try { e.target.setSelectionRange(p, p); } catch(x){}
 });
 $("zoom").onclick = () => { $("zoom").hidden = true; };
-document.addEventListener("keydown", e => { if (e.key === "Escape"){ $("zoom").hidden = true; $("modalEnvio").hidden = true; $("modalAlerta").hidden = true; if (!$("modal3d").hidden) fechar3D(); } });
+document.addEventListener("keydown", e => { if (e.key === "Escape"){ $("zoom").hidden = true; $("modalEnvio").hidden = true; $("modalAlerta").hidden = true; $("modalSair").hidden = true; if (!$("modal3d").hidden) fechar3D(); } });
 
 /* ---------------- faixa GEPTEC, regras e autoavaliação ---------------- */
 function statsKit(){
@@ -1310,7 +1337,7 @@ GEPTEC.init({
     intro: "Um duelo de <b>funções orgânicas oxigenadas</b> entre 4 grupos de cores. Cada aluno joga no próprio aparelho, com a própria conta.",
     lembrar: "aura_regras_ok",
     blocos: [
-      { t: "🏠 Sala e código", html: "<ol><li>O <b>host</b> (professor ou mediador) cria a sala e mostra o <b>código de 6 caracteres</b>.</li><li>Cada aluno toca em <b>Entrar com código</b>, escolhe a cor do grupo e se joga <b>individual</b> ou <b>em dupla</b>.</li><li>O host inicia, revela as respostas e avança as questões.</li></ol>" },
+      { t: "🏠 Sala e código", html: "<ol><li>O <b>host</b> (professor ou mediador) cria a sala e mostra o <b>código de 6 caracteres</b>.</li><li>Cada aluno toca em <b>Entrar com código</b>, escolhe a cor do grupo e se joga <b>individual</b> ou <b>em dupla</b>.</li><li>O host inicia, revela as respostas e avança as questões.</li><li>Precisa parar? Toque em <b>🚪 Sair</b> a qualquer momento. Dá para voltar ao mesmo grupo com o código.</li></ol>" },
       { t: "⚡ Pontuação (Aura)", html: "<ul><li>As questões valem de <b>10 a 10.000</b> de Aura, conforme o nível.</li><li>O grupo ganha o valor da questão × a <b>fração de membros que acertaram</b>. Quem não responde conta como erro.</li><li>Ganha o grupo com mais Aura no fim.</li></ul>" },
       { t: "🛟 Ajuda e pulos", html: "<ul><li>Cada grupo tem <b>1 ajuda</b> por partida: elimina 2 alternativas erradas para todo o grupo.</li><li>O host tem <b>3 pulos</b>: a questão pulada sai da partida.</li><li>No treino: 1 ajuda e 3 pulos.</li></ul>" },
       { t: "📊 Suas respostas", html: "<ul><li>No fim, você <b>decide</b> se envia suas respostas para análise.</li><li>Só o que você confirmar vai para os gráficos do professor.</li><li>Em dupla, informe o e-mail da conta do(a) colega.</li></ul>" },

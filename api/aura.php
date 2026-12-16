@@ -6,7 +6,7 @@
  *   POST ?acao=criar      { qtd:10|20|40, tempo:0|30|45|60|90 }        → { codigo }   (quem cria é o host)
  *   POST ?acao=parceiro   { email }                                     → { nome }     (confere a conta do colega de dupla)
  *   POST ?acao=entrar     { codigo, grupo:0-3, modo:individual|dupla, parceiro_email }
- *   POST ?acao=sair       { codigo }                                    (só antes de começar)
+ *   POST ?acao=sair       { codigo }                                    (a qualquer momento; com a partida em andamento pode voltar ao mesmo grupo)
  *   GET  ?acao=estado&codigo=XXXXXX&v=<versão que o navegador já tem>  → estado da sala
  *   POST ?acao=responder  { codigo, escolha }
  *   POST ?acao=ajuda      { codigo }                                    (1 por grupo: elimina 2 alternativas erradas)
@@ -75,11 +75,12 @@ function salvarSala(PDO $pdo, array $s, array $campos): void {
     srInvalidar('aura', $s['codigo']);
 }
 
-function participante(PDO $pdo, int $salaId, int $uid): ?array {
-    $st = $pdo->prepare('SELECT grupo, modo, parceiro_id, infracoes, penalidade FROM aura_participantes WHERE sala_id = ? AND usuario_id = ?');
+/* Quem saiu no meio da partida só aparece com $comQuemSaiu. */
+function participante(PDO $pdo, int $salaId, int $uid, bool $comQuemSaiu = false): ?array {
+    $st = $pdo->prepare('SELECT grupo, modo, parceiro_id, infracoes, penalidade, saiu FROM aura_participantes WHERE sala_id = ? AND usuario_id = ?');
     $st->execute([$salaId, $uid]);
     $p = $st->fetch();
-    if (!$p) return null;
+    if (!$p || ((int)$p['saiu'] && !$comQuemSaiu)) return null;
     $p['grupo'] = (int)$p['grupo']; $p['parceiro_id'] = $p['parceiro_id'] === null ? null : (int)$p['parceiro_id'];
     return $p;
 }
@@ -108,10 +109,10 @@ function eliminarDuas(int $qi): array {
     return $e;
 }
 
-/* Membros por grupo agora. */
+/* Membros por grupo agora (sem quem saiu). */
 function membrosPorGrupo(PDO $pdo, int $salaId): array {
     $m = [0, 0, 0, 0];
-    $st = $pdo->prepare('SELECT grupo, COUNT(*) n FROM aura_participantes WHERE sala_id = ? GROUP BY grupo');
+    $st = $pdo->prepare('SELECT grupo, COUNT(*) n FROM aura_participantes WHERE sala_id = ? AND saiu = 0 GROUP BY grupo');
     $st->execute([$salaId]);
     foreach ($st->fetchAll() as $r) $m[(int)$r['grupo']] = (int)$r['n'];
     return $m;
@@ -185,10 +186,16 @@ case 'entrar': {
     $modo = modoValido($in['modo'] ?? '');
     $parceiro = $modo === 'dupla' ? buscarParceiro($pdo, $u, $in['parceiro_email'] ?? '')['id'] : null;
 
-    $ja = participante($pdo, $s['id'], $u['id']);
-    if ($ja && $s['estado'] !== 'lobby') ok(['grupo' => $ja['grupo'], 'aviso' => 'A partida já começou: você continua no mesmo grupo.']);
+    $ja = participante($pdo, $s['id'], $u['id'], true);
+    if ($ja && $s['estado'] !== 'lobby') {
+        if ((int)$ja['saiu']) {
+            $pdo->prepare('UPDATE aura_participantes SET saiu = 0 WHERE sala_id = ? AND usuario_id = ?')->execute([$s['id'], $u['id']]);
+            salvarSala($pdo, $s, []);
+        }
+        ok(['grupo' => $ja['grupo'], 'aviso' => 'A partida já começou: você continua no mesmo grupo.']);
+    }
     if (!$ja) {
-        $st = $pdo->prepare('SELECT COUNT(*) FROM aura_participantes WHERE sala_id = ?');
+        $st = $pdo->prepare('SELECT COUNT(*) FROM aura_participantes WHERE sala_id = ? AND saiu = 0');
         $st->execute([$s['id']]);
         if ((int)$st->fetchColumn() >= AURA_MAX_PARTICIPANTES) erro(409, 'A sala está lotada.');
     }
@@ -201,10 +208,15 @@ case 'entrar': {
 
 case 'sair': {
     if (!$POST) erro(405, 'Use POST.');
-    $s = sala($pdo, $in['codigo'] ?? '');
-    if ($s['estado'] !== 'lobby') erro(409, 'A partida já começou: não dá para sair do grupo agora.');
-    $pdo->prepare('DELETE FROM aura_participantes WHERE sala_id = ? AND usuario_id = ?')->execute([$s['id'], $u['id']]);
-    salvarSala($pdo, $s, []);
+    $pdo->beginTransaction();
+    $s = sala($pdo, $in['codigo'] ?? '', true); // travada: não sai no meio do cálculo do placar
+    if ($s['estado'] !== 'fim') {
+        // antes de começar, sai de vez; depois, a linha fica marcada e a pessoa deixa de contar no grupo
+        $pdo->prepare($s['estado'] === 'lobby' ? 'DELETE FROM aura_participantes WHERE sala_id = ? AND usuario_id = ?'
+                                               : 'UPDATE aura_participantes SET saiu = 1 WHERE sala_id = ? AND usuario_id = ?')->execute([$s['id'], $u['id']]);
+        salvarSala($pdo, $s, []);
+    }
+    $pdo->commit();
     ok();
 }
 
@@ -219,9 +231,11 @@ case 'estado': {
             'parts' => $q('SELECT p.usuario_id, p.grupo, p.modo, p.infracoes, p.penalidade, u.nome, u.acess_ajustes, pu.nome parceiro
                            FROM aura_participantes p JOIN usuarios u ON u.id = p.usuario_id
                            LEFT JOIN usuarios pu ON pu.id = p.parceiro_id
-                           WHERE p.sala_id = ? ORDER BY p.entrou_em', [$s['id']]),
+                           WHERE p.sala_id = ? AND p.saiu = 0 ORDER BY p.entrou_em', [$s['id']]),
             'host' => (string)($q('SELECT nome FROM usuarios WHERE id = ?', [$s['host_id']])[0]['nome'] ?? ''),
-            'resp' => $q('SELECT usuario_id, grupo, escolha, acertou FROM aura_sala_respostas WHERE sala_id = ? AND pos = ?', [$s['id'], $s['pos']]),
+            'resp' => $q('SELECT r.usuario_id, r.grupo, r.escolha, r.acertou FROM aura_sala_respostas r
+                          JOIN aura_participantes p ON p.sala_id = r.sala_id AND p.usuario_id = r.usuario_id AND p.saiu = 0
+                          WHERE r.sala_id = ? AND r.pos = ?', [$s['id'], $s['pos']]),
             'ajudas' => $q('SELECT grupo, pos, eliminadas FROM aura_ajudas WHERE sala_id = ?', [$s['id']]),
             'todas' => $s['estado'] === 'fim' ? $q('SELECT usuario_id, pos, questao, acertou, tempo_ms FROM aura_sala_respostas WHERE sala_id = ?', [$s['id']]) : [],
             'enviados' => $s['estado'] === 'fim' ? array_map('intval', array_column($q('SELECT usuario_id FROM aura_resultados WHERE sala_id = ?', [$s['id']]), 'usuario_id')) : [],
@@ -389,7 +403,9 @@ case 'revelar':
         if ($s['estado'] !== 'pergunta') erro(409, 'Não há questão aberta.');
         $qi = $s['ordem'][$s['pos']];
         $membros = membrosPorGrupo($pdo, $s['id']);
-        $st = $pdo->prepare('SELECT grupo, SUM(acertou) ac FROM aura_sala_respostas WHERE sala_id = ? AND pos = ? GROUP BY grupo');
+        $st = $pdo->prepare('SELECT r.grupo, SUM(r.acertou) ac FROM aura_sala_respostas r
+                              JOIN aura_participantes p ON p.sala_id = r.sala_id AND p.usuario_id = r.usuario_id AND p.saiu = 0
+                              WHERE r.sala_id = ? AND r.pos = ? GROUP BY r.grupo');
         $st->execute([$s['id'], $s['pos']]);
         $ac = [0, 0, 0, 0];
         foreach ($st->fetchAll() as $r) $ac[(int)$r['grupo']] = (int)$r['ac'];
@@ -533,11 +549,10 @@ case 'enviar': {
             $itens[] = ['q' => $qi, 'e' => $r ? (int)$r['escolha'] : null, 'ok' => $r ? (int)$r['acertou'] : 0,
                         'aj' => ($posAjuda !== false && (int)$posAjuda === $pos) ? 1 : 0, 't' => $r ? (int)$r['tempo_ms'] : null];
         }
-        // colocação do grupo (empates dividem a posição; só grupos com gente)
-        $membros = membrosPorGrupo($pdo, $s['id']);
+        // colocação do grupo (empates dividem a posição; um grupo de onde todos saíram mantém a Aura que fez)
         $meu = $s['placar']['t'][$p['grupo']];
         $col = 1;
-        for ($g = 0; $g < 4; $g++) if ($membros[$g] > 0 && $s['placar']['t'][$g] > $meu) $col++;
+        for ($g = 0; $g < 4; $g++) if ($s['placar']['t'][$g] > $meu) $col++;
         $reg = ['contexto' => 'sala', 'modo' => $p['modo'], 'parceiro_id' => $p['parceiro_id'], 'sala_id' => $s['id'],
                 'sala_codigo' => $s['codigo'], 'host_id' => $s['host_id'], 'grupo' => $p['grupo'], 'aura_grupo' => $meu,
                 'colocacao' => $col, 'ajudas' => $posAjuda !== false ? 1 : 0, 'pulos' => 0,
