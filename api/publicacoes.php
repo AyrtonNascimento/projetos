@@ -226,7 +226,8 @@ if ($a === 'g_status') {
         if ($i['linhas'] === '') erro(422, 'Indique pelo menos uma Linha de Pesquisa.');
     }
     // enviar de novo para revisão recomeça as conferências: o conteúdo pode ter mudado
-    pubFaz('UPDATE pub_itens SET status = ?, checks = IF(? = \'em_revisao\', NULL, checks), publicado_em = IF(? = \'publicado\', COALESCE(publicado_em, NOW()), publicado_em) WHERE id = ?', [$para, $para, $para, $id]);
+    // a condição fica no PHP: comparar parâmetro com texto dentro do SQL dá erro 1267 no banco da hospedagem
+    pubFaz('UPDATE pub_itens SET status = ?' . (['em_revisao' => ', checks = NULL', 'publicado' => ', publicado_em = COALESCE(publicado_em, NOW())'][$para] ?? '') . ' WHERE id = ?', [$para, $id]);
     pubAudita($id, PUB_STATUS[$para], $obs, $u['id']); cacheApagar('pub_dash_' . $id); pubMudou(); ok(['status' => $para]);
 }
 if ($a === 'g_check') {
@@ -334,7 +335,7 @@ function pubBaixar(string $url): array {
         $corpo = ''; $c = curl_init($url);
         curl_setopt_array($c, [CURLOPT_RESOLVE => ["$h:$pt:$ip"], CURLOPT_FOLLOWLOCATION => false, CURLOPT_CONNECTTIMEOUT => 8, CURLOPT_TIMEOUT => 20, CURLOPT_USERAGENT => 'GEPTEC-Publicacoes/1.0', CURLOPT_PROTOCOLS => CURLPROTO_HTTP | CURLPROTO_HTTPS,
             CURLOPT_WRITEFUNCTION => function ($c, $b) use (&$corpo) { $corpo .= $b; return strlen($corpo) > 800000 ? 0 : strlen($b); }]);
-        curl_exec($c); $st = (int)curl_getinfo($c, CURLINFO_RESPONSE_CODE); $ir = (string)curl_getinfo($c, CURLINFO_REDIRECT_URL); $tp = (string)curl_getinfo($c, CURLINFO_CONTENT_TYPE); curl_close($c);
+        curl_exec($c); $st = (int)curl_getinfo($c, CURLINFO_RESPONSE_CODE); $ir = (string)curl_getinfo($c, CURLINFO_REDIRECT_URL); $tp = (string)curl_getinfo($c, CURLINFO_CONTENT_TYPE);
         if ($st >= 300 && $st < 400 && $ir !== '') { $url = $ir; continue; }
         if ($st !== 200 || $corpo === '') erro(502, 'O site não respondeu' . ($st ? " (código $st)" : '') . '. Preencha à mão ou tente o DOI.');
         if (!str_contains($tp, 'html')) erro(422, 'O link não abre uma página. Se for um PDF, baixe e envie o arquivo.');

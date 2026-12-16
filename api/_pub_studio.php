@@ -169,7 +169,7 @@ function stIA(string $doc, string $pedido, string $forma): array {
         $h = curl_init(($s['IA_URL'] ?? '') ?: 'https://api.anthropic.com/v1/messages');
         curl_setopt_array($h, [CURLOPT_POST => true, CURLOPT_RETURNTRANSFER => true, CURLOPT_CONNECTTIMEOUT => 15, CURLOPT_TIMEOUT => 280, CURLOPT_POSTFIELDS => pjt($corpo),
             CURLOPT_HTTPHEADER => ['content-type: application/json', 'x-api-key: ' . $s['IA_CHAVE'], 'anthropic-version: 2026-10-21', 'anthropic-beta: server-side-fallback-2026-07-01']]);
-        $r = curl_exec($h); $st = (int)curl_getinfo($h, CURLINFO_RESPONSE_CODE); $e = curl_error($h); curl_close($h);
+        $r = curl_exec($h); $st = (int)curl_getinfo($h, CURLINFO_RESPONSE_CODE); $e = curl_error($h);
         if (($st === 429 || $st >= 500) && $vez < 3) { sleep(4 * $vez); continue; }
         break;
     }
@@ -460,7 +460,7 @@ function stTrabalhar(int $seg): int {
     while (time() < $fim && ($t = stPegar())) { stPasso($t); $f++; }
     if (time() >= $fim && pubUm("SELECT id FROM pub_tarefas WHERE estado NOT IN ('revisao','pausada','cancelada','erro') LIMIT 1") && function_exists('curl_init')) {
         $c = curl_init(urlSite() . '/api/publicacoes-studio.php?a=cron&chave=' . stChave());
-        curl_setopt_array($c, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 2, CURLOPT_NOSIGNAL => true]); curl_exec($c); curl_close($c);
+        curl_setopt_array($c, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 2, CURLOPT_NOSIGNAL => true]); curl_exec($c);
     }
     return $f;
 }
