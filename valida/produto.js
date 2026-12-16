@@ -20,9 +20,9 @@
   const central = h => new URL("../geptec/validacao.html" + (h || ""), G.BASE).href;
   async function carregar() {
     const r = await G.api("produto", { q: { p: st.p.id } }); st.p = r.produto; st.pub = r; if (Array.isArray(st.p.ficha)) st.p.ficha = {}; if (Array.isArray(st.p.etapas)) st.p.etapas = {};
-    try { const e = await G.api("eu"); st.usuario = e.usuario; st.papel = e.papel; st.gestor = ["admin", "pesquisador"].includes(e.papel) && (e.produtos === "*" || e.produtos.split(",").includes(st.p.id)); } catch { st.gestor = false; }
+    try { const e = await G.api("eu"); st.usuario = e.usuario; st.papel = e.papel; st.quem = G.perfisDe(e); st.gestor = ["admin", "pesquisador"].includes(e.papel) && (e.produtos === "*" || e.produtos.split(",").includes(st.p.id)); } catch { st.gestor = false; }
     if (st.gestor) { st.painel = await G.api("painel", { q: { p: st.p.id } }); st.p = st.painel.produto; st.resp = {}; }
-    st.minhas = ["juiz", "professor", "admin", "pesquisador"].includes(st.papel) ? (await G.api("minhas").catch(() => ({ coletas: [] }))).coletas.filter(c => c.produto_id === st.p.id) : [];
+    st.minhas = st.usuario && st.papel !== "visitante" ? (await G.api("minhas").catch(() => ({ coletas: [] }))).coletas.filter(c => c.produto_id === st.p.id) : [];
     st.versao = st.versao || st.p.versao;
   }
   const recarregar = async () => { await carregar(); desenha(); };
@@ -33,7 +33,7 @@
     const p = st.p, c = I.CATEGORIAS[p.categoria];
     document.title = `${p.nome} · Validação dos Produtos Educacionais`;
     el.innerHTML = `${G.DEMO ? '<div class="gv-demo" role="note">⚠️ DEMONSTRAÇÃO: todos os dados desta tela são fictícios e não são gravados. <a href="?">Sair da demonstração</a></div>' : ""}
-    <header class="gv-topo" style="--c:${c.cor}"><div class="gv-w"><nav class="gv-nav" aria-label="Navegação">${p.pasta ? `<a href="${new URL("../" + encodeURI(p.pasta) + "/", G.BASE).href}">← ${esc(p.nome)}</a>` : ""}<a href="${central()}">🔬 GEPTEC Valida</a><span class="gv-esp"></span>${G.DEMO ? "" : st.usuario ? `<span class="gv-quem">👤 ${esc(st.usuario.nome.split(" ")[0])} · ${esc(I.PAPEIS[st.papel][0])}</span><button type="button" data-g="sair">Sair</button>` : '<button type="button" data-g="entrar">Entrar</button>'}</nav>
+    <header class="gv-topo" style="--c:${c.cor}"><div class="gv-w"><nav class="gv-nav" aria-label="Navegação">${p.pasta ? `<a href="${new URL("../" + encodeURI(p.pasta) + "/", G.BASE).href}">← ${esc(p.nome)}</a>` : ""}<a href="${central()}">🔬 GEPTEC Valida</a><span class="gv-esp"></span>${G.DEMO ? "" : st.usuario ? `<span class="gv-quem">👤 ${esc(st.usuario.nome.split(" ")[0])} · ${esc(st.quem)}</span><button type="button" data-g="sair">Sair</button>` : '<button type="button" data-g="entrar">Entrar</button>'}</nav>
       <div class="gv-cab"><span class="gv-ico" aria-hidden="true">${esc(p.icone || c.icone)}</span><div><small>Validação dos Produtos Educacionais</small><h1>${esc(p.nome)}</h1><p>${esc(p.codigo)} · versão ${esc(p.versao)} · ${c.icone} ${esc(c.nome)}</p>${G.linhas(p.linhas)}</div></div></div></header>
     <div class="gv-abas-w"><nav class="gv-abas gv-w" aria-label="Seções da validação">${ABAS.filter(a => !a[3] || st.gestor).map(a => `<a href="#${a[0]}" data-aba="${a[0]}"><span aria-hidden="true">${a[1]}</span> ${a[2]}</a>`).join("")}</nav></div>
     <main class="gv-w" id="gvM" tabindex="-1"></main><footer class="gv-rod"><p>GEPTEC Valida · metodologia do Protocolo de Validação de Produtos Educacionais (GEPTEC/IFAL Campus Batalha)</p></footer>`;

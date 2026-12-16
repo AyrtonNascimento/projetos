@@ -7,6 +7,7 @@
  *   Pesquisador:   painel · respostas · salvar_produto · etapa · coleta_salvar · coleta_situacao · importar
  *                  resposta_excluir · descartar · codigos · versao · evidencia · evidencia_apagar · relatorio
  *   Administrador: central · criar_produto · etica · equipe · publicar · evidencia_publicar · relatorio_aprovar
+ *                  perfil_salvar · perfil_apagar
  */
 require __DIR__ . '/_base.php';
 require __DIR__ . '/_valida.php';
@@ -92,7 +93,7 @@ function coletaAberta(string $token): array {
     // etapa interna e registros do pesquisador: só a equipe responde
     if (!$externa || $c['publico'] === 'pesquisador' || $c['publico'] === 'membro') {
         $eq = equipeDe(exigirLogin());
-        if (!alcanca($eq, $c['produto_id']) || !in_array($eq['papel'], ['admin', 'pesquisador'], true)) erro(403, 'Este formulário é só para a equipe do GEPTEC.');
+        if (!gere($eq, $c['produto_id']) && !($c['publico'] === 'membro' && array_filter($eq['perfis'] ?? [], fn($p) => recebe($p, $c)))) erro(403, 'Este formulário é só para a equipe do GEPTEC.');
     }
     return $c;
 }
@@ -142,13 +143,15 @@ if ($a === 'responder') {
 if ($a === 'eu') {
     $u = usuarioAtual();
     $eq = equipeDe($u);
-    ok(['usuario' => $u ? ['id' => $u['id'], 'nome' => $u['nome']] : null, 'papel' => $eq['papel'] ?? 'visitante', 'produtos' => $eq['produtos'] ?? '']);
+    ok(['usuario' => $u ? ['id' => $u['id'], 'nome' => $u['nome']] : null, 'papel' => $eq['papel'] ?? 'visitante', 'produtos' => $eq['produtos'] ?? '', 'perfis' => $eq['perfis'] ?? []]);
 }
-if ($a === 'minhas') {   // avaliações abertas para o perfil de quem entrou
+if ($a === 'minhas') {   // avaliações abertas para os perfis de quem entrou, cada uma com os perfis que a recebem
     $eq = equipeDe(exigirLogin());
-    $pub = ['juiz' => ['juiz'], 'professor' => ['professor'], 'pesquisador' => ['membro', 'pesquisador'], 'admin' => ['membro', 'pesquisador']][$eq['papel'] ?? ''] ?? [];
-    $l = $pub ? db()->query("SELECT c.produto_id, c.titulo, c.token, c.etapa, c.publico, c.rodada, p.nome FROM valida_coletas c JOIN valida_produtos p ON p.id = c.produto_id WHERE c.situacao = 'aberta' ORDER BY c.aberta_em DESC LIMIT 300")->fetchAll() : [];
-    ok(['coletas' => array_values(array_filter($l, fn($x) => alcanca($eq, $x['produto_id']) && in_array($x['publico'], $pub, true)))]);
+    $ps = $eq['perfis'] ?? [];
+    if (($eq['papel'] ?? '') === 'admin') $ps[] = ['papel' => 'admin', 'produtos' => '*', 'publicos' => ['membro', 'pesquisador'], 'etapas' => [], 'instrumentos' => []];
+    $l = $ps ? db()->query("SELECT c.produto_id, c.titulo, c.token, c.etapa, c.publico, c.instrumento, c.rodada, p.nome FROM valida_coletas c JOIN valida_produtos p ON p.id = c.produto_id WHERE c.situacao = 'aberta' ORDER BY c.aberta_em DESC LIMIT 300")->fetchAll() : [];
+    $l = array_map(fn($x) => $x + ['perfis' => array_column(array_filter($ps, fn($p) => recebe($p, $x)), 'papel')], $l);
+    ok(['coletas' => array_values(array_filter($l, fn($x) => (bool)$x['perfis']))]);
 }
 
 /* ======================= pesquisador ======================= */
@@ -161,6 +164,10 @@ if ($a === 'painel') {
         foreach (['id', 'rodada', 'respostas'] as $k) $c[$k] = (int)$c[$k];
         return $c;
     }, $q('SELECT c.*, (SELECT COUNT(*) FROM valida_respostas r WHERE r.coleta_id = c.id) AS respostas FROM valida_coletas c WHERE c.produto_id = ? ORDER BY c.id DESC'));
+    // quantas pessoas cadastradas recebem cada coleta; a tela não mostra quem são, para proteger o anonimato
+    $eqs = array_filter(array_map(fn($l) => ($r = perfilResolvido($l)) ? $r + ['u' => $l['usuario_id']] : null, db()->query('SELECT usuario_id, papel, produtos, direcao FROM valida_equipe')->fetchAll()));
+    foreach ($cols as &$c) $c['alcance'] = count(array_unique(array_column(array_filter($eqs, fn($x) => recebe($x, $c)), 'u')));
+    unset($c);
     ok(['papel' => $u['papel'], 'produto' => produtoPublico($p), 'coletas' => $cols, 'etica' => eticaVigente($pid),
         'versoes' => $q('SELECT * FROM valida_versoes WHERE produto_id = ? ORDER BY data DESC, id DESC'),
         'evidencias' => $q('SELECT id, coleta_id, versao, etapa, tipo, titulo, descricao, autoria, data, pessoas, autorizacao, link, mime, publicada FROM valida_evidencias WHERE produto_id = ? ORDER BY data DESC, id DESC'),
@@ -386,7 +393,8 @@ $adm = exigirAdmin();
 if ($a === 'central') {
     $l = fn(string $sql): array => db()->query($sql)->fetchAll();
     ok(['etica' => array_map(function ($e) { $e['documentos'] = js($e['documentos']); return $e; }, $l('SELECT * FROM valida_etica ORDER BY id DESC')),
-        'equipe' => $l('SELECT e.usuario_id, e.papel, e.produtos, u.nome, u.email FROM valida_equipe e JOIN usuarios u ON u.id = e.usuario_id ORDER BY u.nome'),
+        'perfis' => array_values(perfisDef()),
+        'equipe' => array_map(fn($e) => ['direcao' => direcaoOk(js($e['direcao']))] + $e, $l('SELECT e.usuario_id, e.papel, e.produtos, e.direcao, u.nome, u.email FROM valida_equipe e JOIN usuarios u ON u.id = e.usuario_id ORDER BY u.nome, u.id')),
         'auditoria' => $l('SELECT a.quando, a.acao, a.produto_id, a.detalhe, u.nome FROM valida_auditoria a LEFT JOIN usuarios u ON u.id = a.usuario_id ORDER BY a.id DESC LIMIT 300'),
         'coletas' => $l('SELECT c.id, c.produto_id, c.versao, c.etapa, c.publico, c.instrumento, c.situacao, (SELECT COUNT(*) FROM valida_respostas r WHERE r.coleta_id = c.id) AS respostas FROM valida_coletas c ORDER BY c.id DESC'),
         'avaliadores' => $l('SELECT t.produto_id, t.publico, COUNT(DISTINCT t.id) AS n FROM valida_participantes t JOIN valida_respostas r ON r.participante_id = t.id GROUP BY t.produto_id, t.publico'),
@@ -419,18 +427,63 @@ if ($a === 'etica') {
     ok();
 }
 if ($a === 'equipe') {
-    $st = db()->prepare('SELECT id, nome FROM usuarios WHERE email = ?');
-    $st->execute([mb_strtolower(texto($in['email'] ?? '', 160))]);
-    $x = $st->fetch();
-    if (!$x) erro(404, 'Não há conta com esse e-mail. A pessoa precisa criar a conta em qualquer jogo do GEPTEC antes.');
-    if (!empty($in['remover'])) db()->prepare('DELETE FROM valida_equipe WHERE usuario_id = ?')->execute([$x['id']]);
-    else {
-        if (!in_array($in['papel'] ?? '', V_PAPEIS, true)) erro(422, 'Perfil inválido.');
-        $ps = idsProdutos($in['produtos'] ?? '*');
-        if ($ps === '') erro(422, 'Escolha pelo menos um produto.');
-        db()->prepare('INSERT INTO valida_equipe (usuario_id, papel, produtos) VALUES (?,?,?) ON DUPLICATE KEY UPDATE papel = VALUES(papel), produtos = VALUES(produtos)')->execute([$x['id'], $in['papel'], $ps]);
+    $emails = array_slice(array_values(array_unique(array_filter(array_map(fn($e) => mb_strtolower(texto($e, 160)), (array)($in['emails'] ?? []))))), 0, 60);
+    if (!$emails) erro(422, 'Informe o e-mail da conta.');
+    $novos = []; $def = perfisDef();
+    foreach (array_slice((array)($in['perfis'] ?? []), 0, 40) as $p) {
+        $k = is_array($p) ? (string)($p['papel'] ?? '') : '';
+        if (!isset($def[$k])) erro(422, 'Perfil inválido.');
+        $ps = idsProdutos($p['produtos'] ?? '*');
+        if ($ps === '') erro(422, $def[$k]['nome'] . ': escolha pelo menos um produto.');
+        $dir = direcaoOk($p['direcao'] ?? null);
+        if ($dir) {
+            $dir['etapas'] = array_values(array_intersect($dir['etapas'], etapasDoPublico($def[$k]['publicos'])));
+            if (!$dir['etapas']) erro(422, $def[$k]['nome'] . ': escolha pelo menos uma etapa.');
+        }
+        $novos[$k] = [$ps, $dir ? json_encode($dir) : null];
     }
-    auditar('equipe', '', (!empty($in['remover']) ? 'removeu ' : 'definiu ') . $x['nome']);
+    $remover = !empty($in['remover']);
+    if (!$remover && !$novos) erro(422, 'Marque pelo menos um perfil.');
+    $acha = db()->prepare('SELECT id, nome FROM usuarios WHERE email = ?');
+    $gente = []; $faltam = [];
+    foreach ($emails as $e) { $acha->execute([$e]); if ($x = $acha->fetch()) $gente[] = $x; else $faltam[] = $e; }
+    if (!$gente) erro(404, 'Não há conta com ' . (count($faltam) > 1 ? 'esses e-mails' : 'esse e-mail') . '. A pessoa precisa criar a conta em qualquer jogo do GEPTEC antes.');
+    db()->beginTransaction();
+    foreach ($gente as $x) {   // "trocar" refaz os perfis da pessoa; sem ele, os novos se somam aos que ela já tem
+        if ($remover || !empty($in['trocar'])) db()->prepare('DELETE FROM valida_equipe WHERE usuario_id = ?')->execute([$x['id']]);
+        if (!$remover) foreach ($novos as $k => [$ps, $dir]) db()->prepare('INSERT INTO valida_equipe (usuario_id, papel, produtos, direcao) VALUES (?,?,?,?) ON DUPLICATE KEY UPDATE produtos = VALUES(produtos), direcao = VALUES(direcao)')->execute([$x['id'], $k, $ps, $dir]);
+        auditar('equipe', '', $remover ? 'removeu ' . $x['nome'] : 'definiu ' . $x['nome'] . ': ' . implode(', ', array_map(fn($k) => $def[$k]['nome'], array_keys($novos))));
+    }
+    db()->commit();
+    ok(['salvos' => count($gente), 'faltam' => $faltam]);
+}
+if ($a === 'perfil_salvar') {   // nome, descrição, etapas e instrumentos; nos perfis de fábrica, quem responde não muda
+    $id = (string)($in['id'] ?? ''); $def = perfisDef();
+    if ($id !== '' && !isset($def[$id])) erro(404, 'Perfil não encontrado.');
+    $nome = texto($in['nome'] ?? '', 80);
+    if ($nome === '') erro(422, 'Dê um nome ao perfil.');
+    foreach ($def as $d) if ($d['id'] !== $id && mb_strtolower($d['nome']) === mb_strtolower($nome)) erro(409, 'Já existe um perfil com esse nome.');
+    $pub = (string)($in['publico'] ?? '');
+    $pubs = $id !== '' ? $def[$id]['publicos'] : [$pub];
+    if ($id === '' && !in_array($pub, ['membro', 'juiz', 'professor', 'estudante'], true)) erro(422, 'Escolha como a pessoa responde.');
+    $dir = direcaoOk($in['direcao'] ?? null) ?? ['etapas' => [], 'instrumentos' => []];
+    $dir['etapas'] = array_values(array_intersect($dir['etapas'], etapasDoPublico($pubs)));
+    if (!$dir['etapas'] && $pubs && $id !== 'pesquisador') erro(422, 'Escolha pelo menos uma etapa.');
+    $novo = $id === '';
+    if ($novo) $id = 'x' . bin2hex(random_bytes(4));
+    db()->prepare('INSERT INTO valida_perfis (id, nome, descricao, publico, direcao, ativo) VALUES (?,?,?,?,?,?) ON DUPLICATE KEY UPDATE nome = VALUES(nome), descricao = VALUES(descricao), direcao = VALUES(direcao), ativo = VALUES(ativo)')
+        ->execute([$id, $nome, longo($in['descricao'] ?? '', 500), $pubs[0] ?? '', json_encode($dir), $id === 'pesquisador' || !empty($in['ativo']) ? 1 : 0]);
+    auditar($novo ? 'perfil_criado' : 'perfil_editado', '', $nome);
+    ok(['id' => $id]);
+}
+if ($a === 'perfil_apagar') {   // perfil criado pela coordenação é apagado; perfil de fábrica volta ao original
+    $id = (string)($in['id'] ?? ''); $d = perfisDef()[$id] ?? null;
+    if (!$d) erro(404, 'Perfil não encontrado.');
+    $st = db()->prepare('SELECT COUNT(DISTINCT usuario_id) FROM valida_equipe WHERE papel = ?');
+    $st->execute([$id]);
+    if (!$d['fixo'] && ($n = (int)$st->fetchColumn())) erro(409, "Há $n pessoa(s) com este perfil. Mude o perfil delas antes de apagar.");
+    db()->prepare('DELETE FROM valida_perfis WHERE id = ?')->execute([$id]);
+    auditar($d['fixo'] ? 'perfil_restaurado' : 'perfil_apagado', '', $d['nome']);
     ok();
 }
 if ($a === 'publicar') {   // só números agregados e revisados ficam visíveis ao visitante

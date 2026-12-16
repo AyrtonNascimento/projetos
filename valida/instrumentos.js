@@ -408,6 +408,7 @@
   const PAPEIS = {
     admin: ["Administrador geral", "Projetos, perfis, documentação ética, revisão e publicação dos resultados."],
     pesquisador: ["Pesquisador(a) e membro do GEPTEC", "Ficha técnica, coletas, análises, evidências, versões e relatórios dos produtos que coordena."],
+    membro: ["Membro do GEPTEC", "Testa o produto na validação interna."],
     juiz: ["Juiz(a) especialista", "Vê as avaliações abertas dos produtos designados e responde ao questionário de relevância e essencialidade."],
     professor: ["Professor(a) avaliador(a)", "Vê as avaliações abertas dos produtos designados e avalia a aplicabilidade em sala."],
     instituicao: ["Instituição parceira", "Acompanha a etapa e os resultados publicados dos produtos vinculados a ela."],
@@ -417,5 +418,7 @@
   const PUBLICOS = { membro: "Membros do GEPTEC", juiz: "Juízes especialistas", professor: "Professores", estudante: "Estudantes", pesquisador: "Registro do pesquisador" };
   const LINHAS = { 1: "Tecnologias Educacionais e Jogos", 2: "Cultura Maker e Fabricação Digital", 3: "Experimentação Científica e Tecnológica", 4: "Recursos Didáticos e Inovação Pedagógica", 5: "Tecnologias Aplicadas às Ciências Agrárias, Agroindustriais e Veterinárias" };
 
-  raiz.GV_INST = { CATEGORIAS, DIMENSOES, ETAPAS, CEALE, ELEMENTOS, EIXOS, INSTRUMENTOS, DOCUMENTOS_CEP, TERMOS, PAPEIS, PUBLICOS, LINHAS, REFERENCIAS: D.refs, sugeridos, montar, pontosJuiz };
+  /* instrumentos que um perfil recebe: os escolhidos ou, sem escolha, todos os do público naquelas etapas */
+  const doPerfil = p => Object.keys(INSTRUMENTOS).filter(k => k !== "livre" || p.instrumentos.includes(k)).filter(k => p.instrumentos.length ? p.instrumentos.includes(k) : p.publicos.includes(INSTRUMENTOS[k].publico) && (!p.etapas.length || p.etapas.includes(INSTRUMENTOS[k].etapa)));
+  raiz.GV_INST = { CATEGORIAS, DIMENSOES, ETAPAS, CEALE, ELEMENTOS, EIXOS, INSTRUMENTOS, DOCUMENTOS_CEP, TERMOS, PAPEIS, PUBLICOS, LINHAS, REFERENCIAS: D.refs, sugeridos, montar, pontosJuiz, doPerfil };
 })(typeof window !== "undefined" ? window : globalThis);

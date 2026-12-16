@@ -8,11 +8,22 @@
  */
 if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === '_valida.php') { http_response_code(404); exit; }
 
-const VALIDA_VERSAO = 2;
+const VALIDA_VERSAO = 3;
 const V_ETAPAS = ['0', '1', '2', '3', '4a', '4b', '5'];
 const V_ETAPAS_EXTERNAS = ['2', '3', '4a', '4b'];          // só abrem com parecer do CEP
 const V_PUBLICOS = ['membro' => 'M', 'juiz' => 'J', 'professor' => 'P', 'estudante' => 'E', 'pesquisador' => 'R'];
-const V_PAPEIS = ['pesquisador', 'juiz', 'professor', 'instituicao'];
+/* Perfis: cada pessoa pode ter vários. O perfil decide as etapas e os instrumentos que chegam a ela.
+   publicos = como responde (define o termo, o código e a análise) e não muda; nome, descrição, etapas e instrumentos a coordenação edita.
+   Lista vazia = todas as etapas, ou todos os instrumentos daquele público. Só 'pesquisador' gerencia a validação. */
+const V_PERFIS = [
+    'pesquisador' => ['Pesquisador(a) coordenador(a)', 'Coordena a validação dos produtos designados: ficha técnica, coletas, análises, evidências, versões e relatórios. Também responde à validação interna e faz os registros de aplicação.', ['membro', 'pesquisador'], []],
+    'membro' => ['Membro do GEPTEC', 'Testa o produto na validação interna, antes das pessoas de fora.', ['membro'], ['1']],
+    'juiz' => ['Juiz(a) especialista', 'Avalia relevância, essencialidade e clareza de cada item, em até 3 rodadas Delphi.', ['juiz'], ['2']],
+    'especialista' => ['Especialista convidado(a)', 'Especialista em tecnologia, design, acessibilidade ou avaliação. Responde ao mesmo instrumento dos juízes e conta como juiz na análise.', ['juiz'], ['2']],
+    'professor' => ['Professor(a) avaliador(a)', 'Avalia se o produto cabe na sala de aula.', ['professor'], ['3']],
+    'estudante' => ['Estudante avaliador(a)', 'Participa do piloto e da aplicação. A conta é opcional: a turma também pode entrar pelo link ou QR Code.', ['estudante'], ['4a', '4b']],
+    'instituicao' => ['Instituição parceira', 'Acompanha a etapa e os resultados publicados dos produtos vinculados a ela. Não responde a formulários.', [], []],
+];
 const V_TIPOS_ITEM = ['likert', 'relevancia', 'texto', 'opcao', 'multi', 'numero', 'matriz', 'questao', 'foto'];
 
 /* Projetos que já existem: [id, nome, pasta, categoria, subcategoria, linhas, descrição, ícone] */
@@ -273,11 +284,26 @@ function garantirValida(PDO $pdo): void {
         INDEX idx_prod (produto_id)
     $fim");
     $pdo->exec("CREATE TABLE IF NOT EXISTS valida_equipe (
-        usuario_id INT UNSIGNED PRIMARY KEY,
+        usuario_id INT UNSIGNED NOT NULL,
         papel VARCHAR(12) NOT NULL,
         produtos VARCHAR(600) NOT NULL DEFAULT '*',
+        direcao TEXT NULL,
         criado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        PRIMARY KEY (usuario_id, papel),
         CONSTRAINT fk_veq_usuario FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE CASCADE
+    $fim");
+    // até a versão 2 cada pessoa tinha um perfil só; os cadastros existentes continuam valendo
+    if (!$pdo->query("SHOW COLUMNS FROM valida_equipe LIKE 'direcao'")->fetch()) {
+        try { $pdo->exec('ALTER TABLE valida_equipe ADD COLUMN direcao TEXT NULL AFTER produtos, DROP PRIMARY KEY, ADD PRIMARY KEY (usuario_id, papel)'); }
+        catch (PDOException $e) { if ((int)($e->errorInfo[1] ?? 0) !== 1060) throw $e; }   // 1060 = outro pedido já fez a mudança
+    }
+    $pdo->exec("CREATE TABLE IF NOT EXISTS valida_perfis (
+        id VARCHAR(12) PRIMARY KEY,
+        nome VARCHAR(80) NOT NULL,
+        descricao VARCHAR(500) NOT NULL DEFAULT '',
+        publico VARCHAR(12) NOT NULL DEFAULT '',
+        direcao TEXT NULL,
+        ativo TINYINT(1) NOT NULL DEFAULT 1
     $fim");
     $pdo->exec("CREATE TABLE IF NOT EXISTS valida_auditoria (
         id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
@@ -344,20 +370,53 @@ function auditar(string $acao, string $produto = '', string $detalhe = ''): void
 }
 
 /* ---------- papéis ---------- */
+/* Perfis de fábrica com as edições da coordenação, mais os perfis criados por ela. */
+function perfisDef(): array {
+    static $d = null;
+    if ($d !== null) return $d;
+    $d = [];
+    foreach (V_PERFIS as $id => [$nome, $desc, $pubs, $et]) $d[$id] = ['id' => $id, 'nome' => $nome, 'descricao' => $desc, 'publicos' => $pubs, 'etapas' => $et, 'instrumentos' => [], 'ativo' => true, 'fixo' => true];
+    foreach (db()->query('SELECT * FROM valida_perfis ORDER BY nome')->fetchAll() as $l) {
+        $x = direcaoOk(js($l['direcao'])) ?? ['etapas' => [], 'instrumentos' => []];
+        $d[$l['id']] = ['id' => $l['id'], 'nome' => $l['nome'], 'descricao' => $l['descricao'], 'publicos' => $d[$l['id']]['publicos'] ?? array_filter([$l['publico']]), 'ativo' => (bool)$l['ativo'], 'fixo' => isset(V_PERFIS[$l['id']])] + $x;
+    }
+    return $d;
+}
+/* {etapas, instrumentos} conferidos, ou null quando não há direcionamento próprio */
+function direcaoOk($v): ?array {
+    if (!is_array($v) || !isset($v['etapas'])) return null;
+    return ['etapas' => array_values(array_intersect(V_ETAPAS, array_map('strval', (array)$v['etapas']))),
+        'instrumentos' => array_values(array_unique(array_filter(array_map('strval', array_slice((array)($v['instrumentos'] ?? []), 0, 40)), fn($x) => (bool)preg_match('/^[A-Za-z_]{1,24}$/', $x))))];
+}
+/* Etapas que cada público pode ter: gente de fora só nas que exigem parecer do CEP. */
+function etapasDoPublico(array $pubs): array { return array_intersect($pubs, ['juiz', 'professor', 'estudante']) ? V_ETAPAS_EXTERNAS : V_ETAPAS; }
+/* Junta o cadastro da pessoa com o perfil: o direcionamento próprio, quando existe, vale no lugar do padrão. */
+function perfilResolvido(array $l): ?array {
+    $d = perfisDef()[$l['papel']] ?? null;
+    if (!$d || !$d['ativo']) return null;
+    return ['papel' => $l['papel'], 'produtos' => $l['produtos']] + (direcaoOk(js($l['direcao'])) ?? []) + $d;
+}
 function equipeDe(?array $u): ?array {
     if (!$u) return null;
-    if ($u['admin']) return ['papel' => 'admin', 'produtos' => '*'];
-    $st = db()->prepare('SELECT papel, produtos FROM valida_equipe WHERE usuario_id = ?');
+    $st = db()->prepare('SELECT papel, produtos, direcao FROM valida_equipe WHERE usuario_id = ?');
     $st->execute([$u['id']]);
-    return $st->fetch() ?: null;
+    $ps = array_values(array_filter(array_map('perfilResolvido', $st->fetchAll())));
+    if ($u['admin']) return ['papel' => 'admin', 'produtos' => '*', 'perfis' => $ps];
+    if (!$ps) return null;
+    $p = array_values(array_filter($ps, fn($x) => $x['papel'] === 'pesquisador'))[0] ?? $ps[0];   // quem coordena é identificado como pesquisador
+    return ['papel' => $p['papel'], 'produtos' => $p['produtos'], 'perfis' => $ps];
 }
-function alcanca(?array $eq, string $produto): bool {
-    return $eq !== null && ($eq['produtos'] === '*' || in_array($produto, explode(',', $eq['produtos']), true));
+function cobre(string $produtos, string $produto): bool { return $produtos === '*' || in_array($produto, explode(',', $produtos), true); }
+function gere(?array $eq, string $produto): bool { return $eq !== null && in_array($eq['papel'], ['admin', 'pesquisador'], true) && cobre($eq['produtos'], $produto); }
+/* A coleta chega a quem tem este perfil? (produto, público, etapa e instrumento) */
+function recebe(array $perfil, array $c): bool {
+    return cobre($perfil['produtos'], $c['produto_id']) && in_array($c['publico'], $perfil['publicos'], true)
+        && (!$perfil['etapas'] || in_array($c['etapa'], $perfil['etapas'], true)) && (!$perfil['instrumentos'] || in_array($c['instrumento'], $perfil['instrumentos'], true));
 }
 function exigirGestao(string $produto): array {
     $u = exigirLogin();
     $eq = equipeDe($u);
-    if (!alcanca($eq, $produto) || !in_array($eq['papel'], ['admin', 'pesquisador'], true)) erro(403, 'Seu perfil não permite gerenciar a validação deste produto.');
+    if (!gere($eq, $produto)) erro(403, 'Seu perfil não permite gerenciar a validação deste produto.');
     return $u + ['papel' => $eq['papel']];
 }
 function produtoOu404(string $id): array {
