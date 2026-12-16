@@ -14,8 +14,8 @@ import * as THREE from "three";
 import { Visor, construirGrupo, descricao } from "./visor3d.js";
 import { $, esc, toast, semMovimento } from "./util.js";
 import { suporta3D } from "./lab.js";
-import { capturarVisor, MARCA_CAP } from "./captura-gm.js?v=1";
-import { barraCaptura } from "../../captura.js?v=1";
+import { capturarVisor, MARCA_CAP } from "./captura-gm.js?v=2";
+import { barraCaptura } from "../../captura.js?v=3";
 
 
 async function suportaXRVR(){

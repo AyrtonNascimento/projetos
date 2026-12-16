@@ -10,8 +10,8 @@
          "forma" (forma simples: forma, cor, mat)   "texto" (txt, cor, fundo)
    ========================================================= */
 import * as THREE from "three";
-import { M, fis, std, mesh, grupo, lathe, cil, caixa, esfera, tubo, curva, sorteio, texGranulado, textura, tela2d, vidroMat, FONTE3D } from "../../vidrariasequipamentos/js/base3d.js?v=20261216h";
-import { peca, daImagem, temModelo } from "../../vidrariasequipamentos/js/modelos3d.js?v=20261216h";
+import { M, fis, std, mesh, grupo, lathe, cil, caixa, esfera, tubo, curva, sorteio, texGranulado, textura, tela2d, vidroMat, FONTE3D } from "../../vidrariasequipamentos/js/base3d.js?v=20261216i";
+import { peca, daImagem, temModelo } from "../../vidrariasequipamentos/js/modelos3d.js?v=20261216i";
 
 const PI = Math.PI, API = new URL("../../api/estudio3d.php", import.meta.url).href;
 export const urlFoto = n => new URL("../../api/geptec-foto.php?id=" + n, import.meta.url).href;

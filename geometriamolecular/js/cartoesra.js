@@ -5,7 +5,7 @@
    ========================================================= */
 import { $, esc, toast, msgErro } from "./util.js";
 import { montarZip, baixar } from "../../zip.js?v=1";
-import { abrirLeitor, desenharCartaoRA, imprimirImagens, carregarImg } from "./marcador.js?v=20261216c";
+import { abrirLeitor, desenharCartaoRA, imprimirImagens, carregarImg } from "./marcador.js?v=20261216i";
 
 export async function montar(el, ctx, params){
   const { D, G } = ctx;

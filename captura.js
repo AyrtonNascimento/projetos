@@ -7,6 +7,8 @@
    Nas sessões imersivas WebXR (RA com rastreamento, visor de RV) o navegador não deixa
    copiar a imagem: ali vale o gravador de tela do próprio celular.
    ========================================================= */
+import { mp4Inteiro } from "./mp4inteiro.js?v=1";
+export { mp4Inteiro };
 const ehAdmin = () => !!(window.GEPTEC_AUTH && window.GEPTEC_AUTH.usuario && window.GEPTEC_AUTH.usuario.admin);
 const LIMITE_S = 180;
 
@@ -33,8 +35,8 @@ export function compor(c, { canvas, video, fundo }, marca){
 }
 export function novoCanvas(canvas){
   const cv = document.createElement("canvas");
-  // tamanho par (exigência de vários codificadores de vídeo), no máximo 1920 px de largura
-  const k = Math.min(1, 1920 / (canvas.width || 1));
+  // tamanho par (exigência de vários codificadores de vídeo), no máximo 1920 px no lado maior (tela de celular em pé passava disso)
+  const k = Math.min(1, 1920 / (Math.max(canvas.width, canvas.height) || 1));
   cv.width = Math.max(2, Math.round(canvas.width * k / 2) * 2); cv.height = Math.max(2, Math.round(canvas.height * k / 2) * 2);
   return cv;
 }
@@ -43,7 +45,9 @@ export function baixar(blob, nome){
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 8000);
 }
 export const carimbo = () => { const d = new Date(), p = n => String(n).padStart(2, "0"); return `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}`; };
-export const formato = () => ["video/mp4;codecs=avc1.42E01E", "video/mp4", "video/webm;codecs=vp9", "video/webm;codecs=vp8", "video/webm"]
+/* H.264 nível 4.0 (Full HD a 30 quadros); o nível 3.0 só cobre vídeo pequeno e alguns celulares paravam de gravar */
+export const formato = (voz = false) => (voz ? ["video/mp4;codecs=avc1.42E028,mp4a.40.2", "video/mp4;codecs=avc1.42E01E,mp4a.40.2", "video/mp4;codecs=avc1.42E028,opus", "video/webm;codecs=vp8,opus", "video/webm"]
+  : ["video/mp4;codecs=avc1.42E028", "video/mp4;codecs=avc1.42E01E", "video/mp4", "video/webm;codecs=vp9", "video/webm;codecs=vp8", "video/webm"])
   .find(t => window.MediaRecorder && MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t)) || "";
 
 /* Põe os botões 📸 Foto e ⏺️ Gravar em `onde`. fonte() devolve { canvas, video?, fundo? };
@@ -60,7 +64,7 @@ export function barraCaptura(onde, fonte, nome, { classe = "", marca = "LABQUIM 
   ["pointerdown", "pointerup", "click", "touchstart", "touchend"].forEach(ev => barra.addEventListener(ev, e => e.stopPropagation()));
 
   const bFoto = barra.querySelector('[data-c="foto"]'), bGrav = barra.querySelector('[data-c="gravar"]');
-  let rec = null, laco = 0, t0 = 0, relogio = 0, pedacos = [], tipo = "";
+  let pedido = false, rec = null, laco = 0, t0 = 0, relogio = 0, pedacos = [], tipo = "";
 
   bFoto.addEventListener("click", () => {
     const f = fonte(); if (!f || !f.canvas) return;
@@ -71,7 +75,7 @@ export function barraCaptura(onde, fonte, nome, { classe = "", marca = "LABQUIM 
 
   function parar(){
     if (!rec) return;
-    clearInterval(laco); clearInterval(relogio);
+    pedido = true; clearInterval(laco); clearInterval(relogio);
     if (rec.state !== "inactive") rec.stop();
   }
   bGrav.addEventListener("click", () => {
@@ -81,19 +85,22 @@ export function barraCaptura(onde, fonte, nome, { classe = "", marca = "LABQUIM 
     const cv = novoCanvas(f.canvas), c = cv.getContext("2d");
     compor(c, f, marca);
     const arquivo = `${nome()}-${carimbo()}`; // agora: ao parar, a tela pode já ter fechado
-    tipo = formato(); pedacos = [];
+    tipo = formato(); pedacos = []; pedido = false;
     const stream = cv.captureStream(30);
     try { rec = new MediaRecorder(stream, tipo ? { mimeType: tipo, videoBitsPerSecond: 6e6 } : {}); }
     catch (e) { rec = null; alert("Não foi possível gravar: " + e.message); return; }
     // 30 quadros por segundo; setInterval (e não requestAnimationFrame) para não parar quando o navegador economiza quadros
     laco = setInterval(() => { const g = fonte(); if (g && g.canvas) compor(c, g, marca); }, 33);
     rec.ondataavailable = e => { if (e.data && e.data.size) pedacos.push(e.data); };
-    rec.onstop = () => {
-      stream.getTracks().forEach(t => t.stop());
+    rec.onerror = e => console.warn("Gravação:", e.error || e);
+    rec.onstop = async () => {
+      clearInterval(laco); clearInterval(relogio); const s = Math.round((Date.now() - t0) / 1000); stream.getTracks().forEach(t => t.stop());
       const ext = (rec.mimeType || tipo).includes("mp4") ? "mp4" : "webm";
       const blob = new Blob(pedacos, { type: (rec.mimeType || tipo || "video/webm").split(";")[0] });
-      rec = null; bGrav.classList.remove("on"); bGrav.textContent = "⏺️ Gravar";
-      if (blob.size) baixar(blob, `${arquivo}.${ext}`);
+      bGrav.disabled = true; bGrav.classList.remove("on"); bGrav.textContent = "Salvando…";
+      if (blob.size) baixar(await mp4Inteiro(blob), `${arquivo}.${ext}`);
+      rec = null; bGrav.disabled = false; bGrav.textContent = "⏺️ Gravar";
+      if (!pedido) alert(`O aparelho interrompeu a gravação aos ${s} s. O que foi gravado está salvo. Feche outros aplicativos e tente de novo, ou use o gravador de tela do aparelho.`);
     };
     rec.start(1000); t0 = Date.now(); bGrav.classList.add("on");
     const mostrarTempo = () => {

@@ -1,6 +1,6 @@
 /* GeoMol Quest · captura de foto e vídeo (usa ../../captura.js, compartilhado).
    Arquivo próprio, e não dentro do lab.js: assim um lab.js antigo guardado no celular não quebra a RA e a RV. */
-import { barraCaptura } from "../../captura.js?v=1";
+import { barraCaptura } from "../../captura.js?v=3";
 
 /* 📸 Foto e ⏺️ Gravar de um visor 3D (só administrador) */
 export const MARCA_CAP = "GeoMol Quest · GEPTEC/IFAL";

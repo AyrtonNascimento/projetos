@@ -5,10 +5,10 @@
    ========================================================= */
 import * as THREE from "three";
 import { TransformControls } from "../../vidrariasequipamentos/lib/three/addons/controls/TransformControls.js";
-import { paraExportar } from "../../vidrariasequipamentos/js/base3d.js?v=20261216h";
-import { qrSvg } from "../../vidrariasequipamentos/js/marcador.js?v=20261216h";
-import { criarObjeto, posicionar, lerMolecula, lerGlb, buscarCena, montarCena, molecula, substancia } from "./cena.js?v=20261216h";
-import { Palco, AMBIENTE, PISOS, baixar, carimbo } from "./palco.js?v=20261216h";
+import { paraExportar } from "../../vidrariasequipamentos/js/base3d.js?v=20261216i";
+import { qrSvg } from "../../vidrariasequipamentos/js/marcador.js?v=20261216i";
+import { criarObjeto, posicionar, lerMolecula, lerGlb, buscarCena, montarCena, molecula, substancia } from "./cena.js?v=20261216i";
+import { Palco, AMBIENTE, PISOS, baixar, carimbo } from "./palco.js?v=20261216i";
 import { PROJETOS, SUBSTANCIAS, FORMAS, MATERIAIS, COM_LIQUIDO, SO_COR, COM_VISOR } from "./dados.js?v=1";
 
 const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
@@ -322,7 +322,7 @@ function pFoto(P){
   $("#vdB").onclick = e => com(e.currentTarget, async () => {
     tem(); const [w, h] = { fhd: [1920, 1080], vert: [1080, 1920], q: [1080, 1080] }[pref.vtam] || [1920, 1080], nome = arquivo();
     gravacao = await palco.gravar({ w, h, volta: pref.volta, voz: pref.voz, marca: pref.marca ? MARCA : "", aoTempo: s => { $("#gravT").textContent = `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`; } });
-    $("#grav").hidden = false; try { const { blob, ext } = await gravacao.fim; baixar(blob, nome + "." + ext); avisar("Vídeo salvo no aparelho."); } finally { gravacao = null; $("#grav").hidden = true; }
+    $("#grav").hidden = false; try { const { blob, ext, interrompida, s } = await gravacao.fim; baixar(blob, nome + "." + ext); avisar(interrompida ? `O aparelho interrompeu a gravação aos ${s} s. O que foi gravado está salvo. Tente um tamanho menor.` : "Vídeo salvo no aparelho.", interrompida); } finally { gravacao = null; $("#grav").hidden = true; }
   });
   $("#exG").onclick = e => com(e.currentTarget, async () => {
     tem(); const { GLTFExporter } = await import("../../vidrariasequipamentos/lib/three/addons/exporters/GLTFExporter.js"), g = montarCena(S.cena); await g.userData.pronto; paraExportar(g);

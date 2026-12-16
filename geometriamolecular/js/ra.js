@@ -8,7 +8,7 @@
    ========================================================= */
 import { $, $$, esc, msgErro, toast } from "./util.js";
 import { controlesHtml, ligarControles, suporta3D } from "./lab.js";
-import { capturarVisor } from "./captura-gm.js?v=1";
+import { capturarVisor } from "./captura-gm.js?v=2";
 
 const ESCALA_RA = 0.04; // 1 Å = 4 cm na mesa
 
@@ -104,13 +104,13 @@ export async function montar(el, ctx, params){
   });
   $("#raCartao").addEventListener("click", async () => {
     try {
-      const { abrirLeitor } = await import("./marcador.js?v=20261216c");
+      const { abrirLeitor } = await import("./marcador.js?v=20261216i");
       pararCamera();
       leitor = await abrirLeitor(ctx, { G });
     } catch (e) { msgErro(new Error("Não foi possível abrir o leitor de cartões: " + e.message)); }
   });
   $("#raImpCartao").addEventListener("click", async () => {
-    const { mostrarCartao } = await import("./marcador.js?v=20261216c");
+    const { mostrarCartao } = await import("./marcador.js?v=20261216i");
     mostrarCartao(mol());
   });
   $("#raQL").addEventListener("click", async () => {

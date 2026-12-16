@@ -3,9 +3,9 @@
    ========================================================= */
 import * as THREE from "three";
 import { OrbitControls } from "../../vidrariasequipamentos/lib/three/addons/controls/OrbitControls.js";
-import { M, std, caixa, tela2d, textura, sorteio, texGranulado, sombrear } from "../../vidrariasequipamentos/js/base3d.js?v=20261216h";
-import { luzes, sombraReal, placaLogo, semMovimento } from "../../vidrariasequipamentos/js/visor3d.js?v=20261216h";
-import { baixar, carimbo, formato } from "../../captura.js?v=2";
+import { M, std, caixa, tela2d, textura, sorteio, texGranulado, sombrear } from "../../vidrariasequipamentos/js/base3d.js?v=20261216i";
+import { luzes, sombraReal, placaLogo, semMovimento } from "../../vidrariasequipamentos/js/visor3d.js?v=20261216i";
+import { baixar, carimbo, formato, mp4Inteiro } from "../../captura.js?v=3";
 export { baixar, carimbo, semMovimento };
 
 export const AMBIENTE = { fundo: { tipo: "degrade", cor: "#ffffff", cor2: "#cfd9e2" }, piso: "nenhum", luz: { forca: 1, ang: -35 }, girar: false };
@@ -93,9 +93,9 @@ export class Palco {
     this.aoQuadro = () => { antes && antes(); if (!this.cena.background) { c.fillStyle = "#ffffff"; c.fillRect(0, 0, w, h); } c.drawImage(this.renderer.domElement, 0, 0, w, h); if (marca) escreverMarca(c, marca); aoTempo && aoTempo((performance.now() - t0) / 1000); if (performance.now() - t0 > 180000) g.parar(); };
     this.quadro();
     const st = cv.captureStream(30); mic && mic.getAudioTracks().forEach(t => st.addTrack(t));
-    const tipo = formato(), rec = new MediaRecorder(st, { ...(tipo && !mic ? { mimeType: tipo } : {}), videoBitsPerSecond: w * h > 1.5e6 ? 12e6 : 7e6 }), ped = [];
+    const tipo = formato(!!mic), rec = new MediaRecorder(st, { ...(tipo ? { mimeType: tipo } : {}), videoBitsPerSecond: w * h > 1.5e6 ? 12e6 : 7e6 }), ped = [];
     rec.ondataavailable = e => e.data.size && ped.push(e.data);
-    g.fim = new Promise(ok => { rec.onstop = () => { const t = (rec.mimeType || tipo || "video/webm").split(";")[0]; st.getTracks().forEach(x => x.stop()); ok({ blob: new Blob(ped, { type: t }), ext: t.includes("mp4") ? "mp4" : "webm" }); }; });
+    g.fim = new Promise(ok => { rec.onstop = async () => { const interrompida = !!this.gravando, s = Math.round((performance.now() - t0) / 1000); g.parar(); const t = (rec.mimeType || tipo || "video/webm").split(";")[0]; st.getTracks().forEach(x => x.stop()); ok({ blob: await mp4Inteiro(new Blob(ped, { type: t })), ext: t.includes("mp4") ? "mp4" : "webm", interrompida, s }); }; });
     g.parar = () => { if (!this.gravando) return; this.gravando = null; this.aoQuadro = antes; this.controles.enabled = true; this.controles.autoRotate = girava; this.soTela.forEach((o, i) => { o.visible = vis[i]; }); if (volta) { this.camera.position.copy(ini).add(alvo); this.controles.update(); } this.#volta(); if (rec.state !== "inactive") rec.stop(); };
     rec.start(1000); return { parar: g.parar, fim: g.fim };
   }
