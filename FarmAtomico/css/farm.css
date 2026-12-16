@@ -137,7 +137,7 @@ legend{font-weight:800;color:var(--aura);padding:0 6px}
 .num b{display:block;font-size:1.6rem;font-weight:900;color:#fff}
 .num span{font-size:.8rem;color:var(--txt2);font-weight:700}
 .num.ok b{color:var(--ok)} .num.erro b{color:var(--erro)} .num.aura b{color:var(--aura);text-shadow:0 0 10px rgba(78,204,163,.6)} .num.ouro b{color:var(--ouro)}
-.aura-txt{color:var(--aura);text-shadow:0 0 10px rgba(78,204,163,.7);font-weight:900}
+.aura-txt,[data-tx="ini-texto"] b:last-of-type{color:var(--aura);text-shadow:0 0 10px rgba(78,204,163,.7);font-weight:900}
 .barras{list-style:none;padding:0;margin:6px 0}
 .barras li{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) auto;gap:8px;align-items:center;margin:6px 0;font-size:.9rem}
 .b-rot{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}

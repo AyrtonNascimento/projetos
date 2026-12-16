@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Farm Atômico · Editar (administrador)</title>
+<link rel="icon" href="img/minhalogo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+.fa-at{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.fa-at a{display:block;text-decoration:none;color:var(--ep-navy);border:2px solid var(--ep-line);border-radius:16px;padding:16px;background:#fff}
+.fa-at a:hover{border-color:var(--ep-teal)}
+.fa-at b{display:block;font-size:1.05rem;margin-bottom:4px}.fa-at span{color:var(--ep-mut);font-weight:700;font-size:.9rem}
+</style>
+</head>
+<body>
+<script src="../acessibilidade.js?v=2"></script>
+<script src="../auth.js?v=11"></script>
+<script src="../editor-projeto.js?v=2"></script>
+<script type="module">
+/* =========================================================
+   Farm Atômico · painel de edição (só administrador)
+   Questões, materiais, atividades e turmas já são editados no painel do professor (banco de dados);
+   aqui ficam os atalhos para eles e os textos e botões da plataforma (api/projeto-conteudo.php?p=farm).
+   ========================================================= */
+import { EDITAVEIS_INICIO } from "./js/textos-inicio.js?v=1";
+const atalhos = [
+  ["#/professor/questoes", "❓ Questões", "Criar questões novas (com imagem), editar ou desativar as do banco original. As mudanças valem no Farm, Diário, Revisão, Simulados e Arena."],
+  ["#/professor/materiais", "🎬 Materiais", "Vídeos e materiais do Laboratório da Aura, inclusive vídeos em Libras."],
+  ["#/professor/atividades", "📌 Atividades", "Atividades com prazo e cronômetro para as turmas."],
+  ["#/professor/turmas", "🏫 Turmas", "Turmas, códigos de entrada e estudantes."],
+  ["#/professor/forum", "💬 Fórum", "Moderar dúvidas e comentários."],
+  ["#/professor/aprovacoes", "✅ Aprovações", "Pedidos de acesso de professor."]
+];
+const abaConteudo = {
+  id: "conteudo", rotulo: "❓ Questões e materiais",
+  ajuda: "O Farm Atômico já guarda <b>questões, materiais, atividades e turmas</b> no banco de dados, pelo painel do professor. Os atalhos abaixo abrem cada parte numa aba nova. Nas abas <b>Textos</b> e <b>Botões</b> você muda o resto da plataforma.",
+  desenhar(el){ el.innerHTML = `<div class="fa-at">${atalhos.map(([h, t, d]) => `<a href="index.html${h}" target="_blank" rel="noopener"><b>${t} ↗</b><span>${d}</span></a>`).join("")}</div>`; }
+};
+EditorProjeto.iniciar({ projeto: "farm", nome: "Farm Atômico", pagina: "index.html", painel: "farm",
+  abas: [abaConteudo], textos: EDITAVEIS_INICIO.textos, botoes: EDITAVEIS_INICIO.botoes });
+</script>
+</body>
+</html>

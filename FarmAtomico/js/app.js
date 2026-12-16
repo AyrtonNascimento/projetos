@@ -2,6 +2,7 @@
    Farm Atômico — O Caminho da Aura · aplicação (roteador, sessão, início, módulo, acessibilidade, configurações)
    ========================================================= */
 import { $, $$, esc, rico, api, msgErro, toast, pref, salvarPref, semMovimento, avatar, num, dialogo, ler, fatorA11y } from "./util.js";
+import { TEXTOS_INICIO, BOTOES_HEROI, CARTOES_INICIO } from "./textos-inicio.js?v=1";
 
 const V = "20261211e";
 const main = $("#conteudo");
@@ -107,6 +108,8 @@ async function rotear(){
 }
 
 /* ---------- início ---------- */
+/* textos e cartões do início: originais em textos-inicio.js; o administrador edita pelo editar.html (data-tx / data-bt) */
+const TX = Object.fromEntries(TEXTOS_INICIO.map(t => [t.k, t.html]));
 function montarInicio(el){
   const desenhar = () => {
     const p = S.perfil, nv = S.nivel;
@@ -116,11 +119,10 @@ function montarInicio(el){
     <section class="heroi">
       <div>
         <div class="logos-prof"><img src="img/minhalogo.png" alt="Professor Ayrton"><img src="img/alquimiacomayrton.jpg" alt="Alquimia com o Professor Ayrton"></div>
-        <h1 class="logo-farm">FARM ATÔMICO<span>O Caminho da Aura</span></h1>
-        <p class="slogan">Aprenda Química, conquiste conhecimento e evolua sua Aura.</p>
-        <p>${nome ? `Olá, <b>${esc(nome)}</b>! ` : ""}Sua jornada começa no <b>Módulo 01 — A Evolução dos Modelos Atômicos</b>: do átomo indivisível dos gregos à nuvem de probabilidade da Mecânica Quântica.
-          Cada resposta certa, cada revisão e cada dúvida compartilhada fazem sua <b class="aura-txt">Aura</b> crescer.</p>
-        <p class="btns"><a class="btn pri grande" href="#/farm">⚡ INICIAR FARM</a> <a class="btn grande" href="#/laboratorio">🔬 Laboratório da Aura</a> <a class="btn grande brilho-3d" href="#/jornada">🧬 Jornada 3D · RA · RV</a></p>
+        <h1 class="logo-farm">FARM ATÔMICO<span data-tx="ini-subtitulo">${TX["ini-subtitulo"]}</span></h1>
+        <p class="slogan" data-tx="ini-slogan">${TX["ini-slogan"]}</p>
+        <p>${nome ? `Olá, <b>${esc(nome)}</b>! ` : ""}<span data-tx="ini-texto">${TX["ini-texto"]}</span></p>
+        <p class="btns">${BOTOES_HEROI.map(b => `<a class="${b.cls}" href="${b.href}" data-bt="heroi-${b.k}"><span data-tx="heroi-${b.k}-txt">${esc(b.txt)}</span></a>`).join(" ")}</p>
       </div>
       <section class="painel brilho" aria-label="Sua Aura">
         ${p ? `<div class="perfil-cab">${avatar(p.avatar, p.cor, 64)}<div><b style="font-size:1.1rem">${esc(p.apelido || p.nome)}</b><br>
@@ -135,16 +137,10 @@ function montarInicio(el){
 
     ${ativ.length ? `<section class="painel brilho"><h2>📌 Atividades do(a) professor(a) para você</h2><ul class="lst">${ativ.slice(0, 5).map(a => `<li><a href="#/atividade/${a.id}"><b>${esc(a.titulo)}</b></a> · ${a.n} questões${a.prazo ? ` · prazo ${esc(a.prazo.slice(0, 16))}` : ""}</li>`).join("")}</ul></section>` : ""}
 
-    <a class="faixa-3d" href="#/jornada"><span class="f3-ic" aria-hidden="true">🧬</span><span><b>NOVO: Jornada 3D dos Modelos Atômicos</b><small>Converse com Demócrito, Dalton, Thomson, Rutherford, Bohr, Chadwick e Schrödinger. Experimentos em 3D (raios catódicos, lâmina de ouro, teste de chama), Realidade Aumentada, Realidade Virtual e moléculas 3D.</small></span><span class="f3-ir" aria-hidden="true">→</span></a>
+    <a class="faixa-3d" href="#/jornada" data-bt="faixa-3d"><span class="f3-ic" aria-hidden="true">🧬</span><span><b data-tx="ini-3d-titulo">${TX["ini-3d-titulo"]}</b><small data-tx="ini-3d-texto">${TX["ini-3d-texto"]}</small></span><span class="f3-ir" aria-hidden="true">→</span></a>
 
-    <h2>🎮 Modos de jogo</h2>
-    <div class="ambientes">
-      <a class="amb destaque" href="#/farm"><span class="amb-ic" aria-hidden="true">⚡</span><h3>Farm Individual</h3><p>O jogo original: 40 degraus de Aura, 3 vidas, 3 pulos e a ajuda dos universitários.</p></a>
-      <a class="amb" href="#/diario">${S.sequencia && !S.sequencia.fez_hoje ? `<span class="amb-tag">HOJE</span>` : ""}<span class="amb-ic" aria-hidden="true">📅</span><h3>Desafio Diário</h3><p>5 questões novas por dia, iguais para todos. ${S.sequencia ? `Sequência: ${S.sequencia.atual} dia(s).` : ""}</p></a>
-      <a class="amb" href="#/arena"><span class="amb-ic" aria-hidden="true">🏟️</span><h3>Arena de Química</h3><p>Desafio ao vivo com a turma: entre com o código da sala do(a) professor(a).</p></a>
-      <a class="amb" href="#/revisao"><span class="amb-ic" aria-hidden="true">🎯</span><h3>Revisão Inteligente</h3><p>Escolha um eixo ou deixe a plataforma sugerir o que você mais precisa revisar.</p></a>
-      <a class="amb" href="#/simulados"><span class="amb-ic" aria-hidden="true">📝</span><h3>Simulado</h3><p>Quantidade e tempo à sua escolha, correção automática e relatório no final.</p></a>
-      <a class="amb" href="#/arena?modo=cooperativo"><span class="amb-ic" aria-hidden="true">🤝</span><h3>Desafio Cooperativo</h3><p>Em duplas ou equipes, numa sala do(a) professor(a): a equipe discute e envia uma resposta só.</p></a>
+    <h2 data-tx="ini-modos">${TX["ini-modos"]}</h2>
+    <div class="ambientes">${CARTOES_INICIO.map(c => `<a class="amb${c.destaque ? " destaque" : ""}" href="${c.href}" data-bt="modo-${c.k}">${c.extra === "diario" && S.sequencia && !S.sequencia.fez_hoje ? `<span class="amb-tag">HOJE</span>` : ""}<span class="amb-ic" aria-hidden="true">${c.ic}</span><h3 data-tx="modo-${c.k}-titulo">${esc(c.titulo)}</h3><p><span data-tx="modo-${c.k}-texto">${esc(c.texto)}</span>${c.extra === "diario" && S.sequencia ? ` Sequência: ${S.sequencia.atual} dia(s).` : ""}</p></a>`).join("")}
     </div>
 
     <div class="grade2">

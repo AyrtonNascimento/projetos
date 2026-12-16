@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;0,900;1,900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/farm.css?v=20261211b">
+<link rel="stylesheet" href="css/farm.css?v=20261216a">
 <script type="importmap">{ "imports": { "three": "./lib/three/three.module.min.js" } }</script>
 </head>
 <body>
@@ -32,25 +32,25 @@
   </div>
   <nav class="abas" id="menuAbas" aria-label="Áreas da plataforma">
     <a href="#/inicio" data-r="inicio">🏠 Início</a>
-    <a href="#/estudante" data-r="estudante">🧑‍🎓 Meu painel</a>
+    <a href="#/estudante" data-r="estudante" data-bt="aba-estudante" data-rot="Aba Meu painel (menu)">🧑‍🎓 Meu painel</a>
     <a href="#/professor" data-r="professor" id="abaProf" hidden>🧑‍🏫 Professor</a>
-    <a href="#/modulo" data-r="modulo">⚛️ Módulo 01</a>
-    <a href="#/laboratorio" data-r="laboratorio">🔬 Laboratório</a>
-    <a href="#/jornada" data-r="jornada" class="novo-3d">🧬 Jornada 3D</a>
-    <a href="#/moleculas" data-r="moleculas" class="novo-3d">🧪 Moléculas 3D</a>
-    <a href="#/farm" data-r="farm">⚡ Farm</a>
-    <a href="#/diario" data-r="diario">📅 Diário</a>
-    <a href="#/arena" data-r="arena">🏟️ Arena</a>
-    <a href="#/revisao" data-r="revisao">🎯 Revisão</a>
-    <a href="#/simulados" data-r="simulados">📝 Simulados</a>
-    <a href="#/forum" data-r="forum">💬 Dúvidas</a>
-    <a href="#/conquistas" data-r="conquistas">🏅 Conquistas</a>
-    <a href="#/evolucao" data-r="evolucao">📈 Evolução</a>
-    <a href="#/autoavaliacao" data-r="autoavaliacao">🪞 Autoavaliação</a>
-    <a href="#/acessibilidade" data-r="acessibilidade">♿ Acessibilidade</a>
-    <a href="#/config" data-r="config">⚙️ Configurações</a>
-    <a href="../geptec/#acessos">🔑 Acessos</a>
-    <a href="../geptec/contato.html">✉️ Contato</a>
+    <a href="#/modulo" data-r="modulo" data-bt="aba-modulo" data-rot="Aba Módulo 01 (menu)">⚛️ Módulo 01</a>
+    <a href="#/laboratorio" data-r="laboratorio" data-bt="aba-laboratorio" data-rot="Aba Laboratório (menu)">🔬 Laboratório</a>
+    <a href="#/jornada" data-r="jornada" data-bt="aba-jornada" data-rot="Aba Jornada 3D (menu)" class="novo-3d">🧬 Jornada 3D</a>
+    <a href="#/moleculas" data-r="moleculas" data-bt="aba-moleculas" data-rot="Aba Moléculas 3D (menu)" class="novo-3d">🧪 Moléculas 3D</a>
+    <a href="#/farm" data-r="farm" data-bt="aba-farm" data-rot="Aba Farm (menu)">⚡ Farm</a>
+    <a href="#/diario" data-r="diario" data-bt="aba-diario" data-rot="Aba Diário (menu)">📅 Diário</a>
+    <a href="#/arena" data-r="arena" data-bt="aba-arena" data-rot="Aba Arena (menu)">🏟️ Arena</a>
+    <a href="#/revisao" data-r="revisao" data-bt="aba-revisao" data-rot="Aba Revisão (menu)">🎯 Revisão</a>
+    <a href="#/simulados" data-r="simulados" data-bt="aba-simulados" data-rot="Aba Simulados (menu)">📝 Simulados</a>
+    <a href="#/forum" data-r="forum" data-bt="aba-forum" data-rot="Aba Dúvidas (menu)">💬 Dúvidas</a>
+    <a href="#/conquistas" data-r="conquistas" data-bt="aba-conquistas" data-rot="Aba Conquistas (menu)">🏅 Conquistas</a>
+    <a href="#/evolucao" data-r="evolucao" data-bt="aba-evolucao" data-rot="Aba Evolução (menu)">📈 Evolução</a>
+    <a href="#/autoavaliacao" data-r="autoavaliacao" data-bt="aba-autoavaliacao" data-rot="Aba Autoavaliação (menu)">🪞 Autoavaliação</a>
+    <a href="#/acessibilidade" data-r="acessibilidade" data-bt="aba-acessibilidade" data-rot="Aba Acessibilidade (menu)">♿ Acessibilidade</a>
+    <a href="#/config" data-r="config" data-bt="aba-config" data-rot="Aba Configurações (menu)">⚙️ Configurações</a>
+    <a href="../geptec/#acessos" data-bt="aba-acessos" data-rot="Aba Acessos (menu)">🔑 Acessos</a>
+    <a href="../geptec/contato.html" data-bt="aba-contato" data-rot="Aba Contato (menu)">✉️ Contato</a>
     <a href="#/sobre" data-r="sobre">ℹ️ Sobre</a>
   </nav>
 </header>
@@ -61,7 +61,7 @@
 
 <footer class="rodape">
   <p><img src="img/minhalogo.png" alt="Professor Ayrton"><img src="img/alquimiacomayrton.jpg" alt="Alquimia com o Professor Ayrton"></p>
-  <p>Farm Atômico — O Caminho da Aura · Alquimia com o Professor Ayrton · GEPTEC · IFAL Campus Batalha<br>
+  <p><span data-tx="rodape" data-rot="Rodapé">Farm Atômico — O Caminho da Aura · Alquimia com o Professor Ayrton · GEPTEC · IFAL Campus Batalha</span><br>
     Linhas de Pesquisa 1 (Tecnologias Educacionais e Jogos) e 4 (Recursos Didáticos e Inovação Pedagógica) · <a href="#/sobre">Sobre, privacidade e auditoria</a></p>
 </footer>
 <noscript><p class="painel" style="max-width:600px;margin:20px auto">Esta plataforma precisa de JavaScript ativado.</p></noscript>
@@ -70,7 +70,8 @@
 <script src="../contador.js?v=1" defer></script>
 <script src="../compartilhar.js?v=1" defer></script>
 <script src="../graficos.js?v=2"></script>
-<script src="../auth.js?v=8"></script>
+<script src="../auth.js?v=11"></script>
+<script src="../projeto-conteudo.js?v=2" data-p="farm"></script>
 <script src="geptec-kit.js?v=20261211c"></script>
 <script>
 GEPTEC.init({
@@ -106,6 +107,6 @@ GEPTEC.init({
   detalhe: () => ""
 });
 </script>
-<script type="module" src="js/app.js?v=20261211e"></script>
+<script type="module" src="js/app.js?v=20261216a"></script>
 </body>
 </html>
