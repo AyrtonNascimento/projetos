@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>LABQUIM · Editar (administrador)</title>
+<link rel="icon" href="../geptec/geptec-circulo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+.lq-mat{display:flex;align-items:center;gap:12px;padding:9px 0;border-top:1px solid var(--ep-line)}
+.lq-mat:first-child{border-top:0}
+.lq-mat img{width:54px;height:54px;object-fit:contain;border-radius:10px;border:2px solid var(--ep-line);background:#f6f8fb;flex:none}
+.lq-mat .ep-nome{flex:1 1 auto}
+.lq-mat .ac{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.lq-b summary{cursor:pointer;display:flex;gap:10px;align-items:center;list-style:none;font-weight:900}
+.lq-b summary::-webkit-details-marker{display:none}
+.lq-b summary .e{font-size:1.4rem}.lq-b summary .t{flex:1;min-width:0}
+.lq-b summary small{display:block;color:var(--ep-mut);font-weight:700}
+.lq-b[open] summary{margin-bottom:12px}
+.lq-par{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) auto;gap:6px;margin-bottom:6px}
+.lq-sub{font-weight:900;margin:14px 0 6px}
+.lq-sub.ok{color:#15803d}.lq-sub.bad{color:#C62828}
+.lq-ac{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.lq-dica{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;margin-bottom:6px}
+.lq-dica b{color:var(--ep-mut);min-width:22px;text-align:right}
+@media(max-width:640px){.lq-par{grid-template-columns:1fr auto}.lq-par .ep-cp:first-child{grid-column:1/-1}.lq-mat{flex-wrap:wrap}.lq-mat .ac{width:100%;justify-content:flex-start}}
+</style>
+</head>
+<body>
+<script src="../acessibilidade.js?v=2"></script>
+<script src="../auth.js?v=9"></script>
+<script src="acervo.js?v=20261215b"></script>
+<script src="desafios-dados.js?v=20261216"></script>
+<script src="js/editor.js?v=20261215b"></script>
+<script src="../editor-projeto.js?v=1"></script>
+<script>
+/* =========================================================
+   LABQUIM · painel de edição (só administrador)
+   Materiais: salvos na hora pela ficha (api/labquim-conteudo.php).
+   Bancadas, dicas, textos e botões: "Salvar alterações" (api/projeto-conteudo.php?p=labquim).
+   ========================================================= */
+(function(){
+  const esc = EditorProjeto.esc;
+  const CEN_ORIG = JSON.parse(JSON.stringify(CENARIOS)), DICAS_ORIG = DICAS.slice();
+  const NIVEIS = ["Fácil", "Médio", "Difícil"];
+  const nomeDe = id => (ACERVO.find(m => m.id === id) || {}).nome;
+  const opcoesMat = sel => Object.keys(CATS).map(c => `<optgroup label="${esc(c)}">${ACERVO.filter(m => m.categoria === c)
+    .map(m => `<option value="${esc(m.id)}" ${m.id === sel ? "selected" : ""}>${esc(m.nome)}</option>`).join("")}</optgroup>`).join("")
+    + (sel && !nomeDe(sel) ? `<option value="${esc(sel)}" selected>(material excluído: ${esc(sel)})</option>` : "");
+
+  /* ---------- Materiais ---------- */
+  const filtro = { q: "", cat: "" };
+  const abaMateriais = {
+    id: "materiais", rotulo: "🧪 Materiais",
+    ajuda: "Os materiais do acervo. <b>✏️ Editar</b> abre a ficha completa (textos, fotos, categoria); <b>➕ Novo material</b> cria um. Cada material é salvo na hora, no botão Salvar da própria ficha.",
+    desenhar(el){
+      const E = window.LABQUIM_EDICOES, d = E.dados();
+      const lista = () => ACERVO.filter(m => (!filtro.cat || m.categoria === filtro.cat) &&
+        (!filtro.q || (m.nome + " " + m.categoria).toLowerCase().includes(filtro.q.toLowerCase())));
+      const linha = m => {
+        const editado = d.materiais[m.id], criado = m.criado;
+        return `<div class="lq-mat"><img src="${esc(encodeURI(m.imagem || "sem-foto.svg"))}" alt="" loading="lazy" onerror="this.src='sem-foto.svg'">
+          <span class="ep-nome">${esc(m.nome)}${criado ? `<span class="ep-mud ep-novo">criado</span>` : editado ? `<span class="ep-mud">editado</span>` : ""}
+            <small>${esc(m.categoria)}</small></span>
+          <span class="ac"><button type="button" class="ep-bt mini" data-ed="${esc(m.id)}">✏️ Editar</button>
+            <a class="ep-bt mini" href="index.html?m=${encodeURIComponent(m.id)}" target="_blank" rel="noopener">Ver ↗</a>
+            <a class="ep-bt mini" href="ra.html?m=${encodeURIComponent(m.id)}" target="_blank" rel="noopener">RA/RV ↗</a></span></div>`;
+      };
+      el.innerHTML = `<div class="ep-ferr"><input type="search" id="lqQ" placeholder="Buscar material…" value="${esc(filtro.q)}" aria-label="Buscar material">
+          <select id="lqCat" aria-label="Categoria"><option value="">Todas as categorias</option>${Object.keys(CATS).map(c => `<option ${c === filtro.cat ? "selected" : ""}>${esc(c)}</option>`).join("")}</select>
+          <button type="button" class="ep-bt pri" data-novo>➕ Novo material</button></div>
+        <div class="ep-card" id="lqLista"></div>`;
+      const pintar = () => { const l = lista(); $("#lqLista").innerHTML = l.length ? l.map(linha).join("") : `<p class="ep-vazio">Nenhum material encontrado.</p>`; };
+      const $ = s => el.querySelector(s);
+      pintar();
+      $("#lqQ").oninput = e => { filtro.q = e.target.value; pintar(); };
+      $("#lqCat").onchange = e => { filtro.cat = e.target.value; pintar(); };
+      el.onclick = e => {
+        const b = e.target.closest("[data-ed],[data-novo]"); if (!b) return;
+        abrirEditorLabquim(b.dataset.ed || null);
+      };
+    }
+  };
+
+  /* ---------- Bancadas ---------- */
+  const abertas = new Set();
+  const bancadas = ctx => (ctx.dados.listas || {}).bancadas || JSON.parse(JSON.stringify(CEN_ORIG));
+  const guardarB = (ctx, l) => { ctx.dados.listas = ctx.dados.listas || {}; ctx.dados.listas.bancadas = l; ctx.sujo(); };
+  const abaBancadas = {
+    id: "bancadas", rotulo: "🧩 Bancadas",
+    ajuda: "Missões do jogo <b>Monte a Bancada</b>. Cada uma tem os materiais <b>certos</b> (a montagem) e os <b>errados</b> (distratores), com o porquê de cada um. Depois clique em <b>💾 Salvar alterações</b>.",
+    desenhar(el, ctx){
+      const l = bancadas(ctx), editado = !!(ctx.dados.listas || {}).bancadas;
+      const pares = (b, i, tipo) => Object.entries(b[tipo] || {}).map(([id, motivo], j) => `<div class="lq-par">
+          <div class="ep-cp"><select data-i="${i}" data-tipo="${tipo}" data-j="${j}" data-campo="mat" aria-label="Material">${opcoesMat(id)}</select></div>
+          <div class="ep-cp"><input data-i="${i}" data-tipo="${tipo}" data-j="${j}" data-campo="motivo" value="${esc(motivo)}" placeholder="Por quê?" aria-label="Por quê"></div>
+          <button type="button" class="ep-bt mini per" data-tira="${i}" data-tipo="${tipo}" data-j="${j}" aria-label="Tirar material">✕</button></div>`).join("");
+      el.innerHTML = `<div class="ep-ferr"><button type="button" class="ep-bt pri" data-nova>➕ Nova bancada</button>
+          ${editado ? `<button type="button" class="ep-bt per" data-restaurar>↩️ Voltar às bancadas originais</button>` : ""}<span style="color:var(--ep-mut);font-weight:700">${l.length} bancadas</span></div>
+        ${l.map((b, i) => `<details class="ep-card lq-b" data-b="${i}" ${abertas.has(b.id) ? "open" : ""}>
+          <summary><span class="e">${esc(b.emoji || "🧪")}</span><span class="t">${esc(b.titulo || "(sem título)")}<small>${esc(b.nivel || "")} · ${Object.keys(b.certos || {}).length} certos · ${Object.keys(b.errados || {}).length} errados</small></span></summary>
+          <div class="ep-grid">
+            <div class="ep-cp"><label>Título</label><input data-i="${i}" data-campo="titulo" value="${esc(b.titulo)}"></div>
+            <div class="ep-grid" style="grid-template-columns:90px 1fr;gap:10px"><div class="ep-cp"><label>Emoji</label><input data-i="${i}" data-campo="emoji" value="${esc(b.emoji)}" maxlength="4"></div>
+              <div class="ep-cp"><label>Nível</label><select data-i="${i}" data-campo="nivel">${NIVEIS.map(n => `<option ${n === b.nivel ? "selected" : ""}>${n}</option>`).join("")}</select></div></div>
+            <div class="ep-cp f"><label>Missão (o que a turma precisa montar)</label><textarea data-i="${i}" data-campo="missao">${esc(b.missao)}</textarea></div>
+            <div class="ep-cp f"><label>Dica do Prof. (aparece no fim)</label><input data-i="${i}" data-campo="dica" value="${esc(b.dica)}"></div>
+          </div>
+          <p class="lq-sub ok">✅ Materiais certos</p>${pares(b, i, "certos")}<button type="button" class="ep-bt mini" data-poe="${i}" data-tipo="certos">+ material certo</button>
+          <p class="lq-sub bad">❌ Materiais errados (distratores)</p>${pares(b, i, "errados")}<button type="button" class="ep-bt mini" data-poe="${i}" data-tipo="errados">+ material errado</button>
+          <div class="lq-ac"><button type="button" class="ep-bt mini" data-mover="${i}" data-d="-1" ${i ? "" : "disabled"}>↑ Subir</button>
+            <button type="button" class="ep-bt mini" data-mover="${i}" data-d="1" ${i < l.length - 1 ? "" : "disabled"}>↓ Descer</button>
+            <button type="button" class="ep-bt mini per" data-excluir="${i}">🗑️ Excluir bancada</button></div>
+        </details>`).join("")}`;
+      el.ontoggle = null;
+      el.querySelectorAll("details").forEach(d => d.addEventListener("toggle", () => { const b = l[+d.dataset.b]; if (b) d.open ? abertas.add(b.id) : abertas.delete(b.id); }));
+      const mudaPar = (b, tipo, j, novoId, novoMotivo) => {
+        const ent = Object.entries(b[tipo] || {});
+        if (novoId !== undefined) {
+          if (ent.some(([id], k) => id === novoId && k !== j)) return ctx.toast("⚠️ Esse material já está nesta lista."), false;
+          if (Object.keys(b[tipo === "certos" ? "errados" : "certos"] || {}).includes(novoId)) return ctx.toast("⚠️ Esse material já está na outra lista."), false;
+          ent[j][0] = novoId;
+        }
+        if (novoMotivo !== undefined) ent[j][1] = novoMotivo;
+        b[tipo] = Object.fromEntries(ent); return true;
+      };
+      el.oninput = e => {
+        const x = e.target.closest("[data-campo]"); if (!x || x.tagName === "SELECT") return;
+        const l2 = bancadas(ctx), b = l2[+x.dataset.i];
+        if (x.dataset.campo === "motivo") mudaPar(b, x.dataset.tipo, +x.dataset.j, undefined, x.value);
+        else b[x.dataset.campo] = x.value;
+        guardarB(ctx, l2);
+        const sm = x.closest("details").querySelector("summary"); sm.querySelector(".e").textContent = b.emoji || "🧪"; sm.querySelector(".t").firstChild.textContent = b.titulo || "(sem título)";
+      };
+      el.onchange = e => {
+        const x = e.target.closest("select[data-campo]"); if (!x) return;
+        const l2 = bancadas(ctx), b = l2[+x.dataset.i];
+        if (x.dataset.campo === "mat") { if (!mudaPar(b, x.dataset.tipo, +x.dataset.j, x.value)) return ctx.redesenhar(); }
+        else b[x.dataset.campo] = x.value;
+        guardarB(ctx, l2); ctx.redesenhar();
+      };
+      el.onclick = e => {
+        const t = e.target.closest("button"); if (!t) return;
+        const l2 = bancadas(ctx);
+        if (t.hasAttribute("data-nova")) {
+          const id = "b-" + Date.now().toString(36); abertas.add(id);
+          l2.push({ id, emoji: "🧪", titulo: "Nova bancada", nivel: "Fácil", missao: "", dica: "", certos: {}, errados: {} });
+        } else if (t.hasAttribute("data-restaurar")) {
+          if (!confirm("Voltar às bancadas originais? As bancadas editadas e criadas aqui somem.")) return;
+          delete ctx.dados.listas.bancadas; ctx.sujo(); return ctx.redesenhar();
+        } else if (t.dataset.poe != null) {
+          const b = l2[+t.dataset.poe], usados = new Set([...Object.keys(b.certos || {}), ...Object.keys(b.errados || {})]);
+          const livre = ACERVO.find(m => !usados.has(m.id)); if (!livre) return;
+          b[t.dataset.tipo] = { ...(b[t.dataset.tipo] || {}), [livre.id]: "" };
+        } else if (t.dataset.tira != null) {
+          const b = l2[+t.dataset.tira], ent = Object.entries(b[t.dataset.tipo] || {}); ent.splice(+t.dataset.j, 1); b[t.dataset.tipo] = Object.fromEntries(ent);
+        } else if (t.dataset.mover != null) {
+          const i = +t.dataset.mover, k = i + +t.dataset.d; [l2[i], l2[k]] = [l2[k], l2[i]];
+        } else if (t.dataset.excluir != null) {
+          if (!confirm(`Excluir a bancada "${l2[+t.dataset.excluir].titulo}"?`)) return;
+          l2.splice(+t.dataset.excluir, 1);
+        } else return;
+        guardarB(ctx, l2); ctx.redesenhar();
+      };
+    },
+    validar(ctx){
+      const l = (ctx.dados.listas || {}).bancadas; if (!l) return "";
+      if (!l.length) return "Deixe pelo menos uma bancada (ou volte às originais).";
+      for (const b of l) {
+        if (!String(b.titulo || "").trim()) return "Há uma bancada sem título.";
+        if (!String(b.missao || "").trim()) return `A bancada "${b.titulo}" está sem missão.`;
+        if (!Object.keys(b.certos || {}).length) return `A bancada "${b.titulo}" precisa de pelo menos um material certo.`;
+      }
+      return "";
+    }
+  };
+
+  /* ---------- Dicas de segurança ---------- */
+  const dicas = ctx => (ctx.dados.listas || {}).dicas || DICAS_ORIG.slice();
+  const guardarD = (ctx, l) => { ctx.dados.listas = ctx.dados.listas || {}; ctx.dados.listas.dicas = l; ctx.sujo(); };
+  const abaDicas = {
+    id: "dicas", rotulo: "🛡️ Dicas de segurança",
+    ajuda: "Frases que aparecem na faixa <b>Dica de segurança do Prof.</b> e no fim do quiz. Depois clique em <b>💾 Salvar alterações</b>.",
+    desenhar(el, ctx){
+      const l = dicas(ctx), editado = !!(ctx.dados.listas || {}).dicas;
+      el.innerHTML = `<div class="ep-ferr"><button type="button" class="ep-bt pri" data-nova>➕ Nova dica</button>
+          ${editado ? `<button type="button" class="ep-bt per" data-restaurar>↩️ Voltar às dicas originais</button>` : ""}</div>
+        <div class="ep-card">${l.map((d, i) => `<div class="lq-dica ep-cp"><b>${i + 1}</b><input data-i="${i}" value="${esc(d)}" aria-label="Dica ${i + 1}">
+          <button type="button" class="ep-bt mini per" data-tira="${i}" aria-label="Excluir dica ${i + 1}">🗑️</button></div>`).join("")}</div>`;
+      el.oninput = e => { const x = e.target.closest("[data-i]"); if (!x) return; const l2 = dicas(ctx); l2[+x.dataset.i] = x.value; guardarD(ctx, l2); };
+      el.onclick = e => {
+        const t = e.target.closest("button"); if (!t) return; const l2 = dicas(ctx);
+        if (t.hasAttribute("data-nova")) { l2.push(""); guardarD(ctx, l2); ctx.redesenhar(); el.querySelector(`[data-i="${l2.length - 1}"]`).focus(); }
+        else if (t.hasAttribute("data-restaurar")) { delete ctx.dados.listas.dicas; ctx.sujo(); ctx.redesenhar(); }
+        else if (t.dataset.tira != null) { l2.splice(+t.dataset.tira, 1); guardarD(ctx, l2); ctx.redesenhar(); }
+      };
+    },
+    validar(ctx){
+      const l = (ctx.dados.listas || {}).dicas; if (!l) return "";
+      ctx.dados.listas.dicas = l.map(s => s.trim()).filter(Boolean);
+      return ctx.dados.listas.dicas.length ? "" : "Deixe pelo menos uma dica (ou volte às originais).";
+    }
+  };
+
+  EditorProjeto.iniciar({ projeto: "labquim", nome: "LABQUIM", pagina: "index.html", abas: [abaMateriais, abaBancadas, abaDicas] });
+  // material criado/editado/excluído pela ficha: redesenha a lista
+  document.addEventListener("labquim:conteudo", () => { const aba = document.querySelector('.ep-aba[aria-selected="true"]'); if (aba) aba.click(); });
+})();
+</script>
+</body>
+</html>
