@@ -13,7 +13,7 @@ header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
 header('X-Content-Type-Options: nosniff');
 
-const SCHEMA_VERSAO = 12;
+const SCHEMA_VERSAO = 13;
 
 function responder(int $status, array $corpo): void {
     http_response_code($status);
@@ -432,11 +432,16 @@ function garantirEstrutura(PDO $pdo): void {
         // v11: quem sai da Aura Orgânica no meio da partida (a linha fica, para manter grupo e alertas se voltar)
         ['aura_participantes', 'saiu', 'TINYINT(1) NOT NULL DEFAULT 0'],
         ['labquim_participantes', 'saiu', 'TINYINT(1) NOT NULL DEFAULT 0'],   // v12: o mesmo no LABQUIM
+        ['usuarios', 'tipo', "VARCHAR(12) NOT NULL DEFAULT 'pessoa'"],   // v13: pessoa | instituicao (conta de instituição parceira)
+        ['usuarios', 'responsavel', "VARCHAR(120) NOT NULL DEFAULT ''"],   // quem cuida da conta da instituição
     ];
     $existe = $pdo->prepare('SELECT COUNT(*) FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND COLUMN_NAME = ?');
     foreach ($colunas as [$tab, $col, $def]) {
         $existe->execute([$tab, $col]);
-        if (!(int)$existe->fetchColumn()) $pdo->exec("ALTER TABLE $tab ADD COLUMN $col $def");
+        if (!(int)$existe->fetchColumn()) {
+            try { $pdo->exec("ALTER TABLE $tab ADD COLUMN $col $def"); }
+            catch (PDOException $e) { if ((int)($e->errorInfo[1] ?? 0) !== 1060) throw $e; }   // outro pedido criou a coluna no mesmo instante
+        }
     }
 
     carregarInstituicoes($pdo);
@@ -547,7 +552,7 @@ function usuarioAtual(int $cache = 0): ?array {
     if (empty($_SESSION['uid'])) return null;
     $g = $_SESSION['u_cache'] ?? null;
     if ($cache > 0 && is_array($g) && (int)($g['u']['id'] ?? 0) === (int)$_SESSION['uid'] && time() - (int)$g['t'] < $cache) return $g['u'];
-    $st = db()->prepare('SELECT id, nome, idade, estado, escolaridade, instituicao, pais, email, admin,
+    $st = db()->prepare('SELECT id, nome, tipo, idade, estado, escolaridade, instituicao, pais, email, admin,
                                 acess_necessidades, acess_ajustes, pcd FROM usuarios WHERE id = ?');
     $st->execute([(int)$_SESSION['uid']]);
     $u = $st->fetch();

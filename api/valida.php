@@ -143,7 +143,7 @@ if ($a === 'responder') {
 if ($a === 'eu') {
     $u = usuarioAtual();
     $eq = equipeDe($u);
-    ok(['usuario' => $u ? ['id' => $u['id'], 'nome' => $u['nome']] : null, 'papel' => $eq['papel'] ?? 'visitante', 'produtos' => $eq['produtos'] ?? '', 'perfis' => $eq['perfis'] ?? []]);
+    ok(['usuario' => $u ? ['id' => $u['id'], 'nome' => $u['nome'], 'tipo' => $u['tipo']] : null, 'papel' => $eq['papel'] ?? 'visitante', 'produtos' => $eq['produtos'] ?? '', 'perfis' => $eq['perfis'] ?? []]);
 }
 if ($a === 'minhas') {   // avaliações abertas para os perfis de quem entrou, cada uma com os perfis que a recebem
     $eq = equipeDe(exigirLogin());
@@ -394,7 +394,9 @@ if ($a === 'central') {
     $l = fn(string $sql): array => db()->query($sql)->fetchAll();
     ok(['etica' => array_map(function ($e) { $e['documentos'] = js($e['documentos']); return $e; }, $l('SELECT * FROM valida_etica ORDER BY id DESC')),
         'perfis' => array_values(perfisDef()),
-        'equipe' => array_map(fn($e) => ['direcao' => direcaoOk(js($e['direcao']))] + $e, $l('SELECT e.usuario_id, e.papel, e.produtos, e.direcao, u.nome, u.email FROM valida_equipe e JOIN usuarios u ON u.id = e.usuario_id ORDER BY u.nome, u.id')),
+        'equipe' => array_map(fn($e) => ['direcao' => direcaoOk(js($e['direcao']))] + $e, $l('SELECT e.usuario_id, e.papel, e.produtos, e.direcao, u.nome, u.email, u.tipo, u.responsavel FROM valida_equipe e JOIN usuarios u ON u.id = e.usuario_id ORDER BY u.nome, u.id')),
+        // contas criadas como instituição que ainda não têm produto vinculado
+        'instituicoes' => $l("SELECT u.id, u.nome, u.email, u.tipo, u.responsavel, u.criado_em FROM usuarios u WHERE u.tipo = 'instituicao' AND NOT EXISTS (SELECT 1 FROM valida_equipe e WHERE e.usuario_id = u.id) ORDER BY u.id DESC LIMIT 200"),
         'auditoria' => $l('SELECT a.quando, a.acao, a.produto_id, a.detalhe, u.nome FROM valida_auditoria a LEFT JOIN usuarios u ON u.id = a.usuario_id ORDER BY a.id DESC LIMIT 300'),
         'coletas' => $l('SELECT c.id, c.produto_id, c.versao, c.etapa, c.publico, c.instrumento, c.situacao, (SELECT COUNT(*) FROM valida_respostas r WHERE r.coleta_id = c.id) AS respostas FROM valida_coletas c ORDER BY c.id DESC'),
         'avaliadores' => $l('SELECT t.produto_id, t.publico, COUNT(DISTINCT t.id) AS n FROM valida_participantes t JOIN valida_respostas r ON r.participante_id = t.id GROUP BY t.produto_id, t.publico'),
@@ -444,10 +446,11 @@ if ($a === 'equipe') {
     }
     $remover = !empty($in['remover']);
     if (!$remover && !$novos) erro(422, 'Marque pelo menos um perfil.');
-    $acha = db()->prepare('SELECT id, nome FROM usuarios WHERE email = ?');
+    $acha = db()->prepare('SELECT id, nome, tipo FROM usuarios WHERE email = ?');
     $gente = []; $faltam = [];
     foreach ($emails as $e) { $acha->execute([$e]); if ($x = $acha->fetch()) $gente[] = $x; else $faltam[] = $e; }
     if (!$gente) erro(404, 'Não há conta com ' . (count($faltam) > 1 ? 'esses e-mails' : 'esse e-mail') . '. A pessoa precisa criar a conta em qualquer jogo do GEPTEC antes.');
+    if (!$remover && array_diff(array_keys($novos), ['instituicao'])) foreach ($gente as $x) if ($x['tipo'] === 'instituicao') erro(422, $x['nome'] . ' é conta de instituição: só recebe o perfil ' . $def['instituicao']['nome'] . '. Quem avalia precisa de conta própria.');
     db()->beginTransaction();
     foreach ($gente as $x) {   // "trocar" refaz os perfis da pessoa; sem ele, os novos se somam aos que ela já tem
         if ($remover || !empty($in['trocar'])) db()->prepare('DELETE FROM valida_equipe WHERE usuario_id = ?')->execute([$x['id']]);

@@ -399,7 +399,7 @@ case 'painel': {
                                 u.nome, DATE_FORMAT(t.criado_em, '%Y-%m-%d %H:%i') quando
                          FROM geomol_tentativas t JOIN usuarios u ON u.id = t.usuario_id
                          WHERE ((t.tipo <> 'sala' AND $fa)" . ($turma ? '' : $condSala) . ")$fd ORDER BY t.id DESC LIMIT 5000", $pa);
-    $estudantes = $alunos === null ? (int)gmV($pdo, 'SELECT COUNT(*) FROM usuarios WHERE admin = 0') : count($alunos);
+    $estudantes = $alunos === null ? (int)gmV($pdo, 'SELECT COUNT(*) FROM usuarios WHERE admin = 0 AND tipo = \'pessoa\'') : count($alunos);
     $indiv = array_filter($linhas, fn($l) => $l['tipo'] !== 'sala');
     $colet = array_filter($linhas, fn($l) => $l['tipo'] === 'sala');
     $evol = [];
@@ -451,7 +451,7 @@ case 'painel': {
         'salas' => $minhasSalas,
         'turma' => $turma
     ];
-    if ($u['admin']) $out['geral'] = ['usuarios' => (int)gmV($pdo, 'SELECT COUNT(*) FROM usuarios WHERE admin = 0'),
+    if ($u['admin']) $out['geral'] = ['usuarios' => (int)gmV($pdo, 'SELECT COUNT(*) FROM usuarios WHERE admin = 0 AND tipo = \'pessoa\''),
                                       'perfis' => (int)gmV($pdo, 'SELECT COUNT(*) FROM geomol_perfil'),
                                       'professores' => (int)gmV($pdo, "SELECT COUNT(*) FROM geomol_professores WHERE status = 'aprovado'"),
                                       'salas' => (int)gmV($pdo, 'SELECT COUNT(*) FROM geomol_salas'),

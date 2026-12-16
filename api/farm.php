@@ -779,7 +779,7 @@ case 'painel': {
     arsort($difs);
     $totR = array_sum(array_column($tent, 'total')); $totA = array_sum(array_column($tent, 'acertos'));
     $out = [
-        'resumo' => ['estudantes' => $alunos === null ? (int)faV($pdo, 'SELECT COUNT(*) FROM usuarios WHERE admin = 0') : count($alunos),
+        'resumo' => ['estudantes' => $alunos === null ? (int)faV($pdo, 'SELECT COUNT(*) FROM usuarios WHERE admin = 0 AND tipo = \'pessoa\'') : count($alunos),
                      'ativos' => count($porAluno), 'sem_atividade' => $semAtividade, 'atividades' => count($tent), 'respostas' => count($resp),
                      'acertos' => $totA, 'erros' => array_sum(array_column($tent, 'erros')), 'nao_resp' => array_sum(array_column($tent, 'nao_resp')),
                      'aproveitamento' => $totR ? (int)round(100 * $totA / $totR) : null, 'autoavaliacoes' => count($auto), 'salas' => count($salas)],

@@ -24,7 +24,7 @@ const SQL_INST_CURTA = "IF(i.codigo IS NULL, u.instituicao, CONCAT(IF(i.sigla <>
 
 // ---------- resumo ----------
 $res = q($pdo, "SELECT COUNT(*) n, COUNT(DISTINCT a.usuario_id) alunos, ROUND(AVG(a.media),2) media, MAX(a.id) ultimo FROM autoavaliacoes a WHERE $W", $par)[0];
-$totUsuarios = (int)$pdo->query('SELECT COUNT(*) FROM usuarios WHERE admin = 0')->fetchColumn();
+$totUsuarios = (int)$pdo->query('SELECT COUNT(*) FROM usuarios WHERE admin = 0 AND tipo = \'pessoa\'')->fetchColumn();
 $ultimoGeral = (int)$pdo->query('SELECT COALESCE(MAX(id),0) FROM autoavaliacoes')->fetchColumn();
 
 // ---------- séries ----------
@@ -39,7 +39,7 @@ $perfil = function (string $col) use ($pdo, $W, $par) {
 };
 $idades = q($pdo, "SELECT CASE WHEN u.idade < 15 THEN 'até 14' WHEN u.idade < 18 THEN '15 a 17' WHEN u.idade < 25 THEN '18 a 24'
                    WHEN u.idade < 40 THEN '25 a 39' ELSE '40 ou mais' END rotulo, COUNT(DISTINCT u.id) n
-                   FROM autoavaliacoes a JOIN usuarios u ON u.id = a.usuario_id WHERE $W GROUP BY rotulo", $par);
+                   FROM autoavaliacoes a JOIN usuarios u ON u.id = a.usuario_id WHERE $W AND u.tipo = 'pessoa' GROUP BY rotulo", $par);
 $ordemIdade = ['até 14', '15 a 17', '18 a 24', '25 a 39', '40 ou mais'];
 $porInstituicao = q($pdo, "SELECT " . SQL_INST_CURTA . " rotulo, COUNT(DISTINCT u.id) n FROM autoavaliacoes a JOIN usuarios u ON u.id = a.usuario_id " . JOIN_INST . " WHERE $W GROUP BY rotulo ORDER BY n DESC", $par);
 usort($idades, function ($x, $y) use ($ordemIdade) { return array_search($x['rotulo'], $ordemIdade) <=> array_search($y['rotulo'], $ordemIdade); });
@@ -89,7 +89,7 @@ function palavras(string $txt): array {
 }
 
 // ---------- cadastros ----------
-$usuarios = q($pdo, "SELECT u.id, u.nome, u.email, u.idade, u.estado, u.pais, u.escolaridade, " . SQL_INST . " instituicao, u.campus,
+$usuarios = q($pdo, "SELECT u.id, u.nome, u.tipo, u.responsavel, u.email, u.idade, u.estado, u.pais, u.escolaridade, " . SQL_INST . " instituicao, u.campus,
                      u.acess_ajustes ajustes, u.acess_necessidades necessidades, u.pcd,
                      DATE_FORMAT(u.criado_em, '%Y-%m-%d %H:%i') criado_em, DATE_FORMAT(u.ultimo_acesso, '%Y-%m-%d %H:%i') ultimo_acesso,
                      (SELECT COUNT(*) FROM autoavaliacoes a WHERE a.usuario_id = u.id) avaliacoes,

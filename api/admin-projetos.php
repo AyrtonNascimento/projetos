@@ -51,14 +51,14 @@ function resumo(PDO $pdo, string $id, int $dias): array {
   $r = q($pdo, "SELECT COUNT(*) n, COUNT(DISTINCT a.usuario_id) alunos, ROUND(AVG(a.media),2) media, DATE_FORMAT(MAX(a.criado_em),'%Y-%m-%d %H:%i') ultima,
                 SUM(a.media >= 4) altas, COUNT(DISTINCT CASE WHEN a.media >= 4 THEN a.usuario_id END) alunos_altas FROM autoavaliacoes a WHERE $wa", $pa)[0];
   $g = q($pdo, "SELECT COUNT(DISTINCT g.usuario_id) n, DATE_FORMAT(MAX(g.atualizado_em),'%Y-%m-%d %H:%i') ultima FROM progresso g WHERE $wp", $pp)[0];
-  $ambos = q($pdo, "SELECT COUNT(DISTINCT u.id) n FROM usuarios u WHERE u.admin = 0 AND (EXISTS (SELECT 1 FROM autoavaliacoes a WHERE a.usuario_id = u.id AND $wa)
+  $ambos = q($pdo, "SELECT COUNT(DISTINCT u.id) n FROM usuarios u WHERE u.admin = 0 AND u.tipo = 'pessoa' AND (EXISTS (SELECT 1 FROM autoavaliacoes a WHERE a.usuario_id = u.id AND $wa)
                     OR EXISTS (SELECT 1 FROM progresso g WHERE g.usuario_id = u.id AND $wp))", array_merge($pa, $pp))[0];
   return ['id' => $id, 'nome' => PROJETOS[$id][0], 'avaliacoes' => (int)$r['n'], 'alunos_aval' => (int)$r['alunos'],
           'media' => $r['media'] === null ? null : (float)$r['media'], 'medias_altas' => (int)$r['altas'], 'alunos_altas' => (int)$r['alunos_altas'], 'alunos_prog' => (int)$g['n'],
           'participantes' => (int)$ambos['n'], 'ultima' => max((string)$r['ultima'], (string)$g['ultima']) ?: null, 'tem_progresso' => (bool)PROJETOS[$id][2]];
 }
 const HUMOR = ['😄 Confiante', '🙂 Tranquilo(a)', '😐 Mais ou menos', '😟 Com dificuldade', '😵 Perdido(a)'];
-$totCad = (int)$pdo->query('SELECT COUNT(*) FROM usuarios WHERE admin = 0')->fetchColumn();
+$totCad = (int)$pdo->query('SELECT COUNT(*) FROM usuarios WHERE admin = 0 AND tipo = \'pessoa\'')->fetchColumn();
 
 /* ===================== TODOS OS PROJETOS ===================== */
 if ($p === 'todos') {
@@ -78,16 +78,16 @@ if ($p === 'todos') {
     foreach ($soma as $s) { $m = $s[0] / max(1, $s[1]); $f[$m < 3 ? 0 : ($m < 4 ? 1 : 2)]++; }
     $itensMedia[$id] = $f;
   }
-  $perfil = q($pdo, "SELECT u.escolaridade rotulo, COUNT(*) n FROM usuarios u WHERE u.admin = 0 GROUP BY u.escolaridade ORDER BY n DESC");
-  $estado = q($pdo, "SELECT u.estado rotulo, COUNT(*) n FROM usuarios u WHERE u.admin = 0 GROUP BY u.estado ORDER BY n DESC LIMIT 12");
-  $cadDia = q($pdo, "SELECT DATE(u.criado_em) dia, COUNT(*) n FROM usuarios u WHERE u.admin = 0" . ($dias > 0 ? " AND u.criado_em >= NOW() - INTERVAL $dias DAY" : '') . " GROUP BY dia ORDER BY dia");
+  $perfil = q($pdo, "SELECT u.escolaridade rotulo, COUNT(*) n FROM usuarios u WHERE u.admin = 0 AND u.tipo = 'pessoa' GROUP BY u.escolaridade ORDER BY n DESC");
+  $estado = q($pdo, "SELECT u.estado rotulo, COUNT(*) n FROM usuarios u WHERE u.admin = 0 AND u.tipo = 'pessoa' GROUP BY u.estado ORDER BY n DESC LIMIT 12");
+  $cadDia = q($pdo, "SELECT DATE(u.criado_em) dia, COUNT(*) n FROM usuarios u WHERE u.admin = 0 AND u.tipo = 'pessoa'" . ($dias > 0 ? " AND u.criado_em >= NOW() - INTERVAL $dias DAY" : '') . " GROUP BY dia ORDER BY dia");
   // participação cruzada: em quantos projetos cada aluno participou (avaliou ou tem progresso)
   $quant = []; $avaliaram = []; $altos = [];
   foreach (array_keys(PROJETOS) as $id) {
     [$wa, $pa] = filtroAval($id, $dias); [$wp, $pp] = filtroProg($id, $dias);
-    foreach (q($pdo, "SELECT u.id FROM usuarios u WHERE u.admin = 0 AND (EXISTS (SELECT 1 FROM autoavaliacoes a WHERE a.usuario_id = u.id AND $wa)
+    foreach (q($pdo, "SELECT u.id FROM usuarios u WHERE u.admin = 0 AND u.tipo = 'pessoa' AND (EXISTS (SELECT 1 FROM autoavaliacoes a WHERE a.usuario_id = u.id AND $wa)
                       OR EXISTS (SELECT 1 FROM progresso g WHERE g.usuario_id = u.id AND $wp))", array_merge($pa, $pp)) as $l) $quant[(int)$l['id']] = ($quant[(int)$l['id']] ?? 0) + 1;
-    foreach (q($pdo, "SELECT a.usuario_id, MAX(a.media) m FROM autoavaliacoes a JOIN usuarios u ON u.id = a.usuario_id AND u.admin = 0 WHERE $wa GROUP BY a.usuario_id", $pa) as $l) {
+    foreach (q($pdo, "SELECT a.usuario_id, MAX(a.media) m FROM autoavaliacoes a JOIN usuarios u ON u.id = a.usuario_id AND u.admin = 0 AND u.tipo = 'pessoa' WHERE $wa GROUP BY a.usuario_id", $pa) as $l) {
       $avaliaram[(int)$l['usuario_id']] = 1; if ((float)$l['m'] >= 4) $altos[(int)$l['usuario_id']] = 1; }
   }
   $cruz = []; foreach ($quant as $k) $cruz[$k] = ($cruz[$k] ?? 0) + 1; ksort($cruz);
@@ -112,7 +112,7 @@ foreach (q($pdo, "SELECT WEEKDAY(a.criado_em) d, HOUR(a.criado_em) h, COUNT(*) n
 foreach (q($pdo, "SELECT WEEKDAY(g.atualizado_em) d, HOUR(g.atualizado_em) h, COUNT(*) n FROM progresso g WHERE $wp GROUP BY d, h", $pp) as $l) $calor[(int)$l['d']][(int)$l['h']] += (int)$l['n'];
 
 // participantes do projeto (avaliou OU tem progresso) e seu perfil
-$part = "u.admin = 0 AND (EXISTS (SELECT 1 FROM autoavaliacoes a WHERE a.usuario_id = u.id AND $wa) OR EXISTS (SELECT 1 FROM progresso g WHERE g.usuario_id = u.id AND $wp))";
+$part = "u.admin = 0 AND u.tipo = 'pessoa' AND (EXISTS (SELECT 1 FROM autoavaliacoes a WHERE a.usuario_id = u.id AND $wa) OR EXISTS (SELECT 1 FROM progresso g WHERE g.usuario_id = u.id AND $wp))";
 $pPar = array_merge($pa, $pp);
 $perfil = function (string $expr) use ($pdo, $part, $pPar) { return q($pdo, "SELECT $expr rotulo, COUNT(*) n FROM usuarios u " . JOIN_INST . " WHERE $part GROUP BY rotulo ORDER BY n DESC LIMIT 12", $pPar); };
 $idade = $perfil("CASE WHEN u.idade < 15 THEN 'até 14' WHEN u.idade < 18 THEN '15 a 17' WHEN u.idade < 25 THEN '18 a 24' WHEN u.idade < 40 THEN '25 a 39' ELSE '40 ou mais' END");

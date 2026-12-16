@@ -49,9 +49,16 @@ const CSS = `
 .ga-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#eef2f6;border-radius:14px;padding:5px;margin-bottom:14px}
 .ga-tab{border:0;border-radius:10px;padding:10px;font-weight:800;font-size:.98rem;font-family:inherit;background:transparent;color:#0d3b66;cursor:pointer}
 .ga-tab[aria-selected="true"]{background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.12);color:#1f8a3b}
+.ga-tipo{display:grid;grid-template-columns:1fr 1fr;gap:8px;border:0;padding:0;margin:0 0 12px;min-width:0}
+.ga-tipo legend{font-weight:800;font-size:.85rem;color:#0d3b66;margin-bottom:4px;padding:0}
+.ga-tipo label{display:flex;gap:8px;align-items:center;border:2px solid #dbe2ea;border-radius:12px;padding:10px 12px;font-weight:800;font-size:.92rem;color:#0d3b66;cursor:pointer;line-height:1.25}
+.ga-tipo label:has(:checked){border-color:#1f8a3b;background:#e8f5ec}
+.ga-tipo small{display:block;font-weight:600;color:#5d6e85;font-size:.78rem}
+.ga-tipo input{width:18px;height:18px;flex:none;margin:0;accent-color:#1f8a3b}
+.ga-grid [hidden]{display:none}
 .ga-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .ga-grid .ga-full{grid-column:1/-1}
-@media(max-width:560px){.ga-grid{grid-template-columns:1fr}}
+@media(max-width:560px){.ga-grid,.ga-tipo{grid-template-columns:1fr}}
 .ga-f label{display:block;font-weight:800;font-size:.85rem;color:#0d3b66;margin-bottom:4px}
 .ga-f input,.ga-f select{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:12px;border:2px solid #dbe2ea;font-weight:600;font-size:16px;font-family:inherit;color:#10213a;background:#fff}
 .ga-f input:focus,.ga-f select:focus{outline:none;border-color:#1f8a3b}
@@ -130,6 +137,9 @@ function montar(){
       <a class="ga-esqueci" href="${new URL("redefinir-senha.html?volta=" + encodeURIComponent(location.href), BASE).href}">Esqueci minha senha</a>
     </form>
     <form id="gaCriar" novalidate hidden>
+      <fieldset class="ga-tipo"><legend>Esta conta é de:</legend>
+        <label><input type="radio" name="gaTipo" value="pessoa" checked><span>👤 Pessoa<small>Estudante, docente, pesquisador(a)</small></span></label>
+        <label><input type="radio" name="gaTipo" value="instituicao"><span>🏛️ Instituição<small>Escola, instituto ou parceiro</small></span></label></fieldset>
       <div class="ga-grid">
         <div class="ga-f ga-full" data-c="nome"><label for="gaNome">Nome completo *</label><input id="gaNome" autocomplete="name" maxlength="120" placeholder="Nome e sobrenome"></div>
         <div class="ga-f" data-c="idade"><label for="gaIdade">Idade *</label><input id="gaIdade" type="number" inputmode="numeric" min="5" max="120"></div>
@@ -142,7 +152,8 @@ function montar(){
           <small class="ga-dica">Lista oficial do MEC (e-MEC). Não encontrou? Escolha “Outra instituição”.</small></div>
         <div class="ga-f ga-full" data-c="outra" hidden><label for="gaOutra">Nome da sua escola ou instituição *</label><input id="gaOutra" maxlength="160" placeholder="Ex.: Escola Estadual Prof. José da Silva"></div>
         <div class="ga-f ga-full" data-c="campus" hidden><label for="gaCampus" id="gaCampusRot">Campus</label><input id="gaCampus" maxlength="80" list="gaCampi" autocomplete="off" placeholder="Ex.: Batalha"><datalist id="gaCampi"></datalist></div>
-        <div class="ga-f ga-full" data-c="email"><label for="gaEmail">E-mail *</label><input id="gaEmail" type="email" autocomplete="email" maxlength="160"></div>
+        <div class="ga-f ga-full" data-c="responsavel" hidden><label for="gaResp">Nome completo de quem é responsável pela conta *</label><input id="gaResp" autocomplete="name" maxlength="120" placeholder="Nome e sobrenome"></div>
+        <div class="ga-f ga-full" data-c="email"><label for="gaEmail" id="gaEmailRot">E-mail *</label><input id="gaEmail" type="email" autocomplete="email" maxlength="160"></div>
         <div class="ga-f" data-c="senha"><label for="gaSenha">Senha * (mín. 6)</label><input id="gaSenha" type="password" autocomplete="new-password"></div>
         <div class="ga-f" data-c="senha2"><label for="gaSenha2">Repita a senha *</label><input id="gaSenha2" type="password" autocomplete="new-password"></div>
         ${window.GEPTEC_A11Y ? `<details class="ga-full ga-a11y" id="gaA11y" data-c="pcd"><summary>♿ Acessibilidade (opcional): como podemos adaptar o jogo para você?</summary>
@@ -151,7 +162,7 @@ function montar(){
           ${GEPTEC_A11Y.htmlPcd("c", [], false)}
         </details>` : ""}
         <label class="ga-ck ga-full" data-c="consentimento"><input type="checkbox" id="gaOk">
-          <span>Autorizo o GEPTEC/IFAL Campus Batalha a usar meus dados e respostas para fins de ensino e pesquisa. Se tenho menos de 18 anos, meu responsável está ciente.</span></label>
+          <span id="gaOkTxt">Autorizo o GEPTEC/IFAL Campus Batalha a usar meus dados e respostas para fins de ensino e pesquisa. Se tenho menos de 18 anos, meu responsável está ciente.</span></label>
       </div>
       <button class="ga-btn" type="submit">Criar conta e jogar</button>
     </form>
@@ -161,10 +172,21 @@ function montar(){
   document.body.appendChild(ov);
 
   const $ = id => document.getElementById(id);
+  /* conta de instituição: sem idade, escolaridade e acessibilidade; com responsável */
+  const deInst = () => ov.querySelector("[name=gaTipo]:checked").value === "instituicao", okPessoa = $("gaOkTxt").textContent;
+  const tipo = () => {
+    const i = deInst();
+    ["nome", "idade", "escolaridade", "pcd"].forEach(c => { const f = campoDe(c); if (f) f.hidden = i; }); campoDe("responsavel").hidden = !i;
+    $("gaEmailRot").textContent = i ? "E-mail da instituição *" : "E-mail *"; $("gaMsg").hidden = true;
+    $("gaOkTxt").textContent = i ? "Declaro que represento esta instituição e autorizo o GEPTEC/IFAL Campus Batalha a usar estes dados para registrar a parceria nos projetos de ensino e pesquisa." : okPessoa;
+    $("gaCriar").querySelector(".ga-btn").textContent = i ? "Criar conta da instituição" : "Criar conta e jogar";
+    ov.querySelectorAll("#gaCriar .err").forEach(f => f.classList.remove("err"));
+  };
+  ov.querySelectorAll("[name=gaTipo]").forEach(r => { r.onchange = tipo; });
   const aba = criar => {
     $("gaTabEntrar").setAttribute("aria-selected", String(!criar)); $("gaTabCriar").setAttribute("aria-selected", String(criar));
     $("gaEntrar").hidden = criar; $("gaCriar").hidden = !criar; $("gaMsg").hidden = true;
-    setTimeout(() => (criar ? $("gaNome") : $("gaLEmail")).focus(), 30);
+    setTimeout(() => (criar ? (deInst() ? $("gaInst") : $("gaNome")) : $("gaLEmail")).focus(), 30);
   };
   $("gaTabEntrar").onclick = () => aba(false);
   $("gaTabCriar").onclick = () => aba(true);
@@ -190,8 +212,9 @@ function montar(){
     abrir(true);
   };
   const escolher = async k => {
-    abrir(false);
+    clearTimeout(timer); pedido++; abrir(false);   // busca atrasada não reabre a lista
     if (k === "outra"){
+      const dig = campoInst.value.trim(); if (dig && !$("gaOutra").value && dig !== "Outra instituição") $("gaOutra").value = dig;   // aproveita o nome já digitado
       inst = "outra"; campoInst.value = "Outra instituição";
       campoDe("outra").hidden = false; campoDe("campus").hidden = true;
       setTimeout(() => $("gaOutra").focus(), 20);
@@ -252,8 +275,9 @@ function montar(){
 
   $("gaCriar").onsubmit = async e => {
     e.preventDefault();
-    const d = {
-      nome: $("gaNome").value.trim(), idade: $("gaIdade").value, escolaridade: $("gaEsc").value, pais: $("gaPais").value,
+    const ei = deInst(), d = {
+      tipo: ei ? "instituicao" : "pessoa", responsavel: ei ? $("gaResp").value.trim() : "",
+      nome: ei ? "" : $("gaNome").value.trim(), idade: $("gaIdade").value, escolaridade: $("gaEsc").value, pais: $("gaPais").value,
       estado: $("gaEstado").value, email: $("gaEmail").value.trim(),
       instituicao_codigo: inst && inst !== "outra" ? inst.codigo : 0,
       instituicao: inst === "outra" ? $("gaOutra").value.trim() : "",
@@ -261,14 +285,15 @@ function montar(){
       senha: $("gaSenha").value, consentimento: $("gaOk").checked
     };
     let pcdSemAutorizacao = false;
-    if (window.GEPTEC_A11Y && $("gaA11y")){
+    if (!ei && window.GEPTEC_A11Y && $("gaA11y")){
       const f = GEPTEC_A11Y.lerForm($("gaA11y"));
       Object.assign(d, { necessidades: f.necessidades, ajustes: GEPTEC_A11Y.ajustes, pcd: f.pcd, pcd_consentimento: f.pcd_consentimento });
       pcdSemAutorizacao = f.pcd.length > 0 && !f.pcd.includes("nao_informar") && !f.pcd_consentimento;
     }
     const erros = {
       pcd: pcdSemAutorizacao,
-      nome: d.nome.length < 5 || !d.nome.includes(" "), idade: !(+d.idade >= 5 && +d.idade <= 120), escolaridade: !d.escolaridade,
+      nome: !ei && (d.nome.length < 5 || !d.nome.includes(" ")), idade: !ei && !(+d.idade >= 5 && +d.idade <= 120), escolaridade: !ei && !d.escolaridade,
+      responsavel: ei && (d.responsavel.length < 5 || !d.responsavel.includes(" ")),
       pais: !d.pais, estado: !d.estado, instituicao: !inst, outra: inst === "outra" && d.instituicao.length < 3,
       campus: exigeCampus() && !d.campus, email: !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email),
       senha: d.senha.length < 6, senha2: d.senha !== $("gaSenha2").value, consentimento: !d.consentimento
@@ -278,23 +303,30 @@ function montar(){
     if (Object.values(erros).some(Boolean)){
       if (erros.pcd && Object.values(erros).filter(Boolean).length === 1)
         return msg("⚠️ Para informar o tipo de deficiência, marque a autorização logo abaixo dos tipos (ou desmarque os tipos). Essa parte é opcional.");
-      msg(erros.senha2 && !erros.senha ? "⚠️ As duas senhas não são iguais." : "⚠️ Preencha os campos destacados em vermelho" + (erros.nome ? " (nome <b>completo</b>, com sobrenome)" : "") + (erros.instituicao ? " (escolha a instituição na lista)" : "") + (erros.consentimento ? " e marque a autorização" : "") + ".");
+      msg(erros.senha2 && !erros.senha ? "⚠️ As duas senhas não são iguais." : "⚠️ Preencha os campos destacados em vermelho" + (erros.nome || erros.responsavel ? " (nome <b>completo</b>, com sobrenome)" : "") + (erros.instituicao ? " (escolha a instituição na lista)" : "") + (erros.consentimento ? " e marque a autorização" : "") + ".");
       return;
     }
     const btn = e.target.querySelector("button"); btn.disabled = true; btn.textContent = "Criando conta…";
     try {
       const r = await chamar("cadastro.php", d);
+      if (r.ok && ei) return contaInst(r.j.usuario);
       if (r.ok) entrou(r.j.usuario); else msg("⚠️ " + esc(r.j.message || "Não foi possível criar a conta."));
     } catch(x){ msg("⚠️ Sem conexão com o servidor. Verifique a internet e tente de novo."); }
-    btn.disabled = false; btn.textContent = "Criar conta e jogar";
+    btn.disabled = false; btn.textContent = ei ? "Criar conta da instituição" : "Criar conta e jogar";
   };
+  const contaInst = u => {   // a instituição sabe o que acontece depois do cadastro
+    ov.querySelector(".ga-tabs").style.display = "none"; $("gaCriar").hidden = true; $("gaTitulo").textContent = "Conta criada ✅"; ov.querySelector(".ga-sub").textContent = u.nome;
+    msg(`A coordenação do GEPTEC vai vincular os projetos da parceria a esta conta. Depois disso, a instituição acompanha as etapas e os resultados publicados no GEPTEC Valida.<br><a class="ga-esqueci" href="${new URL("geptec/validacao.html", BASE).href}">Abrir o GEPTEC Valida</a><button type="button" class="ga-btn">Conhecer este projeto</button>`, true);
+    $("gaMsg").querySelector("button").onclick = () => entrou(u); $("gaMsg").querySelector("a").focus();
+  };
+  if (new URLSearchParams(location.search).get("cadastro") === "instituicao"){ ov.querySelector("[name=gaTipo][value=instituicao]").checked = true; tipo(); aba(true); }   // link enviado à instituição
 }
 
 function mostrarLogin(){
   if (!ov) montar();
   ov.hidden = false; document.documentElement.style.overflow = "hidden";
   if (chip) { chip.hidden = true; document.body.classList.remove("ga-com-barra"); }
-  setTimeout(() => { const i = document.getElementById("gaLEmail"); if (i) i.focus(); }, 60);
+  setTimeout(() => { const i = document.getElementById("gaLEmail"); if (i && i.offsetParent) i.focus(); }, 60);
 }
 
 function entrou(u){

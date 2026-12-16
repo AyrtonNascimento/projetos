@@ -6,7 +6,7 @@
    ========================================================= */
 (() => {
   "use strict";
-  const V = "20261216e", eu = document.currentScript, B = new URL("./", eu.src), pag = eu.dataset.pagina || "produto", demo = new URLSearchParams(location.search).get("demo") === "1";
+  const V = "20261216f", eu = document.currentScript, B = new URL("./", eu.src), pag = eu.dataset.pagina || "produto", demo = new URLSearchParams(location.search).get("demo") === "1";
   const css = document.createElement("link"); css.rel = "stylesheet"; css.href = new URL("valida.css?v=" + V, B).href; document.head.appendChild(css);
   const com = ["instrumentos", "estatistica", "svg", "exportar", "nucleo", "responder", ...(pag === "responder" ? [] : ["foto"])], de = { central: ["central"], responder: [], produto: ["analise", "coletas", "relatorio", "produto"] }[pag];
   const l = [...com, ...(demo ? ["demo"] : []), ...de];

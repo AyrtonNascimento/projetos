@@ -3,9 +3,9 @@
   Require all denied
 </FilesMatch>
 Options -Indexes
-# GEPTEC Valida: o servidor guarda páginas por 30 dias; estas são conferidas a cada visita, para as atualizações aparecerem na hora
+# O servidor guarda páginas por 30 dias; as do GEPTEC são conferidas a cada visita, para as atualizações aparecerem na hora
 <IfModule mod_headers.c>
-  <FilesMatch "^(validacao\.html|carregar\.js)$">
+  <FilesMatch "(\.html|^carregar\.js|^auth\.js)$">
     Header set Cache-Control "no-cache"
   </FilesMatch>
 </IfModule>

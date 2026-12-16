@@ -525,8 +525,8 @@ function render(){
     : `<tr><td colspan="4" style="text-align:center;color:var(--text-secondary)">Nenhum envio ainda.</td></tr>`;
   renderAval();
   $("tUsu").tBodies[0].innerHTML = D.usuarios.length ? D.usuarios.map(u => `<tr>
-    <td><b>${esc(u.nome)}</b></td><td>${esc(u.email)}</td><td class="n">${u.idade}</td><td>${esc(u.estado)}</td><td>${esc(u.pais)}</td>
-    <td>${esc(u.escolaridade)}</td><td>${esc(u.instituicao)}</td><td>${esc(u.campus || "–")}</td><td>${acessHtml(u)}</td><td>${fmtData(u.criado_em)}</td><td>${fmtData(u.ultimo_acesso)}</td><td class="n">${u.avaliacoes}</td>
+    <td><b>${esc(u.nome)}</b></td><td>${esc(u.email)}</td><td class="n">${u.tipo === "instituicao" ? "–" : u.idade}</td><td>${esc(u.estado)}</td><td>${esc(u.pais)}</td>
+    <td>${u.tipo === "instituicao" ? `🏛️ Instituição<br><small>Responsável: ${esc(u.responsavel)}</small>` : esc(u.escolaridade)}</td><td>${esc(u.instituicao)}</td><td>${esc(u.campus || "–")}</td><td>${acessHtml(u)}</td><td>${fmtData(u.criado_em)}</td><td>${fmtData(u.ultimo_acesso)}</td><td class="n">${u.avaliacoes}</td>
     <td>${u.jogos ? u.jogos.split(", ").map(j => `<span class="tag">${esc(NOME_JOGO[j] || j)}</span>`).join("") + `<br><small>${fmtData(u.progresso_em)}</small>` : "–"}</td>
     <td><button class="btn" type="button" data-senha="${u.id}" data-nome="${esc(u.nome)}">🔑 Nova senha</button></td></tr>`).join("")
     : `<tr><td colspan="14" style="text-align:center;color:var(--text-secondary)">Nenhum aluno cadastrado ainda.</td></tr>`;
@@ -588,8 +588,8 @@ $("bCsvA").onclick = () => {
 $("bCsvU").onclick = () => {
   if (!D) return;
   baixarCsv(`alunos_${new Date().toISOString().slice(0,10)}.csv`,
-    ["Nome","E-mail","Idade","Estado","País","Escolaridade","Instituição","Campus","Tipo de deficiência (LBI)","Necessidades","Adaptações","Cadastro","Último acesso","Envios"],
-    D.usuarios.map(u => [u.nome, u.email, u.idade, u.estado, u.pais, u.escolaridade, u.instituicao, u.campus, nomesPcd(u.pcd), nomesNec(u.necessidades), nomesAj(u.ajustes), fmtData(u.criado_em), fmtData(u.ultimo_acesso), u.avaliacoes]));
+    ["Nome","Tipo de conta","Responsável","E-mail","Idade","Estado","País","Escolaridade","Instituição","Campus","Tipo de deficiência (LBI)","Necessidades","Adaptações","Cadastro","Último acesso","Envios"],
+    D.usuarios.map(u => [u.nome, u.tipo === "instituicao" ? "Instituição" : "Pessoa", u.responsavel, u.email, u.tipo === "instituicao" ? "" : u.idade, u.estado, u.pais, u.escolaridade, u.instituicao, u.campus, nomesPcd(u.pcd), nomesNec(u.necessidades), nomesAj(u.ajustes), fmtData(u.criado_em), fmtData(u.ultimo_acesso), u.avaliacoes]));
 };
 
 /* ---------- início ---------- */
