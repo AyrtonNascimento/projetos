@@ -86,8 +86,8 @@ const ROTAS = {
   construtor: () => import("./construtor.js?v=20261216d"),
   biblioteca: () => import("./biblioteca.js?v=20261216d"),
   arena: () => import("./arena.js"),
-  salas: () => import("./salas.js?v=20261216b"),
-  sala: () => import("./salas.js?v=20261216b"),
+  salas: () => import("./salas.js?v=20261216e"),
+  sala: () => import("./salas.js?v=20261216e"),
   estudante: () => import("./estudante.js"),
   professor: () => import("./professor.js?v=20261211c")
 };

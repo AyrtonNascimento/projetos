@@ -1438,11 +1438,36 @@ async function lqTrocarGrupo(g){
 }
 async function lqSair(btn){
   if (!confirmar(btn, "Clique de novo para sair")) return;
-  const r = await apiLQ("sair", { codigo:R.codigo });
-  if (!r.ok) return toast("⚠️ " + esc(r.msg));
-  lqFechar();
+  lqSairJa();
 }
-function lqFechar(){ pararPolling(); guardarSala(null); R.S = null; document.body.classList.remove("lq-prova"); renderQuizSetup(); }
+/* sai na hora, mesmo com a internet ruim: ninguém fica preso esperando o servidor */
+async function lqSairJa(){
+  const c = R.codigo;
+  lqFechar();
+  const r = await apiLQ("sair", { codigo:c });
+  toast(r.ok || r.status === 404 ? "🚪 Você saiu da sala " + esc(c) + "." : "⚠️ Você saiu neste aparelho, mas o servidor não confirmou: " + esc(r.msg));
+}
+/* durante a partida a tela é redesenhada a cada resposta da turma: a confirmação fica numa janela à parte */
+function lqPedirSaida(){
+  if ($("#lqSaida")) return;
+  const el = document.createElement("div");
+  el.id = "lqSaida"; el.className = "overlay open"; el.setAttribute("role", "alertdialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-labelledby", "lqSaidaT");
+  el.innerHTML = `<div class="modal" style="width:min(460px,100%);padding:1.4rem;text-align:center"><div style="font-size:2.6rem">🚪</div>
+    <h2 id="lqSaidaT" style="margin:.3rem 0 .6rem">Sair da partida?</h2><p>Seu grupo continua jogando e mantém os pontos que já ganhou. Você deixa de contar nas próximas perguntas.</p>
+    <p style="font-size:.88rem;color:var(--muted)">Enquanto a partida não terminar, dá para voltar ao mesmo grupo com o código <b>${esc(R.codigo)}</b>. Seus alertas de tela continuam valendo.</p>
+    <div class="actions" style="justify-content:center"><button class="btn btn-ghost" id="lqSaidaSim">Sair da partida</button><button class="btn btn-primary" id="lqSaidaNao">Continuar jogando</button></div></div>`;
+  document.body.appendChild(el);
+  $("#lqSaidaSim").onclick = lqSairJa;
+  $("#lqSaidaNao").onclick = () => el.remove();
+  el.addEventListener("keydown", e => { if (e.key === "Escape") el.remove(); });
+  $("#lqSaidaNao").focus();
+}
+function lqFechar(){
+  pararPolling(); guardarSala(null); R.S = null; lqAlertaPendente = null; document.body.classList.remove("lq-prova");
+  if ($("#lqSaida")) $("#lqSaida").remove();
+  if (location.search) history.replaceState(null, "", location.pathname + location.hash);   // senão o ?sala= do link traria de volta ao recarregar
+  renderQuizSetup();
+}
 
 /* ---------- tempo ---------- */
 function limiteSala(S){
@@ -1500,7 +1525,7 @@ function explicacaoHtml(q){
 /* ---------- telas da sala ---------- */
 function renderSala(){
   const area = $("#quizArea"), S = R.S;
-  if (!S){ area.innerHTML = `<div class="panel"><p>Conectando à sala…</p></div>`; return; }
+  if (!S){ area.innerHTML = `<div class="panel"><p>Conectando à sala…</p><div class="actions"><button class="btn btn-ghost" onclick="lqFechar()">Voltar ao Quiz</button></div></div>`; return; }
   if (!S.sou_host && !S.eu && S.estado !== "fim"){
     // ainda não está na sala (ex.: abriu pelo link): mostra a tela de entrada já com a sala encontrada
     pararPolling(); guardarSala(null);
@@ -1600,7 +1625,7 @@ function perguntaAluno(S){
   const ajuda = (!rev && minha === null && !S.ajuda_usada[g] && !acabou && q.opcoes.length > 2)
     ? `<button class="btn btn-sm" onclick="lqAjuda(this)">🛟 Ajuda do grupo</button>` : (S.ajuda_usada[g] ? `<span style="font-size:.85rem">🛟 ajuda usada</span>` : "");
   return `<div class="lq-faixa" style="--tc:${CORES_GRUPO[g]}"><span>● ${esc(S.grupos[g])}${S.eu.modo === "dupla" ? " · dupla com " + esc(S.eu.parceiro) : ""}</span>
-      <span class="actions" style="margin:0">${S.eu.alertas ? `<span title="Alertas de tela">⚠️ ${S.eu.alertas}</span>` : ""}${ajuda}</span></div>
+      <span class="actions" style="margin:0">${S.eu.alertas ? `<span title="Alertas de tela">⚠️ ${S.eu.alertas}</span>` : ""}${ajuda}<button class="btn btn-sm" onclick="lqPedirSaida()">🚪 Sair</button></span></div>
     ${topoPerguntaHtml(S, rev)}
     <div class="panel">${enunciadoHtml(q)}<div class="opts">${opts}</div>${status}${rev ? explicacaoHtml(q) : ""}</div>
     <h3 style="margin-top:1.4rem">Placar</h3>${placarSalaHtml(S, rev)}`;
@@ -1669,7 +1694,9 @@ function lqTelaCheia(){ if (document.fullscreenElement) document.exitFullscreen(
 /* ---------- atualização a cada 2 s ---------- */
 async function atualizarSala(forcar){
   if (!R.codigo) return;
-  const r = await apiLQ("estado", null, "&codigo=" + encodeURIComponent(R.codigo) + "&v=" + (forcar || !R.S ? 0 : R.S.v));
+  const c = R.codigo;
+  const r = await apiLQ("estado", null, "&codigo=" + encodeURIComponent(c) + "&v=" + (forcar || !R.S ? 0 : R.S.v));
+  if (c !== R.codigo) return;   // saiu da sala enquanto a resposta vinha
   if (!r.ok){ if (r.status === 404){ toast("⚠️ " + esc(r.msg)); lqFechar(); } else R.falhas = (R.falhas || 0) + 1; return; }
   R.falhas = 0;
   R.offset = r.j.agora_ms - Date.now();
@@ -1694,6 +1721,7 @@ function eventosSala(a, s){
     } else if (s.sou_host && s.distribuicao.some(Boolean)) Som.tocar(s.acertos_grupo.some(Boolean) ? "certo" : "errado");   // tela projetada: mesmo critério da lousa
   }
   if (s.estado === "fim" && a.estado !== "fim"){
+    if ($("#lqSaida")) $("#lqSaida").remove();
     confete(160);
     // XP e registro das respostas para a autoavaliação (uma vez por sala)
     if (s.eu && s.meu && !(P.salas || []).includes(s.codigo)){
@@ -1721,6 +1749,8 @@ function tickSala(){
   }
 }
 setInterval(tickSala, 500);
+/* as rolagens param abaixo da barra fixa (no celular ela tem duas linhas e cobria a faixa do grupo, com o botão Sair) */
+new ResizeObserver(() => { document.documentElement.style.scrollPaddingTop = ($(".topbar").offsetHeight + 8) + "px"; }).observe($(".topbar"));
 
 /* ---------- foco na tela durante a pergunta (alertas, como na Aura Orgânica) ---------- */
 function emProvaLQ(){ const S = R.S; return !!(R.codigo && S && !S.sou_host && S.eu && (S.estado === "pergunta" || S.estado === "revelada")); }

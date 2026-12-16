@@ -9,7 +9,7 @@
 declare(strict_types=1);
 if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === '_geomol.php') { http_response_code(404); exit; }
 
-const GM_SCHEMA = 1;
+const GM_SCHEMA = 2;
 const GM_NIVEIS = ['medio', 'superior'];
 const GM_XP_DIA = 1500;          // teto de XP por dia (evita farm)
 const GM_XP_EVENTOS_DIA = 300;   // parte do teto que pode vir de exploração (sem avaliação)
@@ -153,6 +153,10 @@ function gmEstrutura(PDO $pdo): void {
         PRIMARY KEY (sala_id, pos, usuario_id),
         CONSTRAINT fk_gmsr_sala FOREIGN KEY (sala_id) REFERENCES geomol_salas(id) ON DELETE CASCADE
     ) $T");
+    // v2: quem sai no meio da atividade. NULL = está na sala; número = quantos itens contam no histórico dele(a)
+    $st = $pdo->prepare("SELECT COUNT(*) FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'geomol_sala_part' AND COLUMN_NAME = 'saiu_pos'");
+    $st->execute();
+    if (!(int)$st->fetchColumn()) $pdo->exec('ALTER TABLE geomol_sala_part ADD COLUMN saiu_pos SMALLINT NULL');
     @touch($marca);
 }
 

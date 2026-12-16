@@ -10,7 +10,7 @@
 declare(strict_types=1);
 if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === '_farm.php') { http_response_code(404); exit; }
 
-const FA_SCHEMA = 1;
+const FA_SCHEMA = 2;
 const FA_AURA_DIA = 150000;            // teto de Aura por dia (o Farm completo vale 105.500)
 const FA_MODOS = ['farm', 'diario', 'revisao', 'simulado', 'atividade', 'lab', 'sala'];
 const FA_NIVEIS = [                    // nível pela Aura acumulada (o último também exige domínio, ver faNivel)
@@ -216,6 +216,10 @@ function faEstrutura(PDO $pdo): void {
         pontos SMALLINT UNSIGNED NOT NULL DEFAULT 0, tempo_ms INT UNSIGNED NOT NULL,
         PRIMARY KEY (sala_id, pos, usuario_id),
         CONSTRAINT fk_fasr_s FOREIGN KEY (sala_id) REFERENCES farm_salas(id) ON DELETE CASCADE) $T");
+    // v2: quem sai no meio da atividade. NULL = está na sala; número = quantos itens contam no histórico dele(a)
+    $st = $pdo->prepare("SELECT COUNT(*) FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'farm_sala_part' AND COLUMN_NAME = 'saiu_pos'");
+    $st->execute();
+    if (!(int)$st->fetchColumn()) $pdo->exec('ALTER TABLE farm_sala_part ADD COLUMN saiu_pos SMALLINT NULL');
     @touch($marca);
 }
 

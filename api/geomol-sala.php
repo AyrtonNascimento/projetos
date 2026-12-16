@@ -6,7 +6,7 @@
  *
  *   POST ?acao=criar     { nome, nivel, modulo:quiz|construtor, modo:individual|equipes|colaborativo, equipes:[nomes],
  *                          max, tempo:0|30|45|60|90|120, duracao:0..180 (min), ranking_publico, turma_id?, itens:[...] } → { codigo }
- *   POST ?acao=entrar    { codigo, equipe, mostrar_nome }      POST ?acao=sair { codigo }   (só antes de começar)
+ *   POST ?acao=entrar    { codigo, equipe, mostrar_nome }      POST ?acao=sair { codigo }   (a qualquer momento; pode voltar à mesma equipe)
  *   GET  ?acao=estado&codigo=XXXXXX&v=<versão>
  *   POST ?acao=responder { codigo, escolha }  ou  { codigo, estrutura:{central, ligantes:[{el,ordem}], E} }
  *   POST ?acao=iniciar|pausar|retomar|revelar|proxima|encerrar|equipes_auto|excluir { codigo }   (só o host)
@@ -48,13 +48,15 @@ function gsSalvar(PDO $pdo, array $s, array $campos): void {
     $pdo->prepare('UPDATE geomol_salas SET ' . implode(', ', $sets) . ' WHERE id = ?')->execute($par);
     srInvalidar('geomol', $s['codigo']);
 }
-function gsParticipante(PDO $pdo, int $salaId, int $uid): ?array {
-    $r = gmQ($pdo, 'SELECT equipe, mostrar_nome FROM geomol_sala_part WHERE sala_id = ? AND usuario_id = ?', [$salaId, $uid]);
-    return $r ? ['equipe' => (int)$r[0]['equipe'], 'mostrar_nome' => (bool)(int)$r[0]['mostrar_nome']] : null;
+/* Quem saiu no meio da atividade só aparece com $comQuemSaiu. */
+function gsParticipante(PDO $pdo, int $salaId, int $uid, bool $comQuemSaiu = false): ?array {
+    $r = gmQ($pdo, 'SELECT equipe, mostrar_nome, saiu_pos FROM geomol_sala_part WHERE sala_id = ? AND usuario_id = ?', [$salaId, $uid]);
+    if (!$r || ($r[0]['saiu_pos'] !== null && !$comQuemSaiu)) return null;
+    return ['equipe' => (int)$r[0]['equipe'], 'mostrar_nome' => (bool)(int)$r[0]['mostrar_nome'], 'saiu' => $r[0]['saiu_pos'] !== null];
 }
 function gsMembros(PDO $pdo, int $salaId, int $n): array {
     $m = array_fill(0, $n, 0);
-    foreach (gmQ($pdo, 'SELECT equipe, COUNT(*) n FROM geomol_sala_part WHERE sala_id = ? GROUP BY equipe', [$salaId]) as $r)
+    foreach (gmQ($pdo, 'SELECT equipe, COUNT(*) n FROM geomol_sala_part WHERE sala_id = ? AND saiu_pos IS NULL GROUP BY equipe', [$salaId]) as $r)
         if ((int)$r['equipe'] < $n) $m[(int)$r['equipe']] = (int)$r['n'];
     return $m;
 }
@@ -87,13 +89,14 @@ function gsJogados(array $s): int {
 /* Fim da partida: grava a participação de cada aluno (tentativa tipo "sala") uma única vez. */
 function gsGravar(PDO $pdo, array $s): void {
     if ($s['gravada']) return;
-    $n = $s['_jogados'] ?? gsJogados($s);
-    $parts = gmQ($pdo, 'SELECT usuario_id FROM geomol_sala_part WHERE sala_id = ?', [$s['id']]);
+    $jogados = $s['_jogados'] ?? gsJogados($s);
+    $parts = gmQ($pdo, 'SELECT usuario_id, saiu_pos FROM geomol_sala_part WHERE sala_id = ?', [$s['id']]);
     $resp = [];
-    foreach (gmQ($pdo, 'SELECT usuario_id, pos, acertou, pontos, tempo_ms FROM geomol_sala_resp WHERE sala_id = ? AND pos < ?', [$s['id'], $n]) as $r)
+    foreach (gmQ($pdo, 'SELECT usuario_id, pos, acertou, pontos, tempo_ms FROM geomol_sala_resp WHERE sala_id = ? AND pos < ?', [$s['id'], $jogados]) as $r)
         $resp[(int)$r['usuario_id']][(int)$r['pos']] = $r;
     foreach ($parts as $p) {
         $uid = (int)$p['usuario_id'];
+        $n = $p['saiu_pos'] === null ? $jogados : min($jogados, (int)$p['saiu_pos']); // quem saiu: só os itens até a saída
         if ($n < 1) continue;
         $det = []; $ac = 0; $pts = 0; $tempo = 0;
         for ($i = 0; $i < $n; $i++) {
@@ -192,9 +195,15 @@ case 'entrar': {
     $equipe = $s['modo'] === 'equipes' ? (int)($in['equipe'] ?? -1) : 0;
     if ($equipe < 0 || $equipe >= $nE) erro(422, 'Escolha a sua equipe.');
     $mostrar = !empty($in['mostrar_nome']) ? 1 : 0;
-    $ja = gsParticipante($pdo, $s['id'], $u['id']);
-    if ($ja && $s['estado'] !== 'lobby') ok(['equipe' => $ja['equipe'], 'aviso' => 'A atividade já começou: você continua na mesma equipe.']);
-    if (!$ja && (int)gmV($pdo, 'SELECT COUNT(*) FROM geomol_sala_part WHERE sala_id = ?', [$s['id']]) >= $s['max_part']) erro(409, 'A sala atingiu o número máximo de participantes.');
+    $ja = gsParticipante($pdo, $s['id'], $u['id'], true);
+    if ($ja && $s['estado'] !== 'lobby') {
+        if ($ja['saiu']) {
+            $pdo->prepare('UPDATE geomol_sala_part SET saiu_pos = NULL WHERE sala_id = ? AND usuario_id = ?')->execute([$s['id'], $u['id']]);
+            gsSalvar($pdo, $s, []);
+        }
+        ok(['equipe' => $ja['equipe'], 'aviso' => 'A atividade já começou: você continua na mesma equipe.']);
+    }
+    if (!$ja && (int)gmV($pdo, 'SELECT COUNT(*) FROM geomol_sala_part WHERE sala_id = ? AND saiu_pos IS NULL', [$s['id']]) >= $s['max_part']) erro(409, 'A sala atingiu o número máximo de participantes.');
     $pdo->prepare('INSERT INTO geomol_sala_part (sala_id, usuario_id, equipe, mostrar_nome) VALUES (?, ?, ?, ?)
                    ON DUPLICATE KEY UPDATE equipe = VALUES(equipe), mostrar_nome = VALUES(mostrar_nome)')->execute([$s['id'], $u['id'], $equipe, $mostrar]);
     gsSalvar($pdo, $s, []);
@@ -203,10 +212,20 @@ case 'entrar': {
 
 case 'sair': {
     if (!$POST) erro(405, 'Use POST.');
-    $s = gsSala($pdo, $in['codigo'] ?? '');
-    if ($s['estado'] !== 'lobby') erro(409, 'A atividade já começou.');
-    $pdo->prepare('DELETE FROM geomol_sala_part WHERE sala_id = ? AND usuario_id = ?')->execute([$s['id'], $u['id']]);
-    gsSalvar($pdo, $s, []);
+    $pdo->beginTransaction();
+    $s = gsSala($pdo, $in['codigo'] ?? '', true); // travada: não sai no meio do cálculo do placar
+    $p = gsParticipante($pdo, $s['id'], $u['id']);
+    if ($p && $s['estado'] === 'lobby') {
+        $pdo->prepare('DELETE FROM geomol_sala_part WHERE sala_id = ? AND usuario_id = ?')->execute([$s['id'], $u['id']]);
+        gsSalvar($pdo, $s, []);
+    } elseif ($p && $s['estado'] !== 'fim') {
+        // já começou: deixa de contar na sala, mas o que respondeu até aqui vai para o histórico no fim
+        $respondeu = (int)gmV($pdo, 'SELECT COUNT(*) FROM geomol_sala_resp WHERE sala_id = ? AND pos = ? AND usuario_id = ?', [$s['id'], $s['pos'], $u['id']]);
+        $pdo->prepare('UPDATE geomol_sala_part SET saiu_pos = ? WHERE sala_id = ? AND usuario_id = ?')
+            ->execute([$s['pos'] + ($s['estado'] === 'pergunta' && !$respondeu ? 0 : 1), $s['id'], $u['id']]);
+        gsSalvar($pdo, $s, []);
+    }
+    $pdo->commit();
     ok();
 }
 
@@ -218,8 +237,10 @@ case 'estado': {
         return [
             's' => $s,
             'parts' => gmQ($pdo, 'SELECT p.usuario_id, p.equipe, p.mostrar_nome, u.nome, u.acess_ajustes FROM geomol_sala_part p JOIN usuarios u ON u.id = p.usuario_id
-                                  WHERE p.sala_id = ? ORDER BY p.entrou_em', [$s['id']]),
-            'resp' => gmQ($pdo, 'SELECT usuario_id, equipe, resposta, acertou FROM geomol_sala_resp WHERE sala_id = ? AND pos = ?', [$s['id'], $s['pos']]),
+                                  WHERE p.sala_id = ? AND p.saiu_pos IS NULL ORDER BY p.entrou_em', [$s['id']]),
+            'resp' => gmQ($pdo, 'SELECT r.usuario_id, r.equipe, r.resposta, r.acertou FROM geomol_sala_resp r
+                                 JOIN geomol_sala_part p ON p.sala_id = r.sala_id AND p.usuario_id = r.usuario_id AND p.saiu_pos IS NULL
+                                 WHERE r.sala_id = ? AND r.pos = ?', [$s['id'], $s['pos']]),
             'todas' => $s['estado'] === 'fim' ? gmQ($pdo, 'SELECT usuario_id, pos, acertou, pontos FROM geomol_sala_resp WHERE sala_id = ?', [$s['id']]) : [],
         ];
     };
@@ -386,7 +407,9 @@ case 'revelar':
         $nE = count($s['equipes']);
         $membros = gsMembros($pdo, $s['id'], $nE);
         $ac = array_fill(0, $nE, 0);
-        foreach (gmQ($pdo, 'SELECT equipe, SUM(acertou) ac FROM geomol_sala_resp WHERE sala_id = ? AND pos = ? GROUP BY equipe', [$s['id'], $s['pos']]) as $r)
+        foreach (gmQ($pdo, 'SELECT r.equipe, SUM(r.acertou) ac FROM geomol_sala_resp r
+                            JOIN geomol_sala_part p ON p.sala_id = r.sala_id AND p.usuario_id = r.usuario_id AND p.saiu_pos IS NULL
+                            WHERE r.sala_id = ? AND r.pos = ? GROUP BY r.equipe', [$s['id'], $s['pos']]) as $r)
             if ((int)$r['equipe'] < $nE) $ac[(int)$r['equipe']] = (int)$r['ac'];
         $pl = $s['placar'];
         // a equipe ganha 10 × a fração dos seus membros que acertou (quem não responde conta como erro)

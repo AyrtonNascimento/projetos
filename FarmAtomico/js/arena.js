@@ -102,6 +102,7 @@ function salaAoVivo(el, ctx, codigo){
     if (!vivo) return;
     try {
       const r = await sala("estado", null, `&codigo=${encodeURIComponent(codigo)}&v=${v}`);
+      if (!vivo) return;   // saiu da sala enquanto a resposta vinha
       falhas = 0;
       offset = r.agora_ms - Date.now();
       if (r.mudou) { st = r; v = r.v; desenhar(); }
@@ -261,7 +262,8 @@ function salaAoVivo(el, ctx, codigo){
     else if (st.estado === "revelada") fb = `<div class="feed neutro"><p class="f-tit">Questão fechada.</p><p>O gabarito aparece no final. Aguarde a próxima questão.</p></div>`;
     return `${eq}<div class="sv-ctrl"><span><b>⏱ <span id="svTempo" class="cronometro" role="timer">—</span></b></span>
         <span>📨 ${st.respondidas}/${st.esperados} ${st.modo === "cooperativo" ? "equipes" : ""} responderam</span>
-        ${st.modo === "cooperativo" && it.minha === undefined ? `<span class="dica">Conversem e enviem <b>uma</b> resposta pela equipe.</span>` : ""}</div>
+        ${st.modo === "cooperativo" && it.minha === undefined ? `<span class="dica">Conversem e enviem <b>uma</b> resposta pela equipe.</span>` : ""}
+        <button type="button" class="btn perigo peq" id="svSair" style="margin-left:auto">🚪 Sair</button></div>
       ${st.pausada ? `<div class="espera"><p style="font-size:2.4rem;margin:0" aria-hidden="true">⏸</p><p class="grande">Pausado pelo(a) professor(a)</p><p>O cronômetro parou.</p></div>` : questaoHTML(it, false)}
       <div aria-live="polite">${fb}</div>`;
   }
@@ -330,7 +332,13 @@ function salaAoVivo(el, ctx, codigo){
       if (!(await confirmar("Excluir a sala?", `<p>A sala some da sua lista. As respostas já gravadas continuam no histórico dos estudantes.</p>`, "Excluir"))) return;
       try { await sala("excluir", { codigo }); vivo = false; location.hash = "#/arena"; } catch (e) { msgErro(e); }
     });
-    q("svSair") && (q("svSair").onclick = async () => { try { await sala("sair", { codigo }); vivo = false; location.hash = "#/arena"; } catch (e) { msgErro(e); } });
+    q("svSair") && (q("svSair").onclick = async () => {
+      if (st.estado !== "lobby" && !(await confirmar("Sair do desafio?", `<p>A turma continua, e o que você já respondeu fica no seu histórico.</p><p>Enquanto o desafio não terminar, dá para voltar com o código <b>${esc(codigo)}</b>.</p>`, "Sair"))) return;
+      // sai na hora, mesmo com a internet ruim: ninguém fica preso esperando o servidor
+      vivo = false; clearTimeout(timer); location.hash = "#/arena";
+      try { await sala("sair", { codigo }); toast("Você saiu da sala.", "ok", 2500); }
+      catch (e) { if (e.status !== 404) toast("Você saiu neste aparelho, mas o servidor não confirmou: " + esc(e.message), "erro", 7000); }
+    });
     q("svCopiar") && (q("svCopiar").onclick = async () => { try { await navigator.clipboard.writeText(link); toast("Link copiado.", "ok", 1800); } catch (e) { toast(esc(link), "info", 8000); } });
     q("svTela") && (q("svTela").onclick = () => document.documentElement.requestFullscreen?.().catch(() => {}));
     $$("[data-rem]", el).forEach(b => b.onclick = async () => { if (await confirmar("Remover participante?", "<p>As respostas dele(a) nesta sala serão apagadas.</p>", "Remover")) acao("remover", { usuario_id: +b.dataset.rem }); });

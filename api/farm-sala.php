@@ -6,7 +6,7 @@
  *
  *   POST ?acao=criar     { nome, turma_id?, turma_nome?, modo:individual|equipes|cooperativo, equipes:[nomes], max,
  *                          tempo:0|10..120, pontos:10..1000, bonus_vel, gabarito:imediato|apos_todos|final, ranking:sim|nao, questoes:[ids] } → { codigo }
- *   POST ?acao=entrar    { codigo, equipe, mostrar_nome }     POST ?acao=sair { codigo }   (só antes de começar)
+ *   POST ?acao=entrar    { codigo, equipe, mostrar_nome }     POST ?acao=sair { codigo }   (a qualquer momento; pode voltar à mesma equipe)
  *   GET  ?acao=estado&codigo=XXXXXX&v=<versão>
  *   POST ?acao=responder { codigo, escolha }
  *   POST ?acao=iniciar|pausar|retomar|revelar|proxima|encerrar|equipes_auto|excluir { codigo }   (só o host)
@@ -47,9 +47,11 @@ function saSalvar(PDO $pdo, array $s, array $campos): void {
     $pdo->prepare('UPDATE farm_salas SET ' . implode(', ', $sets) . ' WHERE id = ?')->execute($par);
     srInvalidar('farm', $s['codigo']);
 }
-function saParticipante(PDO $pdo, int $salaId, int $uid): ?array {
-    $r = faQ($pdo, 'SELECT equipe, mostrar_nome FROM farm_sala_part WHERE sala_id = ? AND usuario_id = ?', [$salaId, $uid]);
-    return $r ? ['equipe' => (int)$r[0]['equipe'], 'mostrar_nome' => (bool)(int)$r[0]['mostrar_nome']] : null;
+/* Quem saiu no meio da atividade só aparece com $comQuemSaiu. */
+function saParticipante(PDO $pdo, int $salaId, int $uid, bool $comQuemSaiu = false): ?array {
+    $r = faQ($pdo, 'SELECT equipe, mostrar_nome, saiu_pos FROM farm_sala_part WHERE sala_id = ? AND usuario_id = ?', [$salaId, $uid]);
+    if (!$r || ($r[0]['saiu_pos'] !== null && !$comQuemSaiu)) return null;
+    return ['equipe' => (int)$r[0]['equipe'], 'mostrar_nome' => (bool)(int)$r[0]['mostrar_nome'], 'saiu' => $r[0]['saiu_pos'] !== null];
 }
 function saHost(PDO $pdo, array $u, $codigo, callable $fn): void {
     $pdo->beginTransaction();
@@ -100,15 +102,17 @@ function saDe(array $s, array $porU, array $porE, int $uid, int $equipe, int $po
 /* Fim: grava a participação de cada estudante (tentativa "sala") uma única vez, com Aura e conquistas. */
 function saGravar(PDO $pdo, array $s): void {
     if ($s['gravada']) return;
-    $n = $s['_jogados'] ?? saJogados($s);
+    $jogados = $s['_jogados'] ?? saJogados($s);
     $pdo->prepare('UPDATE farm_salas SET gravada = 1 WHERE id = ?')->execute([$s['id']]);
-    if ($n < 1) return;
-    [$porU, $porE] = saRespostas($pdo, $s, $n);
-    $parts = faQ($pdo, 'SELECT usuario_id, equipe FROM farm_sala_part WHERE sala_id = ?', [$s['id']]);
+    if ($jogados < 1) return;
+    [$porU, $porE] = saRespostas($pdo, $s, $jogados);
+    $parts = faQ($pdo, 'SELECT usuario_id, equipe, saiu_pos FROM farm_sala_part WHERE sala_id = ?', [$s['id']]);
     $insT = $pdo->prepare("INSERT INTO farm_tentativas (usuario_id, modo, sala_id, total, acertos, erros, nao_resp, pontos, aura, tempo_s, detalhes) VALUES (?, 'sala', ?, ?, ?, ?, ?, ?, ?, ?, ?)");
     $insR = $pdo->prepare('INSERT INTO farm_respostas (tentativa_id, ordem, questao, eixo, escolha, correta, acertou, tempo_ms) VALUES (?,?,?,?,?,?,?,?)');
     foreach ($parts as $p) {
         $uid = (int)$p['usuario_id']; $eq = (int)$p['equipe'];
+        $n = $p['saiu_pos'] === null ? $jogados : min($jogados, (int)$p['saiu_pos']); // quem saiu: só as questões até a saída
+        if ($n < 1) continue;
         $ac = 0; $er = 0; $nr = 0; $pts = 0; $tempo = 0; $linhas = [];
         for ($i = 0; $i < $n; $i++) {
             $it = $s['itens'][$i]; $r = saDe($s, $porU, $porE, $uid, $eq, $i);
@@ -196,9 +200,15 @@ case 'entrar': {
     $nE = count($s['equipes']);
     $equipe = $s['modo'] !== 'individual' ? (int)($in['equipe'] ?? -1) : 0;
     if ($equipe < 0 || $equipe >= $nE) erro(422, 'Escolha a sua equipe.');
-    $ja = saParticipante($pdo, $s['id'], $u['id']);
-    if ($ja && $s['estado'] !== 'lobby') ok(['equipe' => $ja['equipe'], 'aviso' => 'A atividade já começou: você continua na mesma equipe.']);
-    if (!$ja && (int)faV($pdo, 'SELECT COUNT(*) FROM farm_sala_part WHERE sala_id = ?', [$s['id']]) >= $s['max_part']) erro(409, 'A sala atingiu o número máximo de participantes.');
+    $ja = saParticipante($pdo, $s['id'], $u['id'], true);
+    if ($ja && $s['estado'] !== 'lobby') {
+        if ($ja['saiu']) {
+            $pdo->prepare('UPDATE farm_sala_part SET saiu_pos = NULL WHERE sala_id = ? AND usuario_id = ?')->execute([$s['id'], $u['id']]);
+            saSalvar($pdo, $s, []);
+        }
+        ok(['equipe' => $ja['equipe'], 'aviso' => 'A atividade já começou: você continua na mesma equipe.']);
+    }
+    if (!$ja && (int)faV($pdo, 'SELECT COUNT(*) FROM farm_sala_part WHERE sala_id = ? AND saiu_pos IS NULL', [$s['id']]) >= $s['max_part']) erro(409, 'A sala atingiu o número máximo de participantes.');
     faPerfil($pdo, $u);
     $pdo->prepare('INSERT INTO farm_sala_part (sala_id, usuario_id, equipe, mostrar_nome, visto_ms) VALUES (?, ?, ?, ?, ?)
                    ON DUPLICATE KEY UPDATE equipe = VALUES(equipe), mostrar_nome = VALUES(mostrar_nome), visto_ms = VALUES(visto_ms)')
@@ -209,10 +219,23 @@ case 'entrar': {
 
 case 'sair': {
     if (!$POST) erro(405, 'Use POST.');
-    $s = saSala($pdo, $in['codigo'] ?? '');
-    if ($s['estado'] !== 'lobby') erro(409, 'A atividade já começou.');
-    $pdo->prepare('DELETE FROM farm_sala_part WHERE sala_id = ? AND usuario_id = ?')->execute([$s['id'], $u['id']]);
-    saSalvar($pdo, $s, []);
+    $pdo->beginTransaction();
+    $s = saSala($pdo, $in['codigo'] ?? '', true); // travada: não sai no meio do cálculo do placar
+    $p = saParticipante($pdo, $s['id'], $u['id']);
+    if ($p && $s['estado'] === 'lobby') {
+        $pdo->prepare('DELETE FROM farm_sala_part WHERE sala_id = ? AND usuario_id = ?')->execute([$s['id'], $u['id']]);
+        saSalvar($pdo, $s, []);
+    } elseif ($p && $s['estado'] !== 'fim') {
+        // já começou: deixa de contar na sala, mas o que respondeu até aqui vai para o histórico no fim
+        // no cooperativo vale a resposta da equipe
+        $respondeu = $s['modo'] === 'cooperativo'
+            ? (int)faV($pdo, 'SELECT COUNT(*) FROM farm_sala_resp WHERE sala_id = ? AND pos = ? AND equipe = ?', [$s['id'], $s['pos'], $p['equipe']])
+            : (int)faV($pdo, 'SELECT COUNT(*) FROM farm_sala_resp WHERE sala_id = ? AND pos = ? AND usuario_id = ?', [$s['id'], $s['pos'], $u['id']]);
+        $pdo->prepare('UPDATE farm_sala_part SET saiu_pos = ? WHERE sala_id = ? AND usuario_id = ?')
+            ->execute([$s['pos'] + ($s['estado'] === 'pergunta' && !$respondeu ? 0 : 1), $s['id'], $u['id']]);
+        saSalvar($pdo, $s, []);
+    }
+    $pdo->commit();
     ok();
 }
 
@@ -223,7 +246,7 @@ case 'estado': {
         $s = saSala($pdo, $cod);
         $parts = faQ($pdo, 'SELECT p.usuario_id, p.equipe, p.mostrar_nome, p.visto_ms, u.nome, u.acess_ajustes, f.apelido, f.avatar, f.cor
                             FROM farm_sala_part p JOIN usuarios u ON u.id = p.usuario_id LEFT JOIN farm_perfil f ON f.usuario_id = p.usuario_id
-                            WHERE p.sala_id = ? ORDER BY p.entrou_em', [$s['id']]);
+                            WHERE p.sala_id = ? AND p.saiu_pos IS NULL ORDER BY p.entrou_em', [$s['id']]);
         $fim = $s['estado'] === 'fim';
         $tent = [];
         if ($fim) foreach (faQ($pdo, "SELECT usuario_id, MAX(id) id FROM farm_tentativas WHERE sala_id = ? AND modo = 'sala' GROUP BY usuario_id", [$s['id']]) as $t) $tent[(int)$t['usuario_id']] = (int)$t['id'];
@@ -259,7 +282,8 @@ case 'estado': {
     if ($s['pos'] >= 0 && $s['pos'] < $total)
         foreach ($D['resp'] as $r) $resp[(int)$r['usuario_id']] = $r;
     $respEq = [];
-    foreach ($resp as $r) $respEq[(int)$r['equipe']] = $r;
+    foreach ($resp as $r) if (!empty($membros[(int)$r['equipe']])) $respEq[(int)$r['equipe']] = $r; // a resposta da equipe vale mesmo se quem enviou saiu
+    if (!$coop) $resp = array_intersect_key($resp, array_flip(array_map(fn($p) => (int)$p['usuario_id'], $parts))); // sem quem saiu
     $esperados = $coop ? count(array_filter($membros)) : count($parts);
     $respondidas = $coop ? count($respEq) : count($resp);
     $meuF = $eu ? ($fat[(int)$eu['usuario_id']] ?? ['fator' => 1.0, 'reservado' => false]) : null;
@@ -408,9 +432,10 @@ case 'revelar':
         $pl['u'] = array_fill(0, $nE, 0);
         if ($s['modo'] !== 'individual') {
             $membros = array_fill(0, $nE, 0);
-            foreach (faQ($pdo, 'SELECT equipe, COUNT(*) n FROM farm_sala_part WHERE sala_id = ? GROUP BY equipe', [$s['id']]) as $r) if ((int)$r['equipe'] < $nE) $membros[(int)$r['equipe']] = (int)$r['n'];
+            foreach (faQ($pdo, 'SELECT equipe, COUNT(*) n FROM farm_sala_part WHERE sala_id = ? AND saiu_pos IS NULL GROUP BY equipe', [$s['id']]) as $r) if ((int)$r['equipe'] < $nE) $membros[(int)$r['equipe']] = (int)$r['n'];
             $soma = array_fill(0, $nE, 0);
-            foreach (faQ($pdo, 'SELECT equipe, SUM(pontos) p, COUNT(*) n FROM farm_sala_resp WHERE sala_id = ? AND pos = ? GROUP BY equipe', [$s['id'], $s['pos']]) as $r)
+            foreach (faQ($pdo, 'SELECT r.equipe, SUM(r.pontos) p FROM farm_sala_resp r JOIN farm_sala_part p ON p.sala_id = r.sala_id AND p.usuario_id = r.usuario_id
+                                WHERE r.sala_id = ? AND r.pos = ?' . ($s['modo'] === 'cooperativo' ? '' : ' AND p.saiu_pos IS NULL') . ' GROUP BY r.equipe', [$s['id'], $s['pos']]) as $r)
                 if ((int)$r['equipe'] < $nE) $soma[(int)$r['equipe']] = (int)$r['p'];
             // equipes: média dos membros (quem não responde conta zero); cooperativo: a resposta única da equipe
             for ($e = 0; $e < $nE; $e++) { $pl['u'][$e] = $s['modo'] === 'cooperativo' ? $soma[$e] : ($membros[$e] ? (int)round($soma[$e] / $membros[$e]) : 0); $pl['t'][$e] += $pl['u'][$e]; }

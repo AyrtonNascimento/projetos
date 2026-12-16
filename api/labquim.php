@@ -8,7 +8,7 @@
  *        (as perguntas são geradas pelo navegador do host a partir do acervo; o gabarito fica só no servidor)
  *   POST ?acao=parceiro   { email }                                   → { nome }
  *   POST ?acao=entrar     { codigo, grupo, modo:individual|dupla, parceiro_email }
- *   POST ?acao=sair       { codigo }                                  (só antes de começar)
+ *   POST ?acao=sair       { codigo }                                  (a qualquer momento; com a partida em andamento pode voltar ao mesmo grupo)
  *   GET  ?acao=estado&codigo=XXXXXX&v=<versão que o navegador já tem>
  *   POST ?acao=responder  { codigo, escolha }
  *   POST ?acao=ajuda      { codigo }                                  (1 por grupo: elimina 2 alternativas erradas)
@@ -108,11 +108,12 @@ function salvarSala(PDO $pdo, array $s, array $campos): void {
     srInvalidar('labquim', $s['codigo']);
 }
 
-function participante(PDO $pdo, int $salaId, int $uid): ?array {
-    $st = $pdo->prepare('SELECT grupo, modo, parceiro_id, infracoes, penalidade FROM labquim_participantes WHERE sala_id = ? AND usuario_id = ?');
+/* Quem saiu no meio da partida só aparece com $comQuemSaiu. */
+function participante(PDO $pdo, int $salaId, int $uid, bool $comQuemSaiu = false): ?array {
+    $st = $pdo->prepare('SELECT grupo, modo, parceiro_id, infracoes, penalidade, saiu FROM labquim_participantes WHERE sala_id = ? AND usuario_id = ?');
     $st->execute([$salaId, $uid]);
     $p = $st->fetch();
-    if (!$p) return null;
+    if (!$p || ((int)$p['saiu'] && !$comQuemSaiu)) return null;
     $p['grupo'] = (int)$p['grupo'];
     return $p;
 }
@@ -131,7 +132,7 @@ function buscarParceiro(PDO $pdo, array $u, $email): array {
 
 function membrosPorGrupo(PDO $pdo, int $salaId, int $n): array {
     $m = array_fill(0, $n, 0);
-    $st = $pdo->prepare('SELECT grupo, COUNT(*) n FROM labquim_participantes WHERE sala_id = ? GROUP BY grupo');
+    $st = $pdo->prepare('SELECT grupo, COUNT(*) n FROM labquim_participantes WHERE sala_id = ? AND saiu = 0 GROUP BY grupo');
     $st->execute([$salaId]);
     foreach ($st->fetchAll() as $r) if ((int)$r['grupo'] < $n) $m[(int)$r['grupo']] = (int)$r['n'];
     return $m;
@@ -211,10 +212,16 @@ case 'entrar': {
     $modo = ($in['modo'] ?? '') === 'dupla' ? 'dupla' : 'individual';
     $parceiro = $modo === 'dupla' ? buscarParceiro($pdo, $u, $in['parceiro_email'] ?? '')['id'] : null;
 
-    $ja = participante($pdo, $s['id'], $u['id']);
-    if ($ja && $s['estado'] !== 'lobby') ok(['grupo' => $ja['grupo'], 'aviso' => 'A partida já começou: você continua no mesmo grupo.']);
+    $ja = participante($pdo, $s['id'], $u['id'], true);
+    if ($ja && $s['estado'] !== 'lobby') {
+        if ((int)$ja['saiu']) {
+            $pdo->prepare('UPDATE labquim_participantes SET saiu = 0 WHERE sala_id = ? AND usuario_id = ?')->execute([$s['id'], $u['id']]);
+            salvarSala($pdo, $s, []);
+        }
+        ok(['grupo' => $ja['grupo'], 'aviso' => 'A partida já começou: você continua no mesmo grupo.']);
+    }
     if (!$ja) {
-        $st = $pdo->prepare('SELECT COUNT(*) FROM labquim_participantes WHERE sala_id = ?');
+        $st = $pdo->prepare('SELECT COUNT(*) FROM labquim_participantes WHERE sala_id = ? AND saiu = 0');
         $st->execute([$s['id']]);
         if ((int)$st->fetchColumn() >= LQ_MAX_PARTICIPANTES) erro(409, 'A sala está lotada.');
     }
@@ -227,10 +234,15 @@ case 'entrar': {
 
 case 'sair': {
     if (!$POST) erro(405, 'Use POST.');
-    $s = sala($pdo, $in['codigo'] ?? '');
-    if ($s['estado'] !== 'lobby') erro(409, 'A partida já começou: não dá para sair do grupo agora.');
-    $pdo->prepare('DELETE FROM labquim_participantes WHERE sala_id = ? AND usuario_id = ?')->execute([$s['id'], $u['id']]);
-    salvarSala($pdo, $s, []);
+    $pdo->beginTransaction();
+    $s = sala($pdo, $in['codigo'] ?? '', true); // travada: não sai no meio do cálculo do placar
+    if ($s['estado'] !== 'fim') {
+        // antes de começar, sai de vez; depois, a linha fica marcada e a pessoa deixa de contar no grupo
+        $pdo->prepare($s['estado'] === 'lobby' ? 'DELETE FROM labquim_participantes WHERE sala_id = ? AND usuario_id = ?'
+                                               : 'UPDATE labquim_participantes SET saiu = 1 WHERE sala_id = ? AND usuario_id = ?')->execute([$s['id'], $u['id']]);
+        salvarSala($pdo, $s, []);
+    }
+    $pdo->commit();
     ok();
 }
 
@@ -245,9 +257,11 @@ case 'estado': {
             'parts' => $q('SELECT p.usuario_id, p.grupo, p.modo, p.infracoes, p.penalidade, u.nome, u.acess_ajustes, pu.nome parceiro
                            FROM labquim_participantes p JOIN usuarios u ON u.id = p.usuario_id
                            LEFT JOIN usuarios pu ON pu.id = p.parceiro_id
-                           WHERE p.sala_id = ? ORDER BY p.entrou_em', [$s['id']]),
+                           WHERE p.sala_id = ? AND p.saiu = 0 ORDER BY p.entrou_em', [$s['id']]),
             'host' => (string)($q('SELECT nome FROM usuarios WHERE id = ?', [$s['host_id']])[0]['nome'] ?? ''),
-            'resp' => $q('SELECT usuario_id, grupo, escolha, acertou FROM labquim_respostas WHERE sala_id = ? AND pos = ?', [$s['id'], $s['pos']]),
+            'resp' => $q('SELECT r.usuario_id, r.grupo, r.escolha, r.acertou FROM labquim_respostas r
+                          JOIN labquim_participantes p ON p.sala_id = r.sala_id AND p.usuario_id = r.usuario_id AND p.saiu = 0
+                          WHERE r.sala_id = ? AND r.pos = ?', [$s['id'], $s['pos']]),
             'ajudas' => $q('SELECT grupo, pos, eliminadas FROM labquim_ajudas WHERE sala_id = ?', [$s['id']]),
             'todas' => $s['estado'] === 'fim' ? $q('SELECT usuario_id, pos, escolha, acertou FROM labquim_respostas WHERE sala_id = ?', [$s['id']]) : [],
         ];
@@ -422,7 +436,9 @@ case 'revelar':
         if ($s['estado'] !== 'pergunta') erro(409, 'Não há pergunta aberta.');
         $nG = count($s['grupos']);
         $membros = membrosPorGrupo($pdo, $s['id'], $nG);
-        $st = $pdo->prepare('SELECT grupo, SUM(acertou) ac FROM labquim_respostas WHERE sala_id = ? AND pos = ? GROUP BY grupo');
+        $st = $pdo->prepare('SELECT r.grupo, SUM(r.acertou) ac FROM labquim_respostas r
+                              JOIN labquim_participantes p ON p.sala_id = r.sala_id AND p.usuario_id = r.usuario_id AND p.saiu = 0
+                              WHERE r.sala_id = ? AND r.pos = ? GROUP BY r.grupo');
         $st->execute([$s['id'], $s['pos']]);
         $ac = array_fill(0, $nG, 0);
         foreach ($st->fetchAll() as $r) if ((int)$r['grupo'] < $nG) $ac[(int)$r['grupo']] = (int)$r['ac'];

@@ -163,6 +163,7 @@ async function salaAoVivo(el, ctx, codigo){
     if (parado) return;
     try {
       const r = await sala("estado", null, `&codigo=${codigo}&v=${v}`);
+      if (parado) return;   // saiu da sala enquanto a resposta vinha
       offset = r.agora_ms - Date.now(); falhas = 0;
       if (r.mudou) { const antes = st; st = r; v = r.v; render(antes); }
     } catch (e) {
@@ -287,7 +288,7 @@ async function salaAoVivo(el, ctx, codigo){
         <label class="tg inline"><input type="checkbox" id="svAuto2" ${autoRevelar ? "checked" : ""}> revelar sozinho quando todos responderem ou o tempo acabar</label>` : ""}
       ${st.estado === "revelada" ? `<button type="button" class="btn" data-h="${st.pausada ? "retomar" : "pausar"}">${st.pausada ? "▶ Retomar" : "⏸ Pausar"}</button><button type="button" class="btn pri" data-h="proxima">${st.pos + 1 < st.total ? "Próximo item →" : "🏁 Finalizar"}</button>` : ""}
       ${st.estado !== "fim" && st.estado !== "lobby" ? `<button type="button" class="btn perigo" data-h="encerrar">⏹ Encerrar</button>` : ""}
-    </div>` : "";
+    </div>` : st.estado === "pergunta" || st.estado === "revelada" ? `<p style="text-align:right;margin:0 0 8px"><button type="button" class="btn peq" id="svSair">🚪 Sair da atividade</button></p>` : "";
 
     raiz.innerHTML = `<section class="painel sv ${host ? "host" : "aluno"}">${cabecalho()}${controles}${corpo}${st.estado !== "lobby" ? placarHtml() : ""}${participantesHtml(host)}</section>`;
 
@@ -297,7 +298,13 @@ async function salaAoVivo(el, ctx, codigo){
     });
     $("#svCopiar")?.addEventListener("click", async () => { try { await navigator.clipboard.writeText(link); toast("Link copiado.", "ok", 1800); } catch (e) { toast(link, "info", 8000); } });
     $("#svTela")?.addEventListener("click", () => { document.documentElement.requestFullscreen?.().catch(() => {}); });
-    $("#svSair")?.addEventListener("click", async () => { try { await sala("sair", { codigo }); location.hash = "#/salas"; } catch (e) { msgErro(e); } });
+    $("#svSair")?.addEventListener("click", async () => {
+      if (st.estado !== "lobby" && !(await confirmar("Sair da atividade?", `<p>A turma continua, e o que você já respondeu fica no seu histórico.</p><p>Enquanto a atividade não terminar, dá para voltar com o código <b>${esc(codigo)}</b>.</p>`, "Sair"))) return;
+      // sai na hora, mesmo com a internet ruim: ninguém fica preso esperando o servidor
+      parado = true; clearTimeout(timerPoll); location.hash = "#/salas";
+      try { await sala("sair", { codigo }); toast("Você saiu da sala.", "ok", 2500); }
+      catch (e) { if (e.status !== 404) toast("Você saiu neste aparelho, mas o servidor não confirmou: " + esc(e.message), "erro", 7000); }
+    });
     $("#svAuto")?.addEventListener("click", () => window.GEPTEC && GEPTEC.autoavaliacao());
     $("#svExcluir")?.addEventListener("click", async () => { if (await confirmar("Excluir sala", "A sala sai da lista. As participações continuam no histórico dos estudantes.", "Excluir")) { await acao("excluir"); location.hash = "#/salas"; } });
     $("#svAuto2")?.addEventListener("change", e => { autoRevelar = e.target.checked; });

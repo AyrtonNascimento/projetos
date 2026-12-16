@@ -13,7 +13,7 @@ header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
 header('X-Content-Type-Options: nosniff');
 
-const SCHEMA_VERSAO = 11;
+const SCHEMA_VERSAO = 12;
 
 function responder(int $status, array $corpo): void {
     http_response_code($status);
@@ -431,6 +431,7 @@ function garantirEstrutura(PDO $pdo): void {
         ['aura_resultados', 'ajustes', "VARCHAR(400) NOT NULL DEFAULT ''"],
         // v11: quem sai da Aura Orgânica no meio da partida (a linha fica, para manter grupo e alertas se voltar)
         ['aura_participantes', 'saiu', 'TINYINT(1) NOT NULL DEFAULT 0'],
+        ['labquim_participantes', 'saiu', 'TINYINT(1) NOT NULL DEFAULT 0'],   // v12: o mesmo no LABQUIM
     ];
     $existe = $pdo->prepare('SELECT COUNT(*) FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND COLUMN_NAME = ?');
     foreach ($colunas as [$tab, $col, $def]) {
