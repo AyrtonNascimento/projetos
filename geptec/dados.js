@@ -108,7 +108,7 @@ window.GEPTEC = {
      ------------------------------------------------------------------- */
   botoesCatalogo: [
     ["menu-sobre", "Sobre", "Menu do topo"], ["menu-linhas", "Linhas", "Menu do topo"], ["menu-equipe", "Equipe", "Menu do topo"],
-    ["menu-producao", "Produção", "Menu do topo"], ["menu-publicacoes", "Publicações", "Menu do topo"], ["menu-eventos", "Eventos", "Menu do topo"],
+    ["menu-producao", "Produção", "Menu do topo"], ["menu-publicacoes", "Publicações", "Menu do topo"], ["menu-recomenda", "Recomenda", "Menu do topo"], ["menu-eventos", "Eventos", "Menu do topo"],
     ["menu-noticias", "Notícias", "Menu do topo"], ["menu-jogos", "Jogos Digitais (menu)", "Menu do topo"], ["menu-validacao", "Validação de Produtos Educacionais", "Menu do topo"], ["menu-acessos", "Acessos", "Menu do topo"],
     ["menu-contato", "Contato", "Menu do topo"], ["menu-participar", "Participar →", "Menu do topo"],
     ["hero-participar", "Escolher minha linha de pesquisa →", "Topo da página"], ["hero-linhas", "Conhecer as linhas", "Topo da página"],

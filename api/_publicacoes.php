@@ -245,6 +245,11 @@ function pubConfig(string $chave, array $padrao = []): array {
     $l = pubUm('SELECT valor FROM pub_config WHERE chave = ?', [$chave]);
     return ($l ? pjs($l['valor']) : []) + $padrao;
 }
+/* GEPTEC Recomenda: o que a coordenação tirou da página, por que recomenda e a obra da semana */
+function pubRecomenda(): array {
+    $r = pubConfig('recomenda', ['fora' => [], 'motivos' => [], 'semana' => null]);
+    return ['motivos' => (object)$r['motivos']] + $r;
+}
 function pubConfigGravar(string $chave, array $v): void { pubFaz('INSERT INTO pub_config (chave, valor) VALUES (?, ?) ON DUPLICATE KEY UPDATE valor = VALUES(valor)', [$chave, pjt($v)]); }
 
 /* ---------- arquivos (em pedaços, no banco: o endereço direto nunca é público) ---------- */
@@ -293,7 +298,7 @@ function pubCartao(array $i, array $autores, array $num, array $cats): array {
         'capa' => $i['capa_id'] ? (int)$i['capa_id'] : null, 'pai' => $i['pai_id'] ? (int)$i['pai_id'] : null, 'valida' => $i['valida_id'],
         'veiculo' => $d['biblio']['veiculo'] ?? '', 'area' => $d['biblio']['area'] ?? '', 'instituicao' => $d['biblio']['instituicao'] ?? '', 'redes' => array_map(fn($r) => ['rede' => $r['rede'], 'url' => $r['url']], pjs($i['redes'])),
         'autores' => $autores[$id] ?? [], 'vistas' => $num[$id]['ver'] ?? 0, 'downloads' => $num[$id]['baixar'] ?? 0, 'compart' => $num[$id]['compartilhar'] ?? 0,
-        'publicado_em' => $i['publicado_em'], 'atualizado_em' => $i['atualizado_em']];
+        'publicado_em' => $i['publicado_em'], 'atualizado_em' => $i['atualizado_em'], 'dados' => ['biblio' => (object)($d['biblio'] ?? [])]];
 }
 /* Página completa de um item. $publico = só o que o visitante pode ver. */
 function pubCompleto(array $i, bool $publico): array {
@@ -308,4 +313,61 @@ function pubCompleto(array $i, bool $publico): array {
     $r['capitulos'] = pubTodos("SELECT slug, titulo FROM pub_itens WHERE pai_id = ? AND status = 'publicado' ORDER BY id", [$id]);
     $r['livro'] = $i['pai_id'] ? pubUm("SELECT slug, titulo FROM pub_itens WHERE id = ? AND status = 'publicado'", [$i['pai_id']]) : null;
     return $r;
+}
+
+/* ---------- dashboard de cada publicação ----------
+   Só o que precisa do banco: acessos por dia, palavras por página e gráficos aprovados no Studio.
+   O resto (números, proporções, etapas) o navegador tira dos campos públicos, com publicacoes/js/dash-dados.js. */
+const PUB_VAZIAS = 'a o e as os um uma uns umas de da do das dos em no na nos nas por pelo pela pelos pelas para com sem sob sobre entre até que qual quais quando como onde porque pois mas mais menos muito muita muitos muitas ou se seu sua seus suas ao aos à às este esta estes estas esse essa esses essas isto isso aquele aquela aqueles aquelas ser são foi foram era eram sendo sido está estão estar ter tem têm tinha houve há pode podem deve devem também já não sim ainda apenas assim além após antes durante cada todo toda todos todas outro outra outros outras mesmo mesma mesmos mesmas forma partir meio através acordo modo vez vezes segundo conforme bem fonte figura figuras quadro tabela página disponível acesso http https www et al ano anos dois duas três quatro cinco the of and in to for with on is are was were by from this that as an be it its which their has have not or at los las el la y del para por con una como que se su sus es más entre sobre lhe lhes ele ela eles elas nós nosso nossa diante desta deste dessa desse destas destes dessas desses nesta neste nessa nesse nisso disso deles delas dele dela qualquer alguns algumas algum alguma nenhum nenhuma então logo portanto enquanto embora contudo porém onde cujo cuja';
+function pubTermos(array $i, bool $equipe): ?array {
+    $id = (int)$i['id'];
+    // ao público, só quando a equipe liberou um PDF: de texto restrito não sai nem a contagem
+    if (!$equipe && ($i['acesso'] !== 'aberto' || !pubUm("SELECT id FROM pub_arquivos WHERE item_id = ? AND publico = 1 AND mime = 'application/pdf' LIMIT 1", [$id]))) return null;
+    $m = pubUm('SELECT COUNT(*) n, COALESCE(SUM(CHAR_LENGTH(texto)), 0) t FROM pub_paginas WHERE item_id = ?', [$id]);
+    if ((int)$m['n'] < 2) return null;
+    $marca = md5($m['n'] . '|' . $m['t'] . '|' . $i['palavras'] . '|' . $i['atualizado_em'] . '|6');
+    $c = cacheLer("pub_termos_$id", 86400 * 30);
+    if ($c && ($c['marca'] ?? '') === $marca) return $c['r'];
+    $pags = pubTodos('SELECT pagina, rotulo, texto FROM pub_paginas WHERE item_id = ? ORDER BY pagina LIMIT 800', [$id]);
+    $nl = fn($l) => trim((string)preg_replace('/\d+/', '#', $l));   // o número da página muda de um cabeçalho para outro
+    $rep = [];                                             // cabeçalho e rodapé se repetem: não contam como texto
+    foreach ($pags as $p) foreach (array_unique(array_map($nl, explode("\n", $p['texto']))) as $l) if ($l !== '') $rep[$l] = ($rep[$l] ?? 0) + 1;
+    $vazias = array_flip([...explode(' ', PUB_VAZIAS), ...preg_split('/[^\p{L}-]+/u', mb_strtolower(pjs($i['dados'])['biblio']['veiculo'] ?? ''), -1, PREG_SPLIT_NO_EMPTY)]); $tot = []; $por = []; $rot = []; $txt = []; $n = 0; $fim = false;
+    foreach ($pags as $k => $p) {
+        $t = implode(' ', array_filter(array_map('trim', explode("\n", $p['texto'])), fn($l) => $l !== '' && $rep[$nl($l)] < 3));
+        if ($k > count($pags) / 3 && preg_match('/\bREFER[ÊE]NCIAS\b/u', $t, $x, PREG_OFFSET_CAPTURE)) { $t = substr($t, 0, $x[0][1]); $fim = true; }
+        $t = mb_strtolower((string)preg_replace('/\s+/u', ' ', $t));
+        $rot[] = $p['rotulo'] !== '' ? $p['rotulo'] : (string)$p['pagina']; $txt[] = $t;
+        preg_match_all('/\p{L}+(?:-\p{L}+)*/u', $t, $w); $n += count($w[0]);
+        foreach ($w[0] as $q) if (mb_strlen($q) > 3 && !isset($vazias[$q]) && !preg_match('/^\p{L}{1,3}(-\p{L}{1,3})+$/u', $q)) { $tot[$q] = ($tot[$q] ?? 0) + 1; $por[$q][$k] = ($por[$q][$k] ?? 0) + 1; }
+        if ($fim) break;
+    }
+    // singular e plural contam juntos, com o nome da forma mais usada
+    foreach (array_keys($tot) as $pl) foreach (['/ões$/u' => 'ão', '/ais$/u' => 'al', '/s$/u' => ''] as $re => $por_) {
+        $sg = (string)preg_replace($re, $por_, (string)$pl);
+        if ($sg === (string)$pl || !isset($tot[$sg], $tot[$pl])) continue;
+        [$fica, $sai] = $tot[$sg] >= $tot[$pl] ? [$sg, $pl] : [$pl, $sg];
+        $tot[$fica] += $tot[$sai]; foreach ($por[$sai] as $k => $v) $por[$fica][$k] = ($por[$fica][$k] ?? 0) + $v;
+        unset($tot[$sai], $por[$sai]); break;
+    }
+    // uma vez em quase toda página = cabeçalho ou rodapé da revista, não assunto
+    foreach ($por as $k => $v) if (count($v) > 4 && max($v) === 1 && count($v) >= .8 * count($txt)) unset($tot[$k]);
+    arsort($tot); $q = count($txt);
+    $linha = function (string $termo, bool $chave) use ($txt): array {
+        $v = array_map(fn($t) => preg_match_all('/(?<!\p{L})' . preg_quote(mb_strtolower($termo), '/') . '(?!\p{L})/u', $t), $txt);
+        return ['termo' => $termo, 'chave' => $chave, 'total' => array_sum($v), 'por' => $v];
+    };
+    $mapa = [];
+    foreach (array_slice(array_filter(array_map('trim', explode(';', $i['palavras']))), 0, 8) as $t) { $l = $linha($t, true); if ($l['total']) $mapa[] = $l; }
+    $top = []; foreach (array_slice($tot, 0, 12, true) as $t => $v) if ($v > 2) $top[] = ['termo' => (string)$t, 'total' => $v];
+    foreach ($top as $t) { if (count($mapa) >= 9) break; if (!in_array($t['termo'], array_map(fn($x) => mb_strtolower($x['termo']), $mapa), true)) $mapa[] = ['termo' => $t['termo'], 'chave' => false, 'total' => $t['total'], 'por' => array_map(fn($k) => $por[$t['termo']][$k] ?? 0, range(0, $q - 1))]; }
+    $r = ['palavras' => $n, 'lidas' => $q, 'paginas' => count($pags), 'rotulos' => $rot, 'top' => $top, 'mapa' => $mapa];
+    cacheGravar("pub_termos_$id", ['marca' => $marca, 'r' => $r]);
+    return $r;
+}
+function pubDash(array $i, bool $equipe): array {
+    $id = (int)$i['id']; $c = []; $cfg = pubConfig('dash_' . $id, ['ocultos' => []]);
+    foreach (pubTodos("SELECT dados FROM pub_materiais WHERE item_id = ? AND tipo = 'dashboard' AND status = 'publicado' ORDER BY id", [$id]) as $m) foreach (pjs($m['dados'])['componentes'] ?? [] as $x) $c[] = $x;
+    return ['acessos' => pubTodos('SELECT dia, evento, COUNT(*) n FROM pub_metricas WHERE item_id = ? AND dia >= CURDATE() - INTERVAL 400 DAY GROUP BY dia, evento ORDER BY dia', [$id]),
+        'termos' => pubTermos($i, $equipe), 'componentes' => $c, 'ocultos' => array_values($cfg['ocultos'])];
 }

@@ -121,7 +121,7 @@ export const selosLinhas = l => l.map(n => `<span class="selo" style="--c:var(--
 const ICONES = { artigo: "📄", livro: "📘", capitulo: "📑", anais: "🎤", academico: "🎓", relatorio: "📋", jogo: "🎲", material: "🧩", plataforma: "💻", rarv: "🕶️", experimento: "🧪", divulgacao: "📣" };
 export const capa = i => i.capa ? `<img class="pb-capa" src="${arquivo(i.capa)}" alt="" loading="lazy">` : `<div class="pb-capa sem n-${i.natureza}" aria-hidden="true"><span>${ICONES[i.natureza] || "📄"}</span><b>${esc(i.categoria_nome)}</b></div>`;
 export const autoresTxt = (i, max = 4) => i.autores.length ? i.autores.slice(0, max).map(a => a.nome).join("; ") + (i.autores.length > max ? " e mais " + (i.autores.length - max) : "") : "Autoria não informada";
-export function cartao(i, modo = "cards"){
+export function cartao(i, modo = "cards", extra = ""){
   const u = linkDe(i), insta = i.redes?.find(r => r.rede === "instagram"), fav = conta.favoritos.includes(i.id);
   if (modo === "galeria") return `<a class="pb-gal" href="${u}">${capa(i)}<span>${esc(i.titulo)}</span></a>`;
   const cod = i.doi ? "DOI " + i.doi : i.isbn ? "ISBN " + i.isbn : i.issn ? "ISSN " + i.issn : "";
@@ -137,10 +137,10 @@ export function cartao(i, modo = "cards"){
       ${i.palavras.length ? `<p class="pb-pal">${i.palavras.slice(0, 5).map(p => `<a href="${PORTAL}?q=${encodeURIComponent(p)}#explorar">${esc(p)}</a>`).join("")}</p>` : ""}
       <p class="pb-meta">${meta.filter(Boolean).map(esc).join(" · ")}</p>
       <div class="pb-pe"><span>${num(i.vistas)} ${i.vistas === 1 ? "leitura" : "leituras"} · ${num(i.downloads)} ${i.downloads === 1 ? "download" : "downloads"}</span>
-        <span class="pb-acoes">${i.carrossel ? `<a class="btn sm" href="${u}#multimidia">Carrossel</a>` : ""}${insta ? `<a class="btn sm" href="${esc(insta.url)}" target="_blank" rel="noopener">Instagram</a>` : ""}
+        <span class="pb-acoes"><a class="btn sm" href="${u}#dashboard" aria-label="Dashboard de ${esc(i.titulo)}">Dashboard</a>${i.carrossel ? `<a class="btn sm" href="${u}#multimidia">Carrossel</a>` : ""}${insta ? `<a class="btn sm" href="${esc(insta.url)}" target="_blank" rel="noopener">Instagram</a>` : ""}
         <button class="btn sm ic" type="button" data-fav="${i.id}" aria-pressed="${fav}" aria-label="Favoritar ${esc(i.titulo)}">${fav ? "★" : "☆"}</button>
         <button class="btn sm ic" type="button" data-qr="${i.id}" aria-label="QR Code de ${esc(i.titulo)}">▦</button>
-        <button class="btn sm ic" type="button" data-comp="${i.id}" aria-label="Compartilhar ${esc(i.titulo)}">↗</button></span></div>
+        <button class="btn sm ic" type="button" data-comp="${i.id}" aria-label="Compartilhar ${esc(i.titulo)}">↗</button></span></div>${extra}
     </div></article>`;
 }
 export function compartilhar(i){

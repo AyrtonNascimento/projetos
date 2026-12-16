@@ -4,15 +4,17 @@ import { citar, marcas, semMarcas } from "./citar.js";
 import { quiz, cartas, ligarQuiz } from "./ludico.js";
 import { pedido } from "./pedido.js";
 import { painel } from "./painel-dados.js";
+import { parecidas } from "./dash-dados.js";
 
 const { item: i, campos: CAMPOS } = JSON.parse($("#item").textContent), D = i.dados || {}, cit = citar(i, linkDe(i));
-let relacionadas = null;
+let relacionadas = null, cat = [];
+const catalogo = api("catalogo").then(c => cat = c.itens).catch(() => []);
 const nt = v => `<p class="pb-texto">${esc(v)}</p>`;
 const bloco = (t, h) => h ? `<section class="pb-sec" style="padding:18px 20px"><h2>${esc(t)}</h2>${h}</section>` : "";
 const campo = (g, c) => { const [rot, tp] = CAMPOS[g].campos[c], v = D[g]?.[c]; return v ? bloco(rot, tp === "url" ? `<a href="${esc(v)}" target="_blank" rel="noopener">${esc(v)}</a>` : nt(v)) : ""; };
 const grupo = (g, fora = []) => Object.keys(CAMPOS[g].campos).filter(c => !fora.includes(c)).map(c => campo(g, c)).join("");
 const selo = m => `<p class="pb-nota">${m.origem === "ia" ? "Feito com ajuda de inteligência artificial a partir da publicação e revisado por uma pessoa da equipe." : "Feito pela equipe a partir da publicação."}${m.aprovado_em ? ` Aprovado em ${dataBR(m.aprovado_em)}.` : ""}</p>`;
-const PEDAG = ["guia-professor", "sequencia-didatica", "atividades", "discursivas", "quiz", "desafios", "flashcards", "glossario", "hq", "roteiro-experimental", "mapa-mental", "infografico"], mats = i.materiais.filter(m => !["entenda", "niveis"].includes(m.tipo));
+const PEDAG = ["guia-professor", "sequencia-didatica", "atividades", "discursivas", "quiz", "desafios", "flashcards", "glossario", "hq", "roteiro-experimental", "mapa-mental", "infografico"], mats = i.materiais.filter(m => !["entenda", "niveis", "dashboard"].includes(m.tipo));
 function material(m){
   const d = m.dados; let h = "";
   if (d.paginas) h = `<div class="pb-slides" tabindex="0" role="group" aria-label="${esc(m.titulo)}. Role para o lado." data-mat="${m.id}">${d.paginas.map((p, k) => `<canvas data-k="${k}" width="300" height="300"></canvas>`).join("")}</div>${d.paginas.length > 1 ? `<div class="bts"><button class="btn sm" type="button" data-rola="-1">← Anterior</button><button class="btn sm" type="button" data-rola="1">Próximo →</button></div>` : ""}<details><summary style="font-weight:800;cursor:pointer;margin-top:8px">Ler em texto</summary>${d.paginas.map((p, k) => `<h3>${k + 1}. ${esc(p.titulo)}</h3>${nt([p.texto, ...(p.itens || [])].filter(Boolean).join("\n"))}`).join("")}</details>`;
@@ -43,6 +45,7 @@ const ABAS = [
     ${campo("texto", "sumario")}${i.capitulos.length ? bloco("Capítulos no portal", `<ul>${i.capitulos.map(c => `<li><a href="${PORTAL}p/${esc(c.slug)}">${esc(c.titulo)}</a></li>`).join("")}</ul>`) : ""}${i.livro ? bloco("Faz parte do livro", `<a href="${PORTAL}p/${esc(i.livro.slug)}">${esc(i.livro.titulo)}</a>`) : ""}</div>
     <div>${i.capa ? `<img src="${arquivo(i.capa)}" alt="Capa de ${esc(i.titulo)}" style="border-radius:14px;width:100%;margin-bottom:14px">` : ""}${bloco("Ficha", `<dl class="pb-ficha" style="grid-template-columns:minmax(0,1fr);gap:2px">${ficha()}</dl>`)}
     ${bloco("Autoria", i.autores.map(a => `<p><b>${esc(a.nome)}</b>${a.instituicao ? `<br>${esc(a.instituicao)}` : ""}${a.orcid ? `<br><a href="https://orcid.org/${esc(a.orcid)}" target="_blank" rel="noopener">ORCID ${esc(a.orcid)}</a>` : ""}${a.lattes ? `<br><a href="${esc(a.lattes)}" target="_blank" rel="noopener">Currículo Lattes</a>` : ""}</p>`).join("") || "<p>Não informada.</p>")}<div id="valida"></div></div></div>`],
+  ["dashboard", "Dashboard", () => `<div id="dash"><p role="status">Montando o dashboard…</p></div>`],
   ["entenda", "Entenda a pesquisa", () => Object.keys(ENT).some(k => ENT[k]) ? grupo("entenda") + `<p class="pb-nota">Texto em linguagem simples, revisado por pessoas da equipe. Para detalhes e citações, use a publicação original.</p>` : `<p class="pb-sec">A explicação em linguagem simples ainda está em revisão. Enquanto isso, veja o resumo na visão geral.</p>`],
   ["produto", { jogo: "O jogo", experimento: "O experimento" }[i.natureza] || "A plataforma", () => ["jogo", "experimento", "plataforma"].map(g => grupo(g)).join("")],
   ["fundamentacao", "Fundamentação científica", () => grupo("texto", ["sumario"])],
@@ -61,13 +64,18 @@ function abrir(k, foco, url = true){
   const a = ABAS.find(x => x[0] === k) || ABAS[0]; k = a[0]; const p = $("#p-" + k);
   $$("[role=tab]").forEach(b => { const s = b.dataset.aba === k; b.setAttribute("aria-selected", s); b.tabIndex = s ? 0 : -1; if (s) { if (foco) b.focus(); const bx = b.parentElement; bx.scrollTo({ left: b.offsetLeft - bx.offsetLeft - 40 }); } });
   $$("[role=tabpanel]").forEach(x => x.hidden = x !== p);
-  if (!p.innerHTML) { p.innerHTML = a[2](); desenhaMateriais(p); if (k === "visao") validacao(); }
+  if (!p.innerHTML) { p.innerHTML = a[2](); desenhaMateriais(p); if (k === "visao") validacao(); if (k === "dashboard") dashboard(); }
   if (url && aberta) history.replaceState(null, "", "#" + k); aberta = k;
 }
 async function desenhaMateriais(p){
   const cs = $$("[data-mat]", p); if (!cs.length) return;
   const { desenhar } = await import("./render.js");
   for (const c of cs) { const m = i.materiais.find(x => x.id === +c.dataset.mat); for (const cv of $$("canvas", c)) await desenhar(cv, m.dados, +cv.dataset.k, m.visual, { ...i, link: linkDe(i) }, .6); }
+}
+async function dashboard(){
+  const el = $("#dash");
+  try { const [{ montar }, dados, c] = await Promise.all([import("./dash.js"), api("dash&id=" + i.id).catch(() => ({})), catalogo]); montar(el, i, { dados, catalogo: c }); }
+  catch (e) { console.error(e); el.innerHTML = `<p class="pb-aviso-cx" role="alert">O dashboard não carregou. Confira a internet e recarregue a página.</p>`; }
 }
 async function validacao(){
   const id = i.valida; if (!id) return;
@@ -89,7 +97,7 @@ async function abrir3d(el){
 }
 
 /* ---------- ações ---------- */
-$("#acoes").innerHTML = `${acesso ? `<a class="btn pri" href="${esc(acesso)}" target="_blank" rel="noopener">${D.jogo?.jogar ? "▶ Jogar" : "Abrir"}</a>` : ""}${i.arquivos.some(a => a.mime === "application/pdf") ? `<button class="btn${acesso ? "" : " pri"}" type="button" data-ir="arquivos">Ler ou baixar</button>` : ""}<button class="btn ghost" type="button" data-ir="citar">Citar</button><button class="btn ghost" type="button" id="comp">Compartilhar</button><button class="btn ghost" type="button" id="qr">QR Code</button><button class="btn ghost" type="button" id="favb"></button><button class="btn ghost" type="button" id="colb">Coleção</button><button class="btn ghost" type="button" id="corr">Pedir correção</button>`;
+$("#acoes").innerHTML = `${acesso ? `<a class="btn pri" href="${esc(acesso)}" target="_blank" rel="noopener">${D.jogo?.jogar ? "▶ Jogar" : "Abrir"}</a>` : ""}${i.arquivos.some(a => a.mime === "application/pdf") ? `<button class="btn${acesso ? "" : " pri"}" type="button" data-ir="arquivos">Ler ou baixar</button>` : ""}<button class="btn ghost" type="button" data-ir="dashboard">Dashboard</button><button class="btn ghost" type="button" data-ir="citar">Citar</button><button class="btn ghost" type="button" id="comp">Compartilhar</button><button class="btn ghost" type="button" id="qr">QR Code</button><button class="btn ghost" type="button" id="favb"></button><button class="btn ghost" type="button" id="colb">Coleção</button><button class="btn ghost" type="button" id="corr">Pedir correção</button>`;
 const pintaFav = () => { const s = conta.favoritos.includes(i.id); $("#favb").textContent = s ? "★ Nos favoritos" : "☆ Favoritar"; $("#favb").setAttribute("aria-pressed", s); };
 document.addEventListener("click", async e => {
   const t = e.target.closest("button,a"); if (!t) return; const d = t.dataset;
@@ -123,11 +131,10 @@ function colecao(){
   };
 }
 
-tema(); ligarQuiz(); let cat = []; ligarCartoes(id => cat.find(x => x.id === id));
+tema(); ligarQuiz(); ligarCartoes(id => cat.find(x => x.id === id));
 abrir(location.hash.slice(1)); evento(i.id, "ver"); historico.por(i.id);
 carregarConta().then(pintaFav);
-api("catalogo").then(c => {
-  cat = c.itens;
-  relacionadas = cat.filter(x => x.id !== i.id).map(x => [x.linhas.filter(l => i.linhas.includes(l)).length + 3 * x.palavras.filter(p => i.palavras.includes(p)).length + 4 * x.autores.filter(a => a.vinculo !== "coletivo" && i.autores.some(b => b.id === a.id)).length + (x.categoria === i.categoria ? 1 : 0) + (x.area && x.area === i.area ? 1 : 0) + (x.pai === i.id || i.pai === x.id ? 20 : 0), x]).filter(x => x[0] > 0).sort((a, b) => b[0] - a[0]).slice(0, 6).map(x => x[1]);
+catalogo.then(c => {
+  relacionadas = parecidas(i, c).map(r => r.x);
   const p = $("#p-relacionadas"); if (p.innerHTML) p.innerHTML = ABAS.find(a => a[0] === "relacionadas")[2]();
-}).catch(() => { relacionadas = []; });
+});

@@ -1,0 +1,31 @@
+/* GEPTEC Recomenda · complementa pub.css */
+.rc-topo{background:#113d63;color:#fff;padding:40px 0 34px}html[data-tema=escuro] .rc-topo{background:#0d2f4d}
+.rc-topo h1{margin:0;font-size:clamp(2.1rem,5.4vw,3.4rem);font-weight:900;line-height:1.08}
+.rc-topo p{margin:10px 0 18px;font-size:1.12rem;font-weight:700;color:#b9ecc1;max-width:60ch}
+.rc-topo .selo{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.3);color:#fff}
+.rc-ico{width:44px;height:44px;fill:none;stroke:var(--green);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}html[data-tema=escuro] .rc-ico{stroke:#7be3a3}
+
+.rc-blocos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.rc-bloco{display:grid;justify-items:start;gap:3px;text-align:left;font:inherit;color:var(--text-primary);background:var(--surface-1);border:2px solid transparent;border-radius:14px;box-shadow:var(--shadow);padding:16px;cursor:pointer;min-width:0}
+.rc-bloco:hover{border-color:var(--line)}.rc-bloco[aria-pressed=true]{border-color:var(--green);background:var(--green-soft)}
+.rc-bloco b{color:var(--navy);font-weight:900;font-size:1.04rem;line-height:1.25;margin-top:6px}.rc-bloco span{font-size:.88rem;font-weight:600;color:var(--text-secondary);line-height:1.35}.rc-bloco small{font-weight:800;margin-top:auto;padding-top:6px}
+
+.rc-sem{display:grid;grid-template-columns:minmax(220px,1fr) 2fr;background:var(--surface-1);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+.rc-sem .pb-capa-l{display:flex}.rc-sem .pb-capa,.rc-sem .pb-capa.sem{aspect-ratio:auto;height:100%;min-height:150px}
+.rc-sem>div{padding:20px 22px;min-width:0}.rc-sem>div>*{margin:0 0 9px}.rc-sem h3{font-size:1.5rem;line-height:1.25;font-weight:900;overflow-wrap:anywhere}.rc-sem h3 a{color:var(--navy);text-decoration:none}.rc-sem h3 a:hover{text-decoration:underline}
+.rc-mot{background:var(--green-soft);border-radius:10px;padding:9px 12px;font-size:.92rem;overflow-wrap:anywhere}
+.rc-mais{display:flex;gap:6px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:10px}
+
+.rc-num{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:14px;margin-top:14px}.rc-num h3{margin:0 0 10px;color:var(--navy)}
+.rc-barras{list-style:none;margin:0;padding:0}
+.rc-barras button{width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 2.2em;gap:10px;align-items:center;border:0;background:none;font:inherit;font-size:.9rem;font-weight:700;color:var(--text-primary);text-align:left;padding:7px 8px;border-radius:9px;cursor:pointer}
+.rc-barras button:hover{background:var(--surface-0)}.rc-barras [aria-pressed=true]{background:var(--green-soft)}
+.rc-barras span{overflow-wrap:anywhere;line-height:1.25}.rc-barras i{height:12px;border-radius:0 4px 4px 0;width:calc(var(--p)*100%);background:var(--l1)}.rc-barras b{text-align:right;font-variant-numeric:tabular-nums}
+
+.rc-sug{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;align-items:start}
+.rc-sug ol{margin:0;padding-left:1.2em}.rc-sug li{margin-bottom:8px}
+.rc-faixa{background:#113d63;color:#fff;text-align:center;padding:34px 18px;margin-top:40px}html[data-tema=escuro] .rc-faixa{background:#0d2f4d}.rc-faixa p{margin:0}
+.rc-faixa b{display:block;font-size:clamp(1.5rem,4vw,2.2rem);font-weight:900;line-height:1.2}.rc-faixa span{display:block;color:#b9ecc1;font-weight:800;font-size:1.1rem;margin:6px 0}
+.pb-dlg .pb-slides canvas{height:min(380px,80vw)}
+@media(max-width:760px){.rc-sem,.rc-sug{grid-template-columns:minmax(0,1fr)}.rc-sem .pb-capa,.rc-sem .pb-capa.sem{min-height:110px}.rc-blocos{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.rc-bloco{padding:12px}.rc-bloco b{font-size:.96rem;overflow-wrap:anywhere}.rc-ico{width:36px;height:36px}}
+@media print{.rc-mais,#sugerir{display:none!important}}

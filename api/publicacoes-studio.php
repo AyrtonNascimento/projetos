@@ -162,7 +162,7 @@ switch ($a) {
                 pubInsere('pub_versoes', ['item_id' => $i['id'], 'versao' => $i['versao'], 'dados' => pjt($i + ['autores' => pubAutoresDe([(int)$i['id']])[(int)$i['id']] ?? []]), 'usuario_id' => $u['id']]);
                 pubFaz('UPDATE pub_itens SET dados = ?, versao = versao + 1 WHERE id = ?', [pjt(pubDados($d)), $i['id']]);
             }
-            pubAudita((int)$m['item_id'], "material $para", $m['titulo'] . (texto($in['obs'] ?? '', 300) !== '' ? ': ' . texto($in['obs'], 300) : ''), $u['id']); $q++;
+            cacheApagar('pub_dash_' . $m['item_id']); pubAudita((int)$m['item_id'], "material $para", $m['titulo'] . (texto($in['obs'] ?? '', 300) !== '' ? ': ' . texto($in['obs'], 300) : ''), $u['id']); $q++;
         }
         pubMudou(); ok(['mudados' => $q]);
 

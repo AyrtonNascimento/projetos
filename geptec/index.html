@@ -14,7 +14,7 @@
 <link rel="icon" href="geptec-circulo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="geptec-site.css?v=20261211f">
+<link rel="stylesheet" href="geptec-site.css?v=20261216g">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
 <script src="../graficos.js?v=2"></script>
 </head>
@@ -30,6 +30,7 @@
       <a href="#equipe" data-bt="menu-equipe">Equipe</a>
       <a href="#producao" data-bt="menu-producao">Produção</a>
       <a href="../publicacoes/" data-bt="menu-publicacoes">Publicações</a>
+      <a href="../publicacoes/recomenda.html" data-bt="menu-recomenda">Recomenda</a>
       <a href="#eventos" data-bt="menu-eventos">Eventos</a>
       <a href="#noticias" data-bt="menu-noticias">Notícias</a>
       <div class="menu" data-bt="menu-jogos">
@@ -120,7 +121,7 @@
 
   <section id="publicacoes" aria-labelledby="t-pub">
     <div class="tit">
-      <div><h2 id="t-pub">Publicações por linha de pesquisa</h2><p>Artigos, livros, trabalhos em eventos e produções técnicas vinculados ao GEPTEC desde a criação do grupo (07/12/2026).</p></div>
+      <div><h2 id="t-pub">Publicações por linha de pesquisa</h2><p>Artigos, livros, trabalhos em eventos e produções técnicas vinculados ao GEPTEC desde a criação do grupo (07/12/2026). As produções anteriores dos integrantes estão no portal.</p></div>
       <span class="contador" id="pub-cont" aria-live="polite"></span>
     </div>
     <p style="margin:0 0 14px"><a class="btn pri" href="../publicacoes/" data-bt="portal-publicacoes">Abrir o portal GEPTEC Publicações</a></p>
@@ -269,10 +270,12 @@
 <script src="../acessibilidade.js?v=2"></script>
 <script src="../contador.js?v=2" defer></script>
 <script src="../compartilhar.js?v=1" defer></script>
-<script src="dados.js?v=20261216b"></script>
+<script src="dados.js?v=20261216c"></script>
 <script>
 (async () => {
 "use strict";
+/* o que está publicado no portal GEPTEC Publicações também entra nesta página */
+const portal = fetch("../api/publicacoes.php?a=catalogo", { signal: window.AbortSignal && AbortSignal.timeout ? AbortSignal.timeout(6000) : undefined }).then((r) => r.json()).then((j) => Array.isArray(j.itens) ? j.itens : []).catch(() => []);
 /* o que o administrador salvou no painel (editar.html) vale por cima do dados.js */
 try {
   const r = await fetch("../api/geptec-conteudo.php", { cache: "no-cache" });
@@ -294,7 +297,10 @@ const selo = (n, curto) => `<span class="selo" style="--c:var(--l${n})"><i></i>L
 /* só contam as produções a partir da criação do grupo */
 const CRIACAO = G.criacao || "2026-12-07";
 const dataBR = (iso) => iso ? iso.slice(8, 10) + "/" + iso.slice(5, 7) + "/" + iso.slice(0, 4) : "";
-const PUBS = (G.publicacoes || [])
+const chaveTit = (t) => String(t || "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+const doPortal = (await portal).map((i) => ({ titulo: i.titulo, autores: i.autores.map((a) => a.nome).join("; "), veiculo: i.veiculo, data: i.data, tipo: i.categoria_nome, linhas: i.linhas, pagina: "../publicacoes/p/" + encodeURIComponent(i.slug) }));
+const noPortal = new Set(doPortal.map((p) => chaveTit(p.titulo)));
+const PUBS = [...doPortal, ...(G.publicacoes || []).filter((p) => p && !noPortal.has(chaveTit(p.titulo)))]
   .map((p) => ({ ...p, data: /^\d{4}-\d{2}-\d{2}$/.test(p && p.data || "") ? p.data : "" }))
   .filter((p) => p.data && p.data >= CRIACAO)
   .map((p) => ({ ...p, ano: +p.data.slice(0, 4), tipo: p.tipo || "Outro", linhas: (p.linhas || []).map(Number).filter((n) => n >= 1 && n <= 5) }))
@@ -334,14 +340,11 @@ $("#lista-linhas").innerHTML = LINHAS.map((l) => {
     <div class="meta"><span><b>${contaLinha(l.n)}</b> publicações</span><span><b>${pesq}</b> pesquisadores</span></div>
     <div class="spark" id="spark-${l.n}" aria-hidden="true"></div>
     <footer>
-      <a class="btn sm" href="#publicacoes" data-verlinha="${l.n}" data-bt="linha-verpubs">Ver publicações</a>
+      <a class="btn sm" href="../publicacoes/#linha-${l.n}" data-bt="linha-verpubs">Ver publicações</a>
       <a class="btn sm pri" href="formulario.html?linha=${l.n}" data-bt="linha-participar">Participar desta linha</a>
     </footer>
   </article>`;
 }).join("");
-document.querySelectorAll("[data-verlinha]").forEach((a) => a.addEventListener("click", () => {
-  $("#p-linha").value = a.dataset.verlinha; desenharPubs();
-}));
 
 /* ---------- equipe ---------- */
 const iniciais = (n) => n.split(/\s+/).filter((p) => p.length > 2 || /^[A-ZÁÉÍÓÚ]/.test(p)).map((p) => p[0]).filter((c) => /[A-ZÁÉÍÓÚÂÊÔ]/.test(c));
@@ -524,7 +527,7 @@ function desenharPubs() {
   }
   $("#lista-pubs").innerHTML = sel.length ? sel.map((p) => {
     const link = urlSegura(p.link);
-    const titulo = link ? `<a href="${esc(link)}" target="_blank" rel="noopener">${esc(p.titulo)}</a>` : esc(p.titulo);
+    const titulo = p.pagina ? `<a href="${esc(p.pagina)}">${esc(p.titulo)}</a>` : link ? `<a href="${esc(link)}" target="_blank" rel="noopener">${esc(p.titulo)}</a>` : esc(p.titulo);
     return `<article class="pub"><div class="ano">${p.ano}<small>${dataBR(p.data).slice(0, 5)} · ${esc(p.tipo)}</small></div><div>
       <h4>${titulo}</h4>
       ${p.autores ? `<div class="au">${esc(p.autores)}</div>` : ""}

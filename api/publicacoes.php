@@ -1,7 +1,7 @@
 <?php
 /*
  * GEPTEC Publicações — API do portal e do painel de gestão. Ação em ?a=
- *   Público (GET):  catalogo · item&s=<slug> · acessos · eu
+ *   Público (GET):  catalogo · item&s=<slug> · dash&id= · acessos · eu
  *   Público (POST): evento · aviso
  *   Com login:      favorito · colecao · colecao_excluir
  *   Equipe (g_*):   cadastro, fluxo editorial, arquivos, versões · Coordenação: aprovar, categorias, relatórios · Admin: perfis
@@ -12,7 +12,7 @@ require __DIR__ . '/_publicacoes.php';
 
 $a = (string)($_GET['a'] ?? '');
 $post = ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST';
-$so_leitura = ['catalogo', 'item', 'acessos', 'eu', 'g_lista', 'g_item', 'g_versoes', 'g_autores', 'g_perfis', 'g_avisos', 'g_auditoria', 'g_relatorio', 'g_paginas'];
+$so_leitura = ['catalogo', 'item', 'dash', 'acessos', 'eu', 'g_lista', 'g_item', 'g_dash', 'g_versoes', 'g_autores', 'g_perfis', 'g_avisos', 'g_recomenda', 'g_auditoria', 'g_relatorio', 'g_paginas'];
 if ($post === in_array($a, $so_leitura, true)) erro(405, 'Método errado para esta ação.');
 if ($post && ($_SERVER['HTTP_X_PUB'] ?? '') !== '1') erro(403, 'Pedido recusado.');
 $in = $post && $a !== 'g_upload' ? entradaJson(3000000) : [];
@@ -35,6 +35,7 @@ if ($a === 'catalogo') {
             // quiz, glossário e curiosidades só de materiais aprovados por uma pessoa
             'ludicos' => array_map(fn($m) => ['id' => (int)$m['id'], 'item_id' => (int)$m['item_id'], 'dados' => pjs($m['dados'])] + $m,
                 pubTodos("SELECT m.id, m.item_id, m.tipo, m.titulo, m.dados FROM pub_materiais m JOIN pub_itens i ON i.id = m.item_id AND i.status = 'publicado' WHERE m.status = 'publicado' AND m.tipo IN ('quiz','glossario','curiosidades','flashcards') ORDER BY m.id DESC LIMIT 60")),
+            'recomenda' => pubRecomenda(),
             'gerado_em' => date('c'),
         ];
         cacheGravar('pub_catalogo', $r);
@@ -46,6 +47,15 @@ if ($a === 'item') {
     $i = pubUm('SELECT * FROM pub_itens WHERE slug = ?', [texto($_GET['s'] ?? '', 90)]);
     if (!$i || $i['status'] !== 'publicado') erro(404, 'Publicação não encontrada.');
     ok(['item' => pubCompleto($i, true)]);
+}
+if ($a === 'dash') {                                      // o que o dashboard de uma publicação busca no banco
+    $c = cacheLer('pub_dash_' . $n('id'), 300);
+    if ($c === null) {
+        $i = pubUm("SELECT * FROM pub_itens WHERE id = ? AND status = 'publicado'", [$n('id')]);
+        if (!$i) erro(404, 'Publicação não encontrada.');
+        $c = pubDash($i, false); cacheGravar('pub_dash_' . $n('id'), $c);
+    }
+    ok($c);
 }
 if ($a === 'acessos') {                                   // por mês, para os gráficos públicos
     $c = cacheLer('pub_acessos', 600);
@@ -73,7 +83,7 @@ if ($a === 'aviso') {                                      // correção, retira
     $msg = pubLongo($in['mensagem'] ?? '', 3000); $tipo = (string)($in['tipo'] ?? '');
     if (!empty($in['site'])) ok();                         // campo-isca contra robôs
     if (mb_strlen($msg) < 10) erro(422, 'Conte em poucas palavras o que precisa ser corrigido.');
-    if (!in_array($tipo, ['correcao', 'direitos', 'retirada', 'acessibilidade', 'outro'], true)) erro(422, 'Escolha o assunto.');
+    if (!in_array($tipo, ['correcao', 'direitos', 'retirada', 'acessibilidade', 'sugestao', 'outro'], true)) erro(422, 'Escolha o assunto.');
     if (limiteEstourado('pa' . ipCliente(), 5, 60)) erro(429, 'Muitas mensagens seguidas. Tente de novo em uma hora.');
     pubInsere('pub_avisos', ['item_id' => pubUm('SELECT id FROM pub_itens WHERE id = ?', [$n('id')]) ? $n('id') : null, 'tipo' => $tipo, 'mensagem' => $msg, 'contato' => texto($in['contato'] ?? '', 160)]);
     ok();
@@ -143,6 +153,14 @@ if ($a === 'g_item') {
         'paginas' => (int)pubUm('SELECT COUNT(*) n FROM pub_paginas WHERE item_id = ?', [$i['id']])['n']],
         'historico' => pubTodos('SELECT x.acao, x.detalhe, x.criado_em, us.nome FROM pub_auditoria x LEFT JOIN usuarios us ON us.id = x.usuario_id WHERE x.item_id = ? ORDER BY x.id DESC LIMIT 60', [$i['id']])]);
 }
+if ($a === 'g_dash') { [$u, $p] = pubExige('criar'); ok(pubDash(pubItemEditavel($n('id'), $u, $p, false), true)); }
+if ($a === 'g_dash_salvar') {                             // partes do dashboard que a equipe preferiu não mostrar
+    [$u, $p] = pubExige('criar'); $i = pubItemEditavel($n('id'), $u, $p);
+    $o = array_values(array_unique(array_filter(array_map(fn($v) => texto($v, 80), array_slice((array)($in['ocultos'] ?? []), 0, 80)), 'strlen')));
+    pubConfigGravar('dash_' . $i['id'], ['ocultos' => $o]);
+    pubAudita((int)$i['id'], 'dashboard ajustado', count($o) . ' parte(s) oculta(s)', $u['id']);
+    cacheApagar('pub_dash_' . $i['id']); ok();
+}
 if ($a === 'g_salvar') {
     [$u, $p] = pubExige('criar');
     $id = $n('id'); $aprova = pubAprova($p);
@@ -202,7 +220,7 @@ if ($a === 'g_status') {
     }
     // enviar de novo para revisão recomeça as conferências: o conteúdo pode ter mudado
     pubFaz('UPDATE pub_itens SET status = ?, checks = IF(? = \'em_revisao\', NULL, checks), publicado_em = IF(? = \'publicado\', COALESCE(publicado_em, NOW()), publicado_em) WHERE id = ?', [$para, $para, $para, $id]);
-    pubAudita($id, PUB_STATUS[$para], $obs, $u['id']); pubMudou(); ok(['status' => $para]);
+    pubAudita($id, PUB_STATUS[$para], $obs, $u['id']); cacheApagar('pub_dash_' . $id); pubMudou(); ok(['status' => $para]);
 }
 if ($a === 'g_check') {
     [$u, $p] = pubExige('aprovar');
@@ -364,6 +382,17 @@ if ($a === 'g_projeto') {
 }
 if ($a === 'g_avisos') { pubExige('aprovar'); ok(['avisos' => pubTodos('SELECT v.*, i.titulo FROM pub_avisos v LEFT JOIN pub_itens i ON i.id = v.item_id ORDER BY v.resolvido, v.id DESC LIMIT 300')]); }
 if ($a === 'g_aviso_resolver') { [$u] = pubExige('aprovar'); pubFaz('UPDATE pub_avisos SET resolvido = ? WHERE id = ?', [empty($in['reabrir']) ? 1 : 0, $n('id')]); ok(); }
+if ($a === 'g_recomenda') { pubExige('aprovar'); ok(['recomenda' => pubRecomenda()]); }
+if ($a === 'g_recomenda_salvar') {                        // curadoria da página GEPTEC Recomenda
+    [$u] = pubExige('aprovar');
+    $ids = array_map('intval', array_column(pubTodos("SELECT id FROM pub_itens WHERE status = 'publicado'"), 'id'));
+    $fora = array_values(array_intersect($ids, array_map('intval', (array)($in['fora'] ?? [])))); $mot = [];
+    foreach ((array)($in['motivos'] ?? []) as $id => $t) if (in_array((int)$id, $ids, true) && ($t = pubLongo($t, 400)) !== '') $mot[(int)$id] = $t;
+    $s = $n('semana');
+    if ($s && (!in_array($s, $ids, true) || in_array($s, $fora, true))) erro(422, 'A obra da semana precisa estar na página.');
+    pubConfigGravar('recomenda', ['fora' => $fora, 'motivos' => (object)$mot, 'semana' => $s ? ['id' => $s, 'ate' => pubData($in['ate'] ?? '')] : null]);
+    pubAudita(null, 'curadoria do GEPTEC Recomenda', (count($ids) - count($fora)) . ' obra(s) na página' . ($s ? ", obra da semana: $s" : ', obra da semana em rodízio'), (int)$u['id']); pubMudou(); ok();
+}
 if ($a === 'g_auditoria') { pubExige('aprovar'); ok(['auditoria' => pubTodos('SELECT x.*, us.nome, i.titulo FROM pub_auditoria x LEFT JOIN usuarios us ON us.id = x.usuario_id LEFT JOIN pub_itens i ON i.id = x.item_id ORDER BY x.id DESC LIMIT 400')]); }
 if ($a === 'g_relatorio') {
     pubExige('aprovar');

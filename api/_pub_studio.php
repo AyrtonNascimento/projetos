@@ -302,7 +302,7 @@ function stArrumar(array $d, string $forma, array $pags): array {
         foreach (['titulo' => 400, 'texto' => 12000, 'alt' => 1200, 'pagina' => 30, 'trecho' => 600, 'enunciado' => 2000, 'explicacao' => 2000, 'frente' => 600, 'verso' => 2000, 'valor' => 120, 'papel' => 10, 'campo' => 20, 'desenho' => 10, 'tipo' => 12, 'conf' => 30, 'nota' => 600] as $k => $m) if (isset($x[$k])) $y[$k] = $tx($x[$k], $m);
         foreach (['itens', 'alternativas'] as $k) if (isset($x[$k])) $y[$k] = array_values(array_filter(array_map(fn($v) => $tx($v, 1500), array_slice((array)$x[$k], 0, 40)), 'strlen'));
         if (isset($x['correta'])) $y['correta'] = max(0, min(count($y['alternativas'] ?? []) - 1, (int)$x['correta']));
-        if (is_array($x['grafico'] ?? null) && in_array($x['grafico']['tipo'] ?? '', ['barras', 'linhas', 'setores'], true)) {
+        if (is_array($x['grafico'] ?? null) && in_array($x['grafico']['tipo'] ?? '', ['barras', 'linhas', 'setores', 'funil', 'pictograma'], true)) {
             $g = $x['grafico']; $q = min(count((array)($g['rotulos'] ?? [])), count((array)($g['valores'] ?? [])), 40);
             if ($q > 1) $y['grafico'] = ['tipo' => $g['tipo'], 'unidade' => $tx($g['unidade'] ?? '', 60), 'rotulos' => array_map(fn($v) => $tx($v, 120), array_slice(array_values($g['rotulos']), 0, $q)), 'valores' => array_map('floatval', array_slice(array_values($g['valores']), 0, $q))];
         }

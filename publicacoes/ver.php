@@ -66,14 +66,15 @@ $js = fn($v): string => (string)json_encode($v, JSON_UNESCAPED_UNICODE | JSON_UN
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="<?= $e($raiz) ?>geptec/geptec-site.css?v=20261211f">
-<link rel="stylesheet" href="<?= $e($raiz) ?>publicacoes/pub.css?v=2">
+<link rel="stylesheet" href="<?= $e($raiz) ?>publicacoes/pub.css?v=3">
+<link rel="stylesheet" href="<?= $e($raiz) ?>publicacoes/dash.css?v=1">
 </head>
 <body>
 <a class="pb-pular" href="#conteudo">Pular para o conteúdo</a>
 <header class="inst"><div class="wrap">
   <a href="<?= $e($raiz) ?>geptec/"><img src="<?= $e($raiz) ?>geptec/ifal-horizontal.png" alt="Instituto Federal de Alagoas"></a>
   <a href="<?= $e($raiz) ?>geptec/"><img src="<?= $e($raiz) ?>geptec/geptec-horizontal.png" alt="GEPTEC – página inicial"></a>
-  <nav aria-label="Site do GEPTEC"><?php foreach (['#sobre' => 'Sobre', '#linhas' => 'Linhas', '#equipe' => 'Equipe'] as $h => $t) echo '<a href="' . $e($raiz) . "geptec/$h\">$t</a>"; ?><a href="<?= $e($raiz) ?>publicacoes/">Publicações</a><a href="<?= $e($raiz) ?>geptec/#jogos">Jogos Digitais</a><a href="<?= $e($raiz) ?>geptec/validacao.html">Validação de Produtos Educacionais</a><a href="<?= $e($raiz) ?>geptec/contato.html">Contato</a><a href="<?= $e($raiz) ?>geptec/formulario.html" class="cta">Participar →</a></nav>
+  <nav aria-label="Site do GEPTEC"><?php foreach (['#sobre' => 'Sobre', '#linhas' => 'Linhas', '#equipe' => 'Equipe'] as $h => $t) echo '<a href="' . $e($raiz) . "geptec/$h\">$t</a>"; ?><a href="<?= $e($raiz) ?>publicacoes/">Publicações</a><a href="<?= $e($raiz) ?>publicacoes/recomenda.html">Recomenda</a><a href="<?= $e($raiz) ?>geptec/#jogos">Jogos Digitais</a><a href="<?= $e($raiz) ?>geptec/contato.html">Contato</a><a href="<?= $e($raiz) ?>geptec/formulario.html" class="cta">Participar →</a></nav>
 </div></header>
 <div class="pb-barra"><div class="wrap"><nav aria-label="Portal"><a href="<?= $e($raiz) ?>publicacoes/">← Todas as publicações</a></nav><button class="btn sm" type="button" id="pb-tema"></button><span id="pb-conta"></span></div></div>
 <?php if (!$i): ?>

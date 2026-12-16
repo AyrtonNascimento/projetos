@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GEPTEC Recomenda · Obras de ciência, educação e tecnologia</title>
+<meta name="description" content="Livros, artigos, jogos, experimentos e tecnologias educacionais publicados pelos autores do GEPTEC (IFAL Campus Batalha), com resumo, referência e acesso.">
+<link rel="canonical" href="https://institutoidv.org/geptec/publicacoes/recomenda.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="GEPTEC Recomenda">
+<meta property="og:description" content="Conectando pessoas, ciência, tecnologia e conhecimento.">
+<meta property="og:image" content="https://institutoidv.org/geptec/geptec/geptec-horizontal.png">
+<meta property="og:url" content="https://institutoidv.org/geptec/publicacoes/recomenda.html">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../geptec/geptec-circulo.png">
+<script>try{document.documentElement.dataset.tema=localStorage.getItem("geptec_pub_tema")||(matchMedia("(prefers-color-scheme: dark)").matches?"escuro":"claro")}catch(e){document.documentElement.dataset.tema="claro"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../geptec/geptec-site.css?v=20261211f">
+<link rel="stylesheet" href="pub.css?v=3">
+<link rel="stylesheet" href="recomenda.css?v=1">
+</head>
+<body>
+<a class="pb-pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="inst">
+  <div class="wrap">
+    <a href="../geptec/"><img src="../geptec/ifal-horizontal.png" alt="Instituto Federal de Alagoas"></a>
+    <a href="../geptec/"><img src="../geptec/geptec-horizontal.png" alt="GEPTEC – página inicial"></a>
+    <nav aria-label="Site do GEPTEC">
+      <a href="../geptec/#sobre">Sobre</a>
+      <a href="../geptec/#linhas">Linhas</a>
+      <a href="../geptec/#equipe">Equipe</a>
+      <a href="./">Publicações</a>
+      <a href="recomenda.html" aria-current="page">Recomenda</a>
+      <a href="../geptec/#jogos">Jogos Digitais</a>
+      <a href="../geptec/contato.html">Contato</a>
+      <a href="../geptec/formulario.html" class="cta">Participar →</a>
+    </nav>
+  </div>
+</header>
+<div class="pb-barra"><div class="wrap">
+  <nav aria-label="Seções desta página">
+    <a href="#semana">Obra da semana</a><a href="#categorias">Categorias</a><a href="#obras">Obras</a><a href="#numeros">Números</a><a href="#sugerir">Sugerir uma obra</a><a href="painel.html#recomenda" id="curar" hidden>Curadoria</a>
+  </nav>
+  <button class="btn sm" type="button" id="pb-tema"></button><span id="pb-conta"></span>
+</div></div>
+
+<div class="rc-topo"><div class="wrap">
+  <h1>GEPTEC Recomenda</h1>
+  <p>Conectando pessoas, ciência, tecnologia e conhecimento.</p>
+  <div class="selos" aria-label="Linhas de Pesquisa desta página"><span class="selo" style="--c:var(--l1)"><i></i>Linha 1 · Tecnologias Educacionais e Jogos</span><span class="selo" style="--c:var(--l4)"><i></i>Linha 4 · Recursos Didáticos e Inovação Pedagógica</span></div>
+</div></div>
+
+<main class="wrap" id="conteudo">
+  <p id="erro" class="pb-aviso-cx" role="alert" hidden style="margin-top:20px"></p>
+  <section id="semana" aria-labelledby="t-se"><div class="tit"><h2 id="t-se">Obra da semana</h2></div><div id="semana-corpo"></div></section>
+
+  <section id="categorias" aria-labelledby="t-ca"><div class="tit"><div><h2 id="t-ca">O que você procura?</h2><p>Uma obra pode aparecer em mais de uma categoria.</p></div></div><div class="rc-blocos" id="blocos"></div></section>
+
+  <section id="obras" aria-labelledby="t-ob">
+    <div class="tit"><div><h2 id="t-ob">Obras recomendadas</h2><p>Publicadas pelos autores do GEPTEC. A situação de cada uma aparece no cartão.</p></div></div>
+    <div class="card"><label class="pb-form" style="margin-bottom:12px"><span class="sr">Buscar nas obras recomendadas</span><input id="q" type="search" autocomplete="off" placeholder="Buscar por título, autor ou tema"></label><div class="pb-filtros" id="filtros"></div></div>
+    <div class="pb-topo"><b id="qtd" role="status">Carregando…</b><div class="bts" style="margin:0"><button class="btn sm" type="button" id="limpar" hidden>Limpar filtros</button><button class="btn sm" type="button" data-lote="ABNT">Copiar lista em ABNT</button><button class="btn sm" type="button" data-lote="APA">Copiar lista em APA</button><button class="btn sm" type="button" data-lote="carrossel">Carrossel da lista</button></div></div>
+    <div class="pb-grade" id="lista"></div>
+    <div class="bts" style="justify-content:center"><button class="btn" type="button" id="mais" hidden>Mostrar mais</button></div>
+  </section>
+
+  <section id="numeros" aria-labelledby="t-nu"><div class="tit"><div><h2 id="t-nu">Números</h2><p>Escolha uma barra para ver só aquelas obras.</p></div></div>
+    <div class="pb-kpis" id="kpis"></div><div class="rc-num" id="barras"></div>
+    <p class="pb-nota">A mesma obra conta em cada categoria, linha ou nível a que pertence, por isso a soma das barras pode passar do total.</p></section>
+
+  <section id="sugerir" aria-labelledby="t-su"><div class="tit"><div><h2 id="t-su">Sugerir uma obra</h2><p>Conhece algo do grupo que ainda não está aqui? Conte para nós.</p></div></div>
+    <div class="rc-sug"><div class="card"><p id="sug-ok" class="rc-mot" role="status" tabindex="-1" hidden>Sugestão enviada. A coordenação vai avaliar. Obrigado!</p>
+      <form class="pb-form" id="f-sug">
+        <label>Título da obra<input name="titulo" required maxlength="300"></label>
+        <div class="duas"><label>Autoria<input name="autores" maxlength="300"></label><label>Categoria<select name="categoria" id="sug-cat"><option value="">Não sei</option></select></label></div>
+        <label>Link (opcional)<input name="link" type="url" maxlength="500" placeholder="https://"></label>
+        <label>Por que recomendar?<textarea name="motivo" required minlength="10" maxlength="1500"></textarea></label>
+        <label>Seu e-mail, se quiser resposta (opcional)<input name="contato" type="email" maxlength="160" autocomplete="email"></label>
+        <label hidden aria-hidden="true">Site<input name="site" tabindex="-1" autocomplete="off"></label>
+        <div class="bts"><button class="btn pri">Enviar sugestão</button></div>
+      </form></div>
+      <div class="card"><h3 style="margin:0 0 8px;color:var(--navy)">Como uma obra chega aqui</h3><ol>
+        <li>A produção é cadastrada no portal pela equipe, com autoria e Linha de Pesquisa.</li>
+        <li>Cada produção nova passa pela conferência dos pesquisadores responsáveis antes de ser publicada.</li>
+        <li>A coordenação faz a curadoria desta página: pode escrever por que recomenda, destacar a obra da semana ou retirar uma obra.</li>
+        <li>As sugestões da comunidade passam pela mesma avaliação antes de aparecer.</li></ol>
+        <p class="pb-nota">O e-mail serve só para responder à sua sugestão e fica visível apenas para a equipe editorial.</p></div></div>
+  </section>
+</main>
+
+<div class="rc-faixa"><p><b>GEPTEC Recomenda</b><span>Ciência, Educação e Tecnologia ao alcance de todos.</span>Explore. Descubra. Aprenda. Compartilhe.</p></div>
+<footer class="rod"><div class="wrap">
+  <span>GEPTEC – Grupo de Estudos e Pesquisas em Tecnologia, Educação e Ciência</span>
+  <span>Instituto Federal de Alagoas · Campus Batalha · <a href="../geptec/">Página do grupo</a></span>
+  <span data-contador="mini"></span>
+</div></footer>
+<noscript><p class="wrap">Esta página precisa de JavaScript para buscar e filtrar. </p></noscript>
+<script src="../acessibilidade.js?v=2"></script>
+<script src="../contador.js?v=2" defer></script>
+<script src="../compartilhar.js?v=1" defer></script>
+<script type="module" src="js/recomenda.js"></script>
+</body>
+</html>
