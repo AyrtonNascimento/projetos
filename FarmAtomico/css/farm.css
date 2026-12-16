@@ -47,6 +47,8 @@ p{margin:.35em 0 .7em}
 .abas{max-width:1200px;margin:0 auto;padding:0 8px 8px;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 4px}
 .abas a{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:10px;color:var(--txt2);text-decoration:none;font-weight:800;font-size:.86rem;border:1px solid transparent}
 .abas a:hover{background:var(--card);color:var(--txt)}
+.abas a.aba-gk{border-color:#5c7cfa;color:#91a7ff}.abas a.aba-gk.pri{background:#3b5bdb;border-color:#3b5bdb;color:#fff}
+.gk-bar .gk-acts{display:none!important} /* Acessos, Contato, Regras e Autoavaliação ficam no menu */
 .abas a[aria-current]{background:var(--aura);color:var(--aura-ink)}
 .abas a.novo-3d{border-color:var(--aura);box-shadow:0 0 12px rgba(78,204,163,.35)}
 .menu-btn{display:none;align-items:center;gap:6px;border:1px solid var(--aura);background:var(--card);color:var(--txt);border-radius:10px;padding:6px 12px;font:inherit;font-weight:800;cursor:pointer;min-height:40px}

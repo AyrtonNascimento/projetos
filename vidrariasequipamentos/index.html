@@ -53,7 +53,8 @@ img{max-width:100%}
 .tab{border:0;background:transparent;color:var(--ink-2);font-weight:700;font-size:.92rem;padding:.55rem 1rem;border-radius:999px;display:flex;align-items:center;gap:.45rem;transition:.2s}
 .tab:hover{background:var(--paper-2)}
 a.tab{text-decoration:none}
-.gk-acts .gk-link{display:none!important} /* Acessos e Contato ficam na barra de abas */
+.gk-bar .gk-acts{display:none!important} /* Acessos, Contato, Regras e Autoavaliação ficam na barra de abas */
+.tab.tab-gk{color:#3b5bdb;box-shadow:inset 0 0 0 2px #3b5bdb}.tab.tab-gk.pri{background:#3b5bdb;color:#fff}.tab.tab-gk:hover{background:#e7ecff}.tab.tab-gk.pri:hover{background:#2f4ac0}
 .tab{white-space:nowrap}
 @media (max-width:1120px){.tab .t-long{display:none}.tab .t-ext{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}a.tab{padding:.55rem .75rem}}
 .tab.active{background:var(--ink);color:#fff}
@@ -398,7 +399,8 @@ footer{border-top:2px solid var(--ink);background:#fff;padding:1.2rem;text-align
   .tab{flex:1;justify-content:center;padding:.5rem .4rem;font-size:.8rem}
   .tab .t-long{display:none}
   .tab .t-ext{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-  a.tab{flex:0 0 auto;padding:.5rem .7rem}
+  a.tab,.tab.tab-gk{flex:0 0 auto;padding:.5rem .7rem}
+  .tabs{flex-wrap:wrap;border-radius:22px;justify-content:center}
   .xp-pill{margin-left:auto}
   .opts{grid-template-columns:1fr}
   .ladder{grid-template-columns:repeat(2,1fr)}
@@ -430,6 +432,8 @@ footer{border-top:2px solid var(--ink);background:#fff;padding:1.2rem;text-align
       <button class="tab" data-tab="quiz" onclick="irPara('quiz')" data-bt="aba-quiz" data-rot="Aba Quiz da Turma (topo)"><i class="fa-solid fa-people-group"></i> <span>Quiz<span class="t-long"> da Turma</span></span></button>
       <a class="tab" href="acessos.html" title="Acessos" data-bt="aba-acessos" data-rot="Aba Acessos (topo)"><i class="fa-solid fa-chart-column"></i> <span class="t-ext">Acessos</span></a>
       <a class="tab" href="contato.html" title="Contato" data-bt="aba-contato" data-rot="Aba Contato (topo)"><i class="fa-solid fa-envelope"></i> <span class="t-ext">Contato</span></a>
+      <button class="tab tab-gk" type="button" data-gk-regras title="Regras" data-bt="aba-regras" data-rot="Aba Regras (topo)"><i class="fa-solid fa-scroll"></i> <span class="t-ext">Regras</span></button>
+      <button class="tab tab-gk pri" type="button" data-gk-auto title="Autoavaliação" data-bt="aba-autoavaliacao" data-rot="Aba Autoavaliação (topo)"><i class="fa-solid fa-clipboard-check"></i> <span class="t-ext">Autoavaliação</span></button>
     </nav>
     <button class="xp-pill" onclick="mostrarNivel()" title="Seu progresso">
       <div class="xp-ring" id="xpRing"><span id="xpIcon">🥼</span></div>
@@ -589,11 +593,16 @@ footer{border-top:2px solid var(--ink);background:#fff;padding:1.2rem;text-align
 <div class="toast-wrap" id="toasts"></div>
 
 <script src="../acessibilidade.js?v=2"></script>
-<script src="../contador.js?v=1" defer></script>
+<script src="../contador.js?v=2" defer></script>
 <script src="../compartilhar.js?v=1" defer></script>
 <script src="../auth.js?v=12"></script>
 <script src="js/editor.js?v=20261216a" defer></script>
 <script src="geptec-kit.js?v=20261216p"></script>
+<script>
+/* Regras e Autoavaliação ficam na barra de abas (não na faixa GEPTEC) */
+document.querySelectorAll("[data-gk-regras]").forEach(b => b.addEventListener("click", e => { e.preventDefault(); if (window.GEPTEC) GEPTEC.regras(); }));
+document.querySelectorAll("[data-gk-auto]").forEach(b => b.addEventListener("click", e => { e.preventDefault(); if (window.GEPTEC) GEPTEC.autoavaliacao(); }));
+</script>
 <script src="acervo.js?v=20261216a"></script>
 <script src="desafios-dados.js?v=20261216"></script>
 <script src="../projeto-conteudo.js?v=2" data-p="labquim"></script>
@@ -1625,7 +1634,8 @@ function lqTelaCheia(){ if (document.fullscreenElement) document.exitFullscreen(
 async function atualizarSala(forcar){
   if (!R.codigo) return;
   const r = await apiLQ("estado", null, "&codigo=" + encodeURIComponent(R.codigo) + "&v=" + (forcar || !R.S ? 0 : R.S.v));
-  if (!r.ok){ if (r.status === 404){ toast("⚠️ " + esc(r.msg)); lqFechar(); } return; }
+  if (!r.ok){ if (r.status === 404){ toast("⚠️ " + esc(r.msg)); lqFechar(); } else R.falhas = (R.falhas || 0) + 1; return; }
+  R.falhas = 0;
   R.offset = r.j.agora_ms - Date.now();
   if (!r.j.mudou) return;
   const antes = R.S; R.S = r.j;
@@ -1633,8 +1643,10 @@ async function atualizarSala(forcar){
   renderSala();
   eventosSala(antes, R.S);
 }
-function iniciarPolling(){ pararPolling(); atualizarSala(true); R.poll = setInterval(() => { if (!document.hidden) atualizarSala(false); }, 2000); }
-function pararPolling(){ clearInterval(R.poll); R.poll = null; }
+function iniciarPolling(){ pararPolling(); R.falhas = 0; R.poll = true; const g = R.ger = (R.ger || 0) + 1; atualizarSala(true).finally(() => cicloSala(g)); }
+/* a cada 2,5 s; se o servidor falhar (ex.: banco sobrecarregado), espera cada vez mais, até 30 s */
+function cicloSala(g){ if (!R.poll || g !== R.ger) return; R.pollT = setTimeout(async () => { if (!document.hidden) await atualizarSala(false); cicloSala(g); }, R.falhas ? Math.min(30000, 3000 * 2 ** (R.falhas - 1)) : 2500); }
+function pararPolling(){ clearTimeout(R.pollT); R.poll = null; }
 
 function eventosSala(a, s){
   if (!a || !s || !R.codigo) return;

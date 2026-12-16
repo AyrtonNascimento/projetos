@@ -158,17 +158,20 @@ async function salaAoVivo(el, ctx, codigo){
   el.innerHTML = `<div id="svRaiz"><div class="carregando"><span class="spin"></span> Entrando na sala ${esc(codigo)}…</div></div>`;
   const raiz = $("#svRaiz");
 
+  let falhas = 0;
   async function poll(){
     if (parado) return;
     try {
       const r = await sala("estado", null, `&codigo=${codigo}&v=${v}`);
-      offset = r.agora_ms - Date.now();
+      offset = r.agora_ms - Date.now(); falhas = 0;
       if (r.mudou) { const antes = st; st = r; v = r.v; render(antes); }
     } catch (e) {
+      falhas++;
       if (e.status === 404) { raiz.innerHTML = `<section class="painel"><h1>Sala não encontrada</h1><p>Ela pode ter sido excluída.</p><a class="btn" href="#/salas">Voltar</a></section>`; parado = true; return; }
       if (e.status === 403) { raiz.innerHTML = `<section class="painel"><h1>Entre na sala</h1><p>${esc(e.message)}</p><a class="btn pri" href="#/salas?c=${codigo}">Entrar com o código</a></section>`; parado = true; return; }
     }
-    timerPoll = setTimeout(poll, document.hidden ? 4000 : 1500);
+    // servidor fora (ex.: banco sobrecarregado): espera cada vez mais, até 30 s, para não piorar a sobrecarga
+    timerPoll = setTimeout(poll, falhas ? Math.min(30000, 3000 * 2 ** (falhas - 1)) : document.hidden ? 10000 : 2500);
   }
   const acao = async (a, corpo = {}) => { try { await sala(a, { codigo, ...corpo }); v = 0; clearTimeout(timerPoll); poll(); } catch (e) { msgErro(e); } };
 

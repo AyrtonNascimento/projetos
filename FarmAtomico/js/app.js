@@ -4,7 +4,7 @@
 import { $, $$, esc, rico, api, msgErro, toast, pref, salvarPref, semMovimento, avatar, num, dialogo, ler, fatorA11y } from "./util.js";
 import { TEXTOS_INICIO, BOTOES_HEROI, CARTOES_INICIO } from "./textos-inicio.js?v=1";
 
-const V = "20261211e";
+const V = "20261216b";
 const main = $("#conteudo");
 const D = { eixos: [], questoes: [], porId: {}, extras: [], dificuldades: [], degraus: [], auditoria: null };
 const S = { pronto: false, perfil: null, nivel: null, papel: "estudante", turmas: [], atividades: [], missoes: null, sequencia: null, adaptacoes: {}, fator_tempo: 1,

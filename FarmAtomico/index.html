@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;0,900;1,900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/farm.css?v=20261216a">
+<link rel="stylesheet" href="css/farm.css?v=20261216b">
 <script type="importmap">{ "imports": { "three": "./lib/three/three.module.min.js" } }</script>
 </head>
 <body>
@@ -46,11 +46,12 @@
     <a href="#/forum" data-r="forum" data-bt="aba-forum" data-rot="Aba Dúvidas (menu)">💬 Dúvidas</a>
     <a href="#/conquistas" data-r="conquistas" data-bt="aba-conquistas" data-rot="Aba Conquistas (menu)">🏅 Conquistas</a>
     <a href="#/evolucao" data-r="evolucao" data-bt="aba-evolucao" data-rot="Aba Evolução (menu)">📈 Evolução</a>
-    <a href="#/autoavaliacao" data-r="autoavaliacao" data-bt="aba-autoavaliacao" data-rot="Aba Autoavaliação (menu)">🪞 Autoavaliação</a>
     <a href="#/acessibilidade" data-r="acessibilidade" data-bt="aba-acessibilidade" data-rot="Aba Acessibilidade (menu)">♿ Acessibilidade</a>
     <a href="#/config" data-r="config" data-bt="aba-config" data-rot="Aba Configurações (menu)">⚙️ Configurações</a>
     <a href="acessos.html" data-bt="aba-acessos" data-rot="Aba Acessos (menu)">🔑 Acessos</a>
     <a href="contato.html" data-bt="aba-contato" data-rot="Aba Contato (menu)">✉️ Contato</a>
+    <a href="#" class="aba-gk" data-gk-regras role="button" data-bt="aba-regras" data-rot="Aba Regras (menu)">📜 Regras</a>
+    <a href="#/autoavaliacao" class="aba-gk pri" data-r="autoavaliacao" data-bt="aba-autoavaliacao" data-rot="Aba Autoavaliação (menu)">🪞 Autoavaliação</a>
     <a href="#/sobre" data-r="sobre">ℹ️ Sobre</a>
   </nav>
 </header>
@@ -67,12 +68,16 @@
 <noscript><p class="painel" style="max-width:600px;margin:20px auto">Esta plataforma precisa de JavaScript ativado.</p></noscript>
 
 <script src="../acessibilidade.js?v=2"></script>
-<script src="../contador.js?v=1" defer></script>
+<script src="../contador.js?v=2" defer></script>
 <script src="../compartilhar.js?v=1" defer></script>
 <script src="../graficos.js?v=2"></script>
 <script src="../auth.js?v=12"></script>
 <script src="../projeto-conteudo.js?v=2" data-p="farm"></script>
 <script src="geptec-kit.js?v=20261216p"></script>
+<script>
+/* Regras e Autoavaliação ficam na barra de abas (não na faixa GEPTEC) */
+document.querySelectorAll("[data-gk-regras]").forEach(b => b.addEventListener("click", e => { e.preventDefault(); if (window.GEPTEC) GEPTEC.regras(); }));
+</script>
 <script>
 GEPTEC.init({
   semLinksTopo: true,                 // Acessos e Contato ficam no menu, entre Configurações e Sobre
@@ -107,6 +112,6 @@ GEPTEC.init({
   detalhe: () => ""
 });
 </script>
-<script type="module" src="js/app.js?v=20261216a"></script>
+<script type="module" src="js/app.js?v=20261216b"></script>
 </body>
 </html>

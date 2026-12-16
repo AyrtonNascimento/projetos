@@ -354,7 +354,7 @@ body.prova.protegido .cortina{display:grid}
 </div>
 
 <script src="../acessibilidade.js?v=2"></script>
-<script src="../contador.js?v=1" defer></script>
+<script src="../contador.js?v=2" defer></script>
 <script src="../compartilhar.js?v=1" defer></script>
 <script src="../auth.js?v=12"></script>
 <script src="geptec-kit.js?v=20261216p"></script>
@@ -993,8 +993,10 @@ async function atualizar(forcar){
   const r = await api("estado", null, "&codigo=" + encodeURIComponent(codigo) + "&v=" + (forcar || !S ? 0 : S.v));
   if (!r.ok){
     if (r.status === 404){ pararPolling(); guardarSala(null); S = null; toast("⚠️ " + r.msg); if (tela === "sala") ir("inicio"); }
+    else falhasSala++;
     return;
   }
+  falhasSala = 0;
   offset = r.j.agora_ms - Date.now();
   if (!r.j.mudou) return;
   const antes = S;
@@ -1093,8 +1095,12 @@ document.addEventListener("keydown", e => {
 document.addEventListener("keyup", e => { if (e.key === "PrintScreen") tentouPrint(); });
 ["contextmenu", "copy", "cut", "dragstart"].forEach(ev => document.addEventListener(ev, e => { if (emProva()) e.preventDefault(); }));
 window.addEventListener("beforeprint", () => { if (emProva()) infracao("atalho"); });
-function iniciarPolling(){ pararPolling(); atualizar(true); pollTimer = setInterval(() => { if (!document.hidden) atualizar(false); }, 2000); }
-function pararPolling(){ clearInterval(pollTimer); pollTimer = null; }
+let falhasSala = 0;
+let geracaoSala = 0;   // evita dois ciclos ao mesmo tempo quando a sala é reaberta
+function iniciarPolling(){ pararPolling(); falhasSala = 0; pollTimer = true; const g = ++geracaoSala; atualizar(true).finally(() => cicloSala(g)); }
+/* a cada 2,5 s; se o servidor falhar (ex.: banco sobrecarregado), espera cada vez mais, até 30 s */
+function cicloSala(g){ if (!pollTimer || g !== geracaoSala) return; pollTimer = setTimeout(async () => { if (!document.hidden) await atualizar(false); cicloSala(g); }, falhasSala ? Math.min(30000, 3000 * 2 ** (falhasSala - 1)) : 2500); }
+function pararPolling(){ clearTimeout(pollTimer); pollTimer = null; }
 document.addEventListener("visibilitychange", () => { if (!document.hidden && pollTimer) atualizar(true); });
 
 async function acaoHost(acao){

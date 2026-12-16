@@ -112,7 +112,7 @@ function salaAoVivo(el, ctx, codigo){
       if (e.status === 404 || e.status === 403) { vivo = false; el.innerHTML = `<section class="painel"><h1>Arena de Química</h1><p>${esc(e.message)}</p><p><a class="btn" href="#/arena">Voltar</a></p></section>`; return; }
       if (falhas === 3) toast("Conexão instável: tentando de novo…", "erro");
     }
-    if (vivo) timer = setTimeout(puxar, document.hidden ? 4000 : 1500);
+    if (vivo) timer = setTimeout(puxar, falhas ? Math.min(30000, 3000 * 2 ** (falhas - 1)) : document.hidden ? 10000 : 2500);   // com erro, espera cada vez mais
   }
 
   const restanteMs = () => {

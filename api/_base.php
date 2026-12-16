@@ -57,7 +57,10 @@ function db(): PDO {
         $pdo->exec("SET time_zone = '-03:00'");
     } catch (PDOException $e) {
         error_log('GEPTEC – erro ao conectar no banco: ' . $e->getMessage());
-        erro(503, 'Banco de dados indisponível. Tente de novo em instantes.');
+        // só o número do erro do MySQL (ex.: 1040 = conexões demais no servidor, 1203/1226 = limite da hospedagem): ajuda a achar a causa
+        $cod = (int)($e->errorInfo[1] ?? 0) ?: (preg_match('/\[(\d{4})\]|SQLSTATE\[\w+\] \[(\d{4})\]/', $e->getMessage(), $m) ? (int)($m[2] ?? $m[1]) : 0);
+        header('Retry-After: 15');
+        erro(503, 'Banco de dados indisponível. Tente de novo em instantes.' . ($cod ? " (código $cod)" : ''));
     }
     garantirEstrutura($pdo);
     return $pdo;

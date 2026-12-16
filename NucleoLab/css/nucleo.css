@@ -51,6 +51,8 @@ button.chip{cursor:pointer;font-family:inherit;min-height:34px}
 .abas{max-width:1200px;margin:0 auto;padding:0 8px 8px;display:flex;flex-wrap:wrap;justify-content:center;gap:4px}
 .abas a{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:10px;color:var(--txt2);text-decoration:none;font-weight:800;font-size:.88rem;border:1px solid transparent}
 .abas a:hover{background:var(--card);color:var(--txt)}
+.abas a.aba-gk{border-color:#5c7cfa;color:#91a7ff}.abas a.aba-gk.pri{background:#3b5bdb;border-color:#3b5bdb;color:#fff}
+.gk-bar .gk-acts{display:none!important} /* Acessos, Contato, Regras e Autoavaliação ficam no menu */
 .abas a[aria-current]{background:var(--cian);color:var(--cian-ink)}
 .menu-btn{display:none;align-items:center;gap:6px;border:1px solid var(--cian);background:var(--card);color:var(--txt);border-radius:10px;padding:6px 12px;font:inherit;font-weight:800;cursor:pointer;min-height:42px}
 @media(max-width:860px){
