@@ -1610,6 +1610,7 @@ async function lqHost(acao, btn, conf){
   const r = await apiLQ(acao, { codigo:R.codigo });
   R.ocupado = false;
   if (!r.ok) toast("⚠️ " + esc(r.msg));
+  if (!r.ok && acao === "revelar" && (r.status === 503 || !r.status)) setTimeout(() => { R.revelouPos = -1; }, 8000);   // o servidor falhou: a revelação automática tenta de novo
   await atualizarSala(true);
 }
 async function lqResponder(k){

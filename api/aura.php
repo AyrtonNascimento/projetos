@@ -21,10 +21,10 @@
 require __DIR__ . '/_base.php';
 require __DIR__ . '/_aura_questoes.php';
 require __DIR__ . '/_sala_rapida.php';
-srTentar('aura');   // "não mudou" sem abrir o banco (limite de conexões da hospedagem)
 
-$u = exigirLogin();
-$pdo = db();
+// "estado" sai do arquivo compartilhado da sala (ver _sala_rapida.php); as outras ações usam o banco
+$u = srEhEstado() ? srUsuario() : exigirLogin();
+$pdo = srEhEstado() ? null : db();
 $acao = (string)($_GET['acao'] ?? '');
 $POST = ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST';
 $in = $POST ? entradaJson(20000) : [];
@@ -209,26 +209,37 @@ case 'sair': {
 }
 
 case 'estado': {
-    $s = sala($pdo, $_GET['codigo'] ?? '');
-    srAnotar('aura', $s['codigo'], $s['versao'], $_SERVER['REQUEST_TIME_FLOAT'] ?? microtime(true), $s['host_id']);
+    $cod = limparCodigo($_GET['codigo'] ?? '');
+    $D = srDados('aura', $cod, function () use ($cod) {
+        $pdo = db();
+        $s = sala($pdo, $cod);
+        $q = function (string $sql, array $par) use ($pdo): array { $st = $pdo->prepare($sql); $st->execute($par); return $st->fetchAll(); };
+        return [
+            's' => $s,
+            'parts' => $q('SELECT p.usuario_id, p.grupo, p.modo, p.infracoes, p.penalidade, u.nome, u.acess_ajustes, pu.nome parceiro
+                           FROM aura_participantes p JOIN usuarios u ON u.id = p.usuario_id
+                           LEFT JOIN usuarios pu ON pu.id = p.parceiro_id
+                           WHERE p.sala_id = ? ORDER BY p.entrou_em', [$s['id']]),
+            'host' => (string)($q('SELECT nome FROM usuarios WHERE id = ?', [$s['host_id']])[0]['nome'] ?? ''),
+            'resp' => $q('SELECT usuario_id, grupo, escolha, acertou FROM aura_sala_respostas WHERE sala_id = ? AND pos = ?', [$s['id'], $s['pos']]),
+            'ajudas' => $q('SELECT grupo, pos, eliminadas FROM aura_ajudas WHERE sala_id = ?', [$s['id']]),
+            'todas' => $s['estado'] === 'fim' ? $q('SELECT usuario_id, pos, questao, acertou, tempo_ms FROM aura_sala_respostas WHERE sala_id = ?', [$s['id']]) : [],
+            'enviados' => $s['estado'] === 'fim' ? array_map('intval', array_column($q('SELECT usuario_id FROM aura_resultados WHERE sala_id = ?', [$s['id']]), 'usuario_id')) : [],
+        ];
+    }, fn($d) => $d['s']['estado'] === 'fim');
+    $s = $D['s'];
     if ((int)($_GET['v'] ?? 0) === $s['versao']) ok(['mudou' => false, 'agora_ms' => agoraMs()]);
 
     $souHost = $s['host_id'] === $u['id'];
-    $st = $pdo->prepare('SELECT p.usuario_id, p.grupo, p.modo, p.infracoes, p.penalidade, u.nome, u.acess_ajustes, pu.nome parceiro
-                         FROM aura_participantes p JOIN usuarios u ON u.id = p.usuario_id
-                         LEFT JOIN usuarios pu ON pu.id = p.parceiro_id
-                         WHERE p.sala_id = ? ORDER BY p.entrou_em');
-    $st->execute([$s['id']]);
-    $parts = $st->fetchAll();
+    $parts = $D['parts'];
     $eu = null; $membros = [0, 0, 0, 0];
     foreach ($parts as $p) { $membros[(int)$p['grupo']]++; if ((int)$p['usuario_id'] === $u['id']) $eu = $p; }
 
-    $hostNome = $pdo->prepare('SELECT nome FROM usuarios WHERE id = ?'); $hostNome->execute([$s['host_id']]);
     $total = count($s['ordem']);
     $out = [
         'mudou' => true, 'v' => $s['versao'], 'agora_ms' => agoraMs(),
         'codigo' => $s['codigo'], 'estado' => $s['estado'], 'sou_host' => $souHost,
-        'host' => nomeCurto((string)$hostNome->fetchColumn()),
+        'host' => nomeCurto($D['host']),
         'pos' => $s['pos'], 'total' => $total, 'tempo_limite' => $s['tempo_limite'], 'q_inicio_ms' => $s['q_inicio_ms'],
         'pulos' => $s['pulos'], 'placar' => $s['placar']['t'], 'ultimo_ganho' => $s['placar']['u'], 'membros' => $membros,
         'eu' => $eu ? ['grupo' => (int)$eu['grupo'], 'modo' => $eu['modo'], 'parceiro' => $eu['parceiro'] ? nomeCurto($eu['parceiro']) : null,
@@ -243,9 +254,7 @@ case 'estado': {
     $qi = null;
     if ($s['pos'] >= 0 && $s['pos'] < $total) {
         $qi = $s['ordem'][$s['pos']];
-        $st = $pdo->prepare('SELECT usuario_id, grupo, escolha, acertou FROM aura_sala_respostas WHERE sala_id = ? AND pos = ?');
-        $st->execute([$s['id'], $s['pos']]);
-        foreach ($st->fetchAll() as $r) $resp[(int)$r['usuario_id']] = $r;
+        foreach ($D['resp'] as $r) $resp[(int)$r['usuario_id']] = $r;
     }
 
     $out['participantes'] = array_map(function ($p) use ($resp, $u, $souHost) {
@@ -261,10 +270,8 @@ case 'estado': {
     $out['respondidas'] = $respondidas;
 
     // ajudas usadas pelos grupos
-    $st = $pdo->prepare('SELECT grupo, pos, eliminadas FROM aura_ajudas WHERE sala_id = ?');
-    $st->execute([$s['id']]);
     $ajudas = [null, null, null, null];
-    foreach ($st->fetchAll() as $a) $ajudas[(int)$a['grupo']] = ['pos' => (int)$a['pos'], 'eliminadas' => array_map('intval', explode(',', $a['eliminadas']))];
+    foreach ($D['ajudas'] as $a) $ajudas[(int)$a['grupo']] = ['pos' => (int)$a['pos'], 'eliminadas' => array_map('intval', explode(',', $a['eliminadas']))];
     $out['ajuda_usada'] = array_map(fn($a) => $a !== null, $ajudas);
 
     if ($qi !== null) {
@@ -287,10 +294,9 @@ case 'estado': {
     }
 
     if ($s['estado'] === 'fim' && $eu) {
-        $st = $pdo->prepare('SELECT pos, questao, acertou, tempo_ms FROM aura_sala_respostas WHERE sala_id = ? AND usuario_id = ?');
-        $st->execute([$s['id'], $u['id']]);
         $ac = 0; $pts = 0; $n = 0; $minhas = [];
-        foreach ($st->fetchAll() as $r) {
+        foreach ($D['todas'] as $r) {
+            if ((int)$r['usuario_id'] !== $u['id']) continue;
             $n++; $minhas[(int)$r['pos']] = $r;
             if ((int)$r['acertou']) { $ac++; $pts += auraPontos((int)$r['questao']); }
         }
@@ -301,11 +307,9 @@ case 'estado': {
             $detalhes[] = ['tema' => $todas[$qid]['t'], 'nivel' => auraNivel($qid), 'acertou' => $r ? (bool)(int)$r['acertou'] : false,
                            'tempo_ms' => $r ? (int)$r['tempo_ms'] : null];
         }
-        $ja = $pdo->prepare('SELECT 1 FROM aura_resultados WHERE sala_id = ? AND usuario_id = ?');
-        $ja->execute([$s['id'], $u['id']]);
         $pen = (int)$eu['penalidade'];
         $out['meu'] = ['respondidas' => $n, 'acertos' => $ac, 'pontos' => max(0, $pts - $pen), 'penalidade' => $pen,
-                       'alertas' => (int)$eu['infracoes'], 'detalhes' => $detalhes, 'enviado' => (bool)$ja->fetchColumn()];
+                       'alertas' => (int)$eu['infracoes'], 'detalhes' => $detalhes, 'enviado' => in_array($u['id'], $D['enviados'], true)];
     }
     ok($out);
 }
@@ -564,7 +568,7 @@ case 'enviar': {
         if ($e->getCode() === '23000') erro(409, 'Você já enviou as respostas desta partida. Obrigado!');
         throw $e;
     }
-    if (!empty($in['solo'])) unset($_SESSION['aura_solo']);
+    if (!empty($in['solo'])) unset($_SESSION['aura_solo']); else srInvalidar('aura', $reg['sala_codigo']);
     ok(['id' => $rid, 'acertos' => $acertos, 'total' => count($itens), 'pontos' => $pontos]);
 }
 

@@ -8,9 +8,17 @@ require __DIR__ . '/_base.php';
 
 if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'GET') {
     $id = (int)($_GET['id'] ?? 0);
-    $st = db()->prepare('SELECT mime, dados FROM site_fotos WHERE id = ?');
-    $st->execute([$id]);
-    $f = $st->fetch();
+    // a foto de um id nunca muda: depois da primeira vez sai de um arquivo temporário, sem abrir o banco
+    $arq = sys_get_temp_dir() . '/geptec_foto_' . $id;
+    $bin = (string)@file_get_contents($arq);
+    $info = $bin !== '' ? @getimagesizefromstring($bin) : false;
+    if ($info) $f = ['mime' => $info['mime'], 'dados' => $bin];
+    else {
+        $st = db()->prepare('SELECT mime, dados FROM site_fotos WHERE id = ?');
+        $st->execute([$id]);
+        $f = $st->fetch();
+        if ($f) @file_put_contents($arq, $f['dados'], LOCK_EX);
+    }
     if (!$f) { http_response_code(404); header('Content-Type: text/plain'); exit; }
     header('Content-Type: ' . $f['mime']);
     header('Cache-Control: public, max-age=31536000, immutable');

@@ -353,7 +353,7 @@ function salvarProgresso(jogo){
   (jogo ? [jogo] : Object.keys(jogos)).forEach(j => {
     const J = jogos[j]; if (!J || !J.carregado || !usuario) return;
     J.sujo = true; clearTimeout(J.timer);
-    J.timer = setTimeout(() => enviarProgresso(j, false), 1200);
+    J.timer = setTimeout(() => enviarProgresso(j, false), 5000);   // junta várias mudanças num envio só (ao sair da página envia na hora)
   });
 }
 async function enviarProgresso(j, saindo){
@@ -369,8 +369,13 @@ async function enviarProgresso(j, saindo){
     const r = await fetch(API("progresso.php"), { method: "POST", credentials: "same-origin",
       headers: { "Content-Type": "application/json" }, body: corpo, keepalive: corpo.length < 60000 });
     if (r.status === 401){ J.sujo = true; mostrarLogin(); }
-    else if (!r.ok){ J.sujo = true; J.timer = setTimeout(() => enviarProgresso(j, false), 15000); }
-  } catch(e){ J.sujo = true; J.timer = setTimeout(() => enviarProgresso(j, false), 15000); }
+    else if (!r.ok) tentarDepois(j); else J.falhas = 0;
+  } catch(e){ tentarDepois(j); }
+}
+/* servidor fora do ar: tenta de novo em 30 s, 1 min, 2 min… até 10 min (o progresso também fica guardado neste aparelho) */
+function tentarDepois(j){
+  const J = jogos[j]; J.sujo = true; J.falhas = (J.falhas || 0) + 1; clearTimeout(J.timer);
+  J.timer = setTimeout(() => enviarProgresso(j, false), Math.min(600000, 15000 * 2 ** J.falhas));
 }
 function salvarTudoAgora(){ Object.keys(jogos).forEach(j => { clearTimeout(jogos[j].timer); enviarProgresso(j, true); }); }
 window.addEventListener("pagehide", salvarTudoAgora);

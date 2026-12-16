@@ -48,8 +48,10 @@ function db(): PDO {
             "mysql:host={$s['DB_HOST']};dbname={$s['DB_NAME']};charset=utf8mb4",
             $s['DB_USER'], $s['DB_PASS'],
             [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-             PDO::ATTR_EMULATE_PREPARES => false, PDO::ATTR_STRINGIFY_FETCHES => false, PDO::ATTR_TIMEOUT => 10]
+             PDO::ATTR_EMULATE_PREPARES => false, PDO::ATTR_STRINGIFY_FETCHES => false, PDO::ATTR_TIMEOUT => 10,
+             PDO::ATTR_PERSISTENT => true]   // reaproveita a conexão: a hospedagem limita conexões novas por hora
         );
+        register_shutdown_function(function () use ($pdo) { if ($pdo->inTransaction()) $pdo->rollBack(); });
         // Datas gravadas em UTC; o navegador converte para o fuso de quem usa.
         $pdo->exec("SET time_zone = '+00:00'");
     } catch (PDOException $e) {

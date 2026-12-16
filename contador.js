@@ -42,15 +42,18 @@
     alvos.forEach(el => { if (el.dataset.contador !== "completo") el.innerHTML = mini(d); });
     document.dispatchEvent(new CustomEvent("geptec:acessos", { detail: d }));
   }
-  let pausaAte = 0;
+  let pausaAte = 0, ultimo = 0;
   async function enviar(nova){
+    // "ainda estou aqui" no máximo 1 vez por minuto (trocar de aplicativo várias vezes não conta de novo)
+    if (!nova && (Date.now() < pausaAte || Date.now() - ultimo < 60000)) return;
+    ultimo = Date.now();
     try {
       const r = await fetch(API, { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ pagina, v, nova }), keepalive: true });
       if (r.status === 503) { pausaAte = Date.now() + 600000; return; }   // banco sobrecarregado: o contador espera 10 min
       const j = await r.json(); if (j && String(j.success) === "true") desenhar(j);
     } catch (e) { /* sem servidor: não mostra nada */ }
   }
-  const iniciar = () => { enviar(true); setInterval(() => { if (document.visibilityState === "visible" && Date.now() > pausaAte) enviar(false); }, 120000); };
+  const iniciar = () => { enviar(true); setInterval(() => { if (document.visibilityState === "visible") enviar(false); }, 180000); };
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") enviar(false); });
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", iniciar); else iniciar();
   window.GEPTEC_CONTADOR = { pagina, atualizar: () => enviar(false) };

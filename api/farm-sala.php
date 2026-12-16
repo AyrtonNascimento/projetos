@@ -16,10 +16,10 @@
 require __DIR__ . '/_base.php';
 require __DIR__ . '/_farm.php';
 require __DIR__ . '/_sala_rapida.php';
-srTentar('farm', 5, true);   // "não mudou" sem banco; janela curta por causa da presença (9 s) e o professor sempre vai ao banco (contagem online)
 
-$u = exigirLogin();
-$pdo = faDb();
+// "estado" sai do arquivo compartilhado da sala (ver _sala_rapida.php); as outras ações usam o banco
+$u = srEhEstado() ? srUsuario() : exigirLogin();
+$pdo = srEhEstado() ? null : faDb();
 $acao = (string)($_GET['acao'] ?? '');
 $POST = ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST';
 $in = $POST ? entradaJson(200000) : [];
@@ -217,21 +217,34 @@ case 'sair': {
 }
 
 case 'estado': {
-    $s = saSala($pdo, $_GET['codigo'] ?? '');
+    $cod = faCodigo($_GET['codigo'] ?? '');
+    $D = srDados('farm', $cod, function () use ($cod) {
+        $pdo = faDb();
+        $s = saSala($pdo, $cod);
+        $parts = faQ($pdo, 'SELECT p.usuario_id, p.equipe, p.mostrar_nome, p.visto_ms, u.nome, u.acess_ajustes, f.apelido, f.avatar, f.cor
+                            FROM farm_sala_part p JOIN usuarios u ON u.id = p.usuario_id LEFT JOIN farm_perfil f ON f.usuario_id = p.usuario_id
+                            WHERE p.sala_id = ? ORDER BY p.entrou_em', [$s['id']]);
+        $fim = $s['estado'] === 'fim';
+        $tent = [];
+        if ($fim) foreach (faQ($pdo, "SELECT usuario_id, MAX(id) id FROM farm_tentativas WHERE sala_id = ? AND modo = 'sala' GROUP BY usuario_id", [$s['id']]) as $t) $tent[(int)$t['usuario_id']] = (int)$t['id'];
+        return [
+            's' => $s, 'parts' => $parts, 'fat' => saFatores($pdo, $parts), 'tent' => $tent,
+            'resp' => faQ($pdo, 'SELECT usuario_id, equipe, escolha, acertou, pontos FROM farm_sala_resp WHERE sala_id = ? AND pos = ?', [$s['id'], $s['pos']]),
+            'todas' => $fim ? saRespostas($pdo, $s, count($s['itens'])) : [[], []],
+        ];
+    }, fn($d) => $d['s']['estado'] === 'fim');
+    $s = $D['s']; $parts = $D['parts']; $fat = $D['fat'];
     $agora = faAgoraMs();
     $souHost = $s['host_id'] === $u['id'];
-    // presença: o estudante marca que está na sala (no máximo a cada 4 s)
-    if (!$souHost) $pdo->prepare('UPDATE farm_sala_part SET visto_ms = ? WHERE sala_id = ? AND usuario_id = ? AND visto_ms < ?')->execute([$agora, $s['id'], $u['id'], $agora - 4000]);
-    srAnotar('farm', $s['codigo'], $s['versao'], $_SERVER['REQUEST_TIME_FLOAT'] ?? microtime(true), $s['host_id']);
+    // presença: fica num arquivo temporário (antes era um UPDATE no banco por aluno a cada 4 s)
+    $vistos = srPresenca('farm', $cod, $souHost ? 0 : $u['id']);
+    foreach ($parts as &$p) $p['visto_ms'] = max((int)$p['visto_ms'], (int)($vistos[$p['usuario_id']] ?? 0));
+    unset($p);
     if ((int)($_GET['v'] ?? 0) === $s['versao']) {
-        $extra = $souHost ? ['online' => (int)faV($pdo, 'SELECT COUNT(*) FROM farm_sala_part WHERE sala_id = ? AND visto_ms > ?', [$s['id'], $agora - SA_ONLINE_MS])] : [];
+        $extra = $souHost ? ['online' => count(array_filter($parts, fn($p) => $p['visto_ms'] > $agora - SA_ONLINE_MS))] : [];
         ok(['mudou' => false, 'agora_ms' => $agora] + $extra);
     }
     $nE = count($s['equipes']);
-    $parts = faQ($pdo, 'SELECT p.usuario_id, p.equipe, p.mostrar_nome, p.visto_ms, u.nome, u.acess_ajustes, f.apelido, f.avatar, f.cor
-                        FROM farm_sala_part p JOIN usuarios u ON u.id = p.usuario_id LEFT JOIN farm_perfil f ON f.usuario_id = p.usuario_id
-                        WHERE p.sala_id = ? ORDER BY p.entrou_em', [$s['id']]);
-    $fat = saFatores($pdo, $parts);
     $eu = null; $membros = array_fill(0, $nE, 0);
     foreach ($parts as $p) { if ((int)$p['equipe'] < $nE) $membros[(int)$p['equipe']]++; if ((int)$p['usuario_id'] === $u['id']) $eu = $p; }
     if (!$souHost && !$eu && $s['estado'] !== 'lobby') {
@@ -244,7 +257,7 @@ case 'estado': {
     $total = count($s['itens']);
     $resp = [];
     if ($s['pos'] >= 0 && $s['pos'] < $total)
-        foreach (faQ($pdo, 'SELECT usuario_id, equipe, escolha, acertou, pontos FROM farm_sala_resp WHERE sala_id = ? AND pos = ?', [$s['id'], $s['pos']]) as $r) $resp[(int)$r['usuario_id']] = $r;
+        foreach ($D['resp'] as $r) $resp[(int)$r['usuario_id']] = $r;
     $respEq = [];
     foreach ($resp as $r) $respEq[(int)$r['equipe']] = $r;
     $esperados = $coop ? count(array_filter($membros)) : count($parts);
@@ -294,7 +307,7 @@ case 'estado': {
 
     if ($s['estado'] === 'fim') {
         $n = count($s['itens']);
-        [$porU, $porE] = saRespostas($pdo, $s, $n);
+        [$porU, $porE] = $D['todas'];
         $rk = []; $k = 0; $totR = 0; $totA = 0;
         foreach ($parts as $p) {
             $k++; $id = (int)$p['usuario_id']; $ac = 0; $pts = 0; $resps = 0;
@@ -325,7 +338,7 @@ case 'estado': {
             }
             $meu = array_values(array_filter($rk, fn($r) => $r['eu']))[0] ?? ['acertos' => 0, 'pontos' => 0, 'respondidas' => 0];
             $out['meu'] = ['acertos' => $meu['acertos'], 'pontos' => $meu['pontos'], 'respondidas' => $meu['respondidas'], 'total' => $n, 'detalhes' => $det,
-                           'tentativa_id' => (int)faV($pdo, "SELECT id FROM farm_tentativas WHERE usuario_id = ? AND sala_id = ? AND modo = 'sala' ORDER BY id DESC LIMIT 1", [$u['id'], $s['id']]) ?: null];
+                           'tentativa_id' => $D['tent'][$u['id']] ?? null];
         }
     }
     ok($out);
@@ -442,6 +455,7 @@ case 'excluir':
         if ($s['estado'] !== 'fim' && $s['estado'] !== 'lobby') erro(409, 'Encerre a atividade antes de excluir a sala.');
         $pdo->prepare('UPDATE farm_tentativas SET sala_id = NULL WHERE sala_id = ?')->execute([$s['id']]);
         $pdo->prepare('DELETE FROM farm_salas WHERE id = ?')->execute([$s['id']]);
+        srInvalidar('farm', $s['codigo']);
     });
 
 default:

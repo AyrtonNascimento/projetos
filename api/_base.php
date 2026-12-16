@@ -48,22 +48,90 @@ function db(): PDO {
     if ($pdo) return $pdo;
     $s = segredos();
     try {
+        // conexão persistente: o processo do PHP reaproveita a mesma conexão em vários pedidos
+        // (a hospedagem limita quantas conexões NOVAS o site abre por hora: erro 1226)
         $pdo = new PDO(
             "mysql:host={$s['DB_HOST']};dbname={$s['DB_NAME']};charset=utf8mb4",
             $s['DB_USER'], $s['DB_PASS'],
             [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-             PDO::ATTR_EMULATE_PREPARES => false, PDO::ATTR_TIMEOUT => 10]
+             PDO::ATTR_EMULATE_PREPARES => false, PDO::ATTR_TIMEOUT => 10, PDO::ATTR_PERSISTENT => true]
         );
-        $pdo->exec("SET time_zone = '-03:00'");
+        $reusada = (bool)$pdo->query('SELECT @geptec_c')->fetchColumn();
+        $pdo->exec("SET time_zone = '-03:00', @geptec_c = 1");
+        contarConexao($reusada ? 'reusadas' : 'novas');
+        // a conexão continua aberta depois do pedido: nunca pode sobrar uma transação pela metade
+        register_shutdown_function(function () use ($pdo) { if ($pdo->inTransaction()) $pdo->rollBack(); });
     } catch (PDOException $e) {
+        $pdo = null;
         error_log('GEPTEC – erro ao conectar no banco: ' . $e->getMessage());
-        // só o número do erro do MySQL (ex.: 1040 = conexões demais no servidor, 1203/1226 = limite da hospedagem): ajuda a achar a causa
+        // número do erro do MySQL (ex.: 1040 = conexões demais no servidor, 1203/1226 = limite da hospedagem)
+        // e, no 1226, qual limite estourou (nome e valor; sem usuário nem banco): ajuda a achar a causa
         $cod = (int)($e->errorInfo[1] ?? 0) ?: (preg_match('/\[(\d{4})\]|SQLSTATE\[\w+\] \[(\d{4})\]/', $e->getMessage(), $m) ? (int)($m[2] ?? $m[1]) : 0);
+        $lim = preg_match("/exceeded the '(\w+)' resource \(current value: (\d+)\)/", $e->getMessage(), $m) ? " · $m[1]: $m[2]" : '';
+        contarConexao('recusadas', $cod . $lim);
+        if (isset($GLOBALS['geptec_reserva'])) ($GLOBALS['geptec_reserva'])();   // tem uma cópia guardada? responde com ela
         header('Retry-After: 15');
-        erro(503, 'Banco de dados indisponível. Tente de novo em instantes.' . ($cod ? " (código $cod)" : ''));
+        erro(503, 'Banco de dados indisponível. Tente de novo em instantes.' . ($cod ? " (código $cod$lim)" : ''));
     }
     garantirEstrutura($pdo);
     return $pdo;
+}
+
+/* ---------- cópias em arquivo temporário (fora do site), para não abrir o banco à toa ---------- */
+function cacheArq(string $nome): string { return sys_get_temp_dir() . '/geptec_cache_' . preg_replace('/[^\w-]/', '_', $nome) . '.json'; }
+function cacheLer(string $nome, int $segundos): ?array {
+    $j = json_decode((string)@file_get_contents(cacheArq($nome)), true);
+    return is_array($j) && isset($j['t']) && is_array($j['d'] ?? null) && time() - (int)$j['t'] < $segundos ? $j['d'] : null;
+}
+function cacheGravar(string $nome, array $d): void {
+    $t = json_encode(['t' => time(), 'd' => $d], JSON_UNESCAPED_UNICODE | JSON_PRESERVE_ZERO_FRACTION);
+    if ($t !== false) @file_put_contents(cacheArq($nome), $t, LOCK_EX);
+}
+function cacheApagar(string $nome): void { @unlink(cacheArq($nome)); }
+/* faz $fn(); se o banco falhar e houver uma cópia antiga, devolve a cópia em vez do erro 503 */
+function comReserva(?array $velha, callable $fn): array {
+    if ($velha === null) return $fn();
+    $GLOBALS['geptec_reserva'] = function () { throw new RuntimeException('sem banco'); };
+    try { return $fn(); }
+    catch (RuntimeException $e) { error_log('GEPTEC – usando cópia guardada: ' . $e->getMessage()); return $velha; }   // PDOException também é RuntimeException
+    finally { unset($GLOBALS['geptec_reserva']); }
+}
+
+/* Linha de site_conteudo (textos, botões e listas editados pelo administrador): lida do banco no máximo a cada 15 min.
+   Quem grava chama conteudoMudou(). Com o banco fora do ar, vale a última cópia. */
+function conteudoSite(string $chave): ?array {
+    $nome = 'conteudo_' . $chave;
+    $c = cacheLer($nome, 900);
+    if ($c !== null) return $c['l'];
+    return comReserva(cacheLer($nome, 86400 * 30), function () use ($nome, $chave): array {
+        $st = db()->prepare('SELECT dados, atualizado_em FROM site_conteudo WHERE chave = ?');
+        $st->execute([$chave]);
+        $c = ['l' => $st->fetch() ?: null];
+        cacheGravar($nome, $c);
+        return $c;
+    })['l'];
+}
+function conteudoMudou(string $chave): void { cacheApagar('conteudo_' . $chave); }
+
+/* Conta, por hora, as conexões ao banco (api/saude.php mostra): novas são as que gastam o limite da hospedagem. */
+function contarConexao(string $tipo, string $detalhe = ''): void {
+    $f = @fopen(cacheArq('conexoes'), 'c+');
+    if (!$f) return;
+    flock($f, LOCK_EX);
+    $j = json_decode((string)stream_get_contents($f), true);
+    if (!is_array($j)) $j = [];
+    $h = gmdate('Y-m-d H', time() - 10800) . 'h';
+    $j['horas'][$h][$tipo] = (int)($j['horas'][$h][$tipo] ?? 0) + 1;
+    $j['horas'] = array_slice($j['horas'], -24, null, true);
+    if ($tipo === 'novas') {
+        $q = basename((string)($_SERVER['SCRIPT_NAME'] ?? ''));
+        $j['quem'] = ($j['quem_hora'] ?? '') === $h ? ($j['quem'] ?? []) : [];
+        $j['quem_hora'] = $h;
+        $j['quem'][$q] = (int)($j['quem'][$q] ?? 0) + 1;
+    }
+    if ($detalhe !== '') $j['ultimo_limite'] = ['quando' => gmdate('Y-m-d H:i:s', time() - 10800), 'erro' => $detalhe];
+    rewind($f); ftruncate($f, 0); fwrite($f, (string)json_encode($j)); fflush($f);
+    flock($f, LOCK_UN); fclose($f);
 }
 
 /* Cria as tabelas e a conta de administrador na primeira vez (e quando a versão muda). */
@@ -469,9 +537,13 @@ function iniciarSessao(): void {
     session_start();
 }
 
-function usuarioAtual(): ?array {
+/* $cache > 0: aceita os dados guardados na sessão há até $cache segundos (só para leituras: salas e me.php).
+   Permissões e gravações usam sempre o banco. */
+function usuarioAtual(int $cache = 0): ?array {
     iniciarSessao();
     if (empty($_SESSION['uid'])) return null;
+    $g = $_SESSION['u_cache'] ?? null;
+    if ($cache > 0 && is_array($g) && (int)($g['u']['id'] ?? 0) === (int)$_SESSION['uid'] && time() - (int)$g['t'] < $cache) return $g['u'];
     $st = db()->prepare('SELECT id, nome, idade, estado, escolaridade, instituicao, pais, email, admin,
                                 acess_necessidades, acess_ajustes, pcd FROM usuarios WHERE id = ?');
     $st->execute([(int)$_SESSION['uid']]);
@@ -480,6 +552,7 @@ function usuarioAtual(): ?array {
     $u['id'] = (int)$u['id']; $u['idade'] = (int)$u['idade']; $u['admin'] = (bool)(int)$u['admin'];
     $u['acessibilidade'] = ['necessidades' => lista($u['acess_necessidades']), 'ajustes' => lista($u['acess_ajustes']), 'pcd' => lista($u['pcd'])];
     unset($u['acess_necessidades'], $u['acess_ajustes'], $u['pcd']);
+    if (session_status() === PHP_SESSION_ACTIVE) $_SESSION['u_cache'] = ['t' => time(), 'u' => $u];
     return $u;
 }
 

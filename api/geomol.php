@@ -252,6 +252,7 @@ case 'conta_atualizar': {
     if ($idade < 5 || $idade > 120) erro(422, 'Informe uma idade válida.');
     if (!in_array($esc, GM_ESCOLARIDADE, true)) erro(422, 'Escolha a escolaridade na lista.');
     $pdo->prepare('UPDATE usuarios SET nome = ?, idade = ?, escolaridade = ? WHERE id = ?')->execute([$nome, $idade, $esc, $u['id']]);
+    usuarioAtual();   // atualiza a cópia da sessão
     ok();
 }
 

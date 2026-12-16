@@ -10,13 +10,11 @@ const CHAVE = 'geptec';
 const CRIACAO_GEPTEC = '2026-12-07'; // as publicações do grupo contam a partir desta data
 
 if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'GET') {
-    $st = db()->prepare('SELECT dados, atualizado_em FROM site_conteudo WHERE chave = ?');
-    $st->execute([CHAVE]);
-    $l = $st->fetch();
+    $l = conteudoSite(CHAVE);
     header('Cache-Control: no-cache');
     $dados = $l ? json_decode($l['dados'], true) : null;
     // rascunhos de eventos e notícias só vão para o administrador
-    $u = $dados ? usuarioAtual() : null;
+    $u = $dados ? usuarioAtual(600) : null;
     if ($dados && !($u && $u['admin'])) {
         foreach (['eventos', 'noticias'] as $k) {
             if (isset($dados[$k]) && is_array($dados[$k])) $dados[$k] = array_values(array_filter($dados[$k], fn($x) => ($x['publicado'] ?? true) !== false));
@@ -31,6 +29,7 @@ $in = entradaJson(3000000);
 
 if (($in['restaurar'] ?? false) === true) {
     db()->prepare('DELETE FROM site_conteudo WHERE chave = ?')->execute([CHAVE]);
+    conteudoMudou(CHAVE);
     ok(['dados' => null]);
 }
 
@@ -174,4 +173,5 @@ if ($limpo['objetivo'] === '') unset($limpo['objetivo']);
 db()->prepare('INSERT INTO site_conteudo (chave, dados, atualizado_por) VALUES (?, ?, ?)
                ON DUPLICATE KEY UPDATE dados = VALUES(dados), atualizado_por = VALUES(atualizado_por)')
     ->execute([CHAVE, json_encode($limpo, JSON_UNESCAPED_UNICODE), $adm['id']]);
+conteudoMudou(CHAVE);
 ok(['membros' => count($membros), 'publicacoes' => count($pubs), 'eventos' => count($eventos), 'noticias' => count($noticias)]);

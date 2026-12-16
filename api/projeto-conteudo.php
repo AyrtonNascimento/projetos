@@ -15,9 +15,7 @@ if (!in_array($p, PROJETOS, true)) erro(404, 'Projeto desconhecido.');
 $chave = 'proj-' . $p;
 
 if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'GET') {
-    $st = db()->prepare('SELECT dados, atualizado_em FROM site_conteudo WHERE chave = ?');
-    $st->execute([$chave]);
-    $l = $st->fetch();
+    $l = conteudoSite($chave);
     header('Cache-Control: no-cache');
     $d = $l ? json_decode($l['dados'], true) : [];
     ok(['dados' => (object)($d ?: []), 'atualizado_em' => $l['atualizado_em'] ?? null]);
@@ -29,6 +27,7 @@ $in = entradaJson(1500000);
 
 if (($in['restaurar'] ?? false) === true) {
     db()->prepare('DELETE FROM site_conteudo WHERE chave = ?')->execute([$chave]);
+    conteudoMudou($chave);
     ok(['dados' => (object)[]]);
 }
 
@@ -78,4 +77,5 @@ if (strlen($json) > 1000000) erro(413, 'Conteúdo grande demais.');
 db()->prepare('INSERT INTO site_conteudo (chave, dados, atualizado_por) VALUES (?, ?, ?)
                ON DUPLICATE KEY UPDATE dados = VALUES(dados), atualizado_por = VALUES(atualizado_por)')
     ->execute([$chave, $json, (int)$adm['id']]);
+conteudoMudou($chave);
 ok(['dados' => (object)$saida]);

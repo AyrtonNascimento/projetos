@@ -17,10 +17,10 @@
  */
 require __DIR__ . '/_base.php';
 require __DIR__ . '/_sala_rapida.php';
-srTentar('labquim');   // "não mudou" sem abrir o banco (limite de conexões da hospedagem)
 
-$u = exigirLogin();
-$pdo = db();
+// "estado" sai do arquivo compartilhado da sala (ver _sala_rapida.php); as outras ações usam o banco
+$u = srEhEstado() ? srUsuario() : exigirLogin();
+$pdo = srEhEstado() ? null : db();
 $acao = (string)($_GET['acao'] ?? '');
 $POST = ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST';
 $in = $POST ? entradaJson(200000) : [];
@@ -235,27 +235,37 @@ case 'sair': {
 }
 
 case 'estado': {
-    $s = sala($pdo, $_GET['codigo'] ?? '');
-    srAnotar('labquim', $s['codigo'], $s['versao'], $_SERVER['REQUEST_TIME_FLOAT'] ?? microtime(true), $s['host_id']);
+    $cod = limparCodigo($_GET['codigo'] ?? '');
+    $D = srDados('labquim', $cod, function () use ($cod) {
+        $pdo = db();
+        $s = sala($pdo, $cod);
+        $q = function (string $sql, array $par) use ($pdo): array { $st = $pdo->prepare($sql); $st->execute($par); return $st->fetchAll(); };
+        return [
+            's' => $s,
+            'parts' => $q('SELECT p.usuario_id, p.grupo, p.modo, p.infracoes, p.penalidade, u.nome, u.acess_ajustes, pu.nome parceiro
+                           FROM labquim_participantes p JOIN usuarios u ON u.id = p.usuario_id
+                           LEFT JOIN usuarios pu ON pu.id = p.parceiro_id
+                           WHERE p.sala_id = ? ORDER BY p.entrou_em', [$s['id']]),
+            'host' => (string)($q('SELECT nome FROM usuarios WHERE id = ?', [$s['host_id']])[0]['nome'] ?? ''),
+            'resp' => $q('SELECT usuario_id, grupo, escolha, acertou FROM labquim_respostas WHERE sala_id = ? AND pos = ?', [$s['id'], $s['pos']]),
+            'ajudas' => $q('SELECT grupo, pos, eliminadas FROM labquim_ajudas WHERE sala_id = ?', [$s['id']]),
+            'todas' => $s['estado'] === 'fim' ? $q('SELECT usuario_id, pos, escolha, acertou FROM labquim_respostas WHERE sala_id = ?', [$s['id']]) : [],
+        ];
+    }, fn($d) => $d['s']['estado'] === 'fim');
+    $s = $D['s'];
     if ((int)($_GET['v'] ?? 0) === $s['versao']) ok(['mudou' => false, 'agora_ms' => agoraMs()]);
 
     $nG = count($s['grupos']);
     $souHost = $s['host_id'] === $u['id'];
-    $st = $pdo->prepare('SELECT p.usuario_id, p.grupo, p.modo, p.infracoes, p.penalidade, u.nome, u.acess_ajustes, pu.nome parceiro
-                         FROM labquim_participantes p JOIN usuarios u ON u.id = p.usuario_id
-                         LEFT JOIN usuarios pu ON pu.id = p.parceiro_id
-                         WHERE p.sala_id = ? ORDER BY p.entrou_em');
-    $st->execute([$s['id']]);
-    $parts = $st->fetchAll();
+    $parts = $D['parts'];
     $eu = null; $membros = array_fill(0, $nG, 0);
     foreach ($parts as $p) { if ((int)$p['grupo'] < $nG) $membros[(int)$p['grupo']]++; if ((int)$p['usuario_id'] === $u['id']) $eu = $p; }
 
-    $hostNome = $pdo->prepare('SELECT nome FROM usuarios WHERE id = ?'); $hostNome->execute([$s['host_id']]);
     $total = count($s['perguntas']);
     $out = [
         'mudou' => true, 'v' => $s['versao'], 'agora_ms' => agoraMs(),
         'codigo' => $s['codigo'], 'estado' => $s['estado'], 'sou_host' => $souHost,
-        'host' => nomeCurto((string)$hostNome->fetchColumn()), 'grupos' => $s['grupos'],
+        'host' => nomeCurto($D['host']), 'grupos' => $s['grupos'],
         'pos' => $s['pos'], 'total' => $total, 'pontos_pergunta' => LQ_PONTOS,
         'tempo_limite' => $s['tempo_limite'], 'q_inicio_ms' => $s['q_inicio_ms'],
         'pulos' => $s['pulos'], 'placar' => $s['placar']['t'], 'ultimo_ganho' => $s['placar']['u'], 'membros' => $membros,
@@ -270,9 +280,7 @@ case 'estado': {
     $p = null;
     if ($s['pos'] >= 0 && $s['pos'] < $total) {
         $p = $s['perguntas'][$s['pos']];
-        $st = $pdo->prepare('SELECT usuario_id, grupo, escolha, acertou FROM labquim_respostas WHERE sala_id = ? AND pos = ?');
-        $st->execute([$s['id'], $s['pos']]);
-        foreach ($st->fetchAll() as $r) $resp[(int)$r['usuario_id']] = $r;
+        foreach ($D['resp'] as $r) $resp[(int)$r['usuario_id']] = $r;
     }
 
     $out['participantes'] = array_map(function ($p) use ($resp, $u, $souHost) {
@@ -287,10 +295,8 @@ case 'estado': {
     foreach ($resp as $r) if ((int)$r['grupo'] < $nG) $respondidas[(int)$r['grupo']]++;
     $out['respondidas'] = $respondidas;
 
-    $st = $pdo->prepare('SELECT grupo, pos, eliminadas FROM labquim_ajudas WHERE sala_id = ?');
-    $st->execute([$s['id']]);
     $ajudas = array_fill(0, $nG, null);
-    foreach ($st->fetchAll() as $a) if ((int)$a['grupo'] < $nG)
+    foreach ($D['ajudas'] as $a) if ((int)$a['grupo'] < $nG)
         $ajudas[(int)$a['grupo']] = ['pos' => (int)$a['pos'], 'eliminadas' => array_map('intval', array_filter(explode(',', $a['eliminadas']), 'strlen'))];
     $out['ajuda_usada'] = array_map(fn($a) => $a !== null, $ajudas);
 
@@ -314,10 +320,11 @@ case 'estado': {
 
     if ($s['estado'] === 'fim') {
         // ranking individual (acertos de cada aluno/dupla) e o resumo de quem está vendo
-        $st = $pdo->prepare('SELECT usuario_id, SUM(acertou) ac, COUNT(*) n FROM labquim_respostas WHERE sala_id = ? GROUP BY usuario_id');
-        $st->execute([$s['id']]);
         $ac = [];
-        foreach ($st->fetchAll() as $r) $ac[(int)$r['usuario_id']] = ['ac' => (int)$r['ac'], 'n' => (int)$r['n']];
+        foreach ($D['todas'] as $r) {
+            $id = (int)$r['usuario_id'];
+            $ac[$id] = ['ac' => ($ac[$id]['ac'] ?? 0) + (int)$r['acertou'], 'n' => ($ac[$id]['n'] ?? 0) + 1];
+        }
         $rk = [];
         foreach ($parts as $pp) {
             $a = $ac[(int)$pp['usuario_id']] ?? ['ac' => 0, 'n' => 0];
@@ -327,10 +334,8 @@ case 'estado': {
         usort($rk, fn($a, $b) => $b['acertos'] <=> $a['acertos']);
         $out['ranking_alunos'] = $rk;
         if ($eu) {
-            $st = $pdo->prepare('SELECT pos, escolha, acertou FROM labquim_respostas WHERE sala_id = ? AND usuario_id = ?');
-            $st->execute([$s['id'], $u['id']]);
             $minhas = [];
-            foreach ($st->fetchAll() as $r) $minhas[(int)$r['pos']] = $r;
+            foreach ($D['todas'] as $r) if ((int)$r['usuario_id'] === $u['id']) $minhas[(int)$r['pos']] = $r;
             $det = [];
             foreach ($s['perguntas'] as $pos => $q) {
                 $r = $minhas[$pos] ?? null;

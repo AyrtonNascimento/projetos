@@ -552,7 +552,7 @@ async function carregar(manual){
   if (manual || novos || sig !== assinatura || !D){ D = r.j; assinatura = sig; render(); }
   $("liveTxt").textContent = (pausado ? "Pausado" : "Ao vivo") + " · atualizado às " + new Date().toLocaleTimeString("pt-BR");
 }
-function iniciarAoVivo(){ pararAoVivo(); if (!pausado) timer = setInterval(() => { if (!document.hidden) carregar(false); }, 10000); }
+function iniciarAoVivo(){ pararAoVivo(); if (!pausado) timer = setInterval(() => { if (!document.hidden) carregar(false); }, 30000); }
 function pararAoVivo(){ if (timer) clearInterval(timer); timer = null; }
 $("bAtualizar").onclick = () => carregar(true);
 $("fAtiv").onchange = $("fDias").onchange = () => { idsVistos = new Set(); primeiraCarga = true; carregar(true); };

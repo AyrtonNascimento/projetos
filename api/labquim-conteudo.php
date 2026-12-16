@@ -16,9 +16,7 @@ const CAMPOS_LISTA = ['caracteristicas', 'cuidados'];
 const CAMPOS_IMG = ['imagem', 'img2d'];
 
 if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'GET') {
-    $st = db()->prepare('SELECT dados, atualizado_em FROM site_conteudo WHERE chave = ?');
-    $st->execute([CHAVE]);
-    $l = $st->fetch();
+    $l = conteudoSite(CHAVE);
     header('Cache-Control: no-cache');
     $d = $l ? json_decode($l['dados'], true) : null;
     ok(['materiais' => (object)($d['materiais'] ?? []), 'novos' => array_values($d['novos'] ?? []), 'atualizado_em' => $l['atualizado_em'] ?? null]);
@@ -30,6 +28,7 @@ $in = entradaJson(2000000);
 
 if (($in['restaurar'] ?? false) === true) {
     db()->prepare('DELETE FROM site_conteudo WHERE chave = ?')->execute([CHAVE]);
+    conteudoMudou(CHAVE);
     ok(['materiais' => (object)[], 'novos' => []]);
 }
 
@@ -72,4 +71,5 @@ $json = json_encode(['materiais' => (object)$saida, 'novos' => $novos], JSON_UNE
 db()->prepare('INSERT INTO site_conteudo (chave, dados, atualizado_por) VALUES (?, ?, ?)
                ON DUPLICATE KEY UPDATE dados = VALUES(dados), atualizado_por = VALUES(atualizado_por)')
     ->execute([CHAVE, $json, (int)$adm['id']]);
+conteudoMudou(CHAVE);
 ok(['materiais' => (object)$saida, 'novos' => $novos]);

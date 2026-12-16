@@ -16,10 +16,10 @@
 require __DIR__ . '/_base.php';
 require __DIR__ . '/_geomol.php';
 require __DIR__ . '/_sala_rapida.php';
-srTentar('geomol');   // "não mudou" sem abrir o banco (limite de conexões da hospedagem)
 
-$u = exigirLogin();
-$pdo = gmDb();
+// "estado" sai do arquivo compartilhado da sala (ver _sala_rapida.php); as outras ações usam o banco
+$u = srEhEstado() ? srUsuario() : exigirLogin();
+$pdo = srEhEstado() ? null : gmDb();
 $acao = (string)($_GET['acao'] ?? '');
 $POST = ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST';
 $in = $POST ? entradaJson(400000) : [];
@@ -211,23 +211,38 @@ case 'sair': {
 }
 
 case 'estado': {
-    $s = gsSala($pdo, $_GET['codigo'] ?? '');
+    $cod = gmCodigo($_GET['codigo'] ?? '');
+    $doBanco = function () use ($cod) {
+        $pdo = gmDb();
+        $s = gsSala($pdo, $cod);
+        return [
+            's' => $s,
+            'parts' => gmQ($pdo, 'SELECT p.usuario_id, p.equipe, p.mostrar_nome, u.nome, u.acess_ajustes FROM geomol_sala_part p JOIN usuarios u ON u.id = p.usuario_id
+                                  WHERE p.sala_id = ? ORDER BY p.entrou_em', [$s['id']]),
+            'resp' => gmQ($pdo, 'SELECT usuario_id, equipe, resposta, acertou FROM geomol_sala_resp WHERE sala_id = ? AND pos = ?', [$s['id'], $s['pos']]),
+            'todas' => $s['estado'] === 'fim' ? gmQ($pdo, 'SELECT usuario_id, pos, acertou, pontos FROM geomol_sala_resp WHERE sala_id = ?', [$s['id']]) : [],
+        ];
+    };
+    $acabou = fn($d) => $d['s']['estado'] === 'fim';
+    $D = srDados('geomol', $cod, $doBanco, $acabou);
+    $s = $D['s'];
     $agora = gmAgoraMs();
     // tempo total da atividade esgotado → encerra sozinha
     if ($s['fim_ms'] > 0 && !$s['pausada'] && in_array($s['estado'], ['pergunta', 'revelada'], true) && $agora > $s['fim_ms']) {
+        $pdo = gmDb();
         $pdo->beginTransaction();
-        $s = gsSala($pdo, $s['codigo'], true);
+        $s = gsSala($pdo, $cod, true);
         if (in_array($s['estado'], ['pergunta', 'revelada'], true)) gsEncerrar($pdo, $s);
         $pdo->commit();
-        $s = gsSala($pdo, $s['codigo']);
+        srLimpar('geomol', $cod);
+        $D = srDados('geomol', $cod, $doBanco, $acabou);
+        $s = $D['s'];
     }
-    srAnotar('geomol', $s['codigo'], $s['versao'], $_SERVER['REQUEST_TIME_FLOAT'] ?? microtime(true), $s['host_id'], ($s['fim_ms'] > 0 && !$s['pausada']) ? $s['fim_ms'] : 0);
     if ((int)($_GET['v'] ?? 0) === $s['versao']) ok(['mudou' => false, 'agora_ms' => $agora]);
 
     $souHost = $s['host_id'] === $u['id'];
     $nE = count($s['equipes']);
-    $parts = gmQ($pdo, 'SELECT p.usuario_id, p.equipe, p.mostrar_nome, u.nome, u.acess_ajustes FROM geomol_sala_part p JOIN usuarios u ON u.id = p.usuario_id
-                        WHERE p.sala_id = ? ORDER BY p.entrou_em', [$s['id']]);
+    $parts = $D['parts'];
     $eu = null; $membros = array_fill(0, $nE, 0);
     foreach ($parts as $p) { if ((int)$p['equipe'] < $nE) $membros[(int)$p['equipe']]++; if ((int)$p['usuario_id'] === $u['id']) $eu = $p; }
     if (!$souHost && !$eu && $s['estado'] !== 'lobby' && !$u['admin']) erro(403, 'Entre na sala com o código para acompanhar.');
@@ -235,7 +250,7 @@ case 'estado': {
     $total = count($s['itens']);
     $resp = [];
     if ($s['pos'] >= 0 && $s['pos'] < $total)
-        foreach (gmQ($pdo, 'SELECT usuario_id, equipe, resposta, acertou FROM geomol_sala_resp WHERE sala_id = ? AND pos = ?', [$s['id'], $s['pos']]) as $r)
+        foreach ($D['resp'] as $r)
             $resp[(int)$r['usuario_id']] = $r;
     $fator = $eu ? fatorTempo((string)$eu['acess_ajustes']) : 1.0;
     $out = [
@@ -277,8 +292,10 @@ case 'estado': {
 
     if ($s['estado'] === 'fim') {
         $ac = [];
-        foreach (gmQ($pdo, 'SELECT usuario_id, SUM(acertou) ac, SUM(pontos) pts, COUNT(*) n FROM geomol_sala_resp WHERE sala_id = ? GROUP BY usuario_id', [$s['id']]) as $r)
-            $ac[(int)$r['usuario_id']] = ['ac' => (int)$r['ac'], 'pts' => (int)$r['pts'], 'n' => (int)$r['n']];
+        foreach ($D['todas'] as $r) {
+            $a = $ac[(int)$r['usuario_id']] ?? ['ac' => 0, 'pts' => 0, 'n' => 0];
+            $ac[(int)$r['usuario_id']] = ['ac' => $a['ac'] + (int)$r['acertou'], 'pts' => $a['pts'] + (int)$r['pontos'], 'n' => $a['n'] + 1];
+        }
         $rk = []; $k = 0;
         foreach ($parts as $p) {
             $k++; $a = $ac[(int)$p['usuario_id']] ?? ['ac' => 0, 'pts' => 0, 'n' => 0];
@@ -292,7 +309,7 @@ case 'estado': {
         $out['coletivo'] = ['respostas' => $totRes, 'acertos' => $totAc, 'pct' => $totRes ? (int)round(100 * $totAc / $totRes) : 0];
         if ($eu) {
             $minhas = [];
-            foreach (gmQ($pdo, 'SELECT pos, resposta, acertou FROM geomol_sala_resp WHERE sala_id = ? AND usuario_id = ?', [$s['id'], $u['id']]) as $r) $minhas[(int)$r['pos']] = $r;
+            foreach ($D['todas'] as $r) if ((int)$r['usuario_id'] === $u['id']) $minhas[(int)$r['pos']] = $r;
             $det = [];
             foreach ($s['itens'] as $pos => $it) {
                 $r = $minhas[$pos] ?? null;
@@ -415,6 +432,7 @@ case 'excluir':
     if (!$POST) erro(405, 'Use POST.');
     gsHost($pdo, $u, $in['codigo'] ?? '', function ($s) use ($pdo) {
         $pdo->prepare('DELETE FROM geomol_salas WHERE id = ?')->execute([$s['id']]);
+        srInvalidar('geomol', $s['codigo']);
     });
 
 default:
