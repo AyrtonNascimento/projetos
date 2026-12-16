@@ -49,10 +49,11 @@ export function layout(mat, k, tpl, item){
     else if (T.estilo === "blocos") { cx(W - 210 * u, 0, 210 * u, 210 * u, T.cor); cx(W - 320 * u, 0, 92 * u, 92 * u, mistura(T.cor, T.faixa, .45)); }
     else if (T.estilo === "lateral") cx(0, 0, 26 * u, H, T.cor); else cx(0, H - 26 * u, W, 26 * u, T.cor);
     txt(m, y, W - 2 * m - (foto || T.estilo !== "blocos" ? 0 : 330 * u), 50 * u, (item?.categoria_nome || "GEPTEC Publicações").toUpperCase(), { tam: 30 * u, peso: 900, cor: c });
+    if (!foto && T.estilo === "blocos") y = 176 * u;                                  // o título começa abaixo dos blocos
     const base = H - m - 90 * u, t = txt(m, y + 66 * u, W - 2 * m, (base - y - 66 * u) * (p.texto ? .6 : .95), p.titulo, { tam: (W > H ? 92 : 84) * u, peso: 900, cor: c, min: 30 * u, lh: 1.14 });
     const at = Math.min(t.h, alto(t, cabe(t))); t.h = at + 4;
     if (p.texto) { cx(m, t.y + at + 26 * u, 120 * u, 9 * u, contraste(T.cor, T.faixa) >= 3 ? T.cor : c, 4); txt(m, t.y + at + 60 * u, W - 2 * m, Math.max(60 * u, base - (t.y + at + 60 * u) - 20 * u), p.texto, { tam: 40 * u, cor: c }); }
-    logos(H - m - 74 * u); if (N > 1) txt(W - m - 330 * u, H - m - 60 * u, 330 * u, 46 * u, "Arraste para o lado →", { tam: 30 * u, cor: c, al: "right" });
+    logos(H - m - 74 * u); if (N > 1 && W <= H && mat.formato !== "A4") txt(W - m - 330 * u, H - m - 60 * u, 330 * u, 46 * u, "Arraste para o lado →", { tam: 30 * u, cor: c, al: "right" });
     return E;
   }
   /* páginas internas */
@@ -76,7 +77,7 @@ export function layout(mat, k, tpl, item){
     if (p.texto) { const e = txt(x, y, w, h * .26, p.texto, { tam: 34 * u }); e.h = Math.min(e.h, alto(e, cabe(e))) + 4; y += e.h + 18 * u; h = fimY - y; }
     E.push({ t: "graf", x, y, w, h, g: p.grafico, cor: T.cor, txtCor: T.texto, fonte: f, tam: 28 * u }); return E;
   }
-  if (!its.length) { txt(x, y, w, h, p.texto, { tam: 52 * u, lh: 1.36, min: 20 * u }); return E; }
+  if (!its.length) { txt(x, y, w, h, p.texto, { tam: (H > W * 1.6 ? 66 : 52) * u, lh: 1.36, min: 20 * u }); return E; }
   if (p.texto) { const e = txt(x, y, w, h * .22, p.texto, { tam: 36 * u }); e.h = Math.min(e.h, alto(e, cabe(e))) + 4; y += e.h + 22 * u; h = fimY - y; }
   const cxf = mistura(T.fundo, T.cor, lum(T.fundo) < .2 ? .22 : .12), n = its.length;
   if (p.desenho === "mapa") {

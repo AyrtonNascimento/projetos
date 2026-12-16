@@ -53,7 +53,7 @@ const ST_TIPOS = [
 ];
 /* carrosséis: [nome, instrução, campos usados na montagem sem IA] */
 const ST_CARROSSEIS = [
-    'academico' => ['Carrossel acadêmico', 'Linguagem acadêmica; siga a ordem do trabalho.', ['resumo', 'objetivos', 'fundamentacao', 'metodologia', 'resultados', 'conclusoes']],
+    'academico' => ['Carrossel acadêmico', 'Linguagem acadêmica; siga a ordem do trabalho.', ['resumo', 'objetivos', 'metodologia', 'resultados', 'conclusoes', 'fundamentacao']],
     'cientifico' => ['Carrossel científico', 'Evidências e dados em primeiro lugar.', ['objetivos', 'metodologia', 'resultados', 'conclusoes']],
     'pedagogico' => ['Carrossel pedagógico', 'O que o estudante pode aprender com este trabalho.', ['p_objetivos', 'p_publico', 'p_sugestoes', 'p_avaliacao', 'conteudos']],
     'ludico' => ['Carrossel lúdico', 'Tom leve, perguntas e comparações corretas do ponto de vista científico.', []],
@@ -214,8 +214,8 @@ function stCorta(string $t, int $max): string {
     $t = trim($t);
     if (mb_strlen($t) <= $max) return $t;
     $c = mb_substr($t, 0, $max);
-    if (preg_match('/^.*[.!?;](?=\s|$)/su', $c, $m) && mb_strlen($m[0]) > $max * .45) return trim($m[0]) . ' […]';
-    return trim(mb_substr($c, 0, mb_strrpos($c, ' ') ?: $max)) . ' […]';
+    if (preg_match('/^.*(?<!\(p)[.!?;][”"]?(?:\s\(p\. [\d–-]+\))?(?=\s|$)/su', $c, $m) && mb_strlen($m[0]) > $max * .45) return trim($m[0]) . ' […]';
+    return trim((string)preg_replace('/\s*\(p?\.?$/u', '', mb_substr($c, 0, mb_strrpos($c, ' ') ?: $max))) . ' […]';
 }
 function stPagina(string $tit, string $txt, array $x = []): array {
     $p = preg_match('/\(p\. ([\d–-]+)\)/', $txt, $m) ? $m[1] : '';
@@ -324,6 +324,9 @@ function stAcessivel(array $d, string $forma, array $tpl): array {
         if ($t > 900 && count($d['paginas']) > 1) $av[] = 'Página ' . ($n + 1) . ": muito texto ($t caracteres); divida para manter a letra legível.";
     }
     foreach ($d['componentes'] ?? [] as $c) if (!empty($c['grafico']) && empty($c['alt'])) $av[] = "Gráfico “{$c['titulo']}”: falta a descrição.";
+    foreach ($d['questoes'] ?? [] as $n => $q) if (($q['enunciado'] ?? '') === '' || count($q['alternativas'] ?? []) < 2) $av[] = 'Questão ' . ($n + 1) . ': falta o enunciado ou alternativas.';
+    foreach ($d['cartas'] ?? [] as $n => $c) if (($c['frente'] ?? '') === '' || ($c['verso'] ?? '') === '') $av[] = 'Cartão ' . ($n + 1) . ': frente ou verso vazio.';
+    foreach ($d['blocos'] ?? [] as $n => $b) if (($b['texto'] ?? '') === '') $av[] = 'Bloco ' . ($n + 1) . ': sem texto.';
     if ($forma === 'paginas') foreach ([['texto', 'fundo', 4.5, 'texto'], ['titulo', 'fundo', 3, 'título']] as [$a, $b, $min, $rot]) {
         $c = stContraste($tpl[$a] ?? '#191919', $tpl[$b] ?? '#ffffff');
         if ($c < $min) $av[] = "Contraste do $rot baixo (" . number_format($c, 1, ',', '') . ":1; o mínimo é $min:1).";

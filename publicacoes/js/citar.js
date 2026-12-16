@@ -17,14 +17,14 @@ const ponto = s => /[.?!]$/.test(s) ? s : s + ".";
 const sai = (...x) => x.filter(Boolean);
 
 export function citar(i, url){
-  const b = i.dados?.biblio || {}, A = i.autores.map(nome), ano = i.data.slice(0, 4), mes = MES[+i.data.slice(5, 7) - 1], n = i.natureza;
+  const b = i.dados?.biblio || {}, A = i.autores.map(nome), ano = i.data.slice(0, 4), mes = i.data.endsWith("-01-01") ? "" : MES[+i.data.slice(5, 7) - 1], n = i.natureza;
   const tit = i.titulo + (i.subtitulo ? ": " + i.subtitulo : ""), doi = i.doi ? "https://doi.org/" + i.doi : "", link = doi || b.url || url;
   const hoje = new Date(), acesso = `${hoje.getDate()} ${MES[hoje.getMonth()]} ${hoje.getFullYear()}`, digital = ["jogo", "plataforma", "rarv"].includes(n);
   const pgs = (b.paginas || "").replace("-", "–"), casa = b.veiculo || b.instituicao;
   /* ABNT NBR 6023 */
   const abA = A.map(a => a.coletivo ? a.coletivo.toUpperCase() : `${a.sob.toUpperCase()}, ${a.pre.join(" ")}`).join("; ");
   let ab = abA ? ponto(abA) + " " : "";
-  if (n === "artigo") ab += `${ponto(tit)} ${sai(b.veiculo && `**${b.veiculo}**`, b.local, b.volume && "v. " + b.volume, b.numero && "n. " + b.numero, b.paginas && "p. " + b.paginas, `${mes} ${ano}`).join(", ")}.`;
+  if (n === "artigo") ab += `${ponto(tit)} ${sai(b.veiculo && `**${b.veiculo}**`, b.local, b.volume && "v. " + b.volume, b.numero && "n. " + b.numero, b.paginas && "p. " + b.paginas, sai(mes, ano).join(" ")).join(", ")}.`;
   else if (n === "anais") ab += `${ponto(tit)} ${b.veiculo ? `In: ${b.veiculo.toUpperCase()}, ${ano}${b.local ? ", " + b.local : ""}. **Anais** [...].` : ano + "."}${b.paginas ? ` p. ${b.paginas}.` : ""}`;
   else if (n === "capitulo") ab += `${ponto(tit)} ${b.livro ? `In: ${b.organizadores ? b.organizadores.toUpperCase() + " (org.). " : ""}**${b.livro}**. ` : ""}${sai(sai(b.local, b.veiculo).join(": "), ano).join(", ")}.${b.paginas ? ` p. ${b.paginas}.` : ""}`;
   else if (n === "academico") ab += `**${tit}**. ${ano}. ${sai(sai(b.programa || i.categoria_nome, b.instituicao).join(" – "), b.local, ano).join(", ")}.`;
@@ -57,7 +57,7 @@ export function citar(i, url){
   const bib = `@${t}{${chave},\n` + Object.entries(cam).filter(([, v]) => v).map(([k, v]) => `  ${k} = {${v}}`).join(",\n") + "\n}\n";
   /* RIS */
   const ty = { artigo: "JOUR", livro: "BOOK", capitulo: "CHAP", anais: "CONF", academico: "THES", relatorio: "RPRT", plataforma: "COMP", jogo: "COMP", rarv: "COMP" }[n] || "GEN";
-  const ris = [["TY", ty], ...A.map(a => ["AU", a.coletivo || `${a.sob}, ${a.pre.join(" ")}`]), ["TI", tit], ["T2", n === "capitulo" ? b.livro : b.veiculo], ["PY", ano], ["DA", i.data.replace(/-/g, "/")], ["VL", b.volume], ["IS", b.numero], ["SP", ini], ["EP", ate], ["CY", b.local], ["PB", n === "capitulo" ? b.veiculo : b.instituicao], ["DO", i.doi], ["SN", i.issn || i.isbn], ["UR", link], ...i.palavras.map(k => ["KW", k]), ["AB", (i.resumo || "").replace(/\s+/g, " ")], ["LA", b.idioma]]
+  const ris = [["TY", ty], ...A.map(a => ["AU", a.coletivo || `${a.sob}, ${a.pre.join(" ")}`]), ["TI", tit], ["T2", n === "capitulo" ? b.livro : b.veiculo], ["PY", ano], ["DA", mes && i.data.replace(/-/g, "/")], ["VL", b.volume], ["IS", b.numero], ["SP", ini], ["EP", ate], ["CY", b.local], ["PB", n === "capitulo" ? b.veiculo : b.instituicao], ["DO", i.doi], ["SN", i.issn || i.isbn], ["UR", link], ...i.palavras.map(k => ["KW", k]), ["AB", (i.resumo || "").replace(/\s+/g, " ")], ["LA", b.idioma]]
     .filter(([, v]) => v).map(([k, v]) => `${k}  - ${v}`).join("\r\n") + "\r\nER  - \r\n";
   const um = s => s.replace(/\s+/g, " ").trim();
   return { ABNT: um(ab), APA: um(ap), Vancouver: um(va), bib, ris };

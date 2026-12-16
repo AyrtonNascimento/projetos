@@ -30,7 +30,7 @@ if ($i) {
     // citation_* é o que o Google Scholar lê
     $p('citation_title', $titulo);
     foreach ($i['autores'] as $x) { $p('citation_author', $x['nome']); if ($x['instituicao']) $p('citation_author_institution', $x['instituicao']); if ($x['orcid']) $p('citation_author_orcid', 'https://orcid.org/' . $x['orcid']); }
-    $p('citation_publication_date', str_replace('-', '/', $i['data']));
+    $p('citation_publication_date', str_ends_with($i['data'], '-01-01') ? substr($i['data'], 0, 4) : str_replace('-', '/', $i['data']));
     [$ini, $fim] = array_pad(array_map('trim', preg_split('/[-–]/u', $b['paginas'] ?? '', 2)), 2, '');
     $cx = ['artigo' => 'citation_journal_title', 'anais' => 'citation_conference_title', 'academico' => 'citation_dissertation_institution', 'relatorio' => 'citation_technical_report_institution'][$i['natureza']] ?? 'citation_publisher';
     foreach ([$cx => $i['natureza'] === 'academico' ? ($b['instituicao'] ?? '') : ($b['veiculo'] ?? ''), 'citation_inbook_title' => $b['livro'] ?? '', 'citation_volume' => $b['volume'] ?? '', 'citation_issue' => $b['numero'] ?? '', 'citation_firstpage' => $ini, 'citation_lastpage' => $fim, 'citation_doi' => $i['doi'], 'citation_isbn' => $i['isbn'], 'citation_issn' => $i['issn'], 'citation_language' => $b['idioma'] ?? '',
@@ -66,7 +66,7 @@ $js = fn($v): string => (string)json_encode($v, JSON_UNESCAPED_UNICODE | JSON_UN
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="<?= $e($raiz) ?>geptec/geptec-site.css?v=20261211f">
-<link rel="stylesheet" href="<?= $e($raiz) ?>publicacoes/pub.css?v=1">
+<link rel="stylesheet" href="<?= $e($raiz) ?>publicacoes/pub.css?v=2">
 </head>
 <body>
 <a class="pb-pular" href="#conteudo">Pular para o conteúdo</a>

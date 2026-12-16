@@ -149,6 +149,11 @@ switch ($a) {
             if ($para === 'publicado' && $i['status'] !== 'publicado') erro(409, 'Publique primeiro a produção “' . $i['titulo'] . '” no portal.');
             if ($para !== 'revisao' && empty($in['conferi'])) erro(422, 'Confirme que você leu o material e conferiu as fontes.');
             $ok = in_array($para, ['aprovado', 'publicado'], true);
+            // imagem usada no desenho só vai ao portal se já foi liberada (direitos e texto alternativo conferidos no painel)
+            if ($para === 'publicado' && preg_match_all('/"arq:(\d+)"/', (string)$m['dados'], $g)) foreach (array_unique($g[1]) as $arq) {
+                $f = pubUm('SELECT nome, publico FROM pub_arquivos WHERE id = ? AND item_id = ?', [(int)$arq, $i['id']]) ?? erro(422, 'O material “' . $m['titulo'] . '” usa uma imagem que foi apagada. Troque-a no editor.');
+                if (!$f['publico'] && (int)$i['capa_id'] !== (int)$arq) erro(422, 'O material “' . $m['titulo'] . '” usa a imagem “' . $f['nome'] . '”, que ainda não é pública. Confirme os direitos dela no painel, em Arquivos.');
+            }
             pubFaz('UPDATE pub_materiais SET status = ?, aprovado_por = ?, aprovado_em = ? WHERE id = ?', [$para, $ok ? $u['id'] : null, $ok ? date('Y-m-d H:i:s') : null, $m['id']]);
             // os textos em linguagem simples e os três níveis passam a fazer parte da própria página da publicação
             if ($para === 'publicado' && in_array($m['tipo'], ['entenda', 'niveis'], true)) {

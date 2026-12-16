@@ -246,7 +246,7 @@ function graficosFixos() {
   if (window.Chart) { Chart.defaults.font.family = "'Nunito','Segoe UI',sans-serif"; Chart.defaults.font.weight = 700; Chart.defaults.color = "#5f6b7a"; }
   desenhar("loc", { type: "doughnut", data: { labels: ["JavaScript", "JSON (dados)", "HTML", "PHP", "CSS"], datasets: [{ data: [17977, 14569, 12544, 7189, 1509], backgroundColor: COR.slice(0, 5).map(tex), borderColor: "#fff", borderWidth: 2 }] },
     options: { plugins: { legend: { position: "bottom" }, tooltip: { callbacks: { label: (c) => ` ${c.label}: ${c.raw.toLocaleString("pt-BR")} linhas` } } } } }, "Linhas por linguagem");
-  desenhar("tabelas", barrasH(["GEPTEC Publicações", "Farm Atômico", "NUCLEO LAB", "Comuns (conta, site…)", "GeoMol Quest", "GEPTEC Valida", "Aura Orgânica", "LABQUIM"], [21, 21, 14, 12, 10, 10, 6, 4], COR.slice(0, 7), "Tabelas"), "Tabelas do banco por módulo (98)");
+  desenhar("tabelas", barrasH(["GEPTEC Publicações", "Farm Atômico", "NUCLEO LAB", "Comuns (conta, site…)", "GeoMol Quest", "GEPTEC Valida", "Aura Orgânica", "LABQUIM"], [21, 21, 14, 12, 10, 10, 6, 4], COR.slice(0, 8), "Tabelas"), "Tabelas do banco por módulo (98)");
   const jogos = ["Roleta Pauling", "LABQUIM", "Aura Orgânica", "GeoMol Quest", "Dados Pauling", "Farm Atômico", "NUCLEO LAB", "Roleta Prob."];
   desenhar("recursos", barrasH(jogos, [6, 7, 8, 11, 6, 11, 10, 5], COR.concat(COR).slice(0, 8), "Recursos"), "Recursos por jogo (contagem da matriz acima)");
   desenhar("ludico", { type: "radar", data: { labels: ["Sorte", "Estratégia", "Cooperação", "Competição", "Exploração", "Narrativa", "Imersão 3D"],

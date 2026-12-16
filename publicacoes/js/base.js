@@ -6,6 +6,8 @@ export const PORTAL = RAIZ + "publicacoes/";
 export const norm = s => String(s ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 export const num = n => Number(n || 0).toLocaleString("pt-BR");
 export const dataBR = d => d ? d.slice(0, 10).split("-").reverse().join("/") : "";
+/* 1º de janeiro é a marca de "só o ano é conhecido" (vem das importações) */
+export const dataPub = d => d?.endsWith("-01-01") ? d.slice(0, 4) : dataBR(d);
 export const tam = n => n > 1e6 ? (n / 1e6).toFixed(1).replace(".", ",") + " MB" : Math.max(1, Math.round(n / 1e3)) + " KB";
 export const LINHAS = { 1: "Tecnologias Educacionais e Jogos", 2: "Cultura Maker e Fabricação Digital", 3: "Experimentação Científica e Tecnológica", 4: "Recursos Didáticos e Inovação Pedagógica", 5: "Tecnologias Aplicadas às Ciências Agrárias, Agroindustriais e Veterinárias" };
 export const SITUACOES = { periodico: "Publicado em periódico ou editora", anais: "Publicado em anais", preprint: "Preprint, sem avaliação por pares", desenvolvimento: "Em desenvolvimento", validacao: "Em validação", validado: "Produto validado", defendido: "Trabalho defendido", outro: "" };
@@ -57,7 +59,7 @@ export async function carregarConta(){
   if (!conta.eu) conta.favoritos = loc("fav");
   const b = $("#pb-conta"), e = conta.eu;
   if (b) {
-    b.innerHTML = e ? `<span class="pb-nome">${esc(e.nome.split(" ")[0])}</span><button class="btn sm" type="button" id="pb-sair">Sair</button>` : `<button class="btn sm" type="button" id="pb-entrar">Entrar</button>`;
+    b.innerHTML = e ? `<span class="pb-nome">${esc(e.nome.split(" ")[0])}</span>${e.cria ? `<a class="btn sm" href="${PORTAL}painel.html">Painel</a><a class="btn sm" href="${PORTAL}studio.html">Studio</a>` : ""}<button class="btn sm" type="button" id="pb-sair">Sair</button>` : `<button class="btn sm" type="button" id="pb-entrar">Entrar</button>`;
     $("#pb-entrar")?.addEventListener("click", () => entrar());
     $("#pb-sair")?.addEventListener("click", async () => { await fetch(RAIZ + "api/logout.php", { method: "POST", credentials: "same-origin" }); location.reload(); });
   }

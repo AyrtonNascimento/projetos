@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel · GEPTEC Publicações</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Cadastro, revisão e relatórios das publicações do GEPTEC.">
+<link rel="icon" href="../geptec/geptec-circulo.png">
+<script>try{document.documentElement.dataset.tema=localStorage.getItem("geptec_pub_tema")||(matchMedia("(prefers-color-scheme: dark)").matches?"escuro":"claro")}catch(e){document.documentElement.dataset.tema="claro"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../geptec/geptec-site.css?v=20261211f">
+<link rel="stylesheet" href="pub.css?v=2">
+</head>
+<body>
+<a class="pb-pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="inst"><div class="wrap">
+  <a href="../geptec/"><img src="../geptec/ifal-horizontal.png" alt="Instituto Federal de Alagoas"></a>
+  <a href="../geptec/"><img src="../geptec/geptec-horizontal.png" alt="GEPTEC – página inicial"></a>
+  <nav aria-label="Site do GEPTEC"><a href="../geptec/">Site do grupo</a><a href="./">Portal</a></nav>
+</div></header>
+<div class="pb-barra"><div class="wrap"><h1 style="margin:0 auto 0 0;font-size:1.25rem;color:var(--navy)">Painel de publicações</h1><button class="btn sm" type="button" id="pb-tema"></button><span id="pb-conta"></span></div></div>
+<main class="wrap pb-lado" id="conteudo"><nav class="pb-menu" id="menu" aria-label="Painel de publicações"></nav><div id="vista" style="min-width:0"><p>Carregando…</p></div></main>
+<footer class="rod"><div class="wrap"><span>GEPTEC Publicações</span><span>Linhas de Pesquisa 1 e 4</span></div></footer>
+<script src="../acessibilidade.js?v=2"></script>
+<script src="../compartilhar.js?v=1" defer></script>
+<script type="module" src="js/painel.js"></script>
+</body>
+</html>
