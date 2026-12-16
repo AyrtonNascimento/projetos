@@ -1,0 +1,107 @@
+/* =========================================================
+   GEPTEC · captura de foto e vídeo do 3D, da RA e da RV (só administrador)
+   Junta numa imagem só a câmera (quando houver) e o canvas 3D, com uma marca discreta
+   (ex.: “LABQUIM · GEPTEC/IFAL”). Usado pelo LABQUIM e pelo GeoMol Quest. A foto sai em PNG; o vídeo, em MP4 (ou WebM, se o navegador
+   não gravar MP4). Nada é enviado ao servidor: o arquivo é baixado no aparelho.
+   O canvas 3D precisa de preserveDrawingBuffer: true para poder ser copiado.
+   Nas sessões imersivas WebXR (RA com rastreamento, visor de RV) o navegador não deixa
+   copiar a imagem: ali vale o gravador de tela do próprio celular.
+   ========================================================= */
+const ehAdmin = () => !!(window.GEPTEC_AUTH && window.GEPTEC_AUTH.usuario && window.GEPTEC_AUTH.usuario.admin);
+const LIMITE_S = 180;
+
+function desenharCover(c, v, W, H){
+  const vw = v.videoWidth, vh = v.videoHeight; if (!vw || !vh) return;
+  const k = Math.max(W / vw, H / vh), w = vw * k, h = vh * k;
+  c.drawImage(v, (W - w) / 2, (H - h) / 2, w, h);
+}
+/* fundo: uma cor ou [centro, borda] (degradê radial) */
+function compor(c, { canvas, video, fundo }, marca){
+  const W = c.canvas.width, H = c.canvas.height;
+  c.fillStyle = Array.isArray(fundo) ? fundo[1] : fundo || "#F6F3EC"; c.fillRect(0, 0, W, H);
+  // se a tela girar durante a gravação, a vista entra inteira, sem esticar
+  const k = Math.min(W / canvas.width, H / canvas.height), w = canvas.width * k, h = canvas.height * k;
+  c.save(); c.translate((W - w) / 2, (H - h) / 2); c.beginPath(); c.rect(0, 0, w, h); c.clip();
+  if (Array.isArray(fundo)) { const g = c.createRadialGradient(w / 2, h * 0.4, 0, w / 2, h * 0.4, Math.max(w, h) * 0.6); g.addColorStop(0, fundo[0]); g.addColorStop(1, fundo[1]); c.fillStyle = g; c.fillRect(0, 0, w, h); }
+  if (video && !video.hidden && video.readyState >= 2) desenharCover(c, video, w, h);
+  c.drawImage(canvas, 0, 0, w, h);
+  c.restore();
+  const t = Math.max(12, Math.round(W / 70));
+  c.font = `800 ${t}px 'Plus Jakarta Sans','Segoe UI',sans-serif`; c.textAlign = "right"; c.textBaseline = "bottom";
+  c.lineWidth = Math.max(2, t / 5); c.strokeStyle = "rgba(0,0,0,.45)"; c.fillStyle = "#fff";
+  c.strokeText(marca, W - t, H - t * 0.8); c.fillText(marca, W - t, H - t * 0.8);
+}
+function novoCanvas(canvas){
+  const cv = document.createElement("canvas");
+  // tamanho par (exigência de vários codificadores de vídeo), no máximo 1920 px de largura
+  const k = Math.min(1, 1920 / (canvas.width || 1));
+  cv.width = Math.max(2, Math.round(canvas.width * k / 2) * 2); cv.height = Math.max(2, Math.round(canvas.height * k / 2) * 2);
+  return cv;
+}
+function baixar(blob, nome){
+  const u = URL.createObjectURL(blob), a = document.createElement("a"); a.href = u; a.download = nome;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 8000);
+}
+const carimbo = () => { const d = new Date(), p = n => String(n).padStart(2, "0"); return `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}`; };
+const formato = () => ["video/mp4;codecs=avc1.42E01E", "video/mp4", "video/webm;codecs=vp9", "video/webm;codecs=vp8", "video/webm"]
+  .find(t => window.MediaRecorder && MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t)) || "";
+
+/* Põe os botões 📸 Foto e ⏺️ Gravar em `onde`. fonte() devolve { canvas, video?, fundo? };
+   nome() devolve o começo do nome do arquivo (ex.: "labquim-bequer-3d"). Devolve { parar } para o
+   dono chamar ao fechar a tela (o vídeo em andamento é salvo). */
+export function barraCaptura(onde, fonte, nome, { classe = "", marca = "LABQUIM · GEPTEC/IFAL" } = {}){
+  const barra = document.createElement("div");
+  barra.className = "cap-barra " + classe; barra.hidden = !ehAdmin();
+  barra.innerHTML = `<button type="button" data-c="foto" title="Salvar uma foto desta vista (PNG) · só administrador">📸 Foto</button>
+    <button type="button" data-c="gravar" title="Gravar um vídeo desta vista (até 3 min) · só administrador">⏺️ Gravar</button>`;
+  onde.appendChild(barra);
+  const mostrar = () => { barra.hidden = !ehAdmin(); };
+  document.addEventListener("geptec:login", mostrar);
+  ["pointerdown", "pointerup", "click", "touchstart", "touchend"].forEach(ev => barra.addEventListener(ev, e => e.stopPropagation()));
+
+  const bFoto = barra.querySelector('[data-c="foto"]'), bGrav = barra.querySelector('[data-c="gravar"]');
+  let rec = null, laco = 0, t0 = 0, relogio = 0, pedacos = [], tipo = "";
+
+  bFoto.addEventListener("click", () => {
+    const f = fonte(); if (!f || !f.canvas) return;
+    const cv = novoCanvas(f.canvas); compor(cv.getContext("2d"), f, marca);
+    cv.toBlob(b => { if (b) { baixar(b, `${nome()}-${carimbo()}.png`); piscar(); } }, "image/png");
+  });
+  function piscar(){ bFoto.textContent = "✅ Salva"; setTimeout(() => { bFoto.textContent = "📸 Foto"; }, 1400); }
+
+  function parar(){
+    if (!rec) return;
+    clearInterval(laco); clearInterval(relogio);
+    if (rec.state !== "inactive") rec.stop();
+  }
+  bGrav.addEventListener("click", () => {
+    if (rec) return parar();
+    const f = fonte(); if (!f || !f.canvas) return;
+    if (!window.MediaRecorder || !HTMLCanvasElement.prototype.captureStream) { alert("Este navegador não grava vídeo. Use o gravador de tela do aparelho."); return; }
+    const cv = novoCanvas(f.canvas), c = cv.getContext("2d");
+    compor(c, f, marca);
+    const arquivo = `${nome()}-${carimbo()}`; // agora: ao parar, a tela pode já ter fechado
+    tipo = formato(); pedacos = [];
+    const stream = cv.captureStream(30);
+    try { rec = new MediaRecorder(stream, tipo ? { mimeType: tipo, videoBitsPerSecond: 6e6 } : {}); }
+    catch (e) { rec = null; alert("Não foi possível gravar: " + e.message); return; }
+    // 30 quadros por segundo; setInterval (e não requestAnimationFrame) para não parar quando o navegador economiza quadros
+    laco = setInterval(() => { const g = fonte(); if (g && g.canvas) compor(c, g, marca); }, 33);
+    rec.ondataavailable = e => { if (e.data && e.data.size) pedacos.push(e.data); };
+    rec.onstop = () => {
+      stream.getTracks().forEach(t => t.stop());
+      const ext = (rec.mimeType || tipo).includes("mp4") ? "mp4" : "webm";
+      const blob = new Blob(pedacos, { type: (rec.mimeType || tipo || "video/webm").split(";")[0] });
+      rec = null; bGrav.classList.remove("on"); bGrav.textContent = "⏺️ Gravar";
+      if (blob.size) baixar(blob, `${arquivo}.${ext}`);
+    };
+    rec.start(1000); t0 = Date.now(); bGrav.classList.add("on");
+    const mostrarTempo = () => {
+      const s = Math.floor((Date.now() - t0) / 1000);
+      bGrav.textContent = `⏹️ Parar ${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+      if (s >= LIMITE_S) parar();
+    };
+    mostrarTempo(); relogio = setInterval(mostrarTempo, 500);
+  });
+  return { parar, barra, remover(){ parar(); document.removeEventListener("geptec:login", mostrar); barra.remove(); } };
+}

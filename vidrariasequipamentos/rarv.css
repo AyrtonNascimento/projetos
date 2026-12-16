@@ -124,5 +124,6 @@
 .cap-barra button.on{background:#e11d48;border-color:#7f1d1d;color:#fff;animation:capPisca 1.2s infinite}
 @keyframes capPisca{50%{opacity:.75}}
 .cap-barra.cap-rv{top:calc(10px + env(safe-area-inset-top));left:calc(10px + env(safe-area-inset-left))}
-.cap-barra.cap-mk{top:auto;bottom:calc(84px + env(safe-area-inset-bottom))}
+.cap-barra.cap-mk{top:calc(104px + env(safe-area-inset-top))}
+.com-camera .cap-barra{top:46px}
 @media (prefers-reduced-motion:reduce){.cap-barra button.on{animation:none}}

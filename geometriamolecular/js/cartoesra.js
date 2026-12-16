@@ -4,7 +4,8 @@
    aparece em pé sobre ele. #/cartoes-ra/ler abre o leitor direto (é o endereço do QR do cartão).
    ========================================================= */
 import { $, esc, toast, msgErro } from "./util.js";
-import { abrirLeitor, desenharCartaoRA, imprimirImagens, carregarImg } from "./marcador.js?v=20261210h";
+import { montarZip, baixar } from "../../zip.js?v=1";
+import { abrirLeitor, desenharCartaoRA, imprimirImagens, carregarImg } from "./marcador.js?v=20261216c";
 
 export async function montar(el, ctx, params){
   const { D, G } = ctx;
@@ -28,6 +29,7 @@ export async function montar(el, ctx, params){
         <option value="todas">Todas (${D.moleculas.length})</option></select></label>
       <button type="button" class="btn" id="mkGerar">Gerar cartões</button>
       <button type="button" class="btn" id="mkImp" disabled>🖨️ Imprimir / PDF</button>
+      <button type="button" class="btn" id="mkTodos" disabled>⬇️ Baixar todos (ZIP)</button>
     </div>
     <p class="dica">Saem 4 cartões por folha A4 (10,5 × 14,8 cm). Imprima em tamanho real e, se puder, em papel fosco: brilho atrapalha a leitura.
       Quer os cartões que abrem a molécula pelo QR Code? Eles continuam em <a href="#/cartoes">Cartões com QR Code</a>.</p>
@@ -47,7 +49,7 @@ export async function montar(el, ctx, params){
     if (gerando) return;
     gerando = true;
     cartoes.forEach(c => URL.revokeObjectURL(c.url)); cartoes = [];
-    $("#mkGrade").innerHTML = ""; $("#mkImp").disabled = true;
+    $("#mkGrade").innerHTML = ""; $("#mkImp").disabled = $("#mkTodos").disabled = true;
     const lista = $("#mkNivel").value === "todas" ? D.moleculas : D.moleculas.filter(m => m.destaque_medio);
     await document.fonts.ready;
     try {
@@ -57,7 +59,7 @@ export async function montar(el, ctx, params){
         const cv = await desenharCartaoRA(m, { logo, qrcode: qr.default });
         const blob = await new Promise(r => cv.toBlob(r, "image/png"));
         const url = URL.createObjectURL(blob), nome = `geomol-quest-cartao-ra-${m.id}.png`;
-        cartoes.push({ url, nome });
+        cartoes.push({ url, nome, blob });
         const fig = document.createElement("figure");
         fig.className = "ct-card";
         fig.innerHTML = `<img src="${url}" alt="Cartão de Realidade Aumentada de ${esc(m.nome)} (${esc(m.formula)}), com o marcador para a câmera">
@@ -68,11 +70,17 @@ export async function montar(el, ctx, params){
     gerando = false;
     if (cancelado) return;
     $("#mkProg").textContent = `${cartoes.length} cartões prontos.`;
-    $("#mkImp").disabled = !cartoes.length;
+    $("#mkImp").disabled = $("#mkTodos").disabled = !cartoes.length;
   }
   $("#mkGerar").onclick = gerar;
   $("#mkNivel").onchange = gerar;
   $("#mkImp").onclick = () => { imprimirImagens(cartoes.map(c => c.url)); toast("Na impressão, escolha tamanho real (100%).", "info"); };
+  $("#mkTodos").onclick = async () => {
+    const b = $("#mkTodos"); b.disabled = true; b.textContent = "⏳ Montando o ZIP…";
+    try { baixar(await montarZip(cartoes), "geomol-quest-cartoes-ra.zip"); toast(`ZIP com ${cartoes.length} cartões baixado.`, "ok"); }
+    catch (e) { toast("Não foi possível montar o ZIP: " + esc(e.message), "erro"); }
+    b.disabled = false; b.textContent = "⬇️ Baixar todos (ZIP)";
+  };
   gerar();
   if (params[0] === "ler") ler();
 

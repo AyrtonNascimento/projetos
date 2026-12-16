@@ -7,7 +7,7 @@
 import { $, $$, esc, num, api, msgErro, toast, ler } from "./util.js";
 import { EL, analisar, comprimento, paresTerminal, chaveEstrutura, fmtCarga } from "./quimica.js";
 import { direcoesIdeais, direcoesParesTerminais, angulosRepresentativos, v, FORMAS } from "./vsepr.js";
-import { controlesHtml, ligarControles, suporta3D } from "./lab.js";
+import { controlesHtml, ligarControles, suporta3D, capturarVisor } from "./lab.js";
 
 const ORDEM_NOME = { 1: "simples", 2: "dupla", 3: "tripla" };
 const RAPIDOS = ["H", "C", "N", "O", "F", "Cl", "Br", "I", "S", "P", "B", "Be", "Xe"];
@@ -132,9 +132,10 @@ export async function montar(el, ctx, params){
   </div>`;
 
   const { Visor } = await import("./visor3d.js");
-  let visor = null;
+  let visor = null, cap = null;
   if (tem3D) {
     visor = new Visor($("#cnVisor"));
+    cap = capturarVisor($("#cnVisor"), visor, () => "geomol-construtor-3d");
     ligarControles($("#cnCtrl"), visor, { G });
     visor.aoClicarAtomo = i => { if (i === null) return; sel = i === 0 ? null : i - 1; if (i === 0) toast("Esse é o átomo central.", "info", 1800); desenhar(); };
   }
@@ -332,7 +333,7 @@ export async function montar(el, ctx, params){
   infoElemento("O");
   desenhar();
 
-  return { desmontar(){ if (visor) visor.destruir(); } };
+  return { desmontar(){ if (cap) cap.remover(); if (visor) visor.destruir(); } };
 }
 
 /* ---------- mini construtor (salas ao vivo) ---------- */

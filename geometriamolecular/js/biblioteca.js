@@ -2,7 +2,7 @@
    GeoMol Quest · Biblioteca das 12 geometrias + comparação
    ========================================================= */
 import { $, $$, esc } from "./util.js";
-import { controlesHtml, ligarControles, suporta3D } from "./lab.js";
+import { controlesHtml, ligarControles, suporta3D, capturarVisor } from "./lab.js";
 import { v, angulosRepresentativos, SINONIMOS } from "./vsepr.js";
 
 /* Miniatura em SVG (projeção simples) — não gasta contexto WebGL. */
@@ -61,8 +61,8 @@ export async function montar(el, ctx, params){
   $("#bgA").value = "tetraedrica|0"; $("#bgB").value = "piramidal_trigonal|0";
 
   const { Visor, molDeTipo } = await import("./visor3d.js");
-  let visor = null, vA = null, vB = null;
-  if (tem3D) { visor = new Visor($("#bgVisor"), { autoGirar: true }); ligarControles($("#bgCtrl"), visor, { G }); }
+  let visor = null, vA = null, vB = null, cap = null;
+  if (tem3D) { visor = new Visor($("#bgVisor"), { autoGirar: true }); ligarControles($("#bgCtrl"), visor, { G }); cap = capturarVisor($("#bgVisor"), visor, () => "geomol-geometria-3d"); }
 
   $("#bgGrade").innerHTML = D.geometrias.map(g => `<button type="button" role="listitem" class="geo-card" data-id="${g.id}">
     ${miniatura(g.tipos[0])}<b>${esc(g.nome)}</b><small>${g.tipos.map(t => esc(t.axe)).join(" · ")}</small>${G.s.geometrias.includes(g.id) ? '<span class="visto" title="Já estudada">✓</span>' : ""}</button>`).join("");
@@ -131,5 +131,5 @@ export async function montar(el, ctx, params){
     comparar(); G.registrar("comparar");
   });
   detalhe();
-  return { desmontar(){ [visor, vA, vB].forEach(x => x && x.destruir()); } };
+  return { desmontar(){ if (cap) cap.remover(); [visor, vA, vB].forEach(x => x && x.destruir()); } };
 }

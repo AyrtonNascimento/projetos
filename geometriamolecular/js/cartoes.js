@@ -2,11 +2,12 @@
    GeoMol Quest · Cartões com QR Code
    Um cartão (105 × 148 mm, 300 dpi) para cada molécula, com foto do modelo 3D, geometrias e
    QR Codes que abrem a molécula em RA (#/ra/<id>) e/ou em RV (#/rv/<id>) no celular do estudante.
-   Imprimir (4 por folha A4, com linhas de corte) ou baixar em PNG, um a um ou todos.
+   Imprimir (4 por folha A4, com linhas de corte) ou baixar: um a um em PNG ou todos num ZIP.
    ========================================================= */
 import { $, $$, esc, toast } from "./util.js";
 import { Visor } from "./visor3d.js";
 import { suporta3D } from "./lab.js";
+import { montarZip, baixar } from "../../zip.js?v=1";
 
 const MM = 300 / 25.4;                // px por mm a 300 dpi
 const LARG = 105, ALT = 148;          // mm
@@ -28,9 +29,9 @@ export async function montar(el, ctx){
         <option value="ambos">RA e RV (dois códigos)</option><option value="ra">Só Realidade Aumentada</option><option value="rv">Só Realidade Virtual</option></select></label>
       <button type="button" class="btn pri" id="ctGerar">Gerar cartões</button>
       <button type="button" class="btn" id="ctImp" disabled>🖨️ Imprimir / PDF</button>
-      <button type="button" class="btn" id="ctTodos" disabled>⬇️ Baixar todos (PNG)</button>
+      <button type="button" class="btn" id="ctTodos" disabled>⬇️ Baixar todos (ZIP)</button>
     </div>
-    <p class="dica">Os códigos apontam para <b>${esc(base)}</b>. Para a RA com rastreamento e a RV com giroscópio, o celular precisa abrir a página em HTTPS (o endereço do GEPTEC já é).
+    <p class="dica">Os códigos apontam para <b style="overflow-wrap:anywhere">${esc(base)}</b>. Para a RA com rastreamento e a RV com giroscópio, o celular precisa abrir a página em HTTPS (o endereço do GEPTEC já é).
       Na impressão saem 4 cartões por folha A4, com linhas de corte.</p>
     <p class="dica" id="ctProg" aria-live="polite"></p>
   </section>
@@ -58,7 +59,7 @@ export async function montar(el, ctx){
       const cv = desenharCartao(m, { foto, logo, dest, base, qrcode });
       const blob = await new Promise(r => cv.toBlob(r, "image/png"));
       const url = URL.createObjectURL(blob), nome = `geomol-quest-cartao-${m.id}.png`;
-      cartoes.push({ url, nome, m });
+      cartoes.push({ url, nome, blob });
       const fig = document.createElement("figure");
       fig.className = "ct-card";
       fig.innerHTML = `<img src="${url}" alt="Cartão de ${esc(m.nome)} (${esc(m.formula)}): geometria ${esc(m.geo_molecular.nome)}, com QR Code para ${dest === "ambos" ? "RA e RV" : dest.toUpperCase()}">
@@ -74,15 +75,10 @@ export async function montar(el, ctx){
   $("#ctGerar").onclick = gerar;
   $("#ctImp").onclick = () => { document.body.classList.add("imprimindo-cartoes"); window.print(); setTimeout(() => document.body.classList.remove("imprimindo-cartoes"), 600); };
   $("#ctTodos").onclick = async () => {
-    const b = $("#ctTodos"); b.disabled = true;
-    for (let i = 0; i < cartoes.length; i++) {
-      b.textContent = `⬇️ Baixando ${i + 1}/${cartoes.length}…`;
-      const a = document.createElement("a"); a.href = cartoes[i].url; a.download = cartoes[i].nome;
-      document.body.appendChild(a); a.click(); a.remove();
-      await new Promise(r => setTimeout(r, 350)); // o navegador pode pedir permissão para vários downloads
-    }
-    b.disabled = false; b.textContent = "⬇️ Baixar todos (PNG)";
-    toast(`${cartoes.length} cartões salvos na pasta de downloads.`, "ok");
+    const b = $("#ctTodos"); b.disabled = true; b.textContent = "⏳ Montando o ZIP…";
+    try { baixar(await montarZip(cartoes), "geomol-quest-cartoes-qr.zip"); toast(`ZIP com ${cartoes.length} cartões baixado.`, "ok"); }
+    catch (e) { toast("Não foi possível montar o ZIP: " + esc(e.message), "erro"); }
+    b.disabled = false; b.textContent = "⬇️ Baixar todos (ZIP)";
   };
   gerar();
 
@@ -166,10 +162,15 @@ function desenharCartao(m, { foto, logo, dest, base, qrcode }){
     const q = qrcode(0, "M"); q.addData(`${base}#/${tipo}/${m.id}`); q.make();
     desenharQR(c, q, xs[i], qy, qs);
     c.textAlign = "center"; c.fillStyle = COR.tinta; c.font = `800 2.8px ${FC}`;
-    c.fillText((tipo === "ra" ? "📱 " : "🥽 ") + rot, xs[i] + qs / 2, qy + qs + 3.6);
+    c.fillText((tipo === "ra" ? "📱 " : "🥽 ") + rot, xs[i] + qs / 2, qy + qs + 3.4);
+    // o botão a tocar na página que o código abre
+    botao(c, tipo === "ra" ? "📷 Câmera sobreposta" : "🥽 Óculos VR Box", xs[i] + qs / 2, qy + qs + 7.4);
   });
   c.fillStyle = COR.tinta2; c.font = `600 2.5px ${FC}`; c.textAlign = "center";
-  c.fillText("Aponte a câmera do celular para o código", LARG / 2, y0 + h - 2.4);
+  // passo a passo: entre os dois códigos ou, com um só, à esquerda dele
+  const px = alvos.length === 2 ? LARG / 2 : x0 + 20;
+  [["1. Leia o código", 800], ["com a câmera", 600], ["do celular.", 600], null, ["2. Na página,", 800], ["toque no botão", 600], ["amarelo indicado.", 600]]
+    .forEach((l, i) => { if (!l) return; c.font = `${l[1]} 2.6px ${FC}`; c.fillText(l[0], px, qy + 4 + i * 3.3); });
 
   // linhas de corte (fora da moldura)
   c.strokeStyle = "#9aa1b5"; c.lineWidth = 0.2; c.setLineDash([1.2, 1.2]);
@@ -177,6 +178,13 @@ function desenharCartao(m, { foto, logo, dest, base, qrcode }){
   return cv;
 }
 
+/* nome do botão da página, como uma pílula amarela centrada em x */
+function botao(c, txt, x, y){
+  c.font = `800 2.6px ${FC}`;
+  const l = c.measureText(txt).width + 3;
+  ret(c, x - l / 2, y - 3, l, 4.2, 1.2); c.fillStyle = "#fff3c4"; c.fill(); c.lineWidth = 0.3; c.strokeStyle = "#d79b00"; c.stroke();
+  c.fillStyle = COR.tinta; c.fillText(txt, x, y);
+}
 function desenharQR(c, q, x, y, tam){
   const n = q.getModuleCount(), mg = 2, cel = tam / (n + mg * 2);
   c.fillStyle = "#fff"; c.fillRect(x, y, tam, tam);

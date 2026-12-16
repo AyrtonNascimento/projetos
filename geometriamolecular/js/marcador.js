@@ -6,6 +6,7 @@
    (Android e iPhone), sem aplicativo: só precisa de câmera e HTTPS.
    ========================================================= */
 import { $, esc, msgErro, dialogo, toast } from "./util.js";
+import { barraCaptura } from "../../captura.js?v=1";
 
 /* Número do marcador de cada molécula. NÃO reordenar: os cartões já impressos usam estes números.
    Molécula nova entra no fim da lista. */
@@ -144,11 +145,14 @@ export async function abrirLeitor(ctx, { G } = {}){
   const fechar = () => {
     if (fechado) return; fechado = true;
     if (stream) stream.getTracks().forEach(t => t.stop());
+    cap.remover();
     if (renderer) { renderer.setAnimationLoop(null); renderer.dispose(); }
     window.removeEventListener("hashchange", fechar); if (ajustar) window.removeEventListener("resize", ajustar); document.removeEventListener("keydown", tecla);
     ov.remove(); document.body.classList.remove("mk-aberto");
   };
   const tecla = e => { if (e.key === "Escape") fechar(); };
+  // foto e vídeo do cartão com a molécula (só administrador)
+  const cap = barraCaptura(ov, () => renderer ? { canvas: ov.querySelector(".mk-3d"), video: ov.querySelector("video") } : null, () => "geomol-cartao-impresso", { classe: "cap-mk", marca: "GeoMol Quest · GEPTEC/IFAL" });
   window.addEventListener("hashchange", fechar); document.addEventListener("keydown", tecla);
 
   try {
@@ -158,7 +162,7 @@ export async function abrirLeitor(ctx, { G } = {}){
     const video = ov.querySelector("video");
     video.srcObject = stream; await video.play();
 
-    renderer = new THREE.WebGLRenderer({ canvas: ov.querySelector(".mk-3d"), antialias: true, alpha: true });
+    renderer = new THREE.WebGLRenderer({ canvas: ov.querySelector(".mk-3d"), antialias: true, alpha: true, preserveDrawingBuffer: true });
     renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.setClearColor(0x000000, 0);

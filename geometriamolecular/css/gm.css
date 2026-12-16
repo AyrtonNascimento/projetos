@@ -487,3 +487,14 @@ body.mk-aberto{overflow:hidden}
 .mk-abrir .btn.grande{white-space:normal;padding:8px 16px}
 .mk-passos{margin:10px 0 4px}
 #raImpCartao{align-self:flex-start}
+
+/* foto e vídeo da vista (só administrador) */
+.cap-barra{position:absolute;top:10px;left:10px;z-index:5;display:flex;gap:6px}
+.cap-barra[hidden]{display:none}
+.cap-barra button{font:800 .8rem var(--body,system-ui);border:2px solid #14213D;border-radius:99px;background:#fff;color:#14213D;padding:.3rem .7rem;cursor:pointer;box-shadow:0 2px 0 #14213D}
+.cap-barra button.on{background:#e11d48;border-color:#7f1d1d;color:#fff;animation:capPisca 1.2s infinite}
+@keyframes capPisca{50%{opacity:.75}}
+.cap-barra.cap-rv{top:calc(10px + env(safe-area-inset-top));left:calc(10px + env(safe-area-inset-left))}
+.cap-barra.cap-mk{top:calc(104px + env(safe-area-inset-top))}
+.com-camera .cap-barra{top:46px}
+@media (prefers-reduced-motion:reduce){.cap-barra button.on{animation:none}}

@@ -7,7 +7,7 @@
      4. 3D convencional — qualquer navegador com WebGL.
    ========================================================= */
 import { $, $$, esc, msgErro, toast } from "./util.js";
-import { controlesHtml, ligarControles, suporta3D } from "./lab.js";
+import { controlesHtml, ligarControles, suporta3D, capturarVisor } from "./lab.js";
 
 const ESCALA_RA = 0.04; // 1 Å = 4 cm na mesa
 
@@ -48,7 +48,8 @@ export async function montar(el, ctx, params){
       </div>
       <details class="req"><summary>Requisitos e privacidade</summary>
         <ul class="lst"><li>WebXR: Chrome no Android 8+ com “Google Play Services para RA”.</li><li>Quick Look: iOS 12+ no Safari.</li>
-        <li>A imagem da câmera é processada só no seu aparelho; nada é gravado nem enviado.</li></ul></details>
+        <li>A imagem da câmera é processada só no seu aparelho; nada é gravado nem enviado.</li>
+        <li>Administrador: <b>📸 Foto</b> e <b>⏺️ Gravar</b> salvam a vista (3D, câmera sobreposta, cartão impresso e RV) no próprio aparelho. Na RA com rastreamento, no Quick Look e no visor WebXR o navegador não permite: use o gravador de tela do celular.</li></ul></details>
       <div class="cartao missao-ra"><h3>🧭 Explore</h3><ul class="lst">
         <li>Gire até ver o par isolado de frente. Ele “empurra” quais átomos?</li>
         <li>Ligue o poliedro da <b>geometria eletrônica</b> e depois o da <b>molecular</b>: o que muda?</li>
@@ -82,6 +83,8 @@ export async function montar(el, ctx, params){
   $("#raMol").addEventListener("change", () => { const a = $("#raRV"); if (a) a.href = "#/rv/" + $("#raMol").value; });
   $$(".chips-rapidos [data-mol]", el).forEach(b => b.addEventListener("click", () => { $("#raMol").value = b.dataset.mol; carregar(); const a = $("#raRV"); if (a) a.href = "#/rv/" + b.dataset.mol; }));
   carregar();
+  // foto e vídeo da vista (só administrador): 3D na tela ou câmera sobreposta
+  const captura = visor && capturarVisor($("#raPalco"), visor, () => `geomol-${$("#raMol").value}-${stream ? "ra-camera" : "3d"}`, () => stream && $("#raVideo"));
 
   const pararCamera = () => {
     if (stream) stream.getTracks().forEach(t => t.stop());
@@ -100,13 +103,13 @@ export async function montar(el, ctx, params){
   });
   $("#raCartao").addEventListener("click", async () => {
     try {
-      const { abrirLeitor } = await import("./marcador.js?v=20261210h");
+      const { abrirLeitor } = await import("./marcador.js?v=20261216c");
       pararCamera();
       leitor = await abrirLeitor(ctx, { G });
     } catch (e) { msgErro(new Error("Não foi possível abrir o leitor de cartões: " + e.message)); }
   });
   $("#raImpCartao").addEventListener("click", async () => {
-    const { mostrarCartao } = await import("./marcador.js?v=20261210h");
+    const { mostrarCartao } = await import("./marcador.js?v=20261216c");
     mostrarCartao(mol());
   });
   $("#raQL").addEventListener("click", async () => {
@@ -131,7 +134,7 @@ export async function montar(el, ctx, params){
       G.registrar("ra", { real: true });
     } catch (e) { msgErro(new Error("Não foi possível iniciar a RA: " + (e.message || e))); }
   });
-  return { desmontar(){ pararCamera(); if (leitor) leitor.fechar(); if (sessaoXR) sessaoXR.end().catch(() => {}); if (visor) visor.destruir(); } };
+  return { desmontar(){ if (captura) captura.remover(); pararCamera(); if (leitor) leitor.fechar(); if (sessaoXR) sessaoXR.end().catch(() => {}); if (visor) visor.destruir(); } };
 }
 
 /* ---------- sessão WebXR (immersive-ar + hit-test + dom-overlay) ---------- */

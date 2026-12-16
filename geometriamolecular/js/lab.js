@@ -5,6 +5,12 @@ import { $, $$, esc, num, ler, baixar, msgErro, toast } from "./util.js";
 import { lewisSvg } from "./lewis.js";
 import { EL, tipoLigacao } from "./quimica.js";
 import { SINONIMOS } from "./vsepr.js";
+import { barraCaptura } from "../../captura.js?v=1";
+
+/* 📸 Foto e ⏺️ Gravar de um visor 3D (só administrador) */
+export const MARCA_CAP = "GeoMol Quest · GEPTEC/IFAL";
+export const capturarVisor = (onde, visor, nome, video = () => null) =>
+  barraCaptura(onde, () => ({ canvas: visor.renderer.domElement, video: video(), fundo: ["#22345f", "#14213D"] }), nome, { marca: MARCA_CAP });
 
 const CHAVE_OP = "gm_visor_op";
 export function opcoesSalvas(){ try { return JSON.parse(localStorage.getItem(CHAVE_OP) || "{}"); } catch (e) { return {}; } }
@@ -167,10 +173,11 @@ export async function montar(el, ctx, params){
     <article class="lab-ficha" id="lbFicha" aria-live="polite"></article>
   </div>`;
 
-  let visor = null;
+  let visor = null, cap = null;
   if (tem3D) {
     const { Visor } = await import("./visor3d.js");
     visor = new Visor($("#lbVisor"));
+    cap = capturarVisor($("#lbVisor"), visor, () => `geomol-${atual}-3d`);
     ligarControles($("#lbCtrl"), visor, { G });
   }
   const { descricao } = await import("./visor3d.js");
@@ -212,5 +219,5 @@ export async function montar(el, ctx, params){
   mostrar(atual);
   const aoSessao = () => { $("#lbFicha").innerHTML = fichaHtml(ctx.molecula(atual), D, S.nivel); };
   document.addEventListener("gm:sessao", aoSessao);
-  return { desmontar(){ clearTimeout(timer); document.removeEventListener("gm:sessao", aoSessao); if (visor) visor.destruir(); } };
+  return { desmontar(){ clearTimeout(timer); document.removeEventListener("gm:sessao", aoSessao); if (cap) cap.remover(); if (visor) visor.destruir(); } };
 }

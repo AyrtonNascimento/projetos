@@ -13,7 +13,8 @@
 import * as THREE from "three";
 import { Visor, construirGrupo, descricao } from "./visor3d.js";
 import { $, esc, toast, semMovimento } from "./util.js";
-import { suporta3D } from "./lab.js";
+import { suporta3D, capturarVisor, MARCA_CAP } from "./lab.js";
+import { barraCaptura } from "../../captura.js?v=1";
 
 
 async function suportaXRVR(){
@@ -66,6 +67,7 @@ export async function montar(el, ctx, params){
   const prev = new Visor($("#rvPrev"), { autoGirar: true });
   const mostrarPrev = () => { prev.mostrar(mol, { angulos: false }); prev.enquadrar(); $("#rvDesc").textContent = descricao(mol); $("#rvRA").href = "#/ra/" + mol.id; };
   mostrarPrev();
+  const capPrev = capturarVisor($("#rvPrev"), prev, () => `geomol-${mol.id}-3d`);
   $("#rvMol").onchange = e => { mol = ctx.molecula(e.target.value); history.replaceState(null, "", "#/rv/" + mol.id); mostrarPrev(); };
 
   suportaXRVR().then(ok => {
@@ -78,6 +80,7 @@ export async function montar(el, ctx, params){
   let sessao = null;
   const abrir = modo => {
     if (sessao) return;
+    capPrev.parar();
     prev.renderer.setAnimationLoop(null); // libera a GPU enquanto a RV está aberta
     sessao = iniciarRV(D.moleculas, mol, modo, ultima => {
       sessao = null; prev.renderer.setAnimationLoop(() => prev.quadro());
@@ -89,7 +92,7 @@ export async function montar(el, ctx, params){
   $("#rvTela").onclick = () => abrir("tela");
   $("#rvXR").onclick = () => abrir("xr");
 
-  return { desmontar(){ if (sessao) sessao.sair(); prev.destruir(); } };
+  return { desmontar(){ if (sessao) sessao.sair(); capPrev.remover(); prev.destruir(); } };
 }
 
 /* -------- sessão de RV -------- */
@@ -127,11 +130,13 @@ function iniciarRV(lista, molInicial, modo, aoSair){
     if (fs) Promise.resolve(fs.call(ov)).then(() => estereo && screen.orientation && screen.orientation.lock && screen.orientation.lock("landscape").catch(() => {})).catch(() => {});
   }
 
-  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: !xr });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.domElement.className = "rv-canvas";
   ov.prepend(renderer.domElement);
+  // foto e vídeo da RV (só administrador; no visor WebXR o navegador não deixa copiar a imagem)
+  const cap = xr ? null : barraCaptura(ov, () => ({ canvas: renderer.domElement, fundo: "#14213D" }), () => `geomol-${mol.id}-rv-${estereo ? "vrbox" : "tela"}`, { classe: "cap-rv", marca: MARCA_CAP });
 
   const cena = new THREE.Scene();
   cena.background = new THREE.Color(0x14213D);
@@ -433,6 +438,7 @@ function iniciarRV(lista, molInicial, modo, aoSair){
     try { screen.orientation && screen.orientation.unlock && screen.orientation.unlock(); } catch (e) { /* nada */ }
     if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
     else if (document.webkitFullscreenElement && document.webkitExitFullscreen) document.webkitExitFullscreen();
+    if (cap) cap.remover();
     renderer.setAnimationLoop(null);
     B.forEach(b => b.p.tex.dispose()); fp.tex.dispose(); logo.p.tex.dispose();
     renderer.dispose();
