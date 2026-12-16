@@ -9,6 +9,12 @@
  */
 require __DIR__ . '/_base.php';
 require __DIR__ . '/_publicacoes.php';
+// falha inesperada também responde em JSON, com um código para localizar a causa no registro de erros da hospedagem
+set_exception_handler(function (Throwable $e): void {
+    $cod = $e instanceof PDOException ? (int)($e->errorInfo[1] ?? 0) : 0;
+    error_log('GEPTEC Publicações: ' . $e->getMessage() . ' em ' . basename($e->getFile()) . ':' . $e->getLine());
+    erro(500, 'O servidor não conseguiu concluir. Tente de novo em um minuto.' . ($cod ? " (código $cod)" : ' (código ' . basename($e->getFile(), '.php') . ':' . $e->getLine() . ')'));
+});
 
 $a = (string)($_GET['a'] ?? '');
 $post = ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST';
@@ -208,6 +214,7 @@ if ($a === 'g_status') {
     [$u, $p] = pubExige('criar');
     $i = pubItemEditavel($n('id'), $u, $p, false); $id = (int)$i['id'];
     $para = (string)($in['status'] ?? ''); $obs = texto($in['obs'] ?? '', 500); $aprova = pubAprova($p);
+    if ($para === $i['status']) ok(['status' => $para]);   // pedido repetido: a resposta do primeiro se perdeu no caminho
     $pode = ['rascunho' => ['em_revisao'], 'ajustes' => ['em_revisao'], 'em_revisao' => $aprova ? ['ajustes', 'publicado'] : ['rascunho'], 'publicado' => $aprova ? ['retirado', 'rascunho'] : [], 'retirado' => $aprova ? ['rascunho', 'publicado'] : []][$i['status']];
     if (!in_array($para, $pode, true)) erro(409, 'Essa mudança de situação não é possível agora.');
     if (in_array($para, ['ajustes', 'retirado'], true) && $obs === '') erro(422, 'Escreva o motivo: ele fica no histórico.');

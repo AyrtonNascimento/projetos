@@ -15,13 +15,17 @@ export const ACESSIB = { leitor: "Leitor de tela", alt: "Texto alternativo", leg
 export const REDES = { instagram: "Instagram", facebook: "Facebook", linkedin: "LinkedIn", youtube: "YouTube", whatsapp: "WhatsApp", tiktok: "TikTok", outra: "Link" };
 
 export async function api(a, corpo, { arq = "publicacoes", sinal } = {}){
-  const form = corpo instanceof FormData;
-  let r, j;
-  try {
-    r = await fetch(`${RAIZ}api/${arq}.php?a=${a}`, corpo === undefined ? { credentials: "same-origin", signal: sinal }
+  const form = corpo instanceof FormData, pede = () => fetch(`${RAIZ}api/${arq}.php?a=${a}`, corpo === undefined ? { credentials: "same-origin", signal: sinal }
       : { method: "POST", credentials: "same-origin", signal: sinal, headers: { "X-Pub": "1", ...(form ? {} : { "Content-Type": "application/json" }) }, body: form ? corpo : JSON.stringify(corpo) });
-    j = await r.json();
-  } catch (e) { if (e.name === "AbortError") throw e; throw Object.assign(new Error("Sem resposta do servidor. Confira a internet e tente de novo."), { status: 0 }); }
+  let r, j;
+  // leitura e mudança de situação podem ser repetidas sem efeito dobrado: uma queda rápida se resolve sozinha
+  for (let vez = corpo === undefined || a === "g_status" ? 1 : 0; ; vez--) {
+    r = j = null;
+    try { r = await pede(); j = await r.json(); } catch (e) { if (e.name === "AbortError") throw e; }
+    if (j) break;
+    if (vez > 0) { await new Promise(ok => setTimeout(ok, 1500)); continue; }
+    throw Object.assign(new Error(r ? `O servidor não conseguiu concluir agora (código ${r.status}). Espere um minuto e recarregue a página para ver se a ação foi salva.` : "A conexão com o servidor caiu. Recarregue a página para ver se a ação foi salva e tente de novo."), { status: r ? r.status : 0 });
+  }
   if (!r.ok || j.success !== "true") throw Object.assign(new Error(j.message || "Algo deu errado."), { status: r.status });
   return j;
 }
