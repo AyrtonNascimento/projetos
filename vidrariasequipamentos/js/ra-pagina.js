@@ -1,7 +1,7 @@
 /* LABQUIM · página de RA e RV (ra.html?m=<id>) — é o endereço que o QR Code dos cartões abre. */
-import { Visor, suporta3D } from "./visor3d.js?v=20261216c";
-import { suportaXR, iniciarWebXR, iniciarRV } from "./rarv.js?v=20261216c";
-import { qrSvg, enderecoMaterial } from "./marcador.js?v=20261216c";
+import { Visor, suporta3D } from "./visor3d.js?v=20261216d";
+import { suportaXR, iniciarWebXR, iniciarRV } from "./rarv.js?v=20261216d";
+import { qrSvg, enderecoMaterial } from "./marcador.js?v=20261216d";
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -60,7 +60,7 @@ $("#mCam").onclick = async () => {
   } catch (e) { erro("Não foi possível abrir a câmera: " + (e.name === "NotAllowedError" ? "permissão negada." : e.message)); }
 };
 $("#mCartao").onclick = async () => {
-  try { pararCamera(); const { abrirLeitor } = await import("./marcador.js?v=20261216c"); await abrirLeitor(); }
+  try { pararCamera(); const { abrirLeitor } = await import("./marcador.js?v=20261216d"); await abrirLeitor(); }
   catch (e) { erro("Não foi possível abrir o leitor de cartões: " + e.message); }
 };
 

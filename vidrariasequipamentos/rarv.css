@@ -113,3 +113,7 @@
 .mk-info{position:absolute;left:12px;right:12px;bottom:calc(112px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:4px;align-items:center}
 .mk-info span{background:rgba(20,33,61,.86);border-radius:12px;padding:6px 12px;font-size:.9rem;text-align:center}
 .mk-info[hidden]{display:none}
+.qc{position:relative}
+.qc-baixar{position:absolute;top:.45rem;right:.5rem;font:inherit;font-size:.75rem;font-weight:800;border:1.5px solid var(--ink);border-radius:99px;background:#fff;padding:.1rem .55rem;cursor:pointer}
+.qc-baixar:hover{background:#fff3c4}
+@media print{.qc-baixar,#zip{display:none!important}}

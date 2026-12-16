@@ -8,8 +8,8 @@
    cresce no fim: não reordene, ou os cartões já impressos passam a mostrar outro material.
    ========================================================= */
 import * as THREE from "three";
-import { construir, medidaTxt } from "./modelos3d.js?v=20261216c";
-import { luzes, placaLogo } from "./visor3d.js?v=20261216c";
+import { construir, medidaTxt } from "./modelos3d.js?v=20261216d";
+import { luzes, placaLogo } from "./visor3d.js?v=20261216d";
 import qrcode from "../lib/qrcode/qrcode.js";
 
 const ACERVO = () => window.LABQUIM_ACERVO;
@@ -84,6 +84,90 @@ export async function desenharCartaoRA(m, { logo } = {}){
   c.fillStyle = COR.tinta; c.font = `800 2.7px ${FC}`; c.fillText(`Cartão nº ${marcadorDe(m.id) + 1} · aquece: ${m.aquece}`, tx + 2.2, ry + 26.6);
   c.strokeStyle = "#9aa1b5"; c.lineWidth = 0.2; c.setLineDash([1.2, 1.2]); c.strokeRect(0.3, 0.3, LARG - 0.6, ALT - 0.6);
   return cv;
+}
+
+/* ---------- cartão compacto (9,5 × 12,6 cm, 4 por A4) em imagem, para baixar ---------- */
+function quebrar(c, t, larg){
+  const out = []; let l = "";
+  for (const p of String(t).split(" ")) { const tt = l ? l + " " + p : p; if (c.measureText(tt).width > larg && l) { out.push(l); l = p; } else l = tt; }
+  if (l) out.push(l); return out;
+}
+function pilula(c, x, y, txt, { fundo = "#fff", borda = COR.tinta, tam = 2.9 } = {}){
+  c.font = `800 ${tam}px ${FC}`;
+  const w = c.measureText(txt).width + 2.4, h = tam + 1.6;
+  ret(c, x, y - h + 1.1, w, h, 1.2); c.fillStyle = fundo; c.fill(); c.lineWidth = 0.3; c.strokeStyle = borda; c.stroke();
+  c.fillStyle = COR.tinta; c.fillText(txt, x + 1.2, y); return w;
+}
+export async function desenharCartaoQR(m, { cor = COR.pri, foto } = {}){
+  const L = 95, A = 126, cv = document.createElement("canvas");
+  cv.width = Math.round(L * MM); cv.height = Math.round(A * MM);
+  const c = cv.getContext("2d"); c.scale(MM, MM);
+  c.fillStyle = "#fff"; c.fillRect(0, 0, L, A);
+  const x0 = 1.5, y0 = 1.5, w = L - 3, h = A - 3;
+  c.save(); ret(c, x0, y0, w, h, 4); c.clip(); c.fillStyle = cor; c.fillRect(x0, y0, w, 4.2); c.restore();
+  ret(c, x0, y0, w, h, 4); c.lineWidth = 0.5; c.strokeStyle = COR.tinta; c.stroke();
+  // foto
+  const fx = 5, fy = 9, fl = 28;
+  ret(c, fx, fy, fl, fl, 2.5); c.fillStyle = COR.papel; c.fill();
+  if (foto) { const k = Math.min(fl / foto.width, fl / foto.height), dw = foto.width * k, dh = foto.height * k;
+    c.save(); ret(c, fx, fy, fl, fl, 2.5); c.clip(); c.drawImage(foto, fx + (fl - dw) / 2, fy + (fl - dh) / 2, dw, dh); c.restore(); }
+  // nome, categoria, número
+  const tx = fx + fl + 4, tl = L - tx - 4;
+  c.fillStyle = COR.tinta; c.font = `800 5.6px ${FT}`;
+  let ln = quebrar(c, m.nome, tl).slice(0, 2), y = fy + 7;
+  ln.forEach(t => { c.fillText(cortar(c, t, tl), tx, y); y += 6; });
+  c.font = `700 3.2px ${FC}`; c.fillStyle = COR.tinta2; c.fillText(cortar(c, m.categoria, tl), tx, y - 1); y += 4.5;
+  c.font = `800 3px ${FC}`; const num = `Cartão nº ${marcadorDe(m.id) + 1}`, nw = c.measureText(num).width + 3;
+  ret(c, tx, y - 3.2, nw, 4.4, 2.2); c.fillStyle = cor; c.fill(); c.fillStyle = "#fff"; c.fillText(num, tx + 1.5, y);
+  // QR + passos
+  const qy = 37, qs = 40, q = qrcode(0, "M"); q.addData(enderecoMaterial(m.id)); q.make();
+  const nq = q.getModuleCount(), cq = qs / (nq + 4);
+  c.fillStyle = "#fff"; c.fillRect(fx, qy, qs, qs); c.fillStyle = "#000";
+  for (let r = 0; r < nq; r++) for (let k = 0; k < nq; k++) if (q.isDark(r, k)) c.fillRect(fx + (k + 2) * cq, qy + (r + 2) * cq, cq + 0.02, cq + 0.02);
+  const px = fx + qs + 3, pl = L - px - 4; y = qy + 5;
+  c.fillStyle = COR.tinta; c.font = `800 3.3px ${FC}`; c.fillText("1. Leia o QR Code", px, y); y += 4;
+  c.font = `600 3px ${FC}`; c.fillStyle = COR.tinta2; quebrar(c, "com a câmera do celular.", pl).forEach(t => { c.fillText(t, px, y); y += 3.8; }); y += 2;
+  c.fillStyle = COR.tinta; c.font = `800 3.3px ${FC}`; c.fillText("2. Na página, toque em:", px, y); y += 6;
+  pilula(c, px, y, "📷 Câmera sobreposta", { fundo: "#fff3c4", borda: "#d79b00", tam: 3.3 }); y += 5.5;
+  c.font = `600 3px ${FC}`; c.fillStyle = COR.tinta2; quebrar(c, "O material aparece sobre a imagem da câmera.", pl).forEach(t => { c.fillText(t, px, y); y += 3.8; });
+  // outros botões
+  y = qy + qs + 5;
+  c.strokeStyle = "#b8bfcc"; c.lineWidth = 0.25; c.setLineDash([1, 1]); c.beginPath(); c.moveTo(fx, y); c.lineTo(L - 5, y); c.stroke(); c.setLineDash([]);
+  y += 5; c.fillStyle = COR.tinta; c.font = `800 3.3px ${FC}`; c.fillText("Outros botões da mesma página", fx, y); y += 6;
+  [["📱 RA com rastreamento", "fica parado na mesa (Android)"], ["🍎 RA no iPhone/iPad", "realidade aumentada no iPhone"],
+   ["🥽 Óculos VR Box / Cardboard", "realidade virtual com óculos"], ["🧊 3D na tela", "girar e aproximar com o dedo"]].forEach(([b, d]) => {
+    const bw = pilula(c, fx, y, b, { tam: 2.9 });
+    c.font = `600 2.7px ${FC}`; c.fillStyle = COR.tinta2; c.fillText(cortar(c, d, L - fx - bw - 7), fx + bw + 1.5, y); y += 5.3;
+  });
+  y += 1; c.font = `700 2.7px ${FC}`; c.fillStyle = "#8a4b00";
+  quebrar(c, "⚠️ “🃏 Cartão impresso” não funciona com este cartão: ele precisa do quadrado preto do cartão Grande.", L - fx - 5).forEach(t => { c.fillText(t, fx, y); y += 3.5; });
+  c.strokeStyle = "#9aa1b5"; c.lineWidth = 0.2; c.setLineDash([1.2, 1.2]); c.strokeRect(0.3, 0.3, L - 0.6, A - 0.6);
+  return cv;
+}
+
+/* ---------- ZIP simples (sem compressão: PNG já é comprimido) ---------- */
+const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let k = n; for (let j = 0; j < 8; j++) k = k & 1 ? 0xEDB88320 ^ (k >>> 1) : k >>> 1; t[n] = k >>> 0; } return t; })();
+const crc32 = b => { let x = 0xFFFFFFFF; for (let i = 0; i < b.length; i++) x = CRC[(x ^ b[i]) & 255] ^ (x >>> 8); return (x ^ 0xFFFFFFFF) >>> 0; };
+export async function montarZip(arquivos){   // [{ nome, blob }]
+  const enc = new TextEncoder(), partes = [], central = []; let pos = 0;
+  const d = new Date(), hora = (d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1), dia = ((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate();
+  for (const a of arquivos) {
+    const dados = new Uint8Array(await a.blob.arrayBuffer()), nome = enc.encode(a.nome), crc = crc32(dados);
+    const loc = new DataView(new ArrayBuffer(30));
+    [[0, 0x04034b50, 4], [4, 20, 2], [6, 0x0800, 2], [8, 0, 2], [10, hora, 2], [12, dia, 2], [14, crc, 4], [18, dados.length, 4], [22, dados.length, 4], [26, nome.length, 2], [28, 0, 2]]
+      .forEach(([o, v, t]) => t === 4 ? loc.setUint32(o, v, true) : loc.setUint16(o, v, true));
+    const cen = new DataView(new ArrayBuffer(46));
+    [[0, 0x02014b50, 4], [4, 20, 2], [6, 20, 2], [8, 0x0800, 2], [10, 0, 2], [12, hora, 2], [14, dia, 2], [16, crc, 4], [20, dados.length, 4], [24, dados.length, 4], [28, nome.length, 2], [30, 0, 2], [32, 0, 2], [34, 0, 2], [36, 0, 2], [38, 0, 4], [42, pos, 4]]
+      .forEach(([o, v, t]) => t === 4 ? cen.setUint32(o, v, true) : cen.setUint16(o, v, true));
+    partes.push(loc, nome, dados); central.push(cen, nome); pos += 30 + nome.length + dados.length;
+  }
+  const tam = central.reduce((s, p) => s + p.byteLength, 0), fim = new DataView(new ArrayBuffer(22));
+  [[0, 0x06054b50, 4], [8, arquivos.length, 2], [10, arquivos.length, 2], [12, tam, 4], [16, pos, 4]].forEach(([o, v, t]) => t === 4 ? fim.setUint32(o, v, true) : fim.setUint16(o, v, true));
+  return new Blob([...partes, ...central, fim], { type: "application/zip" });
+}
+export function baixar(blob, nome){
+  const u = URL.createObjectURL(blob), a = document.createElement("a"); a.href = u; a.download = nome;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000);
 }
 
 /* ---------- leitor: câmera + detecção + material sobre o cartão ---------- */

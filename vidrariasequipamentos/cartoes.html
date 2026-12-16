@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="rarv.css?v=20261216c">
+<link rel="stylesheet" href="rarv.css?v=20261216d">
 <script type="importmap">{ "imports": { "three": "./lib/three/three.module.min.js" } }</script>
 </head>
 <body class="rp">
@@ -34,6 +34,7 @@
       </select></label>
     <label class="rp-sel">Materiais <select id="cat"></select></label>
     <button type="button" class="btn-r pri" id="imp">🖨️ Imprimir / salvar em PDF</button>
+    <button type="button" class="btn-r" id="zip">⬇️ Baixar todos (ZIP de imagens)</button>
     <a class="btn-r" href="ra.html?modo=cartao">📷 Ler cartão com a câmera</a>
     <p class="dica" id="prog" aria-live="polite" style="flex-basis:100%;margin:0"></p>
   </section>
@@ -44,9 +45,9 @@
 <script src="../contador.js?v=2" defer></script>
 <script src="../auth.js?v=12"></script>
 <script src="geptec-kit.js?v=20261216p"></script>
-<script src="acervo.js?v=20261216c"></script>
+<script src="acervo.js?v=20261216d"></script>
 <script type="module">
-import { qrSvg, enderecoMaterial, marcadorDe, desenharCartaoRA, imprimirImagens, carregarImg } from "./js/marcador.js?v=20261216c";
+import { qrSvg, enderecoMaterial, marcadorDe, desenharCartaoRA, desenharCartaoQR, montarZip, baixar, imprimirImagens, carregarImg } from "./js/marcador.js?v=20261216d";
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const ACERVO = window.LABQUIM_ACERVO, CATS = window.LABQUIM_CATS;
@@ -65,6 +66,7 @@ async function gerar(){
   const L = lista();
   if ($("#tipo").value === "qr") {
     const cartao = m => `<div class="qc" style="--c:${CATS[m.categoria].cor}">
+      <button type="button" class="qc-baixar" data-id="${esc(m.id)}" title="Baixar este cartão em imagem (PNG)" aria-label="Baixar o cartão de ${esc(m.nome)} em imagem">⬇️ PNG</button>
       <div class="qc-top"><img class="ft" src="${encodeURI(m.imagem)}" alt="" loading="lazy">
         <div><b>${esc(m.nome)}</b><small>${esc(m.categoria)}</small><span class="n">Cartão nº ${marcadorDe(m.id) + 1}</span></div></div>
       <div class="qc-meio">${qrSvg(enderecoMaterial(m.id), 150)}
@@ -97,6 +99,36 @@ async function gerar(){
   }
   $("#prog").textContent = `${L.length} cartões prontos (10,5 × 14,8 cm). Imprima em tamanho real (100%) e, se puder, em papel fosco.`;
 }
+/* baixar: um cartão (PNG) ou todos (ZIP) */
+const nomeArq = (m, tipo) => `labquim-cartao-${tipo === "qr" ? "compacto" : "grande"}-${String(marcadorDe(m.id) + 1).padStart(2, "0")}-${m.id}.png`;
+async function pngCompacto(m){
+  const foto = await carregarImg(encodeURI(m.imagem));
+  const cv = await desenharCartaoQR(m, { cor: CATS[m.categoria].cor, foto });
+  return new Promise(r => cv.toBlob(r, "image/png"));
+}
+$("#saida").addEventListener("click", async e => {
+  const b = e.target.closest(".qc-baixar"); if (!b) return;
+  const m = ACERVO.find(x => x.id === b.dataset.id); if (!m) return;
+  b.disabled = true; const t = b.textContent; b.textContent = "⏳";
+  try { baixar(await pngCompacto(m), nomeArq(m, "qr")); } finally { b.disabled = false; b.textContent = t; }
+});
+$("#zip").onclick = async () => {
+  const bt = $("#zip"), tipo = $("#tipo").value, L = lista(), arqs = [];
+  bt.disabled = true;
+  try {
+    await document.fonts.ready;
+    const logo = tipo === "ra" ? await carregarImg("geptec-circulo.png") : null;
+    for (let i = 0; i < L.length; i++) {
+      $("#prog").textContent = `Preparando o ZIP: cartão ${i + 1} de ${L.length}…`;
+      const blob = tipo === "qr" ? await pngCompacto(L[i]) : await new Promise(async r => (await desenharCartaoRA(L[i], { logo })).toBlob(r, "image/png"));
+      arqs.push({ nome: nomeArq(L[i], tipo), blob });
+    }
+    const cat = $("#cat").value, sufixo = cat === "um" ? L[0]?.id : cat ? cat.normalize("NFD").replace(/[^A-Za-z0-9]+/g, "-").toLowerCase() : "todos";
+    baixar(await montarZip(arqs), `labquim-cartoes-${tipo === "qr" ? "compactos" : "grandes"}-${sufixo}.zip`);
+    $("#prog").textContent = `✅ ZIP com ${arqs.length} cartões baixado. Cada imagem está em 300 dpi, no tamanho real do cartão.`;
+  } catch (err) { $("#prog").textContent = "⚠️ Não foi possível montar o ZIP: " + err.message; }
+  finally { bt.disabled = false; }
+};
 $("#tipo").onchange = gerar; $("#cat").onchange = gerar;
 $("#imp").onclick = () => { if ($("#tipo").value === "ra") { if (pngs.length) imprimirImagens(pngs); } else print(); };
 gerar();
@@ -107,7 +139,7 @@ if (window.GEPTEC) GEPTEC.init({
   cor: "#0E9F8E", corTexto: "#fff", corTitulo: "#0A7D70", corSuave: "#F6F3EC",
   fonte: "'Plus Jakarta Sans','Segoe UI',system-ui,sans-serif", fonteTitulo: "'Bricolage Grotesque','Segoe UI',system-ui,sans-serif",
   regras: { titulo: "🔳 Cartões QR do LABQUIM", intro: "Cartões impressos que abrem cada material em 3D, RA e RV.", rotuloBotao: "Como funciona", oQue: "os cartões", lembrar: "labquim_rarv_ok",
-    blocos: [{ t: "🖨️ Imprimir", html: "<ul><li><b>Compacto</b>: foto + QR Code + passo a passo dos botões, 4 por folha A4. Leia o QR e toque em <b>📷 Câmera sobreposta</b>.</li><li><b>Grande</b>: QR Code + marcador de RA, 4 por folha.</li></ul>" },
+    blocos: [{ t: "🖨️ Imprimir", html: "<ul><li><b>Compacto</b>: foto + QR Code + passo a passo dos botões, 4 por folha A4. Leia o QR e toque em <b>📷 Câmera sobreposta</b>.</li><li><b>Grande</b>: QR Code + marcador de RA, 4 por folha.</li><li><b>⬇️ PNG</b> em cada cartão baixa só aquele cartão; <b>⬇️ Baixar todos</b> baixa um ZIP com as imagens dos cartões mostrados (300 dpi, tamanho real).</li></ul>" },
       { t: "📱 Usar", html: "<ul><li>Leia o QR Code com a câmera do celular.</li><li>Só o cartão <b>Grande</b> tem o quadrado preto: nele, toque em <b>🃏 Cartão impresso</b> e aponte a câmera para o quadrado.</li></ul>" }],
     botao: "Entendi! 🔳" },
   itens: ["Consegui abrir o material pelo QR Code.", "Reconheço o material pela forma em 3D."],
