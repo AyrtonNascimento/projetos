@@ -189,13 +189,15 @@
         <div class="ct-grid">
           <div class="pp-card" style="grid-column:auto"><h2>Onde nos encontrar</h2><p class="d">Canais deste projeto</p><ul class="ct-lista" id="lista"></ul></div>
           <div class="pp-card" style="grid-column:auto"><h2>Enviar mensagem</h2>
-            <p class="d">A mensagem abre no seu WhatsApp ou no seu e-mail, já escrita. Nada fica guardado neste site.</p>
+            <p class="d">A mensagem chega direto ao e-mail do professor responsável. Se quiser resposta, deixe o seu e-mail.</p>
             <form id="form" novalidate>
               <div class="cp"><label for="fNome">Seu nome</label><input id="fNome" autocomplete="name" maxlength="100" required></div>
               <div class="cp"><label for="fVinc">Você é</label><select id="fVinc"><option>Estudante</option><option>Professor(a)</option><option>Pesquisador(a)</option><option>Escola ou instituição</option><option>Outro</option></select></div>
               <div class="cp"><label for="fAss">Assunto</label><select id="fAss"><option>Usar o ${esc(P.nome)} em sala de aula</option><option>Dúvida sobre o jogo</option><option>Encontrei um erro</option><option>Sugestão de conteúdo ou melhoria</option><option>Acessibilidade</option><option>Outro assunto</option></select></div>
+              <div class="cp"><label for="fMail">Seu e-mail (para receber a resposta)</label><input id="fMail" type="email" autocomplete="email" maxlength="120" placeholder="opcional"></div>
+              <div class="cp" style="position:absolute;left:-9999px" aria-hidden="true"><label for="fSite">Não preencha</label><input id="fSite" tabindex="-1" autocomplete="off"></div>
               <div class="cp"><label for="fMsg">Mensagem</label><textarea id="fMsg" maxlength="1500" required></textarea></div>
-              <div class="acoes"><button class="pp-bt pri" type="button" id="bZap">💬 Enviar pelo WhatsApp</button><button class="pp-bt" type="button" id="bMail">✉️ Enviar por e-mail</button></div>
+              <div class="acoes"><button class="pp-bt pri" type="button" id="bEnviar">📨 Enviar mensagem</button><button class="pp-bt" type="button" id="bZap">💬 Enviar pelo WhatsApp</button></div>
               <p class="pp-nota" id="nota" role="status" aria-live="polite"></p>
             </form></div>
         </div>
@@ -224,17 +226,31 @@
     $("#lista").innerHTML = ITENS.length ? ITENS.map(([ic, rot, val, href, cor]) => `<li class="ct-item" style="--k:${cor}"><span class="ic" aria-hidden="true">${ic}</span><div><small>${rot}</small>${
       href ? `<a href="${esc(href)}"${/^https?:/.test(href) ? ' target="_blank" rel="noopener"' : ""}>${esc(val)}${rot === "Endereço" ? " · ver no mapa" : ""}</a>` : `<b>${esc(val)}</b>`}</div></li>`).join("")
       : `<li class="pp-vazio">Os canais de contato do ${esc(P.nome)} ainda estão sendo cadastrados. Volte em breve!</li>`;
-    const bZap = $("#bZap"), bMail = $("#bMail"), nota = $("#nota");
+    const bZap = $("#bZap"), bEnviar = $("#bEnviar"), nota = $("#nota");
     if (!zapNum) { bZap.disabled = true; bZap.title = "WhatsApp ainda não cadastrado"; }
-    if (!C.email) { bMail.disabled = true; bMail.title = "E-mail ainda não cadastrado"; }
-    if (!zapNum && !C.email) nota.textContent = "O envio de mensagens abre quando o WhatsApp ou o e-mail do projeto for cadastrado.";
+    if (!zapNum) bZap.hidden = true;
     const texto = () => {
       const nome = $("#fNome").value.trim(), msg = $("#fMsg").value.trim();
       if (!nome || !msg) { nota.textContent = "Preencha seu nome e a mensagem."; (nome ? $("#fMsg") : $("#fNome")).focus(); return null; }
       return { assunto: `[${P.nome}] ${$("#fAss").value}`, corpo: `Olá, equipe do ${P.nome}! Sou ${nome} (${$("#fVinc").value}).\nAssunto: ${$("#fAss").value}\n\n${msg}` };
     };
     bZap.addEventListener("click", () => { const t = texto(); if (!t) return; window.open("https://wa.me/" + zapNum + "?text=" + encodeURIComponent(t.corpo), "_blank", "noopener"); nota.textContent = "Abrimos o WhatsApp com a mensagem pronta. É só enviar."; });
-    bMail.addEventListener("click", () => { const t = texto(); if (!t) return; location.href = "mailto:" + C.email + "?subject=" + encodeURIComponent(t.assunto) + "&body=" + encodeURIComponent(t.corpo); nota.textContent = "Abrimos o seu e-mail com a mensagem pronta."; });
+    bEnviar.addEventListener("click", async () => {
+      const t = texto(); if (!t) return;
+      const email = $("#fMail").value.trim();
+      if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { nota.textContent = "O e-mail para resposta não parece válido."; $("#fMail").focus(); return; }
+      bEnviar.disabled = true; nota.textContent = "Enviando…";
+      try {
+        const r = await fetch(new URL("api/projeto-contato.php", BASE).href, { method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ p: P.p, nome: $("#fNome").value.trim(), vinculo: $("#fVinc").value, assunto: $("#fAss").value,
+            mensagem: $("#fMsg").value.trim(), email, pagina: location.href, site: $("#fSite").value }) });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok || j.success !== "true") throw new Error(j.message || "Não foi possível enviar agora (erro " + r.status + ").");
+        nota.textContent = "✅ Mensagem enviada! " + (email ? "A resposta chega no e-mail que você informou." : "Obrigado pelo contato.");
+        $("#fMsg").value = "";
+      } catch (err) { nota.textContent = "⚠️ " + (err.message === "Failed to fetch" ? "Sem conexão com o servidor. Tente de novo." : err.message); }
+      finally { bEnviar.disabled = false; }
+    });
   }
 
   const iniciar = () => (TIPO === "acessos" ? acessos() : contato());

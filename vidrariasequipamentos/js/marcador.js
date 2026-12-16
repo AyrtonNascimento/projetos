@@ -8,8 +8,8 @@
    cresce no fim: não reordene, ou os cartões já impressos passam a mostrar outro material.
    ========================================================= */
 import * as THREE from "three";
-import { construir, medidaTxt } from "./modelos3d.js?v=20261216a";
-import { luzes, placaLogo } from "./visor3d.js?v=20261216a";
+import { construir, medidaTxt } from "./modelos3d.js?v=20261216c";
+import { luzes, placaLogo } from "./visor3d.js?v=20261216c";
 import qrcode from "../lib/qrcode/qrcode.js";
 
 const ACERVO = () => window.LABQUIM_ACERVO;
@@ -78,8 +78,8 @@ export async function desenharCartaoRA(m, { logo } = {}){
   c.textAlign = "left"; c.fillStyle = COR.tinta;
   const tx = x0 + 31;
   c.font = `800 3px ${FC}`; c.fillText("COMO VER EM 3D, RA E RV", tx, ry + 2.2);
-  c.font = `600 2.6px ${FC}`; c.fillStyle = COR.tinta2;
-  ["1. Leia o QR Code: abre este material", "   em 3D, RA (na mesa) e RV (óculos).", "2. Ou toque em “Cartão impresso” e", "   aponte a câmera para o quadrado:", "   o material aparece em cima dele.", "3. Gire e incline o cartão."].forEach((l, i) => c.fillText(l, tx, ry + 6.2 + i * 3));
+  c.font = `600 2.35px ${FC}`; c.fillStyle = COR.tinta2;
+  ["1. Leia o QR Code e, na página, toque em", "   “Câmera sobreposta”, “RA com rastreamento”", "   ou “Óculos VR Box” (realidade virtual).", "2. Para ver EM CIMA deste cartão: toque em", "   “Cartão impresso” e aponte para o quadrado.", "3. Gire e incline o cartão."].forEach((l, i) => c.fillText(l, tx, ry + 6.2 + i * 3));
   c.fillStyle = COR.coral; c.fillRect(tx, ry + 24, 1, 3.2);
   c.fillStyle = COR.tinta; c.font = `800 2.7px ${FC}`; c.fillText(`Cartão nº ${marcadorDe(m.id) + 1} · aquece: ${m.aquece}`, tx + 2.2, ry + 26.6);
   c.strokeStyle = "#9aa1b5"; c.lineWidth = 0.2; c.setLineDash([1.2, 1.2]); c.strokeRect(0.3, 0.3, LARG - 0.6, ALT - 0.6);

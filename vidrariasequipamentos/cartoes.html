@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="rarv.css?v=20261216a">
+<link rel="stylesheet" href="rarv.css?v=20261216c">
 <script type="importmap">{ "imports": { "three": "./lib/three/three.module.min.js" } }</script>
 </head>
 <body class="rp">
@@ -29,7 +29,7 @@
   <section class="rp-painel ct-ctrl">
     <label class="rp-sel">Tipo de cartão
       <select id="tipo">
-        <option value="qr">Compacto: foto + QR Code (9 por folha)</option>
+        <option value="qr">Compacto: foto + QR Code + passo a passo (4 por folha A4)</option>
         <option value="ra">Grande: QR Code + marcador de RA (4 por folha)</option>
       </select></label>
     <label class="rp-sel">Materiais <select id="cat"></select></label>
@@ -44,9 +44,9 @@
 <script src="../contador.js?v=2" defer></script>
 <script src="../auth.js?v=12"></script>
 <script src="geptec-kit.js?v=20261216p"></script>
-<script src="acervo.js?v=20261216a"></script>
+<script src="acervo.js?v=20261216c"></script>
 <script type="module">
-import { qrSvg, enderecoMaterial, marcadorDe, desenharCartaoRA, imprimirImagens, carregarImg } from "./js/marcador.js?v=20261216a";
+import { qrSvg, enderecoMaterial, marcadorDe, desenharCartaoRA, imprimirImagens, carregarImg } from "./js/marcador.js?v=20261216c";
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const ACERVO = window.LABQUIM_ACERVO, CATS = window.LABQUIM_CATS;
@@ -64,12 +64,21 @@ async function gerar(){
   pngs.forEach(u => URL.revokeObjectURL(u)); pngs = [];
   const L = lista();
   if ($("#tipo").value === "qr") {
-    $("#saida").innerHTML = `<div class="qc-grade">${L.map(m => `<div class="qc" style="--c:${CATS[m.categoria].cor}">
-      <img class="ft" src="${encodeURI(m.imagem)}" alt="" loading="lazy">
-      <b>${esc(m.nome)}</b><small>${esc(m.categoria)}</small>
-      ${qrSvg(enderecoMaterial(m.id), 118)}
-      <span class="n">Leia e veja em 3D · RA · RV · nº ${marcadorDe(m.id) + 1}</span></div>`).join("")}</div>`;
-    $("#prog").textContent = `${L.length} cartões. Na impressão, deixe “gráficos de fundo” ligado para sair a cor da categoria.`;
+    const cartao = m => `<div class="qc" style="--c:${CATS[m.categoria].cor}">
+      <div class="qc-top"><img class="ft" src="${encodeURI(m.imagem)}" alt="" loading="lazy">
+        <div><b>${esc(m.nome)}</b><small>${esc(m.categoria)}</small><span class="n">Cartão nº ${marcadorDe(m.id) + 1}</span></div></div>
+      <div class="qc-meio">${qrSvg(enderecoMaterial(m.id), 150)}
+        <ol class="qc-passos"><li><b>Leia o QR Code</b> com a câmera do celular.</li>
+          <li>Na página que abrir, toque em <span class="bt">📷 Câmera sobreposta</span>: o material aparece sobre a imagem da câmera.</li></ol></div>
+      <div class="qc-outros"><b>Outros botões da mesma página</b><ul>
+        <li><span class="bt">📱 RA com rastreamento</span> o material fica parado na mesa (Android)</li>
+        <li><span class="bt">🍎 RA no iPhone/iPad</span> realidade aumentada no iPhone</li>
+        <li><span class="bt">🥽 Óculos VR Box / Cardboard</span> realidade virtual com óculos</li>
+        <li><span class="bt">🧊 3D na tela</span> girar e aproximar com o dedo</li></ul>
+        <p class="qc-obs">⚠️ <b>🃏 Cartão impresso</b> não funciona com este cartão: ele precisa do quadrado preto do cartão <b>Grande</b>.</p></div></div>`;
+    const folhas = []; for (let i = 0; i < L.length; i += 4) folhas.push(L.slice(i, i + 4));
+    $("#saida").innerHTML = folhas.map(f => `<div class="qc-grade">${f.map(cartao).join("")}</div>`).join("");
+    $("#prog").textContent = `${L.length} cartões, 4 por folha A4 (${folhas.length} folhas). Imprima em 100% e deixe “gráficos de fundo” ligado para sair a cor da categoria.`;
     return;
   }
   $("#saida").innerHTML = `<div class="ct-grade" id="ctg"></div>`;
@@ -98,8 +107,8 @@ if (window.GEPTEC) GEPTEC.init({
   cor: "#0E9F8E", corTexto: "#fff", corTitulo: "#0A7D70", corSuave: "#F6F3EC",
   fonte: "'Plus Jakarta Sans','Segoe UI',system-ui,sans-serif", fonteTitulo: "'Bricolage Grotesque','Segoe UI',system-ui,sans-serif",
   regras: { titulo: "🔳 Cartões QR do LABQUIM", intro: "Cartões impressos que abrem cada material em 3D, RA e RV.", rotuloBotao: "Como funciona", oQue: "os cartões", lembrar: "labquim_rarv_ok",
-    blocos: [{ t: "🖨️ Imprimir", html: "<ul><li><b>Compacto</b>: foto + QR Code, 9 por folha.</li><li><b>Grande</b>: QR Code + marcador de RA, 4 por folha.</li></ul>" },
-      { t: "📱 Usar", html: "<ul><li>Leia o QR Code com a câmera do celular.</li><li>No cartão grande, use “Cartão impresso” e aponte para o quadrado preto.</li></ul>" }],
+    blocos: [{ t: "🖨️ Imprimir", html: "<ul><li><b>Compacto</b>: foto + QR Code + passo a passo dos botões, 4 por folha A4. Leia o QR e toque em <b>📷 Câmera sobreposta</b>.</li><li><b>Grande</b>: QR Code + marcador de RA, 4 por folha.</li></ul>" },
+      { t: "📱 Usar", html: "<ul><li>Leia o QR Code com a câmera do celular.</li><li>Só o cartão <b>Grande</b> tem o quadrado preto: nele, toque em <b>🃏 Cartão impresso</b> e aponte a câmera para o quadrado.</li></ul>" }],
     botao: "Entendi! 🔳" },
   itens: ["Consegui abrir o material pelo QR Code.", "Reconheço o material pela forma em 3D."],
   perguntaAprendi: "Como foi usar os cartões?", semDados: () => "", stats: () => [], detalhe: () => "Cartões QR", respostas: () => []
