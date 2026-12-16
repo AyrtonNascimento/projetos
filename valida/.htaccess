@@ -1,0 +1,6 @@
+# GEPTEC Valida: páginas conferidas a cada visita; os outros arquivos trocam de endereço pela versão em carregar.js
+<IfModule mod_headers.c>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
