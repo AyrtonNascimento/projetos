@@ -80,6 +80,9 @@ main.gv-w{outline:0;min-height:50vh}
 #gvDica{position:fixed;z-index:2147483000;background:#14213d;color:#fff;border-radius:9px;padding:7px 11px;font:700 .84rem/1.35 'Nunito',sans-serif;max-width:min(320px,90vw);pointer-events:none}
 .gv-ir{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}#gv .gv-ir a{background:#fff;border:1.5px solid var(--gv-linha);border-radius:999px;padding:6px 13px;text-decoration:none;font-size:.88rem;font-weight:800}
 
+/* salvar em imagem (foto.js) */
+.gv-foto-l{display:flex;justify-content:flex-end;margin-top:12px}.gv-ev .gv-foto-l{margin:8px 14px 0}.gv-kpis+.gv-foto-l{margin:-4px 0 14px}.gv-foto-b{display:flex;justify-content:flex-end;align-items:center;gap:6px 12px;flex-wrap:wrap;margin:0 0 12px}
+
 /* formulários da equipe */
 .gv-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.gv-form .l{grid-column:1/-1}
 .gv-cp{display:block;min-width:0}.gv-cp>span{display:block;font-weight:800;font-size:.87rem;margin-bottom:3px}.gv-cp small{display:block;color:var(--gv-suave);font-size:.82rem}
