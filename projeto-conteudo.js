@@ -4,6 +4,7 @@
      · data-tx="chave"  → o texto do elemento pode ser trocado (aceita **negrito** e _itálico_)
      · data-bt="chave"  → o botão pode ficar ativo, desativado (apagado, não clica) ou oculto
      · listas           → PROJ_CONTEUDO.lista("nome", padrao) devolve a lista editada ou a original
+   Partes desenhadas depois pelo JavaScript também recebem as edições (MutationObserver).
    Quando chega a versão do servidor, dispara o evento "projeto:conteudo" para o jogo redesenhar.
    ========================================================= */
 (function(){
@@ -30,6 +31,7 @@
       el.innerHTML = typeof v === "string" && v.trim() ? formatar(v) : el.dataset.txOrig;
     });
     document.querySelectorAll("[data-bt]").forEach(el => {
+      el.dataset.btVisto = "1";
       const v = bt[el.dataset.bt];
       el.classList.toggle("bt-off", v === "off");
       if (v === "off") { el.setAttribute("aria-disabled", "true"); el.tabIndex = -1; el.title = "Desativado pelo professor"; }
@@ -49,6 +51,13 @@
   };
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", aplicar); else aplicar();
+  // páginas que desenham partes com JavaScript (ex.: GeoMol): aplica também no que aparecer depois
+  let agendado = false;
+  new MutationObserver(() => {
+    if (agendado) return; agendado = true;
+    requestAnimationFrame(() => { agendado = false;
+      if (document.querySelector("[data-tx]:not([data-tx-orig]),[data-bt]:not([data-bt-visto])")) aplicar(); });
+  }).observe(document.documentElement, { childList: true, subtree: true });
   fetch(API, { cache: "no-store" }).then(r => r.ok ? r.json() : null).then(j => {
     if (!j || String(j.success) !== "true") return;
     const novo = Array.isArray(j.dados) ? {} : (j.dados || {});

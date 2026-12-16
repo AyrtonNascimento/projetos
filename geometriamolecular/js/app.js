@@ -5,6 +5,7 @@
    ========================================================= */
 import { $, $$, esc, api, msgErro, toast, NIVEIS, dialogo } from "./util.js";
 import { G, nivelDe, CAPITULOS } from "./gamificacao.js";
+import { TEXTOS_INICIO, CARTOES_INICIO } from "./textos-inicio.js?v=1";
 
 const VERSAO_DADOS = "20261210a";
 const main = $("#conteudo");
@@ -117,6 +118,10 @@ async function rotear(){
 }
 
 /* ---------- início ---------- */
+/* textos e cartões do início: originais em textos-inicio.js; o administrador edita pelo editar.html (data-tx / data-bt) */
+const TX = Object.fromEntries(TEXTOS_INICIO.map(t => [t.k, t.html]));
+const cartao = c => `<a class="amb${c.cls ? " " + c.cls : ""}" href="${c.href}" data-bt="amb-${c.k}"><span class="amb-ic" aria-hidden="true">${c.ic}</span><h3 data-tx="amb-${c.k}-titulo">${esc(c.titulo)}</h3>
+  <p>${c.contagem ? D.moleculas.length + " " : ""}<span data-tx="amb-${c.k}-texto">${esc(c.texto)}</span></p>${c.ir ? `<span class="amb-ir">${esc(c.ir)}</span>` : ""}</a>`;
 function montarInicio(el){
   const nome = S.perfil ? S.perfil.nome.split(" ")[0] : "";
   const desenhar = () => {
@@ -130,30 +135,15 @@ function montarInicio(el){
     <section class="heroi">
       <div class="heroi-txt">
         <p class="sobre-t">${nome ? `Olá, ${esc(nome)}!` : "Bem-vindo(a)!"} · ${esc(NIVEIS[S.nivel])}</p>
-        <h1>GeoMol Quest <small class="h1-sub">Missão Atlas Molecular</small></h1>
-        <p class="lead">Uma tempestade de elétrons embaralhou o <b>Atlas Molecular</b>. Para restaurá-lo, você vai <b>ver</b> as moléculas no seu espaço,
-          <b>montar</b> estruturas átomo por átomo e <b>provar</b> o que aprendeu. Tudo com o modelo VSEPR: os pares de elétrons se repelem e decidem a forma.</p>
+        <h1>GeoMol Quest <small class="h1-sub" data-tx="ini-sub">${TX["ini-sub"]}</small></h1>
+        <p class="lead" data-tx="ini-lead">${TX["ini-lead"]}</p>
       </div>
       <div class="heroi-cap">${capHtml}</div>
     </section>
 
-    <h2 class="secao-t">Escolha um ambiente</h2>
-    <div class="ambientes">
-      <a class="amb amb-ra" href="#/ra"><span class="amb-ic" aria-hidden="true">🕶️</span><h3>Realidade Aumentada</h3>
-        <p>Coloque moléculas em 3D sobre a mesa, gire, aproxime e veja pares isolados e ângulos.</p><span class="amb-ir">Abrir RA →</span></a>
-      <a class="amb amb-con" href="#/construtor"><span class="amb-ic" aria-hidden="true">🏗️</span><h3>Construção de moléculas</h3>
-        <p>Escolha átomos na tabela periódica, faça ligações e descubra a geometria com validação científica.</p><span class="amb-ir">Construir →</span></a>
-      <a class="amb amb-quiz" href="#/arena"><span class="amb-ic" aria-hidden="true">🎯</span><h3>Arena Quiz</h3>
-        <p>Questões com explicação de cada alternativa, modo individual ou em grupo, e autoavaliação no fim.</p><span class="amb-ir">Jogar →</span></a>
-    </div>
-    <div class="ambientes mini">
-      <a class="amb" href="#/laboratorio"><span class="amb-ic" aria-hidden="true">🧪</span><h3>Laboratório 3D</h3><p>${D.moleculas.length} moléculas e íons com Lewis, AXE, ângulos e polaridade.</p></a>
-      <a class="amb" href="#/biblioteca"><span class="amb-ic" aria-hidden="true">📐</span><h3>Biblioteca de geometrias</h3><p>As 12 formas, comparadas lado a lado.</p></a>
-      <a class="amb" href="#/salas"><span class="amb-ic" aria-hidden="true">👥</span><h3>Salas ao vivo</h3><p>Entre com o código da sala ou, se for professor(a), seja o host.</p></a>
-      <a class="amb" href="#/rv"><span class="amb-ic" aria-hidden="true">🥽</span><h3>Realidade Virtual</h3><p>Veja a molécula ao seu redor com óculos VR Box ou Cardboard.</p></a>
-      <a class="amb" href="#/cartoes-ra"><span class="amb-ic" aria-hidden="true">🃏</span><h3>Cartões de RA</h3><p>Aponte a câmera para o cartão impresso e a molécula 3D aparece em cima dele.</p></a>
-      <a class="amb" href="#/cartoes"><span class="amb-ic" aria-hidden="true">🔳</span><h3>Cartões com QR Code</h3><p>Imprima um cartão por molécula: o celular lê o código e abre em RA ou RV.</p></a>
-    </div>
+    <h2 class="secao-t" data-tx="ini-ambientes">${TX["ini-ambientes"]}</h2>
+    <div class="ambientes">${CARTOES_INICIO.filter(c => c.grande).map(cartao).join("")}</div>
+    <div class="ambientes mini">${CARTOES_INICIO.filter(c => !c.grande).map(cartao).join("")}</div>
 
     <div class="grade2">
       <section class="painel">
@@ -214,12 +204,30 @@ function montarSobre(el){
   </section>`;
 }
 
+/* ---------- edições do administrador (editar.html → api/projeto-conteudo.php?p=geomol) ----------
+   listas.questoes: questões novas ou editadas (mesmo id = substitui a original) · listas.questoes_ocultas: ids fora da Arena
+   listas.moleculas: { id, nome, cotidiano, detalhe } trocados em cada molécula */
+const ORIGINAIS = {};
+function aplicarEdicoes(){
+  const PC = window.PROJ_CONTEUDO; if (!PC) return;
+  const ed = PC.lista("questoes", []).filter(q => q && q.id && q.enunciado), ocultas = new Set(PC.lista("questoes_ocultas", []));
+  const porId = Object.fromEntries(ed.map(q => [q.id, q]));
+  D.questoes = [...ORIGINAIS.questoes.map(q => porId[q.id] ? { ...q, ...porId[q.id] } : q),
+    ...ed.filter(q => !ORIGINAIS.questoes.some(o => o.id === q.id))].filter(q => !ocultas.has(q.id));
+  const mols = Object.fromEntries(PC.lista("moleculas", []).filter(x => x && x.id).map(x => [x.id, x]));
+  D.moleculas.forEach(m => { const o = ORIGINAIS.moleculas.find(x => x.id === m.id), e = mols[m.id] || {};
+    ["nome", "cotidiano", "detalhe"].forEach(c => { m[c] = typeof e[c] === "string" && e[c].trim() ? e[c] : o[c]; }); });
+}
+
 /* ---------- partida ---------- */
 (async function iniciar(){
   try {
     const [m, g, e, q] = await Promise.all([json("moleculas"), json("geometrias"), json("elementos"), json("questoes")]);
     D.moleculas = m.moleculas; D.refs = m.referencias; D.fonte = m.fonte_principal; D.aviso = m.aviso;
     D.geometrias = g.geometrias; D.elementos = e.elementos; D.questoes = q.questoes; D.topicos = q.topicos;
+    ORIGINAIS.questoes = q.questoes; ORIGINAIS.moleculas = JSON.parse(JSON.stringify(m.moleculas.map(x => ({ id: x.id, nome: x.nome, cotidiano: x.cotidiano, detalhe: x.detalhe }))));
+    aplicarEdicoes();
+    document.addEventListener("projeto:conteudo", () => { aplicarEdicoes(); const r = location.hash.replace(/^#\/?/, "").split(/[/?]/)[0]; if (r === "" || r === "inicio" || r === "laboratorio") rotear(); });
   } catch (err) {
     main.innerHTML = `<section class="painel"><h1>Não foi possível carregar os dados</h1><p>${esc(err.message)}. Recarregue a página.</p></section>`;
     return;

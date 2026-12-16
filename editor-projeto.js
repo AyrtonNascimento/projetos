@@ -2,6 +2,7 @@
    GEPTEC · painel de edição de um projeto (só administrador) — base comum de <projeto>/editar.html
    EditorProjeto.iniciar({
      projeto: "labquim", nome: "LABQUIM", pagina: "index.html", painel: "labquim",
+     textos?: [{k, rot, html}], botoes?: [{k, rot, txt}]   (partes que a página desenha com JavaScript),
      abas: [ { id, rotulo, ajuda, desenhar(el, ctx), validar?(ctx) → "erro" | "" } ]   (abas próprias do jogo)
    })
    As abas "Textos" e "Botões" são montadas sozinhas, lendo os data-tx / data-bt da página do jogo.
@@ -92,8 +93,11 @@
     if (!rS.ok || String(jS.success) !== "true") throw new Error(jS.message || "o servidor não respondeu");
     const salvo = Array.isArray(jS.dados) ? {} : (jS.dados || {});
     const doc = new DOMParser().parseFromString(await rP.text(), "text/html");
-    const TEXTOS = [...doc.querySelectorAll("[data-tx]")].map(el => ({ k: el.dataset.tx, rot: el.dataset.rot || el.dataset.tx, orig: htmlParaMarca(el.innerHTML) }));
-    const BOTOES = [...doc.querySelectorAll("[data-bt]")].map(el => ({ k: el.dataset.bt, rot: el.dataset.rot || el.dataset.bt, txt: el.textContent.replace(/\s+/g, " ").trim() }));
+    // + os que a página desenha com JavaScript (cfg.textos: [{k, rot, html}] · cfg.botoes: [{k, rot, txt}])
+    const TEXTOS = [...(cfg.textos || []).map(t => ({ k: t.k, rot: t.rot, orig: htmlParaMarca(t.html) })),
+      ...[...doc.querySelectorAll("[data-tx]")].map(el => ({ k: el.dataset.tx, rot: el.dataset.rot || el.dataset.tx, orig: htmlParaMarca(el.innerHTML) }))];
+    const BOTOES = [...[...doc.querySelectorAll("[data-bt]")].map(el => ({ k: el.dataset.bt, rot: el.dataset.rot || el.dataset.bt, txt: el.textContent.replace(/\s+/g, " ").trim() })),
+      ...(cfg.botoes || [])];
 
     let dados = JSON.parse(JSON.stringify(salvo)), sujo = false;
     const ctx = {

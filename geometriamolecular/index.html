@@ -32,15 +32,15 @@
   </div>
   <nav class="abas" aria-label="Ambientes">
     <a href="#/inicio" data-r="inicio">🏠 <span>Início</span></a>
-    <a href="#/ra" data-r="ra">🕶️ <span>Realidade Aumentada</span></a>
-    <a href="#/rv" data-r="rv">🥽 <span>Realidade Virtual</span></a>
-    <a href="#/cartoes-ra" data-r="cartoes-ra">🃏 <span>Cartões</span></a>
-    <a href="#/laboratorio" data-r="laboratorio">🧪 <span>Laboratório 3D</span></a>
-    <a href="#/construtor" data-r="construtor">🏗️ <span>Construtor</span></a>
-    <a href="#/biblioteca" data-r="biblioteca">📐 <span>Geometrias</span></a>
-    <a href="#/arena" data-r="arena">🎯 <span>Arena Quiz</span></a>
-    <a href="#/salas" data-r="salas">👥 <span>Salas ao vivo</span></a>
-    <a href="#/estudante" data-r="estudante">🎒 <span>Meu espaço</span></a>
+    <a href="#/ra" data-r="ra" data-bt="aba-ra" data-rot="Aba Realidade Aumentada (topo)">🕶️ <span>Realidade Aumentada</span></a>
+    <a href="#/rv" data-r="rv" data-bt="aba-rv" data-rot="Aba Realidade Virtual (topo)">🥽 <span>Realidade Virtual</span></a>
+    <a href="#/cartoes-ra" data-r="cartoes-ra" data-bt="aba-cartoes-ra" data-rot="Aba Cartões (topo)">🃏 <span>Cartões</span></a>
+    <a href="#/laboratorio" data-r="laboratorio" data-bt="aba-laboratorio" data-rot="Aba Laboratório 3D (topo)">🧪 <span>Laboratório 3D</span></a>
+    <a href="#/construtor" data-r="construtor" data-bt="aba-construtor" data-rot="Aba Construtor (topo)">🏗️ <span>Construtor</span></a>
+    <a href="#/biblioteca" data-r="biblioteca" data-bt="aba-biblioteca" data-rot="Aba Geometrias (topo)">📐 <span>Geometrias</span></a>
+    <a href="#/arena" data-r="arena" data-bt="aba-arena" data-rot="Aba Arena Quiz (topo)">🎯 <span>Arena Quiz</span></a>
+    <a href="#/salas" data-r="salas" data-bt="aba-salas" data-rot="Aba Salas ao vivo (topo)">👥 <span>Salas ao vivo</span></a>
+    <a href="#/estudante" data-r="estudante" data-bt="aba-estudante" data-rot="Aba Meu espaço (topo)">🎒 <span>Meu espaço</span></a>
     <a href="#/professor" data-r="professor" id="abaProf" hidden>🧑‍🏫 <span>Professor</span></a>
   </nav>
 </header>
@@ -50,7 +50,7 @@
 </main>
 
 <footer class="rodape">
-  <p><b>GeoMol Quest</b> – Geometria Molecular em Realidade Aumentada · GEPTEC – IFAL Campus Batalha. Conteúdo químico baseado em Atkins &amp; Jones, <i>Princípios de Química</i>, cap. 3 (VSEPR),
+  <p><span data-tx="rodape" data-rot="Rodapé"><b>GeoMol Quest</b> – Geometria Molecular em Realidade Aumentada · GEPTEC – IFAL Campus Batalha.</span> Conteúdo químico baseado em Atkins &amp; Jones, <i>Princípios de Química</i>, cap. 3 (VSEPR),
     com ângulos e momentos de dipolo de referência (CRC Handbook, NIST). <a href="#/sobre">Sobre, privacidade e requisitos</a>.</p>
 </footer>
 
@@ -60,7 +60,8 @@
 <script src="../contador.js?v=1" defer></script>
 <script src="../compartilhar.js?v=1" defer></script>
 <script src="../graficos.js?v=2"></script>
-<script src="../auth.js?v=8"></script>
+<script src="../auth.js?v=10"></script>
+<script src="../projeto-conteudo.js?v=2" data-p="geomol"></script>
 <script src="geptec-kit.js?v=20261211b"></script>
 <script>
 GEPTEC.init({
@@ -96,6 +97,6 @@ GEPTEC.init({
   detalhe: () => (window.GM_DETALHE ? window.GM_DETALHE() : "")
 });
 </script>
-<script type="module" src="js/app.js?v=20261211c"></script>
+<script type="module" src="js/app.js?v=20261216a"></script>
 </body>
 </html>

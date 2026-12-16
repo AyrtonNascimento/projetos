@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>GeoMol Quest · Editar (administrador)</title>
+<link rel="icon" href="geptec-circulo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+.gq{padding:10px 0;border-top:1px solid var(--ep-line)}.gq:first-child{border-top:0}
+.gq-top{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.gq-top .ep-nome{flex:1 1 300px}
+.gq-top .ac{display:flex;gap:6px;flex-wrap:wrap}
+.gq.oculta .ep-nome{opacity:.5;text-decoration:line-through}
+.tag{display:inline-block;font-size:.72rem;font-weight:800;border-radius:999px;padding:1px 8px;margin:3px 4px 0 0;background:#eef2ff;color:#3b5bdb}
+.tag.v{background:#f3e8ff;color:#7c3aed}.tag.o{background:#fde2e2;color:#C62828}.tag.e{background:#FF8A00;color:#fff}.tag.c{background:#7c3aed;color:#fff}
+.gq-form{margin-top:12px;background:#f8faff;border:2px solid #dbe4ff;border-radius:14px;padding:14px}
+.gq-alt{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr) auto;gap:6px;align-items:center;margin-bottom:6px}
+.gq-alt input[type=radio]{width:20px;height:20px;accent-color:#16a34a}
+.gq-niv{display:flex;gap:14px;flex-wrap:wrap;font-weight:800}
+.gq-niv label{display:inline-flex;gap:6px;align-items:center;color:var(--ep-navy)!important;font-size:.9rem!important}
+.gq-niv input{width:auto!important}
+.gm-mol{display:flex;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--ep-line)}.gm-mol:first-child{border-top:0}
+.gm-mol .f{font-weight:900;min-width:64px;color:#3b5bdb}
+@media(max-width:640px){.gq-alt{grid-template-columns:auto minmax(0,1fr) auto}.gq-alt .por{grid-column:2/-1}}
+</style>
+</head>
+<body>
+<script src="../acessibilidade.js?v=2"></script>
+<script src="../auth.js?v=10"></script>
+<script src="../editor-projeto.js?v=2"></script>
+<script type="module">
+/* =========================================================
+   GeoMol Quest · painel de edição (só administrador)
+   Questões da Arena (criar, editar, ocultar), textos das moléculas, textos e botões da plataforma.
+   Tudo vai para api/projeto-conteudo.php?p=geomol no "Salvar alterações"; o app.js aplica ao carregar.
+   ========================================================= */
+import { EDITAVEIS_INICIO } from "./js/textos-inicio.js?v=1";
+const esc = EditorProjeto.esc;
+const json = async n => { const r = await fetch(`dados/${n}.json`); if (!r.ok) throw new Error("Não foi possível ler " + n); return r.json(); };
+const [QJ, MJ] = await Promise.all([json("questoes"), json("moleculas")]);
+const Q_ORIG = QJ.questoes, TOPICOS = QJ.topicos, MOLS = MJ.moleculas;
+const NIVEIS = { medio: "Ensino Médio", superior: "Ensino Superior" };
+const DIF = { 1: "Fácil", 2: "Média", 3: "Difícil" };
+const clone = o => JSON.parse(JSON.stringify(o));
+const L = (ctx, nome) => ((ctx.dados.listas || {})[nome] || []);
+const poeL = (ctx, nome, v) => { ctx.dados.listas = ctx.dados.listas || {}; if (v.length) ctx.dados.listas[nome] = v; else delete ctx.dados.listas[nome]; ctx.sujo(); };
+
+/* ---------- Questões ---------- */
+const filtro = { q: "", topico: "", ver: "" };
+let editando = null, rascunho = null;
+const abaQuestoes = {
+  id: "questoes", rotulo: "🎯 Questões",
+  ajuda: "Banco de questões da <b>Arena Quiz</b> e das atividades. Edite, crie ou <b>oculte</b> questões (a questão oculta sai da Arena; as originais nunca são apagadas). Clique em <b>Aplicar</b> na questão e depois em <b>💾 Salvar alterações</b>. As questões geradas automaticamente pelas moléculas não aparecem aqui.",
+  desenhar(el, ctx){
+    const ed = L(ctx, "questoes"), ocultas = new Set(L(ctx, "questoes_ocultas"));
+    const porId = Object.fromEntries(ed.map(q => [q.id, q]));
+    const todas = [...Q_ORIG.map(q => porId[q.id] ? { ...q, ...porId[q.id], _ed: true } : q), ...ed.filter(q => !Q_ORIG.some(o => o.id === q.id)).map(q => ({ ...q, _novo: true }))];
+    const visiveis = todas.filter(q => (!filtro.topico || q.topico === filtro.topico)
+      && (!filtro.q || (q.enunciado + " " + (q.contexto || "")).toLowerCase().includes(filtro.q.toLowerCase()))
+      && (!filtro.ver || (filtro.ver === "novas" && q._novo) || (filtro.ver === "editadas" && q._ed) || (filtro.ver === "ocultas" && ocultas.has(q.id))));
+    el.innerHTML = `<div class="ep-ferr"><input type="search" id="gqBusca" placeholder="Buscar no enunciado…" value="${esc(filtro.q)}" aria-label="Buscar questão">
+        <select id="gqTop" aria-label="Conteúdo"><option value="">Todos os conteúdos</option>${Object.entries(TOPICOS).map(([k, v]) => `<option value="${k}" ${k === filtro.topico ? "selected" : ""}>${esc(v)}</option>`).join("")}</select>
+        <select id="gqVer" aria-label="Mostrar"><option value="">Todas</option>${[["novas", "Criadas aqui"], ["editadas", "Editadas"], ["ocultas", "Ocultas"]].map(([k, v]) => `<option value="${k}" ${k === filtro.ver ? "selected" : ""}>${v}</option>`).join("")}</select>
+        <button type="button" class="ep-bt pri" data-nova>➕ Nova questão</button></div>
+      <p style="color:var(--ep-mut);font-weight:700;margin:0 0 8px">${visiveis.length} de ${todas.length} questões · ${todas.length - ocultas.size} na Arena</p>
+      <div class="ep-card">${editando === "__nova__" ? `<div class="gq">${form(rascunho, true)}</div>` : ""}
+      ${visiveis.map(q => `<div class="gq ${ocultas.has(q.id) ? "oculta" : ""}"><div class="gq-top"><span class="ep-nome">${esc(q.enunciado)}
+          <small>${q.tipo === "vf" ? `<span class="tag v">V ou F</span>` : `<span class="tag">Múltipla escolha</span>`}<span class="tag">${esc(TOPICOS[q.topico] || q.topico)}</span><span class="tag">${DIF[q.dificuldade] || ""}</span>${(q.nivel || []).map(n => `<span class="tag">${NIVEIS[n] || n}</span>`).join("")}${q._novo ? `<span class="tag c">criada</span>` : q._ed ? `<span class="tag e">editada</span>` : ""}${ocultas.has(q.id) ? `<span class="tag o">oculta</span>` : ""}</small></span>
+          <span class="ac"><button type="button" class="ep-bt mini" data-ed="${esc(q.id)}">✏️ Editar</button>
+            <button type="button" class="ep-bt mini" data-ocu="${esc(q.id)}">${ocultas.has(q.id) ? "👁️ Mostrar" : "🙈 Ocultar"}</button>
+            ${q._novo ? `<button type="button" class="ep-bt mini per" data-exc="${esc(q.id)}">🗑️ Excluir</button>` : ""}</span></div>
+          ${editando === q.id ? form(rascunho, false, q._ed && !q._novo) : ""}</div>`).join("") || `<p class="ep-vazio">Nenhuma questão encontrada.</p>`}</div>`;
+    const $ = s => el.querySelector(s);
+    $("#gqBusca").oninput = e => { filtro.q = e.target.value; const p = e.target.selectionStart; ctx.redesenhar(); const n = el.querySelector("#gqBusca"); n.focus(); n.setSelectionRange(p, p); };
+    $("#gqTop").onchange = e => { filtro.topico = e.target.value; ctx.redesenhar(); };
+    $("#gqVer").onchange = e => { filtro.ver = e.target.value; ctx.redesenhar(); };
+    el.oninput = e => { const x = e.target.closest("[data-f]"); if (x && rascunho) lerCampo(x); };
+    el.onchange = e => {
+      const x = e.target.closest("[data-f]"); if (!x || !rascunho) return; lerCampo(x);
+      if (x.dataset.f === "tipo") { if (rascunho.tipo === "vf") { rascunho.correta = true; delete rascunho.opcoes; delete rascunho.por_opcao; } else { rascunho.opcoes = ["", ""]; rascunho.correta = 0; rascunho.por_opcao = []; } ctx.redesenhar(); }
+    };
+    el.onclick = e => {
+      const t = e.target.closest("button"); if (!t) return;
+      if (t.hasAttribute("data-nova")) { editando = "__nova__"; rascunho = { id: "adm-" + Date.now().toString(36), tipo: "multipla", topico: Object.keys(TOPICOS)[0], dificuldade: 2, nivel: ["medio", "superior"], enunciado: "", contexto: "", opcoes: ["", "", "", ""], correta: 0, por_opcao: [], explicacao: "" }; return ctx.redesenhar(); }
+      if (t.dataset.ed) { if (editando === t.dataset.ed) { editando = null; return ctx.redesenhar(); } const q = todas.find(x => x.id === t.dataset.ed); editando = q.id; rascunho = clone(q); delete rascunho._ed; delete rascunho._novo; return ctx.redesenhar(); }
+      if (t.dataset.ocu) { const o = new Set(L(ctx, "questoes_ocultas")); o.has(t.dataset.ocu) ? o.delete(t.dataset.ocu) : o.add(t.dataset.ocu); poeL(ctx, "questoes_ocultas", [...o]); return ctx.redesenhar(); }
+      if (t.dataset.exc) { if (!confirm("Excluir esta questão criada aqui?")) return; poeL(ctx, "questoes", L(ctx, "questoes").filter(q => q.id !== t.dataset.exc)); poeL(ctx, "questoes_ocultas", L(ctx, "questoes_ocultas").filter(id => id !== t.dataset.exc)); return ctx.redesenhar(); }
+      if (t.hasAttribute("data-alt-mais")) { rascunho.opcoes.push(""); return ctx.redesenhar(); }
+      if (t.dataset.altTira != null) { const i = +t.dataset.altTira; rascunho.opcoes.splice(i, 1); (rascunho.por_opcao || []).splice(i, 1); if (rascunho.correta >= rascunho.opcoes.length || rascunho.correta === i) rascunho.correta = 0; else if (rascunho.correta > i) rascunho.correta--; return ctx.redesenhar(); }
+      if (t.hasAttribute("data-cancelar")) { editando = null; rascunho = null; return ctx.redesenhar(); }
+      if (t.hasAttribute("data-original")) { poeL(ctx, "questoes", L(ctx, "questoes").filter(q => q.id !== editando)); editando = null; rascunho = null; ctx.toast("Questão de volta ao original. Falta salvar."); return ctx.redesenhar(); }
+      if (t.hasAttribute("data-aplicar")) {
+        const q = rascunho, erro = !q.enunciado.trim() ? "Escreva o enunciado." : !(q.nivel || []).length ? "Marque pelo menos um nível de ensino."
+          : q.tipo === "multipla" && q.opcoes.filter(o => o.trim()).length < 2 ? "A questão precisa de pelo menos duas alternativas."
+          : q.tipo === "multipla" && !String(q.opcoes[q.correta] || "").trim() ? "A alternativa marcada como certa está vazia." : !q.explicacao.trim() ? "Escreva a explicação da resposta." : "";
+        if (erro) return ctx.toast("⚠️ " + erro);
+        if (q.tipo === "multipla") { // tira alternativas vazias mantendo a certa
+          const certa = q.opcoes[q.correta], por = q.por_opcao || [];
+          const ok = q.opcoes.map((o, i) => [o.trim(), por[i] || ""]).filter(([o]) => o);
+          q.opcoes = ok.map(x => x[0]); q.por_opcao = ok.map(x => x[1]); q.correta = q.opcoes.indexOf(certa.trim());
+          if (!q.por_opcao.some(Boolean)) delete q.por_opcao;
+        }
+        if (!q.contexto) delete q.contexto;
+        const outras = L(ctx, "questoes").filter(x => x.id !== q.id);
+        poeL(ctx, "questoes", [...outras, clone(q)]);
+        editando = null; rascunho = null; ctx.toast("Questão aplicada. Clique em 💾 Salvar alterações."); return ctx.redesenhar();
+      }
+    };
+  }
+};
+function lerCampo(x){
+  const f = x.dataset.f, q = rascunho;
+  if (f === "nivel") q.nivel = [...x.closest(".gq-niv").querySelectorAll("input:checked")].map(i => i.value);
+  else if (f === "dificuldade") q.dificuldade = +x.value;
+  else if (f === "correta") q.correta = q.tipo === "vf" ? x.value === "v" : +x.value;
+  else if (f === "alt") q.opcoes[+x.dataset.i] = x.value;
+  else if (f === "por") { q.por_opcao = q.por_opcao || []; q.por_opcao[+x.dataset.i] = x.value; }
+  else q[f] = x.value;
+}
+function form(q, nova, editadaOriginal){
+  const alt = q.tipo === "vf" ? `<div class="ep-cp f"><span class="rot">Resposta certa</span><div class="gq-niv">
+      <label><input type="radio" name="gqVF" data-f="correta" value="v" ${q.correta ? "checked" : ""}> Verdadeiro</label>
+      <label><input type="radio" name="gqVF" data-f="correta" value="f" ${!q.correta ? "checked" : ""}> Falso</label></div></div>`
+    : `<div class="ep-cp f"><span class="rot">Alternativas (marque a certa) · “por que está errada” é opcional</span>
+      ${q.opcoes.map((o, i) => `<div class="gq-alt"><input type="radio" name="gqC" data-f="correta" value="${i}" ${q.correta === i ? "checked" : ""} aria-label="Alternativa ${"ABCDE"[i]} é a certa">
+        <input data-f="alt" data-i="${i}" value="${esc(o)}" placeholder="Alternativa ${"ABCDE"[i]}" aria-label="Alternativa ${"ABCDE"[i]}">
+        <input class="por" data-f="por" data-i="${i}" value="${esc((q.por_opcao || [])[i] || "")}" placeholder="Por que está errada? (opcional)" aria-label="Explicação da alternativa ${"ABCDE"[i]}">
+        <button type="button" class="ep-bt mini per" data-alt-tira="${i}" ${q.opcoes.length <= 2 ? "disabled" : ""} aria-label="Tirar alternativa">✕</button></div>`).join("")}
+      ${q.opcoes.length < 5 ? `<button type="button" class="ep-bt mini" data-alt-mais>+ alternativa</button>` : ""}</div>`;
+  return `<div class="gq-form ep-cp"><b>${nova ? "➕ Nova questão" : "✏️ Editando a questão"}</b><div class="ep-grid" style="margin-top:8px">
+    <div class="ep-cp"><label>Tipo</label><select data-f="tipo"><option value="multipla" ${q.tipo !== "vf" ? "selected" : ""}>Múltipla escolha</option><option value="vf" ${q.tipo === "vf" ? "selected" : ""}>Verdadeiro ou falso</option></select></div>
+    <div class="ep-cp"><label>Conteúdo</label><select data-f="topico">${Object.entries(TOPICOS).map(([k, v]) => `<option value="${k}" ${k === q.topico ? "selected" : ""}>${esc(v)}</option>`).join("")}</select></div>
+    <div class="ep-cp"><label>Dificuldade</label><select data-f="dificuldade">${Object.entries(DIF).map(([k, v]) => `<option value="${k}" ${+k === q.dificuldade ? "selected" : ""}>${v}</option>`).join("")}</select></div>
+    <div class="ep-cp"><span class="rot">Nível de ensino</span><div class="gq-niv">${Object.entries(NIVEIS).map(([k, v]) => `<label><input type="checkbox" data-f="nivel" value="${k}" ${(q.nivel || []).includes(k) ? "checked" : ""}> ${v}</label>`).join("")}</div></div>
+    <div class="ep-cp f"><label>Contexto (opcional, aparece antes do enunciado)</label><textarea data-f="contexto">${esc(q.contexto || "")}</textarea></div>
+    <div class="ep-cp f"><label>Enunciado</label><textarea data-f="enunciado">${esc(q.enunciado)}</textarea></div>
+    ${alt}
+    <div class="ep-cp f"><label>Explicação (aparece depois da resposta)</label><textarea data-f="explicacao">${esc(q.explicacao || "")}</textarea></div></div>
+    <div class="ep-ferr" style="margin:12px 0 0"><button type="button" class="ep-bt pri" data-aplicar>✔ Aplicar</button><button type="button" class="ep-bt" data-cancelar>Cancelar</button>
+      ${editadaOriginal ? `<button type="button" class="ep-bt per" data-original>↩️ Voltar à original</button>` : ""}</div></div>`;
+}
+
+/* ---------- Moléculas ---------- */
+let molQ = "";
+const abaMoleculas = {
+  id: "moleculas", rotulo: "🧪 Moléculas",
+  ajuda: "Nome e textos de cada molécula no Laboratório 3D, na RA, na RV e nos cartões. A estrutura (átomos, ângulos, polaridade) vem dos dados científicos conferidos e não muda aqui. Depois clique em <b>💾 Salvar alterações</b>.",
+  desenhar(el, ctx){
+    const ed = Object.fromEntries(L(ctx, "moleculas").map(m => [m.id, m]));
+    const lista = MOLS.filter(m => !molQ || (m.nome + " " + m.formula).toLowerCase().includes(molQ.toLowerCase()));
+    el.innerHTML = `<div class="ep-ferr"><input type="search" id="gmBusca" placeholder="Buscar molécula…" value="${esc(molQ)}" aria-label="Buscar molécula"></div>
+      ${lista.map(m => { const e = ed[m.id] || {}; return `<details class="ep-card" data-m="${esc(m.id)}"><summary class="gm-mol" style="border:0;cursor:pointer"><span class="f">${esc(m.formula)}</span><span class="ep-nome">${esc(e.nome || m.nome)}${ed[m.id] ? `<span class="ep-mud">editada</span>` : ""}<small>${esc(m.geo_molecular.nome)} · ${esc(m.axe)}</small></span></summary>
+        <div class="ep-grid" style="margin-top:8px">
+          <div class="ep-cp f"><label>Nome</label><input data-c="nome" value="${esc(e.nome || m.nome)}"></div>
+          <div class="ep-cp f"><label>Por que essa forma?</label><textarea data-c="detalhe">${esc(e.detalhe || m.detalhe || "")}</textarea></div>
+          <div class="ep-cp f"><label>No dia a dia</label><textarea data-c="cotidiano">${esc(e.cotidiano || m.cotidiano || "")}</textarea></div></div>
+        ${ed[m.id] ? `<div class="ep-ferr" style="margin:10px 0 0"><button type="button" class="ep-bt mini per" data-orig="${esc(m.id)}">↩️ Voltar ao original</button></div>` : ""}</details>`; }).join("")}`;
+    el.querySelector("#gmBusca").oninput = e => { molQ = e.target.value; const p = e.target.selectionStart; ctx.redesenhar(); const n = el.querySelector("#gmBusca"); n.focus(); n.setSelectionRange(p, p); };
+    el.oninput = e => {
+      const x = e.target.closest("[data-c]"); if (!x) return;
+      const id = x.closest("[data-m]").dataset.m, m = MOLS.find(y => y.id === id);
+      const outras = L(ctx, "moleculas").filter(y => y.id !== id), atual = { ...(L(ctx, "moleculas").find(y => y.id === id) || { id }) };
+      const v = x.value.trim(); if (!v || v === (m[x.dataset.c] || "")) delete atual[x.dataset.c]; else atual[x.dataset.c] = v;
+      poeL(ctx, "moleculas", Object.keys(atual).length > 1 ? [...outras, atual] : outras);
+    };
+    el.onclick = e => { const b = e.target.closest("[data-orig]"); if (!b) return; poeL(ctx, "moleculas", L(ctx, "moleculas").filter(y => y.id !== b.dataset.orig)); ctx.redesenhar(); };
+  }
+};
+
+EditorProjeto.iniciar({ projeto: "geomol", nome: "GeoMol Quest", pagina: "index.html", painel: "geomol",
+  abas: [abaQuestoes, abaMoleculas], textos: EDITAVEIS_INICIO.textos, botoes: EDITAVEIS_INICIO.botoes });
+</script>
+</body>
+</html>
