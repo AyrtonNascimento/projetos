@@ -5,8 +5,8 @@
    ========================================================= */
 import * as THREE from "three";
 import { OrbitControls } from "../lib/three/addons/controls/OrbitControls.js";
-import { ambienteEstudio, sombrear, paraExportar } from "./base3d.js?v=20261216g";
-import { construir, medidaTxt } from "./modelos3d.js?v=20261216g";
+import { ambienteEstudio, sombrear, paraExportar } from "./base3d.js?v=20261216h";
+import { construir, medidaTxt } from "./modelos3d.js?v=20261216h";
 
 export function suporta3D(){
   try { const c = document.createElement("canvas"); return !!(window.WebGLRenderingContext && (c.getContext("webgl2") || c.getContext("webgl"))); }
@@ -22,10 +22,10 @@ export function luzes(cena, renderer){
   return d;
 }
 /* sombra projetada pela luz principal, ajustada ao tamanho do objeto */
-export function sombraReal(renderer, luz, tam, centro = new THREE.Vector3(0, tam.y / 2, 0)){
+export function sombraReal(renderer, luz, tam, centro = new THREE.Vector3(0, tam.y / 2, 0), dir = new THREE.Vector3(-0.55, 1.25, 0.75)){
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   const r = Math.hypot(tam.x, tam.y, tam.z) * 0.62, c = luz.shadow.camera;
-  luz.castShadow = true; luz.target.position.copy(centro); luz.position.copy(centro).add(new THREE.Vector3(-0.55, 1.25, 0.75).normalize().multiplyScalar(r * 3));
+  luz.castShadow = true; luz.target.position.copy(centro); luz.position.copy(centro).add(dir.clone().normalize().multiplyScalar(r * 3));
   c.left = c.bottom = -r; c.right = c.top = r; c.near = r; c.far = r * 5; c.updateProjectionMatrix();
   luz.shadow.mapSize.set(2048, 2048); luz.shadow.bias = -0.0004; luz.shadow.normalBias = r * 0.004; luz.shadow.radius = 5; luz.target.updateMatrixWorld();
 }
@@ -55,6 +55,16 @@ export function placaLogo(largura){
   const m = new THREE.Mesh(new THREE.PlaneGeometry(largura, largura * H / W), new THREE.MeshBasicMaterial({ map: tex, transparent: true, side: THREE.DoubleSide, toneMapped: false }));
   m.name = "logoGEPTEC";
   return m;
+}
+
+/* USDZ para o AR Quick Look (iPhone/iPad): metros, tamanho real × escala */
+export async function usdzDe(id, escala = 1){
+  const { USDZExporter } = await import("../lib/three/addons/exporters/USDZExporter.js");
+  const cena = new THREE.Scene(), g = construir(id);
+  if (g.userData.pronto) await g.userData.pronto;
+  paraExportar(g); g.scale.setScalar(escala); cena.add(g); cena.updateMatrixWorld(true);
+  const arr = await new USDZExporter().parseAsync(cena, { quickLookCompatible: true });
+  return new Blob([arr], { type: "model/vnd.usdz+zip" });
 }
 
 export class Visor {
@@ -108,14 +118,6 @@ export class Visor {
     this.controles.minDistance = dist * 0.3; this.controles.maxDistance = dist * 3;
     this.controles.update();
   }
-  /* USDZ para o AR Quick Look (iPhone/iPad): metros, tamanho real × escala */
-  async exportarUSDZ(escala = 1){
-    const { USDZExporter } = await import("../lib/three/addons/exporters/USDZExporter.js");
-    const cena = new THREE.Scene(), g = construir(this.id);
-    if (g.userData.pronto) await g.userData.pronto;
-    paraExportar(g); g.scale.setScalar(escala); cena.add(g); cena.updateMatrixWorld(true);
-    const arr = await new USDZExporter().parseAsync(cena, { quickLookCompatible: true });
-    return new Blob([arr], { type: "model/vnd.usdz+zip" });
-  }
+  exportarUSDZ(escala = 1){ return usdzDe(this.id, escala); }
   destruir(){ this.renderer.setAnimationLoop(null); this.ro.disconnect(); this.controles.dispose(); this.renderer.dispose(); this.renderer.domElement.remove(); }
 }

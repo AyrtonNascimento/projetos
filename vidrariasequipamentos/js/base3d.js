@@ -150,8 +150,8 @@ export function seteSeg(g, txt, x, y, h, cor, apagado = null){
   const D = { a: () => hz(x, y), g: () => hz(x, y + h / 2), d: () => hz(x, y + h), f: () => vt(x, y), b: () => vt(x + w, y), e: () => vt(x, y + h / 2), c: () => vt(x + w, y + h / 2) };
   for (const c of String(txt)) {
     if (/[.,:]/.test(c)) {
-      g.fillStyle = cor; const q = e * 0.62;
-      if (c === ":") { g.fillRect(x - w * 0.2, y + h * 0.28, q * 1.5, q * 1.5); g.fillRect(x - w * 0.2, y + h * 0.66, q * 1.5, q * 1.5); x += w * 0.2; }
+      g.fillStyle = cor; const q = e * 0.92;
+      if (c === ":") { g.fillRect(x - w * 0.2, y + h * 0.28, q, q); g.fillRect(x - w * 0.2, y + h * 0.66, q, q); x += w * 0.2; }
       else { g.beginPath(); g.arc(x - w * 0.31, y + h, q, 0, 2 * PI); g.fill(); }
       continue;
     }
@@ -225,7 +225,7 @@ export const leitura = padrao => OP.atual.leitura ? String(OP.atual.leitura).sli
 /* líquido dentro de um perfil, entre as alturas h0 e h1, com menisco na parede */
 export function liquido(pts, h1, cor, h0 = null, enc = null){
   if (OP.atual.cor !== undefined) cor = OP.atual.cor;
-  const ext = suavizar(pts), e = espessura(pts) * 1.15, base = h0 === null ? Math.min(...pts.map(p => p[1])) + e : h0;
+  const ext = suavizar(pts), e = espessura(pts) * 1.15, base = h0 === null ? Math.min(...pts.map(p => p[1])) + e * 2 : h0;   // acima do fundo interno do vidro, para as faces não brigarem
   const r = y => Math.max(enc ? raioEm(ext, y) * enc : raioEm(ext, y) - e, 0.0003), N = 40, prof = [[0, base]];
   for (let i = 0; i <= N; i++) { const y = base + (h1 - base) * i / N; prof.push([r(y), y]); }
   const R = r(h1), men = Math.min(0.0016, R * 0.25);

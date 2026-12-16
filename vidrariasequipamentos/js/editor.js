@@ -100,8 +100,8 @@
         ${imgCampo("img2d", "Imagem da aba Visão 2D", "desenho ou esquema")}
         ${TXT.slice(1).map(campo).join("")}
         ${sel("aquece", "Vai ao aquecimento?", OPC.aquece)}${sel("graduacao", "Tem graduação?", OPC.graduacao)}
-        <label class="tudo">Modelo 3D (RA, RV e visor 3D)${mud("modelo3d")} <small class="d">o "gerar pela imagem" usa a imagem da Visão 2D (ou a foto principal): de lado, com fundo branco ou transparente</small>
-          <select data-c="modelo3d">${MODELOS.filter(([v]) => v !== "original" || base).map(([v, t]) => `<option value="${v}" ${(m.modelo3d || "auto") === v ? "selected" : ""}>${t}</option>`).join("")}</select></label>
+        <label class="tudo">Modelo 3D (RA, RV e visor 3D)${mud("modelo3d")} <small class="d">o "gerar pela imagem" usa a imagem da Visão 2D (ou a foto principal): de lado, com fundo branco ou transparente. Para montar outro modelo: <a href="../3d/estudio.html" target="_blank" rel="noopener">🧊 Estúdio 3D</a></small>
+          <select data-c="modelo3d">${[...MODELOS, ...(/^estudio:/.test(m.modelo3d || "") ? [[m.modelo3d, "🧊 Feito no Estúdio 3D (cena " + m.modelo3d.slice(8) + ")"]] : [])].filter(([v]) => v !== "original" || base).map(([v, t]) => `<option value="${v}" ${(m.modelo3d || "auto") === v ? "selected" : ""}>${t}</option>`).join("")}</select></label>
         ${base ? "" : `<label>Altura real (cm) <small class="d">tamanho real 1:1 na RA e na RV</small><input type="number" min="1" max="300" data-alt value="${esc(m.altura_cm ?? 20)}"></label>`}
       </div>
       <div class="ed-pe"><button type="submit" class="ed-bt pri">💾 Salvar</button><button type="button" class="ed-bt" data-x="cancelar">Cancelar</button>

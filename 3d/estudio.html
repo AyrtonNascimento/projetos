@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Estúdio 3D · GEPTEC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/estudio.css?v=1">
+<script type="importmap">{ "imports": { "three": "../vidrariasequipamentos/lib/three/three.module.min.js" } }</script>
+</head>
+<body>
+<main id="app" class="es" data-aba="add" hidden>
+  <header class="es-topo">
+    <a class="es-marca" href="../admin/" title="Painel do administrador"><span aria-hidden="true">🧊</span><b>Estúdio 3D</b></a>
+    <label class="es-nome"><span class="so-leitor">Nome da cena</span><input id="nome" maxlength="120" placeholder="Nome da cena" autocomplete="off"></label>
+    <span class="es-estado" id="estado" role="status"></span>
+    <div class="es-acoes">
+      <button type="button" class="bt" id="bNova">Nova</button>
+      <button type="button" class="bt" id="bCenas">Minhas cenas</button>
+      <button type="button" class="bt pri" id="bSalvar">Salvar</button>
+    </div>
+  </header>
+
+  <section class="es-add" id="pAdd" aria-label="Adicionar à cena">
+    <div class="es-tipos" role="tablist" aria-label="Tipos de objeto" id="tipos"></div>
+    <div class="es-busca"><label class="so-leitor" for="busca">Procurar</label><input type="search" id="busca" placeholder="Procurar" autocomplete="off"></div>
+    <div class="es-lista" id="lista" role="tabpanel"></div>
+  </section>
+
+  <section class="es-palco" aria-label="Cena em 3D">
+    <div class="es-tela" id="tela"></div>
+    <div class="es-vazio" id="vazio">Escolha um item em <b>Adicionar</b> para começar.</div>
+    <div class="es-fer" role="toolbar" aria-label="Ferramentas">
+      <button type="button" data-f="translate" aria-pressed="true" title="Mover (M)">Mover</button>
+      <button type="button" data-f="rotate" aria-pressed="false" title="Girar (G)">Girar</button>
+      <button type="button" data-f="scale" aria-pressed="false" title="Tamanho (T)">Tamanho</button>
+      <i></i>
+      <button type="button" id="bDesf" title="Desfazer (Ctrl+Z)" aria-label="Desfazer">↶</button>
+      <button type="button" id="bRef" title="Refazer (Ctrl+Y)" aria-label="Refazer">↷</button>
+      <button type="button" id="bEnq" title="Enquadrar tudo">Enquadrar</button>
+    </div>
+    <div class="es-grav" id="grav" hidden><span class="pt" aria-hidden="true"></span><span id="gravT">0:00</span><button type="button" class="bt" id="bParar">Parar e salvar</button></div>
+  </section>
+
+  <nav class="es-abas" role="tablist" aria-label="Painéis">
+    <button type="button" role="tab" data-ir="add" class="so-cel">Adicionar</button>
+    <button type="button" role="tab" data-ir="obj">Objeto</button>
+    <button type="button" role="tab" data-ir="amb">Cena</button>
+    <button type="button" role="tab" data-ir="foto">Foto e vídeo</button>
+    <button type="button" role="tab" data-ir="pub">Publicar</button>
+  </nav>
+  <section class="es-prop" id="pProp" aria-label="Propriedades"></section>
+</main>
+<dialog id="dlg" class="es-dlg"></dialog>
+<div id="aviso" class="es-aviso" role="status" aria-live="polite"></div>
+<div id="trava" class="es-trava"><p>Entre com a conta de administrador para abrir o Estúdio 3D.</p><a class="bt" href="index.html">Ver os modelos publicados</a></div>
+
+<script src="../acessibilidade.js?v=2"></script>
+<script src="../auth.js?v=14"></script>
+<script src="../vidrariasequipamentos/acervo.js?v=20261216h"></script>
+<script type="module" src="js/estudio.js?v=1"></script>
+</body>
+</html>

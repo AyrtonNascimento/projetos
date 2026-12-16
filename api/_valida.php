@@ -353,7 +353,7 @@ function descobrirProjetos(PDO $pdo): void {
     $conhecidas = array_map('strtolower', $pdo->query("SELECT pasta FROM valida_produtos WHERE pasta <> ''")->fetchAll(PDO::FETCH_COLUMN));
     foreach (glob(dirname(__DIR__) . '/*/index.html') ?: [] as $arq) {
         $pasta = basename(dirname($arq));
-        if (in_array(strtolower($pasta), $conhecidas, true) || in_array(strtolower($pasta), ['geptec', 'admin', 'valida', 'aprovae'], true)) continue;
+        if (in_array(strtolower($pasta), $conhecidas, true) || in_array(strtolower($pasta), ['geptec', 'admin', 'valida', 'aprovae', '3d'], true)) continue;
         $html = (string)@file_get_contents($arq, false, null, 0, 400000);
         if (strpos($html, '../auth.js') === false) continue;
         $nome = preg_match('#<title>(.*?)</title>#is', $html, $m) ? texto(html_entity_decode($m[1], ENT_QUOTES | ENT_HTML5, 'UTF-8'), 160) : '';

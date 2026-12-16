@@ -118,6 +118,7 @@
         <a class="ep-bt" href="${esc(cfg.pagina)}" target="_blank" rel="noopener">Ver página ↗</a>
         <a class="ep-bt" href="${new URL("admin/projetos.html?p=" + (cfg.painel || cfg.projeto), BASE).href}">📊 Painel</a>
         <a class="ep-bt" href="${new URL("admin/gdd.html?p=" + (cfg.painel || cfg.projeto), BASE).href}">📘 GDD</a>
+        <a class="ep-bt" href="${new URL("3d/estudio.html?p=" + (cfg.painel || cfg.projeto), BASE).href}">🧊 Estúdio 3D</a>
         <button class="ep-bt pri" id="epSalvar" type="button">💾 Salvar alterações</button></div></header>
       <main class="ep-main"><nav class="ep-abas" role="tablist" aria-label="Partes do editor">${ABAS.map(a => `<button class="ep-aba" role="tab" data-aba="${a.id}">${esc(a.rotulo)}</button>`).join("")}</nav>
         <p class="ep-ajuda" id="epAjuda"></p><section id="epCorpo" role="tabpanel"></section></main>`;

@@ -16,7 +16,7 @@ function desenharCover(c, v, W, H){
   c.drawImage(v, (W - w) / 2, (H - h) / 2, w, h);
 }
 /* fundo: uma cor ou [centro, borda] (degradê radial) */
-function compor(c, { canvas, video, fundo }, marca){
+export function compor(c, { canvas, video, fundo }, marca){
   const W = c.canvas.width, H = c.canvas.height;
   c.fillStyle = Array.isArray(fundo) ? fundo[1] : fundo || "#F6F3EC"; c.fillRect(0, 0, W, H);
   // se a tela girar durante a gravação, a vista entra inteira, sem esticar
@@ -31,19 +31,19 @@ function compor(c, { canvas, video, fundo }, marca){
   c.lineWidth = Math.max(2, t / 5); c.strokeStyle = "rgba(0,0,0,.45)"; c.fillStyle = "#fff";
   c.strokeText(marca, W - t, H - t * 0.8); c.fillText(marca, W - t, H - t * 0.8);
 }
-function novoCanvas(canvas){
+export function novoCanvas(canvas){
   const cv = document.createElement("canvas");
   // tamanho par (exigência de vários codificadores de vídeo), no máximo 1920 px de largura
   const k = Math.min(1, 1920 / (canvas.width || 1));
   cv.width = Math.max(2, Math.round(canvas.width * k / 2) * 2); cv.height = Math.max(2, Math.round(canvas.height * k / 2) * 2);
   return cv;
 }
-function baixar(blob, nome){
+export function baixar(blob, nome){
   const u = URL.createObjectURL(blob), a = document.createElement("a"); a.href = u; a.download = nome;
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 8000);
 }
-const carimbo = () => { const d = new Date(), p = n => String(n).padStart(2, "0"); return `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}`; };
-const formato = () => ["video/mp4;codecs=avc1.42E01E", "video/mp4", "video/webm;codecs=vp9", "video/webm;codecs=vp8", "video/webm"]
+export const carimbo = () => { const d = new Date(), p = n => String(n).padStart(2, "0"); return `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}`; };
+export const formato = () => ["video/mp4;codecs=avc1.42E01E", "video/mp4", "video/webm;codecs=vp9", "video/webm;codecs=vp8", "video/webm"]
   .find(t => window.MediaRecorder && MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t)) || "";
 
 /* Põe os botões 📸 Foto e ⏺️ Gravar em `onde`. fonte() devolve { canvas, video?, fundo? };

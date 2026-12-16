@@ -6,8 +6,8 @@
    Material novo no acervo → novo construtor em CONSTRUTORES (mesmo id).
    ========================================================= */
 import * as THREE from "three";
-import { M, mat, std, mesh, curva, lathe, cil, caixa, esfera, anel, tubo, grupo, frasco, liquido, graduacao, OP } from "./base3d.js?v=20261216g";
-import * as EQ from "./equip3d.js?v=20261216g";
+import { M, mat, std, mesh, curva, lathe, cil, caixa, esfera, anel, tubo, grupo, frasco, liquido, graduacao, OP } from "./base3d.js?v=20261216h";
+import * as EQ from "./equip3d.js?v=20261216h";
 
 const PI = Math.PI;
 const V3 = THREE.Vector3;
@@ -415,12 +415,12 @@ function montarRecorte(a, h, camadas){
   if (camadas === 1) { const base = cil(w * 0.4, w * 0.44, h * 0.03, M.ferro()); g.add(base); g.children[0].position.y += h * 0.03; }
   return g;
 }
-function modeloDaImagem(m, modo){
-  const h = Math.min(3, Math.max(0.02, (+m.altura_cm || 20) / 100));
+const modeloDaImagem = (m, modo) => daImagem(new URL(encodeURI(m.img2d || m.imagem || "sem-foto.svg"), location.href).href, modo, Math.min(3, Math.max(0.02, (+m.altura_cm || 20) / 100)));
+/* imagem -> peça 3D de altura h (m): "revolucao" | "recorte" | "placa". Fica pronta em userData.pronto */
+export function daImagem(url, modo, h){
   const g = grupo(), prov = mesh(new THREE.BoxGeometry(h * 0.6, h, h * 0.6), new THREE.MeshBasicMaterial({ visible: false }));
   prov.position.y = h / 2; g.add(prov);
-  const src = m.img2d || m.imagem || "sem-foto.svg";
-  g.userData.pronto = analisarImagem(new URL(encodeURI(src), location.href).href).then(a => {
+  g.userData.pronto = analisarImagem(url).then(a => {
     const feito = modo === "revolucao" ? montarRevolucao(a, h) : montarRecorte(a, h, modo === "placa" ? 1 : 9);
     const final = feito || montarRecorte(a, h, 9);
     g.remove(prov); g.add(final);
@@ -436,7 +436,7 @@ export function peca(id, op = {}){
 function modeloDoEstudio(m){
   const h = Math.min(3, Math.max(0.02, (+m.altura_cm || 20) / 100)), g = grupo(), prov = mesh(new THREE.BoxGeometry(h * 0.6, h, h * 0.6), new THREE.MeshBasicMaterial({ visible: false }));
   prov.position.y = h / 2; g.add(prov);
-  g.userData.pronto = import("../../3d/js/cena.js?v=20261216g").then(c => c.carregarCena(+m.modelo3d.split(":")[1])).catch(() => CONSTRUTORES[m.id] ? peca(m.id) : null)
+  g.userData.pronto = import("../../3d/js/cena.js?v=20261216h").then(c => c.carregarCena(+m.modelo3d.split(":")[1])).catch(() => CONSTRUTORES[m.id] ? peca(m.id) : null)
     .then(o => { if (o) { g.remove(prov); g.add(o); } });
   return g;
 }

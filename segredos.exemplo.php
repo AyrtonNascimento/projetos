@@ -20,4 +20,8 @@ return [
 
     // Endereço público dos jogos (vai no link de "esqueci minha senha")
     'SITE_URL' => 'https://institutoidv.org/geptec',
+
+    // Opcional · Estúdio 3D: transforma uma foto em modelo 3D por IA (https://www.meshy.ai, plano pago).
+    // Sem a chave, o resto do Estúdio funciona normalmente.
+    // 'MESHY_CHAVE' => 'msy_...',
 ];

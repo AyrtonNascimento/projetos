@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modelos 3D, RA e RV · GEPTEC</title>
+<meta name="description" content="Modelos 3D do GEPTEC/IFAL Campus Batalha para ver na tela, em Realidade Aumentada e em Realidade Virtual.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../vidrariasequipamentos/rarv.css?v=20261216h">
+<link rel="stylesheet" href="css/ver.css?v=1">
+<script type="importmap">{ "imports": { "three": "../vidrariasequipamentos/lib/three/three.module.min.js" } }</script>
+</head>
+<body class="rp">
+<header class="rp-top"><div class="rp-top-in">
+  <a class="rp-marca" href="index.html" id="marca"><span aria-hidden="true">🧊</span> Modelos 3D</a>
+  <nav class="rp-nav" aria-label="Seções"><a href="../geptec/" id="volta">GEPTEC</a><a href="estudio.html" id="lkEst" hidden>Estúdio 3D</a></nav>
+</div></header>
+<main class="rp-main">
+  <div class="rp-tit"><h1 id="tit">Modelos 3D, RA e RV</h1><p id="sub"></p></div>
+  <section id="galeria" class="gal" aria-label="Modelos" hidden></section>
+  <div class="rp-grade" id="ver" hidden>
+    <section>
+      <div class="palco" id="palco"><video id="video" playsinline muted hidden></video><div class="visor" id="visor"></div><span class="selo-cam" id="seloCam" hidden>CÂMERA SOBREPOSTA · sem rastreamento</span></div>
+      <p class="med" id="med"></p>
+    </section>
+    <section class="rp-painel">
+      <div class="rp-modos" style="margin-top:0">
+        <h3 style="margin-top:0">Realidade Aumentada</h3>
+        <button type="button" class="modo ra" id="mXR" disabled><b>RA com rastreamento</b><small id="tXR">Verificando o aparelho…</small></button>
+        <button type="button" class="modo ra" id="mQL" hidden><b>RA no iPhone ou iPad</b><small id="tQL">Abre no AR Quick Look (Safari), em tamanho real.</small></button>
+        <button type="button" class="modo ra" id="mCam"><b>Câmera sobreposta</b><small>O modelo aparece sobre a câmera, sem ficar preso à mesa. Funciona em quase todo celular.</small></button>
+        <h3>Realidade Virtual</h3>
+        <button type="button" class="modo rv" id="mBox"><b>Óculos VR Box ou Cardboard</b><small>Tela dividida e giroscópio. Troque de modelo só com o olhar.</small></button>
+        <button type="button" class="modo rv" id="mVR" hidden><b>Visor de RV</b><small>Para Quest, Pico e outros visores com navegador.</small></button>
+        <button type="button" class="modo rv" id="mTela"><b>Bancada em tela inteira</b><small>Sem óculos: mova o celular ou arraste o dedo.</small></button>
+      </div>
+      <div class="rp-qr"><span id="qr"></span><p class="dica" style="margin:0">Leia com o celular para abrir este modelo em RA e RV.</p></div>
+    </section>
+  </div>
+</main>
+<script src="../acessibilidade.js?v=2"></script>
+<script src="../auth.js?v=14"></script>
+<script type="module" src="js/ver.js?v=1"></script>
+</body>
+</html>
