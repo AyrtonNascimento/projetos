@@ -530,7 +530,7 @@ window.LABQUIM_ACERVO = ACERVO; window.LABQUIM_CATS = CATS;
    Primeiro vale a cópia guardada no aparelho; quando chega a versão do servidor e ela é diferente,
    as páginas recebem o evento "labquim:conteudo" e redesenham. */
 (function(){
-  const CAMPOS = ["nome","categoria","resumo","descricao","funcao","caracteristicas","cuidados","aquece","graduacao","precisao","curiosidade","imagem","img2d"];
+  const CAMPOS = ["nome","categoria","resumo","descricao","funcao","caracteristicas","cuidados","aquece","graduacao","precisao","curiosidade","imagem","img2d","modelo3d"];
   ACERVO.forEach((m, k) => { m.marcador = k; });
   const BASE_N = ACERVO.length;
   const ORIGINAL = JSON.parse(JSON.stringify(ACERVO));

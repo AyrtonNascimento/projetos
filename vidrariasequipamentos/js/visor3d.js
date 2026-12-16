@@ -6,7 +6,7 @@
 import * as THREE from "three";
 import { OrbitControls } from "../lib/three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "../lib/three/addons/environments/RoomEnvironment.js";
-import { construir, medidaTxt } from "./modelos3d.js?v=20261215b";
+import { construir, medidaTxt } from "./modelos3d.js?v=20261216a";
 
 export function suporta3D(){
   try { const c = document.createElement("canvas"); return !!(window.WebGLRenderingContext && (c.getContext("webgl2") || c.getContext("webgl"))); }
@@ -100,6 +100,7 @@ export class Visor {
   async exportarUSDZ(escala = 1){
     const { USDZExporter } = await import("../lib/three/addons/exporters/USDZExporter.js");
     const cena = new THREE.Scene(), g = construir(this.id);
+    if (g.userData.pronto) await g.userData.pronto;
     g.scale.setScalar(escala); cena.add(g); cena.updateMatrixWorld(true);
     const arr = await new USDZExporter().parseAsync(cena, { quickLookCompatible: true });
     return new Blob([arr], { type: "model/vnd.usdz+zip" });

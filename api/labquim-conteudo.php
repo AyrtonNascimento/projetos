@@ -10,7 +10,8 @@
 require __DIR__ . '/_base.php';
 const CHAVE = 'labquim';
 const CAMPOS_TXT = ['nome' => 120, 'categoria' => 40, 'resumo' => 300, 'descricao' => 1500, 'funcao' => 600,
-                    'aquece' => 40, 'graduacao' => 40, 'precisao' => 40, 'curiosidade' => 800];
+                    'aquece' => 40, 'graduacao' => 40, 'precisao' => 40, 'curiosidade' => 800, 'modelo3d' => 20];
+const MODELOS_3D = ['auto', 'original', 'revolucao', 'recorte', 'placa'];
 const CAMPOS_LISTA = ['caracteristicas', 'cuidados'];
 const CAMPOS_IMG = ['imagem', 'img2d'];
 
@@ -46,6 +47,7 @@ function campos(array $m): array {
         $l = array_values(array_filter(array_map(fn($x) => texto((string)$x, 300), array_slice($m[$c], 0, 12)), fn($x) => $x !== ''));
         if ($l) $e[$c] = $l;
     }
+    if (isset($e['modelo3d']) && !in_array($e['modelo3d'], MODELOS_3D, true)) unset($e['modelo3d']);
     foreach (CAMPOS_IMG as $c) if (isset($m[$c]) && is_string($m[$c]) && ($v = img_ok(trim($m[$c]))) !== '') $e[$c] = $v;
     return $e;
 }

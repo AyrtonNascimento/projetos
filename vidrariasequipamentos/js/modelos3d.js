@@ -517,31 +517,114 @@ export const CONSTRUTORES = {
 export const temModelo = id => id in CONSTRUTORES;
 /* material sem modelo próprio (criado pelo administrador): a foto numa placa em pé sobre uma base,
    na altura real informada no editor (padrão 20 cm) */
-function placaFoto(id){
-  const m = (window.LABQUIM_ACERVO || []).find(x => x.id === id) || {};
+/* ---------- modelo 3D gerado a partir da imagem (materiais criados ou escolhidos pelo administrador) ----------
+   modelo3d: "auto" | "original" | "revolucao" | "recorte" | "placa"
+   · revolucao: lê o contorno da imagem (de lado, fundo claro ou transparente) e gira em volta do eixo → peça de vidro
+   · recorte:   a imagem sem o fundo, em camadas, com espessura (equipamentos que não são redondos)
+   · placa:     a foto em pé sobre uma base
+   Usa a imagem da Visão 2D; sem ela, a foto principal. */
+export function modoModelo(m){
+  const v = m && m.modelo3d;
+  if (v === "original" && CONSTRUTORES[m.id]) return "original";
+  if (v === "revolucao" || v === "recorte" || v === "placa") return v;
+  if (CONSTRUTORES[m && m.id]) return "original";
+  return m && m.categoria === "Vidrarias" ? "revolucao" : "recorte";
+}
+const analises = new Map();
+/* lê a imagem: tira o fundo (cor dos cantos ou transparente) e mede a largura de cada linha */
+function analisarImagem(url){
+  if (!analises.has(url)) analises.set(url, new Promise((ok, falha) => {
+    const img = new Image(); img.crossOrigin = "anonymous";
+    img.onload = () => {
+      const k = Math.min(1, 360 / Math.max(img.naturalWidth || img.width, img.naturalHeight || img.height));
+      const W = Math.max(8, Math.round((img.naturalWidth || img.width) * k)), H = Math.max(8, Math.round((img.naturalHeight || img.height) * k));
+      const c = document.createElement("canvas"); c.width = W; c.height = H;
+      const g = c.getContext("2d", { willReadFrequently: true }); g.drawImage(img, 0, 0, W, H);
+      const d = g.getImageData(0, 0, W, H), px = d.data;
+      const cantos = [[1, 1], [W - 2, 1], [1, H - 2], [W - 2, H - 2]].map(([x, y]) => (y * W + x) * 4);
+      const transp = cantos.filter(o => px[o + 3] < 30).length >= 2;
+      const bg = [0, 1, 2].map(i => cantos.reduce((t, o) => t + px[o + i], 0) / 4);
+      const mask = new Uint8Array(W * H);
+      for (let i = 0; i < W * H; i++) {
+        const o = i * 4; if (px[o + 3] < 40) continue;
+        if (!transp && Math.abs(px[o] - bg[0]) + Math.abs(px[o + 1] - bg[1]) + Math.abs(px[o + 2] - bg[2]) < 54) continue;
+        mask[i] = 1;
+      }
+      // pinta o interior de cada linha (vidro claro sobre fundo claro some no meio)
+      const linhas = [];
+      for (let y = 0; y < H; y++) { let l = -1, r = -1; for (let x = 0; x < W; x++) if (mask[y * W + x]) { if (l < 0) l = x; r = x; } linhas.push(l < 0 || r - l < 1 ? null : [l, r]); }
+      for (let i = 0; i < W * H; i++) if (!mask[i]) px[i * 4 + 3] = 0;
+      g.putImageData(d, 0, 0);
+      ok({ W, H, linhas, canvas: c });
+    };
+    img.onerror = () => falha(new Error("Não foi possível ler a imagem do material."));
+    img.src = url;
+  }));
+  return analises.get(url);
+}
+function texturaDe(canvas){ const t = new THREE.CanvasTexture(canvas); t.colorSpace = THREE.SRGBColorSpace; return t; }
+function montarRevolucao(a, h){
+  const lin = a.linhas.map((v, y) => v && { y, l: v[0], r: v[1] }).filter(Boolean);
+  if (lin.length < 4) return null;
+  const topo = lin[0].y, fundo = lin[lin.length - 1].y, esc = h / (fundo - topo + 1);
+  const meios = lin.map(v => (v.l + v.r) / 2).sort((p, q) => p - q), cx = meios[Math.floor(meios.length / 2)];
+  // o lado mais estreito: braço lateral, alça ou bico de um lado só não viram disco
+  const raio = new Map(lin.map(v => [v.y, Math.max(Math.min(v.r - cx, cx - v.l), 0.5)]));
+  const passo = Math.max(1, Math.round((fundo - topo) / 70)), pts = [[0, 0]];
+  for (let y = fundo; y >= topo; y -= passo) {
+    let t = 0, n = 0; for (let k = y - 2; k <= y + 2; k++) if (raio.has(k)) { t += raio.get(k); n++; }   // suaviza
+    if (n) pts.push([t / n * esc, (fundo - y) * esc]);
+  }
+  const g = grupo(lathe(pts, M.vidro(), 56), lathe(pts.map(([r, y]) => [r * 0.97, y]), M.borda(), 56));
+  g.children[1].material = M.vidroGrosso();
+  const [rTopo, yTopo] = pts[pts.length - 1];
+  g.add(anel(rTopo, Math.max(0.0008, h * 0.006), M.borda(), yTopo));   // boca
+  return g;
+}
+function montarRecorte(a, h, camadas){
+  const w = h * a.W / a.H, tex = texturaDe(a.canvas), g = grupo();
+  const esp = camadas > 1 ? Math.min(w, h) * 0.18 : 0;
+  for (let i = 0; i < camadas; i++) {
+    const borda = i > 0 && i < camadas - 1;
+    const m = new THREE.MeshStandardMaterial({ map: tex, alphaTest: 0.5, side: THREE.DoubleSide, roughness: 0.6, color: borda ? 0x9aa3ad : 0xffffff });
+    const p = mesh(new THREE.PlaneGeometry(w, h), m);
+    p.position.set(0, h / 2, camadas > 1 ? -esp / 2 + esp * i / (camadas - 1) : 0); g.add(p);
+  }
+  if (camadas === 1) { const base = cil(w * 0.4, w * 0.44, h * 0.03, M.ferro()); g.add(base); g.children[0].position.y += h * 0.03; }
+  return g;
+}
+function modeloDaImagem(m, modo){
   const h = Math.min(3, Math.max(0.02, (+m.altura_cm || 20) / 100));
-  const g = grupo();
-  const mat = new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide, transparent: true });
-  const placa = new THREE.Mesh(new THREE.PlaneGeometry(h, h), mat); placa.position.y = h / 2 + h * 0.03; g.add(placa);
-  const base = new THREE.Mesh(new THREE.CylinderGeometry(h * 0.32, h * 0.36, h * 0.03, 40), new THREE.MeshStandardMaterial({ color: 0x2c3646, roughness: 0.6 }));
-  base.position.y = h * 0.015; g.add(base);
-  if (m.imagem) new THREE.TextureLoader().load(encodeURI(new URL(m.imagem, location.href).href), t => {
-    t.colorSpace = THREE.SRGBColorSpace; mat.map = t; mat.needsUpdate = true;
-    const a = t.image.width / t.image.height || 1; placa.scale.x = a;
-  });
+  const g = grupo(), prov = mesh(new THREE.BoxGeometry(h * 0.6, h, h * 0.6), new THREE.MeshBasicMaterial({ visible: false }));
+  prov.position.y = h / 2; g.add(prov);
+  const src = m.img2d || m.imagem || "sem-foto.svg";
+  g.userData.pronto = analisarImagem(new URL(encodeURI(src), location.href).href).then(a => {
+    const feito = modo === "revolucao" ? montarRevolucao(a, h) : montarRecorte(a, h, modo === "placa" ? 1 : 9);
+    const final = feito || montarRecorte(a, h, 9);
+    g.remove(prov); g.add(final);
+  }).catch(() => {});
   return g;
 }
 
-/* Constrói o material em tamanho real: base em y = 0, centrado em x/z. */
+/* Constrói o material em tamanho real: base em y = 0, centrado em x/z.
+   Modelos gerados pela imagem ficam prontos depois (g.userData.pronto): então recentra e mede de novo. */
 export function construir(id){
-  const f = CONSTRUTORES[id];
-  const interno = f ? f() : placaFoto(id);
-  const caixaB = new THREE.Box3().setFromObject(interno);
-  const c = caixaB.getCenter(new V3());
-  interno.position.x -= c.x; interno.position.z -= c.z; interno.position.y -= caixaB.min.y;
-  const g = new THREE.Group(); g.add(interno); g.name = id;
-  const t = caixaB.getSize(new V3());
-  g.userData.tamanho = { x: t.x, y: t.y, z: t.z, max: Math.max(t.x, t.y, t.z) };
+  const m = (window.LABQUIM_ACERVO || []).find(x => x.id === id) || { id };
+  const modo = modoModelo(m);
+  const interno = modo === "original" ? CONSTRUTORES[id]() : modeloDaImagem(m, modo);
+  const g = new THREE.Group(); g.name = id;
+  const p0 = interno.position.clone();
+  const medir = () => {
+    // mede sem o pai (que pode já estar na cena, movido ou em escala)
+    g.remove(interno); interno.position.copy(p0); interno.updateMatrixWorld(true);
+    const caixaB = new THREE.Box3().setFromObject(interno), c = caixaB.getCenter(new V3());
+    g.add(interno);
+    interno.position.x -= c.x; interno.position.z -= c.z; interno.position.y -= caixaB.min.y;
+    const t = caixaB.getSize(new V3());
+    g.userData.tamanho = { x: t.x, y: t.y, z: t.z, max: Math.max(t.x, t.y, t.z) };
+  };
+  medir();
+  if (interno.userData.pronto) g.userData.pronto = interno.userData.pronto.then(medir);
   return g;
 }
 /* "≈ 9 cm de altura" */

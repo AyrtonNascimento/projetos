@@ -9,7 +9,7 @@
 (function(){
   const E = () => window.LABQUIM_EDICOES;
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const FOTO_API = new URL("../api/geptec-foto.php", document.currentScript.src).href;
+  const FOTO_API = new URL("../../api/geptec-foto.php", document.currentScript.src).href;   // js/ → vidrariasequipamentos/ → projetos/api
   const css = `
   .ed-ov{position:fixed;inset:0;z-index:3000;background:rgba(20,33,61,.55);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:18px 10px}
   .ed-box{background:#fff;border:2px solid #14213D;border-radius:22px;box-shadow:0 8px 0 #14213D;width:min(860px,100%);padding:18px 20px;font-family:inherit;color:#14213D}
@@ -33,16 +33,23 @@
   @media(max-width:640px){.ed-grid{grid-template-columns:1fr}.ed-box{padding:14px}}`;
   function garantirCss(){ if (!document.getElementById("edCss")) { const s = document.createElement("style"); s.id = "edCss"; s.textContent = css; document.head.appendChild(s); } }
 
-  /* reduz a foto no navegador (máx. 1000 px, JPG) antes de enviar */
+  /* reduz a foto no navegador (máx. 1000 px, JPG) antes de enviar; o servidor do site recusa envios de mais de ~1 MB,
+     então baixa a qualidade (e depois o tamanho) até o arquivo ficar abaixo de ~700 KB */
   function reduzir(arquivo){
     return new Promise((ok, falha) => {
       if (!/^image\/(jpeg|png|webp|gif)$/.test(arquivo.type)) return falha(new Error("Escolha uma imagem JPG, PNG ou WebP."));
       const img = new Image(), url = URL.createObjectURL(arquivo);
       img.onload = () => {
-        const k = Math.min(1, 1000 / Math.max(img.width, img.height)), c = document.createElement("canvas");
-        c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
-        const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
-        URL.revokeObjectURL(url); ok(c.toDataURL("image/jpeg", 0.86));
+        let lado = 1000, q = 0.86, dados = "";
+        for (let t = 0; t < 8; t++) {
+          const k = Math.min(1, lado / Math.max(img.width, img.height)), c = document.createElement("canvas");
+          c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+          const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+          dados = c.toDataURL("image/jpeg", q);
+          if (dados.length < 700000) break;
+          if (q > 0.6) q -= 0.12; else lado = Math.round(lado * 0.8);
+        }
+        URL.revokeObjectURL(url); ok(dados);
       };
       img.onerror = () => { URL.revokeObjectURL(url); falha(new Error("Não foi possível ler a imagem.")); };
       img.src = url;
@@ -52,7 +59,7 @@
     const dados = await reduzir(arquivo);
     const r = await fetch(FOTO_API, { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ imagem: dados }) });
     const j = await r.json().catch(() => ({}));
-    if (!r.ok || String(j.success) !== "true") throw new Error(j.message || "Não foi possível enviar a foto.");
+    if (!r.ok || String(j.success) !== "true") throw new Error(j.message || `Não foi possível enviar a foto (erro ${r.status}${r.status === 403 ? ": arquivo grande demais para o servidor" : r.status === 404 ? ": endereço não encontrado" : ""}).`);
     return j.foto; // "../api/geptec-foto.php?id=N"
   }
 
@@ -60,6 +67,8 @@
     ["funcao", "Função", "textarea", "tudo"], ["caracteristicas", "Características (uma por linha)", "lista"], ["cuidados", "Cuidados (um por linha)", "lista"],
     ["precisao", "Precisão", "input"], ["curiosidade", "Curiosidade", "textarea"]];
   const OPC = { aquece: ["Sim", "Não", "Não se aplica"], graduacao: ["Sim", "Não"] };
+  const MODELOS = [["auto", "Automático (recomendado)"], ["original", "Modelo 3D desenhado (original)"], ["revolucao", "Gerar pela imagem: girar o contorno (vidraria redonda)"],
+    ["recorte", "Gerar pela imagem: recorte com espessura (equipamento)"], ["placa", "Foto em pé numa base"]];
 
   window.abrirEditorLabquim = function(id){
     if (!E()) return;
@@ -91,6 +100,8 @@
         ${imgCampo("img2d", "Imagem da aba Visão 2D", "desenho ou esquema")}
         ${TXT.slice(1).map(campo).join("")}
         ${sel("aquece", "Vai ao aquecimento?", OPC.aquece)}${sel("graduacao", "Tem graduação?", OPC.graduacao)}
+        <label class="tudo">Modelo 3D (RA, RV e visor 3D)${mud("modelo3d")} <small class="d">o "gerar pela imagem" usa a imagem da Visão 2D (ou a foto principal): de lado, com fundo branco ou transparente</small>
+          <select data-c="modelo3d">${MODELOS.filter(([v]) => v !== "original" || base).map(([v, t]) => `<option value="${v}" ${(m.modelo3d || "auto") === v ? "selected" : ""}>${t}</option>`).join("")}</select></label>
         ${base ? "" : `<label>Altura real (cm) <small class="d">tamanho real 1:1 na RA e na RV</small><input type="number" min="1" max="300" data-alt value="${esc(m.altura_cm ?? 20)}"></label>`}
       </div>
       <div class="ed-pe"><button type="submit" class="ed-bt pri">💾 Salvar</button><button type="button" class="ed-bt" data-x="cancelar">Cancelar</button>
@@ -134,6 +145,7 @@
       const ed = {};
       ov.querySelectorAll("[data-c]").forEach(x => {
         const c = x.dataset.c, v = x.dataset.lista ? x.value.split("\n").map(s => s.trim()).filter(Boolean) : x.value.trim();
+        if (c === "modelo3d" && v === "auto") return;   // automático = não guarda nada
         if (!base ? (Array.isArray(v) ? v.length : v !== "") : JSON.stringify(v) !== JSON.stringify(o[c] ?? (x.dataset.lista ? [] : ""))) ed[c] = v;
       });
       ["imagem", "img2d"].forEach(c => { if (img[c] && img[c] !== (o[c] ?? "")) ed[c] = img[c]; });
