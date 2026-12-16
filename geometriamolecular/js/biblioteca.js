@@ -2,7 +2,8 @@
    GeoMol Quest · Biblioteca das 12 geometrias + comparação
    ========================================================= */
 import { $, $$, esc } from "./util.js";
-import { controlesHtml, ligarControles, suporta3D, capturarVisor } from "./lab.js";
+import { controlesHtml, ligarControles, suporta3D } from "./lab.js";
+import { capturarVisor } from "./captura-gm.js?v=1";
 import { v, angulosRepresentativos, SINONIMOS } from "./vsepr.js";
 
 /* Miniatura em SVG (projeção simples) — não gasta contexto WebGL. */

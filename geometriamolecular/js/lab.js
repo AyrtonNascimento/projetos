@@ -5,12 +5,7 @@ import { $, $$, esc, num, ler, baixar, msgErro, toast } from "./util.js";
 import { lewisSvg } from "./lewis.js";
 import { EL, tipoLigacao } from "./quimica.js";
 import { SINONIMOS } from "./vsepr.js";
-import { barraCaptura } from "../../captura.js?v=1";
-
-/* 📸 Foto e ⏺️ Gravar de um visor 3D (só administrador) */
-export const MARCA_CAP = "GeoMol Quest · GEPTEC/IFAL";
-export const capturarVisor = (onde, visor, nome, video = () => null) =>
-  barraCaptura(onde, () => ({ canvas: visor.renderer.domElement, video: video(), fundo: ["#22345f", "#14213D"] }), nome, { marca: MARCA_CAP });
+import { capturarVisor } from "./captura-gm.js?v=1";
 
 const CHAVE_OP = "gm_visor_op";
 export function opcoesSalvas(){ try { return JSON.parse(localStorage.getItem(CHAVE_OP) || "{}"); } catch (e) { return {}; } }

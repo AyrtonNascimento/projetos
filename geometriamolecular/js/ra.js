@@ -7,7 +7,8 @@
      4. 3D convencional — qualquer navegador com WebGL.
    ========================================================= */
 import { $, $$, esc, msgErro, toast } from "./util.js";
-import { controlesHtml, ligarControles, suporta3D, capturarVisor } from "./lab.js";
+import { controlesHtml, ligarControles, suporta3D } from "./lab.js";
+import { capturarVisor } from "./captura-gm.js?v=1";
 
 const ESCALA_RA = 0.04; // 1 Å = 4 cm na mesa
 

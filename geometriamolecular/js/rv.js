@@ -13,7 +13,8 @@
 import * as THREE from "three";
 import { Visor, construirGrupo, descricao } from "./visor3d.js";
 import { $, esc, toast, semMovimento } from "./util.js";
-import { suporta3D, capturarVisor, MARCA_CAP } from "./lab.js";
+import { suporta3D } from "./lab.js";
+import { capturarVisor, MARCA_CAP } from "./captura-gm.js?v=1";
 import { barraCaptura } from "../../captura.js?v=1";
 
 
