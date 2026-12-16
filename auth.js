@@ -397,4 +397,19 @@ async function iniciar(){
   mostrarLogin();
 }
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", iniciar); else iniciar();
+
+/* ---------- aba "Validação dos Produtos Educacionais" em todo projeto, inclusive nos novos ----------
+   Quem já tem o link não muda. Projeto sem o link ganha um, ao lado de "Acessos" ou no rodapé,
+   e o GEPTEC Valida registra a pasta sozinho (api/_valida.php, descobrirProjetos). */
+function abaValidacao(){
+  if (!/(\/|\/index\.html)$/i.test(location.pathname) || document.querySelector('a[href*="validacao.html"],a[href*="valida/?pasta="]')) return;
+  const pasta = decodeURIComponent(location.pathname).split("/").filter(x => x && !/index\.html$/i.test(x)).pop() || "";
+  const ac = document.querySelector('a[href="acessos.html"]'), rod = [...document.querySelectorAll("footer")].pop();
+  if (!pasta || (!ac && !rod)) return;
+  const a = document.createElement("a"); a.href = "../valida/?pasta=" + encodeURIComponent(pasta.toLowerCase());
+  a.title = "Validação dos Produtos Educacionais";
+  if (ac) { a.className = ac.className; a.textContent = "🔬 Validação"; ac.after(" ", a); }
+  else { a.textContent = "🔬 " + a.title; const p = document.createElement("p"); p.style.textAlign = "center"; p.appendChild(a); rod.appendChild(p); }
+}
+if (document.readyState === "complete") abaValidacao(); else addEventListener("load", abaValidacao);
 })();

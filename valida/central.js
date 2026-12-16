@@ -8,7 +8,7 @@
   const st = { produtos: [], papel: "visitante", usuario: null, central: null, minhas: [], f: {} }; let el;
   const MENU = [["painel", "📊", "Painel"], ["produtos", "🧩", "Produtos"], ["metodo", "🧭", "Metodologia"], ["instrumentos", "📝", "Instrumentos"], ["resultados", "📈", "Resultados"], ["evidencias", "📸", "Evidências", 1], ["avaliadores", "👥", "Avaliadores", 1], ["etica", "🛡️", "Ética e LGPD"], ["relatorios", "📄", "Relatórios", 1], ["historico", "🕓", "Histórico", 1], ["referencias", "📚", "Referências"]];
   const SIT_E = { preparacao: "Em preparação", submetido: "Submetido ao CEP", pendencia: "Com pendência", aprovado: "Aprovado", encerrado: "Encerrado" };
-  const urlP = p => p.pasta ? `../${encodeURI(p.pasta)}/validacao.html` : `../valida/?p=${p.id}`, nomeP = id => (st.produtos.find(p => p.id === id) || { nome: id }).nome;
+  const urlP = p => `../valida/?p=${encodeURIComponent(p.id)}`, nomeP = id => (st.produtos.find(p => p.id === id) || { nome: id }).nome;
 
   G.paginaCentral = async alvo => { el = alvo; el.innerHTML = '<div class="gv-caixa gv-centro"><p>Carregando…</p></div>'; await carregar(); desenha(); addEventListener("hashchange", aba); };
   async function carregar() {

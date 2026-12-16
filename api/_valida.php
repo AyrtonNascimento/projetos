@@ -8,7 +8,7 @@
  */
 if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === '_valida.php') { http_response_code(404); exit; }
 
-const VALIDA_VERSAO = 1;
+const VALIDA_VERSAO = 2;
 const V_ETAPAS = ['0', '1', '2', '3', '4a', '4b', '5'];
 const V_ETAPAS_EXTERNAS = ['2', '3', '4a', '4b'];          // só abrem com parecer do CEP
 const V_PUBLICOS = ['membro' => 'M', 'juiz' => 'J', 'professor' => 'P', 'estudante' => 'E', 'pesquisador' => 'R'];
@@ -27,9 +27,9 @@ const V_PRODUTOS = [
     ['probabilidade', 'Roleta da Probabilidade', 'roleta', 'B', 'Jogo digital', '1,4', 'Probabilidade e genética com roleta.', '🎰'],
 ];
 
-/* Projetos com a validação liberada. O LABQUIM é o piloto.
-   Para liberar os outros: trocar por ['*'], somar 1 em VALIDA_VERSAO e trazer a ramificação valida-todos-os-projetos. */
-const V_LIBERADOS = ['labquim'];
+/* Projetos com a validação liberada. ['*'] = todos, inclusive os que forem criados depois.
+   Ao mudar esta lista ou V_PRODUTOS, somar 1 em VALIDA_VERSAO. */
+const V_LIBERADOS = ['*'];
 function liberado(string $id): bool { return in_array('*', V_LIBERADOS, true) || in_array($id, V_LIBERADOS, true); }
 
 /* Ficha técnica inicial, tirada do GDD do jogo. Só entra quando o produto é criado; depois vale o que a equipe editar. */
@@ -47,6 +47,104 @@ const V_FICHAS = [
         'acessibilidade' => 'Leitura em voz alta, fotos com texto alternativo, textos curtos, mais tempo no quiz e botão de acessibilidade do portal.',
         'link' => 'https://institutoidv.org/geptec/vidrariasequipamentos/',
         'expectativas' => ['reconhecer vidrarias e equipamentos pelo nome e pela forma', 'escolher o material certo para cada situação de laboratório', 'explicar por que um material pode ou não ser aquecido', 'diferenciar vidrarias de precisão das que medem volume aproximado'],
+    ],
+    'roleta' => [
+        'descricao' => 'Uma roleta sorteia um elemento químico. O estudante monta a distribuição eletrônica clicando nos subníveis do Diagrama de Linus Pauling, indica a família do elemento e os quatro números quânticos do elétron de diferenciação, tudo contra o relógio. Acertos dão pontos; dicas custam pontos.',
+        'area' => 'Química',
+        'conteudos' => 'Estrutura eletrônica dos átomos: níveis e subníveis de energia, Diagrama de Linus Pauling, Princípio de Exclusão de Pauli, Regra de Hund, elétron de diferenciação, números quânticos (principal, secundário, magnético e spin) e relação entre configuração eletrônica e posição na tabela periódica (famílias).',
+        'objetivos' => "Seguir a ordem do Diagrama de Linus Pauling (1s → 2s → 2p → 3s…) sem pular subníveis.\nRespeitar a capacidade máxima de cada subnível (s = 2, p = 6, d = 10, f = 14) – Princípio de Pauli.\nIdentificar o subnível mais energético e o elétron de diferenciação.\nDescobrir a família do elemento pelo final da distribuição.\nDeterminar os números quânticos n, ℓ, mℓ e ms, aplicando a Regra de Hund.",
+        'publico' => 'Estudantes do ensino médio e técnico (1º ano); professores de Química',
+        'nivel' => 'Ensino médio e técnico (1º ano)',
+        'tempo' => 'Rodadas de 4 minutos (o professor pode mudar); uma aula de 50 min comporta 6 a 10 rodadas',
+        'jogadores' => 'Individual ou turma inteira, com projeção',
+        'recursos' => 'Celular, tablet ou computador com internet; projetor para o modo lousa.',
+        'acessibilidade' => 'Tirar elétron pelo botão “−” (não depende do botão direito do mouse). Pausa do cronômetro. “Relembre antes de jogar” com o conteúdo em texto. Botão de acessibilidade do portal.',
+        'link' => 'https://institutoidv.org/geptec/diagramadelinuspauling/',
+        'expectativas' => ['montar a distribuição eletrônica seguindo o Diagrama de Linus Pauling', 'descobrir a família do elemento pelo final da distribuição', 'determinar os quatro números quânticos do elétron de diferenciação'],
+    ],
+    'auraorganica' => [
+        'descricao' => 'A turma se divide em quatro grupos de cores. O host cria a sala e mostra um código; cada aluno entra pelo celular. As 40 questões sobem de 10 a 10.000 de Aura. O grupo ganha o valor da questão vezes a fração de membros que acertaram: todo mundo conta.',
+        'area' => 'Química Orgânica',
+        'conteudos' => 'Funções orgânicas oxigenadas (álcool, fenol, éter, éster, aldeído, cetona, ácido carboxílico), funções mistas, propriedades, nomenclatura e fórmulas moleculares de substâncias do cotidiano (xilitol, glicerol, eugenol, vanilina, AAS…).',
+        'objetivos' => "Reconhecer o grupo funcional do álcool (–OH em carbono saturado).\nDiferenciar fenol de álcool (–OH ligado ao anel aromático).\nIdentificar éteres (R–O–R') e ésteres (R–COO–R').\nDiferenciar aldeído (carbonila na ponta) de cetona (carbonila entre carbonos).\nReconhecer a carboxila dos ácidos carboxílicos.\nIdentificar várias funções numa mesma molécula (eugenol, vanilina, AAS…).",
+        'publico' => 'Ensino médio (3º ano), técnico e cursinho; professores de Química Orgânica',
+        'nivel' => 'Ensino médio (3º ano), técnico e cursinho',
+        'tempo' => 'Partida de 20 a 40 min (40 questões em 4 níveis); treino livre',
+        'jogadores' => 'Quatro grupos na sala ao vivo ou treino individual',
+        'recursos' => 'Celular, tablet ou computador com internet; tela do professor para a sala ao vivo.',
+        'acessibilidade' => '🔊 sons podem ser desligados. Visor 3D com três estilos e parada da rotação. Imagens das estruturas com texto alternativo. Botão de acessibilidade do portal.',
+        'link' => 'https://institutoidv.org/geptec/auraorganica/',
+        'expectativas' => ['reconhecer o grupo funcional de cada função oxigenada', 'diferenciar funções parecidas, como álcool e fenol ou aldeído e cetona', 'identificar várias funções numa mesma molécula'],
+    ],
+    'geomol' => [
+        'descricao' => 'O GeoMol Quest leva a geometria molecular para o espaço: o estudante vê 39 moléculas e íons em 3D, “põe” a molécula sobre a mesa com Realidade Aumentada, entra nela com óculos de celular, monta moléculas no construtor e testa o que aprendeu na Arena e nas salas ao vivo.',
+        'area' => 'Química Geral',
+        'conteudos' => 'Estruturas de Lewis, cargas formais, modelo VSEPR (TRPECV), notação AXE, 12 geometrias (linear a bipiramidal pentagonal), ângulos de ligação ideais e experimentais, ligações múltiplas, expansão do octeto, limites do modelo, polaridade e momento de dipolo.',
+        'objetivos' => "Diferenciar geometria eletrônica (arranjo dos pares) de geometria molecular (posição dos átomos).\nIdentificar pares ligantes e pares isolados no átomo central.\nUsar a notação AXE para prever a forma de uma molécula.\nExplicar por que os ângulos reais podem ser menores que os ideais.\nReconhecer que uma ligação múltipla conta como uma única região de elétrons.\nRelacionar a forma da molécula com a sua polaridade.\nMontar e interpretar modelos 3D de moléculas.",
+        'publico' => 'Ensino médio e superior (Química Geral); professores',
+        'nivel' => 'Ensino médio e superior',
+        'tempo' => 'Missões de 5 a 15 min; salas ao vivo de 20 a 40 min',
+        'jogadores' => 'Individual ou em sala ao vivo',
+        'recursos' => 'Celular, tablet ou computador com internet. Opcionais: cartões QR impressos e óculos de celular para RV.',
+        'acessibilidade' => 'Sem WebGL: descrição em texto e estrutura de Lewis. Botões de RA/RV indisponíveis aparecem desativados com o motivo. Leitura em voz alta das fichas. Botão de acessibilidade do portal.',
+        'link' => 'https://institutoidv.org/geptec/geometriamolecular/',
+        'expectativas' => ['prever a forma de uma molécula pela notação AXE', 'diferenciar geometria eletrônica de geometria molecular', 'explicar por que os ângulos reais podem ser menores que os ideais', 'relacionar a forma da molécula com a sua polaridade'],
+    ],
+    'dadospauling' => [
+        'descricao' => 'Seis dados de seis faces sorteiam o nível (n), o subnível e a quantidade de elétrons. O grupo forma o termo (por exemplo, 3s²), faz a distribuição eletrônica até ele, soma os elétrons (Z) e descobre o elemento. Baseado no Capítulo 01 de Nascimento & Viana e de Peruzzo & Canto (2006).',
+        'area' => 'Química',
+        'conteudos' => 'Níveis e camadas (K a Q), subníveis s, p, d, f, capacidade de cada subnível, Diagrama de Linus Pauling, número atômico (Z) e tabela periódica.',
+        'objetivos' => "Ler e aplicar o Diagrama de Linus Pauling na ordem energética correta das setas.\nRelacionar o número quântico principal (n), as camadas (K a Q) e os subníveis (s, p, d, f).\nSaber quantos elétrons cabem em cada subnível e reconhecer subníveis que não existem num nível.\nSomar os elétrons distribuídos e identificar o elemento na tabela periódica.\nDescobrir quantos níveis de energia (camadas) um átomo tem pela distribuição.",
+        'publico' => 'Ensino médio (1º ano) e técnico',
+        'nivel' => 'Ensino médio (1º ano) e técnico',
+        'tempo' => 'Mínimo de 5 rodadas no Modo Professor; uma aula de 50 min',
+        'jogadores' => 'Grupos (Modo Professor) ou individual (Modo Estudante)',
+        'recursos' => 'Celular, tablet ou computador com internet.',
+        'acessibilidade' => 'Prática guiada com dicas. Relatório em texto (copiar, imprimir, .txt). Botão de acessibilidade do portal.',
+        'link' => 'https://institutoidv.org/geptec/dadospauling/',
+        'expectativas' => ['aplicar o Diagrama de Linus Pauling na ordem correta das setas', 'relacionar níveis, camadas e subníveis', 'somar os elétrons distribuídos e identificar o elemento'],
+    ],
+    'farm' => [
+        'descricao' => 'O Farm Atômico transforma o estudo dos modelos atômicos num caminho de perguntas com 3 vidas, 3 pulos e 1 ajuda dos universitários. Em volta dele: Desafio Diário, Revisão por eixo, Simulados, Arena ao vivo, Laboratório da Aura, Jornada 3D de Demócrito ao modelo quântico, Moléculas 3D, Fórum e painel do professor.',
+        'area' => 'Química',
+        'conteudos' => '12 eixos: Atomismo grego, Dalton, Thomson, Rutherford, Rutherford-Bohr, Modelo atual e introdução à Mecânica Quântica, Lâmina de ouro, Raios catódicos, Teste de chama, Partículas subatômicas, Número atômico e de massa, Isótopos e íons.',
+        'objetivos' => "Descrever a evolução dos modelos atômicos de Demócrito ao modelo quântico.\nRelacionar cada modelo ao experimento que o originou ou derrubou.\nIdentificar prótons, nêutrons e elétrons; calcular Z, A e nêutrons.\nReconhecer isótopos e formação de íons.\nExplicar o teste de chama pelas transições eletrônicas.",
+        'publico' => 'Ensino médio (1º ano) e técnico; professores de Química',
+        'nivel' => 'Ensino médio (1º ano) e técnico',
+        'tempo' => 'Farm de 10 a 15 min; Desafio Diário de 5 min; Arena de 20 a 40 min',
+        'jogadores' => 'Individual ou turma na Arena ao vivo',
+        'recursos' => 'Celular, tablet ou computador com internet; projetor para a Arena.',
+        'acessibilidade' => 'Teclado: A–E respondem, P pausa, setas navegam. Vídeos em Libras cadastrados pelo professor por eixo. Pausa em todas as atividades com tempo. Botão de acessibilidade do portal.',
+        'link' => 'https://institutoidv.org/geptec/FarmAtomico/',
+        'expectativas' => ['descrever a evolução dos modelos atômicos', 'relacionar cada modelo ao experimento que o originou ou derrubou', 'calcular prótons, nêutrons e elétrons de um átomo ou íon', 'explicar o teste de chama pelas transições eletrônicas'],
+    ],
+    'nucleo' => [
+        'descricao' => 'O NUCLEO LAB ensina física e química nuclear com 8 trilhas BNCC/ENEM, laboratórios de fusão D–T, fissão em cadeia, meia-vida e blindagem e uma usina nuclear PWR em 5 etapas, tudo em 3D, RA e RV. Questões em 7 formatos com justificativa, turmas, avaliações e medalhas.',
+        'area' => 'Física e Química',
+        'conteudos' => 'Estrutura atômica e núcleo; isótopos e estabilidade; radioatividade (α, β, γ) e meia-vida; blindagem; fissão e reação em cadeia; fusão nuclear (D–T, tokamak); usinas nucleares PWR; aplicações (medicina, datação, indústria); impactos.',
+        'objetivos' => "Explicar a estrutura do núcleo e calcular prótons e nêutrons a partir de Z e A.\nRelacionar isótopos e estabilidade nuclear.\nCalcular massa remanescente após meias-vidas e escolher blindagem para α, β e γ.\nExplicar fissão, reação em cadeia e fusão D–T.\nDescrever as etapas de uma usina PWR e o balanço de energia.\nAvaliar aplicações e impactos ambientais, sociais e tecnológicos.",
+        'publico' => 'Ensino médio (2º e 3º anos), técnico e pré-ENEM; professores de Física e Química',
+        'nivel' => 'Ensino médio (2º e 3º anos), técnico e pré-ENEM',
+        'tempo' => 'Trilha de 15 a 30 min; simuladores livres; avaliações de 20 a 50 min',
+        'jogadores' => 'Individual ou em turmas',
+        'recursos' => 'Celular, tablet ou computador com internet. Opcional: óculos de celular para RV.',
+        'acessibilidade' => 'Botão “Linguagem simples” no topo. Glossário com resumo simples, definição técnica e exemplo. Tudo funciona pelo teclado. Botão de acessibilidade do portal.',
+        'link' => 'https://institutoidv.org/geptec/NucleoLab/',
+        'expectativas' => ['calcular a massa que resta depois de algumas meias-vidas', 'escolher a blindagem adequada para radiação alfa, beta e gama', 'explicar a fissão, a reação em cadeia e a fusão', 'descrever as etapas de uma usina nuclear'],
+    ],
+    'probabilidade' => [
+        'descricao' => 'O estudante começa com 1.000 fichas fictícias e aposta numa roleta europeia (um zero). Depois de muitos giros, vê o saldo cair e descobre por quê: o zero dá à banca uma vantagem de cerca de 2,7%. O jogo existe para desmontar a ilusão de “ganhar no azar”.',
+        'area' => 'Matemática',
+        'conteudos' => 'Espaço amostral, probabilidade clássica, eventos independentes, razão de pagamento, valor esperado, lei dos grandes números, falácia do apostador.',
+        'objetivos' => "Calcular a probabilidade de acertar um número (1 em 37) e uma cor (18 em 37).\nEntender os pagamentos (35:1, 2:1 e 1:1).\nExplicar por que o zero dá vantagem à banca.\nReconhecer que resultados anteriores não mudam o próximo giro.\nComparar risco e recompensa.\nReconhecer que, a longo prazo, quem aposta tende a perder (valor esperado negativo).",
+        'publico' => 'Ensino médio (Matemática – probabilidade e estatística); educação financeira',
+        'nivel' => 'Ensino médio',
+        'tempo' => 'Mínimo de 10 giros; 15 a 30 min',
+        'jogadores' => 'Individual ou turma, com projeção',
+        'recursos' => 'Celular, tablet ou computador com internet; projetor, se for usar com a turma toda.',
+        'acessibilidade' => 'Probabilidades e pagamentos escritos na tela. Botão de acessibilidade do portal.',
+        'link' => 'https://institutoidv.org/geptec/roleta/',
+        'expectativas' => ['calcular a probabilidade de acertar um número e uma cor', 'explicar por que o zero dá vantagem à banca', 'reconhecer que resultados anteriores não mudam o próximo giro', 'explicar por que, a longo prazo, quem aposta tende a perder'],
     ],
 ];
 

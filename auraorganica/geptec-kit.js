@@ -132,6 +132,7 @@ function montar(){
       <img src="geptec-horizontal.png" alt="GEPTEC – Grupo de Estudos e Pesquisas em Tecnologia, Educação e Ciência">
       <div class="gk-acts">
         <a class="gk-link" href="acessos.html">Acessos</a>
+        <a class="gk-link" href="validacao.html" title="Validação dos Produtos Educacionais">Validação</a>
         <a class="gk-link" href="contato.html">Contato</a>
         <button type="button" class="gk-btn" id="gkBtnRegras">📜 ${esc(C.regras.rotuloBotao || "Regras")}</button>
         <button type="button" class="gk-btn fill" id="gkBtnAuto">📝 Autoavaliação</button>
