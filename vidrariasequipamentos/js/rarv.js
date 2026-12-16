@@ -12,9 +12,9 @@
    O botão da caixa (toque) / o gatilho do controle aciona na hora o botão mirado.
    ========================================================= */
 import * as THREE from "three";
-import { construir, medidaTxt } from "./modelos3d.js?v=20261216e";
-import { luzes, sombra, semMovimento, placaLogo } from "./visor3d.js?v=20261216e";
-import { barraCaptura } from "./captura.js?v=20261216e";
+import { construir, medidaTxt } from "./modelos3d.js?v=20261216g";
+import { luzes, sombra, semMovimento, placaLogo } from "./visor3d.js?v=20261216g";
+import { barraCaptura } from "./captura.js?v=20261216g";
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const nomeDe = id => (window.LABQUIM_ACERVO.find(m => m.id === id) || { nome: id }).nome;
@@ -49,7 +49,7 @@ export async function iniciarWebXR(id, aoSair){
   const cena = new THREE.Scene(), camera = new THREE.PerspectiveCamera(70, innerWidth / innerHeight, 0.01, 40);
   luzes(cena, renderer);
   const suporte = new THREE.Group(); suporte.visible = false; cena.add(suporte);
-  const obj = construir(id); suporte.add(obj, sombra(Math.max(obj.userData.tamanho.x, obj.userData.tamanho.z) * 0.75 + 0.01));
+  const obj = construir(id); if (obj.userData.pronto) await Promise.race([obj.userData.pronto, new Promise(r => setTimeout(r, 400))]); suporte.add(obj, sombra(Math.max(obj.userData.tamanho.x, obj.userData.tamanho.z) * 0.75 + 0.01));
   { // placa do GEPTEC em pé, atrás do material (acompanha giro e tamanho)
     const t = obj.userData.tamanho, w = THREE.MathUtils.clamp(t.x * 1.3, 0.16, 0.5), lg = placaLogo(w);
     lg.position.set(0, w * 0.235 + Math.min(0.02, t.y * 0.1), -(t.z / 2 + 0.06)); suporte.add(lg);
@@ -162,7 +162,7 @@ export function iniciarRV(lista, idInicial, modo, aoSair){
 
   const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: !xr });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-  renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.domElement.className = "rv-canvas";
   ov.prepend(renderer.domElement);
   // foto e vídeo da RV (só administrador; no visor WebXR o navegador não deixa copiar a imagem)
@@ -182,7 +182,7 @@ export function iniciarRV(lista, idInicial, modo, aoSair){
   const pivo = new THREE.Group(); suporte.add(pivo);
 
   const B = [];
-  let i = Math.max(0, lista.indexOf(idInicial)), giro = !semMovimento(), rot = null, real = false;
+  let saiu = false, i = Math.max(0, lista.indexOf(idInicial)), giro = !semMovimento(), rot = null, real = false;
   const camera = new THREE.PerspectiveCamera(estereo ? 80 : 65, 1, 0.02, 100);
   cena.add(camera);
   const stereo = new THREE.StereoCamera(); stereo.eyeSep = 0.064;
@@ -192,7 +192,11 @@ export function iniciarRV(lista, idInicial, modo, aoSair){
 
   const montar = () => {
     pivo.clear(); if (rot) suporte.remove(rot);
-    const id = lista[i], obj = construir(id), t = obj.userData.tamanho;
+    const id = lista[i], obj = construir(id); ajustar(id, obj);
+    if (obj.userData.pronto) obj.userData.pronto.then(() => { if (lista[i] === id && obj.parent === pivo && !saiu) { pivo.clear(); if (rot) suporte.remove(rot); ajustar(id, obj); } });
+  };
+  const ajustar = (id, obj) => {
+    const t = obj.userData.tamanho;
     // ajustado: cabe num espaço de ~35 cm (amplia o que é pequeno, reduz o que é grande) · real: 1:1
     const s = real ? 1 : THREE.MathUtils.clamp(0.35 / t.max, 0.15, 8);
     const tx = Math.abs(s - 1) < 0.05 ? "tamanho real" : (s > 1 ? `ampliado ${s.toFixed(1).replace(".", ",")}×` : `reduzido ${s.toFixed(2).replace(".", ",")}×`);
@@ -385,7 +389,7 @@ export function iniciarRV(lista, idInicial, modo, aoSair){
     renderer.setScissorTest(false);
   };
 
-  let sessaoXR = null, saiu = false;
+  let sessaoXR = null;
   if (xr) {
     renderer.xr.enabled = true; renderer.xr.setReferenceSpaceType("local-floor");
     navigator.xr.requestSession("immersive-vr", { optionalFeatures: ["local-floor"] }).then(s => {

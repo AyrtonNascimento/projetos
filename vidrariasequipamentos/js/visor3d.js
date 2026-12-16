@@ -1,12 +1,12 @@
 /* =========================================================
    LABQUIM · visor 3D (Three.js + OrbitControls)
-   Mostra o modelo de um material, girando, com sombra suave e reflexos (RoomEnvironment).
+   Mostra o modelo de um material, girando, com sombra e reflexos de estúdio fotográfico (base3d.js).
    Usado na ficha do material (index.html), em ra.html e para gerar imagens.
    ========================================================= */
 import * as THREE from "three";
 import { OrbitControls } from "../lib/three/addons/controls/OrbitControls.js";
-import { RoomEnvironment } from "../lib/three/addons/environments/RoomEnvironment.js";
-import { construir, medidaTxt } from "./modelos3d.js?v=20261216e";
+import { ambienteEstudio, sombrear, paraExportar } from "./base3d.js?v=20261216g";
+import { construir, medidaTxt } from "./modelos3d.js?v=20261216g";
 
 export function suporta3D(){
   try { const c = document.createElement("canvas"); return !!(window.WebGLRenderingContext && (c.getContext("webgl2") || c.getContext("webgl"))); }
@@ -15,10 +15,19 @@ export function suporta3D(){
 export const semMovimento = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 export function luzes(cena, renderer){
-  const pm = new THREE.PMREMGenerator(renderer);
-  cena.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
-  cena.add(new THREE.HemisphereLight(0xffffff, 0x8899aa, 0.6));
-  const d = new THREE.DirectionalLight(0xffffff, 1.2); d.position.set(0.6, 1.2, 0.8); cena.add(d);
+  renderer.toneMapping = THREE.NeutralToneMapping;   // mantém as cores reais das peças
+  cena.environment = ambienteEstudio(renderer); cena.environmentIntensity = 0.62;
+  cena.add(new THREE.HemisphereLight(0xffffff, 0xc9ced3, 0.5));
+  const d = new THREE.DirectionalLight(0xfffaf2, 1.35); d.position.set(0.6, 1.2, 0.8); cena.add(d, d.target);
+  return d;
+}
+/* sombra projetada pela luz principal, ajustada ao tamanho do objeto */
+export function sombraReal(renderer, luz, tam, centro = new THREE.Vector3(0, tam.y / 2, 0)){
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  const r = Math.hypot(tam.x, tam.y, tam.z) * 0.62, c = luz.shadow.camera;
+  luz.castShadow = true; luz.target.position.copy(centro); luz.position.copy(centro).add(new THREE.Vector3(-0.55, 1.25, 0.75).normalize().multiplyScalar(r * 3));
+  c.left = c.bottom = -r; c.right = c.top = r; c.near = r; c.far = r * 5; c.updateProjectionMatrix();
+  luz.shadow.mapSize.set(2048, 2048); luz.shadow.bias = -0.0004; luz.shadow.normalBias = r * 0.004; luz.shadow.radius = 5; luz.target.updateMatrixWorld();
 }
 /* sombra de contato (disco escuro com borda suave) */
 export function sombra(raio){
@@ -54,12 +63,11 @@ export class Visor {
     this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: foto });
     this.renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
-    this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     if (fundo !== null) this.renderer.setClearColor(fundo, 1); else this.renderer.setClearColor(0x000000, 0);
     el.appendChild(this.renderer.domElement);
     this.renderer.domElement.style.cssText = "display:block;width:100%;height:100%;touch-action:none";
     this.cena = new THREE.Scene();
-    luzes(this.cena, this.renderer);
+    this.luz = luzes(this.cena, this.renderer);
     this.camera = new THREE.PerspectiveCamera(35, 1, 0.005, 50);
     this.controles = new OrbitControls(this.camera, this.renderer.domElement);
     this.controles.enableDamping = true; this.controles.autoRotate = autoGirar && !semMovimento(); this.controles.autoRotateSpeed = 1.6;
@@ -79,9 +87,13 @@ export class Visor {
     this.obj = construir(id);
     if (!this.obj) return false;
     this.cena.add(this.obj);
-    const t = this.obj.userData.tamanho;
-    this.sombraM = sombra(Math.max(t.x, t.z) * 0.75 + 0.01); this.cena.add(this.sombraM);
-    this.enquadrar();
+    const obj = this.obj, vestir = () => {
+      const t = obj.userData.tamanho; if (this.sombraM) this.cena.remove(this.sombraM);
+      this.sombraM = sombra(Math.max(t.x, t.z) * 0.75 + 0.01); this.cena.add(this.sombraM);
+      sombrear(obj); sombraReal(this.renderer, this.luz, t); this.enquadrar();
+    };
+    vestir();
+    this.pronto = Promise.resolve(obj.userData.pronto).then(() => { if (this.obj === obj && obj.userData.pronto) { vestir(); this.aoMedir && this.aoMedir(); } });
     return true;
   }
   medida(){ return this.obj ? medidaTxt(this.obj) : ""; }
@@ -101,7 +113,7 @@ export class Visor {
     const { USDZExporter } = await import("../lib/three/addons/exporters/USDZExporter.js");
     const cena = new THREE.Scene(), g = construir(this.id);
     if (g.userData.pronto) await g.userData.pronto;
-    g.scale.setScalar(escala); cena.add(g); cena.updateMatrixWorld(true);
+    paraExportar(g); g.scale.setScalar(escala); cena.add(g); cena.updateMatrixWorld(true);
     const arr = await new USDZExporter().parseAsync(cena, { quickLookCompatible: true });
     return new Blob([arr], { type: "model/vnd.usdz+zip" });
   }

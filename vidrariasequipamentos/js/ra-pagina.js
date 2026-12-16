@@ -1,8 +1,8 @@
 /* LABQUIM · página de RA e RV (ra.html?m=<id>) — é o endereço que o QR Code dos cartões abre. */
-import { Visor, suporta3D } from "./visor3d.js?v=20261216e";
-import { suportaXR, iniciarWebXR, iniciarRV } from "./rarv.js?v=20261216e";
-import { qrSvg, enderecoMaterial } from "./marcador.js?v=20261216e";
-import { barraCaptura } from "./captura.js?v=20261216e";
+import { Visor, suporta3D } from "./visor3d.js?v=20261216g";
+import { suportaXR, iniciarWebXR, iniciarRV } from "./rarv.js?v=20261216g";
+import { qrSvg, enderecoMaterial } from "./marcador.js?v=20261216g";
+import { barraCaptura } from "./captura.js?v=20261216g";
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -24,14 +24,14 @@ document.addEventListener("labquim:conteudo", () => { listarSel(); if (!ACERVO.s
 function carregar(){
   const m = mat(), c = CATS[m.categoria];
   $("#sel").value = id;
-  if (visor) visor.mostrar(id);
+  if (visor) { visor.mostrar(id); visor.aoMedir = () => { $("#medida").textContent = "📏 Tamanho real ≈ " + visor.medida(); }; }
   history.replaceState(null, "", "?m=" + id);
   document.title = `${m.nome} · RA e RV · LABQUIM`;
   $("#info").innerHTML = `
     <span class="cat" style="background:${c.claro};color:${c.cor}">${esc(m.categoria)}</span>
     <h2>${esc(m.nome)}</h2>
     <p>${esc(m.funcao)}</p>
-    ${visor ? `<p class="med">📏 Tamanho real ≈ ${esc(visor.medida())}</p>` : ""}
+    ${visor ? `<p class="med" id="medida">📏 Tamanho real ≈ ${esc(visor.medida())}</p>` : ""}
     <div class="rp-acoes">
       <a class="btn-r" href="index.html?m=${id}">📖 Ficha completa</a>
       <a class="btn-r cor" href="cartoes.html?m=${id}">🔳 Cartão deste material</a>
@@ -65,7 +65,7 @@ $("#mCam").onclick = async () => {
   } catch (e) { erro("Não foi possível abrir a câmera: " + (e.name === "NotAllowedError" ? "permissão negada." : e.message)); }
 };
 $("#mCartao").onclick = async () => {
-  try { pararCamera(); const { abrirLeitor } = await import("./marcador.js?v=20261216e"); await abrirLeitor(); }
+  try { pararCamera(); const { abrirLeitor } = await import("./marcador.js?v=20261216g"); await abrirLeitor(); }
   catch (e) { erro("Não foi possível abrir o leitor de cartões: " + e.message); }
 };
 
