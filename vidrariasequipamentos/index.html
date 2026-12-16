@@ -1129,6 +1129,33 @@ function fimFogo(){
 /* =========================================================
    QUIZ DA TURMA
    ========================================================= */
+/* ---------- sons do quiz (feitos no navegador, sem arquivos) ---------- */
+const Som = {
+  on: (() => { try { return localStorage.getItem("labquim_som") !== "0"; } catch(e){ return true; } })(), ctx: null,
+  // o celular só libera áudio depois de um toque: qualquer toque na página prepara o som
+  preparar(){ try { const C = window.AudioContext || window.webkitAudioContext; if (!C) return null;
+    this.ctx = this.ctx || new C(); if (this.ctx.state !== "running") this.ctx.resume().catch(() => {}); return this.ctx; } catch(e){ return null; } },
+  nota(f, ini, dur, tipo, vol, fFim){
+    const a = this.ctx, o = a.createOscillator(), g = a.createGain(), t = a.currentTime + ini;
+    o.type = tipo; o.frequency.setValueAtTime(f, t); if (fFim) o.frequency.exponentialRampToValueAtTime(fFim, t + dur);
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .015); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + dur + .05);
+  },
+  tocar(nome){
+    const A = window.GEPTEC_A11Y; if (A && A.legenda) A.legenda(nome === "certo" ? "🎉 [som de acerto]" : "❌ [som de erro]");
+    if (!this.on || !this.preparar()) return;
+    if (nome === "certo") [523, 659, 784, 1047].forEach((f, k) => this.nota(f, k * .1, k === 3 ? .5 : .24, "triangle", .22));
+    else { this.nota(330, 0, .24, "sawtooth", .1, 300); this.nota(233, .22, .5, "sawtooth", .1, 175); }
+  },
+  botao(){ return `<button type="button" class="btn btn-sm btn-ghost" data-som onclick="Som.trocar()" aria-pressed="${this.on}" aria-label="${this.on ? "Som ligado. Toque para silenciar" : "Som desligado. Toque para ligar"}">${this.on ? "🔊 Som" : "🔇 Mudo"}</button>`; },
+  trocar(){
+    this.on = !this.on; try { localStorage.setItem("labquim_som", this.on ? "1" : "0"); } catch(e){}
+    document.querySelectorAll("[data-som]").forEach(b => { b.outerHTML = this.botao(); });
+    if (this.on) this.tocar("certo");
+  }
+};
+["pointerdown", "keydown"].forEach(ev => document.addEventListener(ev, () => { if (Som.on) Som.preparar(); }, { passive:true }));
+
 const CORES_GRUPO = ["#0E9F8E","#FF6B4A","#6C5CE7","#2F9BF0","#E5A50A","#F2559A"];
 const LETRAS = ["A","B","C","D","E"];
 let Q = { ativo:false, tela:"lousa", cfg:{ grupos:5, total:20, tempo:0, nomes:["Grupo 1","Grupo 2","Grupo 3","Grupo 4","Grupo 5","Grupo 6"] }, perguntas:[], i:0, votos:{}, pontos:[], corrigido:false, timer:null, resta:0 };
@@ -1139,7 +1166,7 @@ function renderQuizSetup(){
   const modo = (t, gi, cor, titulo, txt) => `<button class="game-card ${Q.tela===t?'on':''}" aria-pressed="${Q.tela===t}" onclick="Q.tela='${t}';renderQuizSetup()">
       <div class="gi" style="background:${cor}">${gi}</div><h3>${titulo}</h3><p>${txt}</p></button>`;
   const topo = `
-    <div class="section-title"><div><h2>🏁 Quiz da Turma</h2><p>Jogue numa tela só, projetada na lousa, ou crie uma sala ao vivo: cada aluno entra pelo celular com um código, sozinho(a) ou em dupla, dentro de um grupo.</p></div></div>
+    <div class="section-title"><div><h2>🏁 Quiz da Turma</h2><p>Jogue numa tela só, projetada na lousa, ou crie uma sala ao vivo: cada aluno entra pelo celular com um código, sozinho(a) ou em dupla, dentro de um grupo.</p></div>${Som.botao()}</div>
     <div class="hub quiz-modos">
       ${modo("lousa","📺","var(--sky-l)","Na lousa","Uma tela só: o professor marca a letra escolhida por cada grupo.")}
       ${modo("criar","🏠","var(--teal-l)","Criar sala ao vivo","Docente (host): gera um código e conduz a partida. Os alunos respondem no próprio aparelho.")}
@@ -1226,6 +1253,7 @@ function renderPergunta(){
       <span class="count">Pergunta ${Q.i+1}/${n}</span>
       <div class="qdots">${Q.perguntas.map((_,k)=>`<i class="${k<Q.i?'done':k===Q.i?'now':''}"></i>`).join("")}</div>
       ${Q.cfg.tempo ? `<span class="tag" style="font-size:.9rem">⏱️ <span id="timerTxt">${Q.resta} s</span></span>` : ""}
+      ${Som.botao()}
       <button class="btn btn-sm btn-ghost" onclick="sairQuiz(this)"><i class="fa-solid fa-xmark"></i> Sair</button>
     </div>
     ${Q.cfg.tempo ? `<div class="timer"><i id="timerBar" style="width:${Q.resta/Q.cfg.tempo*100}%"></i></div>` : ""}
@@ -1268,6 +1296,8 @@ function corrigir(){
   Q.pontos.forEach((_,g) => { if (Q.votos[g] === p.certa){ Q.pontos[g] += 10; acertos++; } });
   Q.corrigido = true; renderPergunta();
   if (acertos) confete(25 + acertos*10);
+  // na lousa: acerto se pelo menos um grupo acertou; erro se responderam e ninguém acertou
+  if (Object.values(Q.votos).some(Boolean)) Som.tocar(acertos ? "certo" : "errado");
 }
 function proximaPergunta(){
   if (Q.i + 1 < Q.perguntas.length){ Q.i++; carregarPergunta(); window.scrollTo({ top: $("#explorarTop").offsetTop - 80, behavior:"smooth" }); }
@@ -1446,6 +1476,7 @@ function topoPerguntaHtml(S, rev){
       <div class="qdots">${Array.from({length:S.total}, (_, k) => `<i class="${k < S.pos ? 'done' : k === S.pos ? 'now' : ''}"></i>`).join("")}</div>
       ${comTempo ? `<span class="tag" style="font-size:.9rem">⏱️ <span id="lqTTxt">–</span></span>` : ""}
       <span class="tag" style="font-size:.85rem">Sala ${esc(S.codigo)}</span>
+      ${Som.botao()}
     </div>
     ${comTempo ? `<div class="timer"><i id="lqTFill" style="width:100%"></i></div>` : ""}`;
 }
@@ -1651,8 +1682,12 @@ function pararPolling(){ clearTimeout(R.pollT); R.poll = null; }
 
 function eventosSala(a, s){
   if (!a || !s || !R.codigo) return;
-  if (s.estado === "revelada" && a.estado !== "revelada" && s.eu && !s.sou_host){
-    if (s.pergunta.minha === s.correta) confete(60);
+  if (s.estado === "revelada" && (a.estado !== "revelada" || a.pos !== s.pos)){
+    if (s.eu && !s.sou_host){
+      const certo = s.pergunta.minha === s.correta;
+      if (certo) confete(60);
+      Som.tocar(certo ? "certo" : "errado");
+    } else if (s.sou_host && s.distribuicao.some(Boolean)) Som.tocar(s.acertos_grupo.some(Boolean) ? "certo" : "errado");   // tela projetada: mesmo critério da lousa
   }
   if (s.estado === "fim" && a.estado !== "fim"){
     confete(160);
