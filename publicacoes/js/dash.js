@@ -1,5 +1,5 @@
 /* GEPTEC Publicações · dashboard automático de uma publicação: gráficos, infográficos, animações e modo apresentação.
-   montar(el, item, { dados, catalogo, equipe }) · "dados" vem da API (dash ou g_dash); o resto sai dos campos da publicação (dash-dados.js).
+   montar(el, item, { dados, catalogo, equipe, admin }) · admin: pode salvar cada parte em imagem (dash-foto.js) · · "dados" vem da API (dash ou g_dash); o resto sai dos campos da publicação (dash-dados.js).
    Movimento: respeita o sistema, o botão de acessibilidade e o botão "Pausar". Todo gráfico tem tabela ou texto equivalente. */
 import { $, $$, esc, num, dataPub, dataBR, LINHAS, SITUACOES, ACESSIB, PORTAL, autoresTxt, baixarTexto, csv, aviso } from "./base.js";
 import { analisar, parecidas } from "./dash-dados.js";
@@ -81,11 +81,11 @@ function serieAcessos(l){
 }
 
 /* ---------- monta ---------- */
-export function montar(el, i, { dados = {}, catalogo = [], equipe = null } = {}){
+export function montar(el, i, { dados = {}, catalogo = [], equipe = null, admin = false } = {}){
   const A = analisar(i), B = i.dados?.biblio || {}, par = parecidas(i, catalogo, 7), oc = new Set(dados.ocultos || []), T = dados.termos, folha = [["Parte", "Item", "Valor", "Página"]], cards = [];
   const movel = () => !el.classList.contains("parado") && !matchMedia("(prefers-reduced-motion:reduce)").matches && !document.documentElement.classList.contains("a11y-movimento");
   const olho = k => equipe ? `<button class="btn sm db-olho" type="button" data-oculta="${esc(k)}" aria-pressed="${oc.has(k)}">${oc.has(k) ? "Mostrar" : "Ocultar"}</button>` : "", some = k => oc.has(k) && !equipe;
-  const card = (k, t, h, { w = 3, sub = "" } = {}) => { if (h && !some(k)) cards.push(`<section class="db-card w${w}${oc.has(k) ? " oculto" : ""}" data-card="${esc(k)}"><header><h3>${esc(t)}</h3>${olho(k)}</header>${sub ? `<p class="db-sub">${esc(sub)}</p>` : ""}${h}</section>`); };
+  const card = (k, t, h, { w = 3, sub = "" } = {}) => { if (h && !some(k)) cards.push(`<section class="db-card w${w}${oc.has(k) ? " oculto" : ""}" data-card="${esc(k)}"><header><h3>${esc(t)}</h3>${admin || equipe ? `<div class="db-ac">${admin ? `<button class="btn sm" type="button" data-foto aria-label="Salvar imagem: ${esc(t)}">Salvar imagem</button>` : ""}${olho(k)}</div>` : ""}</header>${sub ? `<p class="db-sub">${esc(sub)}</p>` : ""}${h}</section>`); };
   const linha = (p, r, v, pg = "") => folha.push([p, r, v, pg]);
 
   // em um minuto
@@ -154,7 +154,7 @@ export function montar(el, i, { dados = {}, catalogo = [], equipe = null } = {})
   el.classList.add("db");
   el.innerHTML = `<div class="db-topo"><canvas aria-hidden="true"></canvas><div><small>${esc(i.categoria_nome)} em dados</small>${forte ? `<p class="db-heroi">${conta(forte.v, forte.txt, forte.dec)}</p><p>${esc(forte.rot)}${forte.pg ? ` (p. ${esc(forte.pg)})` : ""}</p>` : `<p class="db-heroi t">${esc(i.titulo)}</p>${i.descricao ? `<p>${esc(i.descricao)}</p>` : ""}`}</div>
       <ul class="db-kp">${kp(i.vistas, "leitura", "leituras")}${kp(i.downloads, "download", "downloads")}${kp(i.autores.length, "autoria", "autores")}${kp(i.linhas.length, "linha de pesquisa", "linhas de pesquisa")}</ul>
-      <div class="bts"><button class="btn" type="button" data-db="apres">▶ Apresentar</button><button class="btn" type="button" data-db="rep">Repetir animações</button><button class="btn" type="button" data-db="pausa" aria-pressed="false">Pausar movimento</button><button class="btn" type="button" data-db="csv">Baixar dados</button><button class="btn" type="button" data-db="imp">Imprimir ou PDF</button></div></div>
+      <div class="bts"><button class="btn" type="button" data-db="apres">▶ Apresentar</button><button class="btn" type="button" data-db="rep">Repetir animações</button><button class="btn" type="button" data-db="pausa" aria-pressed="false">Pausar movimento</button><button class="btn" type="button" data-db="csv">Baixar dados</button><button class="btn" type="button" data-db="imp">Imprimir ou PDF</button></div>${admin ? `<div class="bts db-fotos"><span>Imagens (administrador)</span><button class="btn" type="button" data-foto>Salvar este resumo</button><button class="btn" type="button" data-db="fotos">Salvar todas (ZIP)</button><label>Fundo <select data-fundo><option value="claro">Claro</option><option value="escuro">Escuro</option></select></label></div>` : ""}</div>
     <div class="db-grade">${cards.join("")}</div><p class="pb-nota">Montado com o cadastro, o texto da publicação e os acessos do portal. Proporções só aparecem quando a soma das partes confere.</p>
     <div class="db-nav" hidden><button class="btn" type="button" data-db="ant" aria-label="Anterior">←</button><span role="status"></span><button class="btn" type="button" data-db="prox" aria-label="Próximo">→</button><button class="btn" type="button" data-db="auto" aria-pressed="false">Passar sozinho</button><button class="btn" type="button" data-db="sair">Sair</button></div>`;
 
@@ -189,6 +189,13 @@ export function montar(el, i, { dados = {}, catalogo = [], equipe = null } = {})
   document.addEventListener("keydown", e => { if (!el.isConnected || !el.classList.contains("apres")) return; const d = { ArrowRight: 1, PageDown: 1, ArrowLeft: -1, PageUp: -1 }[e.key]; if (d) { e.preventDefault(); e.stopPropagation(); vai(pos + d); } else if (e.key === "Escape") { e.preventDefault(); apres(false); } }, true);
 
   el.onclick = async e => {
+    const ft = e.target.closest("[data-foto],[data-db=fotos]");
+    if (ft) {
+      const t = ft.textContent, tema = $("[data-fundo]", el).value, todas = ft.dataset.db === "fotos"; ft.disabled = true; ft.textContent = "Gerando…";
+      try { const F = await import("./dash-foto.js"); if (todas) { const n = await F.salvarTodas([$(".db-topo", el), ...vis()], i, tema, x => { ft.textContent = x; }); aviso(`${n} imagens salvas no ZIP, com os textos alternativos.`); } else { await F.salvarUma(ft.closest(".db-card,.db-topo"), i, tema); aviso("Imagem salva em PNG."); } }
+      catch (x) { aviso(x.message || "Não deu para gerar a imagem.", true); } finally { ft.disabled = false; ft.textContent = t; ft.focus({ preventScroll: true }); }
+      return;
+    }
     const b = e.target.closest("[data-db],[data-oculta]"); if (!b) return; const a = b.dataset.db;
     if (b.dataset.oculta) {
       const k = b.dataset.oculta, s = !oc.has(k); s ? oc.add(k) : oc.delete(k); b.disabled = true; const ok = await equipe([...oc]); b.disabled = false;

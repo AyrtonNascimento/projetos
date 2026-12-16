@@ -140,8 +140,8 @@ function depois(i, H, ap, trava){
   $$("[data-ext]", el).forEach(b => b.onclick = () => extrairDe(i, i.arquivos.find(a => a.id === +b.dataset.ext), recar));
   $("#ver-dash").onclick = async e => {
     e.target.disabled = true;
-    const r = await tenta(() => Promise.all([import("./dash.js"), api("g_dash&id=" + id), api("catalogo")])); e.target.disabled = false; if (!r) return;
-    r[0].montar($("#dash"), i, { dados: r[1], catalogo: r[2].itens, equipe: trava ? null : ocultos => tenta(() => api("g_dash_salvar", { id, ocultos }), "Dashboard atualizado.") }); e.target.remove();
+    const r = await tenta(() => Promise.all([import("./dash.js?v=2"), api("g_dash&id=" + id), api("catalogo")])); e.target.disabled = false; if (!r) return;
+    r[0].montar($("#dash"), i, { dados: r[1], catalogo: r[2].itens, admin: !!eu.admin, equipe: trava ? null : ocultos => tenta(() => api("g_dash_salvar", { id, ocultos }), "Dashboard atualizado.") }); e.target.remove();
   };
   $("#ver-tx")?.addEventListener("click", () => textoPaginas(id));
   $("#exc")?.addEventListener("click", async () => { if (await confirma("Excluir produção", "Apaga o cadastro, os arquivos e os materiais ligados a ela. Não dá para desfazer.", "Excluir") && await tenta(() => api("g_excluir", { id }), "Excluída.")) { sujo = false; await recarrega(); ir("producoes"); } });

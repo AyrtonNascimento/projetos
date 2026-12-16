@@ -67,7 +67,7 @@ $js = fn($v): string => (string)json_encode($v, JSON_UNESCAPED_UNICODE | JSON_UN
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="<?= $e($raiz) ?>geptec/geptec-site.css?v=20261211f">
 <link rel="stylesheet" href="<?= $e($raiz) ?>publicacoes/pub.css?v=3">
-<link rel="stylesheet" href="<?= $e($raiz) ?>publicacoes/dash.css?v=1">
+<link rel="stylesheet" href="<?= $e($raiz) ?>publicacoes/dash.css?v=2">
 </head>
 <body>
 <a class="pb-pular" href="#conteudo">Pular para o conteúdo</a>
@@ -97,7 +97,7 @@ $js = fn($v): string => (string)json_encode($v, JSON_UNESCAPED_UNICODE | JSON_UN
   </div>
 </main>
 <script type="application/json" id="item"><?= $js(['item' => $i, 'campos' => $campos]) ?></script>
-<script type="module" src="<?= $e($raiz) ?>publicacoes/js/ver.js"></script>
+<script type="module" src="<?= $e($raiz) ?>publicacoes/js/ver.js?v=2"></script>
 <?php endif ?>
 <footer class="rod"><div class="wrap"><span>GEPTEC – Grupo de Estudos e Pesquisas em Tecnologia, Educação e Ciência</span><span>Instituto Federal de Alagoas · Campus Batalha · <a href="<?= $e($raiz) ?>geptec/">Página do grupo</a></span><span data-contador="mini"></span></div></footer>
 <script src="<?= $e($raiz) ?>acessibilidade.js?v=2"></script>

@@ -72,9 +72,10 @@ async function desenhaMateriais(p){
   const { desenhar } = await import("./render.js");
   for (const c of cs) { const m = i.materiais.find(x => x.id === +c.dataset.mat); for (const cv of $$("canvas", c)) await desenhar(cv, m.dados, +cv.dataset.k, m.visual, { ...i, link: linkDe(i) }, .6); }
 }
+const entrou = carregarConta();
 async function dashboard(){
   const el = $("#dash");
-  try { const [{ montar }, dados, c] = await Promise.all([import("./dash.js"), api("dash&id=" + i.id).catch(() => ({})), catalogo]); montar(el, i, { dados, catalogo: c }); }
+  try { const [{ montar }, dados, c] = await Promise.all([import("./dash.js?v=2"), api("dash&id=" + i.id).catch(() => ({})), catalogo, entrou]); montar(el, i, { dados, catalogo: c, admin: !!conta.eu?.admin }); }
   catch (e) { console.error(e); el.innerHTML = `<p class="pb-aviso-cx" role="alert">O dashboard não carregou. Confira a internet e recarregue a página.</p>`; }
 }
 async function validacao(){
@@ -133,7 +134,7 @@ function colecao(){
 
 tema(); ligarQuiz(); ligarCartoes(id => cat.find(x => x.id === id));
 abrir(location.hash.slice(1)); evento(i.id, "ver"); historico.por(i.id);
-carregarConta().then(pintaFav);
+entrou.then(pintaFav);
 catalogo.then(c => {
   relacionadas = parecidas(i, c).map(r => r.x);
   const p = $("#p-relacionadas"); if (p.innerHTML) p.innerHTML = ABAS.find(a => a[0] === "relacionadas")[2]();
