@@ -302,7 +302,7 @@ function pubCompleto(array $i, bool $publico): array {
     $r['resumo'] = (string)$i['resumo']; $r['dados'] = (object)pjs($i['dados']); $r['redes'] = pjs($i['redes']); $r['versao'] = (int)$i['versao'];
     $r['arquivos'] = array_map(fn($a) => ['id' => (int)$a['id'], 'publico' => (int)$a['publico'], 'tamanho' => (int)$a['tamanho']] + $a,
         pubTodos('SELECT id, nome, titulo, alt, mime, tamanho, publico, origem FROM pub_arquivos WHERE item_id = ?' . ($publico ? ' AND publico = 1' : '') . ' ORDER BY id', [$id]));
-    $r['materiais'] = !$publico ? [] : array_map(fn($m) => ['id' => (int)$m['id'], 'dados' => pjs($m['dados'])] + $m,
+    $r['materiais'] = !$publico ? [] : array_map(fn($m) => ['id' => (int)$m['id'], 'dados' => pjs($m['dados']), 'visual' => isset(pjs($m['dados'])['paginas']) ? pjs(pubUm('SELECT dados FROM pub_templates ORDER BY id = ? DESC, id LIMIT 1', [(int)(pjs($m['dados'])['tpl'] ?? 0)])['dados'] ?? '') : null] + $m,
         pubTodos("SELECT id, tipo, titulo, publico, dados, origem, aprovado_em FROM pub_materiais WHERE item_id = ? AND status = 'publicado' ORDER BY tipo, id", [$id]));
     $r['projetos'] = pubTodos('SELECT p.id, p.nome, p.linhas FROM pub_item_projeto ip JOIN pub_projetos p ON p.id = ip.projeto_id WHERE ip.item_id = ?', [$id]);
     $r['capitulos'] = pubTodos("SELECT slug, titulo FROM pub_itens WHERE pai_id = ? AND status = 'publicado' ORDER BY id", [$id]);

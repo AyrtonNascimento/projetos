@@ -113,7 +113,7 @@ window.GEPTEC = {
     ["menu-contato", "Contato", "Menu do topo"], ["menu-participar", "Participar →", "Menu do topo"],
     ["hero-participar", "Escolher minha linha de pesquisa →", "Topo da página"], ["hero-linhas", "Conhecer as linhas", "Topo da página"],
     ["compartilhar", "Compartilhar o GEPTEC (redes sociais)", "Topo da página"],
-    ["linha-verpubs", "Ver publicações (cartões das linhas)", "Linhas de Pesquisa"], ["linha-participar", "Participar desta linha", "Linhas de Pesquisa"],
+    ["linha-verpubs", "Ver publicações (cartões das linhas)", "Linhas de Pesquisa"], ["portal-publicacoes", "Abrir o portal GEPTEC Publicações", "Publicações"], ["linha-participar", "Participar desta linha", "Linhas de Pesquisa"],
     ["graf-tabela", "Tabela / Gráfico", "Gráficos"], ["graf-salvar", "Salvar imagem", "Gráficos"],
     ["evento-site", "Site do evento", "Eventos"], ["evento-inscricao", "Inscrição", "Eventos"], ["evento-agenda", "Adicionar à agenda", "Eventos"],
     ["noticia-ler", "Ler notícia completa", "Notícias"], ["noticia-link", "Saiba mais (link externo)", "Notícias"],
