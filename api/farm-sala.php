@@ -15,6 +15,8 @@
  */
 require __DIR__ . '/_base.php';
 require __DIR__ . '/_farm.php';
+require __DIR__ . '/_sala_rapida.php';
+srTentar('farm', 5, true);   // "não mudou" sem banco; janela curta por causa da presença (9 s) e o professor sempre vai ao banco (contagem online)
 
 $u = exigirLogin();
 $pdo = faDb();
@@ -43,6 +45,7 @@ function saSalvar(PDO $pdo, array $s, array $campos): void {
     foreach ($campos as $k => $v) { $sets[] = "$k = ?"; $par[] = in_array($k, ['itens', 'placar', 'equipes'], true) ? json_encode($v, JSON_UNESCAPED_UNICODE) : $v; }
     $par[] = $s['id'];
     $pdo->prepare('UPDATE farm_salas SET ' . implode(', ', $sets) . ' WHERE id = ?')->execute($par);
+    srInvalidar('farm', $s['codigo']);
 }
 function saParticipante(PDO $pdo, int $salaId, int $uid): ?array {
     $r = faQ($pdo, 'SELECT equipe, mostrar_nome FROM farm_sala_part WHERE sala_id = ? AND usuario_id = ?', [$salaId, $uid]);
@@ -219,6 +222,7 @@ case 'estado': {
     $souHost = $s['host_id'] === $u['id'];
     // presença: o estudante marca que está na sala (no máximo a cada 4 s)
     if (!$souHost) $pdo->prepare('UPDATE farm_sala_part SET visto_ms = ? WHERE sala_id = ? AND usuario_id = ? AND visto_ms < ?')->execute([$agora, $s['id'], $u['id'], $agora - 4000]);
+    srAnotar('farm', $s['codigo'], $s['versao'], $_SERVER['REQUEST_TIME_FLOAT'] ?? microtime(true), $s['host_id']);
     if ((int)($_GET['v'] ?? 0) === $s['versao']) {
         $extra = $souHost ? ['online' => (int)faV($pdo, 'SELECT COUNT(*) FROM farm_sala_part WHERE sala_id = ? AND visto_ms > ?', [$s['id'], $agora - SA_ONLINE_MS])] : [];
         ok(['mudou' => false, 'agora_ms' => $agora] + $extra);

@@ -13,7 +13,7 @@
   <h1>Ecossistema GEPTEC de Jogos e Laboratórios Virtuais para o Ensino de Ciências</h1>
   <p class="capa-sub">Site do grupo, 8 jogos e laboratórios digitais, camada comum de conta, acessibilidade e autoavaliação, área do administrador e infraestrutura</p>
   <div class="capa-meta">
-    <div><b>Versão</b>1.7</div><div><b>Data</b>16/12/2026</div><div><b>Responsável</b>Coordenação do GEPTEC (líder do grupo)</div><div><b>Acesso</b>Restrito ao administrador</div>
+    <div><b>Versão</b>1.8</div><div><b>Data</b>16/12/2026</div><div><b>Responsável</b>Coordenação do GEPTEC (líder do grupo)</div><div><b>Acesso</b>Restrito ao administrador</div>
   </div>
   <div class="selos-g"><span class="lp l1">Linha 1 – Tecnologias Educacionais e Jogos</span><span class="lp l2">Linha 2 – Cultura Maker e Fabricação Digital</span><span class="lp l3">Linha 3 – Experimentação Científica e Tecnológica</span><span class="lp l4">Linha 4 – Recursos Didáticos e Inovação Pedagógica</span></div>
   <p class="nota">Este documento descreve o que está implementado no código em 11/12/2026. Quando algo é proposta ou estimativa de design, isso está escrito no próprio trecho.</p>
@@ -45,6 +45,7 @@
     <tr><td>1.5</td><td>16/12/2026</td><td>Painel de edição do <b>Farm Atômico</b> (<code>FarmAtomico/editar.html</code>): atalhos para o que o painel do professor já edita no banco (questões, materiais, atividades, turmas, fórum, aprovações), textos e botões.</td></tr>
     <tr><td>1.6</td><td>16/12/2026</td><td>Cada projeto ganhou páginas próprias de <b>Acessos</b> (<code>&lt;projeto&gt;/acessos.html</code>: números ao vivo só daquele projeto, por dia, por página e por dia da semana, via <code>api/visitas.php?projeto=</code>) e <b>Contato</b> (<code>&lt;projeto&gt;/contato.html</code>, com os canais cadastrados na nova aba “📇 Contato” do painel de edição). Os links Acessos e Contato dos jogos deixaram de abrir as páginas do GEPTEC, que ficam exclusivas do grupo. Base comum: <code>projeto-paginas.js</code>. Painel de edição (aba Contato) também para NUCLEO LAB, Aura Orgânica, Dados Pauling, Roleta Pauling e Roleta da Probabilidade.</td></tr>
     <tr><td>1.7</td><td>16/12/2026</td><td>Regras e Autoavaliação na barra de abas de cada jogo (LABQUIM, GeoMol, Farm, NUCLEO LAB, Dados Pauling). Contra o erro “Banco de dados indisponível” com turmas nas salas ao vivo: salas atualizam a cada 2,5 s (10 s em segundo plano) com espera crescente quando o servidor falha; o contador de acessos manda sinal a cada 2 min e pausa 10 min se o banco cair; a mensagem de erro passa a mostrar o código do MySQL (ex.: 1040, 1203, 1226) para identificar o limite da hospedagem.</td></tr>
+    <tr><td>1.8</td><td>16/12/2026</td><td>Erro 1226 (limite de conexões ao MySQL por hora da hospedagem) com turmas nas salas ao vivo: as quatro salas (GeoMol, LABQUIM, Aura, Farm) respondem “nada mudou” <b>sem abrir o banco</b>, lendo a versão da sala num arquivo temporário (<code>api/_sala_rapida.php</code>); toda gravação invalida o arquivo, e cada participante ainda passa pelo banco a cada 15 s (5 s no Farm, por causa da presença; o professor do Farm sempre vai ao banco).</td></tr>
   </tbody></table>
 </section>
 

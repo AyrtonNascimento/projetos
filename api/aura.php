@@ -20,6 +20,8 @@
  */
 require __DIR__ . '/_base.php';
 require __DIR__ . '/_aura_questoes.php';
+require __DIR__ . '/_sala_rapida.php';
+srTentar('aura');   // "não mudou" sem abrir o banco (limite de conexões da hospedagem)
 
 $u = exigirLogin();
 $pdo = db();
@@ -70,6 +72,7 @@ function salvarSala(PDO $pdo, array $s, array $campos): void {
     }
     $par[] = $s['id'];
     $pdo->prepare('UPDATE aura_salas SET ' . implode(', ', $sets) . ' WHERE id = ?')->execute($par);
+    srInvalidar('aura', $s['codigo']);
 }
 
 function participante(PDO $pdo, int $salaId, int $uid): ?array {
@@ -207,6 +210,7 @@ case 'sair': {
 
 case 'estado': {
     $s = sala($pdo, $_GET['codigo'] ?? '');
+    srAnotar('aura', $s['codigo'], $s['versao'], $_SERVER['REQUEST_TIME_FLOAT'] ?? microtime(true), $s['host_id']);
     if ((int)($_GET['v'] ?? 0) === $s['versao']) ok(['mudou' => false, 'agora_ms' => agoraMs()]);
 
     $souHost = $s['host_id'] === $u['id'];

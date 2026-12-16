@@ -15,6 +15,8 @@
  */
 require __DIR__ . '/_base.php';
 require __DIR__ . '/_geomol.php';
+require __DIR__ . '/_sala_rapida.php';
+srTentar('geomol');   // "não mudou" sem abrir o banco (limite de conexões da hospedagem)
 
 $u = exigirLogin();
 $pdo = gmDb();
@@ -44,6 +46,7 @@ function gsSalvar(PDO $pdo, array $s, array $campos): void {
     foreach ($campos as $k => $v) { $sets[] = "$k = ?"; $par[] = in_array($k, ['itens', 'placar', 'equipes'], true) ? json_encode($v, JSON_UNESCAPED_UNICODE) : $v; }
     $par[] = $s['id'];
     $pdo->prepare('UPDATE geomol_salas SET ' . implode(', ', $sets) . ' WHERE id = ?')->execute($par);
+    srInvalidar('geomol', $s['codigo']);
 }
 function gsParticipante(PDO $pdo, int $salaId, int $uid): ?array {
     $r = gmQ($pdo, 'SELECT equipe, mostrar_nome FROM geomol_sala_part WHERE sala_id = ? AND usuario_id = ?', [$salaId, $uid]);
@@ -218,6 +221,7 @@ case 'estado': {
         $pdo->commit();
         $s = gsSala($pdo, $s['codigo']);
     }
+    srAnotar('geomol', $s['codigo'], $s['versao'], $_SERVER['REQUEST_TIME_FLOAT'] ?? microtime(true), $s['host_id'], ($s['fim_ms'] > 0 && !$s['pausada']) ? $s['fim_ms'] : 0);
     if ((int)($_GET['v'] ?? 0) === $s['versao']) ok(['mudou' => false, 'agora_ms' => $agora]);
 
     $souHost = $s['host_id'] === $u['id'];
