@@ -1,0 +1,438 @@
+<?php
+/*
+ * GEPTEC Valida — estrutura do banco, papéis e regras comuns (incluído por valida.php).
+ * Cada produto educacional tem coletas, respostas, evidências e versões próprias (produto_id + versao):
+ * nada é somado entre produtos ou entre versões.
+ * Não guarda nome nem e-mail de quem avalia: só um código (J01, P01, E01…) com uma chave pessoal.
+ * A lista que liga código e pessoa fica com o pesquisador, fora do site (Protocolo, Seção 8.5).
+ */
+if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === '_valida.php') { http_response_code(404); exit; }
+
+const VALIDA_VERSAO = 1;
+const V_ETAPAS = ['0', '1', '2', '3', '4a', '4b', '5'];
+const V_ETAPAS_EXTERNAS = ['2', '3', '4a', '4b'];          // só abrem com parecer do CEP
+const V_PUBLICOS = ['membro' => 'M', 'juiz' => 'J', 'professor' => 'P', 'estudante' => 'E', 'pesquisador' => 'R'];
+const V_PAPEIS = ['pesquisador', 'juiz', 'professor', 'instituicao'];
+const V_TIPOS_ITEM = ['likert', 'relevancia', 'texto', 'opcao', 'multi', 'numero', 'matriz', 'questao', 'foto'];
+
+/* Projetos que já existem: [id, nome, pasta, categoria, subcategoria, linhas, descrição, ícone] */
+const V_PRODUTOS = [
+    ['roleta', 'Roleta Pauling', 'diagramadelinuspauling', 'B', 'Jogo digital', '1,4', 'Distribuição eletrônica, famílias e números quânticos com uma roleta interativa.', '🎡'],
+    ['labquim', 'LABQUIM', 'vidrariasequipamentos', 'B', 'Laboratório virtual', '1,3,4', 'Laboratório Virtual de Vidrarias e Equipamentos, com modelos em 3D, RA e RV.', '⚗️'],
+    ['auraorganica', 'Aura Orgânica', 'auraorganica', 'B', 'Jogo digital', '1,4', 'Duelo de Funções Oxigenadas, em grupo ou individual.', '🧪'],
+    ['geomol', 'GeoMol Quest', 'geometriamolecular', 'B', 'Realidade aumentada e virtual', '1,2,4', 'Geometria Molecular em 3D, RA e RV.', '🕶️'],
+    ['dadospauling', 'Dados Pauling', 'dadospauling', 'B', 'Jogo digital', '1,4', 'Distribuição Eletrônica com dados.', '🎲'],
+    ['farm', 'Farm Atômico', 'FarmAtomico', 'B', 'Plataforma educacional', '1,4', 'O Caminho da Aura.', '⚛️'],
+    ['nucleo', 'NUCLEO LAB', 'NucleoLab', 'B', 'Simulador', '1,3,4', 'Laboratório Virtual de Física e Química Nuclear.', '☢️'],
+    ['probabilidade', 'Roleta da Probabilidade', 'roleta', 'B', 'Jogo digital', '1,4', 'Probabilidade e genética com roleta.', '🎰'],
+];
+
+/* Projetos com a validação liberada. O LABQUIM é o piloto.
+   Para liberar os outros: trocar por ['*'], somar 1 em VALIDA_VERSAO e trazer a ramificação valida-todos-os-projetos. */
+const V_LIBERADOS = ['labquim'];
+function liberado(string $id): bool { return in_array('*', V_LIBERADOS, true) || in_array($id, V_LIBERADOS, true); }
+
+/* Ficha técnica inicial, tirada do GDD do jogo. Só entra quando o produto é criado; depois vale o que a equipe editar. */
+const V_FICHAS = [
+    'labquim' => [
+        'descricao' => 'Laboratório virtual com 56 vidrarias e equipamentos em 8 categorias, todos com modelo 3D em tamanho real, Realidade Aumentada, Realidade Virtual e cartões com QR Code. O estudante abre a ficha de cada material, faz uma previsão antes de ler, enfrenta três desafios rápidos e joga o Quiz da Turma, na lousa ou pelo celular.',
+        'area' => 'Química',
+        'conteudos' => 'Vidrarias e equipamentos de laboratório; precisão das medidas de volume; aquecimento; filtração e separação; segurança e EPIs.',
+        'objetivos' => "Reconhecer as principais vidrarias e equipamentos pelo nome e pela forma.\nSaber para que serve cada material e em que situação usá-lo.\nDiferenciar vidrarias de precisão das que medem volumes aproximados.\nSaber quais materiais podem e quais não podem ser aquecidos.\nConhecer os cuidados de segurança e os EPIs.\nEscolher os materiais certos para montar um experimento.",
+        'publico' => 'Estudantes de disciplinas com aula prática e professores de Química',
+        'nivel' => 'Ensino médio, técnico e superior',
+        'tempo' => 'Exploração livre; desafios de 3 a 10 minutos; Quiz da Turma de 15 a 30 minutos',
+        'jogadores' => 'Individual, em dupla ou em grupos (Quiz da Turma)',
+        'recursos' => 'Celular, tablet ou computador com internet; projetor para o modo lousa. Opcionais: cartões QR impressos e óculos VR Box.',
+        'acessibilidade' => 'Leitura em voz alta, fotos com texto alternativo, textos curtos, mais tempo no quiz e botão de acessibilidade do portal.',
+        'link' => 'https://institutoidv.org/geptec/vidrariasequipamentos/',
+        'expectativas' => ['reconhecer vidrarias e equipamentos pelo nome e pela forma', 'escolher o material certo para cada situação de laboratório', 'explicar por que um material pode ou não ser aquecido', 'diferenciar vidrarias de precisão das que medem volume aproximado'],
+    ],
+];
+
+function garantirValida(PDO $pdo): void {
+    $s = segredos();
+    $marca = sys_get_temp_dir() . '/geptec_valida_' . md5($s['DB_HOST'] . $s['DB_NAME']) . '_v' . VALIDA_VERSAO;
+    if (is_file($marca)) return;
+    $fim = ') ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci';
+    $pdo->exec("CREATE TABLE IF NOT EXISTS valida_produtos (
+        id VARCHAR(40) PRIMARY KEY,
+        codigo VARCHAR(24) NOT NULL UNIQUE,
+        nome VARCHAR(160) NOT NULL,
+        pasta VARCHAR(80) NOT NULL DEFAULT '',
+        categoria CHAR(1) NOT NULL DEFAULT 'B',
+        subcategoria VARCHAR(80) NOT NULL DEFAULT '',
+        linhas VARCHAR(20) NOT NULL DEFAULT '',
+        icone VARCHAR(16) NOT NULL DEFAULT '',
+        versao VARCHAR(20) NOT NULL DEFAULT '1.0',
+        ficha LONGTEXT NULL,
+        etapas LONGTEXT NULL,
+        publico LONGTEXT NULL,
+        ativo TINYINT(1) NOT NULL DEFAULT 1,
+        criado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        atualizado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+    $fim");
+    $pdo->exec("CREATE TABLE IF NOT EXISTS valida_versoes (
+        id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+        produto_id VARCHAR(40) NOT NULL,
+        versao VARCHAR(20) NOT NULL,
+        data DATE NOT NULL,
+        sugestao TEXT NULL,
+        origem VARCHAR(80) NOT NULL DEFAULT '',
+        decisao VARCHAR(12) NOT NULL DEFAULT 'acatada',
+        alteracao TEXT NOT NULL,
+        motivo TEXT NULL,
+        responsavel VARCHAR(160) NOT NULL DEFAULT '',
+        criado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        INDEX idx_prod (produto_id, data)
+    $fim");
+    $pdo->exec("CREATE TABLE IF NOT EXISTS valida_etica (
+        id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+        titulo VARCHAR(300) NOT NULL,
+        situacao VARCHAR(16) NOT NULL DEFAULT 'preparacao',
+        caae VARCHAR(40) NOT NULL DEFAULT '',
+        parecer VARCHAR(40) NOT NULL DEFAULT '',
+        aprovado_em DATE NULL,
+        valido_ate DATE NULL,
+        produtos VARCHAR(600) NOT NULL DEFAULT '*',
+        documentos LONGTEXT NULL,
+        obs TEXT NULL,
+        criado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+    $fim");
+    $pdo->exec("CREATE TABLE IF NOT EXISTS valida_coletas (
+        id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+        produto_id VARCHAR(40) NOT NULL,
+        versao VARCHAR(20) NOT NULL,
+        etapa VARCHAR(3) NOT NULL,
+        instrumento VARCHAR(24) NOT NULL,
+        publico VARCHAR(12) NOT NULL,
+        rodada TINYINT UNSIGNED NOT NULL DEFAULT 1,
+        titulo VARCHAR(200) NOT NULL,
+        token CHAR(20) NOT NULL UNIQUE,
+        config LONGTEXT NOT NULL,
+        situacao VARCHAR(12) NOT NULL DEFAULT 'rascunho',
+        etica_id INT UNSIGNED NULL,
+        criada_por INT UNSIGNED NULL,
+        criada_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        aberta_em DATETIME NULL,
+        encerrada_em DATETIME NULL,
+        INDEX idx_prod (produto_id, versao)
+    $fim");
+    $pdo->exec("CREATE TABLE IF NOT EXISTS valida_participantes (
+        id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+        produto_id VARCHAR(40) NOT NULL,
+        publico VARCHAR(12) NOT NULL,
+        numero SMALLINT UNSIGNED NOT NULL,
+        chave CHAR(4) NOT NULL,
+        criado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        UNIQUE KEY uq_num (produto_id, publico, numero)
+    $fim");
+    $pdo->exec("CREATE TABLE IF NOT EXISTS valida_respostas (
+        id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+        coleta_id INT UNSIGNED NOT NULL,
+        participante_id INT UNSIGNED NOT NULL,
+        respostas LONGTEXT NOT NULL,
+        consentimento VARCHAR(40) NOT NULL DEFAULT '',
+        origem VARCHAR(12) NOT NULL DEFAULT 'site',
+        segundos INT UNSIGNED NULL,
+        excluida VARCHAR(200) NOT NULL DEFAULT '',
+        criada_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        UNIQUE KEY uq_resp (coleta_id, participante_id),
+        CONSTRAINT fk_vresp_col FOREIGN KEY (coleta_id) REFERENCES valida_coletas(id) ON DELETE CASCADE,
+        CONSTRAINT fk_vresp_par FOREIGN KEY (participante_id) REFERENCES valida_participantes(id) ON DELETE CASCADE
+    $fim");
+    $pdo->exec("CREATE TABLE IF NOT EXISTS valida_evidencias (
+        id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+        produto_id VARCHAR(40) NOT NULL,
+        coleta_id INT UNSIGNED NULL,
+        versao VARCHAR(20) NOT NULL,
+        etapa VARCHAR(3) NOT NULL DEFAULT '0',
+        tipo VARCHAR(20) NOT NULL DEFAULT 'foto',
+        titulo VARCHAR(200) NOT NULL,
+        descricao TEXT NULL,
+        autoria VARCHAR(160) NOT NULL DEFAULT '',
+        data DATE NOT NULL,
+        pessoas TINYINT(1) NOT NULL DEFAULT 0,
+        autorizacao VARCHAR(200) NOT NULL DEFAULT '',
+        link VARCHAR(400) NOT NULL DEFAULT '',
+        mime VARCHAR(60) NOT NULL DEFAULT '',
+        dados MEDIUMBLOB NULL,
+        publicada TINYINT(1) NOT NULL DEFAULT 0,
+        criado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        INDEX idx_prod (produto_id, versao)
+    $fim");
+    $pdo->exec("CREATE TABLE IF NOT EXISTS valida_relatorios (
+        id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+        produto_id VARCHAR(40) NOT NULL,
+        versao VARCHAR(20) NOT NULL,
+        tipo VARCHAR(40) NOT NULL,
+        titulo VARCHAR(300) NOT NULL,
+        conteudo LONGTEXT NOT NULL,
+        situacao VARCHAR(12) NOT NULL DEFAULT 'minuta',
+        aprovado_por INT UNSIGNED NULL,
+        aprovado_em DATETIME NULL,
+        criado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        INDEX idx_prod (produto_id)
+    $fim");
+    $pdo->exec("CREATE TABLE IF NOT EXISTS valida_equipe (
+        usuario_id INT UNSIGNED PRIMARY KEY,
+        papel VARCHAR(12) NOT NULL,
+        produtos VARCHAR(600) NOT NULL DEFAULT '*',
+        criado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        CONSTRAINT fk_veq_usuario FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE CASCADE
+    $fim");
+    $pdo->exec("CREATE TABLE IF NOT EXISTS valida_auditoria (
+        id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+        usuario_id INT UNSIGNED NULL,
+        acao VARCHAR(40) NOT NULL,
+        produto_id VARCHAR(40) NOT NULL DEFAULT '',
+        detalhe VARCHAR(400) NOT NULL DEFAULT '',
+        quando DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        INDEX idx_quando (quando)
+    $fim");
+    foreach (V_PRODUTOS as [$id, $nome, $pasta, $cat, $sub, $linhas, $desc, $ic]) {
+        if (liberado($id)) criarProduto($pdo, $id, $nome, $pasta, $cat, $sub, $linhas, V_FICHAS[$id] ?? ['descricao' => $desc], $ic);
+    }
+    @touch($marca);
+}
+
+function temProduto(PDO $pdo, string $id): bool {
+    $st = $pdo->prepare('SELECT 1 FROM valida_produtos WHERE id = ?');
+    $st->execute([$id]);
+    return (bool)$st->fetchColumn();
+}
+/* Cria o produto com o próximo código GEPTEC-PE-AAAA-NN. Se o id já existe, não muda nada. */
+function criarProduto(PDO $pdo, string $id, string $nome, string $pasta, string $cat, string $sub, string $linhas, array $ficha, string $icone): bool {
+    if (temProduto($pdo, $id)) return false;
+    $pre = 'GEPTEC-PE-' . date('Y') . '-';
+    for ($i = 0; $i < 5; $i++) {
+        $st = $pdo->prepare('SELECT codigo FROM valida_produtos WHERE codigo LIKE ?');
+        $st->execute([$pre . '%']);
+        $maior = 0;
+        foreach ($st->fetchAll(PDO::FETCH_COLUMN) as $c) $maior = max($maior, (int)substr((string)$c, strlen($pre)));
+        try {
+            $pdo->prepare('INSERT INTO valida_produtos (id, codigo, nome, pasta, categoria, subcategoria, linhas, ficha, icone) VALUES (?,?,?,?,?,?,?,?,?)')
+                ->execute([$id, $pre . str_pad((string)($maior + 1), 2, '0', STR_PAD_LEFT), $nome, $pasta, $cat, $sub, $linhas,
+                           json_encode((object)$ficha, JSON_UNESCAPED_UNICODE), $icone]);
+            return true;
+        } catch (PDOException $e) {
+            if ((int)($e->errorInfo[1] ?? 0) !== 1062) throw $e;   // 1062 = outro pedido pegou o mesmo número: tenta o próximo
+            if (temProduto($pdo, $id)) return false;
+        }
+    }
+    return false;
+}
+
+/* Projeto novo no portal entra sozinho: toda pasta com index.html que usa o auth.js vira um produto. */
+function descobrirProjetos(PDO $pdo): void {
+    if (!liberado('*')) return;   // no piloto, só entra o que está em V_LIBERADOS
+    $conhecidas = array_map('strtolower', $pdo->query("SELECT pasta FROM valida_produtos WHERE pasta <> ''")->fetchAll(PDO::FETCH_COLUMN));
+    foreach (glob(dirname(__DIR__) . '/*/index.html') ?: [] as $arq) {
+        $pasta = basename(dirname($arq));
+        if (in_array(strtolower($pasta), $conhecidas, true) || in_array(strtolower($pasta), ['geptec', 'admin', 'valida', 'aprovae'], true)) continue;
+        $html = (string)@file_get_contents($arq, false, null, 0, 400000);
+        if (strpos($html, '../auth.js') === false) continue;
+        $nome = preg_match('#<title>(.*?)</title>#is', $html, $m) ? texto(html_entity_decode($m[1], ENT_QUOTES | ENT_HTML5, 'UTF-8'), 160) : '';
+        $id = substr((string)preg_replace('/[^a-z0-9]/', '', strtolower($pasta)), 0, 40);
+        if ($id !== '') criarProduto($pdo, $id, $nome !== '' ? $nome : $pasta, $pasta, 'B', 'Jogo digital', '', [], '🎮');
+    }
+}
+
+function js(?string $t): array { $a = json_decode($t ?? '', true); return is_array($a) ? $a : []; }
+function auditar(string $acao, string $produto = '', string $detalhe = ''): void {
+    iniciarSessao();
+    db()->prepare('INSERT INTO valida_auditoria (usuario_id, acao, produto_id, detalhe) VALUES (?,?,?,?)')
+        ->execute([isset($_SESSION['uid']) ? (int)$_SESSION['uid'] : null, $acao, $produto, mb_substr($detalhe, 0, 400)]);
+}
+
+/* ---------- papéis ---------- */
+function equipeDe(?array $u): ?array {
+    if (!$u) return null;
+    if ($u['admin']) return ['papel' => 'admin', 'produtos' => '*'];
+    $st = db()->prepare('SELECT papel, produtos FROM valida_equipe WHERE usuario_id = ?');
+    $st->execute([$u['id']]);
+    return $st->fetch() ?: null;
+}
+function alcanca(?array $eq, string $produto): bool {
+    return $eq !== null && ($eq['produtos'] === '*' || in_array($produto, explode(',', $eq['produtos']), true));
+}
+function exigirGestao(string $produto): array {
+    $u = exigirLogin();
+    $eq = equipeDe($u);
+    if (!alcanca($eq, $produto) || !in_array($eq['papel'], ['admin', 'pesquisador'], true)) erro(403, 'Seu perfil não permite gerenciar a validação deste produto.');
+    return $u + ['papel' => $eq['papel']];
+}
+function produtoOu404(string $id): array {
+    $st = db()->prepare('SELECT * FROM valida_produtos WHERE id = ?');
+    $st->execute([$id]);
+    $p = $st->fetch();
+    if (!$p) erro(404, 'Produto não encontrado.');
+    return $p;
+}
+
+/* Parecer do CEP em vigor que cobre o produto (ou null). Sem ele, nenhuma coleta externa abre nem recebe resposta. */
+function eticaVigente(string $produto): ?array {
+    $st = db()->prepare("SELECT id, titulo, caae, parecer, aprovado_em, valido_ate FROM valida_etica
+        WHERE situacao = 'aprovado' AND caae <> '' AND parecer <> '' AND aprovado_em IS NOT NULL AND aprovado_em <= CURDATE()
+          AND (valido_ate IS NULL OR valido_ate >= CURDATE()) AND (produtos = '*' OR FIND_IN_SET(?, produtos))
+        ORDER BY aprovado_em DESC LIMIT 1");
+    $st->execute([$produto]);
+    return $st->fetch() ?: null;
+}
+function exigirEtica(string $produto, string $etapa): ?int {
+    if (!in_array($etapa, V_ETAPAS_EXTERNAS, true)) return null;
+    $e = eticaVigente($produto);
+    if (!$e) erro(409, 'Bloqueado: as etapas 2 a 4 só começam depois do parecer favorável do CEP. O administrador cadastra o CAAE, o número do parecer e a data de aprovação na Documentação ética da central.');
+    return (int)$e['id'];
+}
+
+/* ---------- limpeza do que vem do navegador ---------- */
+function dataOk($v): ?string {
+    $v = is_scalar($v) ? (string)$v : '';
+    return preg_match('/^(\d{4})-(\d{2})-(\d{2})$/', $v, $m) && checkdate((int)$m[2], (int)$m[3], (int)$m[1]) ? $v : null;
+}
+function longo($v, int $max): string { return mb_substr(trim(str_replace("\r", '', is_scalar($v) ? (string)$v : '')), 0, $max); }
+function livre($v, int $nivel = 0) {   // estrutura livre, só com textos, números e sim/não
+    if (is_string($v)) return mb_substr($v, 0, 6000);
+    if (is_int($v) || is_float($v) || is_bool($v) || $v === null) return $v;
+    if (!is_array($v) || $nivel > 7) return null;
+    $s = [];
+    foreach (array_slice($v, 0, 600, true) as $k => $x) $s[is_int($k) ? $k : mb_substr((string)$k, 0, 80)] = livre($x, $nivel + 1);
+    return $s;
+}
+function idsProdutos($v): string {   // '*' ou "geomol,labquim"
+    if ($v === '*') return '*';
+    return implode(',', array_filter(array_map(fn($x) => is_scalar($x) ? (string)$x : '', (array)$v), fn($x) => (bool)preg_match('/^[a-z0-9-]{1,40}$/', $x)));
+}
+function linhasOk($v): string {
+    $l = array_values(array_unique(array_filter(array_map('intval', (array)$v), fn($n) => $n >= 1 && $n <= 5)));
+    sort($l);
+    return implode(',', $l);
+}
+/* Arquivo em data URL → [mime, bytes]. Confere o conteúdo da imagem e do PDF, não só o nome. */
+function arquivoDe(string $u, array $mimes, int $max): array {
+    if (!preg_match('#^data:([\w/+.-]+)(?:;[\w=.-]+)*;base64,#', $u, $m)) erro(422, 'Arquivo inválido.');
+    $bin = base64_decode(substr($u, strlen($m[0])), true);
+    if ($bin === false || $bin === '') erro(422, 'Arquivo inválido.');
+    if (strlen($bin) > $max) erro(413, 'Arquivo grande demais (máximo ' . round($max / 1000000, 1) . ' MB).');
+    $mime = strtolower($m[1]);
+    if (strpos($mime, 'image/') === 0) { $i = @getimagesizefromstring($bin); $mime = $i ? $i['mime'] : ''; }
+    if ($mime === 'application/pdf' && strncmp($bin, '%PDF', 4) !== 0) $mime = '';
+    if (!in_array($mime, $mimes, true)) erro(422, 'Tipo de arquivo não aceito.');
+    return [$mime, $bin];
+}
+
+/* Itens do formulário aplicado (cópia do instrumento com as adaptações registradas). */
+function itensLimpos($lista): array {
+    $itens = []; $vistos = [];
+    foreach (array_slice(is_array($lista) ? $lista : [], 0, 150) as $i) {
+        if (!is_array($i)) continue;
+        $c = is_scalar($i['c'] ?? null) ? (string)$i['c'] : '';
+        $tipo = is_scalar($i['tipo'] ?? null) ? (string)$i['tipo'] : '';
+        if (!preg_match('/^[A-Za-z0-9_]{1,16}$/', $c) || isset($vistos[$c]) || !in_array($tipo, V_TIPOS_ITEM, true)) erro(422, 'Item inválido ou repetido: ' . mb_substr($c, 0, 20));
+        $vistos[$c] = 1;
+        $n = ['c' => $c, 'tipo' => $tipo, 't' => longo($i['t'] ?? '', 1500)];
+        if ($n['t'] === '') erro(422, 'O item ' . $c . ' está sem texto.');
+        foreach (['dim' => 80, 'ajuda' => 500, 'bloco' => 120, 'original' => 1500, 'justificativa' => 600] as $k => $max) if (!empty($i[$k])) $n[$k] = longo($i[$k], $max);
+        if (!empty($i['inv'])) $n['inv'] = true;
+        foreach (['ops', 'linhas'] as $k) if (is_array($i[$k] ?? null)) $n[$k] = array_values(array_filter(array_map(fn($x) => longo($x, 300), array_slice($i[$k], 0, 40)), 'strlen'));
+        if (in_array($tipo, ['opcao', 'multi', 'questao', 'matriz'], true) && count($n['ops'] ?? []) < 2) erro(422, 'O item ' . $c . ' precisa de pelo menos 2 opções.');
+        if ($tipo === 'matriz' && empty($n['linhas'])) erro(422, 'O item ' . $c . ' precisa de linhas.');
+        if ($tipo === 'questao') {
+            $n['correta'] = (int)($i['correta'] ?? -1);
+            if ($n['correta'] < 0 || $n['correta'] >= count($n['ops'])) erro(422, 'Marque a alternativa correta do item ' . $c . '.');
+        }
+        if (is_array($i['se'] ?? null) && preg_match('/^[A-Za-z0-9_]{1,16}$/', (string)($i['se']['c'] ?? ''))) $n['se'] = ['c' => (string)$i['se']['c'], 'v' => (int)($i['se']['v'] ?? 0)];
+        if (is_string($i['img'] ?? null) && $i['img'] !== '') { arquivoDe($i['img'], ['image/jpeg', 'image/png', 'image/webp', 'image/gif'], 600000); $n['img'] = $i['img']; $n['alt'] = longo($i['alt'] ?? '', 300); }
+        if (is_array($i['anterior'] ?? null)) $n['anterior'] = livre($i['anterior']);
+        $itens[] = $n;
+    }
+    if (!$itens) erro(422, 'O formulário precisa ter pelo menos um item.');
+    return $itens;
+}
+
+/* Confere cada resposta com o item aplicado. Em branco = ausente (nunca vira zero). */
+function respostasLimpas(array $itens, $r, callable $guardarFoto): array {
+    $r = is_array($r) ? $r : [];
+    $s = []; $fotos = [];
+    foreach ($itens as $i) {
+        $c = $i['c'];
+        if (!array_key_exists($c, $r) || $r[$c] === null || $r[$c] === '') continue;
+        $v = $r[$c];
+        $n = count($i['ops'] ?? []);
+        switch ($i['tipo']) {
+            case 'likert':
+                if (is_numeric($v) && (int)$v >= 1 && (int)$v <= 5) $s[$c] = (int)$v;
+                break;
+            case 'relevancia':
+                if (!is_array($v)) break;
+                $x = [];
+                if (is_numeric($v['r'] ?? null) && (int)$v['r'] >= 1 && (int)$v['r'] <= 4) $x['r'] = (int)$v['r'];
+                if (in_array($v['e'] ?? '', ['E', 'U', 'N'], true)) $x['e'] = $v['e'];
+                $sug = longo($v['s'] ?? '', 2000);
+                if ($sug !== '') $x['s'] = $sug;
+                if (isset($x['r']) && $x['r'] <= 2 && $sug === '') erro(422, 'Item ' . $c . ': com nota 1 ou 2, escreva uma sugestão.');
+                if ($x) $s[$c] = $x;
+                break;
+            case 'texto':
+                $t = longo($v, 4000);
+                if ($t !== '') $s[$c] = $t;
+                break;
+            case 'numero':
+                if (is_numeric($v)) $s[$c] = (float)$v;
+                break;
+            case 'opcao':
+            case 'questao':
+                if (is_numeric($v) && (int)$v >= 0 && (int)$v < $n) $s[$c] = (int)$v;
+                break;
+            case 'multi':
+                if (!is_array($v)) break;
+                $m = array_values(array_unique(array_filter(array_map('intval', $v), fn($k) => $k >= 0 && $k < $n)));
+                if ($m) $s[$c] = $m;
+                break;
+            case 'matriz':
+                if (!is_array($v)) break;
+                $m = [];
+                for ($l = 0; $l < count($i['linhas']); $l++) {
+                    $k = $v['l' . $l] ?? null;
+                    if (is_numeric($k) && (int)$k >= 0 && (int)$k < $n) $m['l' . $l] = (int)$k;
+                }
+                if ($m) $s[$c] = $m;
+                break;
+            case 'foto':
+                if (is_string($v)) $fotos[$c] = [arquivoDe($v, ['image/jpeg', 'image/png', 'image/webp'], 1500000), $i['t']];
+                break;
+        }
+    }
+    // só grava as imagens depois que todo o resto foi conferido
+    foreach ($fotos as $c => [$f, $t]) $s[$c] = 'arq:' . $guardarFoto($f[0], $f[1], $t);
+    return $s;
+}
+
+/* ---------- participantes: código pessoal (E01-7K3F) ---------- */
+const V_LETRAS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+function codigoPart(string $publico, int $n): string { return (V_PUBLICOS[$publico] ?? 'X') . str_pad((string)$n, 2, '0', STR_PAD_LEFT); }
+/* Chamar fora de transação: com a turma enviando junta, quem perde o número tenta o seguinte. */
+function novoParticipante(string $produto, string $publico): array {
+    $chave = '';
+    for ($i = 0; $i < 4; $i++) $chave .= V_LETRAS[random_int(0, strlen(V_LETRAS) - 1)];
+    for ($i = 0; $i < 60; $i++) {
+        $st = db()->prepare('SELECT COALESCE(MAX(numero), 0) + 1 FROM valida_participantes WHERE produto_id = ? AND publico = ?');
+        $st->execute([$produto, $publico]);
+        $n = (int)$st->fetchColumn();
+        try {
+            db()->prepare('INSERT INTO valida_participantes (produto_id, publico, numero, chave) VALUES (?,?,?,?)')->execute([$produto, $publico, $n, $chave]);
+            return ['id' => (int)db()->lastInsertId(), 'completo' => codigoPart($publico, $n) . '-' . $chave];
+        } catch (PDOException $e) { if ((int)($e->errorInfo[1] ?? 0) !== 1062) throw $e; }
+    }
+    erro(503, 'Muitas respostas ao mesmo tempo. Tente de novo.');
+    return [];
+}
+function participantePorCodigo(string $produto, string $publico, string $codigo): ?array {
+    $codigo = strtoupper((string)preg_replace('/\s/', '', $codigo));
+    if (!preg_match('/^([A-Z])(\d{1,5})-?([A-Z0-9]{4})$/', $codigo, $m) || $m[1] !== (V_PUBLICOS[$publico] ?? '')) return null;
+    $st = db()->prepare('SELECT id, numero, chave FROM valida_participantes WHERE produto_id = ? AND publico = ? AND numero = ? AND chave = ?');
+    $st->execute([$produto, $publico, (int)$m[2], $m[3]]);
+    $p = $st->fetch();
+    return $p ? ['id' => (int)$p['id'], 'completo' => codigoPart($publico, (int)$p['numero']) . '-' . $p['chave']] : null;
+}

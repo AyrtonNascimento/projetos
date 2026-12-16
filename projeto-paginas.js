@@ -98,6 +98,7 @@
       <a class="marca" href="./"><span aria-hidden="true">${P.emoji}</span>${esc(P.nome)}</a>
       <a class="bt" href="./">← Voltar ao jogo</a>
       <a class="bt" href="acessos.html"${TIPO === "acessos" ? ' aria-current="page"' : ""}>📊 Acessos</a>
+${/\/vidrariasequipamentos\//i.test(location.pathname) ? `      <a class="bt" href="validacao.html" title="Validação dos Produtos Educacionais">🔬 Validação</a>\n` : ""}
       <a class="bt" href="contato.html"${TIPO === "contato" ? ' aria-current="page"' : ""}>✉️ Contato</a>
     </nav>
     <h1>${titulo}</h1><p>${texto}</p></div></header>`;
