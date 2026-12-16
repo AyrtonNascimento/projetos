@@ -8,9 +8,10 @@
    cresce no fim: não reordene, ou os cartões já impressos passam a mostrar outro material.
    ========================================================= */
 import * as THREE from "three";
-import { construir, medidaTxt } from "./modelos3d.js?v=20261216d";
-import { luzes, placaLogo } from "./visor3d.js?v=20261216d";
+import { construir, medidaTxt } from "./modelos3d.js?v=20261216e";
+import { luzes, placaLogo } from "./visor3d.js?v=20261216e";
 import qrcode from "../lib/qrcode/qrcode.js";
+import { barraCaptura } from "./captura.js?v=20261216e";
 
 const ACERVO = () => window.LABQUIM_ACERVO;
 export const marcadorDe = id => { const L = ACERVO(), k = L.findIndex(m => m.id === id); return k < 0 ? -1 : (L[k].marcador ?? k); };
@@ -190,18 +191,21 @@ export async function abrirLeitor({ aoVer } = {}){
   function fechar(){
     if (fechado) return; fechado = true;
     if (stream) stream.getTracks().forEach(t => t.stop());
+    cap.remover();
     if (renderer) { renderer.setAnimationLoop(null); renderer.dispose(); }
     if (ajustar) window.removeEventListener("resize", ajustar); document.removeEventListener("keydown", tecla);
     ov.remove();
   }
   document.addEventListener("keydown", tecla);
+  // foto e vídeo do cartão com o material (só administrador)
+  const cap = barraCaptura(ov, () => renderer ? { canvas: ov.querySelector(".mk-3d"), video: ov.querySelector("video") } : null, () => "labquim-cartao-impresso", { classe: "cap-mk" });
 
   try {
     await carregarAruco();
     stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: "environment" }, width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false });
     if (fechado) { stream.getTracks().forEach(t => t.stop()); return { fechar }; }
     const video = ov.querySelector("video"); video.srcObject = stream; await video.play();
-    renderer = new THREE.WebGLRenderer({ canvas: ov.querySelector(".mk-3d"), antialias: true, alpha: true });
+    renderer = new THREE.WebGLRenderer({ canvas: ov.querySelector(".mk-3d"), antialias: true, alpha: true, preserveDrawingBuffer: true });
     renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.setClearColor(0, 0);
     const cena = new THREE.Scene(), camera = new THREE.PerspectiveCamera(50, 1, 0.05, 400);
     luzes(cena, renderer); cena.add(camera);

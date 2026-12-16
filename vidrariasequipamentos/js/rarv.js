@@ -12,8 +12,9 @@
    O botão da caixa (toque) / o gatilho do controle aciona na hora o botão mirado.
    ========================================================= */
 import * as THREE from "three";
-import { construir, medidaTxt } from "./modelos3d.js?v=20261216d";
-import { luzes, sombra, semMovimento, placaLogo } from "./visor3d.js?v=20261216d";
+import { construir, medidaTxt } from "./modelos3d.js?v=20261216e";
+import { luzes, sombra, semMovimento, placaLogo } from "./visor3d.js?v=20261216e";
+import { barraCaptura } from "./captura.js?v=20261216e";
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const nomeDe = id => (window.LABQUIM_ACERVO.find(m => m.id === id) || { nome: id }).nome;
@@ -159,11 +160,13 @@ export function iniciarRV(lista, idInicial, modo, aoSair){
     if (fs) Promise.resolve(fs.call(ov)).then(() => estereo && screen.orientation && screen.orientation.lock && screen.orientation.lock("landscape").catch(() => {})).catch(() => {});
   }
 
-  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: !xr });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.domElement.className = "rv-canvas";
   ov.prepend(renderer.domElement);
+  // foto e vídeo da RV (só administrador; no visor WebXR o navegador não deixa copiar a imagem)
+  const cap = xr ? null : barraCaptura(ov, () => ({ canvas: renderer.domElement, fundo: "#dfe9ef" }), () => `labquim-${lista[i]}-rv-${estereo ? "vrbox" : "tela"}`, { classe: "cap-rv" });
 
   const cena = new THREE.Scene();
   cena.background = new THREE.Color(0xdfe9ef);
@@ -410,6 +413,7 @@ export function iniciarRV(lista, idInicial, modo, aoSair){
     try { screen.orientation && screen.orientation.unlock && screen.orientation.unlock(); } catch (e) {}
     if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
     else if (document.webkitFullscreenElement && document.webkitExitFullscreen) document.webkitExitFullscreen();
+    if (cap) cap.remover();
     renderer.setAnimationLoop(null); B.forEach(b => b.p.tex.dispose()); renderer.dispose(); ov.remove();
     aoSair && aoSair(lista[i]);
   }

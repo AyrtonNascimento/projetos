@@ -1,7 +1,8 @@
 /* LABQUIM · página de RA e RV (ra.html?m=<id>) — é o endereço que o QR Code dos cartões abre. */
-import { Visor, suporta3D } from "./visor3d.js?v=20261216d";
-import { suportaXR, iniciarWebXR, iniciarRV } from "./rarv.js?v=20261216d";
-import { qrSvg, enderecoMaterial } from "./marcador.js?v=20261216d";
+import { Visor, suporta3D } from "./visor3d.js?v=20261216e";
+import { suportaXR, iniciarWebXR, iniciarRV } from "./rarv.js?v=20261216e";
+import { qrSvg, enderecoMaterial } from "./marcador.js?v=20261216e";
+import { barraCaptura } from "./captura.js?v=20261216e";
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -15,7 +16,7 @@ const listarSel = () => $("#sel").innerHTML = Object.keys(CATS).map(c => `<optgr
 listarSel();
 
 const tem3D = suporta3D();
-const visor = tem3D ? new Visor($("#visor")) : null;
+const visor = tem3D ? new Visor($("#visor"), { foto: true }) : null;
 if (!tem3D) $("#visor").innerHTML = `<p style="padding:1rem">Este aparelho não exibe gráficos 3D (WebGL). Veja a ficha com fotos em <a href="index.html?m=${id}">Explorar</a>.</p>`;
 const modo = (txt, cls = "") => { $("#modoAtual").innerHTML = `Modo atual: <b>${txt}</b>`; $("#modoAtual").className = "modo-atual " + cls; };
 
@@ -49,6 +50,10 @@ function pararCamera(){
 }
 const erro = t => alert(t);
 
+// foto e vídeo da vista (só administrador): 3D na tela ou câmera sobreposta
+if (visor) barraCaptura($("#palco"), () => ({ canvas: visor.renderer.domElement, video: stream ? $("#video") : null, fundo: "#EAF2EF" }),
+  () => `labquim-${id}-${stream ? "ra-camera" : "3d"}`);
+
 $("#m3D").onclick = () => { pararCamera(); modo("3D na tela"); };
 $("#mCam").onclick = async () => {
   if (!visor) return;
@@ -60,7 +65,7 @@ $("#mCam").onclick = async () => {
   } catch (e) { erro("Não foi possível abrir a câmera: " + (e.name === "NotAllowedError" ? "permissão negada." : e.message)); }
 };
 $("#mCartao").onclick = async () => {
-  try { pararCamera(); const { abrirLeitor } = await import("./marcador.js?v=20261216d"); await abrirLeitor(); }
+  try { pararCamera(); const { abrirLeitor } = await import("./marcador.js?v=20261216e"); await abrirLeitor(); }
   catch (e) { erro("Não foi possível abrir o leitor de cartões: " + e.message); }
 };
 

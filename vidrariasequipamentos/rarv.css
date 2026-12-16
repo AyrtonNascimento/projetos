@@ -117,3 +117,12 @@
 .qc-baixar{position:absolute;top:.45rem;right:.5rem;font:inherit;font-size:.75rem;font-weight:800;border:1.5px solid var(--ink);border-radius:99px;background:#fff;padding:.1rem .55rem;cursor:pointer}
 .qc-baixar:hover{background:#fff3c4}
 @media print{.qc-baixar,#zip{display:none!important}}
+/* foto e vídeo da vista (só administrador) */
+.cap-barra{position:absolute;top:10px;left:10px;z-index:5;display:flex;gap:6px}
+.cap-barra[hidden]{display:none}
+.cap-barra button{font:800 .8rem var(--body,system-ui);border:2px solid #14213D;border-radius:99px;background:#fff;color:#14213D;padding:.3rem .7rem;cursor:pointer;box-shadow:0 2px 0 #14213D}
+.cap-barra button.on{background:#e11d48;border-color:#7f1d1d;color:#fff;animation:capPisca 1.2s infinite}
+@keyframes capPisca{50%{opacity:.75}}
+.cap-barra.cap-rv{top:calc(10px + env(safe-area-inset-top));left:calc(10px + env(safe-area-inset-left))}
+.cap-barra.cap-mk{top:auto;bottom:calc(84px + env(safe-area-inset-bottom))}
+@media (prefers-reduced-motion:reduce){.cap-barra button.on{animation:none}}

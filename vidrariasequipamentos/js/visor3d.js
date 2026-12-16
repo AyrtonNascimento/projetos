@@ -6,7 +6,7 @@
 import * as THREE from "three";
 import { OrbitControls } from "../lib/three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "../lib/three/addons/environments/RoomEnvironment.js";
-import { construir, medidaTxt } from "./modelos3d.js?v=20261216d";
+import { construir, medidaTxt } from "./modelos3d.js?v=20261216e";
 
 export function suporta3D(){
   try { const c = document.createElement("canvas"); return !!(window.WebGLRenderingContext && (c.getContext("webgl2") || c.getContext("webgl"))); }
