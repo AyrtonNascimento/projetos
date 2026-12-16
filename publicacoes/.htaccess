@@ -1,0 +1,7 @@
+# GEPTEC Publicações: https://institutoidv.org/geptec/publicacoes/
+Options -Indexes
+RewriteEngine On
+# PDFs e instrumentos só saem pela API, que confere se o arquivo foi liberado
+RewriteRule ^(pdf|outros)(/|$) - [F,L]
+# endereço permanente de cada publicação
+RewriteRule ^p/([a-z0-9-]+)/?$ ver.php?s=$1 [L,QSA]

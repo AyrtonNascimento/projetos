@@ -4,3 +4,6 @@ segredos.php
 # documentos internos (têm e-mails pessoais) – não publicar
 *.docx
 *.doc
+
+# instrumentos e apêndices de pesquisa: não publicar
+publicacoes/outros/
