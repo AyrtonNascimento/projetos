@@ -107,7 +107,8 @@
     };
     const abaTextos = { id: "textos", rotulo: "Textos", ajuda: "Textos da página. Use **negrito** e _itálico_. Campo igual ao original não é salvo; ↩️ volta ao original.", desenhar: desenharTextos };
     const abaBotoes = { id: "botoes", rotulo: "Botões", ajuda: "Ativo: funciona normalmente. Desativado: aparece apagado e não clica. Oculto: some da página.", desenhar: desenharBotoes };
-    const ABAS = [...(cfg.abas || []), ...(TEXTOS.length ? [abaTextos] : []), ...(BOTOES.length ? [abaBotoes] : [])];
+    const abaContato = { id: "contato", rotulo: "📇 Contato", ajuda: `Dados da página de contato <b>própria deste projeto</b> (<a href="contato.html" target="_blank" rel="noopener">contato.html ↗</a>). Campo vazio não aparece na página. A página do GEPTEC continua com o contato do grupo. Os acessos deste projeto ficam em <a href="acessos.html" target="_blank" rel="noopener">acessos.html ↗</a>.`, desenhar: desenharContato, validar: validarContato };
+    const ABAS = [...(cfg.abas || []), ...(TEXTOS.length ? [abaTextos] : []), ...(BOTOES.length ? [abaBotoes] : []), abaContato];
     let atual = (location.hash.slice(1) && ABAS.find(a => a.id === location.hash.slice(1))) ? location.hash.slice(1) : ABAS[0].id;
 
     trava.remove();
@@ -177,6 +178,26 @@
         const am = el.querySelector(`[data-am="${CSS.escape(k)}"]`); if (am) am.className = "ep-amostra " + x.value;
         ctx.sujo();
       };
+    }
+    const CAMPOS_CT = [["apresentacao", "Texto de apresentação (topo da página)", "Dúvidas sobre o jogo, uso em sala de aula, sugestões ou erros: escreva para a gente.", true],
+      ["responsavel", "Responsável pelo projeto", "Nome do(a) professor(a) ou equipe"], ["email", "E-mail", "nome@exemplo.com"],
+      ["whatsapp", "WhatsApp (com DDD)", "(82) 99999-9999"], ["telefone", "Telefone", "(82) 3333-3333"], ["instagram", "Instagram", "@perfil"],
+      ["youtube", "YouTube (link)", "https://youtube.com/@canal"], ["site", "Site (link)", "https://..."], ["endereco", "Endereço", "Rua, número, cidade"],
+      ["mapa", "Link do mapa", "https://maps.google.com/..."], ["horario", "Horário de atendimento", "Seg. a sex., 8h às 17h"]];
+    function desenharContato(el){
+      const c = dados.contato || {};
+      el.innerHTML = `<div class="ep-card"><div class="ep-grid">${CAMPOS_CT.map(([k, rot, ph, longo]) => `<div class="ep-cp${longo ? " f" : ""}"><label for="ct-${k}">${esc(rot)}</label>${longo
+        ? `<textarea id="ct-${k}" data-ct="${k}" placeholder="${esc(ph)}">${esc(c[k] || "")}</textarea>`
+        : `<input id="ct-${k}" data-ct="${k}" placeholder="${esc(ph)}" value="${esc(c[k] || "")}">`}</div>`).join("")}</div></div>`;
+      el.oninput = e => { const x = e.target.closest("[data-ct]"); if (!x) return; dados.contato = dados.contato || {};
+        const v = x.value.trim(); if (v) dados.contato[x.dataset.ct] = v; else delete dados.contato[x.dataset.ct];
+        if (!Object.keys(dados.contato).length) delete dados.contato; ctx.sujo(); };
+    }
+    function validarContato(){
+      const c = dados.contato || {};
+      if (c.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c.email)) return "Contato: o e-mail não parece válido.";
+      for (const k of ["youtube", "site", "mapa"]) if (c[k] && !/^https?:\/\//i.test(c[k])) return "Contato: o link de " + k + " precisa começar com https://";
+      return "";
     }
     estado(); desenhar();
   }

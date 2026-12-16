@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/gm.css?v=20261211a">
+<link rel="stylesheet" href="css/gm.css?v=20261216a">
 <script type="importmap">
 { "imports": { "three": "./vendor/three/three.module.min.js" } }
 </script>
@@ -42,6 +42,10 @@
     <a href="#/salas" data-r="salas" data-bt="aba-salas" data-rot="Aba Salas ao vivo (topo)">👥 <span>Salas ao vivo</span></a>
     <a href="#/estudante" data-r="estudante" data-bt="aba-estudante" data-rot="Aba Meu espaço (topo)">🎒 <span>Meu espaço</span></a>
     <a href="#/professor" data-r="professor" id="abaProf" hidden>🧑‍🏫 <span>Professor</span></a>
+    <a href="acessos.html" data-bt="aba-acessos" data-rot="Aba Acessos (topo)">📊 <span>Acessos</span></a>
+    <a href="contato.html" data-bt="aba-contato" data-rot="Aba Contato (topo)">✉️ <span>Contato</span></a>
+    <a href="#" class="aba-gk" id="abaRegras" role="button" data-bt="aba-regras" data-rot="Aba Regras (topo)">📜 <span>Regras</span></a>
+    <a href="#" class="aba-gk pri" id="abaAuto" role="button" data-bt="aba-autoavaliacao" data-rot="Aba Autoavaliação (topo)">📝 <span>Autoavaliação</span></a>
   </nav>
 </header>
 
@@ -60,9 +64,14 @@
 <script src="../contador.js?v=1" defer></script>
 <script src="../compartilhar.js?v=1" defer></script>
 <script src="../graficos.js?v=2"></script>
-<script src="../auth.js?v=11"></script>
+<script src="../auth.js?v=12"></script>
 <script src="../projeto-conteudo.js?v=2" data-p="geomol"></script>
-<script src="geptec-kit.js?v=20261211b"></script>
+<script src="geptec-kit.js?v=20261216p"></script>
+<script>
+/* Regras e Autoavaliação ficam na barra de abas (depois de Professor), não na faixa GEPTEC */
+document.getElementById("abaRegras").addEventListener("click", e => { e.preventDefault(); if (window.GEPTEC) GEPTEC.regras(); });
+document.getElementById("abaAuto").addEventListener("click", e => { e.preventDefault(); if (window.GEPTEC) GEPTEC.autoavaliacao(); });
+</script>
 <script>
 GEPTEC.init({
   jogo: "GeoMol Quest – Geometria Molecular",

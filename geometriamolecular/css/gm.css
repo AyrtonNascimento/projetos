@@ -54,6 +54,8 @@ small{color:var(--fraco)}
 .abas a{flex:0 0 auto;display:flex;align-items:center;gap:6px;padding:6px 14px;border-radius:14px;white-space:nowrap;color:var(--tinta2);text-decoration:none;font-weight:700;font-size:.9rem;border:2px solid transparent;min-height:44px}
 .abas a:hover{background:var(--papel2)}
 .abas a[aria-current]{color:#fff;background:var(--tinta);border-color:var(--tinta)}
+.abas a.aba-gk{border-color:#3b5bdb;color:#3b5bdb}.abas a.aba-gk.pri{background:#3b5bdb;color:#fff}.abas a.aba-gk.pri:hover{background:#2f4ac0}
+.gk-bar .gk-acts{display:none!important} /* Acessos, Contato, Regras e Autoavaliação ficam na barra de abas */
 @media(max-width:700px){.abas a span{display:none}.abas a{font-size:1.2rem;padding:6px 10px;min-width:44px;justify-content:center}.topo-status{padding-right:0;grid-column:1/-1;justify-content:flex-start}.marca b{font-size:1.05rem}}
 @media(max-width:700px){.abas a[aria-current] span{display:inline;font-size:.85rem}}
 

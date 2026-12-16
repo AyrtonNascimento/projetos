@@ -63,6 +63,15 @@ $listas = [];
 foreach ((array)($d['listas'] ?? []) as $k => $v)
     if (preg_match('/^[\w-]{1,60}$/', (string)$k) && is_array($v) && eh_lista($v)) $listas[$k] = limpo($v, 1);
 if ($listas) $saida['listas'] = $listas;
+$contato = [];   // página de contato própria do projeto (<projeto>/contato.html)
+foreach (['apresentacao' => 1500, 'responsavel' => 200, 'email' => 200, 'whatsapp' => 40, 'telefone' => 40, 'instagram' => 100,
+          'youtube' => 300, 'site' => 300, 'endereco' => 300, 'mapa' => 500, 'horario' => 200] as $k => $max) {
+    $v = $d['contato'][$k] ?? null;
+    if (is_string($v) && trim($v) !== '') $contato[$k] = mb_substr(trim($v), 0, $max);
+}
+if (isset($contato['email']) && !filter_var($contato['email'], FILTER_VALIDATE_EMAIL)) erro(422, 'E-mail de contato inválido.');
+foreach (['youtube', 'site', 'mapa'] as $k) if (isset($contato[$k]) && !preg_match('#^https?://#i', $contato[$k])) erro(422, 'O link de ' . $k . ' precisa começar com http:// ou https://');
+if ($contato) $saida['contato'] = $contato;
 
 $json = json_encode((object)$saida, JSON_UNESCAPED_UNICODE);
 if (strlen($json) > 1000000) erro(413, 'Conteúdo grande demais.');
