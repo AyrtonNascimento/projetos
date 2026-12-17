@@ -1,8 +1,9 @@
 /* LABQUIM · página de RA e RV (ra.html?m=<id>) — é o endereço que o QR Code dos cartões abre. */
-import { Visor, suporta3D } from "./visor3d.js?v=20261216i";
-import { suportaXR, iniciarWebXR, iniciarRV } from "./rarv.js?v=20261216i";
-import { qrSvg, enderecoMaterial } from "./marcador.js?v=20261216i";
-import { barraCaptura } from "./captura.js?v=20261216i";
+import { Visor, suporta3D } from "./visor3d.js?v=20261217a";
+import { suportaXR, iniciarWebXR, iniciarRV } from "./rarv.js?v=20261217a";
+import { qrSvg, enderecoMaterial } from "./marcador.js?v=20261217a";
+import { barraCaptura } from "./captura.js?v=20261217a";
+import { atualizarModelo, ehAdmin } from "./atualizar3d.js?v=20261217a";
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -35,9 +36,14 @@ function carregar(){
     <div class="rp-acoes">
       <a class="btn-r" href="index.html?m=${id}">📖 Ficha completa</a>
       <a class="btn-r cor" href="cartoes.html?m=${id}">🔳 Cartão deste material</a>
+      ${visor ? `<button type="button" class="btn-r pri" id="maisReal" style="display:${ehAdmin() ? "" : "none"}" title="Trocar o modelo 3D por um mais parecido com o real (só administrador)">✨ Deixar mais real</button>` : ""}
     </div>
     <div class="rp-qr">${qrSvg(enderecoMaterial(id), 92)}<p class="dica" style="margin:0">Leia este QR Code com outro celular (ou projete na lousa) para abrir <b>${esc(m.nome)}</b> direto em RA e RV.</p></div>`;
+  if ($("#maisReal")) $("#maisReal").onclick = () => { pararCamera(); modo("3D na tela"); atualizarModelo(m, carregar); };
 }
+const liberar = () => { if ($("#maisReal")) $("#maisReal").style.display = ehAdmin() ? "" : "none"; };
+if (window.GEPTEC_AUTH) window.GEPTEC_AUTH.pronto(liberar);
+document.addEventListener("geptec:login", liberar);
 $("#sel").onchange = e => { pararCamera(); id = e.target.value; carregar(); modo("3D na tela"); };
 carregar();
 
@@ -65,7 +71,7 @@ $("#mCam").onclick = async () => {
   } catch (e) { erro("Não foi possível abrir a câmera: " + (e.name === "NotAllowedError" ? "permissão negada." : e.message)); }
 };
 $("#mCartao").onclick = async () => {
-  try { pararCamera(); const { abrirLeitor } = await import("./marcador.js?v=20261216i"); await abrirLeitor(); }
+  try { pararCamera(); const { abrirLeitor } = await import("./marcador.js?v=20261217a"); await abrirLeitor(); }
   catch (e) { erro("Não foi possível abrir o leitor de cartões: " + e.message); }
 };
 

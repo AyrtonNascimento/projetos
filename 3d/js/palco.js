@@ -3,8 +3,8 @@
    ========================================================= */
 import * as THREE from "three";
 import { OrbitControls } from "../../vidrariasequipamentos/lib/three/addons/controls/OrbitControls.js";
-import { M, std, caixa, tela2d, textura, sorteio, texGranulado, sombrear } from "../../vidrariasequipamentos/js/base3d.js?v=20261216i";
-import { luzes, sombraReal, placaLogo, semMovimento } from "../../vidrariasequipamentos/js/visor3d.js?v=20261216i";
+import { M, std, caixa, tela2d, textura, sorteio, texGranulado, sombrear } from "../../vidrariasequipamentos/js/base3d.js?v=20261217a";
+import { luzes, sombraReal, placaLogo, semMovimento } from "../../vidrariasequipamentos/js/visor3d.js?v=20261217a";
 import { baixar, carimbo, formato, mp4Inteiro } from "../../captura.js?v=3";
 export { baixar, carimbo, semMovimento };
 

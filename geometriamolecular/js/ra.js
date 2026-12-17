@@ -104,13 +104,13 @@ export async function montar(el, ctx, params){
   });
   $("#raCartao").addEventListener("click", async () => {
     try {
-      const { abrirLeitor } = await import("./marcador.js?v=20261216i");
+      const { abrirLeitor } = await import("./marcador.js?v=20261217a");
       pararCamera();
       leitor = await abrirLeitor(ctx, { G });
     } catch (e) { msgErro(new Error("Não foi possível abrir o leitor de cartões: " + e.message)); }
   });
   $("#raImpCartao").addEventListener("click", async () => {
-    const { mostrarCartao } = await import("./marcador.js?v=20261216i");
+    const { mostrarCartao } = await import("./marcador.js?v=20261217a");
     mostrarCartao(mol());
   });
   $("#raQL").addEventListener("click", async () => {

@@ -10,8 +10,8 @@
          "forma" (forma simples: forma, cor, mat)   "texto" (txt, cor, fundo)
    ========================================================= */
 import * as THREE from "three";
-import { M, fis, std, mesh, grupo, lathe, cil, caixa, esfera, tubo, curva, sorteio, texGranulado, textura, tela2d, vidroMat, FONTE3D } from "../../vidrariasequipamentos/js/base3d.js?v=20261216i";
-import { peca, daImagem, temModelo } from "../../vidrariasequipamentos/js/modelos3d.js?v=20261216i";
+import { M, fis, std, mesh, grupo, lathe, cil, caixa, esfera, tubo, curva, sorteio, texGranulado, textura, tela2d, vidroMat, FONTE3D } from "../../vidrariasequipamentos/js/base3d.js?v=20261217a";
+import { peca, daImagem, temModelo } from "../../vidrariasequipamentos/js/modelos3d.js?v=20261217a";
 
 const PI = Math.PI, API = new URL("../../api/estudio3d.php", import.meta.url).href;
 export const urlFoto = n => new URL("../../api/geptec-foto.php?id=" + n, import.meta.url).href;
@@ -207,5 +207,7 @@ export function buscarCena(id, editar = false){
   if (!pedidos.has(k) || editar) pedidos.set(k, fetch(`${API}?id=${+id}${editar ? "&editar=1" : ""}`, { credentials: "same-origin" }).then(r => r.json()).then(j => { if (String(j.success) !== "true") throw new Error(j.message || "Cena não encontrada."); return j.cena; }).catch(e => { pedidos.delete(k); throw e; }));
   return pedidos.get(k);
 }
+/* a cena mudou no servidor: busca de novo na próxima vez */
+export function esquecerCena(id){ pedidos.delete(String(id)); pedidos.delete(id + "e"); }
 /* cena publicada → grupo pronto (usado pelo LABQUIM, RA e RV) */
 export async function carregarCena(id){ const c = await buscarCena(id), g = montarCena(c.dados); await g.userData.pronto; return g; }

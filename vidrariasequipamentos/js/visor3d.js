@@ -5,8 +5,8 @@
    ========================================================= */
 import * as THREE from "three";
 import { OrbitControls } from "../lib/three/addons/controls/OrbitControls.js";
-import { ambienteEstudio, sombrear, paraExportar } from "./base3d.js?v=20261216i";
-import { construir, medidaTxt } from "./modelos3d.js?v=20261216i";
+import { ambienteEstudio, sombrear, paraExportar } from "./base3d.js?v=20261217a";
+import { construir, medidaTxt } from "./modelos3d.js?v=20261217a";
 
 export function suporta3D(){
   try { const c = document.createElement("canvas"); return !!(window.WebGLRenderingContext && (c.getContext("webgl2") || c.getContext("webgl"))); }
@@ -91,19 +91,20 @@ export class Visor {
     const w = this.el.clientWidth || 300, h = this.el.clientHeight || 300;
     this.renderer.setSize(w, h, false); this.camera.aspect = w / h; this.camera.updateProjectionMatrix();
   }
-  mostrar(id){
+  /* obj: outro modelo no lugar do que está em uso (prévia do administrador) */
+  mostrar(id, obj = null){
     if (this.obj) { this.cena.remove(this.obj); this.cena.remove(this.sombraM); }
     this.id = id;
-    this.obj = construir(id);
+    this.obj = obj || construir(id);
     if (!this.obj) return false;
     this.cena.add(this.obj);
-    const obj = this.obj, vestir = () => {
-      const t = obj.userData.tamanho; if (this.sombraM) this.cena.remove(this.sombraM);
+    const atual = this.obj, vestir = () => {
+      const t = atual.userData.tamanho; if (this.sombraM) this.cena.remove(this.sombraM);
       this.sombraM = sombra(Math.max(t.x, t.z) * 0.75 + 0.01); this.cena.add(this.sombraM);
-      sombrear(obj); sombraReal(this.renderer, this.luz, t); this.enquadrar();
+      sombrear(atual); sombraReal(this.renderer, this.luz, t); this.enquadrar();
     };
     vestir();
-    this.pronto = Promise.resolve(obj.userData.pronto).then(() => { if (this.obj === obj && obj.userData.pronto) { vestir(); this.aoMedir && this.aoMedir(); } });
+    this.pronto = Promise.resolve(atual.userData.pronto).then(() => { if (this.obj === atual && atual.userData.pronto) { vestir(); this.aoMedir && this.aoMedir(); } });
     return true;
   }
   medida(){ return this.obj ? medidaTxt(this.obj) : ""; }

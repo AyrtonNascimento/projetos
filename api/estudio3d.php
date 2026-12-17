@@ -5,7 +5,7 @@
  *   GET ?id=N                → cena publicada com os dados (o administrador abre também os rascunhos)
  *   GET ?arq=N               → modelo .glb usado numa cena publicada (o administrador abre todos)
  *   GET ?tudo=1              → admin: todas as cenas, modelos enviados e se a IA está ligada
- *   POST (admin) { acao: salvar | excluir | arquivo-novo | arquivo-parte | arquivo-fim | arquivo-excluir | ia-criar | ia-ver }
+ *   POST (admin) { acao: salvar | desligar | excluir | arquivo-novo | arquivo-parte | arquivo-fim | arquivo-excluir | ia-criar | ia-ver }
  * As leituras públicas saem de uma cópia em arquivo: não abrem o banco a cada visita.
  * Fotos e capas ficam em api/geptec-foto.php. Imagem → 3D por IA só funciona com MESHY_CHAVE no segredos.php.
  */
@@ -166,6 +166,14 @@ if ($acao === 'salvar') {
     ligarMaterial($id, $pub ? $material : '', $capa, $campoFoto, (int)$adm['id']);
     cacheApagar('estudio3d');
     ok(['cena' => cenaSaida(pegarCena($id), false)]);
+}
+/* o material volta ao modelo original; a cena continua no Estúdio */
+if ($acao === 'desligar') {
+    $id = (int)($in['id'] ?? 0); pegarCena($id);
+    e3()->prepare('UPDATE est3d_cenas SET material = ? WHERE id = ?')->execute(['', $id]);
+    ligarMaterial($id, '', '', '', (int)$adm['id']);
+    cacheApagar('estudio3d');
+    ok();
 }
 if ($acao === 'excluir') {
     $id = (int)($in['id'] ?? 0); pegarCena($id);

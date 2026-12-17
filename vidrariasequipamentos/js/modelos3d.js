@@ -6,8 +6,9 @@
    Material novo no acervo → novo construtor em CONSTRUTORES (mesmo id).
    ========================================================= */
 import * as THREE from "three";
-import { M, mat, std, mesh, curva, lathe, cil, caixa, esfera, anel, tubo, grupo, frasco, liquido, graduacao, OP } from "./base3d.js?v=20261216i";
-import * as EQ from "./equip3d.js?v=20261216i";
+import { M, mat, std, mesh, curva, lathe, cil, caixa, esfera, anel, tubo, grupo, frasco, liquido, graduacao, OP } from "./base3d.js?v=20261217a";
+import * as EQ from "./equip3d.js?v=20261217a";
+import * as EPI from "./epi3d.js?v=20261217a";
 
 const PI = Math.PI;
 const V3 = THREE.Vector3;
@@ -263,40 +264,6 @@ function pipetador(){
   g.add(caixa(0.03, 0.006, 0.01, M.plastico(0x1f7a39), -0.008, 0.14));
   return g;
 }
-function luvas(){
-  const m = M.plastico(0x4a86e8), g = new THREE.Group();
-  const palma = mesh(new THREE.SphereGeometry(0.045, 24, 16), m); palma.scale.set(1, 1.25, 0.45); palma.position.y = 0.13; g.add(palma);
-  g.add(cil(0.04, 0.036, 0.08, m, 0.02, 24, 0, 0, true));
-  const dedos = [[-0.03, 0.17, 0.05, -0.15], [-0.011, 0.18, 0.06, -0.04], [0.009, 0.18, 0.062, 0.03], [0.028, 0.17, 0.052, 0.12]];
-  dedos.forEach(([x, y, L, a]) => { const d = mesh(new THREE.CapsuleGeometry(0.0095, L, 6, 12), m); d.position.set(x, y + L / 2, 0); d.rotation.z = -a; g.add(d); });
-  const pol = mesh(new THREE.CapsuleGeometry(0.011, 0.045, 6, 12), m); pol.position.set(0.055, 0.12, 0.005); pol.rotation.z = -0.9; g.add(pol);
-  return g;
-}
-/* arco horizontal feito de tubos (ângulo θ: x = R·sen θ, z = R·cos θ, como no CylinderGeometry) */
-function arco(R, y, a0, a1, r, m, n = 16){
-  const g = new THREE.Group(), p = i => { const t = a0 + (a1 - a0) * i / n; return [R * Math.sin(t), y, R * Math.cos(t)]; };
-  for (let i = 0; i < n; i++) g.add(tubo(p(i), p(i + 1), r, m, 8));
-  return g;
-}
-function mascara(){
-  const g = new THREE.Group();
-  const casca = mesh(new THREE.SphereGeometry(0.06, 32, 16, 0, PI, 0, PI), mat("masc", () => std({ color: 0x8e98a3, roughness: 0.6, side: THREE.DoubleSide })));
-  casca.scale.set(0.95, 1.15, 0.75); casca.position.y = 0.075; g.add(casca);
-  [-1, 1].forEach(s => { const f = cil(0.026, 0.026, 0.022, M.plastico(0xc04fd0)); f.rotation.z = s * PI / 2; f.position.set(s * 0.064, 0.055 - 0.011, 0.02); g.add(f); });
-  g.add(cil(0.012, 0.012, 0.01, M.plastico(0x55606b), 0.03, 20, 0, 0.045).rotateX(PI / 2));
-  g.add(arco(0.07, 0.1, PI / 2, 3 * PI / 2, 0.003, M.borracha()), arco(0.065, 0.045, PI / 2, 3 * PI / 2, 0.003, M.borracha()));
-  return g;
-}
-function oculos(){
-  const g = new THREE.Group(), R = 0.08, ab = 0.95;
-  const v = mesh(new THREE.CylinderGeometry(R, R, 0.05, 40, 1, true, -ab, 2 * ab), mat("visor", () => std({ color: 0xbfe6ff, transparent: true, opacity: 0.45, roughness: 0.05, side: THREE.DoubleSide, depthWrite: false })));
-  v.position.y = 0.04; g.add(v);
-  g.add(arco(R, 0.015, -ab, ab, 0.004, M.plastico(0x2f6fd6)), arco(R, 0.065, -ab, ab, 0.004, M.plastico(0x2f6fd6)));
-  [-ab, ab].forEach(t => g.add(tubo([R * Math.sin(t), 0.015, R * Math.cos(t)], [R * Math.sin(t), 0.065, R * Math.cos(t)], 0.004, M.plastico(0x2f6fd6))));
-  g.add(arco(R * 0.98, 0.04, ab, 2 * PI - ab, 0.006, M.borracha(0x1b2540), 20));
-  [-0.4, 0, 0.4].forEach(t => g.add(caixa(0.008, 0.004, 0.004, M.plastico(0x2f6fd6), R * Math.sin(t), 0.066, R * Math.cos(t))));
-  return g;
-}
 /* ---- novos ---- */
 function termometro(){
   const g = grupo(cil(0.0035, 0.0035, 0.29, M.vidroGrosso(), 0.012), esfera(0.005, M.liquido(0xd62e2e, 0.95), 0, 0.01));
@@ -309,31 +276,18 @@ function barraMagnetica(){
   const r = anel(0.0043, 0.0008, M.plastico(0xdddddd), 0.004); r.rotation.set(0, PI / 2, 0);
   return grupo(b, r);
 }
-function jaleco(){
-  const g = new THREE.Group(), m = M.tecido(0xfbfbf8);
-  const t = lathe([[0.21, 0.05], [0.2, 0.45], [0.19, 0.7], [0.21, 0.85], [0.16, 0.97], [0.07, 1.0]], m, 40); t.scale.z = 0.55; g.add(t);
-  [-1, 1].forEach(s => {
-    g.add(tubo([s * 0.19, 0.92, 0], [s * 0.3, 0.42, 0.02], 0.055, m, 20));
-    g.add(caixa(0.08, 0.1, 0.004, m, s * 0.1, 0.38, 0.112));
-  });
-  for (let i = 0; i < 5; i++) g.add(cil(0.008, 0.008, 0.004, M.plastico(0xdddddd), 0.42 + i * 0.11, 12, 0, 0.112).rotateX(PI / 2));
-  g.add(caixa(0.004, 0.9, 0.003, M.plastico(0xe0e0e0), 0.015, 0.05, 0.114));
-  g.add(anel(0.075, 0.012, m, 0.99, 0, 0.005));
-  g.add(tubo([0, 1.0, 0], [0, 1.08, 0], 0.004, M.metal()), anel(0.02, 0.003, M.metal(), 1.1).rotateX(PI / 2));
-  return g;
-}
 
 export const CONSTRUTORES = {
   "almofariz": almofariz, "argola": argola, "balanca": EQ.balanca, "balao-destilacao": () => balaoRedondo(true), "balao-fundo-chato": balaoChato,
   "balao-fundo-redondo": () => balaoRedondo(false), "balao-volumetrico": balaoVolumetrico, "bastao": bastao, "bequer": bequer, "bico-bunsen": () => bicoBunsen(true),
   "bureta": bureta, "cadinho": cadinho, "capsula": capsula, "centrifuga": EQ.centrifuga, "conta-gotas": contaGotas, "dessecador": dessecador,
   "erlenmeyer": erlenmeyer, "espatula": espatula, "estante": estante, "estufa": EQ.estufa, "funil-bromo": funilBromo, "funil-buchner": funilBuchner,
-  "condensador": condensador, "funil-vidro": funilVidro, "garra": garra, "kitassato": kitassato, "luvas": luvas, "manta": EQ.manta, "mascara": mascara,
-  "oculos": oculos, "papel-filtro": papelFiltro, "pera": pera, "pipetador": pipetador, "pinca-madeira": pincaMadeira, "pinca-metalica": pincaMetalica,
+  "condensador": condensador, "funil-vidro": funilVidro, "garra": garra, "kitassato": kitassato, "luvas": EPI.luvas, "manta": EQ.manta, "mascara": EPI.mascara,
+  "oculos": EPI.oculos, "papel-filtro": papelFiltro, "pera": pera, "pipetador": pipetador, "pinca-madeira": pincaMadeira, "pinca-metalica": pincaMetalica,
   "pipeta-pasteur": pipetaPasteur, "pipeta-graduada": pipetaGraduada, "pipeta-volumetrica": pipetaVolumetrica, "pisseta": pisseta, "placa-petri": placaPetri,
   "proveta": proveta, "suporte": suporte, "tela": telaAquecimento, "triangulo": triangulo, "tripe": tripe, "tubo-ensaio": tuboEnsaio, "vidro-relogio": vidroRelogio,
   "termometro": termometro, "agitador": () => EQ.agitador(bequer), "barra-magnetica": barraMagnetica, "phmetro": () => EQ.phmetro(bequer), "capela": () => EQ.capela(bequer, erlenmeyer), "micropipeta": EQ.micropipeta,
-  "jaleco": jaleco, "banho-maria": () => EQ.banhoMaria(tuboEnsaio), "microscopio": EQ.microscopio
+  "jaleco": EPI.jaleco, "banho-maria": () => EQ.banhoMaria(tuboEnsaio), "microscopio": EQ.microscopio
 };
 export const temModelo = id => id in CONSTRUTORES;
 /* material sem modelo próprio (criado pelo administrador): a foto numa placa em pé sobre uma base,
@@ -436,7 +390,7 @@ export function peca(id, op = {}){
 function modeloDoEstudio(m){
   const h = Math.min(3, Math.max(0.02, (+m.altura_cm || 20) / 100)), g = grupo(), prov = mesh(new THREE.BoxGeometry(h * 0.6, h, h * 0.6), new THREE.MeshBasicMaterial({ visible: false }));
   prov.position.y = h / 2; g.add(prov);
-  g.userData.pronto = import("../../3d/js/cena.js?v=20261216i").then(c => c.carregarCena(+m.modelo3d.split(":")[1])).catch(() => CONSTRUTORES[m.id] ? peca(m.id) : null)
+  g.userData.pronto = import("../../3d/js/cena.js?v=20261217a").then(c => c.carregarCena(+m.modelo3d.split(":")[1])).catch(() => CONSTRUTORES[m.id] ? peca(m.id) : null)
     .then(o => { if (o) { g.remove(prov); g.add(o); } });
   return g;
 }
@@ -447,7 +401,11 @@ export function construir(id){
   const m = (window.LABQUIM_ACERVO || []).find(x => x.id === id) || { id };
   const modo = modoModelo(m);
   const interno = modo === "estudio" ? modeloDoEstudio(m) : modo === "original" ? peca(id) : modeloDaImagem(m, modo);
-  const g = new THREE.Group(); g.name = id;
+  return assentar(interno, id);
+}
+/* base em y = 0, centrado em x/z e com a medida em userData.tamanho */
+export function assentar(interno, nome){
+  const g = new THREE.Group(); g.name = nome;
   const p0 = interno.position.clone();
   const medir = () => {
     // mede sem o pai (que pode já estar na cena, movido ou em escala)

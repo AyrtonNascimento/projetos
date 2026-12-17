@@ -8,10 +8,10 @@
    cresce no fim: não reordene, ou os cartões já impressos passam a mostrar outro material.
    ========================================================= */
 import * as THREE from "three";
-import { construir, medidaTxt } from "./modelos3d.js?v=20261216i";
-import { luzes, placaLogo } from "./visor3d.js?v=20261216i";
+import { construir, medidaTxt } from "./modelos3d.js?v=20261217a";
+import { luzes, placaLogo } from "./visor3d.js?v=20261217a";
 import qrcode from "../lib/qrcode/qrcode.js";
-import { barraCaptura } from "./captura.js?v=20261216i";
+import { barraCaptura } from "./captura.js?v=20261217a";
 
 const ACERVO = () => window.LABQUIM_ACERVO;
 export const marcadorDe = id => { const L = ACERVO(), k = L.findIndex(m => m.id === id); return k < 0 ? -1 : (L[k].marcador ?? k); };
