@@ -2,6 +2,7 @@
 import { $, $$, esc, num, ler } from "../../geometriamolecular/js/util.js";
 import { CATEGORIAS, FUNCOES, funcoes, sobreAtomo, plural } from "./estrutura.js";
 import { svg2D } from "./desenho2d.js";
+import { props } from "./propriedades.js";
 import { NIVEL, DIF } from "./biblioteca.js";
 
 export function suporta3D(){ try { const c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); } catch (e) { return false; } }
@@ -54,7 +55,7 @@ export async function montar(el, ctx, [id]){
   const m = ctx.D.porId.get(id);
   if (!m) { el.innerHTML = `<p class="vazio">Esta molécula não está no catálogo. <a href="#/moleculas">Ver todas as moléculas</a></p>`; return; }
   document.title = `${m.nome} · OrganiLab 3D`;
-  const tem3D = suporta3D(), mv = await import("./visor.js"), M = ctx.modelo(m), fs = funcoes(m.d2), desc = mv.descricao(M);
+  const tem3D = suporta3D(), mv = await import("./visor.js"), M = ctx.modelo(m), fs = funcoes(m.d2), pr = props(m), desc = mv.descricao(M);
   const lista = ctx.D.moleculas.filter(x => x.cat === m.cat), k = lista.indexOf(m), ant = lista[(k - 1 + lista.length) % lista.length], prox = lista[(k + 1) % lista.length];
   el.innerHTML = `<div class="m-cab cat-${m.cat}"><div><p style="margin:0 0 6px"><a class="fn" href="#/moleculas/${m.cat}">${CATEGORIAS[m.cat].nome}</a></p><h1>${esc(m.nome)}</h1><p class="iupac">Nome sistemático (IUPAC): <b>${esc(m.iupac)}</b></p></div><div class="formula">${m.formula}</div></div>
   <div class="m-grade"><div>
@@ -65,7 +66,7 @@ export async function montar(el, ctx, [id]){
   </div><div class="ficha">
     <section class="painel"><h2>Estrutura</h2><div class="seg" role="group" aria-label="Tipo de fórmula"><button type="button" data-tipo="linha">Em linha</button><button type="button" data-tipo="condensada">Com C e H</button></div><div class="d2-cx" id="m2"></div></section>
     <section class="painel"><h2>${m.funcoes.length > 1 ? "Funções" : "Função"}</h2><div class="fs-l">${m.funcoes.map(f => { const n = fs.filter(x => x.f === f).length; return `<button type="button" class="fn cat-${FUNCOES[f].cat}" data-f="${f}" aria-pressed="false">${FUNCOES[f].nome}${n > 1 ? ` (${n})` : ""}</button>`; }).join("")}</div><p class="dica" id="mF" aria-live="polite">Toque em uma função para encontrá-la na estrutura.</p></section>
-    <section class="painel"><h2>Ficha</h2><dl class="dados">${linhasFicha(m, ctx.D).map(([a, b]) => `<dt>${a}</dt><dd>${esc(b)}</dd>`).join("")}${m.outros.length ? `<dt>Outros nomes</dt><dd>${esc(m.outros.join(", "))}</dd>` : ""}<dt>Nível</dt><dd>${NIVEL[m.nivel]}, dificuldade ${DIF[m.dif].toLowerCase()}</dd></dl></section>
+    <section class="painel"><h2>Ficha</h2><dl class="dados">${linhasFicha(m, ctx.D).map(([a, b]) => `<dt>${a}</dt><dd>${esc(b)}</dd>`).join("")}<dt>Polaridade</dt><dd>${esc(pr.polaridade)}</dd><dt>Forças entre moléculas</dt><dd>${esc(pr.forcas)}</dd>${m.outros.length ? `<dt>Outros nomes</dt><dd>${esc(m.outros.join(", "))}</dd>` : ""}<dt>Nível</dt><dd>${NIVEL[m.nivel]}, dificuldade ${DIF[m.dif].toLowerCase()}</dd></dl></section>
     <section class="painel"><h2>Onde aparece</h2><p>${esc(m.usos)}</p>${m.obs ? `<p>${esc(m.obs)}</p>` : ""}</section>
   </div></div>
   <p class="linha" style="justify-content:space-between;margin-top:24px"><a class="btn peq" href="#/molecula/${ant.id}">← ${esc(ant.nome)}</a><a class="btn peq" href="#/molecula/${prox.id}">${esc(prox.nome)} →</a></p>`;

@@ -38,4 +38,6 @@ export const SERIES = {
 export const SOLUB = [["metanol", null], ["etanol", null], ["propan-1-ol", null], ["butan-1-ol", 6.8], ["pentan-1-ol", 2.2], ["hexan-1-ol", 0.59], [null], ["octan-1-ol", 0.054]];
 /* fusão e ebulição (°C) de estruturas fora do catálogo */
 export const TEMP = { metano: [-182, -162], etano: [-183, -89], propano: [-188, -42], butano: [-138, -1], pentano: [-130, 36], hexano: [-95, 69], metilpropano: [-160, -12], metilbutano: [-160, 28], dimetilpropano: [-16, 10], benzeno: [6, 80], cicloexano: [7, 81],
-  "propan-1-ol": [-126, 97], "propan-2-ol": [-89, 82], "butan-1-ol": [-90, 118], "butan-2-ol": [-115, 100], "metilpropan-1-ol": [-108, 108], "metilpropan-2-ol": [25, 82], "octan-1-ol": [-15, 195], metoximetano: [-141, -25], propanal: [-80, 48], butanona: [-87, 80], "acido-propanoico": [-21, 141], etilamina: [-81, 17], propilamina: [-83, 48], metanotiol: [-123, 6] };
+  "propan-1-ol": [-126, 97], "propan-2-ol": [-89, 82], "butan-1-ol": [-90, 118], "butan-2-ol": [-115, 100], "metilpropan-1-ol": [-108, 108], "metilpropan-2-ol": [25, 82], "octan-1-ol": [-15, 195], metoximetano: [-141, -25], propanal: [-80, 48], butanona: [-87, 80], "acido-propanoico": [-21, 141], etilamina: [-81, 17], propilamina: [-83, 48], metanotiol: [-123, 6], "propano-1-tiol": [-113, 68] };
+/* temperatura (°C) de uma estrutura: do catálogo ou da tabela acima; p = "pf" ou "pe"; null = sem dado */
+export const tempDe = (m, p) => { const v = m[p] !== undefined ? m[p] : (TEMP[m.id] || [])[p === "pf" ? 0 : 1]; return typeof v === "number" ? v : null; };

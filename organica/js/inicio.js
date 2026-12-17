@@ -28,8 +28,10 @@ export function montar(el, ctx){
   </div></section>
   <section class="sec"><h2>O que dá para fazer aqui</h2><ul class="ambientes">
     <li><a href="#/aprender">Aprender</a><p>Unidades em oito passos, nas trilhas do Ensino Médio e do Ensino Superior: hipótese, conceito, 3D, dados, construção e questões comentadas.</p></li>
+    <li><a href="#/investigar">Investigar</a><p>Cinco perguntas sobre mistura, ebulição, volatilidade, grupos e ramificação, com simulações e dados.</p></li>
+    <li><a href="#/mundo">Química Orgânica no Mundo Real</a><p>Treze temas, da casa de farinha à usina de cana, com estudos de caso e leitura de rótulos.</p></li>
     <li><a href="#/construtor">Construir</a><p>Monte cadeias, insira grupos e cumpra oito desafios. O construtor explica os erros de valência.</p></li>
-    <li><a href="#/comparar">Comparar</a><p>Duas moléculas lado a lado, com funções, cadeia e temperaturas de fusão e ebulição.</p></li>
+    <li><a href="#/comparar">Comparar</a><p>De duas a quatro moléculas lado a lado, com funções, forças, temperaturas e reações típicas.</p></li>
     <li><a href="#/ra">Ver sobre a mesa</a><p>Realidade aumentada com cartão impresso, com rastreamento do ambiente ou com a câmera de fundo.</p></li>
     <li><a href="#/rv">Entrar na molécula</a><p>Realidade virtual em óculos de celular, em visores com navegador ou na tela inteira.</p></li>
     <li><a href="#/cartoes">Imprimir cartões</a><p>Cartões com QR Code e marcador, em PDF, PNG ou folha A4, com o nome da turma e da escola.</p></li>

@@ -7,12 +7,12 @@ import { nomear } from "./nomenclatura.js";
 import { ATIVIDADES, tocavel, visor3D, retorno } from "./atividades.js";
 import { montarMecanismo } from "./mecanismo.js";
 import { linhas, barras, T } from "./grafico.js";
-import { props, TEMP, SERIES } from "./propriedades.js";
+import { ENSAIOS } from "./ensaios.js";
+import { props, tempDe as temp, SERIES } from "./propriedades.js";
 
 export const novoC = (ctx, nivel, fez = () => {}) => ({ ctx, nivel, fez, fim: [], morto: false, desmontar(){ this.morto = true; this.fim.forEach(f => { try { f(); } catch (e) { /* já encerrado */ } }); } });
 export const des = (m, op = {}) => svg2D(m.d2, { maxEsc: 1.3, rotulo: `Estrutura: ${m.nome}`, ...op });
 const destaque = (m, f) => funcoes(m.d2).filter(x => x.f && (!f || x.f === f));
-const temp = (m, p) => { const v = m[p] !== undefined ? m[p] : (TEMP[m.id] || [])[p === "pf" ? 0 : 1]; return typeof v === "number" ? v : null; };
 const cor = m => { const f = destaque(m)[0]; return { ox: "#c2312b", n: "#2553c4", s: "#b58600" }[f && FUNCOES[f.f].cat] || "#6d7a83"; };
 
 /* conjunto de blocos dentro de el */
@@ -22,7 +22,7 @@ export function montarBlocos(el, lista, C){
     if (typeof b === "string") { d.innerHTML = b.startsWith("<") ? b : `<p>${b}</p>`; return; }
     if (b.b === "sup") { if (C.nivel !== "superior") { d.remove(); return; } d.className = "bl sup"; d.innerHTML = `<h3>${b.t || "Para ir além"}</h3>`; montarBlocos(d, b.c, C); return; }
     if (b.b === "medio") { if (C.nivel === "superior") { d.remove(); return; } montarBlocos(d, b.c, C); return; }
-    const f = BLOCOS[b.b] || (ATIVIDADES[b.b] && ((e, x, c) => ATIVIDADES[b.b](e, x, c)));
+    const f = BLOCOS[b.b] || ATIVIDADES[b.b] || ENSAIOS[b.b];
     if (!f) throw new Error(`bloco desconhecido: ${b.b}`);
     if (b.t && !["par3d", "prever"].includes(b.b)) { d.innerHTML = `<h3>${b.t}</h3>`; const i = document.createElement("div"); d.appendChild(i); f(i, b, C); } else f(d, b, C);
   });

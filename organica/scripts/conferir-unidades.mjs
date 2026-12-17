@@ -5,11 +5,15 @@ import * as OCL from "../lib/openchemlib.js";
 import { UNIDADES, carregarUnidade } from "../js/conteudo/indice.js";
 import { FUNCOES, funcoes } from "../js/estrutura.js";
 import { nomear } from "../js/nomenclatura.js";
-import { SERIES, TEMP } from "../js/propriedades.js";
+import { TEMAS } from "../js/conteudo/mundo.js";
+import { INVESTIGACOES } from "../js/conteudo/investigacoes.js";
+import { SERIES, TEMP, tempDe } from "../js/propriedades.js";
 import { MECANISMOS, quadro } from "../js/mecanismo.js";
+globalThis.location = { href: "http://localhost/organica/" }; // util.js, usado pelos ensaios, lê o endereço da página
+const { LIQUIDOS, rede } = await import("../js/ensaios.js");
 const ler = f => JSON.parse(fs.readFileSync(new URL(`../dados/${f}.json`, import.meta.url), "utf8")), D = ler("moleculas"), E = ler("estruturas");
 const por = new Map([...E.estruturas, ...D.moleculas].map(m => [m.id, m])), usadas = new Set(), erros = [], olhar = [];
-const BLOCOS = ["conceito", "dif", "tab", "props", "cards", "tempo", "serie", "mec", "nomes", "reps", "prever", "constr", "comparar", "perg", "sup", "medio", "valencia", "ligacoes", "carbonos", "cadeias", "hidrogenios", "montarNome", "prioridade", "ph", "bandas", "par3d", "resson"], MEC = ["sn2", "sn1", "trans", "sear"], PH = ["acetico", "benzoico", "fenol", "etanotiol", "metilamina", "anilina"];
+const BLOCOS = ["conceito", "dif", "tab", "props", "cards", "tempo", "serie", "mec", "nomes", "reps", "prever", "constr", "comparar", "perg", "sup", "medio", "valencia", "ligacoes", "carbonos", "cadeias", "hidrogenios", "montarNome", "prioridade", "ph", "bandas", "par3d", "resson", "mistura", "solub", "testar", "series", "regua", "rotulo", "proveta"], MEC = ["sn2", "sn1", "trans", "sear"], PH = ["acetico", "benzoico", "fenol", "etanotiol", "metilamina", "anilina"];
 let onde = "", nQ = 0; const erro = t => erros.push(`${onde}: ${t}`);
 const est = id => { const m = por.get(id); if (!m) erro(`estrutura "${id}" não existe`); else usadas.add(id); return m; };
 const fs_ = m => new Set(funcoes(m.d2).map(f => f.f).filter(Boolean)), tem = (id, f) => { const m = est(id); if (m && f && !fs_(m).has(f)) erro(`${id} não tem a função ${f}`); return m; };
@@ -34,6 +38,9 @@ const bloco = b => {
   if (b.b === "ph" && b.l) b.l.forEach(k => PH.includes(k) || erro(`pKa ${k}`));
   if (b.b === "par3d") b.l.forEach(id => { const m = est(id); if (m && !m.d3) erro(`${id} sem 3D`); });
   if (b.b === "perg") pergunta(b.q);
+  if (b.b === "testar" || b.b === "regua") b.l.forEach(id => { const m = est(id); if (m && (tempDe(m, "pe") === null || ((b.pf || b.b === "regua") && tempDe(m, "pf") === null))) erro(`${id} sem temperatura`); });
+  if (b.b === "series") b.l.forEach(k => SERIES[k] || erro(`série ${k}`));
+  if (b.b === "rotulo") b.l.forEach(([, p, id]) => { const m = est(id); if (!p || !m || !fs_(m).size) erro(`ingrediente ${id} sem função`); });
 };
 const reps = l => { const t = l.map(id => !!(est(id) || {}).d3); if (new Set(t).size > 1) erro(`visualizar mistura moléculas com e sem 3D: ${l}`); l.forEach(id => { if (!E.planas[id]) olhar.push(`${onde} | ${id} sem estrutural plana (a tela mostra as outras representações)`); }); };
 /* desafios cuja resposta não está no catálogo: SMILES conferido com a biblioteca OpenChemLib */
@@ -46,6 +53,11 @@ for (const u of UNIDADES) {
   [...U.e, ...U.i, ...(U.x || []), ...(U.a2 || []), ...(U.v2 || [])].forEach(bloco); reps(U.v); U.a.forEach(([t, x, id]) => { if (!t || !x) erro("aplicação vazia"); if (id) est(id); }); U.q.forEach(pergunta); if (U.q.filter(q => !q.n).length < 3) erro("menos de 3 questões");
   if (U.desafio) { const d = U.desafio; if (d.ini) est(d.ini); const s = [...por.values()].filter(m => { try { return d.c.every(([, f]) => f(m.d2)); } catch (e) { return erro(`desafio: ${e.message}`); } }); if (s.length) olhar.push(`${onde} | desafio "${d.t}" ← ${s.slice(0, 3).map(m => m.id)}`); else if (!RESP[u.id] || !d.c.every(([, f]) => f(deSmiles(RESP[u.id])))) erro(`desafio "${d.t}" sem solução conhecida`); }
 }
+/* investigações e Mundo Real */
+const U_ = id => UNIDADES.some(u => u.id === id) || erro(`unidade ${id} não existe`);
+for (const I of INVESTIGACOES) { onde = `investigar/${I.id}`; est(I.m); I.u.forEach(U_); I.teste.forEach(bloco); I.ex.forEach(bloco); if (!I.op[I.r] || I.ev.length < 4 || I.ev.some(e => e.length !== 3 || typeof e[1] !== "boolean") || !I.ev.some(e => !e[1])) erro("evidências mal formadas"); }
+for (const T of TEMAS) { onde = `mundo/${T.id}`; est(T.m); T.u.forEach(U_); T.x.forEach(bloco); T.l.forEach(([, , id]) => est(id)); (T.b || []).forEach(bloco); pergunta(T.caso.q); if (T.inv.p.length < 3) erro("investigação curta"); }
+onde = "mistura"; { let s = 7; const ac = () => (s = s * 16807 % 2147483647) / 2147483647, r = {}; for (const k in LIQUIDOS) { const R = rede(LIQUIDOS[k].J, ac); R.agitar(); R.andar(1400 * 190); r[k] = Math.round(R.contato() * 100); } olhar.push(`mistura | contato: ${JSON.stringify(r)}`); if (r.etanol < 86 || r.acetona < 86 || r["butan-1-ol"] > 85 || r["butan-1-ol"] < 15 || r.hexano > 14) erro(`simulação fora do esperado ${JSON.stringify(r)}`); }
 /* mecanismos: toda seta parte e chega em átomos que existem no quadro; nada indefinido no desenho */
 for (const [k, M] of Object.entries(MECANISMOS)) M.q.forEach((q, i) => { onde = `mecanismo ${k}, quadro ${i + 1}`; try { if (/undefined|NaN/.test(quadro(E, q))) erro("valor indefinido no desenho"); } catch (e) { erro(e.message); } });
 if (process.argv.includes("--ver")) console.log(olhar.join("\n") + "\nnão usadas: " + E.estruturas.filter(m => !usadas.has(m.id)).map(m => m.id).join(" "));

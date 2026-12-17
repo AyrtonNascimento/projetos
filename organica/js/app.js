@@ -3,12 +3,12 @@ import { $, $$, esc } from "../../geometriamolecular/js/util.js";
 import { funcoes } from "./estrutura.js";
 import { resumoUnidade } from "./conteudo/indice.js";
 
-const ROTAS = { inicio: "inicio", aprender: "aprender", unidade: "unidade", moleculas: "biblioteca", molecula: "molecula", comparar: "comparar", construtor: "construtor", ra: "ra", rv: "rv", cartoes: "cartoes", sobre: "sobre" };
-const TITULOS = { inicio: "Início", aprender: "Aprender", unidade: "Unidade de estudo", moleculas: "Moléculas", molecula: "Molécula", comparar: "Comparar moléculas", construtor: "Construtor", ra: "Realidade Aumentada", rv: "Realidade Virtual", cartoes: "Cartões", sobre: "Fontes e requisitos" };
+const ROTAS = { inicio: "inicio", aprender: "aprender", unidade: "unidade", investigar: "investigar", mundo: "mundo", moleculas: "biblioteca", molecula: "molecula", comparar: "comparar", construtor: "construtor", ra: "ra", rv: "rv", cartoes: "cartoes", sobre: "sobre" };
+const TITULOS = { inicio: "Início", aprender: "Aprender", unidade: "Unidade de estudo", investigar: "Investigar", mundo: "Química Orgânica no Mundo Real", moleculas: "Moléculas", molecula: "Molécula", comparar: "Comparar moléculas", construtor: "Construtor", ra: "Realidade Aumentada", rv: "Realidade Virtual", cartoes: "Cartões", sobre: "Fontes e requisitos" };
 let aqui = "", atual = null, pedido = 0, jaAbriu = false;
 
 /* progresso do estudante, salvo na conta como nos outros projetos */
-const P = { trilha: "medio", desafios: [], vistas: [], unidades: {} };
+const P = { trilha: "medio", desafios: [], vistas: [], unidades: {}, investigacoes: {}, mundo: {} };
 const obj = x => x && typeof x === "object" && !Array.isArray(x) ? x : {}, lista = x => Array.isArray(x) ? x : [];
 /* estruturas das unidades: baixadas só quando alguém abre a área de estudo */
 let baixando = null;
@@ -41,13 +41,13 @@ async function rota(){
 }
 
 $("#menuBt").onclick = () => { const a = $("#abas").classList.toggle("aberto"); $("#menuBt").setAttribute("aria-expanded", String(a)); };
-window.QO_STATS = () => [["Unidades concluídas", String(Object.values(P.unidades).filter(u => resumoUnidade(u).feita).length)], ["Desafios do construtor concluídos", `${P.desafios.filter(d => !d.startsWith("u-")).length} de 8`], ["Moléculas exploradas", `${P.vistas.length} de ${ctx.D ? ctx.D.moleculas.length : "—"}`]];
+window.QO_STATS = () => [["Unidades concluídas", String(Object.values(P.unidades).filter(u => resumoUnidade(u).feita).length)], ["Investigações concluídas", `${Object.values(P.investigacoes).filter(r => r && r.h !== undefined && r.e && (r.t || "").trim().length >= 20).length} de 5`], ["Temas do Mundo Real concluídos", `${Object.values(P.mundo).filter(r => r && r.c !== undefined && (r.t || "").trim().length >= 20).length} de 13`], ["Desafios do construtor concluídos", `${P.desafios.filter(d => !d.startsWith("u-")).length} de 8`], ["Moléculas exploradas", `${P.vistas.length} de ${ctx.D ? ctx.D.moleculas.length : "—"}`]];
 (async () => {
   try {
     const r = await fetch("dados/moleculas.json"); if (!r.ok) throw new Error("Os dados das moléculas não carregaram.");
     ctx.D = await r.json(); ctx.D.porId = new Map(ctx.D.moleculas.map(m => [m.id, m])); ctx.D.porMarcador = new Map(ctx.D.moleculas.map(m => [m.marcador, m]));
   } catch (e) { $("#conteudo").innerHTML = `<p class="vazio">${esc(e.message)} Recarregue a página.</p>`; return; }
-  if (window.GEPTEC_AUTH) GEPTEC_AUTH.progresso("organica", { obter: () => P, aplicar: d => { d = obj(d); P.trilha = d.trilha === "superior" ? "superior" : "medio"; P.desafios = lista(d.desafios); P.vistas = lista(d.vistas); P.unidades = obj(d.unidades);
-    document.dispatchEvent(new Event("qo:progresso")); if (["aprender", "unidade"].includes(aqui)) rota(); } }); // a conta chegou depois da página: desenha de novo com o progresso certo
+  if (window.GEPTEC_AUTH) GEPTEC_AUTH.progresso("organica", { obter: () => P, aplicar: d => { d = obj(d); P.trilha = d.trilha === "superior" ? "superior" : "medio"; P.desafios = lista(d.desafios); P.vistas = lista(d.vistas); P.unidades = obj(d.unidades); P.investigacoes = obj(d.investigacoes); P.mundo = obj(d.mundo);
+    document.dispatchEvent(new Event("qo:progresso")); if (["aprender", "unidade", "investigar", "mundo"].includes(aqui)) rota(); } }); // a conta chegou depois da página: desenha de novo com o progresso certo
   window.addEventListener("hashchange", rota); rota();
 })();
