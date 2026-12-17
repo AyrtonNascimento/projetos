@@ -2,8 +2,8 @@
 /*
  * GEPTEC Valida — API da validação de produtos educacionais.
  * Uso: valida.php?a=<ação>&p=<produto>. GET lê; POST (JSON) grava. Regras e tabelas em _valida.php.
- *   Público:       catalogo · produto · form · arquivo (só evidência publicada) · responder
- *   Com login:     eu · minhas
+ *   Público:       catalogo · produto · form · arquivo (só evidência publicada) · responder · meucodigo
+ *   Com login:     eu · minhas · acompanhar (instituição parceira)
  *   Pesquisador:   painel · respostas · salvar_produto · etapa · coleta_salvar · coleta_situacao · importar
  *                  resposta_excluir · descartar · codigos · versao · evidencia · evidencia_apagar · relatorio
  *   Administrador: central · criar_produto · etica · equipe · publicar · evidencia_publicar · relatorio_aprovar
@@ -16,7 +16,7 @@ $a = (string)($_GET['a'] ?? '');
 $post = ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST';
 $pid = (string)($_GET['p'] ?? '');
 if ($pid !== '' && !preg_match('/^[a-z0-9-]{1,40}$/', $pid)) erro(404, 'Produto desconhecido.');
-const SO_LEITURA = ['catalogo', 'produto', 'form', 'arquivo', 'eu', 'minhas', 'painel', 'respostas', 'central'];
+const SO_LEITURA = ['catalogo', 'produto', 'form', 'arquivo', 'eu', 'minhas', 'acompanhar', 'painel', 'respostas', 'central'];
 if (in_array($a, SO_LEITURA, true) === $post) erro(405, 'Método não permitido.');
 
 function produtoPublico(array $l): array {
@@ -50,16 +50,11 @@ if ($a === 'produto') {
     $c = cacheLer('valida_p_' . $pid, 300) ?? comReserva(cacheLer('valida_p_' . $pid, 86400 * 30), function () use ($pid): array {
         garantirValida(db());
         $p = produtoOu404($pid);
-        $ev = db()->prepare('SELECT id, versao, etapa, tipo, titulo, descricao, autoria, data, link, mime FROM valida_evidencias WHERE produto_id = ? AND publicada = 1 ORDER BY data DESC');
-        $ev->execute([$pid]);
-        // o visitante vê o que mudou e por quê, nunca o texto das sugestões dos avaliadores
-        $vs = db()->prepare("SELECT versao, data, alteracao FROM valida_versoes WHERE produto_id = ? AND decisao = 'acatada' ORDER BY data DESC, id DESC");
-        $vs->execute([$pid]);
-        $c = ['produto' => produtoPublico($p), 'evidencias' => $ev->fetchAll(), 'versoes' => $vs->fetchAll()];
+        $c = ['produto' => produtoPublico($p)];
         cacheGravar('valida_p_' . $pid, $c);
         return $c;
     });
-    ok($c);
+    ok(['produto' => $c['produto']]);
 }
 
 garantirValida(db());
@@ -139,6 +134,18 @@ if ($a === 'responder') {
     ok(['codigo' => $part['completo']]);
 }
 
+/* Quem já respondeu em outro aparelho digita o código e recebe a lista do que fez. Não usa nem registra a conta. */
+if ($a === 'meucodigo') {
+    if (limiteEstourado('vk' . ipCliente(), 60, 10)) erro(429, 'Muitas tentativas. Aguarde alguns minutos.');
+    $cod = strtoupper((string)preg_replace('/\s/', '', (string)(entradaJson()['codigo'] ?? '')));
+    $pub = array_search(substr($cod, 0, 1), V_PUBLICOS, true);
+    $part = $pub ? participantePorCodigo($pid, $pub, $cod) : null;
+    if (!$part) erro(404, 'Código não encontrado neste produto. Confira as letras e os números.');
+    $st = db()->prepare('SELECT c.token, c.titulo, c.instrumento, c.etapa, c.publico, c.rodada, c.config FROM valida_respostas r JOIN valida_coletas c ON c.id = r.coleta_id WHERE r.participante_id = ? ORDER BY r.id');
+    $st->execute([$part['id']]);
+    ok(['codigo' => $part['completo'], 'feitas' => array_map(function ($c) { $c['minutos'] = (int)(js($c['config'])['minutos'] ?? 10); unset($c['config']); return $c; }, $st->fetchAll())]);
+}
+
 /* ======================= com login ======================= */
 if ($a === 'eu') {
     $u = usuarioAtual();
@@ -149,9 +156,17 @@ if ($a === 'minhas') {   // avaliações abertas para os perfis de quem entrou, 
     $eq = equipeDe(exigirLogin());
     $ps = $eq['perfis'] ?? [];
     if (($eq['papel'] ?? '') === 'admin') $ps[] = ['papel' => 'admin', 'produtos' => '*', 'publicos' => ['membro', 'pesquisador'], 'etapas' => [], 'instrumentos' => []];
-    $l = $ps ? db()->query("SELECT c.produto_id, c.titulo, c.token, c.etapa, c.publico, c.instrumento, c.rodada, p.nome FROM valida_coletas c JOIN valida_produtos p ON p.id = c.produto_id WHERE c.situacao = 'aberta' ORDER BY c.aberta_em DESC LIMIT 300")->fetchAll() : [];
+    $l = $ps ? db()->query("SELECT c.produto_id, c.titulo, c.token, c.etapa, c.publico, c.instrumento, c.rodada, JSON_UNQUOTE(JSON_EXTRACT(c.config, '$.minutos')) AS minutos, p.nome FROM valida_coletas c JOIN valida_produtos p ON p.id = c.produto_id WHERE c.situacao = 'aberta' ORDER BY c.aberta_em DESC LIMIT 300")->fetchAll() : [];
     $l = array_map(fn($x) => $x + ['perfis' => array_column(array_filter($ps, fn($p) => recebe($p, $x)), 'papel')], $l);
     ok(['coletas' => array_values(array_filter($l, fn($x) => (bool)$x['perfis']))]);
+}
+
+if ($a === 'acompanhar') {   // a instituição parceira vê o que o administrador publicou
+    $eq = equipeDe(exigirLogin());
+    if (!gere($eq, $pid) && !array_filter($eq['perfis'] ?? [], fn($x) => $x['papel'] === 'instituicao' && cobre($x['produtos'], $pid))) erro(403, 'Sua conta não acompanha este produto.');
+    $st = db()->prepare('SELECT id, versao, etapa, tipo, titulo, descricao, autoria, data, link, mime FROM valida_evidencias WHERE produto_id = ? AND publicada = 1 ORDER BY data DESC');
+    $st->execute([$pid]);
+    ok(['evidencias' => $st->fetchAll()]);
 }
 
 /* ======================= pesquisador ======================= */
@@ -168,7 +183,7 @@ if ($a === 'painel') {
     $eqs = array_filter(array_map(fn($l) => ($r = perfilResolvido($l)) ? $r + ['u' => $l['usuario_id']] : null, db()->query('SELECT usuario_id, papel, produtos, direcao FROM valida_equipe')->fetchAll()));
     foreach ($cols as &$c) $c['alcance'] = count(array_unique(array_column(array_filter($eqs, fn($x) => recebe($x, $c)), 'u')));
     unset($c);
-    ok(['papel' => $u['papel'], 'produto' => produtoPublico($p), 'coletas' => $cols, 'etica' => eticaVigente($pid),
+    ok(['papel' => $u['papel'], 'produto' => produtoPublico($p), 'perfis' => array_values(perfisDef()), 'coletas' => $cols, 'etica' => eticaVigente($pid),
         'versoes' => $q('SELECT * FROM valida_versoes WHERE produto_id = ? ORDER BY data DESC, id DESC'),
         'evidencias' => $q('SELECT id, coleta_id, versao, etapa, tipo, titulo, descricao, autoria, data, pessoas, autorizacao, link, mime, publicada FROM valida_evidencias WHERE produto_id = ? ORDER BY data DESC, id DESC'),
         'relatorios' => $q('SELECT id, versao, tipo, titulo, situacao, aprovado_em, criado_em, conteudo FROM valida_relatorios WHERE produto_id = ? ORDER BY id DESC LIMIT 40')]);

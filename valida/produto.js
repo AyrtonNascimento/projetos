@@ -1,6 +1,6 @@
 /* =========================================================
    GEPTEC Valida · aba "Validação dos Produtos Educacionais" de UM produto
-   Cada projeto abre só os próprios dados (produto_id). Visitante vê o método e os resultados publicados.
+   Cada projeto abre só os próprios dados (produto_id). Quem coordena vê todas as abas; quem avalia vê só as tarefas do próprio perfil (tarefas.js).
    ========================================================= */
 (function (raiz) {
   "use strict";
@@ -19,31 +19,60 @@
   };
   const central = h => new URL("../geptec/validacao.html" + (h || ""), G.BASE).href;
   async function carregar() {
-    const r = await G.api("produto", { q: { p: st.p.id } }); st.p = r.produto; st.pub = r; if (Array.isArray(st.p.ficha)) st.p.ficha = {}; if (Array.isArray(st.p.etapas)) st.p.etapas = {};
-    try { const e = await G.api("eu"); st.usuario = e.usuario; st.papel = e.papel; st.quem = G.perfisDe(e); st.gestor = ["admin", "pesquisador"].includes(e.papel) && (e.produtos === "*" || e.produtos.split(",").includes(st.p.id)); } catch { st.gestor = false; }
+    const r = await G.api("produto", { q: { p: st.p.id } }); st.p = r.produto; if (Array.isArray(st.p.ficha)) st.p.ficha = {}; if (Array.isArray(st.p.etapas)) st.p.etapas = {};
+    st.perfis = []; try { const e = await G.api("eu"); st.usuario = e.usuario; st.perfis = G.tarefas.perfisNo(e.perfis, st.p.id); st.papel = e.papel; st.quem = G.perfisDe(e); st.gestor = ["admin", "pesquisador"].includes(e.papel) && (e.produtos === "*" || e.produtos.split(",").includes(st.p.id)); } catch { st.gestor = false; }
     if (st.gestor) { st.painel = await G.api("painel", { q: { p: st.p.id } }); st.p = st.painel.produto; st.resp = {}; }
     st.minhas = st.usuario && st.papel !== "visitante" ? (await G.api("minhas").catch(() => ({ coletas: [] }))).coletas.filter(c => c.produto_id === st.p.id) : [];
+    st.tarefas = st.perfis.filter(f => f.publicos.length); if (st.gestor && !st.tarefas.length && st.minhas.length) st.tarefas = [{ papel: "admin", nome: "Equipe do GEPTEC", descricao: "Formulários internos abertos para a equipe.", publicos: ["membro", "pesquisador"], etapas: ["1"], instrumentos: ["pretesteInterno"], produtos: "*" }];
+    st.pub = !st.gestor && st.perfis.some(f => f.papel === "instituicao") ? await G.api("acompanhar", { q: { p: st.p.id } }).catch(() => ({ evidencias: [] })) : { evidencias: [] };
     st.versao = st.versao || st.p.versao;
   }
   const recarregar = async () => { await carregar(); desenha(); };
   G.recarregar = recarregar;
 
-  const ABAS = [["visao", "🏠", "Visão geral"], ["etapas", "🧭", "Etapas e ciclo"], ["coletas", "📝", "Instrumentos e coletas", 1], ["resultados", "📊", "Resultados"], ["evidencias", "📸", "Evidências"], ["versoes", "🔀", "Versões"], ["relatorios", "📄", "Relatórios", 1], ["divulgacao", "📣", "Divulgação", 1], ["assistente", "🧠", "Assistente", 1]];
+  const ABAS = [["visao", "🏠", "Visão geral"], ["etapas", "🧭", "Etapas e ciclo"], ["coletas", "📝", "Instrumentos e coletas", 1], ["resultados", "📊", "Resultados"], ["evidencias", "📸", "Evidências"], ["versoes", "🔀", "Versões"], ["relatorios", "📄", "Relatórios", 1], ["divulgacao", "📣", "Divulgação", 1], ["assistente", "🧠", "Assistente", 1], ["tarefas", "✅", "Minhas tarefas", 1], ["ver", "👁️", "Ver como", 1]];
+  const abas = () => ABAS.filter(a => a[0] !== "tarefas" || st.tarefas.length);   // só para quem coordena; os outros não têm abas
   function desenha() {
     const p = st.p, c = I.CATEGORIAS[p.categoria];
     document.title = `${p.nome} · Validação dos Produtos Educacionais`;
     el.innerHTML = `${G.DEMO ? '<div class="gv-demo" role="note">⚠️ DEMONSTRAÇÃO: todos os dados desta tela são fictícios e não são gravados. <a href="?">Sair da demonstração</a></div>' : ""}
     <header class="gv-topo" style="--c:${c.cor}"><div class="gv-w"><nav class="gv-nav" aria-label="Navegação">${p.pasta ? `<a href="${new URL("../" + encodeURI(p.pasta) + "/", G.BASE).href}">← ${esc(p.nome)}</a>` : ""}<a href="${central()}">🔬 GEPTEC Valida</a><span class="gv-esp"></span>${G.DEMO ? "" : st.usuario ? `<span class="gv-quem">👤 ${esc(st.usuario.nome.split(" ")[0])} · ${esc(st.quem)}</span><button type="button" data-g="sair">Sair</button>` : '<button type="button" data-g="entrar">Entrar</button>'}</nav>
       <div class="gv-cab"><span class="gv-ico" aria-hidden="true">${esc(p.icone || c.icone)}</span><div><small>Validação dos Produtos Educacionais</small><h1>${esc(p.nome)}</h1><p>${esc(p.codigo)} · versão ${esc(p.versao)} · ${c.icone} ${esc(c.nome)}</p>${G.linhas(p.linhas)}</div></div></div></header>
-    <div class="gv-abas-w"><nav class="gv-abas gv-w" aria-label="Seções da validação">${ABAS.filter(a => !a[3] || st.gestor).map(a => `<a href="#${a[0]}" data-aba="${a[0]}"><span aria-hidden="true">${a[1]}</span> ${a[2]}</a>`).join("")}</nav></div>
+    ${st.gestor ? `<div class="gv-abas-w"><nav class="gv-abas gv-w" aria-label="Seções da validação">${abas().map(a => `<a href="#${a[0]}" data-aba="${a[0]}"><span aria-hidden="true">${a[1]}</span> ${a[2]}</a>`).join("")}</nav></div>` : ""}
     <main class="gv-w" id="gvM" tabindex="-1"></main><footer class="gv-rod"><p>GEPTEC Valida · metodologia do Protocolo de Validação de Produtos Educacionais (GEPTEC/IFAL Campus Batalha)</p></footer>`;
     const t = $("[data-g]", el); if (t) t.onclick = () => t.dataset.g === "sair" ? G.sair() : G.entrar(recarregar); aba();
   }
   /* rodapé das imagens salvas */
   const info = nome => () => ({ titulo: st.p.nome, sub: `Validação dos Produtos Educacionais · versão ${nome === "Resultados" ? st.versao : st.p.versao} · ${G.data(new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString())}`, url: location.origin + location.pathname + (/\/valida\/(index\.html)?$/.test(location.pathname) ? "?p=" + st.p.id : ""), aba: nome });
+  /* ---------- quem não coordena: só o que cabe ao perfil ---------- */
+  function tela(m, perfis, minhas, previa) {
+    const faz = perfis.filter(f => f.publicos.length), bloco = () => m.appendChild(document.createElement("div"));
+    if (faz.length) G.tarefas.lista(bloco(), { p: st.p, perfis: faz, minhas, uid: st.usuario ? st.usuario.id : 0, nome: previa ? "" : st.usuario.nome, previa });
+    if (perfis.some(f => !f.publicos.length)) acompanhar(bloco());
+  }
+  function acompanhar(m) {
+    const p = st.p; m.innerHTML = `<section class="gv-caixa dest"><h2>🏛️ Acompanhamento de ${esc(p.nome)}</h2>${G.barra(p)}<ol class="gv-tar">${I.ETAPAS.map(e => { const s = (p.etapas["e" + e.id] || {}).s || "pendente"; return `<li class="${s === "concluida" ? "feita" : s === "pendente" ? "fechada" : "vez"}"><div class="gv-tchk"><span class="gv-tic" aria-hidden="true">${SIT[s][0]}</span><span><b>${e.id}. ${esc(e.nome)}</b><small>${SIT[s][1]}</small></span></div></li>`; }).join("")}</ol></section><div></div><div></div>`;
+    publicados(m.children[1]); if (!st.gestor && st.pub.evidencias.length) evidencias(m.children[2]);
+  }
+  function simples(m, logado) {
+    const p = st.p, f = p.ficha || {}, lk = p.pasta ? new URL("../" + encodeURI(p.pasta) + "/", G.BASE).href : G.url(f.link) ? f.link : "";
+    m.innerHTML = `<section class="gv-caixa gv-centro"><p class="gv-emoji" aria-hidden="true">${esc(p.icone || "🔬")}</p><h2>${logado ? "Você não participa desta validação" : "Vai avaliar " + esc(p.nome) + "?"}</h2><p>${logado ? `Sua conta ainda não tem perfil para avaliar ${esc(p.nome)}. Fale com a coordenação do GEPTEC.` : "Entre com a sua conta para ver a sua lista de tarefas. Recebeu um link ou QR Code? Use direto, sem conta."}</p><div class="gv-acoes meio">${logado ? "" : '<button class="gv-bt pri" type="button" data-entrar>Entrar</button>'}${lk ? `<a class="gv-bt" href="${esc(lk)}">▶ Abrir ${esc(p.nome)}</a>` : ""}<a class="gv-bt" href="${central()}">Ir para o GEPTEC Valida</a></div></section>`;
+    const b = $("[data-entrar]", m); if (b) b.onclick = () => G.entrar(recarregar);
+  }
+  /* quem coordena confere a tela de cada perfil, sem gravar nada */
+  function verComo(m) {
+    const l = [...(st.painel.perfis || []).filter(f => f.ativo && f.id !== "pesquisador"), { id: "", nome: "Visitante (sem entrar)" }];
+    m.innerHTML = `<div class="gv-filtros">${campo("vc", "Ver a página como", l.some(f => f.id === "estudante") ? "estudante" : l[0].id, { ops: l.map(f => [f.id, f.nome]) })}</div><p class="gv-nota">Prévia: é só isto que a pessoa vê nesta página. As outras abas aparecem apenas para a administração e para quem coordena o produto.</p><div></div>`;
+    const alvo = m.lastElementChild, ver = () => {
+      const f = l.find(x => x.id === $("[name=vc]", m).value); alvo.replaceChildren(); if (!f.id) { simples(alvo); $("[data-entrar]", alvo).disabled = true; return; }
+      const rec = c => c.situacao === "aberta" && f.publicos.includes(c.publico) && (!f.etapas.length || f.etapas.includes(c.etapa)) && (!f.instrumentos.length || f.instrumentos.includes(c.instrumento));
+      tela(alvo, [{ ...f, papel: f.id, produtos: "*" }], st.painel.coletas.filter(rec).map(c => ({ ...c, produto_id: st.p.id, minutos: (c.config || {}).minutos, perfis: [f.id] })), true);
+    }; $("[name=vc]", m).onchange = ver; ver();
+  }
   function aba() {
-    let h = location.hash.slice(1); if (!ABAS.some(a => a[0] === h && (!a[3] || st.gestor))) h = "visao"; $$("[data-aba]", el).forEach(a => a.dataset.aba === h ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")); const at = $("[aria-current]", $(".gv-abas", el)); if (at) at.parentNode.scrollLeft = at.offsetLeft - 60;
-    G.figs.clear(); const m = document.createElement("div"); $("#gvM", el).replaceChildren(m); if ((st.papel === "admin" || G.DEMO) && !["relatorios", "divulgacao", "assistente"].includes(h)) G.fotos(m, info(ABAS.find(a => a[0] === h)[2])); const F = { visao, etapas, coletas: m => G.abaColetas(m, st, recarregar), resultados, evidencias, versoes, relatorios: m => G.abaRelatorios(m, st, recarregar), divulgacao: m => G.abaDivulgacao(m, st), assistente: m => G.abaAssistente(m, st) };
+    if (!st.gestor) { G.figs.clear(); const m = document.createElement("div"); $("#gvM", el).replaceChildren(m); if (st.perfis.length) tela(m, st.perfis, st.minhas); else simples(m, !!st.usuario); return G.ativar(m); }
+    let h = location.hash.slice(1); if (!abas().some(a => a[0] === h)) h = "visao"; $$("[data-aba]", el).forEach(a => a.dataset.aba === h ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")); const at = $("[aria-current]", $(".gv-abas", el)); if (at) at.parentNode.scrollLeft = at.offsetLeft - 60;
+    G.figs.clear(); const m = document.createElement("div"); $("#gvM", el).replaceChildren(m); if ((st.papel === "admin" || G.DEMO) && !["relatorios", "divulgacao", "assistente", "tarefas", "ver"].includes(h)) G.fotos(m, info(ABAS.find(a => a[0] === h)[2])); const F = { visao, etapas, coletas: m => G.abaColetas(m, st, recarregar), resultados, evidencias, versoes, relatorios: m => G.abaRelatorios(m, st, recarregar), divulgacao: m => G.abaDivulgacao(m, st), assistente: m => G.abaAssistente(m, st), tarefas: m => tela(m, st.tarefas, st.minhas), ver: verComo };
     Promise.resolve(F[h](m)).then(() => G.ativar(m)).catch(e => { m.innerHTML = `<div class="gv-vazio">⚠️ ${esc(e.message)}</div>`; });
   }
 
@@ -55,7 +84,7 @@
   }
   function visao(m) {
     const p = st.p, f = p.ficha || {}, c = I.CATEGORIAS[p.categoria];
-    m.innerHTML = `${st.minhas.length ? `<section class="gv-caixa dest"><h2>📝 Avaliações abertas para você</h2><div class="gv-acoes">${st.minhas.map(x => `<a class="gv-bt pri" href="${new URL("responder.html?t=" + x.token, G.BASE).href}">${esc(x.titulo)}</a>`).join("")}</div></section>` : ""}
+    m.innerHTML = `${st.minhas.length ? `<section class="gv-caixa dest"><h2>📝 Há avaliações abertas para você</h2><div class="gv-acoes"><a class="gv-bt pri" href="#tarefas">Ver minhas tarefas</a></div></section>` : ""}
     <div class="gv-duas"><section class="gv-caixa"><h2>Situação no protocolo</h2>${G.barra(p)}<p class="gv-prox"><b>Próximo passo:</b> ${esc(proximo())}</p><a class="gv-bt" href="#etapas">Ver as etapas</a></section>
     <section class="gv-caixa"><h2>${c.icone} ${esc(c.nome)}</h2><p>${esc(p.subcategoria || "Subcategoria a definir")}${(f.hibrido || []).length ? ` · produto híbrido com ${f.hibrido.map(k => esc(I.CATEGORIAS[k].nome.toLowerCase())).join(" e ")}` : ""}</p>${f.justificativa_hibrido ? `<p class="gv-peq">${esc(f.justificativa_hibrido)}</p>` : ""}<p><b>Instrumentos indicados:</b> ${I.sugeridos(p).map(k => esc(I.INSTRUMENTOS[k].nome)).join(", ")}.</p></section></div>
     <section class="gv-caixa"><div class="gv-tit"><h2>Ficha técnica</h2>${st.gestor ? '<button class="gv-bt" id="gvFi">✏️ Editar ficha</button>' : ""}</div><dl class="gv-dl duas">${FICHA.map(([k, r]) => { const v = f[k]; return v ? `<div><dt>${r}</dt><dd>${G.url(v) ? `<a href="${esc(v)}" target="_blank" rel="noopener">${esc(v)}</a>` : esc(v)}</dd></div>` : st.gestor ? `<div data-fora><dt>${r}</dt><dd class="falta">a preencher</dd></div>` : ""; }).join("")}${(f.expectativas || []).length ? `<div><dt>Expectativas de aprendizagem</dt><dd><ul>${f.expectativas.map(x => `<li>${esc(x)}</li>`).join("")}</ul></dd></div>` : ""}</dl>${!st.gestor && !FICHA.some(x => f[x[0]]) ? G.vazioHtml("A ficha técnica ainda está sendo preenchida.") : ""}</section>
@@ -130,14 +159,14 @@
       const pinta = () => { c.drawImage(im, 0, 0); [...ar, ...(at ? [at] : [])].forEach(r => { const x = Math.max(0, r.x), y = Math.max(0, r.y), w = Math.min(cv.width - x, r.w), h = Math.min(cv.height - y, r.h); if (w < 4 || h < 4) return; if (r.p) { c.fillStyle = "#000"; c.fillRect(x, y, w, h); return; } const n = 7, t = document.createElement("canvas"); t.width = n; t.height = Math.max(2, Math.round(n * h / w)); t.getContext("2d").drawImage(im, x, y, w, h, 0, 0, t.width, t.height); c.imageSmoothingEnabled = false; c.drawImage(t, x, y, w, h); c.imageSmoothingEnabled = true; }); }; pinta();
       const pt = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * cv.width / r.width, (e.clientY - r.top) * cv.height / r.height]; }; cv.onpointerdown = e => { ini = pt(e); cv.setPointerCapture(e.pointerId); }; cv.onpointermove = e => { if (!ini) return; const [x, y] = pt(e); at = { x: Math.min(x, ini[0]), y: Math.min(y, ini[1]), w: Math.abs(x - ini[0]), h: Math.abs(y - ini[1]), p: $("#gvPt", ed).checked }; pinta(); }; cv.onpointerup = () => { if (at && at.w > 8 && at.h > 8) ar.push(at); ini = at = null; pinta(); }; $("[data-d]", ed).onclick = () => { ar.pop(); pinta(); }; });
     $("#gvA", d).onchange = $("#gvB", d).onchange = e => escolhe(e.target.files[0]); $("[name=pessoas]", d).onchange = e => { $("#gvAu", d).hidden = !e.target.checked; };
-    $("form", d).onsubmit = e => { e.preventDefault(); G.tenta(async () => { const o = G.dados(e.target); await G.api("evidencia", { q: { p: st.p.id }, corpo: { ...o, pessoas: !!o.pessoas, arquivo: cv ? cv.toDataURL("image/jpeg", .86) : arq || "" } }); d.close(); G.aviso("Evidência salva. Ela só fica pública se o administrador publicar."); await recarregar(); }, $("button.pri", d)); };
+    $("form", d).onsubmit = e => { e.preventDefault(); G.tenta(async () => { const o = G.dados(e.target); await G.api("evidencia", { q: { p: st.p.id }, corpo: { ...o, pessoas: !!o.pessoas, arquivo: cv ? cv.toDataURL("image/jpeg", .86) : arq || "" } }); d.close(); G.aviso("Evidência salva. Só a equipe vê. A instituição parceira vê o que o administrador publicar."); await recarregar(); }, $("button.pri", d)); };
   }
   function comparar(l, img) { if (l.length < 2) return G.aviso("São necessárias pelo menos duas imagens para comparar.", true); const o = l.map(e => [e.id, `v${e.versao} · ${e.titulo}`]), d = G.janela("Antes e depois", `<div class="gv-form">${campo("a", "Antes", l[l.length - 1].id, { ops: o })}${campo("b", "Depois", l[0].id, { ops: o })}</div><div class="gv-ad"><img alt=""><img alt=""></div><label class="gv-cp"><span>Arraste para comparar</span><input type="range" min="0" max="100" value="50"></label>${st.papel === "admin" ? '<div class="gv-acoes"><button type="button" class="gv-bt" data-f>🖼️ Salvar antes e depois em imagem</button></div>' : ""}`, { larga: 1 }); const u = () => { const [a, b] = $$(".gv-ad img", d), x = id => l.find(e => +e.id === +id); const A1 = x($("[name=a]", d).value), B1 = x($("[name=b]", d).value); a.src = img(A1); a.alt = "Antes: " + A1.titulo; b.src = img(B1); b.alt = "Depois: " + B1.titulo; b.style.clipPath = `inset(0 0 0 ${$("[type=range]", d).value}%)`; }; d.oninput = u; u();
     const bf = $("[data-f]", d); if (bf) bf.onclick = () => G.tenta(async () => { const l2 = [["a", "Antes"], ["b", "Depois"]].map(([n, r]) => [r, l.find(e => +e.id === +$(`[name=${n}]`, d).value)]), c = document.createElement("section"); c.className = "gv-caixa"; if (l2.some(x => !+x[1].publicada)) c.dataset.interna = "1"; c.innerHTML = `<h2>Antes e depois</h2><div class="gv-ad">${l2.map(([r, e]) => `<figure><img src="${img(e)}" alt=""><figcaption><b>${r}:</b> ${esc(e.titulo)} (versão ${esc(e.versao)})</figcaption></figure>`).join("")}</div>`; await G.salvarFoto(c, info("Evidências")()); }, bf); }
 
   /* ---------- versões ---------- */
   async function versoes(m) {
-    const p = st.p, l = st.gestor ? st.painel.versoes : st.pub.versoes;
+    const p = st.p, l = st.painel.versoes;
     m.innerHTML = `<section class="gv-caixa"><div class="gv-tit"><div><h2>Histórico de versões</h2><p>O que mudou no produto, e por quê. Versão atual: <b>${esc(p.versao)}</b>.</p></div>${st.gestor ? '<button class="gv-bt pri" data-a="nova">＋ Registrar alteração</button>' : ""}</div>${l.length ? `<div class="gv-rolar"><table><thead><tr><th>Versão</th><th>Data</th>${st.gestor ? "<th>Sugestão recebida</th><th>Origem</th><th>Decisão</th>" : ""}<th>Alteração</th>${st.gestor ? "<th>Justificativa</th><th data-fora>Responsável</th>" : ""}</tr></thead><tbody>${l.map(v => `<tr><th scope="row">${esc(v.versao)}</th><td>${G.data(v.data)}</td>${st.gestor ? `<td>${esc(v.sugestao || "–")}</td><td>${esc(v.origem || "–")}</td><td>${v.decisao === "nao" ? "✖ Não acatada" : "✔ Acatada"}</td>` : ""}<td>${esc(v.alteracao)}</td>${st.gestor ? `<td>${esc(v.motivo || "–")}</td><td data-fora>${esc(v.responsavel)}</td>` : ""}</tr>`).join("")}</tbody></table></div>` : G.vazioHtml("Nenhuma alteração registrada ainda.")}</section><div id="gvCmp"></div>`;
     const b = $("[data-a=nova]", m); if (b) b.onclick = () => { const d = G.janela("Registrar alteração", `<form class="gv-form">${campo("sugestao", "Sugestão recebida", "", { area: 2, l: 1, dica: "Sem identificar quem sugeriu." })}${campo("origem", "Origem", "Juízes", { ops: ["Validação interna", "Juízes", "Professores", "Estudantes: piloto", "Estudantes: aplicação", "Equipe"].map(x => [x, x]) })}${campo("decisao", "Decisão", "acatada", { ops: [["acatada", "Acatada"], ["nao", "Não acatada"]] })}${campo("alteracao", "O que foi alterado (ou mantido)", "", { area: 3, l: 1, obr: 1 })}${campo("motivo", "Justificativa", "", { area: 2, l: 1, dica: "Obrigatória quando a sugestão não é acatada." })}${campo("versao", "Versão", p.versao, { obr: 1, dica: "Ex.: 1.1" })}${campo("data", "Data", new Date().toISOString().slice(0, 10), { tipo: "date" })}${campo("responsavel", "Responsável")}<label class="gv-chk l"><input type="checkbox" name="atual" value="1" checked> Tornar esta a versão atual do produto. Novas coletas e resultados ficam separados por versão.</label><div class="gv-acoes l"><button class="gv-bt pri">Salvar</button></div></form>`, { larga: 1 }); $("form", d).onsubmit = e => { e.preventDefault(); G.tenta(async () => { const o = G.dados(e.target); await G.api("versao", { q: { p: p.id }, corpo: { ...o, atual: !!o.atual } }); d.close(); st.versao = ""; G.aviso("Alteração registrada."); await recarregar(); }, $("button.pri", d)); }; };
     const vs = st.gestor ? [...new Set(st.painel.coletas.filter(c => c.respostas).map(c => c.versao))].sort((a, b) => a.localeCompare(b, "pt", { numeric: true })) : []; if (vs.length < 2) return;
