@@ -9,7 +9,7 @@ import { suporta3D, controles, ligarControles, explicador } from "./molecula.js"
 import { abrirLeitor, botoesModelo, mudarModelo, opcoesRA } from "./marcador.js";
 
 const ESCALA = 0.04; // 1 Å = 4 cm na mesa
-export const opcoesMoleculas = (ctx, sel) => (ctx.minha ? `<option value="minha" ${sel === "minha" ? "selected" : ""}>Do construtor: ${esc(ctx.minha.nome)}</option>` : "") + Object.entries(CATEGORIAS).map(([k, c]) => `<optgroup label="${c.nome}">${ctx.D.moleculas.filter(m => m.cat === k).map(m => `<option value="${m.id}" ${m.id === sel ? "selected" : ""}>${esc(m.nome)} (${m.formula})</option>`).join("")}</optgroup>`).join("");
+export const opcoesMoleculas = (ctx, sel) => (sel && sel !== "minha" && !ctx.D.porId.has(sel) && ctx.mol3d(sel) ? `<option value="${esc(sel)}" selected>Da unidade: ${esc(ctx.mol3d(sel).nome)}</option>` : "") + (ctx.minha ? `<option value="minha" ${sel === "minha" ? "selected" : ""}>Do construtor: ${esc(ctx.minha.nome)}</option>` : "") + Object.entries(CATEGORIAS).map(([k, c]) => `<optgroup label="${c.nome}">${ctx.D.moleculas.filter(m => m.cat === k).map(m => `<option value="${m.id}" ${m.id === sel ? "selected" : ""}>${esc(m.nome)} (${m.formula})</option>`).join("")}</optgroup>`).join("");
 
 async function detectar(){
   const c = { gl: suporta3D(), cam: !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia), xr: false, ql: false };
@@ -19,7 +19,7 @@ async function detectar(){
 }
 
 export async function montar(el, ctx, [id]){
-  const cap = await detectar(), ini = id && ctx.molecula(id) ? id : "etanol", semCam = isSecureContext ? "Este navegador não dá acesso à câmera." : "A câmera só funciona com a página em HTTPS.";
+  await ctx.estruturas().catch(() => {}); const cap = await detectar(), ini = id && ctx.mol3d(id) ? id : "etanol", semCam = isSecureContext ? "Este navegador não dá acesso à câmera." : "A câmera só funciona com a página em HTTPS.";
   const modo = (k, t, ok, sim, nao) => `<button type="button" class="modo" data-m="${k}" ${ok ? "" : "disabled"}><b>${t}</b><small>${ok ? sim : "Indisponível aqui. " + nao}</small></button>`;
   el.innerHTML = `<div class="cab"><h1>Realidade Aumentada</h1><p>Coloque a molécula sobre a mesa ou sobre um cartão impresso e ande em volta dela.</p></div>
   <div class="lateral"><section class="painel"><label class="campo">Molécula<select id="raS">${opcoesMoleculas(ctx, ini)}</select></label>
@@ -34,8 +34,8 @@ export async function montar(el, ctx, [id]){
     <details><summary>Descrição em texto</summary><p id="raD"></p></details></section></div>`;
   const mv = await import("./visor.js"), v = $("video", el), selo = $(".selo", el); let visor = null, stream = null, leitor = null, sessao = null, captura = null, saiu = false;
   if (cap.gl) { visor = new mv.Visor($("#raVis")); ligarControles(el, visor); explicador($("#raP"), visor, mv.angulosDe); captura = mv.capturarVisor($("#raP"), visor, () => `organica-${$("#raS").value}-ra`, () => stream && v); }
-  const modelo = () => ctx.modelo(ctx.molecula($("#raS").value));
-  const carregar = () => { const i = $("#raS").value, M = modelo(); $("#raD").textContent = mv.descricao(M); if (visor) { visor.mostrar(M); visor.enquadrar(); } $("#raV").href = "#/rv/" + i; $("#raC").href = "#/cartoes/" + i; $("#raC").hidden = i === "minha"; if (id !== "ler") history.replaceState(null, "", "#/ra/" + i); };
+  const modelo = () => ctx.modelo(ctx.mol3d($("#raS").value));
+  const carregar = () => { const i = $("#raS").value, M = modelo(); $("#raD").textContent = mv.descricao(M); if (visor) { visor.mostrar(M); visor.enquadrar(); } $("#raV").href = "#/rv/" + i; $("#raC").href = "#/cartoes/" + i; $("#raC").hidden = !ctx.D.porId.has(i); if (id !== "ler") history.replaceState(null, "", "#/ra/" + i); };
   $("#raS").onchange = () => { id = null; carregar(); }; carregar();
   const pararCam = () => { if (stream) stream.getTracks().forEach(t => t.stop()); stream = null; v.hidden = selo.hidden = true; };
   const ler = async () => { try { pararCam(); const l = await abrirLeitor(ctx); if (saiu) l.fechar(); else leitor = l; } catch (e) { msgErro(new Error("Não foi possível abrir o leitor: " + e.message)); } };

@@ -14,7 +14,7 @@ import { FUNCOES } from "./estrutura.js";
 async function temXR(){ try { return !!navigator.xr && await Promise.race([navigator.xr.isSessionSupported("immersive-vr"), new Promise(r => setTimeout(() => r(false), 2500))]); } catch (e) { return false; } }
 
 export async function montar(el, ctx, [id]){
-  let m = ctx.molecula(id) || ctx.molecula("etanol");
+  await ctx.estruturas().catch(() => {}); let m = ctx.mol3d(id) || ctx.molecula("etanol");
   if (!suporta3D()) { el.innerHTML = `<div class="cab"><h1>Realidade Virtual</h1><p>Este navegador não mostra 3D. A <a href="#/molecula/${m.id === "minha" ? "etanol" : m.id}">página da molécula</a> traz a estrutura 2D e a descrição em texto.</p></div>`; return; }
   const giro = "DeviceOrientationEvent" in window && matchMedia("(pointer:coarse)").matches;
   el.innerHTML = `<div class="cab"><h1>Realidade Virtual</h1><p>Veja a molécula em volta de você, com óculos para celular ou com um visor de RV.</p></div>
@@ -25,9 +25,9 @@ export async function montar(el, ctx, [id]){
     <details><summary>Como usar os óculos de celular</summary><ol style="margin:0;padding-left:1.2em"><li>Escolha Óculos para celular. A tela se divide em duas.</li><li>Encaixe o aparelho deitado, com a linha do meio alinhada à divisória das lentes.</li><li>Olhe para baixo para achar o menu. Mire o ponto branco em um botão e espere o anel fechar.</li><li>Para sair, mire Sair da RV ou toque no × no alto.</li></ol><p class="dica">Precisa de página em HTTPS. O iPhone pede permissão para usar o movimento do aparelho. Use por poucos minutos e tire os óculos se sentir tontura.</p></details>
     <p class="linha" style="margin:8px 0 0"><a class="btn peq" id="rvR" href="#">Ver em RA</a></p></section>
   <section><div class="palco" id="rvP"><div class="visor" id="rvV"></div></div><p class="dica" id="rvD" style="margin-top:10px"></p></section></div>`;
-  const lista = [...(ctx.minha ? [ctx.minha] : []), ...ctx.D.moleculas], prev = new Visor($("#rvV")), cap = capturarVisor($("#rvP"), prev, () => `organica-${m.id}-3d`);
+  const lista = [...(ctx.minha ? [ctx.minha] : []), ...(ctx.D.porId.has(m.id) || m.id === "minha" ? [] : [m]), ...ctx.D.moleculas], prev = new Visor($("#rvV")), cap = capturarVisor($("#rvP"), prev, () => `organica-${m.id}-3d`);
   const mostrar = () => { const M = ctx.modelo(m); prev.mostrar(M); prev.enquadrar(); $("#rvD").textContent = descricao(M); $("#rvR").href = "#/ra/" + m.id; $("#rvS").value = m.id; history.replaceState(null, "", "#/rv/" + m.id); };
-  mostrar(); $("#rvS").onchange = e => { m = ctx.molecula(e.target.value); mostrar(); };
+  mostrar(); $("#rvS").onchange = e => { m = ctx.mol3d(e.target.value); mostrar(); };
   temXR().then(ok => { const t = $("#rvX"); if (!t) return; $("[data-rv=xr]", el).disabled = !ok; t.textContent = ok ? "Quest, Pico e outros. Mire com o olhar ou use o gatilho." : "Indisponível aqui. Abra esta página no navegador de um visor de RV."; });
   let sessao = null;
   el.querySelectorAll("[data-rv]").forEach(b => b.onclick = () => {

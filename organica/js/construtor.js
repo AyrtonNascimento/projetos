@@ -277,7 +277,7 @@ export async function montar(el, ctx, [id, un], emb = null){
       const mol = { ...d3, id: "minha", nome: igual ? igual.nome : n.ok ? n.nome : "Minha molécula", iupac: n.ok ? n.nome : igual ? igual.iupac : "", formula: formula(m), cadeia: cadeia(m) }; mol.funcoes = funcoes(mol);
       ctx.minha = { id: "minha", nome: mol.nome, iupac: mol.iupac, formula: mol.formula, funcoes: [...new Set(mol.funcoes.map(f => f.f).filter(Boolean))], cadeia: mol.cadeia, usos: "", _3d: mol };
       $("#ct3").hidden = false;
-      if (!visor) { visor = new mv.Visor($("#ctVis")); ligarControles($("#ct3"), visor); explicador($("#ctPal"), visor, mv.angulosDe); }
+      if (!visor) { visor = new mv.Visor($("#ctVis")); ligarControles($("#ct3"), visor); explicador($("#ctPal"), visor, mv.angulosDe); mv.capturarVisor($("#ctPal"), visor, () => "organica-minha-3d"); }
       visor.mostrar(mol); visor.redimensionar(); visor.enquadrar(); $("#ct3").scrollIntoView({ block: "nearest" });
     } catch (e) { msgErro(new Error("Não foi possível montar o 3D: " + e.message)); }
     finally { if (!foraDoAr) { b.textContent = "Ver em 3D"; painel(); } }

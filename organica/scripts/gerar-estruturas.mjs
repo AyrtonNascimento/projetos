@@ -53,7 +53,7 @@ if (SO_PLANAS) out.push(...ANTES.estruturas); else for (const s of ESTRUTURAS) {
   if (n.ok && s.manual) avisos.push(`${s.id}: a marca manual não é necessária`);
   if (s.cond && !igual(contar(s.cond), contagem(e))) erros.push(`${s.id}: ${s.cond} não bate com ${formula(e)}`);
   const r = { id: s.id, nome: s.nome, iupac: s.iupac, formula: formula(e), massa: +massaMolar(e).toFixed(2), funcoes: [...new Set(funcoes(e).map(f => f.f).filter(Boolean))], cadeia: cadeia(e), ...(s.cond ? { cond: s.cond } : {}), d2: e };
-  if (s.d3) { r.d3 = gerar3D(OCL, M, { tentativas: 24 }); if (formula(r.d3) !== r.formula) erros.push(`${s.id}: fórmula do 3D diferente`); r.d3.ligacoes.forEach(l => { const L = Math.hypot(...r.d3.atomos[l.a].pos.map((x, k) => x - r.d3.atomos[l.b].pos[k])); if (L < 0.9 || L > 2.15) erros.push(`${s.id}: ligação de ${L.toFixed(2)} Å`); }); }
+  if (s.d3 !== false) { r.d3 = gerar3D(OCL, M, { tentativas: 24 }); if (formula(r.d3) !== r.formula) erros.push(`${s.id}: fórmula do 3D diferente`); r.d3.ligacoes.forEach(l => { const L = Math.hypot(...r.d3.atomos[l.a].pos.map((x, k) => x - r.d3.atomos[l.b].pos[k])); if (L < 0.9 || L > 2.15) erros.push(`${s.id}: ligação de ${L.toFixed(2)} Å`); }); }
   out.push(r);
 }
 for (const m of CAT) {

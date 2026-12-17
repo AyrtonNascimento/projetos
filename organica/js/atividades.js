@@ -24,6 +24,10 @@ export async function visor3D(caixa, m, C, { explica = true, comControles = true
   const v = new mv.Visor($(".visor", caixa)); C.fim.push(() => v.destruir());
   v.mostrar(C.ctx.modelo(m)); v.enquadrar();
   if (comControles) ligarControles(caixa, v); if (explica) explicador($(".palco", caixa), v, mv.angulosDe);
+  /* em todo 3D: foto e gravação (como no resto do GEPTEC, para o administrador) e o atalho para RA e RV da molécula que está no visor */
+  const cap = mv.capturarVisor($(".palco", caixa), v, () => `organica-${v.mol ? v.mol.id : m.id}-3d`); if (cap) C.fim.push(() => cap.remover());
+  caixa.insertAdjacentHTML("beforeend", `<p class="linha ir-x"><button type="button" class="btn peq" data-ir="ra">Ver em RA</button><button type="button" class="btn peq" data-ir="rv">Ver em RV</button></p>`);
+  $$("[data-ir]", caixa).forEach(b => b.onclick = () => { const id = v.mol && v.mol.id; if (id) location.hash = `#/${b.dataset.ir}/${id}`; });
   return v;
 }
 /* sequência de itens: passo(i, pronto) desenha o item i; pronto(html) mostra o botão para seguir */
@@ -188,7 +192,7 @@ async function par3d(el, b, C){
   el.innerHTML = `<div class="ativ"><p>${b.t}</p><div class="dois">${[0, 1].map(i => `<div><div class="palco"><div class="visor baixo" data-v="${i}"></div></div></div>`).join("")}</div><label class="tg"><input type="checkbox" data-j checked> Girar as duas juntas</label></div>`;
   if (!suporta3D()) { $$(".visor", el).forEach((v, i) => { v.classList.add("sem3d"); v.innerHTML = `<p>${esc(n[i])}</p>` + svg2D([x, y][i].d2, { maxEsc: 1.4 }); }); return; }
   const mv = await import("./visor.js"); if (C.morto || !el.isConnected) return;
-  const vs = [m1, m2].map((m, i) => { const v = new mv.Visor($(`[data-v="${i}"]`, el)); C.fim.push(() => v.destruir()); v.mostrar({ ...m, nome: n[i] }); v.enquadrar(); return v; });
+  const vs = [m1, m2].map((m, i) => { const v = new mv.Visor($(`[data-v="${i}"]`, el)); C.fim.push(() => v.destruir()); v.mostrar({ ...m, nome: n[i] }); v.enquadrar(); const cap = mv.capturarVisor(v.renderer.domElement.closest(".palco") || v.renderer.domElement.parentElement, v, () => `organica-${m.id || "par"}-${i + 1}-3d`); if (cap) C.fim.push(() => cap.remover()); return v; });
   let trava = false; vs.forEach((v, i) => v.controles.addEventListener("change", () => { C.fez("par3d"); if (trava || !$("[data-j]", el).checked) return; trava = true; const o = vs[1 - i]; o.camera.position.copy(v.camera.position); o.controles.target.copy(v.controles.target); o.controles.update(); trava = false; }));
 }
 

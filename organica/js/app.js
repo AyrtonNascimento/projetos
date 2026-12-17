@@ -21,6 +21,8 @@ const ctx = { D: null, minha: null, E: null,
   cond(m){ return m.cond || this.E.condensadas[m.id] || ""; },
   progresso: { dados: P, salvar(){ conferir(P); if (window.GEPTEC_AUTH) GEPTEC_AUTH.salvarProgresso("organica"); }, marcar(tipo, id){ if (P[tipo].includes(id)) return; P[tipo].push(id); this.salvar(); } },
   molecula(id){ return id === "minha" ? this.minha : this.D.porId.get(id); },
+  /* qualquer molécula com 3D: do catálogo, do construtor ou das unidades (para RA e RV) */
+  mol3d(id){ const m = this.molecula(id) || (this.E && this.E.porId.get(id)); return m && m.d3 ? m : null; },
   /* modelo pronto para o visor 3D */
   modelo(m){ if (!m._3d) { m._3d = { ...m.d3, id: m.id, nome: m.nome, iupac: m.iupac, formula: m.formula, cadeia: m.cadeia }; m._3d.funcoes = funcoes(m._3d); } return m._3d; }
 };
