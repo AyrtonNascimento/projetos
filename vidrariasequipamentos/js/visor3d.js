@@ -5,8 +5,8 @@
    ========================================================= */
 import * as THREE from "three";
 import { OrbitControls } from "../lib/three/addons/controls/OrbitControls.js";
-import { ambienteEstudio, sombrear, paraExportar } from "./base3d.js?v=20261217a";
-import { construir, medidaTxt } from "./modelos3d.js?v=20261217a";
+import { ambienteEstudio, sombrear, paraExportar } from "./base3d.js?v=20261217b";
+import { construir, medidaTxt } from "./modelos3d.js?v=20261217b";
 
 export function suporta3D(){
   try { const c = document.createElement("canvas"); return !!(window.WebGLRenderingContext && (c.getContext("webgl2") || c.getContext("webgl"))); }
@@ -114,7 +114,8 @@ export class Visor {
     const r = Math.hypot(t.x, t.y, t.z) / 2;
     const dist = r / Math.sin(THREE.MathUtils.degToRad(this.camera.fov / 2)) * (this.camera.aspect < 1 ? 1.25 / this.camera.aspect * 0.8 : 1.05);
     this.camera.near = dist / 100; this.camera.far = dist * 20; this.camera.updateProjectionMatrix();
-    this.camera.position.set(alvo.x + dist * 0.55, alvo.y + dist * 0.35, alvo.z + dist * 0.76);
+    const deitado = t.y < 0.2 * Math.max(t.x, t.z), [dx, dy, dz] = deitado ? [0.3, 0.72, 0.62] : [0.55, 0.35, 0.76];   // peça deitada na mesa: olha mais de cima
+    this.camera.position.set(alvo.x + dist * dx, alvo.y + dist * dy, alvo.z + dist * dz);
     this.controles.target.copy(alvo);
     this.controles.minDistance = dist * 0.3; this.controles.maxDistance = dist * 3;
     this.controles.update();

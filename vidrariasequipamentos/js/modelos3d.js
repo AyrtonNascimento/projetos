@@ -6,9 +6,10 @@
    Material novo no acervo → novo construtor em CONSTRUTORES (mesmo id).
    ========================================================= */
 import * as THREE from "three";
-import { M, mat, std, mesh, curva, lathe, cil, caixa, esfera, anel, tubo, grupo, frasco, liquido, graduacao, OP } from "./base3d.js?v=20261217a";
-import * as EQ from "./equip3d.js?v=20261217a";
-import * as EPI from "./epi3d.js?v=20261217a";
+import { M, mat, std, mesh, curva, lathe, cil, caixa, esfera, anel, tubo, grupo, frasco, liquido, graduacao, OP } from "./base3d.js?v=20261217b";
+import * as EQ from "./equip3d.js?v=20261217b";
+import * as EPI from "./epi3d.js?v=20261217b";
+import * as UT from "./utensilios3d.js?v=20261217b";
 
 const PI = Math.PI;
 const V3 = THREE.Vector3;
@@ -204,21 +205,6 @@ function garra(){
   g.add(tubo([0.02, 0.08, -0.03], [0.02, 0.08, 0.035], 0.002, M.metal()), esfera(0.006, M.plastico(0xe2553a), 0.02, 0.08, 0.037, 12));
   return g;
 }
-function pincaMadeira(){
-  const g = new THREE.Group(), y = 0.006;
-  [[-0.0035, 0.04], [0.0035, -0.04]].forEach(([dy, ang]) => { const b = caixa(0.18, 0.005, 0.014, M.madeira(), 0, y + dy); b.rotation.z = ang * 0.15; g.add(b); });
-  for (let i = 0; i < 5; i++) { const t = anel(0.006, 0.0008, M.metal(), y + 0.003, -0.03 + i * 0.0025); t.rotation.set(0, PI / 2, 0); g.add(t); }
-  return g;
-}
-function pincaMetalica(){
-  const g = new THREE.Group(), y = 0.005;
-  [-1, 1].forEach(s => {
-    const b = caixa(0.24, 0.004, 0.008, M.metal(), 0, y); b.rotation.y = s * 0.09; g.add(b);
-    const p = anel(0.012, 0.002, M.metal(), y + 0.002, 0.12, s * 0.008, PI); p.rotation.set(PI / 2, 0, s * PI / 2); g.add(p);
-  });
-  g.add(cil(0.006, 0.006, 0.01, M.metal(), y - 0.002, 16, -0.02));
-  return g;
-}
 function estante(){
   const g = grupo(caixa(0.24, 0.01, 0.08, M.madeira()), caixa(0.24, 0.008, 0.08, M.madeira(), 0, 0.07), caixa(0.01, 0.07, 0.08, M.madeira(), -0.115, 0.008), caixa(0.01, 0.07, 0.08, M.madeira(), 0.115, 0.008));
   for (let i = 0; i < 6; i++) g.add(anel(0.0095, 0.0016, M.cortica(), 0.0785, -0.09 + i * 0.036));
@@ -239,12 +225,6 @@ function cadinho(){
 }
 function capsula(){ return lathe([[0, 0], [0.02, 0], [0.04, 0.018], [0.046, 0.028], [0.043, 0.028], [0.037, 0.019], [0.018, 0.003], [0, 0.003]], M.porcelana()); }
 function bastao(){ const b = cil(0.003, 0.003, 0.2, M.vidroGrosso(), -0.1); b.rotation.z = PI / 2; b.position.y = 0.003; return grupo(b); }
-function espatula(){
-  const g = grupo(caixa(0.14, 0.002, 0.008, M.metal(), 0, 0.002));
-  const lam = caixa(0.04, 0.0015, 0.016, M.metal(), 0.085, 0.002); g.add(lam);
-  const col = mesh(new THREE.SphereGeometry(0.01, 16, 8, 0, 2 * PI, 0, PI / 2), M.metal()); col.scale.set(1.4, 0.4, 1); col.rotation.x = PI; col.position.set(-0.085, 0.005, 0); g.add(col);
-  return g;
-}
 function pisseta(){
   const p = [[0, 0], [0.035, 0], [0.037, 0.005], [0.037, 0.14], ...curva([[0.0365, 0.148], [0.031, 0.16], [0.0155, 0.169], [0.013, 0.174]]), [0.013, 0.185]];
   const g = grupo(lathe(p, M.plastico(0xf6f8fb, 0.75)), liquido(p, 0.1, 0x9fd3ff));
@@ -256,12 +236,6 @@ function pera(){
   const g = grupo(lathe(curva([[0, 0.029], [0.018, 0.0345], [0.03, 0.053], [0.032, 0.073], [0.0245, 0.094], [0.008, 0.105], [0.006, 0.112]]), M.borracha(0xd23b2f)));
   g.add(cil(0.006, 0.006, 0.03, M.borracha(0xd23b2f), 0.0), cil(0.006, 0.006, 0.02, M.borracha(0xd23b2f), 0.1));
   g.add(tubo([0.02, 0.045, 0], [0.045, 0.035, 0], 0.006, M.borracha(0xd23b2f)));
-  return g;
-}
-function pipetador(){
-  const g = grupo(cil(0.012, 0.012, 0.11, M.plastico(0x2fa84f), 0.03), lathe([[0.004, 0], [0.009, 0.03]], M.borracha(0x333333)));
-  const roda = cil(0.016, 0.016, 0.008, M.plastico(0x1f7a39), 0, 32); roda.rotation.z = PI / 2; roda.position.set(0.012, 0.12, 0); g.add(roda);
-  g.add(caixa(0.03, 0.006, 0.01, M.plastico(0x1f7a39), -0.008, 0.14));
   return g;
 }
 /* ---- novos ---- */
@@ -281,9 +255,9 @@ export const CONSTRUTORES = {
   "almofariz": almofariz, "argola": argola, "balanca": EQ.balanca, "balao-destilacao": () => balaoRedondo(true), "balao-fundo-chato": balaoChato,
   "balao-fundo-redondo": () => balaoRedondo(false), "balao-volumetrico": balaoVolumetrico, "bastao": bastao, "bequer": bequer, "bico-bunsen": () => bicoBunsen(true),
   "bureta": bureta, "cadinho": cadinho, "capsula": capsula, "centrifuga": EQ.centrifuga, "conta-gotas": contaGotas, "dessecador": dessecador,
-  "erlenmeyer": erlenmeyer, "espatula": espatula, "estante": estante, "estufa": EQ.estufa, "funil-bromo": funilBromo, "funil-buchner": funilBuchner,
+  "erlenmeyer": erlenmeyer, "espatula": UT.espatula, "estante": estante, "estufa": EQ.estufa, "funil-bromo": funilBromo, "funil-buchner": funilBuchner,
   "condensador": condensador, "funil-vidro": funilVidro, "garra": garra, "kitassato": kitassato, "luvas": EPI.luvas, "manta": EQ.manta, "mascara": EPI.mascara,
-  "oculos": EPI.oculos, "papel-filtro": papelFiltro, "pera": pera, "pipetador": pipetador, "pinca-madeira": pincaMadeira, "pinca-metalica": pincaMetalica,
+  "oculos": EPI.oculos, "papel-filtro": papelFiltro, "pera": pera, "pipetador": UT.pipetador, "pinca-madeira": UT.pincaMadeira, "pinca-metalica": UT.pincaMetalica,
   "pipeta-pasteur": pipetaPasteur, "pipeta-graduada": pipetaGraduada, "pipeta-volumetrica": pipetaVolumetrica, "pisseta": pisseta, "placa-petri": placaPetri,
   "proveta": proveta, "suporte": suporte, "tela": telaAquecimento, "triangulo": triangulo, "tripe": tripe, "tubo-ensaio": tuboEnsaio, "vidro-relogio": vidroRelogio,
   "termometro": termometro, "agitador": () => EQ.agitador(bequer), "barra-magnetica": barraMagnetica, "phmetro": () => EQ.phmetro(bequer), "capela": () => EQ.capela(bequer, erlenmeyer), "micropipeta": EQ.micropipeta,
@@ -390,7 +364,7 @@ export function peca(id, op = {}){
 function modeloDoEstudio(m){
   const h = Math.min(3, Math.max(0.02, (+m.altura_cm || 20) / 100)), g = grupo(), prov = mesh(new THREE.BoxGeometry(h * 0.6, h, h * 0.6), new THREE.MeshBasicMaterial({ visible: false }));
   prov.position.y = h / 2; g.add(prov);
-  g.userData.pronto = import("../../3d/js/cena.js?v=20261217a").then(c => c.carregarCena(+m.modelo3d.split(":")[1])).catch(() => CONSTRUTORES[m.id] ? peca(m.id) : null)
+  g.userData.pronto = import("../../3d/js/cena.js?v=20261217b").then(c => c.carregarCena(+m.modelo3d.split(":")[1])).catch(() => CONSTRUTORES[m.id] ? peca(m.id) : null)
     .then(o => { if (o) { g.remove(prov); g.add(o); } });
   return g;
 }

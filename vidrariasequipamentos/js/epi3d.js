@@ -5,17 +5,17 @@
    Tudo em METROS, frente em +z. A malha é calculada uma vez por página e reaproveitada.
    ========================================================= */
 import * as THREE from "three";
-import { M, mat, fis, std, mesh, grupo, cil, caixa, tubo, fio, tela2d, textura, sorteio, vidroMat } from "./base3d.js?v=20261217a";
+import { M, mat, fis, std, mesh, grupo, cil, caixa, tubo, fio, tela2d, textura, sorteio, vidroMat } from "./base3d.js?v=20261217b";
 
 const PI = Math.PI, V3 = THREE.Vector3;
 const { sin, cos, abs, min, max, exp, sqrt } = Math;
 const hypot = (a, b, c = 0) => sqrt(a * a + b * b + c * c);   // bem mais rápido que Math.hypot
 const lim = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v;
-const mix = (a, b, t) => a + (b - a) * t;
-const suave = (a, b, x) => { const t = lim((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+export const mix = (a, b, t) => a + (b - a) * t;
+export const suave = (a, b, x) => { const t = lim((x - a) / (b - a)); return t * t * (3 - 2 * t); };
 const sino = (x, s) => exp(-(x * x) / (s * s));
 /* valor numa tabela [[x, y], ...], com curva suave pelos pontos */
-function tab(t, x){
+export function tab(t, x){
   const n = t.length - 1; if (x <= t[0][0]) return t[0][1]; if (x >= t[n][0]) return t[n][1];
   let i = 1; while (x > t[i][0]) i++;
   const inc = k => k <= 0 || k >= n ? 0 : (t[k + 1][1] - t[k - 1][1]) / (t[k + 1][0] - t[k - 1][0]), [x0, y0] = t[i - 1], [x1, y1] = t[i], h = x1 - x0, u = (x - x0) / h, d = (y1 - y0) / h;
@@ -81,7 +81,7 @@ function geo(pos, nor, uv, tri){
   return g;
 }
 /* grade nu × nv de pontos p(i, j) → [x, y, z] (uv de 0 a 1) */
-function grade(nu, nv, p, fecha = false){
+export function grade(nu, nv, p, fecha = false){
   const pos = [], uv = [], tri = [];
   for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) { pos.push(...p(i / nu, j / nv)); uv.push(i / nu, 1 - j / nv); }
   for (let j = 0; j < nv; j++) for (let i = 0; i < nu; i++) { const a = j * (nu + 1) + i, b = a + 1, c = a + nu + 1, d = c + 1; tri.push(a, c, b, b, c, d); }
