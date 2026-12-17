@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<link rel="stylesheet" href="rarv.css?v=20261217b">
+<link rel="stylesheet" href="rarv.css?v=20261217d">
 <script type="importmap">{ "imports": { "three": "./lib/three/three.module.min.js" } }</script>
 <style>
 :root{
@@ -601,14 +601,14 @@ footer{border-top:2px solid var(--ink);background:#fff;padding:1.2rem;text-align
 <script src="../compartilhar.js?v=1" defer></script>
 <script src="../auth.js?v=15"></script>
 <script src="../3d/botao.js?v=1" data-p="labquim" defer></script>
-<script src="js/editor.js?v=20261217b" defer></script>
+<script src="js/editor.js?v=20261217d" defer></script>
 <script src="geptec-kit.js?v=20261216q"></script>
 <script>
 /* Regras e Autoavaliação ficam na barra de abas (não na faixa GEPTEC) */
 document.querySelectorAll("[data-gk-regras]").forEach(b => b.addEventListener("click", e => { e.preventDefault(); if (window.GEPTEC) GEPTEC.regras(); }));
 document.querySelectorAll("[data-gk-auto]").forEach(b => b.addEventListener("click", e => { e.preventDefault(); if (window.GEPTEC) GEPTEC.autoavaliacao(); }));
 </script>
-<script src="acervo.js?v=20261217b"></script>
+<script src="acervo.js?v=20261217d"></script>
 <script src="desafios-dados.js?v=20261216"></script>
 <script src="../projeto-conteudo.js?v=2" data-p="labquim"></script>
 <script>
@@ -820,7 +820,7 @@ function fechar3D(){ if (visor3d){ visor3d.destruir(); visor3d = null; } }
 async function abrir3D(id){
   fechar3D();
   try {
-    const { Visor, suporta3D } = await import("./js/visor3d.js?v=20261217b");
+    const { Visor, suporta3D } = await import("./js/visor3d.js?v=20261217d");
     const palco = $("#v3dPalco"); if (!palco || !atual || atual.id !== id) return;
     if (!suporta3D()) { palco.innerHTML = '<span class="carregando">Este aparelho não exibe 3D (WebGL). Veja as fotos na Ficha.</span>'; return; }
     palco.innerHTML = ""; visor3d = new Visor(palco); visor3d.mostrar(id);
@@ -829,7 +829,7 @@ async function abrir3D(id){
 }
 /* administrador: troca o modelo 3D do material (js/atualizar3d.js) */
 async function deixarMaisReal(id){
-  const { atualizarModelo } = await import("./js/atualizar3d.js?v=20261217b");
+  const { atualizarModelo } = await import("./js/atualizar3d.js?v=20261217d");
   atualizarModelo(byId(id), () => { if (atual && atual.id === id && $("#v3dPalco")) abrir3D(id); });
 }
 function verVideo3d(){

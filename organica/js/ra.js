@@ -60,7 +60,7 @@ export async function montar(el, ctx, [id]){
 
 /* WebXR immersive-ar: toque para colocar na superfície encontrada */
 async function iniciarXR(M, opcoes, aoSair){
-  const THREE = await import("three"), { construirGrupo, limpar } = await import("./visor.js"), op = opcoesRA({ ...opcoes, angulos: false });
+  const THREE = await import("three"), { construirGrupo, limpar, placaNome } = await import("./visor.js"), op = opcoesRA({ ...opcoes, angulos: false });
   const PROCURE = "Aponte para a mesa ou o chão e mova o aparelho devagar. Quando o anel aparecer, toque na tela.";
   const ov = document.createElement("div"); ov.className = "xr-ov";
   ov.innerHTML = `<p class="xr-status" role="status">${PROCURE}</p><div class="xr-baixo"><div class="mk-info"><span><b>${esc(M.nome)}</b>, ${M.formula}. 1 Å equivale a uns 4 cm.</span></div><div class="xr-bot"><button type="button" data-x="girar">Girar</button>${botoesModelo(op)}<button type="button" data-x="mover">Mover</button><button type="button" data-x="sair" class="sair">Sair</button></div></div>`;
@@ -69,9 +69,9 @@ async function iniciarXR(M, opcoes, aoSair){
   let sessao;
   try { sessao = await navigator.xr.requestSession("immersive-ar", { requiredFeatures: ["hit-test"], optionalFeatures: ["dom-overlay"], domOverlay: { root: ov } }); } catch (e) { ov.remove(); renderer.dispose(); throw e; }
   const cena = new THREE.Scene(), camera = new THREE.PerspectiveCamera(70, innerWidth / innerHeight, 0.01, 40), luz = new THREE.DirectionalLight(0xffffff, 1.4); cena.add(new THREE.HemisphereLight(0xffffff, 0x53606a, 1.5)); luz.position.set(0.5, 1, 0.3); cena.add(luz);
-  const suporte = new THREE.Group(), giro = new THREE.Group(); suporte.add(giro); suporte.visible = false; cena.add(suporte); let escala = ESCALA, por = true;
+  const suporte = new THREE.Group(), giro = new THREE.Group(); const placa = placaNome(M, 1.5, 9); suporte.add(giro, placa); suporte.visible = false; cena.add(suporte); let escala = ESCALA, por = true;
   const baixo = Math.max(...M.atomos.map(a => -a.pos[1])) + 1.8; // a molécula fica logo acima da superfície
-  const refazer = () => { limpar(giro); const g = construirGrupo(M, op); giro.add(g); giro.position.y = baixo; suporte.scale.setScalar(escala); }; refazer();
+  const refazer = () => { limpar(giro); const g = construirGrupo(M, op); giro.add(g); giro.position.y = baixo; placa.position.y = baixo + Math.max(...M.atomos.map(a => Math.hypot(a.pos[1]))) + 2.2; suporte.scale.setScalar(escala); }; refazer();
   const anel = new THREE.Mesh(new THREE.RingGeometry(0.05, 0.065, 40).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0x0b9c72 })); anel.matrixAutoUpdate = false; anel.visible = false; cena.add(anel);
   let fonte = null;
   sessao.addEventListener("end", () => { renderer.setAnimationLoop(null); try { if (fonte) fonte.cancel(); } catch (e) { /* já encerrada */ } renderer.dispose(); ov.remove(); aoSair(); });

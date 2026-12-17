@@ -3,9 +3,9 @@
    O menu fica abaixo da molécula e funciona pelo olhar: mirar um botão por 1,2 s aciona.
    ========================================================= */
 import * as THREE from "three";
-import { Visor, construirGrupo, descricao, limpar, capturarVisor, MARCA } from "./visor.js";
+import { Visor, construirGrupo, descricao, limpar, capturarVisor, placaNome, legendaDe, MARCA } from "./visor.js";
 import { $, esc, toast, semMovimento } from "../../geometriamolecular/js/util.js";
-import { barraCaptura } from "../../captura.js?v=3";
+import { barraCaptura } from "../../captura.js?v=4";
 import { suporta3D } from "./molecula.js";
 import { opcoesMoleculas } from "./ra.js";
 import { quebrar } from "./desenho2d.js";
@@ -51,7 +51,7 @@ function iniciarRV(ctx, lista, m, modo, aoSair){
   document.body.appendChild(ov);
   if (!xr) { const fs = ov.requestFullscreen || ov.webkitRequestFullscreen; if (fs) Promise.resolve(fs.call(ov)).then(() => estereo && screen.orientation && screen.orientation.lock && screen.orientation.lock("landscape").catch(() => {})).catch(() => {}); }
   const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: !xr }); renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.domElement.className = "rv-canvas"; ov.prepend(renderer.domElement);
-  const cap = xr ? null : barraCaptura(ov, () => ({ canvas: renderer.domElement, fundo: "#1b2126" }), () => `organica-${m.id}-rv`, { classe: "cap-rv", marca: MARCA });
+  const cap = xr ? null : barraCaptura(ov, () => ({ canvas: renderer.domElement, fundo: "#1b2126" }), () => `organica-${m.id}-rv`, { classe: "cap-rv", marca: MARCA, legenda: () => legendaDe([m]) });
   const cena = new THREE.Scene(); cena.background = new THREE.Color(0xb4bec5); cena.fog = new THREE.Fog(0xb4bec5, 18, 42); cena.add(new THREE.HemisphereLight(0xffffff, 0x5b666e, 1.5));
   const luz = new THREE.DirectionalLight(0xffffff, 1.7); luz.position.set(4, 6, 8); cena.add(luz);
   const chao = new THREE.GridHelper(80, 80, 0x74808a, 0x94a0a8); chao.position.y = xr ? 0 : -4.6; cena.add(chao); // referência de profundidade: alivia o enjoo
@@ -62,6 +62,8 @@ function iniciarRV(ctx, lista, m, modo, aoSair){
     limpar(pivo); const g = construirGrupo(M, { estilo: EST[est.estilo], rotulos: est.rotulos ? "todos" : "nenhum", grupos: est.grupos, hidrogenios: est.h, angulos: false });
     const r = Math.max(2, ...M.atomos.map(a => Math.hypot(...a.pos))) + 1; g.scale.setScalar(Math.min(1.1, 3 / r)); pivo.add(g);
   };
+  let placa = null; // nome da molécula e da plataforma dentro da cena
+  const nomear = () => { if (placa) { mundo.remove(placa); placa.material.map.dispose(); placa.material.dispose(); } placa = placaNome(m, 0.85, estereo || xr ? 6 : 3.6); mundo.add(placa); };
   const camera = new THREE.PerspectiveCamera(65, 1, 0.05, 300), par = new THREE.StereoCamera(); par.eyeSep = 0.28; cena.add(camera);
   const msgs = [...ov.querySelectorAll(".rv-msg")]; let tMsg = 0;
   const aviso = t => { msgs.forEach(x => { x.textContent = t; x.classList.add("vis"); }); clearTimeout(tMsg); tMsg = setTimeout(() => msgs.forEach(x => x.classList.remove("vis")), 3200); };
@@ -82,7 +84,7 @@ function iniciarRV(ctx, lista, m, modo, aoSair){
     return b;
   };
   const sn = k => () => est[k] ? "sim" : "não", troca = k => () => { est[k] = !est[k]; refazer(); };
-  const ir = d => { idx = (idx + d + lista.length) % lista.length; m = lista[idx]; M = ctx.modelo(m); pivo.rotation.set(0, 0, 0); refazer(); desenharFicha(); };
+  const ir = d => { idx = (idx + d + lista.length) % lista.length; m = lista[idx]; M = ctx.modelo(m); pivo.rotation.set(0, 0, 0); refazer(); desenharFicha(); nomear(); porFicha(); };
   const B = [botao(0, 0, 1, "Anterior", null, () => ir(-1)), botao(1, 0, 1, () => m.formula, () => `${idx + 1} de ${lista.length}`, null), botao(2, 0, 1, "Próxima", null, () => ir(1)),
     botao(0, 1, 1, "Modelo", () => EST_TXT[est.estilo], () => { est.estilo = (est.estilo + 1) % 4; refazer(); }), botao(1, 1, 1, "Funções", sn("grupos"), troca("grupos")), botao(2, 1, 1, "Símbolos", sn("rotulos"), troca("rotulos")),
     botao(0, 2, 1, "Hidrogênios", sn("h"), troca("h")), botao(1, 2, 1, "Girar", sn("giro"), () => { est.giro = !est.giro; }), botao(2, 2, 1, "Ficha", () => est.ficha ? (estreita() ? "na frente" : "à direita") : "escondida", () => { est.ficha = !est.ficha; porFicha(); }),
@@ -101,9 +103,9 @@ function iniciarRV(ctx, lista, m, modo, aoSair){
   const estreita = () => !estereo && !xr && camera.aspect < 1.5;
   function porFicha(){
     ficha.visible = est.ficha;
-    if (estreita()) { ficha.position.set(0, 5.4, -10); ficha.rotation.set(0.35, 0, 0); ficha.scale.setScalar(1); pivo.position.y = est.ficha ? -0.1 : 0.5; logo.position.set(0, 12, -15); }
-    else if (estereo || xr) { ficha.position.set(6.3, 0.2, -6.6); ficha.rotation.set(0, Math.atan2(-6.3, 6.6), 0); pivo.position.y = 0.5; }
-    else { ficha.position.set(5.2, 0.3, -8.2); ficha.rotation.set(0, Math.atan2(-5.2, 8.2), 0); pivo.position.y = 0.3; logo.position.set(-8, 2, -13); logo.lookAt(0, 0, 0); }
+    if (estreita()) { ficha.position.set(0, 5.4, -10); ficha.rotation.set(0.35, 0, 0); ficha.scale.setScalar(1); pivo.position.y = est.ficha ? -0.1 : 0.5; logo.position.set(0, 12, -15); if (placa) { placa.position.set(0, 4.3, -9); placa.visible = !est.ficha; } } // a ficha já abre com o nome
+    else if (estereo || xr) { ficha.position.set(6.3, 0.2, -6.6); ficha.rotation.set(0, Math.atan2(-6.3, 6.6), 0); pivo.position.y = 0.5; logo.position.set(0, 8.8, -15); logo.lookAt(0, 0, 0); if (placa) placa.position.set(0, 4.2, -9); }
+    else { ficha.position.set(5.2, 0.3, -8.2); ficha.rotation.set(0, Math.atan2(-5.2, 8.2), 0); pivo.position.y = 0.3; logo.position.set(-8, 2, -13); logo.lookAt(0, 0, 0); if (placa) { placa.position.set(-5.1, -0.7, -8.2); placa.visible = true; } }
   }
   function desenharFicha(){
     const g = fp.g; g.clearRect(0, 0, 1024, 900); caixa(g, 0, 0, 1024, 900, 30); g.fillStyle = "#fff"; g.fill(); g.textAlign = "left"; g.textBaseline = "top"; let y = 44;
@@ -148,7 +150,7 @@ function iniciarRV(ctx, lista, m, modo, aoSair){
   const tecla = e => { const k = { Escape: 10, ArrowLeft: 0, ArrowRight: 2, m: 3, f: 4, s: 5, h: 6, g: 7, i: 8, r: 9 }[e.key.length === 1 ? e.key.toLowerCase() : e.key]; if (k !== undefined) { e.preventDefault(); acionar(B[k]); } };
   document.addEventListener("keydown", tecla);
   const redim = () => { const w = ov.clientWidth || innerWidth, h = ov.clientHeight || innerHeight; renderer.setSize(w, h, false); camera.aspect = (estereo ? w / 2 : w) / h; camera.fov = estereo ? 80 : camera.aspect < 0.8 ? 84 : 65; camera.updateProjectionMatrix(); porFicha(); tudo(); };
-  addEventListener("resize", redim); refazer(); desenharFicha(); redim();
+  addEventListener("resize", redim); refazer(); desenharFicha(); nomear(); redim();
   const relogio = new THREE.Clock(), sz = new THREE.Vector2();
   renderer.setAnimationLoop(() => {
     const dt = Math.min(0.1, relogio.getDelta()); if (est.giro && !arrasto) pivo.rotation.y += 0.004;
@@ -171,7 +173,7 @@ function iniciarRV(ctx, lista, m, modo, aoSair){
     if (saiu) return; saiu = true; clearTimeout(tMsg); removeEventListener("deviceorientation", aoGiro); removeEventListener("resize", redim); document.removeEventListener("keydown", tecla);
     document.removeEventListener("fullscreenchange", fsFim); document.removeEventListener("webkitfullscreenchange", fsFim); if (sXR) sXR.end().catch(() => {});
     try { screen.orientation.unlock(); } catch (e) { /* sem trava */ } if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); else if (document.webkitFullscreenElement) document.webkitExitFullscreen();
-    if (cap) cap.remover(); renderer.setAnimationLoop(null); limpar(pivo); [...B.map(b => b.p), fp, lp].forEach(p => p.tex.dispose()); renderer.dispose(); ov.remove(); aoSair(m);
+    if (cap) cap.remover(); renderer.setAnimationLoop(null); limpar(pivo); placa.material.map.dispose(); [...B.map(b => b.p), fp, lp].forEach(p => p.tex.dispose()); renderer.dispose(); ov.remove(); aoSair(m);
   }
   return { sair };
 }

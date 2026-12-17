@@ -4,7 +4,7 @@
    dos dois projetos não se confundem. A imagem da câmera não sai do aparelho.
    ========================================================= */
 import { $, esc } from "../../geometriamolecular/js/util.js";
-import { barraCaptura } from "../../captura.js?v=3";
+import { barraCaptura } from "../../captura.js?v=4";
 import { FUNCOES } from "./estrutura.js";
 
 let promAruco = null;
@@ -44,8 +44,8 @@ export async function abrirLeitor(ctx){
     <div class="xr-baixo"><div class="mk-info" hidden></div><div class="xr-bot"><button type="button" data-x="girar" aria-pressed="true">Girar</button>${botoesModelo(op)}<button type="button" data-x="sair" class="sair">Sair</button></div></div>`;
   document.body.appendChild(ov); document.body.classList.add("mk-aberto"); $("[data-x=sair]", ov).focus();
   const status = t => { $(".xr-status", ov).textContent = t; }, APONTE = "Aponte a câmera para o quadrado preto do cartão.";
-  let stream = null, fechado = false, renderer = null, ajustar = null;
-  const cap = barraCaptura(ov, () => renderer ? { canvas: $(".mk-3d", ov), video: $("video", ov) } : null, () => "organica-cartao", { classe: "cap-mk", marca: "OrganiLab 3D · GEPTEC/IFAL" });
+  let stream = null, fechado = false, renderer = null, ajustar = null, naVista = [], legendaDe = () => ({});
+  const cap = barraCaptura(ov, () => renderer ? { canvas: $(".mk-3d", ov), video: $("video", ov) } : null, () => "organica-cartao", { classe: "cap-mk", marca: "OrganiLab 3D · GEPTEC/IFAL", legenda: () => legendaDe(naVista) });
   const fechar = () => {
     if (fechado) return; fechado = true; if (stream) stream.getTracks().forEach(t => t.stop()); if (cap) cap.remover();
     if (renderer) { renderer.setAnimationLoop(null); renderer.dispose(); }
@@ -61,8 +61,8 @@ export async function abrirLeitor(ctx){
     if (mudarModelo(b, op) || x === "maior" || x === "menor") ancoras.forEach(a => montarMol(a));
   });
   try {
-    const [THREE, { construirGrupo, limpar }] = await Promise.all([import("three"), import("./visor.js"), carregarAruco()]);
-    stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: "environment" }, width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false });
+    const [THREE, { construirGrupo, limpar, placaNome, legendaDe: ld }] = await Promise.all([import("three"), import("./visor.js"), carregarAruco()]);
+    legendaDe = ld; stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: "environment" }, width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false });
     if (fechado) { stream.getTracks().forEach(t => t.stop()); return { fechar }; }
     const video = $("video", ov); video.srcObject = stream; await video.play();
     renderer = new THREE.WebGLRenderer({ canvas: $(".mk-3d", ov), antialias: true, alpha: true, preserveDrawingBuffer: true }); renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setClearColor(0, 0);
@@ -88,7 +88,9 @@ export async function abrirLeitor(ctx){
       if (ancoras.has(n)) return ancoras.get(n);
       const m = ctx.D.porMarcador.get(n); if (!m) return null;
       const raiz = new THREE.Group(), pe = new THREE.Group(), giro = new THREE.Group(); raiz.matrixAutoUpdate = false; raiz.visible = false; pe.rotation.x = Math.PI / 2; pe.add(giro); raiz.add(pe);
-      const sombra = new THREE.Mesh(new THREE.CircleGeometry(0.42, 40), new THREE.MeshBasicMaterial({ color: 0, transparent: true, opacity: 0.22, depthWrite: false })); sombra.position.z = 0.01; raiz.add(sombra); cena.add(raiz);
+      const sombra = new THREE.Mesh(new THREE.CircleGeometry(0.42, 40), new THREE.MeshBasicMaterial({ color: 0, transparent: true, opacity: 0.22, depthWrite: false })); sombra.position.z = 0.01; raiz.add(sombra);
+      // na borda de baixo do marcador, perto de quem olha
+      const placa = placaNome(m, 0.3, 1.9); placa.position.set(0, -0.66, 0.12); raiz.add(placa); cena.add(raiz);
       const a = { raiz, pe, giro, m, modelo: ctx.modelo(m), visto: -1e9, pos: new THREE.Vector3(), quat: new THREE.Quaternion() }; montarMol(a); ancoras.set(n, a); return a;
     };
     const X = new THREE.Vector3(), Y = new THREE.Vector3(), Z = new THREE.Vector3(), um = new THREE.Vector3(1, 1, 1), base = new THREE.Matrix4(), q = new THREE.Quaternion(), p = new THREE.Vector3(); let ultimo = "";
@@ -110,7 +112,7 @@ export async function abrirLeitor(ctx){
       const vistas = []; ancoras.forEach(a => { if (t - a.visto > 450) a.raiz.visible = false; else { vistas.push(a.m); if (girar) a.giro.rotation.y += 0.012; } });
       const chave = vistas.map(m => m.id).join();
       if (chave !== ultimo) {
-        ultimo = chave; const i = $(".mk-info", ov); i.hidden = !vistas.length;
+        ultimo = chave; naVista = vistas; const i = $(".mk-info", ov); i.hidden = !vistas.length;
         i.innerHTML = vistas.slice(0, 3).map(m => `<span><b>${esc(m.nome)}</b>, ${m.formula}. ${m.funcoes.map(f => FUNCOES[f].nome).join(", ")}</span>`).join("");
         status(vistas.length ? "Gire e incline o cartão para ver a molécula de todos os lados." : APONTE); vistas.forEach(m => ctx.progresso.marcar("vistas", m.id));
       }

@@ -3,7 +3,7 @@
    Desenho genérico, sem marca de fabricante. Recebem peças de modelos3d.js (béquer, tubo de ensaio).
    ========================================================= */
 import * as THREE from "three";
-import { M, mat, std, grupo, mesh, lathe, cil, caixa, esfera, anel, tubo, fio, perfil, botaoGiro, pes, adesivo, escrito, visorDigital, tecla, leitura, FONTE3D } from "./base3d.js?v=20261217b";
+import { M, mat, std, grupo, mesh, lathe, cil, caixa, esfera, anel, tubo, fio, perfil, botaoGiro, pes, adesivo, escrito, visorDigital, tecla, leitura, FONTE3D } from "./base3d.js?v=20261217d";
 
 const PI = Math.PI;
 const CLARO = 0xf3f4f5, CINZA = 0x6d7278, ESCURO = 0x34383d, GRAFITE = 0x23272c, AZUL = 0x2c62b4, VERM = 0xc5352f;

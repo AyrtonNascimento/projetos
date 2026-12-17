@@ -18,7 +18,7 @@ function desenharCover(c, v, W, H){
   c.drawImage(v, (W - w) / 2, (H - h) / 2, w, h);
 }
 /* fundo: uma cor ou [centro, borda] (degradê radial) */
-export function compor(c, { canvas, video, fundo }, marca){
+export function compor(c, { canvas, video, fundo }, marca, legenda){
   const W = c.canvas.width, H = c.canvas.height;
   c.fillStyle = Array.isArray(fundo) ? fundo[1] : fundo || "#F6F3EC"; c.fillRect(0, 0, W, H);
   // se a tela girar durante a gravação, a vista entra inteira, sem esticar
@@ -28,12 +28,25 @@ export function compor(c, { canvas, video, fundo }, marca){
   if (video && !video.hidden && video.readyState >= 2) desenharCover(c, video, w, h);
   c.drawImage(canvas, 0, 0, w, h);
   c.restore();
-  const t = Math.max(12, Math.round(W / 70));
-  c.font = `800 ${t}px 'Plus Jakarta Sans','Segoe UI',sans-serif`; c.textAlign = "right"; c.textBaseline = "bottom";
-  c.lineWidth = Math.max(2, t / 5); c.strokeStyle = "rgba(0,0,0,.45)"; c.fillStyle = "#fff";
-  c.strokeText(marca, W - t, H - t * 0.8); c.fillText(marca, W - t, H - t * 0.8);
+  legenda ? faixa(c, W, H, marca, legenda) : carimbar(c, W, H, marca);
 }
-export function novoCanvas(canvas){
+const FM = "'Archivo','Plus Jakarta Sans','Segoe UI',sans-serif";
+/* nome da plataforma no canto, legível também no vídeo visto no celular */
+function carimbar(c, W, H, marca){
+  let t = Math.max(14, Math.round(Math.min(W, H) / 28)); c.font = `800 ${t}px ${FM}`;
+  const larg = c.measureText(marca).width; if (larg > W * 0.8) { t *= W * 0.8 / larg; c.font = `800 ${t}px ${FM}`; }
+  c.textAlign = "right"; c.textBaseline = "bottom"; c.lineJoin = "round"; c.lineWidth = Math.max(3, t / 5); c.strokeStyle = "rgba(0,0,0,.55)"; c.fillStyle = "#fff";
+  c.strokeText(marca, W - t * 0.8, H - t * 0.6); c.fillText(marca, W - t * 0.8, H - t * 0.6);
+}
+/* faixa embaixo: o que está na vista (legenda = { titulo, sub }) à esquerda e a plataforma à direita */
+function faixa(c, W, H, marca, { titulo = "", sub = "" }){
+  const u = Math.max(14, Math.min(W, H) / 24), h = u * 2.7, m = u * 0.8, [plat, ...inst] = marca.split(" · ");
+  const texto = (s, x, y, peso, tam, alin, max) => { c.font = `${peso} ${tam}px ${FM}`; const l = c.measureText(s).width; if (l > max) c.font = `${peso} ${Math.max(tam * 0.6, tam * max / l)}px ${FM}`; c.textAlign = alin; c.fillText(s, x, y, max); };
+  c.fillStyle = "rgba(20,25,29,.86)"; c.fillRect(0, H - h, W, h); c.fillStyle = "#fff"; c.textBaseline = "middle";
+  const max = titulo ? W * 0.4 : W - 2 * m; c.font = `800 ${u}px ${FM}`; const dir = Math.min(max, c.measureText(plat).width);
+  texto(plat, W - m, H - h * 0.64, 800, u, "right", max); texto(inst.join(" · "), W - m, H - h * 0.27, 500, u * 0.66, "right", max);
+  if (titulo) { const r = W - dir - 3 * m; texto(titulo, m, H - h * (sub ? 0.64 : 0.5), 700, u, "left", r); if (sub) texto(sub, m, H - h * 0.27, 500, u * 0.7, "left", r); }
+}export function novoCanvas(canvas){
   const cv = document.createElement("canvas");
   // tamanho par (exigência de vários codificadores de vídeo), no máximo 1920 px no lado maior (tela de celular em pé passava disso)
   const k = Math.min(1, 1920 / (Math.max(canvas.width, canvas.height) || 1));
@@ -52,8 +65,9 @@ export const formato = (voz = false) => (voz ? ["video/mp4;codecs=avc1.42E028,mp
 
 /* Põe os botões 📸 Foto e ⏺️ Gravar em `onde`. fonte() devolve { canvas, video?, fundo? };
    nome() devolve o começo do nome do arquivo (ex.: "labquim-bequer-3d"). Devolve { parar } para o
-   dono chamar ao fechar a tela (o vídeo em andamento é salvo). */
-export function barraCaptura(onde, fonte, nome, { classe = "", marca = "LABQUIM · GEPTEC/IFAL" } = {}){
+   dono chamar ao fechar a tela (o vídeo em andamento é salvo). marca = "Plataforma · Instituição", sempre escrita;
+   legenda(), opcional, devolve { titulo, sub } do que está na vista. */
+export function barraCaptura(onde, fonte, nome, { classe = "", marca = "LABQUIM · GEPTEC/IFAL", legenda = () => null } = {}){
   const barra = document.createElement("div");
   barra.className = "cap-barra " + classe; barra.hidden = !ehAdmin();
   barra.innerHTML = `<button type="button" data-c="foto" title="Salvar uma foto desta vista (PNG) · só administrador">📸 Foto</button>
@@ -68,7 +82,7 @@ export function barraCaptura(onde, fonte, nome, { classe = "", marca = "LABQUIM 
 
   bFoto.addEventListener("click", () => {
     const f = fonte(); if (!f || !f.canvas) return;
-    const cv = novoCanvas(f.canvas); compor(cv.getContext("2d"), f, marca);
+    const cv = novoCanvas(f.canvas); compor(cv.getContext("2d"), f, marca, legenda());
     cv.toBlob(b => { if (b) { baixar(b, `${nome()}-${carimbo()}.png`); piscar(); } }, "image/png");
   });
   function piscar(){ bFoto.textContent = "✅ Salva"; setTimeout(() => { bFoto.textContent = "📸 Foto"; }, 1400); }
@@ -83,14 +97,14 @@ export function barraCaptura(onde, fonte, nome, { classe = "", marca = "LABQUIM 
     const f = fonte(); if (!f || !f.canvas) return;
     if (!window.MediaRecorder || !HTMLCanvasElement.prototype.captureStream) { alert("Este navegador não grava vídeo. Use o gravador de tela do aparelho."); return; }
     const cv = novoCanvas(f.canvas), c = cv.getContext("2d");
-    compor(c, f, marca);
+    compor(c, f, marca, legenda());
     const arquivo = `${nome()}-${carimbo()}`; // agora: ao parar, a tela pode já ter fechado
     tipo = formato(); pedacos = []; pedido = false;
     const stream = cv.captureStream(30);
     try { rec = new MediaRecorder(stream, tipo ? { mimeType: tipo, videoBitsPerSecond: 6e6 } : {}); }
     catch (e) { rec = null; alert("Não foi possível gravar: " + e.message); return; }
     // 30 quadros por segundo; setInterval (e não requestAnimationFrame) para não parar quando o navegador economiza quadros
-    laco = setInterval(() => { const g = fonte(); if (g && g.canvas) compor(c, g, marca); }, 33);
+    laco = setInterval(() => { const g = fonte(); if (g && g.canvas) compor(c, g, marca, legenda()); }, 33);
     rec.ondataavailable = e => { if (e.data && e.data.size) pedacos.push(e.data); };
     rec.onerror = e => console.warn("Gravação:", e.error || e);
     rec.onstop = async () => {

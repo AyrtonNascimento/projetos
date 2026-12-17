@@ -3,9 +3,9 @@
    ========================================================= */
 import * as THREE from "three";
 import { OrbitControls } from "../../vidrariasequipamentos/lib/three/addons/controls/OrbitControls.js";
-import { M, std, caixa, tela2d, textura, sorteio, texGranulado, sombrear } from "../../vidrariasequipamentos/js/base3d.js?v=20261217b";
-import { luzes, sombraReal, placaLogo, semMovimento } from "../../vidrariasequipamentos/js/visor3d.js?v=20261217b";
-import { baixar, carimbo, formato, mp4Inteiro } from "../../captura.js?v=3";
+import { M, std, caixa, tela2d, textura, sorteio, texGranulado, sombrear } from "../../vidrariasequipamentos/js/base3d.js?v=20261217d";
+import { luzes, sombraReal, placaLogo, semMovimento } from "../../vidrariasequipamentos/js/visor3d.js?v=20261217d";
+import { baixar, carimbo, formato, mp4Inteiro } from "../../captura.js?v=4";
 export { baixar, carimbo, semMovimento };
 
 export const AMBIENTE = { fundo: { tipo: "degrade", cor: "#ffffff", cor2: "#cfd9e2" }, piso: "nenhum", luz: { forca: 1, ang: -35 }, girar: false };
@@ -102,5 +102,5 @@ export class Palco {
   destruir(){ this.gravando?.parar?.(); this.renderer.setAnimationLoop(null); this.ro.disconnect(); this.controles.dispose(); this.renderer.dispose(); this.renderer.domElement.remove(); }
 }
 function escreverMarca(c, txt){
-  const W = c.canvas.width, H = c.canvas.height, t = Math.max(12, Math.round(Math.min(W, H) / 42)); c.font = `800 ${t}px 'Plus Jakarta Sans','Segoe UI',sans-serif`; c.textAlign = "right"; c.textBaseline = "bottom"; c.lineWidth = Math.max(2, t / 6); c.strokeStyle = "rgba(255,255,255,.75)"; c.fillStyle = "#14213d"; c.strokeText(txt, W - t, H - t * 0.8); c.fillText(txt, W - t, H - t * 0.8);
+  const W = c.canvas.width, H = c.canvas.height, t = Math.max(12, Math.round(Math.min(W, H) / 30)); c.font = `800 ${t}px 'Plus Jakarta Sans','Segoe UI',sans-serif`; c.textAlign = "right"; c.textBaseline = "bottom"; c.lineWidth = Math.max(2, t / 6); c.strokeStyle = "rgba(255,255,255,.75)"; c.fillStyle = "#14213d"; c.strokeText(txt, W - t, H - t * 0.8); c.fillText(txt, W - t, H - t * 0.8);
 }

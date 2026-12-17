@@ -81,6 +81,7 @@ button.fn[aria-pressed=true]{background:var(--c,var(--tinta));color:#fff}
 .m-grade{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:16px;align-items:start}
 .palco{position:relative;background:radial-gradient(circle at 50% 42%,#fff,#dfe5e9);border:1px solid var(--linha);border-radius:var(--r);overflow:hidden}
 .visor{height:min(62vh,560px);min-height:300px}.visor-canvas{display:block;width:100%!important;height:100%!important;touch-action:none;outline-offset:-4px;cursor:grab}
+.palco .visor{position:relative}.nome3d{position:absolute;left:0;right:0;bottom:10px;margin:0 auto;width:fit-content;max-width:calc(100% - 20px);background:rgba(27,33,38,.88);color:#fff;border-radius:8px;padding:6px 14px;font-size:.95rem;line-height:1.3;text-align:center;pointer-events:none}.nome3d b{font-size:1.1rem;margin-right:4px}
 .sem3d{display:grid;place-items:center;padding:24px;text-align:center}
 .janela{position:absolute;left:12px;right:12px;bottom:12px;max-width:430px;background:#fff;border:1px solid var(--borda);border-radius:var(--r);padding:12px 14px;box-shadow:0 8px 24px rgba(27,33,38,.16);font-size:.94rem}
 .janela h3{margin-bottom:4px;padding-right:34px}.janela p{margin:0 0 4px}.janela .x{position:absolute;right:4px;top:4px;width:40px;height:40px;border:0;background:none;font-size:1.3rem;cursor:pointer;line-height:1}

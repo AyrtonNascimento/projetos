@@ -5,10 +5,10 @@
    ========================================================= */
 import * as THREE from "three";
 import { TransformControls } from "../../vidrariasequipamentos/lib/three/addons/controls/TransformControls.js";
-import { paraExportar } from "../../vidrariasequipamentos/js/base3d.js?v=20261217b";
-import { qrSvg } from "../../vidrariasequipamentos/js/marcador.js?v=20261217b";
-import { criarObjeto, posicionar, lerMolecula, lerGlb, buscarCena, montarCena, molecula, substancia } from "./cena.js?v=20261217b";
-import { Palco, AMBIENTE, PISOS, baixar, carimbo } from "./palco.js?v=20261217b";
+import { paraExportar } from "../../vidrariasequipamentos/js/base3d.js?v=20261217d";
+import { qrSvg } from "../../vidrariasequipamentos/js/marcador.js?v=20261217d";
+import { criarObjeto, posicionar, lerMolecula, lerGlb, buscarCena, montarCena, molecula, substancia } from "./cena.js?v=20261217d";
+import { Palco, AMBIENTE, PISOS, baixar, carimbo } from "./palco.js?v=20261217d";
 import { PROJETOS, SUBSTANCIAS, FORMAS, MATERIAIS, COM_LIQUIDO, SO_COR, COM_VISOR } from "./dados.js?v=3";
 
 const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
@@ -307,7 +307,7 @@ function pAmbiente(P){
 
 /* ---------- foto, vídeo e arquivo 3D ---------- */
 const TAMS = [["tela", "Igual à tela", 0, 0], ["fhd", "Full HD deitado (1920 × 1080)", 1920, 1080], ["4k", "4K deitado (3840 × 2160)", 3840, 2160], ["quad", "Quadrado (2160 × 2160)", 2160, 2160], ["vert", "Em pé (1080 × 1920)", 1080, 1920], ["slide", "Slide 4:3 (2400 × 1800)", 2400, 1800]];
-const pref = { tam: "fhd", transp: false, marca: true, vtam: "fhd", volta: 10, voz: false }, MARCA = "GEPTEC/IFAL";
+const pref = { tam: "fhd", transp: false, marca: true, vtam: "fhd", volta: 10, voz: false }, MARCA = "Estúdio 3D · GEPTEC/IFAL";
 const arquivo = () => (sem(S.nome || "cena-3d").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "cena-3d") + "-" + carimbo();
 let gravacao = null;
 function pFoto(P){

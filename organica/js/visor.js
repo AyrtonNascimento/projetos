@@ -7,7 +7,7 @@
 import * as THREE from "three";
 import { Visor as VisorBase } from "../../geometriamolecular/js/visor3d.js";
 import { num } from "../../geometriamolecular/js/util.js";
-import { barraCaptura } from "../../captura.js?v=3";
+import { barraCaptura } from "../../captura.js?v=4";
 import { preparar, FUNCOES, CATEGORIAS } from "./estrutura.js";
 import { COR_CAT } from "./desenho2d.js";
 
@@ -26,6 +26,21 @@ function rotulo(texto, { cor = "#1b2126", fundo = "rgba(255,255,255,.9)", tam = 
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
   const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthTest: false, transparent: true }));
   s.scale.set(tam * w / h, tam, 1); s.renderOrder = 10; s.userData.extra = true; return s;
+}
+/* Placa com o nome da molécula e o da plataforma, para as cenas de RA e RV: aparece até no gravador de tela do aparelho.
+   Devolve { tex, razao } (largura ÷ altura). */
+const PLAT = "OrganiLab 3D";
+function desenharPlaca(m){
+  const c = document.createElement("canvas"), g = c.getContext("2d"), F = "Archivo,'Segoe UI',sans-serif", f1 = `700 64px ${F}`, f2 = `500 38px ${F}`, sub = `${m.formula} · ${PLAT}`;
+  const med = (f, s) => { g.font = f; return g.measureText(s).width; }, w = Math.ceil(Math.max(med(f1, m.nome), med(f2, sub))) + 64, h = 152; c.width = w; c.height = h;
+  g.fillStyle = "#1b2126"; g.beginPath(); g.roundRect ? g.roundRect(0, 0, w, h, 24) : g.rect(0, 0, w, h); g.fill();
+  g.fillStyle = "#fff"; g.textAlign = "center"; g.textBaseline = "middle"; g.font = f1; g.fillText(m.nome, w / 2, 54); g.font = f2; g.fillText(sub, w / 2, 114);
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4; return { tex, razao: w / h };
+}
+/* sempre de frente para quem olha; alt = altura desejada, max = largura máxima */
+export function placaNome(m, alt, max){
+  const { tex, razao } = desenharPlaca(m), h = Math.min(alt, max / razao), s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false, fog: false }));
+  s.scale.set(h * razao, h, 1); s.renderOrder = 20; return s;
 }
 function vareta(a, b, r, m){
   const d = new THREE.Vector3().subVectors(b, a), L = d.length(), c = new THREE.Mesh(new THREE.CylinderGeometry(r, r, L, 16, 1), m);
@@ -144,10 +159,12 @@ export const descricao = m => `${m.nome}, fórmula ${m.formula}. ` + (m.funcoes 
   + (m.cadeia ? `Cadeia ${m.cadeia.join(", ")}. ` : "") + (m.iupac ? `Nome sistemático: ${m.iupac}.` : "");
 
 export class Visor extends VisorBase {
-  constructor(el, op){ super(el, op); this.opcoes = { ...PADRAO }; this.sel = null; }
+  constructor(el, op){ super(el, op); this.opcoes = { ...PADRAO }; this.sel = null;
+    this.etq = document.createElement("p"); this.etq.className = "nome3d"; this.etq.setAttribute("aria-hidden", "true"); el.appendChild(this.etq); }
   mostrar(mol, opcoes){
     if (opcoes) Object.assign(this.opcoes, opcoes);
     this.mol = mol; this.sel = null; this.pivo.rotation.set(0, 0, 0); this.reconstruir();
+    this.etq.textContent = ""; const b = document.createElement("b"); b.textContent = mol.nome; this.etq.append(b, " " + mol.formula);
     this.renderer.domElement.setAttribute("aria-label", "Modelo 3D. " + descricao(mol) + " Use as setas para girar, + e − para aproximar e R para voltar à vista inicial.");
   }
   reconstruir(){
@@ -159,9 +176,9 @@ export class Visor extends VisorBase {
   selecionar(i){ this.sel = i; this.reconstruir(); }
   enquadrar(){
     const r = Math.max(2, ...this.mol.atomos.map(a => Math.hypot(...a.pos) + (["espaco", "superficie"].includes(this.opcoes.estilo) ? 1.7 : 0.7)));
-    const meio = Math.tan(this.camera.fov * Math.PI / 360), d = r / meio / Math.min(1, this.camera.aspect) * 0.98;
-    this.camera.position.set(0.12 * d, 0.16 * d, d); this.camera.lookAt(0, 0, 0);
-    if (this.controles) { this.controles.maxDistance = Math.max(30, d * 2); this.controles.target.set(0, 0, 0); this.controles.update(); }
+    const meio = Math.tan(this.camera.fov * Math.PI / 360), d = r / meio / Math.min(1, this.camera.aspect) * 1.1, y = -0.13 * d * meio; // a molécula fica um pouco acima do meio, para não encostar no nome
+    this.camera.position.set(0.12 * d, 0.16 * d + y, d); this.camera.lookAt(0, y, 0);
+    if (this.controles) { this.controles.maxDistance = Math.max(30, d * 2); this.controles.target.set(0, y, 0); this.controles.update(); }
   }
   _clique(){
     const ray = new THREE.Raycaster(), p = new THREE.Vector2(), c = this.renderer.domElement; let ini = null;
@@ -176,6 +193,9 @@ export class Visor extends VisorBase {
   }
   grupoExportavel(escala = 1){
     const g = construirGrupo(this.mol, { ...this.opcoes, grupos: false, estilo: this.opcoes.estilo === "superficie" ? "bolas" : this.opcoes.estilo }, { extras: false });
+    // nome em pé atrás da molécula, nas duas faces (o visualizador do iPhone não mostra textos da página)
+    const { tex, razao } = desenharPlaca(this.mol), h = Math.min(1.5, 9 / razao), y = Math.max(...this.mol.atomos.map(a => a.pos[1])) + 1.3 + h / 2;
+    [0, Math.PI].forEach(r => { const p = new THREE.Mesh(new THREE.PlaneGeometry(h * razao, h), new THREE.MeshStandardMaterial({ map: tex, roughness: 1 })); p.position.set(0, y, r ? -0.01 : 0.01); p.rotation.y = r; g.add(p); });
     g.scale.setScalar(escala); g.updateMatrixWorld(true); return g;
   }
 }
@@ -183,6 +203,8 @@ export function limpar(grupo){
   grupo.traverse(o => { if (o.geometry && !o.userData.sup) o.geometry.dispose(); if (o.material) { if (o.material.map) o.material.map.dispose(); o.material.dispose(); } });
   grupo.clear();
 }
+/* texto da faixa da foto e do vídeo */
+export const legendaDe = ms => ms.length ? { titulo: ms.map(m => m.nome).join(" e "), sub: ms.length > 1 ? ms.map(m => m.formula).join(" e ") : [ms[0].formula, ms[0].iupac !== ms[0].nome.toLowerCase() && ms[0].iupac].filter(Boolean).join(" · ") } : { titulo: "" };
 export const MARCA = "OrganiLab 3D · GEPTEC/IFAL";
-export const capturarVisor = (onde, visor, nome, video = () => null) => barraCaptura(onde, () => ({ canvas: visor.renderer.domElement, video: video(), fundo: ["#ffffff", "#dfe5e9"] }), nome, { marca: MARCA });
+export const capturarVisor = (onde, visor, nome, video = () => null) => barraCaptura(onde, () => ({ canvas: visor.renderer.domElement, video: video(), fundo: ["#ffffff", "#dfe5e9"] }), nome, { marca: MARCA, legenda: () => visor.mol && legendaDe([visor.mol]) });
 export { CATEGORIAS };

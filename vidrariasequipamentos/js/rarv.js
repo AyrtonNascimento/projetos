@@ -12,9 +12,9 @@
    O botão da caixa (toque) / o gatilho do controle aciona na hora o botão mirado.
    ========================================================= */
 import * as THREE from "three";
-import { construir, medidaTxt } from "./modelos3d.js?v=20261217b";
-import { luzes, sombra, semMovimento, placaLogo } from "./visor3d.js?v=20261217b";
-import { barraCaptura } from "./captura.js?v=20261217b";
+import { construir, medidaTxt } from "./modelos3d.js?v=20261217d";
+import { luzes, sombra, semMovimento, placaLogo } from "./visor3d.js?v=20261217d";
+import { barraCaptura } from "./captura.js?v=20261217d";
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const nomeDe = id => (window.LABQUIM_ACERVO.find(m => m.id === id) || { nome: id }).nome;

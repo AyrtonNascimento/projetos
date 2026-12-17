@@ -3,12 +3,12 @@
    A RA e a RV são as do LABQUIM (rarv.js): as cenas entram na lista como se fossem materiais.
    ========================================================= */
 import * as THREE from "three";
-import { suporta3D, usdzDe } from "../../vidrariasequipamentos/js/visor3d.js?v=20261217b";
-import { suportaXR, iniciarWebXR, iniciarRV } from "../../vidrariasequipamentos/js/rarv.js?v=20261217b";
-import { qrSvg } from "../../vidrariasequipamentos/js/marcador.js?v=20261217b";
-import { barraCaptura } from "../../captura.js?v=3";
-import { buscarCena, montarCena } from "./cena.js?v=20261217b";
-import { Palco } from "./palco.js?v=20261217b";
+import { suporta3D, usdzDe } from "../../vidrariasequipamentos/js/visor3d.js?v=20261217d";
+import { suportaXR, iniciarWebXR, iniciarRV } from "../../vidrariasequipamentos/js/rarv.js?v=20261217d";
+import { qrSvg } from "../../vidrariasequipamentos/js/marcador.js?v=20261217d";
+import { barraCaptura } from "../../captura.js?v=4";
+import { buscarCena, montarCena } from "./cena.js?v=20261217d";
+import { Palco } from "./palco.js?v=20261217d";
 import { PROJETOS } from "./dados.js?v=3";
 
 const $ = s => document.querySelector(s), esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -51,7 +51,7 @@ async function abrir(){
       $("#seloCam").hidden = false; $("#palco").classList.add("com-camera"); palco.ambientar({ ...c.dados, fundo: { tipo: "transp" }, piso: "nenhum", girar: false }); $("#mCam b").textContent = "Fechar a câmera"; $("#palco").scrollIntoView({ block: "center" });
     } catch (e) { alert("Não foi possível abrir a câmera: " + (e.name === "NotAllowedError" ? "permissão negada." : e.message)); }
   };
-  barraCaptura($("#palco"), () => ({ canvas: palco.renderer.domElement, video: stream ? $("#video") : null, fundo: "#ffffff" }), () => `geptec-${cod(num)}-${stream ? "ra" : "3d"}`, { marca: "GEPTEC/IFAL" });
+  barraCaptura($("#palco"), () => ({ canvas: palco.renderer.domElement, video: stream ? $("#video") : null, fundo: "#ffffff" }), () => `geptec-${cod(num)}-${stream ? "ra" : "3d"}`, { marca: `${proj ? proj[1].replace(/^\S+\s/, "") : "Estúdio 3D"} · GEPTEC/IFAL` });
 
   suportaXR("immersive-ar").then(ok => { $("#mXR").disabled = !ok; $("#tXR").textContent = ok ? "Fica preso à mesa, em tamanho real." : "Requer Android com ARCore e o Chrome."; });
   $("#mXR").onclick = async () => { try { fecharCam(); await iniciarWebXR(cod(num)); } catch (e) { alert("Não foi possível iniciar a RA: " + (e.message || e)); } };
