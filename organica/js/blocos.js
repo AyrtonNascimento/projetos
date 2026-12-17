@@ -1,0 +1,124 @@
+/* Blocos que formam as unidades, as investigações e o Mundo real. O conteúdo fica em js/conteudo/; aqui só o desenho e a interação.
+   C = { ctx, nivel, fez(chave), fim:[], morto } */
+import { $, $$, esc, num, embaralhar } from "../../geometriamolecular/js/util.js";
+import { CATEGORIAS, FUNCOES, funcoes, preparar, plural } from "./estrutura.js";
+import { svg2D } from "./desenho2d.js";
+import { nomear } from "./nomenclatura.js";
+import { ATIVIDADES, tocavel, visor3D, retorno } from "./atividades.js";
+import { montarMecanismo } from "./mecanismo.js";
+import { linhas, barras, T } from "./grafico.js";
+import { props, TEMP, SERIES } from "./propriedades.js";
+
+export const novoC = (ctx, nivel, fez = () => {}) => ({ ctx, nivel, fez, fim: [], morto: false, desmontar(){ this.morto = true; this.fim.forEach(f => { try { f(); } catch (e) { /* já encerrado */ } }); } });
+export const des = (m, op = {}) => svg2D(m.d2, { maxEsc: 1.3, rotulo: `Estrutura: ${m.nome}`, ...op });
+const destaque = (m, f) => funcoes(m.d2).filter(x => x.f && (!f || x.f === f));
+const temp = (m, p) => { const v = m[p] !== undefined ? m[p] : (TEMP[m.id] || [])[p === "pf" ? 0 : 1]; return typeof v === "number" ? v : null; };
+const cor = m => { const f = destaque(m)[0]; return { ox: "#c2312b", n: "#2553c4", s: "#b58600" }[f && FUNCOES[f.f].cat] || "#6d7a83"; };
+
+/* conjunto de blocos dentro de el */
+export function montarBlocos(el, lista, C){
+  (lista || []).forEach(b => {
+    if (!b) return; const d = document.createElement("div"); d.className = "bl"; el.appendChild(d);
+    if (typeof b === "string") { d.innerHTML = b.startsWith("<") ? b : `<p>${b}</p>`; return; }
+    if (b.b === "sup") { if (C.nivel !== "superior") { d.remove(); return; } d.className = "bl sup"; d.innerHTML = `<h3>${b.t || "Para ir além"}</h3>`; montarBlocos(d, b.c, C); return; }
+    if (b.b === "medio") { if (C.nivel === "superior") { d.remove(); return; } montarBlocos(d, b.c, C); return; }
+    const f = BLOCOS[b.b] || (ATIVIDADES[b.b] && ((e, x, c) => ATIVIDADES[b.b](e, x, c)));
+    if (!f) throw new Error(`bloco desconhecido: ${b.b}`);
+    if (b.t && !["par3d", "prever"].includes(b.b)) { d.innerHTML = `<h3>${b.t}</h3>`; const i = document.createElement("div"); d.appendChild(i); f(i, b, C); } else f(d, b, C);
+  });
+}
+
+const BLOCOS = {
+  /* grupo funcional em destaque, com a fórmula geral */
+  conceito(el, b, C){
+    const F = FUNCOES[b.f], m = C.ctx.est(b.ex);
+    el.innerHTML = `<div class="conceito cat-${F.cat}"><div class="cc-d">${des(m, { destaque: destaque(m, b.f), maxEsc: 2 })}<small>${esc(m.nome)}</small></div><div><p class="cc-g">${b.geral}</p><p>${b.def || F.def}</p>${b.car ? `<ul>${b.car.map(x => `<li>${x}</li>`).join("")}</ul>` : ""}</div></div>`;
+  },
+  /* estruturas lado a lado: [id, legenda, função em destaque?] */
+  dif(el, b, C){ el.innerHTML = `<div class="difs">${b.l.map(([id, t, f]) => { const m = C.ctx.est(id); return `<figure>${des(m, { modo: b.modo || "linha", destaque: f === null ? [] : destaque(m, f), maxEsc: 1.5 })}<figcaption><b>${esc(m.nome)}</b><br>${t}</figcaption></figure>`; }).join("")}</div>`; },
+  tab(el, b){ el.innerHTML = `<div class="rola"><table class="tab">${b.cab ? `<thead><tr>${b.cab.map(c => `<th scope="col">${c}</th>`).join("")}</tr></thead>` : ""}<tbody>${b.lin.map(l => `<tr>${l.map((c, i) => i ? `<td>${c}</td>` : `<th scope="row">${c}</th>`).join("")}</tr>`).join("")}</tbody></table></div>${b.leg ? `<p class="dica">${b.leg}</p>` : ""}`; },
+  props(el, b){ el.innerHTML = `<dl class="props">${b.l.map(([t, x]) => `<div><dt>${t}</dt><dd>${x}</dd></div>`).join("")}</dl>`; },
+  cards(el, b, C){ el.innerHTML = `<div class="usos">${b.l.map(([t, x, id]) => { const m = id && C.ctx.est(id); return `<article>${m ? `<div class="us-d">${des(m, { destaque: destaque(m), maxEsc: 1.2 })}</div>` : ""}<div><h4>${t}</h4><p>${x}</p>${m && C.ctx.D.porId.has(id) ? `<a href="#/molecula/${id}">Ver ${esc(m.nome)}</a>` : ""}</div></article>`; }).join("")}</div>`; },
+  tempo(el, b){ el.innerHTML = `<ol class="linha-t">${b.l.map(([a, t]) => `<li><b>${a}</b><span>${t}</span></li>`).join("")}</ol>`; },
+  serie(el, b){ linhas(el, b.l, { agua: b.agua }); },
+  mec(el, b, C){ montarMecanismo(el, C.ctx.E, b.k); },
+
+  /* nomenclatura: regras e exemplos resolvidos, com os passos escritos pelo mesmo motor do construtor */
+  nomes(el, b, C){
+    let k = 0;
+    el.innerHTML = `${b.regras ? `<ol class="regras">${b.regras.map(r => `<li>${r}</li>`).join("")}</ol>` : ""}<div class="ex"><div class="seg" role="group" aria-label="Exemplos resolvidos">${b.l.map((x, i) => `<button type="button" data-k="${i}">Exemplo ${i + 1}</button>`).join("")}</div><div data-x aria-live="polite"></div></div>`;
+    const ver = () => {
+      const m = C.ctx.est(b.l[k]), n = nomear(m.d2), man = (b.passos || {})[m.id], ps = n.ok ? n.passos : man || [];
+      $$("[data-k]", el).forEach(x => x.setAttribute("aria-pressed", String(+x.dataset.k === k)));
+      $("[data-x]", el).innerHTML = `<div class="ex-g"><div class="d2-cx">${des(m, { numeros: n.ok ? n.locantes : null, destaque: destaque(m), maxEsc: 1.8 })}</div><div><p>Qual é o nome desta molécula?</p><button type="button" class="btn peq" data-v>Ver a resolução</button><div data-r hidden><ol class="passos">${ps.map(p => `<li>${esc(p)}</li>`).join("")}</ol><p class="nome-g">${esc(m.iupac)}</p>${m.nome.toLowerCase() !== m.iupac.toLowerCase() ? `<p class="dica">Nome usual: ${esc(m.nome)}.</p>` : ""}${n.ok && n.avisos.length ? `<p class="dica">${n.avisos.map(esc).join(" ")}</p>` : ""}</div></div></div>`;
+      $("[data-v]", el).onclick = e => { $("[data-r]", el).hidden = false; e.target.remove(); };
+    };
+    $$("[data-k]", el).forEach(x => x.onclick = () => { k = +x.dataset.k; ver(); }); ver();
+  },
+
+  /* as quatro representações e o 3D da mesma molécula */
+  reps(el, b, C){
+    let k = 0, visor = null; const E = C.ctx.E;
+    el.innerHTML = `${b.l.length > 1 ? `<div class="seg" role="group" aria-label="Molécula">${b.l.map((id, i) => `<button type="button" data-k="${i}">${esc(C.ctx.est(id).nome)}</button>`).join("")}</div>` : ""}<div class="dois reps"><div data-3d></div><div data-f></div></div>`;
+    const ver = () => {
+      const m = C.ctx.est(b.l[k]), pl = E.planas[m.id], cond = C.ctx.cond(m);
+      $$("[data-k]", el).forEach(x => x.setAttribute("aria-pressed", String(+x.dataset.k === k)));
+      $("[data-f]", el).innerHTML = `<div class="rep"><h4>Molecular</h4><p class="formula">${m.formula}</p><small>Só diz quais átomos há e quantos.</small></div>
+        ${pl ? `<div class="rep"><h4>Estrutural plana</h4>${svg2D(pl, { comH: true, maxEsc: 1.1, rotulo: `Fórmula estrutural plana: ${m.nome}, com todas as ligações` })}<small>Mostra todas as ligações.</small></div>` : ""}
+        ${cond ? `<div class="rep"><h4>Condensada</h4><p class="formula">${cond}</p><small>Agrupa os hidrogênios de cada carbono.</small></div>` : ""}
+        <div class="rep"><h4>Bastão</h4>${des(m, { maxEsc: 1.5 })}<small>Pontas e dobras são carbonos; os H ligados a eles ficam escondidos.</small></div>
+        ${C.ctx.D.porId.has(m.id) ? `<p class="linha"><a class="btn peq" href="#/molecula/${m.id}">Ficha completa</a><a class="btn peq" href="#/ra/${m.id}">Ver em RA</a><a class="btn peq" href="#/rv/${m.id}">Ver em RV</a></p>` : ""}`;
+      if (visor) { visor.mostrar(C.ctx.modelo(m)); visor.enquadrar(); }
+    };
+    $$("[data-k]", el).forEach(x => x.onclick = () => { k = +x.dataset.k; ver(); C.fez("reps"); }); ver();
+    const m0 = C.ctx.est(b.l[0]); if (m0.d3) visor3D($("[data-3d]", el), m0, C).then(v => { visor = v; if (v && k) ver(); }); else $("[data-3d]", el).innerHTML = `<div class="palco d2-cx">${des(m0, { maxEsc: 2.4 })}</div>`;
+  },
+
+  /* previsão antes dos dados: qual tem o maior (ou menor) valor? */
+  prever(el, b, C){
+    const L = b.l.map(id => C.ctx.est(id)), pr = b.prop || "pe", v = m => temp(m, pr), certo = L.slice().sort((x, y) => (v(y) - v(x)) * (b.menor ? -1 : 1))[0];
+    el.innerHTML = `<div class="ativ"><p><b>${b.t}</b></p><div class="ops est">${L.map(m => `<button type="button" class="op" data-id="${m.id}">${des(m, { maxEsc: 1.1 })}<span>${esc(m.nome)}<small>${num(m.massa, 0)} g/mol</small></span></button>`).join("")}</div><div data-r role="status"></div></div>`;
+    $$("[data-id]", el).forEach(x => x.onclick = () => {
+      const ok = x.dataset.id === certo.id; $$("[data-id]", el).forEach(y => { y.disabled = true; y.classList.toggle("certa", y.dataset.id === certo.id); y.classList.toggle("errada", y === x && !ok); });
+      $("[data-r]", el).innerHTML = `<div class="estado ${ok ? "" : "aviso"}"><b>${ok ? "Sua previsão se confirmou." : `Os dados mostram outra coisa: é ${esc(certo.nome)}.`}</b></div>${barras(L.map(m => ({ nome: m.nome, v: v(m), cor: cor(m) })), pr === "pf" ? "Temperatura de fusão" : "Temperatura de ebulição")}<p>${b.ex}</p><p class="dica">Temperatura de ${pr === "pf" ? "fusão" : "ebulição"} a 1 atm, valores arredondados. Fonte: PubChem.</p>`; C.fez("prever");
+    });
+  },
+
+  /* leva ao construtor com o desafio da unidade */
+  constr(el, b, C){
+    const feito = (C.ctx.progresso.dados.desafios || []).includes("u-" + b.u);
+    el.innerHTML = `<div class="ativ"><h4>${b.d.t}</h4><p>${b.d.p}</p>${feito ? `<div class="estado"><b>Desafio concluído.</b> Você pode refazer quando quiser.</div>` : ""}<a class="btn pri" href="#/construtor/u/${b.u}">${feito ? "Montar de novo" : "Abrir no construtor"}</a></div>`;
+  },
+
+  /* uma pergunta no meio do texto */
+  perg(el, b, C){ pergunta(el, b.q, C, ok => { if (ok) C.fez("perg"); }); el.classList.add("questao"); },
+
+  /* tabela calculada pela estrutura: polaridade, forças e água */
+  comparar(el, b, C){
+    const L = b.l.map(id => C.ctx.est(id));
+    el.innerHTML = `<div class="rola"><table class="tab"><thead><tr><th scope="col">Molécula</th><th scope="col">Polaridade</th><th scope="col">Forças entre as moléculas</th><th scope="col">Ebulição</th></tr></thead><tbody>${L.map(m => { const p = props(m), v = temp(m, "pe"); return `<tr><th scope="row">${esc(m.nome)}</th><td>${p.polaridade}</td><td>${p.forcas}</td><td>${v === null ? "—" : T(v)}</td></tr>`; }).join("")}</tbody></table></div>`;
+  }
+};
+
+/* ---------- perguntas ----------
+   {p, op:[certa, …], ex, m?: estrutura mostrada, n?: "superior"}  a primeira alternativa é a certa (a ordem é sorteada)
+   {t:"est", p, op:[ids], ex}  escolher entre estruturas        {t:"achar", m, f, p?, ex}  tocar na função dentro da estrutura */
+export function pergunta(el, q, C, aoResponder, i = null){
+  const cab = `${i !== null ? `<p class="q-n">Questão ${i + 1}</p>` : ""}`;
+  if (q.t === "achar") {
+    const m = C.ctx.est(q.m), fs = funcoes(m.d2).filter(f => f.f === q.f), G = preparar(m.d2), alvo = new Set(fs.flatMap(f => f.atomos.filter(a => a === f.centro || G.el[a] !== "C"))); let fim = false;
+    el.innerHTML = `${cab}<p class="q-p">${q.p || `Toque em um átomo que faça parte da função <b>${FUNCOES[q.f].nome.toLowerCase()}</b>.`}</p><div data-m class="d2-cx"></div><div data-r role="status"></div>`;
+    const pinta = (dest, marcas) => tocavel($("[data-m]", el), m.d2, { destaque: dest, marcas, quais: (x, g) => !fim && g.el[x] !== "H", aoTocar: a => { if (fim) return; fim = true; const ok = alvo.has(a); pinta(fs, ok ? {} : { [a]: "#a3231d" }); $("[data-r]", el).innerHTML = retorno(ok, `${q.ex}${ok ? "" : " A função está destacada na estrutura."}`); aoResponder(ok); } });
+    pinta([], {}); return;
+  }
+  const est = q.t === "est", ops = embaralhar(q.op.map((x, k) => ({ x, ok: k === 0 })));
+  const m = q.m && C.ctx.est(q.m);
+  el.innerHTML = `${cab}<p class="q-p">${q.p}</p>${m ? `<div class="d2-cx">${des(m, { modo: q.modo || "linha", rotulo: `Estrutura com fórmula ${m.formula}`, maxEsc: 1.6 })}</div>` : ""}<div class="ops ${est ? "est" : ""}">${ops.map((o, k) => `<button type="button" class="op" data-o="${k}">${est ? des(C.ctx.est(o.x), { maxEsc: 1.1, rotulo: `Opção ${k + 1}: estrutura ${C.ctx.cond(C.ctx.est(o.x)) || C.ctx.est(o.x).formula}` }) : `<span>${o.x}</span>`}</button>`).join("")}</div><div data-r role="status"></div>`;
+  $$("[data-o]", el).forEach(b => b.onclick = () => {
+    const o = ops[+b.dataset.o], certa = ops.find(x => x.ok);
+    $$("[data-o]", el).forEach((y, k) => { y.disabled = true; y.classList.toggle("certa", ops[k].ok); y.classList.toggle("errada", y === b && !o.ok); });
+    if (est) $$("[data-o]", el).forEach((y, k) => { const x = C.ctx.est(ops[k].x); y.insertAdjacentHTML("beforeend", `<span>${esc(x.nome)}</span>`); });
+    $("[data-r]", el).innerHTML = `<div class="estado ${o.ok ? "" : "erro"}"><b>${o.ok ? "Certo." : `Não é esta. A resposta é: ${est ? esc(C.ctx.est(certa.x).nome) : certa.x.replace(/\.$/, "")}.`}</b> ${q.ex}</div>`; aoResponder(o.ok);
+  });
+}
+export { CATEGORIAS, plural, SERIES };

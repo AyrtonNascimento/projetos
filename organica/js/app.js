@@ -1,15 +1,22 @@
 /* OrganiLab 3D · rotas, dados e progresso */
 import { $, $$, esc } from "../../geometriamolecular/js/util.js";
 import { funcoes } from "./estrutura.js";
+import { resumoUnidade } from "./conteudo/indice.js";
 
-const ROTAS = { inicio: "inicio", moleculas: "biblioteca", molecula: "molecula", comparar: "comparar", construtor: "construtor", ra: "ra", rv: "rv", cartoes: "cartoes", sobre: "sobre" };
-const TITULOS = { inicio: "Início", moleculas: "Moléculas", molecula: "Molécula", comparar: "Comparar moléculas", construtor: "Construtor", ra: "Realidade Aumentada", rv: "Realidade Virtual", cartoes: "Cartões", sobre: "Fontes e requisitos" };
-let atual = null, pedido = 0, jaAbriu = false;
+const ROTAS = { inicio: "inicio", aprender: "aprender", unidade: "unidade", moleculas: "biblioteca", molecula: "molecula", comparar: "comparar", construtor: "construtor", ra: "ra", rv: "rv", cartoes: "cartoes", sobre: "sobre" };
+const TITULOS = { inicio: "Início", aprender: "Aprender", unidade: "Unidade de estudo", moleculas: "Moléculas", molecula: "Molécula", comparar: "Comparar moléculas", construtor: "Construtor", ra: "Realidade Aumentada", rv: "Realidade Virtual", cartoes: "Cartões", sobre: "Fontes e requisitos" };
+let aqui = "", atual = null, pedido = 0, jaAbriu = false;
 
 /* progresso do estudante, salvo na conta como nos outros projetos */
-const P = { desafios: [], vistas: [] };
-const ctx = { D: null, minha: null,
-  progresso: { dados: P, marcar(tipo, id){ if (P[tipo].includes(id)) return; P[tipo].push(id); if (window.GEPTEC_AUTH) GEPTEC_AUTH.salvarProgresso("organica"); } },
+const P = { trilha: "medio", desafios: [], vistas: [], unidades: {} };
+const obj = x => x && typeof x === "object" && !Array.isArray(x) ? x : {}, lista = x => Array.isArray(x) ? x : [];
+/* estruturas das unidades: baixadas só quando alguém abre a área de estudo */
+let baixando = null;
+const ctx = { D: null, minha: null, E: null,
+  estruturas(){ return baixando || (baixando = fetch("dados/estruturas.json").then(r => { if (!r.ok) throw new Error("as estruturas não carregaram"); return r.json(); }).then(E => { E.porId = new Map(E.estruturas.map(m => [m.id, m])); ctx.E = E; return E; }).catch(e => { baixando = null; throw e; })); },
+  est(id){ const m = this.D.porId.get(id) || this.E.porId.get(id); if (!m) throw new Error(`estrutura desconhecida: ${id}`); return m; },
+  cond(m){ return m.cond || this.E.condensadas[m.id] || ""; },
+  progresso: { dados: P, salvar(){ if (window.GEPTEC_AUTH) GEPTEC_AUTH.salvarProgresso("organica"); }, marcar(tipo, id){ if (P[tipo].includes(id)) return; P[tipo].push(id); this.salvar(); } },
   molecula(id){ return id === "minha" ? this.minha : this.D.porId.get(id); },
   /* modelo pronto para o visor 3D */
   modelo(m){ if (!m._3d) { m._3d = { ...m.d3, id: m.id, nome: m.nome, iupac: m.iupac, formula: m.formula, cadeia: m.cadeia }; m._3d.funcoes = funcoes(m._3d); } return m._3d; }
@@ -17,7 +24,7 @@ const ctx = { D: null, minha: null,
 
 async function rota(){
   const [nome, ...params] = location.hash.replace(/^#\/?/, "").split("/").map(s => { try { return decodeURIComponent(s) || undefined; } catch (e) { return undefined; } });
-  const r = ROTAS[nome] ? nome : "inicio", n = ++pedido, el = $("#conteudo");
+  const r = aqui = ROTAS[nome] ? nome : "inicio", n = ++pedido, el = $("#conteudo");
   if (atual && atual.desmontar) atual.desmontar();
   atual = null;
   $("#abas").classList.remove("aberto"); $("#menuBt").setAttribute("aria-expanded", "false");
@@ -34,12 +41,13 @@ async function rota(){
 }
 
 $("#menuBt").onclick = () => { const a = $("#abas").classList.toggle("aberto"); $("#menuBt").setAttribute("aria-expanded", String(a)); };
-window.QO_STATS = () => [["Desafios do construtor concluídos", `${P.desafios.length} de 8`], ["Moléculas exploradas", `${P.vistas.length} de ${ctx.D ? ctx.D.moleculas.length : "—"}`]];
+window.QO_STATS = () => [["Unidades concluídas", String(Object.values(P.unidades).filter(u => resumoUnidade(u).feita).length)], ["Desafios do construtor concluídos", `${P.desafios.filter(d => !d.startsWith("u-")).length} de 8`], ["Moléculas exploradas", `${P.vistas.length} de ${ctx.D ? ctx.D.moleculas.length : "—"}`]];
 (async () => {
   try {
     const r = await fetch("dados/moleculas.json"); if (!r.ok) throw new Error("Os dados das moléculas não carregaram.");
     ctx.D = await r.json(); ctx.D.porId = new Map(ctx.D.moleculas.map(m => [m.id, m])); ctx.D.porMarcador = new Map(ctx.D.moleculas.map(m => [m.marcador, m]));
   } catch (e) { $("#conteudo").innerHTML = `<p class="vazio">${esc(e.message)} Recarregue a página.</p>`; return; }
-  if (window.GEPTEC_AUTH) GEPTEC_AUTH.progresso("organica", { obter: () => P, aplicar: d => { P.desafios = (d && d.desafios) || []; P.vistas = (d && d.vistas) || []; document.dispatchEvent(new Event("qo:progresso")); } });
+  if (window.GEPTEC_AUTH) GEPTEC_AUTH.progresso("organica", { obter: () => P, aplicar: d => { d = obj(d); P.trilha = d.trilha === "superior" ? "superior" : "medio"; P.desafios = lista(d.desafios); P.vistas = lista(d.vistas); P.unidades = obj(d.unidades);
+    document.dispatchEvent(new Event("qo:progresso")); if (["aprender", "unidade"].includes(aqui)) rota(); } }); // a conta chegou depois da página: desenha de novo com o progresso certo
   window.addEventListener("hashchange", rota); rota();
 })();

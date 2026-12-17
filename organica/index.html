@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/organica.css?v=2">
+<link rel="stylesheet" href="css/organica.css?v=3">
 <script type="importmap">
 { "imports": { "three": "../geometriamolecular/vendor/three/three.module.min.js" } }
 </script>
@@ -27,6 +27,7 @@
   <button type="button" class="menu-bt" id="menuBt" aria-expanded="false" aria-controls="abas">Menu</button>
   <nav class="abas" id="abas" aria-label="Ambientes">
     <a href="#/inicio" data-r="inicio">Início</a>
+    <a href="#/aprender" data-r="aprender unidade">Aprender</a>
     <a href="#/moleculas" data-r="moleculas molecula comparar">Moléculas</a>
     <a href="#/construtor" data-r="construtor">Construtor</a>
     <a href="#/ra" data-r="ra">Realidade Aumentada</a>
@@ -57,9 +58,10 @@ GEPTEC.init({
   fonte: "Archivo,'Segoe UI',system-ui,sans-serif", fonteTitulo: "Archivo,'Segoe UI',system-ui,sans-serif",
   regras: {
     titulo: "Como usar o OrganiLab 3D",
-    intro: "Um ambiente para <b>ver, montar e reconhecer</b> compostos orgânicos. Use na ordem que quiser.",
+    intro: "Um ambiente para <b>estudar, ver, montar e reconhecer</b> compostos orgânicos. Use na ordem que quiser.",
     lembrar: "organica_regras_ok",
     blocos: [
+      { t: "Aprender", html: "<ul><li>Escolha a trilha: Ensino Médio ou Ensino Superior.</li><li>Cada unidade tem oito passos. Começa com uma situação para você dar a sua hipótese e termina com questões comentadas e uma reflexão.</li><li>O que você faz fica salvo na sua conta.</li></ul>" },
       { t: "Moléculas", html: "<ul><li>Procure por função, nome, fórmula, nível ou aplicação.</li><li>Na página de cada molécula, gire o modelo 3D e toque em um átomo ou em uma ligação para ler a explicação.</li></ul>" },
       { t: "Construtor", html: "<ul><li>Ligue átomos e grupos. O construtor confere as valências e mostra a fórmula, a cadeia e as funções.</li><li>Peça o nome quando quiser. Se a estrutura sair das regras que ele conhece, ele avisa em vez de inventar.</li></ul>" },
       { t: "Realidade Aumentada e Virtual", html: "<ul><li>Cada molécula tem um cartão com marcador. Aponte a câmera e o modelo aparece sobre o papel.</li><li>Sem câmera ou sem óculos, o 3D na tela mostra o mesmo conteúdo.</li></ul>" },
@@ -80,6 +82,6 @@ GEPTEC.init({
   stats: () => window.QO_STATS ? window.QO_STATS() : []
 });
 </script>
-<script type="module" src="js/app.js?v=1"></script>
+<script type="module" src="js/app.js?v=2"></script>
 </body>
 </html>

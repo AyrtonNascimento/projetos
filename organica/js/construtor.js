@@ -9,6 +9,7 @@ import { nomear } from "./nomenclatura.js";
 import { pecas, limites, ESTILO_LIG, ESTILO_TXT, U } from "./desenho2d.js";
 import { carregarOCL, arrumar2D, gerar3D, paraOCL, idcode } from "./quim3d.js";
 import { suporta3D, controles, ligarControles, explicador } from "./molecula.js";
+import { UNIDADES, carregarUnidade } from "./conteudo/indice.js";
 
 const A60 = Math.PI / 3, copia = m => ({ atomos: m.atomos.map(a => ({ ...a })), ligacoes: m.ligacoes.map(l => ({ ...l })) });
 export const cadeiaNormal = n => ({ atomos: Array.from({ length: n }, (_, i) => ({ el: "C", x: i * 0.866, y: i % 2 ? -0.5 : 0 })), ligacoes: Array.from({ length: n - 1 }, (_, i) => ({ a: i, b: i + 1, ordem: 1 })) });
@@ -46,9 +47,12 @@ export function conferir(d, m){
 
 let guardada = null; // a estrutura continua na lousa ao trocar de página
 
-export async function montar(el, ctx, [id]){
+export async function montar(el, ctx, [id, un]){
   let m = guardada || { atomos: [], ligacoes: [] }, hist = [], fut = [], elem = "C", ordem = 1, modo = "ligar", grupo = null, nome = null, dest = null, desafio = null, vista = [-200, -140, 400, 280], visor = null, carregando = false, foraDoAr = false;
   if (id && ctx.D.porId.has(id)) m = copia(ctx.D.porId.get(id).d2);
+  // #/construtor/u/<unidade>: abre já no desafio da unidade de estudo
+  const info = id === "u" ? UNIDADES.find(u => u.id === un) : null, dU = info && (await carregarUnidade(un)).desafio;
+  if (dU) { await ctx.estruturas(); desafio = { ...dU, id: "u-" + un, volta: `#/unidade/${un}/5`, ini: dU.ini && (() => copia(ctx.est(dU.ini).d2)) }; m = desafio.ini ? desafio.ini() : { atomos: [], ligacoes: [] }; }
   const tem3D = suporta3D();
   const bt = (d, v, t, tit, cls = "") => `<button type="button" class="ferr ${cls}" data-${d}="${v}" title="${esc(tit)}" aria-label="${esc(tit)}">${t}</button>`;
   el.innerHTML = `<div class="cab"><h1>Construtor</h1><p>Escolha um elemento e toque na lousa. Depois, toque em um átomo para ligar outro a ele, ou arraste de um átomo até outro. Os hidrogênios que faltam entram sozinhos.</p></div>
@@ -289,7 +293,7 @@ export async function montar(el, ctx, [id]){
 
   /* ---------- desafios ---------- */
   function desafios(res = null){
-    const X = $("#ctX"), feitos = ctx.progresso.dados.desafios;
+    const X = $("#ctX"), feitos = ctx.progresso.dados.desafios.filter(d => !d.startsWith("u-"));
     if (!desafio) {
       X.innerHTML = `<p class="dica">${feitos.length} de ${DESAFIOS.length} concluídos.</p><ul class="desafios">${DESAFIOS.map(d => `<li><button type="button" data-d="${d.id}"><span>${d.t}</span>${feitos.includes(d.id) ? `<span class="fez">Concluído</span>` : ""}</button></li>`).join("")}</ul>`;
       $$("[data-d]", X).forEach(b => b.onclick = () => { desafio = DESAFIOS.find(d => d.id === b.dataset.d); mudar(() => { m = desafio.ini ? desafio.ini() : { atomos: [], ligacoes: [] }; }); modo = "ligar"; enquadrar(); desenhar(); desafios(); });
@@ -298,7 +302,7 @@ export async function montar(el, ctx, [id]){
     const tudo = res && res.every(r => r.ok);
     X.innerHTML = `<h3>${desafio.t}</h3><p style="margin:6px 0 10px">${desafio.p}</p>${res ? `<ul class="crit">${res.map(r => `<li class="${r.ok ? "sim" : "nao"}">${r.ok ? "✓" : "✗"} ${r.texto}</li>`).join("")}</ul>` : ""}
       ${tudo ? `<div class="estado"><b>Desafio concluído.</b> ${formula(m)}${nomear(m).ok ? ", " + esc(nomear(m).nome) : ""}.</div>` : res && !res[0].ok && m.atomos.length ? `<p class="dica">Comece pelo erro explicado na conferência.</p>` : ""}
-      <p class="linha" style="margin:0">${tudo ? "" : `<button type="button" class="btn pri" id="dC">Conferir</button>`}<button type="button" class="btn" id="dV">${tudo ? "Escolher outro desafio" : "Voltar à lista"}</button></p>`;
+      <p class="linha" style="margin:0">${tudo ? "" : `<button type="button" class="btn pri" id="dC">Conferir</button>`}${desafio.volta ? `<a class="btn ${tudo ? "pri" : ""}" href="${desafio.volta}">Voltar à unidade ${info.t}</a>` : ""}<button type="button" class="btn" id="dV">${desafio.volta ? "Ver todos os desafios" : tudo ? "Escolher outro desafio" : "Voltar à lista"}</button></p>`;
     if ($("#dC")) $("#dC").onclick = () => { const r = conferir(desafio, m); if (r.every(x => x.ok)) ctx.progresso.marcar("desafios", desafio.id); desafios(r); };
     $("#dV").onclick = () => { desafio = null; desafios(); };
   }

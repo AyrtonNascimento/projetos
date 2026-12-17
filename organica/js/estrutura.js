@@ -55,7 +55,7 @@ export function preparar(m){
 export function hFaltando(el, q, soma){
   if (el === "H") return 0;
   if (el === "S") return soma <= 2 ? 2 - soma : 0;
-  const v = el === "N" && q > 0 ? 4 : el === "O" && q < 0 ? 1 : VALENCIA[el];
+  const v = el === "N" && q > 0 ? 4 : el === "O" && q ? 2 + q : el === "C" && q ? 3 : el === "Br" ? 1 + q : VALENCIA[el]; // cargas em C e O+ e o Br só aparecem nos mecanismos das unidades
   return Math.max(0, v - soma);
 }
 

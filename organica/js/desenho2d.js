@@ -56,7 +56,8 @@ export function pecas(m, { modo = "linha", destaque = [], numeros = null, comH =
       const w = e === "C" || e === "O" || e === "N" ? 6.6 : 5.8;
       let g = T(x, y + 6, e, "middle");
       if (hs) g += onde === "d" ? T(x + w, y + 6, hs, "start") : onde === "e" ? T(x - w, y + 6, hs, "end") : T(x, y + (onde === "c" ? -10 : 22), hs, "middle");
-      if (q) g += T(x + w + (hs && onde === "d" ? (h > 1 ? 19 : 12) : 0), y - 3, q, "start", ' font-size="13"');
+      const aDir = q && !hs && G.viz[i].length === 1 && X(G.viz[i][0].j) - x > 20; // a ligação sai para a direita: a carga vai à esquerda, para não ficar coberta
+      if (aDir) g += T(x - w, y - 3, q, "end", ' font-size="13"'); else if (q) g += T(x + w + (hs && onde === "d" ? (h > 1 ? 19 : 12) : 0), y - 3, q, "start", ' font-size="13"');
       txt.push(`<g class="d2-at" fill="${cor}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="10" fill="${opaco}" stroke="none" class="d2-furo"/>${g}</g>`);
     }
     if (numeros && numeros[i]) { // número do carbono, do lado livre

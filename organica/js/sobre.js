@@ -6,6 +6,9 @@ export function montar(el){
     <li>Identidade das moléculas, fusão e ebulição: PubChem, National Library of Medicine (EUA). Os valores estão arredondados, a 1 atm.</li>
     <li>Formas 3D: calculadas com a biblioteca aberta OpenChemLib e o campo de força MMFF94. Cada modelo mostra um arranjo de baixa energia. Moléculas reais vibram e giram em torno das ligações simples.</li>
     <li>Para estudar mais: SOLOMONS, T. W. G.; FRYHLE, C. B.; SNYDER, S. A. <i>Química Orgânica</i>. LTC. CLAYDEN, J.; GREEVES, N.; WARREN, S. <i>Organic Chemistry</i>. Oxford University Press.</li></ul>
+  <h2>Sobre as unidades de estudo</h2><ul>
+    <li>As questões foram escritas para esta plataforma. Nenhuma é do ENEM nem de vestibular.</li>
+    <li>Polaridade e forças entre moléculas são deduzidas da estrutura: indicam tendências, não medidas. As temperaturas e as solubilidades dos gráficos são do PubChem, arredondadas.</li></ul>
   <h2>Como ler os nomes</h2><ul>
     <li>O <b>nome sistemático</b> segue as regras da IUPAC. O <b>nome usual</b> é o consagrado pelo uso (acetona). O <b>nome comercial</b> é de marca ou produto, e aparece identificado.</li>
     <li>O construtor nomeia cadeias abertas e compostos com um anel simples, com ramos simples. Fora disso, ele avisa que não dá o nome. Ele também não indica R/S nem E/Z.</li></ul>
@@ -16,5 +19,5 @@ export function montar(el){
     <li><b>Cartão de RA e câmera de fundo:</b> câmera, permissão e página em HTTPS.</li>
     <li><b>RA com rastreamento:</b> Android com Google Play Services para RA e Chrome. No iPhone e no iPad, Safari com AR Quick Look.</li>
     <li><b>RV:</b> celular com giroscópio e óculos do tipo Cardboard, ou visor com navegador compatível com WebXR.</li></ul>
-  <h2>Privacidade</h2><ul><li>A imagem da câmera é processada só no seu aparelho. Nada é gravado nem enviado.</li><li>Na sua conta ficam guardados os desafios concluídos e as moléculas exploradas.</li></ul></div>`;
+  <h2>Privacidade</h2><ul><li>A imagem da câmera é processada só no seu aparelho. Nada é gravado nem enviado.</li><li>Na sua conta ficam guardados a trilha escolhida, os desafios concluídos, as moléculas exploradas e, nas unidades de estudo, os passos vistos, a hipótese, as respostas e o texto da reflexão. Não escreva dados pessoais nesse texto.</li></ul></div>`;
 }

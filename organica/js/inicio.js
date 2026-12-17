@@ -17,7 +17,7 @@ export function montar(el, ctx){
   <section class="abre">
     <div><h1>Uma molécula, várias funções.</h1>
       <p class="texto">Gire, monte e reconheça compostos orgânicos. São ${ctx.D.moleculas.length} moléculas em 3D e em realidade aumentada e virtual, e um construtor que confere cada ligação que você faz.</p>
-      <p class="linha"><a class="btn pri" href="#/construtor">Montar uma molécula</a><a class="btn" href="#/moleculas">Explorar as moléculas</a></p></div>
+      <p class="linha"><a class="btn pri" href="#/aprender">Começar a estudar</a><a class="btn" href="#/construtor">Montar uma molécula</a></p></div>
     <div class="heroi">${svg2D(cis.d2, { destaque: fs, rotulo: "Estrutura da cisteína, com ácido carboxílico, amina e tiol", maxEsc: 4 })}
       <div class="linha" role="group" aria-label="Funções da cisteína">${fs.map(f => `<button type="button" class="fn cat-${FUNCOES[f.f].cat}" data-f="${f.f}" aria-pressed="false">${FUNCOES[f.f].nome}</button>`).join("")}</div>
       <p class="dica" id="inTx" aria-live="polite">Esta é a cisteína, um aminoácido. Ela tem três funções: toque em cada uma para encontrá-la. <a href="#/molecula/cisteina">Ver em 3D</a></p></div>
@@ -27,6 +27,7 @@ export function montar(el, ctx){
     ${fam("mix", MISTAS.map(id => ctx.molecula(id)).map(m => `<li><a href="#/molecula/${m.id}">${des(m)}<span>${esc(m.nome)}</span></a></li>`).join(""), `${CATEGORIAS.mix.frase}. São ${mix} exemplos`)}
   </div></section>
   <section class="sec"><h2>O que dá para fazer aqui</h2><ul class="ambientes">
+    <li><a href="#/aprender">Aprender</a><p>Unidades em oito passos, nas trilhas do Ensino Médio e do Ensino Superior: hipótese, conceito, 3D, dados, construção e questões comentadas.</p></li>
     <li><a href="#/construtor">Construir</a><p>Monte cadeias, insira grupos e cumpra oito desafios. O construtor explica os erros de valência.</p></li>
     <li><a href="#/comparar">Comparar</a><p>Duas moléculas lado a lado, com funções, cadeia e temperaturas de fusão e ebulição.</p></li>
     <li><a href="#/ra">Ver sobre a mesa</a><p>Realidade aumentada com cartão impresso, com rastreamento do ambiente ou com a câmera de fundo.</p></li>
