@@ -128,12 +128,12 @@ export function construirGrupo(mol, opcoes = {}, { sel = null, extras = true } =
     [p, s].forEach(x => { x.userData.sup = true; g.add(x); });
   }
   if (o.grupos && mol.funcoes) mol.funcoes.forEach(f => {
-    if (!f.f) return;
-    const cor = COR_CAT[FUNCOES[f.f].cat], m = new THREE.MeshBasicMaterial({ color: cor, transparent: true, opacity: 0.26, depthWrite: false }), c = new THREE.Vector3();
+    if (!f.f && !f.texto) return; // sem nome de função (ureia, carbonatos): destaca em cinza, com o que é
+    const cor = f.f ? COR_CAT[FUNCOES[f.f].cat] : "#5d6870", m = new THREE.MeshBasicMaterial({ color: cor, transparent: true, opacity: 0.26, depthWrite: false }), c = new THREE.Vector3();
     f.atomos.forEach(i => { const p = V(mol.atomos[i].pos), e = new THREE.Mesh(new THREE.SphereGeometry(raio(i) + 0.2, 24, 16), m); e.position.copy(p); e.userData.sup = true; g.add(e); c.add(p); });
     if (!extras) return;
     c.multiplyScalar(1 / f.atomos.length);
-    const fora = c.length() > 0.3 ? c.clone().normalize() : new THREE.Vector3(0, 1, 0), s = rotulo(FUNCOES[f.f].nome, { cor: "#fff", fundo: cor, tam: 0.36 * fr });
+    const fora = c.length() > 0.3 ? c.clone().normalize() : new THREE.Vector3(0, 1, 0), s = rotulo(f.f ? FUNCOES[f.f].nome : f.texto[0].toUpperCase() + f.texto.slice(1), { cor: "#fff", fundo: cor, tam: 0.36 * fr });
     s.position.copy(c).addScaledVector(fora, 1.15).add(new THREE.Vector3(0, 0.35, 0)); g.add(s);
   });
   if (extras && o.angulos && sel !== null && eVis.has(sel)) angulosDe(mol, sel, G).filter(a => eVis.has(a.i) && eVis.has(a.j)).slice(0, 3).forEach((a, n) => {

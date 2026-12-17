@@ -12,16 +12,19 @@ export function suporta3D(){
 }
 
 export const controles = () => `<div class="ctrl"><div class="seg" role="group" aria-label="Modelo">${[["bolas", "Esferas e varetas"], ["palitos", "Bastões"], ["espaco", "Espacial"], ["superficie", "Superfície"]].map(([k, t]) => `<button type="button" data-est="${k}">${t}</button>`).join("")}</div>
-  <label class="tg"><input type="checkbox" data-op="grupos"> Destacar funções</label><label class="tg"><input type="checkbox" data-op="hidrogenios"> Hidrogênios</label>
+  <label class="tg"><input type="checkbox" data-op="grupos"> Destacar funções</label><span class="dica sem-f" role="status" data-semf></span><label class="tg"><input type="checkbox" data-op="hidrogenios"> Hidrogênios</label>
   <label class="tg"><input type="checkbox" data-op="todos"> Todos os símbolos</label><button type="button" class="btn peq" data-vista>Vista inicial</button></div>`;
 export function ligarControles(raiz, visor){
   const pinta = () => {
     $$("[data-est]", raiz).forEach(b => b.setAttribute("aria-pressed", String(b.dataset.est === visor.opcoes.estilo)));
     $$("[data-op]", raiz).forEach(i => { i.checked = i.dataset.op === "todos" ? visor.opcoes.rotulos === "todos" : visor.opcoes[i.dataset.op]; });
+    const s = $("[data-semf]", raiz), m = visor.mol, nada = m && !(m.funcoes || []).some(f => f.f || f.texto);
+    if (s) s.textContent = visor.opcoes.grupos && nada ? `${m.nome || "Esta molécula"} só tem carbono e hidrogênio: é um hidrocarboneto, sem grupo funcional para destacar.` : "";
   };
   $$("[data-est]", raiz).forEach(b => b.onclick = () => { visor.definir({ estilo: b.dataset.est }); pinta(); });
   $$("[data-op]", raiz).forEach(i => i.onchange = () => { visor.definir(i.dataset.op === "todos" ? { rotulos: i.checked ? "todos" : "hetero" } : { [i.dataset.op]: i.checked }); pinta(); });
   $("[data-vista]", raiz).onclick = () => { visor.pivo.rotation.set(0, 0, 0); visor.enquadrar(); };
+  if (visor.mostrar && !visor._pinta) { const m0 = visor.mostrar.bind(visor); visor.mostrar = (...a) => { const r = m0(...a); pinta(); return r; }; visor._pinta = 1; } // aviso de hidrocarboneto acompanha a troca de molécula
   pinta(); return pinta;
 }
 

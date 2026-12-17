@@ -34,3 +34,9 @@ export const CIENTISTAS = [
     f: ["Separei com uma pinça cristais que eram imagens no espelho."], cr: "Fotografia de Paul Nadar, antes de 1895. " + PD }
 ];
 export const doMundo = m => CIENTISTAS.find(c => c.mundo === m), daUnidade = u => CIENTISTAS.find(c => c.u.includes(u));
+/* retratos que aparecem só na linha do tempo da primeira unidade (sem fala nem jogo) */
+export const OUTROS_RETRATOS = [
+  { id: "berzelius", nome: "Jöns Jacob Berzelius", vida: "1779–1848 · Suécia", cr: "Gravura publicada em Familj-Journalen, 1873. " + PD },
+  { id: "couper", nome: "Archibald Scott Couper", vida: "1831–1892 · Escócia", cr: "Fotografia reproduzida por J. C. Irvine no Journal of Chemical Education, 1930. " + PD },
+  { id: "lebel", nome: "Joseph Achille Le Bel", vida: "1847–1930 · França", cr: PD }
+];

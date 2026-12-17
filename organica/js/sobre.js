@@ -1,5 +1,5 @@
 /* Fontes, privacidade e requisitos */
-import { CIENTISTAS } from "./conteudo/cientistas.js";
+import { CIENTISTAS, OUTROS_RETRATOS } from "./conteudo/cientistas.js";
 export function montar(el){
   el.innerHTML = `<div class="cab"><h1>Fontes, privacidade e requisitos</h1></div><div class="painel" style="max-width:78ch">
   <h2>De onde vêm as informações</h2><ul>
@@ -12,7 +12,7 @@ export function montar(el){
     <li>Polaridade e forças entre moléculas são deduzidas da estrutura: indicam tendências, não medidas. As temperaturas e as solubilidades dos gráficos são do PubChem, arredondadas.</li>
     <li>A simulação de água com outro líquido é um modelo: a atração entre as bolinhas foi ajustada para acompanhar a solubilidade medida.</li>
     <li>Os casos do Mundo Real são situações típicas, e os rótulos são de produtos inventados.</li></ul>
-  <h2>Cientistas da Jornada do Carbono</h2><p>As falas foram escritas para a plataforma, com base na história, e não são citações. Os retratos só se movem como a câmera de um documentário: nenhum rosto foi alterado.</p><ul>${CIENTISTAS.map(c => `<li><b>${c.nome}</b> (${c.vida}). ${c.cr}</li>`).join("")}</ul>
+  <h2>Cientistas da Jornada do Carbono</h2><p>As falas foram escritas para a plataforma, com base na história, e não são citações. Os retratos só se movem como a câmera de um documentário: nenhum rosto foi alterado.</p><ul>${[...CIENTISTAS, ...OUTROS_RETRATOS].map(c => `<li><b>${c.nome}</b> (${c.vida}). ${c.cr}</li>`).join("")}</ul>
   <h2>Como ler os nomes</h2><ul>
     <li>O <b>nome sistemático</b> segue as regras da IUPAC. O <b>nome usual</b> é o consagrado pelo uso (acetona). O <b>nome comercial</b> é de marca ou produto, e aparece identificado.</li>
     <li>O construtor nomeia cadeias abertas e compostos com um anel simples, com ramos simples. Fora disso, ele avisa que não dá o nome. Ele também não indica R/S nem E/Z.</li></ul>

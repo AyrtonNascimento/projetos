@@ -9,6 +9,10 @@ import { montarMecanismo } from "./mecanismo.js";
 import { linhas, barras, T } from "./grafico.js";
 import { ENSAIOS } from "./ensaios.js";
 import { props, tempDe as temp, SERIES } from "./propriedades.js";
+import { pegar, desV, figura, ligarFiguras, galeria, ILUS, botaoOuvir, ligarOuvir, calarTudo, surgir } from "./vivo.js";
+import { retrato } from "./retrato.js";
+import { CIENTISTAS, OUTROS_RETRATOS } from "./conteudo/cientistas.js";
+const retratoDe = id => CIENTISTAS.find(c => c.id === id) || OUTROS_RETRATOS.find(c => c.id === id);
 
 export const novoC = (ctx, nivel, fez = () => {}) => ({ ctx, nivel, fez, fim: [], morto: false, desmontar(){ this.morto = true; this.fim.forEach(f => { try { f(); } catch (e) { /* já encerrado */ } }); } });
 export const des = (m, op = {}) => svg2D(m.d2, { maxEsc: 1.3, rotulo: `Estrutura: ${m.nome}`, ...op });
@@ -38,8 +42,37 @@ const BLOCOS = {
   dif(el, b, C){ el.innerHTML = `<div class="difs">${b.l.map(([id, t, f]) => { const m = C.ctx.est(id); return `<figure>${des(m, { modo: b.modo || "linha", destaque: f === null ? [] : destaque(m, f), maxEsc: 1.5 })}<figcaption><b>${esc(m.nome)}</b><br>${t}</figcaption></figure>`; }).join("")}</div>`; },
   tab(el, b){ el.innerHTML = `<div class="rola"><table class="tab">${b.cab ? `<thead><tr>${b.cab.map(c => `<th scope="col">${c}</th>`).join("")}</tr></thead>` : ""}<tbody>${b.lin.map(l => `<tr>${l.map((c, i) => i ? `<td>${c}</td>` : `<th scope="row">${c}</th>`).join("")}</tr>`).join("")}</tbody></table></div>${b.leg ? `<p class="dica">${b.leg}</p>` : ""}`; },
   props(el, b){ el.innerHTML = `<dl class="props">${b.l.map(([t, x]) => `<div><dt>${t}</dt><dd>${x}</dd></div>`).join("")}</dl>`; },
-  cards(el, b, C){ el.innerHTML = `<div class="usos">${b.l.map(([t, x, id]) => { const m = id && C.ctx.est(id); return `<article>${m ? `<div class="us-d">${des(m, { destaque: destaque(m), maxEsc: 1.2 })}</div>` : ""}<div><h4>${t}</h4><p>${x}</p>${m && C.ctx.D.porId.has(id) ? `<a href="#/molecula/${id}">Ver ${esc(m.nome)}</a>` : ""}</div></article>`; }).join("")}</div>`; },
-  tempo(el, b){ el.innerHTML = `<ol class="linha-t">${b.l.map(([a, t]) => `<li><b>${a}</b><span>${t}</span></li>`).join("")}</ol>`; },
+  /* cartões: [título, texto, id ou [ids]?]. Com moléculas, a figura vira 3D e os exemplos se trocam */
+  cards(el, b, C){
+    const ids = id => !id ? [] : Array.isArray(id) ? id : [id];
+    el.innerHTML = `<div class="cartas" style="--n:${b.l.length === 4 ? 2 : Math.min(b.l.length, 3)}">${b.l.map(([t, x, id], i) => { const L = ids(id).map(k => pegar(C, k)), so = L.length === 1 && C.ctx.D.porId.has(L[0].id);
+      return `<article class="carta ${L.length ? "com-m" : ""}" data-surge>${L.length ? `<div class="carta-m">${L.length > 1 ? `<div class="chips" role="group" aria-label="Exemplos de ${esc(String(t).replace(/<[^>]+>/g, ""))}">${L.map((m, k) => `<button type="button" data-p="${k}" aria-pressed="${!k}">${esc(m.nome)}</button>`).join("")}</div>` : ""}${L.map((m, k) => `<div data-q="${k}" ${k ? "hidden" : ""}>${figura(m, "", {}, C)}</div>`).join("")}</div>` : `<div class="carta-n" aria-hidden="true">${i + 1}</div>`}
+        <div class="carta-t"><h4>${t}</h4><p>${x}</p><div class="linha">${botaoOuvir(`${t}. ${x}`)}${so ? `<a class="btn peq" href="#/molecula/${L[0].id}">Ficha de ${esc(L[0].nome)}</a>` : ""}</div></div></article>`; }).join("")}</div>`;
+    $$(".carta", el).forEach(c => $$("[data-p]", c).forEach(p => p.onclick = () => { $$(".mfig", c).forEach(f => f._fechar && f._fechar()); $$("[data-p]", c).forEach(o => o.setAttribute("aria-pressed", String(o === p))); $$("[data-q]", c).forEach(q => q.hidden = q.dataset.q !== p.dataset.p); C.fez("cards"); }));
+    ligarFiguras(el, C, () => C.fez("cards")); ligarOuvir(el); surgir(el);
+  },
+  /* linha do tempo: [data, texto, {c: cientista(s), m: molécula(s), fig: ilustração}?]. Uma data por vez, com retrato e química */
+  tempo(el, b, C){
+    const L = b.l, viu = new Set(), uid = "t" + Math.random().toString(36).slice(2, 7); let k = 0;
+    el.innerHTML = `<div class="maq"><div class="maq-anos" role="tablist" aria-label="Datas da linha do tempo">${L.map(([a], i) => `<button type="button" role="tab" id="${uid}-${i}" aria-controls="${uid}-p" data-a="${i}"><b>${a}</b></button>`).join("")}<i class="maq-f" aria-hidden="true"></i></div>
+      <div class="maq-c" id="${uid}-p" role="tabpanel" tabindex="-1"></div>
+      <div class="maq-nav"><button type="button" class="btn peq" data-v="-1">← Antes</button><span class="maq-p" aria-live="polite"></span><button type="button" class="btn peq pri" data-v="1">Depois →</button></div></div>`;
+    const ver = foco => {
+      const [a, x, o = {}] = L[k], cs = [].concat(o.c || []).map(retratoDe).filter(Boolean), ms = [].concat(o.m || []); viu.add(k);
+      $$("[data-a]", el).forEach(t => { const i = +t.dataset.a; t.setAttribute("aria-selected", String(i === k)); t.tabIndex = i === k ? 0 : -1; t.classList.toggle("viu", viu.has(i)); });
+      $(".maq-f", el).style.setProperty("--p", L.length > 1 ? k / (L.length - 1) : 1);
+      const p = $(".maq-c", el); p.setAttribute("aria-labelledby", `${uid}-${k}`);
+      p.innerHTML = `<div class="maq-g ${cs.length ? "" : "sem-r"}">${cs.length ? `<div class="maq-r">${cs.map(c => `<div>${retrato(c)}<p><b>${esc(c.nome)}</b><small>${c.vida}</small></p></div>`).join("")}</div>` : ""}
+        <div class="maq-t"><p class="maq-ano">${a}</p><p class="maq-x">${x}</p>${o.fig ? ILUS[o.fig](C) : ""}${ms.length ? galeria(C, ms) : ""}<div class="linha">${botaoOuvir(`${a}. ${x}`)}</div></div></div>`;
+      $(".maq-p", el).textContent = `${k + 1} de ${L.length}${viu.size === L.length ? " · linha do tempo completa" : ""}`;
+      $("[data-v='-1']", el).disabled = k === 0; $("[data-v='1']", el).disabled = k === L.length - 1;
+      ligarFiguras(p, C, () => C.fez("tempo")); ligarOuvir(p); if (foco) $(`#${uid}-${k}`).focus();
+      if (viu.size === L.length) C.fez("tempo");
+    };
+    $$("[data-a]", el).forEach(t => { t.onclick = () => { calarTudo(); k = +t.dataset.a; ver(); }; t.onkeydown = e => { const d = { ArrowRight: 1, ArrowLeft: -1, Home: -k, End: L.length - 1 - k }[e.key]; if (d === undefined) return; e.preventDefault(); calarTudo(); k = Math.max(0, Math.min(L.length - 1, k + d)); ver(true); }; });
+    $$("[data-v]", el).forEach(v => v.onclick = () => { calarTudo(); k = Math.max(0, Math.min(L.length - 1, k + +v.dataset.v)); ver(); });
+    ver(); C.fim.push(calarTudo);
+  },
   serie(el, b){ linhas(el, b.l, { agua: b.agua }); },
   mec(el, b, C){ montarMecanismo(el, C.ctx.E, b.k); },
 
@@ -105,21 +138,24 @@ const BLOCOS = {
    {t:"est", p, op:[ids], ex}  escolher entre estruturas        {t:"achar", m, f, p?, ex}  tocar na função dentro da estrutura */
 export function pergunta(el, q, C, resp, i = null){
   const aoResponder = ok => { document.dispatchEvent(new CustomEvent("qo:resposta", { detail: !!ok })); resp(ok); }; // o mascote e os sons reagem
-  const cab = `${i !== null ? `<p class="q-n">Questão ${i + 1}</p>` : ""}`;
+  const lim = t => String(t).replace(/<[^>]+>/g, ""), LET = "ABCDEF";
+  const cab = q2 => `<div class="q-cab">${i !== null ? `<p class="q-n"><span>${i + 1}</span> Questão ${i + 1}</p>` : ""}${botaoOuvir(q2, "Ouvir a questão")}</div>`;
   if (q.t === "achar") {
     const m = C.ctx.est(q.m), fs = funcoes(m.d2).filter(f => f.f === q.f), G = preparar(m.d2), alvo = new Set(fs.flatMap(f => f.atomos.filter(a => a === f.centro || G.el[a] !== "C"))); let fim = false;
-    el.innerHTML = `${cab}<p class="q-p">${q.p || `Toque em um átomo que faça parte da função <b>${FUNCOES[q.f].nome.toLowerCase()}</b>.`}</p><div data-m class="d2-cx"></div><div data-r role="status"></div>`;
+    el.innerHTML = `${cab(lim(q.p || "Toque no átomo da função pedida."))}<p class="q-p">${q.p || `Toque em um átomo que faça parte da função <b>${FUNCOES[q.f].nome.toLowerCase()}</b>.`}</p><div data-m class="d2-cx"></div><div data-r role="status"></div>`;
     const pinta = (dest, marcas) => tocavel($("[data-m]", el), m.d2, { destaque: dest, marcas, quais: (x, g) => !fim && g.el[x] !== "H", aoTocar: a => { if (fim) return; fim = true; const ok = alvo.has(a); pinta(fs, ok ? {} : { [a]: "#a3231d" }); $("[data-r]", el).innerHTML = retorno(ok, `${q.ex}${ok ? "" : " A função está destacada na estrutura."}`); aoResponder(ok); } });
-    pinta([], {}); return;
+    pinta([], {}); ligarOuvir(el); return;
   }
   const est = q.t === "est", ops = embaralhar(q.op.map((x, k) => ({ x, ok: k === 0 })));
   const m = q.m && C.ctx.est(q.m);
-  el.innerHTML = `${cab}<p class="q-p">${q.p}</p>${m ? `<div class="d2-cx">${des(m, { modo: q.modo || "linha", rotulo: `Estrutura com fórmula ${m.formula}`, maxEsc: 1.6 })}</div>` : ""}<div class="ops ${est ? "est" : ""}">${ops.map((o, k) => `<button type="button" class="op" data-o="${k}">${est ? des(C.ctx.est(o.x), { maxEsc: 1.1, rotulo: `Opção ${k + 1}: estrutura ${C.ctx.cond(C.ctx.est(o.x)) || C.ctx.est(o.x).formula}` }) : `<span>${o.x}</span>`}</button>`).join("")}</div><div data-r role="status"></div>`;
+  const fala = `${lim(q.p)} ${est ? "Escolha uma das estruturas." : ops.map((o, k) => `${LET[k]}: ${lim(o.x)}.`).join(" ")}`;
+  el.innerHTML = `${cab(fala)}<p class="q-p">${q.p}</p>${q.fig ? ILUS[q.fig](C) : ""}${m ? `<div class="d2-cx">${desV(m, { modo: q.modo || "linha", rotulo: `Estrutura com fórmula ${m.formula}`, maxEsc: 1.6 }, C)}</div>` : ""}<div class="ops ${est ? "est" : ""}">${ops.map((o, k) => `<button type="button" class="op" data-o="${k}"><span class="op-l" aria-hidden="true">${LET[k]}</span>${est ? desV(C.ctx.est(o.x), { maxEsc: 1.1, rotulo: `Opção ${LET[k]}: estrutura ${C.ctx.cond(C.ctx.est(o.x)) || C.ctx.est(o.x).formula}` }, C) : `<span>${o.x}</span>`}</button>`).join("")}</div><div data-r role="status"></div>`;
+  ligarOuvir(el);
   $$("[data-o]", el).forEach(b => b.onclick = () => {
     const o = ops[+b.dataset.o], certa = ops.find(x => x.ok);
     $$("[data-o]", el).forEach((y, k) => { y.disabled = true; y.classList.toggle("certa", ops[k].ok); y.classList.toggle("errada", y === b && !o.ok); });
     if (est) $$("[data-o]", el).forEach((y, k) => { const x = C.ctx.est(ops[k].x); y.insertAdjacentHTML("beforeend", `<span>${esc(x.nome)}</span>`); });
-    $("[data-r]", el).innerHTML = `<div class="estado ${o.ok ? "" : "erro"}"><b>${o.ok ? "Certo." : `Não é esta. A resposta é: ${est ? esc(C.ctx.est(certa.x).nome) : certa.x.replace(/\.$/, "")}.`}</b> ${q.ex}</div>`; aoResponder(o.ok);
+    $("[data-r]", el).innerHTML = `<div class="estado ${o.ok ? "" : "erro"}"><b>${o.ok ? "Certo." : `Não é esta. A resposta é: ${est ? esc(C.ctx.est(certa.x).nome) : certa.x.replace(/\.$/, "")}.`}</b> ${q.ex}</div>${q.ver || est ? galeria(C, q.ver || q.op, q.verT || "Gire as moléculas em 3D") : ""}`; ligarFiguras($("[data-r]", el), C); aoResponder(o.ok);
   });
 }
 export { CATEGORIAS, plural, SERIES };
