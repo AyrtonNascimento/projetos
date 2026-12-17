@@ -36,7 +36,7 @@ const bloco = b => {
 };
 const reps = l => { const t = l.map(id => !!(est(id) || {}).d3); if (new Set(t).size > 1) erro(`visualizar mistura moléculas com e sem 3D: ${l}`); l.forEach(id => { if (!E.planas[id]) olhar.push(`${onde} | ${id} sem estrutural plana (a tela mostra as outras representações)`); }); };
 /* desafios cuja resposta não está no catálogo: SMILES conferido com a biblioteca OpenChemLib */
-const RESP = { fenol: "Cc1ccc(O)cc1", cetona: "CCC(=O)CC", ester: "CCCC(=O)OC" };
+const RESP = { fenol: "Cc1ccc(O)cc1", cetona: "CCC(=O)CC", ester: "CCCC(=O)OC", amina: "CCN(C)C", nitrila: "CCCC#N" };
 const deSmiles = t => { const M = OCL.Molecule.fromSmiles(t), e = { atomos: [], ligacoes: [] }; for (let i = 0; i < M.getAllAtoms(); i++) e.atomos.push({ el: M.getAtomLabel(i), x: M.getAtomX(i), y: M.getAtomY(i) }); for (let b = 0; b < M.getAllBonds(); b++) e.ligacoes.push({ a: M.getBondAtom(0, b), b: M.getBondAtom(1, b), ordem: M.getBondOrder(b) }); return e; };
 for (const u of UNIDADES) {
   onde = u.id; const U = await carregarUnidade(u.id); if (!U) { erro("sem conteúdo"); continue; } est(u.m);

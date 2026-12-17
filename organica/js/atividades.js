@@ -201,7 +201,7 @@ function resson(el, b, C){
   const benz = est("benzeno"), b2 = copia(benz); b2.ligacoes.forEach(l => { l.ordem = 3 - l.ordem; });
   const ac = est("acido-acetico"), l1 = ac.ligacoes.find(l => l.ordem === 1 && oxi(ac, l) !== undefined); ac.atomos[oxi(ac, l1)].q = -1;
   const ni = est("nitrometano");
-  el.innerHTML = `<div class="ativ">${[["Íon acetato", ac, troca(ac), "A carga − se divide entre os dois oxigênios. As duas ligações C–O têm o mesmo comprimento."], ["Benzeno", benz, b2, "As seis ligações C–C são iguais: 1,39 Å, entre a simples e a dupla."], ["Grupo nitro", ni, troca(ni), "Os dois oxigênios são equivalentes. O nitrogênio mantém a carga formal +."]].map(([t, x, y, p]) => `<div class="resson"><h4>${t}</h4><div class="res-f">${svg2D(x, { maxEsc: 1.3 })}<span role="img" aria-label="em ressonância com">⟷</span>${svg2D(y, { maxEsc: 1.3 })}</div><p>${p}</p></div>`).join("")}</div>`;
+  el.innerHTML = `<div class="ativ">${[["Íon acetato", ac, troca(ac), "A carga − se divide entre os dois oxigênios. As duas ligações C–O têm o mesmo comprimento."], ["Benzeno", benz, b2, "As seis ligações C–C são iguais: 1,39 Å, entre a simples e a dupla."], ["Grupo nitro", ni, troca(ni), "Os dois oxigênios são equivalentes. O nitrogênio mantém a carga formal +."]].filter((_, i) => !b.l || b.l.includes(i)).map(([t, x, y, p]) => `<div class="resson"><h4>${t}</h4><div class="res-f">${svg2D(x, { maxEsc: 1.3 })}<span role="img" aria-label="em ressonância com">⟷</span>${svg2D(y, { maxEsc: 1.3 })}</div><p>${p}</p></div>`).join("")}</div>`;
 }
 
 export const ATIVIDADES = { valencia, ligacoes, carbonos, cadeias, hidrogenios, montarNome, prioridade, ph, bandas, par3d, resson };
