@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Química Orgânica Interativa · GEPTEC</title>
+<meta name="description" content="Funções oxigenadas, nitrogenadas, sulfuradas e mistas: moléculas em 3D, realidade aumentada e virtual, cartões para imprimir e um construtor que confere valências, funções e nomes.">
+<meta name="theme-color" content="#1b2126">
+<link rel="icon" href="geptec-circulo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/organica.css?v=1">
+<script type="importmap">
+{ "imports": { "three": "../geometriamolecular/vendor/three/three.module.min.js" } }
+</script>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<div class="topo-inst"><div id="gkBar"></div></div>
+
+<header class="topo">
+  <a class="marca" href="#/inicio" aria-label="Química Orgânica Interativa: início">
+    <svg viewBox="0 0 56 40" aria-hidden="true"><path d="M7 28 21 12 35 28 49 12" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="7" cy="28" r="5.5" fill="#5b87ea"/><circle cx="35" cy="28" r="5.5" fill="#e3b015"/><circle cx="49" cy="12" r="5.5" fill="#e4514a"/></svg>
+    <span>Química Orgânica <b>Interativa</b></span>
+  </a>
+  <button type="button" class="menu-bt" id="menuBt" aria-expanded="false" aria-controls="abas">Menu</button>
+  <nav class="abas" id="abas" aria-label="Ambientes">
+    <a href="#/inicio" data-r="inicio">Início</a>
+    <a href="#/moleculas" data-r="moleculas molecula comparar">Moléculas</a>
+    <a href="#/construtor" data-r="construtor">Construtor</a>
+    <a href="#/ra" data-r="ra">Realidade Aumentada</a>
+    <a href="#/rv" data-r="rv">Realidade Virtual</a>
+    <a href="#/cartoes" data-r="cartoes">Cartões</a>
+  </nav>
+</header>
+
+<main id="conteudo" tabindex="-1"><p class="carregando">Carregando as moléculas…</p></main>
+
+<footer class="rodape">
+  <p><b>Química Orgânica Interativa</b> · GEPTEC – IFAL Campus Batalha. <a href="#/sobre">Fontes, privacidade e requisitos</a></p>
+</footer>
+<noscript><p class="carregando">Esta plataforma precisa de JavaScript ativado.</p></noscript>
+
+<script src="../acessibilidade.js?v=2"></script>
+<script src="../contador.js?v=2" defer></script>
+<script src="../compartilhar.js?v=1" defer></script>
+<script src="../auth.js?v=15"></script>
+<script src="../3d/botao.js?v=1" data-p="organica" defer></script>
+<script src="geptec-kit.js?v=1"></script>
+<script>
+GEPTEC.init({
+  jogo: "Química Orgânica Interativa",
+  subtitulo: "Funções oxigenadas, nitrogenadas, sulfuradas e mistas",
+  linhas: [[1, "Tecnologias Educacionais e Jogos"], [3, "Experimentação Científica e Tecnológica"], [4, "Recursos Didáticos e Inovação Pedagógica"]],
+  cor: "#1b2126", corTexto: "#fff", corTitulo: "#1b2126", corSuave: "#eef1f3",
+  fonte: "Archivo,'Segoe UI',system-ui,sans-serif", fonteTitulo: "Archivo,'Segoe UI',system-ui,sans-serif",
+  regras: {
+    titulo: "Como usar a Química Orgânica Interativa",
+    intro: "Um ambiente para <b>ver, montar e reconhecer</b> compostos orgânicos. Use na ordem que quiser.",
+    lembrar: "organica_regras_ok",
+    blocos: [
+      { t: "Moléculas", html: "<ul><li>Procure por função, nome, fórmula, nível ou aplicação.</li><li>Na página de cada molécula, gire o modelo 3D e toque em um átomo ou em uma ligação para ler a explicação.</li></ul>" },
+      { t: "Construtor", html: "<ul><li>Ligue átomos e grupos. O construtor confere as valências e mostra a fórmula, a cadeia e as funções.</li><li>Peça o nome quando quiser. Se a estrutura sair das regras que ele conhece, ele avisa em vez de inventar.</li></ul>" },
+      { t: "Realidade Aumentada e Virtual", html: "<ul><li>Cada molécula tem um cartão com marcador. Aponte a câmera e o modelo aparece sobre o papel.</li><li>Sem câmera ou sem óculos, o 3D na tela mostra o mesmo conteúdo.</li></ul>" },
+      { t: "Acessibilidade", html: "<ul><li>Botão ♿: tamanho da letra, contraste, leitura em voz alta, Libras e menos movimento.</li><li>Todo modelo 3D tem fórmula 2D e descrição em texto, e aceita o teclado.</li></ul>" }
+    ],
+    botao: "Começar"
+  },
+  itens: [
+    "Reconheço funções oxigenadas, como álcool, aldeído, cetona, ácido e éster.",
+    "Reconheço funções nitrogenadas, como amina, amida e nitrila.",
+    "Reconheço funções sulfuradas, como tiol, sulfeto e ácido sulfônico.",
+    "Identifico mais de uma função na mesma molécula.",
+    "Classifico cadeias em aberta ou fechada, normal ou ramificada, saturada ou insaturada.",
+    "Monto estruturas respeitando as valências de C, H, O, N e S.",
+    "Uso as regras da IUPAC para nomear compostos simples."
+  ],
+  perguntaAprendi: "O que você aprendeu sobre as funções orgânicas?",
+  stats: () => window.QO_STATS ? window.QO_STATS() : []
+});
+</script>
+<script type="module" src="js/app.js?v=1"></script>
+</body>
+</html>

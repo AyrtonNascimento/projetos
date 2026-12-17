@@ -119,7 +119,7 @@ window.GEPTEC = {
     ["noticia-ler", "Ler notícia completa", "Notícias"], ["noticia-link", "Saiba mais (link externo)", "Notícias"],
     ["jogar-roleta", "Jogar – Roleta Pauling", "Jogos"], ["jogar-labquim", "Jogar – LABQUIM", "Jogos"], ["jogar-auraorganica", "Jogar – Aura Orgânica", "Jogos"],
     ["jogar-geomol", "Jogar – GeoMol Quest", "Jogos"], ["jogar-dadospauling", "Jogar – Dados Pauling", "Jogos"], ["jogar-farm", "Jogar – Farm Atômico", "Jogos"],
-    ["jogar-nucleo", "Jogar – NUCLEO LAB", "Jogos"], ["compartilhar-jogo", "Compartilhar cada jogo", "Jogos"],
+    ["jogar-nucleo", "Jogar – NUCLEO LAB", "Jogos"], ["jogar-organica", "Jogar – Química Orgânica Interativa", "Jogos"], ["compartilhar-jogo", "Compartilhar cada jogo", "Jogos"],
     ["citar-copiar", "Copiar citação", "Final da página"], ["chamada-formulario", "Ir para o formulário →", "Final da página"],
     ["rodape-contato", "Contato (rodapé)", "Final da página"], ["rodape-admin", "Área do administrador (rodapé)", "Final da página"]
   ],

@@ -20,6 +20,7 @@ const PROJETOS = [
   'auraorganica'  => ['Aura Orgânica', ['Aura Orgânica'], []],
   'farm'          => ['Farm Atômico', ['Farm Atômico'], []],
   'nucleo'        => ['NUCLEO LAB', ['NUCLEO LAB'], []],
+  'organica'      => ['Química Orgânica Interativa', ['Química Orgânica Interativa'], ['organica']],
 ];
 
 $p = (string)($_GET['p'] ?? 'todos');

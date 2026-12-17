@@ -8,7 +8,7 @@
  */
 if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === '_valida.php') { http_response_code(404); exit; }
 
-const VALIDA_VERSAO = 3;
+const VALIDA_VERSAO = 4;
 const V_ETAPAS = ['0', '1', '2', '3', '4a', '4b', '5'];
 const V_ETAPAS_EXTERNAS = ['2', '3', '4a', '4b'];          // só abrem com parecer do CEP
 const V_PUBLICOS = ['membro' => 'M', 'juiz' => 'J', 'professor' => 'P', 'estudante' => 'E', 'pesquisador' => 'R'];
@@ -36,6 +36,7 @@ const V_PRODUTOS = [
     ['farm', 'Farm Atômico', 'FarmAtomico', 'B', 'Plataforma educacional', '1,4', 'O Caminho da Aura.', '⚛️'],
     ['nucleo', 'NUCLEO LAB', 'NucleoLab', 'B', 'Simulador', '1,3,4', 'Laboratório Virtual de Física e Química Nuclear.', '☢️'],
     ['probabilidade', 'Roleta da Probabilidade', 'roleta', 'B', 'Jogo digital', '1,4', 'Probabilidade e genética com roleta.', '🎰'],
+    ['organica', 'Química Orgânica Interativa', 'organica', 'B', 'Realidade aumentada e virtual', '1,3,4', 'Funções oxigenadas, nitrogenadas, sulfuradas e mistas em 3D, RA e RV, com construtor de moléculas.', '🔗'],
 ];
 
 /* Projetos com a validação liberada. ['*'] = todos, inclusive os que forem criados depois.
@@ -142,6 +143,20 @@ const V_FICHAS = [
         'acessibilidade' => 'Botão “Linguagem simples” no topo. Glossário com resumo simples, definição técnica e exemplo. Tudo funciona pelo teclado. Botão de acessibilidade do portal.',
         'link' => 'https://institutoidv.org/geptec/NucleoLab/',
         'expectativas' => ['calcular a massa que resta depois de algumas meias-vidas', 'escolher a blindagem adequada para radiação alfa, beta e gama', 'explicar a fissão, a reação em cadeia e a fusão', 'descrever as etapas de uma usina nuclear'],
+    ],
+    'organica' => [
+        'descricao' => 'A Química Orgânica Interativa reúne 55 moléculas reais com funções oxigenadas, nitrogenadas, sulfuradas e mistas. O estudante gira o modelo 3D, toca nos átomos, vê a molécula sobre um cartão impresso (RA) ou em óculos (RV) e monta estruturas num construtor que confere valências, identifica as funções e dá o nome sistemático quando a estrutura segue as regras que ele conhece.',
+        'area' => 'Química',
+        'conteudos' => 'Funções oxigenadas (álcool, fenol, enol, éter, aldeído, cetona, ácido carboxílico, éster), nitrogenadas (amina, amida, nitrila, nitrocomposto, imina), sulfuradas (tiol, sulfeto, dissulfeto, sulfóxido, sulfona, ácido sulfônico) e mistas; classificação de cadeias; fórmulas; nomenclatura IUPAC; isomeria de cadeia; geometria e ângulos.',
+        'objetivos' => "Reconhecer funções oxigenadas, nitrogenadas e sulfuradas pela estrutura.\nIdentificar mais de uma função na mesma molécula.\nClassificar cadeias em aberta ou fechada, normal ou ramificada, saturada ou insaturada, homogênea ou heterogênea.\nMontar estruturas respeitando as valências de C, H, O, N e S.\nNomear compostos simples pelas regras da IUPAC.\nRelacionar a fórmula estrutural plana com a forma da molécula no espaço.",
+        'publico' => 'Ensino médio (3º ano), técnico e início do superior; professores de Química',
+        'nivel' => 'Ensino médio (3º ano), técnico e superior',
+        'tempo' => 'Uso livre; sugestão de 20 a 50 min por aula',
+        'jogadores' => 'Individual, em duplas ou com projeção para a turma',
+        'recursos' => 'Celular, tablet ou computador com internet. Opcional: cartões impressos para a RA e óculos de celular para a RV.',
+        'acessibilidade' => 'Todo modelo 3D tem estrutura 2D e descrição em texto e aceita o teclado. O 3D na tela mostra o mesmo conteúdo da RA e da RV. Botão de acessibilidade do portal.',
+        'link' => 'https://institutoidv.org/geptec/organica/',
+        'expectativas' => ['reconhecer a função orgânica pela estrutura', 'identificar duas ou mais funções na mesma molécula', 'montar uma estrutura com as valências corretas', 'dar o nome sistemático de um composto simples'],
     ],
     'probabilidade' => [
         'descricao' => 'O estudante começa com 1.000 fichas fictícias e aposta numa roleta europeia (um zero). Depois de muitos giros, vê o saldo cair e descobre por quê: o zero dá à banca uma vantagem de cerca de 2,7%. O jogo existe para desmontar a ilusão de “ganhar no azar”.',

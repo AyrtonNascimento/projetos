@@ -7,3 +7,6 @@ segredos.php
 
 # instrumentos e apêndices de pesquisa: não publicar
 publicacoes/outros/
+
+# rascunhos do Gemini: ficam só no computador
+organica/gemini-code-*

@@ -9,7 +9,7 @@ import { qrSvg } from "../../vidrariasequipamentos/js/marcador.js?v=20261217b";
 import { barraCaptura } from "../../captura.js?v=3";
 import { buscarCena, montarCena } from "./cena.js?v=20261217b";
 import { Palco } from "./palco.js?v=20261217b";
-import { PROJETOS } from "./dados.js?v=1";
+import { PROJETOS } from "./dados.js?v=2";
 
 const $ = s => document.querySelector(s), esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const API = new URL("../../api/estudio3d.php", import.meta.url).href, par = new URLSearchParams(location.search), proj = PROJETOS.find(p => p[0] === par.get("p"));
