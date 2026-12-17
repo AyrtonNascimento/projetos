@@ -1,4 +1,5 @@
 /* Fontes, privacidade e requisitos */
+import { CIENTISTAS } from "./conteudo/cientistas.js";
 export function montar(el){
   el.innerHTML = `<div class="cab"><h1>Fontes, privacidade e requisitos</h1></div><div class="painel" style="max-width:78ch">
   <h2>De onde vêm as informações</h2><ul>
@@ -11,6 +12,7 @@ export function montar(el){
     <li>Polaridade e forças entre moléculas são deduzidas da estrutura: indicam tendências, não medidas. As temperaturas e as solubilidades dos gráficos são do PubChem, arredondadas.</li>
     <li>A simulação de água com outro líquido é um modelo: a atração entre as bolinhas foi ajustada para acompanhar a solubilidade medida.</li>
     <li>Os casos do Mundo Real são situações típicas, e os rótulos são de produtos inventados.</li></ul>
+  <h2>Cientistas da Jornada do Carbono</h2><p>As falas foram escritas para a plataforma, com base na história, e não são citações. Os retratos só se movem como a câmera de um documentário: nenhum rosto foi alterado.</p><ul>${CIENTISTAS.map(c => `<li><b>${c.nome}</b> (${c.vida}). ${c.cr}</li>`).join("")}</ul>
   <h2>Como ler os nomes</h2><ul>
     <li>O <b>nome sistemático</b> segue as regras da IUPAC. O <b>nome usual</b> é o consagrado pelo uso (acetona). O <b>nome comercial</b> é de marca ou produto, e aparece identificado.</li>
     <li>O construtor nomeia cadeias abertas e compostos com um anel simples, com ramos simples. Fora disso, ele avisa que não dá o nome. Ele também não indica R/S nem E/Z.</li></ul>
@@ -21,5 +23,5 @@ export function montar(el){
     <li><b>Cartão de RA e câmera de fundo:</b> câmera, permissão e página em HTTPS.</li>
     <li><b>RA com rastreamento:</b> Android com Google Play Services para RA e Chrome. No iPhone e no iPad, Safari com AR Quick Look.</li>
     <li><b>RV:</b> celular com giroscópio e óculos do tipo Cardboard, ou visor com navegador compatível com WebXR.</li></ul>
-  <h2>Privacidade</h2><ul><li>A imagem da câmera é processada só no seu aparelho. Nada é gravado nem enviado.</li><li>Na sua conta ficam guardados a trilha escolhida, os desafios concluídos, as moléculas exploradas e, nas unidades de estudo, os passos vistos, a hipótese, as respostas e o texto da reflexão. Das investigações e do Mundo Real ficam a hipótese, as respostas e o texto que você escrever. Não escreva dados pessoais nesses textos.</li></ul></div>`;
+  <h2>Privacidade</h2><ul><li>A imagem da câmera é processada só no seu aparelho. Nada é gravado nem enviado.</li><li>Na sua conta ficam guardados a trilha escolhida, os desafios concluídos, as moléculas exploradas e, nas unidades de estudo, os passos vistos, a hipótese, as respostas e o texto da reflexão. Das investigações e do Mundo Real ficam a hipótese, as respostas e o texto que você escrever. Os pontos são calculados a partir disso; ficam guardados também o seu melhor resultado no jogo dos cientistas e quais você já ouviu. Não escreva dados pessoais nesses textos.</li></ul></div>`;
 }

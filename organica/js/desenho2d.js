@@ -84,12 +84,12 @@ export function limites(m, folga = 26){
 }
 /* SVG completo. rotulo = texto para leitor de tela. */
 export function svg2D(m, { rotulo = "", classe = "", maxEsc = 1.6, ...op } = {}){
-  const p = pecas(m, op), v = limites(m, op.modo === "condensada" ? 34 : 28);
+  const p = pecas(m, op), v = limites(m, 36);
   return `<svg xmlns="http://www.w3.org/2000/svg" class="d2 ${classe}" viewBox="${v.map(x => x.toFixed(1)).join(" ")}" style="max-width:${Math.round(v[2] * maxEsc)}px" ${rotulo ? `role="img" aria-label="${esc(rotulo)}"` : 'aria-hidden="true"'}>${p.fundo}<g ${ESTILO_LIG}>${p.ligacoes}</g><g ${ESTILO_TXT}>${p.atomos}</g></svg>`;
 }
 /* Imagem para canvas (cartões). */
 export function imagem2D(m, op = {}){
-  const v = limites(m, 28), k = 4;
+  const v = limites(m, 36), k = 4;
   const s = svg2D(m, op).replace("<svg ", `<svg width="${Math.round(v[2] * k)}" height="${Math.round(v[3] * k)}" `).replace(/style="[^"]*"/, "");
   return new Promise((ok, erro) => { const i = new Image(); i.onload = () => ok({ img: i, w: v[2], h: v[3] }); i.onerror = () => erro(new Error("não foi possível desenhar a estrutura.")); i.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(s); });
 }

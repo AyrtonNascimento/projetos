@@ -2,10 +2,10 @@
 import { $, $$, esc } from "../../geometriamolecular/js/util.js";
 import { INVESTIGACOES } from "./conteudo/investigacoes.js";
 import { UNIDADES } from "./conteudo/indice.js";
+import { invFeita as concluida } from "./xp.js";
 import { novoC, montarBlocos, des } from "./blocos.js";
 import { funcoes } from "./estrutura.js";
 
-export const concluida = r => !!(r && r.h !== undefined && r.e && (r.t || "").trim().length >= 20);
 
 export async function montar(el, ctx, [id]){
   await ctx.estruturas(); const P = ctx.progresso.dados;

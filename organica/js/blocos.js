@@ -103,7 +103,8 @@ const BLOCOS = {
 /* ---------- perguntas ----------
    {p, op:[certa, …], ex, m?: estrutura mostrada, n?: "superior"}  a primeira alternativa é a certa (a ordem é sorteada)
    {t:"est", p, op:[ids], ex}  escolher entre estruturas        {t:"achar", m, f, p?, ex}  tocar na função dentro da estrutura */
-export function pergunta(el, q, C, aoResponder, i = null){
+export function pergunta(el, q, C, resp, i = null){
+  const aoResponder = ok => { document.dispatchEvent(new CustomEvent("qo:resposta", { detail: !!ok })); resp(ok); }; // o mascote e os sons reagem
   const cab = `${i !== null ? `<p class="q-n">Questão ${i + 1}</p>` : ""}`;
   if (q.t === "achar") {
     const m = C.ctx.est(q.m), fs = funcoes(m.d2).filter(f => f.f === q.f), G = preparar(m.d2), alvo = new Set(fs.flatMap(f => f.atomos.filter(a => a === f.centro || G.el[a] !== "C"))); let fim = false;

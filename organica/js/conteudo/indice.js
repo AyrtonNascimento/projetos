@@ -45,5 +45,5 @@ export async function carregarUnidade(id){ const u = UNIDADES.find(x => x.id ===
 export function resumoUnidade(r){
   if (!r) return { passos: 0, certas: 0, total: 0, feita: false };
   const q = Object.values(r.q || {}), total = r.n || q.length;
-  return { passos: (r.p || []).length, certas: q.filter(Boolean).length, total, feita: (r.p || []).length >= 8 && q.length > 0 && q.length >= total };
+  return { passos: (r.p || []).length, certas: Math.max(+r.mel || 0, q.filter(Boolean).length), total, feita: !!r.fim || (r.p || []).length >= 8 && q.length > 0 && q.length >= total };
 }

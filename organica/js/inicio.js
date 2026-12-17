@@ -27,7 +27,7 @@ export function montar(el, ctx){
     ${fam("mix", MISTAS.map(id => ctx.molecula(id)).map(m => `<li><a href="#/molecula/${m.id}">${des(m)}<span>${esc(m.nome)}</span></a></li>`).join(""), `${CATEGORIAS.mix.frase}. São ${mix} exemplos`)}
   </div></section>
   <section class="sec"><h2>O que dá para fazer aqui</h2><ul class="ambientes">
-    <li><a href="#/aprender">Aprender</a><p>Unidades em oito passos, nas trilhas do Ensino Médio e do Ensino Superior: hipótese, conceito, 3D, dados, construção e questões comentadas.</p></li>
+    <li><a href="#/aprender">Aprender</a><p>A Jornada do Carbono: seis mundos guiados por cientistas, com unidades em oito passos, XP, estrelas e medalhas, para o Ensino Médio e o Ensino Superior.</p></li>
     <li><a href="#/investigar">Investigar</a><p>Cinco perguntas sobre mistura, ebulição, volatilidade, grupos e ramificação, com simulações e dados.</p></li>
     <li><a href="#/mundo">Química Orgânica no Mundo Real</a><p>Treze temas, da casa de farinha à usina de cana, com estudos de caso e leitura de rótulos.</p></li>
     <li><a href="#/construtor">Construir</a><p>Monte cadeias, insira grupos e cumpra oito desafios. O construtor explica os erros de valência.</p></li>
