@@ -2,7 +2,7 @@
    Confere valências, nome (pelo motor), soma de átomos da fórmula condensada e geometria; para se algo estiver errado. */
 import fs from "node:fs";
 import * as OCL from "../lib/openchemlib.js";
-import { ESTRUTURAS, CONDENSADAS, ESPECIES } from "./estruturas-spec.mjs";
+import { ESTRUTURAS, CONDENSADAS, ESPECIES, AJUSTES } from "./estruturas-spec.mjs";
 import { gerar3D, normalizar2D } from "../js/quim3d.js";
 import { preparar, verificar, funcoes, formula, cadeia, massaMolar, contagem } from "../js/estrutura.js";
 import { nomear } from "../js/nomenclatura.js";
@@ -64,6 +64,12 @@ for (const m of CAT) {
 for (const m of out) { if (m.d2.atomos.length > 9 || !m.d2.atomos.length) continue; const p = plana(m.d2); if (!todosH(p.e, m.d2)) erros.push(`${m.id}: plana sem todos os H`); if (p.min > 0.4) planas[m.id] = p.e; else avisos.push(`${m.id}: plana com átomos próximos (${p.min.toFixed(2)})`); }
 for (const id of Object.keys(CONDENSADAS)) if (!CAT.some(m => m.id === id)) erros.push(`${id}: condensada sem molécula`);
 const especies = Object.fromEntries(Object.entries(ESPECIES).map(([k, sm]) => { const e = ler(OCL.Molecule.fromSmiles(sm)); return [k, e.ligacoes.length ? normalizar2D(e) : { atomos: e.atomos.map(a => ({ ...a, x: 0, y: 0 })), ligacoes: [] }]; }));
+for (const [k, j] of Object.entries(AJUSTES)) {
+  const e = especies[k], antes = formula(e);
+  if (j.xy) j.xy.forEach(([x, y], i) => Object.assign(e.atomos[i], { x, y })); if (j.espelho) e.atomos.forEach(a => { a.x = -a.x; });
+  if (j.h) { e.atomos.push({ el: "H", x: j.h.x, y: j.h.y, n: j.h.n }); e.ligacoes.push({ a: e.atomos.findIndex(a => a.n === j.h.de), b: e.atomos.length - 1, ordem: 1 }); }
+  if (formula(e) !== antes) erros.push(`espécie ${k}: o ajuste mudou a fórmula`);
+}
 if (avisos.length) console.log(avisos.join("\n"));
 if (erros.length) { console.error(erros.join("\n")); process.exit(1); }
 fs.writeFileSync(aqui("../dados/estruturas.json"), JSON.stringify({ estruturas: out, condensadas: CONDENSADAS, planas, especies }, (k, v) => typeof v === "number" ? +v.toFixed(3) : v));

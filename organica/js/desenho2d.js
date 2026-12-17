@@ -5,7 +5,7 @@
 import { preparar, aneis, FUNCOES } from "./estrutura.js";
 
 export const COR_CAT = { ox: "#c2312b", n: "#2553c4", s: "#8a6100", mix: "#6a3d9a" };
-export const COR_EL = { C: "#1b2126", H: "#5d6870", O: "#c2312b", N: "#2553c4", S: "#8a6100" };
+export const COR_EL = { C: "#1b2126", H: "#5d6870", O: "#c2312b", N: "#2553c4", S: "#8a6100", Br: "#7a3412" };
 const SUB = "₀₁₂₃₄₅₆₇₈₉", U = 40, TAM = 17; // px por ligação, corpo da letra
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
@@ -59,6 +59,11 @@ export function pecas(m, { modo = "linha", destaque = [], numeros = null, comH =
       const aDir = q && !hs && G.viz[i].length === 1 && X(G.viz[i][0].j) - x > 20; // a ligação sai para a direita: a carga vai à esquerda, para não ficar coberta
       if (aDir) g += T(x - w, y - 3, q, "end", ' font-size="13"'); else if (q) g += T(x + w + (hs && onde === "d" ? (h > 1 ? 19 : 12) : 0), y - 3, q, "start", ' font-size="13"');
       txt.push(`<g class="d2-at" fill="${cor}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="10" fill="${opaco}" stroke="none" class="d2-furo"/>${g}</g>`);
+    }
+    else if (G.q[i]) { // carbono com carga: o sinal fica no maior espaço entre as ligações
+      const an = G.viz[i].map(v => Math.atan2(Y(v.j) - y, X(v.j) - x)).sort((a, b) => a - b); let dir = 0, vao = -1;
+      an.forEach((a, k) => { const b = k + 1 < an.length ? an[k + 1] : an[0] + 2 * Math.PI; if (b - a > vao - 0.01) { vao = b - a; dir = (a + b) / 2; } });
+      txt.push(`<text x="${(x + Math.cos(dir) * 14).toFixed(1)}" y="${(y + Math.sin(dir) * 14 + 6).toFixed(1)}" text-anchor="middle" font-size="18" font-weight="700" fill="#c2312b">${G.q[i] > 0 ? "+" : "−"}</text>`);
     }
     if (numeros && numeros[i]) { // número do carbono, do lado livre
       const an = G.viz[i].map(v => Math.atan2(Y(v.j) - y, X(v.j) - x)).sort((a, b) => a - b); let dir = -Math.PI / 2, vao = -1;

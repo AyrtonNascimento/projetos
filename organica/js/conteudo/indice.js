@@ -36,7 +36,7 @@ const TODAS = [
   U("apr", "espectro", "Espectroscopia", "acido-benzoico", "Infravermelho, RMN e massas para identificar estruturas", S), U("apr", "sintese", "Estrutura, propriedade e síntese", "paracetamol", "Planejar uma molécula e uma rota", S)
 ];
 /* módulos com o texto pronto; os demais entram quando forem escritos */
-const PRONTOS = ["fund", "ox", "n", "s"];
+const PRONTOS = ["fund", "ox", "n", "s", "mix", "apr"];
 export const UNIDADES = TODAS.filter(u => PRONTOS.includes(u.mod));
 export const daTrilha = t => UNIDADES.filter(u => !u.n || u.n === t);
 const ARQ = { fund: "fundamentos", ox: "oxigenadas", n: "nitrogenadas", s: "sulfuradas", mix: "mistas", apr: "aprofundamento" };

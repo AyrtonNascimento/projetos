@@ -134,7 +134,15 @@ export const CONDENSADAS = {
 /* Espécies dos mecanismos (cargas e bromo são permitidos só aqui). [C:2] numera o átomo, para as setas saberem de onde sair e aonde chegar. */
 export const ESPECIES = {
   hidroxido: "[OH-:1]", bromoetano: "C[CH2:2][Br:3]", etanol: "C[CH2:2][OH:1]", brometo: "[Br-:3]",
-  tbuBr: "C[C:2](C)(C)[Br:3]", tbuMais: "C[C+:2](C)C", agua: "[OH2:1]", tbuOH2: "C[C:2](C)(C)[O+:1]([H:5])[H]", agua2: "[OH2:4]", tbuOH: "C[C:2](C)(C)[OH:1]", hidronio: "[OH3+:4]",
+  tbuBr: "C[C:2](C)(C)[Br:3]", tbuMais: "C[C+:2](C)C", agua: "[OH2:1]", tbuOH2: "C[C:2](C)(C)[OH2+:1]", agua2: "[OH2:4]", tbuOH: "C[C:2](C)(C)[OH:1]", hidronio: "[OH3+:4]",
   metoxido: "C[O-:1]", ester: "CC[C:2](=[O:3])[O:4]CC", tetraedrico: "CC[C:2]([O-:3])([O:1]C)[O:4]CC", esterMetilico: "CC[C:2](=[O:3])[O:1]C", etoxido: "CC[O-:4]",
-  nitronio: "O=[N+:1]=[O:2]", benzeno: "[CH:3]1=[CH:4]C=CC=C1", arenio: "O=[N+:1]([O-:2])[C:3]1([H:5])C=CC=C[CH+:6]1", nitrobenzeno: "O=[N+:1]([O-:2])c1ccccc1"
+  nitronio: "O=[N+:1]=[O:2]", benzeno: "[CH:3]1=[CH:4]C=CC=C1", arenio: "O=[N+:1]([O-:2])[CH:3]1C=CC=C[CH+:6]1", nitrobenzeno: "O=[N+:1]([O-:2])c1ccccc1"
+};
+
+/* Ajustes de desenho das espécies: espelho (esquerda-direita), posições fixas e H que aparece nas setas.
+   Na SN2 a orientação ensina: o ataque vem do lado oposto ao do grupo que sai. */
+export const AJUSTES = {
+  bromoetano: { xy: [[-0.5, 0.866], [0, 0], [1, 0]] }, etanol: { xy: [[0.5, 0.866], [0, 0], [-1, 0]] },
+  tbuOH2: { espelho: true, h: { n: 5, de: 1, x: 0.866, y: 1.4 } }, metoxido: { espelho: true }, ester: { espelho: true }, tetraedrico: { espelho: true }, esterMetilico: { espelho: true }, benzeno: { espelho: true },
+  arenio: { h: { n: 5, de: 3, x: 0.85, y: 0.7 } }
 };
