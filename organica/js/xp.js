@@ -3,8 +3,8 @@ import { UNIDADES, MODULOS, TRILHAS, resumoUnidade } from "./conteudo/indice.js"
 
 /* cada nível acrescenta um carbono à cadeia do estudante */
 export const NIVEIS = [["Metano", 0], ["Etano", 100], ["Propano", 250], ["Butano", 500], ["Pentano", 900], ["Hexano", 1400], ["Heptano", 2000], ["Octano", 2800], ["Nonano", 3800], ["Decano", 5000]];
-export const PONTOS = { passo: 5, hip: 5, certa: 10, ativ: 10, refl: 15, desafio: 20, inv: 60, tema: 40, vista: 2, quem: 5, sab: 5 };
-export const ROTULO = { passo: "passo da unidade", hip: "hipótese registrada", certa: "resposta certa", ativ: "atividade concluída", refl: "reflexão escrita", desafio: "desafio do construtor", inv: "investigação concluída", tema: "tema do Mundo Real", vista: "molécula explorada", quem: "jogo Quem fez isso?", sab: "cientista ouvido" };
+export const PONTOS = { passo: 5, hip: 5, certa: 10, ativ: 10, refl: 15, desafio: 20, inv: 60, tema: 40, vista: 2, quem: 5, sab: 5, aula: 5, aulaCerta: 10 };
+export const ROTULO = { passo: "passo da unidade", hip: "hipótese registrada", certa: "resposta certa", ativ: "atividade concluída", refl: "reflexão escrita", desafio: "desafio do construtor", inv: "investigação concluída", tema: "tema do Mundo Real", vista: "molécula explorada", quem: "jogo Quem fez isso?", sab: "cientista ouvido", aula: "aula ao vivo" };
 
 const escrito = r => !!(r && (r.t || "").trim().length >= 20), vals = o => Object.values(o || {}).filter(x => x && typeof x === "object");
 export const invFeita = r => !!(r && r.h !== undefined && r.e && escrito(r)), temaFeito = r => !!(r && r.c !== undefined && escrito(r));
@@ -21,6 +21,7 @@ export function xp(P){
   const s = {}; vals(P.unidades).forEach(r => Object.entries(xpUnidade(r)).forEach(([k, v]) => { s[k] = (s[k] || 0) + v; }));
   s.desafio = (P.desafios || []).length * PONTOS.desafio; s.inv = vals(P.investigacoes).filter(invFeita).length * PONTOS.inv; s.tema = vals(P.mundo).filter(temaFeito).length * PONTOS.tema;
   s.vista = (P.vistas || []).length * PONTOS.vista; s.quem = Math.min(8, +P.quem || 0) * PONTOS.quem; s.sab = (P.sab || []).length * PONTOS.sab;
+  s.aula = vals(P.salas).reduce((t, r) => t + Math.min(20, +r.r || 0) * PONTOS.aula + Math.min(20, +r.c || 0) * PONTOS.aulaCerta, 0); // até 20 atividades por aula
   return { total: soma(s), partes: s };
 }
 export function nivel(total){
@@ -38,7 +39,7 @@ export function medalhas(P){
   const M = (id, t, d, v, n) => ({ id, t, d, v: Math.min(v, n), n, ok: v >= n });
   return [M("primeira", "Primeira ligação", "Concluir uma unidade", us.filter(r => resumoUnidade(r).feita).length, 1), M("hipoteses", "Mente curiosa", "Registrar 10 hipóteses", hip, 10), M("estrelas", "Constelação", "Ganhar 3 estrelas em 5 unidades", est3, 5),
     M("arquiteto", "Arquitetura molecular", "Concluir 5 desafios no construtor", (P.desafios || []).length, 5), M("investiga", "Investigação completa", "Concluir as 5 investigações", vals(P.investigacoes).filter(invFeita).length, 5), M("mundo", "Olhar no mundo", "Concluir 5 temas do Mundo Real", vals(P.mundo).filter(temaFeito).length, 5),
-    M("escuta", "Boa companhia", "Ouvir ou ler os 10 cientistas", (P.sab || []).length, 10), M("colecao", "Coleção", "Explorar 20 moléculas", (P.vistas || []).length, 20)];
+    M("escuta", "Boa companhia", "Ouvir ou ler os 10 cientistas", (P.sab || []).length, 10), M("colecao", "Coleção", "Explorar 20 moléculas", (P.vistas || []).length, 20), M("equipe", "Boa equipe", "Participar de 3 aulas ao vivo", vals(P.salas).filter(r => r.r).length, 3)];
 }
 /* carimbo do mundo: todas as unidades da trilha concluídas */
 export const mundos = P => MODULOS.map(m => { const us = UNIDADES.filter(u => u.mod === m.id && (P.trilha === "superior" || u.n !== "superior")); return { ...m, us, feitas: us.filter(u => feita(P, u.id)).length }; }).filter(m => m.us.length);

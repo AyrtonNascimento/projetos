@@ -47,15 +47,16 @@ export function conferir(d, m){
 
 let guardada = null; // a estrutura continua na lousa ao trocar de página
 
-export async function montar(el, ctx, [id, un]){
-  let m = guardada || { atomos: [], ligacoes: [] }, hist = [], fut = [], elem = "C", ordem = 1, modo = "ligar", grupo = null, nome = null, dest = null, desafio = null, vista = [-200, -140, 400, 280], visor = null, carregando = false, foraDoAr = false;
+/* emb = construtor dentro da aula ao vivo: { m, aoMudar(m) }. Sem cabeçalho nem lista de desafios; devolve também definir(m) e atual() */
+export async function montar(el, ctx, [id, un], emb = null){
+  let m = emb ? copia(emb.m) : guardada || { atomos: [], ligacoes: [] }, hist = [], fut = [], elem = "C", ordem = 1, modo = "ligar", grupo = null, nome = null, dest = null, desafio = null, vista = [-200, -140, 400, 280], visor = null, carregando = false, foraDoAr = false;
   if (id && ctx.D.porId.has(id)) m = copia(ctx.D.porId.get(id).d2);
   // #/construtor/u/<unidade>: abre já no desafio da unidade de estudo
   const info = id === "u" ? UNIDADES.find(u => u.id === un) : null, dU = info && (await carregarUnidade(un)).desafio;
   if (dU) { await ctx.estruturas(); desafio = { ...dU, id: "u-" + un, volta: `#/unidade/${un}/5`, ini: dU.ini && (() => copia(ctx.est(dU.ini).d2)) }; m = desafio.ini ? desafio.ini() : { atomos: [], ligacoes: [] }; }
   const tem3D = suporta3D();
   const bt = (d, v, t, tit, cls = "") => `<button type="button" class="ferr ${cls}" data-${d}="${v}" title="${esc(tit)}" aria-label="${esc(tit)}">${t}</button>`;
-  el.innerHTML = `<div class="cab"><h1>Construtor</h1><p>Escolha um elemento e toque na lousa. Depois, toque em um átomo para ligar outro a ele, ou arraste de um átomo até outro. Os hidrogênios que faltam entram sozinhos.</p></div>
+  el.innerHTML = `${emb ? "" : `<div class="cab"><h1>Construtor</h1><p>Escolha um elemento e toque na lousa. Depois, toque em um átomo para ligar outro a ele, ou arraste de um átomo até outro. Os hidrogênios que faltam entram sozinhos.</p></div>`}
   <div class="ct"><div>
     <div class="ct-barra" role="group" aria-label="Elemento"><span class="rot">Elemento</span>${["C", "H", "O", "N", "S"].map(e => bt("el", e, e, NOME_EL[e][0].toUpperCase() + NOME_EL[e].slice(1), "el el-" + e)).join("")}
       ${bt("or", 1, "Simples", "Ligação simples")}${bt("or", 2, "Dupla", "Ligação dupla")}${bt("or", 3, "Tripla", "Ligação tripla")}</div>
@@ -66,17 +67,18 @@ export async function montar(el, ctx, [id, un]){
     <p class="dica" id="ctD" role="status" style="margin:8px 0 12px"></p>
     <div class="ct-barra" role="group" aria-label="Grupos"><span class="rot">Grupos</span>${Object.entries(GRUPOS).map(([k, g]) => bt("gr", k, g[0], g[1])).join("")}</div>
     <div class="ct-barra" role="group" aria-label="Cadeias prontas"><span class="rot">Começar</span><label class="sr" for="ctN">Número de carbonos da cadeia</label><select id="ctN" class="ferr">${[2, 3, 4, 5, 6, 7, 8].map(n => `<option value="${n}" ${n === 4 ? "selected" : ""}>${n} carbonos</option>`).join("")}</select><button type="button" class="ferr" data-ini="cadeia">Cadeia normal</button><button type="button" class="ferr" data-ini="benzeno">Benzeno</button><button type="button" class="ferr" data-ini="ciclo">Cicloexano</button></div>
-    <section class="painel" id="ct3" style="margin-top:16px" hidden><h2 style="margin-bottom:10px">Modelo 3D da sua molécula</h2><div class="palco" id="ctPal"><div class="visor" id="ctVis"></div></div>${controles()}<p class="linha"><a class="btn" href="#/ra/minha">Ver em RA</a><a class="btn" href="#/rv/minha">Ver em RV</a></p></section>
+    <section class="painel" id="ct3" style="margin-top:16px" hidden><h2 style="margin-bottom:10px">Modelo 3D da sua molécula</h2><div class="palco" id="ctPal"><div class="visor" id="ctVis"></div></div>${controles()}${emb ? "" : `<p class="linha"><a class="btn" href="#/ra/minha">Ver em RA</a><a class="btn" href="#/rv/minha">Ver em RV</a></p>`}</section>
   </div>
   <div class="lado">
     <section class="painel" aria-live="polite"><h2>Conferência</h2><div id="ctC"></div><dl class="dados" id="ctF"></dl><p class="linha" style="margin:14px 0 0"><button type="button" class="btn pri" id="ctB3">Ver em 3D</button><button type="button" class="btn" id="ctBN">Pedir o nome</button></p></section>
     <section class="painel" id="ctNp" aria-live="polite" hidden><h2>Nome</h2><div id="ctNt"></div></section>
-    <section class="painel"><h2>Desafios</h2><div id="ctX"></div></section>
+    ${emb ? "" : `<section class="painel"><h2>Desafios</h2><div id="ctX"></div></section>`}
   </div></div>`;
 
   const S = $("#ctS"), valido = () => m.atomos.length > 0 && !verificar(m).some(e => e.nivel === "erro");
   const mudar = f => { const antes = copia(m); if (f() === false) { m = antes; return; } hist.push(antes); if (hist.length > 80) hist.shift(); fut = []; depois(); };
-  const depois = () => { nome = null; dest = null; guardada = m; ctx.minha = null; $("#ct3").hidden = true; $("#ctNp").hidden = true; seguir(); desenhar(); painel(); };
+  const guardar = () => { if (emb) emb.aoMudar(copia(m)); else guardada = m; };
+  const depois = () => { nome = null; dest = null; guardar(); ctx.minha = null; $("#ct3").hidden = true; $("#ctNp").hidden = true; seguir(); desenhar(); painel(); };
   const seguir = () => { const b = limites(m, 24); if (b[0] < vista[0] || b[1] < vista[1] || b[0] + b[2] > vista[0] + vista[2] || b[1] + b[3] > vista[1] + vista[3]) enquadrar(); }; // a molécula nunca cresce para fora da lousa
 
   /* ---------- geometria do desenho ---------- */
@@ -214,7 +216,7 @@ export async function montar(el, ctx, [id, un]){
     if (e.type === "pointercancel") { if (q.base) m = q.base; desenhar(); return; }
     const [x, y] = px(e);
     if (q.mov) {
-      if (modo === "mover" && q.base) { hist.push(q.base); fut = []; guardada = m; desenhar(); }
+      if (modo === "mover" && q.base) { hist.push(q.base); fut = []; guardar(); desenhar(); }
       else if (modo === "ligar" && q.a !== null) {
         const o = perto(x, y, 0.42);
         if (o === q.a) desenhar();
@@ -287,12 +289,13 @@ export async function montar(el, ctx, [id, un]){
     desenhar();
     try { // a molécula está no catálogo?
       const OCL = await quim(); if (foraDoAr || base !== m) return; const c = idcode(OCL, m), x = ctx.D.moleculas.find(y => y.idcode === c);
-      if (x) t.insertAdjacentHTML("beforeend", `<p style="margin:12px 0 0">${nome.ok ? "Você montou" : `Esta molécula está no catálogo. O nome sistemático dela é <b>${esc(x.iupac)}</b>:`} <a href="#/molecula/${x.id}"><b>${esc(x.nome)}</b></a>.</p>`);
+      if (x) t.insertAdjacentHTML("beforeend", `<p style="margin:12px 0 0">${nome.ok ? "Você montou" : `Esta molécula está no catálogo. O nome sistemático dela é <b>${esc(x.iupac)}</b>:`} <a href="#/molecula/${x.id}" ${emb ? `target="_blank"` : ""}><b>${esc(x.nome)}</b></a>.</p>`);
     } catch (e) { /* sem a biblioteca, o nome continua valendo */ }
   };
 
   /* ---------- desafios ---------- */
   function desafios(res = null){
+    if (emb) return;
     const X = $("#ctX"), feitos = ctx.progresso.dados.desafios.filter(d => !d.startsWith("u-"));
     if (!desafio) {
       X.innerHTML = `<p class="dica">${feitos.length} de ${DESAFIOS.length} concluídos.</p><ul class="desafios">${DESAFIOS.map(d => `<li><button type="button" data-d="${d.id}"><span>${d.t}</span>${feitos.includes(d.id) ? `<span class="fez">Concluído</span>` : ""}</button></li>`).join("")}</ul>`;
@@ -310,5 +313,5 @@ export async function montar(el, ctx, [id, un]){
 
   enquadrar(); desenhar(); painel(); desafios();
   const ro = new ResizeObserver(() => { enquadrar(); desenhar(); }); ro.observe(S);
-  return { desmontar(){ foraDoAr = true; ro.disconnect(); document.removeEventListener("keydown", tecla); document.removeEventListener("qo:progresso", aoProg); if (visor) visor.destruir(); } };
+  return { atual: () => copia(m), definir(x){ m = copia(x); hist = []; fut = []; nome = dest = null; $("#ct3").hidden = $("#ctNp").hidden = true; seguir(); desenhar(); painel(); }, desmontar(){ foraDoAr = true; ro.disconnect(); document.removeEventListener("keydown", tecla); document.removeEventListener("qo:progresso", aoProg); if (visor) visor.destruir(); } };
 }

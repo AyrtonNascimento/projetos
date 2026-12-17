@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/organica.css?v=6">
+<link rel="stylesheet" href="css/organica.css?v=7">
 <script type="importmap">
 { "imports": { "three": "../geometriamolecular/vendor/three/three.module.min.js" } }
 </script>
@@ -33,6 +33,8 @@
     <a href="#/mundo" data-r="mundo">Mundo Real</a>
     <a href="#/moleculas" data-r="moleculas molecula comparar">Moléculas</a>
     <a href="#/construtor" data-r="construtor">Construtor</a>
+    <a href="#/turmas" data-r="turmas">Turmas</a>
+    <a href="#/aovivo" data-r="aovivo">Ao vivo</a>
     <a href="#/ra" data-r="ra" aria-label="RA: Realidade Aumentada" title="Realidade Aumentada">RA</a>
     <a href="#/rv" data-r="rv" aria-label="RV: Realidade Virtual" title="Realidade Virtual">RV</a>
     <a href="#/cartoes" data-r="cartoes">Cartões</a>
@@ -68,6 +70,7 @@ GEPTEC.init({
       { t: "Investigar e Mundo Real", html: "<ul><li>Em Investigar, você dá uma hipótese, faz os testes, julga o que os dados mostram e escreve a conclusão.</li><li>Em Mundo Real, há treze temas com estudo de caso e uma investigação para fazer em casa, na escola ou na comunidade.</li></ul>" },
       { t: "Moléculas", html: "<ul><li>Procure por função, nome, fórmula, nível ou aplicação.</li><li>Na página de cada molécula, gire o modelo 3D e toque em um átomo ou em uma ligação para ler a explicação.</li><li>Compare de duas a quatro moléculas lado a lado.</li></ul>" },
       { t: "Construtor", html: "<ul><li>Ligue átomos e grupos. O construtor confere as valências e mostra a fórmula, a cadeia e as funções.</li><li>Peça o nome quando quiser. Se a estrutura sair das regras que ele conhece, ele avisa em vez de inventar.</li></ul>" },
+      { t: "Turmas e aula ao vivo", html: "<ul><li>Entre na turma com o código de seis letras para receber tarefas. Quem dá a aula vê os seus passos e acertos, nunca o texto das suas reflexões.</li><li>Na aula ao vivo, você responde, monta moléculas com o grupo e usa o quadro. O botão 🚪 Sair funciona a qualquer momento, e o código serve para voltar.</li></ul>" },
       { t: "Realidade Aumentada e Virtual", html: "<ul><li>Cada molécula tem um cartão com marcador. Aponte a câmera e o modelo aparece sobre o papel.</li><li>Sem câmera ou sem óculos, o 3D na tela mostra o mesmo conteúdo.</li></ul>" },
       { t: "Acessibilidade", html: "<ul><li>Botão ♿: tamanho da letra, contraste, leitura em voz alta, Libras e menos movimento.</li><li>Todo modelo 3D tem fórmula 2D e descrição em texto, e aceita o teclado.</li></ul>" }
     ],
@@ -86,6 +89,6 @@ GEPTEC.init({
   stats: () => window.QO_STATS ? window.QO_STATS() : []
 });
 </script>
-<script type="module" src="js/app.js?v=5"></script>
+<script type="module" src="js/app.js?v=6"></script>
 </body>
 </html>

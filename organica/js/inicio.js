@@ -21,6 +21,8 @@ const AREAS = [
   ["construtor", "Construtor", "Monte cadeias, insira grupos e cumpra oito desafios. Ele explica os erros de valência.", "ox", "M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7ZM12 8.5V3M12 15.5V21M8.5 12H3M15.5 12H21"],
   ["moleculas", "Moléculas", "Filtre por função, fórmula, nível, dificuldade ou aplicação, e abra o modelo 3D.", "mix", "M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9ZM12 7l4.3 2.5"],
   ["comparar", "Comparar", "De duas a quatro moléculas lado a lado, com forças, temperaturas e reações típicas.", "fund", "M4 20V10M10 20V4M16 20v-8M21 20H2"],
+  ["aovivo", "Aula ao vivo", "Entre com o código da aula: perguntas, enquetes, quadro e moléculas montadas em grupo.", "apr", "M4 5h16v11H4ZM9 20h6M12 16v4M10 8.5v4l3.5-2Z"],
+  ["turmas", "Turmas", "Entre na turma, veja as tarefas e o que já fez. Professor: crie turmas e acompanhe cada estudante.", "ox", "M8.5 5a3 3 0 1 0 0 6 3 3 0 0 0 0-6ZM3 19c0-3 2.500-5 5.500-5s5.500 2 5.500 5M16 6a2.500 2.500 0 1 1 0 5M17 14c2.500.3 4 2 4 4.500"],
   ["ra", "Realidade Aumentada", "A molécula sobre a mesa, com cartão impresso, rastreamento ou câmera de fundo.", "n", "M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M12 8l3.5 2v4L12 16l-3.5-2v-4Z"],
   ["rv", "Realidade Virtual", "Entre na molécula com óculos de celular, visor com navegador ou tela inteira.", "mix", "M3 7h18v10h-6l-3-3-3 3H3ZM7.5 11.5h.01M16.5 11.5h.01"],
   ["cartoes", "Cartões", "QR Code e marcador de RA em PDF, PNG ou folha A4, com o nome da turma.", "s", "M4 4h6v6H4ZM14 4h6v6h-6ZM4 14h6v6H4ZM14 14h2v2h-2ZM18 18h2v2h-2Z"]

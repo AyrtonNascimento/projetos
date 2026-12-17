@@ -13,7 +13,7 @@
   <h1>Ecossistema GEPTEC de Jogos e Laboratórios Virtuais para o Ensino de Ciências</h1>
   <p class="capa-sub">Site do grupo, 9 jogos e laboratórios digitais, camada comum de conta, acessibilidade e autoavaliação, área do administrador e infraestrutura</p>
   <div class="capa-meta">
-    <div><b>Versão</b>1.37</div><div><b>Data</b>17/12/2026</div><div><b>Responsável</b>Coordenação do GEPTEC (líder do grupo)</div><div><b>Acesso</b>Restrito ao administrador</div>
+    <div><b>Versão</b>1.38</div><div><b>Data</b>17/12/2026</div><div><b>Responsável</b>Coordenação do GEPTEC (líder do grupo)</div><div><b>Acesso</b>Restrito ao administrador</div>
   </div>
   <div class="selos-g"><span class="lp l1">Linha 1 – Tecnologias Educacionais e Jogos</span><span class="lp l2">Linha 2 – Cultura Maker e Fabricação Digital</span><span class="lp l3">Linha 3 – Experimentação Científica e Tecnológica</span><span class="lp l4">Linha 4 – Recursos Didáticos e Inovação Pedagógica</span></div>
   <p class="nota">Este documento descreve o que está implementado no código em 11/12/2026. Quando algo é proposta ou estimativa de design, isso está escrito no próprio trecho.</p>
@@ -51,6 +51,7 @@
     <tr><td>1.11</td><td>16/12/2026</td><td>Erro 1226, causa principal corrigida: a cada resposta de um aluno, <b>todos</b> os participantes da sala abriam o banco. Agora <code>api/_sala_rapida.php</code> guarda os dados da sala num arquivo temporário fora do site e só um pedido por mudança vai ao MySQL. Também: conexão persistente em <code>api/_base.php</code> e no APROVAÊ; contador de acessos com fila em arquivo (grava em lote, no máximo 1 vez por minuto); fotos e textos editáveis com cópia em arquivo (a última cópia vale se o banco cair); progresso dos alunos enviado em intervalos maiores; painel do administrador atualiza a cada 30 s. O erro passa a dizer qual limite estourou, e <code>api/saude.php</code> mostra quantas conexões novas, reaproveitadas e recusadas houve por hora (só números).</td></tr>
     <tr><td>1.12</td><td>16/12/2026</td><td><b>GEPTEC Valida</b> (Linhas 1 e 4): página central <code>geptec/validacao.html</code> e aba <b>Validação dos Produtos Educacionais</b> no LABQUIM, projeto piloto. Coletas com formulários, parecer ético obrigatório, estatística no navegador, E-GameFlow e ZIF, relatórios, divulgação e evidências. Os outros projetos entram depois, pela lista <code>V_LIBERADOS</code> em <code>api/_valida.php</code>. Detalhes na seção 12.</td></tr>
     <tr><td>1.13</td><td>16/12/2026</td><td><b>GEPTEC Valida nos outros sete projetos</b> (Roleta Pauling, Aura Orgânica, GeoMol Quest, Dados Pauling, Farm Atômico, NUCLEO LAB e Roleta da Probabilidade): aba própria, dados separados e ficha técnica inicial tirada do GDD de cada um. Projeto novo que usa <code>auth.js</code> ganha a aba e o registro sozinho. Aviso no construtor quando o produto não é de Química e o instrumento fala de Química.</td></tr>
+    <tr><td>1.38</td><td>17/12/2026</td><td><b>OrganiLab 3D 1.11</b> (Linhas 1, 3 e 4). Etapa 4: aula ao vivo com código (moléculas em 3D, perguntas, enquetes, construção em grupo, quadro, chat, relatório) e turmas com tarefas e acompanhamento. Onze tabelas <code>organica_*</code> e duas APIs novas.</td></tr>
     <tr><td>1.37</td><td>17/12/2026</td><td><b>OrganiLab 3D 1.10</b> (Linhas 1, 3 e 4). Todas as abas no formato da Jornada do Carbono, com mascote, XP e cientistas; Início refeito.</td></tr>
     <tr><td>1.36</td><td>17/12/2026</td><td><b>OrganiLab 3D 1.9</b> (Linhas 1, 3 e 4). A área Aprender vira a Jornada do Carbono, no perfil do Farm Atômico: XP, níveis, estrelas, medalhas, mascote 3D, dez cientistas e jogo.</td></tr>
     <tr><td>1.35</td><td>17/12/2026</td><td><b>OrganiLab 3D, etapa 2 concluída</b> (Linhas 1, 3 e 4). Cinco investigações com simulações, 13 temas de Química Orgânica no Mundo Real e comparação de até quatro moléculas.</td></tr>
@@ -165,7 +166,7 @@
       <rect x="690" y="20" width="250" height="320" rx="14" class="bx y"/><text x="815" y="48" text-anchor="middle" class="tb">🧩 Camada comum</text>
       <text x="815" y="80" text-anchor="middle" class="ts">auth.js – conta e login</text><text x="815" y="106" text-anchor="middle" class="ts">acessibilidade.js – ♿</text><text x="815" y="132" text-anchor="middle" class="ts">geptec-kit.js – faixa,</text><text x="815" y="150" text-anchor="middle" class="ts">regras e autoavaliação</text><text x="815" y="176" text-anchor="middle" class="ts">contador.js – acessos</text><text x="815" y="202" text-anchor="middle" class="ts">compartilhar.js – redes</text><text x="815" y="228" text-anchor="middle" class="ts">graficos.js – Chart.js</text><text x="815" y="246" text-anchor="middle" class="ts">acessível</text>
       <rect x="180" y="390" width="600" height="56" rx="14" fill="#0d3b66"/><text x="480" y="424" text-anchor="middle" class="tb" fill="#fff">🔌 API em PHP 8 – pasta api/ (32 arquivos)</text>
-      <rect x="300" y="468" width="360" height="44" rx="12" fill="#1f8a3b"/><text x="480" y="496" text-anchor="middle" class="tb" fill="#fff">🗄️ MySQL / MariaDB – 98 tabelas</text>
+      <rect x="300" y="468" width="360" height="44" rx="12" fill="#1f8a3b"/><text x="480" y="496" text-anchor="middle" class="tb" fill="#fff">🗄️ MySQL / MariaDB – 109 tabelas</text>
       <path d="M145 340 V 380 H 300 V 390" class="ar"/><path d="M480 340 V 390" class="ar"/><path d="M815 340 V 380 H 660 V 390" class="ar"/><path d="M145 160 V 175 " class="ar"/>
       <path d="M270 90 H 330" class="ar"/><path d="M630 180 H 690" class="ar" style="marker-start:url(#seta)"/>
       <path d="M480 446 V 468" class="ar" style="marker-start:url(#seta)"/>
@@ -318,8 +319,8 @@
     <tr><td>Editor ↔ <code>geptec-conteudo.php</code>, <code>geptec-foto.php</code></td><td>Administrador ao site</td><td>Conteúdo salvo como JSON na tabela <code>site_conteudo</code>; fotos na <code>site_fotos</code></td></tr>
     <tr><td>Painel ↔ <code>admin-dados.php</code>, <code>admin-senha.php</code></td><td>Administrador aos dados</td><td>Consulta a cada 10 s; só com conta admin</td></tr>
     <tr><td>Painéis por projeto ↔ <code>admin-projetos.php</code></td><td>Administrador aos dados de cada projeto</td><td>Ao abrir / Atualizar; filtro de período; só com conta admin</td></tr>
-    <tr><td>Salas ↔ <code>aura.php</code>, <code>labquim.php</code>, <code>geomol-sala.php</code>, <code>farm-sala.php</code></td><td>Host e alunos</td><td>Consulta a cada ~1,5 s com número de versão; o servidor só manda dados quando algo muda</td></tr>
-    <tr><td><code>farm.php</code>, <code>geomol.php</code>, <code>nucleo.php</code></td><td>Jogos completos</td><td>Perfil, XP, turmas, atividades, painel do professor, aprovação de professores</td></tr>
+    <tr><td>Salas ↔ <code>aura.php</code>, <code>labquim.php</code>, <code>geomol-sala.php</code>, <code>farm-sala.php</code>, <code>organica-sala.php</code></td><td>Host e alunos</td><td>Consulta a cada ~1,5 s com número de versão; o servidor só manda dados quando algo muda</td></tr>
+    <tr><td><code>farm.php</code>, <code>geomol.php</code>, <code>nucleo.php</code>, <code>organica.php</code></td><td>Jogos completos</td><td>Perfil, XP, turmas, atividades, painel do professor, aprovação de professores</td></tr>
     <tr><td><code>instituicoes.php</code></td><td>Cadastro (pessoa e instituição)</td><td>Lista de instituições e campi (arquivos CSV em <code>api/dados/</code>)</td></tr>
     <tr><td><code>inscricao-linhas.php</code></td><td>Formulário de linhas</td><td>Interesse de novos pesquisadores, com consentimento</td></tr>
     <tr><td><code>senha-esqueci.php</code> / <code>senha-redefinir.php</code></td><td>Recuperação de senha</td><td>Código por e-mail (só o hash é guardado), com validade</td></tr>
@@ -332,7 +333,7 @@
   <div class="grid2">
     <div class="ch"><canvas data-graf="tabelas" aria-label="Tabelas por módulo"></canvas></div>
     <div>
-      <p>São <b>98 tabelas</b>, criadas automaticamente na primeira chamada de cada módulo (<code>CREATE TABLE IF NOT EXISTS</code>). Não é preciso rodar script de instalação. Codificação <code>utf8mb4</code> (acentos e emojis) e motor InnoDB (chaves estrangeiras).</p>
+      <p>São <b>109 tabelas</b>, criadas automaticamente na primeira chamada de cada módulo (<code>CREATE TABLE IF NOT EXISTS</code>). Não é preciso rodar script de instalação. Codificação <code>utf8mb4</code> (acentos e emojis) e motor InnoDB (chaves estrangeiras).</p>
       <p>Toda tabela de jogo liga-se à tabela <code>usuarios</code>: <b>uma pessoa, uma conta, todos os jogos</b>.</p>
     </div>
   </div>
@@ -354,7 +355,7 @@
     </svg>
     <figcaption>Figura 5 – Todas as tabelas de jogo apontam para <code>usuarios</code> (chave estrangeira, apagamento em cascata onde cabe).</figcaption>
   </figure>
-  <details><summary>Lista completa das 98 tabelas</summary>
+  <details><summary>Lista completa das 109 tabelas</summary>
     <p><b>Comuns (12):</b> usuarios, autoavaliacoes, tentativas_login, progresso, inscricoes_linhas, site_conteudo, site_visitas, site_online, site_fotos, senha_tokens, instituicoes, instituicoes_campi.</p>
     <p><b>GEPTEC Valida (11):</b> valida_produtos, valida_versoes, valida_etica, valida_coletas, valida_participantes, valida_respostas, valida_evidencias, valida_relatorios, valida_equipe, valida_perfis, valida_auditoria.</p>
     <p><b>GEPTEC Publicações (21):</b> pub_categorias, pub_itens, pub_autores, pub_item_autor, pub_projetos, pub_item_projeto, pub_arquivos, pub_arquivo_partes, pub_paginas, pub_versoes, pub_auditoria, pub_metricas, pub_favoritos, pub_colecoes, pub_perfis, pub_avisos, pub_tarefas, pub_materiais, pub_material_versoes, pub_templates, pub_config.</p>
@@ -363,6 +364,7 @@
     <p><b>Farm Atômico (21):</b> farm_perfil, farm_aura_dia, farm_professores, farm_turmas, farm_turma_alunos, farm_adaptacoes, farm_arquivos, farm_questoes, farm_atividades, farm_tentativas, farm_respostas, farm_visitas, farm_diario, farm_missoes, farm_autoavaliacoes, farm_medalhas, farm_forum, farm_materiais, farm_salas, farm_sala_part, farm_sala_resp.</p>
     <p><b>GeoMol Quest (10):</b> geomol_perfil, geomol_xp_dia, geomol_professores, geomol_turmas, geomol_turma_alunos, geomol_atividades, geomol_tentativas, geomol_salas, geomol_sala_part, geomol_sala_resp.</p>
     <p><b>NUCLEO LAB (14):</b> nucleo_perfil, nucleo_professores, nucleo_trilhas, nucleo_sim_uso, nucleo_simuladores, nucleo_turmas, nucleo_turma_alunos, nucleo_questoes, nucleo_avaliacoes, nucleo_tentativas, nucleo_respostas, nucleo_xp_questoes, nucleo_medalhas, nucleo_auditoria.</p>
+    <p><b>OrganiLab 3D (11):</b> organica_professores, organica_turmas, organica_turma_alunos, organica_tarefas, organica_salas, organica_sala_atv, organica_sala_part, organica_sala_resp, organica_sala_msg, organica_sala_lousa, organica_sala_traco.</p>
   </details>
   <h3>Onde fica o conteúdo do site</h3>
   <p>A tabela <code>site_conteudo</code> guarda, na chave <code>geptec</code>, um JSON com: <code>objetivo</code>, <code>membros</code>, <code>indicadores</code>, <code>publicacoes</code>, <code>jogos</code> (visível/oculto), <code>contato</code>, <code>eventos</code>, <code>noticias</code> e <code>botoes</code> (estado de cada botão). Se a chave não existir, o site usa o arquivo <code>geptec/dados.js</code> do GitHub. “Restaurar conteúdo original” no editor apaga a chave.</p>

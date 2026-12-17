@@ -35,6 +35,8 @@ const AREAS = {
   ra: { fala: "Ponha a molécula na mesa e ande em volta dela.", quem: "vanthoff", tit: "Quem viu o carbono no espaço" },
   rv: { fala: "Aqui você entra na molécula. Sente-se antes de pôr os óculos.", quem: "hofmann", tit: "Quem levou modelos para a aula" },
   cartoes: { fala: "Imprima, recorte e aponte a câmera: a molécula sai do papel." },
+  turmas: { fala: "Sozinho eu ligo quatro átomos. Em turma, a cadeia vai longe." },
+  aovivo: { fala: "Peça o código de seis letras a quem dá a aula e entre por aqui.", xp: P => ["Cada atividade em aula vale 5 XP, e cada acerto, mais 10", Math.min(3, feitas(P.salas || {}, r => r && r.r)), 3, "aulas para a medalha Boa equipe"], quem: "hofmann", tit: "Quem fez da aula um espetáculo" },
   sobre: { fala: "Aqui está de onde vem cada informação." }
 };
 const faixa = (t, v, n, f) => `<p>${t}. <b>${v} de ${n}</b> ${f}.</p><div class="xpb" aria-hidden="true"><i style="width:${Math.max(2, v / n * 100)}%"></i></div>`;
