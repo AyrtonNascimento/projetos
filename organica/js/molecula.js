@@ -5,7 +5,11 @@ import { svg2D } from "./desenho2d.js";
 import { props } from "./propriedades.js";
 import { NIVEL, DIF } from "./biblioteca.js";
 
-export function suporta3D(){ try { const c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); } catch (e) { return false; } }
+let tem = null; // pergunta uma vez só e devolve a placa: contextos 3D são poucos, sobretudo no celular
+export function suporta3D(){
+  if (tem === null) try { const c = document.createElement("canvas"), g = c.getContext("webgl2") || c.getContext("webgl"), x = g && g.getExtension("WEBGL_lose_context"); tem = !!g; if (x) x.loseContext(); } catch (e) { tem = false; }
+  return tem;
+}
 
 export const controles = () => `<div class="ctrl"><div class="seg" role="group" aria-label="Modelo">${[["bolas", "Esferas e varetas"], ["palitos", "Bastões"], ["espaco", "Espacial"], ["superficie", "Superfície"]].map(([k, t]) => `<button type="button" data-est="${k}">${t}</button>`).join("")}</div>
   <label class="tg"><input type="checkbox" data-op="grupos"> Destacar funções</label><label class="tg"><input type="checkbox" data-op="hidrogenios"> Hidrogênios</label>
@@ -57,7 +61,7 @@ export async function montar(el, ctx, [id]){
   document.title = `${m.nome} · OrganiLab 3D`;
   const tem3D = suporta3D(), mv = await import("./visor.js"), M = ctx.modelo(m), fs = funcoes(m.d2), pr = props(m), desc = mv.descricao(M);
   const lista = ctx.D.moleculas.filter(x => x.cat === m.cat), k = lista.indexOf(m), ant = lista[(k - 1 + lista.length) % lista.length], prox = lista[(k + 1) % lista.length];
-  el.innerHTML = `<div class="m-cab cat-${m.cat}"><div><p style="margin:0 0 6px"><a class="fn" href="#/moleculas/${m.cat}">${CATEGORIAS[m.cat].nome}</a></p><h1>${esc(m.nome)}</h1><p class="iupac">Nome sistemático (IUPAC): <b>${esc(m.iupac)}</b></p></div><div class="formula">${m.formula}</div></div>
+  el.innerHTML = `<div class="m-cab cat-${m.cat}"><div><p style="margin:0 0 6px"><a class="fn cat-${m.cat}" href="#/moleculas/${m.cat}">${CATEGORIAS[m.cat].nome}</a></p><h1>${esc(m.nome)}</h1><p class="iupac">Nome sistemático (IUPAC): <b>${esc(m.iupac)}</b></p></div><div class="formula">${m.formula}</div></div>
   <div class="m-grade"><div>
     <div class="palco" id="mP">${tem3D ? `<div class="visor" id="mV"></div>` : `<div class="visor sem3d"><p>Este navegador não mostra 3D. A estrutura 2D e a descrição em texto trazem as mesmas informações.</p></div>`}</div>
     ${tem3D ? controles() + `<p class="dica">Arraste para girar, use dois dedos ou a roda do mouse para aproximar. Toque em um átomo ou em uma ligação para ler sobre ele.</p>` : ""}

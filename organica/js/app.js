@@ -4,10 +4,11 @@ import { funcoes } from "./estrutura.js";
 import { resumoUnidade } from "./conteudo/indice.js";
 import { xp, nivel, invFeita, temaFeito } from "./xp.js";
 import { conferir, zerar } from "./festa.js";
+import { vestir } from "./mascote.js";
 
 const ROTAS = { inicio: "inicio", aprender: "aprender", unidade: "unidade", investigar: "investigar", mundo: "mundo", moleculas: "biblioteca", molecula: "molecula", comparar: "comparar", construtor: "construtor", ra: "ra", rv: "rv", cartoes: "cartoes", sobre: "sobre" };
 const TITULOS = { inicio: "Início", aprender: "Aprender", unidade: "Unidade de estudo", investigar: "Investigar", mundo: "Química Orgânica no Mundo Real", moleculas: "Moléculas", molecula: "Molécula", comparar: "Comparar moléculas", construtor: "Construtor", ra: "Realidade Aumentada", rv: "Realidade Virtual", cartoes: "Cartões", sobre: "Fontes e requisitos" };
-let aqui = "", atual = null, pedido = 0, jaAbriu = false;
+let aqui = "", atual = null, despir = () => {}, pedido = 0, jaAbriu = false;
 
 /* progresso do estudante, salvo na conta como nos outros projetos */
 const P = { trilha: "medio", desafios: [], vistas: [], unidades: {}, investigacoes: {}, mundo: {}, quem: 0, sab: [] };
@@ -28,9 +29,8 @@ async function rota(){
   const [nome, ...params] = location.hash.replace(/^#\/?/, "").split("/").map(s => { try { return decodeURIComponent(s) || undefined; } catch (e) { return undefined; } });
   const r = aqui = ROTAS[nome] ? nome : "inicio", n = ++pedido, el = $("#conteudo");
   if (atual && atual.desmontar) atual.desmontar();
-  atual = null;
+  atual = null; despir(); despir = () => {};
   $("#abas").classList.remove("aberto"); $("#menuBt").setAttribute("aria-expanded", "false");
-  document.body.classList.toggle("jogo", r === "aprender" || r === "unidade");
   $$("#abas a").forEach(a => a.dataset.r.split(" ").includes(r) ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
   document.title = `${TITULOS[r]} · OrganiLab 3D`;
   try {
@@ -38,7 +38,7 @@ async function rota(){
     el.innerHTML = ""; scrollTo(0, 0);
     const t = await mod.montar(el, ctx, params);
     if (n !== pedido) { if (t && t.desmontar) t.desmontar(); return; }
-    atual = t || null;
+    atual = t || null; despir = vestir(el, r, ctx, (r === "investigar" || r === "mundo") && !!params[0]);
     if (jaAbriu) el.focus({ preventScroll: true }); jaAbriu = true;
   } catch (e) { console.error(e); if (n === pedido) el.innerHTML = `<p class="vazio">Não foi possível abrir esta página: ${esc(e.message)} <br><a href="#/inicio">Voltar ao início</a></p>`; }
 }

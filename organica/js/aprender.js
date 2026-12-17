@@ -6,14 +6,13 @@ import { doMundo, CIENTISTAS } from "./conteudo/cientistas.js";
 import { funcoes } from "./estrutura.js";
 import { svg2D } from "./desenho2d.js";
 import { suporta3D } from "./molecula.js";
-import { xp, nivel, NIVEIS, estrelas, totalUnidade, medalhas, mundos, PONTOS } from "./xp.js";
+import { nivelHTML } from "./mapa.js";
+import { estrelas, totalUnidade, medalhas, mundos, PONTOS } from "./xp.js";
 import { cartao, ligarCartoes, jogoQuem } from "./retrato.js";
 import { calmo, definirCalmo, comSom, definirSom } from "./festa.js";
 
 const CENA = ["cisteina", "cafeina", "etanol", "benzeno", "acetato-de-isopentila", "dissulfeto-de-dialila", "vanilina", "alanina"];
 export const estrelinhas = (e, t = "") => `<span class="estr" role="img" aria-label="${e.filter(Boolean).length} de 3 estrelas${t}">${e.map(x => `<svg viewBox="0 0 24 24" class="${x ? "on" : ""}" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.2 1.2-6.5L2.5 9.5l6.6-.9z"/></svg>`).join("")}</span>`;
-/* a cadeia do estudante: um carbono por nível; os próximos ficam tracejados */
-const cadeiaNivel = n => { const X = i => 16 + i * 30, Y = i => i % 2 ? 14 : 36; return `<svg class="cad-n" viewBox="0 0 302 50" role="img" aria-label="Cadeia com ${n} de ${NIVEIS.length} carbonos">${NIVEIS.slice(1).map((_, i) => `<line x1="${X(i)}" y1="${Y(i)}" x2="${X(i + 1)}" y2="${Y(i + 1)}" class="${i + 1 < n ? "on" : ""}"/>`).join("")}${NIVEIS.map((_, i) => `<circle cx="${X(i)}" cy="${Y(i)}" r="${i < n ? 9 : 6}" class="${i < n ? "on" : ""} ${i === n - 1 ? "atual" : ""}"/>`).join("")}</svg>`; };
 
 export async function montar(el, ctx, [tr]){
   await ctx.estruturas(); const P = ctx.progresso.dados, tem3D = suporta3D(); let palco = null, solta = () => {}, vivo = true;
@@ -27,9 +26,9 @@ export async function montar(el, ctx, [tr]){
     <p class="jor-nota">As falas dos cientistas foram escritas para a plataforma, com base na história. Não são citações. Os créditos dos retratos estão em <a href="#/sobre">Fontes</a>. Professor: para abrir já na trilha da turma, envie o endereço desta página com <b>/medio</b> ou <b>/superior</b> no final.</p></div>`;
 
   const topo = () => {
-    const x = xp(P), n = nivel(x.total), us = L(), seg = us.find(u => !resumoUnidade(P.unidades[u.id]).feita), conc = us.filter(u => resumoUnidade(P.unidades[u.id]).feita).length;
+    const us = L(), seg = us.find(u => !resumoUnidade(P.unidades[u.id]).feita), conc = us.filter(u => resumoUnidade(P.unidades[u.id]).feita).length;
     $("#jH").innerHTML = `<h1>Jornada do Carbono</h1><p class="jor-s">Seis mundos, ${us.length} unidades e dez cientistas. Estude, teste e monte moléculas: cada passo rende XP e faz a sua cadeia crescer.</p>
-      <div class="nivel"><div class="nv-t"><b>Nível ${n.n}</b><strong>${n.nome}</strong><span>${x.total} XP</span></div>${cadeiaNivel(n.n)}<div class="xpb" role="progressbar" aria-label="Progresso até o próximo nível" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(n.frac * 100)}"><i style="width:${Math.max(2, n.frac * 100)}%"></i></div><p>${n.prox ? `Faltam ${n.falta} XP para ${n.prox}.` : "Cadeia completa: você chegou ao último nível."} ${conc} de ${us.length} unidades concluídas.</p></div>
+      ${nivelHTML(P, `${conc} de ${us.length} unidades concluídas.`)}
       ${seg ? `<a class="btn pri gr" href="#/unidade/${seg.id}">${resumoUnidade(P.unidades[seg.id]).passos ? "Continuar" : "Começar"}: ${seg.t}</a>` : `<p class="jor-s"><b>Trilha concluída.</b> Busque as três estrelas em cada unidade.</p>`}
       <details class="como"><summary>Como ganhar XP</summary><ul><li>Cada passo de uma unidade: ${PONTOS.passo}. Hipótese: ${PONTOS.hip}. Reflexão escrita: ${PONTOS.refl}.</li><li>Cada resposta certa ou atividade concluída: ${PONTOS.certa}. Errar não tira pontos, e refazer mantém o seu melhor resultado.</li><li>Desafio do construtor: ${PONTOS.desafio}. Investigação: ${PONTOS.inv}. Tema do Mundo Real: ${PONTOS.tema}. Molécula explorada: ${PONTOS.vista}.</li><li>Estrelas: uma por percorrer os oito passos, outra por acertar 70% das questões e a terceira por acertar todas e escrever a reflexão.</li><li>Não há tempo, vidas nem ranking. Os pontos mostram o seu caminho, e não valem nota.</li></ul></details>`;
   };

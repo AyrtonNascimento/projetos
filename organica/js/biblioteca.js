@@ -7,7 +7,7 @@ export const NIVEL = { medio: "Ensino médio", superior: "Ensino superior" }, DI
 const norm = s => String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[₀-₉]/g, d => "₀₁₂₃₄₅₆₇₈₉".indexOf(d));
 
 export function montar(el, ctx, [cat = "", fn = ""]){
-  const D = ctx.D, usadas = [...new Set(D.moleculas.flatMap(m => m.funcoes))].sort((a, b) => FUNCOES[a].nome.localeCompare(FUNCOES[b].nome, "pt"));
+  const vi = new Set(ctx.progresso.dados.vistas), D = ctx.D, usadas = [...new Set(D.moleculas.flatMap(m => m.funcoes))].sort((a, b) => FUNCOES[a].nome.localeCompare(FUNCOES[b].nome, "pt"));
   if (!CATEGORIAS[cat]) cat = "";
   const op = (o, v) => Object.entries(o).map(([k, t]) => `<option value="${k}" ${k === v ? "selected" : ""}>${esc(t)}</option>`).join("");
   el.innerHTML = `<div class="cab"><h1>Moléculas</h1><p>Toque em uma molécula para abrir o modelo 3D, a estrutura e a ficha.</p></div>
@@ -27,7 +27,7 @@ export function montar(el, ctx, [cat = "", fn = ""]){
       && (!q || norm([m.nome, m.iupac, m.formula, ...m.outros, m.usos].join(" ")).includes(q)));
     $$(".cats button", el).forEach(b => b.setAttribute("aria-pressed", String(b.dataset.c === cat)));
     $("#fT").textContent = L.length === 1 ? "1 molécula" : `${L.length} moléculas`;
-    $("#fG").innerHTML = L.map(m => `<li><a class="mol cat-${m.cat}" href="#/molecula/${m.id}"><span class="des">${svg2D(m.d2, { maxEsc: 1.1 })}</span><span class="inf"><b>${esc(m.nome)}</b><small>${m.formula}</small><small class="fs">${m.funcoes.map(x => FUNCOES[x].nome).join(", ")}</small></span></a></li>`).join("");
+    $("#fG").innerHTML = L.map(m => `<li><a class="mol cat-${m.cat}${vi.has(m.id) ? " vista" : ""}" href="#/molecula/${m.id}"><span class="des">${svg2D(m.d2, { maxEsc: 1.1 })}</span><span class="inf"><b>${esc(m.nome)}</b><small>${m.formula}</small><small class="fs">${m.funcoes.map(x => FUNCOES[x].nome).join(", ")}</small>${vi.has(m.id) ? `<small class="ex-ok">Explorada</small>` : ""}</span></a></li>`).join("");
     $("#fG").hidden = !L.length; $("#fV").hidden = !!L.length;
   };
   $$(".cats button", el).forEach(b => b.onclick = () => { cat = b.dataset.c; filtrar(); });

@@ -2,7 +2,8 @@
 import { $, $$, esc } from "../../geometriamolecular/js/util.js";
 import { INVESTIGACOES } from "./conteudo/investigacoes.js";
 import { UNIDADES } from "./conteudo/indice.js";
-import { invFeita as concluida } from "./xp.js";
+import { invFeita as concluida, PONTOS } from "./xp.js";
+import { no, CORES } from "./mapa.js";
 import { novoC, montarBlocos, des } from "./blocos.js";
 import { funcoes } from "./estrutura.js";
 
@@ -10,10 +11,8 @@ import { funcoes } from "./estrutura.js";
 export async function montar(el, ctx, [id]){
   await ctx.estruturas(); const P = ctx.progresso.dados;
   if (!id) {
-    const n = INVESTIGACOES.filter(i => concluida(P.investigacoes[i.id])).length;
     el.innerHTML = `<div class="cab"><h1>Investigar</h1><p>Cinco perguntas sobre as propriedades dos compostos orgânicos. Você dá uma hipótese, testa, confere o que os dados mostram e escreve a sua conclusão.</p></div>
-    <p><b>${n} de ${INVESTIGACOES.length}</b> investigações concluídas</p>
-    <ol class="invs">${INVESTIGACOES.map(i => { const r = P.investigacoes[i.id], m = ctx.est(i.m); return `<li><a href="#/investigar/${i.id}" class="${concluida(r) ? "feita" : ""}"><span class="un-d">${des(m, { destaque: funcoes(m.d2).filter(f => f.f), maxEsc: 1.3 })}</span><span class="un-t"><small>${i.tag}</small><b>${i.t}</b><small>${concluida(r) ? "Concluída" : r && r.h !== undefined ? "Em andamento" : "Ainda não começada"}</small></span></a></li>`; }).join("")}</ol>
+    <ol class="mapa larga">${INVESTIGACOES.map((i, k) => no(`#/investigar/${i.id}`, ctx.est(i.m), CORES[k], i.t, concluida(P.investigacoes[i.id]) ? 100 : P.investigacoes[i.id] && P.investigacoes[i.id].h !== undefined ? 40 : 0, concluida(P.investigacoes[i.id]) ? "Concluída" : P.investigacoes[i.id] && P.investigacoes[i.id].h !== undefined ? "Em andamento" : i.tag, `${PONTOS.inv} XP`)).join("")}</ol>
     <section class="sec"><h2>Teste por conta própria</h2><p>Na página de comparação, você escolhe de duas a quatro moléculas e vê lado a lado a massa, a polaridade, as forças, a ebulição e as reações.</p><a class="btn" href="#/comparar">Comparar moléculas</a></section>`;
     return;
   }
@@ -22,7 +21,7 @@ export async function montar(el, ctx, [id]){
   document.title = `${I.t} · OrganiLab 3D`;
   const R = () => P.investigacoes[id] || (P.investigacoes[id] = {}), ler = () => P.investigacoes[id] || {}, salvar = () => ctx.progresso.salvar(), C = novoC(ctx, P.trilha);
   const etapa = (n, t, k) => `<section class="etapa" id="et${n}"><h2><i>${n}</i>${t}</h2><div data-${k}></div></section>`;
-  el.innerHTML = `<div class="un"><p class="un-mod"><a href="#/investigar">Investigar</a></p><h1>${I.t}</h1><p class="situacao">${I.x}</p>
+  el.innerHTML = `<div class="un unj"><div class="un-h"><div><p class="un-mod"><a href="#/investigar">Investigar</a></p><h1>${I.t}</h1></div></div><p class="situacao">${I.x}</p>
     ${etapa(1, "Hipótese", "h")}${etapa(2, "Teste", "te")}${etapa(3, "Evidências", "ev")}${etapa(4, "Explicação", "ex")}${etapa(5, "Conclusão", "co")}
     <div class="linha un-fim"><a class="btn" href="#/investigar">Todas as investigações</a>${(() => { const p = INVESTIGACOES[INVESTIGACOES.indexOf(I) + 1]; return p ? `<a class="btn pri" href="#/investigar/${p.id}">Próxima: ${p.t}</a>` : `<a class="btn pri" href="#/mundo">Ir para o Mundo real</a>`; })()}</div></div>`;
   const q = k => $(`[data-${k}]`, el);
