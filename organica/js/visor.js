@@ -1,5 +1,5 @@
 /* =========================================================
-   Química Orgânica Interativa · visor 3D
+   OrganiLab 3D · visor 3D
    Aproveita câmera, controles e exportação do visor do GeoMol Quest e troca o desenho da molécula:
    quatro modelos, hidrogênios, rótulos, destaque das funções, ângulos do átomo tocado e superfície.
    Distâncias em ångström (Å).
@@ -183,6 +183,6 @@ export function limpar(grupo){
   grupo.traverse(o => { if (o.geometry && !o.userData.sup) o.geometry.dispose(); if (o.material) { if (o.material.map) o.material.map.dispose(); o.material.dispose(); } });
   grupo.clear();
 }
-export const MARCA = "Química Orgânica Interativa · GEPTEC/IFAL";
+export const MARCA = "OrganiLab 3D · GEPTEC/IFAL";
 export const capturarVisor = (onde, visor, nome, video = () => null) => barraCaptura(onde, () => ({ canvas: visor.renderer.domElement, video: video(), fundo: ["#ffffff", "#dfe5e9"] }), nome, { marca: MARCA });
 export { CATEGORIAS };

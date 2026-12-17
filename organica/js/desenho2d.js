@@ -1,5 +1,5 @@
 /* =========================================================
-   Química Orgânica Interativa · fórmula estrutural em SVG
+   OrganiLab 3D · fórmula estrutural em SVG
    Modos: "linha" (esqueletal) e "condensada" (mostra CH₃, CH₂…). 1 unidade = 1 ligação.
    ========================================================= */
 import { preparar, aneis, FUNCOES } from "./estrutura.js";

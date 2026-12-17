@@ -45,7 +45,7 @@ export async function abrirLeitor(ctx){
   document.body.appendChild(ov); document.body.classList.add("mk-aberto"); $("[data-x=sair]", ov).focus();
   const status = t => { $(".xr-status", ov).textContent = t; }, APONTE = "Aponte a câmera para o quadrado preto do cartão.";
   let stream = null, fechado = false, renderer = null, ajustar = null;
-  const cap = barraCaptura(ov, () => renderer ? { canvas: $(".mk-3d", ov), video: $("video", ov) } : null, () => "organica-cartao", { classe: "cap-mk", marca: "Química Orgânica Interativa · GEPTEC/IFAL" });
+  const cap = barraCaptura(ov, () => renderer ? { canvas: $(".mk-3d", ov), video: $("video", ov) } : null, () => "organica-cartao", { classe: "cap-mk", marca: "OrganiLab 3D · GEPTEC/IFAL" });
   const fechar = () => {
     if (fechado) return; fechado = true; if (stream) stream.getTracks().forEach(t => t.stop()); if (cap) cap.remover();
     if (renderer) { renderer.setAnimationLoop(null); renderer.dispose(); }

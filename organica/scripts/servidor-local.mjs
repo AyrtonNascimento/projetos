@@ -31,6 +31,6 @@ http.createServer((q, r) => {
 }).on("error", e => { if (e.code === "EADDRINUSE" && process.argv.includes("--abrir")) exec(`start "" "http://localhost:${PORTA}/organica/"`); console.error(e.code === "EADDRINUSE" ? `A porta ${PORTA} já está em uso: talvez a plataforma já esteja aberta em http://localhost:${PORTA}/organica/` : e.message); process.exitCode = 1; })
   .listen(PORTA, "127.0.0.1", () => {
     const url = `http://localhost:${PORTA}/organica/`;
-    console.log(`\n  Química Orgânica Interativa aberta em ${url}\n  Deixe esta janela aberta enquanto testa. Para encerrar, feche a janela.\n`);
+    console.log(`\n  OrganiLab 3D aberto em ${url}\n  Deixe esta janela aberta enquanto testa. Para encerrar, feche a janela.\n`);
     if (process.argv.includes("--abrir")) exec(`start "" "${url}"`);
   });

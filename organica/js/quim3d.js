@@ -1,5 +1,5 @@
 /* =========================================================
-   Química Orgânica Interativa · da estrutura 2D para o 3D
+   OrganiLab 3D · da estrutura 2D para o 3D
    Usa a OpenChemLib (lib/openchemlib.js, licença BSD): gera confôrmeros a partir de dados cristalográficos e
    relaxa a geometria com o campo de força MMFF94. Também arruma o desenho 2D e reconhece a molécula (idcode).
    No site a biblioteca só é baixada quando alguém usa o construtor; o catálogo já vem calculado.

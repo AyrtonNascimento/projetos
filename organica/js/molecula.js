@@ -53,7 +53,7 @@ export const linhasFicha = (m, D) => [["Fórmula molecular", m.formula], ["Massa
 export async function montar(el, ctx, [id]){
   const m = ctx.D.porId.get(id);
   if (!m) { el.innerHTML = `<p class="vazio">Esta molécula não está no catálogo. <a href="#/moleculas">Ver todas as moléculas</a></p>`; return; }
-  document.title = `${m.nome} · Química Orgânica Interativa`;
+  document.title = `${m.nome} · OrganiLab 3D`;
   const tem3D = suporta3D(), mv = await import("./visor.js"), M = ctx.modelo(m), fs = funcoes(m.d2), desc = mv.descricao(M);
   const lista = ctx.D.moleculas.filter(x => x.cat === m.cat), k = lista.indexOf(m), ant = lista[(k - 1 + lista.length) % lista.length], prox = lista[(k + 1) % lista.length];
   el.innerHTML = `<div class="m-cab cat-${m.cat}"><div><p style="margin:0 0 6px"><a class="fn" href="#/moleculas/${m.cat}">${CATEGORIAS[m.cat].nome}</a></p><h1>${esc(m.nome)}</h1><p class="iupac">Nome sistemático (IUPAC): <b>${esc(m.iupac)}</b></p></div><div class="formula">${m.formula}</div></div>

@@ -8,7 +8,7 @@
  */
 if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === '_valida.php') { http_response_code(404); exit; }
 
-const VALIDA_VERSAO = 4;
+const VALIDA_VERSAO = 5;
 const V_ETAPAS = ['0', '1', '2', '3', '4a', '4b', '5'];
 const V_ETAPAS_EXTERNAS = ['2', '3', '4a', '4b'];          // só abrem com parecer do CEP
 const V_PUBLICOS = ['membro' => 'M', 'juiz' => 'J', 'professor' => 'P', 'estudante' => 'E', 'pesquisador' => 'R'];
@@ -36,7 +36,7 @@ const V_PRODUTOS = [
     ['farm', 'Farm Atômico', 'FarmAtomico', 'B', 'Plataforma educacional', '1,4', 'O Caminho da Aura.', '⚛️'],
     ['nucleo', 'NUCLEO LAB', 'NucleoLab', 'B', 'Simulador', '1,3,4', 'Laboratório Virtual de Física e Química Nuclear.', '☢️'],
     ['probabilidade', 'Roleta da Probabilidade', 'roleta', 'B', 'Jogo digital', '1,4', 'Probabilidade e genética com roleta.', '🎰'],
-    ['organica', 'Química Orgânica Interativa', 'organica', 'B', 'Realidade aumentada e virtual', '1,3,4', 'Funções oxigenadas, nitrogenadas, sulfuradas e mistas em 3D, RA e RV, com construtor de moléculas.', '🔗'],
+    ['organica', 'OrganiLab 3D', 'organica', 'B', 'Realidade aumentada e virtual', '1,3,4', 'Funções oxigenadas, nitrogenadas, sulfuradas e mistas em 3D, RA e RV, com construtor de moléculas.', '🔗'],
 ];
 
 /* Projetos com a validação liberada. ['*'] = todos, inclusive os que forem criados depois.
@@ -145,7 +145,7 @@ const V_FICHAS = [
         'expectativas' => ['calcular a massa que resta depois de algumas meias-vidas', 'escolher a blindagem adequada para radiação alfa, beta e gama', 'explicar a fissão, a reação em cadeia e a fusão', 'descrever as etapas de uma usina nuclear'],
     ],
     'organica' => [
-        'descricao' => 'A Química Orgânica Interativa reúne 55 moléculas reais com funções oxigenadas, nitrogenadas, sulfuradas e mistas. O estudante gira o modelo 3D, toca nos átomos, vê a molécula sobre um cartão impresso (RA) ou em óculos (RV) e monta estruturas num construtor que confere valências, identifica as funções e dá o nome sistemático quando a estrutura segue as regras que ele conhece.',
+        'descricao' => 'O OrganiLab 3D reúne 55 moléculas reais com funções oxigenadas, nitrogenadas, sulfuradas e mistas. O estudante gira o modelo 3D, toca nos átomos, vê a molécula sobre um cartão impresso (RA) ou em óculos (RV) e monta estruturas num construtor que confere valências, identifica as funções e dá o nome sistemático quando a estrutura segue as regras que ele conhece.',
         'area' => 'Química',
         'conteudos' => 'Funções oxigenadas (álcool, fenol, enol, éter, aldeído, cetona, ácido carboxílico, éster), nitrogenadas (amina, amida, nitrila, nitrocomposto, imina), sulfuradas (tiol, sulfeto, dissulfeto, sulfóxido, sulfona, ácido sulfônico) e mistas; classificação de cadeias; fórmulas; nomenclatura IUPAC; isomeria de cadeia; geometria e ângulos.',
         'objetivos' => "Reconhecer funções oxigenadas, nitrogenadas e sulfuradas pela estrutura.\nIdentificar mais de uma função na mesma molécula.\nClassificar cadeias em aberta ou fechada, normal ou ramificada, saturada ou insaturada, homogênea ou heterogênea.\nMontar estruturas respeitando as valências de C, H, O, N e S.\nNomear compostos simples pelas regras da IUPAC.\nRelacionar a fórmula estrutural plana com a forma da molécula no espaço.",
@@ -331,6 +331,13 @@ function garantirValida(PDO $pdo): void {
     $fim");
     foreach (V_PRODUTOS as [$id, $nome, $pasta, $cat, $sub, $linhas, $desc, $ic]) {
         if (liberado($id)) criarProduto($pdo, $id, $nome, $pasta, $cat, $sub, $linhas, V_FICHAS[$id] ?? ['descricao' => $desc], $ic);
+    }
+    // produto criado com o nome antigo: passa a se chamar OrganiLab 3D (nome e ficha)
+    $st = $pdo->prepare('SELECT nome, ficha FROM valida_produtos WHERE id = ?');
+    $st->execute(['organica']);
+    if (($l = $st->fetch()) && $l['nome'] === 'Química Orgânica Interativa') {
+        $ficha = str_replace(['A Química Orgânica Interativa', 'Química Orgânica Interativa'], ['O OrganiLab 3D', 'OrganiLab 3D'], (string)$l['ficha']);
+        $pdo->prepare('UPDATE valida_produtos SET nome = ?, ficha = ? WHERE id = ?')->execute(['OrganiLab 3D', $ficha, 'organica']);
     }
     @touch($marca);
 }

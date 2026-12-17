@@ -1,5 +1,5 @@
 /* =========================================================
-   Química Orgânica Interativa · estrutura molecular (sem DOM, testável no node)
+   OrganiLab 3D · estrutura molecular (sem DOM, testável no node)
    Estrutura = { atomos:[{el,x,y,q?}], ligacoes:[{a,b,ordem}] }.
    O H pode ser desenhado ou ficar implícito. q é carga formal (só no grupo nitro).
    ========================================================= */

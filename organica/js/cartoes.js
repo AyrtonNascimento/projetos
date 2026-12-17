@@ -37,7 +37,7 @@ function borda(c, cat){ c.strokeStyle = COR_CAT[cat]; c.lineWidth = 0.7; c.strok
 
 export async function frente(m, { logo, lib, op }){
   const [cv, c] = novo(), M = L / 2; faixa(c, m.cat, 17); c.fillStyle = "#fff"; c.textAlign = "left";
-  cabe(c, op.ocultar ? "Qual é a função?" : CATEGORIAS[m.cat].nome, 9, 12.2, 66, 5.2, 700); c.font = `500 2.9px ${F}`; c.fillText("Química Orgânica Interativa", 9, 17);
+  cabe(c, op.ocultar ? "Qual é a função?" : CATEGORIAS[m.cat].nome, 9, 12.2, 66, 5.2, 700); c.font = `500 2.9px ${F}`; c.fillText("OrganiLab 3D", 9, 17);
   if (logo) { c.beginPath(); c.arc(L - 13, 12.5, 6.6, 0, 7); c.fillStyle = "#fff"; c.fill(); c.save(); c.beginPath(); c.arc(L - 13, 12.5, 5.9, 0, 7); c.clip(); c.drawImage(logo, L - 18.9, 6.6, 11.8, 11.8); c.restore(); }
   c.textAlign = "center"; c.fillStyle = TINTA;
   if (op.ocultar) { c.strokeStyle = "#8d99a1"; c.lineWidth = 0.3; c.beginPath(); c.moveTo(16, 33); c.lineTo(L - 16, 33); c.stroke(); c.fillStyle = T2; c.font = `500 3.1px ${F}`; c.fillText("Escreva o nome e a função desta molécula", M, 38); }

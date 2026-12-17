@@ -43,7 +43,7 @@
           <a href="../dadospauling/">Dados Pauling</a>
           <a href="../FarmAtomico/">Farm Atômico</a>
           <a href="../NucleoLab/">NUCLEO LAB</a>
-          <a href="../organica/">Química Orgânica Interativa</a>
+          <a href="../organica/">OrganiLab 3D</a>
         </div>
       </div>
       <a href="validacao.html" data-bt="menu-validacao">Validação de Produtos Educacionais</a>
@@ -231,8 +231,8 @@
       </article>
       <article class="jogo" style="--c:var(--l3)">
         <div class="ic" aria-hidden="true">🔗</div>
-        <h3>Química Orgânica Interativa</h3>
-        <p>55 moléculas com funções oxigenadas, nitrogenadas, sulfuradas e mistas, em 3D, Realidade Aumentada e Virtual. Monte estruturas num construtor que confere valências, funções e nomes pela IUPAC e imprima cartões com QR Code e marcador.</p>
+        <h3>OrganiLab 3D</h3>
+        <p>Química Orgânica interativa: 55 moléculas com funções oxigenadas, nitrogenadas, sulfuradas e mistas, em 3D, Realidade Aumentada e Virtual. Monte estruturas num construtor que confere valências, funções e nomes pela IUPAC e imprima cartões com QR Code e marcador.</p>
         <div class="selos"><span class="selo" style="--c:var(--l1)"><i></i>Linha 1 – Tecnologias Educacionais e Jogos</span><span class="selo" style="--c:var(--l3)"><i></i>Linha 3 – Experimentação Científica e Tecnológica</span><span class="selo" style="--c:var(--l4)"><i></i>Linha 4 – Recursos Didáticos e Inovação Pedagógica</span></div>
         <a class="btn pri" href="../organica/">Jogar →</a>
       </article>
@@ -278,7 +278,7 @@
 <script src="../acessibilidade.js?v=2"></script>
 <script src="../contador.js?v=2" defer></script>
 <script src="../compartilhar.js?v=1" defer></script>
-<script src="dados.js?v=20261217a"></script>
+<script src="dados.js?v=20261217c"></script>
 <script>
 (async () => {
 "use strict";
@@ -725,7 +725,7 @@ $("#citacao").textContent = citacao;
 $("#bCitar").addEventListener("click", async () => { try { await navigator.clipboard.writeText($("#citacao").textContent); $("#bCitar").textContent = "Citação copiada ✓"; } catch (_) { $("#bCitar").textContent = "Selecione o texto acima e copie"; } });
 
 /* ---------- acessos (dados de ../contador.js) ---------- */
-const NOME_PAGINA = { farmatomico: "Farm Atômico", nucleolab: "NUCLEO LAB", geometriamolecular: "GeoMol Quest", auraorganica: "Aura Orgânica", dadospauling: "Dados Pauling", diagramadelinuspauling: "Roleta Pauling", vidrariasequipamentos: "LABQUIM", organica: "Química Orgânica Interativa" };
+const NOME_PAGINA = { farmatomico: "Farm Atômico", nucleolab: "NUCLEO LAB", geometriamolecular: "GeoMol Quest", auraorganica: "Aura Orgânica", dadospauling: "Dados Pauling", diagramadelinuspauling: "Roleta Pauling", vidrariasequipamentos: "LABQUIM", organica: "OrganiLab 3D" };
 const TEMA = window.GEPTEC_GRAF ? GEPTEC_GRAF.tema("coral") : null;
 const grAc = {};
 function desenharAcessos(d) {

@@ -1,4 +1,4 @@
-# Química Orgânica Interativa em https://institutoidv.org/geptec/organica/
+# OrganiLab 3D em https://institutoidv.org/geptec/organica/
 # O servidor manda guardar tudo por 30 dias; aqui a página e o código são sempre conferidos
 # (o navegador recebe 304 quando nada mudou), para cada atualização aparecer na hora.
 Options -Indexes

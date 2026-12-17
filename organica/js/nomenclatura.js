@@ -1,5 +1,5 @@
 /* =========================================================
-   Química Orgânica Interativa · nome sistemático (IUPAC, em português)
+   OrganiLab 3D · nome sistemático (IUPAC, em português)
    Nomeia só o que as regras abaixo cobrem com segurança: cadeias abertas e um anel simples, com ramos alquila
    simples e as funções da plataforma. Fora disso devolve { ok:false, motivo }: nunca chuta um nome.
    Locantes logo antes da parte que indicam (recomendações de 1993 e 2013): butan-2-ol, pent-1-eno.

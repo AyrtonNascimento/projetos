@@ -13,7 +13,7 @@ exigirMetodo('POST');
 const PROJETOS_CONTATO = [
     'labquim' => 'LABQUIM – Laboratório Virtual', 'geomol' => 'GeoMol Quest', 'farm' => 'Farm Atômico',
     'nucleo' => 'NUCLEO LAB', 'auraorganica' => 'Aura Orgânica', 'dadospauling' => 'Dados Pauling',
-    'roleta' => 'Roleta Pauling', 'probabilidade' => 'Roleta da Probabilidade', 'organica' => 'Química Orgânica Interativa',
+    'roleta' => 'Roleta Pauling', 'probabilidade' => 'Roleta da Probabilidade', 'organica' => 'OrganiLab 3D',
 ];
 
 $in = entradaJson(20000);

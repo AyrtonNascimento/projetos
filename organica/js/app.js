@@ -1,4 +1,4 @@
-/* Química Orgânica Interativa · rotas, dados e progresso */
+/* OrganiLab 3D · rotas, dados e progresso */
 import { $, $$, esc } from "../../geometriamolecular/js/util.js";
 import { funcoes } from "./estrutura.js";
 
@@ -22,7 +22,7 @@ async function rota(){
   atual = null;
   $("#abas").classList.remove("aberto"); $("#menuBt").setAttribute("aria-expanded", "false");
   $$("#abas a").forEach(a => a.dataset.r.split(" ").includes(r) ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
-  document.title = `${TITULOS[r]} · Química Orgânica Interativa`;
+  document.title = `${TITULOS[r]} · OrganiLab 3D`;
   try {
     const mod = await import(`./${ROTAS[r]}.js`); if (n !== pedido) return;
     el.innerHTML = ""; scrollTo(0, 0);

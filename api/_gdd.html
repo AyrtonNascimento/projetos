@@ -13,7 +13,7 @@
   <h1>Ecossistema GEPTEC de Jogos e Laboratórios Virtuais para o Ensino de Ciências</h1>
   <p class="capa-sub">Site do grupo, 9 jogos e laboratórios digitais, camada comum de conta, acessibilidade e autoavaliação, área do administrador e infraestrutura</p>
   <div class="capa-meta">
-    <div><b>Versão</b>1.29</div><div><b>Data</b>17/12/2026</div><div><b>Responsável</b>Coordenação do GEPTEC (líder do grupo)</div><div><b>Acesso</b>Restrito ao administrador</div>
+    <div><b>Versão</b>1.30</div><div><b>Data</b>17/12/2026</div><div><b>Responsável</b>Coordenação do GEPTEC (líder do grupo)</div><div><b>Acesso</b>Restrito ao administrador</div>
   </div>
   <div class="selos-g"><span class="lp l1">Linha 1 – Tecnologias Educacionais e Jogos</span><span class="lp l2">Linha 2 – Cultura Maker e Fabricação Digital</span><span class="lp l3">Linha 3 – Experimentação Científica e Tecnológica</span><span class="lp l4">Linha 4 – Recursos Didáticos e Inovação Pedagógica</span></div>
   <p class="nota">Este documento descreve o que está implementado no código em 11/12/2026. Quando algo é proposta ou estimativa de design, isso está escrito no próprio trecho.</p>
@@ -51,6 +51,7 @@
     <tr><td>1.11</td><td>16/12/2026</td><td>Erro 1226, causa principal corrigida: a cada resposta de um aluno, <b>todos</b> os participantes da sala abriam o banco. Agora <code>api/_sala_rapida.php</code> guarda os dados da sala num arquivo temporário fora do site e só um pedido por mudança vai ao MySQL. Também: conexão persistente em <code>api/_base.php</code> e no APROVAÊ; contador de acessos com fila em arquivo (grava em lote, no máximo 1 vez por minuto); fotos e textos editáveis com cópia em arquivo (a última cópia vale se o banco cair); progresso dos alunos enviado em intervalos maiores; painel do administrador atualiza a cada 30 s. O erro passa a dizer qual limite estourou, e <code>api/saude.php</code> mostra quantas conexões novas, reaproveitadas e recusadas houve por hora (só números).</td></tr>
     <tr><td>1.12</td><td>16/12/2026</td><td><b>GEPTEC Valida</b> (Linhas 1 e 4): página central <code>geptec/validacao.html</code> e aba <b>Validação dos Produtos Educacionais</b> no LABQUIM, projeto piloto. Coletas com formulários, parecer ético obrigatório, estatística no navegador, E-GameFlow e ZIF, relatórios, divulgação e evidências. Os outros projetos entram depois, pela lista <code>V_LIBERADOS</code> em <code>api/_valida.php</code>. Detalhes na seção 12.</td></tr>
     <tr><td>1.13</td><td>16/12/2026</td><td><b>GEPTEC Valida nos outros sete projetos</b> (Roleta Pauling, Aura Orgânica, GeoMol Quest, Dados Pauling, Farm Atômico, NUCLEO LAB e Roleta da Probabilidade): aba própria, dados separados e ficha técnica inicial tirada do GDD de cada um. Projeto novo que usa <code>auth.js</code> ganha a aba e o registro sozinho. Aviso no construtor quando o produto não é de Química e o instrumento fala de Química.</td></tr>
+    <tr><td>1.30</td><td>17/12/2026</td><td>A Química Orgânica Interativa passa a se chamar <b>OrganiLab 3D</b> (Linhas 1, 3 e 4) em todo o ecossistema. A pasta <code>organica/</code> e o endereço continuam os mesmos, para os QR Codes dos cartões seguirem valendo.</td></tr>
     <tr><td>1.29</td><td>17/12/2026</td><td><b>Novo projeto: Química Orgânica Interativa</b> (Linhas 1, 3 e 4), em <code>organica/</code>. Primeira etapa: biblioteca de 55 moléculas, construtor que confere valências, funções e nomes, 3D, RA com cartão impresso, RV e cartões em PDF. Reaproveita o visor, o Three.js, o leitor de marcadores e o QR Code do GeoMol Quest. Entrou no site, nos painéis, no GEPTEC Valida, no Estúdio 3D, em Acessos e em Contato, e tem GDD próprio.</td></tr>
     <tr><td>1.28</td><td>17/12/2026</td><td><b>Utensílios realistas no LABQUIM</b> (Linhas 1, 3 e 4). Pipetador, espátula, pinça de madeira e pinça metálica refeitos em 3D a partir das fotos (<code>js/utensilios3d.js</code>); o visor mostra mais de cima as peças que ficam deitadas na mesa.</td></tr>
     <tr><td>1.27</td><td>17/12/2026</td><td><b>EPIs realistas e botão “Deixar mais real”</b> (Linhas 1, 3 e 4). Luvas, máscara cirúrgica, óculos e jaleco do LABQUIM foram refeitos (<code>js/epi3d.js</code>). Na aba 3D · RA · RV da ficha e na página de RA e RV, o administrador troca o modelo de qualquer material: arquivo .glb, foto por IA (Meshy, se ligada) ou Estúdio 3D, com prévia ao lado da foto, altura real, autoria e volta ao original. Nova ação <code>desligar</code> em <code>api/estudio3d.php</code>.</td></tr>
@@ -103,7 +104,7 @@
     <tr><td>Sala de aula com projetor</td><td>O professor projeta e os grupos respondem em voz alta ou com cartões; o professor marca a letra de cada grupo.</td><td>LABQUIM (Quiz na lousa), Dados Pauling (Modo Professor), Roleta Pauling</td></tr>
     <tr><td>Sala ao vivo, cada aluno no celular</td><td>O host cria a sala, mostra código de 6 caracteres e QR Code; os alunos entram, escolhem o grupo e respondem no aparelho. Atualização a cada ~1,5 s.</td><td>Aura Orgânica, LABQUIM, GeoMol Quest, Farm Atômico (Arena)</td></tr>
     <tr><td>Estudo individual</td><td>Treino, revisão, desafio diário, simulados, laboratórios e trilhas, com XP e progresso salvo.</td><td>Todos</td></tr>
-    <tr><td>Laboratório e prática (RA/RV)</td><td>Modelo 3D sobre a mesa (RA), óculos de papelão/VR Box (RV), cartões impressos com QR Code.</td><td>GeoMol Quest, Química Orgânica Interativa, Farm Atômico, NUCLEO LAB; Aura Orgânica tem 3D</td></tr>
+    <tr><td>Laboratório e prática (RA/RV)</td><td>Modelo 3D sobre a mesa (RA), óculos de papelão/VR Box (RV), cartões impressos com QR Code.</td><td>GeoMol Quest, OrganiLab 3D, Farm Atômico, NUCLEO LAB; Aura Orgânica tem 3D</td></tr>
   </tbody></table>
   <h3>Plataformas e requisitos mínimos</h3>
   <ul>
@@ -152,7 +153,7 @@
       <rect x="20" y="190" width="250" height="150" rx="14" class="bx r"/><text x="145" y="218" text-anchor="middle" class="tb">🛡️ Área do administrador</text>
       <text x="145" y="242" text-anchor="middle" class="ts">admin/ (painel ao vivo)</text><text x="145" y="262" text-anchor="middle" class="ts">geptec/editar.html (editor)</text><text x="145" y="282" text-anchor="middle" class="ts">auraorganica/analise.html</text><text x="145" y="302" text-anchor="middle" class="ts">admin/gdd.html (este GDD)</text><text x="145" y="322" text-anchor="middle" class="ts">aprovações dentro dos jogos</text>
       <rect x="330" y="20" width="300" height="320" rx="14" class="bx g"/><text x="480" y="48" text-anchor="middle" class="tb">🎮 Jogos e laboratórios</text>
-      <text x="480" y="78" text-anchor="middle" class="ts">🎡 Roleta Pauling</text><text x="480" y="104" text-anchor="middle" class="ts">⚗️ LABQUIM</text><text x="480" y="130" text-anchor="middle" class="ts">🧪 Aura Orgânica</text><text x="480" y="156" text-anchor="middle" class="ts">🕶️ GeoMol Quest</text><text x="480" y="182" text-anchor="middle" class="ts">🎲 Dados Pauling</text><text x="480" y="208" text-anchor="middle" class="ts">⚛️ Farm Atômico</text><text x="480" y="234" text-anchor="middle" class="ts">☢️ NUCLEO LAB</text><text x="480" y="260" text-anchor="middle" class="ts">🎰 Roleta da Probabilidade</text><text x="480" y="282" text-anchor="middle" class="ts">🔗 Química Orgânica Interativa</text>
+      <text x="480" y="78" text-anchor="middle" class="ts">🎡 Roleta Pauling</text><text x="480" y="104" text-anchor="middle" class="ts">⚗️ LABQUIM</text><text x="480" y="130" text-anchor="middle" class="ts">🧪 Aura Orgânica</text><text x="480" y="156" text-anchor="middle" class="ts">🕶️ GeoMol Quest</text><text x="480" y="182" text-anchor="middle" class="ts">🎲 Dados Pauling</text><text x="480" y="208" text-anchor="middle" class="ts">⚛️ Farm Atômico</text><text x="480" y="234" text-anchor="middle" class="ts">☢️ NUCLEO LAB</text><text x="480" y="260" text-anchor="middle" class="ts">🎰 Roleta da Probabilidade</text><text x="480" y="282" text-anchor="middle" class="ts">🔗 OrganiLab 3D</text>
       <text x="480" y="318" text-anchor="middle" class="ts">HTML + CSS + JavaScript no navegador</text>
       <rect x="690" y="20" width="250" height="320" rx="14" class="bx y"/><text x="815" y="48" text-anchor="middle" class="tb">🧩 Camada comum</text>
       <text x="815" y="80" text-anchor="middle" class="ts">auth.js – conta e login</text><text x="815" y="106" text-anchor="middle" class="ts">acessibilidade.js – ♿</text><text x="815" y="132" text-anchor="middle" class="ts">geptec-kit.js – faixa,</text><text x="815" y="150" text-anchor="middle" class="ts">regras e autoavaliação</text><text x="815" y="176" text-anchor="middle" class="ts">contador.js – acessos</text><text x="815" y="202" text-anchor="middle" class="ts">compartilhar.js – redes</text><text x="815" y="228" text-anchor="middle" class="ts">graficos.js – Chart.js</text><text x="815" y="246" text-anchor="middle" class="ts">acessível</text>
@@ -256,8 +257,8 @@
   <table class="t"><thead><tr><th>Biblioteca / plugin</th><th>Versão</th><th>Licença</th><th>Onde</th><th>Para que serve</th></tr></thead><tbody>
     <tr><td><b>Chart.js</b></td><td>4.4.4</td><td>MIT</td><td>Site, painel admin, análise Aura, GeoMol, Farm</td><td>Gráficos de barras, linhas, rosca, radar, dispersão, área polar</td></tr>
     <tr><td><b>wordcloud2.js</b></td><td>1.2.2</td><td>MIT</td><td>Painel admin</td><td>Nuvens de palavras das respostas abertas da autoavaliação</td></tr>
-    <tr><td><b>Three.js</b> (+ addons, ex.: exportador USDZ, controles)</td><td>r170</td><td>MIT</td><td>GeoMol (a Química Orgânica Interativa usa a mesma cópia), Farm, NUCLEO LAB (cópia local)</td><td>Cenas 3D, moléculas, átomos, usina nuclear, RA e RV</td></tr>
-    <tr><td><b>OpenChemLib JS</b></td><td>9.26.0</td><td>BSD-3</td><td>Química Orgânica Interativa (cópia local)</td><td>Forma 3D das moléculas (campo de força MMFF94) e identificação de estruturas iguais no construtor</td></tr>
+    <tr><td><b>Three.js</b> (+ addons, ex.: exportador USDZ, controles)</td><td>r170</td><td>MIT</td><td>GeoMol (o OrganiLab 3D usa a mesma cópia), Farm, NUCLEO LAB (cópia local)</td><td>Cenas 3D, moléculas, átomos, usina nuclear, RA e RV</td></tr>
+    <tr><td><b>OpenChemLib JS</b></td><td>9.26.0</td><td>BSD-3</td><td>OrganiLab 3D (cópia local)</td><td>Forma 3D das moléculas (campo de força MMFF94) e identificação de estruturas iguais no construtor</td></tr>
     <tr><td><b>3Dmol.js</b></td><td>2.5.5</td><td>BSD</td><td>Aura Orgânica</td><td>“Ver em 3D”: moléculas orgânicas giráveis</td></tr>
     <tr><td><b>qrcode-generator</b></td><td>2.0.4</td><td>MIT</td><td>GeoMol, Farm</td><td>QR Code das salas e dos cartões de RA</td></tr>
     <tr><td><b>js-aruco2</b></td><td>—</td><td>MIT</td><td>GeoMol</td><td>Detecção de marcadores ArUco nos cartões impressos (molécula 3D sobre o cartão)</td></tr>
@@ -624,7 +625,7 @@
   <h2><span>13</span>Fichas dos jogos</h2>
   <p class="nota">Cada jogo tem também um <b>GDD próprio</b>, mais detalhado (ciclo de jogo, mapa de telas, botões, regras, dados, pedagogia, acessibilidade, tecnologia, API e banco). Escolha no seletor do topo desta página ou na lista do painel do administrador.</p>
   <h3>Recursos por jogo</h3>
-  <div class="tbl-wrap"><table class="t mat"><thead><tr><th>Recurso</th><th>🎡 Roleta Pauling</th><th>⚗️ LABQUIM</th><th>🧪 Aura</th><th>🕶️ GeoMol</th><th>🎲 Dados</th><th>⚛️ Farm</th><th>☢️ NUCLEO</th><th>🎰 Roleta Prob.</th><th>🔗 Orgânica</th></tr></thead><tbody>
+  <div class="tbl-wrap"><table class="t mat"><thead><tr><th>Recurso</th><th>🎡 Roleta Pauling</th><th>⚗️ LABQUIM</th><th>🧪 Aura</th><th>🕶️ GeoMol</th><th>🎲 Dados</th><th>⚛️ Farm</th><th>☢️ NUCLEO</th><th>🎰 Roleta Prob.</th><th>🔗 OrganiLab</th></tr></thead><tbody>
     <tr><th>Conta GEPTEC + ♿</th><td>●</td><td>●</td><td>●</td><td>●</td><td>●</td><td>●</td><td>●</td><td>●</td><td>●</td></tr>
     <tr><th>Regras + autoavaliação</th><td>●</td><td>●</td><td>●</td><td>●</td><td>●</td><td>●</td><td>●</td><td>●</td><td>●</td></tr>
     <tr><th>Progresso salvo</th><td>●</td><td>●</td><td>no aparelho</td><td>●</td><td>●</td><td>●</td><td>●</td><td>●</td><td>●</td></tr>
@@ -725,7 +726,7 @@
   </article>
 
   <article class="ficha" style="--c:#5b87ea">
-    <h3>🔗 Química Orgânica Interativa <small>pasta <code>organica/</code></small></h3>
+    <h3>🔗 OrganiLab 3D <small>pasta <code>organica/</code></small></h3>
     <div class="selos-g"><span class="lp l1">Linha 1</span><span class="lp l3">Linha 3</span><span class="lp l4">Linha 4</span></div>
     <dl>
       <dt>Conceito</dt><dd>Ambiente para ver, montar e reconhecer compostos orgânicos com funções oxigenadas, nitrogenadas, sulfuradas e mistas.</dd>
@@ -793,7 +794,7 @@
     <tr><td>Dados Pauling</td><td>6 dados, escolhas em faces duplas, pontos</td><td>sorte + decisão do líder, debate no grupo</td><td>companheirismo, surpresa</td></tr>
     <tr><td>Farm Atômico</td><td>vidas, pulos, ajuda, diário, conquistas, jornada</td><td>persistir, voltar todo dia</td><td>narrativa, desafio, progresso</td></tr>
     <tr><td>NUCLEO LAB</td><td>simuladores com parâmetros, trilhas, medalhas</td><td>experimentar “e se?”</td><td>descoberta, sensação</td></tr>
-    <tr><td>Química Orgânica Interativa</td><td>construtor livre, desafios com critérios, RA/RV</td><td>montar, errar e corrigir a estrutura</td><td>descoberta, expressão, sensação (3D)</td></tr>
+    <tr><td>OrganiLab 3D</td><td>construtor livre, desafios com critérios, RA/RV</td><td>montar, errar e corrigir a estrutura</td><td>descoberta, expressão, sensação (3D)</td></tr>
     <tr><td>Roleta da Probabilidade</td><td>apostas, pagamentos, saldo</td><td>ver o saldo cair no longo prazo</td><td>surpresa → reflexão crítica</td></tr>
   </tbody></table>
   <h3>Perfil lúdico (estimativa de design)</h3>
@@ -851,13 +852,13 @@
 <section id="s17">
   <h2><span>17</span>Realidade Aumentada (RA) e Realidade Virtual (RV)</h2>
   <table class="t"><thead><tr><th>Modo</th><th>Tecnologia</th><th>Precisa de</th><th>Jogos</th></tr></thead><tbody>
-    <tr><td>RA com rastreamento</td><td>WebXR <code>immersive-ar</code> + <code>hit-test</code> (Three.js)</td><td>Android 8+ com ARCore, Chrome, HTTPS</td><td>GeoMol, Orgânica Interativa, Farm, NUCLEO LAB</td></tr>
-    <tr><td>RA no iPhone/iPad</td><td>AR Quick Look; arquivo USDZ gerado na hora pelo exportador do Three.js</td><td>iOS 12+ e Safari</td><td>GeoMol, Orgânica Interativa, Farm, NUCLEO LAB</td></tr>
-    <tr><td>Câmera sobreposta</td><td><code>getUserMedia</code> + 3D por cima (sem rastreamento; a tela avisa)</td><td>qualquer celular com câmera</td><td>GeoMol, Orgânica Interativa, Farm, NUCLEO LAB</td></tr>
-    <tr><td>RA com marcador</td><td>Cartão impresso com marcador ArUco (js-aruco2): a molécula aparece sobre o cartão</td><td>câmera + cartão impresso</td><td>GeoMol, Orgânica Interativa</td></tr>
-    <tr><td>Cartões com QR Code</td><td>QR abre a molécula direto em RA ou RV</td><td>leitor de QR (câmera)</td><td>GeoMol, Orgânica Interativa</td></tr>
-    <tr><td>RV com óculos de celular</td><td>Tela dividida estereoscópica + giroscópio</td><td>VR Box/Cardboard; no iPhone, permissão de movimento</td><td>GeoMol, Orgânica Interativa, Farm, NUCLEO LAB</td></tr>
-    <tr><td>RV em visor</td><td>WebXR <code>immersive-vr</code></td><td>Meta Quest, Pico…</td><td>GeoMol, Orgânica Interativa, Farm, NUCLEO LAB</td></tr>
+    <tr><td>RA com rastreamento</td><td>WebXR <code>immersive-ar</code> + <code>hit-test</code> (Three.js)</td><td>Android 8+ com ARCore, Chrome, HTTPS</td><td>GeoMol, OrganiLab 3D, Farm, NUCLEO LAB</td></tr>
+    <tr><td>RA no iPhone/iPad</td><td>AR Quick Look; arquivo USDZ gerado na hora pelo exportador do Three.js</td><td>iOS 12+ e Safari</td><td>GeoMol, OrganiLab 3D, Farm, NUCLEO LAB</td></tr>
+    <tr><td>Câmera sobreposta</td><td><code>getUserMedia</code> + 3D por cima (sem rastreamento; a tela avisa)</td><td>qualquer celular com câmera</td><td>GeoMol, OrganiLab 3D, Farm, NUCLEO LAB</td></tr>
+    <tr><td>RA com marcador</td><td>Cartão impresso com marcador ArUco (js-aruco2): a molécula aparece sobre o cartão</td><td>câmera + cartão impresso</td><td>GeoMol, OrganiLab 3D</td></tr>
+    <tr><td>Cartões com QR Code</td><td>QR abre a molécula direto em RA ou RV</td><td>leitor de QR (câmera)</td><td>GeoMol, OrganiLab 3D</td></tr>
+    <tr><td>RV com óculos de celular</td><td>Tela dividida estereoscópica + giroscópio</td><td>VR Box/Cardboard; no iPhone, permissão de movimento</td><td>GeoMol, OrganiLab 3D, Farm, NUCLEO LAB</td></tr>
+    <tr><td>RV em visor</td><td>WebXR <code>immersive-vr</code></td><td>Meta Quest, Pico…</td><td>GeoMol, OrganiLab 3D, Farm, NUCLEO LAB</td></tr>
     <tr><td>Tela inteira / 3D</td><td>WebGL</td><td>qualquer aparelho com WebGL</td><td>todos os com 3D</td></tr>
   </tbody></table>
   <figure class="fig">
@@ -919,7 +920,7 @@
     <tr><td>Aura Orgânica</td><td>PNG das estruturas (P2–P29), logos do canal “Alquimia com o Prof. Ayrton”</td><td>Produzidas para o jogo</td></tr>
     <tr><td>Farm Atômico</td><td>Retratos de cientistas; mídias das questões</td><td>Wikimedia Commons (domínio público; créditos no jogo); originais preservados</td></tr>
     <tr><td>GeoMol, Farm, NUCLEO</td><td>Modelos 3D gerados por código</td><td>Coordenadas calculadas (VSEPR) ou cenas montadas em Three.js</td></tr>
-    <tr><td>Química Orgânica Interativa</td><td>Modelos 3D gerados por código</td><td>Coordenadas calculadas com OpenChemLib (MMFF94)</td></tr>
+    <tr><td>OrganiLab 3D</td><td>Modelos 3D gerados por código</td><td>Coordenadas calculadas com OpenChemLib (MMFF94)</td></tr>
     <tr><td>Gráficos e diagramas</td><td>Canvas e SVG</td><td>Gerados na hora</td></tr>
   </tbody></table>
   <h3>Sons</h3>
