@@ -1,0 +1,421 @@
+<!-- LABQUIM · Caderno do Professor · Etapa 8. Aberto pela aba "🎓 Professor" do editar.html (professor-aba.js). -->
+<h2>🚀 Etapa 8 · Publicar e formar</h2>
+<p style="font-weight:700;color:var(--pf-mut)">Do computador para a internet, da internet para a sala de aula, e da sala de aula para a pesquisa e para a formação de outros professores.</p>
+<nav class="pf-sum" aria-label="Partes desta etapa"></nav>
+
+<h3 id="e8-abertura">1. Para começar</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>🎯 Ao final você vai saber</b><ul>
+    <li>como o código vira <b>site no ar</b> (versões, GitHub e hospedagem);</li>
+    <li>como <b>testar</b> antes de levar para a turma;</li>
+    <li>como <b>validar</b> um produto educacional com juízes, professores e estudantes;</li>
+    <li>como montar a <b>sua própria formação</b> com este caderno.</li></ul></div>
+  <div class="pf-box"><b>⏱️ Tempo</b><p>Uns <b>60 minutos</b> para estudar sozinho.</p><p>Na formação, use o roteiro de <b>2 horas</b> do item 8.</p><p><b>Antes:</b> de preferência, as Etapas 1 a 7.</p></div>
+  <div class="pf-box"><b>🧰 Você vai precisar</b><ul>
+    <li>computador ou celular com internet;</li>
+    <li>para publicar de verdade: uma conta gratuita no <b>GitHub</b>;</li>
+    <li>para validar: a página <a href="validacao.html" target="_blank" rel="noopener">Validação do LABQUIM</a> (GEPTEC Valida).</li></ul></div>
+</div>
+
+<h3 id="e8-ideia">2. A ideia central: o ciclo de um produto educacional</h3>
+<p>Um produto educacional não fica pronto num dia. Ele gira num <b>ciclo</b>, como um livro que é escrito, revisado, impresso, lido pela turma e reescrito na edição seguinte. Cada volta deixa o produto melhor e gera <b>dados para a pesquisa</b>.</p>
+<figure class="pf-fig">
+  <svg viewBox="0 0 720 280" role="img" aria-label="Ciclo do produto: construir, publicar, testar, validar, formar e melhorar">
+    <defs><marker id="pfSeta8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#14213D"/></marker></defs>
+    <g font-weight="900" font-size="15" text-anchor="middle">
+      <path d="M360 40 A230 105 0 1 1 359 40" fill="none" stroke="#c9d3e0" stroke-width="10"/>
+      <path class="pisca" d="M360 40 A230 105 0 0 1 590 145" fill="none" stroke="#0e9f8e" stroke-width="10" marker-end="url(#pfSeta8)"/>
+      <g><rect x="295" y="16" width="130" height="46" rx="12" fill="#e0ecff" stroke="#257de0" stroke-width="2"/><text x="360" y="45" fill="#14213D">🔨 Construir</text></g>
+      <g><rect x="540" y="66" width="140" height="46" rx="12" fill="#e8f5ec" stroke="#1f8a3b" stroke-width="2"/><text x="610" y="95" fill="#14213D">🚀 Publicar</text></g>
+      <g><rect x="540" y="176" width="140" height="46" rx="12" fill="#fff4cc" stroke="#f2a600" stroke-width="2"/><text x="610" y="205" fill="#14213D">📱 Testar</text></g>
+      <g><rect x="290" y="226" width="140" height="46" rx="12" fill="#f1e8ff" stroke="#6C5CE7" stroke-width="2"/><text x="360" y="255" fill="#14213D">⚖️ Validar</text></g>
+      <g><rect x="40" y="176" width="140" height="46" rx="12" fill="#ffe8e3" stroke="#e5484d" stroke-width="2"/><text x="110" y="205" fill="#14213D">🎓 Formar</text></g>
+      <g><rect x="40" y="66" width="140" height="46" rx="12" fill="#e0f5f1" stroke="#0e9f8e" stroke-width="2"/><text x="110" y="95" fill="#14213D">🔁 Melhorar</text></g>
+      <text x="360" y="140" font-size="14" fill="#5f6b7a">cada volta = uma versão nova</text>
+      <text x="360" y="162" font-size="14" fill="#5f6b7a">+ dados para a pesquisa</text>
+    </g>
+  </svg>
+  <figcaption>Figura 1. O ciclo. As Etapas 1 a 7 foram o “Construir”; esta etapa trata das outras cinco paradas.</figcaption>
+</figure>
+<div class="pf-fala">Produto educacional bom é produto que volta para a sala de aula, escuta quem usou e melhora.</div>
+
+<h3 id="e8-mao">3. Mão na massa</h3>
+
+<div class="pf-passo">
+  <h4><span>1</span>Publicar: o álbum de fotos do projeto (versões com Git)</h4>
+  <p>O LABQUIM usa o <b>Git</b>, um programa que tira uma <b>“foto” do projeto inteiro</b> a cada mudança (um <b>commit</b>), com uma legenda dizendo o que mudou. As fotos ficam num álbum, e dá para voltar a qualquer uma. O álbum é guardado no <b>GitHub</b> (na internet), e a hospedagem do site acompanha: a cada envio (<code>git push</code>), o site em <code>institutoidv.org/geptec</code> se atualiza sozinho. Aqui está um Git de brinquedo, com um único arquivo.</p>
+  <div class="pf-play"><pre class="pf-cod">
+document.body.innerHTML = `&lt;div style="font:14px system-ui;padding:12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px">
+  &lt;section>
+    &lt;b>📝 O arquivo (index.html do seu projeto)&lt;/b>
+    &lt;textarea id="arq" rows="7" style="width:100%;font:13px ui-monospace,monospace">&lt;h1>Meu laboratório&lt;/h1>
+&lt;p>Béquer, proveta e pipeta.&lt;/p>&lt;/textarea>
+    &lt;input id="msg" placeholder="Legenda da foto: o que mudou?" style="width:100%;margin:6px 0;padding:6px">
+    &lt;button id="foto" style="font:800 14px system-ui;padding:8px 12px;border:0;border-radius:8px;background:#0e9f8e;color:#fff">📸 Commit (tirar a foto)&lt;/button>
+    &lt;button id="push" style="font:800 14px system-ui;padding:8px 12px;border:0;border-radius:8px;background:#14213d;color:#fff">🚀 Push (enviar ao GitHub)&lt;/button>
+    &lt;p id="site" style="background:#e8f5ec;border-radius:8px;padding:8px">🌐 Site no ar: (nada publicado ainda)&lt;/p>
+  &lt;/section>
+  &lt;section>&lt;b>📚 O álbum (git log)&lt;/b>&lt;ol id="album" reversed style="padding-left:22px">&lt;/ol>&lt;/section>
+&lt;/div>`;
+
+const album = [];             // cada foto: { codigo, legenda, conteudo, quando }
+let enviadas = 0;             // quantas fotos já estão no GitHub
+const $ = (id) => document.getElementById(id);
+
+function codigoDaFoto(texto) {          // um "nome" curto para a foto, como os 7 caracteres do Git
+  let h = 0;
+  for (const c of texto) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  return h.toString(16).padStart(8, "0").slice(0, 7);
+}
+function desenharAlbum() {
+  $("album").innerHTML = "";
+  [...album].reverse().forEach((f, k) => {
+    const n = album.length - 1 - k;
+    const li = document.createElement("li");
+    li.style.margin = "4px 0";
+    li.innerHTML = `&lt;code>${f.codigo}&lt;/code> ${n &lt; enviadas ? "☁️" : "💻"} &lt;b>&lt;/b> &lt;small style="color:#5f6b7a">${f.quando}&lt;/small> &lt;button data-n="${n}" style="font-size:12px">↩️ voltar a esta&lt;/button>`;
+    li.querySelector("b").textContent = f.legenda;                // a legenda entra como texto (Etapa 7)
+    $("album").appendChild(li);
+  });
+}
+$("foto").onclick = () => {
+  const legenda = $("msg").value.trim();
+  if (!legenda) return alert("Toda foto precisa de legenda: daqui a um mês você vai querer saber o que mudou.");
+  const conteudo = $("arq").value;
+  if (album.length &amp;&amp; album[album.length - 1].conteudo === conteudo) return alert("Nada mudou desde a última foto.");
+  album.push({ codigo: codigoDaFoto(conteudo + legenda + album.length), legenda, conteudo, quando: new Date().toLocaleTimeString() });
+  $("msg").value = "";
+  desenharAlbum();
+};
+$("push").onclick = () => {
+  if (!album.length) return alert("Tire uma foto antes de enviar.");
+  enviadas = album.length;
+  const ultima = album[album.length - 1];
+  $("site").innerHTML = "🌐 Site no ar com a foto &lt;code>" + ultima.codigo + "&lt;/code>:&lt;div style='background:#fff;border:1px solid #ccc;padding:6px;margin-top:4px'>&lt;/div>";
+  $("site").querySelector("div").textContent = ultima.conteudo;
+  desenharAlbum();
+};
+$("album").onclick = (e) => {
+  const n = e.target.dataset.n;
+  if (n === undefined) return;
+  $("arq").value = album[n].conteudo;                             // o arquivo volta a ser como era
+  $("msg").value = "Volta à versão " + album[n].codigo;
+};
+desenharAlbum();
+</pre></div>
+  <p><b>👀 O que observar:</b> mude o texto, escreva uma legenda e tire a foto; mude de novo e tire outra. Envie (☁️ = já está no GitHub; 💻 = só no seu computador). Depois “volte” a uma foto antiga: o arquivo volta, e para publicar a volta você tira uma <b>nova</b> foto. O álbum nunca perde nada.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Tire uma foto sem legenda. Por que o Git de verdade também exige uma?</li>
+      <li>Tire três fotos e envie só no fim. O que o site mostra?</li>
+      <li>Para pensar: por que o <code>segredos.php</code> nunca entra em nenhuma foto?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Porque a legenda é a memória do projeto: no LABQUIM, cada legenda diz o que mudou e por quê (por exemplo, “Chip do administrador: reconhecer o projeto em endereços terminados em barra”). (2) Só a última: as fotos ficam no seu computador até o envio. (3) Porque o repositório do GEPTEC é <b>público</b>: tudo o que entra numa foto pode ser visto por qualquer pessoa, para sempre. Senhas ficam num arquivo que o Git ignora e que é enviado à mão para a hospedagem.</p>
+  </details>
+</div>
+<div class="pf-ideia"><b>💡 Três hábitos de publicação do LABQUIM:</b>
+  <ul>
+    <li><b>Enviar só o que mudou.</b> Cada foto leva apenas os arquivos daquela mudança; rascunhos e arquivos pessoais ficam de fora.</li>
+    <li><b>Uma mudança, uma linha no GDD.</b> A foto e a linha do histórico de versões vão juntas (Etapa 7).</li>
+    <li><b>Conferir no ar.</b> Depois do envio, abrir o endereço público e ver se chegou (e trocar o <code>?v=</code> para o navegador buscar a versão nova).</li>
+  </ul></div>
+
+<div class="pf-passo">
+  <h4><span>2</span>Testar: o mesmo site em três tamanhos de tela</h4>
+  <p>Regra da casa: <b>tudo tem de ficar bom no celular</b>, porque é nele que a maioria dos estudantes vai abrir. O teste básico é olhar a página em larguras diferentes (390 pontos é um celular comum) e procurar o defeito mais frequente: algo <b>mais largo que a tela</b>, que obriga a rolar para o lado. Este exemplo mostra a mesma página em três larguras e acusa quando ela transborda.</p>
+  <div class="pf-play"><pre class="pf-cod">
+// a página que vamos testar (um pedaço parecido com o topo do LABQUIM)
+const pagina = (consertada) => `&lt;!DOCTYPE html>&lt;html>&lt;head>&lt;meta name="viewport" content="width=device-width">&lt;style>
+  body { margin: 0; font-family: system-ui; background: #F6F3EC; }
+  .topo { display: flex; gap: 8px; padding: 10px; background: #14213D; ${consertada ? "flex-wrap: wrap;" : ""} }
+  .topo a { color: #fff; background: #0E9F8E; padding: 8px 14px; border-radius: 99px; font-weight: 800; white-space: nowrap; }
+  h1 { font-size: 34px; padding: 0 12px; color: #14213D; ${consertada ? "font-size: clamp(22px, 7vw, 34px);" : ""} }
+  .faixa { width: ${consertada ? "100%" : "560px"}; box-sizing: border-box; background: #fff4cc; padding: 10px; }
+&lt;/style>&lt;/head>&lt;body>
+  &lt;nav class="topo">&lt;a>🔍 Explorar&lt;/a>&lt;a>🧩 Desafios&lt;/a>&lt;a>👥 Quiz&lt;/a>&lt;a>📊 Acessos&lt;/a>&lt;a>✉️ Contato&lt;/a>&lt;/nav>
+  &lt;h1>Conheça cada ferramenta da bancada&lt;/h1>
+  &lt;div class="faixa">Faixa com as Linhas de Pesquisa do GEPTEC&lt;/div>
+&lt;/body>&lt;/html>`;
+
+document.body.innerHTML = `&lt;div style="font:14px system-ui;padding:8px">
+  &lt;label>&lt;input type="checkbox" id="fix"> Aplicar o conserto no CSS&lt;/label>
+  &lt;div id="telas" style="display:flex;gap:10px;align-items:flex-start;overflow-x:auto;padding:6px 0">&lt;/div>&lt;/div>`;
+const LARGURAS = [390, 768, 1280];
+const ESCALA = 0.3;                                        // as telas aparecem reduzidas, para caber
+
+function testar() {
+  const consertada = document.getElementById("fix").checked;
+  const telas = document.getElementById("telas");
+  telas.innerHTML = "";
+  for (const L of LARGURAS) {
+    const caixa = document.createElement("div");
+    caixa.innerHTML = `&lt;b>${L} px&lt;/b> &lt;span>testando…&lt;/span>`;
+    const moldura = document.createElement("div");
+    moldura.style.cssText = `width:${L * ESCALA}px;height:${600 * ESCALA}px;overflow:hidden;border:3px solid #14213d;border-radius:8px;background:#fff`;
+    const quadro = document.createElement("iframe");
+    quadro.style.cssText = `width:${L}px;height:600px;border:0;transform:scale(${ESCALA});transform-origin:0 0`;
+    quadro.srcdoc = pagina(consertada);
+    quadro.onload = () => {
+      const d = quadro.contentDocument.documentElement;
+      const sobra = d.scrollWidth - d.clientWidth;          // o teste: a página é mais larga que a tela?
+      caixa.querySelector("span").textContent = sobra > 0 ? "❌ transborda " + sobra + " px" : "✅ cabe";
+      caixa.querySelector("span").style.color = sobra > 0 ? "#c5352f" : "#1f8a3b";
+    };
+    moldura.appendChild(quadro);
+    caixa.appendChild(moldura);
+    telas.appendChild(caixa);
+  }
+}
+document.getElementById("fix").onchange = testar;
+testar();
+</pre></div>
+  <p><b>👀 O que observar:</b> sem o conserto, a tela de 390 px acusa que transborda (os botões não quebram linha e a faixa tem largura fixa). Ligue o conserto: os botões passam a quebrar linha, o título diminui com a tela e a faixa ocupa 100%, e as três telas ficam ✅.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Acrescente 360 à lista <code>LARGURAS</code> (celulares pequenos). Ainda cabe com o conserto?</li>
+      <li>Para pensar: por que medir com um programa, e não só olhando?</li>
+    </ol>
+    <p><b>Respostas:</b> (2) Porque 2 pontos de transbordo quase não se veem, mas fazem a página “escorregar” para o lado no celular. Foi assim que o LABQUIM achou uma figura 2 pontos mais larga que a tela, na Etapa 4 deste caderno: um teste automático mediu, e a correção passou a valer para todas as figuras.</p>
+  </details>
+</div>
+<table class="pf-tab"><thead><tr><th>Lista de testes antes de levar para a turma</th><th>Como</th></tr></thead><tbody>
+  <tr><td>📱 Celular comum (cerca de 390 px)</td><td>No computador: F12 → ícone de celular. E no celular de verdade, sempre.</td></tr>
+  <tr><td>🤖 Android e 🍎 iPhone</td><td>Chrome no Android, Safari no iPhone: RA e RV mudam de um para o outro (Etapas 5 e 6).</td></tr>
+  <tr><td>🐢 Internet fraca</td><td>F12 → Rede → “3G lento”: a página avisa o que está carregando?</td></tr>
+  <tr><td>⌨️ Só teclado</td><td>Tab, Enter e Esc: dá para usar tudo sem mouse?</td></tr>
+  <tr><td>🔊 Leitor de tela</td><td>TalkBack (Android), VoiceOver (iPhone) ou NVDA (Windows): os botões têm nome?</td></tr>
+  <tr><td>🚪 Sempre poder sair</td><td>Em toda sala ao vivo, RA e RV há um botão de sair, inclusive no meio da partida.</td></tr>
+  <tr><td>🔁 Os vários caminhos</td><td>Abrir pelo link, pelo QR Code, pelo endereço com e sem <code>index.html</code>, logado e sem login.</td></tr>
+</tbody></table>
+<div class="pf-ideia"><b>💡 Como o LABQUIM é testado:</b> além do uso real, cada mudança passa por um navegador “robô” (o Edge sem janela, comandado pelo protocolo de desenvolvedor): ele abre a página, clica nos botões, roda os exemplos, mede se algo transborda a 390 px e tira uma foto da tela para conferência. Os exemplos deste caderno foram testados assim, um por um.</div>
+
+<div class="pf-passo">
+  <h4><span>3</span>Validar: os números do GEPTEC Valida</h4>
+  <p>Um produto educacional precisa de <b>evidências</b> de que funciona. O GEPTEC Valida segue seis etapas (tabela abaixo), e duas contas aparecem em quase todo relatório. O <b>IVC</b> (Índice de Validade de Conteúdo): de cada item, a proporção de juízes que deram nota 3 ou 4 de relevância; o corte é <b>0,78</b> por item e <b>0,90</b> na média. O <b>SUS</b> (Escala de Usabilidade do Sistema): 10 perguntas de 1 a 5 viram uma nota de 0 a 100; a referência é <b>68</b>. Experimente as duas.</p>
+  <div class="pf-play"><pre class="pf-cod">
+document.body.innerHTML = `&lt;div style="font:14px system-ui;padding:10px;overflow-x:auto">
+  &lt;h3 style="margin:2px 0">⚖️ IVC: 6 juízes avaliam 4 itens (1 = não relevante … 4 = muito relevante)&lt;/h3>
+  &lt;table id="ivc" style="border-collapse:collapse">&lt;/table>
+  &lt;p id="ivce" style="font-weight:800">&lt;/p>
+  &lt;h3 style="margin:12px 0 2px">📱 SUS: as 10 respostas de um estudante (1 = discordo totalmente … 5 = concordo totalmente)&lt;/h3>
+  &lt;div id="sus">&lt;/div>
+  &lt;p id="nota" style="font-weight:800">&lt;/p>&lt;/div>`;
+
+// --- IVC ---
+const itens = ["O conteúdo de Química está correto", "As vidrarias estão em tamanho real", "A linguagem é adequada ao ensino médio", "O menu da RV é fácil de usar"];
+const notas = [[4, 4, 3, 4, 4, 3], [4, 3, 4, 4, 2, 4], [3, 4, 4, 2, 2, 3], [2, 3, 4, 2, 3, 2]];
+const CORTE_ITEM = 0.78, CORTE_ESCALA = 0.90;
+function desenharIvc() {
+  const t = document.getElementById("ivc");
+  t.innerHTML = "&lt;tr>&lt;th style='text-align:left'>Item&lt;/th>" + notas[0].map((_, j) => "&lt;th>J" + (j + 1) + "&lt;/th>").join("") + "&lt;th>IVC-I&lt;/th>&lt;th>Decisão&lt;/th>&lt;/tr>";
+  const ivcs = [];
+  notas.forEach((linha, i) => {
+    const concordam = linha.filter((n) => n >= 3).length;     // notas 3 ou 4
+    const ivc = concordam / linha.length;
+    ivcs.push(ivc);
+    const tr = document.createElement("tr");
+    tr.innerHTML = "&lt;td>&lt;/td>" + linha.map((n, j) => `&lt;td>&lt;select data-i="${i}" data-j="${j}">${[1, 2, 3, 4].map((v) => `&lt;option ${v === n ? "selected" : ""}>${v}&lt;/option>`).join("")}&lt;/select>&lt;/td>`).join("")
+      + `&lt;td style="font-weight:800">${ivc.toFixed(2).replace(".", ",")}&lt;/td>&lt;td style="color:${ivc >= CORTE_ITEM ? "#1f8a3b" : "#c5352f"};font-weight:800">${ivc >= CORTE_ITEM ? "✅ manter" : "✏️ revisar"}&lt;/td>`;
+    tr.firstChild.textContent = itens[i];
+    t.appendChild(tr);
+  });
+  const ivce = ivcs.reduce((a, b) => a + b, 0) / ivcs.length;   // IVC da escala = média dos IVC-I
+  document.getElementById("ivce").textContent = "IVC da escala (média) = " + ivce.toFixed(2).replace(".", ",") + (ivce >= CORTE_ESCALA ? " ✅ atinge 0,90" : " → abaixo de 0,90: revisar os itens marcados e fazer nova rodada com os juízes");
+}
+document.getElementById("ivc").onchange = (e) => { notas[e.target.dataset.i][e.target.dataset.j] = +e.target.value; desenharIvc(); };
+desenharIvc();
+
+// --- SUS ---
+const perguntas = ["Eu usaria este sistema com frequência", "Achei o sistema complicado sem necessidade", "Achei fácil de usar", "Precisaria de ajuda técnica para usar",
+  "As funções estão bem integradas", "Há muita inconsistência", "A maioria aprenderia rápido", "Achei muito trabalhoso de usar", "Senti-me confiante ao usar", "Precisei aprender muita coisa antes"];
+const respostas = [4, 2, 5, 1, 4, 2, 5, 2, 4, 1];
+const sus = document.getElementById("sus");
+perguntas.forEach((p, k) => {
+  const linha = document.createElement("label");
+  linha.style.cssText = "display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #e3e8ef;padding:2px 0";
+  linha.innerHTML = `&lt;span>&lt;/span>&lt;input type="range" min="1" max="5" value="${respostas[k]}" data-k="${k}" style="width:110px">`;
+  linha.firstChild.textContent = (k + 1) + ". " + p + (k % 2 ? " (negativa)" : "");
+  sus.appendChild(linha);
+});
+function calcularSus() {
+  let total = 0;
+  respostas.forEach((r, k) => { total += k % 2 === 0 ? r - 1 : 5 - r; });   // ímpares: r − 1; pares (negativas): 5 − r
+  const nota = total * 2.5;
+  document.getElementById("nota").textContent = "SUS = 2,5 × " + total + " = " + nota.toFixed(1).replace(".", ",") + " de 100 " + (nota >= 68 ? "✅ acima da referência 68" : "→ abaixo de 68: rever navegação e instruções");
+}
+sus.oninput = (e) => { respostas[e.target.dataset.k] = +e.target.value; calcularSus(); };
+calcularSus();
+</pre></div>
+  <p><b>👀 O que observar:</b> os itens 3 e 4 ficam abaixo de 0,78 e pedem revisão; a média também não chega a 0,90. Mude as notas de dois juízes no item 4 e veja a decisão mudar. No SUS, repare que as perguntas pares são <b>negativas</b>: por isso a conta as inverte.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>No SUS, ponha 5 em todas as perguntas. A nota dá 100? Por quê?</li>
+      <li>Para pensar: com só 3 juízes, um único juiz discordando derruba o IVC-I para quanto?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Não: dá 50. Concordar totalmente com “achei complicado” puxa a nota para baixo. O SUS mistura perguntas positivas e negativas para pegar quem responde no automático. (2) Para 0,67, abaixo do corte. Por isso o protocolo pede de <b>6 a 10 juízes</b>: com poucos, um voto decide tudo. O GEPTEC Valida ainda calcula o <b>kappa modificado</b>, que desconta a concordância que aconteceria por acaso.</p>
+  </details>
+</div>
+<table class="pf-tab"><thead><tr><th>Etapa do GEPTEC Valida</th><th>Quem</th><th>Critério para seguir</th></tr></thead><tbody>
+  <tr><td>0 · ✏️ Protótipo</td><td>Autor(es)</td><td>Ficha técnica completa (o GDD ajuda aqui)</td></tr>
+  <tr><td>1 · 🔎 Validação interna</td><td>5 a 10 membros do GEPTEC</td><td>Nenhum erro conceitual; ajustes registrados</td></tr>
+  <tr><td>2 · ⚖️ Juízes especialistas</td><td>6 a 10 juízes, até 3 rodadas Delphi</td><td>IVC-I ≥ 0,78 por item; IVC-E ≥ 0,90; CVR no valor crítico</td></tr>
+  <tr><td>3 · 🧑‍🏫 Professores</td><td>10 a 20 professores de Química/Ciências</td><td>≥ 80% de concordância por item; alfa ≥ 0,70</td></tr>
+  <tr><td>4a · 🧪 Estudantes: piloto</td><td>10 a 15 estudantes do público-alvo</td><td>≥ 80% de compreensão; SUS ≥ 68</td></tr>
+  <tr><td>4b · 🏫 Estudantes: aplicação</td><td>Uma ou mais turmas</td><td>≥ 80% de concordância; ganho do pré para o pós-teste</td></tr>
+  <tr><td>5 · 🏆 Versão final</td><td>Coordenação do GEPTEC</td><td>Produto e relatório arquivados e publicados</td></tr>
+</tbody></table>
+<div class="pf-alerta"><b>Ética antes dos números.</b> Coletar dados com pessoas de fora do grupo (professores, estudantes) só depois do <b>parecer do Comitê de Ética em Pesquisa (CEP)</b>, com Termo de Consentimento (TCLE) e, para menores, Termo de Assentimento (TALE) e autorização dos responsáveis. Respondentes aparecem só por código, e os dados seguem a LGPD.</div>
+
+<div class="pf-passo">
+  <h4><span>4</span>Formar: monte a sua própria formação</h4>
+  <p>Cada etapa deste caderno tem um roteiro de oficina de 2 horas. Juntando etapas, sai uma formação do tamanho que você precisar: uma oficina de uma tarde, um minicurso de semana acadêmica ou um curso completo. Escolha abaixo e o planejador monta o cronograma, que você pode copiar.</p>
+  <div class="pf-play"><pre class="pf-cod">
+const ETAPAS = [
+  { n: 1, t: "Como nasce uma vidraria 3D", h: 2, prod: "uma vidraria girando na tela" },
+  { n: 2, t: "Vidro, líquido e luz", h: 2, prod: "um béquer graduado pelo volume" },
+  { n: 3, t: "Equipamentos com muitas peças", h: 2, prod: "a balança montada em peças" },
+  { n: 4, t: "Foto, vídeo e arquivo 3D", h: 2, prod: "foto, vídeo e .glb da vidraria" },
+  { n: 5, t: "Realidade Aumentada", h: 2, prod: "a vidraria na mesa, com o cartão" },
+  { n: 6, t: "Realidade Virtual", h: 2, prod: "um momento de RV com o VR Box" },
+  { n: 7, t: "Por trás das telas", h: 2, prod: "o desenho do “restaurante” do site" },
+  { n: 8, t: "Publicar e formar", h: 2, prod: "um plano de validação e de formação" },
+];
+const MODELOS = {
+  "Oficina de uma tarde (4 h)": [1, 5],
+  "Minicurso (8 h)": [1, 2, 5, 6],
+  "Curso completo (16 h)": [1, 2, 3, 4, 5, 6, 7, 8],
+};
+
+document.body.innerHTML = `&lt;div style="font:14px system-ui;padding:10px">
+  &lt;label>Modelo: &lt;select id="mod">${Object.keys(MODELOS).map((m) => `&lt;option>${m}&lt;/option>`).join("")}&lt;option>Do meu jeito&lt;/option>&lt;/select>&lt;/label>
+  &lt;label> Público: &lt;select id="pub">&lt;option>professores de Química&lt;/option>&lt;option>licenciandos&lt;/option>&lt;option>estudantes do ensino médio&lt;/option>&lt;/select>&lt;/label>
+  &lt;div id="lista" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2px 10px;margin:8px 0">&lt;/div>
+  &lt;button id="copiar" style="font:800 14px system-ui;padding:7px 12px;border:0;border-radius:8px;background:#0e9f8e;color:#fff">📋 Copiar o plano&lt;/button>
+  &lt;pre id="plano" style="white-space:pre-wrap;background:#fff;border:2px solid #14213d;border-radius:10px;padding:10px;font:13px/1.45 system-ui">&lt;/pre>&lt;/div>`;
+const $ = (id) => document.getElementById(id);
+$("lista").innerHTML = ETAPAS.map((e) => `&lt;label>&lt;input type="checkbox" value="${e.n}"> ${e.n}. ${e.t}&lt;/label>`).join("");
+
+function marcarModelo() {
+  const escolha = MODELOS[$("mod").value];
+  if (escolha) $("lista").querySelectorAll("input").forEach((c) => c.checked = escolha.includes(+c.value));
+  montar();
+}
+function montar() {
+  const marcadas = ETAPAS.filter((e) => $("lista").querySelector(`input[value="${e.n}"]`).checked);
+  const horas = marcadas.reduce((s, e) => s + e.h, 0);
+  let txt = "FORMAÇÃO: Construindo laboratórios virtuais de Química (3D, RA e RV)\n";
+  txt += "Público: " + $("pub").value + " · Carga horária: " + horas + " h · Base: Caderno do Professor do LABQUIM (GEPTEC/IFAL)\n\n";
+  txt += "Abertura (15 min, no 1.º encontro): o LABQUIM em ação, a RA na mesa e as expectativas da turma.\n";
+  marcadas.forEach((e, k) => { txt += `Encontro ${k + 1} (${e.h} h) · Etapa ${e.n}, ${e.t}. Produto: ${e.prod}.\n`; });
+  txt += "Fechamento (15 min, no último encontro): mostra dos produtos, teste rápido e avaliação da formação.\n\n";
+  txt += "Avaliação: produtos de cada encontro, checklists “Eu consigo…” e um plano de aula com o recurso.\n";
+  txt += "Recursos: computadores ou celulares com internet" + (marcadas.some((e) => e.n === 5) ? ", cartões impressos (página Cartões QR)" : "") + (marcadas.some((e) => e.n === 6) ? ", óculos VR Box ou Cardboard" : "") + ".\n";
+  txt += "Linhas de Pesquisa: 1 (Tecnologias Educacionais e Jogos), 4 (Recursos Didáticos e Inovação Pedagógica)" + (marcadas.some((e) => [1, 3, 4].includes(e.n)) ? ", 2 (Cultura Maker e Fabricação Digital)" : "") + ".";
+  $("plano").textContent = marcadas.length ? txt : "Marque pelo menos uma etapa.";
+}
+$("mod").onchange = marcarModelo;
+$("pub").onchange = montar;
+$("lista").onchange = () => { $("mod").value = "Do meu jeito"; montar(); };
+$("copiar").onclick = async () => {
+  try { await navigator.clipboard.writeText($("plano").textContent); $("copiar").textContent = "✅ Copiado"; }
+  catch (e) { $("copiar").textContent = "Selecione o texto e copie à mão"; }
+};
+marcarModelo();
+</pre></div>
+  <p><b>👀 O que observar:</b> troque o modelo e o público e veja o cronograma, a carga horária, os recursos e as Linhas de Pesquisa mudarem. Marque as etapas uma a uma para montar a formação “do seu jeito”.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Acrescente um modelo “Semana acadêmica (6 h)” com as Etapas 1, 4 e 5.</li>
+      <li>Mude as horas da Etapa 3 para 4 (a balança costuma pedir mais tempo) e veja o total.</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Uma linha a mais em <code>MODELOS</code>: <code>"Semana acadêmica (6 h)": [1, 4, 5],</code>. (2) Basta trocar <code>h: 2</code> por <code>h: 4</code> na Etapa 3: o planejador recalcula sozinho.</p>
+  </details>
+</div>
+<div class="pf-ideia"><b>💡 Na prática, numa formação real:</b> imprima as etapas pelo botão 🖨️ (vira PDF), entregue os roteiros aos monitores, peça que cada cursista marque o “Eu consigo…” no início e no fim (é um dado de pesquisa simples e honesto) e registre a formação na plataforma do GEPTEC (inscrição, acessos e autoavaliação) para entrar no relatório do grupo.</div>
+
+<h3 id="e8-plataforma">4. Onde isso está no LABQUIM</h3>
+<table class="pf-tab"><thead><tr><th>O que você fez</th><th>Na plataforma</th><th>Onde</th></tr></thead><tbody>
+  <tr><td>Versões e publicação</td><td>Repositório público “projetos” no GitHub; a hospedagem acompanha cada envio</td><td><code>github.com</code> → <code>institutoidv.org/geptec</code></td></tr>
+  <tr><td>O cofre</td><td>Senhas fora do Git, enviadas à mão</td><td><code>segredos.php</code> (modelo em <code>segredos.exemplo.php</code>)</td></tr>
+  <tr><td>Histórico de versões</td><td>GDD de cada jogo, só para o administrador</td><td>📘 GDD, <code>api/_gdd_jogos.mjs</code></td></tr>
+  <tr><td>Validação</td><td>GEPTEC Valida: ficha técnica, etapas 0 a 5, coletas, IVC, kappa, CVR, alfa, SUS, relatórios</td><td><a href="validacao.html" target="_blank" rel="noopener">validacao.html</a>, <code>valida/</code></td></tr>
+  <tr><td>Dados de uso</td><td>Acessos, autoavaliação dos estudantes e painel do administrador</td><td><a href="acessos.html" target="_blank" rel="noopener">acessos.html</a>, 📊 Painel</td></tr>
+  <tr><td>Este caderno</td><td>Aba 🎓 Professor, com as 8 etapas, os exemplos e o “Eu consigo…”</td><td><code>professor-aba.js</code>, <code>vidrariasequipamentos/professor/</code></td></tr>
+</tbody></table>
+
+<h3 id="e8-erros">5. Deu errado? Os tropeços mais comuns</h3>
+<table class="pf-tab"><thead><tr><th>O que aparece</th><th>Causa provável</th><th>Como resolver</th></tr></thead><tbody>
+  <tr><td>Enviei, mas o site não mudou</td><td>A hospedagem ainda não acompanhou, ou o navegador guardou a versão antiga.</td><td>Esperar um minuto; recarregar com Ctrl+F5; trocar o <code>?v=</code> do arquivo.</td></tr>
+  <tr><td>Uma senha foi parar no GitHub</td><td>O arquivo de segredos entrou num commit.</td><td>Trocar a senha <b>imediatamente</b> (apagar o commit não basta: alguém pode ter copiado).</td></tr>
+  <tr><td>Funciona no meu computador e não no celular do aluno</td><td>Tela menor, navegador diferente, sem HTTPS, internet fraca.</td><td>A lista de testes do Passo 2, sempre antes da aula.</td></tr>
+  <tr><td>Os juízes não chegam a 0,78</td><td>Itens mal escritos ou produto com problema real.</td><td>Ler as sugestões, revisar e fazer nova rodada Delphi (até 3).</td></tr>
+  <tr><td>SUS baixo</td><td>Navegação confusa ou instruções faltando.</td><td>Observar estudantes usando (sem ajudar) e anotar onde travam.</td></tr>
+  <tr><td>Coleta feita antes do parecer do CEP</td><td>Pressa.</td><td>Os dados não podem ser usados na pesquisa. Planejar o CEP desde o início.</td></tr>
+</tbody></table>
+
+<h3 id="e8-teste">6. Teste rápido</h3>
+<div class="pf-quiz"><p class="pf-q">1. O que é um commit?</p>
+  <ol class="pf-ops"><li>Um erro no código.</li><li data-certa>Uma “foto” do projeto, com legenda, que fica no histórico e permite voltar.</li><li>Um tipo de servidor.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>O álbum de fotos nunca perde nada: dá para comparar versões e voltar a qualquer uma.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">2. Qual é o teste mais importante antes de levar o recurso para a turma?</p>
+  <ol class="pf-ops"><li>Ver se fica bonito no computador do professor.</li><li data-certa>Abrir no celular, do jeito que os estudantes vão abrir.</li><li>Contar as linhas de código.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>É no celular que a maioria dos estudantes usa. Por isso a regra do LABQUIM é testar a 390 px e no aparelho real.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">3. 6 juízes avaliaram um item: quatro deram 4, um deu 3 e um deu 2. Qual é o IVC-I?</p>
+  <ol class="pf-ops"><li>0,67.</li><li data-certa>0,83: o item atinge o corte de 0,78.</li><li>3,5.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>Cinco de seis juízes deram 3 ou 4: 5 ÷ 6 = 0,83. A média das notas (3,5) não é o IVC.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">4. Quando se pode começar a coletar respostas de estudantes para a pesquisa?</p>
+  <ol class="pf-ops"><li>Assim que o produto ficar pronto.</li><li data-certa>Depois do parecer do CEP, com termos de consentimento e assentimento.</li><li>Quando a direção da escola autorizar por telefone.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>A ética vem antes dos números. Sem o parecer, os dados não podem entrar na pesquisa.</p></details></div>
+
+<h3 id="e8-check">7. Eu consigo…</h3>
+<p>Marque o que você já domina. Fica salvo neste aparelho e aparece na barrinha do mapa.</p>
+<ul class="pf-check" data-id="e8">
+  <li>Explicar o ciclo construir, publicar, testar, validar, formar e melhorar.</li>
+  <li>Explicar commit, push e GitHub, e por que senhas nunca entram no Git.</li>
+  <li>Testar uma página em várias larguras e achar o que transborda.</li>
+  <li>Aplicar a lista de testes antes de levar um recurso para a turma.</li>
+  <li>Calcular o IVC-I e o IVC da escala, e explicar o corte de 0,78.</li>
+  <li>Calcular a nota SUS e explicar por que há perguntas negativas.</li>
+  <li>Explicar as etapas do GEPTEC Valida e o papel do CEP.</li>
+  <li>Montar o plano de uma formação a partir deste caderno.</li>
+</ul>
+
+<h3 id="e8-formacao">8. Leve para a sua formação</h3>
+<p><b>Oficina “Do protótipo à sala de aula”</b>, para professores, licenciandos e pesquisadores. É a oficina de encerramento de um curso completo: cada grupo sai com o plano de publicação, de testes, de validação e de formação do seu próprio recurso.</p>
+<table class="pf-tab"><thead><tr><th>Tempo</th><th>Momento</th><th>O que os cursistas fazem</th></tr></thead><tbody>
+  <tr><td>0–15 min</td><td>O ciclo</td><td>Figura 1: cada grupo localiza o seu recurso no ciclo. Em que parada ele está?</td></tr>
+  <tr><td>15–35 min</td><td>Publicar</td><td>Passo 1 (Git de brinquedo); quem quiser cria uma conta no GitHub e publica uma página com o GitHub Pages.</td></tr>
+  <tr><td>35–60 min</td><td>Testar</td><td>Passo 2 e a lista de testes aplicada ao LABQUIM nos próprios celulares; registram um problema encontrado.</td></tr>
+  <tr><td>60–90 min</td><td>Validar</td><td>Passo 3: simulam uma rodada de juízes entre os grupos (avaliando os recursos uns dos outros) e calculam o IVC; discutem o CEP.</td></tr>
+  <tr><td>90–115 min</td><td>Formar</td><td>Passo 4: montam o plano de uma formação para a própria escola.</td></tr>
+  <tr><td>115–120 min</td><td>Fechamento</td><td>Teste rápido e “Eu consigo…” final da trilha.</td></tr>
+</tbody></table>
+<div class="pf-2">
+  <div class="pf-box"><b>🧑‍🏫 Dicas de mediação</b><ul>
+    <li>Juízes de brincadeira entre grupos ensinam muito: escrever bons itens de avaliação é difícil.</li>
+    <li>Mostre um relatório real do GEPTEC Valida, para tirar o medo dos números.</li>
+    <li>Valorize o erro registrado: a tabela de histórias reais da Etapa 7 é material de pesquisa.</li></ul></div>
+  <div class="pf-box"><b>♿ Para incluir todo mundo</b><ul>
+    <li>Inclua estudantes com deficiência no piloto (Etapa 4a), com consentimento: são eles que acham as barreiras.</li>
+    <li>O GEPTEC Valida tem uma dimensão própria de acessibilidade (D6) em todos os instrumentos.</li>
+    <li>Na formação, ofereça o caderno em PDF e os exemplos também na tela do projetor.</li></ul></div>
+</div>
+<div class="pf-box" style="margin-top:10px"><b>📊 Como avaliar</b><p>Produto: cada grupo entrega um plano de uma página (publicação, testes, validação e formação). Processo: o plano respeita a ética (CEP, consentimento, LGPD)? Reflexão: o que o grupo aprendeu sobre o próprio recurso ao olhar para ele como pesquisador?</p></div>
+<div class="pf-fala">Você chegou ao fim da trilha. Agora o caderno é seu: use, adapte e ensine. Quem forma outros professores multiplica o laboratório.</div>
+
+<h3 id="e8-glossario">9. Glossário da etapa</h3>
+<dl class="pf-glos">
+  <dt>Git</dt><dd>Programa que guarda o histórico de versões de um projeto.</dd>
+  <dt>Commit</dt><dd>Uma “foto” do projeto, com legenda.</dd>
+  <dt>Push</dt><dd>Enviar as fotos para o GitHub.</dd>
+  <dt>GitHub</dt><dd>Site que guarda repositórios Git na internet.</dd>
+  <dt>Repositório público</dt><dd>Projeto que qualquer pessoa pode ver (por isso, nada de senhas nele).</dd>
+  <dt>Hospedagem</dt><dd>O computador ligado o tempo todo que entrega o site.</dd>
+  <dt>Responsivo</dt><dd>Que se adapta a telas de tamanhos diferentes.</dd>
+  <dt>IVC-I e IVC-E</dt><dd>Índice de Validade de Conteúdo do item e da escala (média).</dd>
+  <dt>Delphi</dt><dd>Rodadas de avaliação com juízes, revisando entre uma e outra.</dd>
+  <dt>SUS</dt><dd>Escala de Usabilidade do Sistema: 10 perguntas, nota de 0 a 100.</dd>
+  <dt>Alfa de Cronbach</dt><dd>Mede se as respostas de um questionário “andam juntas” (consistência).</dd>
+  <dt>CEP, TCLE e TALE</dt><dd>Comitê de Ética em Pesquisa; termos de consentimento e de assentimento.</dd>
+</dl>
+<p style="color:var(--pf-mut);font-weight:700;margin-top:14px">🎉 Fim da trilha do LABQUIM. Volte ao mapa e veja a sua barrinha de cada etapa: o que ainda falta marcar no “Eu consigo…”?</p>
