@@ -1,0 +1,412 @@
+<!-- LABQUIM · Caderno do Professor · Etapa 7. Aberto pela aba "🎓 Professor" do editar.html (professor-aba.js). -->
+<h2>🧩 Etapa 7 · Por trás das telas</h2>
+<p style="font-weight:700;color:var(--pf-mut)">O site por trás do LABQUIM: a página, o servidor, o banco de dados, o login, o painel de edição e o GDD.</p>
+<nav class="pf-sum" aria-label="Partes desta etapa"></nav>
+
+<h3 id="e7-abertura">1. Para começar</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>🎯 Ao final você vai saber</b><ul>
+    <li>separar uma página em <b>estrutura, aparência e comportamento</b>;</li>
+    <li>explicar a conversa entre o <b>navegador e o servidor</b>;</li>
+    <li>entender como o site guarda <b>senhas</b> e se protege;</li>
+    <li>como funcionam o <b>painel de edição</b>, o <b>GDD</b> e a <b>publicação</b>.</li></ul></div>
+  <div class="pf-box"><b>⏱️ Tempo</b><p>Uns <b>60 minutos</b> para estudar sozinho.</p><p>Na formação, use o roteiro de <b>2 horas</b> do item 8.</p><p><b>Antes:</b> nenhuma etapa é obrigatória; esta é a mais “sem 3D” de todas.</p></div>
+  <div class="pf-box"><b>🧰 Você vai precisar</b><ul>
+    <li>computador ou celular com internet;</li>
+    <li>curiosidade para clicar com o botão direito numa página e escolher <b>“Inspecionar”</b> (no computador).</li></ul></div>
+</div>
+<div class="pf-alerta"><b>Nada aqui mexe no site de verdade.</b> Os exemplos desta etapa <b>simulam</b> o servidor e o banco dentro do quadro isolado. Assim você pode errar à vontade: nenhum dado do LABQUIM é lido ou alterado.</div>
+
+<h3 id="e7-ideia">2. A ideia central: o restaurante</h3>
+<p>Um site é como um <b>restaurante</b>. O salão é o que o cliente vê; a cozinha fica escondida; a despensa guarda os ingredientes; e o garçom leva os pedidos de um lado para o outro.</p>
+<figure class="pf-fig">
+  <svg viewBox="0 0 720 260" role="img" aria-label="O site como um restaurante: salão (navegador), garçom (internet), cozinha (servidor PHP) e despensa (banco de dados MySQL)">
+    <defs><marker id="pfSeta7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#14213D"/></marker></defs>
+    <g font-weight="900">
+      <rect x="10" y="40" width="200" height="180" rx="14" fill="#e0ecff" stroke="#257de0" stroke-width="2"/>
+      <text x="110" y="76" text-anchor="middle" font-size="28">🍽️</text>
+      <text x="110" y="108" text-anchor="middle" font-size="17" fill="#14213D">Salão = navegador</text>
+      <text x="110" y="136" text-anchor="middle" font-size="13" fill="#5f6b7a">HTML, CSS, JavaScript</text>
+      <text x="110" y="156" text-anchor="middle" font-size="13" fill="#5f6b7a">o 3D, a RA, a RV</text>
+      <text x="110" y="176" text-anchor="middle" font-size="13" fill="#5f6b7a">roda no aparelho</text>
+      <path d="M214 110 L296 110" stroke="#14213D" stroke-width="3" marker-end="url(#pfSeta7)"/>
+      <path d="M296 150 L214 150" stroke="#14213D" stroke-width="3" marker-end="url(#pfSeta7)"/>
+      <text x="255" y="98" text-anchor="middle" font-size="12" fill="#14213D">pedido</text>
+      <text x="255" y="172" text-anchor="middle" font-size="12" fill="#14213D">resposta</text>
+      <rect class="pisca" x="300" y="40" width="200" height="180" rx="14" fill="#fff4cc" stroke="#f2a600" stroke-width="2"/>
+      <text x="400" y="76" text-anchor="middle" font-size="28">👩‍🍳</text>
+      <text x="400" y="108" text-anchor="middle" font-size="17" fill="#14213D">Cozinha = servidor</text>
+      <text x="400" y="136" text-anchor="middle" font-size="13" fill="#5f6b7a">PHP, na hospedagem</text>
+      <text x="400" y="156" text-anchor="middle" font-size="13" fill="#5f6b7a">confere quem pede</text>
+      <text x="400" y="176" text-anchor="middle" font-size="13" fill="#5f6b7a">e prepara a resposta</text>
+      <path d="M504 130 L586 130" stroke="#14213D" stroke-width="3" marker-end="url(#pfSeta7)"/>
+      <rect x="590" y="40" width="120" height="180" rx="14" fill="#e8f5ec" stroke="#1f8a3b" stroke-width="2"/>
+      <text x="650" y="76" text-anchor="middle" font-size="28">🗄️</text>
+      <text x="650" y="108" text-anchor="middle" font-size="16" fill="#14213D">Despensa</text>
+      <text x="650" y="128" text-anchor="middle" font-size="16" fill="#14213D">= banco</text>
+      <text x="650" y="156" text-anchor="middle" font-size="13" fill="#5f6b7a">MySQL</text>
+      <text x="650" y="176" text-anchor="middle" font-size="13" fill="#5f6b7a">tabelas</text>
+    </g>
+  </svg>
+  <figcaption>Figura 1. O restaurante do LABQUIM. Quase tudo das Etapas 1 a 6 acontece no salão: o 3D roda no seu aparelho, não no servidor.</figcaption>
+</figure>
+<table class="pf-tab"><thead><tr><th>Parte</th><th>No LABQUIM</th><th>Exemplos</th></tr></thead><tbody>
+  <tr><td>Salão (navegador)</td><td>As páginas e os programas que rodam no aparelho</td><td><code>index.html</code>, <code>ra.html</code>, <code>js/*.js</code>, <code>auth.js</code></td></tr>
+  <tr><td>Garçom (internet)</td><td>Pedidos e respostas em <b>JSON</b>, sempre por HTTPS</td><td><code>fetch("api/…")</code></td></tr>
+  <tr><td>Cozinha (servidor)</td><td>Programas em PHP na hospedagem, um para cada assunto</td><td><code>api/login.php</code>, <code>api/projeto-conteudo.php</code>, <code>api/labquim.php</code></td></tr>
+  <tr><td>Despensa (banco)</td><td>Tabelas no MySQL: usuários, progresso, salas ao vivo, conteúdo editado</td><td><code>usuarios</code>, <code>site_conteudo</code></td></tr>
+  <tr><td>O cofre</td><td>As senhas do banco e do administrador, num arquivo que <b>não vai</b> para o GitHub</td><td><code>segredos.php</code></td></tr>
+</tbody></table>
+<div class="pf-fala">O salão é de todo mundo; a cozinha só abre para quem tem crachá; a despensa nunca fica à vista.</div>
+
+<h3 id="e7-mao">3. Mão na massa</h3>
+
+<div class="pf-passo">
+  <h4><span>1</span>O salão: estrutura, aparência e comportamento</h4>
+  <p>Toda página tem três camadas, como uma casa: o <b>HTML</b> são as paredes e os cômodos (o que existe), o <b>CSS</b> é a pintura e os móveis (como parece), o <b>JavaScript</b> é a parte elétrica (o que acontece quando se aperta um botão). Aqui montamos uma ficha de material parecida com a do LABQUIM.</p>
+  <div class="pf-play"><pre class="pf-cod">
+// 1) HTML: a ESTRUTURA (o que existe na página)
+document.body.innerHTML = `
+  &lt;article class="ficha">
+    &lt;span class="cat">Vidrarias&lt;/span>
+    &lt;h1>Béquer&lt;/h1>
+    &lt;p>Recipiente para preparar, misturar e aquecer soluções.&lt;/p>
+    &lt;p class="pergunta">Ele serve para medir volume com precisão?&lt;/p>
+    &lt;button id="ver">Ver a resposta&lt;/button>
+    &lt;p id="resposta" hidden>Não: a graduação do béquer é aproximada. Para medir, use a proveta ou a pipeta.&lt;/p>
+    &lt;p class="contagem">Você abriu a resposta &lt;b id="n">0&lt;/b> vez(es).&lt;/p>
+  &lt;/article>`;
+
+// 2) CSS: a APARÊNCIA (como cada parte parece)
+const estilo = document.createElement("style");
+estilo.textContent = `
+  body { font-family: system-ui, sans-serif; background: #F6F3EC; padding: 16px; }
+  .ficha { max-width: 420px; margin: auto; background: #fff; border: 2px solid #14213D; border-radius: 18px; padding: 18px; box-shadow: 0 6px 0 #14213D; }
+  .cat { background: #e0f5f1; color: #0A7D70; font-weight: 800; padding: 3px 10px; border-radius: 99px; font-size: 13px; }
+  h1 { margin: 10px 0 4px; color: #14213D; }
+  .pergunta { font-weight: 800; color: #6C5CE7; }
+  button { font: 800 15px system-ui; background: #0E9F8E; color: #fff; border: 0; border-radius: 10px; padding: 9px 14px; cursor: pointer; }
+  #resposta { background: #fff4cc; border-left: 5px solid #f2a600; padding: 8px; border-radius: 8px; }
+  .contagem { color: #5f6b7a; font-size: 13px; }`;
+document.head.appendChild(estilo);
+
+// 3) JavaScript: o COMPORTAMENTO (o que acontece ao tocar)
+let vezes = 0;
+document.getElementById("ver").onclick = () => {
+  const r = document.getElementById("resposta");
+  r.hidden = !r.hidden;                                   // mostra ou esconde
+  if (!r.hidden) vezes++;
+  document.getElementById("n").textContent = vezes;
+  document.getElementById("ver").textContent = r.hidden ? "Ver a resposta" : "Esconder";
+};
+</pre></div>
+  <p><b>👀 O que observar:</b> a ficha aparece, e o botão mostra e esconde a resposta, contando as vezes. Repare que <b>não houve nenhum pedido ao servidor</b>: tudo aconteceu no aparelho.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Só no CSS: troque <code>#0E9F8E</code> por <code>#c5352f</code>. O que muda? E o HTML mudou?</li>
+      <li>Apague todo o bloco do CSS (o <code>estilo</code>). A página ainda funciona?</li>
+      <li>Crie uma segunda ficha, da proveta, copiando o <code>article</code>. Por que os botões repetidos dariam problema?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Só a cor do botão; o conteúdo é o mesmo. É a vantagem de separar as camadas: trocar o visual sem mexer no texto. (2) Funciona, mas fica “cru”: estrutura e comportamento continuam lá. (3) Porque <code>id</code> tem de ser único na página: com dois <code>id="ver"</code>, o JavaScript só acharia o primeiro. Para muitas fichas, o LABQUIM monta o HTML com um laço a partir da lista do acervo (<code>acervo.js</code>).</p>
+  </details>
+</div>
+<div class="pf-ideia"><b>💡 Faça no site de verdade:</b> no computador, abra o LABQUIM, clique com o botão direito num título e escolha <b>Inspecionar</b>. Você verá o HTML (à esquerda) e o CSS daquele elemento (à direita). Mude um texto ou uma cor ali: muda só na sua tela, até recarregar a página. É o melhor laboratório para aprender HTML e CSS.</div>
+
+<div class="pf-passo">
+  <h4><span>2</span>O garçom e a cozinha: pedidos, respostas e o crachá</h4>
+  <p>Quando a página precisa de algo guardado (o seu progresso, os textos editados, a sala do quiz), ela faz um <b>pedido</b> (<code>fetch</code>) e o servidor devolve uma <b>resposta</b> em <b>JSON</b>, um formato de texto com chaves e valores. Cada resposta tem um <b>número de situação</b>: 200 (deu certo), 401 (precisa entrar), 403 (não tem permissão), 404 (não existe). Ao entrar, o servidor entrega um <b>crachá</b> (o cookie de sessão), que o navegador mostra em cada pedido seguinte. Aqui a cozinha é simulada, com as mesmas regras do LABQUIM.</p>
+  <div class="pf-play"><pre class="pf-cod">
+// --- a "cozinha" de mentira (no LABQUIM é PHP no servidor) ---
+const banco = {
+  usuarios: [{ id: 1, email: "admin@escola.br", senha: "quimica123", admin: true }],
+  site_conteudo: { "proj-labquim": { titulo: "Laboratório Virtual de Química" } },
+};
+const sessoes = {};                                       // crachás entregues: código → id do usuário
+function servidor(metodo, caminho, corpo, cracha) {
+  const quem = banco.usuarios.find((u) => u.id === sessoes[cracha]);
+  if (caminho === "api/login.php" &amp;&amp; metodo === "POST") {
+    const u = banco.usuarios.find((x) => x.email === corpo.email &amp;&amp; x.senha === corpo.senha);
+    if (!u) return { status: 401, json: { success: "false", message: "E-mail ou senha incorretos." } };
+    const novo = Math.random().toString(36).slice(2, 10);
+    sessoes[novo] = u.id;
+    return { status: 200, json: { success: "true" }, cracha: novo };
+  }
+  if (caminho === "api/projeto-conteudo.php?p=labquim") {
+    if (metodo === "GET") return { status: 200, json: { success: "true", dados: banco.site_conteudo["proj-labquim"] } };
+    if (!quem) return { status: 401, json: { success: "false", message: "Entre com a sua conta." } };
+    if (!quem.admin) return { status: 403, json: { success: "false", message: "Só o administrador." } };
+    banco.site_conteudo["proj-labquim"] = corpo.dados;
+    return { status: 200, json: { success: "true" } };
+  }
+  return { status: 404, json: { success: "false", message: "Não existe." } };
+}
+
+// --- o "garçom": leva o pedido, demora um pouco (a internet) e traz a resposta ---
+let meuCracha = null;                                     // no navegador, é o cookie GEPTECSESS
+async function pedir(metodo, caminho, corpo) {
+  registrar("➡️ " + metodo + " " + caminho + (corpo ? " " + JSON.stringify(corpo) : "") + (meuCracha ? "  🪪 " + meuCracha : ""));
+  await new Promise((r) => setTimeout(r, 400));
+  const resp = servidor(metodo, caminho, corpo, meuCracha);
+  if (resp.cracha) meuCracha = resp.cracha;
+  registrar("⬅️ " + resp.status + " " + JSON.stringify(resp.json), resp.status === 200);
+  return resp;
+}
+
+// --- a tela: botões para cada pedido e o registro da conversa ---
+document.body.innerHTML = `&lt;div style="font:14px system-ui;padding:10px">
+  &lt;b>Pedidos:&lt;/b>
+  &lt;button data-p="ler">1. Ler os textos&lt;/button>
+  &lt;button data-p="gravar">2. Gravar um título&lt;/button>
+  &lt;button data-p="errar">3. Entrar com senha errada&lt;/button>
+  &lt;button data-p="entrar">4. Entrar como admin&lt;/button>
+  &lt;button data-p="nada">5. Pedir algo que não existe&lt;/button>
+  &lt;ol id="reg" style="font:12.5px ui-monospace,monospace;background:#14213d;color:#e8eefc;border-radius:10px;padding:10px 10px 10px 34px;max-height:62vh;overflow:auto">&lt;/ol>&lt;/div>`;
+document.querySelectorAll("button").forEach((b) => b.style.cssText = "font:700 13px system-ui;margin:3px;padding:6px 9px;border-radius:8px;border:2px solid #14213d;background:#fff");
+function registrar(t, ok) {
+  const li = document.createElement("li");
+  li.textContent = t;
+  if (t.startsWith("⬅️")) li.style.color = ok ? "#9ff0b4" : "#ffb4a8";
+  document.getElementById("reg").appendChild(li);
+}
+document.body.onclick = (e) => {
+  const p = e.target.dataset.p;
+  if (p === "ler") pedir("GET", "api/projeto-conteudo.php?p=labquim");
+  if (p === "gravar") pedir("POST", "api/projeto-conteudo.php?p=labquim", { dados: { titulo: "LABQUIM editado pelo admin" } });
+  if (p === "errar") pedir("POST", "api/login.php", { email: "admin@escola.br", senha: "123" });
+  if (p === "entrar") pedir("POST", "api/login.php", { email: "admin@escola.br", senha: "quimica123" });
+  if (p === "nada") pedir("GET", "api/receita-de-bolo.php");
+};
+</pre></div>
+  <p><b>👀 O que observar:</b> faça na ordem 1, 2, 3, 4, 2, 1. Ler é livre (200); gravar sem crachá é recusado (401); depois de entrar, o crachá 🪪 vai junto e a gravação passa; ao ler de novo, o título mudou.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Crie um usuário comum (<code>admin: false</code>), entre com ele e tente gravar. Que número aparece?</li>
+      <li>Para pensar: por que a regra “só o administrador grava” fica na <b>cozinha</b> e não no salão (no botão)?</li>
+      <li>Abra o LABQUIM de verdade, aperte F12, aba <b>Rede</b> (Network), e recarregue: procure o pedido <code>projeto-conteudo.php?p=labquim</code> e veja a resposta em JSON.</li>
+    </ol>
+    <p><b>Respostas:</b> (1) 403: a pessoa entrou, mas não tem permissão. (2) Porque o salão é do cliente: qualquer pessoa pode mudar o JavaScript na própria tela (lembra do Inspecionar?) e “mostrar” o botão escondido. Quem decide de verdade é o servidor, que confere o crachá a cada pedido (<code>exigirAdmin()</code> nos arquivos PHP). Esconder o botão é só conforto; a segurança é na cozinha.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>3</span>A despensa e o cofre: senhas e pedidos seguros</h4>
+  <p>O banco guarda os dados em <b>tabelas</b>, como planilhas. Duas regras de ouro protegem tudo:</p>
+  <ol>
+    <li><b>A senha nunca é guardada.</b> Guarda-se uma “impressão digital” dela (<b>hash</b>): um embaralhamento que não tem volta. No login, embaralha-se a senha digitada e comparam-se as impressões. O LABQUIM usa <code>password_hash</code> do PHP, que ainda mistura um “tempero” diferente (<b>sal</b>) para cada pessoa e é lento de propósito, para atrapalhar quem tenta adivinhar.</li>
+    <li><b>O pedido ao banco nunca é montado colando texto.</b> O que a pessoa digita vai em separado, num lugar marcado com <code>?</code> (<b>consulta preparada</b>). Senão, um texto malicioso pode mudar o sentido do pedido (<b>injeção de SQL</b>).</li>
+  </ol>
+  <div class="pf-play"><pre class="pf-cod">
+document.body.innerHTML = `&lt;div style="font:14px system-ui;padding:12px;max-width:640px">
+  &lt;h3 style="margin:4px 0">🔑 1) A impressão digital da senha&lt;/h3>
+  &lt;label>Senha: &lt;input id="s" value="quimica123">&lt;/label>
+  &lt;label> Sal: &lt;input id="sal" value="x7Kq" size="6">&lt;/label>
+  &lt;pre id="h" style="white-space:pre-wrap;background:#14213d;color:#9ff0e4;padding:8px;border-radius:8px">&lt;/pre>
+  &lt;h3 style="margin:14px 0 4px">💉 2) Montar o pedido ao banco&lt;/h3>
+  &lt;label>E-mail digitado: &lt;input id="e" size="34" value="admin@escola.br">&lt;/label>
+  &lt;button id="mal" style="margin:4px 0">Digitar um texto malicioso&lt;/button>
+  &lt;p>&lt;b style="color:#c5352f">❌ Colando texto:&lt;/b>&lt;/p>&lt;pre id="ruim" style="white-space:pre-wrap;background:#fdecec;padding:8px;border-radius:8px">&lt;/pre>
+  &lt;p>&lt;b style="color:#1f8a3b">✅ Consulta preparada (como no LABQUIM):&lt;/b>&lt;/p>&lt;pre id="bom" style="white-space:pre-wrap;background:#e8f5ec;padding:8px;border-radius:8px">&lt;/pre>
+&lt;/div>`;
+
+// 1) HASH: SHA-256 (o navegador sabe fazer). No servidor, o PHP usa password_hash, mais forte e mais lento.
+async function impressao(texto) {
+  const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(texto));
+  return [...new Uint8Array(bytes)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+async function atualizarHash() {
+  const s = document.getElementById("s").value, sal = document.getElementById("sal").value;
+  document.getElementById("h").textContent =
+    "sem sal: " + await impressao(s) + "\ncom sal: " + await impressao(sal + s) +
+    "\n\nMude UMA letra da senha: a impressão muda inteira. E não há como voltar dela para a senha.";
+}
+
+// 2) SQL: o perigo de colar o texto digitado dentro do pedido
+function atualizarSql() {
+  const e = document.getElementById("e").value;
+  document.getElementById("ruim").textContent = "SELECT id, senha_hash FROM usuarios WHERE email = '" + e + "'";
+  document.getElementById("bom").textContent =
+    "SELECT id, senha_hash FROM usuarios WHERE email = ?\n   com o valor, em separado: " + JSON.stringify(e) +
+    "\n   (o banco trata o valor só como texto, nunca como comando)";
+}
+document.getElementById("mal").onclick = () => { document.getElementById("e").value = "x' OR '1'='1"; atualizarSql(); };
+document.body.oninput = () => { atualizarHash(); atualizarSql(); };
+atualizarHash();
+atualizarSql();
+</pre></div>
+  <p><b>👀 O que observar:</b> mude uma letra da senha e veja a impressão digital mudar inteira. Depois toque em <b>Digitar um texto malicioso</b>: no pedido colado, o <code>OR '1'='1'</code> virou parte do comando (“ou 1 é igual a 1”, que é sempre verdade). No pedido preparado, ele continua sendo só um e-mail esquisito.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Duas pessoas com a mesma senha e sal diferentes: as impressões ficam iguais?</li>
+      <li>Para pensar: se alguém roubar a tabela <code>usuarios</code>, o que ele leva?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Não: é para isso que serve o sal. Sem ele, quem visse duas impressões iguais saberia que as senhas são iguais. (2) Só impressões digitais: as senhas não estão lá. Mesmo assim, o LABQUIM ainda limita a <b>10 tentativas erradas a cada 15 minutos</b> por endereço (<code>api/login.php</code>), para ninguém ficar tentando adivinhar.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>4</span>O painel de edição: mudar o texto sem mexer no código</h4>
+  <p>Como o professor muda um texto do LABQUIM sem programar? Na página, cada trecho editável ganha uma <b>etiqueta</b>: <code>data-tx="nome-do-trecho"</code> (e os botões, <code>data-bt</code>). O painel ✏️ Editar <b>lê as etiquetas sozinho</b> e monta os campos. Ao salvar, os textos vão para o banco em JSON; quando alguém abre a página, um programinha troca o texto original pelo editado. Aqui está tudo isso numa tela só.</p>
+  <div class="pf-play"><pre class="pf-cod">
+// --- a "página do jogo": trechos com etiqueta data-tx e botões com data-bt ---
+document.body.innerHTML = `
+&lt;div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;padding:12px;font:14px system-ui">
+  &lt;section id="pagina" style="background:#F6F3EC;border:2px solid #14213D;border-radius:14px;padding:12px">
+    &lt;small style="font-weight:800;color:#0A7D70">A PÁGINA (o que o aluno vê)&lt;/small>
+    &lt;h2 data-tx="titulo">Conheça cada ferramenta da bancada&lt;/h2>
+    &lt;p data-tx="subtitulo">Explore vidrarias e equipamentos antes de pôr a mão na massa.&lt;/p>
+    &lt;button data-bt="desafios">🧩 Desafios&lt;/button> &lt;button data-bt="quiz">👥 Quiz&lt;/button>
+  &lt;/section>
+  &lt;section style="background:#fff;border:2px solid #6C5CE7;border-radius:14px;padding:12px">
+    &lt;small style="font-weight:800;color:#6C5CE7">O PAINEL ✏️ (só o administrador)&lt;/small>
+    &lt;div id="campos">&lt;/div>
+    &lt;button id="salvar" style="font-weight:800;background:#16a34a;color:#fff;border:0;border-radius:8px;padding:7px 12px">💾 Salvar alterações&lt;/button>
+    &lt;pre id="json" style="white-space:pre-wrap;background:#14213d;color:#9ff0e4;border-radius:8px;padding:8px;font-size:12px">&lt;/pre>
+  &lt;/section>
+&lt;/div>`;
+const pagina = document.getElementById("pagina");
+
+// 1) o painel LÊ as etiquetas da página e monta um campo para cada uma
+const campos = document.getElementById("campos");
+pagina.querySelectorAll("[data-tx]").forEach((el) => {
+  campos.insertAdjacentHTML("beforeend",
+    `&lt;label style="display:block;margin:6px 0">&lt;b>${el.dataset.tx}&lt;/b>&lt;br>&lt;textarea data-k="${el.dataset.tx}" rows="2" style="width:100%">&lt;/textarea>&lt;/label>`);
+  campos.lastElementChild.querySelector("textarea").value = el.textContent;
+});
+pagina.querySelectorAll("[data-bt]").forEach((el) => {
+  campos.insertAdjacentHTML("beforeend",
+    `&lt;label style="display:block;margin:4px 0">${el.textContent} &lt;select data-b="${el.dataset.bt}">&lt;option>on&lt;/option>&lt;option>off&lt;/option>&lt;option>oculto&lt;/option>&lt;/select>&lt;/label>`);
+});
+
+// 2) SALVAR: junta tudo num JSON (no LABQUIM, vai para api/projeto-conteudo.php e fica no banco)
+let guardado = null;
+document.getElementById("salvar").onclick = () => {
+  const dados = { textos: {}, botoes: {} };
+  campos.querySelectorAll("[data-k]").forEach((t) => dados.textos[t.dataset.k] = t.value);
+  campos.querySelectorAll("[data-b]").forEach((s) => dados.botoes[s.dataset.b] = s.value);
+  guardado = JSON.stringify(dados, null, 1);
+  document.getElementById("json").textContent = "Guardado no banco:\n" + guardado;
+  aplicar(JSON.parse(guardado));
+};
+
+// 3) APLICAR: o que acontece quando alguém abre a página (no LABQUIM, projeto-conteudo.js)
+function aplicar(dados) {
+  for (const [k, texto] of Object.entries(dados.textos)) {
+    const el = pagina.querySelector(`[data-tx="${k}"]`);
+    // segurança: o texto entra como TEXTO (textContent), nunca como código; só **negrito** é transformado
+    el.textContent = "";
+    texto.split("**").forEach((pedaco, n) => {
+      el.append(n % 2 ? Object.assign(document.createElement("b"), { textContent: pedaco }) : pedaco);
+    });
+  }
+  for (const [k, estado] of Object.entries(dados.botoes)) {
+    const b = pagina.querySelector(`[data-bt="${k}"]`);
+    b.hidden = estado === "oculto";
+    b.disabled = estado === "off";
+  }
+}
+document.getElementById("json").textContent = "Mude um texto (use **negrito** se quiser) e salve.";
+</pre></div>
+  <p><b>👀 O que observar:</b> mude o título, escreva uma palavra entre <code>**</code> e salve: a página muda, com a palavra em negrito, e o JSON mostra o que iria para o banco. Ponha o Quiz em “oculto” e ele some; em “off”, fica cinza.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Escreva no título <code>&lt;img src=x onerror=alert(1)&gt;</code> e salve. O que aparece?</li>
+      <li>Acrescente na página um terceiro trecho, <code>&lt;p data-tx="rodape"&gt;GEPTEC · IFAL&lt;/p&gt;</code>, e rode de novo. O painel achou sozinho?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Aparece o texto, literalmente, sem executar nada. Se a página usasse <code>innerHTML</code>, aquele texto viraria código e rodaria na tela de cada aluno (um ataque chamado <b>XSS</b>). Por isso o LABQUIM “escapa” tudo ao exibir. (2) Sim: é por isso que o painel de cada projeto (aba Textos) não precisa ser reprogramado quando a página ganha um trecho novo. Basta a etiqueta.</p>
+  </details>
+</div>
+
+<h3 id="e7-plataforma">4. Onde isso está no LABQUIM</h3>
+<table class="pf-tab"><thead><tr><th>O que você fez</th><th>Na plataforma</th><th>Arquivo</th></tr></thead><tbody>
+  <tr><td>Páginas e programas do salão</td><td>Explorar, desafios, quiz, RA e RV, cartões</td><td><code>index.html</code>, <code>ra.html</code>, <code>cartoes.html</code>, <code>js/</code>, <code>acervo.js</code></td></tr>
+  <tr><td>Peças comuns a todos os projetos</td><td>Login, acessibilidade, captura, faixa GEPTEC</td><td><code>auth.js</code>, <code>acessibilidade.js</code>, <code>captura.js</code>, <code>geptec-kit.js</code></td></tr>
+  <tr><td>Pedidos e respostas</td><td>Um arquivo PHP por assunto; todos usam as mesmas funções de base (responder em JSON, conferir o admin, abrir o banco)</td><td><code>api/_base.php</code> e os demais <code>api/*.php</code></td></tr>
+  <tr><td>Login e crachá</td><td>Senha com <code>password_hash</code>, 10 tentativas a cada 15 min, cookie <code>GEPTECSESS</code> só por HTTPS e invisível ao JavaScript (<code>httponly</code>)</td><td><code>api/login.php</code>, <code>api/_base.php</code></td></tr>
+  <tr><td>Consultas preparadas</td><td>Todo pedido ao banco usa <code>?</code> (PDO com <code>prepare</code>)</td><td><code>api/*.php</code></td></tr>
+  <tr><td>Painel de edição</td><td>✏️ Editar: abas do projeto + Textos e Botões montados a partir de <code>data-tx</code> e <code>data-bt</code></td><td><code>editor-projeto.js</code>, <code>vidrariasequipamentos/editar.html</code></td></tr>
+  <tr><td>Aplicar o que foi editado</td><td>Troca os textos e liga, desliga ou esconde os botões quando a página abre</td><td><code>projeto-conteudo.js</code>, <code>api/projeto-conteudo.php</code></td></tr>
+  <tr><td>O cofre</td><td>Senhas do banco e do administrador, enviadas à mão para a hospedagem</td><td><code>segredos.php</code> (fora do GitHub)</td></tr>
+</tbody></table>
+
+<h4>O GDD e a publicação</h4>
+<div class="pf-2">
+  <div class="pf-box"><b>📘 O GDD (Documento de Design do Jogo)</b><p>Cada jogo tem uma ficha (objetivos, público, Linhas de Pesquisa, mecânicas, arquivos e <b>histórico de versões</b>) em <code>api/_gdd_jogos.mjs</code>. Um programa (<code>node api/_gdd_gerar.mjs</code>) transforma as fichas nas páginas do GDD, com figuras. Só o administrador abre (📘 GDD). A regra da casa: <b>toda mudança ganha uma linha no histórico</b>, no mesmo envio. Esta etapa, por exemplo, virou a versão 1.28 do LABQUIM.</p></div>
+  <div class="pf-box"><b>🚀 Publicar</b><p>O código fica no <b>GitHub</b> (repositório público), e a hospedagem acompanha: cada envio (<code>git push</code>) chega sozinho a <code>institutoidv.org/geptec</code>. O que não pode ser público, como o <code>segredos.php</code>, nunca entra no GitHub. A Etapa 8 conta esse caminho em detalhe.</p></div>
+</div>
+
+<h3 id="e7-erros">5. Deu errado? Histórias reais da construção</h3>
+<table class="pf-tab"><thead><tr><th>O que aconteceu</th><th>A causa</th><th>O que se aprendeu</th></tr></thead><tbody>
+  <tr><td>O botão ✏️ Editar não aparecia na página inicial do LABQUIM</td><td>O <code>auth.js</code> descobria o projeto pela pasta do endereço; com o endereço terminado em barra (<code>…/vidrariasequipamentos/</code>), ele pegava a pasta errada.</td><td>Testar os <b>vários jeitos</b> de chegar à mesma página. Corrigido no dia em que esta etapa foi escrita.</td></tr>
+  <tr><td>A mudança está no site, mas a tela continua antiga</td><td>O navegador guardou a versão anterior (cache).</td><td>Todo arquivo é chamado com um número de versão (<code>auth.js?v=16</code>); ao mudar o arquivo, troca-se o número em todas as páginas.</td></tr>
+  <tr><td>Uma sala ao vivo com poucos alunos derrubava o banco (erro 1226)</td><td>Cada aluno abria o banco a cada resposta de qualquer colega: passava do limite de conexões por hora da hospedagem.</td><td>Ler o estado uma vez e repartir uma cópia em arquivo temporário entre todos; atualizar a cada 2,5 s e esperar mais quando o servidor falha.</td></tr>
+  <tr><td>Erro 1267 em consultas que funcionavam no computador</td><td>O banco da hospedagem compara textos com outra regra de letras (<i>collation</i>).</td><td>Nunca comparar o valor do <code>?</code> com um texto fixo no SQL; testar com a mesma regra do servidor.</td></tr>
+  <tr><td>Foto enviada pelo editor era recusada</td><td>O servidor só aceita pedidos de até ~1 MB.</td><td>Reduzir a foto no próprio navegador antes de enviar (abaixo de ~700 KB).</td></tr>
+</tbody></table>
+
+<h3 id="e7-teste">6. Teste rápido</h3>
+<div class="pf-quiz"><p class="pf-q">1. O béquer 3D gira na tela do aluno. Onde esse giro é calculado?</p>
+  <ol class="pf-ops"><li>No servidor, que envia cada imagem.</li><li data-certa>No próprio aparelho do aluno (no navegador).</li><li>No banco de dados.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>O servidor entrega os arquivos uma vez; dali em diante, o 3D, a RA e a RV rodam no aparelho. Por isso funcionam bem mesmo com internet fraca, depois de abertos.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">2. Esconder o botão “Salvar” para quem não é administrador basta para proteger os dados?</p>
+  <ol class="pf-ops"><li>Sim.</li><li data-certa>Não: quem decide é o servidor, que confere o crachá a cada pedido.</li><li>Sim, se a página for bonita.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>O salão é do cliente, que pode mexer na própria tela. A regra de verdade fica na cozinha (<code>exigirAdmin()</code>).</p></details></div>
+<div class="pf-quiz"><p class="pf-q">3. Como o LABQUIM guarda a sua senha?</p>
+  <ol class="pf-ops"><li>Do jeito que você digitou.</li><li>Num arquivo no GitHub.</li><li data-certa>Só a “impressão digital” (hash com sal), que não tem volta.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>No login, a senha digitada é embaralhada do mesmo jeito e as impressões são comparadas. Nem o administrador consegue ver a sua senha.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">4. Para o painel ✏️ achar um texto novo da página, o que é preciso?</p>
+  <ol class="pf-ops"><li>Reprogramar o painel.</li><li data-certa>Pôr a etiqueta <code>data-tx</code> no trecho.</li><li>Criar uma tabela nova no banco.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>O painel lê as etiquetas sozinho. Uma boa decisão de projeto economiza trabalho para sempre.</p></details></div>
+
+<h3 id="e7-check">7. Eu consigo…</h3>
+<p>Marque o que você já domina. Fica salvo neste aparelho e aparece na barrinha do mapa.</p>
+<ul class="pf-check" data-id="e7">
+  <li>Explicar o site como um restaurante (salão, garçom, cozinha, despensa e cofre).</li>
+  <li>Separar uma página em HTML, CSS e JavaScript.</li>
+  <li>Usar o Inspecionar e a aba Rede do navegador para olhar uma página por dentro.</li>
+  <li>Explicar pedido, resposta, JSON e os números 200, 401, 403 e 404.</li>
+  <li>Explicar por que a segurança fica no servidor e não no botão.</li>
+  <li>Explicar o hash com sal e a consulta preparada.</li>
+  <li>Explicar como o painel de edição acha e aplica os textos (<code>data-tx</code>).</li>
+  <li>Explicar para que servem o GDD e o histórico de versões.</li>
+</ul>
+
+<h3 id="e7-formacao">8. Leve para a sua formação</h3>
+<p><b>Oficina “O restaurante do site”</b>, para professores e licenciandos. Começa desplugada, com papéis, e só depois vai para a tela.</p>
+<table class="pf-tab"><thead><tr><th>Tempo</th><th>Momento</th><th>O que os cursistas fazem</th></tr></thead><tbody>
+  <tr><td>0–25 min</td><td>Teatro desplugado</td><td>Uns são o navegador, outros o garçom, a cozinha e a despensa. Pedidos em papel (“GET textos”, “POST novo título”) com crachá ou sem: a cozinha recusa quem não tem. Depois, um “hacker” tenta o <code>OR '1'='1'</code> num pedido colado.</td></tr>
+  <tr><td>25–50 min</td><td>As três camadas</td><td>Passo 1: mudam só o CSS, depois só o HTML; Inspecionar no LABQUIM e mudar um título na própria tela.</td></tr>
+  <tr><td>50–75 min</td><td>Pedidos e segurança</td><td>Passos 2 e 3; na aba Rede do navegador, acham o JSON do LABQUIM; discutem por que a senha não é guardada.</td></tr>
+  <tr><td>75–100 min</td><td>Painel de edição</td><td>Passo 4: criam uma etiqueta nova e testam o XSS. Para quem é administrador: mudar e restaurar um texto de verdade no ✏️ Editar.</td></tr>
+  <tr><td>100–120 min</td><td>Ética e fechamento</td><td>Que dados dos alunos um recurso educacional pode guardar (LGPD)? Teste rápido e “Eu consigo…”.</td></tr>
+</tbody></table>
+<div class="pf-2">
+  <div class="pf-box"><b>🧑‍🏫 Dicas de mediação</b><ul>
+    <li>O teatro do restaurante funciona até com estudantes do ensino médio e sem computador.</li>
+    <li>Nunca use senhas reais nas atividades.</li>
+    <li>Mostre que errar no Inspecionar não quebra nada: ao recarregar, tudo volta.</li>
+    <li>Ligue ao cotidiano: o cadeado do navegador (HTTPS), o “esqueci a senha”, o golpe do link falso.</li></ul></div>
+  <div class="pf-box"><b>♿ Para incluir todo mundo</b><ul>
+    <li>HTML bem estruturado (títulos, botões de verdade, textos alternativos) é o que permite ao leitor de tela navegar.</li>
+    <li>No Inspecionar, a aba de <b>Acessibilidade</b> mostra como o leitor de tela “vê” a página.</li>
+    <li>O LABQUIM guarda dados de deficiência só com consentimento e só o administrador os vê.</li></ul></div>
+</div>
+<div class="pf-box" style="margin-top:10px"><b>📊 Como avaliar</b><p>Produto: cada grupo explica, com o desenho do restaurante, o caminho de um pedido real do LABQUIM (por exemplo, salvar o progresso). Processo: identificam onde fica cada regra de segurança? Reflexão: que cuidados com os dados dos alunos um professor deve exigir de uma plataforma educacional?</p></div>
+<div class="pf-fala">Entender o que acontece por trás da tela é cidadania digital: ajuda a ensinar, a escolher plataformas e a proteger os estudantes.</div>
+
+<h3 id="e7-glossario">9. Glossário da etapa</h3>
+<dl class="pf-glos">
+  <dt>HTML, CSS e JavaScript</dt><dd>Estrutura, aparência e comportamento de uma página.</dd>
+  <dt>Navegador e servidor</dt><dd>O programa no aparelho que mostra as páginas, e o computador da hospedagem que responde aos pedidos.</dd>
+  <dt>PHP</dt><dd>A linguagem dos programas da “cozinha” do LABQUIM.</dd>
+  <dt>MySQL</dt><dd>O banco de dados: tabelas com os dados guardados.</dd>
+  <dt>fetch</dt><dd>O pedido que a página faz ao servidor.</dd>
+  <dt>JSON</dt><dd>Formato de texto com chaves e valores, usado nas respostas.</dd>
+  <dt>200, 401, 403, 404</dt><dd>Deu certo; precisa entrar; sem permissão; não existe.</dd>
+  <dt>Sessão e cookie</dt><dd>O “crachá” que o navegador mostra em cada pedido depois do login.</dd>
+  <dt>Hash e sal</dt><dd>Impressão digital da senha, sem volta, temperada de um jeito diferente para cada pessoa.</dd>
+  <dt>Consulta preparada</dt><dd>Pedido ao banco com o valor digitado em separado (<code>?</code>), à prova de injeção.</dd>
+  <dt>XSS</dt><dd>Ataque em que um texto vira código na tela de outra pessoa; evitado ao “escapar” o texto.</dd>
+  <dt>Cache e versão (?v=)</dt><dd>A cópia guardada pelo navegador, e o número que obriga a buscar a nova.</dd>
+  <dt>GDD</dt><dd>Documento de Design do Jogo, com o histórico de versões.</dd>
+</dl>
+<p style="color:var(--pf-mut);font-weight:700;margin-top:14px">Próxima etapa (em breve): <b>🚀 Publicar e formar</b>. Do computador para a internet (GitHub e hospedagem), testes no celular, validação com professores e estudantes e como montar a sua própria formação.</p>

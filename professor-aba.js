@@ -122,13 +122,13 @@
   function paginaTeste(cod){
     const imp = JSON.stringify({ imports: { three: `https://cdn.jsdelivr.net/npm/three@${THREE_V}/build/three.module.js`, "three/addons/": `https://cdn.jsdelivr.net/npm/three@${THREE_V}/examples/jsm/` } });
     return `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<style>html,body{margin:0;height:100%;overflow:hidden;background:#eef3fa}canvas{display:block;touch-action:none}
+<style>html,body{margin:0;height:100%;overflow:auto;background:#eef3fa}canvas{display:block;touch-action:none}
 #e{position:fixed;left:8px;right:8px;bottom:8px;background:#fdecec;color:#8a1c1c;border:2px solid #f3b1b1;border-radius:10px;padding:7px 10px;font:700 13px system-ui,sans-serif;display:none;white-space:pre-wrap}</style>
 <script type="importmap">${imp}<\/script>
 <script>function pfErro(m){var e=document.getElementById("e");if(!e)return;e.style.display="block";e.textContent="⚠️ "+m;}
 onerror=function(m){pfErro(String(m).replace(/^Uncaught /,"")+"\\nConfira vírgulas, parênteses, aspas e letras maiúsculas.");};
 onunhandledrejection=function(ev){pfErro(String(ev.reason&&ev.reason.message||ev.reason));};
-setTimeout(function(){if(!document.querySelector("canvas"))pfErro("Nada foi desenhado. Se o código está certo, confira a internet: o Three.js vem dela.");},6000);<\/script>
+setTimeout(function(){if(!document.querySelector("canvas")&&document.body.children.length<3)pfErro("Nada foi desenhado. Se o código está certo, confira a internet: o Three.js vem dela.");},6000);<\/script>
 </head><body><div id="e"></div><script type="module">
 ${cod.replace(/<\/script/gi, "<\\/script")}
 <\/script></body></html>`;
