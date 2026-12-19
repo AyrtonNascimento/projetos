@@ -1,0 +1,512 @@
+<!-- LABQUIM · Caderno do Professor · Etapa 2. Aberto pela aba "🎓 Professor" do editar.html (professor-aba.js). -->
+<h2>💧 Etapa 2 · Vidro, líquido e luz</h2>
+<p style="font-weight:700;color:var(--pf-mut)">O olhar do fotógrafo: o que faz um 3D parecer de verdade.</p>
+<nav class="pf-sum" aria-label="Partes desta etapa"></nav>
+
+<h3 id="e2-abertura">1. Para começar</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>🎯 Ao final você vai saber</b><ul>
+    <li>explicar por que o vidro <b>reflete</b> e por que a <b>borda</b> dele aparece mais;</li>
+    <li>colocar um “estúdio de fotos” invisível ao redor da vidraria;</li>
+    <li>fazer <b>sombras</b> que convencem;</li>
+    <li>desenhar uma <b>graduação</b> calculada pelo volume.</li></ul></div>
+  <div class="pf-box"><b>⏱️ Tempo</b><p>Uns <b>60 minutos</b> para estudar sozinho.</p><p>Na formação, use o roteiro de <b>2 horas</b> do item 8.</p><p><b>Antes:</b> ter feito a Etapa 1.</p></div>
+  <div class="pf-box"><b>🧰 Você vai precisar</b><ul>
+    <li>computador ou celular com internet;</li>
+    <li>opcional: um copo ou béquer de vidro, uma lanterna (a do celular serve), uma folha branca e uma régua.</li></ul></div>
+</div>
+<div class="pf-ideia"><b>💡 De onde saiu esta etapa</b>Os primeiros modelos 3D do LABQUIM tinham a forma certa e mesmo assim pareciam de plástico. O padrão de qualidade passou a ser a <b>foto real da balança analítica</b>: cada modelo novo é comparado com a foto, lado a lado, antes de entrar no jogo. Esta etapa conta o que fez essa diferença.</div>
+
+<h3 id="e2-ideia">2. A ideia central: o vidro não tem cor própria</h3>
+<p>Olhe um copo de vidro vazio. O que você vê nele? Quase nada <b>do copo</b>: você vê a <b>janela refletida</b>, o <b>fundo que aparece através dele</b>, uma <b>borda mais escura ou mais brilhante</b> e, na mesa, uma <b>sombra clarinha</b>. O vidro é feito do que está <b>em volta dele</b>. Por isso um 3D de vidro realista depende mais da <b>luz e do ambiente</b> do que da forma.</p>
+<figure class="pf-fig">
+  <svg viewBox="30 30 480 230" style="max-width:520px" role="img" aria-label="Quatro pistas do vidro real: reflexo do ambiente, borda mais visível, o que está atrás aparece e sombra suave na mesa">
+    <rect x="60" y="40" width="70" height="90" rx="6" fill="#fff4cc" stroke="#f2a600" stroke-width="3"/><line x1="95" y1="40" x2="95" y2="130" stroke="#f2a600" stroke-width="3"/><line x1="60" y1="85" x2="130" y2="85" stroke="#f2a600" stroke-width="3"/>
+    <text x="48" y="155" font-size="12" font-weight="900" fill="#14213D">janela (ambiente)</text>
+    <path d="M130 85 L330 110" stroke="#f2a600" stroke-width="2" stroke-dasharray="6 5"/>
+    <path d="M310 70 L310 210 Q310 228 380 228 Q450 228 450 210 L450 70" fill="#f4faff" stroke="#3a6ea5" stroke-width="7" opacity=".9"/>
+    <path d="M318 74 L318 208 Q318 220 380 220 Q442 220 442 208 L442 74" fill="#ffffff" stroke="none" opacity=".75"/>
+    <ellipse cx="380" cy="70" rx="70" ry="14" fill="none" stroke="#3a6ea5" stroke-width="4"/>
+    <rect class="pisca" x="330" y="95" width="16" height="60" rx="6" fill="#fff4cc" stroke="#f2a600" stroke-width="2"/>
+    <ellipse cx="390" cy="240" rx="95" ry="12" fill="#14213D" opacity=".12"/>
+    <g font-size="12.5" font-weight="900" fill="#14213D">
+      <circle cx="338" cy="125" r="11" fill="#14213D"/><text x="334" y="129" fill="#fff">1</text>
+      <circle cx="455" cy="150" r="11" fill="#14213D"/><text x="451" y="154" fill="#fff">2</text>
+      <circle cx="390" cy="170" r="11" fill="#14213D"/><text x="386" y="174" fill="#fff">3</text>
+      <circle cx="480" cy="240" r="11" fill="#14213D"/><text x="476" y="244" fill="#fff">4</text>
+    </g>
+  </svg>
+  <figcaption>Figura 1. As quatro pistas que o olho usa para dizer “isto é vidro”: <b>1</b> reflexo do ambiente (a janela), <b>2</b> borda mais visível, <b>3</b> o fundo aparece através, <b>4</b> sombra suave na mesa. O LABQUIM imita as quatro.</figcaption>
+</figure>
+<div class="pf-fala">O vidro é um espelho fraco e uma janela ao mesmo tempo. Para desenhar vidro, a gente desenha o que está em volta dele.</div>
+
+<h4>O estúdio de fotos invisível</h4>
+<p>Fotógrafos de produto põem a peça de vidro no meio de <b>painéis de luz</b> (as <i>softboxes</i>). São esses painéis que aparecem refletidos como faixas brancas e compridas no vidro. O LABQUIM faz igual: monta um estúdio <b>invisível</b> (um céu cinza-claro e algumas placas brilhantes) e o vidro <b>reflete esse estúdio</b>. Esse truque se chama <b>mapa de ambiente</b>.</p>
+<figure class="pf-fig">
+  <svg viewBox="0 0 760 220" role="img" aria-label="Vista de cima de um estúdio: béquer no centro, painéis de luz em volta e os reflexos dos painéis aparecendo como faixas no vidro">
+    <circle cx="380" cy="110" r="95" fill="#eef1f5" stroke="#c6cfdb" stroke-width="2" stroke-dasharray="6 6"/>
+    <text x="300" y="20" font-size="12" font-weight="800" fill="#5f6b7a">“céu” do estúdio (invisível na tela)</text>
+    <g class="pisca"><rect x="250" y="70" width="18" height="80" rx="4" fill="#fffbe6" stroke="#f2a600" stroke-width="2"/><rect x="492" y="80" width="16" height="64" rx="4" fill="#fffbe6" stroke="#f2a600" stroke-width="2"/><rect x="340" y="30" width="80" height="14" rx="4" fill="#fffbe6" stroke="#f2a600" stroke-width="2"/></g>
+    <circle cx="380" cy="110" r="34" fill="#f4faff" stroke="#3a6ea5" stroke-width="4"/>
+    <rect x="356" y="96" width="6" height="28" rx="3" fill="#ffffff" stroke="#f2a600" stroke-width="1.5"/><rect x="398" y="98" width="5" height="24" rx="2.5" fill="#ffffff" stroke="#f2a600" stroke-width="1.5"/>
+    <text x="80" y="115" font-size="13" font-weight="900" fill="#14213D">painel de luz →</text>
+    <text x="560" y="115" font-size="13" font-weight="900" fill="#14213D">← painel de luz</text>
+    <text x="300" y="175" font-size="12" font-weight="800" fill="#14213D">faixas brancas no vidro = reflexo dos painéis</text>
+  </svg>
+  <figcaption>Figura 2. Vista de cima: o vidro “copia” as luzes do estúdio.</figcaption>
+</figure>
+
+<h3 id="e2-mao">3. Mão na massa</h3>
+<p>Nos quatro passos você pode <b>arrastar para girar</b> e <b>aproximar</b>. Repare como os reflexos mudam quando o ponto de vista muda: é isso que o olho usa para acreditar no vidro.</p>
+
+<div class="pf-passo">
+  <h4><span>1</span>O ambiente: dar ao vidro algo para refletir</h4>
+  <p>Usamos uma sala pronta da biblioteca (<code>RoomEnvironment</code>) como estúdio. Uma “fábrica” (<code>PMREMGenerator</code>) transforma essa sala numa imagem de reflexos que o vidro consegue usar.</p>
+  <div class="pf-play"><pre class="pf-cod">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+
+// --- palco ---
+const cena = new THREE.Scene();
+cena.background = new THREE.Color("#d9e2ec");
+const camera = new THREE.PerspectiveCamera(40, innerWidth / innerHeight, 0.1, 200);
+camera.position.set(0, 9, 24);
+const desenhista = new THREE.WebGLRenderer({ antialias: true });
+desenhista.setSize(innerWidth, innerHeight);
+desenhista.toneMapping = THREE.NeutralToneMapping;   // cores fiéis, sem estourar o branco
+document.body.appendChild(desenhista.domElement);
+const controle = new OrbitControls(camera, desenhista.domElement);
+controle.target.set(0, 4.5, 0);
+controle.enableDamping = true;
+
+// --- O AMBIENTE: um estúdio invisível que o vidro reflete ---
+const fabrica = new THREE.PMREMGenerator(desenhista);
+cena.environment = fabrica.fromScene(new RoomEnvironment(), 0.04).texture;
+cena.environmentIntensity = 1;   // força dos reflexos
+
+const sol = new THREE.DirectionalLight("#fffaf2", 1.5);
+sol.position.set(5, 10, 8);
+cena.add(sol);
+
+// --- béquer da Etapa 1 ---
+const pontos = (lista) => lista.map(([r, y]) => new THREE.Vector2(r, y));
+const vidro = new THREE.Mesh(
+  new THREE.LatheGeometry(pontos([[0, 0], [3.1, 0], [3.4, 0.4], [3.4, 9], [3.6, 9.3], [3.2, 9.3], [3.2, 0.6], [0, 0.6]]), 72),
+  new THREE.MeshPhysicalMaterial({
+    color: "#f2fbff",
+    transparent: true, opacity: 0.15,
+    roughness: 0.03,          // liso: reflexo nítido
+    metalness: 0,             // vidro não é metal
+    envMapIntensity: 1.25,    // quanto do estúdio aparece no vidro
+    side: THREE.DoubleSide, depthWrite: false,
+  })
+);
+vidro.renderOrder = 2;
+const liquido = new THREE.Mesh(
+  new THREE.LatheGeometry(pontos([[0, 0.6], [3.19, 0.6], [3.19, 5], [0, 5]]), 72),
+  new THREE.MeshPhysicalMaterial({ color: "#19b3a2", transparent: true, opacity: 0.74, roughness: 0.04, clearcoat: 0.6, depthWrite: false })
+);
+liquido.renderOrder = 1;
+cena.add(liquido, vidro);
+
+desenhista.setAnimationLoop(() => {
+  controle.update();
+  desenhista.render(cena, camera);
+});
+</pre></div>
+  <p><b>👀 O que observar:</b> gire devagar. As faixas claras que deslizam no vidro são os painéis do estúdio refletidos.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Ponha <code>//</code> no começo da linha <code>cena.environment = …</code> e rode. Como ficou o vidro?</li>
+      <li>Troque <code>roughness: 0.03</code> por <code>0.5</code>. Que tipo de vidro parece agora?</li>
+      <li>Troque <code>metalness: 0</code> por <code>1</code> e <code>opacity</code> por <code>1</code>. O que virou?</li>
+      <li>Apague a linha do <code>toneMapping</code>. Repare no brilho e nas cores do líquido.</li>
+    </ol>
+    <p><b>Respostas:</b> (1) sem ambiente o vidro fica “sem vida”, quase invisível: não tem o que refletir. (2) Vidro jateado (fosco): a aspereza espalha o reflexo. (3) Um béquer de aço inox, um espelho. A mesma forma, outra pintura. (4) Sem o <b>tone mapping</b> (“ajuste de exposição”, como numa câmera), os brilhos estouram e as cores mudam; o LABQUIM usa o modo <code>Neutral</code> justamente para manter as cores reais das peças.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>2</span>A borda brilhante: o vidro visto de lado</h4>
+  <p>Olhe uma janela de frente: você quase não a vê. Olhe de lado, bem rasante: ela vira um espelho. Isso se chama <b>efeito Fresnel</b> (fala-se “frenél”). No béquer, a parede do meio está “de frente” para nós, e as laterais estão “de lado”. Por isso o vidro real tem <b>bordas mais marcadas</b>.</p>
+  <p>Aqui estão <b>dois béqueres</b>: à esquerda, um vidro comum, com a mesma transparência em todo lugar; à direita, o vidro do LABQUIM, com a função <code>vidroDoLabquim</code>, copiada de <code>js/base3d.js</code>.</p>
+  <div class="pf-play"><pre class="pf-cod">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+
+const cena = new THREE.Scene();
+cena.background = new THREE.Color("#d9e2ec");
+const camera = new THREE.PerspectiveCamera(40, innerWidth / innerHeight, 0.1, 200);
+camera.position.set(0, 9, 30);
+const desenhista = new THREE.WebGLRenderer({ antialias: true });
+desenhista.setSize(innerWidth, innerHeight);
+desenhista.toneMapping = THREE.NeutralToneMapping;
+document.body.appendChild(desenhista.domElement);
+const controle = new OrbitControls(camera, desenhista.domElement);
+controle.target.set(0, 4.5, 0);
+controle.enableDamping = true;
+cena.environment = new THREE.PMREMGenerator(desenhista).fromScene(new RoomEnvironment(), 0.04).texture;
+const sol = new THREE.DirectionalLight("#fffaf2", 1.5);
+sol.position.set(5, 10, 8);
+cena.add(sol);
+
+// VIDRO COMUM: a mesma transparência em toda parte
+const vidroComum = new THREE.MeshPhysicalMaterial({
+  color: "#f2fbff", transparent: true, opacity: 0.15, roughness: 0.03,
+  envMapIntensity: 1.25, side: THREE.DoubleSide, depthWrite: false,
+});
+
+// VIDRO DO LABQUIM: quase invisível de frente, mais visível nas bordas
+//   borda = quanto a borda aparece (0 a 1) · forca = quão estreita é a faixa da borda
+function vidroDoLabquim({ borda = 0.62, forca = 2.6 } = {}) {
+  const m = new THREE.MeshPhysicalMaterial({
+    color: "#f2fbff", transparent: true, opacity: 0.07, roughness: 0.03,
+    envMapIntensity: 1.25, side: THREE.DoubleSide, depthWrite: false,
+  });
+  // Uma "receita" que roda na placa de vídeo, ponto por ponto da tela:
+  // "quanto este ponto do vidro está de lado para mim?" (0 = de frente, 1 = de lado)
+  m.onBeforeCompile = (s) => {
+    s.uniforms.uBorda = { value: borda };
+    s.uniforms.uForca = { value: forca };
+    s.fragmentShader = s.fragmentShader
+      .replace("#include &lt;common&gt;", "#include &lt;common&gt;\nuniform float uBorda; uniform float uForca;")
+      .replace("#include &lt;opaque_fragment&gt;", `
+        float deLado = pow(1.0 - clamp(abs(dot(normalize(normal), normalize(vViewPosition))), 0.0, 1.0), uForca);
+        float brilho = dot(reflectedLight.directSpecular + reflectedLight.indirectSpecular, vec3(0.3333));
+        diffuseColor.a = clamp(mix(diffuseColor.a, uBorda, deLado) + brilho * 0.55, 0.0, 1.0);
+        outgoingLight = mix(outgoingLight, outgoingLight * vec3(0.50, 0.60, 0.66), deLado);
+        #include &lt;opaque_fragment&gt;`);
+  };
+  return m;
+}
+
+// dois béqueres iguais, um com cada vidro
+const pontos = (lista) => lista.map(([r, y]) => new THREE.Vector2(r, y));
+const perfil = pontos([[0, 0], [3.1, 0], [3.4, 0.4], [3.4, 9], [3.6, 9.3], [3.2, 9.3], [3.2, 0.6], [0, 0.6]]);
+function bequer(pintura, x) {
+  const v = new THREE.Mesh(new THREE.LatheGeometry(perfil, 72), pintura);
+  v.renderOrder = 2;
+  const l = new THREE.Mesh(
+    new THREE.LatheGeometry(pontos([[0, 0.6], [3.19, 0.6], [3.19, 5], [0, 5]]), 72),
+    new THREE.MeshPhysicalMaterial({ color: "#19b3a2", transparent: true, opacity: 0.74, roughness: 0.04, clearcoat: 0.6, depthWrite: false })
+  );
+  l.renderOrder = 1;
+  const g = new THREE.Group();
+  g.add(l, v);
+  g.position.x = x;
+  cena.add(g);
+}
+bequer(vidroComum, -5);              // esquerda
+bequer(vidroDoLabquim(), 5);         // direita
+
+desenhista.setAnimationLoop(() => {
+  controle.update();
+  desenhista.render(cena, camera);
+});
+</pre></div>
+  <p><b>👀 O que observar:</b> o béquer da direita fica mais “limpo” no meio e com contorno nítido nas laterais e na boca, como um béquer fotografado.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Troque <code>vidroDoLabquim()</code> por <code>vidroDoLabquim({ borda: 0.95 })</code>. E por <code>{ borda: 0.2 }</code>.</li>
+      <li>Experimente <code>{ forca: 1 }</code> e <code>{ forca: 6 }</code>. O que muda na largura da faixa da borda?</li>
+      <li>Para pensar: por que dá para ver a parede do <b>fundo</b> do béquer, através da parede da frente?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) com 0,95 a borda fica quase opaca (vidro grosso, como o de uma proveta de base pesada); com 0,2 o vidro quase some. (2) Força baixa: a faixa da borda fica larga e borrada; força alta: fica fina, só no contorno. (3) Porque o vidro é desenhado dos dois lados (<code>DoubleSide</code>) e não “tampa” o que está atrás (<code>depthWrite: false</code>), como na Etapa 1.</p>
+  </details>
+  <div class="pf-alerta"><b>Você não precisa entender a “receita” linha por linha.</b> Ela é escrita na linguagem da placa de vídeo (GLSL). O importante é a ideia: <b>de frente, transparente; de lado, visível</b>. Na formação, mostre os dois béqueres lado a lado e pergunte: “qual parece de verdade? por quê?”.</div>
+</div>
+
+<div class="pf-passo">
+  <h4><span>3</span>Sombras: o que prende a peça na mesa</h4>
+  <p>Sem sombra, o objeto parece <b>flutuar</b>. Mas cuidado: uma sombra comum é <b>escura e sólida</b>, e a sombra de um béquer de vidro real é quase transparente. Por isso o LABQUIM faz assim: <b>peças opacas</b> (porcelana, metal, plástico) fazem sombra de verdade; <b>peças de vidro</b> ganham só uma <b>sombra de contato</b>, uma manchinha suave bem embaixo delas.</p>
+  <div class="pf-play"><pre class="pf-cod">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+
+const cena = new THREE.Scene();
+cena.background = new THREE.Color("#d9e2ec");
+const camera = new THREE.PerspectiveCamera(40, innerWidth / innerHeight, 0.1, 200);
+camera.position.set(8, 13, 26);
+const desenhista = new THREE.WebGLRenderer({ antialias: true });
+desenhista.setSize(innerWidth, innerHeight);
+desenhista.toneMapping = THREE.NeutralToneMapping;
+document.body.appendChild(desenhista.domElement);
+const controle = new OrbitControls(camera, desenhista.domElement);
+controle.target.set(0, 3, 0);
+controle.enableDamping = true;
+cena.environment = new THREE.PMREMGenerator(desenhista).fromScene(new RoomEnvironment(), 0.04).texture;
+cena.environmentIntensity = 0.7;
+
+// --- 1) LIGAR AS SOMBRAS: no desenhista e na luz principal ---
+desenhista.shadowMap.enabled = true;
+desenhista.shadowMap.type = THREE.PCFSoftShadowMap;   // sombra de borda macia
+const sol = new THREE.DirectionalLight("#fffaf2", 2);
+sol.position.set(-8, 16, 10);
+sol.castShadow = true;
+sol.shadow.mapSize.set(2048, 2048);   // nitidez da sombra
+sol.shadow.camera.left = sol.shadow.camera.bottom = -14;
+sol.shadow.camera.right = sol.shadow.camera.top = 14;
+sol.shadow.radius = 5;                 // quanto a borda é borrada
+sol.shadow.bias = -0.0004;
+cena.add(sol);
+
+// --- 2) A BANCADA RECEBE sombra ---
+const bancada = new THREE.Mesh(new THREE.BoxGeometry(34, 1, 22), new THREE.MeshStandardMaterial({ color: "#f1ede6", roughness: 0.8 }));
+bancada.position.y = -0.5;
+bancada.receiveShadow = true;
+cena.add(bancada);
+
+const pontos = (lista) => lista.map(([r, y]) => new THREE.Vector2(r, y));
+
+// --- 3) PEÇA OPACA (cadinho de porcelana): FAZ sombra ---
+const cadinho = new THREE.Mesh(
+  new THREE.LatheGeometry(pontos([[0, 0], [1.4, 0], [2.2, 2.8], [2.45, 3.2], [2.2, 3.25], [1.95, 2.9], [1.2, 0.3], [0, 0.3]]), 72),
+  new THREE.MeshPhysicalMaterial({ color: "#fbfaf6", roughness: 0.22, clearcoat: 0.8, clearcoatRoughness: 0.08, side: THREE.DoubleSide })
+);
+cadinho.position.x = -6;
+cadinho.castShadow = true;
+cadinho.receiveShadow = true;
+cena.add(cadinho);
+
+// --- 4) PEÇA DE VIDRO: NÃO faz sombra; ganha sombra de contato ---
+const vidro = new THREE.Mesh(
+  new THREE.LatheGeometry(pontos([[0, 0], [3.1, 0], [3.4, 0.4], [3.4, 9], [3.6, 9.3], [3.2, 9.3], [3.2, 0.6], [0, 0.6]]), 72),
+  new THREE.MeshPhysicalMaterial({ color: "#f2fbff", transparent: true, opacity: 0.15, roughness: 0.03, envMapIntensity: 1.25, side: THREE.DoubleSide, depthWrite: false })
+);
+vidro.renderOrder = 2;
+vidro.position.x = 4;
+cena.add(vidro);
+
+// sombra de contato: um disco com degradê, do escuro (centro) ao transparente (borda)
+const folha = document.createElement("canvas");
+folha.width = folha.height = 128;
+const lapis = folha.getContext("2d");
+const degrade = lapis.createRadialGradient(64, 64, 0, 64, 64, 64);
+degrade.addColorStop(0, "rgba(0,0,0,0.35)");
+degrade.addColorStop(1, "rgba(0,0,0,0)");
+lapis.fillStyle = degrade;
+lapis.fillRect(0, 0, 128, 128);
+const contato = new THREE.Mesh(
+  new THREE.PlaneGeometry(9, 9),
+  new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(folha), transparent: true, depthWrite: false })
+);
+contato.rotation.x = -Math.PI / 2;   // deita o disco na mesa
+contato.position.set(4, 0.01, 0);    // um fio acima do tampo
+cena.add(contato);
+
+desenhista.setAnimationLoop(() => {
+  controle.update();
+  desenhista.render(cena, camera);
+});
+</pre></div>
+  <p><b>👀 O que observar:</b> o cadinho projeta uma sombra macia na bancada, e o béquer tem só uma manchinha embaixo. Os dois parecem <b>apoiados</b>, não flutuando.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Escreva <code>vidro.castShadow = true;</code> logo depois de <code>cena.add(vidro);</code>. Como ficou a sombra do béquer? Parece de vidro?</li>
+      <li>Ponha <code>//</code> em <code>cena.add(contato);</code>. O béquer ainda parece apoiado?</li>
+      <li>Mude <code>sol.shadow.radius</code> para <code>1</code> e depois para <code>12</code>.</li>
+      <li>Mude a posição do sol para <code>sol.position.set(-2, 6, 10);</code> (sol mais baixo). O que acontece com o comprimento da sombra? Isso lembra o quê?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) aparece uma sombra preta e sólida, como se o béquer fosse de cerâmica: errado para vidro, e é por isso que o LABQUIM não faz isso. (2) Ele parece flutuar. (3) Sombra dura (sol forte do meio-dia) e sombra muito macia (dia nublado). (4) A sombra fica longa, como no fim da tarde: dá para conversar sobre a posição do Sol e o tamanho das sombras.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>4</span>A graduação: química e matemática dentro do 3D</h4>
+  <p>Num béquer real, o traço de 100 mL fica na altura em que cabem <b>100 cm³</b> de líquido (1 mL = 1 cm³). Num béquer, que é um cilindro, o volume é <b>V = π · r² · h</b>. Então a altura de cada traço é:</p>
+  <p style="text-align:center;font-size:1.15rem;font-weight:900;color:var(--pf-navy)">h = V ÷ (π · r²)</p>
+  <p>O programa calcula essa altura para cada traço, <b>desenha a graduação numa folha</b> (um <code>canvas</code>, uma tela de desenho invisível) e <b>cola a folha</b> numa faixa curva em volta do vidro. Uma imagem colada num objeto 3D se chama <b>textura</b>.</p>
+  <div class="pf-play"><pre class="pf-cod">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+
+const cena = new THREE.Scene();
+cena.background = new THREE.Color("#d9e2ec");
+const camera = new THREE.PerspectiveCamera(40, innerWidth / innerHeight, 0.1, 200);
+camera.position.set(0, 7, 18);
+const desenhista = new THREE.WebGLRenderer({ antialias: true });
+desenhista.setSize(innerWidth, innerHeight);
+desenhista.toneMapping = THREE.NeutralToneMapping;
+document.body.appendChild(desenhista.domElement);
+const controle = new OrbitControls(camera, desenhista.domElement);
+controle.target.set(0, 4.5, 0);
+controle.enableDamping = true;
+cena.environment = new THREE.PMREMGenerator(desenhista).fromScene(new RoomEnvironment(), 0.04).texture;
+
+// --- medidas do béquer de 250 mL (cm) ---
+const raio = 3.2;     // raio de DENTRO (onde fica o líquido)
+const fundo = 0.6;    // espessura do fundo de vidro
+const H = 9.3;        // altura total
+
+// --- A MATEMÁTICA: altura de cada volume (1 mL = 1 cm³) ---
+const alturaDe = (mL) => fundo + mL / (Math.PI * raio * raio);
+
+// --- A FOLHA DE DESENHO (canvas): 256 x 1024 pontos, cobre do chão (0) ao topo (H) ---
+const folha = document.createElement("canvas");
+folha.width = 256;
+folha.height = 1024;
+const lapis = folha.getContext("2d");
+const yNaFolha = (cm) => folha.height - (cm / H) * folha.height;   // na folha, o y cresce para baixo
+lapis.strokeStyle = lapis.fillStyle = "#22364f";
+lapis.font = "bold 58px sans-serif";
+lapis.textBaseline = "middle";
+for (let mL = 25; mL &lt;= 250; mL += 25) {
+  const y = yNaFolha(alturaDe(mL));
+  const forte = mL % 50 === 0;            // de 50 em 50: traço longo e número
+  lapis.lineWidth = forte ? 8 : 5;
+  lapis.beginPath();
+  lapis.moveTo(0, y);
+  lapis.lineTo(forte ? 110 : 60, y);
+  lapis.stroke();
+  if (forte) lapis.fillText(mL, 122, y);
+}
+lapis.fillText("mL", 122, yNaFolha(alturaDe(250)) - 70);
+
+// --- A TEXTURA: a folha colada numa faixa curva por fora do vidro ---
+const textura = new THREE.CanvasTexture(folha);
+textura.colorSpace = THREE.SRGBColorSpace;
+textura.anisotropy = 8;                   // nítida mesmo vista de lado
+const faixa = new THREE.Mesh(
+  // pedaço de cilindro aberto: raio, raio, altura, lados, 1, sem tampa, começo e tamanho do arco
+  new THREE.CylinderGeometry(3.43, 3.43, H, 48, 1, true, -0.55, 1.1),
+  new THREE.MeshBasicMaterial({ map: textura, transparent: true, depthWrite: false, side: THREE.DoubleSide })
+);
+faixa.position.y = H / 2;
+faixa.renderOrder = 3;
+
+// --- vidro e líquido (com 150 mL) ---
+const pontos = (lista) => lista.map(([r, y]) => new THREE.Vector2(r, y));
+const vidro = new THREE.Mesh(
+  new THREE.LatheGeometry(pontos([[0, 0], [3.1, 0], [3.4, 0.4], [3.4, 9], [3.6, H], [3.2, H], [3.2, fundo], [0, fundo]]), 72),
+  new THREE.MeshPhysicalMaterial({ color: "#f2fbff", transparent: true, opacity: 0.15, roughness: 0.03, envMapIntensity: 1.25, side: THREE.DoubleSide, depthWrite: false })
+);
+vidro.renderOrder = 2;
+const volume = 150;   // mL de líquido
+const liquido = new THREE.Mesh(
+  new THREE.LatheGeometry(pontos([[0, fundo], [3.19, fundo], [3.19, alturaDe(volume)], [0, alturaDe(volume)]]), 72),
+  new THREE.MeshPhysicalMaterial({ color: "#19b3a2", transparent: true, opacity: 0.74, roughness: 0.04, depthWrite: false })
+);
+liquido.renderOrder = 1;
+cena.add(liquido, vidro, faixa);
+
+desenhista.setAnimationLoop(() => {
+  controle.update();
+  desenhista.render(cena, camera);
+});
+</pre></div>
+  <p><b>👀 O que observar:</b> o líquido para <b>exatamente</b> no traço de 150 mL, porque a altura do líquido e a dos traços saem da mesma conta.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Mude <code>const volume = 150;</code> para <code>75</code>. O líquido parou no lugar certo?</li>
+      <li>Faça a conta à mão: com raio 3,2 cm, qual a altura de 100 mL acima do fundo? Confira girando o 3D.</li>
+      <li>Mude <code>const raio = 3.2;</code> para <code>2.5</code> (um béquer mais fino). Os traços ficaram mais juntos ou mais separados? Por quê?</li>
+      <li>Mude a cor da graduação para branco (<code>"#ffffff"</code>), como nas vidrarias de faixa branca esmaltada. Ficou legível?</li>
+    </ol>
+    <p><b>Respostas:</b> (2) h = 100 ÷ (3,1416 × 3,2 × 3,2) = 100 ÷ 32,17 ≈ <b>3,1 cm</b> acima do fundo. (3) Mais separados: num tubo mais fino, o mesmo volume ocupa mais altura. É por isso que a proveta, fina e alta, mede com mais precisão que o béquer. (4) Sobre fundo claro, não; o branco pede um fundo escuro ou uma faixa colorida atrás.</p>
+  </details>
+  <div class="pf-ideia"><b>💡 E nas vidrarias que não são cilindros?</b> No erlenmeyer o raio muda com a altura, então a fórmula simples não serve. O LABQUIM resolve como um professor de cálculo: corta a vidraria em <b>900 fatias finas</b>, soma o volume de cada fatia (π · r² · espessura) de baixo para cima e marca o traço onde a soma chega a 25, 50, 75 mL… Por isso a graduação do erlenmeyer no jogo tem <b>espaçamentos diferentes</b>, como no vidro de verdade. Está na função <code>graduacao</code> de <code>js/base3d.js</code>.</div>
+</div>
+
+<h3 id="e2-plataforma">4. Onde isso está no LABQUIM</h3>
+<table class="pf-tab"><thead><tr><th>O que você fez</th><th>No LABQUIM</th><th>Arquivo</th></tr></thead><tbody>
+  <tr><td>Estúdio para o vidro refletir</td><td><code>ambienteEstudio</code>: um céu cinza e 7 placas de luz, feito sob medida (não a sala pronta)</td><td><code>js/base3d.js</code></td></tr>
+  <tr><td>Borda do vidro (Fresnel)</td><td><code>vidroMat</code>, a mesma receita do Passo 2</td><td><code>js/base3d.js</code></td></tr>
+  <tr><td>Luzes e ajuste de exposição</td><td><code>luzes</code>: tone mapping neutro, ambiente a 62%, luz do céu e uma luz principal morna</td><td><code>js/visor3d.js</code></td></tr>
+  <tr><td>Sombra real só do que é opaco</td><td><code>sombrear</code> (decide quem faz sombra) e <code>sombraReal</code> (ajusta a sombra ao tamanho da peça)</td><td><code>js/base3d.js</code>, <code>js/visor3d.js</code></td></tr>
+  <tr><td>Sombra de contato</td><td><code>sombra(raio)</code>, o mesmo disco com degradê</td><td><code>js/visor3d.js</code></td></tr>
+  <tr><td>Graduação pelo volume</td><td><code>graduacao</code>, com as 900 fatias; vale para béquer, erlenmeyer, proveta, bureta…</td><td><code>js/base3d.js</code></td></tr>
+  <tr><td>Porcelana, plástico, líquido</td><td>pinturas prontas: <code>M.porcelana()</code>, <code>M.plastico()</code>, <code>M.liquido()</code></td><td><code>js/base3d.js</code></td></tr>
+</tbody></table>
+
+<h4>Escolhas de engenharia: realismo que cabe no celular</h4>
+<p>Construir é <b>escolher</b>. Algumas decisões do LABQUIM, e o porquê de cada uma:</p>
+<table class="pf-tab"><thead><tr><th>Poderia ser</th><th>Foi escolhido</th><th>Por quê</th></tr></thead><tbody>
+  <tr><td>Vidro com <code>transmission</code> (refração de verdade)</td><td>Transparência + borda (Passo 2)</td><td>A refração é pesada para o celular e não funciona na RV de tela dividida (óculos VR Box). Do jeito escolhido, o vidro fica igual no 3D, na RA e na RV.</td></tr>
+  <tr><td>Sombra de todos os objetos</td><td>Só dos opacos + sombra de contato no vidro</td><td>Sombra sólida de vidro parece errada (Desafio 1 do Passo 3).</td></tr>
+  <tr><td>Torno com 200 fatias</td><td>64 a 72 fatias</td><td>Redondo para o olho e leve para o celular.</td></tr>
+  <tr><td>Graduação desenhada “a olho”</td><td>Calculada pelo volume</td><td>É um laboratório de Química: a medida tem que estar certa.</td></tr>
+</tbody></table>
+<div class="pf-fala">Em tecnologia educacional, o mais bonito nem sempre é o melhor. O melhor é o que funciona no celular do aluno e ensina certo.</div>
+<p>Para comparar com o seu: <a href="index.html?m=bequer" target="_blank" rel="noopener">béquer no LABQUIM ↗</a> · <a href="index.html?m=erlenmeyer" target="_blank" rel="noopener">erlenmeyer (repare na graduação) ↗</a> · <a href="index.html?m=balanca" target="_blank" rel="noopener">balança analítica, o padrão de realismo ↗</a></p>
+
+<h3 id="e2-erros">5. Deu errado? Os tropeços mais comuns</h3>
+<table class="pf-tab"><thead><tr><th>O que aparece</th><th>Causa provável</th><th>Como resolver</th></tr></thead><tbody>
+  <tr><td>Vidro invisível ou “sem graça”</td><td>Não há ambiente para refletir.</td><td>Confira a linha do <code>cena.environment</code>.</td></tr>
+  <tr><td>Tudo branco demais, estourado</td><td>Luz forte demais, ou falta o ajuste de exposição.</td><td>Diminua a força das luzes e use <code>toneMapping</code>.</td></tr>
+  <tr><td>Nenhuma sombra aparece</td><td>Falta ligar uma das três partes.</td><td>Precisa de <code>shadowMap.enabled</code>, de <code>castShadow</code> na luz e na peça, e de <code>receiveShadow</code> na mesa.</td></tr>
+  <tr><td>Sombra cortada ou listrada</td><td>A “câmera da sombra” é pequena ou o <code>bias</code> está errado.</td><td>Aumente <code>left/right/top/bottom</code> da sombra; ajuste o <code>bias</code> (ex.: -0.0004).</td></tr>
+  <tr><td>Graduação de cabeça para baixo ou espelhada</td><td>A folha foi colada ao contrário.</td><td>Confira o começo do arco (<code>-0.55</code>) e o <code>yNaFolha</code>.</td></tr>
+  <tr><td>Graduação borrada de lado</td><td>Textura sem filtro.</td><td>Use <code>textura.anisotropy = 8</code>.</td></tr>
+</tbody></table>
+
+<h3 id="e2-teste">6. Teste rápido</h3>
+<div class="pf-quiz"><p class="pf-q">1. Tiramos o <code>cena.environment</code> e o béquer quase sumiu. Por quê?</p>
+  <ol class="pf-ops"><li>O vidro precisa de mais fatias.</li><li data-certa>O vidro mostra o que está em volta; sem ambiente, não há o que refletir.</li><li>A câmera ficou longe demais.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>Vidro quase não tem cor própria: ele é feito de reflexos e do fundo que aparece através dele. Sem o estúdio invisível, sobra só uma transparência sem vida.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">2. Por que o vidro do LABQUIM é mais visível nas bordas?</p>
+  <ol class="pf-ops"><li>Porque as bordas são mais grossas no modelo.</li><li>Porque foi pintado de outra cor nas bordas.</li><li data-certa>Para imitar o efeito Fresnel: visto de lado, o vidro reflete mais.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>A espessura é a mesma; o que muda é o ângulo. Uma janela vista de frente é transparente; vista bem de lado, vira espelho. A receita do Passo 2 calcula esse ângulo ponto por ponto.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">3. Por que o béquer de vidro do LABQUIM não projeta a sombra comum?</p>
+  <ol class="pf-ops"><li>Porque a sombra deixaria o jogo lento demais.</li><li data-certa>Porque a sombra comum é escura e sólida, e a de vidro real é quase transparente; ele ganha uma sombra de contato suave.</li><li>Porque vidro não tem sombra na vida real.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>Vidro real tem, sim, sombra, mas clarinha. A sombra comum do computador sairia preta, como de cerâmica. A sombra de contato mantém a peça “apoiada” sem esse erro.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">4. Num erlenmeyer, as marcas de 25 em 25 mL perto do gargalo ficam…</p>
+  <ol class="pf-ops"><li>mais juntas que no fundo.</li><li data-certa>mais separadas que no fundo.</li><li>com a mesma distância.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>Perto do gargalo o raio é menor, então o mesmo volume ocupa mais altura (h = V ÷ πr²). É a mesma razão do Desafio 3 do Passo 4.</p></details></div>
+
+<h3 id="e2-check">7. Eu consigo…</h3>
+<p>Marque o que você já domina. Fica salvo neste aparelho e aparece na barrinha do mapa.</p>
+<ul class="pf-check" data-id="e2">
+  <li>Explicar as quatro pistas que fazem o olho acreditar que algo é vidro.</li>
+  <li>Colocar um ambiente para o vidro refletir e explicar para que serve.</li>
+  <li>Transformar um vidro em vidro fosco ou em aço inox, mudando só a pintura.</li>
+  <li>Explicar o efeito Fresnel com o exemplo da janela.</li>
+  <li>Ligar sombras (desenhista, luz, peça e mesa) e explicar por que o vidro só ganha sombra de contato.</li>
+  <li>Calcular à mão a altura de um traço da graduação de um béquer.</li>
+  <li>Explicar uma escolha de engenharia do LABQUIM (realismo × celular).</li>
+</ul>
+
+<h3 id="e2-formacao">8. Leve para a sua formação</h3>
+<p><b>Oficina “O olhar do fotógrafo: deixando o 3D realista”</b>, para professores e licenciandos que já fizeram a Etapa 1. Junta Química, Física (luz) e Matemática (volume).</p>
+<table class="pf-tab"><thead><tr><th>Tempo</th><th>Momento</th><th>O que os cursistas fazem</th></tr></thead><tbody>
+  <tr><td>0–15 min</td><td>Provocação</td><td>Veem lado a lado a foto de um béquer, o béquer “cru” da Etapa 1 e o do LABQUIM. Fazem uma lista coletiva: <i>“o que faz parecer de verdade?”</i></td></tr>
+  <tr><td>15–35 min</td><td>Experimento de luz</td><td>Com um copo de vidro, a lanterna do celular e uma folha branca, observam e anotam: reflexo da janela, borda mais visível de lado, sombra clara e a luz concentrada na mesa.</td></tr>
+  <tr><td>35–60 min</td><td>Ambiente e borda</td><td>Passos 1 e 2: tiram e põem o ambiente, fazem vidro fosco e inox, e comparam os dois béqueres.</td></tr>
+  <tr><td>60–80 min</td><td>Sombras</td><td>Passo 3: ligam a sombra do vidro “de propósito” e discutem por que fica errada.</td></tr>
+  <tr><td>80–105 min</td><td>Medir de verdade</td><td>Medem o diâmetro interno de um béquer real, calculam a altura de 100 mL com h = V ÷ πr², marcam com caneta, enchem com uma proveta e conferem. Depois ajustam o Passo 4 com as medidas do béquer deles.</td></tr>
+  <tr><td>105–120 min</td><td>Fechamento</td><td>Teste rápido, “Eu consigo…” e a discussão: <i>“realismo ou leveza: o que é mais importante para os meus alunos?”</i></td></tr>
+</tbody></table>
+<div class="pf-2">
+  <div class="pf-box"><b>🧑‍🏫 Dicas de mediação</b><ul>
+    <li>Comece pela observação do vidro real, não pela tela: o computador só imita o que a gente aprendeu a ver.</li>
+    <li>Use sempre a comparação lado a lado (foto × 3D): é o mesmo método de validação do LABQUIM.</li>
+    <li>Não explique a receita GLSL do Passo 2 linha por linha; explique a ideia (de frente × de lado).</li>
+    <li>Valorize o erro do Desafio 1 do Passo 3: ele ensina mais que o acerto.</li></ul></div>
+  <div class="pf-box"><b>♿ Para incluir todo mundo</b><ul>
+    <li>No experimento, quem tem baixa visão pode sentir a borda e o fundo grosso do béquer e o calor da luz da lanterna.</li>
+    <li>Descreva em voz alta os reflexos que aparecem ao girar o 3D.</li>
+    <li>Na conta do volume, use calculadora e escreva a fórmula grande, no quadro.</li>
+    <li>Cuidado com contraste: graduação branca sobre fundo claro some (Desafio 4).</li></ul></div>
+</div>
+<div class="pf-box" style="margin-top:10px"><b>📊 Como avaliar</b><p>Produto: o béquer do grupo tem reflexo, borda e sombra coerentes, e o líquido para no traço certo? Processo: o grupo explica a diferença entre a sombra do cadinho e a do béquer e faz a conta da graduação? Reflexão: cada cursista escreve uma escolha que faria entre realismo e leveza para a sua escola (celulares, internet, tempo de aula).</p></div>
+<div class="pf-fala">Para deixar o 3D real, a gente não acrescentou detalhes: aprendeu a olhar a luz. É o mesmo olhar que se pede a um estudante no laboratório.</div>
+
+<h3 id="e2-glossario">9. Glossário da etapa</h3>
+<dl class="pf-glos">
+  <dt>Mapa de ambiente</dt><dd>Imagem do “mundo em volta” que o vidro e o metal refletem. No LABQUIM, um estúdio de fotos invisível.</dd>
+  <dt>PMREMGenerator</dt><dd>A “fábrica” que prepara o ambiente para virar reflexos nítidos ou borrados (vidro liso ou fosco).</dd>
+  <dt>Aspereza (roughness)</dt><dd>De 0 (liso, reflexo nítido) a 1 (áspero, reflexo espalhado).</dd>
+  <dt>Metalicidade (metalness)</dt><dd>0 para vidro, plástico e porcelana; 1 para metal.</dd>
+  <dt>Efeito Fresnel</dt><dd>Quanto mais de lado olhamos uma superfície, mais ela reflete. Por isso a borda do vidro aparece mais.</dd>
+  <dt>Shader (GLSL)</dt><dd>Pequena receita que roda na placa de vídeo, para cada ponto da tela. A borda do vidro do LABQUIM é uma.</dd>
+  <dt>Tone mapping</dt><dd>Ajuste de exposição, como numa câmera: impede que o brilho “estoure” e mantém as cores.</dd>
+  <dt>Mapa de sombras (shadowMap)</dt><dd>Como o computador calcula sombras: a luz “fotografa” a cena e vê o que está tampado.</dd>
+  <dt>Sombra de contato</dt><dd>Manchinha suave sob a peça, que a faz parecer apoiada.</dd>
+  <dt>Canvas</dt><dd>Uma folha de desenho invisível onde o programa desenha traços e números.</dd>
+  <dt>Textura</dt><dd>Imagem colada na superfície de um objeto 3D (a graduação, um rótulo, a madeira da bancada).</dd>
+  <dt>Anisotropia</dt><dd>Filtro que deixa a textura nítida mesmo vista de lado.</dd>
+</dl>
+<p style="color:var(--pf-mut);font-weight:700;margin-top:14px">Próxima etapa (em breve): <b>⚖️ Equipamentos com muitas peças</b>. Como a balança analítica foi montada peça por peça, como um brinquedo de encaixe, a partir da foto.</p>
