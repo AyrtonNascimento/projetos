@@ -24,7 +24,7 @@ const GDD_DO_JOGO = { diagramadelinuspauling: "roleta", vidrariasequipamentos: "
 // painel de edição de cada projeto (botão ✏️ Editar no chip do administrador)
 const EDITAR_DO_JOGO = { labquim: "vidrariasequipamentos/editar.html", geomol: "geometriamolecular/editar.html", farm: "FarmAtomico/editar.html",
   nucleo: "NucleoLab/editar.html", auraorganica: "auraorganica/editar.html", dadospauling: "dadospauling/editar.html", roleta: "diagramadelinuspauling/editar.html", probabilidade: "roleta/editar.html", organica: "organica/editar.html" };
-const gddAqui = () => { const pasta = location.pathname.split("/").filter(Boolean).slice(-2, -1)[0] || ""; return GDD_DO_JOGO[pasta] || "geral"; };
+const gddAqui = () => { const partes = location.pathname.split("/").filter(Boolean), pasta = (location.pathname.endsWith("/") ? partes.slice(-1) : partes.slice(-2, -1))[0] || ""; return GDD_DO_JOGO[pasta] || "geral"; };
 const API = nome => new URL("api/" + nome, BASE).href;
 
 const UFS = ["Acre","Alagoas","Amapá","Amazonas","Bahia","Ceará","Distrito Federal","Espírito Santo","Goiás","Maranhão",
