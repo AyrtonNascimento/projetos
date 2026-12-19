@@ -1,0 +1,549 @@
+<!-- LABQUIM · Caderno do Professor · Etapa 6. Aberto pela aba "🎓 Professor" do editar.html (professor-aba.js). -->
+<h2>🥽 Etapa 6 · Realidade Virtual</h2>
+<p style="font-weight:700;color:var(--pf-mut)">Como o LABQUIM põe o estudante diante de uma bancada virtual: a tela dividida da VR Box, o giroscópio e o menu que se aciona só com o olhar.</p>
+<nav class="pf-sum" aria-label="Partes desta etapa"></nav>
+
+<h3 id="e6-abertura">1. Para começar</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>🎯 Ao final você vai saber</b><ul>
+    <li>explicar como dois olhos criam a <b>profundidade</b>;</li>
+    <li>dividir a tela em <b>duas imagens</b>, uma para cada olho;</li>
+    <li>fazer a câmera virtual <b>seguir a cabeça</b>;</li>
+    <li>criar botões que se acionam <b>só com o olhar</b>, sem tirar o celular dos óculos.</li></ul></div>
+  <div class="pf-box"><b>⏱️ Tempo</b><p>Uns <b>60 minutos</b> para estudar sozinho.</p><p>Na formação, use o roteiro de <b>2 horas</b> do item 8.</p><p><b>Antes:</b> Etapas 1 a 5.</p></div>
+  <div class="pf-box"><b>🧰 Você vai precisar</b><ul>
+    <li>computador ou celular com internet;</li>
+    <li>de preferência um <b>óculos VR Box</b> ou <b>Cardboard</b> (os de papelão custam pouco);</li>
+    <li>opcional: um visor com navegador (Meta Quest, Pico).</li></ul></div>
+</div>
+<div class="pf-alerta"><b>Sensores nos exemplos.</b> Assim como a câmera (Etapa 5), o navegador <b>não libera o giroscópio nem o visor de RV</b> dentro do quadro isolado dos exemplos. Por isso, aqui, <b>arrastar com o dedo ou o mouse faz o papel de virar a cabeça</b>. O código do giroscópio está nos exemplos, pronto, e funciona de verdade na página <a href="ra.html" target="_blank" rel="noopener">🕶️ RA e RV do LABQUIM</a>.</div>
+
+<h3 id="e6-ideia">2. A ideia central: dois olhos, uma cabeça e um olhar</h3>
+<p>Faça agora: estique o braço com o polegar para cima, feche um olho, depois o outro. O polegar <b>pula</b> de lugar. Cada olho vê o mundo de um ponto um pouco diferente (cerca de <b>6,4 cm</b> de distância entre eles), e o cérebro usa essa diferença para calcular a profundidade. A Realidade Virtual imita isso, em três partes:</p>
+<figure class="pf-fig">
+  <svg viewBox="0 0 720 250" role="img" aria-label="As três partes da RV: duas imagens, seguir a cabeça e acionar com o olhar">
+    <g font-weight="900">
+      <rect x="10" y="20" width="220" height="210" rx="14" fill="#e0ecff" stroke="#257de0" stroke-width="2"/>
+      <text x="120" y="52" text-anchor="middle" font-size="17" fill="#14213D">1 · Dois olhos</text>
+      <rect x="40" y="80" width="160" height="90" rx="10" fill="#14213D"/>
+      <rect x="48" y="88" width="70" height="74" rx="4" fill="#cfe6f2"/><rect x="122" y="88" width="70" height="74" rx="4" fill="#cfe6f2"/>
+      <path d="M74 150 L74 112 L90 112 L90 150 Z" fill="#8e24aa" opacity=".8"/><path d="M150 150 L150 112 L166 112 L166 150 Z" fill="#8e24aa" opacity=".8"/>
+      <text x="120" y="210" text-anchor="middle" font-size="13" fill="#5f6b7a">uma imagem para cada olho</text>
+      <rect x="250" y="20" width="220" height="210" rx="14" fill="#fff4cc" stroke="#f2a600" stroke-width="2"/>
+      <text x="360" y="52" text-anchor="middle" font-size="17" fill="#14213D">2 · A cabeça</text>
+      <circle cx="360" cy="130" r="38" fill="#ffd9a8" stroke="#14213D" stroke-width="2"/>
+      <rect x="330" y="118" width="60" height="22" rx="6" fill="#14213D"/>
+      <path class="pisca" d="M300 92 A70 70 0 0 1 420 92" fill="none" stroke="#f2a600" stroke-width="5" stroke-linecap="round"/>
+      <text x="360" y="210" text-anchor="middle" font-size="13" fill="#5f6b7a">o giroscópio vira a câmera</text>
+      <rect x="490" y="20" width="220" height="210" rx="14" fill="#e8f5ec" stroke="#1f8a3b" stroke-width="2"/>
+      <text x="600" y="52" text-anchor="middle" font-size="17" fill="#14213D">3 · O olhar</text>
+      <rect x="530" y="100" width="140" height="50" rx="10" fill="#6C5CE7"/><text x="600" y="132" text-anchor="middle" font-size="16" fill="#fff">Próximo ▶</text>
+      <circle cx="600" cy="125" r="20" fill="none" stroke="#FF8A00" stroke-width="6" stroke-dasharray="90 200"/>
+      <circle cx="600" cy="125" r="4" fill="#fff"/>
+      <text x="600" y="210" text-anchor="middle" font-size="13" fill="#5f6b7a">mirar 1,2 s aciona o botão</text>
+    </g>
+  </svg>
+  <figcaption>Figura 1. As três peças da RV do LABQUIM. Com as três, o celular dentro da caixa vira um visor.</figcaption>
+</figure>
+<table class="pf-tab"><thead><tr><th>Botão no LABQUIM</th><th>Como funciona</th><th>Funciona em</th></tr></thead><tbody>
+  <tr><td>🥽 Óculos VR Box / Cardboard</td><td>Tela dividida + giroscópio + menu pelo olhar</td><td>Celular com giroscópio, deitado dentro da caixa</td></tr>
+  <tr><td>🕶️ Visor de RV (WebXR)</td><td>O próprio visor desenha os dois olhos e segue a cabeça; o gatilho do controle aciona o botão mirado</td><td>Meta Quest, Pico e outros visores com navegador</td></tr>
+  <tr><td>📱 Bancada em tela inteira</td><td>Uma imagem só; mexer o celular ou arrastar o dedo</td><td>Qualquer celular, sem óculos</td></tr>
+</tbody></table>
+<div class="pf-fala">A RV engana o cérebro de um jeito honesto: dá a cada olho o que ele veria se a bancada estivesse ali.</div>
+
+<h3 id="e6-mao">3. Mão na massa</h3>
+
+<div class="pf-passo">
+  <h4><span>1</span>Dois olhos: a tela dividida</h4>
+  <p>O Three.js tem uma <b>câmera dupla</b> (<code>StereoCamera</code>): a partir da câmera normal, ela cria a do olho esquerdo e a do direito, separadas por <code>eyeSep</code> (6,4 cm). Depois desenhamos a cena <b>duas vezes</b> no mesmo quadro: na metade esquerda da tela com o olho esquerdo, na metade direita com o direito (<code>setScissor</code> e <code>setViewport</code> recortam a metade).</p>
+  <div class="pf-play"><pre class="pf-cod">
+import * as THREE from "three";
+
+const desenhista = new THREE.WebGLRenderer({ antialias: true });
+desenhista.setSize(innerWidth, innerHeight);
+document.body.appendChild(desenhista.domElement);
+const cena = new THREE.Scene();
+cena.background = new THREE.Color("#dfe9ef");
+cena.add(new THREE.HemisphereLight("#ffffff", "#8899aa", 2.2));
+const sol = new THREE.DirectionalLight("#ffffff", 1.6); sol.position.set(1, 3, 2); cena.add(sol);
+
+// --- a bancada, em METROS: tampo a 90 cm do chão, 75 cm à frente do estudante ---
+const tampo = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.04, 0.7), new THREE.MeshStandardMaterial({ color: "#2c3646" }));
+tampo.position.set(0, 0.88, -0.75);
+const corpo = new THREE.Mesh(new THREE.BoxGeometry(1.56, 0.86, 0.66), new THREE.MeshStandardMaterial({ color: "#e9e1cf" }));
+corpo.position.set(0, 0.43, -0.75);
+const parede = new THREE.Mesh(new THREE.PlaneGeometry(6, 3.2), new THREE.MeshStandardMaterial({ color: "#f3f6f8" }));
+parede.position.set(0, 1.6, -1.65);
+cena.add(tampo, corpo, parede, new THREE.GridHelper(30, 30, "#0e9f8e", "#a9c4cf"));
+
+// três vidrarias em tamanho real, em profundidades diferentes (para notar a profundidade)
+const pontos = (lista) => lista.map(([r, y]) => new THREE.Vector2(r, y));
+const vidro = new THREE.MeshStandardMaterial({ color: "#e8f6ff", transparent: true, opacity: 0.45, side: THREE.DoubleSide });
+const perfis = [
+  [[0, 0], [0.033, 0], [0.035, 0.095], [0, 0.095]],                                         // béquer
+  [[0, 0], [0.04, 0], [0.042, 0.01], [0.015, 0.1], [0.013, 0.14], [0, 0.14]],               // erlenmeyer
+  [[0, 0], [0.03, 0], [0.012, 0.008], [0.012, 0.25], [0, 0.25]],                            // proveta
+];
+perfis.forEach((p, k) => {
+  const peca = new THREE.Mesh(new THREE.LatheGeometry(pontos(p), 40), vidro);
+  peca.position.set(-0.3 + k * 0.3, 0.9, -0.55 - k * 0.15);
+  cena.add(peca);
+});
+
+// --- a câmera dos olhos do estudante, sentado, a 1,25 m do chão ---
+const camera = new THREE.PerspectiveCamera(80, innerWidth / innerHeight, 0.02, 100);
+camera.position.set(0, 1.25, 0);
+camera.lookAt(0, 0.9, -0.7);
+const olhos = new THREE.StereoCamera();
+olhos.eyeSep = 0.064;                                // 6,4 cm entre os olhos
+
+// controles: dividir ou não, e a distância entre os olhos
+const ui = document.createElement("div");
+ui.style.cssText = "position:fixed;top:8px;left:8px;z-index:1;font:700 13px system-ui;background:#fffe;padding:6px 9px;border-radius:10px";
+ui.innerHTML = '&lt;label>&lt;input id="dv" type="checkbox" checked> Dividir a tela&lt;/label> · &lt;label>Olhos a &lt;input id="sp" type="range" min="0" max="0.4" step="0.004" value="0.064"> &lt;b id="cm">6,4 cm&lt;/b>&lt;/label>';
+document.body.appendChild(ui);
+const linha = document.createElement("div");       // a divisória que fica entre as lentes
+linha.style.cssText = "position:fixed;top:0;bottom:0;left:50%;width:2px;margin-left:-1px;background:#14213d";
+document.body.appendChild(linha);
+
+desenhista.setAnimationLoop(() => {
+  const dividir = document.getElementById("dv").checked;
+  olhos.eyeSep = +document.getElementById("sp").value;
+  document.getElementById("cm").textContent = (olhos.eyeSep * 100).toFixed(1).replace(".", ",") + " cm";
+  linha.style.display = dividir ? "" : "none";
+  const L = innerWidth, A = innerHeight;
+  camera.aspect = dividir ? (L / 2) / A : L / A;     // cada olho fica com meia tela
+  camera.updateProjectionMatrix();
+
+  if (!dividir) {
+    desenhista.setScissorTest(false);
+    desenhista.setViewport(0, 0, L, A);
+    desenhista.render(cena, camera);
+    return;
+  }
+  olhos.update(camera);                              // cria o olho esquerdo e o direito
+  desenhista.setScissorTest(true);
+  desenhista.setScissor(0, 0, L / 2, A);  desenhista.setViewport(0, 0, L / 2, A);  desenhista.render(cena, olhos.cameraL);
+  desenhista.setScissor(L / 2, 0, L / 2, A); desenhista.setViewport(L / 2, 0, L / 2, A); desenhista.render(cena, olhos.cameraR);
+  desenhista.setScissorTest(false);
+});
+</pre></div>
+  <p><b>👀 O que observar:</b> as duas metades parecem iguais, mas não são. Compare a posição da proveta em relação à parede nas duas: ela muda um pouquinho, como o seu polegar no teste do começo.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Arraste <b>Olhos a</b> até 40 cm. O que acontece com a diferença entre as metades?</li>
+      <li>Ponha em 0 cm. Ainda há profundidade?</li>
+      <li>Com um VR Box: abra este exemplo em <b>Tela cheia</b>, com o celular deitado, e coloque-o na caixa.</li>
+    </ol>
+    <p><b>Respostas:</b> (1) A diferença fica enorme: é como ter olhos de gigante, e as vidrarias parecem <b>miniaturas</b>. Afastar os olhos encolhe o mundo, e isso também é usado de propósito em visualização científica. (2) Não: as duas imagens ficam idênticas e o cérebro vê uma foto plana. A profundidade nasce justamente da diferença.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>2</span>A cabeça: o giroscópio vira a câmera</h4>
+  <p>O celular sabe para onde está virado (evento <code>deviceorientation</code>), em três ângulos: <b>alfa</b> (como uma bússola), <b>beta</b> (inclinar para a frente e para trás) e <b>gama</b> (inclinar para os lados). O LABQUIM transforma esses ângulos na orientação da câmera virtual. Assim, virar a cabeça vira o mundo. Aqui, sem giroscópio, <b>arraste</b> para olhar em volta.</p>
+  <div class="pf-play"><pre class="pf-cod">
+import * as THREE from "three";
+
+const desenhista = new THREE.WebGLRenderer({ antialias: true });
+desenhista.setSize(innerWidth, innerHeight);
+document.body.appendChild(desenhista.domElement);
+const cena = new THREE.Scene();
+cena.background = new THREE.Color("#dfe9ef");
+cena.add(new THREE.HemisphereLight("#ffffff", "#8899aa", 2.4));
+
+// --- uma sala para olhar em volta: bancada na frente, quadro à esquerda, janela à direita, porta atrás ---
+const caixa = (l, a, p, cor, x, y, z) => {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(l, a, p), new THREE.MeshStandardMaterial({ color: cor }));
+  m.position.set(x, y, z);
+  cena.add(m);
+};
+caixa(1.6, 0.9, 0.7, "#2c3646", 0, 0.45, -1.2);          // bancada
+caixa(0.04, 1.0, 1.6, "#1f6f4a", -2, 1.5, 0);            // quadro verde
+caixa(0.04, 1.0, 1.2, "#9fd3ff", 2, 1.6, 0);             // janela
+caixa(0.9, 2.1, 0.04, "#a8743f", 0, 1.05, 2);            // porta
+caixa(0.12, 0.12, 0.12, "#ff7043", 0, 2.9, -1);          // uma lâmpada no teto
+cena.add(new THREE.GridHelper(4, 8, "#0e9f8e", "#a9c4cf"));
+
+const camera = new THREE.PerspectiveCamera(70, innerWidth / innerHeight, 0.02, 100);
+camera.position.set(0, 1.6, 0);                           // em pé, olhos a 1,6 m
+
+const info = document.createElement("div");
+info.style.cssText = "position:fixed;left:10px;right:10px;bottom:10px;font:700 13px system-ui;background:#fffe;padding:6px 9px;border-radius:8px";
+info.textContent = "Sem giroscópio aqui: arraste para virar a cabeça.";
+document.body.appendChild(info);
+
+// --- 1) COM giroscópio: a receita do LABQUIM (ângulos do aparelho → orientação da câmera) ---
+let giro = null;
+addEventListener("deviceorientation", (e) => { if (e.alpha !== null) giro = e; });
+const grau = Math.PI / 180;
+const euler = new THREE.Euler();
+const olharPelasCostas = new THREE.Quaternion(-Math.sqrt(0.5), 0, 0, Math.sqrt(0.5));  // -90° em x: a câmera olha "para fora" das costas do celular
+const corrigeTela = new THREE.Quaternion();
+function cameraPeloGiroscopio() {
+  euler.set(giro.beta * grau, giro.alpha * grau, -giro.gamma * grau, "YXZ");
+  camera.quaternion.setFromEuler(euler);
+  camera.quaternion.multiply(olharPelasCostas);
+  const anguloTela = ((screen.orientation &amp;&amp; screen.orientation.angle) || 0) * grau;   // celular deitado = tela girada 90°
+  camera.quaternion.multiply(corrigeTela.setFromAxisAngle(new THREE.Vector3(0, 0, 1), -anguloTela));
+}
+
+// --- 2) SEM giroscópio: arrastar faz o papel da cabeça ---
+let guinada = 0, arfagem = -0.15, antes = null;           // guinada = virar para os lados; arfagem = olhar para cima/baixo
+onpointerdown = (e) => { antes = [e.clientX, e.clientY]; };
+onpointerup = () => { antes = null; };
+onpointermove = (e) => {
+  if (!antes) return;
+  guinada += (e.clientX - antes[0]) * 0.005;
+  arfagem = THREE.MathUtils.clamp(arfagem + (e.clientY - antes[1]) * 0.005, -1.4, 1.4);
+  antes = [e.clientX, e.clientY];
+};
+
+desenhista.setAnimationLoop(() => {
+  if (giro) {
+    cameraPeloGiroscopio();
+    info.textContent = "alfa " + giro.alpha.toFixed(0) + "° · beta " + giro.beta.toFixed(0) + "° · gama " + giro.gamma.toFixed(0) + "°";
+  } else {
+    camera.rotation.set(arfagem, guinada, 0, "YXZ");     // a mesma ordem: primeiro vira, depois inclina
+  }
+  desenhista.render(cena, camera);
+});
+</pre></div>
+  <p><b>👀 O que observar:</b> você pode olhar para todos os lados (o quadro, a janela, a porta atrás, a lâmpada no teto), mas <b>não pode andar</b>. Isso se chama <b>3 graus de liberdade</b> (3DoF): três giros, nenhuma caminhada.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Mude <code>camera.position.set(0, 1.6, 0)</code> para <code>(0, 1.1, 0)</code>. Que pessoa você virou?</li>
+      <li>Troque a ordem <code>"YXZ"</code> por <code>"XYZ"</code> e arraste em diagonal. O que estranhou?</li>
+      <li>Para pensar: por que um visor como o Quest dá 6 graus de liberdade (6DoF) e a VR Box só 3?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Uma pessoa sentada, ou uma criança, ou um cadeirante: a altura dos olhos muda tudo. Vale lembrar disso ao montar uma bancada virtual acessível. (2) O horizonte “tomba”: a ordem dos giros importa. Primeiro se vira para os lados (Y), depois se inclina para cima ou para baixo (X). (3) Porque o visor tem câmeras que olham para a sala e medem o deslocamento (como a RA com rastreamento da Etapa 5). O giroscópio do celular só mede giros.</p>
+  </details>
+</div>
+<div class="pf-ideia"><b>💡 Três cuidados que o LABQUIM tem com o giroscópio (em <code>js/rarv.js</code>):</b>
+  <ul>
+    <li><b>Permissão no iPhone:</b> o Safari só entrega o giroscópio depois de <code>DeviceOrientationEvent.requestPermission()</code>, pedido dentro de um toque do usuário. Se a pessoa negar, o LABQUIM avisa e deixa arrastar.</li>
+    <li><b>Centralizar:</b> a bússola (alfa) aponta para o norte, não para a bancada. Ao entrar, o LABQUIM mede para onde o estudante olha e gira o mundo para a bancada ficar <b>na frente dele</b> (botão 🎯 Centrar, ou dois toques).</li>
+    <li><b>Tela cheia e deitada:</b> no VR Box, a página pede tela cheia e trava a tela na horizontal (<code>screen.orientation.lock("landscape")</code>), para a divisória ficar no meio das lentes.</li>
+  </ul></div>
+
+<div class="pf-passo">
+  <h4><span>3</span>O olhar: botões que se acionam sem as mãos</h4>
+  <p>Dentro da caixa, o estudante não alcança a tela. A solução do LABQUIM: um <b>ponto branco no centro da visão</b> (a mira). Um raio sai do meio da câmera; se ele bate num botão, um <b>anel laranja</b> começa a encher. Depois de <b>1,2 segundo</b> olhando, o botão é acionado. O botão da caixa (ou um toque) aciona na hora.</p>
+  <div class="pf-play"><pre class="pf-cod">
+import * as THREE from "three";
+
+const desenhista = new THREE.WebGLRenderer({ antialias: true });
+desenhista.setSize(innerWidth, innerHeight);
+document.body.appendChild(desenhista.domElement);
+const cena = new THREE.Scene();
+cena.background = new THREE.Color("#dfe9ef");
+cena.add(new THREE.HemisphereLight("#ffffff", "#8899aa", 2.4));
+const tampo = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.04, 0.7), new THREE.MeshStandardMaterial({ color: "#2c3646" }));
+tampo.position.set(0, 0.88, -0.75);
+cena.add(tampo, new THREE.GridHelper(30, 30, "#0e9f8e", "#a9c4cf"));
+const camera = new THREE.PerspectiveCamera(70, innerWidth / innerHeight, 0.02, 100);
+camera.position.set(0, 1.25, 0);
+cena.add(camera);                                     // a câmera entra na cena para carregar a mira
+
+// --- três vidrarias; uma de cada vez fica sobre a bancada ---
+const pontos = (lista) => lista.map(([r, y]) => new THREE.Vector2(r, y));
+const materiais = [
+  { nome: "Béquer 250 mL", perfil: [[0, 0], [0.033, 0], [0.035, 0.095], [0, 0.095]] },
+  { nome: "Erlenmeyer 250 mL", perfil: [[0, 0], [0.04, 0], [0.042, 0.01], [0.015, 0.1], [0.013, 0.14], [0, 0.14]] },
+  { nome: "Proveta 100 mL", perfil: [[0, 0], [0.03, 0], [0.012, 0.008], [0.012, 0.25], [0, 0.25]] },
+];
+const peca = new THREE.Mesh(undefined, new THREE.MeshStandardMaterial({ color: "#bfe3ff", transparent: true, opacity: 0.6, side: THREE.DoubleSide }));
+peca.position.set(0, 0.9, -0.7);
+cena.add(peca);
+let atual = 0, girar = true;
+const mostrar = (n) => {
+  atual = (n + materiais.length) % materiais.length;
+  peca.geometry = new THREE.LatheGeometry(pontos(materiais[atual].perfil), 40);
+};
+mostrar(0);
+
+// --- os botões: planos com o texto desenhado numa folha (canvas) ---
+const botoes = [];
+function botao(texto, x, cor, acao) {
+  const folha = document.createElement("canvas");
+  folha.width = 400; folha.height = 140;
+  const textura = new THREE.CanvasTexture(folha);
+  const placa = new THREE.Mesh(new THREE.PlaneGeometry(0.17, 0.06), new THREE.MeshBasicMaterial({ map: textura }));
+  placa.position.set(x, 0.95, -0.36);
+  placa.lookAt(camera.position);                      // virado para os olhos do estudante
+  const b = { placa, acao, mirado: false };
+  b.desenhar = () => {
+    const g = folha.getContext("2d");
+    g.fillStyle = b.mirado ? "#ffffff" : cor; g.fillRect(0, 0, 400, 140);
+    g.fillStyle = b.mirado ? "#14213d" : "#ffffff";
+    g.font = "800 52px system-ui"; g.textAlign = "center"; g.textBaseline = "middle";
+    g.fillText(typeof texto === "function" ? texto() : texto, 200, 72);
+    textura.needsUpdate = true;
+  };
+  b.desenhar();
+  placa.userData.botao = b;
+  botoes.push(b);
+  cena.add(placa);
+}
+botao("◀ Anterior", -0.19, "#6C5CE7", () => mostrar(atual - 1));
+botao(() => girar ? "Girar: sim" : "Girar: não", 0, "#D98E04", () => { girar = !girar; });
+botao("Próximo ▶", 0.19, "#6C5CE7", () => mostrar(atual + 1));
+
+// --- a mira: ponto branco + anel que enche (presa à câmera, sempre no centro da visão) ---
+const mira = new THREE.Group();
+mira.position.z = -0.4;
+const ponto = new THREE.Mesh(new THREE.CircleGeometry(0.004, 20), new THREE.MeshBasicMaterial({ color: "#ffffff", depthTest: false }));
+const SEG = 40;
+const anel = new THREE.Mesh(new THREE.RingGeometry(0.008, 0.012, SEG, 1, Math.PI / 2, Math.PI * 2), new THREE.MeshBasicMaterial({ color: "#FF8A00", depthTest: false }));
+ponto.renderOrder = anel.renderOrder = 999;
+mira.add(ponto, anel);
+camera.add(mira);
+
+const info = document.createElement("div");
+info.style.cssText = "position:fixed;left:10px;right:10px;bottom:10px;font:700 13px system-ui;background:#fffe;padding:6px 9px;border-radius:8px";
+document.body.appendChild(info);
+
+// --- arrastar = virar a cabeça (no LABQUIM, é o giroscópio) ---
+let guinada = 0, arfagem = -0.35, antes = null, arrastou = false;   // começa olhando a vidraria, acima dos botões
+onpointerdown = (e) => { antes = [e.clientX, e.clientY]; arrastou = false; };
+onpointermove = (e) => {
+  if (!antes) return;
+  const dx = e.clientX - antes[0], dy = e.clientY - antes[1];
+  if (Math.abs(dx) + Math.abs(dy) > 3) arrastou = true;
+  guinada -= dx * 0.004;
+  arfagem = THREE.MathUtils.clamp(arfagem - dy * 0.004, -1.3, 1.3);
+  antes = [e.clientX, e.clientY];
+};
+
+// --- o olhar: um raio do CENTRO da câmera; 1,2 s no mesmo botão = aciona ---
+const OLHAR_S = 1.2;
+const raio = new THREE.Raycaster();
+const relogio = new THREE.Clock();
+let mirado = null, tempoMirando = 0, jaAcionou = false;
+function acionar(b) {
+  b.acao();
+  botoes.forEach((x) => x.desenhar());
+  jaAcionou = true;                                   // só aciona de novo se o olhar sair e voltar
+  tempoMirando = 0;
+}
+onpointerup = () => { antes = null; if (!arrastou &amp;&amp; mirado) acionar(mirado); };   // toque = botão da caixa
+
+desenhista.setAnimationLoop(() => {
+  const dt = relogio.getDelta();
+  camera.rotation.set(arfagem, guinada, 0, "YXZ");
+  if (girar) peca.rotation.y += 0.01;
+
+  raio.setFromCamera(new THREE.Vector2(0, 0), camera);
+  const achado = raio.intersectObjects(botoes.map((b) => b.placa))[0];
+  const b = achado ? achado.object.userData.botao : null;
+  if (b !== mirado) {                                  // o olhar mudou de botão
+    if (mirado) { mirado.mirado = false; mirado.desenhar(); }
+    mirado = b; tempoMirando = 0; jaAcionou = false;
+    if (b) { b.mirado = true; b.desenhar(); }
+  }
+  if (b &amp;&amp; !jaAcionou) {
+    tempoMirando += dt;
+    const fracao = Math.min(1, tempoMirando / OLHAR_S);
+    anel.geometry.setDrawRange(0, Math.round(fracao * SEG) * 6);   // enche o anel aos pedaços
+    if (fracao >= 1) acionar(b);
+  } else {
+    anel.geometry.setDrawRange(0, 0);
+  }
+  ponto.material.color.set(b ? "#FF8A00" : "#ffffff");
+  info.textContent = materiais[atual].nome + (b ? " · mirando um botão…" : " · arraste até o ponto branco ficar sobre um botão");
+  desenhista.render(cena, camera);
+});
+</pre></div>
+  <p><b>👀 O que observar:</b> leve o ponto branco até <b>Próximo ▶</b> e espere: o anel enche e a vidraria troca. Se continuar olhando, nada mais acontece; para acionar de novo, tire o olhar e volte. Um toque sem arrastar aciona na hora.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Mude <code>OLHAR_S</code> para <code>0.3</code> e passeie o olhar pelo painel. O que acontece?</li>
+      <li>Mude para <code>4</code>. Como fica usar?</li>
+      <li>Apague a linha <code>jaAcionou = true;</code> dentro de <code>acionar</code> e fique olhando para Próximo. O que acontece?</li>
+      <li>Crie um quarto botão, “Tamanho”, que deixa a vidraria 3 vezes maior e volta (dica: <code>peca.scale.setScalar(...)</code>).</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Os botões disparam sem querer, só de passar o olhar: é o “toque de Midas” da RV. (2) Seguro, mas cansativo: o estudante desiste. O LABQUIM chegou a 1,2 s testando. (3) A vidraria troca sem parar, a cada 1,2 s. A trava evita repetições. (4) Por exemplo: <code>botao("Tamanho", 0.38, "#2F9BF0", () =&gt; peca.scale.setScalar(peca.scale.x &gt; 1 ? 1 : 3));</code></p>
+  </details>
+</div>
+<div class="pf-ideia"><b>💡 História real: tirar o celular da caixa para trocar o material.</b> Na primeira versão da RV do LABQUIM, para ver outro material era preciso <b>tirar o celular dos óculos</b>, tocar na tela e encaixar de novo. Na versão 1.3 nasceu o menu pelo olhar, com 10 botões na frente da bancada: material anterior e próximo, pular de categoria, girar, tamanho real ou ajustado, centralizar e sair. Na RV, os 56 materiais aparecem agrupados por categoria. Foi a necessidade de quem usa que desenhou a solução.</div>
+
+<div class="pf-passo">
+  <h4><span>4</span>Visor de RV de verdade (WebXR)</h4>
+  <p>Num visor como o Meta Quest, o navegador faz quase tudo: desenha os dois olhos, segue a cabeça (6DoF) e lê os controles. O nosso código só <b>pede a sessão</b> <code>immersive-vr</code>, liga <code>desenhista.xr</code> e diz o que o <b>gatilho</b> faz. Com <code>local-floor</code>, o chão virtual coincide com o chão da sala, e a bancada fica a 90 cm de verdade.</p>
+  <div class="pf-play"><pre class="pf-cod">
+import * as THREE from "three";
+
+const desenhista = new THREE.WebGLRenderer({ antialias: true });
+desenhista.setSize(innerWidth, innerHeight);
+desenhista.xr.enabled = true;                          // o desenhista aceita um visor
+desenhista.xr.setReferenceSpaceType("local-floor");    // a altura 0 é o chão da sala
+document.body.appendChild(desenhista.domElement);
+const cena = new THREE.Scene();
+cena.background = new THREE.Color("#dfe9ef");
+cena.add(new THREE.HemisphereLight("#ffffff", "#8899aa", 2.4));
+const tampo = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.04, 0.7), new THREE.MeshStandardMaterial({ color: "#2c3646" }));
+tampo.position.set(0, 0.88, -0.75);
+cena.add(tampo, new THREE.GridHelper(30, 30, "#0e9f8e", "#a9c4cf"));
+
+const pontos = (lista) => lista.map(([r, y]) => new THREE.Vector2(r, y));
+const liquido = new THREE.MeshStandardMaterial({ color: "#8e24aa" });
+const bequer = new THREE.Group();
+bequer.add(new THREE.Mesh(new THREE.LatheGeometry(pontos([[0, 0], [0.033, 0], [0.035, 0.095], [0, 0.095]]), 40),
+  new THREE.MeshStandardMaterial({ color: "#e8f6ff", transparent: true, opacity: 0.4, side: THREE.DoubleSide })));
+const liq = new THREE.Mesh(new THREE.CylinderGeometry(0.031, 0.031, 0.05, 32), liquido);
+liq.position.y = 0.026;
+bequer.add(liq);
+bequer.position.set(0, 0.9, -0.6);
+cena.add(bequer);
+
+// fora do visor: uma câmera comum, na altura dos olhos
+const camera = new THREE.PerspectiveCamera(70, innerWidth / innerHeight, 0.02, 100);
+camera.position.set(0, 1.4, 0.3);
+camera.lookAt(0, 0.95, -0.6);
+
+// o gatilho dos dois controles troca a cor do líquido (o "indicador" muda de cor)
+const cores = ["#8e24aa", "#1565c0", "#2e7d32", "#ef6c00"];
+let k = 0;
+[0, 1].forEach((n) => {
+  const controle = desenhista.xr.getController(n);
+  controle.addEventListener("select", () => { k = (k + 1) % cores.length; liquido.color.set(cores[k]); });
+  cena.add(controle);
+});
+
+const botao = document.createElement("button");
+botao.textContent = "🥽 Entrar no visor";
+botao.disabled = true;
+botao.style.cssText = "position:fixed;top:10px;left:10px;font:800 16px system-ui;padding:9px 14px;border:0;border-radius:10px;background:#14213d;color:#fff";
+document.body.appendChild(botao);
+const info = document.createElement("div");
+info.style.cssText = "position:fixed;left:10px;right:10px;bottom:10px;font:700 13px system-ui;background:#fffe;padding:6px 9px;border-radius:8px";
+document.body.appendChild(info);
+
+// 1) o aparelho tem um visor? (perguntar antes, para não mostrar um botão que não funciona)
+let temVisor = false;
+try { temVisor = !!navigator.xr &amp;&amp; await navigator.xr.isSessionSupported("immersive-vr"); } catch (e) { temVisor = false; }
+botao.disabled = !temVisor;
+info.textContent = temVisor
+  ? "Visor encontrado. Entre, olhe a bancada e aperte o gatilho para trocar a cor."
+  : "Sem visor de RV aqui. No Quest, abra a página RA e RV do LABQUIM e toque em 🕶️ Visor de RV.";
+
+// 2) entrar: pedir a sessão e entregá-la ao desenhista
+botao.onclick = async () => {
+  const sessao = await navigator.xr.requestSession("immersive-vr", { optionalFeatures: ["local-floor"] });
+  await desenhista.xr.setSession(sessao);
+  sessao.addEventListener("end", () => { info.textContent = "Saiu do visor."; });
+};
+
+desenhista.setAnimationLoop(() => {
+  bequer.rotation.y += 0.01;
+  desenhista.render(cena, camera);                     // no visor, o three.js troca a câmera pelos dois olhos sozinho
+});
+</pre></div>
+  <p><b>👀 O que observar:</b> no computador e no celular, o botão fica desativado e a legenda explica por quê. Num visor, o mesmo código coloca você <b>em pé diante da bancada</b>, e o gatilho troca a cor do líquido.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Para testar no computador, instale a extensão <b>Immersive Web Emulator</b> no Chrome ou no Edge e abra a página RA e RV do LABQUIM: ela imita um Quest na tela.</li>
+      <li>Troque <code>"local-floor"</code> por <code>"local"</code>. Onde fica a bancada?</li>
+    </ol>
+    <p><b>Respostas:</b> (2) Com <code>local</code>, a altura 0 passa a ser a <b>altura da cabeça</b> no início, e a bancada (a 0,9) aparece acima dos olhos. É por isso que o LABQUIM põe a bancada em alturas diferentes: 0,9 m no visor (<code>local-floor</code>) e um pouco abaixo dos olhos no VR Box.</p>
+  </details>
+</div>
+
+<h3 id="e6-plataforma">4. Onde isso está no LABQUIM</h3>
+<table class="pf-tab"><thead><tr><th>O que você fez</th><th>Na plataforma</th><th>Arquivo</th></tr></thead><tbody>
+  <tr><td>Tela dividida</td><td>🥽 Óculos VR Box: <code>StereoCamera</code> com 6,4 cm, uma metade para cada olho, divisória no meio</td><td><code>js/rarv.js</code> (<code>iniciarRV</code>)</td></tr>
+  <tr><td>Giroscópio</td><td>Ângulos do aparelho viram a orientação da câmera; permissão no iPhone; centralizar a bancada</td><td><code>js/rarv.js</code> (<code>calcBruto</code>, <code>recentrar</code>)</td></tr>
+  <tr><td>Menu pelo olhar</td><td>10 botões na frente da bancada, mira com anel, 1,2 s para acionar, trava contra repetição</td><td><code>js/rarv.js</code> (<code>botao</code>, <code>olhar</code>)</td></tr>
+  <tr><td>Toques e teclado</td><td>1 toque = botão mirado ou próximo material; 2 toques = centralizar; setas, Espaço, R, P, T e Esc no computador</td><td><code>js/rarv.js</code></td></tr>
+  <tr><td>Visor WebXR</td><td>🕶️ Visor de RV: <code>immersive-vr</code> com <code>local-floor</code>, gatilho dos controles</td><td><code>js/rarv.js</code>, <code>js/ra-pagina.js</code></td></tr>
+  <tr><td>A sala</td><td>Bancada, parede com a logo do GEPTEC, piso quadriculado, nome e medida do material flutuando acima dele</td><td><code>js/rarv.js</code> (<code>bancada</code>, <code>parede</code>, <code>rotulo</code>)</td></tr>
+  <tr><td>Foto e vídeo da RV</td><td>📸 e ⏺️ (administrador) no VR Box e na tela inteira</td><td><code>captura.js</code> (Etapa 4)</td></tr>
+</tbody></table>
+
+<h4>Conforto e segurança: a parte mais importante</h4>
+<table class="pf-tab"><thead><tr><th>Cuidado</th><th>Por quê</th><th>Como o LABQUIM faz</th></tr></thead><tbody>
+  <tr><td>Nunca mover o estudante pelo código</td><td>Se a câmera anda e o corpo não, o ouvido interno discorda dos olhos: enjoo.</td><td>A câmera só gira com a cabeça; quem gira é o material, devagar.</td></tr>
+  <tr><td>Respeitar quem não quer movimento</td><td>Algumas pessoas têm sensibilidade a movimento na tela.</td><td>Se o aparelho estiver com “reduzir movimento” ligado, o material começa parado (<code>prefers-reduced-motion</code>).</td></tr>
+  <tr><td>Imagem fluida</td><td>Imagem que “trava” cansa e enjoa.</td><td>Modelos leves (Etapa 2), no máximo o dobro de pontos na tela.</td></tr>
+  <tr><td>Sessões curtas</td><td>Olhos e equilíbrio cansam.</td><td>A página avisa: poucos minutos; se sentir enjoo, tire os óculos.</td></tr>
+  <tr><td>Sempre poder sair</td><td>Ninguém fica preso na RV.</td><td>Botão ✕ Sair no menu, ✕ na tela, tecla Esc e sair da tela cheia.</td></tr>
+</tbody></table>
+
+<h3 id="e6-erros">5. Deu errado? Os tropeços mais comuns</h3>
+<table class="pf-tab"><thead><tr><th>O que aparece</th><th>Causa provável</th><th>Como resolver</th></tr></thead><tbody>
+  <tr><td>A imagem não se mexe com a cabeça</td><td>Sem permissão do giroscópio (iPhone), página sem HTTPS ou aparelho sem giroscópio.</td><td>Tocar em “Permitir” no pedido; usar <code>https://</code>; sem giroscópio, use a bancada em tela inteira e arraste.</td></tr>
+  <tr><td>A bancada aparece atrás ou de lado</td><td>A bússola aponta para o norte, não para a bancada.</td><td>🎯 Centrar, ou dois toques na tela.</td></tr>
+  <tr><td>Vejo duas imagens separadas, sem profundidade</td><td>Celular desalinhado nas lentes.</td><td>Alinhar a divisória do meio com a divisória da caixa; ajustar o foco das lentes.</td></tr>
+  <tr><td>A imagem “escorrega” aos poucos</td><td>O giroscópio acumula pequenos erros.</td><td>Centralizar de novo de vez em quando.</td></tr>
+  <tr><td>Os botões disparam sozinhos</td><td>Tempo de olhar curto demais ou sem trava.</td><td>1,2 s e só repetir depois de tirar o olhar.</td></tr>
+  <tr><td>Enjoo</td><td>Sessão longa, imagem lenta ou câmera se movendo.</td><td>Poucos minutos, sentado, sem mover a câmera pelo código.</td></tr>
+</tbody></table>
+
+<h3 id="e6-teste">6. Teste rápido</h3>
+<div class="pf-quiz"><p class="pf-q">1. Por que a tela do VR Box é dividida em duas?</p>
+  <ol class="pf-ops"><li>Para a imagem ficar maior.</li><li data-certa>Para cada olho ver a cena de um ponto um pouco diferente, e o cérebro calcular a profundidade.</li><li>Para economizar bateria.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>É a visão estereoscópica, a mesma do polegar que “pula”. As câmeras virtuais ficam a 6,4 cm uma da outra, como os nossos olhos.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">2. Com o celular no VR Box, o estudante consegue andar pela bancada virtual?</p>
+  <ol class="pf-ops"><li>Sim, o giroscópio mede os passos.</li><li data-certa>Não: o giroscópio só mede giros (3DoF). Andar exige um visor com rastreamento (6DoF).</li><li>Sim, se a internet for rápida.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>Ele vira a cabeça para todos os lados, mas não se desloca. Por isso o LABQUIM traz o material até o estudante, e não o contrário.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">3. Por que o botão só é acionado depois de 1,2 s de olhar?</p>
+  <ol class="pf-ops"><li>Porque o celular é lento.</li><li data-certa>Para não acionar sem querer, só de passar o olhar, nem exigir esperar demais.</li><li>Por causa da internet.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>É um equilíbrio de usabilidade, achado testando. Curto demais dispara sozinho; longo demais cansa.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">4. Qual destas atitudes causa enjoo na RV?</p>
+  <ol class="pf-ops"><li>Girar o material devagar.</li><li data-certa>Fazer a câmera andar sozinha, sem o corpo do estudante se mover.</li><li>Mostrar o nome do material.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>Os olhos dizem “estou andando” e o ouvido interno diz “estou parado”. Na RV educacional, quem se mexe é o objeto, não o estudante.</p></details></div>
+
+<h3 id="e6-check">7. Eu consigo…</h3>
+<p>Marque o que você já domina. Fica salvo neste aparelho e aparece na barrinha do mapa.</p>
+<ul class="pf-check" data-id="e6">
+  <li>Explicar a visão estereoscópica com o teste do polegar.</li>
+  <li>Dividir a tela em duas imagens com a <code>StereoCamera</code>.</li>
+  <li>Explicar como o giroscópio vira a câmera, e o que é 3DoF e 6DoF.</li>
+  <li>Criar um botão acionado pelo olhar, com tempo e trava.</li>
+  <li>Explicar o que muda num visor WebXR (<code>immersive-vr</code>, <code>local-floor</code>, gatilho).</li>
+  <li>Orientar uma turma sobre conforto e segurança na RV.</li>
+  <li>Montar e alinhar um VR Box ou Cardboard.</li>
+</ul>
+
+<h3 id="e6-formacao">8. Leve para a sua formação</h3>
+<p><b>Oficina “Uma bancada dentro da caixa”</b>, para professores e licenciandos. Os cursistas entendem a RV pelo próprio corpo (olhos, cabeça e olhar) antes de entender pelo código.</p>
+<table class="pf-tab"><thead><tr><th>Tempo</th><th>Momento</th><th>O que os cursistas fazem</th></tr></thead><tbody>
+  <tr><td>0–15 min</td><td>O corpo primeiro</td><td>Teste do polegar; desenhar a mesma vidraria vista do olho esquerdo e do direito; montar o Cardboard (se for de papelão, dobrar e colar).</td></tr>
+  <tr><td>15–40 min</td><td>Dois olhos</td><td>Passo 1: mudar a distância entre os olhos e ver o mundo “encolher”; colocar o exemplo no VR Box.</td></tr>
+  <tr><td>40–60 min</td><td>A cabeça</td><td>Na página RA e RV, abrir 🥽 Óculos VR Box; virar a cabeça, centralizar, descobrir o 3DoF (não dá para andar).</td></tr>
+  <tr><td>60–85 min</td><td>O olhar</td><td>Passo 3: mudar o tempo do olhar e criar o botão Tamanho; na RV do LABQUIM, percorrer as categorias só com o olhar.</td></tr>
+  <tr><td>85–110 min</td><td>Planejamento</td><td>Em grupos, planejam um momento de RV de 3 a 5 minutos numa aula (por exemplo, “reconheça as vidrarias da bancada antes da prática”), com rodízio dos óculos e regras de conforto.</td></tr>
+  <tr><td>110–120 min</td><td>Fechamento</td><td>Teste rápido e “Eu consigo…”.</td></tr>
+</tbody></table>
+<div class="pf-2">
+  <div class="pf-box"><b>🧑‍🏫 Dicas de mediação</b><ul>
+    <li>Sempre sentado, com alguém ao lado de quem está de óculos.</li>
+    <li>Rodízio: poucos óculos para muita gente funciona bem com sessões de 3 minutos.</li>
+    <li>Limpe as lentes e a espuma entre um estudante e outro.</li>
+    <li>Cardboard de papelão pode ser feito pela própria turma: atividade maker (Linha 2).</li></ul></div>
+  <div class="pf-box"><b>♿ Para incluir todo mundo</b><ul>
+    <li>Quem não pode ou não quer usar óculos usa a <b>bancada em tela inteira</b>: mesmo conteúdo, sem a caixa.</li>
+    <li>Pessoas com visão em um olho só não percebem a profundidade estéreo, mas aproveitam o resto: o giro e o tamanho real.</li>
+    <li>Atenção a epilepsia fotossensível e a enjoo: sempre opcional.</li>
+    <li>O menu pelo olhar também ajuda quem tem dificuldade motora nas mãos.</li></ul></div>
+</div>
+<div class="pf-box" style="margin-top:10px"><b>📊 Como avaliar</b><p>Produto: o momento de RV planejado cabe em poucos minutos, tem rodízio e alternativa sem óculos? Processo: o grupo explica as três peças (dois olhos, cabeça, olhar)? Reflexão: cada cursista escreve quando a RV vale a pena numa aula de Química e quando uma foto ou o 3D na tela bastam.</p></div>
+<div class="pf-fala">A melhor RV educacional é curta, confortável e tem uma pergunta clara: o que eu quero que o estudante veja aqui que não veria de outro jeito?</div>
+
+<h3 id="e6-glossario">9. Glossário da etapa</h3>
+<dl class="pf-glos">
+  <dt>Realidade Virtual (RV)</dt><dd>Substituir o que a pessoa vê por um ambiente 3D que responde aos movimentos da cabeça.</dd>
+  <dt>Visão estereoscópica</dt><dd>Perceber profundidade comparando o que cada olho vê.</dd>
+  <dt>StereoCamera</dt><dd>Câmera dupla do Three.js: um olho esquerdo e um direito.</dd>
+  <dt>eyeSep</dt><dd>Distância entre os olhos virtuais (6,4 cm, como a média humana).</dd>
+  <dt>Scissor e viewport</dt><dd>Recortar uma parte da tela e desenhar só nela.</dd>
+  <dt>Giroscópio</dt><dd>Sensor que mede para onde o aparelho está virado.</dd>
+  <dt>Alfa, beta e gama</dt><dd>Os três ângulos do aparelho: bússola, inclinar para a frente e para os lados.</dd>
+  <dt>3DoF e 6DoF</dt><dd>3 graus de liberdade = só girar; 6 = girar e andar.</dd>
+  <dt>Mira e olhar (gaze)</dt><dd>Ponto no centro da visão; mirar um botão por um tempo o aciona.</dd>
+  <dt>immersive-vr</dt><dd>A sessão de RV do WebXR, para visores.</dd>
+  <dt>local-floor</dt><dd>Referência em que a altura 0 é o chão da sala.</dd>
+  <dt>Cybersickness</dt><dd>O enjoo da RV, quando olhos e equilíbrio discordam.</dd>
+</dl>
+<p style="color:var(--pf-mut);font-weight:700;margin-top:14px">Próxima etapa (em breve): <b>🧩 Por trás das telas</b>. O site por trás do LABQUIM: HTML, CSS e JavaScript, o login, o banco de dados, o painel de edição e o GDD.</p>
