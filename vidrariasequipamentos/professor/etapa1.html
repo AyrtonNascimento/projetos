@@ -1,0 +1,444 @@
+<!-- LABQUIM · Caderno do Professor · Etapa 1. Aberto pela aba "🎓 Professor" do editar.html (professor-aba.js). -->
+<h2>🏺 Etapa 1 · Como nasce uma vidraria 3D</h2>
+<p style="font-weight:700;color:var(--pf-mut)">O segredo do torno de oleiro: desenhar só a metade e girar.</p>
+<nav class="pf-sum" aria-label="Partes desta etapa"></nav>
+
+<h3 id="e1-abertura">1. Para começar</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>🎯 Ao final você vai saber</b><ul>
+    <li>explicar, com suas palavras, o que é uma <b>cena 3D</b>;</li>
+    <li>desenhar o <b>perfil</b> de uma vidraria em papel e no computador;</li>
+    <li>“tornear” um béquer, um erlenmeyer ou um funil;</li>
+    <li>deixar o vidro <b>transparente</b>, com líquido dentro.</li></ul></div>
+  <div class="pf-box"><b>⏱️ Tempo</b><p>Uns <b>50 minutos</b> para estudar sozinho.</p><p>Na formação, use o roteiro de <b>2 horas</b> do item 8.</p></div>
+  <div class="pf-box"><b>🧰 Você vai precisar</b><ul>
+    <li>computador ou celular com internet;</li>
+    <li>nada para instalar: tudo roda aqui;</li>
+    <li>opcional: papel milimetrado, régua e um béquer de verdade.</li></ul></div>
+</div>
+<div class="pf-alerta"><b>Não sabe programar? Tudo bem.</b> Ninguém aqui precisa decorar código. A ideia é <b>ler, mexer, ver o que muda e entender o porquê</b>. É assim que se aprende, e é assim que o LABQUIM foi construído: a cada pedido, testando e conferindo.</div>
+
+<h3 id="e1-ideia">2. A ideia central: o torno de oleiro</h3>
+<p>Pense numa pessoa fazendo um vaso de barro no torno. Ela não esculpe o vaso inteiro: as mãos fazem só <b>o contorno de um lado</b>, e o giro do torno completa o resto. O computador faz igual. Desenhamos só a <b>metade do contorno</b> da vidraria (o <b>perfil</b>) e mandamos girar 360°.</p>
+<figure class="pf-fig">
+  <svg viewBox="0 0 760 300" role="img" aria-label="Da esquerda para a direita: o perfil de meio béquer marcado com 4 pontos, uma seta de giro de 360 graus e o béquer completo">
+    <text x="20" y="28" font-weight="900" font-size="15" fill="#14213D">1. Desenhe a metade (o perfil)</text>
+    <line x1="60" y1="260" x2="60" y2="50" stroke="#9aa6c2" stroke-width="2" stroke-dasharray="6 5"/>
+    <text x="40" y="45" font-size="12" font-weight="800" fill="#5f6b7a">eixo</text>
+    <line x1="60" y1="260" x2="230" y2="260" stroke="#9aa6c2" stroke-width="2"/>
+    <text x="200" y="280" font-size="12" font-weight="800" fill="#5f6b7a">raio →</text>
+    <polyline points="60,250 160,250 170,240 170,70" fill="none" stroke="#0E9F8E" stroke-width="5" stroke-linejoin="round"/>
+    <g font-size="12" font-weight="900" fill="#14213D">
+      <circle cx="60" cy="250" r="7" fill="#f2a600"/><text x="68" y="244">1</text>
+      <circle cx="160" cy="250" r="7" fill="#f2a600"/><text x="150" y="238">2</text>
+      <circle cx="170" cy="240" r="7" fill="#f2a600"/><text x="180" y="244">3</text>
+      <circle cx="170" cy="70" r="7" fill="#f2a600"/><text x="180" y="74">4</text>
+    </g>
+    <text x="300" y="28" font-weight="900" font-size="15" fill="#14213D">2. Gire 360°</text>
+    <g class="giro"><path d="M330 150 a50 50 0 1 1 30 46" fill="none" stroke="#14213D" stroke-width="5" stroke-linecap="round"/><path d="M352 208 l12 -14 l4 18 z" fill="#14213D"/></g>
+    <text x="345" y="155" font-weight="900" font-size="18" fill="#0E9F8E">360°</text>
+    <text x="520" y="28" font-weight="900" font-size="15" fill="#14213D">3. Nasce o béquer</text>
+    <path d="M540 70 L540 240 Q540 255 600 255 Q660 255 660 240 L660 70" fill="#e3f3ff" stroke="#3a6ea5" stroke-width="3"/>
+    <ellipse cx="600" cy="70" rx="60" ry="14" fill="#f4faff" stroke="#3a6ea5" stroke-width="3"/>
+    <path d="M543 160 L543 240 Q543 252 600 252 Q657 252 657 240 L657 160 Z" fill="#7cc4f5" opacity=".7"/>
+    <ellipse cx="600" cy="160" rx="57" ry="12" fill="#a8d8fb" stroke="#3a6ea5" stroke-width="1.5"/>
+    <ellipse class="anel" cx="600" cy="115" rx="60" ry="14" fill="none" stroke="#0E9F8E" stroke-width="2.5"/>
+    <ellipse class="anel" cx="600" cy="205" rx="60" ry="14" fill="none" stroke="#0E9F8E" stroke-width="2.5"/>
+    <text x="545" y="290" font-size="12" font-weight="800" fill="#5f6b7a">o mesmo perfil, em todas as direções</text>
+  </svg>
+  <figcaption>Figura 1. O béquer do LABQUIM é feito exatamente assim: 4 pontos e um giro.</figcaption>
+</figure>
+<div class="pf-ideia"><b>💡 Curiosidade que encanta na formação</b>No código do LABQUIM, o béquer inteiro cabe numa linha: <code>[[0, 0], [0.031, 0], [0.034, 0.004], [0.034, 0.09]]</code>. São os 4 pontos da Figura 1, em <b>metros</b>: raio de 3,4 cm e altura de 9 cm. O resto (espessura do vidro, borda, bico, graduação e líquido) é acrescentado depois, por funções prontas.</div>
+<div class="pf-fala">Para fazer uma vidraria no computador, a gente faz igual ao oleiro: desenha só metade do contorno e deixa a máquina girar.</div>
+
+<h4>Toda cena 3D é um pequeno teatro</h4>
+<p>Antes de tornear, precisamos de um lugar para a vidraria existir. Qualquer programa 3D, de jogos a filmes, tem as mesmas peças de um teatro:</p>
+<figure class="pf-fig">
+  <svg viewBox="0 0 760 250" role="img" aria-label="Analogia do teatro: palco com o objeto, refletor de luz, plateia como câmera e o desenhista que leva a imagem até a tela">
+    <rect x="200" y="160" width="330" height="26" rx="6" fill="#c8a27a"/><text x="300" y="178" font-size="13" font-weight="900" fill="#fff">PALCO (cena)</text>
+    <g class="sobe"><path d="M340 150 L340 95 Q340 88 365 88 Q390 88 390 95 L390 150 Q390 156 365 156 Q340 156 340 150 Z" fill="#e3f3ff" stroke="#3a6ea5" stroke-width="3"/><rect x="343" y="122" width="44" height="30" rx="4" fill="#7cc4f5" opacity=".75"/></g>
+    <text x="318" y="78" font-size="12" font-weight="800" fill="#14213D">ator (objeto)</text>
+    <g class="pisca"><path d="M560 40 L420 150 L470 150 Z" fill="#ffe08a" opacity=".55"/></g>
+    <circle cx="565" cy="36" r="16" fill="#f2a600"/><text x="590" y="40" font-size="13" font-weight="900" fill="#14213D">refletor (luz)</text>
+    <rect x="40" y="110" width="70" height="46" rx="8" fill="#14213D"/><circle cx="75" cy="133" r="14" fill="#9ff0e4"/><rect x="108" y="124" width="18" height="18" fill="#14213D"/>
+    <text x="30" y="180" font-size="13" font-weight="900" fill="#14213D">plateia (câmera)</text>
+    <path d="M130 133 L330 125" stroke="#14213D" stroke-width="2" stroke-dasharray="6 5" fill="none"/>
+    <rect x="600" y="150" width="130" height="80" rx="10" fill="#fff" stroke="#14213D" stroke-width="3"/><text x="615" y="196" font-size="24">🖥️</text>
+    <text x="648" y="190" font-size="12" font-weight="900" fill="#14213D">tela</text>
+    <path d="M540 175 L595 185" stroke="#0E9F8E" stroke-width="3" fill="none"/><text x="560" y="246" font-size="12" font-weight="900" fill="#0E9F8E">desenhista (renderizador) → tela</text>
+  </svg>
+  <figcaption>Figura 2. As cinco peças de toda cena 3D.</figcaption>
+</figure>
+<table class="pf-tab"><thead><tr><th>No teatro</th><th>No 3D</th><th>No código (Three.js)</th><th>Para que serve</th></tr></thead><tbody>
+  <tr><td>Palco</td><td>Cena</td><td><code>new THREE.Scene()</code></td><td>Onde as coisas existem.</td></tr>
+  <tr><td>Plateia</td><td>Câmera</td><td><code>new THREE.PerspectiveCamera(…)</code></td><td>De onde olhamos: perto, longe, de cima…</td></tr>
+  <tr><td>Refletor</td><td>Luz</td><td><code>new THREE.DirectionalLight(…)</code></td><td>Sem luz, tudo fica preto.</td></tr>
+  <tr><td>Ator</td><td>Objeto (malha)</td><td><code>new THREE.Mesh(forma, pintura)</code></td><td>A vidraria: <b>forma</b> (geometria) + <b>pintura</b> (material).</td></tr>
+  <tr><td>Desenhista</td><td>Renderizador</td><td><code>new THREE.WebGLRenderer()</code></td><td>Transforma o palco numa imagem, umas 60 vezes por segundo.</td></tr>
+</tbody></table>
+<p><b>Three.js</b> é uma <b>biblioteca</b>: uma caixa de ferramentas gratuita que outras pessoas já escreveram para desenhar 3D no navegador. Todo o 3D do GEPTEC (LABQUIM, GeoMol, OrganiLab, Estúdio 3D) usa essa caixa.</p>
+
+<h3 id="e1-mao">3. Mão na massa</h3>
+<p>Em cada passo: <b>leia</b> os comentários (as linhas que começam com <code>//</code>, que o computador ignora), clique em <b>▶ Rodar</b>, depois <b>mude algo</b> e rode de novo. Se quebrar, <b>↩️ Voltar ao código original</b> conserta tudo.</p>
+
+<div class="pf-passo">
+  <h4><span>1</span>Montar o palco</h4>
+  <p>Este código monta as cinco peças do teatro e coloca um cilindro simples no palco, parecido com um tubo de ensaio.</p>
+  <div class="pf-play"><pre class="pf-cod">
+import * as THREE from "three";   // abre a caixa de ferramentas
+
+// 1) O PALCO: onde as coisas existem
+const cena = new THREE.Scene();
+cena.background = new THREE.Color("#eef3fa");
+
+// 2) A CÂMERA: os olhos de quem assiste
+const camera = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 0.1, 100);
+camera.position.set(0, 6, 22);   // x (lado), y (altura), z (distância), em cm
+camera.lookAt(0, 4, 0);          // para onde ela olha
+
+// 3) O DESENHISTA: transforma o palco em imagem
+const desenhista = new THREE.WebGLRenderer({ antialias: true });
+desenhista.setSize(innerWidth, innerHeight);
+document.body.appendChild(desenhista.domElement);
+
+// 4) A LUZ: uma luz geral fraca + um "sol" vindo de cima
+cena.add(new THREE.AmbientLight("#ffffff", 0.8));
+const sol = new THREE.DirectionalLight("#ffffff", 2);
+sol.position.set(5, 10, 8);
+cena.add(sol);
+
+// 5) O ATOR: forma + pintura
+// cilindro: raio de cima, raio de baixo, altura, número de lados
+const forma = new THREE.CylinderGeometry(1, 1, 8, 32);
+const pintura = new THREE.MeshStandardMaterial({ color: "#4f8cc9" });
+const tubo = new THREE.Mesh(forma, pintura);
+tubo.position.y = 4;
+cena.add(tubo);
+
+// 6) A ANIMAÇÃO: desenha de novo, umas 60 vezes por segundo
+desenhista.setAnimationLoop(() => {
+  tubo.rotation.z += 0.01;   // gira um pouquinho a cada quadro
+  desenhista.render(cena, camera);
+});
+</pre></div>
+  <p><b>👀 O que observar:</b> o cilindro gira devagar. Cada quadro avança só 0,01 (uma fração de volta), mas, repetido 60 vezes por segundo, parece movimento contínuo, como num desenho animado.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Troque a cor <code>#4f8cc9</code> por <code>#e53935</code>. O que mudou?</li>
+      <li>Troque <code>CylinderGeometry(1, 1, 8, 32)</code> por <code>CylinderGeometry(0.2, 2, 8, 32)</code>. Que forma apareceu?</li>
+      <li>Troque <code>32</code> por <code>5</code>. Por que o cilindro ficou “quadradão”?</li>
+      <li>Ponha <code>//</code> no começo das linhas da luz (item 4). O que acontece com o objeto?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) muda só a pintura, não a forma; (2) vira um cone cortado, porque o raio de cima ficou menor que o de baixo; (3) o número é a quantidade de lados: com 5 lados vira um prisma; (4) o objeto fica preto: sem luz não se vê nada, igual a um palco apagado.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>2</span>O torno: girar o perfil</h4>
+  <p>Agora trocamos o cilindro por um <b>torno</b> (<code>LatheGeometry</code>, “geometria de torno”). Damos a ele a lista de pontos do perfil, cada um com <b>(raio, altura)</b> em centímetros, de baixo para cima.</p>
+  <div class="pf-play"><pre class="pf-cod">
+import * as THREE from "three";
+
+// --- o palco é o mesmo do Passo 1 ---
+const cena = new THREE.Scene();
+cena.background = new THREE.Color("#eef3fa");
+const camera = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 0.1, 100);
+camera.position.set(0, 9, 22);
+camera.lookAt(0, 4, 0);
+const desenhista = new THREE.WebGLRenderer({ antialias: true });
+desenhista.setSize(innerWidth, innerHeight);
+document.body.appendChild(desenhista.domElement);
+cena.add(new THREE.AmbientLight("#ffffff", 0.8));
+const sol = new THREE.DirectionalLight("#ffffff", 2);
+sol.position.set(5, 10, 8);
+cena.add(sol);
+
+// --- O PERFIL: metade do béquer, pontos (raio, altura) em cm ---
+const perfil = [
+  [0.0, 0.0],   // 1. centro do fundo (em cima do eixo)
+  [3.1, 0.0],   // 2. canto do fundo
+  [3.4, 0.4],   // 3. curvinha do fundo
+  [3.4, 9.0],   // 4. topo da parede
+].map(([raio, altura]) => new THREE.Vector2(raio, altura));
+
+// --- O TORNO: gira o perfil 360°, em 64 fatias ---
+const forma = new THREE.LatheGeometry(perfil, 64);
+const pintura = new THREE.MeshStandardMaterial({
+  color: "#c9d6e3",
+  side: THREE.DoubleSide,   // pinta por fora E por dentro
+});
+const bequer = new THREE.Mesh(forma, pintura);
+cena.add(bequer);
+
+desenhista.setAnimationLoop((tempo) => {
+  bequer.rotation.x = 0.35 + 0.25 * Math.sin(tempo / 1000);  // balança para vermos dentro
+  desenhista.render(cena, camera);
+});
+</pre></div>
+  <p><b>👀 O que observar:</b> com só 4 pontos apareceu um béquer inteiro. Compare com a Figura 1: são os mesmos pontos.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Troque <code>64</code> por <code>6</code>. O que aconteceu? Por quê?</li>
+      <li>Logo depois de <code>color: "#c9d6e3",</code>, acrescente a linha <code>wireframe: true,</code>. Agora você vê as “fatias” do torno!</li>
+      <li>Transforme o béquer num <b>erlenmeyer</b>: troque a lista de pontos pela da solução abaixo.</li>
+      <li>Desafio de verdade: meça uma vidraria real (ou procure as medidas) e faça o perfil dela.</li>
+    </ol>
+    <p><b>Respostas:</b> (1) virou um béquer de 6 lados: o torno não faz um giro “perfeito”, ele faz fatias; quanto mais fatias, mais redondo (e mais pesado para o celular). (2) Cada quadradinho da malha é um pedaço de fatia.</p>
+    <p><b>Perfil do erlenmeyer</b> (raio, altura):</p>
+    <pre class="pf-cod">
+const perfil = [
+  [0.0, 0.0], [3.8, 0.0], [4.1, 0.4], [4.1, 0.9],   // fundo largo
+  [1.5, 9.5],                                       // ombro (parede inclinada)
+  [1.3, 10.0], [1.3, 13.5],                         // gargalo
+].map(([raio, altura]) => new THREE.Vector2(raio, altura));
+</pre>
+    <p>Esses números vêm do LABQUIM: lá o erlenmeyer é <code>[[0, 0], [0.038, 0], [0.041, 0.004], [0.041, 0.009], [0.015, 0.095], [0.013, 0.1], [0.013, 0.135]]</code>, em metros.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>3</span>Vidro de verdade: espessura, transparência e líquido</h4>
+  <p>Vidro real tem <b>espessura</b>. Então o perfil <b>sobe por fora</b> e <b>desce por dentro</b>, como se a caneta contornasse a parede inteira. Depois usamos uma pintura <b>transparente</b> e colocamos um segundo objeto torneado dentro: o <b>líquido</b>.</p>
+  <figure class="pf-fig">
+    <svg viewBox="0 0 760 190" role="img" aria-label="Perfil com espessura: a linha sobe pelo lado de fora da parede, faz a borda e desce pelo lado de dentro">
+      <line x1="80" y1="175" x2="80" y2="20" stroke="#9aa6c2" stroke-width="2" stroke-dasharray="6 5"/>
+      <polyline points="80,165 225,165 240,150 240,30 252,22 244,22 230,32 230,155 80,155" fill="#e3f3ff" stroke="#0E9F8E" stroke-width="4" stroke-linejoin="round"/>
+      <text x="255" y="95" font-size="13" font-weight="900" fill="#14213D">↑ sobe por fora</text>
+      <text x="96" y="95" font-size="13" font-weight="900" fill="#14213D">desce por dentro ↓</text>
+      <text x="258" y="22" font-size="12" font-weight="800" fill="#5f6b7a">borda</text>
+      <text x="400" y="60" font-size="14" font-weight="900" fill="#14213D">No LABQUIM, a função</text>
+      <text x="400" y="82" font-size="14" font-weight="900" fill="#0E9F8E">parede(pontos)</text>
+      <text x="400" y="104" font-size="14" font-weight="900" fill="#14213D">faz esse caminho de volta sozinha,</text>
+      <text x="400" y="126" font-size="14" font-weight="900" fill="#14213D">com a borda arredondada.</text>
+    </svg>
+    <figcaption>Figura 3. Perfil com espessura: o caminho de ida e de volta.</figcaption>
+  </figure>
+  <div class="pf-play"><pre class="pf-cod">
+import * as THREE from "three";
+
+// --- palco (igual aos passos anteriores) ---
+const cena = new THREE.Scene();
+cena.background = new THREE.Color("#dfe8f3");
+const camera = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 0.1, 100);
+camera.position.set(0, 8, 20);
+camera.lookAt(0, 4, 0);
+const desenhista = new THREE.WebGLRenderer({ antialias: true });
+desenhista.setSize(innerWidth, innerHeight);
+document.body.appendChild(desenhista.domElement);
+cena.add(new THREE.AmbientLight("#ffffff", 1));
+const sol = new THREE.DirectionalLight("#ffffff", 2.5);
+sol.position.set(5, 10, 8);
+cena.add(sol);
+
+const pontos = (lista) => lista.map(([r, y]) => new THREE.Vector2(r, y));
+
+// --- VIDRO: sobe por fora, faz a borda, desce por dentro ---
+const perfilVidro = pontos([
+  [0, 0], [3.1, 0], [3.4, 0.4], [3.4, 9.0],   // por fora, subindo
+  [3.6, 9.3], [3.2, 9.3],                     // borda
+  [3.2, 0.6], [0, 0.6],                       // por dentro, descendo
+]);
+const vidro = new THREE.Mesh(
+  new THREE.LatheGeometry(perfilVidro, 64),
+  new THREE.MeshPhysicalMaterial({
+    color: "#ffffff",
+    transparent: true, opacity: 0.25,   // 0 = invisível, 1 = opaco
+    roughness: 0.05,                    // bem liso: brilha
+    clearcoat: 1,                       // camada de brilho, como verniz
+    side: THREE.DoubleSide,
+    depthWrite: false,                  // deixa ver o que está atrás
+  })
+);
+vidro.renderOrder = 2;   // desenha o vidro DEPOIS do líquido
+
+// --- LÍQUIDO: outro torno, encostado por dentro do vidro ---
+const altura = 5;   // nível do líquido, em cm
+const liquido = new THREE.Mesh(
+  new THREE.LatheGeometry(pontos([[0, 0.6], [3.19, 0.6], [3.19, altura], [0, altura]]), 64),
+  new THREE.MeshPhysicalMaterial({ color: "#1e88e5", transparent: true, opacity: 0.7, roughness: 0.1 })
+);
+liquido.renderOrder = 1;
+
+const bequer = new THREE.Group();   // um "grupo" junta vidro + líquido
+bequer.add(liquido, vidro);
+cena.add(bequer);
+
+desenhista.setAnimationLoop((tempo) => {
+  bequer.rotation.x = 0.3 + 0.2 * Math.sin(tempo / 1200);
+  desenhista.render(cena, camera);
+});
+</pre></div>
+  <p><b>👀 O que observar:</b> dá para ver o líquido através do vidro, e a parede tem espessura na borda.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Encha o béquer: troque <code>const altura = 5;</code> por <code>8</code>.</li>
+      <li>Ponha uma solução de permanganato de potássio: cor <code>#8e24aa</code>. E de sulfato de cobre: <code>#1565c0</code>.</li>
+      <li>Mude a <code>opacity</code> do vidro para <code>0.6</code>. Parece mais vidro ou mais plástico?</li>
+      <li>Tire a linha <code>depthWrite: false,</code> e rode. O que estranho acontece com o líquido?</li>
+    </ol>
+    <p><b>Respostas:</b> (3) o vidro fica “leitoso”, parecido com plástico fosco; o vidro de laboratório convence mais com pouca opacidade e muito brilho. (4) Partes do líquido somem atrás do vidro. Para o computador, o vidro “tampa” o que está atrás, mesmo transparente. <code>depthWrite: false</code> e <code>renderOrder</code> resolvem: é um dos problemas mais comuns em 3D, e o LABQUIM também os usa.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>4</span>Girar com o dedo e colocar na bancada</h4>
+  <p>Por fim, uma ferramenta pronta da biblioteca, o <b>OrbitControls</b> (“controle de órbita”), deixa girar a câmera com o dedo ou o mouse, e aproximar com a pinça ou a rodinha. Também colocamos uma bancada embaixo.</p>
+  <div class="pf-play"><pre class="pf-cod">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";   // ferramenta extra
+
+const cena = new THREE.Scene();
+cena.background = new THREE.Color("#dfe8f3");
+const camera = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 0.1, 200);
+camera.position.set(10, 10, 20);
+const desenhista = new THREE.WebGLRenderer({ antialias: true });
+desenhista.setSize(innerWidth, innerHeight);
+document.body.appendChild(desenhista.domElement);
+cena.add(new THREE.HemisphereLight("#ffffff", "#8a7a66", 1.2));   // céu claro, chão quente
+const sol = new THREE.DirectionalLight("#ffffff", 2.5);
+sol.position.set(6, 12, 8);
+cena.add(sol);
+
+// --- bancada: uma caixa larga e fina ---
+const bancada = new THREE.Mesh(
+  new THREE.BoxGeometry(30, 1, 18),
+  new THREE.MeshStandardMaterial({ color: "#f1ede6", roughness: 0.8 })
+);
+bancada.position.y = -0.5;   // o tampo fica na altura zero
+cena.add(bancada);
+
+// --- béquer (o mesmo do Passo 3) ---
+const pontos = (lista) => lista.map(([r, y]) => new THREE.Vector2(r, y));
+const vidro = new THREE.Mesh(
+  new THREE.LatheGeometry(pontos([[0, 0], [3.1, 0], [3.4, 0.4], [3.4, 9], [3.6, 9.3], [3.2, 9.3], [3.2, 0.6], [0, 0.6]]), 64),
+  new THREE.MeshPhysicalMaterial({ color: "#fff", transparent: true, opacity: 0.25, roughness: 0.05, clearcoat: 1, side: THREE.DoubleSide, depthWrite: false })
+);
+vidro.renderOrder = 2;
+const liquido = new THREE.Mesh(
+  new THREE.LatheGeometry(pontos([[0, 0.6], [3.19, 0.6], [3.19, 5], [0, 5]]), 64),
+  new THREE.MeshPhysicalMaterial({ color: "#1e88e5", transparent: true, opacity: 0.7, roughness: 0.1 })
+);
+liquido.renderOrder = 1;
+cena.add(liquido, vidro);
+
+// --- girar com o dedo ou o mouse ---
+const controle = new OrbitControls(camera, desenhista.domElement);
+controle.target.set(0, 4, 0);      // gira em volta do meio do béquer
+controle.enableDamping = true;     // freio suave, sensação de objeto de verdade
+controle.minDistance = 8;          // não deixa entrar no vidro
+controle.maxDistance = 60;
+
+// se a janela mudar de tamanho, a imagem acompanha
+addEventListener("resize", () => {
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  desenhista.setSize(innerWidth, innerHeight);
+});
+
+desenhista.setAnimationLoop(() => {
+  controle.update();
+  desenhista.render(cena, camera);
+});
+</pre></div>
+  <p><b>👀 O que observar:</b> arraste para girar; use a pinça ou a rodinha para aproximar. É a mesma sensação do visor 3D do LABQUIM.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Ponha um segundo béquer ao lado: depois de <code>cena.add(liquido, vidro);</code>, escreva <code>const copia = vidro.clone(); copia.position.x = 9; cena.add(copia);</code></li>
+      <li>Faça a bancada de madeira escura: cor <code>#6d4c33</code>.</li>
+      <li>Junte tudo: monte na bancada um béquer e um erlenmeyer (use o perfil do Passo 2, com espessura).</li>
+    </ol>
+  </details>
+</div>
+<div class="pf-ideia"><b>💡 Você acabou de fazer, em pequeno, o que o LABQUIM faz em grande.</b> O béquer do LABQUIM tem ainda graduação, bico de verter e vidro com reflexos do ambiente, mas o coração é o mesmo: perfil + torno + pintura de vidro + líquido.</div>
+
+<h3 id="e1-plataforma">4. Onde isso está no LABQUIM</h3>
+<p>Na plataforma, o mesmo trabalho foi dividido em arquivos, como capítulos de um livro. Você não precisa abrir nenhum agora: basta saber o papel de cada um.</p>
+<table class="pf-tab"><thead><tr><th>Arquivo</th><th>Papel (comparação)</th><th>O que você viu aqui que está lá</th></tr></thead><tbody>
+  <tr><td><code>js/base3d.js</code></td><td>A caixa de ferramentas do oficineiro</td><td>O torno (<code>lathe</code>), a espessura (<code>parede</code>), o vidro, o líquido e a graduação (<code>frasco</code>).</td></tr>
+  <tr><td><code>js/modelos3d.js</code></td><td>O livro de receitas: uma receita por material</td><td>O béquer: <code>frasco([[0, 0], [0.031, 0], [0.034, 0.004], [0.034, 0.09]], { liq: 0.05, … })</code>.</td></tr>
+  <tr><td><code>js/visor3d.js</code></td><td>O palco pronto: câmera, luzes, girar com o dedo</td><td>Os passos 1 e 4.</td></tr>
+  <tr><td><code>js/equip3d.js</code>, <code>js/utensilios3d.js</code>, <code>js/epi3d.js</code></td><td>Receitas maiores: equipamentos, utensílios e EPIs</td><td>Peças que não são torneadas, montadas com caixas, cilindros e superfícies (próximas etapas).</td></tr>
+  <tr><td><code>acervo.js</code></td><td>A ficha de cada material</td><td>Nome, categoria, textos e foto que aparecem ao lado do 3D.</td></tr>
+</tbody></table>
+<div class="pf-alerta"><b>Por que o LABQUIM mede em metros e aqui usamos centímetros?</b> Porque, na Realidade Aumentada, o celular entende o mundo em metros: um béquer de 0,09 m aparece na mesa com 9 cm de verdade, em tamanho real. Isso é assunto da Etapa 5.</div>
+<p>Para comparar com o seu: <a href="index.html?m=bequer" target="_blank" rel="noopener">ver o béquer no LABQUIM ↗</a> · <a href="index.html?m=erlenmeyer" target="_blank" rel="noopener">ver o erlenmeyer ↗</a></p>
+
+<h3 id="e1-erros">5. Deu errado? Os tropeços mais comuns</h3>
+<table class="pf-tab"><thead><tr><th>O que aparece</th><th>Causa provável</th><th>Como resolver</th></tr></thead><tbody>
+  <tr><td>Faixa vermelha com erro</td><td>Erro de digitação: vírgula, parêntese ou aspas faltando, ou letra maiúscula trocada (<code>three</code> ≠ <code>Three</code>).</td><td>Leia a mensagem, olhe a linha que você mexeu por último ou clique em ↩️.</td></tr>
+  <tr><td>Objeto todo preto</td><td>Sem luz, ou luz fraca demais.</td><td>Confira se as luzes foram colocadas na cena (<code>cena.add</code>).</td></tr>
+  <tr><td>Tela vazia, sem erro</td><td>Câmera dentro do objeto ou olhando para o lado errado.</td><td>Afaste a câmera (aumente o <code>z</code>) e confira o <code>lookAt</code>.</td></tr>
+  <tr><td>A vidraria some de um lado</td><td>Só o lado de fora está pintado.</td><td>Use <code>side: THREE.DoubleSide</code>.</td></tr>
+  <tr><td>O líquido some atrás do vidro</td><td>Ordem de desenho dos transparentes.</td><td><code>depthWrite: false</code> no vidro e <code>renderOrder</code> (líquido 1, vidro 2).</td></tr>
+  <tr><td>Nada aparece no celular da formação</td><td>Sem internet: a caixa de ferramentas vem dela.</td><td>Teste a rede antes; tenha capturas de tela de reserva.</td></tr>
+</tbody></table>
+
+<h3 id="e1-teste">6. Teste rápido</h3>
+<div class="pf-quiz"><p class="pf-q">1. A cena rodou, mas o béquer aparece todo preto. O que provavelmente faltou?</p>
+  <ol class="pf-ops"><li>A câmera.</li><li data-certa>A luz.</li><li>A internet.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>Se faltasse a câmera, não haveria imagem nenhuma. Ver o objeto preto mostra que ele está lá, mas não recebe luz, como um palco apagado. Pinturas como <code>MeshStandardMaterial</code> precisam de luz.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">2. Para fazer um béquer no torno, o que eu desenho?</p>
+  <ol class="pf-ops"><li>O béquer inteiro, visto de frente.</li><li>O béquer visto de cima (um círculo).</li><li data-certa>Só metade do contorno, do eixo até a parede.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>O torno gira o perfil em volta do eixo. Se desenhássemos o béquer inteiro, a metade de lá giraria por cima da de cá. Por isso o primeiro ponto fica no eixo (raio 0).</p></details></div>
+<div class="pf-quiz"><p class="pf-q">3. O que acontece com <code>new THREE.LatheGeometry(perfil, 6)</code>?</p>
+  <ol class="pf-ops"><li>A vidraria fica 6 vezes maior.</li><li data-certa>A vidraria vira um prisma de 6 lados.</li><li>A vidraria gira 6 vezes por segundo.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>O número é a quantidade de fatias do giro. O LABQUIM usa de 64 a 72 fatias: redondo para os olhos e leve para o celular.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">4. Por que o perfil do vidro sobe por fora e desce por dentro?</p>
+  <ol class="pf-ops"><li>Para o vidro ter duas cores.</li><li data-certa>Para a parede ter espessura, como o vidro real.</li><li>Porque o torno só funciona assim.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>Com uma linha só, a parede teria espessura zero, como uma bolha de sabão. Ida e volta formam uma parede com grossura, e o vidro parece de verdade quando olhamos a borda.</p></details></div>
+
+<h3 id="e1-check">7. Eu consigo…</h3>
+<p>Marque o que você já domina. Fica salvo neste aparelho e aparece na barrinha do mapa.</p>
+<ul class="pf-check" data-id="e1">
+  <li>Explicar com minhas palavras o que são cena, câmera, luz, objeto e renderizador.</li>
+  <li>Rodar o Passo 1 e mudar a cor e a forma do objeto.</li>
+  <li>Explicar o que é um perfil e o que significam os números (raio, altura).</li>
+  <li>Criar no torno uma vidraria diferente do béquer.</li>
+  <li>Deixar o vidro transparente, com líquido dentro, e mudar o nível e a cor.</li>
+  <li>Explicar por que o vidro precisa de espessura.</li>
+  <li>Conduzir com uma turma a atividade do papel milimetrado (item 8).</li>
+</ul>
+
+<h3 id="e1-formacao">8. Leve para a sua formação</h3>
+<p><b>Oficina “Minha primeira vidraria 3D”</b>, para professores da educação básica e licenciandos. Não exige saber programar.</p>
+<table class="pf-tab"><thead><tr><th>Tempo</th><th>Momento</th><th>O que os cursistas fazem</th></tr></thead><tbody>
+  <tr><td>0–15 min</td><td>Provocação</td><td>Abrem o LABQUIM no celular, giram um béquer e, quem puder, vê a vidraria na mesa em RA. Pergunta: <i>“Como alguém fez isso?”</i></td></tr>
+  <tr><td>15–35 min</td><td>Atividade desplugada</td><td>Em grupos, medem uma vidraria real (ou uma foto com escala) e desenham meio contorno no <b>papel milimetrado</b>, anotando os pontos (raio, altura).</td></tr>
+  <tr><td>35–60 min</td><td>Teatro 3D</td><td>Fazem os passos 1 e 2: mudam cores e formas e digitam os pontos do papel no torno.</td></tr>
+  <tr><td>60–85 min</td><td>Vidro e líquido</td><td>Passo 3: cada grupo dá espessura à sua vidraria e escolhe uma solução (cor e nível).</td></tr>
+  <tr><td>85–105 min</td><td>Galeria</td><td>Cada grupo mostra a sua vidraria na tela cheia e conta o que foi mais difícil.</td></tr>
+  <tr><td>105–120 min</td><td>Fechamento</td><td>Teste rápido e “Eu consigo…”, e a reflexão: <i>“Como eu usaria isto com meus alunos?”</i></td></tr>
+</tbody></table>
+<div class="pf-2">
+  <div class="pf-box"><b>🧑‍🏫 Dicas de mediação</b><ul>
+    <li>Comece pelo papel, não pelo código: o perfil é uma ideia de geometria, não de computação.</li>
+    <li>Normalize o erro: “quebrou? ótimo, vamos ler a mensagem juntos”.</li>
+    <li>Peça que mudem <b>uma coisa de cada vez</b> e rodem.</li>
+    <li>Junte em duplas quem tem e quem não tem experiência.</li></ul></div>
+  <div class="pf-box"><b>♿ Para incluir todo mundo</b><ul>
+    <li>Leve vidrarias reais para tocar e medir: o perfil também se sente com as mãos.</li>
+    <li>Descreva em voz alta o que aparece na tela.</li>
+    <li>Ofereça o perfil em relevo (barbante colado no papel).</li>
+    <li>No celular, use a tela cheia e o modo deitado.</li></ul></div>
+</div>
+<div class="pf-box" style="margin-top:10px"><b>📊 Como avaliar</b><p>Produto: a vidraria do grupo roda e se parece com a real? Processo: o grupo explica o que é o perfil e por que precisa de espessura? Reflexão: cada cursista escreve uma ideia de uso com seus alunos (por exemplo, comparar formatos de vidrarias e suas funções).</p></div>
+<div class="pf-fala">Hoje vocês não aprenderam a programar: aprenderam a pensar como quem constrói um laboratório virtual. O resto é prática.</div>
+
+<h3 id="e1-glossario">9. Glossário da etapa</h3>
+<dl class="pf-glos">
+  <dt>Biblioteca</dt><dd>Código pronto, escrito por outras pessoas, que usamos como caixa de ferramentas.</dd>
+  <dt>Three.js</dt><dd>A biblioteca gratuita de 3D para navegador usada em todo o GEPTEC.</dd>
+  <dt>Cena</dt><dd>O “palco” onde ficam os objetos, as luzes e a câmera.</dd>
+  <dt>Câmera</dt><dd>O ponto de vista: de onde e para onde olhamos.</dd>
+  <dt>Renderizador</dt><dd>O “desenhista” que transforma a cena numa imagem na tela, várias vezes por segundo.</dd>
+  <dt>Malha (mesh)</dt><dd>Um objeto 3D: forma (geometria) + pintura (material).</dd>
+  <dt>Geometria</dt><dd>A forma do objeto, feita de muitos triângulos pequenos.</dd>
+  <dt>Material</dt><dd>A “pintura”: cor, brilho, transparência, aspereza.</dd>
+  <dt>Perfil</dt><dd>Metade do contorno de um objeto redondo, em pontos (raio, altura).</dd>
+  <dt>Torno (LatheGeometry)</dt><dd>Ferramenta que gira um perfil 360° e cria um objeto redondo.</dd>
+  <dt>Fatias (segmentos)</dt><dd>Em quantos pedaços o giro é feito. Mais fatias: mais redondo e mais pesado.</dd>
+  <dt>Laço de animação</dt><dd>Repetição que redesenha a cena cerca de 60 vezes por segundo.</dd>
+  <dt>OrbitControls</dt><dd>Ferramenta pronta para girar e aproximar a câmera com o dedo ou o mouse.</dd>
+  <dt>Grupo</dt><dd>Uma “caixa” que junta vários objetos para mover tudo de uma vez.</dd>
+</dl>
+<p style="color:var(--pf-mut);font-weight:700;margin-top:14px">Próxima etapa (em breve): <b>💧 Vidro, líquido e luz</b>. Como o LABQUIM chega ao realismo da balança analítica: reflexos do ambiente, sombras e texturas.</p>

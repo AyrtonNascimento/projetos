@@ -35,6 +35,7 @@
 <script src="desafios-dados.js?v=20261216"></script>
 <script src="js/editor.js?v=20261217d"></script>
 <script src="../editor-projeto.js?v=4"></script>
+<script src="../professor-aba.js?v=1"></script>
 <script>
 /* =========================================================
    LABQUIM · painel de edição (só administrador)
@@ -204,7 +205,24 @@
     }
   };
 
-  EditorProjeto.iniciar({ projeto: "labquim", nome: "LABQUIM", pagina: "index.html", abas: [abaMateriais, abaBancadas, abaDicas] });
+  /* ---------- Professor: material didático de como o LABQUIM foi construído (professor-aba.js) ---------- */
+  const abaProfessor = ProfessorAba.criar({
+    projeto: "labquim", nome: "LABQUIM", linhas: [1, 2, 4],
+    apresentacao: `<p>Um caderno para estudar e para ensinar. Cada etapa mostra, em linguagem simples, uma parte de como o LABQUIM foi feito: vidrarias e equipamentos em 3D, Realidade Aumentada, Realidade Virtual e o site por trás de tudo. O código dos exemplos roda aqui mesmo e pode ser mexido à vontade, sem mudar nada no jogo.</p>
+      <p>O LABQUIM foi construído com HTML, CSS e JavaScript (a linguagem dos navegadores), a biblioteca Three.js para o 3D e PHP com MySQL no servidor, com apoio de um assistente de programação por IA, sempre testado e conferido pelo professor.</p>`,
+    etapas: [
+      { n: 1, emoji: "🏺", titulo: "Como nasce uma vidraria 3D", resumo: "O torno de oleiro: desenhar a metade e girar.", arquivo: "professor/etapa1.html?v=1" },
+      { n: 2, emoji: "💧", titulo: "Vidro, líquido e luz", resumo: "Reflexos, sombras e texturas: o caminho do realismo." },
+      { n: 3, emoji: "⚖️", titulo: "Equipamentos com muitas peças", resumo: "A balança analítica, montada como um brinquedo de encaixe." },
+      { n: 4, emoji: "📸", titulo: "Foto, vídeo e arquivo 3D", resumo: "Capturar a tela e salvar o modelo (.glb)." },
+      { n: 5, emoji: "📱", titulo: "Realidade Aumentada", resumo: "A vidraria na sua mesa, em tamanho real." },
+      { n: 6, emoji: "🥽", titulo: "Realidade Virtual", resumo: "A bancada imersiva, com óculos ou sem." },
+      { n: 7, emoji: "🧩", titulo: "Por trás das telas", resumo: "Páginas, fichas, painel, login e banco de dados." },
+      { n: 8, emoji: "🚀", titulo: "Publicar e formar", resumo: "Colocar na internet e planejar a sua formação." }
+    ]
+  });
+
+  EditorProjeto.iniciar({ projeto: "labquim", nome: "LABQUIM", pagina: "index.html", abas: [abaMateriais, abaBancadas, abaDicas, abaProfessor] });
   // material criado/editado/excluído pela ficha: redesenha a lista
   document.addEventListener("labquim:conteudo", () => { const aba = document.querySelector('.ep-aba[aria-selected="true"]'); if (aba) aba.click(); });
 })();
