@@ -1,0 +1,558 @@
+<!-- LABQUIM · Caderno do Professor · Etapa 3. Aberto pela aba "🎓 Professor" do editar.html (professor-aba.js). -->
+<h2>⚖️ Etapa 3 · Equipamentos com muitas peças</h2>
+<p style="font-weight:700;color:var(--pf-mut)">Desmontar a foto, montar o 3D: a balança analítica como um brinquedo de encaixe.</p>
+<nav class="pf-sum" aria-label="Partes desta etapa"></nav>
+
+<h3 id="e3-abertura">1. Para começar</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>🎯 Ao final você vai saber</b><ul>
+    <li><b>decompor</b> a foto de um equipamento em formas simples;</li>
+    <li>descobrir o <b>tamanho real</b> das peças com uma regra de três;</li>
+    <li>montar as peças em <b>grupos</b>, como num brinquedo de encaixe;</li>
+    <li>fazer formas com <b>extrusão</b> e um <b>visor que funciona</b>.</li></ul></div>
+  <div class="pf-box"><b>⏱️ Tempo</b><p>Uns <b>70 minutos</b> para estudar sozinho.</p><p>Na formação, use o roteiro de <b>2 horas</b> do item 8.</p><p><b>Antes:</b> Etapas 1 e 2.</p></div>
+  <div class="pf-box"><b>🧰 Você vai precisar</b><ul>
+    <li>computador ou celular com internet;</li>
+    <li>opcional: a foto da balança impressa, canetas coloridas, régua e papel vegetal (ou uma folha fina).</li></ul></div>
+</div>
+<div class="pf-ideia"><b>💡 A balança é o padrão do LABQUIM</b>Foi com ela que se decidiu o nível de realismo do laboratório: o modelo 3D foi refeito a partir desta foto e comparado com ela, lado a lado, até ficar convincente. Todos os outros equipamentos (centrífuga, estufa, pHmetro, microscópio…) seguiram o mesmo método que você vai aprender aqui.</div>
+
+<h3 id="e3-ideia">2. A ideia central: todo equipamento é feito de formas simples</h3>
+<p>Olhando de perto, a balança analítica não tem nenhuma forma difícil. Ela é uma <b>caixa</b> com um <b>painel inclinado</b>, uma <b>câmara de vidro</b> (mais caixas, só que finas e transparentes), um <b>prato redondo</b> (um torno, como na Etapa 1) e detalhes pequenos: teclas, visor, nível de bolha, puxadores. Modelar é como montar um <b>brinquedo de encaixe</b>: primeiro separamos as peças, depois encaixamos uma a uma no lugar certo.</p>
+<div class="pf-2" style="align-items:center">
+  <figure class="pf-fig" style="margin:0"><img src="balancaanalitica.jpg" alt="Foto de uma balança analítica: corpo branco, câmara de vidro com portas, prato metálico redondo e painel com visor e teclas na frente" style="width:100%;max-width:380px;border-radius:14px;border:1px solid var(--pf-line);background:#fff"><figcaption>Figura 1. A foto real usada como referência.</figcaption></figure>
+  <figure class="pf-fig" style="margin:0">
+    <svg viewBox="0 0 380 330" role="img" aria-label="A balança desenhada só com formas simples, numeradas de 1 a 8">
+      <rect x="70" y="40" width="240" height="190" rx="6" fill="#eaf6f1" stroke="#0E9F8E" stroke-width="3"/>
+      <rect x="70" y="30" width="240" height="14" rx="4" fill="#9aa4ae"/>
+      <ellipse cx="190" cy="215" rx="60" ry="10" fill="#d9dde2" stroke="#6d7278" stroke-width="2"/>
+      <rect x="185" y="215" width="10" height="12" fill="#9aa4ae"/>
+      <ellipse class="pisca" cx="292" cy="128" rx="5" ry="16" fill="#34383d"/>
+      <circle cx="100" cy="222" r="7" fill="#b9d94a" stroke="#6d7278" stroke-width="2"/>
+      <rect x="40" y="230" width="300" height="20" rx="4" fill="#9aa4ae"/>
+      <path d="M40 250 L340 250 L340 262 L300 300 L40 300 Z" fill="#f3f4f5" stroke="#9aa4ae" stroke-width="2"/>
+      <rect x="110" y="262" width="110" height="22" rx="3" fill="#c3cdbd" stroke="#6d7278" stroke-width="1.5"/>
+      <text x="125" y="279" font-size="14" font-weight="900" fill="#161c18" font-family="monospace">0.0000 g</text>
+      <g fill="#2c62b4"><rect x="232" y="266" width="12" height="9" rx="2"/><rect x="248" y="266" width="12" height="9" rx="2"/><rect x="264" y="266" width="12" height="9" rx="2"/></g>
+      <rect x="280" y="266" width="12" height="9" rx="2" fill="#c5352f"/>
+      <rect x="60" y="300" width="14" height="8" rx="2" fill="#34383d"/><rect x="306" y="300" width="14" height="8" rx="2" fill="#34383d"/>
+      <g font-size="13" font-weight="900" fill="#fff">
+        <circle cx="70" cy="300" r="10" fill="#14213D"/><text x="66" y="305">1</text>
+        <circle cx="30" cy="275" r="10" fill="#14213D"/><text x="26" y="280">2</text>
+        <circle cx="165" cy="246" r="10" fill="#14213D"/><text x="161" y="251">3</text>
+        <circle cx="300" cy="60" r="10" fill="#14213D"/><text x="296" y="65">4</text>
+        <circle cx="250" cy="200" r="10" fill="#14213D"/><text x="246" y="205">5</text>
+        <circle cx="210" cy="300" r="10" fill="#14213D"/><text x="206" y="305">6</text>
+        <circle cx="118" cy="205" r="10" fill="#14213D"/><text x="114" y="210">7</text>
+        <circle cx="320" cy="128" r="10" fill="#14213D"/><text x="316" y="133">8</text>
+      </g>
+    </svg>
+    <figcaption>Figura 2. A mesma balança, “desmontada” em formas.</figcaption>
+  </figure>
+</div>
+<table class="pf-tab"><thead><tr><th>Peça (Figura 2)</th><th>Forma simples</th><th>Ferramenta 3D</th></tr></thead><tbody>
+  <tr><td>1. Pés</td><td>Cilindros baixinhos</td><td><code>CylinderGeometry</code></td></tr>
+  <tr><td>2. Corpo com painel inclinado</td><td>Um contorno de lado, “espichado”</td><td><b>Extrusão</b> (<code>ExtrudeGeometry</code>), Passo 3</td></tr>
+  <tr><td>3. Plataforma da câmara</td><td>Caixa de cantos arredondados</td><td><code>RoundedBoxGeometry</code>, Passo 1</td></tr>
+  <tr><td>4. Câmara de vidro e tampa</td><td>Caixas finas e transparentes</td><td>Caixas + vidro da Etapa 2</td></tr>
+  <tr><td>5. Prato</td><td>Disco com a borda dobrada</td><td><b>Torno</b> (Etapa 1)</td></tr>
+  <tr><td>6. Visor e teclas</td><td>Uma placa com desenho; caixinhas</td><td><b>Textura</b> (Etapa 2) + caixas, Passo 4</td></tr>
+  <tr><td>7. Nível de bolha</td><td>Cilindro + líquido + esfera</td><td>Cilindros e esfera</td></tr>
+  <tr><td>8. Puxadores das portas</td><td>Esfera achatada</td><td>Esfera com <code>scale</code>, Passo 1</td></tr>
+</tbody></table>
+<div class="pf-fala">Nenhum equipamento é difícil. Difícil é olhar para ele inteiro. Desmonte em caixas, cilindros e discos e ele vira um quebra-cabeça.</div>
+
+<h4>De quantos centímetros é cada peça? A regra de três da foto</h4>
+<p>Uma foto não tem tamanho, mas tem <b>proporção</b>. Basta conhecer <b>uma medida real</b> (aqui, o prato, que tem 9 cm de diâmetro) e medir na foto com a régua. Exemplo: se na foto impressa o prato mede 3 cm, a escala é 9 ÷ 3 = <b>3</b>. Então uma peça que mede 7 cm na foto tem 7 × 3 = <b>21 cm</b> de verdade (a largura da balança!).</p>
+<table class="pf-tab"><thead><tr><th>Medida da balança do LABQUIM</th><th>Valor real</th></tr></thead><tbody>
+  <tr><td>Largura × profundidade do corpo</td><td>21 cm × 34 cm</td></tr>
+  <tr><td>Câmara de vidro (largura × altura × profundidade)</td><td>19,6 cm × 22,2 cm × 21,2 cm</td></tr>
+  <tr><td>Diâmetro do prato</td><td>9 cm</td></tr>
+  <tr><td>Inclinação do painel</td><td>cerca de 31°</td></tr>
+  <tr><td>Capacidade e precisão (escrito no painel)</td><td>Máx 220 g · d = 0,1 mg</td></tr>
+</tbody></table>
+
+<h3 id="e3-mao">3. Mão na massa</h3>
+<p>Em todos os passos dá para <b>girar</b> e <b>aproximar</b>. As medidas estão em centímetros.</p>
+
+<div class="pf-passo">
+  <h4><span>1</span>As peças de encaixe: caixa, caixa arredondada e esfera achatada</h4>
+  <p>Na natureza e nas fábricas, <b>nada tem canto vivo</b>: todo canto é um pouco arredondado, e é nesse arredondado (o <b>filete</b>) que a luz bate e brilha. Veja a diferença:</p>
+  <div class="pf-play"><pre class="pf-cod">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";   // caixa de cantos arredondados
+
+// --- palco com estúdio (Etapa 2) ---
+const cena = new THREE.Scene();
+cena.background = new THREE.Color("#d9e2ec");
+const camera = new THREE.PerspectiveCamera(40, innerWidth / innerHeight, 0.1, 300);
+camera.position.set(0, 14, 34);
+const desenhista = new THREE.WebGLRenderer({ antialias: true });
+desenhista.setSize(innerWidth, innerHeight);
+desenhista.toneMapping = THREE.NeutralToneMapping;
+document.body.appendChild(desenhista.domElement);
+const controle = new OrbitControls(camera, desenhista.domElement);
+controle.target.set(0, 3, 0);
+controle.enableDamping = true;
+cena.environment = new THREE.PMREMGenerator(desenhista).fromScene(new RoomEnvironment(), 0.04).texture;
+const sol = new THREE.DirectionalLight("#fffaf2", 1.5);
+sol.position.set(5, 10, 8);
+cena.add(sol);
+
+// a "tinta" de plástico branco da balança
+const plastico = new THREE.MeshPhysicalMaterial({ color: "#f3f4f5", roughness: 0.38, clearcoat: 0.25, clearcoatRoughness: 0.35 });
+
+// 1) CAIXA COMUM: cantos vivos (largura, altura, profundidade)
+const caixaViva = new THREE.Mesh(new THREE.BoxGeometry(8, 6, 8), plastico);
+caixaViva.position.set(-10, 3, 0);
+cena.add(caixaViva);
+
+// 2) CAIXA ARREDONDADA: (largura, altura, profundidade, suavidade, raio do canto)
+const caixaRedonda = new THREE.Mesh(new RoundedBoxGeometry(8, 6, 8, 4, 0.6), plastico);
+caixaRedonda.position.set(0, 3, 0);
+cena.add(caixaRedonda);
+
+// 3) ESFERA ACHATADA: o puxador da porta de vidro
+const puxador = new THREE.Mesh(
+  new THREE.SphereGeometry(1.6, 36, 24),
+  new THREE.MeshPhysicalMaterial({ color: "#34383d", roughness: 0.38, clearcoat: 0.25 })
+);
+puxador.scale.set(0.32, 1.12, 0.6);   // estreita, alta e meio funda
+puxador.position.set(10, 3, 0);
+cena.add(puxador);
+
+desenhista.setAnimationLoop(() => {
+  controle.update();
+  desenhista.render(cena, camera);
+});
+</pre></div>
+  <p><b>👀 O que observar:</b> gire e compare as duas caixas. A da esquerda parece desenhada no computador; a do meio parece um objeto de plástico de verdade, por causa do brilho fininho nos cantos.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Troque o raio do canto <code>0.6</code> por <code>2.5</code>. Que objeto do dia a dia parece?</li>
+      <li>Troque a suavidade <code>4</code> por <code>1</code>. O canto continua redondo?</li>
+      <li>Mude o <code>scale</code> do puxador para <code>(1, 1, 1)</code> e depois para <code>(1, 0.3, 1)</code>.</li>
+    </ol>
+    <p><b>Respostas:</b> (1) uma borracha escolar ou um sabonete. (2) Fica “chanfrado”, com poucas faces: a suavidade é o número de fatias do arredondado, como as fatias do torno. (3) Volta a ser uma bola; depois vira um disco, como uma moeda grossa. Esticar e achatar uma esfera faz muitas peças: botões, puxadores, pés de borracha.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>2</span>O encaixe: montar a balança em grupo</h4>
+  <p>Agora as peças vão para dentro de um <b>grupo</b> (<code>THREE.Group</code>), a “base do brinquedo”. Cada peça é posicionada <b>em relação ao grupo</b>: o centro da balança é o ponto (0, 0, 0), a <b>frente fica para +z</b> e o chão é y = 0. Mover ou girar o grupo leva todas as peças juntas.</p>
+  <p>Para não repetir código, criamos uma função <code>caixa(…)</code> que já coloca a <b>base</b> da peça na altura que pedimos, do jeito que fazemos ao empilhar peças.</p>
+  <div class="pf-play"><pre class="pf-cod">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
+
+const cena = new THREE.Scene();
+cena.background = new THREE.Color("#d9e2ec");
+const camera = new THREE.PerspectiveCamera(40, innerWidth / innerHeight, 0.1, 300);
+camera.position.set(38, 34, 56);
+const desenhista = new THREE.WebGLRenderer({ antialias: true });
+desenhista.setSize(innerWidth, innerHeight);
+desenhista.toneMapping = THREE.NeutralToneMapping;
+document.body.appendChild(desenhista.domElement);
+const controle = new OrbitControls(camera, desenhista.domElement);
+controle.target.set(0, 14, 0);
+controle.enableDamping = true;
+cena.environment = new THREE.PMREMGenerator(desenhista).fromScene(new RoomEnvironment(), 0.04).texture;
+const sol = new THREE.DirectionalLight("#fffaf2", 1.5);
+sol.position.set(8, 20, 14);
+cena.add(sol);
+
+// --- as tintas ---
+const branco = new THREE.MeshPhysicalMaterial({ color: "#f3f4f5", roughness: 0.38, clearcoat: 0.25 });
+const cinza = new THREE.MeshPhysicalMaterial({ color: "#6d7278", roughness: 0.38, clearcoat: 0.25 });
+const metal = new THREE.MeshStandardMaterial({ color: "#eef0f2", metalness: 0.55, roughness: 0.32 });   // aço escovado
+const vidro = new THREE.MeshPhysicalMaterial({ color: "#eef8f2", transparent: true, opacity: 0.12, roughness: 0.02, side: THREE.DoubleSide, depthWrite: false });
+
+// --- A BASE DO BRINQUEDO: tudo entra neste grupo ---
+const balanca = new THREE.Group();
+cena.add(balanca);
+
+// caixa(largura, altura, profundidade, tinta, x, y DA BASE, z)
+function caixa(larg, alt, prof, tinta, x, y, z) {
+  const raio = Math.min(larg, alt, prof) * 0.12;
+  const c = new THREE.Mesh(new RoundedBoxGeometry(larg, alt, prof, 3, raio), tinta);
+  c.position.set(x, y + alt / 2, z);   // o centro fica meia altura acima da base
+  if (tinta === vidro) c.renderOrder = 2;
+  balanca.add(c);
+  return c;
+}
+
+// 1) corpo
+caixa(21, 9, 34, branco, 0, 0, 0);
+// 2) plataforma da câmara (na parte de trás: centro em z = -4,4)
+caixa(20.2, 1, 21.8, cinza, 0, 9, -4.4);
+// 3) parede do fundo e vidros (frente, esquerda, direita, tampa)
+caixa(19.6, 22, 2, branco, 0, 10, -14.3);
+caixa(19.6, 22, 0.3, vidro, 0, 10, 6.4);
+caixa(0.3, 22, 20, vidro, -9.7, 10, -4.4);
+caixa(0.3, 22, 20, vidro, 9.7, 10, -4.4);
+caixa(20.4, 1.1, 21.8, cinza, 0, 32, -4.4);
+// 4) prato: torno (Etapa 1) com a borda dobrada + haste
+const pontos = (lista) => lista.map(([r, y]) => new THREE.Vector2(r, y));
+const prato = new THREE.Mesh(
+  new THREE.LatheGeometry(pontos([[0, 0], [4.0, 0], [4.35, 0.12], [4.5, 0.38], [4.46, 0.56], [4.36, 0.6], [4.24, 0.52], [4.0, 0.44], [0, 0.44]]), 96),
+  metal
+);
+prato.position.set(0, 11.2, -4.4);
+balanca.add(prato);
+const haste = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 0.8, 1.2, 32), metal);
+haste.position.set(0, 10.6, -4.4);
+balanca.add(haste);
+
+desenhista.setAnimationLoop(() => {
+  controle.update();
+  desenhista.render(cena, camera);
+});
+</pre></div>
+  <p><b>👀 O que observar:</b> com 9 peças a balança já é reconhecível. Repare que o vidro da frente fica em z = 6,4 (na frente do prato) e que a parede do fundo fica em z = −14,3 (atrás).</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Antes do <code>desenhista.setAnimationLoop</code>, escreva <code>balanca.rotation.y = 0.8;</code>. O que girou?</li>
+      <li>Mude o <code>y</code> do prato de <code>11.2</code> para <code>5</code>. Onde ele foi parar? Por que isso é um erro comum?</li>
+      <li>Faça a balança ficar com o dobro do tamanho escrevendo uma linha só: <code>balanca.scale.setScalar(2);</code></li>
+      <li>Coloque um béquer da Etapa 1 em cima do prato (dica: y um pouco acima de 11,6 e z = −4,4, e <code>balanca.add</code>).</li>
+    </ol>
+    <p><b>Respostas:</b> (1) A balança inteira, com todas as peças juntas: é para isso que serve o grupo. (2) Afundou dentro do corpo: o 3D não tem “gravidade”, cada peça fica exatamente onde mandamos, mesmo atravessando outra. É o erro mais comum de quem começa: conferir as alturas peça por peça. (3) Uma linha muda tudo, de novo graças ao grupo.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>3</span>A extrusão: o corpo com o painel inclinado</h4>
+  <p>O corpo real não é uma caixa: tem o <b>painel inclinado</b> na frente, onde ficam o visor e as teclas. Fazer isso com caixas seria difícil. A solução é a <b>extrusão</b>: desenhamos o <b>contorno visto de lado</b>, como uma forminha de biscoito, e “empurramos” esse desenho para dar a largura, como a massinha que sai da forminha de massinha ou o macarrão que sai da máquina.</p>
+  <figure class="pf-fig">
+    <svg viewBox="30 70 680 115" role="img" aria-label="À esquerda, o contorno lateral do corpo da balança com o painel inclinado; à direita, o mesmo contorno empurrado para dar largura">
+      <polygon points="40,170 330,170 330,150 330,140 268,102 258,100 40,100" fill="#eaf6f1" stroke="#0E9F8E" stroke-width="4" stroke-linejoin="round"/>
+      <text x="270" y="140" font-size="15" font-weight="900" fill="#14213D" transform="rotate(-31 290 125)">31°</text>
+      <path d="M360 130 L410 130" stroke="#14213D" stroke-width="4" marker-end="url(#pfSeta)"/>
+      <defs><marker id="pfSeta" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#14213D"/></marker></defs>
+      <polygon points="440,170 660,170 660,140 613,108 605,106 440,106" fill="#f3f4f5" stroke="#9aa4ae" stroke-width="2"/>
+      <polygon points="440,106 605,106 645,80 480,80" fill="#e6e9ec" stroke="#9aa4ae" stroke-width="2"/>
+      <polygon points="605,106 613,108 660,140 700,114 653,82 645,80" fill="#d9dde2" stroke="#9aa4ae" stroke-width="2"/>
+      <polygon points="660,140 660,170 700,144 700,114" fill="#c9ced3" stroke="#9aa4ae" stroke-width="2"/>
+      <polygon class="pisca" points="622,112 650,131 680,111 652,92" fill="#c3cdbd"/>
+    </svg>
+    <figcaption>Figura 3. Extrusão. À esquerda, o contorno visto de lado (fundo à esquerda, frente à direita, painel inclinado a 31°); a seta é o “empurrar”; à direita, o corpo já com largura e o visor no painel.</figcaption>
+  </figure>
+  <div class="pf-play"><pre class="pf-cod">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+
+const cena = new THREE.Scene();
+cena.background = new THREE.Color("#d9e2ec");
+const camera = new THREE.PerspectiveCamera(40, innerWidth / innerHeight, 0.1, 300);
+camera.position.set(34, 22, 40);
+const desenhista = new THREE.WebGLRenderer({ antialias: true });
+desenhista.setSize(innerWidth, innerHeight);
+desenhista.toneMapping = THREE.NeutralToneMapping;
+document.body.appendChild(desenhista.domElement);
+const controle = new OrbitControls(camera, desenhista.domElement);
+controle.target.set(0, 4, 2);
+controle.enableDamping = true;
+cena.environment = new THREE.PMREMGenerator(desenhista).fromScene(new RoomEnvironment(), 0.04).texture;
+const sol = new THREE.DirectionalLight("#fffaf2", 1.5);
+sol.position.set(8, 20, 14);
+cena.add(sol);
+const branco = new THREE.MeshPhysicalMaterial({ color: "#f3f4f5", roughness: 0.38, clearcoat: 0.25 });
+
+// --- 1) O CONTORNO, visto de lado: pontos (z, y) em cm, do fundo para a frente ---
+const lado = [
+  [-16.8, 0], [17.2, 0],     // chão: do fundo até a frente
+  [17.2, 2.2], [17.1, 3.4],  // frente, subindo um pouquinho
+  [9.8, 7.8],                // o PAINEL INCLINADO, até o alto
+  [8.8, 8.0],                // dobrinha
+  [-16.8, 8.0],              // topo plano, até o fundo
+];
+const forma = new THREE.Shape(lado.map(([z, y]) => new THREE.Vector2(z, y)));
+
+// --- 2) A EXTRUSÃO: empurra o contorno 21 cm, com bordas arredondadas ---
+const largura = 21, borda = 0.6;
+const geo = new THREE.ExtrudeGeometry(forma, {
+  depth: largura - 2 * borda,     // quanto empurrar
+  bevelEnabled: true,             // arredondar as bordas (o filete do Passo 1)
+  bevelThickness: borda, bevelSize: borda, bevelOffset: -borda, bevelSegments: 4,
+});
+geo.translate(0, 0, -(largura - 2 * borda) / 2);   // centraliza
+geo.rotateY(-Math.PI / 2);                          // vira: o contorno fica de lado, a frente vai para +z
+const corpo = new THREE.Mesh(geo, branco);
+cena.add(corpo);
+
+// --- 3) Uma placa no painel inclinado: um grupo girado no ângulo do painel ---
+const angulo = Math.atan2(17.1 - 9.8, 7.8 - 3.4);   // tangente = horizontal ÷ vertical
+const painel = new THREE.Group();
+painel.position.set(0, 5.6, 13.45);   // meio do painel
+painel.rotation.x = -angulo;          // deita o grupo junto com o painel
+cena.add(painel);
+const placa = new THREE.Mesh(new THREE.BoxGeometry(18.8, 7, 0.16), new THREE.MeshPhysicalMaterial({ color: "#c3c9cf", roughness: 0.4 }));
+placa.position.z = 0.1;               // um fio para fora da superfície
+painel.add(placa);
+
+desenhista.setAnimationLoop(() => {
+  controle.update();
+  desenhista.render(cena, camera);
+});
+</pre></div>
+  <p><b>👀 O que observar:</b> com 7 pontos e uma extrusão, saiu o corpo inteiro, painel incluído. A placa cinza ficou “deitada” sobre o painel porque está dentro de um <b>grupo girado</b>: dentro dele, “para fora” é a direção perpendicular ao painel.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Mude o ponto <code>[9.8, 7.8]</code> para <code>[13, 7.8]</code>. O que aconteceu com o painel?</li>
+      <li>Mude <code>bevelEnabled: true</code> para <code>false</code>. Compare com o Passo 1.</li>
+      <li>Para pensar: por que a placa precisou de <code>position.z = 0.1</code>?</li>
+      <li>Matemática: qual é o ângulo do painel? Calcule <code>angulo * 180 / Math.PI</code>. (Dica: escreva <code>document.title = angulo * 180 / Math.PI;</code> ou faça a conta: tangente = 7,3 ÷ 4,4.)</li>
+    </ol>
+    <p><b>Respostas:</b> (1) o painel ficou mais em pé, mais íngreme. Mudou só um ponto do contorno. (2) Cantos vivos de novo, com cara de “computador”. (3) Se a placa ficasse exatamente na superfície, as duas brigariam para aparecer e piscariam (as faces “brigam”). (4) O arco-tangente de 7,3 ÷ 4,4 dá cerca de <b>59°</b>: é o quanto o grupo do painel foi “deitado” a partir da posição em pé. Em relação à bancada, o painel sobe <b>31°</b> (90° − 59°), como na tabela.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>4</span>Um visor que funciona: textura que muda e toque na tela</h4>
+  <p>Agora a balança fica <b>interativa</b>. O visor é uma <b>textura desenhada</b> (a folha de desenho da Etapa 2), que redesenhamos cada vez que a massa muda. Para saber <b>onde o dedo tocou</b>, usamos um <b>raio</b> (<code>Raycaster</code>): é como apontar um laser da câmera através do ponto tocado e ver em que peça ele bate primeiro.</p>
+  <p><b>Como usar:</b> toque no <b>prato</b> para colocar uma amostra; toque na tecla vermelha <b>TARA</b> para zerar o visor.</p>
+  <div class="pf-play"><pre class="pf-cod">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
+
+const cena = new THREE.Scene();
+cena.background = new THREE.Color("#d9e2ec");
+const camera = new THREE.PerspectiveCamera(40, innerWidth / innerHeight, 0.1, 300);
+camera.position.set(18, 30, 52);
+const desenhista = new THREE.WebGLRenderer({ antialias: true });
+desenhista.setSize(innerWidth, innerHeight);
+desenhista.toneMapping = THREE.NeutralToneMapping;
+document.body.appendChild(desenhista.domElement);
+const controle = new OrbitControls(camera, desenhista.domElement);
+controle.target.set(0, 10, 2);
+controle.enableDamping = true;
+cena.environment = new THREE.PMREMGenerator(desenhista).fromScene(new RoomEnvironment(), 0.04).texture;
+const sol = new THREE.DirectionalLight("#fffaf2", 1.5);
+sol.position.set(8, 20, 14);
+cena.add(sol);
+
+const branco = new THREE.MeshPhysicalMaterial({ color: "#f3f4f5", roughness: 0.38, clearcoat: 0.25 });
+const cinza = new THREE.MeshPhysicalMaterial({ color: "#6d7278", roughness: 0.38, clearcoat: 0.25 });
+const metal = new THREE.MeshStandardMaterial({ color: "#eef0f2", metalness: 0.55, roughness: 0.32 });   // aço escovado
+const vidro = new THREE.MeshPhysicalMaterial({ color: "#eef8f2", transparent: true, opacity: 0.12, roughness: 0.02, side: THREE.DoubleSide, depthWrite: false });
+const balanca = new THREE.Group();
+cena.add(balanca);
+function caixa(larg, alt, prof, tinta, x, y, z) {
+  const c = new THREE.Mesh(new RoundedBoxGeometry(larg, alt, prof, 3, Math.min(larg, alt, prof) * 0.12), tinta);
+  c.position.set(x, y + alt / 2, z);
+  if (tinta === vidro) c.renderOrder = 2;
+  balanca.add(c);
+  return c;
+}
+
+// --- corpo por extrusão (Passo 3) ---
+const lado = [[-16.8, 0], [17.2, 0], [17.2, 2.2], [17.1, 3.4], [9.8, 7.8], [8.8, 8.0], [-16.8, 8.0]];
+const geo = new THREE.ExtrudeGeometry(new THREE.Shape(lado.map(([z, y]) => new THREE.Vector2(z, y))),
+  { depth: 19.8, bevelEnabled: true, bevelThickness: 0.6, bevelSize: 0.6, bevelOffset: -0.6, bevelSegments: 4 });
+geo.translate(0, 0, -9.9);
+geo.rotateY(-Math.PI / 2);
+balanca.add(new THREE.Mesh(geo, branco));
+
+// --- câmara e prato (Passo 2), agora sobre o corpo de 8 cm ---
+caixa(20.2, 1, 21.8, cinza, 0, 8, -4.4);
+caixa(19.6, 22, 2, branco, 0, 9, -14.3);
+caixa(19.6, 22, 0.3, vidro, 0, 9, 6.4);
+caixa(0.3, 22, 20, vidro, -9.7, 9, -4.4);
+caixa(0.3, 22, 20, vidro, 9.7, 9, -4.4);
+caixa(20.4, 1.1, 21.8, cinza, 0, 31, -4.4);
+const pontos = (lista) => lista.map(([r, y]) => new THREE.Vector2(r, y));
+const prato = new THREE.Mesh(new THREE.LatheGeometry(pontos([[0, 0], [4.0, 0], [4.35, 0.12], [4.5, 0.38], [4.46, 0.56], [4.36, 0.6], [4.24, 0.52], [4.0, 0.44], [0, 0.44]]), 96), metal);
+prato.position.set(0, 10.2, -4.4);
+balanca.add(prato);
+const topoDoPrato = 10.2 + 0.44;
+
+// --- O VISOR: uma folha de desenho que vira textura ---
+const folha = document.createElement("canvas");
+folha.width = 512;
+folha.height = 128;
+const lapis = folha.getContext("2d");
+const textura = new THREE.CanvasTexture(folha);
+textura.colorSpace = THREE.SRGBColorSpace;
+function mostrar(gramas) {
+  lapis.fillStyle = "#c3cdbd";                 // fundo verde-acinzentado de LCD
+  lapis.fillRect(0, 0, 512, 128);
+  lapis.fillStyle = "#161c18";
+  lapis.font = "bold 80px monospace";
+  lapis.textAlign = "right";
+  lapis.textBaseline = "middle";
+  lapis.fillText(gramas.toFixed(4) + " g", 492, 66);   // 4 casas: precisão de 0,1 mg
+  textura.needsUpdate = true;                   // "avise a placa de vídeo que o desenho mudou"
+}
+
+// --- painel inclinado com o visor e a tecla TARA ---
+const painel = new THREE.Group();
+painel.position.set(0, 5.6, 13.45);
+painel.rotation.x = -Math.atan2(7.3, 4.4);
+balanca.add(painel);
+const visor = new THREE.Mesh(new THREE.PlaneGeometry(11.6, 2.9), new THREE.MeshBasicMaterial({ map: textura, toneMapped: false }));
+visor.position.set(-1.5, 1.2, 0.05);
+painel.add(visor);
+const tara = new THREE.Mesh(new RoundedBoxGeometry(2.4, 1.4, 0.4, 2, 0.15), new THREE.MeshPhysicalMaterial({ color: "#c5352f", roughness: 0.38, clearcoat: 0.25 }));
+tara.position.set(6.6, 1.2, 0.2);
+painel.add(tara);
+
+// --- A BALANÇA "DE VERDADE": massa no prato menos a tara ---
+let massa = 0, taraGuardada = 0;
+mostrar(0);
+const amostras = [];
+
+// --- O TOQUE: um raio sai da câmera pelo ponto tocado ---
+const raio = new THREE.Raycaster();
+const ponto = new THREE.Vector2();
+desenhista.domElement.addEventListener("click", (e) => {
+  ponto.set((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);   // tela → -1 a 1
+  raio.setFromCamera(ponto, camera);
+  const acerto = raio.intersectObjects([prato, tara])[0];   // a primeira peça atingida
+  if (!acerto) return;
+  if (acerto.object === tara) {
+    taraGuardada = massa;                        // TARA: o que está no prato passa a valer zero
+  } else {
+    const g = 0.5 + Math.random() * 2;           // uma amostra entre 0,5 g e 2,5 g
+    massa += g;
+    const bolinha = new THREE.Mesh(new THREE.SphereGeometry(0.4 + g * 0.15, 24, 16), new THREE.MeshPhysicalMaterial({ color: "#f2a600", roughness: 0.5 }));
+    bolinha.position.set((Math.random() - 0.5) * 4, topoDoPrato + 6, -4.4 + (Math.random() - 0.5) * 4);
+    balanca.add(bolinha);
+    amostras.push(bolinha);
+  }
+  mostrar(massa - taraGuardada);
+});
+
+desenhista.setAnimationLoop(() => {
+  amostras.forEach((b) => {                       // as amostras "caem" até o prato
+    const chao = topoDoPrato + b.geometry.parameters.radius;
+    if (b.position.y > chao) b.position.y = Math.max(chao, b.position.y - 0.25);
+  });
+  controle.update();
+  desenhista.render(cena, camera);
+});
+</pre></div>
+  <p><b>👀 O que observar:</b> cada toque no prato faz cair uma amostra e o visor soma a massa. A TARA zera o visor sem tirar nada do prato, exatamente como numa balança real (por exemplo, para descontar o béquer e medir só o reagente).</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Mude <code>gramas.toFixed(4)</code> para <code>toFixed(2)</code>. Agora ela é analítica ou semianalítica?</li>
+      <li>Faça o visor ficar azul com números brancos (como em algumas balanças): troque as duas cores do <code>mostrar</code>.</li>
+      <li>Ponha um limite de <b>220 g</b> (o “Máx” da balança): se <code>massa</code> passar de 220, o visor deve mostrar <code>"Err"</code>.</li>
+      <li>Para pensar: tire a linha <code>textura.needsUpdate = true;</code>. O que acontece ao tocar no prato? Por quê?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Com duas casas (0,01 g) ela vira semianalítica; a analítica lê 0,1 mg (quatro casas). Bom gancho para falar de <b>precisão</b> e algarismos significativos. (3) Uma solução: no começo de <code>mostrar</code>, escreva <code>if (massa &gt; 220) { … desenhe "Err" … }</code>. (4) O visor congela: a folha muda, mas a placa de vídeo continua usando a cópia antiga, até receber o aviso.</p>
+  </details>
+</div>
+<div class="pf-ideia"><b>💡 Quarenta e poucas peças, um só método.</b> A balança do LABQUIM tem cerca de 45 peças, ainda com escritos nas teclas (LIGA, CAL, MODO, PRINT, ZERO), nível de bolha, colunas, trilhos da tampa, três puxadores e um <b>filete esverdeado nas arestas dos vidros</b>. Todas são feitas com as mesmas ferramentas que você usou aqui.</div>
+
+<h3 id="e3-plataforma">4. Onde isso está no LABQUIM</h3>
+<table class="pf-tab"><thead><tr><th>O que você fez</th><th>No LABQUIM</th><th>Arquivo</th></tr></thead><tbody>
+  <tr><td>A balança inteira</td><td>Função <code>balanca()</code>, com cerca de 45 peças, todas em metros e com a frente em +z</td><td><code>js/equip3d.js</code></td></tr>
+  <tr><td>Caixa com a base na altura certa e cantos arredondados</td><td><code>caixa(w, h, d, tinta, x, y, z, r)</code>, a mesma ideia do Passo 2</td><td><code>js/base3d.js</code></td></tr>
+  <tr><td>Corpo por extrusão</td><td><code>perfil(pontos, largura, tinta)</code>: o contorno de lado, empurrado e virado, como no Passo 3</td><td><code>js/base3d.js</code></td></tr>
+  <tr><td>Grupo no ângulo do painel</td><td><code>inclinado(y, z, ângulo, …peças)</code></td><td><code>js/equip3d.js</code></td></tr>
+  <tr><td>Visor digital</td><td><code>visorDigital</code>: desenha números de 7 segmentos (como as calculadoras), em LCD, azul, vermelho ou verde</td><td><code>js/base3d.js</code></td></tr>
+  <tr><td>Teclas e escritos</td><td><code>tecla</code> e <code>escrito</code> (textos desenhados em folha e colados)</td><td><code>js/base3d.js</code></td></tr>
+  <tr><td>Outros equipamentos</td><td><code>centrifuga</code>, <code>estufa</code>, <code>manta</code>, <code>agitador</code>, <code>phmetro</code>, <code>banhoMaria</code>, <code>microscopio</code>, <code>micropipeta</code>, <code>capela</code></td><td><code>js/equip3d.js</code></td></tr>
+</tbody></table>
+<div class="pf-alerta"><b>Desenho genérico, sem marca.</b> O LABQUIM se baseia em fotos de equipamentos reais, mas não copia logotipo nem nome de fabricante: os equipamentos são <b>genéricos</b>. Isso evita problemas de direitos de marca e ensina o que importa, que é a função de cada parte. Vale levar essa conversa para a formação.</div>
+<p>Para comparar com o seu: <a href="index.html?m=balanca" target="_blank" rel="noopener">balança analítica no LABQUIM ↗</a> · <a href="index.html?m=centrifuga" target="_blank" rel="noopener">centrífuga ↗</a> · <a href="index.html?m=microscopio" target="_blank" rel="noopener">microscópio ↗</a></p>
+
+<h4>O método da comparação lado a lado</h4>
+<p>No LABQUIM, nenhum modelo novo entra sem ser comparado com a foto. Use esta lista com seus cursistas, olhando a foto e o 3D ao mesmo tempo:</p>
+<table class="pf-tab"><thead><tr><th>Olhe para…</th><th>Pergunta</th></tr></thead><tbody>
+  <tr><td>Proporção</td><td>A altura, a largura e a profundidade batem com a foto? (regra de três)</td></tr>
+  <tr><td>Silhueta</td><td>O contorno de lado é igual? O painel tem a mesma inclinação?</td></tr>
+  <tr><td>Cantos</td><td>Tudo tem o filete arredondado? Algo ficou com cara de “caixa de computador”?</td></tr>
+  <tr><td>Materiais</td><td>Plástico parece plástico, metal parece metal, vidro parece vidro (Etapa 2)?</td></tr>
+  <tr><td>Detalhes pequenos</td><td>Estão lá as teclas, o visor, os escritos, os puxadores e o nível de bolha?</td></tr>
+  <tr><td>Função</td><td>Um estudante consegue reconhecer para que serve cada parte?</td></tr>
+</tbody></table>
+
+<h3 id="e3-erros">5. Deu errado? Os tropeços mais comuns</h3>
+<table class="pf-tab"><thead><tr><th>O que aparece</th><th>Causa provável</th><th>Como resolver</th></tr></thead><tbody>
+  <tr><td>Peça enterrada ou flutuando</td><td>A altura (y) foi contada a partir do centro, e não da base.</td><td>Use uma função como <code>caixa</code>, que já soma meia altura.</td></tr>
+  <tr><td>Uma peça “pisca” sobre a outra</td><td>As duas superfícies estão exatamente no mesmo lugar.</td><td>Afaste um fio (0,05 a 0,1 cm).</td></tr>
+  <tr><td>A extrusão saiu deitada ou do lado errado</td><td>Falta virar a geometria.</td><td>Confira o <code>rotateY(-Math.PI / 2)</code> e a ordem (z, y) dos pontos.</td></tr>
+  <tr><td>A extrusão sumiu ou ficou com buracos</td><td>O contorno se cruza ou tem pontos repetidos.</td><td>Desenhe o contorno no papel e siga os pontos em uma só direção.</td></tr>
+  <tr><td>O visor não muda</td><td>Faltou avisar a placa de vídeo.</td><td><code>textura.needsUpdate = true</code> depois de redesenhar.</td></tr>
+  <tr><td>O toque não pega a tecla</td><td>A tecla não está na lista do raio, ou o cálculo do ponto está errado.</td><td>Confira <code>intersectObjects([prato, tara])</code> e a conversão para −1 a 1.</td></tr>
+</tbody></table>
+
+<h3 id="e3-teste">6. Teste rápido</h3>
+<div class="pf-quiz"><p class="pf-q">1. Qual é o primeiro passo para modelar um equipamento a partir de uma foto?</p>
+  <ol class="pf-ops"><li>Começar a escrever o código.</li><li data-certa>Desmontar a foto em formas simples e descobrir as medidas reais.</li><li>Procurar um modelo pronto na internet.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>Quem começa pelo código se perde. A lista de peças (Figura 2) e a tabela de medidas são o “projeto” do modelo; o código só traduz esse projeto.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">2. Por que usar caixas de cantos arredondados?</p>
+  <ol class="pf-ops"><li>Porque ficam mais leves para o celular.</li><li data-certa>Porque objetos reais não têm canto vivo, e o filete arredondado pega a luz.</li><li>Porque o Three.js não aceita cantos vivos.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>Na verdade a caixa arredondada é um pouco <i>mais</i> pesada. Vale a pena porque o brilho fininho nos cantos é um dos sinais mais fortes de “objeto de verdade”.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">3. Para que serve colocar as peças dentro de um grupo?</p>
+  <ol class="pf-ops"><li>Para todas ficarem da mesma cor.</li><li>Para a balança ficar mais realista.</li><li data-certa>Para posicionar cada peça em relação ao equipamento e mover, girar ou mudar o tamanho de tudo junto.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>É a base do brinquedo de encaixe. No LABQUIM, é isso que permite pôr a balança na bancada, na mão do estudante na RA ou na sala da RV com uma linha só.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">4. O que é extrusão?</p>
+  <ol class="pf-ops"><li>Girar um perfil em volta de um eixo.</li><li data-certa>Desenhar um contorno e empurrá-lo para dar profundidade, como a massinha saindo da forminha.</li><li>Colar uma imagem num objeto.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>Girar é o torno (Etapa 1), para peças redondas. Empurrar é a extrusão, para peças com o mesmo contorno ao longo da largura, como o corpo da balança. Colar imagem é a textura (Etapa 2).</p></details></div>
+<div class="pf-quiz"><p class="pf-q">5. (Química) As arestas dos vidros da câmara, no LABQUIM, têm um filete esverdeado. Por quê?</p>
+  <ol class="pf-ops"><li>É uma tinta de proteção.</li><li>É o reflexo da bancada.</li><li data-certa>O vidro comum (soda-cal) tem um pouco de óxido de ferro, que esverdeia quando olhamos pela espessura.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>De frente, a lâmina é fina e parece incolor; pela borda, a luz atravessa muitos centímetros de vidro e a cor do ferro aparece. É um detalhe pequeno que o olho percebe, e uma boa ponte entre o 3D e a Química dos materiais.</p></details></div>
+
+<h3 id="e3-check">7. Eu consigo…</h3>
+<p>Marque o que você já domina. Fica salvo neste aparelho e aparece na barrinha do mapa.</p>
+<ul class="pf-check" data-id="e3">
+  <li>Desmontar a foto de um equipamento numa lista de formas simples.</li>
+  <li>Calcular o tamanho real de uma peça com a regra de três da foto.</li>
+  <li>Explicar a diferença entre caixa comum e caixa arredondada.</li>
+  <li>Montar peças num grupo, com a base de cada uma na altura certa.</li>
+  <li>Fazer uma forma por extrusão a partir de um contorno de lado.</li>
+  <li>Colocar uma peça sobre uma superfície inclinada usando um grupo girado.</li>
+  <li>Fazer um visor mudar e reagir ao toque.</li>
+  <li>Usar a lista de comparação lado a lado com a foto.</li>
+</ul>
+
+<h3 id="e3-formacao">8. Leve para a sua formação</h3>
+<p><b>Oficina “Desmontando a balança”</b>, para professores e licenciandos que já fizeram as Etapas 1 e 2. Junta Química (equipamentos e precisão), Matemática (proporção, ângulos, geometria espacial) e Arte (observação).</p>
+<table class="pf-tab"><thead><tr><th>Tempo</th><th>Momento</th><th>O que os cursistas fazem</th></tr></thead><tbody>
+  <tr><td>0–15 min</td><td>Provocação</td><td>Veem a balança do LABQUIM girando e a foto real. Pergunta: <i>“De quantas peças vocês acham que ela é feita?”</i> (cada um anota um palpite)</td></tr>
+  <tr><td>15–40 min</td><td>Desmontagem no papel</td><td>Com a foto impressa e papel vegetal por cima, contornam cada peça com uma cor e escrevem a forma (caixa, cilindro, disco, esfera achatada). Depois medem o prato na foto e calculam a escala e as medidas reais pela regra de três.</td></tr>
+  <tr><td>40–65 min</td><td>Encaixe</td><td>Passos 1 e 2: comparam caixa viva e arredondada; montam a balança com as medidas que calcularam.</td></tr>
+  <tr><td>65–85 min</td><td>Extrusão</td><td>Passo 3: desenham o contorno lateral no papel milimetrado, digitam os pontos e calculam o ângulo do painel.</td></tr>
+  <tr><td>85–105 min</td><td>Balança viva</td><td>Passo 4: pesam amostras, usam a TARA e fazem o desafio do limite de 220 g.</td></tr>
+  <tr><td>105–120 min</td><td>Comparação</td><td>Usam a lista do item 4 para comparar o modelo com a foto, conferem o palpite do início (cerca de 45 peças no LABQUIM) e conversam: <i>“Que equipamento da minha escola eu modelaria?”</i></td></tr>
+</tbody></table>
+<div class="pf-2">
+  <div class="pf-box"><b>🧑‍🏫 Dicas de mediação</b><ul>
+    <li>Não deixe começar pelo código: sem a desmontagem no papel, o grupo se perde nas coordenadas.</li>
+    <li>Peça uma peça por vez e “Rodar” a cada peça nova: o erro aparece logo.</li>
+    <li>Use a balança real do laboratório, se houver, para medir com régua e conferir a regra de três.</li>
+    <li>Aproveite o visor para discutir precisão, tara e algarismos significativos.</li></ul></div>
+  <div class="pf-box"><b>♿ Para incluir todo mundo</b><ul>
+    <li>Ofereça a balança real (ou uma caixa e um disco) para explorar pelo tato a ideia de “peças”.</li>
+    <li>Na desmontagem, combine cores com números escritos, para quem não distingue cores.</li>
+    <li>Descreva em voz alta cada peça que entra no 3D.</li>
+    <li>No Passo 4, quem não consegue tocar com precisão pode usar o mouse ou trabalhar em dupla.</li></ul></div>
+</div>
+<div class="pf-box" style="margin-top:10px"><b>📊 Como avaliar</b><p>Produto: a balança do grupo tem as proporções da foto e o visor funciona? Processo: o grupo apresenta a lista de peças e a regra de três? Reflexão: cada cursista escolhe um equipamento da sua escola e escreve a “lista de peças” dele (a primeira etapa de um modelo novo).</p></div>
+<div class="pf-fala">Modelar um equipamento é aprender a olhar para ele como quem o fabricou. É isso que queremos que o estudante faça no laboratório.</div>
+
+<h3 id="e3-glossario">9. Glossário da etapa</h3>
+<dl class="pf-glos">
+  <dt>Decomposição</dt><dd>Separar um objeto complicado em formas simples (caixas, cilindros, discos, esferas).</dd>
+  <dt>Escala da foto</dt><dd>Quantas vezes o objeto real é maior que a imagem; sai de uma medida conhecida e de uma regra de três.</dd>
+  <dt>Caixa arredondada (RoundedBoxGeometry)</dt><dd>Caixa com os cantos suavizados.</dd>
+  <dt>Filete</dt><dd>O arredondado das quinas, que pega a luz e dá aparência de objeto real.</dd>
+  <dt>Grupo (Group)</dt><dd>A “base do brinquedo de encaixe”: junta peças para posicionar, girar e mudar o tamanho de tudo junto.</dd>
+  <dt>Frente em +z</dt><dd>Combinado do LABQUIM: a frente de todo equipamento aponta para +z, e o chão é y = 0.</dd>
+  <dt>Escala (scale)</dt><dd>Esticar ou achatar uma peça em cada direção.</dd>
+  <dt>Extrusão (ExtrudeGeometry)</dt><dd>Empurrar um contorno desenhado para dar profundidade.</dd>
+  <dt>Chanfro (bevel)</dt><dd>A borda arredondada da extrusão.</dd>
+  <dt>Textura dinâmica</dt><dd>Uma textura que é redesenhada enquanto o programa roda (o visor). Precisa de <code>needsUpdate</code>.</dd>
+  <dt>Raio (Raycaster)</dt><dd>Um “laser” que sai da câmera pelo ponto tocado e diz em que peça bateu.</dd>
+  <dt>Tara</dt><dd>Na balança, zerar o visor para descontar o recipiente e pesar só o conteúdo.</dd>
+</dl>
+<p style="color:var(--pf-mut);font-weight:700;margin-top:14px">Próxima etapa (em breve): <b>📸 Foto, vídeo e arquivo 3D</b>. Como o LABQUIM tira foto e grava vídeo do 3D e como salva o modelo num arquivo (.glb) para usar em outros lugares.</p>

@@ -142,7 +142,7 @@ ${cod.replace(/<\/script/gi, "<\\/script")}
       bl.innerHTML = `<div class="pf-ed"><div><label for="${id}" style="font-weight:900;font-size:.8rem;color:var(--pf-mut)">✍️ Código (pode mexer à vontade)</label>
           <textarea id="${id}" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea></div>
         <div><span style="font-weight:900;font-size:.8rem;color:var(--pf-mut)">🖥️ Resultado</span>
-          <div class="pf-tela"><div class="vz"><b>▶</b>Clique em <i>Rodar</i> para ver o resultado aqui.<small>Arraste com o dedo ou o mouse quando houver controle de giro.</small></div></div></div></div>
+          <div class="pf-tela"><div class="vz"><b>▶</b><span>Clique em <i>Rodar</i> para ver o resultado aqui.</span><small>Arraste com o dedo ou o mouse quando houver controle de giro.</small></div></div></div></div>
         <div class="pf-bts"><button type="button" class="pf-bt pri" data-pf="rodar">▶ Rodar</button>
           <button type="button" class="pf-bt" data-pf="volta">↩️ Voltar ao código original</button>
           <button type="button" class="pf-bt" data-pf="cheia">⛶ Tela cheia</button>
