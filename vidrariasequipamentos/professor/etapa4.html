@@ -1,0 +1,517 @@
+<!-- LABQUIM · Caderno do Professor · Etapa 4. Aberto pela aba "🎓 Professor" do editar.html (professor-aba.js). -->
+<h2>📸 Etapa 4 · Foto, vídeo e arquivo 3D</h2>
+<p style="font-weight:700;color:var(--pf-mut)">Tirar o 3D da tela: para o slide, para o WhatsApp, para a Realidade Aumentada e até para a impressora 3D.</p>
+<nav class="pf-sum" aria-label="Partes desta etapa"></nav>
+
+<h3 id="e4-abertura">1. Para começar</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>🎯 Ao final você vai saber</b><ul>
+    <li>tirar uma <b>foto</b> do 3D com a marca do projeto;</li>
+    <li><b>gravar um vídeo</b> do 3D direto do navegador;</li>
+    <li>salvar o modelo num <b>arquivo 3D (.glb)</b> e abri-lo de volta;</li>
+    <li>abrir um <b>.glb baixado</b> e ajustar o tamanho dele.</li></ul></div>
+  <div class="pf-box"><b>⏱️ Tempo</b><p>Uns <b>60 minutos</b> para estudar sozinho.</p><p>Na formação, use o roteiro de <b>2 horas</b> do item 8.</p><p><b>Antes:</b> Etapas 1 a 3.</p></div>
+  <div class="pf-box"><b>🧰 Você vai precisar</b><ul>
+    <li>computador ou celular com internet;</li>
+    <li>espaço para baixar alguns arquivos pequenos;</li>
+    <li>opcional: o Visualizador 3D do Windows ou o site <i>gltf-viewer.donmccurdy.com</i>, para abrir o .glb fora daqui.</li></ul></div>
+</div>
+<div class="pf-alerta"><b>Nos exemplos desta etapa os botões baixam arquivos de verdade</b> (foto, vídeo e modelo). Eles vão para a pasta de downloads do seu aparelho; nada é enviado para o servidor. No celular, alguns navegadores perguntam antes de baixar.</div>
+
+<h3 id="e4-ideia">2. A ideia central: a fotografia e a escultura</h3>
+<p>Imagine uma escultura num museu. Você pode levar para casa uma <b>fotografia</b> dela (uma imagem plana, de um ponto de vista), um <b>vídeo</b> (várias fotografias em sequência) ou a <b>própria escultura</b>, embalada numa caixa, para girar e olhar de todos os lados em outro lugar. No 3D é igual:</p>
+<figure class="pf-fig">
+  <svg viewBox="0 0 520 300" style="max-width:560px" role="img" aria-label="Da cena 3D saem três coisas: a foto em PNG, o vídeo em MP4 e o modelo em GLB, cada uma com seus usos">
+    <rect x="10" y="110" width="120" height="80" rx="12" fill="#14213D"/>
+    <text x="70" y="146" text-anchor="middle" font-size="26">🧪</text><text x="70" y="176" text-anchor="middle" font-size="15" font-weight="900" fill="#fff">cena 3D</text>
+    <path d="M132 135 L196 55" stroke="#14213D" stroke-width="3" marker-end="url(#pfSeta4)"/>
+    <path d="M132 150 L196 150" stroke="#14213D" stroke-width="3" marker-end="url(#pfSeta4)"/>
+    <path d="M132 165 L196 245" stroke="#14213D" stroke-width="3" marker-end="url(#pfSeta4)"/>
+    <defs><marker id="pfSeta4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#14213D"/></marker></defs>
+    <g font-weight="900">
+      <rect x="200" y="20" width="310" height="70" rx="12" fill="#e0ecff" stroke="#257de0" stroke-width="2"/>
+      <text x="215" y="50" font-size="18" fill="#14213D">📸 Foto · PNG</text><text x="215" y="74" font-size="13.5" fill="#5f6b7a">slide, apostila, WhatsApp</text>
+      <rect class="pisca" x="200" y="115" width="310" height="70" rx="12" fill="#fff4cc" stroke="#f2a600" stroke-width="2"/>
+      <text x="215" y="145" font-size="18" fill="#14213D">🎬 Vídeo · MP4</text><text x="215" y="169" font-size="13.5" fill="#5f6b7a">rede social, aula gravada</text>
+      <rect x="200" y="210" width="310" height="70" rx="12" fill="#e8f5ec" stroke="#1f8a3b" stroke-width="2"/>
+      <text x="215" y="240" font-size="18" fill="#14213D">📦 Modelo · GLB</text><text x="215" y="264" font-size="13.5" fill="#5f6b7a">RA, outro site, impressão 3D</text>
+    </g>
+  </svg>
+  <figcaption>Figura 1. Três jeitos de levar o 3D embora. Só o modelo continua sendo 3D.</figcaption>
+</figure>
+<table class="pf-tab"><thead><tr><th>Formato</th><th>O que é</th><th>Bom para</th></tr></thead><tbody>
+  <tr><td>PNG</td><td>Foto sem perda de qualidade</td><td>Slides, apostilas, materiais impressos</td></tr>
+  <tr><td>MP4</td><td>Vídeo que quase todo aparelho abre</td><td>WhatsApp, Instagram, aula gravada</td></tr>
+  <tr><td>WebM</td><td>Vídeo aberto, comum em computadores</td><td>Quando o navegador não grava MP4 (o LABQUIM usa como plano B)</td></tr>
+  <tr><td>GLB (glTF)</td><td>“O JPEG do 3D”: forma, cores e materiais num arquivo só</td><td>Realidade Aumentada, outros sites, Estúdio 3D, Blender</td></tr>
+  <tr><td>USDZ</td><td>O formato 3D da Apple</td><td>RA no iPhone e no iPad (Etapa 5)</td></tr>
+  <tr><td>STL</td><td>Só a forma, sem cor</td><td><b>Impressão 3D</b> (Linha 2, Cultura Maker)</td></tr>
+</tbody></table>
+<div class="pf-fala">Foto e vídeo são lembranças do 3D. O arquivo .glb é o próprio 3D, que viaja para outro lugar.</div>
+
+<h3 id="e4-mao">3. Mão na massa</h3>
+
+<div class="pf-passo">
+  <h4><span>1</span>A foto: copiar a tela e carimbar a marca</h4>
+  <p>A foto é feita em três movimentos: <b>copiar</b> a imagem do 3D para uma folha de desenho (canvas), <b>carimbar</b> o nome do projeto no canto e <b>transformar</b> a folha num arquivo PNG. Um detalhe importante: o desenhista precisa <b>guardar a última imagem</b> (<code>preserveDrawingBuffer: true</code>), senão a cópia sai em branco.</p>
+  <div class="pf-play"><pre class="pf-cod">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+
+const cena = new THREE.Scene();
+cena.background = new THREE.Color("#d9e2ec");
+const camera = new THREE.PerspectiveCamera(40, innerWidth / innerHeight, 0.1, 200);
+camera.position.set(0, 9, 24);
+// preserveDrawingBuffer: o desenhista GUARDA a última imagem, para podermos copiá-la
+const desenhista = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+desenhista.setSize(innerWidth, innerHeight);
+desenhista.toneMapping = THREE.NeutralToneMapping;
+document.body.appendChild(desenhista.domElement);
+const controle = new OrbitControls(camera, desenhista.domElement);
+controle.target.set(0, 4.5, 0);
+controle.enableDamping = true;
+cena.environment = new THREE.PMREMGenerator(desenhista).fromScene(new RoomEnvironment(), 0.04).texture;
+
+// --- o béquer de sempre ---
+const pontos = (lista) => lista.map(([r, y]) => new THREE.Vector2(r, y));
+const vidro = new THREE.Mesh(
+  new THREE.LatheGeometry(pontos([[0, 0], [3.1, 0], [3.4, 0.4], [3.4, 9], [3.6, 9.3], [3.2, 9.3], [3.2, 0.6], [0, 0.6]]), 72),
+  new THREE.MeshPhysicalMaterial({ color: "#f2fbff", transparent: true, opacity: 0.15, roughness: 0.03, envMapIntensity: 1.25, side: THREE.DoubleSide, depthWrite: false })
+);
+vidro.renderOrder = 2;
+const liquido = new THREE.Mesh(
+  new THREE.LatheGeometry(pontos([[0, 0.6], [3.19, 0.6], [3.19, 5], [0, 5]]), 72),
+  new THREE.MeshPhysicalMaterial({ color: "#8e24aa", transparent: true, opacity: 0.8, roughness: 0.04, depthWrite: false })
+);
+liquido.renderOrder = 1;
+cena.add(liquido, vidro);
+
+// --- o botão 📸 ---
+const botao = document.createElement("button");
+botao.textContent = "📸 Foto";
+botao.style.cssText = "position:fixed;top:10px;left:10px;font:800 16px system-ui;padding:9px 14px;border:0;border-radius:10px;background:#16a34a;color:#fff";
+document.body.appendChild(botao);
+
+botao.onclick = () => {
+  // 1) COPIAR: uma folha do tamanho da tela 3D recebe a imagem
+  const tela3D = desenhista.domElement;
+  const folha = document.createElement("canvas");
+  folha.width = tela3D.width;
+  folha.height = tela3D.height;
+  const lapis = folha.getContext("2d");
+  lapis.drawImage(tela3D, 0, 0);
+
+  // 2) CARIMBAR: a marca no canto, branca com contorno escuro (lê em qualquer fundo)
+  const marca = "LABQUIM · GEPTEC/IFAL";
+  const t = Math.round(folha.height / 18);
+  lapis.font = "800 " + t + "px system-ui";
+  lapis.textAlign = "right";
+  lapis.textBaseline = "bottom";
+  lapis.lineWidth = t / 5;
+  lapis.strokeStyle = "rgba(0,0,0,.55)";
+  lapis.fillStyle = "#ffffff";
+  lapis.strokeText(marca, folha.width - t * 0.8, folha.height - t * 0.6);
+  lapis.fillText(marca, folha.width - t * 0.8, folha.height - t * 0.6);
+
+  // 3) TRANSFORMAR em arquivo PNG e baixar
+  folha.toBlob((arquivo) => {
+    const endereco = URL.createObjectURL(arquivo);
+    const link = document.createElement("a");
+    link.href = endereco;
+    link.download = "bequer-labquim.png";
+    link.click();
+    // miniatura na tela, para conferir
+    const mini = new Image();
+    mini.src = endereco;
+    mini.style.cssText = "position:fixed;top:10px;right:10px;width:32%;border:3px solid #fff;border-radius:8px;box-shadow:0 2px 12px #0005";
+    document.body.appendChild(mini);
+  }, "image/png");
+};
+
+desenhista.setAnimationLoop(() => {
+  controle.update();
+  desenhista.render(cena, camera);
+});
+</pre></div>
+  <p><b>👀 O que observar:</b> gire o béquer, toque em <b>📸 Foto</b>: a foto aparece em miniatura no canto (e é baixada), com a marca LABQUIM no canto de baixo.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Troque <code>preserveDrawingBuffer: true</code> por <code>false</code> e tire uma foto. O que saiu?</li>
+      <li>Troque a marca pelo nome da sua escola ou do seu curso.</li>
+      <li>Faça a foto sair com <b>o dobro da resolução</b>, para imprimir: logo depois de <code>desenhista.setSize(…)</code>, escreva <code>desenhista.setPixelRatio(2);</code></li>
+      <li>Para pensar: por que o carimbo tem um contorno escuro em volta das letras brancas?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Em muitos aparelhos a foto sai <b>vazia</b> (transparente ou preta): depois de mostrar a imagem, o desenhista apaga o quadro para economizar, e não sobra nada para copiar. No LABQUIM todos os visores usam <code>true</code> por isso. (3) A tela 3D passa a ter o dobro de pontos em cada direção (4 vezes mais pontos no total): a foto fica nítida até no papel. (4) Para a marca ser legível tanto em fundo claro quanto escuro, inclusive por cima da câmera na RA.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>2</span>O vídeo: gravar a tela 3D</h4>
+  <p>O navegador sabe transformar uma tela de desenho num <b>fluxo de imagens</b> (<code>captureStream</code>), como uma câmera apontada para ela. Um <b>gravador</b> (<code>MediaRecorder</code>) junta essas imagens num vídeo. Antes, perguntamos ao navegador <b>que formato ele sabe gravar</b>: MP4 (melhor para celular e WhatsApp) ou, se não der, WebM.</p>
+  <div class="pf-play"><pre class="pf-cod">
+import * as THREE from "three";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+
+const cena = new THREE.Scene();
+cena.background = new THREE.Color("#d9e2ec");
+const camera = new THREE.PerspectiveCamera(40, innerWidth / innerHeight, 0.1, 200);
+camera.position.set(0, 9, 24);
+camera.lookAt(0, 4.5, 0);
+const desenhista = new THREE.WebGLRenderer({ antialias: true });
+desenhista.setSize(innerWidth, innerHeight);
+desenhista.toneMapping = THREE.NeutralToneMapping;
+document.body.appendChild(desenhista.domElement);
+cena.environment = new THREE.PMREMGenerator(desenhista).fromScene(new RoomEnvironment(), 0.04).texture;
+
+// --- um erlenmeyer girando, para o vídeo ter movimento ---
+const pontos = (lista) => lista.map(([r, y]) => new THREE.Vector2(r, y));
+const frasco = new THREE.Group();
+const vidro = new THREE.Mesh(
+  new THREE.LatheGeometry(pontos([[0, 0], [3.8, 0], [4.1, 0.4], [4.1, 0.9], [1.5, 9.5], [1.3, 10], [1.3, 13.5], [1.5, 13.7], [1.1, 13.7], [1.1, 10.1], [1.3, 9.6], [3.8, 1], [3.8, 0.5], [0, 0.5]]), 72),
+  new THREE.MeshPhysicalMaterial({ color: "#f2fbff", transparent: true, opacity: 0.18, roughness: 0.03, envMapIntensity: 1.25, side: THREE.DoubleSide, depthWrite: false })
+);
+vidro.renderOrder = 2;
+const liquido = new THREE.Mesh(
+  new THREE.LatheGeometry(pontos([[0, 0.5], [3.75, 0.5], [3.75, 1], [2.6, 4.2], [0, 4.2]]), 72),
+  new THREE.MeshPhysicalMaterial({ color: "#1565c0", transparent: true, opacity: 0.8, roughness: 0.04, depthWrite: false })
+);
+liquido.renderOrder = 1;
+frasco.add(liquido, vidro);
+frasco.position.y = -2;
+cena.add(frasco);
+
+// --- QUE FORMATO este navegador grava? (o primeiro da lista que ele aceitar) ---
+const formatos = ["video/mp4;codecs=avc1.42E028", "video/mp4", "video/webm;codecs=vp9", "video/webm"];
+const formato = formatos.find((f) => window.MediaRecorder && MediaRecorder.isTypeSupported(f)) || "";
+const ext = formato.includes("mp4") ? "mp4" : "webm";
+
+const aviso = document.createElement("div");
+aviso.style.cssText = "position:fixed;left:10px;bottom:10px;font:700 13px system-ui;background:#fffd;padding:5px 9px;border-radius:8px";
+aviso.textContent = "Este navegador grava em: " + (formato ? ext.toUpperCase() : "nenhum formato (use o gravador de tela do aparelho)");
+document.body.appendChild(aviso);
+
+const botao = document.createElement("button");
+botao.textContent = "⏺️ Gravar 5 s";
+botao.style.cssText = "position:fixed;top:10px;left:10px;font:800 16px system-ui;padding:9px 14px;border:0;border-radius:10px;background:#c5352f;color:#fff";
+document.body.appendChild(botao);
+
+botao.onclick = () => {
+  if (!formato) return;
+  const fluxo = desenhista.domElement.captureStream(30);                 // 30 imagens por segundo
+  const gravador = new MediaRecorder(fluxo, { mimeType: formato, videoBitsPerSecond: 6e6 });   // 6 megabits/s: boa qualidade
+  const pedacos = [];
+  gravador.ondataavailable = (e) => { if (e.data.size) pedacos.push(e.data); };
+  gravador.onstop = () => {
+    const video = new Blob(pedacos, { type: formato.split(";")[0] });
+    const endereco = URL.createObjectURL(video);
+    const link = document.createElement("a");
+    link.href = endereco;
+    link.download = "erlenmeyer-labquim." + ext;
+    link.click();
+    const tela = document.createElement("video");   // mostra o vídeo gravado no canto
+    tela.src = endereco; tela.muted = true; tela.loop = true; tela.autoplay = true; tela.playsInline = true;
+    tela.style.cssText = "position:fixed;top:10px;right:10px;width:34%;border:3px solid #fff;border-radius:8px;box-shadow:0 2px 12px #0005";
+    document.body.appendChild(tela);
+    botao.textContent = "⏺️ Gravar 5 s";
+    aviso.textContent = "Vídeo pronto: " + (video.size / 1024).toFixed(0) + " KB em " + ext.toUpperCase();
+  };
+  gravador.start(1000);   // entrega um pedaço a cada segundo
+  let falta = 5;
+  botao.textContent = "⏹️ Gravando… " + falta;
+  const relogio = setInterval(() => {
+    falta--;
+    botao.textContent = "⏹️ Gravando… " + falta;
+    if (falta === 0) { clearInterval(relogio); gravador.stop(); }
+  }, 1000);
+};
+
+desenhista.setAnimationLoop((tempo) => {
+  frasco.rotation.y = tempo / 1500;
+  frasco.rotation.x = 0.25 * Math.sin(tempo / 1100);
+  desenhista.render(cena, camera);
+});
+</pre></div>
+  <p><b>👀 O que observar:</b> o aviso de baixo diz em que formato o seu navegador grava. Depois de 5 s o vídeo aparece no canto, em repetição, e é baixado.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Grave 10 segundos em vez de 5. Quais duas linhas precisam mudar?</li>
+      <li>Troque <code>6e6</code> por <code>5e5</code> (meio megabit). Compare o tamanho do arquivo e a nitidez.</li>
+      <li>Troque <code>captureStream(30)</code> por <code>captureStream(10)</code>. Como fica o movimento?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) <code>let falta = 5</code> e o texto “Gravar 5 s”. (2) O arquivo fica bem menor e a imagem fica borrada, “quadriculada”: menos informação por segundo. É a troca entre qualidade e tamanho, a mesma das chamadas de vídeo. (3) Fica “aos trancos”: 10 imagens por segundo é pouco para o olho ver movimento contínuo (lembra a Etapa 1: o cinema usa 24).</p>
+  </details>
+</div>
+<div class="pf-ideia"><b>💡 História real: o vídeo que só tinha 3 segundos.</b> Os vídeos gravados no celular pelo LABQUIM apareciam na galeria com só <b>3 segundos</b>, mesmo tendo sido gravados por um minuto. O motivo: o navegador grava o MP4 <b>em pedaços</b> (um a cada 3 s, mais ou menos), e muitas galerias, o WhatsApp e alguns editores só leem o primeiro pedaço. É como um livro cujo <b>sumário só lista o primeiro capítulo</b>. A solução foi o arquivo <code>mp4inteiro.js</code>: antes de baixar, ele <b>refaz o sumário</b> para o vídeo inteiro, sem recomprimir (imagem e som não mudam). O problema foi descoberto e o conserto foi conferido no celular do professor. Testar no aparelho real é parte de construir.</div>
+
+<div class="pf-passo">
+  <h4><span>3</span>O arquivo 3D: salvar o modelo e abrir de volta</h4>
+  <p>Um <b>exportador</b> (<code>GLTFExporter</code>) “embala” o objeto, com a forma, as cores e os materiais, num arquivo <b>.glb</b>. Para provar que a escultura cabe na caixa, abrimos o arquivo de volta com um <b>carregador</b> (<code>GLTFLoader</code>) e colocamos a cópia ao lado do original.</p>
+  <div class="pf-play"><pre class="pf-cod">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { GLTFExporter } from "three/addons/exporters/GLTFExporter.js";   // embala
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";         // desembala
+
+const cena = new THREE.Scene();
+cena.background = new THREE.Color("#d9e2ec");
+const camera = new THREE.PerspectiveCamera(40, innerWidth / innerHeight, 0.1, 200);
+camera.position.set(0, 10, 30);
+const desenhista = new THREE.WebGLRenderer({ antialias: true });
+desenhista.setSize(innerWidth, innerHeight);
+desenhista.toneMapping = THREE.NeutralToneMapping;
+document.body.appendChild(desenhista.domElement);
+const controle = new OrbitControls(camera, desenhista.domElement);
+controle.target.set(0, 4.5, 0);
+controle.enableDamping = true;
+cena.environment = new THREE.PMREMGenerator(desenhista).fromScene(new RoomEnvironment(), 0.04).texture;
+
+// --- o original: um béquer com líquido, num grupo ---
+const pontos = (lista) => lista.map(([r, y]) => new THREE.Vector2(r, y));
+const bequer = new THREE.Group();
+bequer.name = "bequer-250mL";
+const vidro = new THREE.Mesh(
+  new THREE.LatheGeometry(pontos([[0, 0], [3.1, 0], [3.4, 0.4], [3.4, 9], [3.6, 9.3], [3.2, 9.3], [3.2, 0.6], [0, 0.6]]), 72),
+  new THREE.MeshPhysicalMaterial({ color: "#dcecf2", transparent: true, opacity: 0.3, roughness: 0.05, side: THREE.DoubleSide, depthWrite: false })
+);
+const liquido = new THREE.Mesh(
+  new THREE.LatheGeometry(pontos([[0, 0.6], [3.19, 0.6], [3.19, 5], [0, 5]]), 72),
+  new THREE.MeshPhysicalMaterial({ color: "#19b3a2", transparent: true, opacity: 0.8, roughness: 0.04, depthWrite: false })
+);
+vidro.renderOrder = 2;
+liquido.renderOrder = 1;
+bequer.add(liquido, vidro);
+bequer.position.x = -6;
+cena.add(bequer);
+
+const info = document.createElement("div");
+info.style.cssText = "position:fixed;left:10px;bottom:10px;right:10px;font:700 13px system-ui;background:#fffd;padding:6px 9px;border-radius:8px";
+info.textContent = "À esquerda, o original. Toque em 💾 para salvar e abrir a cópia.";
+document.body.appendChild(info);
+
+const botao = document.createElement("button");
+botao.textContent = "💾 Salvar .glb";
+botao.style.cssText = "position:fixed;top:10px;left:10px;font:800 16px system-ui;padding:9px 14px;border:0;border-radius:10px;background:#16a34a;color:#fff";
+document.body.appendChild(botao);
+
+botao.onclick = async () => {
+  // 1) EMBALAR: o grupo vira os bytes de um arquivo .glb (binary: um arquivo só)
+  bequer.position.x = 0;                            // salva sem o deslocamento da tela
+  const dados = await new GLTFExporter().parseAsync(bequer, { binary: true });
+  bequer.position.x = -6;
+  const arquivo = new Blob([dados], { type: "model/gltf-binary" });
+
+  // 2) BAIXAR
+  const endereco = URL.createObjectURL(arquivo);
+  const link = document.createElement("a");
+  link.href = endereco;
+  link.download = "bequer-250mL.glb";
+  link.click();
+
+  // 3) DESEMBALAR o mesmo arquivo e pôr a cópia à direita
+  const copia = await new GLTFLoader().loadAsync(endereco);
+  copia.scene.position.x = 6;
+  cena.add(copia.scene);
+  info.textContent = "Arquivo de " + (arquivo.size / 1024).toFixed(1) + " KB. À direita, a cópia lida do arquivo: igual ao original.";
+};
+
+desenhista.setAnimationLoop(() => {
+  controle.update();
+  desenhista.render(cena, camera);
+});
+</pre></div>
+  <p><b>👀 O que observar:</b> a cópia da direita veio <b>do arquivo</b>, não do código: é a prova de que a vidraria inteira cabe num .glb de poucas dezenas de KB.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Abra o <code>bequer-250mL.glb</code> baixado no Visualizador 3D do Windows ou em <i>gltf-viewer.donmccurdy.com</i>. Ele aparece gigante ou pequeno? Por quê?</li>
+      <li>Corrija a escala: antes de embalar, escreva <code>bequer.scale.setScalar(0.01);</code> e, depois de embalar, <code>bequer.scale.setScalar(1);</code></li>
+      <li><b>Para a impressora 3D (Linha 2):</b> troque o exportador. No alto, acrescente <code>import { STLExporter } from "three/addons/exporters/STLExporter.js";</code> e troque a linha do <code>dados</code> por <code>const dados = new STLExporter().parse(vidro, { binary: true });</code>, o tipo por <code>"model/stl"</code> e o nome por <code>"bequer.stl"</code>. (A cópia da direita não vai abrir, porque o carregador é de .glb, e tudo bem.)</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Aparece <b>100 vezes maior</b> (9 metros de altura!): o glTF combina que 1 unidade = <b>1 metro</b>, e o nosso código usa centímetros. É por isso que o LABQUIM faz tudo em metros desde o começo: o béquer tem 0,09 de altura e aparece com 9 cm em qualquer programa e na RA. (3) O STL guarda só a forma, sem cor e sem transparência: é o que o programa da impressora 3D (o “fatiador”) precisa. Só exporte o vidro, porque o líquido não é uma peça para imprimir.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>4</span>Abrir um .glb de fora e acertar o tamanho</h4>
+  <p>Modelos baixados da internet, feitos no Blender ou digitalizados com o celular chegam <b>de qualquer tamanho</b> e em qualquer lugar do espaço. Antes de usar, é preciso <b>medir</b> o modelo com uma “caixa em volta” (<code>Box3</code>), <b>ajustar a altura</b> para o tamanho real e <b>apoiá-lo no chão</b>, no centro. É o que o botão ✨ Deixar mais real do LABQUIM faz quando o administrador envia um .glb.</p>
+  <div class="pf-play"><pre class="pf-cod">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+
+const cena = new THREE.Scene();
+cena.background = new THREE.Color("#d9e2ec");
+const camera = new THREE.PerspectiveCamera(40, innerWidth / innerHeight, 0.1, 500);
+camera.position.set(14, 14, 30);
+const desenhista = new THREE.WebGLRenderer({ antialias: true });
+desenhista.setSize(innerWidth, innerHeight);
+desenhista.toneMapping = THREE.NeutralToneMapping;
+document.body.appendChild(desenhista.domElement);
+const controle = new OrbitControls(camera, desenhista.domElement);
+controle.target.set(0, 5, 0);
+controle.enableDamping = true;
+cena.environment = new THREE.PMREMGenerator(desenhista).fromScene(new RoomEnvironment(), 0.04).texture;
+cena.add(new THREE.GridHelper(40, 40, "#8a96a8", "#b9c3cf"));   // chão quadriculado: 1 quadrado = 1 cm
+
+const ALTURA = 10;   // altura real desejada, em cm
+
+const info = document.createElement("div");
+info.style.cssText = "position:fixed;left:10px;bottom:10px;right:10px;font:700 13px system-ui;background:#fffd;padding:6px 9px;border-radius:8px";
+info.textContent = "Escolha um arquivo .glb (por exemplo, o do Passo 3).";
+document.body.appendChild(info);
+
+const entrada = document.createElement("input");
+entrada.type = "file";
+entrada.accept = ".glb";
+entrada.style.cssText = "position:fixed;top:10px;left:10px;font:700 14px system-ui;background:#fff;padding:6px;border-radius:8px;max-width:calc(100% - 20px)";
+document.body.appendChild(entrada);
+
+let atual = null;
+entrada.onchange = async () => {
+  const f = entrada.files[0];
+  if (!f) return;
+  try {
+    const gltf = await new GLTFLoader().parseAsync(await f.arrayBuffer(), "");
+    if (atual) cena.remove(atual);
+    atual = gltf.scene;
+
+    // 1) MEDIR: a menor caixa que cabe o modelo inteiro
+    const caixa = new THREE.Box3().setFromObject(atual);
+    const tam = caixa.getSize(new THREE.Vector3());
+
+    // 2) AJUSTAR A ALTURA: regra de três (altura desejada ÷ altura no arquivo)
+    const escala = ALTURA / (tam.y || 1);
+    atual.scale.setScalar(escala);
+
+    // 3) APOIAR NO CHÃO, NO CENTRO: mede de novo e empurra
+    caixa.setFromObject(atual);
+    const centro = caixa.getCenter(new THREE.Vector3());
+    atual.position.x -= centro.x;
+    atual.position.z -= centro.z;
+    atual.position.y -= caixa.min.y;
+    cena.add(atual);
+
+    info.textContent = "No arquivo: " + tam.x.toFixed(3) + " × " + tam.y.toFixed(3) + " × " + tam.z.toFixed(3)
+      + " · escala × " + escala.toFixed(2) + " · agora com " + ALTURA + " cm de altura, apoiado no chão.";
+  } catch (erro) {
+    info.textContent = "⚠️ Não consegui abrir: " + erro.message + " (é mesmo um .glb?)";
+  }
+};
+
+desenhista.setAnimationLoop(() => {
+  controle.update();
+  desenhista.render(cena, camera);
+});
+</pre></div>
+  <p><b>👀 O que observar:</b> escolha o .glb do Passo 3. A legenda mostra o tamanho que veio no arquivo e a escala usada; o modelo aparece com 10 cm, em pé no centro do chão quadriculado.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Mude <code>ALTURA</code> para <code>22.2</code> (a altura da câmara da balança) e abra o arquivo de novo.</li>
+      <li>Baixe um modelo gratuito de uma vidraria ou equipamento no Sketchfab (filtro “Downloadable”, formato glTF/GLB) e abra aqui. <b>Antes, leia a licença.</b></li>
+      <li>Para pensar: por que medir de novo (<code>caixa.setFromObject</code>) depois de mudar a escala?</li>
+    </ol>
+    <p><b>Respostas:</b> (3) Porque a caixa foi medida no tamanho antigo: depois de aumentar ou diminuir o modelo, o centro e o “pé” dele mudam de lugar. Medir, ajustar, medir de novo: o mesmo cuidado de quem pesa na balança e confere.</p>
+  </details>
+</div>
+
+<h3 id="e4-plataforma">4. Onde isso está no LABQUIM</h3>
+<table class="pf-tab"><thead><tr><th>O que você fez</th><th>Na plataforma</th><th>Arquivo</th></tr></thead><tbody>
+  <tr><td>Foto com marca</td><td>📸 Foto: junta a câmera (na RA) e o 3D numa imagem e carimba “LABQUIM · GEPTEC/IFAL” (ou uma faixa com o nome do material)</td><td><code>captura.js</code> (raiz)</td></tr>
+  <tr><td>Vídeo</td><td>⏺️ Gravar: até <b>3 minutos</b>, 30 imagens por segundo, MP4 (H.264) ou WebM como plano B, 6 megabits/s</td><td><code>captura.js</code></td></tr>
+  <tr><td>Vídeo inteiro no celular</td><td>Refaz o “sumário” do MP4 antes de baixar</td><td><code>mp4inteiro.js</code> (raiz)</td></tr>
+  <tr><td>Salvar o .glb</td><td>Estúdio 3D (salvar a cena) e GeoMol Quest (salvar a molécula)</td><td><code>3d/js/estudio.js</code>, <code>geometriamolecular/js/visor3d.js</code></td></tr>
+  <tr><td>Abrir um .glb de fora</td><td>✨ Deixar mais real: envio de .glb de até 25 MB, com prévia ao lado da foto, ajuste de altura e giro, autoria e volta ao original</td><td><code>js/atualizar3d.js</code></td></tr>
+  <tr><td>Arquivo para o iPhone</td><td>USDZ gerado na hora para o AR Quick Look (Etapa 5)</td><td><code>js/visor3d.js</code></td></tr>
+  <tr><td>Vidro que outros programas entendem</td><td><code>paraExportar</code>: troca a receita da borda (Etapa 2), que só existe no LABQUIM, por um vidro comum um pouco mais visível</td><td><code>js/base3d.js</code></td></tr>
+</tbody></table>
+<div class="pf-alerta"><b>Quem pode fotografar e gravar.</b> No LABQUIM, os botões 📸 e ⏺️ aparecem <b>só para o administrador</b>, e os arquivos são baixados no aparelho, sem passar pelo servidor. Dentro da RA com rastreamento e do visor de RV, o navegador <b>não deixa copiar a imagem</b> (proteção do próprio aparelho): ali vale o gravador de tela do celular.</div>
+
+<h4>Direitos e cuidados</h4>
+<table class="pf-tab"><thead><tr><th>Situação</th><th>Cuidado</th></tr></thead><tbody>
+  <tr><td>Modelo baixado da internet</td><td>Leia a licença. Em <b>CC BY</b>, cite o autor; em <b>CC BY-NC</b>, só uso não comercial; sem licença, não use. O LABQUIM guarda a autoria de cada modelo enviado.</td></tr>
+  <tr><td>Foto ou vídeo da RA com a câmera</td><td>Se aparecerem pessoas (sobretudo estudantes menores), é preciso <b>autorização de uso de imagem</b> (LGPD e ECA).</td></tr>
+  <tr><td>Equipamento de marca</td><td>Prefira o desenho genérico, sem logotipo (Etapa 3).</td></tr>
+</tbody></table>
+
+<h3 id="e4-erros">5. Deu errado? Os tropeços mais comuns</h3>
+<table class="pf-tab"><thead><tr><th>O que aparece</th><th>Causa provável</th><th>Como resolver</th></tr></thead><tbody>
+  <tr><td>Foto em branco ou preta</td><td>O desenhista apagou a imagem antes da cópia.</td><td><code>preserveDrawingBuffer: true</code>.</td></tr>
+  <tr><td>Nada é baixado no celular</td><td>O navegador bloqueou ou pediu permissão.</td><td>Aceite o download; no iPhone, o arquivo vai para o app Arquivos.</td></tr>
+  <tr><td>O vídeo tem só 3 segundos na galeria</td><td>MP4 gravado em pedaços.</td><td>Refazer o índice (como o <code>mp4inteiro.js</code>) ou abrir num editor de vídeo.</td></tr>
+  <tr><td>O vídeo não abre no celular</td><td>Foi gravado em WebM.</td><td>Use Chrome ou Edge atualizados (gravam MP4) ou converta o arquivo.</td></tr>
+  <tr><td>O .glb aparece gigante ou minúsculo</td><td>Unidades diferentes (cm × m).</td><td>Trabalhe em metros ou ajuste a escala antes de salvar.</td></tr>
+  <tr><td>O vidro perdeu o efeito de borda no .glb</td><td>A receita especial não existe no formato.</td><td>Troque por um vidro comum antes de salvar (<code>paraExportar</code>).</td></tr>
+</tbody></table>
+
+<h3 id="e4-teste">6. Teste rápido</h3>
+<div class="pf-quiz"><p class="pf-q">1. Qual destes continua sendo 3D, para girar em outro programa?</p>
+  <ol class="pf-ops"><li>A foto em PNG.</li><li>O vídeo em MP4.</li><li data-certa>O arquivo .glb.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>Foto e vídeo são “lembranças” planas, de um ponto de vista. O .glb é a escultura embalada: forma, cores e materiais.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">2. A foto do 3D saiu toda em branco. O que provavelmente faltou?</p>
+  <ol class="pf-ops"><li data-certa><code>preserveDrawingBuffer: true</code> no desenhista.</li><li>Luz na cena.</li><li>Internet para salvar.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>Sem essa opção, o desenhista apaga o quadro logo depois de mostrá-lo, e a cópia pega uma tela vazia. A luz não é o problema: o 3D aparecia normalmente na tela.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">3. Abrimos o .glb do béquer e ele apareceu com 9 metros de altura. Por quê?</p>
+  <ol class="pf-ops"><li>O arquivo foi corrompido.</li><li data-certa>O glTF entende 1 unidade como 1 metro, e o modelo foi feito em centímetros.</li><li>O programa sempre aumenta os modelos.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>9 unidades viraram 9 metros. Por isso o LABQUIM trabalha em metros desde a primeira linha: na RA, o béquer aparece na mesa com o tamanho de verdade.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">4. Que formato levar para a impressora 3D?</p>
+  <ol class="pf-ops"><li>PNG.</li><li data-certa>STL.</li><li>MP4.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>O STL guarda só a forma (as superfícies), que é o que o programa da impressora precisa para fatiar a peça em camadas. Ponte direta com a Linha 2 (Cultura Maker e Fabricação Digital).</p></details></div>
+
+<h3 id="e4-check">7. Eu consigo…</h3>
+<p>Marque o que você já domina. Fica salvo neste aparelho e aparece na barrinha do mapa.</p>
+<ul class="pf-check" data-id="e4">
+  <li>Explicar a diferença entre foto, vídeo e arquivo 3D (a fotografia e a escultura).</li>
+  <li>Tirar uma foto do 3D com uma marca no canto.</li>
+  <li>Explicar para que serve o <code>preserveDrawingBuffer</code>.</li>
+  <li>Gravar um vídeo do 3D e dizer em que formato meu navegador grava.</li>
+  <li>Contar a história do vídeo de 3 segundos e por que testar no aparelho real.</li>
+  <li>Salvar um modelo em .glb, abri-lo de volta e explicar a questão das unidades.</li>
+  <li>Exportar uma peça em STL para impressão 3D.</li>
+  <li>Abrir um .glb de fora, ajustar a altura e apoiá-lo no chão.</li>
+  <li>Orientar sobre licenças de modelos e autorização de uso de imagem.</li>
+</ul>
+
+<h3 id="e4-formacao">8. Leve para a sua formação</h3>
+<p><b>Oficina “Do 3D para o mundo”</b>, para professores e licenciandos que já fizeram as Etapas 1 a 3. Cada grupo sai com uma foto, um vídeo e um arquivo 3D de uma vidraria feita por ele, e, se houver impressora 3D, com a peça impressa.</p>
+<table class="pf-tab"><thead><tr><th>Tempo</th><th>Momento</th><th>O que os cursistas fazem</th></tr></thead><tbody>
+  <tr><td>0–10 min</td><td>Provocação</td><td>Discutem: <i>“Fiz uma vidraria 3D linda. Como mando para os meus alunos?”</i> Surgem foto, vídeo e “o próprio 3D”.</td></tr>
+  <tr><td>10–30 min</td><td>Foto</td><td>Passo 1 com a vidraria que fizeram na Etapa 1: escolhem o melhor ângulo, colocam a marca da escola e testam a foto em dobro de resolução.</td></tr>
+  <tr><td>30–50 min</td><td>Vídeo</td><td>Passo 2: gravam, enviam por WhatsApp para o próprio grupo e conferem se o vídeo abre inteiro no celular.</td></tr>
+  <tr><td>50–80 min</td><td>Arquivo 3D</td><td>Passos 3 e 4: salvam o .glb, abrem num visualizador, descobrem o problema das unidades e trocam arquivos entre os grupos.</td></tr>
+  <tr><td>80–105 min</td><td>Maker (opcional)</td><td>Exportam em STL e preparam a peça no fatiador (com impressora: imprimem uma vidraria pequena, em escala).</td></tr>
+  <tr><td>105–120 min</td><td>Ética e fechamento</td><td>Leem a licença de um modelo do Sketchfab, combinam regras de uso de imagem para a turma e fazem o teste rápido.</td></tr>
+</tbody></table>
+<div class="pf-2">
+  <div class="pf-box"><b>🧑‍🏫 Dicas de mediação</b><ul>
+    <li>Teste antes nos aparelhos da escola: o formato de vídeo muda de navegador para navegador.</li>
+    <li>Peça que cada grupo envie o vídeo pelo WhatsApp e abra no celular: o “3 segundos” vira conversa sobre testar no aparelho real.</li>
+    <li>Trocar .glb entre grupos mostra na prática que o arquivo é “o próprio 3D”.</li>
+    <li>Ligue a impressão 3D à Linha 2: do virtual ao físico.</li></ul></div>
+  <div class="pf-box"><b>♿ Para incluir todo mundo</b><ul>
+    <li>A peça impressa em 3D é um recurso <b>tátil</b>: uma vidraria que estudantes cegos podem explorar com as mãos.</li>
+    <li>Ao publicar fotos, escreva o <b>texto alternativo</b> (descrição da imagem).</li>
+    <li>Nos vídeos, acrescente legenda ou narração descritiva.</li>
+    <li>Prefira PNG com bom contraste para materiais impressos ampliados.</li></ul></div>
+</div>
+<div class="pf-box" style="margin-top:10px"><b>📊 Como avaliar</b><p>Produto: o grupo entrega foto com marca, vídeo que abre inteiro no celular e .glb no tamanho certo? Processo: o grupo explica a escolha de cada formato? Reflexão: cada cursista escreve como vai compartilhar um recurso 3D com a turma, respeitando licenças e imagem dos estudantes.</p></div>
+<div class="pf-fala">Um recurso só é educacional quando chega ao aluno. Saber exportar é o que tira o 3D do computador do professor e o leva para a sala.</div>
+
+<h3 id="e4-glossario">9. Glossário da etapa</h3>
+<dl class="pf-glos">
+  <dt>preserveDrawingBuffer</dt><dd>Opção que faz o desenhista guardar a última imagem, para ela poder ser copiada.</dd>
+  <dt>Blob</dt><dd>Um “pacote de bytes” na memória, que vira arquivo quando baixado.</dd>
+  <dt>PNG</dt><dd>Formato de imagem sem perda de qualidade.</dd>
+  <dt>captureStream</dt><dd>Transforma a tela de desenho num fluxo de imagens, como uma câmera.</dd>
+  <dt>MediaRecorder</dt><dd>O gravador do navegador: junta o fluxo de imagens num vídeo.</dd>
+  <dt>Taxa de bits</dt><dd>Quanta informação o vídeo guarda por segundo: mais bits, mais qualidade e arquivo maior.</dd>
+  <dt>MP4 fragmentado</dt><dd>Vídeo gravado em pedaços; alguns aparelhos só leem o primeiro.</dd>
+  <dt>glTF / GLB</dt><dd>Formato aberto de modelo 3D (o “JPEG do 3D”); o GLB é a versão em um arquivo só. 1 unidade = 1 metro.</dd>
+  <dt>Exportador / carregador</dt><dd>Quem embala o modelo num arquivo e quem desembala o arquivo de volta em modelo.</dd>
+  <dt>USDZ</dt><dd>Formato 3D da Apple, usado na RA do iPhone e do iPad.</dd>
+  <dt>STL</dt><dd>Formato só com a forma, usado na impressão 3D.</dd>
+  <dt>Box3</dt><dd>A “caixa em volta”: a menor caixa que contém o modelo; serve para medir e centralizar.</dd>
+  <dt>Licença CC</dt><dd>Creative Commons: regras de uso que o autor escolhe (citar, não comercial etc.).</dd>
+</dl>
+<p style="color:var(--pf-mut);font-weight:700;margin-top:14px">Próxima etapa (em breve): <b>📱 Realidade Aumentada</b>. Como o LABQUIM põe a vidraria na sua mesa, em tamanho real: pelo navegador, no Android e no iPhone, e com o cartão impresso.</p>

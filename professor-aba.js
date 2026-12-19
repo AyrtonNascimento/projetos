@@ -63,7 +63,7 @@
   .pf-fala{background:#e7f7f4;border-left:6px solid var(--pf-teal);border-radius:12px;padding:10px 14px;margin:10px 0;font-weight:700}
   .pf-fala::before{content:"🗣️ Diga assim na formação: ";color:#0b6b60;font-weight:900}
   .pf-alerta{background:#fdf1e7;border-left:6px solid #f47230;border-radius:12px;padding:10px 14px;margin:10px 0}
-  .pf-fig{margin:12px 0;text-align:center}.pf-fig svg{width:100%;max-width:760px;height:auto;background:#fbfcfe;border:1px solid var(--pf-line);border-radius:14px}
+  .pf-fig{margin:12px 0;text-align:center}.pf-fig svg{box-sizing:border-box;width:100%;max-width:760px;height:auto;background:#fbfcfe;border:1px solid var(--pf-line);border-radius:14px}
   .pf-fig figcaption{font-size:.82rem;color:var(--pf-mut);font-weight:700;margin-top:4px}
   .pf-tab{width:100%;border-collapse:collapse;font-size:.9rem;margin:8px 0}
   .pf-tab th,.pf-tab td{border-bottom:1px solid var(--pf-line);padding:7px 8px;text-align:left;vertical-align:top}
@@ -156,7 +156,7 @@ ${cod.replace(/<\/script/gi, "<\\/script")}
       function rodar(){
         tela.innerHTML = "";
         const f = document.createElement("iframe");
-        f.setAttribute("sandbox", "allow-scripts"); f.setAttribute("title", "Resultado do código");
+        f.setAttribute("sandbox", "allow-scripts allow-downloads"); f.setAttribute("title", "Resultado do código");
         f.srcdoc = paginaTeste(ta.value);
         tela.appendChild(f);
       }
