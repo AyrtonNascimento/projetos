@@ -1,6 +1,6 @@
 <?php
 /*
- * NUCLEO LAB · núcleo da API (tabelas, papéis, banco de questões, correção, XP e desafios).
+ * NÚCLEO LAB · núcleo da API (tabelas, papéis, banco de questões, correção, XP e desafios).
  * Usa o mesmo login e o mesmo MySQL dos jogos do GEPTEC (_base.php). Tabelas com prefixo nucleo_, criadas sozinhas.
  *
  * Papéis:  admin (usuarios.admin = 1) · professor (pedido aprovado pelo admin em nucleo_professores,
@@ -34,7 +34,7 @@ const NL_DESAFIOS = [
         'desc' => 'Conclua a trilha 5 e explore o simulador de fusão D–T.', 'trilhas' => [5], 'sims' => ['fusao-dt']],
     'engenheiro-da-usina' => ['ic' => '🏭', 'nome' => 'Engenheiro da usina', 'medalha' => 'Medalha Ciclo Termoelétrico', 'xp' => 200,
         'desc' => 'Conclua a trilha 6 e calcule o balanço em kWh na usina virtual.', 'trilhas' => [6], 'sims' => ['usina-nuclear-pwr']],
-    'mestre-da-energia-nuclear' => ['ic' => '🎓', 'nome' => 'Mestre da energia nuclear', 'medalha' => 'Certificado Mestre NUCLEO LAB', 'xp' => 500,
+    'mestre-da-energia-nuclear' => ['ic' => '🎓', 'nome' => 'Mestre da energia nuclear', 'medalha' => 'Certificado Mestre NÚCLEO LAB', 'xp' => 500,
         'desc' => 'Conclua as 8 trilhas e todos os outros desafios.', 'trilhas' => [1, 2, 3, 4, 5, 6, 7, 8], 'sims' => [], 'todos' => true],
 ];
 
@@ -284,9 +284,9 @@ function nlBancoJson(): array {
     static $b = null;
     if ($b !== null) return $b;
     $j = json_decode((string)@file_get_contents(__DIR__ . '/dados/nucleo_questoes.json'), true);
-    if (!is_array($j) || empty($j['questoes'])) erro(500, 'Banco de questões do NUCLEO LAB não encontrado no servidor.');
+    if (!is_array($j) || empty($j['questoes'])) erro(500, 'Banco de questões do NÚCLEO LAB não encontrado no servidor.');
     $j['porId'] = [];
-    foreach ($j['questoes'] as $q) { $q['autor'] = 'NUCLEO LAB'; $q['autor_id'] = null; $q['publicada'] = true; $j['porId'][$q['id']] = $q; }
+    foreach ($j['questoes'] as $q) { $q['autor'] = 'NÚCLEO LAB'; $q['autor_id'] = null; $q['publicada'] = true; $j['porId'][$q['id']] = $q; }
     return $b = $j;
 }
 function nlQuestaoDb(array $r, ?string $autorNome = null): array {
@@ -483,7 +483,7 @@ function nlValidarQuestao(array $in): array {
 /* "diag" (banco institucional) ou "a12" (de professor). */
 function nlAvaliacao(PDO $pdo, string $id): ?array {
     foreach (nlBancoJson()['avaliacoes'] ?? [] as $a) if ($a['id'] === $id)
-        return $a + ['autor_id' => null, 'turma_id' => null, 'tentativas' => 0, 'mostrar_gabarito' => true, 'publicada' => true, 'prazo' => null, 'autor' => 'NUCLEO LAB'];
+        return $a + ['autor_id' => null, 'turma_id' => null, 'tentativas' => 0, 'mostrar_gabarito' => true, 'publicada' => true, 'prazo' => null, 'autor' => 'NÚCLEO LAB'];
     if (!preg_match('/^a(\d{1,9})$/', $id, $m)) return null;
     $r = nlQ($pdo, 'SELECT a.*, u.nome autor_nome, t.nome turma_nome FROM nucleo_avaliacoes a JOIN usuarios u ON u.id = a.autor_id
                     LEFT JOIN nucleo_turmas t ON t.id = a.turma_id WHERE a.id = ?', [(int)$m[1]])[0] ?? null;

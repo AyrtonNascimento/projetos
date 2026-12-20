@@ -1,10 +1,10 @@
 /* =========================================================
-   NUCLEO LAB · avaliações: lista, aplicação (com cronômetro opcional) e resultado.
+   NÚCLEO LAB · avaliações: lista, aplicação (com cronômetro opcional) e resultado.
    A nota é calculada no servidor; o cronômetro conta do servidor (recarregar a página não zera).
    Tempo extra de 50% para quem marcou "mais tempo" no botão ♿.
    ========================================================= */
-import { $, $$, esc, api, num, tempoTxt, dataTxt, celebrar, msgErro, toast, confirmar, anunciar, legendaSom } from "./util.js";
-import { montarQuestao } from "./questoes.js";
+import { $, $$, esc, api, num, tempoTxt, dataTxt, celebrar, msgErro, toast, confirmar, anunciar, legendaSom } from "./util.js?v=20261220b";
+import { montarQuestao } from "./questoes.js?v=20261220b";
 
 export async function montar(el, ctx, args, nome){
   el.innerHTML = `<section class="painel"><p class="muted">Carregando…</p></section>`;
@@ -23,7 +23,7 @@ async function lista(el, ctx){
     <p class="muted">${esc(a.descricao || "")}</p>
     <p class="q-meta"><span class="selo cinza">${a.n} questões · ${num(a.pontos, 2)} pontos</span>
       <span class="selo cinza">${a.tempo_min ? `⏱️ ${a.tempo_min} min` : "sem limite de tempo"}</span>
-      ${a.turma ? `<span class="selo lar">Turma: ${esc(a.turma)}</span>` : `<span class="selo">NUCLEO LAB</span>`}
+      ${a.turma ? `<span class="selo lar">Turma: ${esc(a.turma)}</span>` : `<span class="selo">NÚCLEO LAB</span>`}
       ${a.prazo ? `<span class="selo cinza">até ${dataTxt(a.prazo)}</span>` : ""}
       ${a.feitas ? `<span class="selo ok">feita ${a.feitas}× · melhor ${a.melhor ?? "—"}%</span>` : ""}
       ${a.pendentes ? `<span class="selo cinza">${a.pendentes} aguardando correção</span>` : ""}</p>
@@ -32,7 +32,7 @@ async function lista(el, ctx){
   <section class="painel">
     <span class="selo">📝 Avaliações</span>
     <h1>Avaliações</h1>
-    <p class="muted">A avaliação diagnóstica do NUCLEO LAB está aberta para todos. As outras aparecem quando você entra na turma de um professor (use o código da turma no <a href="#/painel">seu painel</a>).</p>
+    <p class="muted">A avaliação diagnóstica do NÚCLEO LAB está aberta para todos. As outras aparecem quando você entra na turma de um professor (use o código da turma no <a href="#/painel">seu painel</a>).</p>
     <div class="grade duas">${avs.map(cartao).join("") || `<p class="vazio">Nenhuma avaliação disponível.</p>`}</div>
   </section>`;
   return {};
@@ -49,7 +49,7 @@ async function detalhe(el, ctx, id){
   el.innerHTML = `
   <section class="painel">
     <p><a href="#/avaliacoes">← Avaliações</a></p>
-    <span class="selo">📝 ${a.turma ? `Turma ${esc(a.turma)} · Prof. ${esc(a.autor)}` : "NUCLEO LAB"}</span>
+    <span class="selo">📝 ${a.turma ? `Turma ${esc(a.turma)} · Prof. ${esc(a.autor)}` : "NÚCLEO LAB"}</span>
     <h1>${esc(a.titulo)}</h1>
     <p>${esc(a.descricao || "")}</p>
     <div class="kpis">

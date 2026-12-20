@@ -8,7 +8,7 @@
  */
 if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === '_valida.php') { http_response_code(404); exit; }
 
-const VALIDA_VERSAO = 5;
+const VALIDA_VERSAO = 6;
 const V_ETAPAS = ['0', '1', '2', '3', '4a', '4b', '5'];
 const V_ETAPAS_EXTERNAS = ['2', '3', '4a', '4b'];          // só abrem com parecer do CEP
 const V_PUBLICOS = ['membro' => 'M', 'juiz' => 'J', 'professor' => 'P', 'estudante' => 'E', 'pesquisador' => 'R'];
@@ -34,7 +34,7 @@ const V_PRODUTOS = [
     ['geomol', 'GeoMol Quest', 'geometriamolecular', 'B', 'Realidade aumentada e virtual', '1,2,4', 'Geometria Molecular em 3D, RA e RV.', '🕶️'],
     ['dadospauling', 'Dados Pauling', 'dadospauling', 'B', 'Jogo digital', '1,4', 'Distribuição Eletrônica com dados.', '🎲'],
     ['farm', 'Farm Atômico', 'FarmAtomico', 'B', 'Plataforma educacional', '1,4', 'O Caminho da Aura.', '⚛️'],
-    ['nucleo', 'NUCLEO LAB', 'NucleoLab', 'B', 'Simulador', '1,3,4', 'Laboratório Virtual de Física e Química Nuclear.', '☢️'],
+    ['nucleo', 'NÚCLEO LAB', 'NucleoLab', 'B', 'Simulador', '1,3,4', 'Laboratório Virtual de Física e Química Nuclear.', '☢️'],
     ['probabilidade', 'Roleta da Probabilidade', 'roleta', 'B', 'Jogo digital', '1,4', 'Probabilidade e genética com roleta.', '🎰'],
     ['organica', 'OrganiLab 3D', 'organica', 'B', 'Realidade aumentada e virtual', '1,3,4', 'Funções oxigenadas, nitrogenadas, sulfuradas e mistas em 3D, RA e RV, com construtor de moléculas.', '🔗'],
 ];
@@ -131,7 +131,7 @@ const V_FICHAS = [
         'expectativas' => ['descrever a evolução dos modelos atômicos', 'relacionar cada modelo ao experimento que o originou ou derrubou', 'calcular prótons, nêutrons e elétrons de um átomo ou íon', 'explicar o teste de chama pelas transições eletrônicas'],
     ],
     'nucleo' => [
-        'descricao' => 'O NUCLEO LAB ensina física e química nuclear com 8 trilhas BNCC/ENEM, laboratórios de fusão D–T, fissão em cadeia, meia-vida e blindagem e uma usina nuclear PWR em 5 etapas, tudo em 3D, RA e RV. Questões em 7 formatos com justificativa, turmas, avaliações e medalhas.',
+        'descricao' => 'O NÚCLEO LAB ensina física e química nuclear com 8 trilhas BNCC/ENEM, laboratórios de fusão D–T, fissão em cadeia, meia-vida e blindagem e uma usina nuclear PWR em 5 etapas, tudo em 3D, RA e RV. Questões em 7 formatos com justificativa, turmas, avaliações e medalhas.',
         'area' => 'Física e Química',
         'conteudos' => 'Estrutura atômica e núcleo; isótopos e estabilidade; radioatividade (α, β, γ) e meia-vida; blindagem; fissão e reação em cadeia; fusão nuclear (D–T, tokamak); usinas nucleares PWR; aplicações (medicina, datação, indústria); impactos.',
         'objetivos' => "Explicar a estrutura do núcleo e calcular prótons e nêutrons a partir de Z e A.\nRelacionar isótopos e estabilidade nuclear.\nCalcular massa remanescente após meias-vidas e escolher blindagem para α, β e γ.\nExplicar fissão, reação em cadeia e fusão D–T.\nDescrever as etapas de uma usina PWR e o balanço de energia.\nAvaliar aplicações e impactos ambientais, sociais e tecnológicos.",
@@ -338,6 +338,12 @@ function garantirValida(PDO $pdo): void {
     if (($l = $st->fetch()) && $l['nome'] === 'Química Orgânica Interativa') {
         $ficha = str_replace(['A Química Orgânica Interativa', 'Química Orgânica Interativa'], ['O OrganiLab 3D', 'OrganiLab 3D'], (string)$l['ficha']);
         $pdo->prepare('UPDATE valida_produtos SET nome = ?, ficha = ? WHERE id = ?')->execute(['OrganiLab 3D', $ficha, 'organica']);
+    }
+    // nome sem acento (até 20/12/2026): corrige o nome e a ficha já gravados
+    $st->execute(['nucleo']);
+    if (($l = $st->fetch()) && str_contains($l['nome'] . $l['ficha'], 'NUCLEO LAB')) {
+        $pdo->prepare('UPDATE valida_produtos SET nome = ?, ficha = ? WHERE id = ?')
+            ->execute([str_replace('NUCLEO LAB', 'NÚCLEO LAB', $l['nome']), str_replace('NUCLEO LAB', 'NÚCLEO LAB', (string)$l['ficha']), 'nucleo']);
     }
     @touch($marca);
 }

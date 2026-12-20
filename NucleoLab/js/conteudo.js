@@ -1,5 +1,5 @@
 /* =========================================================
-   NUCLEO LAB · conteúdo pedagógico (8 trilhas BNCC/ENEM e glossário acessível)
+   NÚCLEO LAB · conteúdo pedagógico (8 trilhas BNCC/ENEM e glossário acessível)
    O XP de cada trilha e os desafios são definidos no servidor (api/_nucleo.php).
    ========================================================= */
 export const TRILHAS = [

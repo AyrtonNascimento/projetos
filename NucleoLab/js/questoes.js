@@ -1,9 +1,9 @@
 /* =========================================================
-   NUCLEO LAB · questões: desenha os 7 formatos, coleta a resposta e mostra a correção.
+   NÚCLEO LAB · questões: desenha os 7 formatos, coleta a resposta e mostra a correção.
    O gabarito nunca vem antes da resposta: quem corrige é o servidor.
    ========================================================= */
-import { $, $$, esc, rico, semTags, num, embaralhar, rndSemente, ler } from "./util.js";
-import { TRILHAS } from "./conteudo.js";
+import { $, $$, esc, rico, semTags, num, embaralhar, rndSemente, ler } from "./util.js?v=20261220b";
+import { TRILHAS } from "./conteudo.js?v=20261220b";
 
 export const TIPOS = {
   multipla: "Múltipla escolha", vf: "Verdadeiro ou falso", associacao: "Associação", ordenacao: "Ordenação",
@@ -21,7 +21,7 @@ export function metaHtml(q, extra = ""){
     ${q.trilha ? `<span class="selo cinza">Trilha ${q.trilha}</span>` : ""}
     ${q.assunto ? `<span class="selo cinza">${esc(q.assunto)}</span>` : ""}
     ${q.habilidade ? `<span class="selo cinza" title="Habilidade BNCC/ENEM">${esc(q.habilidade)}</span>` : ""}
-    ${q.autor && q.autor !== "NUCLEO LAB" ? `<span class="selo lar">Prof. ${esc(q.autor)}</span>` : ""}
+    ${q.autor && q.autor !== "NÚCLEO LAB" ? `<span class="selo lar">Prof. ${esc(q.autor)}</span>` : ""}
     ${extra}</div>`;
 }
 

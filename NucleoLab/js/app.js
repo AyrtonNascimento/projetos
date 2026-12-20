@@ -1,10 +1,10 @@
 /* =========================================================
-   NUCLEO LAB · aplicação (roteador, sessão, topo, início e sobre)
+   NÚCLEO LAB · aplicação (roteador, sessão, topo, início e sobre)
    ========================================================= */
-import { $, $$, esc, api, msgErro, num, pref, salvarPref, simples, semMovimento } from "./util.js";
-import { TRILHAS } from "./conteudo.js";
+import { $, $$, esc, api, msgErro, num, pref, salvarPref, simples, semMovimento } from "./util.js?v=20261220b";
+import { TRILHAS } from "./conteudo.js?v=20261220b";
 
-const V = "20261220a";
+const V = "20261220b";
 const main = $("#conteudo");
 const S = { pronto: false, perfil: null, nivel: null, papel: "estudante", pedidoProfessor: null, trilhas: [], simUsados: [], simuladores: {},
             desafios: [], turmas: [], avaliacoes: [], respostas: { total: 0, certas: 0 }, niveis: [] };
@@ -48,7 +48,7 @@ document.addEventListener("nl:xp", e => {
   const antes = S.nivel && S.nivel.n;
   S.perfil.xp = e.detail.xp; if (e.detail.nivel) S.nivel = e.detail.nivel;
   atualizarTopo();
-  if (antes && S.nivel.n > antes) import("./util.js").then(u => u.toast(`🎉 Você subiu para o nível <b>${esc(S.nivel.nome)}</b>!`, "conquista", 6000));
+  if (antes && S.nivel.n > antes) import("./util.js?v=20261220b").then(u => u.toast(`🎉 Você subiu para o nível <b>${esc(S.nivel.nome)}</b>!`, "conquista", 6000));
 });
 function botaoSimples(){
   const b = $("#btSimples");
@@ -91,7 +91,7 @@ async function rotear(){
     const r = await mod.montar(main, ctx, partes.slice(1).map(decodeURIComponent), nome);
     if (minha !== seq) { if (r && r.desmontar) r.desmontar(); return; }
     atual = r || null;
-    const h = main.querySelector("h1"); document.title = (h ? h.textContent.trim() + " · " : "") + "NUCLEO LAB";
+    const h = main.querySelector("h1"); document.title = (h ? h.textContent.trim() + " · " : "") + "NÚCLEO LAB";
     if (sessionStorage.getItem("nl_primeiro")) main.focus({ preventScroll: true }); else sessionStorage.setItem("nl_primeiro", "1");
     window.scrollTo(0, 0);
   } catch (e) {
@@ -109,12 +109,12 @@ function montarInicio(el){
     const nome = p ? String(p.nome || "").split(" ")[0] : "";
     const feitas = S.trilhas.length;
     const prox = TRILHAS.find(t => !ctx.trilhaFeita(t.n)) || TRILHAS[0];
-    const pend = (S.avaliacoes || []).filter(a => a.autor !== "NUCLEO LAB" && !a.feitas);
+    const pend = (S.avaliacoes || []).filter(a => a.autor !== "NÚCLEO LAB" && !a.feitas);
     el.innerHTML = `
     <section class="heroi">
       <div>
         <span class="selo">⚛️ Física e Química Nuclear · Ensino Médio · BNCC e ENEM</span>
-        <h1><span>NUCLEO LAB</span></h1>
+        <h1><span>NÚCLEO LAB</span></h1>
         <p class="slogan">${simples() ? "Aprenda como funciona o núcleo do átomo, a radioatividade e as usinas nucleares, com simuladores e 3D." :
           "Laboratório virtual para investigar o núcleo atômico, a radioatividade, a fissão, a fusão e a geração de energia, com rigor científico e acessibilidade."}</p>
         <p>${nome ? `Olá, <b>${esc(nome)}</b>! ` : ""}${feitas ? `Você já concluiu <b>${feitas} de 8</b> trilhas. Continue pela trilha ${prox.n}: <b>${esc(prox.titulo)}</b>.` : "Comece pela trilha 1 e avance no seu ritmo. Cada trilha concluída vale XP."}</p>
@@ -143,7 +143,7 @@ function montarInicio(el){
     <section class="painel">
       <h2>Ciência com responsabilidade</h2>
       <p>${simples() ? "Aqui você aprende a diferença entre radiação, calor e eletricidade, e entre usar a energia nuclear para o bem (saúde, energia) e os riscos das armas nucleares." :
-        "O NUCLEO LAB distingue com cuidado radioatividade, geração de calor e geração de eletricidade, e trata os usos pacíficos da tecnologia nuclear (saúde, agricultura, indústria, energia) junto com o contexto histórico e humanitário das armas nucleares."}</p>
+        "O NÚCLEO LAB distingue com cuidado radioatividade, geração de calor e geração de eletricidade, e trata os usos pacíficos da tecnologia nuclear (saúde, agricultura, indústria, energia) junto com o contexto histórico e humanitário das armas nucleares."}</p>
       ${ctx.ehProfessor() ? `<p class="btns"><a class="btn lar" href="#/professor">🧑‍🏫 Painel do professor: turmas, questões e avaliações</a></p>` :
         `<p class="dica">É professor(a)? Em <a href="#/painel">Meu painel</a> você pede o perfil de professor para criar turmas, questões e avaliações.</p>`}
     </section>`;
@@ -168,8 +168,8 @@ function svgAtomo(){
 function montarSobre(el){
   el.innerHTML = `
   <section class="painel">
-    <h1>Sobre o NUCLEO LAB</h1>
-    <p>O NUCLEO LAB é um laboratório virtual de física e química nuclear para o Ensino Médio, alinhado à BNCC (competência específica 1 e 3 de Ciências da Natureza) e às matrizes do ENEM.
+    <h1>Sobre o NÚCLEO LAB</h1>
+    <p>O NÚCLEO LAB é um laboratório virtual de física e química nuclear para o Ensino Médio, alinhado à BNCC (competência específica 1 e 3 de Ciências da Natureza) e às matrizes do ENEM.
       Foi desenvolvido no <b>GEPTEC</b> (Grupo de Estudos e Pesquisas em Tecnologia, Educação e Ciência) do <b>IFAL Campus Batalha</b>.</p>
     <h2>Linhas de Pesquisa</h2>
     <ul class="lista">

@@ -1,10 +1,10 @@
 /* =========================================================
-   NUCLEO LAB · praticar: banco de questões com correção imediata e justificativa.
+   NÚCLEO LAB · praticar: banco de questões com correção imediata e justificativa.
    XP só no primeiro acerto de cada questão (refazer serve para estudar, não para farmar pontos).
    ========================================================= */
-import { $, $$, esc, api, celebrar, msgErro, simples, toast } from "./util.js";
-import { montarQuestao, TIPOS, DIFICULDADES } from "./questoes.js";
-import { TRILHAS } from "./conteudo.js";
+import { $, $$, esc, api, celebrar, msgErro, simples, toast } from "./util.js?v=20261220b";
+import { montarQuestao, TIPOS, DIFICULDADES } from "./questoes.js?v=20261220b";
+import { TRILHAS } from "./conteudo.js?v=20261220b";
 
 const F = { trilha: "", tipo: "", dif: "", situacao: "" };
 

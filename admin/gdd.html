@@ -246,13 +246,13 @@ function graficosFixos() {
   if (window.Chart) { Chart.defaults.font.family = "'Nunito','Segoe UI',sans-serif"; Chart.defaults.font.weight = 700; Chart.defaults.color = "#5f6b7a"; }
   desenhar("loc", { type: "doughnut", data: { labels: ["JavaScript", "JSON (dados)", "HTML", "PHP", "CSS"], datasets: [{ data: [17977, 14569, 12544, 7189, 1509], backgroundColor: COR.slice(0, 5).map(tex), borderColor: "#fff", borderWidth: 2 }] },
     options: { plugins: { legend: { position: "bottom" }, tooltip: { callbacks: { label: (c) => ` ${c.label}: ${c.raw.toLocaleString("pt-BR")} linhas` } } } } }, "Linhas por linguagem");
-  desenhar("tabelas", barrasH(["GEPTEC Publicações", "Farm Atômico", "NUCLEO LAB", "Comuns (conta, site…)", "OrganiLab 3D", "GeoMol Quest", "GEPTEC Valida", "Aura Orgânica", "LABQUIM"], [21, 21, 14, 12, 11, 10, 10, 6, 4], COR.concat("#3E7C74"), "Tabelas"), "Tabelas do banco por módulo (109)");
-  const jogos = ["Roleta Pauling", "LABQUIM", "Aura Orgânica", "GeoMol Quest", "Dados Pauling", "Farm Atômico", "NUCLEO LAB", "Roleta Prob.", "OrganiLab 3D"];
+  desenhar("tabelas", barrasH(["GEPTEC Publicações", "Farm Atômico", "NÚCLEO LAB", "Comuns (conta, site…)", "OrganiLab 3D", "GeoMol Quest", "GEPTEC Valida", "Aura Orgânica", "LABQUIM"], [21, 21, 14, 12, 11, 10, 10, 6, 4], COR.concat("#3E7C74"), "Tabelas"), "Tabelas do banco por módulo (109)");
+  const jogos = ["Roleta Pauling", "LABQUIM", "Aura Orgânica", "GeoMol Quest", "Dados Pauling", "Farm Atômico", "NÚCLEO LAB", "Roleta Prob.", "OrganiLab 3D"];
   desenhar("recursos", barrasH(jogos, [6, 7, 8, 11, 6, 11, 10, 5, 8], COR.concat(COR).slice(0, 9), "Recursos"), "Recursos por jogo (contagem da matriz acima)");
   desenhar("ludico", { type: "radar", data: { labels: ["Sorte", "Estratégia", "Cooperação", "Competição", "Exploração", "Narrativa", "Imersão 3D"],
     datasets: [
       ["Roleta Pauling", [2, 2, 1, 1, 1, 0, 0]], ["Aura Orgânica", [0, 2, 3, 3, 1, 1, 1]], ["GeoMol Quest", [0, 2, 1, 1, 3, 1, 3]],
-      ["Dados Pauling", [3, 2, 3, 2, 1, 0, 0]], ["Farm Atômico", [0, 2, 2, 2, 2, 3, 3]], ["NUCLEO LAB", [0, 2, 1, 1, 3, 2, 3]], ["OrganiLab 3D", [0, 2, 0, 0, 3, 0, 3]]
+      ["Dados Pauling", [3, 2, 3, 2, 1, 0, 0]], ["Farm Atômico", [0, 2, 2, 2, 2, 3, 3]], ["NÚCLEO LAB", [0, 2, 1, 1, 3, 2, 3]], ["OrganiLab 3D", [0, 2, 0, 0, 3, 0, 3]]
     ].map(([l, d], i) => ({ label: l, data: d, borderColor: COR[i], backgroundColor: COR[i] + "22", borderWidth: 2, pointRadius: 3,
       borderDash: window.GEPTEC_GRAF ? GEPTEC_GRAF.TRACOS[i % 6] : [], pointStyle: window.GEPTEC_GRAF ? GEPTEC_GRAF.MARCADORES[i % 6] : "circle" })) },
     options: { scales: { r: { min: 0, max: 3, ticks: { stepSize: 1, backdropColor: "transparent" } } }, plugins: { legend: { position: "bottom", labels: { usePointStyle: true } } } } }, "Perfil lúdico estimado (0 a 3)");
@@ -287,7 +287,7 @@ async function graficosVivos() {
 
 /* ---------- qual GDD ---------- */
 const GDDS = [["geral", "📘 Geral – Ecossistema GEPTEC"], ["roleta", "🎡 Roleta Pauling"], ["labquim", "⚗️ LABQUIM"], ["auraorganica", "🧪 Aura Orgânica"],
-  ["geomol", "🕶️ GeoMol Quest"], ["dadospauling", "🎲 Dados Pauling"], ["farm", "⚛️ Farm Atômico"], ["nucleo", "☢️ NUCLEO LAB"], ["probabilidade", "🎰 Roleta da Probabilidade"], ["organica", "🔗 OrganiLab 3D"]];
+  ["geomol", "🕶️ GeoMol Quest"], ["dadospauling", "🎲 Dados Pauling"], ["farm", "⚛️ Farm Atômico"], ["nucleo", "☢️ NÚCLEO LAB"], ["probabilidade", "🎰 Roleta da Probabilidade"], ["organica", "🔗 OrganiLab 3D"]];
 let P = new URLSearchParams(location.search).get("p") || "geral";
 if (!GDDS.some(([k]) => k === P)) P = "geral";
 const nomeGdd = () => (GDDS.find(([k]) => k === P) || GDDS[0])[1].replace(/^\S+\s/, "");

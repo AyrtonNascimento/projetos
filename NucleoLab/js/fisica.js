@@ -1,5 +1,5 @@
 /* =========================================================
-   NUCLEO LAB · cálculos físicos dos simuladores (aproximações didáticas, com as hipóteses na tela)
+   NÚCLEO LAB · cálculos físicos dos simuladores (aproximações didáticas, com as hipóteses na tela)
    ========================================================= */
 export const MEV_J = 1.602176634e-13;      // 1 MeV em joules
 export const KWH_J = 3.6e6;                // 1 kWh em joules

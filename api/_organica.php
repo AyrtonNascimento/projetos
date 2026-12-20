@@ -4,7 +4,7 @@
  * Incluído por api/organica.php e api/organica-sala.php, depois do _base.php. Não é acessado diretamente.
  *
  * Papéis:      admin (usuarios.admin = 1) · professor (pedido aprovado pelo admin; vale também a aprovação do GeoMol,
- *              do Farm ou do NUCLEO LAB) · estudante (os demais)
+ *              do Farm ou do NÚCLEO LAB) · estudante (os demais)
  * Privacidade: o professor só vê estudantes das SUAS turmas e de quem participou das SUAS salas. Do progresso, recebe
  *              passos, acertos e datas; o texto das reflexões nunca sai da conta do estudante.
  */

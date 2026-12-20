@@ -1,8 +1,8 @@
 /* =========================================================
-   NUCLEO LAB · trilhas pedagógicas (8 trilhas BNCC/ENEM)
+   NÚCLEO LAB · trilhas pedagógicas (8 trilhas BNCC/ENEM)
    ========================================================= */
-import { $, $$, esc, api, msgErro, celebrar, simples, ler, anunciar, toast } from "./util.js";
-import { TRILHAS } from "./conteudo.js";
+import { $, $$, esc, api, msgErro, celebrar, simples, ler, anunciar, toast } from "./util.js?v=20261220b";
+import { TRILHAS } from "./conteudo.js?v=20261220b";
 
 export async function montar(el, ctx, args){
   let n = Math.min(8, Math.max(1, parseInt(args[0], 10) || 1));

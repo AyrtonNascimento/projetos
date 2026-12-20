@@ -1,6 +1,6 @@
 {
   "versao": 1,
-  "nota": "Banco institucional do NUCLEO LAB. Fica em api/dados/ (bloqueado ao navegador): a API entrega as questões sem gabarito e corrige no servidor.",
+  "nota": "Banco institucional do NÚCLEO LAB. Fica em api/dados/ (bloqueado ao navegador): a API entrega as questões sem gabarito e corrige no servidor.",
   "questoes": [
     {
       "id": "n01", "trilha": 1, "tipo": "multipla", "dificuldade": "basico",

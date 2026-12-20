@@ -1,6 +1,6 @@
 <?php
 /*
- * NUCLEO LAB · API (login obrigatório, o mesmo dos jogos do GEPTEC). Tabelas criadas sozinhas por _nucleo.php.
+ * NÚCLEO LAB · API (login obrigatório, o mesmo dos jogos do GEPTEC). Tabelas criadas sozinhas por _nucleo.php.
  *
  * Estudante
  *   GET  ?acao=eu                       → XP, nível, papel, trilhas concluídas, desafios, turmas, avaliações, simuladores ativos

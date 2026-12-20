@@ -1,5 +1,5 @@
 /* =========================================================
-   NUCLEO LAB · motor 3D (Three.js r170), o mesmo do Farm Atômico com as cores do NUCLEO LAB
+   NÚCLEO LAB · motor 3D (Three.js r170), o mesmo do Farm Atômico com as cores do NÚCLEO LAB
    Palco 3D com iluminação física (PBR + ambiente refletido), brilhos, rótulos e
    modos imersivos, sempre identificados na tela:
      RA  · WebXR com rastreamento (Android/Chrome) · AR Quick Look (iPhone/iPad) · câmera sobreposta (qualquer celular)
@@ -9,11 +9,11 @@
 import * as THREE from "three";
 import { OrbitControls } from "../lib/three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "../lib/three/addons/environments/RoomEnvironment.js";
-import { $, esc, toast, msgErro, semMovimento } from "./util.js";
+import { $, esc, toast, msgErro, semMovimento } from "./util.js?v=20261220b";
 import { barraCaptura } from "../../captura.js?v=5";
 
 /* 📸 Foto e ⏺️ Gravar (horizontal ou vertical) no 3D, na RA e na RV: só administrador, arquivo salvo no aparelho */
-const MARCA_CAP = "NUCLEO LAB · GEPTEC/IFAL";
+const MARCA_CAP = "NÚCLEO LAB · GEPTEC/IFAL";
 const arquivoCap = (titulo, modo) => `nucleolab-${titulo.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}-${modo}`;
 
 export { THREE };

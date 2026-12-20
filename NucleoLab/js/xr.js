@@ -1,9 +1,9 @@
 /* =========================================================
-   NUCLEO LAB · visor 3D, Realidade Aumentada e Realidade Virtual
+   NÚCLEO LAB · visor 3D, Realidade Aumentada e Realidade Virtual
    Cenas: átomo (núcleo + eletrosfera), fusão D–T, fissão do U-235 e usina PWR.
    Sem WebGL, cada cena tem descrição em texto e o laboratório 2D correspondente.
    ========================================================= */
-import { $, $$, esc, api, celebrar, ler, simples } from "./util.js";
+import { $, $$, esc, api, celebrar, ler, simples } from "./util.js?v=20261220b";
 import * as F from "./fisica.js";
 
 const CENAS = [

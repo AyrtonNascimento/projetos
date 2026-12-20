@@ -16,7 +16,7 @@
     vidrariasequipamentos: { p: "labquim", nome: "LABQUIM", sub: "Laboratório Virtual de Vidrarias e Equipamentos", emoji: "⚗️", cor: "#00a884", cor2: "#0d6e8c" },
     geometriamolecular: { p: "geomol", nome: "GeoMol Quest", sub: "Geometria Molecular em 3D, RA e RV", emoji: "🕶️", cor: "#f47230", cor2: "#7c3aed" },
     farmatomico: { p: "farm", nome: "Farm Atômico", sub: "O Caminho da Aura", emoji: "⚛️", cor: "#16a34a", cor2: "#0f4c81" },
-    nucleolab: { p: "nucleo", nome: "NUCLEO LAB", sub: "Laboratório Virtual de Física e Química Nuclear", emoji: "☢️", cor: "#7c3aed", cor2: "#0f766e" },
+    nucleolab: { p: "nucleo", nome: "NÚCLEO LAB", sub: "Laboratório Virtual de Física e Química Nuclear", emoji: "☢️", cor: "#7c3aed", cor2: "#0f766e" },
     auraorganica: { p: "auraorganica", nome: "Aura Orgânica", sub: "Duelo de Funções Oxigenadas", emoji: "🧪", cor: "#e09200", cor2: "#c2410c" },
     dadospauling: { p: "dadospauling", nome: "Dados Pauling", sub: "Distribuição Eletrônica com dados", emoji: "🎲", cor: "#257de0", cor2: "#0891b2" },
     diagramadelinuspauling: { p: "roleta", nome: "Roleta Pauling", sub: "Diagrama de Linus Pauling", emoji: "🎡", cor: "#0ea5e9", cor2: "#4338ca" },

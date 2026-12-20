@@ -10,7 +10,7 @@
  */
 if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === '_publicacoes.php') { http_response_code(404); exit; }
 
-const PUB_VERSAO = 1;                                    // somar 1 ao mudar tabelas ou a carga inicial
+const PUB_VERSAO = 2;                                    // somar 1 ao mudar tabelas ou a carga inicial
 const PUB_CRIACAO_GRUPO = '2026-12-07';                  // antes disso é "produção de integrante anterior ao grupo"
 const PUB_LINHAS = [1 => 'Tecnologias Educacionais e Jogos', 2 => 'Cultura Maker e Fabricação Digital', 3 => 'Experimentação Científica e Tecnológica',
     4 => 'Recursos Didáticos e Inovação Pedagógica', 5 => 'Tecnologias Aplicadas às Ciências Agrárias, Agroindustriais e Veterinárias'];
@@ -153,6 +153,13 @@ function garantirPublicacoes(PDO $pdo): void {
     if (!is_file($marca)) {
         require_once __DIR__ . '/_pub_semente.php';
         pubSemear($pdo);
+        // nome sem acento (até 20/12/2026): corrige a ficha já gravada do NÚCLEO LAB
+        foreach (pubTodos('SELECT id, titulo, resumo, descricao, dados FROM pub_itens WHERE valida_id = ?', ['nucleo']) as $l) {
+            $n = array_map(fn($t) => str_replace('NUCLEO LAB', 'NÚCLEO LAB', (string)$t), $l);
+            if ($n['titulo'] . $n['resumo'] . $n['descricao'] . $n['dados'] !== $l['titulo'] . $l['resumo'] . $l['descricao'] . $l['dados'])
+                pubFaz('UPDATE pub_itens SET titulo = ?, resumo = ?, descricao = ?, dados = ? WHERE id = ?', [$n['titulo'], $n['resumo'], $n['descricao'], $n['dados'], $l['id']]);
+        }
+        cacheApagar('pub_catalogo');
         @touch($marca);
     }
     if ($trava) { flock($trava, LOCK_UN); fclose($trava); }

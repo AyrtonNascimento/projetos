@@ -1,8 +1,8 @@
 /* =========================================================
-   NUCLEO LAB · glossário nuclear acessível (linguagem simples, leitura em voz alta, apoio em Libras)
+   NÚCLEO LAB · glossário nuclear acessível (linguagem simples, leitura em voz alta, apoio em Libras)
    ========================================================= */
-import { $, $$, esc, simples, ler, pararLeitura, anunciar, toast } from "./util.js";
-import { GLOSSARIO, CATEGORIAS } from "./conteudo.js";
+import { $, $$, esc, simples, ler, pararLeitura, anunciar, toast } from "./util.js?v=20261220b";
+import { GLOSSARIO, CATEGORIAS } from "./conteudo.js?v=20261220b";
 
 const norm = s => String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 

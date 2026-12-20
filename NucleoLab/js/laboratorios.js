@@ -1,10 +1,10 @@
 /* =========================================================
-   NUCLEO LAB · laboratórios virtuais
+   NÚCLEO LAB · laboratórios virtuais
    01 Fusão D–T · 02 Fissão e reação em cadeia · 03 Radioatividade, meia-vida e blindagem · 04 Usina nuclear (PWR)
    Cada simulador tem controles acessíveis, resultados em texto (lidos pelo leitor de tela) e animação
    que para com "menos movimento" (botão ♿).
    ========================================================= */
-import { $, $$, esc, api, num, cient, simples, semMovimento, celebrar, prepararCanvas, ler, legendaSom } from "./util.js";
+import { $, $$, esc, api, num, cient, simples, semMovimento, celebrar, prepararCanvas, ler, legendaSom } from "./util.js?v=20261220b";
 import * as F from "./fisica.js";
 
 const SIMS = [
@@ -25,7 +25,7 @@ export async function montar(el, ctx, args){
   el.innerHTML = `
   <section class="painel">
     <span class="selo">🔬 Laboratórios virtuais · Linha 3: experimentação científica</span>
-    <h1>Laboratórios do NUCLEO LAB</h1>
+    <h1>Laboratórios do NÚCLEO LAB</h1>
     <p class="muted">${simples() ? "Mexa nos controles e veja o que acontece. Os números mudam na hora." : "Modifique os parâmetros, observe o comportamento do sistema e compare com as previsões teóricas. As hipóteses de cada modelo estão indicadas."}</p>
     <nav class="abas-sim" aria-label="Escolha o laboratório">
       ${SIMS.map(s => `<a class="btn ${s.id === atual.id ? "pri" : ""}" href="#/laboratorios/${s.id}" ${s.id === atual.id ? 'aria-current="page"' : ""}>${s.ic} ${s.nome}</a>`).join("")}

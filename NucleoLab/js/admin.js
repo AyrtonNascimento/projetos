@@ -1,7 +1,7 @@
 /* =========================================================
-   NUCLEO LAB · administração: pedidos de professor, simuladores, números e auditoria.
+   NÚCLEO LAB · administração: pedidos de professor, simuladores, números e auditoria.
    ========================================================= */
-import { $, $$, esc, api, num, dataTxt, msgErro, toast } from "./util.js";
+import { $, $$, esc, api, num, dataTxt, msgErro, toast } from "./util.js?v=20261220b";
 
 export async function montar(el, ctx){
   el.innerHTML = `<section class="painel"><p class="muted">Carregando…</p></section>`;
@@ -14,8 +14,8 @@ export async function montar(el, ctx){
   el.innerHTML = `
   <section class="painel">
     <span class="selo lar">🛡️ Administração</span>
-    <h1>Administração do NUCLEO LAB</h1>
-    <p class="btns"><a class="btn" href="../admin/gdd.html?p=nucleo">📘 GDD do NUCLEO LAB</a> <a class="btn" href="../admin/gdd.html">📘 GDD geral</a> <a class="btn" href="../admin/">📊 Painel geral</a></p>
+    <h1>Administração do NÚCLEO LAB</h1>
+    <p class="btns"><a class="btn" href="../admin/gdd.html?p=nucleo">📘 GDD do NÚCLEO LAB</a> <a class="btn" href="../admin/gdd.html">📘 GDD geral</a> <a class="btn" href="../admin/">📊 Painel geral</a></p>
     <div class="kpis">
       <div class="kpi cian"><span>Estudantes com perfil</span><b>${num(N.estudantes)}</b></div>
       <div class="kpi"><span>Turmas</span><b>${num(N.turmas)}</b></div>

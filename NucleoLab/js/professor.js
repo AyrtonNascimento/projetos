@@ -1,14 +1,14 @@
 /* =========================================================
-   NUCLEO LAB · painel do professor
+   NÚCLEO LAB · painel do professor
    #/professor                         visão geral (turmas, questões, avaliações)
    #/professor/turma/ID                alunos, dificuldades e ajustes de acessibilidade (nunca o tipo de deficiência)
    #/professor/questao/nova|ID         construtor de questões (7 formatos) com pré-visualização
    #/professor/avaliacao/nova|ID       montagem de avaliação a partir do banco
    #/professor/resultados/ID           notas, desempenho por questão e correção das discursivas
    ========================================================= */
-import { $, $$, esc, rico, semTags, api, num, dataTxt, tempoTxt, barras, baixar, msgErro, toast, confirmar } from "./util.js";
-import { montarQuestao, TIPOS, DIFICULDADES } from "./questoes.js";
-import { TRILHAS } from "./conteudo.js";
+import { $, $$, esc, rico, semTags, api, num, dataTxt, tempoTxt, barras, baixar, msgErro, toast, confirmar } from "./util.js?v=20261220b";
+import { montarQuestao, TIPOS, DIFICULDADES } from "./questoes.js?v=20261220b";
+import { TRILHAS } from "./conteudo.js?v=20261220b";
 
 const AJUSTES = { fonte: "texto maior", contraste: "alto contraste", brilho: "menos brilho", cores: "cores com símbolos", movimento: "sem animações", leitura: "fonte de fácil leitura",
   voz: "leitura em voz alta", libras: "Libras (VLibras)", legendas: "legendas dos sons", alvos: "botões maiores", foco: "foco do teclado visível", tempo: "mais tempo (+50%)" };
@@ -65,7 +65,7 @@ async function visao(el, ctx){
   <section class="painel">
     <div class="cab"><h2>❓ Banco de questões</h2><a class="btn pri" href="#/professor/questao/nova">＋ Nova questão</a></div>
     <div class="form-grade">
-      <label class="campo"><span>Mostrar</span><select id="bOrig"><option value="minhas">Minhas questões</option><option value="inst">Banco institucional (NUCLEO LAB)</option></select></label>
+      <label class="campo"><span>Mostrar</span><select id="bOrig"><option value="minhas">Minhas questões</option><option value="inst">Banco institucional (NÚCLEO LAB)</option></select></label>
       <label class="campo"><span>Formato</span><select id="bTipo"><option value="">Todos</option>${Object.entries(TIPOS).map(([k, v]) => `<option value="${k}">${v}</option>`).join("")}</select></label>
       <label class="campo"><span>Buscar</span><input id="bBusca" type="search" placeholder="assunto ou enunciado"></label>
     </div>
@@ -95,7 +95,7 @@ async function visao(el, ctx){
 }
 /* pré-visualização com a correção (o professor vê o gabarito) */
 async function verQuestao(q){
-  const { dialogo } = await import("./util.js");
+  const { dialogo } = await import("./util.js?v=20261220b");
   await dialogo({ titulo: `Questão ${esc(q.id)}`, largo: true, html: `<div id="dlgQ"></div>`, aoAbrir: ov => {
     const ui = montarQuestao($("#dlgQ", ov), q);
     ui.corrigir({ gabarito: q.gabarito, justificativa: q.justificativa, distratores: q.distratores, esperado: q.esperado }, { resposta: null, correta: undefined });
@@ -104,7 +104,7 @@ async function verQuestao(q){
   } });
 }
 async function editarTurma(t, depois){
-  const { dialogo } = await import("./util.js");
+  const { dialogo } = await import("./util.js?v=20261220b");
   const v = await dialogo({ titulo: t ? "Editar turma" : "Nova turma", html: `
     <label class="campo"><span>Nome da turma</span><input id="tNome" maxlength="80" value="${esc(t ? t.nome : "")}" placeholder="Ex.: 2º ano A · Física 2026"></label>
     <label class="campo"><span>Descrição (opcional)</span><input id="tDesc" maxlength="300" value="${esc(t ? t.descricao || "" : "")}"></label>
@@ -143,7 +143,7 @@ async function turma(el, ctx, id){
   </section>`;
   const url = new URL("./", location.href).href;
   $("#tCopiar", el).onclick = async () => {
-    const txt = `Entre na turma "${t.nome}" no NUCLEO LAB: abra ${url}, entre com sua conta, vá em "Meu painel" e digite o código ${t.codigo}.`;
+    const txt = `Entre na turma "${t.nome}" no NÚCLEO LAB: abra ${url}, entre com sua conta, vá em "Meu painel" e digite o código ${t.codigo}.`;
     try { await navigator.clipboard.writeText(txt); toast("Convite copiado.", "ok"); } catch (e) { toast(esc(txt), "info", 12000); }
   };
   $("#tEditar", el).onclick = () => editarTurma(t, () => turma(el, ctx, id));
@@ -377,7 +377,7 @@ async function construtorAvaliacao(el, ctx, id){
   function desenharBanco(){
     const tr = $("#aTr", el).value, tp = $("#aTp", el).value, bu = $("#aBusca", el).value.trim().toLowerCase();
     const qs = banco.filter(q => !sel.some(x => x.q === q.id) && (!tr || String(q.trilha) === tr) && (!tp || q.tipo === tp) && (!bu || (q.assunto + " " + semTags(q.enunciado)).toLowerCase().includes(bu)));
-    $("#aBanco", el).innerHTML = qs.slice(0, 80).map(q => `<div class="q-linha"><span class="selo ${q.autor === "NUCLEO LAB" ? "" : "lar"}">${esc(q.id)}</span><p><b>${esc(q.assunto)}</b> · ${esc(TIPOS[q.tipo])} · ${esc(DIFICULDADES[q.dificuldade] || "")}<br><small class="fraco">${esc(semTags(q.enunciado).slice(0, 140))}…</small></p><button type="button" class="btn peq pri" data-add="${esc(q.id)}">＋ Incluir</button></div>`).join("") || `<p class="vazio">Nenhuma questão disponível com esses filtros.</p>`;
+    $("#aBanco", el).innerHTML = qs.slice(0, 80).map(q => `<div class="q-linha"><span class="selo ${q.autor === "NÚCLEO LAB" ? "" : "lar"}">${esc(q.id)}</span><p><b>${esc(q.assunto)}</b> · ${esc(TIPOS[q.tipo])} · ${esc(DIFICULDADES[q.dificuldade] || "")}<br><small class="fraco">${esc(semTags(q.enunciado).slice(0, 140))}…</small></p><button type="button" class="btn peq pri" data-add="${esc(q.id)}">＋ Incluir</button></div>`).join("") || `<p class="vazio">Nenhuma questão disponível com esses filtros.</p>`;
   }
   $("#aSel", el).addEventListener("click", e => {
     const b = e.target.closest("button"); if (!b) return;

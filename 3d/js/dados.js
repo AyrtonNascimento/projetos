@@ -1,5 +1,5 @@
 /* Estúdio 3D · projetos que podem receber cenas e lista de substâncias (aspecto à temperatura ambiente; soluções aquosas) */
-export const PROJETOS = [["labquim", "⚗️ LABQUIM", "vidrariasequipamentos"], ["geomol", "🕶️ GeoMol Quest", "geometriamolecular"], ["farm", "💊 Farm Atômico", "FarmAtomico"], ["nucleo", "☢️ NUCLEO LAB", "NucleoLab"],
+export const PROJETOS = [["labquim", "⚗️ LABQUIM", "vidrariasequipamentos"], ["geomol", "🕶️ GeoMol Quest", "geometriamolecular"], ["farm", "💊 Farm Atômico", "FarmAtomico"], ["nucleo", "☢️ NÚCLEO LAB", "NucleoLab"],
   ["auraorganica", "🌿 Aura Orgânica", "auraorganica"], ["dadospauling", "🎲 Dados de Pauling", "dadospauling"], ["roleta", "🎡 Roleta Pauling", "diagramadelinuspauling"], ["probabilidade", "🎯 Roleta da Probabilidade", "roleta"], ["organica", "🔗 OrganiLab 3D", "organica"]];
 const sol = (nome, cor) => ({ nome, grupo: "Soluções e líquidos", o: { t: "peca", id: "bequer", op: { cor, nivel: 0.55 } }, cor });
 const sub = (grupo, nome, forma, cor, mais = {}) => ({ nome, grupo, o: { t: "subst", forma, cor, ...mais }, cor });

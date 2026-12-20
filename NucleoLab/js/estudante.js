@@ -1,8 +1,8 @@
 /* =========================================================
-   NUCLEO LAB · meu painel: XP, nível, trilhas, desafios e medalhas, desempenho por tema, turmas e pedido de professor.
+   NÚCLEO LAB · meu painel: XP, nível, trilhas, desafios e medalhas, desempenho por tema, turmas e pedido de professor.
    ========================================================= */
-import { $, $$, esc, api, num, dataTxt, barras, msgErro, toast, confirmar, dialogo } from "./util.js";
-import { TRILHAS } from "./conteudo.js";
+import { $, $$, esc, api, num, dataTxt, barras, msgErro, toast, confirmar, dialogo } from "./util.js?v=20261220b";
+import { TRILHAS } from "./conteudo.js?v=20261220b";
 
 export async function montar(el, ctx){
   el.innerHTML = `<section class="painel"><p class="muted">Carregando seu painel…</p></section>`;

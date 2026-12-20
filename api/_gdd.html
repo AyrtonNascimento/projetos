@@ -13,7 +13,7 @@
   <h1>Ecossistema GEPTEC de Jogos e Laboratórios Virtuais para o Ensino de Ciências</h1>
   <p class="capa-sub">Site do grupo, 9 jogos e laboratórios digitais, camada comum de conta, acessibilidade e autoavaliação, área do administrador e infraestrutura</p>
   <div class="capa-meta">
-    <div><b>Versão</b>1.42</div><div><b>Data</b>20/12/2026</div><div><b>Responsável</b>Coordenação do GEPTEC (líder do grupo)</div><div><b>Acesso</b>Restrito ao administrador</div>
+    <div><b>Versão</b>1.43</div><div><b>Data</b>20/12/2026</div><div><b>Responsável</b>Coordenação do GEPTEC (líder do grupo)</div><div><b>Acesso</b>Restrito ao administrador</div>
   </div>
   <div class="selos-g"><span class="lp l1">Linha 1 – Tecnologias Educacionais e Jogos</span><span class="lp l2">Linha 2 – Cultura Maker e Fabricação Digital</span><span class="lp l3">Linha 3 – Experimentação Científica e Tecnológica</span><span class="lp l4">Linha 4 – Recursos Didáticos e Inovação Pedagógica</span></div>
   <p class="nota">Este documento descreve o que está implementado no código em 11/12/2026. Quando algo é proposta ou estimativa de design, isso está escrito no próprio trecho.</p>
@@ -43,15 +43,16 @@
     <tr><td>1.3</td><td>16/12/2026</td><td><b>Painel de edição por projeto</b> (<code>&lt;projeto&gt;/editar.html</code>, só administrador), começando pelo LABQUIM. Base comum: <code>editor-projeto.js</code> monta sozinho as abas <b>Textos</b> (trechos marcados com <code>data-tx</code>, com **negrito** e _itálico_) e <b>Botões</b> (marcados com <code>data-bt</code>: ativo, desativado ou oculto), e cada projeto acrescenta as suas abas (no LABQUIM: Materiais, Bancadas, Dicas de segurança). As edições ficam em <code>api/projeto-conteudo.php?p=&lt;projeto&gt;</code> (tabela <code>site_conteudo</code>, chave <code>proj-&lt;projeto&gt;</code>) e a página do jogo as aplica com <code>projeto-conteudo.js</code>. O chip do administrador ganhou o botão “✏️ Editar” nos projetos que já têm o painel.</td></tr>
     <tr><td>1.4</td><td>16/12/2026</td><td>Painel de edição do <b>GeoMol</b> (<code>geometriamolecular/editar.html</code>): questões da Arena, textos das moléculas, textos e botões. A base comum passou a aceitar partes desenhadas com JavaScript: <code>projeto-conteudo.js</code> reaplica as edições no que aparece depois na página e <code>editor-projeto.js</code> recebe a lista desses textos e botões.</td></tr>
     <tr><td>1.5</td><td>16/12/2026</td><td>Painel de edição do <b>Farm Atômico</b> (<code>FarmAtomico/editar.html</code>): atalhos para o que o painel do professor já edita no banco (questões, materiais, atividades, turmas, fórum, aprovações), textos e botões.</td></tr>
-    <tr><td>1.6</td><td>16/12/2026</td><td>Cada projeto ganhou páginas próprias de <b>Acessos</b> (<code>&lt;projeto&gt;/acessos.html</code>: números ao vivo só daquele projeto, por dia, por página e por dia da semana, via <code>api/visitas.php?projeto=</code>) e <b>Contato</b> (<code>&lt;projeto&gt;/contato.html</code>, com os canais cadastrados na nova aba “📇 Contato” do painel de edição). Os links Acessos e Contato dos jogos deixaram de abrir as páginas do GEPTEC, que ficam exclusivas do grupo. Base comum: <code>projeto-paginas.js</code>. Painel de edição (aba Contato) também para NUCLEO LAB, Aura Orgânica, Dados Pauling, Roleta Pauling e Roleta da Probabilidade.</td></tr>
-    <tr><td>1.7</td><td>16/12/2026</td><td>Regras e Autoavaliação na barra de abas de cada jogo (LABQUIM, GeoMol, Farm, NUCLEO LAB, Dados Pauling). Contra o erro “Banco de dados indisponível” com turmas nas salas ao vivo: salas atualizam a cada 2,5 s (10 s em segundo plano) com espera crescente quando o servidor falha; o contador de acessos manda sinal a cada 2 min e pausa 10 min se o banco cair; a mensagem de erro passa a mostrar o código do MySQL (ex.: 1040, 1203, 1226) para identificar o limite da hospedagem.</td></tr>
+    <tr><td>1.6</td><td>16/12/2026</td><td>Cada projeto ganhou páginas próprias de <b>Acessos</b> (<code>&lt;projeto&gt;/acessos.html</code>: números ao vivo só daquele projeto, por dia, por página e por dia da semana, via <code>api/visitas.php?projeto=</code>) e <b>Contato</b> (<code>&lt;projeto&gt;/contato.html</code>, com os canais cadastrados na nova aba “📇 Contato” do painel de edição). Os links Acessos e Contato dos jogos deixaram de abrir as páginas do GEPTEC, que ficam exclusivas do grupo. Base comum: <code>projeto-paginas.js</code>. Painel de edição (aba Contato) também para NÚCLEO LAB, Aura Orgânica, Dados Pauling, Roleta Pauling e Roleta da Probabilidade.</td></tr>
+    <tr><td>1.7</td><td>16/12/2026</td><td>Regras e Autoavaliação na barra de abas de cada jogo (LABQUIM, GeoMol, Farm, NÚCLEO LAB, Dados Pauling). Contra o erro “Banco de dados indisponível” com turmas nas salas ao vivo: salas atualizam a cada 2,5 s (10 s em segundo plano) com espera crescente quando o servidor falha; o contador de acessos manda sinal a cada 2 min e pausa 10 min se o banco cair; a mensagem de erro passa a mostrar o código do MySQL (ex.: 1040, 1203, 1226) para identificar o limite da hospedagem.</td></tr>
     <tr><td>1.8</td><td>16/12/2026</td><td>Erro 1226 (limite de conexões ao MySQL por hora da hospedagem) com turmas nas salas ao vivo: as quatro salas (GeoMol, LABQUIM, Aura, Farm) respondem “nada mudou” <b>sem abrir o banco</b>, lendo a versão da sala num arquivo temporário (<code>api/_sala_rapida.php</code>); toda gravação invalida o arquivo, e cada participante ainda passa pelo banco a cada 15 s (5 s no Farm, por causa da presença; o professor do Farm sempre vai ao banco).</td></tr>
     <tr><td>1.9</td><td>16/12/2026</td><td>O formulário da página <b>Contato</b> de cada projeto envia a mensagem pelo servidor (<code>api/projeto-contato.php</code>) para o mesmo e-mail e no mesmo formato da autoavaliação, com campo opcional de e-mail para resposta; sem login e sem banco de dados, com campo-isca contra robôs e no máximo 5 mensagens por hora por endereço. O WhatsApp continua como opção quando cadastrado.</td></tr>
     <tr><td>1.10</td><td>16/12/2026</td><td>Módulos compartilhados <code>captura.js</code> (foto e vídeo das vistas 3D, RA e RV, só administrador, salvos no aparelho) e <code>zip.js</code> (baixar vários arquivos num ZIP), usados pelo LABQUIM e pelo GeoMol Quest.</td></tr>
     <tr><td>1.11</td><td>16/12/2026</td><td>Erro 1226, causa principal corrigida: a cada resposta de um aluno, <b>todos</b> os participantes da sala abriam o banco. Agora <code>api/_sala_rapida.php</code> guarda os dados da sala num arquivo temporário fora do site e só um pedido por mudança vai ao MySQL. Também: conexão persistente em <code>api/_base.php</code> e no APROVAÊ; contador de acessos com fila em arquivo (grava em lote, no máximo 1 vez por minuto); fotos e textos editáveis com cópia em arquivo (a última cópia vale se o banco cair); progresso dos alunos enviado em intervalos maiores; painel do administrador atualiza a cada 30 s. O erro passa a dizer qual limite estourou, e <code>api/saude.php</code> mostra quantas conexões novas, reaproveitadas e recusadas houve por hora (só números).</td></tr>
     <tr><td>1.12</td><td>16/12/2026</td><td><b>GEPTEC Valida</b> (Linhas 1 e 4): página central <code>geptec/validacao.html</code> e aba <b>Validação dos Produtos Educacionais</b> no LABQUIM, projeto piloto. Coletas com formulários, parecer ético obrigatório, estatística no navegador, E-GameFlow e ZIF, relatórios, divulgação e evidências. Os outros projetos entram depois, pela lista <code>V_LIBERADOS</code> em <code>api/_valida.php</code>. Detalhes na seção 12.</td></tr>
-    <tr><td>1.13</td><td>16/12/2026</td><td><b>GEPTEC Valida nos outros sete projetos</b> (Roleta Pauling, Aura Orgânica, GeoMol Quest, Dados Pauling, Farm Atômico, NUCLEO LAB e Roleta da Probabilidade): aba própria, dados separados e ficha técnica inicial tirada do GDD de cada um. Projeto novo que usa <code>auth.js</code> ganha a aba e o registro sozinho. Aviso no construtor quando o produto não é de Química e o instrumento fala de Química.</td></tr>
-    <tr><td>1.42</td><td>20/12/2026</td><td><b>Foto e vídeo do 3D, da RA e da RV em todos os projetos</b> (Linhas 1, 3 e 4). No módulo comum <code>captura.js</code>, só para o administrador: ⏺️ Gravar pergunta o formato a cada vídeo, <b>horizontal</b> (1920 × 1080) ou <b>vertical</b> (1080 × 1920), e desenha a cena nesse tamanho. Os botões passam a existir também no NUCLEO LAB, no Farm Atômico, na janela 3D da Aura Orgânica, na ficha do LABQUIM e na comparação do GeoMol Quest. O editor do Estúdio 3D já oferecia os dois formatos. Nas sessões WebXR e no AR Quick Look vale o gravador de tela do aparelho.</td></tr>
+    <tr><td>1.13</td><td>16/12/2026</td><td><b>GEPTEC Valida nos outros sete projetos</b> (Roleta Pauling, Aura Orgânica, GeoMol Quest, Dados Pauling, Farm Atômico, NÚCLEO LAB e Roleta da Probabilidade): aba própria, dados separados e ficha técnica inicial tirada do GDD de cada um. Projeto novo que usa <code>auth.js</code> ganha a aba e o registro sozinho. Aviso no construtor quando o produto não é de Química e o instrumento fala de Química.</td></tr>
+    <tr><td>1.43</td><td>20/12/2026</td><td><b>NÚCLEO LAB com acento</b> (Linhas 1, 3 e 4). Nome corrigido no site, na plataforma, nos painéis, no GEPTEC Valida, nas Publicações e nos GDDs. As autoavaliações gravadas com o nome antigo continuam nos relatórios.</td></tr>
+    <tr><td>1.42</td><td>20/12/2026</td><td><b>Foto e vídeo do 3D, da RA e da RV em todos os projetos</b> (Linhas 1, 3 e 4). No módulo comum <code>captura.js</code>, só para o administrador: ⏺️ Gravar pergunta o formato a cada vídeo, <b>horizontal</b> (1920 × 1080) ou <b>vertical</b> (1080 × 1920), e desenha a cena nesse tamanho. Os botões passam a existir também no NÚCLEO LAB, no Farm Atômico, na janela 3D da Aura Orgânica, na ficha do LABQUIM e na comparação do GeoMol Quest. O editor do Estúdio 3D já oferecia os dois formatos. Nas sessões WebXR e no AR Quick Look vale o gravador de tela do aparelho.</td></tr>
     <tr><td>1.41</td><td>19/12/2026</td><td><b>Chip do administrador</b> (<code>auth.js</code>): o projeto passa a ser reconhecido também quando o endereço termina em barra (por exemplo, <code>…/vidrariasequipamentos/</code>, sem <code>index.html</code>). Antes, nesses endereços, o botão ✏️ Editar não aparecia e 📊 Painel e 📘 GDD abriam a versão geral em vez da do projeto. Versão do script trocada para <code>auth.js?v=16</code> em todas as páginas.</td></tr>
     <tr><td>1.40</td><td>17/12/2026</td><td><b>OrganiLab 3D 1.13</b> (Linhas 1, 3 e 4). Foto, gravação e atalhos para RA e RV em todos os visores 3D; as 112 estruturas das unidades ganham 3D e podem ser vistas em RA e RV.</td></tr>
     <tr><td>1.39</td><td>17/12/2026</td><td><b>OrganiLab 3D 1.12</b> (Linhas 1, 3 e 4). Blocos das unidades mais ilustrados e inclusivos: linha do tempo com retratos e química, cartões com moléculas em 2D e 3D, questões com leitura em voz alta e galeria 3D; correção do Destacar funções e das estruturas pequenas sem H.</td></tr>
@@ -116,7 +117,7 @@
     <tr><td>Sala de aula com projetor</td><td>O professor projeta e os grupos respondem em voz alta ou com cartões; o professor marca a letra de cada grupo.</td><td>LABQUIM (Quiz na lousa), Dados Pauling (Modo Professor), Roleta Pauling</td></tr>
     <tr><td>Sala ao vivo, cada aluno no celular</td><td>O host cria a sala, mostra código de 6 caracteres e QR Code; os alunos entram, escolhem o grupo e respondem no aparelho. Atualização a cada ~1,5 s.</td><td>Aura Orgânica, LABQUIM, GeoMol Quest, Farm Atômico (Arena)</td></tr>
     <tr><td>Estudo individual</td><td>Treino, revisão, desafio diário, simulados, laboratórios e trilhas, com XP e progresso salvo.</td><td>Todos</td></tr>
-    <tr><td>Laboratório e prática (RA/RV)</td><td>Modelo 3D sobre a mesa (RA), óculos de papelão/VR Box (RV), cartões impressos com QR Code.</td><td>GeoMol Quest, OrganiLab 3D, Farm Atômico, NUCLEO LAB; Aura Orgânica tem 3D</td></tr>
+    <tr><td>Laboratório e prática (RA/RV)</td><td>Modelo 3D sobre a mesa (RA), óculos de papelão/VR Box (RV), cartões impressos com QR Code.</td><td>GeoMol Quest, OrganiLab 3D, Farm Atômico, NÚCLEO LAB; Aura Orgânica tem 3D</td></tr>
   </tbody></table>
   <h3>Plataformas e requisitos mínimos</h3>
   <ul>
@@ -148,7 +149,7 @@
     <li><b>Conta GEPTEC.</b> Carregar <code>../acessibilidade.js</code> e depois <code>../auth.js</code>; não criar cadastro próprio.</li>
     <li><b>Faixa institucional</b> com IFAL + GEPTEC e os selos das Linhas de Pesquisa do jogo (via <code>geptec-kit.js</code>).</li>
     <li><b>Regras antes de jogar</b> (janela de regras com “Entendi”) e <b>autoavaliação</b> no fim.</li>
-    <li><b>O gabarito fica no servidor</b> quando há pontuação que vale nota (NUCLEO LAB, Farm, salas).</li>
+    <li><b>O gabarito fica no servidor</b> quando há pontuação que vale nota (NÚCLEO LAB, Farm, salas).</li>
     <li><b>Acessível por padrão</b>: respeitar <code>GEPTEC_A11Y</code> (fator de tempo, legendas, voz, movimento reduzido).</li>
     <li><b>Gráficos acessíveis</b>: usar <code>../graficos.js</code> (texturas, traços e marcadores, não só cor).</li>
     <li><b>Linhas de Pesquisa sempre visíveis</b> no próprio jogo e registradas no site.</li>
@@ -165,7 +166,7 @@
       <rect x="20" y="190" width="250" height="150" rx="14" class="bx r"/><text x="145" y="218" text-anchor="middle" class="tb">🛡️ Área do administrador</text>
       <text x="145" y="242" text-anchor="middle" class="ts">admin/ (painel ao vivo)</text><text x="145" y="262" text-anchor="middle" class="ts">geptec/editar.html (editor)</text><text x="145" y="282" text-anchor="middle" class="ts">auraorganica/analise.html</text><text x="145" y="302" text-anchor="middle" class="ts">admin/gdd.html (este GDD)</text><text x="145" y="322" text-anchor="middle" class="ts">aprovações dentro dos jogos</text>
       <rect x="330" y="20" width="300" height="320" rx="14" class="bx g"/><text x="480" y="48" text-anchor="middle" class="tb">🎮 Jogos e laboratórios</text>
-      <text x="480" y="78" text-anchor="middle" class="ts">🎡 Roleta Pauling</text><text x="480" y="104" text-anchor="middle" class="ts">⚗️ LABQUIM</text><text x="480" y="130" text-anchor="middle" class="ts">🧪 Aura Orgânica</text><text x="480" y="156" text-anchor="middle" class="ts">🕶️ GeoMol Quest</text><text x="480" y="182" text-anchor="middle" class="ts">🎲 Dados Pauling</text><text x="480" y="208" text-anchor="middle" class="ts">⚛️ Farm Atômico</text><text x="480" y="234" text-anchor="middle" class="ts">☢️ NUCLEO LAB</text><text x="480" y="260" text-anchor="middle" class="ts">🎰 Roleta da Probabilidade</text><text x="480" y="282" text-anchor="middle" class="ts">🔗 OrganiLab 3D</text>
+      <text x="480" y="78" text-anchor="middle" class="ts">🎡 Roleta Pauling</text><text x="480" y="104" text-anchor="middle" class="ts">⚗️ LABQUIM</text><text x="480" y="130" text-anchor="middle" class="ts">🧪 Aura Orgânica</text><text x="480" y="156" text-anchor="middle" class="ts">🕶️ GeoMol Quest</text><text x="480" y="182" text-anchor="middle" class="ts">🎲 Dados Pauling</text><text x="480" y="208" text-anchor="middle" class="ts">⚛️ Farm Atômico</text><text x="480" y="234" text-anchor="middle" class="ts">☢️ NÚCLEO LAB</text><text x="480" y="260" text-anchor="middle" class="ts">🎰 Roleta da Probabilidade</text><text x="480" y="282" text-anchor="middle" class="ts">🔗 OrganiLab 3D</text>
       <text x="480" y="318" text-anchor="middle" class="ts">HTML + CSS + JavaScript no navegador</text>
       <rect x="690" y="20" width="250" height="320" rx="14" class="bx y"/><text x="815" y="48" text-anchor="middle" class="tb">🧩 Camada comum</text>
       <text x="815" y="80" text-anchor="middle" class="ts">auth.js – conta e login</text><text x="815" y="106" text-anchor="middle" class="ts">acessibilidade.js – ♿</text><text x="815" y="132" text-anchor="middle" class="ts">geptec-kit.js – faixa,</text><text x="815" y="150" text-anchor="middle" class="ts">regras e autoavaliação</text><text x="815" y="176" text-anchor="middle" class="ts">contador.js – acessos</text><text x="815" y="202" text-anchor="middle" class="ts">compartilhar.js – redes</text><text x="815" y="228" text-anchor="middle" class="ts">graficos.js – Chart.js</text><text x="815" y="246" text-anchor="middle" class="ts">acessível</text>
@@ -238,7 +239,7 @@
     <figcaption>Figura 4 – Da resposta do aluno ao aviso no painel do administrador.</figcaption>
   </figure>
   <h3>Por que não React, Supabase ou Node em produção?</h3>
-  <p>Algumas especificações originais (por exemplo, a do NUCLEO LAB, feita no Gemini, e a do GeoMol) pediam React, TypeScript e Supabase. O GEPTEC <b>reconstruiu tudo na infraestrutura própria</b>: a hospedagem não roda Node, e o grupo quis <b>uma só conta</b> para todos os jogos, com os dados de alunos (inclusive menores de idade) num banco sob controle do grupo. Os originais ficam guardados em pastas <code>originais/</code>, bloqueadas ao público.</p>
+  <p>Algumas especificações originais (por exemplo, a do NÚCLEO LAB, feita no Gemini, e a do GeoMol) pediam React, TypeScript e Supabase. O GEPTEC <b>reconstruiu tudo na infraestrutura própria</b>: a hospedagem não roda Node, e o grupo quis <b>uma só conta</b> para todos os jogos, com os dados de alunos (inclusive menores de idade) num banco sob controle do grupo. Os originais ficam guardados em pastas <code>originais/</code>, bloqueadas ao público.</p>
 </section>
 
 <!-- ===================================================== 7 -->
@@ -269,7 +270,7 @@
   <table class="t"><thead><tr><th>Biblioteca / plugin</th><th>Versão</th><th>Licença</th><th>Onde</th><th>Para que serve</th></tr></thead><tbody>
     <tr><td><b>Chart.js</b></td><td>4.4.4</td><td>MIT</td><td>Site, painel admin, análise Aura, GeoMol, Farm</td><td>Gráficos de barras, linhas, rosca, radar, dispersão, área polar</td></tr>
     <tr><td><b>wordcloud2.js</b></td><td>1.2.2</td><td>MIT</td><td>Painel admin</td><td>Nuvens de palavras das respostas abertas da autoavaliação</td></tr>
-    <tr><td><b>Three.js</b> (+ addons, ex.: exportador USDZ, controles)</td><td>r170</td><td>MIT</td><td>GeoMol (o OrganiLab 3D usa a mesma cópia), Farm, NUCLEO LAB (cópia local)</td><td>Cenas 3D, moléculas, átomos, usina nuclear, RA e RV</td></tr>
+    <tr><td><b>Three.js</b> (+ addons, ex.: exportador USDZ, controles)</td><td>r170</td><td>MIT</td><td>GeoMol (o OrganiLab 3D usa a mesma cópia), Farm, NÚCLEO LAB (cópia local)</td><td>Cenas 3D, moléculas, átomos, usina nuclear, RA e RV</td></tr>
     <tr><td><b>OpenChemLib JS</b></td><td>9.26.0</td><td>BSD-3</td><td>OrganiLab 3D (cópia local)</td><td>Forma 3D das moléculas (campo de força MMFF94) e identificação de estruturas iguais no construtor</td></tr>
     <tr><td><b>3Dmol.js</b></td><td>2.5.5</td><td>BSD</td><td>Aura Orgânica</td><td>“Ver em 3D”: moléculas orgânicas giráveis</td></tr>
     <tr><td><b>qrcode-generator</b></td><td>2.0.4</td><td>MIT</td><td>GeoMol, Farm</td><td>QR Code das salas e dos cartões de RA</td></tr>
@@ -305,7 +306,7 @@
   <table class="t"><thead><tr><th>Ferramenta</th><th>Tipo</th><th>Uso no projeto</th></tr></thead><tbody>
     <tr><td>Visual Studio Code</td><td>Editor de código</td><td>Edição de todos os arquivos</td></tr>
     <tr><td>Claude Code (extensão do VS Code, Anthropic)</td><td>Assistente de programação com IA</td><td>Escrita, revisão e teste de código, documentação (inclui este GDD)</td></tr>
-    <tr><td>Google Gemini</td><td>IA generativa</td><td>Especificações iniciais (ex.: NUCLEO LAB) e uma imagem ilustrativa do LABQUIM; o código final foi refeito na infraestrutura do GEPTEC</td></tr>
+    <tr><td>Google Gemini</td><td>IA generativa</td><td>Especificações iniciais (ex.: NÚCLEO LAB) e uma imagem ilustrativa do LABQUIM; o código final foi refeito na infraestrutura do GEPTEC</td></tr>
     <tr><td>Git + GitHub</td><td>Controle de versão</td><td>Histórico, publicação</td></tr>
     <tr><td>Node.js</td><td>Ambiente JavaScript</td><td>Geração e testes dos dados (GeoMol, Farm); não roda no servidor</td></tr>
     <tr><td>PHP 8 + MariaDB 11 locais</td><td>Servidor de teste</td><td>Testes da API sem tocar no banco de produção</td></tr>
@@ -367,7 +368,7 @@
     <p><b>LABQUIM (4):</b> labquim_salas, labquim_participantes, labquim_ajudas, labquim_respostas.</p>
     <p><b>Farm Atômico (21):</b> farm_perfil, farm_aura_dia, farm_professores, farm_turmas, farm_turma_alunos, farm_adaptacoes, farm_arquivos, farm_questoes, farm_atividades, farm_tentativas, farm_respostas, farm_visitas, farm_diario, farm_missoes, farm_autoavaliacoes, farm_medalhas, farm_forum, farm_materiais, farm_salas, farm_sala_part, farm_sala_resp.</p>
     <p><b>GeoMol Quest (10):</b> geomol_perfil, geomol_xp_dia, geomol_professores, geomol_turmas, geomol_turma_alunos, geomol_atividades, geomol_tentativas, geomol_salas, geomol_sala_part, geomol_sala_resp.</p>
-    <p><b>NUCLEO LAB (14):</b> nucleo_perfil, nucleo_professores, nucleo_trilhas, nucleo_sim_uso, nucleo_simuladores, nucleo_turmas, nucleo_turma_alunos, nucleo_questoes, nucleo_avaliacoes, nucleo_tentativas, nucleo_respostas, nucleo_xp_questoes, nucleo_medalhas, nucleo_auditoria.</p>
+    <p><b>NÚCLEO LAB (14):</b> nucleo_perfil, nucleo_professores, nucleo_trilhas, nucleo_sim_uso, nucleo_simuladores, nucleo_turmas, nucleo_turma_alunos, nucleo_questoes, nucleo_avaliacoes, nucleo_tentativas, nucleo_respostas, nucleo_xp_questoes, nucleo_medalhas, nucleo_auditoria.</p>
     <p><b>OrganiLab 3D (11):</b> organica_professores, organica_turmas, organica_turma_alunos, organica_tarefas, organica_salas, organica_sala_atv, organica_sala_part, organica_sala_resp, organica_sala_msg, organica_sala_lousa, organica_sala_traco.</p>
   </details>
   <h3>Onde fica o conteúdo do site</h3>
@@ -386,7 +387,7 @@
         <li><b>Sessão</b> por cookie do próprio domínio; toda rota de administrador chama <code>exigirAdmin()</code> no servidor (não basta esconder o botão).</li>
         <li><b>Segredos</b> (senha do banco, admin inicial, SMTP) em <code>segredos.php</code>, fora do Git e enviado à mão ao servidor.</li>
         <li><b>Arquivos internos</b> (<code>api/_*.php</code>, <code>api/_gdd.html</code>, <code>api/dados/</code>, pastas <code>originais/</code>) bloqueados por <code>.htaccess</code>.</li>
-        <li><b>Gabaritos no servidor</b> nos jogos que pontuam (NUCLEO LAB, Farm, salas); o aluno não vê a resposta antes da hora.</li>
+        <li><b>Gabaritos no servidor</b> nos jogos que pontuam (NÚCLEO LAB, Farm, salas); o aluno não vê a resposta antes da hora.</li>
         <li><b>Validação</b> de tudo o que chega: tamanho, formato de data, URL só <code>http(s)</code>, ORCID, linhas 1–5, imagens só JPG/PNG/WebP ≤ 1 MB.</li>
         <li><b>Escape de HTML</b> em tudo o que é mostrado (função <code>esc()</code>), contra injeção de código.</li>
         <li><b>Rascunhos</b> de eventos e notícias não saem pela API pública.</li>
@@ -542,7 +543,7 @@
       <rect x="10" y="130" width="175" height="110" rx="12" class="bx a"/><text x="97" y="156" text-anchor="middle" class="tb">Painel (admin/)</text><text x="97" y="178" text-anchor="middle">autoavaliações ao vivo</text><text x="97" y="196" text-anchor="middle">alunos, CSV, 14 gráficos</text><text x="97" y="214" text-anchor="middle">nova senha</text>
       <rect x="200" y="130" width="175" height="110" rx="12" class="bx g"/><text x="287" y="156" text-anchor="middle" class="tb">Editor do site</text><text x="287" y="178" text-anchor="middle">8 abas: equipe, pubs,</text><text x="287" y="196" text-anchor="middle">textos, eventos, notícias,</text><text x="287" y="214" text-anchor="middle">jogos, botões, contato</text>
       <rect x="390" y="130" width="175" height="110" rx="12" class="bx y"/><text x="477" y="156" text-anchor="middle" class="tb">Análise Aura</text><text x="477" y="178" text-anchor="middle">acerto por tema, nível,</text><text x="477" y="196" text-anchor="middle">questão, distratores,</text><text x="477" y="214" text-anchor="middle">tempo × acerto</text>
-      <rect x="580" y="130" width="175" height="110" rx="12" class="bx r"/><text x="667" y="156" text-anchor="middle" class="tb">Dentro dos jogos</text><text x="667" y="178" text-anchor="middle">aprovar professores</text><text x="667" y="196" text-anchor="middle">(GeoMol, Farm, NUCLEO)</text><text x="667" y="214" text-anchor="middle">auditoria, simuladores</text>
+      <rect x="580" y="130" width="175" height="110" rx="12" class="bx r"/><text x="667" y="156" text-anchor="middle" class="tb">Dentro dos jogos</text><text x="667" y="178" text-anchor="middle">aprovar professores</text><text x="667" y="196" text-anchor="middle">(GeoMol, Farm, NÚCLEO)</text><text x="667" y="214" text-anchor="middle">auditoria, simuladores</text>
       <rect x="770" y="130" width="180" height="110" rx="12" class="bx a"/><text x="860" y="156" text-anchor="middle" class="tb">📘 GDD</text><text x="860" y="178" text-anchor="middle">este documento,</text><text x="860" y="196" text-anchor="middle">com dados ao vivo</text><text x="860" y="214" text-anchor="middle">e versão para PDF</text>
       </g>
       <path d="M430 76 L 97 130" class="ar"/><path d="M455 76 L 287 130" class="ar"/><path d="M480 76 V 130" class="ar"/><path d="M505 76 L 667 130" class="ar"/><path d="M530 76 L 860 130" class="ar"/>
@@ -590,7 +591,7 @@
   <ul>
     <li><b>GeoMol Quest</b> – Painel → Administração: aprovar ou recusar pedidos de professor.</li>
     <li><b>Farm Atômico</b> – Professor → Aprovações; “revisar original” publica uma versão corrigida de uma questão e preserva a original. Professor aprovado no GeoMol também vale no Farm.</li>
-    <li><b>NUCLEO LAB</b> – Administração: pedidos de professor (pendente/aprovado/recusado), ligar e desligar simuladores, números gerais e trilha de auditoria (quem fez o quê).</li>
+    <li><b>NÚCLEO LAB</b> – Administração: pedidos de professor (pendente/aprovado/recusado), ligar e desligar simuladores, números gerais e trilha de auditoria (quem fez o quê).</li>
   </ul>
   <h3>12.5 Este GDD (<code>admin/gdd.html</code>)</h3>
   <p>O GDD geral fica em <code>api/_gdd.html</code> e o de cada jogo em <code>api/_gdd-&lt;jogo&gt;.html</code> (gerados por <code>api/_gdd_gerar.mjs</code>), todos bloqueados ao público, e só é entregue por <code>api/admin-gdd.php</code> depois de conferir a conta de administrador. A página tem sumário lateral, gráficos (estáticos e ao vivo) os botões <b>📝 Baixar Word</b> (documento com todas as figuras e gráficos como imagens) e <b>📄 Baixar PDF</b> (pela janela de impressão: “Salvar como PDF”), e cada figura e gráfico tem o botão <b>⬇️ Salvar imagem</b> (PNG em alta resolução, com legenda).</p>
@@ -638,7 +639,7 @@
   <h2><span>13</span>Fichas dos jogos</h2>
   <p class="nota">Cada jogo tem também um <b>GDD próprio</b>, mais detalhado (ciclo de jogo, mapa de telas, botões, regras, dados, pedagogia, acessibilidade, tecnologia, API e banco). Escolha no seletor do topo desta página ou na lista do painel do administrador.</p>
   <h3>Recursos por jogo</h3>
-  <div class="tbl-wrap"><table class="t mat"><thead><tr><th>Recurso</th><th>🎡 Roleta Pauling</th><th>⚗️ LABQUIM</th><th>🧪 Aura</th><th>🕶️ GeoMol</th><th>🎲 Dados</th><th>⚛️ Farm</th><th>☢️ NUCLEO</th><th>🎰 Roleta Prob.</th><th>🔗 OrganiLab</th></tr></thead><tbody>
+  <div class="tbl-wrap"><table class="t mat"><thead><tr><th>Recurso</th><th>🎡 Roleta Pauling</th><th>⚗️ LABQUIM</th><th>🧪 Aura</th><th>🕶️ GeoMol</th><th>🎲 Dados</th><th>⚛️ Farm</th><th>☢️ NÚCLEO</th><th>🎰 Roleta Prob.</th><th>🔗 OrganiLab</th></tr></thead><tbody>
     <tr><th>Conta GEPTEC + ♿</th><td>●</td><td>●</td><td>●</td><td>●</td><td>●</td><td>●</td><td>●</td><td>●</td><td>●</td></tr>
     <tr><th>Regras + autoavaliação</th><td>●</td><td>●</td><td>●</td><td>●</td><td>●</td><td>●</td><td>●</td><td>●</td><td>●</td></tr>
     <tr><th>Progresso salvo</th><td>●</td><td>●</td><td>no aparelho</td><td>●</td><td>●</td><td>●</td><td>●</td><td>●</td><td>●</td></tr>
@@ -727,7 +728,7 @@
   </article>
 
   <article class="ficha" style="--c:#00b894">
-    <h3>☢️ NUCLEO LAB <small>pasta <code>NucleoLab/</code></small></h3>
+    <h3>☢️ NÚCLEO LAB <small>pasta <code>NucleoLab/</code></small></h3>
     <div class="selos-g"><span class="lp l1">Linha 1</span><span class="lp l3">Linha 3</span><span class="lp l4">Linha 4</span></div>
     <dl>
       <dt>Conceito</dt><dd>Laboratório virtual de física e química nuclear, alinhado à BNCC e ao ENEM.</dd>
@@ -773,9 +774,9 @@
     <tr><td>Avaliação formativa</td><td>Avaliar para ajustar o ensino, não só para dar nota</td><td>Feedback imediato, resolução comentada, autoavaliação ao fim, painel por item</td></tr>
     <tr><td>Metacognição</td><td>Pensar sobre o próprio aprender</td><td>Autoavaliação de 1 a 5 em itens do conteúdo, “o que foi mais difícil” e “o que aprendi”, humor</td></tr>
     <tr><td>Aprendizagem baseada em jogos e gamificação</td><td>Motivação por desafio, meta e retorno</td><td>XP, níveis, conquistas, missões diárias, placar</td></tr>
-    <tr><td>Ensino por investigação</td><td>Prever, testar, explicar</td><td>“Vai ao fogo?” (prever antes de ler), simuladores do NUCLEO LAB, experimentos 3D da Jornada</td></tr>
+    <tr><td>Ensino por investigação</td><td>Prever, testar, explicar</td><td>“Vai ao fogo?” (prever antes de ler), simuladores do NÚCLEO LAB, experimentos 3D da Jornada</td></tr>
     <tr><td>Desenho Universal para a Aprendizagem (DUA)</td><td>Múltiplos meios de representação, ação/expressão e engajamento</td><td>Texto + voz + Libras + 3D + imagem; teclado e toque; individual, grupo e sala</td></tr>
-    <tr><td>BNCC e Matriz do ENEM</td><td>Competências da área de Ciências da Natureza e suas Tecnologias</td><td>Trilhas do NUCLEO LAB, questões no estilo ENEM, conteúdos do ensino médio</td></tr>
+    <tr><td>BNCC e Matriz do ENEM</td><td>Competências da área de Ciências da Natureza e suas Tecnologias</td><td>Trilhas do NÚCLEO LAB, questões no estilo ENEM, conteúdos do ensino médio</td></tr>
   </tbody></table>
   <h3>Autoavaliação (igual em todos os jogos)</h3>
   <figure class="fig">
@@ -806,7 +807,7 @@
     <tr><td>GeoMol Quest</td><td>construção, RA/RV, quiz, missões</td><td>manipular e observar no espaço</td><td>sensação (3D), descoberta, expressão</td></tr>
     <tr><td>Dados Pauling</td><td>6 dados, escolhas em faces duplas, pontos</td><td>sorte + decisão do líder, debate no grupo</td><td>companheirismo, surpresa</td></tr>
     <tr><td>Farm Atômico</td><td>vidas, pulos, ajuda, diário, conquistas, jornada</td><td>persistir, voltar todo dia</td><td>narrativa, desafio, progresso</td></tr>
-    <tr><td>NUCLEO LAB</td><td>simuladores com parâmetros, trilhas, medalhas</td><td>experimentar “e se?”</td><td>descoberta, sensação</td></tr>
+    <tr><td>NÚCLEO LAB</td><td>simuladores com parâmetros, trilhas, medalhas</td><td>experimentar “e se?”</td><td>descoberta, sensação</td></tr>
     <tr><td>OrganiLab 3D</td><td>construtor livre, desafios com critérios, RA/RV</td><td>montar, errar e corrigir a estrutura</td><td>descoberta, expressão, sensação (3D)</td></tr>
     <tr><td>Roleta da Probabilidade</td><td>apostas, pagamentos, saldo</td><td>ver o saldo cair no longo prazo</td><td>surpresa → reflexão crítica</td></tr>
   </tbody></table>
@@ -865,13 +866,13 @@
 <section id="s17">
   <h2><span>17</span>Realidade Aumentada (RA) e Realidade Virtual (RV)</h2>
   <table class="t"><thead><tr><th>Modo</th><th>Tecnologia</th><th>Precisa de</th><th>Jogos</th></tr></thead><tbody>
-    <tr><td>RA com rastreamento</td><td>WebXR <code>immersive-ar</code> + <code>hit-test</code> (Three.js)</td><td>Android 8+ com ARCore, Chrome, HTTPS</td><td>GeoMol, OrganiLab 3D, Farm, NUCLEO LAB</td></tr>
-    <tr><td>RA no iPhone/iPad</td><td>AR Quick Look; arquivo USDZ gerado na hora pelo exportador do Three.js</td><td>iOS 12+ e Safari</td><td>GeoMol, OrganiLab 3D, Farm, NUCLEO LAB</td></tr>
-    <tr><td>Câmera sobreposta</td><td><code>getUserMedia</code> + 3D por cima (sem rastreamento; a tela avisa)</td><td>qualquer celular com câmera</td><td>GeoMol, OrganiLab 3D, Farm, NUCLEO LAB</td></tr>
+    <tr><td>RA com rastreamento</td><td>WebXR <code>immersive-ar</code> + <code>hit-test</code> (Three.js)</td><td>Android 8+ com ARCore, Chrome, HTTPS</td><td>GeoMol, OrganiLab 3D, Farm, NÚCLEO LAB</td></tr>
+    <tr><td>RA no iPhone/iPad</td><td>AR Quick Look; arquivo USDZ gerado na hora pelo exportador do Three.js</td><td>iOS 12+ e Safari</td><td>GeoMol, OrganiLab 3D, Farm, NÚCLEO LAB</td></tr>
+    <tr><td>Câmera sobreposta</td><td><code>getUserMedia</code> + 3D por cima (sem rastreamento; a tela avisa)</td><td>qualquer celular com câmera</td><td>GeoMol, OrganiLab 3D, Farm, NÚCLEO LAB</td></tr>
     <tr><td>RA com marcador</td><td>Cartão impresso com marcador ArUco (js-aruco2): a molécula aparece sobre o cartão</td><td>câmera + cartão impresso</td><td>GeoMol, OrganiLab 3D</td></tr>
     <tr><td>Cartões com QR Code</td><td>QR abre a molécula direto em RA ou RV</td><td>leitor de QR (câmera)</td><td>GeoMol, OrganiLab 3D</td></tr>
-    <tr><td>RV com óculos de celular</td><td>Tela dividida estereoscópica + giroscópio</td><td>VR Box/Cardboard; no iPhone, permissão de movimento</td><td>GeoMol, OrganiLab 3D, Farm, NUCLEO LAB</td></tr>
-    <tr><td>RV em visor</td><td>WebXR <code>immersive-vr</code></td><td>Meta Quest, Pico…</td><td>GeoMol, OrganiLab 3D, Farm, NUCLEO LAB</td></tr>
+    <tr><td>RV com óculos de celular</td><td>Tela dividida estereoscópica + giroscópio</td><td>VR Box/Cardboard; no iPhone, permissão de movimento</td><td>GeoMol, OrganiLab 3D, Farm, NÚCLEO LAB</td></tr>
+    <tr><td>RV em visor</td><td>WebXR <code>immersive-vr</code></td><td>Meta Quest, Pico…</td><td>GeoMol, OrganiLab 3D, Farm, NÚCLEO LAB</td></tr>
     <tr><td>Tela inteira / 3D</td><td>WebGL</td><td>qualquer aparelho com WebGL</td><td>todos os com 3D</td></tr>
   </tbody></table>
   <figure class="fig">
@@ -932,7 +933,7 @@
     <tr><td>LABQUIM</td><td>JPG, 2D e MP4 de cada material</td><td>Acervo do grupo; uma imagem gerada por IA (Gemini)</td></tr>
     <tr><td>Aura Orgânica</td><td>PNG das estruturas (P2–P29), logos do canal “Alquimia com o Prof. Ayrton”</td><td>Produzidas para o jogo</td></tr>
     <tr><td>Farm Atômico</td><td>Retratos de cientistas; mídias das questões</td><td>Wikimedia Commons (domínio público; créditos no jogo); originais preservados</td></tr>
-    <tr><td>GeoMol, Farm, NUCLEO</td><td>Modelos 3D gerados por código</td><td>Coordenadas calculadas (VSEPR) ou cenas montadas em Three.js</td></tr>
+    <tr><td>GeoMol, Farm, NÚCLEO</td><td>Modelos 3D gerados por código</td><td>Coordenadas calculadas (VSEPR) ou cenas montadas em Three.js</td></tr>
     <tr><td>OrganiLab 3D</td><td>Modelos 3D gerados por código</td><td>Coordenadas calculadas com OpenChemLib (MMFF94)</td></tr>
     <tr><td>Gráficos e diagramas</td><td>Canvas e SVG</td><td>Gerados na hora</td></tr>
   </tbody></table>

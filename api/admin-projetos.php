@@ -19,7 +19,7 @@ const PROJETOS = [
   'probabilidade' => ['Roleta da Probabilidade', ['Roleta da Probabilidade'], ['roleta']],
   'auraorganica'  => ['Aura Orgânica', ['Aura Orgânica'], []],
   'farm'          => ['Farm Atômico', ['Farm Atômico'], []],
-  'nucleo'        => ['NUCLEO LAB', ['NUCLEO LAB'], []],
+  'nucleo'        => ['NÚCLEO LAB', ['NÚCLEO LAB', 'NUCLEO LAB'], []],
   'organica'      => ['OrganiLab 3D', ['OrganiLab 3D', 'Química Orgânica Interativa'], ['organica']],
 ];
 

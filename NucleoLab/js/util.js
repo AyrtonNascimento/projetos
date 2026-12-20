@@ -1,5 +1,5 @@
 /* =========================================================
-   NUCLEO LAB · utilidades (API, avisos, diálogos, leitura em voz alta, linguagem simples)
+   NÚCLEO LAB · utilidades (API, avisos, diálogos, leitura em voz alta, linguagem simples)
    ========================================================= */
 export const $ = (s, el = document) => el.querySelector(s);
 export const $$ = (s, el = document) => [...el.querySelectorAll(s)];
