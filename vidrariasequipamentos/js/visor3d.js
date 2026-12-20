@@ -5,8 +5,8 @@
    ========================================================= */
 import * as THREE from "three";
 import { OrbitControls } from "../lib/three/addons/controls/OrbitControls.js";
-import { ambienteEstudio, sombrear, paraExportar } from "./base3d.js?v=20261217d";
-import { construir, medidaTxt } from "./modelos3d.js?v=20261217d";
+import { ambienteEstudio, sombrear, paraExportar } from "./base3d.js?v=20261220a";
+import { construir, medidaTxt } from "./modelos3d.js?v=20261220a";
 
 export function suporta3D(){
   try { const c = document.createElement("canvas"); return !!(window.WebGLRenderingContext && (c.getContext("webgl2") || c.getContext("webgl"))); }

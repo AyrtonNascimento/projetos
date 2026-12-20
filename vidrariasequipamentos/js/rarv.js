@@ -12,9 +12,9 @@
    O botão da caixa (toque) / o gatilho do controle aciona na hora o botão mirado.
    ========================================================= */
 import * as THREE from "three";
-import { construir, medidaTxt } from "./modelos3d.js?v=20261217d";
-import { luzes, sombra, semMovimento, placaLogo } from "./visor3d.js?v=20261217d";
-import { barraCaptura } from "./captura.js?v=20261217d";
+import { construir, medidaTxt } from "./modelos3d.js?v=20261220a";
+import { luzes, sombra, semMovimento, placaLogo } from "./visor3d.js?v=20261220a";
+import { barraCaptura } from "./captura.js?v=20261220a";
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const nomeDe = id => (window.LABQUIM_ACERVO.find(m => m.id === id) || { nome: id }).nome;
@@ -166,7 +166,7 @@ export function iniciarRV(lista, idInicial, modo, aoSair){
   renderer.domElement.className = "rv-canvas";
   ov.prepend(renderer.domElement);
   // foto e vídeo da RV (só administrador; no visor WebXR o navegador não deixa copiar a imagem)
-  const cap = xr ? null : barraCaptura(ov, () => ({ canvas: renderer.domElement, fundo: "#dfe9ef" }), () => `labquim-${lista[i]}-rv-${estereo ? "vrbox" : "tela"}`, { classe: "cap-rv" });
+  const cap = xr ? null : barraCaptura(ov, () => ({ canvas: renderer.domElement, ...(estereo ? {} : { renderer, camera, imersiva: true }), fundo: "#dfe9ef" }), () => `labquim-${lista[i]}-rv-${estereo ? "vrbox" : "tela"}`, { classe: "cap-rv" });
 
   const cena = new THREE.Scene();
   cena.background = new THREE.Color(0xdfe9ef);

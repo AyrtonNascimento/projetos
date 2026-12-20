@@ -6,10 +6,10 @@
    Material novo no acervo → novo construtor em CONSTRUTORES (mesmo id).
    ========================================================= */
 import * as THREE from "three";
-import { M, mat, std, mesh, curva, lathe, cil, caixa, esfera, anel, tubo, grupo, frasco, liquido, graduacao, OP } from "./base3d.js?v=20261217d";
-import * as EQ from "./equip3d.js?v=20261217d";
-import * as EPI from "./epi3d.js?v=20261217d";
-import * as UT from "./utensilios3d.js?v=20261217d";
+import { M, mat, std, mesh, curva, lathe, cil, caixa, esfera, anel, tubo, grupo, frasco, liquido, graduacao, OP } from "./base3d.js?v=20261220a";
+import * as EQ from "./equip3d.js?v=20261220a";
+import * as EPI from "./epi3d.js?v=20261220a";
+import * as UT from "./utensilios3d.js?v=20261220a";
 
 const PI = Math.PI;
 const V3 = THREE.Vector3;
@@ -364,7 +364,7 @@ export function peca(id, op = {}){
 function modeloDoEstudio(m){
   const h = Math.min(3, Math.max(0.02, (+m.altura_cm || 20) / 100)), g = grupo(), prov = mesh(new THREE.BoxGeometry(h * 0.6, h, h * 0.6), new THREE.MeshBasicMaterial({ visible: false }));
   prov.position.y = h / 2; g.add(prov);
-  g.userData.pronto = import("../../3d/js/cena.js?v=20261217d").then(c => c.carregarCena(+m.modelo3d.split(":")[1])).catch(() => CONSTRUTORES[m.id] ? peca(m.id) : null)
+  g.userData.pronto = import("../../3d/js/cena.js?v=20261220a").then(c => c.carregarCena(+m.modelo3d.split(":")[1])).catch(() => CONSTRUTORES[m.id] ? peca(m.id) : null)
     .then(o => { if (o) { g.remove(prov); g.add(o); } });
   return g;
 }

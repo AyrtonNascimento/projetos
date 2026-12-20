@@ -6,9 +6,9 @@
    na RV e nos cartões QR.
    ========================================================= */
 import * as THREE from "three";
-import { Visor } from "./visor3d.js?v=20261217d";
-import { assentar, modoModelo, temModelo } from "./modelos3d.js?v=20261217d";
-import { montarCena, lerGlb, esquecerCena } from "../../3d/js/cena.js?v=20261217d";
+import { Visor } from "./visor3d.js?v=20261220a";
+import { assentar, modoModelo, temModelo } from "./modelos3d.js?v=20261220a";
+import { montarCena, lerGlb, esquecerCena } from "../../3d/js/cena.js?v=20261220a";
 
 const API = new URL("../../api/estudio3d.php", import.meta.url).href, MARCA = " (modelo do LABQUIM)", MAX = 26214400;
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -129,7 +129,7 @@ export async function atualizarModelo(m, aoMudar = () => {}){
       q.premultiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(+(k === 0), +(k === 1), +(k === 2)), Math.PI / 2)); const e = new THREE.Euler().setFromQuaternion(q); objeto.r = [e.x, e.y, e.z].map(v => Math.round(v / G)); return desenhar(); }));
     $("#a3x").onclick = () => com(async () => { await descartar(); visor.mostrar(m.id); $("#a3r").textContent = "Modelo em uso"; await inicio(); diz("Modelo descartado. Nada mudou no site."); });
     $("#a3s").onclick = () => com(async () => {
-      await desenhar(); const antes = tudo.cenas.find(c => c.material === m.id && c.nome.endsWith(MARCA)), { AMBIENTE } = await import("../../3d/js/palco.js?v=20261217d");
+      await desenhar(); const antes = tudo.cenas.find(c => c.material === m.id && c.nome.endsWith(MARCA)), { AMBIENTE } = await import("../../3d/js/palco.js?v=20261220a");
       const { cena } = await api({ acao: "salvar", id: antes ? antes.id : null, nome: m.nome.slice(0, 90) + MARCA, descricao: $("#a3l").value.trim(), projetos: [], material: m.id, publicado: true, capa: "", dados: { v: 1, objetos: [objeto], ...AMBIENTE } });
       novo.guardado = true; esquecerCena(cena.id); m.modelo3d = "estudio:" + cena.id; await pronto("Pronto: o modelo novo já vale para todos.");
     });

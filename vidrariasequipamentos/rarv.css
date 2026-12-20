@@ -118,7 +118,7 @@
 .qc-baixar:hover{background:#fff3c4}
 @media print{.qc-baixar,#zip{display:none!important}}
 /* foto e vídeo da vista (só administrador) */
-.cap-barra{position:absolute;top:10px;left:10px;z-index:5;display:flex;gap:6px}
+.cap-barra{position:absolute;top:10px;left:10px;z-index:5;display:flex;flex-wrap:wrap;gap:6px}
 .cap-barra[hidden]{display:none}
 .cap-barra button{font:800 .8rem var(--body,system-ui);border:2px solid #14213D;border-radius:99px;background:#fff;color:#14213D;padding:.3rem .7rem;cursor:pointer;box-shadow:0 2px 0 #14213D}
 .cap-barra button.on{background:#e11d48;border-color:#7f1d1d;color:#fff;animation:capPisca 1.2s infinite}

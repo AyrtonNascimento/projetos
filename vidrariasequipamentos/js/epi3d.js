@@ -5,7 +5,7 @@
    Tudo em METROS, frente em +z. A malha é calculada uma vez por página e reaproveitada.
    ========================================================= */
 import * as THREE from "three";
-import { M, mat, fis, std, mesh, grupo, cil, caixa, tubo, fio, tela2d, textura, sorteio, vidroMat } from "./base3d.js?v=20261217d";
+import { M, mat, fis, std, mesh, grupo, cil, caixa, tubo, fio, tela2d, textura, sorteio, vidroMat } from "./base3d.js?v=20261220a";
 
 const PI = Math.PI, V3 = THREE.Vector3;
 const { sin, cos, abs, min, max, exp, sqrt } = Math;

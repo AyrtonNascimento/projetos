@@ -134,7 +134,7 @@ body.mk-aberto{overflow:hidden}
 /* avisos e diálogos (a marcação vem do util.js) */
 .toasts{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);z-index:2147483200;display:grid;gap:8px;width:min(480px,92vw)}
 .toast{background:var(--tinta);color:#fff;padding:12px 16px;border-radius:8px;font-weight:560;transition:opacity .3s}.toast.ok{background:var(--ok)}.toast.erro{background:var(--erro)}.toast.sai{opacity:0}
-.cap-barra{position:absolute;right:10px;top:10px;display:flex;gap:6px;z-index:3}.cap-barra button{border:1px solid var(--borda);border-radius:8px;background:rgba(255,255,255,.94);color:#1b2126;min-height:40px;padding:4px 10px;font-weight:600;font-size:.85rem}
+.cap-barra{position:absolute;right:10px;top:10px;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;z-index:3}.cap-barra button{border:1px solid var(--borda);border-radius:8px;background:rgba(255,255,255,.94);color:#1b2126;min-height:40px;padding:4px 10px;font-weight:600;font-size:.85rem}
 .cap-mk,.cap-rv{top:84px}
 
 @media(max-width:1120px){.menu-bt{display:block}.abas{display:none;width:100%;margin:0;flex-direction:column;padding-bottom:10px}.abas.aberto{display:flex}.abas a,.abas button{text-align:left;padding:12px 4px;border-bottom:1px solid #39434b}.abas a[aria-current]{border-color:#e3b015}}

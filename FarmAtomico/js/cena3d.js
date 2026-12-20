@@ -10,6 +10,11 @@ import * as THREE from "three";
 import { OrbitControls } from "../lib/three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "../lib/three/addons/environments/RoomEnvironment.js";
 import { $, esc, toast, msgErro, semMovimento } from "./util.js";
+import { barraCaptura } from "../../captura.js?v=5";
+
+/* 📸 Foto e ⏺️ Gravar (horizontal ou vertical) no 3D, na RA e na RV: só administrador, arquivo salvo no aparelho */
+const MARCA_CAP = "Farm Atômico · GEPTEC/IFAL";
+const arquivoCap = (titulo, modo) => `farm-atomico-${titulo.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}-${modo}`;
 
 export { THREE };
 export const suporta3D = () => { try { const c = document.createElement("canvas"); return !!(window.WebGLRenderingContext && (c.getContext("webgl2") || c.getContext("webgl"))); } catch (e) { return false; } };
@@ -99,7 +104,7 @@ export function liberar(obj){
 export class Palco {
   constructor(el, { estrelas: comEstrelas = true, autoGirar = false, rotuloAria = "Cena 3D" } = {}){
     this.el = el; el.classList.add("palco3d");
-    this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: false });
+    this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
     this.renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping; this.renderer.toneMappingExposure = 1.05;
@@ -150,6 +155,7 @@ export class Palco {
   girar(a){ const v = this.camera.position.clone().sub(this.controles.target); v.applyAxisAngle(new THREE.Vector3(0, 1, 0), a); this.camera.position.copy(this.controles.target).add(v); }
   telaCheia(){ const f = this.el.requestFullscreen || this.el.webkitRequestFullscreen; if (f) f.call(this.el); }
   destruir(){
+    if (this.cap) this.cap.remover();
     this.renderer.setAnimationLoop(null); this.ro.disconnect(); this.io.disconnect(); this.controles.dispose();
     if (this.atual) { if (this.atual.dispose) this.atual.dispose(); liberar(this.atual.grupo); }
     this.renderer.dispose(); this.renderer.domElement.remove();
@@ -171,6 +177,8 @@ export function barraPalco({ ra = true, rv = true, falar = true } = {}){
   </div>`;
 }
 export function ligarBarra(barra, palco, { construir, titulo, descrever }){
+  if (palco.cap) palco.cap.remover();
+  palco.cap = barraCaptura(palco.el, () => ({ canvas: palco.renderer.domElement, renderer: palco.renderer, camera: palco.camera, fundo: ["#0d3b2e", "#010806"] }), () => arquivoCap(titulo, "3d"), { marca: MARCA_CAP });
   barra.addEventListener("click", e => {
     const b = e.target.closest("[data-p]"); if (!b) return;
     const p = b.dataset.p;
@@ -282,7 +290,7 @@ function sessao(modo, construir, titulo){
 
   if (!xrAR && !xrVR) { const fs = ov.requestFullscreen || ov.webkitRequestFullscreen; if (fs) Promise.resolve(fs.call(ov)).then(() => estereo && screen.orientation && screen.orientation.lock && screen.orientation.lock("landscape").catch(() => {})).catch(() => {}); }
 
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: !xrAR && !xrVR });
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.domElement.className = "imv-canvas";
@@ -303,6 +311,8 @@ function sessao(modo, construir, titulo){
   const cam = new THREE.PerspectiveCamera(estereo ? 80 : 62, 1, 0.01, 300);
   const stereo = new THREE.StereoCamera(); stereo.eyeSep = 0.06 * r;
   let pausa = false;
+  // nas sessões WebXR o navegador não deixa copiar a imagem
+  const cap = xrAR || xrVR ? null : barraCaptura(ov, () => ({ canvas: renderer.domElement, video: camera && ov.querySelector("video"), fundo: "#03130e", ...(estereo ? {} : { renderer, camera: cam, imersiva: true }) }), () => arquivoCap(titulo, camera ? "ra-camera" : estereo ? "rv-vrbox" : "rv-tela"), { classe: "cap-rv", marca: MARCA_CAP });
 
   /* giroscópio → câmera (matemática do antigo DeviceOrientationControls) */
   const zee = new THREE.Vector3(0, 0, 1), eul = new THREE.Euler(), q0 = new THREE.Quaternion(), q1 = new THREE.Quaternion(-Math.sqrt(0.5), 0, 0, Math.sqrt(0.5));
@@ -398,6 +408,7 @@ function sessao(modo, construir, titulo){
 
   function sair(){
     if (saiu) return; saiu = true;
+    if (cap) cap.remover();
     window.removeEventListener("deviceorientation", aoGiro); window.removeEventListener("resize", redim); document.removeEventListener("keydown", tecla);
     document.removeEventListener("fullscreenchange", aoSairTela); document.removeEventListener("webkitfullscreenchange", aoSairTela);
     if (sessaoXR) sessaoXR.end().catch(() => {});

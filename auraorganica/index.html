@@ -242,6 +242,10 @@ html.a11y-cores .alt.errada::after{content:"✖ errada";margin-left:auto;font-we
 .m3{width:min(760px,100%)!important}
 #m3Tabs[hidden]{display:none}
 .molview{position:relative;width:100%;height:min(56vh,440px);border-radius:16px;border:1px solid var(--line);background:#fff;margin-top:10px;overflow:hidden;touch-action:none}
+.cap-barra{position:absolute;top:10px;left:10px;z-index:5;display:flex;flex-wrap:wrap;gap:6px}
+.cap-barra[hidden]{display:none}
+.cap-barra button{min-height:40px;font:800 .82rem 'Nunito',system-ui,sans-serif;border:2px solid #10213a;border-radius:99px;background:#fff;color:#10213a;padding:.3rem .8rem;cursor:pointer}
+.cap-barra button.on{background:#c81e3c;color:#fff}
 .legenda{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
 .legenda span{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:.85rem}
 .legenda i{width:16px;height:16px;border-radius:50%;border:1px solid #9aa5b1}
@@ -580,6 +584,7 @@ async function mostrarMol(){
     const d = await sdf(m.cid);
     if (m3.lista[m3.i] !== m || $("modal3d").hidden) return;
     if (!m3.viewer) m3.viewer = window.$3Dmol.createViewer($("molView"), { backgroundColor: "white" });
+    capturar3D();
     const v = m3.viewer;
     v.resize(); v.clear(); v.addModel(d.t, "sdf"); aplicarEstilo(); v.zoomTo(); v.render(); girar();
     $("m3Status").textContent = d.d3 ? "Arraste para girar · pinça ou roda do mouse para aproximar."
@@ -593,7 +598,18 @@ function abrir3D(lista){
   $("modal3d").hidden = false; abas3D(); mostrarMol();
   setTimeout(() => $("m3X").focus(), 30);
 }
-function fechar3D(){ $("modal3d").hidden = true; if (m3.viewer) m3.viewer.spin(false); }
+/* 📸 Foto e ⏺️ Gravar (horizontal ou vertical), só administrador */
+let cap3d = null;
+async function capturar3D(){
+  const A = window.GEPTEC_AUTH; if (cap3d || !(A && A.usuario && A.usuario.admin)) return;
+  try {
+    const { barraCaptura } = await import("../captura.js?v=5"), nome = () => m3.lista[m3.i].nome;
+    cap3d = cap3d || barraCaptura($("molView"), () => ({ canvas: $("molView").querySelector("canvas"), fundo: "#ffffff" }),
+      () => "aura-organica-" + nome().normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + "-3d",
+      { marca: "Aura Orgânica · GEPTEC/IFAL", legenda: () => ({ titulo: nome() }) });
+  } catch(e){ console.warn("Captura 3D:", e); }
+}
+function fechar3D(){ if (cap3d) cap3d.parar(); $("modal3d").hidden = true; if (m3.viewer) m3.viewer.spin(false); }
 $("m3X").onclick = fechar3D;
 $("modal3d").addEventListener("click", e => {
   if (e.target.id === "modal3d") return fechar3D();

@@ -3,8 +3,8 @@
    Medidas em METROS, frente em +z, conferidas com as fotos das fichas.
    ========================================================= */
 import * as THREE from "three";
-import { M, mat, std, fis, mesh, grupo, lathe, cil, caixa, fio, tela2d, textura, sorteio } from "./base3d.js?v=20261217d";
-import { grade, mix, suave, tab } from "./epi3d.js?v=20261217d";
+import { M, mat, std, fis, mesh, grupo, lathe, cil, caixa, fio, tela2d, textura, sorteio } from "./base3d.js?v=20261220a";
+import { grade, mix, suave, tab } from "./epi3d.js?v=20261220a";
 
 const PI = Math.PI, { sin, cos, abs, sqrt, max, min } = Math;
 const inox = () => mat("inoxEsc", () => {   // aço escovado: riscos finos no sentido do comprimento

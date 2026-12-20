@@ -5,7 +5,7 @@ import { $, $$, esc, num, ler, baixar, msgErro, toast } from "./util.js";
 import { lewisSvg } from "./lewis.js";
 import { EL, tipoLigacao } from "./quimica.js";
 import { SINONIMOS } from "./vsepr.js";
-import { capturarVisor } from "./captura-gm.js?v=2";
+import { capturarVisor } from "./captura-gm.js?v=3";
 
 const CHAVE_OP = "gm_visor_op";
 export function opcoesSalvas(){ try { return JSON.parse(localStorage.getItem(CHAVE_OP) || "{}"); } catch (e) { return {}; } }

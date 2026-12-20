@@ -3,7 +3,7 @@
    ========================================================= */
 import { $, $$, esc } from "./util.js";
 import { controlesHtml, ligarControles, suporta3D } from "./lab.js";
-import { capturarVisor } from "./captura-gm.js?v=2";
+import { capturarVisor } from "./captura-gm.js?v=3";
 import { v, angulosRepresentativos, SINONIMOS } from "./vsepr.js";
 
 /* Miniatura em SVG (projeção simples) — não gasta contexto WebGL. */
@@ -62,7 +62,7 @@ export async function montar(el, ctx, params){
   $("#bgA").value = "tetraedrica|0"; $("#bgB").value = "piramidal_trigonal|0";
 
   const { Visor, molDeTipo } = await import("./visor3d.js");
-  let visor = null, vA = null, vB = null, cap = null;
+  let visor = null, vA = null, vB = null, cap = null, capAB = [];
   if (tem3D) { visor = new Visor($("#bgVisor"), { autoGirar: true }); ligarControles($("#bgCtrl"), visor, { G }); cap = capturarVisor($("#bgVisor"), visor, () => "geomol-geometria-3d"); }
 
   $("#bgGrade").innerHTML = D.geometrias.map(g => `<button type="button" role="listitem" class="geo-card" data-id="${g.id}">
@@ -105,7 +105,7 @@ export async function montar(el, ctx, params){
   const comparar = () => {
     const A = tipoDe($("#bgA").value), B = tipoDe($("#bgB").value);
     if (tem3D) {
-      if (!vA) { vA = new Visor($("#bgVA"), { autoGirar: true }); vB = new Visor($("#bgVB"), { autoGirar: true }); }
+      if (!vA) { vA = new Visor($("#bgVA"), { autoGirar: true }); vB = new Visor($("#bgVB"), { autoGirar: true }); capAB = [["#bgVA", vA], ["#bgVB", vB]].map(([s, v]) => capturarVisor($(s), v, () => "geomol-comparacao-3d")); }
       const op = { ...visor.opcoes }; vA.definir(op); vB.definir(op);
       vA.mostrar(molDeTipo(A.t, { nomeForma: A.g.nome })); vA.enquadrar(); vB.mostrar(molDeTipo(B.t, { nomeForma: B.g.nome })); vB.enquadrar();
     }
@@ -132,5 +132,5 @@ export async function montar(el, ctx, params){
     comparar(); G.registrar("comparar");
   });
   detalhe();
-  return { desmontar(){ if (cap) cap.remover(); [visor, vA, vB].forEach(x => x && x.destruir()); } };
+  return { desmontar(){ if (cap) cap.remover(); capAB.forEach(c => c.remover()); [visor, vA, vB].forEach(x => x && x.destruir()); } };
 }

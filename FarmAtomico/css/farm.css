@@ -502,3 +502,13 @@ html.fa-calmo .rv-quadro img,html.a11y-movimento .rv-quadro img,html.fa-calmo .r
 .imv-bot button{min-width:52px;min-height:52px;border-radius:14px;border:2px solid #fff;background:rgba(0,0,0,.6);color:#fff;font:800 1rem var(--fonte);cursor:pointer}
 .imv-div{position:absolute;top:0;bottom:0;left:50%;width:2px;background:#222;z-index:2}
 .imv.estereo .imv-selo,.imv.estereo .imv-msg{display:none}
+
+/* foto e vídeo da vista 3D, RA e RV (só administrador) */
+.cap-barra{position:absolute;top:10px;left:10px;z-index:5;display:flex;flex-wrap:wrap;gap:6px}
+.cap-barra[hidden]{display:none}
+.cap-barra button{min-height:40px;font:800 .82rem var(--fonte);border:2px solid #fff;border-radius:99px;background:rgba(0,0,0,.72);color:#fff;padding:.3rem .8rem;cursor:pointer}
+.cap-barra button:focus-visible{outline:3px solid #ffd166;outline-offset:2px}
+.cap-barra button.on{background:#c81e3c;animation:capPisca 1.2s infinite}
+@keyframes capPisca{50%{opacity:.75}}
+.cap-barra.cap-rv{top:calc(62px + env(safe-area-inset-top));left:calc(10px + env(safe-area-inset-left))}
+@media (prefers-reduced-motion:reduce){.cap-barra button.on{animation:none}}

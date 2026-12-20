@@ -7,7 +7,7 @@
 import * as THREE from "three";
 import { Visor as VisorBase } from "../../geometriamolecular/js/visor3d.js";
 import { num } from "../../geometriamolecular/js/util.js";
-import { barraCaptura } from "../../captura.js?v=4";
+import { barraCaptura } from "../../captura.js?v=5";
 import { preparar, FUNCOES, CATEGORIAS } from "./estrutura.js";
 import { COR_CAT } from "./desenho2d.js";
 
@@ -206,5 +206,5 @@ export function limpar(grupo){
 /* texto da faixa da foto e do vídeo */
 export const legendaDe = ms => ms.length ? { titulo: ms.map(m => m.nome).join(" e "), sub: ms.length > 1 ? ms.map(m => m.formula).join(" e ") : [ms[0].formula, ms[0].iupac !== ms[0].nome.toLowerCase() && ms[0].iupac].filter(Boolean).join(" · ") } : { titulo: "" };
 export const MARCA = "OrganiLab 3D · GEPTEC/IFAL";
-export const capturarVisor = (onde, visor, nome, video = () => null) => barraCaptura(onde, () => ({ canvas: visor.renderer.domElement, video: video(), fundo: ["#ffffff", "#dfe5e9"] }), nome, { marca: MARCA, legenda: () => visor.mol && legendaDe([visor.mol]) });
+export const capturarVisor = (onde, visor, nome, video = () => null) => barraCaptura(onde, () => ({ canvas: visor.renderer.domElement, renderer: visor.renderer, camera: visor.camera, video: video(), fundo: ["#ffffff", "#dfe5e9"] }), nome, { marca: MARCA, legenda: () => visor.mol && legendaDe([visor.mol]) });
 export { CATEGORIAS };

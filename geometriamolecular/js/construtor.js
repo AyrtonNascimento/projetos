@@ -8,7 +8,7 @@ import { $, $$, esc, num, api, msgErro, toast, ler } from "./util.js";
 import { EL, analisar, comprimento, paresTerminal, chaveEstrutura, fmtCarga } from "./quimica.js";
 import { direcoesIdeais, direcoesParesTerminais, angulosRepresentativos, v, FORMAS } from "./vsepr.js";
 import { controlesHtml, ligarControles, suporta3D } from "./lab.js";
-import { capturarVisor } from "./captura-gm.js?v=2";
+import { capturarVisor } from "./captura-gm.js?v=3";
 
 const ORDEM_NOME = { 1: "simples", 2: "dupla", 3: "tripla" };
 const RAPIDOS = ["H", "C", "N", "O", "F", "Cl", "Br", "I", "S", "P", "B", "Be", "Xe"];

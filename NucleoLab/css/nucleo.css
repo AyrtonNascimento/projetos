@@ -332,3 +332,13 @@ html.a11y-movimento .fluxo{animation:none}
 details > summary{cursor:pointer;font-weight:800;padding:6px 0}
 code{background:#0a1a33;border:1px solid var(--borda);border-radius:6px;padding:1px 6px}
 @media(max-width:560px){.q-linha > .selo:last-child{justify-self:start}}
+
+/* foto e vídeo da vista 3D, RA e RV (só administrador) */
+.cap-barra{position:absolute;top:10px;left:10px;z-index:5;display:flex;flex-wrap:wrap;gap:6px}
+.cap-barra[hidden]{display:none}
+.cap-barra button{min-height:40px;font:800 .82rem var(--fonte);border:2px solid #fff;border-radius:99px;background:rgba(0,0,0,.72);color:#fff;padding:.3rem .8rem;cursor:pointer}
+.cap-barra button:focus-visible{outline:3px solid #ffd166;outline-offset:2px}
+.cap-barra button.on{background:#c81e3c;animation:capPisca 1.2s infinite}
+@keyframes capPisca{50%{opacity:.75}}
+.cap-barra.cap-rv{top:calc(62px + env(safe-area-inset-top));left:calc(10px + env(safe-area-inset-left))}
+@media (prefers-reduced-motion:reduce){.cap-barra button.on{animation:none}}

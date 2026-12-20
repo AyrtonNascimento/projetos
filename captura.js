@@ -6,6 +6,9 @@
    O canvas 3D precisa de preserveDrawingBuffer: true para poder ser copiado.
    Nas sessões imersivas WebXR (RA com rastreamento, visor de RV) o navegador não deixa
    copiar a imagem: ali vale o gravador de tela do próprio celular.
+   Vídeo: a cada gravação o administrador escolhe Horizontal (1920 × 1080) ou Vertical (1080 × 1920).
+   Quando fonte() informa { renderer, camera }, a própria cena é desenhada nesse formato enquanto grava
+   (o que aparece claro na tela é o que entra no vídeo); sem eles, a vista entra inteira, sem esticar.
    ========================================================= */
 import { mp4Inteiro } from "./mp4inteiro.js?v=1";
 export { mp4Inteiro };
@@ -17,15 +20,24 @@ function desenharCover(c, v, W, H){
   const k = Math.max(W / vw, H / vh), w = vw * k, h = vh * k;
   c.drawImage(v, (W - w) / 2, (H - h) / 2, w, h);
 }
+/* vista de formato diferente do vídeo: atrás dela entra a própria câmera, desfocada, em vez de faixas lisas */
+const mini = document.createElement("canvas");
+function desfocado(c, video, W, H){
+  mini.width = 32; mini.height = Math.max(2, Math.round(32 * H / W)); desenharCover(mini.getContext("2d"), video, mini.width, mini.height);
+  c.imageSmoothingEnabled = true; c.drawImage(mini, 0, 0, W, H); c.fillStyle = "rgba(0,0,0,.35)"; c.fillRect(0, 0, W, H);
+}
 /* fundo: uma cor ou [centro, borda] (degradê radial) */
 export function compor(c, { canvas, video, fundo }, marca, legenda){
   const W = c.canvas.width, H = c.canvas.height;
   c.fillStyle = Array.isArray(fundo) ? fundo[1] : fundo || "#F6F3EC"; c.fillRect(0, 0, W, H);
   // se a tela girar durante a gravação, a vista entra inteira, sem esticar
-  const k = Math.min(W / canvas.width, H / canvas.height), w = canvas.width * k, h = canvas.height * k;
+  const kw = W / canvas.width, kh = H / canvas.height, cam = video && !video.hidden && video.readyState >= 2;
+  // com câmera e formatos parecidos (celular em pé × vídeo vertical), preenche o quadro; senão, cabe inteira
+  const k = cam && Math.max(kw, kh) / Math.min(kw, kh) < 1.3 ? Math.max(kw, kh) : Math.min(kw, kh), w = canvas.width * k, h = canvas.height * k;
+  if (Array.isArray(fundo)) { const g = c.createRadialGradient(W / 2, H * 0.4, 0, W / 2, H * 0.4, Math.max(W, H) * 0.6); g.addColorStop(0, fundo[0]); g.addColorStop(1, fundo[1]); c.fillStyle = g; c.fillRect(0, 0, W, H); }
+  if (cam && (w < W - 2 || h < H - 2)) desfocado(c, video, W, H);
   c.save(); c.translate((W - w) / 2, (H - h) / 2); c.beginPath(); c.rect(0, 0, w, h); c.clip();
-  if (Array.isArray(fundo)) { const g = c.createRadialGradient(w / 2, h * 0.4, 0, w / 2, h * 0.4, Math.max(w, h) * 0.6); g.addColorStop(0, fundo[0]); g.addColorStop(1, fundo[1]); c.fillStyle = g; c.fillRect(0, 0, w, h); }
-  if (video && !video.hidden && video.readyState >= 2) desenharCover(c, video, w, h);
+  if (cam) desenharCover(c, video, w, h);
   c.drawImage(canvas, 0, 0, w, h);
   c.restore();
   legenda ? faixa(c, W, H, marca, legenda) : carimbar(c, W, H, marca);
@@ -46,7 +58,8 @@ function faixa(c, W, H, marca, { titulo = "", sub = "" }){
   const max = titulo ? W * 0.4 : W - 2 * m; c.font = `800 ${u}px ${FM}`; const dir = Math.min(max, c.measureText(plat).width);
   texto(plat, W - m, H - h * 0.64, 800, u, "right", max); texto(inst.join(" · "), W - m, H - h * 0.27, 500, u * 0.66, "right", max);
   if (titulo) { const r = W - dir - 3 * m; texto(titulo, m, H - h * (sub ? 0.64 : 0.5), 700, u, "left", r); if (sub) texto(sub, m, H - h * 0.27, 500, u * 0.7, "left", r); }
-}export function novoCanvas(canvas){
+}
+export function novoCanvas(canvas){
   const cv = document.createElement("canvas");
   // tamanho par (exigência de vários codificadores de vídeo), no máximo 1920 px no lado maior (tela de celular em pé passava disso)
   const k = Math.min(1, 1920 / (Math.max(canvas.width, canvas.height) || 1));
@@ -63,7 +76,44 @@ export const formato = (voz = false) => (voz ? ["video/mp4;codecs=avc1.42E028,mp
   : ["video/mp4;codecs=avc1.42E028", "video/mp4;codecs=avc1.42E01E", "video/mp4", "video/webm;codecs=vp9", "video/webm;codecs=vp8", "video/webm"])
   .find(t => window.MediaRecorder && MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t)) || "";
 
-/* Põe os botões 📸 Foto e ⏺️ Gravar em `onde`. fonte() devolve { canvas, video?, fundo? };
+/* formatos do vídeo */
+export const FORMATOS = { horizontal: [1920, 1080], vertical: [1080, 1920] };
+/* desenha a cena 3D no formato do vídeo enquanto grava. aplicar() devolve true se precisou mudar o tamanho
+   (ex.: a tela girou e o visor voltou ao tamanho dele); desfazer() devolve o visor ao tamanho da tela. */
+function enquadramento({ canvas, renderer, camera, imersiva }, W, H){
+  const casa = canvas.parentElement, css = canvas.style.cssText, pr = renderer.getPixelRatio(), fov = camera.fov;
+  const a = casa.clientWidth / Math.max(1, casa.clientHeight), b = W / H, t = Math.tan(fov * Math.PI / 360);
+  // o que cabia no menor lado da vista continua cabendo no menor lado do vídeo, com folga;
+  // na RA e na RV (imersiva) vale o campo de visão do próprio modo
+  const t2 = imersiva ? t : Math.min(b < a ? t * a / b : t, 1.3 * t * Math.min(1, a) / Math.min(1, b));
+  const fov2 = Math.min(100, Math.atan(t2) * 360 / Math.PI);
+  let feito = false, cw = 0, ch = 0;
+  return {
+    aplicar(){
+      const lw = casa.clientWidth, lh = casa.clientHeight, mudou = canvas.width !== W || canvas.height !== H;
+      if (!mudou && lw === cw && lh === ch) return false;
+      cw = lw; ch = lh; feito = true;
+      if (mudou) { renderer.setPixelRatio(1); renderer.setSize(W, H, false); }
+      camera.aspect = b; camera.fov = fov2; camera.updateProjectionMatrix();
+      // na tela, só o quadro que está sendo gravado fica claro
+      canvas.style.cssText = css;
+      const k = Math.min(lw / W, lh / H), w = W * k, h = H * k, e = (p, v) => canvas.style.setProperty(p, v, "important");
+      if (getComputedStyle(canvas).position === "static") e("position", "relative");
+      e("width", w + "px"); e("height", h + "px"); e("max-width", "none"); e("max-height", "none"); e("right", "auto"); e("bottom", "auto"); e("margin", "0");
+      e("left", (lw - w) / 2 + "px"); e("top", (lh - h) / 2 + "px"); e("box-shadow", "0 0 0 9999px rgba(0,0,0,.45)");
+      return mudou;
+    },
+    desfazer(){
+      if (!feito) return; feito = false;
+      const lw = casa.clientWidth || 300, lh = casa.clientHeight || 300;
+      canvas.style.cssText = css; renderer.setPixelRatio(pr); renderer.setSize(lw, lh, false);
+      camera.fov = fov; camera.aspect = lw / lh; camera.updateProjectionMatrix();
+    }
+  };
+}
+const doisQuadros = () => new Promise(ok => requestAnimationFrame(() => requestAnimationFrame(ok)));
+
+/* Põe os botões 📸 Foto e ⏺️ Gravar em `onde`. fonte() devolve { canvas, video?, fundo?, renderer?, camera?, imersiva? };
    nome() devolve o começo do nome do arquivo (ex.: "labquim-bequer-3d"). Devolve { parar } para o
    dono chamar ao fechar a tela (o vídeo em andamento é salvo). marca = "Plataforma · Instituição", sempre escrita;
    legenda(), opcional, devolve { titulo, sub } do que está na vista. */
@@ -71,13 +121,21 @@ export function barraCaptura(onde, fonte, nome, { classe = "", marca = "LABQUIM 
   const barra = document.createElement("div");
   barra.className = "cap-barra " + classe; barra.hidden = !ehAdmin();
   barra.innerHTML = `<button type="button" data-c="foto" title="Salvar uma foto desta vista (PNG) · só administrador">📸 Foto</button>
-    <button type="button" data-c="gravar" title="Gravar um vídeo desta vista (até 3 min) · só administrador">⏺️ Gravar</button>`;
+    <button type="button" data-c="gravar" title="Gravar um vídeo desta vista (até 3 min) · só administrador">⏺️ Gravar</button>
+    <button type="button" data-c="horizontal" aria-label="Gravar vídeo na horizontal" title="Vídeo deitado, 1920 × 1080 (lousa, YouTube)">▭ Horizontal</button>
+    <button type="button" data-c="vertical" aria-label="Gravar vídeo na vertical" title="Vídeo em pé, 1080 × 1920 (Reels, Stories, celular)">▯ Vertical</button>
+    <button type="button" data-c="cancelar" aria-label="Não gravar">✕</button>`;
   onde.appendChild(barra);
   const mostrar = () => { barra.hidden = !ehAdmin(); };
   document.addEventListener("geptec:login", mostrar);
   ["pointerdown", "pointerup", "click", "touchstart", "touchend"].forEach(ev => barra.addEventListener(ev, e => e.stopPropagation()));
 
   const bFoto = barra.querySelector('[data-c="foto"]'), bGrav = barra.querySelector('[data-c="gravar"]');
+  /* Gravar abre a escolha do formato; a escolha começa a gravação */
+  const b = n => barra.querySelector(`[data-c="${n}"]`);
+  const escolha = aberta => { ["foto", "gravar"].forEach(n => { b(n).style.display = aberta ? "none" : ""; }); ["horizontal", "vertical", "cancelar"].forEach(n => { b(n).style.display = aberta ? "" : "none"; }); };
+  escolha(false);
+  let quadro = null, preparo = 0; // preparo: muda quando a tela fecha antes de a gravação começar
   let pedido = false, rec = null, laco = 0, t0 = 0, relogio = 0, pedacos = [], tipo = "";
 
   bFoto.addEventListener("click", () => {
@@ -87,7 +145,9 @@ export function barraCaptura(onde, fonte, nome, { classe = "", marca = "LABQUIM 
   });
   function piscar(){ bFoto.textContent = "✅ Salva"; setTimeout(() => { bFoto.textContent = "📸 Foto"; }, 1400); }
 
+  const soltar = () => { if (quadro) { quadro.desfazer(); quadro = null; } };
   function parar(){
+    preparo++; escolha(false); clearInterval(laco); soltar();
     if (!rec) return;
     pedido = true; clearInterval(laco); clearInterval(relogio);
     if (rec.state !== "inactive") rec.stop();
@@ -96,19 +156,27 @@ export function barraCaptura(onde, fonte, nome, { classe = "", marca = "LABQUIM 
     if (rec) return parar();
     const f = fonte(); if (!f || !f.canvas) return;
     if (!window.MediaRecorder || !HTMLCanvasElement.prototype.captureStream) { alert("Este navegador não grava vídeo. Use o gravador de tela do aparelho."); return; }
-    const cv = novoCanvas(f.canvas), c = cv.getContext("2d");
+    escolha(true); b("horizontal").focus();
+  });
+  b("cancelar").addEventListener("click", () => { escolha(false); bGrav.focus(); });
+  ["horizontal", "vertical"].forEach(n => b(n).addEventListener("click", () => gravar(n)));
+  async function gravar(forma){
+    escolha(false); bGrav.focus(); if (rec || quadro) return;
+    const f = fonte(); if (!f || !f.canvas) return;
+    const [W, H] = FORMATOS[forma], cv = document.createElement("canvas"), c = cv.getContext("2d"), vez = ++preparo; cv.width = W; cv.height = H;
+    if (f.renderer && f.camera) { quadro = enquadramento(f, W, H); quadro.aplicar(); await doisQuadros(); if (vez !== preparo) return; }
     compor(c, f, marca, legenda());
-    const arquivo = `${nome()}-${carimbo()}`; // agora: ao parar, a tela pode já ter fechado
+    const arquivo = `${nome()}-${forma}-${carimbo()}`; // agora: ao parar, a tela pode já ter fechado
     tipo = formato(); pedacos = []; pedido = false;
     const stream = cv.captureStream(30);
-    try { rec = new MediaRecorder(stream, tipo ? { mimeType: tipo, videoBitsPerSecond: 6e6 } : {}); }
-    catch (e) { rec = null; alert("Não foi possível gravar: " + e.message); return; }
+    try { rec = new MediaRecorder(stream, tipo ? { mimeType: tipo, videoBitsPerSecond: 8e6 } : {}); }
+    catch (e) { rec = null; soltar(); alert("Não foi possível gravar: " + e.message); return; }
     // 30 quadros por segundo; setInterval (e não requestAnimationFrame) para não parar quando o navegador economiza quadros
-    laco = setInterval(() => { const g = fonte(); if (g && g.canvas) compor(c, g, marca, legenda()); }, 33);
+    laco = setInterval(() => { if (quadro && quadro.aplicar()) return; const g = fonte(); if (g && g.canvas) compor(c, g, marca, legenda()); }, 33);
     rec.ondataavailable = e => { if (e.data && e.data.size) pedacos.push(e.data); };
     rec.onerror = e => console.warn("Gravação:", e.error || e);
     rec.onstop = async () => {
-      clearInterval(laco); clearInterval(relogio); const s = Math.round((Date.now() - t0) / 1000); stream.getTracks().forEach(t => t.stop());
+      clearInterval(laco); clearInterval(relogio); soltar(); const s = Math.round((Date.now() - t0) / 1000); stream.getTracks().forEach(t => t.stop());
       const ext = (rec.mimeType || tipo).includes("mp4") ? "mp4" : "webm";
       const blob = new Blob(pedacos, { type: (rec.mimeType || tipo || "video/webm").split(";")[0] });
       bGrav.disabled = true; bGrav.classList.remove("on"); bGrav.textContent = "Salvando…";
@@ -123,6 +191,6 @@ export function barraCaptura(onde, fonte, nome, { classe = "", marca = "LABQUIM 
       if (s >= LIMITE_S) parar();
     };
     mostrarTempo(); relogio = setInterval(mostrarTempo, 500);
-  });
+  }
   return { parar, barra, remover(){ parar(); document.removeEventListener("geptec:login", mostrar); barra.remove(); } };
 }

@@ -5,7 +5,7 @@
    teste de chama/espectro, descoberta do nêutron e dupla fenda. Unidades arbitrárias; as escalas
    que não são reais vêm avisadas na descrição.
    ========================================================= */
-import { THREE, brilho, rotulo, matBola, matMetal, matVidro, matBrilhante, esfera, texPonto } from "./cena3d.js";
+import { THREE, brilho, rotulo, matBola, matMetal, matVidro, matBrilhante, esfera, texPonto } from "./cena3d.js?v=20261220a";
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const suave = t => t < 0 ? 0 : t > 1 ? 1 : t * t * (3 - 2 * t);

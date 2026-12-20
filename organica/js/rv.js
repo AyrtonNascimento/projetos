@@ -5,7 +5,7 @@
 import * as THREE from "three";
 import { Visor, construirGrupo, descricao, limpar, capturarVisor, placaNome, legendaDe, MARCA } from "./visor.js";
 import { $, esc, toast, semMovimento } from "../../geometriamolecular/js/util.js";
-import { barraCaptura } from "../../captura.js?v=4";
+import { barraCaptura } from "../../captura.js?v=5";
 import { suporta3D } from "./molecula.js";
 import { opcoesMoleculas } from "./ra.js";
 import { quebrar } from "./desenho2d.js";
@@ -51,7 +51,7 @@ function iniciarRV(ctx, lista, m, modo, aoSair){
   document.body.appendChild(ov);
   if (!xr) { const fs = ov.requestFullscreen || ov.webkitRequestFullscreen; if (fs) Promise.resolve(fs.call(ov)).then(() => estereo && screen.orientation && screen.orientation.lock && screen.orientation.lock("landscape").catch(() => {})).catch(() => {}); }
   const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: !xr }); renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.domElement.className = "rv-canvas"; ov.prepend(renderer.domElement);
-  const cap = xr ? null : barraCaptura(ov, () => ({ canvas: renderer.domElement, fundo: "#1b2126" }), () => `organica-${m.id}-rv`, { classe: "cap-rv", marca: MARCA, legenda: () => legendaDe([m]) });
+  const cap = xr ? null : barraCaptura(ov, () => ({ canvas: renderer.domElement, ...(estereo ? {} : { renderer, camera, imersiva: true }), fundo: "#1b2126" }), () => `organica-${m.id}-rv`, { classe: "cap-rv", marca: MARCA, legenda: () => legendaDe([m]) });
   const cena = new THREE.Scene(); cena.background = new THREE.Color(0xb4bec5); cena.fog = new THREE.Fog(0xb4bec5, 18, 42); cena.add(new THREE.HemisphereLight(0xffffff, 0x5b666e, 1.5));
   const luz = new THREE.DirectionalLight(0xffffff, 1.7); luz.position.set(4, 6, 8); cena.add(luz);
   const chao = new THREE.GridHelper(80, 80, 0x74808a, 0x94a0a8); chao.position.y = xr ? 0 : -4.6; cena.add(chao); // referência de profundidade: alivia o enjoo

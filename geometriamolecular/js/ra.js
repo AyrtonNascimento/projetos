@@ -8,7 +8,7 @@
    ========================================================= */
 import { $, $$, esc, msgErro, toast } from "./util.js";
 import { controlesHtml, ligarControles, suporta3D } from "./lab.js";
-import { capturarVisor } from "./captura-gm.js?v=2";
+import { capturarVisor } from "./captura-gm.js?v=3";
 
 const ESCALA_RA = 0.04; // 1 Å = 4 cm na mesa
 
@@ -50,7 +50,7 @@ export async function montar(el, ctx, params){
       <details class="req"><summary>Requisitos e privacidade</summary>
         <ul class="lst"><li>WebXR: Chrome no Android 8+ com “Google Play Services para RA”.</li><li>Quick Look: iOS 12+ no Safari.</li>
         <li>A imagem da câmera é processada só no seu aparelho; nada é gravado nem enviado.</li>
-        <li>Administrador: <b>📸 Foto</b> e <b>⏺️ Gravar</b> salvam a vista (3D, câmera sobreposta, cartão impresso e RV) no próprio aparelho. Na RA com rastreamento, no Quick Look e no visor WebXR o navegador não permite: use o gravador de tela do celular.</li></ul></details>
+        <li>Administrador: <b>📸 Foto</b> e <b>⏺️ Gravar</b> salvam a vista (3D, câmera sobreposta, cartão impresso e RV) no próprio aparelho; em Gravar, escolha vídeo <b>horizontal</b> ou <b>vertical</b>. Na RA com rastreamento, no Quick Look e no visor WebXR o navegador não permite: use o gravador de tela do celular.</li></ul></details>
       <div class="cartao missao-ra"><h3>🧭 Explore</h3><ul class="lst">
         <li>Gire até ver o par isolado de frente. Ele “empurra” quais átomos?</li>
         <li>Ligue o poliedro da <b>geometria eletrônica</b> e depois o da <b>molecular</b>: o que muda?</li>
@@ -104,13 +104,13 @@ export async function montar(el, ctx, params){
   });
   $("#raCartao").addEventListener("click", async () => {
     try {
-      const { abrirLeitor } = await import("./marcador.js?v=20261217d");
+      const { abrirLeitor } = await import("./marcador.js?v=20261220a");
       pararCamera();
       leitor = await abrirLeitor(ctx, { G });
     } catch (e) { msgErro(new Error("Não foi possível abrir o leitor de cartões: " + e.message)); }
   });
   $("#raImpCartao").addEventListener("click", async () => {
-    const { mostrarCartao } = await import("./marcador.js?v=20261217d");
+    const { mostrarCartao } = await import("./marcador.js?v=20261220a");
     mostrarCartao(mol());
   });
   $("#raQL").addEventListener("click", async () => {

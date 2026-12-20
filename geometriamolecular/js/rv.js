@@ -14,8 +14,8 @@ import * as THREE from "three";
 import { Visor, construirGrupo, descricao } from "./visor3d.js";
 import { $, esc, toast, semMovimento } from "./util.js";
 import { suporta3D } from "./lab.js";
-import { capturarVisor, MARCA_CAP } from "./captura-gm.js?v=2";
-import { barraCaptura } from "../../captura.js?v=4";
+import { capturarVisor, MARCA_CAP } from "./captura-gm.js?v=3";
+import { barraCaptura } from "../../captura.js?v=5";
 
 
 async function suportaXRVR(){
@@ -137,7 +137,7 @@ function iniciarRV(lista, molInicial, modo, aoSair){
   renderer.domElement.className = "rv-canvas";
   ov.prepend(renderer.domElement);
   // foto e vídeo da RV (só administrador; no visor WebXR o navegador não deixa copiar a imagem)
-  const cap = xr ? null : barraCaptura(ov, () => ({ canvas: renderer.domElement, fundo: "#14213D" }), () => `geomol-${mol.id}-rv-${estereo ? "vrbox" : "tela"}`, { classe: "cap-rv", marca: MARCA_CAP });
+  const cap = xr ? null : barraCaptura(ov, () => ({ canvas: renderer.domElement, ...(estereo ? {} : { renderer, camera, imersiva: true }), fundo: "#14213D" }), () => `geomol-${mol.id}-rv-${estereo ? "vrbox" : "tela"}`, { classe: "cap-rv", marca: MARCA_CAP });
 
   const cena = new THREE.Scene();
   cena.background = new THREE.Color(0x14213D);

@@ -3,9 +3,9 @@
    ========================================================= */
 import * as THREE from "three";
 import { OrbitControls } from "../../vidrariasequipamentos/lib/three/addons/controls/OrbitControls.js";
-import { M, std, caixa, tela2d, textura, sorteio, texGranulado, sombrear } from "../../vidrariasequipamentos/js/base3d.js?v=20261217d";
-import { luzes, sombraReal, placaLogo, semMovimento } from "../../vidrariasequipamentos/js/visor3d.js?v=20261217d";
-import { baixar, carimbo, formato, mp4Inteiro } from "../../captura.js?v=4";
+import { M, std, caixa, tela2d, textura, sorteio, texGranulado, sombrear } from "../../vidrariasequipamentos/js/base3d.js?v=20261220a";
+import { luzes, sombraReal, placaLogo, semMovimento } from "../../vidrariasequipamentos/js/visor3d.js?v=20261220a";
+import { baixar, carimbo, formato, mp4Inteiro } from "../../captura.js?v=5";
 export { baixar, carimbo, semMovimento };
 
 export const AMBIENTE = { fundo: { tipo: "degrade", cor: "#ffffff", cor2: "#cfd9e2" }, piso: "nenhum", luz: { forca: 1, ang: -35 }, girar: false };
