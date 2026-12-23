@@ -64,7 +64,7 @@ export function medalhas(){
     ["🏅", "Dez missões", "Resolveu as 10 missões", comeca("missao:") >= 10],
     ["🧠", "Quiz em dia", "Fez 3 quizzes", comeca("quiz:") >= 3],
     ["⚗️", "Cinco processos", "Concluiu 5 módulos de processo", comeca("processo:") >= 5],
-    ["🌡️", "Leitor de curvas", "Interpretou as curvas de aquecimento", comeca("curva:") >= 3],
+    ["🌡️", "Leitor de curvas", "Interpretou as curvas de aquecimento", k("curvas")],
     ["🧩", "Matéria em foco", "Fez a atividade de fenômenos físicos e químicos", k("fenomenos")]
   ];
 }
