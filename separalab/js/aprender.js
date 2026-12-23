@@ -12,5 +12,5 @@ export function montar(el){
   el.innerHTML = `<h1>📘 Aprender</h1>
     <p class="lead">Centrais conceituais baseadas no Tópico 5 – Processos de Separação de Misturas (série Alquimia com o Prof. Ayrton), com revisão científica. Os textos mudam de acordo com o nível de ensino escolhido no topo.</p>
     <div class="grade">${AREAS.map(([h, e, t, s, r]) => cartao({ href: h, emoji: e, titulo: t, texto: s, selo: P.vistos.includes(r) ? "visitado" : "" })).join("")}</div>
-    <p class="dica">Algumas centrais ainda estão em preparação. Ao abrir uma delas, o aviso diz isso; nada é apresentado como pronto antes de funcionar.</p>`;
+    `;
 }

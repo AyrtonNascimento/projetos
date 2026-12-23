@@ -37,11 +37,10 @@ export function montar(el){
   <section class="painel"><h2 style="margin-top:0">O que ainda não está implementado</h2>
     <p>Para não haver botões falsos, as funções abaixo ainda <b>não</b> existem nesta versão:</p>
     <ul>
-      <li>Salas ao vivo, turmas, painel do professor e do administrador.</li>
-      <li>Laboratório 3D próprio para montar aparelhos completos. Por enquanto, as peças aparecem uma a uma em 3D, RA e RV, pelo LABQUIM.</li>
+      <li>Salas ao vivo, turmas, painel do professor e do administrador, e a configuração central dos pesos por turma (hoje os pesos valem por aparelho ou conta).</li>
+      <li>Laboratório 3D próprio para montar qualquer aparelho. Hoje há a montagem 3D da destilação simples, e as demais peças aparecem uma a uma em 3D, RA e RV, pelo LABQUIM. A torre da refinaria e as unidades industriais estão em esquemas 2D.</li>
       <li>QuimiTutor (assistente com IA), relatórios em PDF/DOCX e cartões com QR próprios.</li>
       <li>Instrumentos específicos do GEPTEC Valida para este produto.</li>
-      <li>Centrais e simuladores marcados como “em preparação” no menu.</li>
     </ul></section>
   <section class="painel"><h2 style="margin-top:0">Privacidade (LGPD)</h2><p>Seu progresso fica neste aparelho e, se você entrar com sua conta GEPTEC, também na sua conta, para continuar em outro aparelho. Não há ranking público. Textos de justificativa são guardados só para você.</p></section>`;
 }

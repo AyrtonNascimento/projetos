@@ -39,7 +39,7 @@ export function montar(el){
     ${cartao({ href: "#/comparador", emoji: "⚖️", titulo: "Comparador de métodos", texto: "Dois ou três processos lado a lado" })}
     ${cartao({ href: "#/laboratorios", emoji: "🏭", titulo: "Laboratórios temáticos", texto: "Sangue, refinaria, salina, ar, cromatografia, ETA e mais" })}
     ${cartao({ href: "#/vidrarias", emoji: "🧫", titulo: "Vidrarias (LABQUIM)", texto: "Modelos 3D, RA e RV do acervo do LABQUIM" })}
-    ${cartao({ href: "#/quiz", emoji: "❓", titulo: "Quiz", texto: "Por processo, geral, adaptativo, diagnóstico e final" })}
+    ${cartao({ href: "#/quiz", emoji: "❓", titulo: "Quiz", texto: "Lista 5 do material e questões autorais: treino, diagnóstica e final" })}
     ${cartao({ href: "#/painel", emoji: "📊", titulo: "Painel", texto: "Seu progresso, medalhas e recomendações" })}
   </div>
   <p class="nota" style="margin-top:1rem">Etapa 1 da plataforma. Turmas, salas ao vivo, painel do professor, laboratório 3D navegável e RA/RV próprios do SeparaLab são as próximas etapas: veja a lista completa em <a href="#/sobre">o que falta</a>. Hoje, o 3D, a RA e a RV das vidrarias vêm do acervo do LABQUIM.</p>`;
