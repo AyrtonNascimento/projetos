@@ -1,0 +1,47 @@
+/* SeparaLab 360° · autoria, revisão científica, simplificações, segurança e o que ainda falta */
+export function montar(el){
+  el.innerHTML = `<h1>ℹ️ Autoria, revisão e requisitos</h1>
+  <section class="painel"><h2 style="margin-top:0">Autoria</h2>
+    <p>Referência didática prioritária: <b>Tópico 5 – Processos de Separação de Misturas</b>, do <b>Prof. Dr. Ayrton Matheus da Silva Nascimento</b>, série <i>Alquimia com o Prof. Ayrton</i>. O material foi transformado em atividades digitais e passou por revisão científica e pedagógica antes de entrar na plataforma.</p>
+    <p>Plataforma do <b>GEPTEC – IFAL Campus Batalha</b>. Vidrarias, equipamentos, modelos 3D, Realidade Aumentada e Realidade Virtual vêm do projeto irmão <a href="../vidrariasequipamentos/index.html">LABQUIM – Vidrarias e Equipamentos</a>.</p>
+    <p><b>Linhas de Pesquisa:</b> 1 (tecnologias digitais no ensino de Química), 3 (experimentação e laboratório virtual), 4 (produtos educacionais e validação) e 5 (inclusão e acessibilidade).</p></section>
+
+  <section class="painel"><h2 style="margin-top:0">🔬 Revisão científica do material de referência</h2>
+    <p>Pontos do material original que foram corrigidos ou detalhados na plataforma:</p>
+    <ul>
+      <li><b>Decantação ≠ sedimentação.</b> Sedimentação é a deposição das partículas pela gravidade. Decantação é a operação de retirar o líquido de cima depois que elas se depositaram.</li>
+      <li><b>“Misturas heterogêneas têm mais de uma fase visível”</b> nem sempre vale. Coloides como leite, sangue e neblina são heterogêneos, mas a olho nu parecem uniformes.</li>
+      <li><b>Sublimação com iodo e naftalina:</b> as duas substâncias sublimam, então não se separam assim. Aqui o exemplo é iodo com areia ou com sal.</li>
+      <li><b>Sangue:</b> o plasma é cerca de 55% do volume. O material trazia 55% num slide e 60% em outro. O hematócrito fica entre 36% e 50%, e a camada leucoplaquetária é menor que 1%.</li>
+      <li><b>Destilação fracionada de água com etanol</b> não passa de cerca de 95,6% de etanol em massa. É um azeótropo que ferve a 78,15 °C.</li>
+      <li><b>Destilação fracionada</b> serve para líquidos com pontos de ebulição <i>próximos</i>. Um slide dizia “grande diferença”.</li>
+      <li><b>Tela de amianto</b> foi substituída por tela cerâmica ou de aço: o amianto é proibido no Brasil (STF, 2017).</li>
+      <li><b>Liquefação fracionada do ar:</b> ao resfriar, o O₂ (−183 °C) se condensa antes do Ar (−186 °C) e do N₂ (−196 °C). Na destilação criogênica, o N₂, mais volátil, sai pelo topo. O CO₂ e a água são removidos antes, na purificação.</li>
+      <li><b>Ligas metálicas:</b> nem toda liga é homogênea. O latão é uma solução sólida, mas a solda estanho-chumbo é heterogênea ao microscópio.</li>
+      <li><b>Dissolução fracionada com CS₂</b> (tóxico e inflamável) e <b>garimpo com mercúrio</b> aparecem só em simulação, com o impacto ambiental contextualizado.</li>
+      <li><b>Cachaça:</b> a abordagem é histórica e científica, incluindo o corte de “cabeça” e “cauda” e o risco do metanol. A plataforma não ensina produção doméstica.</li>
+    </ul></section>
+
+  <section class="painel"><h2 style="margin-top:0">Simplificações adotadas</h2>
+    <ul>
+      <li>Areia, óleo, argila, serragem, leite e sangue são misturas reais. Quando o sistema avisa, cada um é tratado como <b>um componente simplificado</b>.</li>
+      <li>O ar acima de um béquer aberto não faz parte do sistema, a menos que você inclua o espaço gasoso.</li>
+      <li>Duas fases só coexistem (por exemplo, gelo e água) na temperatura de transição, dentro de uma tolerância de 0,5 °C, como em equilíbrio. Fora dela, o motor mostra o estado estável.</li>
+      <li>Pressões de vapor vêm da equação de Antoine (água, etanol, acetona, hexano) ou de uma aproximação de Clausius-Clapeyron com a regra de Trouton. Solubilidades seguem curvas tabeladas e interpoladas.</li>
+      <li>A velocidade de sedimentação usa a lei de Stokes, um modelo de esfera isolada em regime lento.</li>
+    </ul></section>
+
+  <section class="painel"><h2 style="margin-top:0">🦺 Segurança</h2>
+    <p>Atividades marcadas como <span class="etiqueta virtual">só virtual</span> envolvem substâncias perigosas, altas temperaturas ou condições industriais e <b>não devem ser reproduzidas</b> fora de um laboratório supervisionado. Para a prática física, use os exemplos seguros indicados em cada processo.</p></section>
+
+  <section class="painel"><h2 style="margin-top:0">O que ainda não está implementado</h2>
+    <p>Para não haver botões falsos, as funções abaixo ainda <b>não</b> existem nesta versão:</p>
+    <ul>
+      <li>Salas ao vivo, turmas, painel do professor e do administrador.</li>
+      <li>Laboratório 3D próprio para montar aparelhos completos. Por enquanto, as peças aparecem uma a uma em 3D, RA e RV, pelo LABQUIM.</li>
+      <li>QuimiTutor (assistente com IA), relatórios em PDF/DOCX e cartões com QR próprios.</li>
+      <li>Instrumentos específicos do GEPTEC Valida para este produto.</li>
+      <li>Centrais e simuladores marcados como “em preparação” no menu.</li>
+    </ul></section>
+  <section class="painel"><h2 style="margin-top:0">Privacidade (LGPD)</h2><p>Seu progresso fica neste aparelho e, se você entrar com sua conta GEPTEC, também na sua conta, para continuar em outro aparelho. Não há ranking público. Textos de justificativa são guardados só para você.</p></section>`;
+}

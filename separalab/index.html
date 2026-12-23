@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SeparaLab 360° · GEPTEC</title>
+<meta name="description" content="Laboratório virtual de separação de misturas: construa misturas, identifique fases e componentes, escolha processos, monte experimentos e avalie os resultados.">
+<meta name="theme-color" content="#0b3a5e">
+<link rel="icon" href="geptec-circulo.png">
+<link rel="stylesheet" href="css/separalab.css?v=1">
+<script type="importmap">{ "imports": { "three": "../vidrariasequipamentos/lib/three/three.module.min.js" } }</script>
+</head>
+<body class="jogo">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<div class="topo-inst"><div id="gkBar"></div></div>
+
+<header class="topo">
+  <a class="marca" href="#/inicio" aria-label="SeparaLab 360°: início">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17 5h14M20 5v13L8 39a4 4 0 0 0 3.5 6h25A4 4 0 0 0 40 39L28 18V5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/><path d="M12.5 33h23l3 6.5a2 2 0 0 1-1.8 2.5H11.3a2 2 0 0 1-1.8-2.5z" fill="#12a37a"/><path d="M15 28h18l-2-3.5H17z" fill="#e9b82d"/></svg>
+    <span>SeparaLab <b>360°</b></span>
+  </a>
+  <a class="xp-chip" id="xpChip" href="#/painel" hidden></a>
+  <button type="button" class="bt mini" id="nivelBt" title="Trocar o nível de ensino"></button>
+  <button type="button" class="bt mini" id="temaBt" aria-label="Alternar modo claro ou escuro">🌓</button>
+  <button type="button" class="menu-bt" id="menuBt" aria-expanded="false" aria-controls="abas">Menu</button>
+  <nav class="abas" id="abas" aria-label="Ambientes">
+    <a href="#/inicio" data-r="inicio">Início</a>
+    <a href="#/aprender" data-r="aprender materia substancias fases propriedades">Aprender</a>
+    <a href="#/mixbuilder" data-r="mixbuilder">MixBuilder</a>
+    <a href="#/simular" data-r="simular transformacoes curvas">Simular</a>
+    <a href="#/processos" data-r="processos processo comparador">Processos</a>
+    <a href="#/destilacao" data-r="destilacao">Destilação guiada</a>
+    <a href="#/separaflow" data-r="separaflow missoes">SeparaFlow</a>
+    <a href="#/vidrarias" data-r="vidrarias">Vidrarias 3D · RA · RV</a>
+    <a href="#/laboratorios" data-r="laboratorios">Laboratórios</a>
+    <a href="#/quiz" data-r="quiz">Quiz</a>
+    <a href="#/painel" data-r="painel">Painel</a>
+  </nav>
+</header>
+
+<main id="conteudo" tabindex="-1"><p class="carregando">Preparando o laboratório…</p></main>
+
+<footer class="rodape">
+  <p><b>SeparaLab 360°</b> · GEPTEC – IFAL Campus Batalha · Conteúdo de referência: <i>Tópico 5 – Processos de Separação de Misturas</i>, série Alquimia com o Prof. Ayrton (Prof. Dr. Ayrton Matheus da Silva Nascimento), revisado cientificamente. <a href="#/sobre">Autoria, revisão científica, privacidade e o que falta</a></p>
+</footer>
+<noscript><p class="carregando">Esta plataforma precisa de JavaScript ativado.</p></noscript>
+
+<script src="../acessibilidade.js?v=2"></script>
+<script src="../contador.js?v=2" defer></script>
+<script src="../compartilhar.js?v=1" defer></script>
+<script src="../auth.js?v=17"></script>
+<script src="../3d/botao.js?v=1" data-p="separalab" defer></script>
+<script src="../vidrariasequipamentos/acervo.js?v=20261220a"></script>
+<script src="geptec-kit.js?v=1"></script>
+<script>
+GEPTEC.init({
+  jogo: "SeparaLab 360°",
+  subtitulo: "Laboratório virtual de separação de misturas",
+  linhas: [[1, "Tecnologias Educacionais e Jogos"], [3, "Experimentação Científica e Tecnológica"], [4, "Recursos Didáticos e Inovação Pedagógica"], [5, "Tecnologias Aplicadas às Ciências Agrárias, Agroindustriais e Veterinárias"]],
+  cor: "#0b3a5e", corTexto: "#fff", corTitulo: "#0b3a5e", corSuave: "#e8f4f1",
+  fonte: "'Segoe UI',system-ui,sans-serif", fonteTitulo: "'Segoe UI',system-ui,sans-serif",
+  regras: {
+    titulo: "Como usar o SeparaLab 360°",
+    intro: "Um laboratório para <b>compreender a matéria, construir misturas, identificar fases e componentes, escolher processos e avaliar os resultados</b>. Use na ordem que quiser.",
+    lembrar: "separalab_regras_ok",
+    blocos: [
+      { t: "Nível de ensino", html: "<ul><li>Escolha Fundamental, Médio, Técnico ou Superior no botão do topo. Textos, desafios e cálculos mudam conforme o nível.</li></ul>" },
+      { t: "Aprender", html: "<ul><li>Fases e Componentes, com um banco de 18 sistemas para classificar.</li><li>As áreas ainda em preparação avisam isso ao serem abertas.</li></ul>" },
+      { t: "MixBuilder e FaseCheck", html: "<ul><li>Monte uma mistura, mude a temperatura, a pressão, agite e espere. O sistema decide as fases pelas propriedades cadastradas.</li><li>No FaseCheck você identifica materiais, componentes e fases e recebe 100 pontos possíveis, com explicação em cada item.</li></ul>" },
+      { t: "Vidrarias em 3D, RA e RV", html: "<ul><li>Os modelos 3D, a Realidade Aumentada e a Realidade Virtual são os do LABQUIM: gire a peça, coloque-a na mesa com o celular ou entre na bancada virtual.</li></ul>" },
+      { t: "Pontos e segurança", html: "<ul><li>Refazer nunca tira pontos: vale a sua melhor tentativa. Não há ranking público.</li><li>Materiais marcados como <b>só virtual</b> são inflamáveis ou tóxicos: não reproduza fora de laboratório supervisionado.</li></ul>" },
+      { t: "Acessibilidade", html: "<ul><li>Botão ♿: letra, contraste, leitura em voz alta, Libras e menos movimento.</li><li>Fases têm cor, textura, número e descrição em texto. Todo arrastar tem alternativa por botões.</li></ul>" }
+    ],
+    botao: "Começar"
+  },
+  itens: [
+    "Diferencio substância pura de mistura e substância simples de composta.",
+    "Diferencio fase de componente e conto os dois num sistema.",
+    "Classifico sistemas em homogêneos e heterogêneos e pelo número de fases.",
+    "Relaciono cada processo de separação à propriedade que ele explora.",
+    "Escolho uma sequência de processos para separar uma mistura com várias fases.",
+    "Reconheço vidrarias, montagens e cuidados de segurança dos processos.",
+    "Interpreto curvas de aquecimento de substâncias puras e de misturas."
+  ],
+  perguntaAprendi: "O que você aprendeu sobre separação de misturas?",
+  stats: () => window.SL_STATS ? window.SL_STATS() : []
+});
+</script>
+<script type="module" src="js/app.js?v=1"></script>
+</body>
+</html>
