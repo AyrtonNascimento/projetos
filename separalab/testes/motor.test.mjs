@@ -25,4 +25,9 @@ r = c([["ar", 1.2]], { fechado: true }); ok(r.nFases === 1 && r.nComp === 4, "ar
 r = c([["agua", 100], ["oleo", 46]], { agitado: true, repouso: 5 }); ok(r.nFases === 2 && r.fases.some(f => f.emulsao), "água e óleo agitados: ainda 2 fases (emulsão)");
 r = c([["ferro", 10], ["areia", 10]]); ok(r.metodos.some(m => m.id === "separacao-magnetica"), "ferro + areia sugere separação magnética");
 r = c([["agua", 100], ["etanol", 40]]); ok(r.metodos.some(m => m.id === "destilacao-fracionada"), "água + etanol sugere destilação fracionada");
+r = c([["agua", 100], ["sal", 10]], { T: -5 }); ok(r.nFases === 1, "salmoura (10 g/100 g) ainda líquida a −5 °C (crioscopia ≈ −6,4 °C)");
+r = c([["agua", 100], ["sal", 10]], { T: -10 }); ok(r.nFases === 2 && r.fases.some(f => f.estado === "l") && r.fases.some(f => f.nome.includes("gelo")), "salmoura a −10 °C: gelo puro + solução mais concentrada");
+r = c([["agua", 100], ["sal", 10]], { T: -25 }); ok(!r.fases.some(f => f.estado === "l"), "salmoura abaixo do eutético: tudo sólido");
+r = c([["agua", 100], ["areia", 30], ["argila", 10]], { agitado: true, repouso: 600 }); const r2 = c([["agua", 100], ["areia", 30], ["argila", 10]], { agitado: true, repouso: 259200 });
+ok(r.fases.find(f => f.subs.argila).suspenso && !r.fases.find(f => f.subs.areia).suspenso && !r2.fases.find(f => f.subs.argila).suspenso, "areia assenta em minutos; argila só em dias");
 console.log(falhas ? `\n${falhas} falha(s)` : "\nTudo certo."); process.exit(falhas ? 1 : 0);

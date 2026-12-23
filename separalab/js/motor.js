@@ -59,7 +59,8 @@ function densidadeLiquida(f){
   return v > 0 ? m / v : 1;
 }
 /* velocidade de sedimentação (Stokes), m/s; positiva = desce */
-export function stokes(rhoP, rhoF, r, mu = 1e-3, g = G){ return 2 / 9 * (rhoP - rhoF) * g * r * r / mu; }
+export function stokes(rhoP, rhoF, r, mu = 1e-3, g = G){ return 2 / 9 * (rhoP - rhoF) * g * r * r / mu; }   // SI: kg/m³, m, Pa·s
+const stokesGcm = (rhoP, rhoF, r, mu, g) => stokes(rhoP * 1000, rhoF * 1000, r, mu, g);              // densidades do banco estão em g/cm³
 
 /**
  * classificar({ itens:[{mat, massa}], T, P, gas, fechado, agitado, repouso, gMult })
@@ -73,12 +74,18 @@ export function classificar(cfg){
 
   // 1) dissolução e coligativas (duas passagens: o soluto muda a fusão/ebulição da água)
   let tfAgua = 0, teAgua = tEbulicao("agua", P);
+  // solutos aquosos com toda a água líquida: define o ponto de congelamento da solução e o congelamento parcial
+  const cong = { nOsm: 0, W: S.agua ? S.agua.massa : 0, solutos: [] };
+  if (cong.W > 0) for (const id of comps) { const s = SUBST[id]; if (s.tipo !== "soluto" || !s.M || !(s.em || []).includes("aquoso")) continue;
+    const sol0 = interp(s.sol || [[0, 0]], Math.max(0, Math.min(100, T))), d = Math.min(S[id].massa, cong.W * sol0 / 100);
+    cong.nOsm += d / s.M * (s.i || 1); cong.solutos.push([d, interp(s.sol || [[0, 0]], 0)]); }
+  cong.tf = -1.86 * cong.nOsm / (cong.W / 1000 || 1);
   let est = {}, dissolvido = {}, excesso = {};
   for (let pass = 0; pass < 3; pass++) {
     est = {};
     for (const id of comps) {
       const s = SUBST[id];
-      if (id === "agua") est[id] = estadoAgua(S[id], T, P, tfAgua, teAgua);
+      if (id === "agua") est[id] = estadoAgua(S[id], T, P, tfAgua, teAgua, cong);
       else if (s.tipo === "soluto") est[id] = { s: 1 };
       else est[id] = estadoPuro(id, T, P, S[id].formas);
     }
@@ -105,7 +112,8 @@ export function classificar(cfg){
     if (Math.abs(ntfAgua - tfAgua) < 1e-3 && Math.abs(nteAgua - teAgua) < 1e-3) break;
     tfAgua = ntfAgua; teAgua = nteAgua;
   }
-  if (tfAgua < -0.05 && S.agua) avisos.push(`Os solutos dissolvidos abaixam a temperatura de fusão da água para cerca de ${fmt(tfAgua)} °C e elevam a de ebulição para cerca de ${fmt(teAgua)} °C.`);
+  if (cong.tf < -0.05 && S.agua) avisos.push(`Os solutos dissolvidos abaixam a temperatura de congelamento da água para cerca de ${fmt(cong.tf)} °C e elevam a de ebulição para cerca de ${fmt(teAgua)} °C (modelo ideal).`);
+  if (est.agua && est.agua.s > 0 && est.agua.l > 0 && cong.nOsm > 0) avisos.push(`Parte da água congelou: o gelo sai puro e a solução que resta fica mais concentrada (${fmt(est.agua.l * 100, 0)}% da água continua líquida).`);
 
   // 2) o que vira gás: em recipiente aberto sai do sistema; fechado, forma a fase gasosa
   const fases = [];
@@ -158,7 +166,7 @@ export function classificar(cfg){
     if (!liquidas.length) { f.posicao = f.estado === "s" ? "no recipiente, entre os outros sólidos" : "disperso"; continue; }
     const acima = liquidas.filter(l => l.rho < f.rho), abaixo = liquidas.filter(l => l.rho >= f.rho);
     if (f.disperso) {
-      const ref = meio, v = stokes(f.rho, ref.rho, f.raio, 1.5e-3, G * gMult), dist = Math.abs(v) * repouso;
+      const ref = meio, v = stokesGcm(f.rho, ref.rho, f.raio, 1.5e-3, G * gMult), dist = Math.abs(v) * repouso;
       f.posicao = f.micro && gMult < 50 ? "espalhado no líquido (só visível ao microscópio)" : dist > 0.08 ? (v > 0 ? "no fundo (sedimentou)" : "em cima (subiu)") : "espalhado no líquido";
       continue;
     }
@@ -167,12 +175,12 @@ export function classificar(cfg){
     else f.posicao = `entre ${acima[acima.length - 1].nome.toLowerCase()} e ${abaixo[0].nome.toLowerCase()}`;
     // sólidos finos agitados demoram a assentar (Stokes)
     if (cfg.agitado && f.d && f.d < 0.1) {
-      const r = f.d / 2 / 1000, v = stokes(f.rho, abaixo[0] ? abaixo[0].rho : meio.rho, r, 1e-3, G * gMult), t = 0.08 / Math.max(Math.abs(v), 1e-12);
+      const r = f.d / 2 / 1000, v = stokesGcm(f.rho, abaixo[0] ? abaixo[0].rho : meio.rho, r, 1e-3, G * gMult), t = 0.08 / Math.max(Math.abs(v), 1e-12);
       if (repouso < t) { f.suspenso = Math.max(0, 1 - repouso / t); f.posicao = "em suspensão (turvando o líquido)"; f.tempoAssentar = t; }
     }
   }
   if (cfg.agitado && liquidas.length > 1) {
-    const [a, b] = [liquidas[0], liquidas[1]], v = stokes(b.rho, a.rho, 50e-6, 1e-3, G * gMult), t = 0.08 / Math.max(Math.abs(v), 1e-12);
+    const [a, b] = [liquidas[0], liquidas[1]], v = stokesGcm(b.rho, a.rho, 50e-6, 1e-3, G * gMult), t = 0.08 / Math.max(Math.abs(v), 1e-12);
     if (repouso < t) { a.emulsao = true; avisos.push(`Agitados, os líquidos imiscíveis formam gotículas (emulsão temporária). Continuam sendo ${liquidas.length} fases: gotas separadas de uma mesma substância pertencem à mesma fase. Em repouso, elas se juntam em cerca de ${tempo(t)}.`); }
   }
 
@@ -205,12 +213,17 @@ export function classificar(cfg){
 }
 
 /* água: gelo e líquido em equilíbrio com solutos (a água congelada não leva o soluto) */
-function estadoAgua(x, T, P, tfSol, teSol){
-  const temSoluto = tfSol < -0.01;
-  if (!temSoluto) return estadoPuro("agua", T, P, x.formas, 0);
+function estadoAgua(x, T, P, tfSol, teSol, cong){
+  // cong: solutos aquosos calculados como se toda a água estivesse líquida (nOsm em mol de partículas, W em g)
+  if (!cong || cong.nOsm <= 0) return estadoPuro("agua", T, P, x.formas, 0);
   if (T >= teSol - TOL) return T <= teSol + TOL ? { l: 1 } : { g: 1 };
-  if (T >= tfSol - TOL) return { l: 1 };
-  return { s: 0.5, l: 0.5 }; // abaixo do ponto de congelamento da solução: parte vira gelo (simplificação)
+  if (T >= cong.tf - TOL) return { l: 1 };
+  // abaixo do ponto de congelamento da solução: sai gelo puro até a solução restante congelar exatamente a T (crioscopia, modelo ideal)
+  const w = cong.nOsm * 1000 * 1.86 / (-T);
+  const saturou = cong.solutos.some(([d, sol]) => d / w * 100 > sol);   // a solução restante saturaria: ponto eutético, tudo solidifica
+  if (saturou || w <= 0) return { s: 1 };
+  const fl = Math.min(1, w / cong.W);
+  return { s: 1 - fl, l: fl };
 }
 function molalidadeAquosa(S, est, dissolvido){
   const agua = S.agua && est.agua && est.agua.l ? est.agua.l * S.agua.massa : 0; if (agua <= 0) return 0;

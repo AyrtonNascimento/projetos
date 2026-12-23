@@ -16,6 +16,7 @@ export function montar(el){
     <div class="cond"><label class="campo">Buscar <input type="search" id="prBusca" placeholder="ex.: filtração, densidade"></label>
     <label class="campo">Tipo de mistura <select id="prTipo"><option value="">Todas</option><option value="het">Heterogênea</option><option value="hom">Homogênea</option></select></label>
     <label class="campo">Propriedade <select id="prProp"><option value="">Todas</option>${Object.entries(PROPRIEDADES).map(([k, v]) => `<option value="${k}">${v}</option>`).join("")}</select></label></div>
+    <p><a class="bt mini" href="#/comparador">⚖️ Comparar métodos lado a lado</a></p>
     <div id="prLista"></div>`;
   const desenhar = () => {
     const b = $("#prBusca", el).value.trim().toLowerCase(), tp = $("#prTipo", el).value, pr = $("#prProp", el).value;
