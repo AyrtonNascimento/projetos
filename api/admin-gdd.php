@@ -16,7 +16,7 @@ require __DIR__ . '/_base.php';
 $adm = exigirAdmin();
 const GDDS = ['geral' => '_gdd.html', 'roleta' => '_gdd-roleta.html', 'labquim' => '_gdd-labquim.html',
   'auraorganica' => '_gdd-auraorganica.html', 'geomol' => '_gdd-geomol.html', 'dadospauling' => '_gdd-dadospauling.html',
-  'farm' => '_gdd-farm.html', 'nucleo' => '_gdd-nucleo.html', 'probabilidade' => '_gdd-probabilidade.html', 'organica' => '_gdd-organica.html'];
+  'farm' => '_gdd-farm.html', 'nucleo' => '_gdd-nucleo.html', 'probabilidade' => '_gdd-probabilidade.html', 'organica' => '_gdd-organica.html', 'separalab' => '_gdd-separalab.html'];
 
 function gdd_ler(string $chave): ?array {
     $st = db()->prepare('SELECT dados, atualizado_em FROM site_conteudo WHERE chave = ?');

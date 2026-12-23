@@ -21,6 +21,7 @@ const PROJETOS = [
   'farm'          => ['Farm Atômico', ['Farm Atômico'], []],
   'nucleo'        => ['NÚCLEO LAB', ['NÚCLEO LAB', 'NUCLEO LAB'], []],
   'organica'      => ['OrganiLab 3D', ['OrganiLab 3D', 'Química Orgânica Interativa'], ['organica']],
+  'separalab'     => ['SeparaLab 360°', ['SeparaLab 360°', 'SeparaLab'], ['separalab']],
 ];
 
 $p = (string)($_GET['p'] ?? 'todos');

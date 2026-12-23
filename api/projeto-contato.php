@@ -14,6 +14,7 @@ const PROJETOS_CONTATO = [
     'labquim' => 'LABQUIM – Laboratório Virtual', 'geomol' => 'GeoMol Quest', 'farm' => 'Farm Atômico',
     'nucleo' => 'NÚCLEO LAB', 'auraorganica' => 'Aura Orgânica', 'dadospauling' => 'Dados Pauling',
     'roleta' => 'Roleta Pauling', 'probabilidade' => 'Roleta da Probabilidade', 'organica' => 'OrganiLab 3D',
+    'separalab' => 'SeparaLab 360°',
 ];
 
 $in = entradaJson(20000);

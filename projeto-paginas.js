@@ -21,7 +21,8 @@
     dadospauling: { p: "dadospauling", nome: "Dados Pauling", sub: "Distribuição Eletrônica com dados", emoji: "🎲", cor: "#257de0", cor2: "#0891b2" },
     diagramadelinuspauling: { p: "roleta", nome: "Roleta Pauling", sub: "Diagrama de Linus Pauling", emoji: "🎡", cor: "#0ea5e9", cor2: "#4338ca" },
     roleta: { p: "probabilidade", nome: "Roleta da Probabilidade", sub: "Probabilidade e genética", emoji: "🎰", cor: "#e2557f", cor2: "#7c3aed" },
-    organica: { p: "organica", nome: "OrganiLab 3D", sub: "Funções oxigenadas, nitrogenadas, sulfuradas e mistas", emoji: "🔗", cor: "#3f6fd8", cor2: "#b23a34" }
+    organica: { p: "organica", nome: "OrganiLab 3D", sub: "Funções oxigenadas, nitrogenadas, sulfuradas e mistas", emoji: "🔗", cor: "#3f6fd8", cor2: "#b23a34" },
+    separalab: { p: "separalab", nome: "SeparaLab 360°", sub: "Laboratório virtual de separação de misturas", emoji: "⚗️", cor: "#0f9d8a", cor2: "#2563eb" }
   };
   const pasta = decodeURIComponent(location.pathname).split("/").filter(Boolean).slice(-2, -1)[0] || "";
   const P = PROJETOS[pasta.toLowerCase()] || { p: "", nome: "Projeto", sub: "", emoji: "🎮", cor: "#0d3b66", cor2: "#1f8a3b" };

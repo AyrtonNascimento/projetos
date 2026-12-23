@@ -8,7 +8,7 @@
  */
 if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === '_valida.php') { http_response_code(404); exit; }
 
-const VALIDA_VERSAO = 6;
+const VALIDA_VERSAO = 7;
 const V_ETAPAS = ['0', '1', '2', '3', '4a', '4b', '5'];
 const V_ETAPAS_EXTERNAS = ['2', '3', '4a', '4b'];          // só abrem com parecer do CEP
 const V_PUBLICOS = ['membro' => 'M', 'juiz' => 'J', 'professor' => 'P', 'estudante' => 'E', 'pesquisador' => 'R'];
@@ -37,6 +37,7 @@ const V_PRODUTOS = [
     ['nucleo', 'NÚCLEO LAB', 'NucleoLab', 'B', 'Simulador', '1,3,4', 'Laboratório Virtual de Física e Química Nuclear.', '☢️'],
     ['probabilidade', 'Roleta da Probabilidade', 'roleta', 'B', 'Jogo digital', '1,4', 'Probabilidade e genética com roleta.', '🎰'],
     ['organica', 'OrganiLab 3D', 'organica', 'B', 'Realidade aumentada e virtual', '1,3,4', 'Funções oxigenadas, nitrogenadas, sulfuradas e mistas em 3D, RA e RV, com construtor de moléculas.', '🔗'],
+    ['separalab', 'SeparaLab 360°', 'separalab', 'B', 'Laboratório virtual', '1,3,4,5', 'Laboratório virtual de separação de misturas: fases e componentes, processos, destilação em 3D, SeparaFlow e missões.', '⚗️'],
 ];
 
 /* Projetos com a validação liberada. ['*'] = todos, inclusive os que forem criados depois.
@@ -157,6 +158,20 @@ const V_FICHAS = [
         'acessibilidade' => 'Todo modelo 3D tem estrutura 2D e descrição em texto e aceita o teclado. O 3D na tela mostra o mesmo conteúdo da RA e da RV. Botão de acessibilidade do portal.',
         'link' => 'https://institutoidv.org/geptec/organica/',
         'expectativas' => ['reconhecer a função orgânica pela estrutura', 'identificar duas ou mais funções na mesma molécula', 'montar uma estrutura com as valências corretas', 'dar o nome sistemático de um composto simples'],
+    ],
+    'separalab' => [
+        'descricao' => 'O SeparaLab 360° transforma o Tópico 5 – Processos de Separação de Misturas (série Alquimia com o Prof. Ayrton) em experiências digitais. O estudante monta misturas e um motor decide fases e componentes pelas propriedades das substâncias; identifica tudo no FaseCheck; estuda 30 processos em 12 etapas; faz a destilação simples guiada com montagem em 3D, RA e RV; monta fluxogramas de separação no SeparaFlow e resolve missões e laboratórios temáticos (sangue, refinaria, salina, ar, cromatografia, tratamento de água, agroindústria).',
+        'area' => 'Química',
+        'conteudos' => 'Matéria e transformações; substâncias puras e misturas; sistema, fase e componente; processos de separação (catação, peneiração, ventilação, levigação, separação magnética, flotação, dissolução fracionada, decantação, filtração, centrifugação, evaporação, cristalização, destilação simples e fracionada, liquefação fracionada, fusão fracionada, sublimação, cromatografia); curvas de aquecimento; aplicações industriais e agroindustriais.',
+        'objetivos' => "Diferenciar substância pura e mistura, substância simples e composta.\nDiferenciar fase de componente e contar os dois.\nRelacionar cada processo de separação à propriedade explorada.\nPlanejar e avaliar sequências de separação.\nReconhecer vidrarias, montagens e cuidados de segurança.\nInterpretar curvas de aquecimento.",
+        'publico' => 'Ensino fundamental (anos finais), médio, técnico e superior; professores de Química',
+        'nivel' => 'Ensino fundamental, médio, técnico e superior',
+        'tempo' => 'Uso livre; sugestão de 20 a 50 min por aula',
+        'jogadores' => 'Individual, em duplas ou com projeção para a turma',
+        'recursos' => 'Celular, tablet ou computador com internet. Opcional: óculos de celular para a RV.',
+        'acessibilidade' => 'Fases com cor, textura, número e descrição em texto; todo arrastar tem alternativa por botões; quatro níveis de ensino; botão de acessibilidade do portal.',
+        'link' => 'https://institutoidv.org/geptec/separalab/',
+        'expectativas' => ['contar fases e componentes de um sistema', 'escolher o processo de separação pela propriedade', 'montar uma sequência de separação que funcione', 'interpretar uma curva de aquecimento'],
     ],
     'probabilidade' => [
         'descricao' => 'O estudante começa com 1.000 fichas fictícias e aposta numa roleta europeia (um zero). Depois de muitos giros, vê o saldo cair e descobre por quê: o zero dá à banca uma vantagem de cerca de 2,7%. O jogo existe para desmontar a ilusão de “ganhar no azar”.',

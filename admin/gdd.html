@@ -287,7 +287,7 @@ async function graficosVivos() {
 
 /* ---------- qual GDD ---------- */
 const GDDS = [["geral", "📘 Geral – Ecossistema GEPTEC"], ["roleta", "🎡 Roleta Pauling"], ["labquim", "⚗️ LABQUIM"], ["auraorganica", "🧪 Aura Orgânica"],
-  ["geomol", "🕶️ GeoMol Quest"], ["dadospauling", "🎲 Dados Pauling"], ["farm", "⚛️ Farm Atômico"], ["nucleo", "☢️ NÚCLEO LAB"], ["probabilidade", "🎰 Roleta da Probabilidade"], ["organica", "🔗 OrganiLab 3D"]];
+  ["geomol", "🕶️ GeoMol Quest"], ["dadospauling", "🎲 Dados Pauling"], ["farm", "⚛️ Farm Atômico"], ["nucleo", "☢️ NÚCLEO LAB"], ["probabilidade", "🎰 Roleta da Probabilidade"], ["organica", "🔗 OrganiLab 3D"], ["separalab", "⚗️ SeparaLab 360°"]];
 let P = new URLSearchParams(location.search).get("p") || "geral";
 if (!GDDS.some(([k]) => k === P)) P = "geral";
 const nomeGdd = () => (GDDS.find(([k]) => k === P) || GDDS[0])[1].replace(/^\S+\s/, "");
