@@ -10,7 +10,7 @@ const ROTAS = {
   laboratorios: ["laboratorios", "Laboratórios temáticos"], vidrarias: ["vidrarias", "Vidrarias e equipamentos"], quiz: ["quiz", "Quiz"], painel: ["painel", "Painel de aprendizagem"], sobre: ["sobre", "Autoria, revisão e requisitos"]
 };
 /* módulos já publicados; os demais mostram, com honestidade, que ainda estão em preparação */
-const PRONTOS = new Set(["inicio", "aprender", "fases", "mixbuilder", "vidrarias", "sobre", "processos", "processo", "destilacao", "materia", "substancias", "propriedades", "simular", "transformacoes", "curvas", "comparador", "separaflow"]);
+const PRONTOS = new Set(["inicio", "aprender", "fases", "mixbuilder", "vidrarias", "sobre", "processos", "processo", "destilacao", "materia", "substancias", "propriedades", "simular", "transformacoes", "curvas", "comparador", "separaflow", "laboratorios"]);
 let atual = null, pedido = 0, jaAbriu = false, aqui = "";
 
 async function rota(){
