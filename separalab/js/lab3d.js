@@ -11,7 +11,7 @@ let mods = null;
 async function carregar(){
   if (!mods) mods = Promise.all([
     import(MOD + "js/visor3d.js" + V), import(MOD + "js/rarv.js" + V), import(MOD + "js/modelos3d.js" + V)
-  ]).then(([v, r, m]) => ({ ...v, ...r, temModelo: m.temModelo }));
+  ]).then(([v, r, m]) => ({ ...v, ...r, temModelo: m.temModelo, construir: m.construir }));
   return mods;
 }
 function cssRV(){   // estilos das telas de RA/RV do LABQUIM, só quando forem usadas
@@ -71,4 +71,30 @@ export function painel3D(el, ids, { titulo = "Peças em 3D, RA e RV", aberto = f
   });
   if (aberto) ver();
   return { parar(){ if (visor) { visor.destruir(); visor = null; } } };
+}
+
+/* Montagem 3D com peças do LABQUIM em tamanho real.
+   plano: [{ id, passo, pos: T => ({ x, y, z, rz, ry }) }] — T[id] é o tamanho (m) de cada peça já construída.
+   Devolve { ate(n): mostra as peças com passo <= n, destacar(id), parar() } ou null se não houver 3D. */
+export async function montagem3D(el, plano, { altura = 380 } = {}){
+  const m = await carregar().catch(() => null);
+  if (!m || !m.suporta3D()) { el.innerHTML = `<p class="nota">Este aparelho não exibe 3D (WebGL). A montagem segue em texto.</p>`; return null; }
+  const THREE = await import("three");
+  el.innerHTML = `<div class="p3d-visor" style="height:${altura}px" aria-label="Montagem em 3D com as peças do LABQUIM"></div><p class="dica">Arraste para girar; pinça ou roda do mouse para aproximar. Peças do LABQUIM em tamanho real.</p>`;
+  const visor = new m.Visor(el.firstElementChild, { autoGirar: false });
+  const g = new THREE.Group(), pecas = {}, T = {};
+  for (const p of plano) { const o = m.construir(p.id); if (!o) continue; pecas[p.id] = o; if (o.userData.pronto) await o.userData.pronto.catch(() => {}); T[p.id] = o.userData.tamanho; }
+  for (const p of plano) { const o = pecas[p.id]; if (!o) continue; const q = p.pos(T); o.position.set(q.x || 0, q.y || 0, q.z || 0); o.rotation.set(0, q.ry || 0, q.rz || 0); o.userData.passo = p.passo; g.add(o); }
+  const medir = () => { const b = new THREE.Box3().setFromObject(g), t = b.getSize(new THREE.Vector3()), c = b.getCenter(new THREE.Vector3()); g.children.forEach(o => { o.position.x -= c.x; o.position.z -= c.z; }); g.userData.tamanho = { x: t.x, y: t.y, z: t.z, max: Math.max(t.x, t.y, t.z) }; };
+  medir(); visor.mostrar("montagem", g);
+  let caixa = null;   // contorno da peça em destaque (os materiais do LABQUIM são compartilhados: não se mexe neles)
+  return {
+    ate(n){ g.children.forEach(o => o.visible = (o.userData.passo ?? 0) <= n); },
+    destacar(id){
+      if (caixa) { visor.cena.remove(caixa); caixa = null; }
+      const o = pecas[id]; if (!o || !o.visible) return;
+      caixa = new THREE.BoxHelper(o, 0x12a37a); visor.cena.add(caixa);
+    },
+    parar(){ visor.destruir(); }
+  };
 }
