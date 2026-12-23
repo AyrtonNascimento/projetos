@@ -4,7 +4,7 @@ import { classificar } from "./motor.js";
 import { MAT } from "./materiais.js";
 import { METODOS, PROPRIEDADES, nomeMetodo } from "./metodos.js";
 import { FICHAS } from "./fichas.js";
-import { criarVisor } from "./desenho.js";
+import { criarVisor } from "./desenho.js?v=2";
 import { nomeLab } from "./lab3d.js";
 
 /* estimativas qualitativas de bancada (ordem de grandeza): tempo, eficiência, energia, custo do equipamento */

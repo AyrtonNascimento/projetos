@@ -3,7 +3,7 @@
 import { $, $$, esc, fmt, P, registrar, pontuar, aviso, reduzMov, questao } from "./util.js";
 import { classificar, tempo, nomeEstado } from "./motor.js";
 import { MAT } from "./materiais.js";
-import { criarVisor, descreverFase } from "./desenho.js";
+import { criarVisor, descreverFase } from "./desenho.js?v=2";
 
 /* var: T (°C) ou repouso (s). quadros: valores da variável. */
 const CENAS = [
@@ -34,17 +34,17 @@ export function montar(el, [ini]){
   let cena = CENAS.find(c => c.id === ini) || CENAS[0], fr = [], i = 0, play = false, tmr = 0, visor = null, log = [];
   el.innerHTML = `<h1>🎞️ Transformação das fases</h1><p class="lead">Escolha um sistema, aperte ▶ e veja as fases aparecerem, mudarem e sumirem. Cada quadro é recalculado pelo motor do SeparaLab.</p>
     <div class="chips" id="tfC" role="group" aria-label="Sistemas">${CENAS.map(c => `<button type="button" class="chip" data-c="${c.id}">${esc(c.nome)}</button>`).join("")}</div>
-    <div class="duas"><div><div id="tfV"></div><div class="linha" style="margin-top:.5rem"><button type="button" class="bt pri" id="tfPlay">▶ Reproduzir</button><button type="button" class="bt" id="tfAnt" aria-label="Quadro anterior">⏮</button><button type="button" class="bt" id="tfProx" aria-label="Próximo quadro">⏭</button><button type="button" class="bt" id="tfRe">↺ Repetir</button><button type="button" class="bt mini" id="tfPart" aria-pressed="false">⚛️ Partículas</button></div>
+    <div class="duas"><div><div id="tfV"></div><div class="linha" style="margin-top:.5rem"><button type="button" class="bt pri" id="tfPlay">▶ Reproduzir</button><button type="button" class="bt" id="tfAnt" aria-label="Quadro anterior">⏮</button><button type="button" class="bt" id="tfProx" aria-label="Próximo quadro">⏭</button><button type="button" class="bt" id="tfRe">↺ Repetir</button><button type="button" class="bt mini" id="tfPart" aria-pressed="false">⚛️ Moléculas em 3D</button></div>
       <input type="range" id="tfR" min="0" value="0" style="width:100%" aria-label="Linha do tempo"></div>
-      <div><p class="lead" id="tfAgora" aria-live="polite"></p><div id="tfResumo"></div><h3>Registro das mudanças</h3><ol id="tfLog" class="passo-lista"></ol></div></div>
+      <div><p class="lead" id="tfAgora" aria-live="polite"></p><div id="tfResumo"></div><h3>Registro das mudanças</h3><ol id="tfLog" class="registro"></ol></div></div>
     <section class="painel"><h2 style="margin-top:0">🤔 Para pensar</h2><div id="tfQ"></div></section>`;
   visor = criarVisor($("#tfV", el), { altura: 300 });
   const mostrar = () => {
-    const v = fr[i], r = classificar(cfgDe(cena, v)); visor.atualizar(r); $("#tfR", el).value = i;
-    $("#tfAgora", el).innerHTML = `<b>${rotulo(cena, v)}</b> · ${esc(r.nome)} · ${r.nFases} fase(s), ${r.nComp} componente(s)`;
+    const v = fr[i], r = classificar(cfgDe(cena, v)), tend = cena.var !== "T" ? 0 : Math.sign((fr[i + 1] ?? v) - (fr[i - 1] ?? v)) || Math.sign(v - (fr[i - 1] ?? v)); visor.atualizar(r, cena.var === "T" ? { T: v, tend } : {}); $("#tfR", el).value = i;
+    $("#tfAgora", el).innerHTML = `<b>${rotulo(cena, v)}</b>${tend > 0 ? ' <span class="b3d-sobe">▲ aquecendo</span>' : tend < 0 ? ' <span class="b3d-desce">▼ resfriando</span>' : ""} · ${esc(r.nome)} · ${r.nFases} fase(s), ${r.nComp} componente(s)`;
     $("#tfResumo", el).innerHTML = `<ul>${r.fases.map((f, j) => `<li>${esc(descreverFase(f, j))}</li>`).join("")}</ul>${r.saiu.length ? `<p class="nota">${r.saiu.map(x => esc(x.motivo)).join("; ")}.</p>` : ""}`;
     const a = assinatura(r);
-    if (!log.length || log.at(-1).a !== a) { log.push({ a, txt: `${rotulo(cena, v)}: ${r.nFases} fase(s): ${r.fases.map(f => f.nome).join(", ")}` }); $("#tfLog", el).innerHTML = log.map(x => `<li>${esc(x.txt)}</li>`).join(""); }
+    if (!log.length || log.at(-1).a !== a) { log.push({ a, c: tend > 0 ? "sobe" : tend < 0 ? "desce" : "", txt: `${rotulo(cena, v)}${tend > 0 ? " (aquecendo)" : tend < 0 ? " (resfriando)" : ""}: ${r.nFases} fase(s): ${r.fases.map(f => f.nome).join(", ")}` }); $("#tfLog", el).innerHTML = log.map(x => `<li class="${x.c}">${esc(x.txt)}</li>`).join(""); }
   };
   const parar = () => { play = false; clearTimeout(tmr); $("#tfPlay", el).textContent = "▶ Reproduzir"; };
   const tocar = () => { if (!play) return; if (i >= fr.length - 1) { parar(); registrar("estados", true, "pratica", "transformacao:" + cena.id); return; } i++; mostrar(); tmr = setTimeout(tocar, reduzMov() ? 1600 : 700); };

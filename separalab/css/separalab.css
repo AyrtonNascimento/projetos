@@ -224,3 +224,21 @@ th{ background:var(--realce) }
 .cg-leg{ display:flex; gap:1rem; flex-wrap:wrap; font-size:.85rem; margin:.5rem 0 0 }
 .cg-leg i{ display:inline-block; width:.9rem; height:.9rem; border-radius:3px; vertical-align:middle }
 @media (max-width:480px){ .cg-l{ grid-template-columns:1fr } .cg-n{ grid-row:auto } }
+/* béquer 3D realista e cenas 3D */
+.v3d{ width:100% }
+.b3d-palco{ position:relative; width:100%; border-radius:14px; overflow:hidden; background:radial-gradient(ellipse at 50% 30%, #f7f9fb 0%, #dfe6ec 60%, #c7d1da 100%); box-shadow:inset 0 -30px 60px rgba(0,0,0,.08) }
+.b3d-palco canvas{ cursor:grab }
+.b3d-hud{ position:absolute; left:.6rem; top:.5rem; z-index:2; display:flex; flex-wrap:wrap; gap:.35rem; align-items:center; color:#10202c; font-size:.95rem; pointer-events:none }
+.b3d-hud b{ background:rgba(255,255,255,.85); padding:.15rem .5rem; border-radius:999px }
+.b3d-sobe,.b3d-desce,.b3d-igual,.b3d-ferve{ padding:.15rem .55rem; border-radius:999px; font-weight:700; color:#fff }
+.b3d-sobe{ background:#d9412b } .b3d-desce{ background:#1f7fd6 } .b3d-igual{ background:#5b6b78 } .b3d-ferve{ background:#e08a1e }
+.b3d-tags{ position:absolute; inset:0; pointer-events:none; z-index:2 }
+.b3d-tag{ position:absolute; left:0; top:0; margin:-12px 0 0 0; width:24px; height:24px; border-radius:50%; border:2px solid #fff; background:#0b5ea8; color:#fff; font:700 12px system-ui; pointer-events:auto; cursor:pointer; box-shadow:0 1px 4px rgba(0,0,0,.35) }
+.b3d-tag.ativo{ background:#f59e0b }
+.vis-bts{ justify-content:center; gap:.35rem }
+.mol-leg:empty{ display:none }
+.atomo{ display:inline-block; width:.8em; height:.8em; border-radius:50%; margin:0 .15em 0 .35em; vertical-align:-.05em; border:1px solid rgba(0,0,0,.35) }
+.registro{ list-style:none; margin:0; padding:0 0 0 .9rem; border-left:3px solid var(--borda); display:flex; flex-direction:column; gap:.45rem }
+.registro li{ position:relative; padding:.35rem .6rem; background:var(--cartao); border:1px solid var(--borda); border-radius:10px; font-size:.92rem }
+.registro li::before{ content:""; position:absolute; left:-1.35rem; top:.7rem; width:.7rem; height:.7rem; border-radius:50%; background:var(--azul) }
+.registro li.sobe::before{ background:#d9412b } .registro li.desce::before{ background:#1f7fd6 }

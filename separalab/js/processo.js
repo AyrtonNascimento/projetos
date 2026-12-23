@@ -4,7 +4,7 @@ import { METODOS, PROPRIEDADES, nomeMetodo, filhos } from "./metodos.js";
 import { FICHAS } from "./fichas.js";
 import { painel3D, nomeLab, ACERVO } from "./lab3d.js";
 import { classificar } from "./motor.js";
-import { criarVisor } from "./desenho.js";
+import { criarVisor } from "./desenho.js?v=2";
 
 export const PESOS_EXP = { hipotese: 10, propriedade: 10, materiais: 10, seguranca: 10, montagem: 15, execucao: 20, resultados: 10, erros: 10, aplicacao: 5 };
 export const ROT_EXP = { hipotese: "Hipótese", propriedade: "Propriedade explorada", materiais: "Materiais e vidrarias", seguranca: "Segurança", montagem: "Montagem", execucao: "Execução", resultados: "Resultados", erros: "Erros comuns", aplicacao: "Aplicação real" };

@@ -6,7 +6,7 @@ import { METODOS, PROPRIEDADES } from "./metodos.js";
 import { FICHAS } from "./fichas.js";
 import { EST } from "./comparador.js";
 import { nomeLab } from "./lab3d.js";
-import { criarVisor } from "./desenho.js";
+import { criarVisor } from "./desenho.js?v=2";
 import { REGRAS, fracaoDe, executar, melhorPureza, pureza, total, nome } from "./fluxo.js";
 
 const receita = s => s.split(",").map(p => { const [mat, q] = p.split(":"); return { mat, massa: +q }; });

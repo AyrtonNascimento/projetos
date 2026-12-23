@@ -1,6 +1,8 @@
 /* SeparaLab 360° · visor de sistemas: recipiente com fases (cor + textura + rótulo) e modo de partículas */
 import { SUBST } from "./materiais.js";
 import { reduzMov, esc } from "./util.js";
+import { infoMol, elementosDe, corHex, ELEM_NOME } from "./moleculas3d.js";
+const usar3D = () => { try { return localStorage.getItem("sl_vis") !== "2d"; } catch (e) { return true; } };
 
 const padroes = new Map();
 function padrao(ctx, tipo, cor){
@@ -34,9 +36,11 @@ export const descreverFase = (f, i) => `Fase ${i + 1}: ${f.nome}, estado ${({ s:
 /* cria o visor num elemento; devolve controles */
 export function criarVisor(el, { altura = 300, rotulos = true } = {}){
   el.classList.add("visor-sistema");
-  el.innerHTML = `<canvas role="img" aria-label="Recipiente com o sistema"></canvas><div class="legenda-fases" aria-live="polite"></div>`;
-  const cv = el.querySelector("canvas"), leg = el.querySelector(".legenda-fases"), ctx = cv.getContext("2d");
-  let R = null, dest = null, part = false, raf = 0, regioes = [], t0 = performance.now(), aoClicar = null;
+  el.innerHTML = `<div class="v3d"></div><canvas role="img" aria-label="Recipiente com o sistema"></canvas>
+    <div class="vis-bts linha"><button type="button" class="bt mini" data-v="dim" aria-pressed="false">🎨 Ver em 2D com padrões</button><button type="button" class="bt mini" data-v="foto">📷 Foto</button><button type="button" class="bt mini" data-v="grav" hidden>⏺ Gravar vídeo</button></div>
+    <div class="mol-leg dica" aria-live="polite"></div><div class="legenda-fases" aria-live="polite"></div>`;
+  const cv = el.querySelector("canvas"), leg = el.querySelector(".legenda-fases"), ctx = cv.getContext("2d"), caixa3 = el.querySelector(".v3d"), molLeg = el.querySelector(".mol-leg");
+  let R = null, dest = null, part = false, raf = 0, regioes = [], t0 = performance.now(), aoClicar = null, b3 = null, ctxT = {}, Lc = null, grav = null, morto = false;
   const parts = new Map();
   function tamanho(){ const w = Math.min(el.clientWidth || 360, 520), dpr = Math.min(devicePixelRatio || 1, 2); cv.width = w * dpr; cv.height = altura * dpr; cv.style.width = w + "px"; cv.style.height = altura + "px"; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); return w; }
   let W = tamanho();
@@ -77,6 +81,7 @@ export function criarVisor(el, { altura = 300, rotulos = true } = {}){
   }
 
   function desenhar(){
+    if (b3) { Lc = layout(); return; }
     ctx.clearRect(0, 0, W, altura);
     const L = layout(); if (!L) { ctx.fillStyle = getComputedStyle(el).color; ctx.font = "14px system-ui"; ctx.fillText("Adicione materiais ao recipiente.", 12, 24); }
     const { bx, by, bw, bh, base } = L || { bx: W * .22, by: 18, bw: W * .56, bh: altura - 40, base: altura - 22 };
@@ -157,13 +162,36 @@ export function criarVisor(el, { altura = 300, rotulos = true } = {}){
     const r = [...regioes].reverse().find(r => r.i >= 0 && x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h && !r.disperso);
     if (r) { api.destacar(dest === r.i ? null : r.i); if (aoClicar) aoClicar(dest); }
   });
+  /* 3D realista (bequer3d.js, com o vidro do LABQUIM); o 2D com padrões fica como alternativa acessível */
+  const bts = el.querySelector(".vis-bts");
+  const sync3 = () => { if (!b3) return; Lc = layout(); b3.atualizar(R, regioes, Lc, ctxT); if (dest !== null) b3.destacar(dest); };
+  const legMol = () => { if (!part || !R) { molLeg.innerHTML = ""; return; }
+    const ids = [...new Set(R.fases.flatMap(f => Object.keys(f.subs)))];
+    molLeg.innerHTML = `<b>Modelo de partículas</b> (ampliado cerca de 10 milhões de vezes; esquemático): ` + ids.map(id => `${esc(SUBST[id].nome)}: ${esc(infoMol(id).nome || "partícula")} ${elementosDe(id).map(e => `<span class="atomo" style="background:${corHex(e)}" title="${ELEM_NOME[e] || e}"></span>${ELEM_NOME[e] || e}`).join(" ")}`).join(" · "); };
+  function ligar3D(){
+    caixa3.hidden = false; cv.hidden = true;
+    import("./bequer3d.js?v=1").then(m => m.bequer3D(caixa3, { altura, corFase, aoEscolher: i => { api.destacar(dest === i ? null : i); if (aoClicar) aoClicar(dest); } }).then(b => {
+      if (morto) { b && b.parar(); return; }
+      if (!b) { desligar3D(); return; } b3 = b; if (part) b3.modo("mol"); sync3(); prepGrav();
+    })).catch(() => desligar3D());
+  }
+  function desligar3D(){ if (b3) { b3.parar(); b3 = null; } caixa3.hidden = true; caixa3.innerHTML = ""; cv.hidden = false; desenhar(); prepGrav(); }
+  function prepGrav(){
+    import("./bequer3d.js?v=1").then(m => { grav = m.gravador(b3 ? b3.canvas : cv, () => `${ctxT.T != null ? (Math.round(ctxT.T * 10) / 10 + " °C · ").replace(".", ",") : ""}${R ? R.nome + " · " + R.nFases + " fase(s), " + R.nComp + " componente(s)" : ""}`, "separalab-sistema");
+      bts.querySelector("[data-v=grav]").hidden = !grav.podeGravar(); });
+  }
+  bts.onclick = e => { const b = e.target.closest("[data-v]"); if (!b) return;
+    if (b.dataset.v === "dim") { const para2 = !!b3 || !caixa3.hidden; try { localStorage.setItem("sl_vis", para2 ? "2d" : "3d"); } catch (x) {} b.textContent = para2 ? "🧊 Ver em 3D realista" : "🎨 Ver em 2D com padrões"; b.setAttribute("aria-pressed", String(para2)); para2 ? desligar3D() : ligar3D(); }
+    if (b.dataset.v === "foto" && grav) grav.foto();
+    if (b.dataset.v === "grav" && grav) { const on = grav.gravar(); b.textContent = on ? "⏹ Parar e salvar o vídeo" : "⏺ Gravar vídeo"; b.classList.toggle("pri", on); } };
+  if (usar3D()) ligar3D(); else { caixa3.hidden = true; bts.querySelector("[data-v=dim]").textContent = "🧊 Ver em 3D realista"; prepGrav(); }
   const api = {
-    atualizar(r){ R = r; if (dest !== null && (!R || dest >= R.fases.length)) dest = null; cancelAnimationFrame(raf); desenhar(); legenda(); },
-    destacar(i){ dest = i; cancelAnimationFrame(raf); desenhar(); legenda(); },
-    particulas(on){ part = on; cancelAnimationFrame(raf); desenhar(); },
+    atualizar(r, c = {}){ R = r; ctxT = c; if (dest !== null && (!R || dest >= R.fases.length)) dest = null; cancelAnimationFrame(raf); if (b3) sync3(); else desenhar(); legenda(); legMol(); },
+    destacar(i){ dest = i; cancelAnimationFrame(raf); if (b3) b3.destacar(i); else desenhar(); legenda(); },
+    particulas(on){ part = on; cancelAnimationFrame(raf); if (b3) b3.modo(on ? "mol" : "real"); else desenhar(); legMol(); },
     get modoParticulas(){ return part; },
     aoClicar(fn){ aoClicar = fn; },
-    parar(){ cancelAnimationFrame(raf); ro.disconnect(); }
+    parar(){ morto = true; cancelAnimationFrame(raf); ro.disconnect(); if (b3) b3.parar(); }
   };
   return api;
 }

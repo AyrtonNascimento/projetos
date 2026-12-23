@@ -3,7 +3,7 @@ import { $, $$, esc, P, t, ehSuperior, questao, botaoOuvir, registrar, pontuar }
 import { SUBST, MAT } from "./materiais.js";
 import { classificar } from "./motor.js";
 import { SISTEMAS, cfgDe } from "./sistemas.js";
-import { criarVisor } from "./desenho.js";
+import { criarVisor } from "./desenho.js?v=2";
 import { fasecheck } from "./fasecheck.js";
 
 const CONCEITOS = [
