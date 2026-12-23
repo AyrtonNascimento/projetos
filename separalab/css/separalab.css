@@ -185,3 +185,4 @@ th{ background:var(--realce) }
 .escuro .p3d-visor{ background:radial-gradient(circle at 50% 35%,#2a3e4d,#0f1c26) }
 .p3d-bts{ margin-top:.6rem }
 @media (max-width:760px){ .p3d-visor{ height:280px } .p3d-bts .bt{ flex:1 1 45% } }
+.op.sel{ outline:3px solid var(--azul); outline-offset:1px }
