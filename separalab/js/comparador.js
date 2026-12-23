@@ -8,7 +8,7 @@ import { criarVisor } from "./desenho.js";
 import { nomeLab } from "./lab3d.js";
 
 /* estimativas qualitativas de bancada (ordem de grandeza): tempo, eficiência, energia, custo do equipamento */
-const EST = {
+export const EST = {
   catacao: ["lento (manual)", "alta para grãos grandes", "nenhuma", "baixo"], peneiracao: ["minutos", "média a alta", "baixa", "baixo"], ventilacao: ["minutos", "média", "baixa", "baixo"],
   levigacao: ["minutos", "média", "baixa (água)", "baixo"], "separacao-magnetica": ["minutos", "alta", "nenhuma", "baixo"], flotacao: ["minutos", "média", "baixa", "baixo"],
   "flotacao-densidade": ["minutos", "alta se as densidades forem bem diferentes", "baixa", "baixo"], "dissolucao-fracionada": ["dezenas de minutos", "alta", "média (evaporar o solvente)", "baixo"],

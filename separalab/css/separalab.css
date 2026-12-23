@@ -186,3 +186,30 @@ th{ background:var(--realce) }
 .p3d-bts{ margin-top:.6rem }
 @media (max-width:760px){ .p3d-visor{ height:280px } .p3d-bts .bt{ flex:1 1 45% } }
 .op.sel{ outline:3px solid var(--azul); outline-offset:1px }
+/* SeparaFlow */
+.abas-int{ display:flex; gap:.4rem; margin:.3rem 0 1rem; flex-wrap:wrap }
+.abas-int a{ border:1px solid var(--borda); border-radius:99px; padding:.35rem .8rem; text-decoration:none; color:var(--texto); background:var(--cartao) }
+.abas-int a[aria-current=page]{ background:var(--azul); color:#fff; border-color:var(--azul) }
+.sf{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.2fr); gap:1rem; align-items:start }
+@media (max-width:760px){ .sf{ grid-template-columns:minmax(0,1fr) } }
+.sf h4{ margin:.6rem 0 .2rem; font-size:.9rem }
+.sf-b[aria-pressed=true]{ outline:3px solid var(--azul); outline-offset:1px }
+.sf-det{ margin-top:.7rem; border:1px solid var(--borda); border-radius:12px; padding:.6rem .8rem; background:var(--cartao) }
+.sf-ficha{ display:grid; grid-template-columns:auto 1fr; gap:.2rem .6rem; margin:0 0 .5rem; font-size:.9rem }
+.sf-ficha dt{ font-weight:700; color:var(--azul) } .sf-ficha dd{ margin:0 }
+@media (max-width:420px){ .sf-ficha{ grid-template-columns:1fr } .sf-ficha dt{ margin-top:.3rem } }
+.sf-fluxo{ margin:0 0 .5rem; padding-left:.8rem }
+.sf-fluxo .bloco{ display:flex; justify-content:space-between; align-items:center; gap:.4rem; flex-wrap:wrap }
+.sf-acoes{ display:flex; gap:.25rem }
+.sf-alvo{ border:2px dashed var(--borda); border-radius:12px; padding:.6rem; text-align:center; color:var(--suave,#667); margin-bottom:.6rem }
+.sf-alvo.sobre{ border-color:var(--azul); background:rgba(40,110,200,.08) }
+.sf-log{ padding-left:1.1rem } .sf-log>li{ margin:.5rem 0 }
+.sf-saidas{ display:flex; flex-wrap:wrap; gap:.4rem; margin:.3rem 0 }
+.fracao-cx{ border:1px solid var(--borda); border-radius:10px; padding:.35rem .5rem; background:var(--cartao); font-size:.88rem; max-width:100% }
+.fracao-cx.perda{ border-style:dashed; opacity:.8 } .fracao-cx.analise{ border-color:#2f8f3a }
+.fracao .cor{ width:.7rem; height:.7rem; border-radius:50%; display:inline-block; border:1px solid rgba(0,0,0,.25) }
+.sf-etapa{ border-left:4px solid var(--azul); padding:.3rem .6rem; margin:.4rem 0; animation:sfEntra .4s ease }
+.sf-frasco{ display:inline-flex; flex-direction:column-reverse; width:1.4rem; height:2rem; border:2px solid var(--borda); border-top:none; border-radius:0 0 6px 6px; overflow:hidden; vertical-align:middle }
+.sf-frasco i{ flex:1 }
+@keyframes sfEntra{ from{ opacity:0; transform:translateY(6px) } to{ opacity:1; transform:none } }
+@media (prefers-reduced-motion:reduce){ .sf-etapa{ animation:none } }
