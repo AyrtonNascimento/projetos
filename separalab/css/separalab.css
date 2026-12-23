@@ -55,7 +55,7 @@ h3{ font-size:1.05rem; margin:1rem 0 .4rem }
 .linha{ display:flex; flex-wrap:wrap; gap:.5rem; align-items:center }
 .linha > *{ min-width:0 }
 label.campo{ display:flex; flex-direction:column; gap:.2rem; font-size:.92rem; font-weight:600 }
-input[type=number],input[type=text],select,textarea{ font:inherit; padding:.5rem .6rem; border:1px solid var(--borda); border-radius:8px; background:var(--cartao); color:var(--texto); max-width:100% }
+input[type=number],input[type=text],input[type=search],select,textarea{ font:inherit; padding:.5rem .6rem; border:1px solid var(--borda); border-radius:8px; background:var(--cartao); color:var(--texto); max-width:100% }
 textarea{ width:100%; min-height:5.5rem }
 input[type=range]{ width:100%; accent-color:var(--azul) }
 
