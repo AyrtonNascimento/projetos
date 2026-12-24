@@ -5,7 +5,7 @@ import { CENAS_FASES } from "./conceitos3d.js?v=1";
 import { SUBST, MAT } from "./materiais.js";
 import { classificar } from "./motor.js";
 import { SISTEMAS, cfgDe } from "./sistemas.js";
-import { criarVisor } from "./desenho.js?v=3";
+import { criarVisor } from "./desenho.js?v=4";
 import { fasecheck } from "./fasecheck.js?v=2";
 
 const CONCEITOS = [

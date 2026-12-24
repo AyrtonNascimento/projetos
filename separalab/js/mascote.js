@@ -1,6 +1,6 @@
 /* SeparaLab 360° · Erlen com balão de fala: no início (grande) e no cabeçalho de cada área (pequeno).
    Fala uma dica da área, comemora os acertos e consola nos erros. */
-import { DESENHO } from "./erlen.js?v=1";
+import { DESENHO } from "./erlen-desenho.js";
 import { suporta3D } from "./util.js";
 
 const BOAS = ["Isso! Fase separada com sucesso.", "Certo! Você leu bem as propriedades.", "Boa! Isso é pensar como cientista.", "Acertou! Nem precisou de centrífuga."];
@@ -42,7 +42,7 @@ export function mascote(el, fala, { grande = false } = {}){
   const resp = e => { dizer(sorteia(e.detail ? BOAS : QUASE)); reagir(e.detail ? "certa" : "errada"); };
   const xp = e => { dizer(`+${e.detail} XP! Continue assim.`); reagir("certa"); };
   document.addEventListener("sl:resposta", resp); document.addEventListener("sl:xp", xp);
-  if (suporta3D()) import("./erlen.js?v=1").then(({ PalcoErlen }) => { if (!vivo) return; palco = new PalcoErlen(c); palco.reagir("acena"); }).catch(e => { console.error(e); c.innerHTML = DESENHO; });
+  if (suporta3D()) import("./erlen.js?v=2").then(({ PalcoErlen }) => { if (!vivo) return; palco = new PalcoErlen(c); palco.reagir("acena"); }).catch(e => { console.error(e); c.innerHTML = DESENHO; });
   return { dizer, reagir, desmontar(){ vivo = false; document.removeEventListener("sl:resposta", resp); document.removeEventListener("sl:xp", xp); if (palco) palco.destruir(); d.remove(); } };
 }
 /* chamada pelo app depois de cada página (menos o início): Erlen entra ao lado do título */

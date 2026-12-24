@@ -7,14 +7,14 @@ import { BANCO } from "./quiz.js";
 import { SISTEMAS } from "./sistemas.js";
 import { FICHAS } from "./fichas.js?v=7";
 import { METODOS } from "./metodos.js";
-import { CENA_DE } from "./cenas3d.js";
+import { CENAS as LISTA_CENAS } from "./cenasids.js?v=1";
 import { baixarCsv } from "./turmas.js";
 import { imprimir, barraPdf, emFormato } from "./relatorio.js?v=2";
 
 const POLL = 1500;
 const LETRAS = "ABCDEF";
 const nomeProc = id => METODOS[id] ? METODOS[id].nome : (FICHAS[id] && FICHAS[id].nome) || id;
-const CENAS = Object.keys(CENA_DE).filter(id => METODOS[id]).sort((a, b) => nomeProc(a).localeCompare(nomeProc(b), "pt"));
+const CENAS = [...LISTA_CENAS].filter(id => METODOS[id]).sort((a, b) => nomeProc(a).localeCompare(nomeProc(b), "pt"));
 const limpa = s => String(s || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
 
 let S = null;   // estado da página

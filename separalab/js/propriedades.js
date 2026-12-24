@@ -3,6 +3,8 @@ import { $, $$, esc, t, fmt, embaralhar, pontuar, registrar, aviso, questao } fr
 import { PROPRIEDADES, METODOS } from "./metodos.js";
 import { SUBST, tEbulicao, pVapor, solubilidade } from "./materiais.js";
 import { classificar, stokes, tempo } from "./motor.js";
+import { temCena } from "./cenasids.js?v=1";
+const cena3D = async (...a) => (await import("./processo3d.js?v=11")).cena3D(...a);
 
 const DEF = {
   densidade: ["Massa por unidade de volume (d = m/V). Um sólido insolúvel flutua num líquido mais denso que ele e afunda num menos denso.", "Água 1,00 g/mL; óleo 0,92; etanol 0,79; areia 2,65; ferro 7,87; ouro 19,3 g/cm³."],
@@ -124,10 +126,30 @@ export function montar(el, [ini]){
     <div class="chips" role="group" aria-label="Propriedades" id="prC">${ks.map(k => `<button type="button" class="chip" data-p="${k}">${SIM[k] ? "🧪 " : ""}${PROPRIEDADES[k]}</button>`).join("")}</div>
     <p class="dica">🧪 = tem simulador.</p><section class="painel" id="prP"></section>
     <section class="painel"><h2 style="margin-top:0">🎯 Qual propriedade?</h2><div id="prQ"></div></section>`;
+  /* ao lado da explicação, a cena 3D de um processo que explora a propriedade (os principais primeiro) */
+  let c3 = null, pedido = 0;
+  const pararCena = () => { pedido++; if (c3) { c3.parar(); c3 = null; } };
+  const verCena = async id => {
+    pararCena(); const n = pedido, box = $("#prCena", el); if (!box) return;
+    $$("[data-c]", el).forEach(b => b.setAttribute("aria-pressed", String(b.dataset.c === id)));
+    $("#prAbre", el).innerHTML = `<a class="bt mini" href="#/processo/${id}">Abrir a ficha completa de ${esc(METODOS[id].nome)} →</a>`;
+    const r = await cena3D(box, id, { altura: matchMedia("(max-width:700px)").matches ? 300 : 360 });
+    if (n !== pedido) { if (r) r.parar(); return; }
+    c3 = r;
+  };
   const abrir = k => { atual = k; $$("[data-p]", el).forEach(b => b.setAttribute("aria-pressed", String(b.dataset.p === k)));
+    pararCena();
+    const ordem = { principal: 0, variacao: 1, aplicacao: 2 };
     const ms = Object.values(METODOS).filter(m => m.props.includes(k)), [def, ex] = DEF[k];
-    $("#prP", el).innerHTML = `<h2 style="margin-top:0">${PROPRIEDADES[k]}</h2><p class="lead">${esc(def)}</p><p class="dica">Valores: ${esc(ex)}</p>
-      <p><b>Processos que exploram esta propriedade:</b> ${ms.length ? ms.map(m => `<a href="#/processo/${m.id}">${esc(m.nome)}</a>`).join(" · ") : "—"}</p>${SIM[k] ? `<h3>🧪 Simulador</h3><div id="prS"></div>` : ""}`;
+    const comCena = ms.filter(m => temCena(m.id)).sort((a, b) => ordem[a.papel] - ordem[b.papel]);
+    $("#prP", el).innerHTML = `<div class="pr-dupla"><div><h2 style="margin-top:0">${PROPRIEDADES[k]}</h2><p class="lead">${esc(def)}</p><p class="dica">Valores: ${esc(ex)}</p>
+      <p><b>Processos que exploram esta propriedade:</b> ${ms.length ? ms.map(m => `<a href="#/processo/${m.id}">${esc(m.nome)}</a>`).join(" · ") : "—"}</p></div>
+      ${comCena.length ? `<div class="pr-cena"><h3 style="margin-top:0">🎬 Veja a propriedade em ação</h3>
+        ${comCena.length > 1 ? `<div class="chips" role="group" aria-label="Escolha o processo">${comCena.map(m => `<button type="button" class="chip" data-c="${m.id}">${esc(m.nome)}</button>`).join("")}</div>` : ""}
+        <div id="prCena"></div><p id="prAbre"></p></div>` : ""}</div>
+      ${SIM[k] ? `<h3>🧪 Simulador</h3><div id="prS"></div>` : ""}`;
+    $$("[data-c]", el).forEach(b => b.onclick = () => verCena(b.dataset.c));
+    if (comCena.length) verCena(comCena[0].id);
     if (SIM[k]) SIM[k]($("#prS", el)); };
   $("#prC", el).onclick = e => { const b = e.target.closest("[data-p]"); if (b) abrir(b.dataset.p); };
   abrir(atual);
@@ -137,4 +159,5 @@ export function montar(el, [ini]){
     const [q, cert, met] = qs[i], tambem = [...(METODOS[met]?.props || []), "volume", "massa"], ops = embaralhar([cert, ...embaralhar(ks.filter(x => x !== cert && !tambem.includes(x))).slice(0, 3)]);
     questao(box, { q: `${i + 1}/${qs.length}. ${q}`, ops: ops.map(x => PROPRIEDADES[x]), c: ops.indexOf(cert), exp: DEF[cert][0] }, { cat: "propriedades", aoResponder: ok => { ac += ok; setTimeout(() => { i++; prox(); }, 1800); } }); };
   prox();
+  return { desmontar: pararCena };
 }

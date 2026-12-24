@@ -520,3 +520,8 @@ html.calmo .fq-sp i,:root.a11y-movimento .fq-sp i{ animation:none !important }
   .rp-folha .qr-imp.q2 .qr-cartao{ height:12.2cm; flex-direction:column; align-items:center; text-align:center; padding:12pt }
   .rp-folha .qr-imp.q2 .qr-qr{ flex-basis:auto } .rp-folha .qr-imp.q2 .qr-qr svg{ width:8.2cm; height:8.2cm } .rp-folha .qr-imp.q2 .qr-marca{ justify-content:center } .rp-folha .qr-imp.q2 .qr-marca img{ height:1.3cm } .rp-folha .qr-imp.q2 h3{ font-size:16pt } .rp-folha .qr-imp.q2 .qr-desc{ font-size:10pt; -webkit-line-clamp:3 }
 }
+
+/* Propriedades: explicação e cena 3D do processo lado a lado */
+.pr-dupla{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.25fr); gap:1.2rem; align-items:start }
+.pr-cena .chips{ margin:.2rem 0 .5rem } .pr-cena .c3d-passos{ max-height:10rem; overflow:auto }
+@media (max-width:820px){ .pr-dupla{ grid-template-columns:1fr } }

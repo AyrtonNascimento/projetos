@@ -7,7 +7,7 @@
 <meta name="description" content="Laboratório virtual de separação de misturas: construa misturas, identifique fases e componentes, escolha processos, monte experimentos e avalie os resultados.">
 <meta name="theme-color" content="#0b3a5e">
 <link rel="icon" href="geptec-circulo.png">
-<link rel="stylesheet" href="css/separalab.css?v=11">
+<link rel="stylesheet" href="css/separalab.css?v=12">
 <script type="importmap">{ "imports": { "three": "../vidrariasequipamentos/lib/three/three.module.min.js" } }</script>
 </head>
 <body class="jogo">
@@ -70,7 +70,7 @@ GEPTEC.init({
       { t: "Nível de ensino", html: "<ul><li>Escolha Fundamental, Médio, Técnico ou Superior no botão do topo. Textos, desafios e cálculos mudam conforme o nível.</li></ul>" },
       { t: "Aprender", html: "<ul><li>Matéria e transformações, substâncias e misturas (com construtor de partículas), Fases e Componentes (18 sistemas) e propriedades físicas com simuladores.</li><li>Painel: seus acertos por eixo, a comparação entre a avaliação diagnóstica e a final, dificuldades com atividades recomendadas e medalhas.</li></ul>" },
       { t: "MixBuilder e FaseCheck", html: "<ul><li>Monte uma mistura, mude a temperatura, a pressão, agite e espere. O sistema decide as fases pelas propriedades cadastradas.</li><li>No FaseCheck você identifica materiais, componentes e fases e recebe 100 pontos possíveis, com explicação em cada item.</li></ul>" },
-      { t: "Processos, vidrarias em 3D, RA e RV", html: "<ul><li>30 processos do Tópico 5 em 12 etapas, da hipótese à conquista, valendo 100 pontos.</li><li>Destilação simples guiada em 20 passos, com a montagem em 3D e a simulação das temperaturas.</li><li>Simular: transformação das fases quadro a quadro, curvas de aquecimento e comparador de métodos.</li><li>SeparaFlow: monte fluxogramas de separação com blocos e execute no laboratório virtual. As 10 missões valem 100 pontos cada e aceitam mais de uma solução.</li><li>Laboratórios temáticos: sangue, refinaria, alambique, ar, salina, mineração, cromatografia (com Rf), estação de tratamento de água e agroindústria.</li><li>Quiz: questões da Lista 5 do material, com a fonte de cada uma, e questões autorais, em treino, avaliação diagnóstica e avaliação final.</li><li>Os modelos 3D, a Realidade Aumentada e a Realidade Virtual são os do LABQUIM: gire a peça, coloque-a na mesa com o celular ou entre na bancada virtual.</li></ul>" },
+      { t: "Processos, vidrarias em 3D, RA e RV", html: "<ul><li>58 técnicas de separação (as do Tópico 5 e outras), cada uma com cena 3D, RA e RV e 12 etapas, da hipótese à conquista, valendo 100 pontos.</li><li>Destilação simples guiada em 20 passos, com a montagem em 3D e a simulação das temperaturas.</li><li>Simular: transformação das fases quadro a quadro, curvas de aquecimento e comparador de métodos.</li><li>SeparaFlow: monte fluxogramas de separação com blocos e execute no laboratório virtual. As 10 missões valem 100 pontos cada e aceitam mais de uma solução.</li><li>Laboratórios temáticos: sangue, refinaria, alambique, ar, salina, mineração, cromatografia (com Rf), estação de tratamento de água e agroindústria.</li><li>Quiz: questões da Lista 5 do material, com a fonte de cada uma, e questões autorais, em treino, avaliação diagnóstica e avaliação final.</li><li>Os modelos 3D, a Realidade Aumentada e a Realidade Virtual são os do LABQUIM: gire a peça, coloque-a na mesa com o celular ou entre na bancada virtual.</li></ul>" },
       { t: "Pontos e segurança", html: "<ul><li>Refazer nunca tira pontos: vale a sua melhor tentativa. Não há ranking público.</li><li>Materiais marcados como <b>só virtual</b> são inflamáveis ou tóxicos: não reproduza fora de laboratório supervisionado.</li></ul>" },
       { t: "Acessibilidade", html: "<ul><li>Botão ♿: letra, contraste, leitura em voz alta, Libras e menos movimento.</li><li>Fases têm cor, textura, número e descrição em texto. Todo arrastar tem alternativa por botões.</li></ul>" }
     ],
@@ -89,6 +89,6 @@ GEPTEC.init({
   stats: () => window.SL_STATS ? window.SL_STATS() : []
 });
 </script>
-<script type="module" src="js/app.js?v=20"></script>
+<script type="module" src="js/app.js?v=22"></script>
 </body>
 </html>

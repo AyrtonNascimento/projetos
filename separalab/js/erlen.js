@@ -6,7 +6,7 @@ import { calmo } from "./festa.js?v=1";
 
 const mat = (c, x = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: .38, metalness: .05, ...x });
 const bola = (r, m, s = 28) => new THREE.Mesh(new THREE.SphereGeometry(r, s, Math.round(s * .7)), m);
-export const DESENHO = `<svg viewBox="0 0 80 90" aria-hidden="true"><path d="M31 6h18v24l20 44a6 6 0 0 1-5 9H16a6 6 0 0 1-5-9l20-44z" fill="#e8f6ff" stroke="#8fb3c7" stroke-width="3"/><path d="M19 58h42l7 16a5 5 0 0 1-4 8H16a5 5 0 0 1-4-8z" fill="#5fb6ef"/><path d="M23 50h34l4 8H19z" fill="#f2c23a"/><rect x="29" y="1" width="22" height="8" rx="3" fill="#b98550"/><circle cx="33" cy="40" r="5" fill="#fff" stroke="#123"/><circle cx="47" cy="40" r="5" fill="#fff" stroke="#123"/><circle cx="34" cy="41" r="2.4" fill="#123"/><circle cx="48" cy="41" r="2.4" fill="#123"/><path d="M34 48q6 5 12 0" stroke="#123" stroke-width="2.4" fill="none"/></svg>`;
+export { DESENHO } from "./erlen-desenho.js";
 
 export function criarErlen(){
   const g = new THREE.Group(), corpo = new THREE.Group();

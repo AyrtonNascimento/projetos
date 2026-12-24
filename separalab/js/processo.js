@@ -4,8 +4,9 @@ import { METODOS, PROPRIEDADES, nomeMetodo, filhos } from "./metodos.js";
 import { FICHAS } from "./fichas.js?v=7";
 import { painel3D, nomeLab, ACERVO } from "./lab3d.js?v=3";
 import { classificar } from "./motor.js";
-import { criarVisor } from "./desenho.js?v=3";
-import { cena3D, temCena } from "./processo3d.js?v=11";
+import { criarVisor } from "./desenho.js?v=4";
+import { temCena } from "./cenasids.js?v=1";
+const cena3D = async (...a) => (await import("./processo3d.js?v=11")).cena3D(...a);   // o 3D vem depois da ficha
 import { DIA } from "./curiosidades.js?v=7";
 import { pesosDaTurma, PESOS_EXP, ROT_EXP } from "./pesosturma.js";
 

@@ -1,7 +1,7 @@
 /* SeparaLab 360° · visor de sistemas: recipiente com fases (cor + textura + rótulo) e modo de partículas */
 import { SUBST } from "./materiais.js";
 import { reduzMov, esc } from "./util.js";
-import { infoMol, elementosDe, corHex, ELEM_NOME } from "./moleculas3d.js";
+import { infoMol, elementosDe, corHex, ELEM_NOME } from "./molecdados.js";
 const usar3D = () => { try { return localStorage.getItem("sl_vis") !== "2d"; } catch (e) { return true; } };
 
 const padroes = new Map();
