@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>SeparaLab 360° · Editar (administrador)</title>
+<link rel="icon" href="../geptec/geptec-circulo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+<script src="../acessibilidade.js?v=2"></script>
+<script src="../auth.js?v=17"></script>
+<script src="../editor-projeto.js?v=4"></script>
+<script src="../professor-aba.js?v=4"></script>
+<script>
+/* SeparaLab 360° · painel de edição (só administrador).
+   Aba "🎓 Professor": caderno didático de como o SeparaLab foi construído, uma etapa por vez (professor/etapaN.html). */
+const abaProfessor = ProfessorAba.criar({
+  projeto: "separalab", nome: "SeparaLab 360°", linhas: [1, 3, 4, 5],
+  apresentacao: `<p>O SeparaLab 360° transforma o <b>Tópico 5 – Processos de Separação de Misturas</b> (série Alquimia com o Prof. Ayrton) num laboratório virtual: 58 técnicas com cena 3D passo a passo, Realidade Aumentada e Virtual, um motor que decide fases e componentes, fluxogramas que calculam, turmas e aula ao vivo. Foi construído com HTML, CSS e JavaScript, a biblioteca Three.js para o 3D (reaproveitando as vidrarias do LABQUIM) e PHP com MySQL no servidor, com apoio de um assistente de programação.</p>
+  <p>Este caderno mostra, etapa por etapa, <b>como cada parte foi feita</b>, com exemplos para rodar e mexer, testes rápidos e um roteiro para levar à sua formação. Não é preciso saber programar.</p>`,
+  etapas: [
+    { n: 1, emoji: "🎬", titulo: "Como nasce uma cena de processo", resumo: "O roteiro de passos e o botão k, de 0 a 1.", arquivo: "professor/etapa1.html?v=1" },
+    { n: 2, emoji: "🌊", titulo: "Líquidos, grãos e fluxos", resumo: "Camadas, partículas e o filete que escorre." },
+    { n: 3, emoji: "⚙️", titulo: "O motor científico", resumo: "Densidade, solubilidade e Stokes decidem as fases." },
+    { n: 4, emoji: "🔀", titulo: "SeparaFlow: o fluxograma que calcula", resumo: "Cada bloco é um processo; as frações correm pelas setas." },
+    { n: 5, emoji: "⚛️", titulo: "Matéria e moléculas em 3D", resumo: "Do béquer à partícula: modelos que se mexem." },
+    { n: 6, emoji: "📱", titulo: "Foto, vídeo, RA e RV", resumo: "Reaproveitar o LABQUIM e capturar qualquer tela 3D." },
+    { n: 7, emoji: "👩‍🏫", titulo: "Turmas, aula ao vivo e QuimiTutor", resumo: "O servidor, o banco de dados e a IA." },
+    { n: 8, emoji: "🚀", titulo: "Publicar sem travar e formar", resumo: "Carimbo de versão, diagnóstico e a sua formação." }
+  ]
+});
+EditorProjeto.iniciar({ projeto: "separalab", nome: "SeparaLab 360°", pagina: "index.html", painel: "separalab", abas: [abaProfessor] });
+</script>
+</body>
+</html>

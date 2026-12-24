@@ -1,0 +1,504 @@
+<!-- SeparaLab 360° · Caderno do Professor · Etapa 1. Aberto pela aba "🎓 Professor" do editar.html (professor-aba.js). -->
+<h2>🎬 Etapa 1 · Como nasce uma cena de processo</h2>
+<p style="font-weight:700;color:var(--pf-mut)">Uma separação de misturas contada como um filme: um roteiro de passos e um botão que vai de 0 a 1.</p>
+<nav class="pf-sum" aria-label="Partes desta etapa"></nav>
+
+<h3 id="e1-abertura">1. Para começar</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>🎯 Ao final você vai saber</b><ul>
+    <li>explicar por que cada cena do SeparaLab é um <b>roteiro de passos</b>;</li>
+    <li>desenhar duas <b>fases</b> líquidas num béquer 3D, na ordem das densidades;</li>
+    <li>usar o “<b>botão k</b>”, de 0 a 1, para animar uma separação;</li>
+    <li>montar um pequeno <b>player</b> com passos, texto e botões.</li></ul></div>
+  <div class="pf-box"><b>⏱️ Tempo</b><p>Uns <b>50 minutos</b> para estudar sozinho.</p><p>Na formação, use o roteiro de <b>2 horas</b> do item 8.</p></div>
+  <div class="pf-box"><b>🧰 Você vai precisar</b><ul>
+    <li>computador ou celular com internet;</li>
+    <li>nada para instalar: tudo roda aqui;</li>
+    <li>opcional: um copo transparente, água, óleo de cozinha e uma colher.</li></ul></div>
+</div>
+<div class="pf-alerta"><b>Vale ter feito antes a Etapa 1 do LABQUIM</b> (“Como nasce uma vidraria 3D”). Lá está explicado o palco 3D (cena, câmera, luz, objeto e renderizador) e o torno que faz o béquer. Aqui usamos as mesmas peças, sem repetir a explicação. Não sabe programar? Tudo bem: a ideia é <b>ler, mexer, ver o que muda e entender o porquê</b>.</div>
+
+<h3 id="e1-ideia">2. A ideia central: o roteiro de um filme</h3>
+<p>Um processo de separação é uma <b>história com começo, meio e fim</b>: primeiro vemos os materiais, depois misturamos, esperamos, separamos e conferimos o resultado. No cinema, antes de filmar, faz-se um <b>roteiro em quadrinhos</b> (o <i>storyboard</i>): um quadro para cada momento. Cada cena do SeparaLab nasceu assim.</p>
+<figure class="pf-fig">
+  <svg viewBox="0 0 760 290" role="img" aria-label="Roteiro em quatro quadros da separação de água e óleo: conhecer os materiais, misturar e agitar, deixar em repouso e retirar o óleo. Embaixo do terceiro quadro, uma barra de k indo de 0 a 1.">
+    <g font-size="13" font-weight="900" fill="#14213D">
+      <rect x="12" y="20" width="172" height="170" rx="12" fill="#fff" stroke="#d5dceb" stroke-width="2"/><text x="24" y="42">1. Conhecer</text>
+      <rect x="200" y="20" width="172" height="170" rx="12" fill="#fff" stroke="#d5dceb" stroke-width="2"/><text x="212" y="42">2. Misturar e agitar</text>
+      <rect x="388" y="20" width="172" height="170" rx="12" fill="#fff" stroke="#0E9F8E" stroke-width="3"/><text x="400" y="42">3. Repouso</text>
+      <rect x="576" y="20" width="172" height="170" rx="12" fill="#fff" stroke="#d5dceb" stroke-width="2"/><text x="588" y="42">4. Retirar o óleo</text>
+    </g>
+    <!-- quadro 1: dois béqueres separados -->
+    <path d="M40 80 V160 Q40 168 66 168 Q92 168 92 160 V80" fill="#f4faff" stroke="#3a6ea5" stroke-width="2.5"/><rect x="42" y="118" width="48" height="48" rx="6" fill="#3f97e0" opacity=".75"/>
+    <path d="M110 80 V160 Q110 168 136 168 Q162 168 162 160 V80" fill="#f4faff" stroke="#3a6ea5" stroke-width="2.5"/><rect x="112" y="140" width="48" height="26" rx="6" fill="#f2c230" opacity=".85"/>
+    <text x="48" y="186" font-size="11" font-weight="800" fill="#5f6b7a">água</text><text x="122" y="186" font-size="11" font-weight="800" fill="#5f6b7a">óleo</text>
+    <!-- quadro 2: mistura agitada -->
+    <g class="sobe"><path d="M250 72 V158 Q250 168 286 168 Q322 168 322 158 V72" fill="#f4faff" stroke="#3a6ea5" stroke-width="2.5"/><rect x="252" y="96" width="68" height="70" rx="6" fill="#3f97e0" opacity=".7"/>
+      <g fill="#f5b800"><circle cx="266" cy="110" r="4"/><circle cx="290" cy="124" r="5"/><circle cx="306" cy="104" r="3"/><circle cx="272" cy="146" r="4"/><circle cx="300" cy="152" r="3"/><circle cx="282" cy="134" r="3"/><circle cx="310" cy="136" r="4"/></g></g>
+    <text x="262" y="62" font-size="18">🥄</text>
+    <!-- quadro 3: duas fases -->
+    <path d="M438 72 V158 Q438 168 474 168 Q510 168 510 158 V72" fill="#f4faff" stroke="#3a6ea5" stroke-width="2.5"/>
+    <rect x="440" y="96" width="68" height="22" fill="#f2c230" opacity=".85"/><rect x="440" y="118" width="68" height="48" rx="6" fill="#3f97e0" opacity=".7"/>
+    <line class="anel" x1="440" y1="118" x2="508" y2="118" stroke="#14213D" stroke-width="2" stroke-dasharray="6 4"/>
+    <text x="514" y="122" font-size="10" font-weight="800" fill="#14213D">interface</text>
+    <!-- quadro 4: óleo retirado -->
+    <path d="M598 80 V160 Q598 168 624 168 Q650 168 650 160 V80" fill="#f4faff" stroke="#3a6ea5" stroke-width="2.5"/><rect x="600" y="118" width="48" height="48" rx="6" fill="#3f97e0" opacity=".75"/>
+    <path d="M668 80 V160 Q668 168 694 168 Q720 168 720 160 V80" fill="#f4faff" stroke="#3a6ea5" stroke-width="2.5"/><rect x="670" y="140" width="48" height="26" rx="6" fill="#f2c230" opacity=".85"/>
+    <!-- barra k -->
+    <text x="388" y="222" font-size="13" font-weight="900" fill="#0E9F8E">dentro de cada quadro, o tempo anda de k = 0 até k = 1</text>
+    <rect x="388" y="236" width="172" height="10" rx="5" fill="#e3e8ef"/><rect class="pisca" x="388" y="236" width="104" height="10" rx="5" fill="#0E9F8E"/><circle cx="492" cy="241" r="9" fill="#fff" stroke="#0E9F8E" stroke-width="3"/>
+    <text x="384" y="270" font-size="12" font-weight="900" fill="#5f6b7a">k = 0</text><text x="530" y="270" font-size="12" font-weight="900" fill="#5f6b7a">k = 1</text>
+    <text x="12" y="226" font-size="12" font-weight="800" fill="#5f6b7a">cada quadro = um passo:</text>
+    <text x="12" y="244" font-size="12" font-weight="800" fill="#5f6b7a">título, explicação, duração</text>
+    <text x="12" y="262" font-size="12" font-weight="800" fill="#5f6b7a">e o que a cena mostra.</text>
+  </svg>
+  <figcaption>Figura 1. A separação de água e óleo contada em quatro quadros. Dentro de cada quadro, o “botão k” leva do começo (0) ao fim (1).</figcaption>
+</figure>
+<p>No código, cada quadro vira um <b>passo</b> com quatro informações:</p>
+<table class="pf-tab"><thead><tr><th>Parte do passo</th><th>Exemplo (repouso)</th><th>Para que serve</th></tr></thead><tbody>
+  <tr><td>Título</td><td>“Deixar em repouso”</td><td>Aparece no topo da cena e na lista de passos.</td></tr>
+  <tr><td>O que está acontecendo</td><td>“O óleo, menos denso, sobe…”</td><td>O conceito científico, que também pode ser lido em voz alta.</td></tr>
+  <tr><td>Duração</td><td><code>5</code> segundos</td><td>Quanto tempo o passo leva tocando sozinho.</td></tr>
+  <tr><td>Função <code>f(k)</code></td><td>a camada de óleo cresce com k</td><td>Diz <b>como tudo está</b> quando o passo está em k (de 0 a 1).</td></tr>
+</tbody></table>
+<div class="pf-ideia"><b>💡 O segredo que deixa pular, voltar e repetir</b>A função <code>f(k)</code> não diz “suba um pouquinho”; ela diz “com k = 0,5, a camada de óleo tem 1 cm”. É uma <b>fotografia</b> do momento, não um empurrão. Assim, para mostrar o passo 3 pela metade, basta aplicar os passos 1 e 2 prontos (k = 1) e o passo 3 com k = 0,5. Nada precisa ser reconstruído, e o estudante pode clicar em qualquer passo, em qualquer ordem.</div>
+<figure class="pf-fig">
+  <svg viewBox="0 0 760 150" role="img" aria-label="Para ir direto ao passo 3 pela metade, o player aplica o passo 1 com k igual a 1, o passo 2 com k igual a 1 e o passo 3 com k igual a 0,5">
+    <text x="20" y="30" font-size="14" font-weight="900" fill="#14213D">Clicou no passo 3? O player faz assim:</text>
+    <g font-size="13" font-weight="900">
+      <rect x="20" y="50" width="190" height="56" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="2"/><text x="36" y="74" fill="#15803d">passo 1 (k = 1)</text><text x="36" y="94" font-size="11" font-weight="800" fill="#5f6b7a">os materiais à vista</text>
+      <text x="218" y="84" font-size="22" fill="#14213D">+</text>
+      <rect x="240" y="50" width="190" height="56" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="2"/><text x="256" y="74" fill="#15803d">passo 2 (k = 1)</text><text x="256" y="94" font-size="11" font-weight="800" fill="#5f6b7a">tudo misturado</text>
+      <text x="438" y="84" font-size="22" fill="#14213D">+</text>
+      <rect x="460" y="50" width="190" height="56" rx="12" fill="#fff7e0" stroke="#f2a600" stroke-width="2"/><text x="476" y="74" fill="#7a4b00">passo 3 (k = 0,5)</text><text x="476" y="94" font-size="11" font-weight="800" fill="#5f6b7a">separando pela metade</text>
+      <text x="660" y="84" font-size="22" fill="#14213D">= 🎬</text>
+    </g>
+    <text x="20" y="136" font-size="12" font-weight="800" fill="#5f6b7a">No SeparaLab isso é uma única linha: aplicar = (s, k) =&gt; { for (i &lt; s) passos[i][3](1); passos[s][3](k); }</text>
+  </svg>
+  <figcaption>Figura 2. Pular para qualquer passo: os anteriores prontos, o atual no ponto certo.</figcaption>
+</figure>
+<div class="pf-fala">Uma separação no computador é como um filme em quadrinhos: cada quadro é um passo, e dentro de cada quadro um botão leva do começo ao fim.</div>
+
+<h3 id="e1-mao">3. Mão na massa</h3>
+<p>Em cada passo: <b>leia</b> os comentários (as linhas que começam com <code>//</code>), clique em <b>▶ Rodar</b>, depois <b>mude algo</b> e rode de novo. Se quebrar, <b>↩️ Voltar ao código original</b> conserta tudo. Nos três passos você pode girar a cena com o dedo ou o mouse.</p>
+
+<div class="pf-passo">
+  <h4><span>1</span>Duas fases num béquer</h4>
+  <p>Começamos pelo que não se mexe: um béquer com <b>água embaixo e óleo em cima</b>. Cada líquido é uma <b>camada</b>, feita no mesmo torno do LABQUIM: um retângulo (do fundo até o topo da camada) girado em volta do eixo.</p>
+  <div class="pf-play"><pre class="pf-cod">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+// --- o palco: cena, câmera, desenhista e luz (como na Etapa 1 do LABQUIM) ---
+const cena = new THREE.Scene();
+cena.background = new THREE.Color("#e8f1f8");
+const camera = new THREE.PerspectiveCamera(40, innerWidth / innerHeight, 0.1, 200);
+camera.position.set(3, 9, 24);
+const desenhista = new THREE.WebGLRenderer({ antialias: true });
+desenhista.setSize(innerWidth, innerHeight);
+document.body.appendChild(desenhista.domElement);
+cena.add(new THREE.HemisphereLight("#ffffff", "#8a7a66", 1.4));
+const sol = new THREE.DirectionalLight("#ffffff", 2.2);
+sol.position.set(6, 12, 8);
+cena.add(sol);
+const controle = new OrbitControls(camera, desenhista.domElement);   // girar com o dedo
+controle.target.set(3, 4, 0);
+
+// --- ferramentas ---
+const pontos = (lista) =&gt; lista.map(([r, y]) =&gt; new THREE.Vector2(r, y));
+
+// o vidro do béquer: perfil com espessura, em cm, girado no torno
+const vidro = new THREE.Mesh(
+  new THREE.LatheGeometry(pontos([[0, 0], [3.1, 0], [3.4, 0.4], [3.4, 9], [3.6, 9.3], [3.2, 9.3], [3.2, 0.6], [0, 0.6]]), 64),
+  new THREE.MeshPhysicalMaterial({ color: "#fff", transparent: true, opacity: 0.25, roughness: 0.05, clearcoat: 1, side: THREE.DoubleSide, depthWrite: false })
+);
+vidro.renderOrder = 2;   // o vidro é desenhado depois do líquido
+cena.add(vidro);
+
+// uma CAMADA de líquido: do fundo h0 até o topo h1 (em cm), com uma cor
+function camada(h0, h1, cor) {
+  return new THREE.Mesh(
+    new THREE.LatheGeometry(pontos([[0, h0], [3.18, h0], [3.18, h1], [0, h1]]), 64),
+    new THREE.MeshPhysicalMaterial({ color: cor, transparent: true, opacity: 0.8, roughness: 0.15 })
+  );
+}
+
+// --- A MISTURA: água e óleo não se misturam, formam duas FASES ---
+// o mais denso fica embaixo
+const agua = camada(0.6, 4.5, "#5aa9e6");   // água: 1,00 g/cm³ (na vida real é incolor)
+const oleo = camada(4.5, 6.5, "#f2c230");   // óleo de cozinha: 0,92 g/cm³
+cena.add(agua, oleo);
+
+// uma etiqueta que sempre olha para a câmera (no SeparaLab ela se chama K.rotulo)
+function etiqueta(texto, x, y) {
+  const tela = document.createElement("canvas");
+  tela.width = 512; tela.height = 96;
+  const c = tela.getContext("2d");
+  c.fillStyle = "rgba(255,255,255,.92)"; c.fillRect(0, 0, 512, 96);
+  c.fillStyle = "#0b2e4a"; c.font = "bold 44px sans-serif"; c.fillText(texto, 18, 64);
+  const placa = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(tela), depthTest: false }));
+  placa.scale.set(7, 1.3, 1);
+  placa.position.set(x, y, 0);
+  cena.add(placa);
+}
+etiqueta("óleo: 0,92 g/cm³", 7.5, 5.6);
+etiqueta("água: 1,00 g/cm³", 7.5, 2.6);
+
+desenhista.setAnimationLoop(() =&gt; {
+  controle.update();
+  desenhista.render(cena, camera);
+});
+</pre></div>
+  <p><b>👀 O que observar:</b> a ordem das camadas não é escolha de design: é a <b>densidade</b>. A água (1,00 g/cm³) é mais densa que o óleo (0,92 g/cm³) e fica embaixo. No SeparaLab, quem decide essa ordem é o motor científico (Etapa 3), não a mão de quem desenha.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Ponha <b>mel</b> (1,42 g/cm³, cor <code>#c77d14</code>) no fundo. Onde ele entra e o que acontece com as outras camadas?</li>
+      <li>Troque o óleo por <b>álcool</b> (etanol). Quantas camadas deveriam aparecer? Corrija o desenho.</li>
+      <li>Coloque as camadas na ordem errada (óleo embaixo). Por que a imagem engana o estudante?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) o mel vai para o fundo; troque as camadas por <code>camada(0.6, 2, "#c77d14")</code>, <code>camada(2, 5, "#5aa9e6")</code> e <code>camada(5, 7, "#f2c230")</code>, e acrescente a etiqueta do mel. (2) Uma só: água e álcool se misturam em qualquer proporção e formam uma <b>mistura homogênea</b> (uma fase), então o certo é uma camada única do fundo até o topo. (3) Porque a figura vira uma “prova” visual de algo falso: em simulação científica, desenhar errado ensina errado.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>2</span>O botão k: de 0 a 1</h4>
+  <p>Agora a mistura <b>acabou de ser agitada</b>: o óleo está em gotinhas espalhadas na água. Uma <b>barra deslizante</b> embaixo da cena controla o <b>k</b>. A função <code>estado(k)</code> diz como tudo está em cada valor de k: onde está cada gota e qual a altura de cada camada.</p>
+  <div class="pf-play"><pre class="pf-cod">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+// --- o palco: cena, câmera, desenhista e luz (como na Etapa 1 do LABQUIM) ---
+const cena = new THREE.Scene();
+cena.background = new THREE.Color("#e8f1f8");
+const camera = new THREE.PerspectiveCamera(40, innerWidth / innerHeight, 0.1, 200);
+camera.position.set(0, 8, 20);
+const desenhista = new THREE.WebGLRenderer({ antialias: true });
+desenhista.setSize(innerWidth, innerHeight);
+document.body.appendChild(desenhista.domElement);
+cena.add(new THREE.HemisphereLight("#ffffff", "#8a7a66", 1.4));
+const sol = new THREE.DirectionalLight("#ffffff", 2.2);
+sol.position.set(6, 12, 8);
+cena.add(sol);
+const controle = new OrbitControls(camera, desenhista.domElement);   // girar com o dedo
+controle.target.set(0, 4, 0);
+
+const pontos = (lista) =&gt; lista.map(([r, y]) =&gt; new THREE.Vector2(r, y));
+const ease = (k) =&gt; (k &lt; 0.5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2);   // começa e termina devagar
+
+// --- o béquer e as camadas (iguais ao Passo 1) ---
+const vidro = new THREE.Mesh(
+  new THREE.LatheGeometry(pontos([[0, 0], [3.1, 0], [3.4, 0.4], [3.4, 9], [3.6, 9.3], [3.2, 9.3], [3.2, 0.6], [0, 0.6]]), 64),
+  new THREE.MeshPhysicalMaterial({ color: "#fff", transparent: true, opacity: 0.25, roughness: 0.05, clearcoat: 1, side: THREE.DoubleSide, depthWrite: false })
+);
+vidro.renderOrder = 2;
+cena.add(vidro);
+function camada(h0, h1, cor) {
+  return new THREE.Mesh(
+    new THREE.LatheGeometry(pontos([[0, h0], [3.18, h0], [3.18, h1], [0, h1]]), 64),
+    new THREE.MeshPhysicalMaterial({ color: cor, transparent: true, opacity: 0.6, roughness: 0.15, depthWrite: false })
+  );
+}
+
+// camadas que mudam de altura: apagamos as velhas e fazemos novas
+const liquidos = new THREE.Group();
+cena.add(liquidos);
+function trocarCamadas(lista) {
+  liquidos.children.slice().forEach((m) =&gt; { liquidos.remove(m); m.geometry.dispose(); m.material.dispose(); });
+  lista.forEach(([h0, h1, cor]) =&gt; { if (h1 - h0 &gt; 0.01) liquidos.add(camada(h0, h1, cor)); });
+}
+
+// --- 60 gotas de óleo espalhadas na água: a mistura que acabou de ser agitada ---
+const gotas = [];
+for (let i = 0; i &lt; 60; i++) {
+  const raio = 0.15 + Math.random() * 0.2;                   // gotas de 1,5 a 3,5 mm
+  const gota = new THREE.Mesh(new THREE.SphereGeometry(raio, 12, 8), new THREE.MeshStandardMaterial({ color: "#f5b800", emissive: "#6b4700", roughness: 0.3, transparent: true }));
+  const r = 2.8 * Math.sqrt(Math.random()), ang = Math.random() * Math.PI * 2;
+  gota.position.set(r * Math.cos(ang), 0, r * Math.sin(ang));
+  gota.renderOrder = 3;   // desenhada por cima da água, para a gota não ficar "esverdeada"
+  gota.userData.y0 = 1 + Math.random() * 5;                  // altura em que a gota começa
+  gota.userData.vel = 1 + ((raio / 0.15) ** 2 - 1) * 0.15;    // gota grande sobe mais rápido
+  gotas.push(gota);
+  cena.add(gota);
+}
+
+// --- O ESTADO para cada k: k = 0 (acabou de agitar) ... k = 1 (separado) ---
+function estado(k) {
+  const e = ease(k);
+  const topoAgua = 6.5 - 2 * e;                              // a água desce de 6,5 para 4,5 cm...
+  trocarCamadas([[0.6, topoAgua, "#3f97e0"], [topoAgua, 6.5, "#f2c230"]]);   // ...e o óleo vira a camada de cima
+  for (const g of gotas) {
+    const kg = Math.min(1, k * g.userData.vel);              // cada gota no seu ritmo
+    g.position.y = g.userData.y0 + (6.3 - g.userData.y0) * ease(kg);
+    g.scale.setScalar(Math.max(0.001, 1 - ease(kg)));        // ao chegar, a gota se junta à camada
+  }
+  placa.textContent = "k = " + k.toFixed(2) + " · " +
+    (k &lt; 0.05 ? "acabou de agitar: gotas de óleo espalhadas na água" : k &lt; 1 ? "as gotas sobem e se juntam" : "duas fases nítidas: óleo em cima, água embaixo");
+}
+
+// --- o controle deslizante (o "botão k") e uma plaquinha de texto ---
+const barra = Object.assign(document.createElement("input"), { type: "range", min: 0, max: 1, step: 0.01, value: 0 });
+barra.style.cssText = "position:fixed;left:5%;bottom:14px;width:90%;height:28px";
+barra.setAttribute("aria-label", "Andamento da separação (k)");
+const placa = document.createElement("div");
+placa.style.cssText = "position:fixed;left:8px;right:8px;top:8px;background:#fff;border-radius:10px;padding:6px 10px;font:700 14px sans-serif;color:#14213D";
+document.body.append(barra, placa);
+barra.oninput = () =&gt; estado(Number(barra.value));
+estado(0);
+
+desenhista.setAnimationLoop(() =&gt; {
+  controle.update();
+  desenhista.render(cena, camera);
+});
+</pre></div>
+  <p><b>👀 O que observar:</b> arraste a barra para a frente e para trás. A cena acompanha nos dois sentidos, porque <code>estado(k)</code> é uma fotografia, não um empurrão. Repare também que as <b>gotas grandes chegam antes</b>: na vida real, a velocidade com que uma gota sobe cresce com o quadrado do raio (lei de Stokes, que o SeparaLab calcula de verdade no motor científico).</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Troque <code>60</code> gotas por <code>200</code>. A cena ficou mais parecida com uma emulsão?</li>
+      <li>Faça todas as gotas subirem no mesmo ritmo: troque a linha do <code>vel</code> por <code>gota.userData.vel = 1;</code>. O que se perdeu?</li>
+      <li>Mude o texto da plaquinha para k entre 0,4 e 0,6: “a interface está se formando”.</li>
+    </ol>
+    <p><b>Respostas:</b> (1) sim; e, se o celular ficar lento, é sinal de que há objetos demais (no SeparaLab, grãos e gotas usam uma técnica que desenha milhares de uma vez, assunto da Etapa 2). (2) Perdeu-se a física: na mistura real as gotas maiores sobem primeiro, e esse detalhe ajuda a explicar por que agitar demais (gotas muito pequenas) atrasa a separação. (3) Acrescente mais uma condição no texto: <code>k &lt; 0.4 ? "…" : k &lt; 0.6 ? "a interface está se formando" : …</code>.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>3</span>O roteiro completo e o player</h4>
+  <p>Juntamos tudo: três béqueres, uma <b>lista de quatro passos</b> (a Figura 1, em código) e um <b>player</b> com texto em cima e botões embaixo. É, em pequeno, o mesmo desenho das 58 cenas do SeparaLab.</p>
+  <div class="pf-play"><pre class="pf-cod">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+// --- o palco: cena, câmera, desenhista e luz (como na Etapa 1 do LABQUIM) ---
+const cena = new THREE.Scene();
+cena.background = new THREE.Color("#e8f1f8");
+const camera = new THREE.PerspectiveCamera(40, innerWidth / innerHeight, 0.1, 200);
+camera.position.set(0, 11, 34);
+const desenhista = new THREE.WebGLRenderer({ antialias: true });
+desenhista.setSize(innerWidth, innerHeight);
+document.body.appendChild(desenhista.domElement);
+cena.add(new THREE.HemisphereLight("#ffffff", "#8a7a66", 1.4));
+const sol = new THREE.DirectionalLight("#ffffff", 2.2);
+sol.position.set(6, 12, 8);
+cena.add(sol);
+const controle = new OrbitControls(camera, desenhista.domElement);   // girar com o dedo
+controle.target.set(0, 4, 0);
+
+if (camera.aspect &lt; 1) camera.position.z = 34 / camera.aspect;   // tela em pé (celular): câmera mais longe
+
+const pontos = (lista) =&gt; lista.map(([r, y]) =&gt; new THREE.Vector2(r, y));
+const ease = (k) =&gt; (k &lt; 0.5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2);
+const AGUA = "#3f97e0", OLEO = "#f2c230";
+
+function camada(h0, h1, cor) {
+  return new THREE.Mesh(
+    new THREE.LatheGeometry(pontos([[0, h0], [3.18, h0], [3.18, h1], [0, h1]]), 64),
+    new THREE.MeshPhysicalMaterial({ color: cor, transparent: true, opacity: 0.6, roughness: 0.15, depthWrite: false })
+  );
+}
+// um béquer com camadas que mudam (no SeparaLab: K.vaso(...).camadas(...))
+function vaso(x) {
+  const grupo = new THREE.Group();
+  grupo.position.x = x;
+  const vidro = new THREE.Mesh(
+    new THREE.LatheGeometry(pontos([[0, 0], [3.1, 0], [3.4, 0.4], [3.4, 9], [3.6, 9.3], [3.2, 9.3], [3.2, 0.6], [0, 0.6]]), 64),
+    new THREE.MeshPhysicalMaterial({ color: "#fff", transparent: true, opacity: 0.25, roughness: 0.05, clearcoat: 1, side: THREE.DoubleSide, depthWrite: false })
+  );
+  vidro.renderOrder = 2;
+  const liq = new THREE.Group();
+  grupo.add(vidro, liq);
+  let chave = "";
+  grupo.camadas = (lista) =&gt; {
+    const nova = JSON.stringify(lista.map(([a, b, c]) =&gt; [a.toFixed(2), b.toFixed(2), c]));
+    if (nova === chave) return;          // nada mudou: não refaz (economiza o celular)
+    chave = nova;
+    liq.children.slice().forEach((m) =&gt; { liq.remove(m); m.geometry.dispose(); m.material.dispose(); });
+    lista.forEach(([h0, h1, cor]) =&gt; { if (h1 - h0 &gt; 0.01) liq.add(camada(h0, h1, cor)); });
+  };
+  cena.add(grupo);
+  return grupo;
+}
+const copoAgua = vaso(-8), mistura = vaso(0), copoOleo = vaso(8);
+
+// as gotas do Passo 2, agora dentro do béquer do meio
+const gotas = [];
+for (let i = 0; i &lt; 60; i++) {
+  const raio = 0.15 + Math.random() * 0.2;
+  const gota = new THREE.Mesh(new THREE.SphereGeometry(raio, 12, 8), new THREE.MeshStandardMaterial({ color: "#f5b800", emissive: "#6b4700", roughness: 0.3, transparent: true }));
+  const r = 2.8 * Math.sqrt(Math.random()), ang = Math.random() * Math.PI * 2;
+  gota.position.set(r * Math.cos(ang), 0, r * Math.sin(ang));
+  gota.renderOrder = 3;
+  gota.userData.y0 = 1 + Math.random() * 5;
+  gota.userData.vel = 1 + ((raio / 0.15) ** 2 - 1) * 0.15;
+  gotas.push(gota);
+  mistura.add(gota);
+}
+
+// === O ROTEIRO: [título, o que está acontecendo, duração (s), f(k)] ===
+// cada f(k) diz COMO TUDO ESTÁ quando o passo está em k (de 0 a 1)
+const passos = [
+  ["Conhecer os materiais", "Água (aqui azul) e óleo (amarelo), cada um no seu béquer. Densidades diferentes: 1,00 e 0,92 g/cm³.", 2,
+    (k) =&gt; { copoAgua.camadas([[0.6, 4.5, AGUA]]); copoOleo.camadas([[0.6, 2.6, OLEO]]); mistura.camadas([]);
+      gotas.forEach((g) =&gt; (g.visible = false)); mistura.rotation.z = 0; }],
+  ["Misturar e agitar", "Despejamos tudo no béquer do meio e agitamos. O óleo vira gotinhas, mas não se dissolve: a mistura é heterogênea.", 3,
+    (k) =&gt; { const nivel = 0.6 + 5.9 * k;
+      copoAgua.camadas([[0.6, 4.5 - 3.9 * k, AGUA]]); copoOleo.camadas([[0.6, 2.6 - 2 * k, OLEO]]); mistura.camadas([[0.6, nivel, AGUA]]);
+      gotas.forEach((g) =&gt; { g.visible = g.userData.y0 &lt; nivel; g.position.y = g.userData.y0; g.scale.setScalar(1); });
+      mistura.rotation.z = Math.sin(k * 40) * 0.06 * (1 - k); }],
+  ["Deixar em repouso", "Parado, o óleo, menos denso, sobe; as gotas grandes sobem mais rápido. Aparecem duas fases, com uma interface nítida.", 5,
+    (k) =&gt; { const topo = 6.5 - 2 * ease(k);
+      mistura.camadas([[0.6, topo, AGUA], [topo, 6.5, OLEO]]);
+      gotas.forEach((g) =&gt; { const kg = Math.min(1, k * g.userData.vel); g.visible = true;
+        g.position.y = g.userData.y0 + (6.3 - g.userData.y0) * ease(kg); g.scale.setScalar(Math.max(0.001, 1 - ease(kg))); }); }],
+  ["Retirar o óleo por cima", "Com uma pipeta (ou um sifão) tiramos a fase de cima. Resultado: duas frações separadas.", 3,
+    (k) =&gt; { const e = ease(k);
+      mistura.camadas([[0.6, 4.5, AGUA], [4.5, 6.5 - 2 * e, OLEO]]); copoOleo.camadas([[0.6, 0.6 + 2 * e, OLEO]]); }],
+];
+
+// === APLICAR: os passos anteriores ficam prontos (k = 1) e o atual fica em k ===
+function aplicar(s, k) {
+  for (let i = 0; i &lt; s; i++) passos[i][3](1);
+  passos[s][3](k);
+}
+
+// --- o player: texto em cima, botões embaixo ---
+const painel = document.createElement("div");
+painel.style.cssText = "position:fixed;left:8px;right:8px;top:8px;background:#fff;border-radius:12px;padding:8px 12px;font:600 14px/1.4 sans-serif;color:#14213D;box-shadow:0 2px 8px #0002";
+const botoes = document.createElement("div");
+botoes.style.cssText = "position:fixed;left:0;right:0;bottom:10px;display:flex;gap:8px;justify-content:center";
+botoes.innerHTML = '&lt;button data-a="-1"&gt;◀ Voltar&lt;/button&gt;&lt;button data-a="0"&gt;⏯ Tocar / pausar&lt;/button&gt;&lt;button data-a="1"&gt;Avançar ▶&lt;/button&gt;';
+botoes.querySelectorAll("button").forEach((b) =&gt; (b.style.cssText = "font:800 14px sans-serif;padding:8px 10px;border-radius:10px;border:2px solid #14213D;background:#fff"));
+document.body.append(painel, botoes);
+if (innerHeight &lt; 420) {   // quadro baixo (celular): letras menores e béqueres mais para baixo
+  painel.style.font = "600 12px/1.3 sans-serif";
+  botoes.querySelectorAll("button").forEach((b) =&gt; { b.style.font = "800 12px sans-serif"; b.style.padding = "5px 8px"; });
+  controle.target.set(0, 8, 0);
+}
+
+let s = 0, k = 0, tocando = true, espera = 0;
+function mostrar() { painel.innerHTML = "&lt;b&gt;Passo " + (s + 1) + " de " + passos.length + ": " + passos[s][0] + "&lt;/b&gt;&lt;br&gt;🔎 " + passos[s][1]; }
+function ir(n) { s = Math.max(0, Math.min(passos.length - 1, n)); k = 0; aplicar(s, k); mostrar(); }
+botoes.onclick = (ev) =&gt; {
+  const a = ev.target.dataset.a;
+  if (a === undefined) return;
+  if (a === "0") { if (!tocando &amp;&amp; s === passos.length - 1 &amp;&amp; k &gt;= 1) ir(0); tocando = !tocando; }
+  else { tocando = false; ir(s + Number(a)); }
+};
+
+const relogio = new THREE.Clock();
+ir(0);
+desenhista.setAnimationLoop(() =&gt; {
+  const dt = relogio.getDelta();
+  if (tocando) {
+    if (k &lt; 1) { k = Math.min(1, k + dt / passos[s][2]); aplicar(s, k); }
+    else if ((espera += dt) &gt; 1.2) { espera = 0; if (s &lt; passos.length - 1) ir(s + 1); else tocando = false; }
+  }
+  controle.update();
+  desenhista.render(cena, camera);
+});
+</pre></div>
+  <p><b>👀 O que observar:</b> a cena toca sozinha, passo a passo, com uma pausa entre eles. Pause e use <b>◀ Voltar</b> e <b>Avançar ▶</b>: qualquer passo aparece certo, porque <code>aplicar</code> monta os anteriores com k = 1.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Deixe o repouso mais lento: troque a duração <code>5</code> por <code>10</code>.</li>
+      <li>Acrescente um quinto passo, “Comparar com o começo”, com duração <code>2</code> e uma função que não muda nada: <code>(k) =&gt; {}</code>. Por que ele funciona mesmo sem fazer nada?</li>
+      <li>Escreva um passo novo que <b>devolve</b> o óleo ao béquer do meio. Dica: copie o passo 4 e troque <code>e</code> por <code>1 - e</code>.</li>
+      <li>Desafio de verdade: troque água e óleo por <b>água e areia</b> (decantação). O que muda? A areia é mais densa: ela desce em vez de subir.</li>
+    </ol>
+    <p><b>Respostas:</b> (2) Porque os passos anteriores já deixaram tudo pronto (k = 1): um passo pode servir só para dar tempo de olhar e ler. (4) As “gotas” viram grãos, a altura final vai para o fundo (<code>0.6</code>) e a fórmula do movimento passa a descer; a cor da camada de baixo vira areia (por exemplo <code>#c9a66b</code>).</p>
+  </details>
+</div>
+<div class="pf-ideia"><b>💡 Você acabou de fazer, em pequeno, o que o SeparaLab faz em grande.</b> A cena “Decantação com funil de separação: água e óleo” do SeparaLab tem os mesmos ingredientes: camadas que mudam de altura, uma lista de passos com título, explicação, duração e <code>f(k)</code>, e o mesmo <code>aplicar</code>. Lá, o vidro é o funil de bromo do LABQUIM, a água pinga por uma torneira e há etiquetas com as densidades.</div>
+
+<h3 id="e1-plataforma">4. Onde isso está no SeparaLab</h3>
+<p>Na plataforma, o mesmo trabalho foi dividido em arquivos, como capítulos de um livro. Você não precisa abrir nenhum agora: basta saber o papel de cada um.</p>
+<table class="pf-tab"><thead><tr><th>Arquivo</th><th>Papel (comparação)</th><th>O que você viu aqui que está lá</th></tr></thead><tbody>
+  <tr><td><code>js/cenas3d.js</code></td><td>O livro de roteiros: um roteiro por processo</td><td>Cada cena devolve <code>{ titulo, passos: [[título, conceito, duração, f(k)]] }</code>. A decantação de água e óleo tem 4 passos, de 2,5 s, 2,5 s, 6 s e 3 s.</td></tr>
+  <tr><td><code>js/cenas3d.js</code> (função <code>kit</code>)</td><td>A caixa de ferramentas do roteirista</td><td><code>K.vaso(...).camadas(...)</code> (o seu <code>vaso</code>), <code>K.rotulo</code> (a sua <code>etiqueta</code>), <code>K.fluxo</code> e <code>K.lote</code> (Etapa 2).</td></tr>
+  <tr><td><code>js/processo3d.js</code></td><td>O projetor do cinema: o player</td><td>O <code>aplicar(s, k)</code>, a pausa entre os passos, o texto “O que está acontecendo”, a leitura em voz alta, foto, vídeo, RA e RV.</td></tr>
+  <tr><td><code>js/processo3d.js</code> (<code>MATS</code> e <code>INICIO</code>)</td><td>A cena de abertura</td><td>Todo processo ganha sozinho o passo “Conhecer os materiais” (o seu passo 1) e uma frase sobre o que há no recipiente no início.</td></tr>
+  <tr><td><code>js/lab3d.js</code></td><td>O empréstimo do LABQUIM</td><td>As vidrarias e os equipamentos vêm prontos do LABQUIM, em tamanho real (metros), sem cópia.</td></tr>
+  <tr><td><code>js/cenasids.js</code></td><td>O índice do livro</td><td>Diz quais processos têm cena, sem carregar o 3D (o celular abre mais rápido; Etapa 8).</td></tr>
+</tbody></table>
+<div class="pf-alerta"><b>Por que o SeparaLab mede em metros e aqui usamos centímetros?</b> Pelo mesmo motivo do LABQUIM: na Realidade Aumentada o celular entende o mundo em metros, e o béquer aparece na mesa em tamanho real. Aqui, centímetros deixam os números mais fáceis de ler.</div>
+<p>Para comparar com o seu: <a href="index.html#/processo/decantacao-ll" target="_blank" rel="noopener">ver a decantação com funil de separação ↗</a> · <a href="index.html#/processo/sedimentacao" target="_blank" rel="noopener">ver a sedimentação ↗</a></p>
+
+<h3 id="e1-erros">5. Deu errado? Os tropeços mais comuns</h3>
+<table class="pf-tab"><thead><tr><th>O que aparece</th><th>Causa provável</th><th>Como resolver</th></tr></thead><tbody>
+  <tr><td>Faixa vermelha com erro</td><td>Erro de digitação: vírgula, colchete ou aspas faltando, sobretudo dentro da lista de passos.</td><td>Cada passo é <code>[título, texto, duração, função]</code>, separado do próximo por vírgula. Confira os colchetes.</td></tr>
+  <tr><td>Ao clicar em Voltar, a cena fica errada</td><td>Uma função do passo “empurra” em vez de “fotografar” (por exemplo, <code>nivel += 0.1</code>).</td><td>Escreva o estado a partir de k: <code>nivel = 0.6 + 5.9 * k</code>.</td></tr>
+  <tr><td>Uma coisa some ao pular um passo</td><td>Nenhum passo diz como ela fica naquele momento.</td><td>O primeiro passo que mostra um objeto deve também dizer como ele começa (no exemplo, o passo 1 esconde as gotas).</td></tr>
+  <tr><td>A cena fica lenta com o tempo</td><td>Camadas novas criadas a cada quadro sem apagar as velhas.</td><td>Use <code>dispose()</code> ao trocar e só refaça quando algo mudou (a <code>chave</code> do <code>vaso</code>).</td></tr>
+  <tr><td>As gotas ficam esverdeadas</td><td>A água transparente é desenhada por cima delas.</td><td><code>depthWrite: false</code> na água e <code>renderOrder = 3</code> nas gotas.</td></tr>
+  <tr><td>No celular, os béqueres saem da tela</td><td>Tela em pé: cabe menos coisa na largura.</td><td>Afaste a câmera quando <code>camera.aspect &lt; 1</code>, como no Passo 3.</td></tr>
+</tbody></table>
+
+<h3 id="e1-teste">6. Teste rápido</h3>
+<div class="pf-quiz"><p class="pf-q">1. Num passo do roteiro, a função recebe k = 0,5. O que isso quer dizer?</p>
+  <ol class="pf-ops"><li>Que o passo está rodando com metade da velocidade.</li><li data-certa>Que o passo está na metade: a cena deve mostrar esse momento.</li><li>Que faltam 0,5 segundo para acabar.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>k é o andamento do passo, de 0 (começo) a 1 (fim), qualquer que seja a duração em segundos. Com k = 0,5, a cena mostra o meio daquele passo.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">2. Por que dá para pular direto para o último passo e a cena aparecer certa?</p>
+  <ol class="pf-ops"><li>Porque o computador grava um vídeo de cada passo.</li><li data-certa>Porque os passos anteriores são aplicados prontos (k = 1) e cada função descreve o estado, não um empurrão.</li><li>Porque o último passo desenha a cena inteira do zero.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>É a ideia da Figura 2. Se as funções empurrassem (“suba mais um pouco”), o resultado dependeria do caminho percorrido, e pular quebraria tudo.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">3. Na cena, o óleo fica em cima da água. Quem garante isso no SeparaLab?</p>
+  <ol class="pf-ops"><li>A cor amarela, que é mais leve.</li><li>A ordem em que o programador escreveu as camadas, sem relação com a química.</li><li data-certa>As densidades das substâncias, que o motor científico compara.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>A ordem das fases vem da densidade (água 1,00 g/cm³; óleo 0,92 g/cm³). A cor só ajuda a enxergar. Na Etapa 3 veremos o motor que faz essa conta para qualquer mistura montada no MixBuilder.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">4. Para que serve o passo “Conhecer os materiais” no começo de toda cena?</p>
+  <ol class="pf-ops"><li>Só para enfeitar a abertura.</li><li data-certa>Para o estudante ver cada componente separado, com seu estado físico e aspecto, antes da mistura.</li><li>Para dar tempo de o 3D carregar.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>As diferenças entre os componentes (densidade, tamanho, estado físico, magnetismo…) são justamente o que permite separá-los. Ver os materiais antes da mistura ajuda a escolher o processo.</p></details></div>
+
+<h3 id="e1-check">7. Eu consigo…</h3>
+<p>Marque o que você já domina. Fica salvo neste aparelho e aparece na barrinha do mapa.</p>
+<ul class="pf-check" data-id="sl-e1">
+  <li>Explicar com minhas palavras o que é o roteiro de passos de uma cena.</li>
+  <li>Desenhar duas ou três camadas líquidas na ordem das densidades.</li>
+  <li>Explicar o que é o k e por que ele vai de 0 a 1.</li>
+  <li>Mexer na barra do Passo 2 e explicar por que as gotas grandes chegam antes.</li>
+  <li>Mudar a duração de um passo e acrescentar um passo novo no Passo 3.</li>
+  <li>Explicar por que as funções descrevem o estado, e não um empurrão.</li>
+  <li>Conduzir com uma turma a atividade do roteiro em quadrinhos (item 8).</li>
+</ul>
+
+<h3 id="e1-formacao">8. Leve para a sua formação</h3>
+<p><b>Oficina “Roteiro de uma separação”</b>, para professores da educação básica e licenciandos. Não exige saber programar.</p>
+<table class="pf-tab"><thead><tr><th>Tempo</th><th>Momento</th><th>O que os cursistas fazem</th></tr></thead><tbody>
+  <tr><td>0–15 min</td><td>Provocação</td><td>Abrem no celular a decantação com funil de separação no SeparaLab e assistem passo a passo. Pergunta: <i>“Quantos momentos tem essa história?”</i></td></tr>
+  <tr><td>15–40 min</td><td>Experimento real</td><td>Em grupos, misturam água e óleo num copo transparente, agitam e cronometram a separação. Anotam o que veem a cada 15 segundos.</td></tr>
+  <tr><td>40–60 min</td><td>Roteiro em quadrinhos</td><td>Desenham 4 a 6 quadros da separação; em cada um escrevem título, “o que está acontecendo” e duração. É o roteiro da cena, sem computador.</td></tr>
+  <tr><td>60–90 min</td><td>Do papel para a tela</td><td>Fazem os passos 1 a 3 desta etapa e trocam os textos e as durações pelos do roteiro do grupo.</td></tr>
+  <tr><td>90–105 min</td><td>Galeria</td><td>Cada grupo mostra a sua cena e compara o tempo do copo real com a duração escolhida na tela.</td></tr>
+  <tr><td>105–120 min</td><td>Fechamento</td><td>Teste rápido e “Eu consigo…”, e a reflexão: <i>“Que outra separação eu contaria assim para os meus alunos?”</i></td></tr>
+</tbody></table>
+<div class="pf-2">
+  <div class="pf-box"><b>🧑‍🏫 Dicas de mediação</b><ul>
+    <li>Comece pelo copo real: o roteiro nasce do que se observa.</li>
+    <li>Discuta a diferença entre o tempo real e o tempo da tela: a simulação acelera, e isso precisa ser dito.</li>
+    <li>Peça que mudem <b>uma coisa de cada vez</b> e rodem.</li>
+    <li>Junte em duplas quem tem e quem não tem experiência.</li></ul></div>
+  <div class="pf-box"><b>♿ Para incluir todo mundo</b><ul>
+    <li>Leia em voz alta o texto de cada passo (o SeparaLab tem o botão de voz).</li>
+    <li>No copo real, dá para sentir a separação: a camada de óleo é mais leve e escorregadia ao toque com um palito.</li>
+    <li>Use cores com bom contraste e diga o nome das fases, não só a cor.</li>
+    <li>No celular, use a tela cheia e o modo deitado.</li></ul></div>
+</div>
+<div class="pf-box" style="margin-top:10px"><b>📊 Como avaliar</b><p>Produto: a cena do grupo conta a separação na ordem certa e com as fases no lugar certo? Processo: o grupo explica o que é o k e por que a água fica embaixo? Reflexão: cada cursista escreve uma ideia de uso com seus alunos (por exemplo, pedir o roteiro de uma separação do cotidiano, como coar o café).</p></div>
+<div class="pf-alerta"><b>Segurança:</b> na oficina, use apenas água, óleo de cozinha, areia e materiais de cozinha. Processos com aquecimento, solventes ou pressão ficam só na simulação, a não ser em laboratório com supervisão adequada.</div>
+<div class="pf-fala">Antes de programar uma simulação, a gente escreve a história dela. O computador só conta, quadro a quadro, a história que a ciência explica.</div>
+
+<h3 id="e1-glossario">9. Glossário da etapa</h3>
+<dl class="pf-glos">
+  <dt>Fase</dt><dd>Cada parte de uma mistura com aspecto uniforme. Água e óleo formam duas fases.</dd>
+  <dt>Interface</dt><dd>A superfície de contato entre duas fases.</dd>
+  <dt>Densidade</dt><dd>Massa por volume (g/cm³). A fase mais densa fica embaixo.</dd>
+  <dt>Mistura heterogênea</dt><dd>Mistura com mais de uma fase, como água e óleo.</dd>
+  <dt>Mistura homogênea</dt><dd>Mistura com uma fase só, como água e álcool.</dd>
+  <dt>Roteiro (storyboard)</dt><dd>A história em quadros, antes de virar cena.</dd>
+  <dt>Passo</dt><dd>Um quadro do roteiro: título, explicação, duração e função f(k).</dd>
+  <dt>k</dt><dd>O andamento de um passo, de 0 (começo) a 1 (fim).</dd>
+  <dt>Função de estado f(k)</dt><dd>Diz como tudo está quando o passo está em k: uma fotografia, não um empurrão.</dd>
+  <dt>aplicar(s, k)</dt><dd>Monta os passos anteriores prontos (k = 1) e o passo s em k.</dd>
+  <dt>Player</dt><dd>A parte que toca os passos, mostra os textos e tem os botões.</dd>
+  <dt>Suavização (ease)</dt><dd>Faz o movimento começar e terminar devagar, como na vida real.</dd>
+  <dt>Lei de Stokes</dt><dd>Diz que a velocidade de uma gota ou grão num líquido cresce com o quadrado do raio e com a diferença de densidade.</dd>
+  <dt>dispose()</dt><dd>Libera da memória uma forma ou pintura que não será mais usada.</dd>
+</dl>
+<p style="color:var(--pf-mut);font-weight:700;margin-top:14px">Próxima etapa (em breve): <b>🌊 Líquidos, grãos e fluxos</b>. Como o SeparaLab desenha milhares de grãos de areia, o filete de líquido que escorre e as camadas que mudam de cor.</p>
