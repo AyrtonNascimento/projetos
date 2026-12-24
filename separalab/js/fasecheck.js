@@ -4,10 +4,12 @@ import { $, $$, esc, embaralhar, P, salvar, pontuar, registrar, marcarTodos, avi
 import { SUBST, MAT } from "./materiais.js";
 import { METODOS, PROPRIEDADES, nomeMetodo } from "./metodos.js";
 import { nomeFases } from "./motor.js";
+import { pesosDaTurma, avisoTurma, PESOS_PADRAO, ROTULOS_PESOS } from "./pesosturma.js";
 
-export const PESOS_PADRAO = { materiais: 10, componentes: 15, nComp: 10, fases: 15, nFases: 10, classificacao: 10, propriedades: 10, processos: 10, justificativa: 10 };
-export const ROTULOS_PESOS = { materiais: "Identificação dos materiais", componentes: "Identificação dos componentes", nComp: "Quantidade de componentes", fases: "Identificação das fases", nFases: "Quantidade de fases", classificacao: "Classificação do sistema (e estados físicos)", propriedades: "Identificação das propriedades", processos: "Seleção dos processos", justificativa: "Justificativa científica" };
-export const pesos = () => ({ ...PESOS_PADRAO, ...(P.pesos || {}) });
+export { PESOS_PADRAO, ROTULOS_PESOS };
+/* vale o peso da turma (definido pelo professor) quando houver; senão, o pessoal */
+export const pesos = () => ({ ...PESOS_PADRAO, ...((pesosDaTurma() || {}).fase || P.pesos || {}) });
+const pesosPessoais = () => ({ ...PESOS_PADRAO, ...(P.pesos || {}) });
 
 const DISTRATORES_COMP = ["sódio (Na)", "cloro (Cl)", "hidrogênio (H)", "oxigênio (O)", "carbono (C)", "gelo (como substância diferente da água)", "ar acima do recipiente"];
 
@@ -127,9 +129,9 @@ function numero(box, titulo, certo, cb){
 
 /* configuração dos pesos (professor ou estudante, guardada na conta) */
 export function editorPesos(el){
-  const W = pesos();
+  const W = pesosPessoais();
   el.innerHTML = `<details class="caixa"><summary>⚙️ Pesos do FaseCheck (configuração do professor)</summary>
-    <p class="dica">Os pesos ficam salvos na sua conta e valem para os seus FaseChecks. A configuração por turma chega com o módulo de turmas (próxima etapa).</p>
+    ${avisoTurma("fase")}<p class="dica">Pesos pessoais: ficam na sua conta. Quem dá aula define os pesos da turma em Turmas → a turma → ⚖️ Pesos da avaliação.</p>
     <div class="cond">${Object.entries(ROTULOS_PESOS).map(([k, n]) => `<label class="campo">${n}<input type="number" min="0" max="50" step="1" data-k="${k}" value="${W[k]}"></label>`).join("")}</div>
     <p class="soma"></p><div class="linha"><button type="button" class="bt pri salvarP">Salvar pesos</button><button type="button" class="bt padraoP">Voltar ao padrão (100 pontos)</button></div></details>`;
   const soma = () => { const s = $$("[data-k]", el).reduce((a, i) => a + (+i.value || 0), 0); $(".soma", el).textContent = `Total: ${s} pontos (o resultado é sempre convertido para 0–100).`; };

@@ -37,7 +37,6 @@ export function montar(el){
   <section class="painel"><h2 style="margin-top:0">O que ainda não está implementado</h2>
     <p>Para não haver botões falsos, as funções abaixo ainda <b>não</b> existem nesta versão:</p>
     <ul>
-      <li>Configuração central dos pesos da avaliação por turma (hoje os pesos valem por aparelho ou conta). Turmas, tarefas, painel do professor e aulas ao vivo já existem.</li>
       <li>Laboratório 3D livre, em que a pessoa monte qualquer aparelho peça por peça. Hoje cada um dos 30 processos (incluindo a torre da refinaria, o alambique, a coluna criogênica, a salina e a ETA) tem uma cena 3D animada passo a passo, com RA e RV, e a destilação simples tem montagem guiada; mas a montagem livre ainda não existe.</li>
       <li>Relatórios em DOCX e cartões com QR próprios. O QuimiTutor (assistente com IA) e os relatórios em PDF já existem.</li>
       <li>Instrumentos específicos do GEPTEC Valida para este produto.</li>

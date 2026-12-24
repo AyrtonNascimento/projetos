@@ -7,10 +7,10 @@ import { classificar } from "./motor.js";
 import { criarVisor } from "./desenho.js?v=3";
 import { cena3D, temCena } from "./processo3d.js?v=3";
 import { DIA } from "./curiosidades.js?v=1";
+import { pesosDaTurma, PESOS_EXP, ROT_EXP } from "./pesosturma.js";
 
-export const PESOS_EXP = { hipotese: 10, propriedade: 10, materiais: 10, seguranca: 10, montagem: 15, execucao: 20, resultados: 10, erros: 10, aplicacao: 5 };
-export const ROT_EXP = { hipotese: "Hipótese", propriedade: "Propriedade explorada", materiais: "Materiais e vidrarias", seguranca: "Segurança", montagem: "Montagem", execucao: "Execução", resultados: "Resultados", erros: "Erros comuns", aplicacao: "Aplicação real" };
-const pesos = () => ({ ...PESOS_EXP, ...(P.pesosExp || {}) });
+export { PESOS_EXP, ROT_EXP };
+const pesos = () => ({ ...PESOS_EXP, ...((pesosDaTurma() || {}).exp || P.pesosExp || {}) });   // turma > pessoal > padrão
 const ETAPAS = ["Situação-problema", "Hipótese", "Propriedade", "Conceito", "Materiais", "Segurança", "Montagem", "Execução", "Resultados", "Erros comuns", "Mundo real", "Conquista"];
 const CUIDADOS_FALSOS = ["Provar a amostra para identificar", "Aquecer o sistema totalmente fechado", "Dispensar os óculos se o experimento for rápido", "Descartar tudo na pia sem verificar", "Cheirar diretamente o frasco"];
 

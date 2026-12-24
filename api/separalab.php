@@ -8,6 +8,7 @@
  *              GET  turma&id=                → estudantes com o resumo do progresso, tarefas e aulas da turma
  *              POST aluno_incluir { id, emails } · aluno_remover { id, usuario_id } · aluno_tempo { id, usuario_id, fator }
  *              POST tarefa_criar { id, tipo, ref, titulo, recado, prazo } · tarefa_excluir { id, tarefa_id }
+ *              POST turma_pesos { id, pesos: { fase?: {...}, exp?: {...} } | null }  (null volta ao padrão)
  *   Admin:     POST professor_decidir { usuario_id, status: aprovado|recusado }
  */
 require __DIR__ . '/_base.php';
@@ -31,7 +32,7 @@ switch ($acao) {
 case 'eu': {
     $p = slPapel($pdo, $u);
     $minhas = slQ($pdo, 'SELECT t.id, t.nome, t.nivel, p.nome professor FROM separalab_turma_alunos a JOIN separalab_turmas t ON t.id = a.turma_id JOIN usuarios p ON p.id = t.professor_id WHERE a.usuario_id = ? ORDER BY a.entrou_em DESC LIMIT 30', [$u['id']]);
-    foreach ($minhas as &$t) { $t['id'] = (int)$t['id']; $t['tarefas'] = slTarefas($pdo, $t['id']); }
+    foreach ($minhas as &$t) { $t['id'] = (int)$t['id']; $t['tarefas'] = slTarefas($pdo, $t['id']); $t['pesos'] = slPesosTurma($pdo, $t['id']); }
     unset($t);
     $out = ['papel' => $p['papel'], 'pedido' => $p['pedido'], 'minhas' => $minhas, 'conduzo' => [], 'pedidos' => []];
     if ($p['papel'] !== 'estudante') {
@@ -92,6 +93,15 @@ case 'turma_editar': {
     ok(['id' => (int)$pdo->lastInsertId(), 'codigo' => $cod]);
 }
 
+case 'turma_pesos': {
+    slExigirProfessor($pdo, $u);
+    $t = slTurmaMinha($pdo, $u, (int)($in['id'] ?? 0));
+    $w = slPesosLimpos($in['pesos'] ?? null);
+    if ($w === null) slX($pdo, 'DELETE FROM separalab_turma_pesos WHERE turma_id = ?', [$t['id']]);
+    else slX($pdo, 'INSERT INTO separalab_turma_pesos (turma_id, pesos) VALUES (?, ?) ON DUPLICATE KEY UPDATE pesos = VALUES(pesos)', [$t['id'], json_encode($w)]);
+    ok(['pesos' => $w]);
+}
+
 case 'turma_excluir': {
     slExigirProfessor($pdo, $u);
     $t = slTurmaMinha($pdo, $u, (int)($in['id'] ?? 0));
@@ -112,7 +122,7 @@ case 'turma': {
     $salas = slQ($pdo, "SELECT s.codigo, s.nome, s.estado, s.pos atividades, DATE_FORMAT(s.criada_em, '%Y-%m-%d %H:%i') criada_em, COUNT(p.usuario_id) participantes
                         FROM separalab_salas s LEFT JOIN separalab_sala_part p ON p.sala_id = s.id WHERE s.turma_id = ? AND s.host_id = ?
                         GROUP BY s.id, s.codigo, s.nome, s.estado, s.pos, s.criada_em ORDER BY s.id DESC LIMIT 50", [$t['id'], $u['id']]);
-    ok(['turma' => ['id' => $t['id'], 'codigo' => $t['codigo'], 'nome' => $t['nome'], 'nivel' => $t['nivel']], 'alunos' => $al, 'tarefas' => slTarefas($pdo, $t['id']), 'salas' => $salas]);
+    ok(['turma' => ['id' => $t['id'], 'codigo' => $t['codigo'], 'nome' => $t['nome'], 'nivel' => $t['nivel']], 'alunos' => $al, 'tarefas' => slTarefas($pdo, $t['id']), 'salas' => $salas, 'pesos' => slPesosTurma($pdo, $t['id'])]);
 }
 
 /* O estudante cria a própria conta (com o consentimento) e o professor o inclui pelo e-mail. */

@@ -1,8 +1,9 @@
 /* SeparaLab 360° · Painel de aprendizagem conceitual (seção 50): só com os registros reais deste estudante */
 import { $, $$, esc, P, salvar, CATEGORIAS, xpTotal, nivelXp, medalhas, barra, aviso } from "./util.js";
-import { editorPesos } from "./fasecheck.js";
-import { PESOS_EXP, ROT_EXP } from "./processo.js";
+import { editorPesos } from "./fasecheck.js?v=2";
+import { PESOS_EXP, ROT_EXP } from "./pesosturma.js";
 import { relatorioEstudante } from "./relatorio.js";
+import { avisoTurma } from "./pesosturma.js";
 
 const REC = {
   substancias: [["#/substancias", "Substâncias e misturas (construtor de partículas)"]], misturas: [["#/mixbuilder", "MixBuilder"], ["#/fases", "Banco de 18 sistemas"]],
@@ -38,7 +39,7 @@ export function montar(el){
       : `<p>${comDados.length ? "Nenhum eixo com menos de 60% de acertos (com pelo menos 3 respostas). Continue explorando!" : "As recomendações aparecem quando houver respostas suficientes (3 ou mais por eixo)."}</p>`}
     <h2>Medalhas</h2><div class="grade">${medalhas().map(([e, n, d, ok]) => `<div class="medalha ${ok ? "ganha" : ""}" style="${ok ? "" : "opacity:.45"}"><span aria-hidden="true">${e}</span><b>${esc(n)}</b><span>${esc(d)}</span><span class="nota">${ok ? "Conquistada" : "Ainda não"}</span></div>`).join("")}</div>
     <h2>Atividades</h2>${ativ.length ? `<div class="tabela"><table><thead><tr><th>Atividade</th><th>Melhor</th><th>Tentativas</th><th>Última vez</th></tr></thead><tbody>${ativ.slice(0, 60).map(([id, a]) => `<tr><td>${esc(id)}</td><td>${a.p}/${a.max}</td><td>${a.n}</td><td>${esc(a.ult || "")}</td></tr>`).join("")}</tbody></table></div>` : `<p class="vazio">Nenhuma atividade pontuada ainda.</p>`}
-    <h2>Configuração dos pesos (professor)</h2><p class="nota">Nesta versão, os pesos valem para este aparelho ou conta. A configuração central por turma, feita pelo professor no painel administrativo, ainda não está disponível.</p>
+    <h2>Configuração dos pesos</h2>${avisoTurma("exp")}<p class="nota">Aqui ficam os seus pesos pessoais (aparelho e conta). Quem dá aula define os pesos de cada turma em <a href="#/turmas">Turmas</a> → a turma → ⚖️ Pesos da avaliação, e eles passam a valer para os estudantes dela.</p>
     <details><summary>Pesos do FaseCheck (classificação de misturas, 100 pontos)</summary><div id="pzF"></div></details>
     <details><summary>Pesos dos processos (12 etapas, 100 pontos)</summary><div id="pzE"></div></details>
     <h2>Seus dados</h2><p>Os registros ficam neste aparelho e, se você entrou, na sua conta GEPTEC. Não há ranking público. <button type="button" class="bt mini" id="pzBx">Baixar meus dados (JSON)</button> <button type="button" class="bt mini" id="pzApg">Apagar meu progresso</button></p><div id="pzFb" aria-live="polite"></div>`;

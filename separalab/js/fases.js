@@ -4,7 +4,7 @@ import { SUBST, MAT } from "./materiais.js";
 import { classificar } from "./motor.js";
 import { SISTEMAS, cfgDe } from "./sistemas.js";
 import { criarVisor } from "./desenho.js?v=3";
-import { fasecheck } from "./fasecheck.js";
+import { fasecheck } from "./fasecheck.js?v=2";
 
 const CONCEITOS = [
   ["Sistema", { fund: "A parte do mundo que escolhemos estudar, como o conteúdo de um copo.", medio: "Porção do universo delimitada para estudo (ex.: o conteúdo de um béquer)." }],

@@ -10,7 +10,7 @@
  */
 if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === '_separalab.php') { http_response_code(404); exit; }
 
-const SL_SCHEMA = 1;
+const SL_SCHEMA = 2;   // 2: separalab_turma_pesos
 const SL_FATORES = [1.0, 1.5, 2.0, 3.0];
 const SL_NIVEIS = ['fund', 'medio', 'tecnico', 'superior'];
 /* tarefas: o "ref" é uma rota do próprio SeparaLab (sem o #/) ou um link https */
@@ -101,7 +101,34 @@ function slEstrutura(PDO $pdo): void {
         pontos SMALLINT UNSIGNED NOT NULL DEFAULT 0,
         tempo_ms INT UNSIGNED NOT NULL DEFAULT 0,
         PRIMARY KEY (sala_id, n, usuario_id), {$S('fk_slsr_s')}, {$U('fk_slsr_u', 'usuario_id')}) $T");
+    $pdo->exec("CREATE TABLE IF NOT EXISTS separalab_turma_pesos (
+        turma_id INT UNSIGNED PRIMARY KEY,
+        pesos VARCHAR(600) NOT NULL,
+        atualizado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+        CONSTRAINT fk_sltp_t FOREIGN KEY (turma_id) REFERENCES separalab_turmas(id) ON DELETE CASCADE) $T");
     @touch($marca);
+}
+
+/* pesos da avaliação definidos pelo professor para a turma (FaseCheck e as 12 etapas de um processo).
+   Só entram as chaves conhecidas, com valores inteiros de 0 a 50; um grupo vazio volta ao padrão. */
+const SL_PESOS_CHAVES = [
+    'fase' => ['materiais', 'componentes', 'nComp', 'fases', 'nFases', 'classificacao', 'propriedades', 'processos', 'justificativa'],
+    'exp'  => ['hipotese', 'propriedade', 'materiais', 'seguranca', 'montagem', 'execucao', 'resultados', 'erros', 'aplicacao'],
+];
+function slPesosLimpos($v): ?array {
+    if (!is_array($v)) return null;
+    $out = [];
+    foreach (SL_PESOS_CHAVES as $g => $chaves) {
+        if (!isset($v[$g]) || !is_array($v[$g])) continue;
+        $w = [];
+        foreach ($chaves as $k) $w[$k] = max(0, min(50, (int)($v[$g][$k] ?? 0)));
+        if (array_sum($w) > 0) $out[$g] = $w;
+    }
+    return $out ?: null;
+}
+function slPesosTurma(PDO $pdo, int $turma): ?array {
+    $r = slQ($pdo, 'SELECT pesos FROM separalab_turma_pesos WHERE turma_id = ?', [$turma]);
+    return $r ? slPesosLimpos(json_decode($r[0]['pesos'], true)) : null;
 }
 
 function slDb(): PDO { $pdo = db(); slEstrutura($pdo); return $pdo; }

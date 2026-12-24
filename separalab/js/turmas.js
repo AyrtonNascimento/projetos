@@ -7,6 +7,7 @@ import { FICHAS } from "./fichas.js";
 import { LABS } from "./laboratorios.js";
 import { MISSOES } from "./separaflow.js";
 import { imprimir, barraPdf } from "./relatorio.js";
+import { PESOS_PADRAO, ROTULOS_PESOS, PESOS_EXP, ROT_EXP, definirPesosDe } from "./pesosturma.js";
 
 /* o que o professor pode pedir: rota do SeparaLab → nome */
 const OPCOES = [
@@ -102,6 +103,7 @@ function turmaAluno(t){
         ${x.recado ? `<p class="dica">${esc(x.recado)}</p>` : ""}
         <span class="dica">${f ? "feita" : f === false ? "a fazer" : "link externo"}${x.prazo ? ` · prazo ${data(x.prazo)}` : ""}${atras ? ` · <b class="atrasada">prazo passou</b>` : ""}</span></div></li>`; }).join("")}</ul>`
     : `<p class="vazio">Sem tarefas por enquanto.</p>`}
+    ${t.pesos ? `<p class="dica">⚖️ Esta turma tem pesos de avaliação próprios, definidos pelo professor: eles valem no FaseCheck e nas etapas dos processos.</p>` : ""}
     <p><button class="bt mini" type="button" data-sair="${t.id}">Sair da turma</button></p></details>`;
 }
 
@@ -157,6 +159,18 @@ async function abrirTurma(box, id){
           <button class="bt mini" data-deltar="${x.id}" aria-label="Apagar a tarefa ${esc(x.titulo)}">Apagar</button></li>`; }).join("")}</ul>` : `<p class="vazio">Nenhuma tarefa ainda.</p>`}
     </section>
 
+    <section class="tu-bloco"><h3>⚖️ Pesos da avaliação</h3>
+      <p class="dica">${D.pesos ? "Esta turma usa pesos próprios. Eles valem para os estudantes dela no lugar dos pesos pessoais." : "Esta turma usa os pesos padrão (100 pontos). Mude abaixo para valer para todos os estudantes dela."} O resultado é sempre convertido para 0–100; cada critério vai de 0 a 50.</p>
+      <form id="tuPes">
+        <details ${D.pesos && D.pesos.fase ? "open" : ""}><summary>FaseCheck: classificação de misturas</summary>
+          <div class="cond">${Object.entries(ROTULOS_PESOS).map(([k, n]) => `<label class="campo">${esc(n)}<input type="number" min="0" max="50" step="1" data-g="fase" data-k="${k}" value="${((D.pesos || {}).fase || PESOS_PADRAO)[k]}"></label>`).join("")}</div><p class="dica" data-soma="fase"></p></details>
+        <details ${D.pesos && D.pesos.exp ? "open" : ""}><summary>Processos: as 12 etapas</summary>
+          <div class="cond">${Object.entries(ROT_EXP).map(([k, n]) => `<label class="campo">${esc(n)}<input type="number" min="0" max="50" step="1" data-g="exp" data-k="${k}" value="${((D.pesos || {}).exp || PESOS_EXP)[k]}"></label>`).join("")}</div><p class="dica" data-soma="exp"></p></details>
+        <div class="linha"><button class="bt pri">Salvar pesos da turma</button><button type="button" class="bt" id="tuPesP">Voltar ao padrão</button></div>
+      </form><div id="tuPesMsg" aria-live="polite"></div>
+      <p class="nota">Os estudantes recebem os pesos novos ao abrir o SeparaLab (em até 10 minutos, se já estiverem com ele aberto). Pontos já ganhos não mudam: o peso vale para as próximas tentativas.</p>
+    </section>
+
     <section class="tu-bloco"><h3>📡 Aulas ao vivo desta turma</h3>
       ${D.salas.length ? `<ul class="tu-salas">${D.salas.map(s => `<li><a href="#/aovivo/${esc(s.codigo)}"><b>${esc(s.nome)}</b></a> <span class="dica">${esc(s.criada_em)} · ${s.participantes} participante(s) · ${s.atividades} atividade(s) · ${s.estado === "aberta" ? "🟢 aberta" : "encerrada"}</span></li>`).join("")}</ul>` : `<p class="vazio">Nenhuma aula ainda.</p>`}
     </section>`;
@@ -172,6 +186,14 @@ async function abrirTurma(box, id){
   $("#tuIncl", box).onsubmit = async e => { e.preventDefault();
     try { const r = await turmas("aluno_incluir", { id, emails: e.target.emails.value }); msg($("#tuInclMsg", box), "ok", `${r.incluidos} incluído(s).${r.sem_conta.length ? `<br>Sem conta no GEPTEC (peça que criem a conta e depois inclua de novo): ${r.sem_conta.map(esc).join(", ")}` : ""}`); if (r.incluidos) setTimeout(() => vivo && abrirTurma(box, id), 1500); }
     catch (er) { msg($("#tuInclMsg", box), "erro", "⚠️ " + esc(er.message)); } };
+  const fp = $("#tuPes", box), somaP = () => ["fase", "exp"].forEach(g => { const v = $$(`[data-g=${g}]`, fp).reduce((a, i) => a + (+i.value || 0), 0); $(`[data-soma=${g}]`, fp).textContent = `Total: ${v} pontos${v ? "" : " (zerado: volta ao padrão)"}.`; });
+  $$("input[data-g]", fp).forEach(i => i.oninput = somaP); somaP();
+  const grupo = g => Object.fromEntries($$(`[data-g=${g}]`, fp).map(i => [i.dataset.k, Math.max(0, Math.min(50, Math.round(+i.value || 0)))]));
+  fp.onsubmit = async e => { e.preventDefault();
+    try { await turmas("turma_pesos", { id, pesos: { fase: grupo("fase"), exp: grupo("exp") } }); msg($("#tuPesMsg", box), "ok", "✅ Pesos salvos. Valem para os estudantes desta turma."); }
+    catch (er) { msg($("#tuPesMsg", box), "erro", "⚠️ " + esc(er.message)); } };
+  $("#tuPesP", box).onclick = async () => { if (!confirm("Voltar esta turma aos pesos padrão (100 pontos)?")) return;
+    try { await turmas("turma_pesos", { id, pesos: null }); abrirTurma(box, id); } catch (er) { msg($("#tuPesMsg", box), "erro", "⚠️ " + esc(er.message)); } };
   $("#tuRen", box).onclick = async () => { const n = prompt("Novo nome da turma:", T.nome); if (!n) return; try { await turmas("turma_editar", { id, nome: n, nivel: T.nivel }); abrirTurma(box, id); } catch (er) { alert(er.message); } };
   $("#tuDel", box).onclick = async () => { if (!confirm(`Excluir a turma "${T.nome}"? As tarefas somem; o progresso dos estudantes continua na conta de cada um.`)) return; try { await turmas("turma_excluir", { id }); location.hash = "#/turmas"; } catch (er) { alert(er.message); } };
   $("#tuAula", box).onclick = async () => { try { const r = await sala("criar", { nome: `${T.nome} · ${new Date().toLocaleDateString("pt-BR")}`, turma_id: id, so_turma: true }); location.hash = "#/aovivo/" + r.codigo; } catch (er) { alert(er.message); } };
