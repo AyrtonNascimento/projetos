@@ -1,0 +1,421 @@
+<!-- SeparaLab 360° · Caderno do Professor · Etapa 8. Aberto pela aba "🎓 Professor" do editar.html (professor-aba.js). -->
+<h2>🚀 Etapa 8 · Publicar sem travar e formar</h2>
+<p style="font-weight:700;color:var(--pf-mut)">Como cada versão nova do SeparaLab chega aos celulares sem quebrar o que já funcionava (carimbo de versão, testes automáticos e diagnóstico do servidor) e como levar a plataforma para a formação de professores.</p>
+<nav class="pf-sum" aria-label="Partes desta etapa"></nav>
+
+<h3 id="e8-abertura">1. Para começar</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>🎯 Ao final você vai saber</b><ul>
+    <li>explicar por que um celular pode <b>misturar</b> arquivos novos com antigos e como o <b>carimbo de versão</b> evita isso;</li>
+    <li>usar <b>testes automáticos</b> como um portão: se algum falhar, a versão não sai;</li>
+    <li>conferir o servidor de verdade com um <b>diagnóstico</b> que cria dados de teste e os <b>apaga</b> no fim, mesmo se der erro;</li>
+    <li>planejar uma formação com o SeparaLab, do primeiro contato à validação do produto.</li></ul></div>
+  <div class="pf-box"><b>⏱️ Tempo</b><p>Uns <b>50 minutos</b> para estudar sozinho.</p><p>Na formação, use o roteiro de <b>2 horas</b> do item 8.</p></div>
+  <div class="pf-box"><b>🧰 Você vai precisar</b><ul>
+    <li>ter feito as <b>Etapas 3 e 7</b> (o motor científico e o servidor);</li>
+    <li>computador; para o item 8, celulares com internet;</li>
+    <li>opcional: conta de professor ou de administrador, para rodar o diagnóstico real.</li></ul></div>
+</div>
+<div class="pf-alerta"><b>Já viu isto no LABQUIM?</b> A Etapa 8 do caderno do LABQUIM ensina o Git, a página testada em três larguras e a validação com especialistas (IVC) e usuários (SUS) no GEPTEC Valida. Esta etapa não repete esse conteúdo. Ela mostra os cuidados que um projeto <b>maior</b> precisou: dezenas de arquivos que se importam uns aos outros, um motor que não pode errar e um servidor com turmas e aulas ao vivo.</div>
+
+<h3 id="e8-ideia">2. A ideia central: a etiqueta da edição, o portão e a vistoria que arruma a casa</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>🏷️ A etiqueta da edição</b><p>O celular guarda os arquivos que já baixou, para abrir mais rápido. Se o endereço não muda, ele pode reaproveitar um arquivo velho junto com um novo, e a página quebra. O SeparaLab põe a mesma etiqueta em <b>todos</b> os endereços: <code>app.js?v=20261224d</code>. Versão nova, etiqueta nova, e o celular baixa tudo de novo, junto.</p></div>
+  <div class="pf-box"><b>🚧 O portão</b><p>Antes de publicar, quatro arquivos de teste conferem sozinhos o que não pode errar: o motor decide as fases de cada sistema da tabela, cada técnica tem ficha, cada cena está na lista leve, o fluxograma calcula. Um ✗ fecha o portão: primeiro conserta, depois publica.</p></div>
+  <div class="pf-box"><b>🩺 A vistoria que arruma a casa</b><p>O diagnóstico testa o servidor de verdade: cria uma turma e uma aula com o nome <b>[TESTE]</b>, lança perguntas, revela, encerra, e <b>apaga as duas no fim</b>, aconteça o que acontecer. O relatório mostra só o resultado de cada passo, sem nenhum dado de pessoas.</p></div>
+</div>
+<figure class="pf-fig">
+  <svg viewBox="0 0 760 250" role="img" aria-label="Uma esteira em quatro estações, da esquerda para a direita: 1, mudar o código; 2, testes automáticos com quatro marcas de certo, e um portão; 3, carimbo de versão, com etiquetas ?v=20261224d em app.js, util.js e motor.js; 4, push para o GitHub e o servidor acompanha. Embaixo, o diagnóstico no servidor cria uma turma [TESTE], testa e apaga. No fim, o celular baixa todos os arquivos com a mesma etiqueta.">
+    <text x="20" y="24" font-size="14" font-weight="900" fill="#14213D">Da mudança no código ao celular do estudante</text>
+    <path class="anel" d="M40 120 H720" stroke="#9aa6c2" stroke-width="3" stroke-dasharray="8 6"/>
+    <rect x="20" y="60" width="140" height="110" rx="12" fill="#fff" stroke="#14213D" stroke-width="2"/>
+    <text x="32" y="82" font-size="12" font-weight="900" fill="#14213D">1. Mudar o código</text>
+    <text x="32" y="104" font-size="10.5" font-weight="800" fill="#5f6b7a">motor.js, uma cena,</text>
+    <text x="32" y="120" font-size="10.5" font-weight="800" fill="#5f6b7a">uma tela nova…</text>
+    <text x="32" y="150" font-size="10.5" font-weight="800" fill="#5f6b7a">+ GDD e histórico</text>
+    <rect x="200" y="60" width="160" height="110" rx="12" fill="#e6f6f3" stroke="#0E9F8E" stroke-width="2"/>
+    <text x="212" y="82" font-size="12" font-weight="900" fill="#0b6b60">2. Testes 🚧</text>
+    <text x="212" y="102" font-size="10.5" font-weight="800" fill="#0b6b60">✓ motor  ✓ fichas</text>
+    <text x="212" y="120" font-size="10.5" font-weight="800" fill="#0b6b60">✓ cenas  ✓ fluxo</text>
+    <text x="212" y="152" font-size="10" font-weight="800" fill="#b42318">um ✗ fecha o portão</text>
+    <rect x="400" y="60" width="160" height="110" rx="12" fill="#fff7e0" stroke="#e0a400" stroke-width="2"/>
+    <text x="412" y="82" font-size="12" font-weight="900" fill="#8a5a00">3. Carimbo 🏷️</text>
+    <text x="412" y="104" font-size="10" font-weight="800" fill="#14213D">app.js?v=20261224d</text>
+    <text x="412" y="120" font-size="10" font-weight="800" fill="#14213D">util.js?v=20261224d</text>
+    <text x="412" y="136" font-size="10" font-weight="800" fill="#14213D">motor.js?v=20261224d</text>
+    <text x="412" y="156" font-size="10" font-weight="800" fill="#8a5a00">a mesma em todos</text>
+    <rect x="600" y="60" width="140" height="110" rx="12" fill="#eef3fb" stroke="#257de0" stroke-width="2"/>
+    <text x="612" y="82" font-size="12" font-weight="900" fill="#1d4f91">4. Publicar</text>
+    <text x="612" y="104" font-size="10.5" font-weight="800" fill="#14213D">push no GitHub</text>
+    <text x="612" y="120" font-size="10.5" font-weight="800" fill="#14213D">o servidor acompanha</text>
+    <text x="612" y="150" font-size="10.5" font-weight="800" fill="#9b1c1c">segredos.php: à mão</text>
+    <path d="M160 115 H200 M360 115 H400 M560 115 H600" stroke="#14213D" stroke-width="2.5"/>
+    <rect x="300" y="192" width="300" height="46" rx="10" fill="#f3ecfb" stroke="#7a4cc2" stroke-width="2"/>
+    <text x="312" y="211" font-size="11" font-weight="900" fill="#5b2f9a">🩺 Diagnóstico no servidor real</text>
+    <text x="312" y="228" font-size="10" font-weight="800" fill="#5b2f9a">cria [TESTE] → testa → apaga (sempre)</text>
+    <path d="M670 170 V214 H600" fill="none" stroke="#7a4cc2" stroke-width="2.5" stroke-dasharray="6 5"/>
+    <g class="sobe"><text x="640" y="214" font-size="18">📱</text></g>
+  </svg>
+  <figcaption>Figura 1. Toda versão do SeparaLab passa pelas mesmas estações: mudar o código e o GDD, passar nos testes, carimbar a versão em todos os arquivos e publicar. Quando a mudança mexe no servidor, o diagnóstico confere o servidor real depois do envio.</figcaption>
+</figure>
+<div class="pf-fala">Publicar não é só enviar arquivos: é garantir que o estudante, no celular dele, receba uma versão inteira e conferida.</div>
+
+<h3 id="e8-mao">3. Mão na massa</h3>
+<p>Como antes: <b>leia</b>, <b>▶ Rodar</b>, <b>mude algo</b> e rode de novo. Tudo é simulado no navegador: nada é publicado de verdade.</p>
+
+<div class="pf-passo">
+  <h4><span>1</span>O carimbo de versão: o celular que mistura arquivos</h4>
+  <p>Há duas versões de um app de dois arquivos. Na v2, o <code>app.js</code> passa a usar uma função nova (<code>hoje</code>) do <code>util.js</code>. O celular guarda cada endereço que baixou. Como acontece muitas vezes de verdade, ele confere de novo o arquivo de entrada e reaproveita os importados que já tem. A função <code>carimbar</code> faz o que o <code>ferramentas/versao.mjs</code> faz: põe <code>?v=CARIMBO</code> em todos os endereços de uma vez.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: o servidor (o que está publicado), o celular (o que ele guardou) e o resultado ---
+document.body.style.cssText = "margin:0;padding:8px 10px;font:600 13px/1.4 system-ui,sans-serif;color:#14213D;background:#eef3fa";
+const topo = document.createElement("div"), colunas = document.createElement("div"), saida = document.createElement("div");
+colunas.style.cssText = "display:flex;flex-wrap:wrap;gap:8px;margin:8px 0";
+saida.style.cssText = "background:#0e2230;color:#cfe8ff;border-radius:10px;padding:8px;font:600 12px/1.45 ui-monospace,monospace;min-height:44px";
+document.body.append(topo, colunas, saida);
+
+// ================= O SERVIDOR: os arquivos publicados (endereço → conteúdo) =================
+// app.js importa util.js. Na versão 2, app.js passa a usar uma função NOVA de util.js.
+const V1 = {
+  "util.js": { exporta: ["esc"] },
+  "app.js": { importa: { "util.js": ["esc"] } },
+};
+const V2 = {
+  "util.js": { exporta: ["esc", "hoje"] },                 // função nova
+  "app.js": { importa: { "util.js": ["esc", "hoje"] } },   // e o app já usa a função nova
+};
+let servidor = {};      // endereço completo ("util.js?v=…") → arquivo
+let carimboAtual = "";
+
+// a ferramenta de carimbo (como ferramentas/versao.mjs): troca TODOS os "./nome.js" por "./nome.js?v=CARIMBO"
+function carimbar(arquivos, carimbo) {
+  const novo = {};
+  for (const [nome, arq] of Object.entries(arquivos)) {
+    const importa = {};
+    for (const [dep, coisas] of Object.entries(arq.importa || {})) importa[carimbo ? `${dep}?v=${carimbo}` : dep] = coisas;
+    novo[carimbo ? `${nome}?v=${carimbo}` : nome] = { ...arq, importa };
+  }
+  return novo;
+}
+function publicar(versao, comCarimbo) {
+  carimboAtual = comCarimbo ? "2026122" + (versao === V1 ? "4a" : "4b") : "";
+  servidor = carimbar(versao, carimboAtual);
+  mostrar(`📤 Publicado ${versao === V1 ? "v1" : "v2"} ${comCarimbo ? "com carimbo ?v=" + carimboAtual : "SEM carimbo"}.`);
+}
+
+// ================= O CELULAR: guarda cada endereço que já baixou e reaproveita =================
+const cache = {};   // endereço → arquivo guardado
+// o navegador decide sozinho quando conferir cada arquivo de novo. Aqui ele confere o de entrada (app.js)
+// e reaproveita os importados que já tem, como acontece muitas vezes no celular.
+function baixar(endereco, conferir) {
+  if (cache[endereco] &amp;&amp; !(conferir &amp;&amp; servidor[endereco])) return { arq: cache[endereco], de: "📦 do cache" };   // mesmo endereço: nem pergunta ao servidor
+  const arq = servidor[endereco];
+  if (!arq) return { arq: null, de: "❌ 404" };
+  const novo = cache[endereco] &amp;&amp; cache[endereco] !== arq;
+  cache[endereco] = arq; return { arq, de: novo ? "🌐 conferido e baixado de novo" : "🌐 baixado" };
+}
+function abrirNoCelular() {
+  const entrada = "app.js" + (carimboAtual ? "?v=" + carimboAtual : "");   // o index.html aponta para o app carimbado
+  const linhas = [];
+  const app = baixar(entrada, true); linhas.push(`${entrada}: ${app.de}`);
+  if (!app.arq) return mostrar(linhas.join("\n"));
+  for (const [dep, precisa] of Object.entries(app.arq.importa)) {
+    const d = baixar(dep); linhas.push(`${dep}: ${d.de}`);
+    const falta = precisa.filter((f) =&gt; !d.arq.exporta.includes(f));
+    if (falta.length) { linhas.push(`💥 SyntaxError: '${dep}' não tem a exportação '${falta[0]}'. A página fica em branco.`); return mostrar(linhas.join("\n"), true); }
+  }
+  mostrar(linhas.join("\n") + "\n✅ A página abriu: todos os arquivos são da mesma versão.");
+}
+function mostrar(t, ruim) { saida.innerHTML = `&lt;div style="white-space:pre-wrap;color:${ruim ? "#ffb4b4" : "#cfe8ff"}"&gt;${t}&lt;/div&gt;`; desenhar(); }
+
+// ================= OS BOTÕES =================
+const estilo = "font:inherit;padding:4px 10px;border-radius:999px;border:2px solid #0E9F8E;background:#fff;color:#0b6b60;cursor:pointer;margin:2px";
+topo.innerHTML = `&lt;label&gt;&lt;input type="checkbox" id="carimbo"&gt; usar o carimbo de versão&lt;/label&gt;&lt;br&gt;
+  &lt;button data-a="v1" style="${estilo}"&gt;📤 Publicar v1&lt;/button&gt;&lt;button data-a="abrir" style="${estilo}"&gt;📱 Abrir no celular&lt;/button&gt;
+  &lt;button data-a="v2" style="${estilo}"&gt;📤 Publicar v2&lt;/button&gt;&lt;button data-a="limpar" style="${estilo}"&gt;🧹 Esvaziar o cache&lt;/button&gt;`;
+topo.onclick = (e) =&gt; {
+  const a = e.target.dataset.a, c = document.getElementById("carimbo").checked;
+  if (a === "v1") publicar(V1, c);
+  if (a === "v2") publicar(V2, c);
+  if (a === "abrir") abrirNoCelular();
+  if (a === "limpar") { for (const k in cache) delete cache[k]; mostrar("🧹 Cache vazio (como quem limpa os dados do navegador)."); }
+};
+function caixa(titulo, obj) {
+  const l = Object.keys(obj).map((k) =&gt; `&lt;div&gt;· ${k}&lt;/div&gt;`).join("") || "&lt;i&gt;nada&lt;/i&gt;";
+  return `&lt;div style="flex:1 1 140px;background:#fff;border-radius:10px;padding:6px 8px;font-size:12px"&gt;&lt;div&gt;&lt;b&gt;${titulo}&lt;/b&gt;&lt;/div&gt;${l}&lt;/div&gt;`;
+}
+function desenhar() { colunas.innerHTML = caixa("🖥️ No servidor", servidor) + caixa("📦 Guardado no celular", cache); }
+desenhar(); saida.textContent = "Faça: Publicar v1 → Abrir → Publicar v2 → Abrir. Depois marque o carimbo, esvazie o cache e repita.";
+</pre></div>
+  <p><b>👀 O que observar:</b> sem carimbo, faça Publicar v1 → Abrir → Publicar v2 → Abrir. O <code>app.js</code> novo chega, o <code>util.js</code> velho vem do cache e a página quebra com um <code>SyntaxError</code>: é a “tela branca” que o estudante veria. Agora marque o carimbo, esvazie o cache e repita. Na v2, os endereços são outros (<code>…?v=20261224b</code>), o celular baixa os dois arquivos e tudo abre.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Com o carimbo ligado, publique v1, abra, publique v2 e abra. Repare na caixa “Guardado no celular”. O que sobrou lá, e isso atrapalha?</li>
+      <li>Por que o carimbo precisa ser o <b>mesmo</b> em todos os arquivos, e não um número diferente para cada um?</li>
+      <li>Se a etiqueta resolve, por que não usar <code>?v=</code> com a hora exata em cada abertura (<code>Date.now()</code>)?</li>
+      <li>No SeparaLab, o carimbo é a data mais uma letra (<code>20261224d</code>). Para que serve a letra?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Os arquivos da v1 continuam guardados, mas ninguém mais pede aqueles endereços: o navegador os descarta com o tempo. Não atrapalham. (2) Para ser fácil conferir que é tudo da mesma edição e para a ferramenta trocar todos de uma vez, sem esquecer nenhum. Com um número por arquivo, bastaria esquecer um para voltar a mistura. (3) O celular baixaria tudo a cada abertura, sem aproveitar nada: gasto de dados e páginas lentas, o contrário do que se quer numa escola com internet fraca. O carimbo muda só quando há versão nova. (4) Para publicar mais de uma versão no mesmo dia: a, b, c, d… O SeparaLab teve quatro só em 24/12/2026.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>2</span>O portão dos testes: o motor só sai se acertar a tabela</h4>
+  <p>Um pedacinho do motor da Etapa 3: tudo o que se dissolve na água vira uma fase (a solução), e cada coisa que não se dissolve é mais uma fase; o que não se dissolve boia ou afunda pela densidade. Embaixo, a tabela <code>TESTES</code>: cada linha é uma entrada com a resposta que um professor de Química daria. Escolha um defeito no menu e rode os testes.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: o motor de bolso, a tabela de testes e o botão de publicar ---
+document.body.style.cssText = "margin:0;padding:8px 10px;font:600 13px/1.4 system-ui,sans-serif;color:#14213D;background:#eef3fa";
+const topo = document.createElement("div"), lista = document.createElement("div"), fim = document.createElement("div");
+lista.style.cssText = "background:#fff;border-radius:10px;padding:6px 8px;margin:8px 0;font-size:12.5px";
+fim.style.cssText = "border-radius:10px;padding:8px;font-weight:800";
+document.body.append(topo, lista, fim);
+
+// ================= O MOTOR (um pedacinho do js/motor.js) =================
+// densidades em g/mL e se a substância se dissolve em água
+const MAT = {
+  agua: { d: 1.00, emAgua: true }, oleo: { d: 0.92, emAgua: false }, sal: { d: 2.16, emAgua: true },
+  areia: { d: 2.65, emAgua: false }, etanol: { d: 0.79, emAgua: true }, serragem: { d: 0.25, emAgua: false },
+};
+let defeito = "nenhum";   // escolha um defeito no menu para ver os testes pegarem
+function dissolve(m) { return defeito === "esqueceu-sal" &amp;&amp; m === "sal" ? false : MAT[m].emAgua; }
+function fases(itens) {
+  // tudo o que se dissolve na água vira UMA fase (a solução); cada coisa que não dissolve é uma fase a mais
+  let n = itens.some(dissolve) ? 1 : 0;
+  for (const m of itens) if (!dissolve(m)) n++;
+  if (defeito === "menos-um") n--;
+  return n;
+}
+function posicao(m) {   // o que não dissolve: boia (menos denso que a água) ou afunda
+  const d = MAT[m].d;
+  if (defeito === "sinal-trocado") return d &gt; 1 ? "boia" : "afunda";
+  return d &lt; 1 ? "boia" : "afunda";
+}
+
+// ================= OS TESTES (como testes/motor.test.mjs): entrada → resposta esperada =================
+const TESTES = [
+  ["água + óleo → 2 fases", () =&gt; fases(["agua", "oleo"]) === 2],
+  ["água + sal → 1 fase", () =&gt; fases(["agua", "sal"]) === 1],
+  ["água + etanol + sal → 1 fase", () =&gt; fases(["agua", "etanol", "sal"]) === 1],
+  ["água + óleo + areia → 3 fases", () =&gt; fases(["agua", "oleo", "areia"]) === 3],
+  ["água + sal + areia + óleo → 3 fases", () =&gt; fases(["agua", "sal", "areia", "oleo"]) === 3],
+  ["o óleo boia na água", () =&gt; posicao("oleo") === "boia"],
+  ["a areia afunda na água", () =&gt; posicao("areia") === "afunda"],
+  ["a serragem boia na água", () =&gt; posicao("serragem") === "boia"],
+];
+function rodar() {
+  let falhas = 0;
+  lista.innerHTML = TESTES.map(([nome, f]) =&gt; {
+    let ok; try { ok = f(); } catch (e) { ok = false; }
+    if (!ok) falhas++;
+    return `&lt;div style="color:${ok ? "#0b6b60" : "#b42318"}"&gt;${ok ? "✓" : "✗"} ${nome}&lt;/div&gt;`;
+  }).join("");
+  const pode = falhas === 0;
+  fim.style.background = pode ? "#e6f6f3" : "#fdecea";
+  fim.innerHTML = pode
+    ? `✅ ${TESTES.length} de ${TESTES.length} testes certos. &lt;button id="pub" style="font:inherit;margin-left:6px"&gt;📤 Publicar&lt;/button&gt;`
+    : `⛔ ${falhas} teste(s) falharam. A publicação fica bloqueada até consertar.`;
+  const b = document.getElementById("pub"); if (b) b.onclick = () =&gt; (fim.innerHTML = "📤 Publicado! Os estudantes recebem um motor conferido.");
+}
+
+topo.innerHTML = `&lt;label&gt;Defeito no motor: &lt;select id="def"&gt;
+  &lt;option value="nenhum"&gt;nenhum (motor certo)&lt;/option&gt;
+  &lt;option value="sinal-trocado"&gt;sinal trocado na densidade&lt;/option&gt;
+  &lt;option value="esqueceu-sal"&gt;o sal "não dissolve"&lt;/option&gt;
+  &lt;option value="menos-um"&gt;uma fase a menos em tudo&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
+  &lt;button id="rodar" style="font:inherit"&gt;▶ Rodar os testes&lt;/button&gt;`;
+document.getElementById("def").onchange = (e) =&gt; { defeito = e.target.value; lista.innerHTML = "&lt;i&gt;O motor mudou. Rode os testes de novo.&lt;/i&gt;"; fim.innerHTML = ""; };
+document.getElementById("rodar").onclick = rodar;
+rodar();
+</pre></div>
+  <p><b>👀 O que observar:</b> com o motor certo, aparecem 8 ✓ e o botão Publicar. Cada defeito derruba testes diferentes, e o botão some. Repare no defeito “uma fase a menos em tudo”: ele parece pequeno, mas erra todas as misturas da tabela.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Escreva um teste novo: “água + serragem + areia → 3 fases”. Ele passa com o motor certo?</li>
+      <li>Escreva um teste para “areia sozinha”. Quantas fases o motor diz? Faz sentido?</li>
+      <li>Por que os testes guardam respostas escritas à mão (<code>=== 2</code>) em vez de comparar com o próprio motor?</li>
+      <li>O motor real também sabe que o sal tem limite de solubilidade (passou do limite, sobra sal no fundo). Que teste você escreveria para isso?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Passa: a água sozinha forma a fase líquida, e a serragem e a areia são duas fases a mais. A linha é <code>["água + serragem + areia → 3 fases", () =&gt; fases(["agua", "serragem", "areia"]) === 3]</code>. (2) 1 fase, o que está certo: um sólido só. Testar casos-limite assim pega erros que as misturas comuns escondem. (3) Porque comparar o motor com ele mesmo sempre dá certo, até quando ele está errado. A resposta escrita vem do conhecimento químico, de fora do código. No SeparaLab, a tabela de sistemas (<code>js/sistemas.js</code>) traz o número de fases e de componentes esperado para cada um. (4) Algo como “100 g de água + 50 g de sal a 25 °C → 2 fases”, porque só cabem cerca de 36 g. O <code>testes/motor.test.mjs</code> real tem casos assim, com KNO₃ a 20 °C e a 80 °C.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>3</span>O diagnóstico que arruma a casa: testar o servidor sem deixar lixo</h4>
+  <p>O banco simulado já tem dados de outras pessoas (uma turma e uma aula). O diagnóstico, como o <code>js/diagnostico.js</code>, cria uma turma e uma aula <b>[TESTE]</b> e percorre os passos. A função <code>passo</code> mede o tempo e confere se a resposta foi a esperada; há passos que <b>devem</b> dar erro (o código inválido tem de ser recusado com 422). Tudo isso fica dentro de <code>try</code>, e a limpeza fica no <code>finally</code>, que roda sempre.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: o botão do diagnóstico, o relatório passo a passo e o banco "de verdade" ---
+document.body.style.cssText = "margin:0;padding:8px 10px;font:600 13px/1.4 system-ui,sans-serif;color:#14213D;background:#eef3fa";
+const topo = document.createElement("div"), rel = document.createElement("div"), banco = document.createElement("div");
+rel.style.cssText = "background:#0e2230;color:#cfe8ff;border-radius:10px;padding:8px;font:600 11.5px/1.5 ui-monospace,monospace;margin:8px 0;min-height:40px;max-height:190px;overflow:auto";
+banco.style.cssText = "background:#fff;border-radius:10px;padding:6px 8px;font-size:12px";
+document.body.append(topo, rel, banco);
+
+// ================= O SERVIDOR (simulado): turmas e aulas de verdade de outras pessoas já estão lá =================
+const BANCO = { turmas: [{ id: 1, nome: "2º ano B (Prof. Lia)" }], salas: [{ codigo: "Q8RT2M", nome: "Aula de decantação" }] };
+let falharEm = "";   // nome do passo que vai "dar erro" de propósito
+const espera = (ms) =&gt; new Promise((r) =&gt; setTimeout(r, ms));
+async function api(acao, dados) {
+  await espera(120 + Math.random() * 180);                       // a ida e volta pela internet
+  if (acao === falharEm) { const e = new Error("o servidor não respondeu"); e.status = 500; throw e; }
+  if (acao === "turma_criar") { const t = { id: Date.now() % 1000, nome: dados.nome }; BANCO.turmas.push(t); return t; }
+  if (acao === "sala_criar") { const s = { codigo: "T" + Math.random().toString(36).slice(2, 7).toUpperCase(), nome: dados.nome }; BANCO.salas.push(s); return s; }
+  if (acao === "lancar" || acao === "revelar" || acao === "encerrar") return { ok: true };
+  if (acao === "entrar_codigo") { if (dados.codigo.length !== 6) { const e = new Error("Código inválido"); e.status = 422; throw e; } return { ok: true }; }
+  if (acao === "sala_excluir") { BANCO.salas = BANCO.salas.filter((s) =&gt; s.codigo !== dados.codigo); return { ok: true }; }
+  if (acao === "turma_excluir") { BANCO.turmas = BANCO.turmas.filter((t) =&gt; t.id !== dados.id); return { ok: true }; }
+}
+
+// ================= O DIAGNÓSTICO (como js/diagnostico.js) =================
+let R = [];
+// um passo: chama a API, mede o tempo e confere se deu o que se esperava ("ok" ou um código de erro, como 422)
+async function passo(nome, fn, esperado = "ok") {
+  const t0 = performance.now();
+  try {
+    const j = await fn(); const ms = Math.round(performance.now() - t0);
+    linha(nome, esperado === "ok", esperado === "ok" ? "ok" : "aceitou, mas devia recusar", ms); return j;
+  } catch (e) {
+    const ms = Math.round(performance.now() - t0);
+    linha(nome, e.status === esperado, `erro ${e.status}: ${e.message}`, ms); return null;
+  }
+}
+function linha(nome, ok, msg, ms) { R.push({ nome, ok, msg, ms }); rel.innerHTML += `&lt;div style="color:${ok ? "#b8f5c8" : "#ffb4b4"}"&gt;${ok ? "✓" : "✗"} ${nome} · ${msg} · ${ms} ms&lt;/div&gt;`; rel.scrollTop = 1e6; }
+
+async function diagnosticar() {
+  R = []; rel.innerHTML = ""; let turma = null, sala = null;
+  const hora = new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+  try {
+    turma = await passo("Criar turma de teste", () =&gt; api("turma_criar", { nome: `[TESTE] Diagnóstico ${hora}` }));
+    sala = await passo("Aula ao vivo: criar", () =&gt; api("sala_criar", { nome: `[TESTE] Aula ${hora}` }));
+    await passo("Aula: lançar pergunta", () =&gt; api("lancar", { codigo: sala &amp;&amp; sala.codigo }));
+    await passo("Recusar código de turma inválido", () =&gt; api("entrar_codigo", { codigo: "12" }), 422);
+    await passo("Aula: revelar resposta", () =&gt; api("revelar", {}));
+    await passo("Aula: encerrar", () =&gt; api("encerrar", {}));
+  } finally {
+    // a LIMPEZA roda sempre, mesmo se algum passo acima falhar
+    if (sala) await passo("Limpeza: apagar a aula de teste", () =&gt; api("sala_excluir", { codigo: sala.codigo }));
+    if (turma) await passo("Limpeza: apagar a turma de teste", () =&gt; api("turma_excluir", { id: turma.id }));
+    const ok = R.filter((r) =&gt; r.ok).length;
+    rel.innerHTML += `&lt;div style="color:#ffd27f;margin-top:4px"&gt;${ok} de ${R.length} passos certos.&lt;/div&gt;`;
+    mostrarBanco();
+  }
+}
+function mostrarBanco() {
+  banco.innerHTML = `&lt;b&gt;🗄️ No banco agora&lt;/b&gt;&lt;br&gt;turmas: ${BANCO.turmas.map((t) =&gt; t.nome).join(" · ")}&lt;br&gt;aulas: ${BANCO.salas.map((s) =&gt; s.nome).join(" · ")}`;
+}
+
+topo.innerHTML = `&lt;button id="ir" style="font:inherit"&gt;▶️ Rodar o diagnóstico&lt;/button&gt;
+  &lt;label&gt;Fazer falhar: &lt;select id="falha"&gt;&lt;option value=""&gt;nada&lt;/option&gt;&lt;option value="sala_criar"&gt;criar a aula&lt;/option&gt;&lt;option value="lancar"&gt;lançar pergunta&lt;/option&gt;
+  &lt;option value="encerrar"&gt;encerrar a aula&lt;/option&gt;&lt;option value="sala_excluir"&gt;a própria limpeza&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
+  &lt;button id="copiar" style="font:inherit"&gt;📋 Copiar o resultado&lt;/button&gt;`;
+document.getElementById("falha").onchange = (e) =&gt; (falharEm = e.target.value);
+document.getElementById("ir").onclick = async (e) =&gt; { e.target.disabled = true; await diagnosticar(); e.target.disabled = false; };
+document.getElementById("copiar").onclick = () =&gt; {
+  // o texto copiado leva só o resultado de cada passo: nenhum nome de estudante ou professor
+  const t = `diagnóstico · ${R.filter((r) =&gt; r.ok).length}/${R.length}\n` + R.map((r, i) =&gt; `${i + 1}. ${r.ok ? "OK" : "FALHOU"} ${r.nome} (${r.msg}, ${r.ms} ms)`).join("\n");
+  rel.innerHTML += `&lt;pre style="white-space:pre-wrap;color:#cfe8ff;border-top:1px dashed #5f7a99;margin:6px 0 0;padding-top:4px"&gt;${t}&lt;/pre&gt;`; rel.scrollTop = 1e6;
+};
+mostrarBanco();
+</pre></div>
+  <p><b>👀 O que observar:</b> rode sem falhas: 8 de 8, e o banco termina igual ao começo. Escolha “lançar pergunta” e rode de novo: esse passo fica ✗, os outros seguem e a limpeza acontece. Escolha “a própria limpeza”: a aula [TESTE] fica no banco, e o relatório mostra exatamente qual passo apagar à mão. Toque em Copiar: o texto não leva nome de ninguém.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Logo depois da linha <code>sala = await passo("Aula ao vivo: criar", …);</code>, acrescente <code>console.log("aula", sala.codigo);</code> e faça falhar “criar a aula”. O que acontece, e qual o papel do <code>finally</code>?</li>
+      <li>Agora apague a palavra <code>finally</code> e as chaves (deixe a limpeza depois do <code>try</code>, com um <code>catch {}</code>). Repita. O que muda?</li>
+      <li>Por que o passo “Recusar código de turma inválido” conta como ✓ quando o servidor dá <b>erro</b>?</li>
+      <li>Por que as turmas de teste têm “[TESTE]” no nome, se serão apagadas?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Sem aula, <code>sala</code> é <code>null</code> e <code>sala.codigo</code> provoca um erro do próprio código, fora de qualquer <code>passo</code>, que interrompe o <code>try</code> no meio: os passos seguintes nem rodam. Mesmo assim o <code>finally</code> roda e apaga a turma de teste. (Os erros da API não interrompem nada, porque a função <code>passo</code> já os segura e anota.) (2) Com o <code>catch</code>, neste exemplo a limpeza também roda; mas se o erro acontecer dentro do próprio <code>catch</code>, ou se alguém trocar o <code>catch</code> por um <code>return</code>, a limpeza é pulada. O <code>finally</code> deixa a intenção clara e não depende disso. (3) Porque recusar é o comportamento certo. Um diagnóstico bom testa o que deve funcionar e também o que deve ser barrado (código errado, prazo impossível, aula encerrada). (4) Se a limpeza falhar, como no último teste, qualquer pessoa reconhece o que é dado de teste e pode apagar sem medo de apagar a turma de alguém.</p>
+  </details>
+</div>
+<div class="pf-ideia"><b>💡 Testar o que não pode errar, vistoriar o que depende do servidor.</b> Os testes automáticos rodam no computador de quem programa, em segundos, antes de cada envio. O diagnóstico roda no servidor de verdade, depois do envio, porque só ali estão o banco, as senhas e as regras da hospedagem. Um não substitui o outro.</div>
+
+<h3 id="e8-plataforma">4. Onde isso está no SeparaLab</h3>
+<table class="pf-tab"><thead><tr><th>No código</th><th>Papel (comparação)</th><th>O que você viu aqui que está lá</th></tr></thead><tbody>
+  <tr><td><code>ferramentas/versao.mjs</code></td><td>A etiquetadora</td><td>Rodada na pasta <code>separalab</code>, troca o carimbo em todos os imports de <code>js/*.js</code>, no roteador e no <code>index.html</code> (app e CSS), e diz quantas referências carimbou. Sem argumento, usa a data de hoje e uma letra pela hora (o seu Passo 1).</td></tr>
+  <tr><td><code>testes/motor.test.mjs</code></td><td>O portão do motor</td><td>Confere cada sistema da tabela (fases e componentes esperados) e casos como gelo a 20 °C e a −10 °C, KNO₃ a 20 °C e a 80 °C, emulsão e leite como coloide (o seu Passo 2).</td></tr>
+  <tr><td><code>testes/fichas.test.mjs</code>, <code>cenas.test.mjs</code> e <code>fluxo.test.mjs</code></td><td>Os outros portões</td><td>Cada uma das 58 técnicas tem ficha; a lista leve de cenas é igual à lista completa; o fluxograma calcula as frações certas.</td></tr>
+  <tr><td><code>js/diagnostico.js</code> (rota Diagnóstico)</td><td>A vistoria completa</td><td>Uns 45 passos: turmas, tarefas, pesos, aula ao vivo (lançar, responder, revelar, cena, relatório, Sair, encerrar), recusas esperadas (422, 409) e limpeza no <code>finally</code>, conferindo que a turma e a aula sumiram (404). O QuimiTutor pode ser testado com uma pergunta curta (o seu Passo 3).</td></tr>
+  <tr><td><code>admin/diagnostico.html</code></td><td>A vistoria do GEPTEC inteiro</td><td>Testa as APIs de todos os projetos de uma vez; para o SeparaLab, confere o QuimiTutor, as aulas e as cenas do Estúdio 3D, e aponta para o teste completo.</td></tr>
+  <tr><td><code>api/_gdd_jogos.mjs</code> e <code>api/_gdd_gerar.mjs</code></td><td>O diário de bordo</td><td>Cada versão entra no histórico do GDD (documento de projeto) no mesmo envio do código; o gerador refaz a página do GDD com a versão nova na capa.</td></tr>
+  <tr><td>GitHub → servidor</td><td>O caminhão de entrega</td><td>O <code>git push</code> envia o código para o repositório público, e o servidor do GEPTEC acompanha. O <code>segredos.php</code> (senhas do banco e chave da IA) não vai junto: fica fora do Git e é enviado à mão.</td></tr>
+  <tr><td><code>validacao.html</code> (GEPTEC Valida)</td><td>A banca</td><td>A validação do SeparaLab como produto educacional, com especialistas e usuários, no mesmo sistema dos outros projetos do GEPTEC.</td></tr>
+</tbody></table>
+<div class="pf-alerta"><b>A ordem importa.</b> Quando uma versão precisa de algo novo no <code>segredos.php</code>, o arquivo vai para o servidor <b>antes</b> do push. Se o código chegar primeiro, as páginas que dependem do segredo travam até ele chegar. É o caso do QuimiTutor: o código já está no ar e espera a linha <code>IA_CHAVE</code>.</div>
+<p>Para comparar com o seu: <a href="index.html#/diagnostico" target="_blank" rel="noopener">Diagnóstico do SeparaLab ↗</a> · <a href="../admin/diagnostico.html" target="_blank" rel="noopener">Diagnóstico do GEPTEC (admin) ↗</a> · <a href="validacao.html" target="_blank" rel="noopener">Validação do produto ↗</a></p>
+
+<h3 id="e8-erros">5. Deu errado? Os tropeços mais comuns</h3>
+<table class="pf-tab"><thead><tr><th>O que aparece</th><th>Causa provável</th><th>Como resolver</th></tr></thead><tbody>
+  <tr><td>Depois de publicar, alguns celulares mostram tela branca</td><td>O celular misturou arquivos novos com antigos (“does not provide an export named…”).</td><td>Rode o carimbo de versão antes de publicar. Para quem já está com erro: recarregar a página ou limpar os dados do site.</td></tr>
+  <tr><td>Uma tela continua com a cara antiga</td><td>Um import ficou sem carimbo ou com carimbo diferente.</td><td>Rode a ferramenta de novo e confira o número de referências carimbadas.</td></tr>
+  <tr><td>Um teste falha depois de uma mudança “pequena”</td><td>A mudança tocou numa regra que outras partes usavam.</td><td>Leia qual linha falhou: ela diz o sistema e o esperado. Conserte o código, não o teste (a menos que o teste esteja quimicamente errado).</td></tr>
+  <tr><td>Turmas ou aulas “[TESTE]” sobrando no banco</td><td>A limpeza falhou (servidor fora do ar no meio do diagnóstico).</td><td>O relatório mostra o passo que falhou; apague à mão, ou rode o diagnóstico de novo quando o servidor voltar.</td></tr>
+  <tr><td>Funciona no computador, falha no servidor</td><td>Diferença de versão do PHP, de regra de comparação do banco ou de limite da hospedagem.</td><td>Rode o diagnóstico no servidor real depois de cada mudança no PHP.</td></tr>
+  <tr><td>O site parou logo depois do push</td><td>O código novo precisava de um segredo que ainda não estava no servidor.</td><td>Envie o <code>segredos.php</code> primeiro, depois faça o push.</td></tr>
+  <tr><td>O GDD não mostra a versão nova</td><td>O histórico foi editado, mas o gerador não foi rodado.</td><td>Rode o gerador do GDD e envie os dois arquivos juntos.</td></tr>
+</tbody></table>
+
+<h3 id="e8-teste">6. Teste rápido</h3>
+<div class="pf-quiz"><p class="pf-q">1. Para que serve o <code>?v=20261224d</code> no fim dos endereços dos arquivos?</p>
+  <ol class="pf-ops"><li>Para o arquivo carregar mais rápido.</li><li data-certa>Para que, a cada versão, o celular baixe todos os arquivos novos juntos, sem misturar com os antigos.</li><li>Para esconder o código.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>Endereço novo é arquivo novo para o navegador. Com a mesma etiqueta em todos, a versão chega inteira.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">2. Um teste do motor falhou depois de uma mudança. O que fazer?</p>
+  <ol class="pf-ops"><li>Mudar a resposta esperada do teste para ele passar.</li><li data-certa>Ver qual caso falhou e consertar o motor, antes de publicar.</li><li>Publicar mesmo assim e corrigir depois.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>A resposta esperada vem da Química. Só se muda o teste quando ele mesmo estiver errado quimicamente.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">3. Por que a limpeza do diagnóstico fica num <code>finally</code>?</p>
+  <ol class="pf-ops"><li>Porque é mais bonito.</li><li>Porque o <code>finally</code> é mais rápido.</li><li data-certa>Porque o <code>finally</code> roda sempre, mesmo se algum passo der erro, e assim não sobram dados de teste no banco.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>Testar no servidor real cria dados de verdade. Arrumar a casa no fim, aconteça o que acontecer, é parte do teste.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">4. Qual destes arquivos <b>não</b> vai para o GitHub?</p>
+  <ol class="pf-ops"><li>O <code>motor.js</code>.</li><li data-certa>O <code>segredos.php</code>.</li><li>O caderno do professor.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>O repositório é público. Senhas e chaves ficam só no servidor e são enviadas à mão.</p></details></div>
+
+<h3 id="e8-check">7. Eu consigo…</h3>
+<p>Marque o que você já domina. Fica salvo neste aparelho e aparece na barrinha do mapa.</p>
+<ul class="pf-check" data-id="sl-e8">
+  <li>Explicar por que um celular pode misturar arquivos de versões diferentes.</li>
+  <li>Dizer o que o carimbo de versão muda nos endereços e por que é o mesmo em todos.</li>
+  <li>Escrever um teste novo com entrada e resposta esperada.</li>
+  <li>Explicar por que a resposta esperada não vem do próprio código.</li>
+  <li>Explicar para que serve o finally no diagnóstico.</li>
+  <li>Dizer em que ordem enviar o segredos.php e o código quando há segredo novo.</li>
+  <li>Conduzir com uma turma a oficina “Do laboratório virtual à sala de aula” (item 8).</li>
+</ul>
+
+<h3 id="e8-formacao">8. Leve para a sua formação</h3>
+<p><b>Oficina “Do laboratório virtual à sala de aula”</b>, para professores da educação básica e licenciandos. Fecha o caderno: os cursistas planejam uma sequência didática com o SeparaLab e pensam como avaliá-la.</p>
+<table class="pf-tab"><thead><tr><th>Tempo</th><th>Momento</th><th>O que os cursistas fazem</th></tr></thead><tbody>
+  <tr><td>0–15 min</td><td>Provocação</td><td>Pergunta: <i>“Você já preparou uma aula com um aplicativo que, no dia, não abriu? O que deu errado?”</i> As histórias mostram por que versão, teste e vistoria importam também para quem ensina.</td></tr>
+  <tr><td>15–35 min</td><td>Por trás da publicação</td><td>Rodam o Passo 1 (a tela branca e o carimbo) e o Passo 2 (o portão). Em duplas, escrevem dois testes novos para o motor com misturas do dia a dia.</td></tr>
+  <tr><td>35–75 min</td><td>Planejar a sequência</td><td>Em grupos, montam 3 aulas com o SeparaLab: o diagnóstico inicial e o FaseCheck (fases e componentes), duas técnicas com cena 3D e RA, e uma aula ao vivo com fechamento no fluxograma (SeparaFlow). Cada aula com objetivo, rota do SeparaLab e pergunta-chave.</td></tr>
+  <tr><td>75–95 min</td><td>Ensaio técnico</td><td>Cada grupo confere a própria sequência nos celulares da sala: abre as rotas, testa o código da turma, anota o que precisaria de plano B (sem internet, sem RA).</td></tr>
+  <tr><td>95–110 min</td><td>Como avaliar</td><td>Discutem como saber se a sequência funcionou: questionário inicial e final, relatório da turma, e a validação do produto no GEPTEC Valida (especialistas e usuários).</td></tr>
+  <tr><td>110–120 min</td><td>Fechamento</td><td>Teste rápido e “Eu consigo…”, e um compromisso escrito: <i>“Qual aula desta sequência vou dar primeiro, e com que turma?”</i></td></tr>
+</tbody></table>
+<div class="pf-2">
+  <div class="pf-box"><b>🧑‍🏫 Dicas de mediação</b><ul>
+    <li>Peça que cada aula tenha um plano B sem internet: a ficha impressa e os cartões QR ajudam.</li>
+    <li>Faça o ensaio técnico na mesma rede e nos mesmos aparelhos que a turma vai usar.</li>
+    <li>Use as oficinas das Etapas 1 a 7 como cardápio: cada grupo pode puxar uma atividade de lá.</li>
+    <li>Registre as sugestões dos cursistas: elas viram melhorias no GDD do SeparaLab.</li></ul></div>
+  <div class="pf-box"><b>♿ Para incluir todo mundo</b><ul>
+    <li>Peça que cada sequência preveja os ajustes de acessibilidade (Mais tempo, leitura em voz alta, contraste) e o fator de tempo da turma.</li>
+    <li>Garanta um caminho sem RA e sem óculos em cada aula.</li>
+    <li>Misture nos grupos quem tem e quem não tem familiaridade com tecnologia.</li>
+    <li>Aceite o planejamento escrito, falado ou desenhado.</li></ul></div>
+</div>
+<div class="pf-box" style="margin-top:10px"><b>📊 Como avaliar</b><p>Produto: a sequência de 3 aulas tem objetivos claros, rotas certas do SeparaLab e plano B? Processo: o grupo fez o ensaio técnico e ajustou o plano ao que encontrou? Reflexão: cada cursista escreve o que aprendeu sobre o trabalho “invisível” que mantém uma plataforma funcionando.</p></div>
+<div class="pf-alerta"><b>Segurança e privacidade:</b> no ensaio técnico, use turmas [TESTE] e apague-as no fim, como o diagnóstico faz. Não compartilhe senhas de professor nem códigos de turmas reais em grupos abertos. Na aula real, o que é perigoso (chama, solventes) continua só no virtual.</div>
+<div class="pf-fala">Esta etapa fecha o caderno, mas não o projeto: cada turma que usa o SeparaLab traz perguntas novas, e cada pergunta pode virar uma versão melhor, testada e publicada com o mesmo cuidado.</div>
+
+<h3 id="e8-glossario">9. Glossário da etapa</h3>
+<dl class="pf-glos">
+  <dt>Cache</dt><dd>Cópia guardada no aparelho de um arquivo já baixado, para abrir mais rápido da próxima vez.</dd>
+  <dt>Carimbo de versão</dt><dd>Etiqueta <code>?v=…</code> no fim do endereço dos arquivos; muda a cada versão, para o celular baixar tudo de novo.</dd>
+  <dt>Módulo (import/export)</dt><dd>Arquivo de JavaScript que oferece funções a outros; se as versões não combinam, a página quebra.</dd>
+  <dt>Teste automático</dt><dd>Pequeno programa que confere se o código dá a resposta esperada em casos escolhidos.</dd>
+  <dt>Caso-limite</dt><dd>Entrada nos extremos (um sólido sozinho, temperatura de fusão exata) que costuma revelar erros escondidos.</dd>
+  <dt>Diagnóstico</dt><dd>Sequência de testes no servidor de verdade, com relatório de cada passo.</dd>
+  <dt>try / finally</dt><dd>Estrutura em que o bloco <code>finally</code> roda sempre, tenha o <code>try</code> dado certo ou não.</dd>
+  <dt>Push</dt><dd>Envio dos registros do Git para o repositório no GitHub.</dd>
+  <dt>Repositório público</dt><dd>Código que qualquer pessoa pode ver; por isso senhas nunca entram nele.</dd>
+  <dt>GDD</dt><dd>Documento de projeto do jogo ou plataforma, com o histórico de todas as versões.</dd>
+  <dt>Sequência didática</dt><dd>Conjunto de aulas encadeadas com objetivos, atividades e avaliação.</dd>
+  <dt>Validação de produto educacional</dt><dd>Avaliação do produto por especialistas e usuários, com instrumentos próprios, no GEPTEC Valida.</dd>
+</dl>
+<p style="color:var(--pf-mut);font-weight:700;margin-top:14px">🎓 Fim do caderno do SeparaLab. Volte ao mapa para rever qualquer etapa e confira a barrinha do “Eu consigo…”.</p>
