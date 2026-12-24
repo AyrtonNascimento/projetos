@@ -3,17 +3,109 @@
    registrada só enquanto o estudante está na página. */
 import * as THREE from "three";
 import { esc, ler, reduzMov } from "./util.js";
-import { carregarLab, gravador } from "./bequer3d.js?v=4";
-import { kit, CENA_DE } from "./cenas3d.js?v=2";
+import { carregarLab, gravador } from "./bequer3d.js?v=5";
+import { kit, CENA_DE } from "./cenas3d.js?v=3";
 
 const MOD = new URL("../../vidrariasequipamentos/", import.meta.url).href, V = "?v=20261220a";
 let rv = null; const carregarRV = () => rv || (rv = import(MOD + "js/rarv.js" + V));
 function cssRV(){ if (document.getElementById("cssRarv")) return; const l = document.createElement("link"); l.id = "cssRarv"; l.rel = "stylesheet"; l.href = "../vidrariasequipamentos/rarv.css" + V; document.head.appendChild(l); }
 export const temCena = id => !!CENA_DE[id];
+/* o que há no recipiente quando a simulação começa (componentes e fases), mostrado na própria cena */
+const INICIO = {
+  catacao: "feijão misturado com pedrinhas e grãos estragados (sólidos de cor, forma e tamanho diferentes)",
+  peneiracao: "areia misturada com pedras (dois sólidos de tamanhos diferentes)",
+  ventilacao: "grãos com cascas e palha soltas (sólidos de densidades diferentes)",
+  levigacao: "areia misturada com serragem sobre a calha, e água para lavar",
+  "levigacao-garimpo": "cascalho com areia e grãos de ouro, mais água, na bateia",
+  "separacao-magnetica": "limalha de ferro misturada com enxofre em pó (sem reação química)",
+  flotacao: "areia misturada com serragem, e um béquer com água",
+  "flotacao-densidade": "pedaços de plástico PET e PP misturados, e água",
+  "flotacao-bolhas": "minério moído (mineral útil + ganga) em água com espumante",
+  "dissolucao-fracionada": "sal de cozinha misturado com areia, e água",
+  "sedimentacao-fracionada": "água barrenta: água com pedras, areia e argila em suspensão",
+  decantacao: "água com areia: duas fases (líquido e sólido no fundo)",
+  "decantacao-sl": "água com areia: duas fases (líquido e sólido no fundo)",
+  "decantacao-ll": "água e óleo de soja: dois líquidos imiscíveis, duas fases",
+  sifonacao: "água limpa sobre uma camada de areia no fundo do recipiente",
+  filtracao: "água com sal dissolvido e areia: o sal some na água, a areia não",
+  "filtracao-vacuo": "suspensão de um sólido fino em água",
+  centrifugacao: "água com argila em suspensão (partículas finas que demoram a assentar)",
+  "centrifugacao-sangue": "sangue com anticoagulante: plasma (água, proteínas e sais) com células suspensas",
+  evaporacao: "água com sal de cozinha dissolvido: uma solução, uma única fase",
+  "evaporacao-solvente": "água do mar: água com vários sais dissolvidos",
+  "cristalizacao-fracionada": "solução quente com nitrato de potássio e cloreto de sódio dissolvidos",
+  "destilacao-cachaca": "mosto fermentado da cana: água, etanol, açúcares e outras substâncias",
+  "destilacao-petroleo": "petróleo bruto: mistura de muitos hidrocarbonetos",
+  "liquefacao-fracionada": "ar atmosférico: nitrogênio, oxigênio, argônio, gás carbônico e vapor de água",
+  "fusao-fracionada": "enxofre misturado com areia (sólidos com pontos de fusão muito diferentes)",
+  sublimacao: "iodo misturado com areia (só virtual: o vapor de iodo é tóxico)",
+  "cromatografia-papel": "extrato de folhas verdes com vários pigmentos dissolvidos",
+  eta: "água bruta do rio: água com terra, argila, matéria orgânica e microrganismos"
+};
+const DEST_INICIO = { "destilacao-simples": "água com sal dissolvido: uma solução, uma única fase", "destilacao-fracionada": "água e etanol: dois líquidos miscíveis, uma única fase" };
+
+/* materiais de cada cena, mostrados separados (como no dia a dia) antes de misturar: [objeto do MixBuilder, nome e estado] */
+const MATS = {
+  catacao: [["feijao", "feijão (sólido)"], ["pedras", "pedrinhas (sólido)"]],
+  peneiracao: [["areia", "areia (sólido, grãos finos)"], ["pedras", "pedras (sólido, grãos grandes)"]],
+  ventilacao: [["feijao", "grãos (sólido)"], ["casca", "cascas e palha (sólido leve)"]],
+  levigacao: [["areia", "areia (sólido denso)"], ["serragem", "serragem (sólido leve)"], ["agua", "água (líquido)"]],
+  "levigacao-garimpo": [["areia", "cascalho e areia (sólido)"], ["ouro", "ouro em pó (sólido muito denso)"], ["agua", "água (líquido)"]],
+  "separacao-magnetica": [["ferro", "limalha de ferro (sólido, atraído pelo ímã)"], ["enxofre", "enxofre em pó (sólido)"]],
+  flotacao: [["areia", "areia (sólido)"], ["serragem", "serragem (sólido)"], ["agua", "água (líquido)"]],
+  "flotacao-densidade": [["pet", "PET (sólido, 1,38 g/cm³)"], ["pp", "PP (sólido, 0,90 g/cm³)"], ["agua", "água (líquido)"]],
+  "flotacao-bolhas": [["pedras", "minério moído (sólido)"], ["agua", "água (líquido)"]],
+  "dissolucao-fracionada": [["sal", "sal (sólido, solúvel)"], ["areia", "areia (sólido, insolúvel)"], ["agua", "água (líquido)"]],
+  "sedimentacao-fracionada": [["agua", "água (líquido)"], ["pedras", "pedras (sólido)"], ["areia", "areia (sólido)"], ["argila", "argila (sólido muito fino)"]],
+  decantacao: [["agua", "água (líquido)"], ["areia", "areia (sólido)"]],
+  "decantacao-sl": [["agua", "água (líquido)"], ["areia", "areia (sólido)"]],
+  "decantacao-ll": [["agua", "água (líquido, 1,00 g/cm³)"], ["oleo", "óleo de soja (líquido, 0,92 g/cm³)"]],
+  sifonacao: [["agua", "água (líquido)"], ["areia", "areia (sólido)"]],
+  filtracao: [["agua", "água (líquido)"], ["sal", "sal (sólido, solúvel)"], ["areia", "areia (sólido, insolúvel)"]],
+  "filtracao-vacuo": [["agua", "água (líquido)"], ["argila", "sólido fino (argila)"]],
+  centrifugacao: [["agua", "água (líquido)"], ["argila", "argila (sólido muito fino)"]],
+  "centrifugacao-sangue": [["sangue", "sangue com anticoagulante (mistura heterogênea)"]],
+  evaporacao: [["agua", "água (líquido)"], ["sal", "sal de cozinha (sólido)"]],
+  "evaporacao-solvente": [["agua", "água do mar (líquido)"], ["sal", "sais dissolvidos nela (sólidos)"]],
+  "cristalizacao-fracionada": [["kno3", "nitrato de potássio (sólido)"], ["sal", "cloreto de sódio (sólido)"], ["agua", "água (líquido)"]],
+  "destilacao-simples": [["agua", "água (líquido)"], ["sal", "sal de cozinha (sólido)"]],
+  "destilacao-fracionada": [["agua", "água (líquido, ferve a 100 °C)"], ["etanol", "etanol (líquido, ferve a 78 °C)"]],
+  "destilacao-cachaca": [["agua", "água (líquido)"], ["etanol", "etanol formado na fermentação (líquido)"], ["acucar", "açúcares da cana (sólido dissolvido)"]],
+  "liquefacao-fracionada": [["ar", "ar atmosférico (gás)"], ["n2", "nitrogênio: 78% do ar"], ["o2", "oxigênio: 21% do ar"]],
+  "fusao-fracionada": [["enxofre", "enxofre (sólido, funde a 115 °C)"], ["areia", "areia (sólido, funde acima de 1 600 °C)"]],
+  sublimacao: [["iodo", "iodo (sólido que sublima; só virtual)"], ["areia", "areia (sólido)"]],
+  "cromatografia-papel": [["etanol", "álcool (solvente, líquido)"], ["pigmento", "pigmentos das folhas"]],
+  eta: [["agua", "água do rio (líquido)"], ["argila", "argila e terra (sólido fino)"], ["areia", "areia (sólido)"]]
+};
+/* acrescenta o passo "Conhecer os materiais": os componentes aparecem separados; a montagem some até o passo seguinte */
+function comMateriais(K, cena, id, EMB){
+  const lista = (MATS[id] || []).filter(([e]) => EMB[e]); if (!lista.length) return;
+  K.g.updateMatrixWorld(true); const box = new THREE.Box3();
+  K.g.children.forEach(o => { if (o.isSprite || o.isInstancedMesh || !o.visible) return; o.traverse(m => { if (m.isMesh && !m.isInstancedMesh && m.visible) box.expandByObject(m, false); }); });
+  if (box.isEmpty()) return; const t = box.getSize(new THREE.Vector3()), c = box.getCenter(new THREE.Vector3());
+  const vit = new THREE.Group(), passo = Math.min(t.x, .9) / Math.max(lista.length, 2), alvo = Math.min(passo * .78, Math.max(t.y, .12) * .55);
+  const prat = new THREE.Mesh(new THREE.BoxGeometry(passo * lista.length + .04, .012, Math.max(.12, alvo * .9)), new THREE.MeshStandardMaterial({ color: 0xc9a46f, roughness: .7 })); prat.position.y = -.006; vit.add(prat);
+  let topo = 0; const itens = [];
+  lista.forEach(([e, nome], i) => {
+    const it = EMB[e](), g = it.g, b = new THREE.Box3().setFromObject(g), sz = b.getSize(new THREE.Vector3()), f = alvo / Math.max(sz.x, sz.y, sz.z, .01);
+    const h = new THREE.Group(); h.add(g); g.position.set(-(b.min.x + b.max.x) / 2, -b.min.y, -(b.min.z + b.max.z) / 2); h.scale.setScalar(f); h.position.x = (i - (lista.length - 1) / 2) * passo; vit.add(h);
+    if (it.tick) K.anims.push(tt => { if (vit.visible) it.tick(tt); });
+    const r = K.rotulo(nome, 0, 0, 0); vit.add(r); topo = Math.max(topo, sz.y * f); itens.push([r, h.position.x]);
+  });
+  itens.forEach(([r, x], i) => r.position.set(x, topo + .02 + i * alvo * .6, .02));   // rótulos em degraus: não se sobrepõem nem em tela estreita
+  vit.position.set(c.x, Math.max(box.min.y, c.y - alvo * .8), c.z); vit.visible = false; K.add(vit); vit.children.forEach(o => { if (o.isSprite) o.visible = true; });
+  let guardado = null;
+  const esconder = () => { if (guardado) return; guardado = K.g.children.filter(o => o !== vit).map(o => [o, o.visible]); guardado.forEach(([o]) => o.visible = false); vit.visible = true; };
+  const mostrar = () => { if (!guardado) return; guardado.forEach(([o, v]) => o.visible = v); guardado = null; vit.visible = false; };
+  cena.passos = cena.passos.map(p => [p[0], p[1], p[2], k => { mostrar(); p[3](k); }]);
+  const nomes = lista.map(([, n]) => n.replace(/ \(.*\)$/, "")).join(", ");
+  cena.passos.unshift(["Conhecer os materiais", lista.length > 1 ? `Antes de misturar, veja cada material separado: ${nomes}. Repare no estado físico e no aspecto de cada um: são essas diferenças que vão permitir separá-los depois.` : `Antes de começar, veja o material: ${nomes}. Por fora ele parece uma coisa só, mas é uma mistura, e o processo vai mostrar seus componentes.`, 3.5, k => { cena.passos[1][3](0); esconder(); }]);
+}
 
 /* monta a cena, aplica o estado (passo s, progresso k) e anima os efeitos contínuos */
-function instanciar(L, id, X){
+function instanciar(L, id, X, EMB = {}){
   const K = kit(L), cena = CENA_DE[id](K, X);
+  cena.passos[0][3](0); comMateriais(K, cena, id, EMB);
   const aplicar = (s, k) => { for (let i = 0; i < s; i++) cena.passos[i][3](1); cena.passos[s][3](k); };
   aplicar(0, 0);
   return { K, cena, aplicar, tick: t => K.anims.forEach(f => f(t)) };
@@ -22,13 +114,13 @@ function instanciar(L, id, X){
 export async function cena3D(el, id, { altura = 420, aoPasso } = {}){
   if (!CENA_DE[id]) { el.innerHTML = ""; return null; }
   el.innerHTML = `<p class="dica">Carregando a simulação 3D…</p>`;
-  const [L, dest] = await Promise.all([carregarLab(), id.startsWith("destilacao") ? import("./destilacao.js?v=3") : Promise.resolve({})]).catch(() => [null]);
+  const [L, dest, mix] = await Promise.all([carregarLab(), id.startsWith("destilacao") ? import("./destilacao.js?v=3") : Promise.resolve({}), import("./mix3d.js?v=2").catch(() => ({}))]).catch(() => [null]);
   if (!L || !L.suporta3D()) { el.innerHTML = `<p class="nota">Este aparelho não exibe 3D (WebGL). Os passos do processo aparecem em texto logo abaixo.</p>`; return null; }
-  const X = { PLANO: dest.PLANO };
-  let I = instanciar(L, id, X); const { cena } = I, N = cena.passos.length;
+  const X = { PLANO: dest.PLANO }, EMB = (mix && mix.EMBALAGENS) || {};
+  let I = instanciar(L, id, X, EMB); const { cena } = I, N = cena.passos.length;
   el.innerHTML = `<div class="c3d">
     <div class="c3d-topo"><b>🎬 ${esc(cena.titulo)}</b><span class="dica">simulação 3D com as vidrarias do LABQUIM em tamanho real</span></div>
-    <div class="b3d-palco c3d-palco" style="height:${altura}px"><div class="c3d-leg" aria-hidden="true"></div></div>
+    <div class="b3d-palco c3d-palco" style="height:${altura}px"><div class="c3d-leg" aria-hidden="true"></div><div class="c3d-ocorre" aria-hidden="true"></div></div>
     <div class="c3d-barra" role="progressbar" aria-label="Progresso da simulação" aria-valuemin="0" aria-valuemax="${N}"><i></i></div>
     <div class="linha c3d-ctl">
       <button type="button" class="bt mini" data-a="ant" aria-label="Passo anterior">⏮</button>
@@ -36,6 +128,7 @@ export async function cena3D(el, id, { altura = 420, aoPasso } = {}){
       <button type="button" class="bt mini" data-a="prox" aria-label="Próximo passo">⏭</button>
       <button type="button" class="bt mini" data-a="re">↺ Recomeçar</button>
       <button type="button" class="bt mini" data-a="voz" aria-pressed="false">🔊 Narrar</button>
+      <button type="button" class="bt mini" data-a="info" aria-pressed="true">ℹ️ Explicação na cena</button>
       <button type="button" class="bt mini" data-a="foto">📷 Foto</button>
       <button type="button" class="bt mini" data-a="grav" hidden>⏺ Gravar vídeo</button>
     </div>
@@ -56,11 +149,13 @@ export async function cena3D(el, id, { altura = 420, aoPasso } = {}){
   const t3 = box.getSize(new THREE.Vector3()), cx = box.getCenter(new THREE.Vector3());
   I.K.g.userData.tamanho = { x: t3.x, y: t3.y, z: t3.z, max: Math.max(t3.x, t3.y, t3.z) };
   visor.mostrar("sl-cena", I.K.g); visor.controles.target.set(cx.x, cx.y, cx.z); visor.camera.position.x += cx.x; visor.camera.position.z += cx.z; visor.controles.update();
+  const ini = cena.inicio || INICIO[id] || DEST_INICIO[id] || ""; let info = true;
   let s = 0, k = 0, play = false, voz = false, hora = 0, ult = performance.now(), espera = 0;
   const mostrar = () => {
     const [tit, conc] = cena.passos[s];
     $q(".c3d-agora").innerHTML = `<p class="c3d-num">Passo ${s + 1} de ${N}</p><h3>${esc(tit)}</h3><p>${esc(conc)}</p>`;
     $q(".c3d-leg").textContent = `${s + 1}/${N} · ${tit}`;
+    $q(".c3d-ocorre").innerHTML = (s === 0 && ini ? `<p><b>🧪 No início:</b> ${esc(ini)}</p>` : "") + `<p><b>🔎 O que está acontecendo:</b> ${esc(conc)}</p>`;
     el.querySelectorAll("[data-p]").forEach((b, i) => { b.classList.toggle("feito", i < s); b.classList.toggle("atual", i === s); b.setAttribute("aria-current", i === s ? "step" : "false"); });
     if (voz) ler(`${tit}. ${conc}`);
   };
@@ -79,7 +174,7 @@ export async function cena3D(el, id, { altura = 420, aoPasso } = {}){
   };
   visor.renderer.setAnimationLoop(visor.quadro);
   const io = new IntersectionObserver(([en]) => visor.renderer.setAnimationLoop(en.isIntersecting ? visor.quadro : null)); io.observe(palco);
-  const grav = gravador(visor.renderer.domElement, () => `${cena.titulo} · passo ${s + 1}: ${cena.passos[s][0]}`, "separalab-" + id);
+  const grav = gravador(visor.renderer.domElement, () => ({ titulo: `${cena.titulo} · passo ${s + 1}: ${cena.passos[s][0]}`, texto: info ? (s === 0 && ini ? `No início: ${ini}. ` : "") + cena.passos[s][1] : "" }), "separalab-" + id);
   $q("[data-a=grav]").hidden = !grav.podeGravar();
   el.addEventListener("click", e => {
     const p = e.target.closest("[data-p]"); if (p) { play = false; ir(+p.dataset.p); parar(); return; }
@@ -89,6 +184,7 @@ export async function cena3D(el, id, { altura = 420, aoPasso } = {}){
     if (a === "prox") { play = false; ir(s, 1); if (s < N - 1) ir(s + 1); parar(); }
     if (a === "re") { play = false; ir(0); parar(); }
     if (a === "voz") { voz = !voz; b.setAttribute("aria-pressed", String(voz)); if (voz) mostrar(); else if ("speechSynthesis" in window) speechSynthesis.cancel(); }
+    if (a === "info") { info = !info; b.setAttribute("aria-pressed", String(info)); $q(".c3d-ocorre").hidden = !info; }
     if (a === "foto") grav.foto();
     if (a === "grav") { const on = grav.gravar(); b.textContent = on ? "⏹ Parar e salvar o vídeo" : "⏺ Gravar vídeo"; b.classList.toggle("pri", on); if (on && !play) { ir(0); play = true; $q("[data-a=play]").textContent = "⏸ Pausar"; } }
     if (["ra", "caixa", "tela", "xr"].includes(a)) abrirRV(a);
@@ -96,7 +192,7 @@ export async function cena3D(el, id, { altura = 420, aoPasso } = {}){
   /* RA e RV: a cena vira uma peça do acervo (temporária), com a animação rodando por conta própria */
   const ID = "sl-cena-" + id; let anima = 0;
   const registrar = () => {
-    L.CONSTRUTORES[ID] = () => { const J = instanciar(L, id, X); J.aplicar(s, k); let tt = 0, ss = s, kk = k; clearInterval(anima);
+    L.CONSTRUTORES[ID] = () => { const J = instanciar(L, id, X, EMB); J.aplicar(s, k); let tt = 0, ss = s, kk = k; clearInterval(anima);
       anima = setInterval(() => { tt += .033; if (kk < 1) { kk = Math.min(1, kk + .033 / cena.passos[ss][2]); } else if (ss < N - 1) { ss++; kk = 0; } else { ss = 0; kk = 0; } J.aplicar(ss, kk); J.tick(tt); }, 33);
       return J.K.g; };
     const A = window.LABQUIM_ACERVO; if (A && !A.some(m => m.id === ID)) A.push({ id: ID, nome: cena.titulo, categoria: "Processos de separação (SeparaLab)", modelo3d: "original" });

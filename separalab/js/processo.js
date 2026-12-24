@@ -5,7 +5,7 @@ import { FICHAS } from "./fichas.js";
 import { painel3D, nomeLab, ACERVO } from "./lab3d.js?v=2";
 import { classificar } from "./motor.js";
 import { criarVisor } from "./desenho.js?v=3";
-import { cena3D, temCena } from "./processo3d.js?v=3";
+import { cena3D, temCena } from "./processo3d.js?v=4";
 import { DIA } from "./curiosidades.js?v=1";
 import { pesosDaTurma, PESOS_EXP, ROT_EXP } from "./pesosturma.js";
 

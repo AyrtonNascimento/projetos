@@ -22,6 +22,8 @@ const cor = c => new THREE.Color(typeof c === "string" && c.startsWith("rgba") ?
 export function matLiquido(c, op = .5){ return new THREE.MeshPhysicalMaterial({ color: cor(c), transparent: true, opacity: op, roughness: .04, clearcoat: 1, clearcoatRoughness: .05, depthWrite: false, side: THREE.DoubleSide }); }
 function matSolido(id){
   const s = SUBST[id] || {}, c = s.cor || "#999";
+  if (id === "ouro") return new THREE.MeshStandardMaterial({ color: 0xffc928, metalness: 1, roughness: .16, emissive: 0x6a4500, emissiveIntensity: .55 });
+  if (id === "areia") return new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: .9 });   // cor de cada grão vem da instância
   if (["ferro", "aluminio", "ouro"].includes(id)) return new THREE.MeshStandardMaterial({ color: cor(c), metalness: .9, roughness: id === "ferro" ? .55 : .3 });
   if (["nacl", "sacarose", "kno3", "cuso4", "naftaleno", "vidro"].includes(id)) return new THREE.MeshPhysicalMaterial({ color: cor(c), roughness: .15, clearcoat: 1, transparent: true, opacity: id === "vidro" ? .5 : .9 });
   if (["feijao", "plastico_pet", "plastico_pp"].includes(id)) return new THREE.MeshPhysicalMaterial({ color: cor(c), roughness: .35, clearcoat: .8 });
@@ -32,6 +34,7 @@ function geoDe(id){
   if (GEO[id]) return GEO[id];
   const p = (SUBST[id] || {}).padrao; let g;
   if (id === "feijao") g = new THREE.CapsuleGeometry(.5, .7, 4, 10);
+  else if (id === "ouro") { g = new THREE.IcosahedronGeometry(.6, 1); const P = g.attributes.position; for (let i = 0; i < P.count; i++) { const f = .75 + .5 * Math.abs(Math.sin(i * 12.9898) * 43758.5453 % 1); P.setXYZ(i, P.getX(i) * f, P.getY(i) * f * .6, P.getZ(i) * f); } g.computeVertexNormals(); }   // pepita achatada e irregular
   else if (id === "gelo") g = new THREE.BoxGeometry(1, 1, 1);
   else if (p === "cubos") g = new THREE.BoxGeometry(1, 1, 1);
   else if (p === "pedras") g = new THREE.DodecahedronGeometry(.7, 0);
@@ -54,6 +57,7 @@ export function graos(id, n, R, y0, y1, { volume = false, escala = 1 } = {}){
     o.rotation.set(rnd() * 6, rnd() * 6, rnd() * 6); const k = t * (.65 + rnd() * .7); o.scale.set(k, k * (id === "feijao" ? 1 : .7 + rnd() * .5), k);
     o.updateMatrix(); m.setMatrixAt(i, o.matrix);
   }
+  if (id === "areia") { const tons = ["#d9c08a", "#c9a56a", "#b98f5a", "#e6d3a8", "#9c8f80", "#8a6a48", "#f0e2c0"].map(x => new THREE.Color(x)); for (let i = 0; i < n; i++) m.setColorAt(i, tons[Math.floor(rnd() * tons.length)]); m.instanceColor.needsUpdate = true; }
   m.castShadow = true; return m;
 }
 /* leito compacto (cilindro com textura granulada) */
@@ -271,8 +275,13 @@ export async function bequer3D(el, { altura = 300, corFase, aoEscolher }){
 export function gravador(cv, legenda = () => "", nome = "separalab"){
   const comp = document.createElement("canvas"), g = comp.getContext("2d");
   const pintar = () => { comp.width = cv.width; comp.height = cv.height; g.drawImage(cv, 0, 0); const s = Math.max(14, cv.width / 42);
-    const txt = legenda(); g.font = `600 ${s}px system-ui, sans-serif`; g.fillStyle = "rgba(10,20,30,.72)"; g.fillRect(0, comp.height - s * 2.2, comp.width, s * 2.2);
-    g.fillStyle = "#fff"; g.fillText(txt, s * .6, comp.height - s * .75); g.font = `700 ${s * .8}px system-ui`; g.fillStyle = "rgba(10,20,30,.6)"; g.fillText("SeparaLab 360° · GEPTEC", s * .6, s * 1.2); };
+    const L0 = legenda(), txt = typeof L0 === "string" ? L0 : L0.titulo, extra = typeof L0 === "string" ? "" : (L0.texto || "");
+    /* explicação do passo em várias linhas, acima da faixa do título */
+    const s2 = s * .8, linhas = []; if (extra) { g.font = `500 ${s2}px system-ui, sans-serif`; let l = ""; for (const w of extra.split(" ")) { const t = l ? l + " " + w : w; if (g.measureText(t).width > comp.width - s * 1.4 && l) { linhas.push(l); l = w; } else l = t; } if (l) linhas.push(l); }
+    const hx = linhas.length ? linhas.length * s2 * 1.3 + s * .6 : 0;
+    g.font = `600 ${s}px system-ui, sans-serif`; g.fillStyle = "rgba(10,20,30,.72)"; g.fillRect(0, comp.height - s * 2.2 - hx, comp.width, s * 2.2 + hx);
+    g.fillStyle = "#fff"; g.fillText(txt, s * .6, comp.height - s * .75);
+    if (linhas.length) { g.font = `500 ${s2}px system-ui, sans-serif`; g.fillStyle = "#e6f0f6"; linhas.forEach((l, i) => g.fillText(l, s * .7, comp.height - s * 2.2 - hx + s * .3 + s2 * (1.05 + i * 1.3))); } g.font = `700 ${s * .8}px system-ui`; g.fillStyle = "rgba(10,20,30,.6)"; g.fillText("SeparaLab 360° · GEPTEC", s * .6, s * 1.2); };
   const baixar = (blob, ext) => { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `${nome}-${new Date().toISOString().slice(0, 19).replace(/[:T]/g, "-")}.${ext}`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };
   let rec = null, raf = 0, partes = [];
   return {

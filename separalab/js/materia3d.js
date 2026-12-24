@@ -3,7 +3,7 @@
    cada cartão recebe só uma imagem 2D, atualizada enquanto o cartão está na tela. Clicar abre a cena
    grande, que gira com o dedo ou o mouse. Peças de laboratório vêm do LABQUIM; o resto é criado aqui. */
 import * as THREE from "three";
-import { carregarLab, reduz } from "./bequer3d.js?v=4";
+import { carregarLab, reduz } from "./bequer3d.js?v=5";
 import { esc } from "./util.js";
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
@@ -167,4 +167,4 @@ export async function abrirGrande(nome, titulo, texto, mapa = CENAS){
   ov.querySelector("[data-f]").onclick = fechar; ov.onclick = e => { if (e.target === ov) fechar(); }; document.addEventListener("keydown", tecla); ov.querySelector("[data-f]").focus();
 }
 export const temCena = nome => !!CENAS[nome];
-export { malha, agua, gelo, vidroCopo, copo, bolhas, fumaca, cuboGelo, particulas, std, fis, V, ciclo, entre };
+export { malha, agua, gelo, vidroCopo, copo, bolhas, fumaca, cuboGelo, particulas, std, fis, V, ciclo, entre, prego, madeira, balao };

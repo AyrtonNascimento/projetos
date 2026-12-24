@@ -5,7 +5,7 @@
    f(k) define o estado ABSOLUTO do passo para k de 0 a 1 (os passos anteriores são aplicados com k = 1),
    então dá para pular, voltar e repetir sem reconstruir nada. */
 import * as THREE from "three";
-import { graos, vapor, matLiquido } from "./bequer3d.js?v=4";
+import { graos, vapor, matLiquido } from "./bequer3d.js?v=5";
 
 const PI = Math.PI, V3 = THREE.Vector3;
 export const ease = k => k < .5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2;
@@ -51,7 +51,22 @@ export function kit(L){
     m.P = P; m.mover((i, p) => p); return add(m);
   }
   /* partículas correndo por um caminho (jato de líquido, gotas, vapor, gás nos tubos) */
-  function fluxo(pontos, { n = 40, cor = 0x7fc3ff, r = .0016, vel = .6, op = .85, gota = false } = {}){
+  /* filete contínuo de líquido: tubo ao longo do caminho que "escorre" até o fim ao ligar, com reflexos correndo */
+  let texJato = null;
+  function jatoLiquido(curva, { cor, r, vel, op }){
+    if (!texJato) { const c = document.createElement("canvas"); c.width = 128; c.height = 16; const x = c.getContext("2d"), gr = x.createLinearGradient(0, 0, 128, 0);
+      gr.addColorStop(0, "#ffffff"); gr.addColorStop(.18, "#cfe3ee"); gr.addColorStop(.5, "#ffffff"); gr.addColorStop(.62, "#bcd6e6"); gr.addColorStop(1, "#ffffff"); x.fillStyle = gr; x.fillRect(0, 0, 128, 16);
+      texJato = new THREE.CanvasTexture(c); texJato.wrapS = texJato.wrapT = THREE.RepeatWrapping; }
+    const comp = curva.getLength(), seg = Math.max(24, Math.round(comp / .004)), rad = 10;
+    const geo = new THREE.TubeGeometry(curva, seg, r * 1.15, rad, false), tex = texJato.clone(); tex.needsUpdate = true; tex.repeat.set(Math.max(1, comp / .035), 1);
+    const m = new THREE.Mesh(geo, new THREE.MeshPhysicalMaterial({ color: cor, map: tex, transparent: true, opacity: Math.min(.82, op), roughness: .04, clearcoat: 1, clearcoatRoughness: .05, depthWrite: false }));
+    m.visible = false; m.frustumCulled = false; m.renderOrder = 2; const total = geo.index.count, porSeg = total / seg; let ini = null;
+    m.userData.on = false; m.ligar = v => { if (v && !m.userData.on) ini = null; m.userData.on = v; m.visible = v; };
+    anims.push(t => { if (!m.userData.on) return; if (ini === null) ini = t; const f = Math.min(1, (t - ini) * vel * 1.6); geo.setDrawRange(0, Math.max(porSeg, Math.round(seg * f) * porSeg)); tex.offset.x = -t * vel * comp / .035 * .9; });
+    return add(m);
+  }
+  function fluxo(pontos, { n = 40, cor = 0x7fc3ff, r = .0016, vel = .6, op = .85, gota = false, jato = !gota && op >= .8 } = {}){
+    if (jato) return jatoLiquido(new THREE.CatmullRomCurve3(pontos.map(p => new V3(...p))), { cor, r, vel, op });
     const curva = new THREE.CatmullRomCurve3(pontos.map(p => new V3(...p))), m = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 10, 8), new THREE.MeshPhysicalMaterial({ color: cor, transparent: true, opacity: op, roughness: .05, clearcoat: 1, depthWrite: false }), n);
     const o = new THREE.Object3D(), f0 = [...Array(n)].map((_, i) => i / n); m.visible = false; m.frustumCulled = false;
     m.userData.on = false; m.ligar = v => { m.userData.on = v; m.visible = v; };
@@ -97,16 +112,17 @@ C.catacao = K => {
 
 C.peneiracao = K => {
   mesa(K); const bacia = K.caixaM(.2, .03, .2, 0x8aa0b0, 0, 0, 0, { metalness: .3 });
-  const aro = K.add(new THREE.Mesh(new THREE.CylinderGeometry(.085, .085, .045, 48, 1, true), new THREE.MeshStandardMaterial({ color: 0xc9ced3, metalness: .9, roughness: .3, side: THREE.DoubleSide }))); aro.position.y = .07;
+  const aro = K.add(new THREE.Mesh(new THREE.CylinderGeometry(.085, .085, .026, 48, 1, true), new THREE.MeshStandardMaterial({ color: 0xd9dde1, metalness: .55, roughness: .35, side: THREE.DoubleSide }))); aro.position.y = .2;   // peneira erguida acima da bacia: dá para ver a areia caindo
+  const cabo = K.add(new THREE.Mesh(new THREE.CylinderGeometry(.006, .006, .07, 16), new THREE.MeshStandardMaterial({ color: 0x9a6b3f, roughness: .7 }))); cabo.rotation.z = PI / 2; cabo.position.set(.12, 0, 0); aro.add(cabo); cabo.position.y = 0;
   const cv = document.createElement("canvas"); cv.width = cv.height = 128; const c = cv.getContext("2d"); c.strokeStyle = "#555"; c.lineWidth = 3; for (let i = 0; i <= 128; i += 10) { c.beginPath(); c.moveTo(i, 0); c.lineTo(i, 128); c.moveTo(0, i); c.lineTo(128, i); c.stroke(); }
   const tex = new THREE.CanvasTexture(cv); tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(4, 4);
-  const tela = new THREE.Mesh(new THREE.CircleGeometry(.085, 48), new THREE.MeshStandardMaterial({ map: tex, transparent: true, alphaTest: .1, metalness: .6, side: THREE.DoubleSide })); tela.rotation.x = -PI / 2; tela.position.y = .05; aro.add(tela); tela.position.y = -.02;
-  const pedras = K.lote("pedras", 18, () => ({ pos: new V3((rnd() - .5) * .12, .056, (rnd() - .5) * .12), s: .009 }));
-  const areia = K.lote("areia", 260, () => ({ pos: new V3((rnd() - .5) * .13, .052, (rnd() - .5) * .13), s: .0022, fim: new V3((rnd() - .5) * .16, .032 + rnd() * .006, (rnd() - .5) * .16), atr: rnd() }));
-  const rA = K.rotulo("areia: passa pela malha", .13, .06, .05), rP = K.rotulo("pedras: ficam retidas", -.05, .14, 0);
+  const tela = new THREE.Mesh(new THREE.CircleGeometry(.085, 48), new THREE.MeshStandardMaterial({ map: tex, transparent: true, alphaTest: .1, metalness: .6, side: THREE.DoubleSide })); tela.rotation.x = -PI / 2; tela.position.y = .05; aro.add(tela); tela.position.y = -.012;
+  const pedras = K.lote("pedras", 18, () => ({ pos: new V3((rnd() - .5) * .12, .197, (rnd() - .5) * .12), s: .009 }));
+  const areia = K.lote("areia", 260, () => ({ pos: new V3((rnd() - .5) * .13, .192, (rnd() - .5) * .13), s: .0022, fim: new V3((rnd() - .5) * .16, .032 + rnd() * .006, (rnd() - .5) * .16), atr: rnd() }));
+  const rA = K.rotulo("areia: passa pela malha e cai na bacia", .14, .06, .05), rP = K.rotulo("pedras: ficam retidas na peneira", -.05, .25, 0);
   let x = 0; K.anims.push(t => { if (!K.S.agita) return; x = Math.sin(t * 18) * .006; aro.position.x = x; });
   return { titulo: "Peneiração: areia com pedras", passos: [
-    ["Escolher a peneira com a malha entre os dois tamanhos", "A abertura da malha precisa ser maior que os grãos de areia e menor que as pedras: é o tamanho das partículas que separa.", 2.5, k => { K.S.agita = false; aro.position.x = 0; areia.mover((i, p) => ({ pos: new V3(p.pos.x, lerp(.25, p.pos.y, ease(k)), p.pos.z) })); pedras.mover((i, p) => ({ pos: new V3(p.pos.x, lerp(.25, p.pos.y, ease(k)), p.pos.z) })); rA.visible = rP.visible = false; }],
+    ["Escolher a peneira com a malha entre os dois tamanhos", "A abertura da malha precisa ser maior que os grãos de areia e menor que as pedras: é o tamanho das partículas que separa.", 2.5, k => { K.S.agita = false; aro.position.x = 0; areia.mover((i, p) => ({ pos: new V3(p.pos.x, lerp(.34, p.pos.y, ease(k)), p.pos.z) })); pedras.mover((i, p) => ({ pos: new V3(p.pos.x, lerp(.34, p.pos.y, ease(k)), p.pos.z) })); rA.visible = rP.visible = false; }],
     ["Agitar a peneira com movimentos suaves", "A agitação faz cada grão encontrar uma abertura. Os grãos menores que a malha caem por ela.", 5, k => { K.S.agita = k < .98; areia.mover((i, p) => { const u = ease(seg(k, p.atr * .7, p.atr * .7 + .3)); return { pos: new V3(lerp(p.pos.x, p.fim.x, u), lerp(p.pos.y, p.fim.y, u), lerp(p.pos.z, p.fim.z, u)) }; }); }],
     ["Recolher o que passou e o que ficou retido", "Duas frações: o que passou pela malha (areia, embaixo) e o que ficou na peneira (pedras, em cima).", 2.5, k => { K.S.agita = false; aro.position.x = 0; rA.visible = rP.visible = k > .1; }]
   ] };
@@ -133,12 +149,12 @@ C.levigacao = (K, garimpo = false) => {
   if (garimpo) {
     const bateia = K.add(K.base.lathe([[0, 0], [.03, 0], [.13, .045], [.135, .05], [.13, .052], [.028, .004], [0, .004]], new THREE.MeshStandardMaterial({ color: 0x6b6f75, metalness: .8, roughness: .35, side: THREE.DoubleSide }), 64)); bateia.position.y = .02;
     const agua = K.add(new THREE.Mesh(new THREE.CylinderGeometry(.1, .04, .025, 48), matLiquido("#8fb7c9", .55))); agua.position.y = .035;
-    const areia = K.lote("areia", 300, () => { const a = rnd() * 6.3, r = .02 + rnd() * .08; return { pos: new V3(Math.cos(a) * r, .028 + r * .3, Math.sin(a) * r), s: .003, a, r }; });
-    const ouro = K.lote("ouro", 14, () => { const a = rnd() * 6.3, r = rnd() * .06; return { pos: new V3(Math.cos(a) * r, .03, Math.sin(a) * r), s: .0035, a, r }; });
+    const areia = K.lote("areia", 520, () => { const a = rnd() * 6.3, r = .02 + rnd() * .08; return { pos: new V3(Math.cos(a) * r, .028 + r * .3, Math.sin(a) * r), s: .0018 + rnd() * .0022, a, r }; });
+    const ouro = K.lote("ouro", 12, () => { const a = rnd() * 6.3, r = rnd() * .06; return { pos: new V3(Math.cos(a) * r, .03, Math.sin(a) * r), s: .0045 + rnd() * .003, a, r }; });
     const rO = K.rotulo("ouro: muito denso (19,3 g/cm³), fica no fundo", 0, .09, 0), rA = K.rotulo("areia: menos densa (2,65 g/cm³), sai com a água", .16, .07, .05);
     return { titulo: "Levigação na bateia: ouro e areia", passos: [
       ["Colocar o cascalho com água na bateia", "Ouro e areia são insolúveis e de densidades muito diferentes. A água é o meio que arrasta o que é leve.", 2.5, k => { agua.scale.setScalar(.2 + .8 * ease(k)); areia.mover((i, p) => ({ pos: p.pos })); ouro.mover((i, p) => ({ pos: p.pos })); rO.visible = rA.visible = false; }],
-      ["Girar a bateia com movimentos circulares", "A corrente de água levanta e leva as partículas menos densas para a borda; as mais densas (o ouro) escorregam para o centro e para o fundo.", 6, k => { bateia.rotation.y = k * 12; areia.mover((i, p) => { const u = ease(seg(k, i / 400, i / 400 + .5)), r = p.r + u * .12, a = p.a + k * 8; return { pos: new V3(Math.cos(a) * r, p.pos.y + u * .03 - (r > .14 ? (r - .14) * 2 : 0), Math.sin(a) * r), s: r > .17 ? 0 : p.s }; });
+      ["Girar a bateia com movimentos circulares", "A corrente de água levanta e leva as partículas menos densas para a borda; as mais densas (o ouro) escorregam para o centro e para o fundo.", 6, k => { bateia.rotation.y = k * 12; areia.mover((i, p) => { const u = ease(seg(k, i / 1100, i / 1100 + .5)), r = p.r + u * .12, a = p.a + k * 8; return { pos: new V3(Math.cos(a) * r, p.pos.y + u * .03 - (r > .14 ? (r - .14) * 2 : 0), Math.sin(a) * r), s: r > .17 ? 0 : p.s }; });
         ouro.mover((i, p) => { const r = p.r * (1 - ease(k) * .8), a = p.a + k * 8; return { pos: new V3(Math.cos(a) * r, .026, Math.sin(a) * r) }; }); }],
       ["Recolher o ouro que ficou no fundo", "Resultado: as pepitas e o pó de ouro concentrados no centro. É a mesma ideia da mineração artesanal (com cuidado ambiental: nada de mercúrio!).", 2.5, k => { rO.visible = rA.visible = k > .1; }]
     ] };
@@ -150,11 +166,17 @@ C.levigacao = (K, garimpo = false) => {
   const areia = K.lote("areia", 160, () => { const u = rnd() * .45; return { pos: pos(u).add(new V3(0, 0, (rnd() - .5) * .07)), s: .0028 }; });
   const serr = K.lote("serragem", 50, () => { const u = rnd() * .45; return { pos: pos(u, .016).add(new V3(0, 0, (rnd() - .5) * .07)), s: .006, v: rnd() }; });
   const agua = K.fluxo([[-.24, .12, 0], [-.17, .135, 0], [0, .1, 0], [.09, .07, 0], [.17, .045, 0]], { n: 70, cor: 0x7fc3ff, r: .0026, vel: .5 });
+  /* lâmina de água correndo sobre a calha, com reflexos que descem */
+  const cvL = document.createElement("canvas"); cvL.width = 256; cvL.height = 64; const xl = cvL.getContext("2d"); xl.fillStyle = "#9fd0ec"; xl.fillRect(0, 0, 256, 64); for (let i = 0; i < 40; i++) { xl.strokeStyle = `rgba(255,255,255,${.25 + rnd() * .4})`; xl.lineWidth = 1 + rnd() * 2; const y = rnd() * 64, x = rnd() * 256; xl.beginPath(); xl.moveTo(x, y); xl.quadraticCurveTo(x + 15, y + (rnd() - .5) * 8, x + 30 + rnd() * 30, y); xl.stroke(); }
+  const texL = new THREE.CanvasTexture(cvL); texL.wrapS = texL.wrapT = THREE.RepeatWrapping; texL.repeat.set(3, 1);
+  const lamina = K.add(new THREE.Mesh(new THREE.BoxGeometry(.31, .003, .078), new THREE.MeshPhysicalMaterial({ color: 0xbfe3f5, map: texL, transparent: true, opacity: 0, roughness: .05, clearcoat: 1, depthWrite: false })));
+  lamina.position.set(-.04, .0975, 0); lamina.rotation.z = -.22; lamina.renderOrder = 2;
+  K.anims.push(t => { texL.offset.x = -t * .6; lamina.visible = lamina.material.opacity > .01; });
   const rS = K.rotulo("serragem: leve, levada pela água", .17, .13, 0), rA = K.rotulo("areia: densa, fica na calha", -.12, .15, 0);
   return { titulo: "Levigação: areia e serragem", passos: [
-    ["Espalhar a mistura na calha inclinada", "A levigação separa sólidos de densidades diferentes usando uma corrente de água.", 2.5, k => { agua.ligar(false); serr.mover((i, p) => ({ pos: p.pos })); bq.camadas([]); rS.visible = rA.visible = false; }],
-    ["Passar uma corrente de água", "A água arrasta primeiro as partículas menos densas (serragem, 0,2 a 0,6 g/cm³); a areia, mais densa (2,65 g/cm³), quase não se move.", 6, k => { agua.ligar(k < .98); serr.mover((i, p) => { const u = ease(seg(k, p.v * .5, p.v * .5 + .4)); const a = p.pos, d = new V3(.17 + (rnd() - .5) * .0, .03 + p.v * .02, (p.pos.z) * .4); return { pos: new V3(lerp(a.x, d.x, u), lerp(a.y, d.y, u) + Math.sin(u * PI) * .02, lerp(a.z, d.z, u)) }; }); bq.camadas([[0, .01 + .03 * k, "#8fb7c9", .5]]); }],
-    ["Recolher as duas frações", "Resultado: a areia limpa ficou na calha; a água levou a serragem para o béquer, onde ela boia.", 2.5, k => { agua.ligar(false); rS.visible = rA.visible = k > .1; }]
+    ["Espalhar a mistura na calha inclinada", "A levigação separa sólidos de densidades diferentes usando uma corrente de água.", 2.5, k => { agua.ligar(false); lamina.material.opacity = 0; serr.mover((i, p) => ({ pos: p.pos })); bq.camadas([]); rS.visible = rA.visible = false; }],
+    ["Passar uma corrente de água", "A água arrasta primeiro as partículas menos densas (serragem, 0,2 a 0,6 g/cm³); a areia, mais densa (2,65 g/cm³), quase não se move.", 6, k => { agua.ligar(k < .98); lamina.material.opacity = k < .98 ? .62 * Math.min(1, k * 6) : .25; serr.mover((i, p) => { const u = ease(seg(k, p.v * .5, p.v * .5 + .4)); const a = p.pos, d = new V3(.17 + (rnd() - .5) * .0, .03 + p.v * .02, (p.pos.z) * .4); return { pos: new V3(lerp(a.x, d.x, u), lerp(a.y, d.y, u) + Math.sin(u * PI) * .02, lerp(a.z, d.z, u)) }; }); bq.camadas([[0, .01 + .03 * k, "#8fb7c9", .5]]); }],
+    ["Recolher as duas frações", "Resultado: a areia limpa ficou na calha; a água levou a serragem para o béquer, onde ela boia.", 2.5, k => { agua.ligar(false); lamina.material.opacity = .25 * (1 - k); rS.visible = rA.visible = k > .1; }]
   ] };
 };
 
@@ -233,7 +255,7 @@ C.sedimentacao = K => {
   const H = .3, grupo = (id, n, y, s) => K.lote(id, n, () => ({ pos: new V3((rnd() - .5) * .028, .04 + rnd() * .24, (rnd() - .5) * .028), s, y: y + rnd() * .008 }));
   const pedras = grupo("pedras", 12, .01, .006), areia = grupo("areia", 220, .022, .0022), argila = grupo("argila", 300, .034, .0014);
   const rel = K.rotulo("", 0, 0, 0);
-  const r1 = K.rotulo("pedras (assentam em segundos)", .07, .015, 0), r2 = K.rotulo("areia (minutos)", .07, .03, 0), r3 = K.rotulo("argila (horas a dias)", .07, .045, 0), r4 = K.rotulo("água clarificada", .07, .2, 0);
+  const r1 = K.rotulo("pedras (assentam em segundos)", .08, .012, 0), r2 = K.rotulo("areia (minutos)", -.08, .04, 0), r3 = K.rotulo("argila (horas a dias)", .08, .075, 0), r4 = K.rotulo("água clarificada", .07, .2, 0);
   const cai = (l, k) => l.mover((i, p) => ({ pos: new V3(p.pos.x, lerp(p.pos.y, p.y, ease(Math.min(1, k * (1 + i % 3 * .1)))), p.pos.z) }));
   return { titulo: "Sedimentação fracionada: pedras, areia e argila", passos: [
     ["Agitar a mistura com água na proveta", "Todas as partículas ficam espalhadas pela água: a mistura fica turva.", 2, k => { pv.camadas([[0, .25, "#b08a63", .6]]); [pedras, areia, argila].forEach(l => l.mover((i, p) => ({ pos: p.pos }))); [r1, r2, r3, r4].forEach(r => r.visible = false); }],
@@ -324,20 +346,32 @@ C.vacuo = K => {
 };
 
 C.centrifugacao = (K, sangue = false) => {
-  mesa(K); const cen = K.peca("centrifuga", 0, 0, 0), T = K.tam(cen), est = K.peca("estante", -.28, 0, .02);
-  const rotor = new THREE.Group(); const disco = new THREE.Mesh(new THREE.CylinderGeometry(T.x * .32, T.x * .32, .012, 40), new THREE.MeshStandardMaterial({ color: 0x9aa3ab, metalness: .8, roughness: .3 })); rotor.add(disco); rotor.position.y = T.y + .01; K.add(rotor);
-  const tubos = [0, 1].map(i => { const t = K.vaso("tubo", 0, 0, 0); t.userData.i = i; return t; });
+  /* centrífuga do LABQUIM: os tubos entram nos furos do rotor (ângulo fixo), que gira à vista sob a tampa de vidro */
+  mesa(K); const cen = K.peca("centrifuga", 0, 0, 0, { op: { leitura: "3000" } }), T = K.tam(cen), est = K.peca("estante", -.28, 0, .02);
+  let rotor = null; cen.traverse(o => { if (!rotor && o.isGroup && o.children.length >= 11 && Math.abs(o.position.y - .18) < .002 && Math.abs(o.position.z + .035) < .002) rotor = o; });
+  if (!rotor) { rotor = new THREE.Group(); rotor.position.y = T.y - .02; K.add(rotor); }
+  /* a cúpula de vidro esconde os tubos atrás dela: nesta cena ela fica oculta para mostrar o rotor */
+  const tampaVidro = new THREE.MeshPhysicalMaterial({ color: 0xe4edf2, transparent: true, opacity: .16, roughness: .05, metalness: 0, depthWrite: false, side: THREE.DoubleSide });
+  cen.traverse(o => { if (o.isMesh && o.geometry && o.geometry.type === "LatheGeometry" && o.material && (o.material.transparent || o.material.transmission > 0) && o.position.y > .17) { o.material = tampaVidro; o.visible = false; } });
+  const R = .07, INC = .75, ESC = .65, FUNDO = -.004, ANG = [0, Math.PI];   // dois tubos em furos opostos
+  const furos = ANG.map(a => { const h = new THREE.Group(); h.rotation.y = -a; rotor.add(h); return h; });
+  const borrao = new THREE.Mesh(new THREE.RingGeometry(.03, .09, 48), new THREE.MeshBasicMaterial({ color: 0xc9d2da, transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide }));
+  borrao.rotation.x = -Math.PI / 2; borrao.position.y = .03; rotor.add(borrao);
+  const tubos = [0, 1].map(i => K.vaso("tubo", 0, 0, 0));
   const camT = (t, f) => { if (sangue) t.camadas(f < .02 ? [[0, .1, "#8c1c24", .95]] : [[0, .1 * (.44 + .56 * (1 - f)), "#8c1c24", .95], [.1 * (.44 + .56 * (1 - f)), .1 * (.45 + .56 * (1 - f)) + .001 * f * 5, "#f4efe4", .95], [.1 * (.45 + .56 * (1 - f)), .1, "#e9c349", .85 * f + .1]]);
     else t.camadas(f < .02 ? [[0, .1, "#b18a62", .7]] : [[0, .012 * f, "#8a5a32", .98], [.012 * f, .1, f > .9 ? "#d6ebf5" : "#b18a62", .7 - .3 * f]]); };
-  const posEst = i => new V3(-.28 - .09 + i * .072, .012, .02), posRot = i => new V3((i ? 1 : -1) * T.x * .22, T.y - .02, 0);
+  const posEst = i => new V3(-.28 - .09 + i * .072, .012, .02), posFim = i => new V3((i ? 1 : -1) * .05 + .12, 0, .1);
+  const soltar = t => { if (t.parent !== K.g) K.g.attach(t); t.rotation.set(0, 0, 0); };
+  const encaixar = (t, i) => { if (t.parent !== furos[i]) furos[i].add(t); t.position.set(R, FUNDO, 0); t.rotation.set(0, 0, INC); t.scale.setScalar(ESC); };
+  const sobreFuro = i => { rotor.rotation.y = 0; rotor.updateWorldMatrix(true, true); const p = furos[i].localToWorld(new V3(R, 0, 0)); return K.g.worldToLocal(p).add(new V3(0, .1, 0)); };
   const rl = sangue ? [K.rotulo("plasma (≈55%)", .12, T.y + .16, 0), K.rotulo("leucócitos e plaquetas (camada fina)", .14, T.y + .12, 0), K.rotulo("hemácias (≈44%): mais densas, no fundo", .14, T.y + .08, 0)] : [K.rotulo("líquido clarificado", .1, T.y + .14, 0), K.rotulo("argila compactada no fundo", .1, T.y + .08, 0)];
-  const rpm = K.rotulo(sangue ? "3000 rpm · 10 min" : "3000 rpm", 0, T.y + .1, 0);
-  K.anims.push(t => { if (K.S.gira) rotor.rotation.y = t * 40; });
+  const rpm = K.rotulo("3000 rpm · 5 min", 0, T.y + .12, 0), girando = K.rotulo("↻ o rotor gira e empurra o mais denso para o fundo do tubo", 0, T.y + .17, 0);
+  const VOLTAS = 14, sCurva = k => k * k * k * (k * (6 * k - 15) + 10);   // acelera, mantém e freia: termina parado no ângulo inicial
   return { titulo: sangue ? "Centrifugação do sangue" : "Centrifugação: água e argila", passos: [
-    [sangue ? "Colher o sangue em tubo com anticoagulante" : "Colocar a suspensão nos tubos", sangue ? "Sem anticoagulante o sangue coagula. Com ele, as células ficam suspensas no plasma: é uma mistura heterogênea que parece homogênea." : "A argila é tão fina que demoraria horas ou dias para sedimentar sozinha.", 2.5, k => { K.S.gira = false; rpm.visible = false; rl.forEach(r => r.visible = false); tubos.forEach((t, i) => { t.position.copy(posEst(i)); t.visible = true; camT(t, 0); }); }],
-    ["Equilibrar: tubos iguais em posições opostas", "A centrífuga gira muito rápido. Massas iguais em lados opostos evitam vibração e acidentes.", 3, k => { tubos.forEach((t, i) => { const u = ease(seg(k, i * .3, .5 + i * .3)); t.position.copy(posEst(i).lerp(posRot(i).add(new V3(0, .12, 0)), u)); if (u > .95) t.position.copy(posRot(i)); }); }],
-    ["Tampar e centrifugar", "Girando, cada partícula sente uma aceleração centenas a milhares de vezes maior que a gravidade: as mais densas vão rapidamente para o fundo do tubo.", 5, k => { K.S.gira = k < .95; rpm.visible = true; tubos.forEach((t, i) => { t.visible = false; camT(t, ease(k)); }); }],
-    ["Retirar os tubos: as fases estão separadas", sangue ? "Resultado: plasma amarelado em cima, uma camada fina de leucócitos e plaquetas, e as hemácias no fundo. O hematócrito é a porcentagem de hemácias." : "Resultado: o sólido compactado no fundo e o líquido limpo em cima, que pode ser retirado com a pipeta.", 3, k => { K.S.gira = false; rpm.visible = false; tubos.forEach((t, i) => { t.visible = true; camT(t, 1); t.position.copy(posRot(i).lerp(new V3((i ? 1 : -1) * .05 + .12, 0, .1), ease(k))); }); rl.forEach(r => r.visible = k > .6); }]
+    [sangue ? "Colher o sangue em tubo com anticoagulante" : "Colocar a suspensão nos tubos", sangue ? "Sem anticoagulante o sangue coagula. Com ele, as células ficam suspensas no plasma: é uma mistura heterogênea que parece homogênea." : "A argila é tão fina que demoraria horas ou dias para sedimentar sozinha.", 2.5, k => { rotor.rotation.y = 0; borrao.material.opacity = 0; rpm.visible = girando.visible = false; rl.forEach(r => r.visible = false); tubos.forEach((t, i) => { soltar(t); t.position.copy(posEst(i)); t.scale.setScalar(1); t.visible = true; camT(t, 0); }); }],
+    ["Equilibrar: tubos iguais em furos opostos do rotor", "A centrífuga gira muito rápido. Massas iguais em lados opostos evitam vibração e acidentes. O rotor de ângulo fixo segura os tubos inclinados.", 3.5, k => { tubos.forEach((t, i) => { const u = ease(seg(k, i * .3, .55 + i * .3)); if (u > .97) { encaixar(t, i); return; } soltar(t); const acima = sobreFuro(i); t.position.copy(posEst(i).lerp(acima, u)); t.scale.setScalar(1 - (1 - ESC) * u); }); }],
+    ["Fechar a tampa e centrifugar", "Girando, cada partícula sente uma aceleração centenas de vezes maior que a gravidade: as mais densas vão rapidamente para o fundo do tubo, que fica do lado de fora do rotor. (Aqui a tampa some só para você ver o rotor; na vida real ela fica fechada e nunca se abre com o rotor girando.)", 6, k => { tubos.forEach((t, i) => { encaixar(t, i); camT(t, ease(seg(k, .1, .85))); }); const v = sCurva(k); rotor.rotation.y = v * VOLTAS * 2 * Math.PI; const vel = 30 * k * k * (1 - k) * (1 - k); borrao.material.opacity = Math.min(.55, vel * .4); rpm.visible = girando.visible = k > .05 && k < .97; }],
+    ["Abrir e retirar os tubos: as fases estão separadas", sangue ? "Resultado: plasma amarelado em cima, uma camada fina de leucócitos e plaquetas, e as hemácias no fundo. O hematócrito é a porcentagem de hemácias." : "Resultado: o sólido compactado no fundo e o líquido limpo em cima, que pode ser retirado com a pipeta.", 3, k => { rotor.rotation.y = 0; borrao.material.opacity = 0; rpm.visible = girando.visible = false; tubos.forEach((t, i) => { camT(t, 1); const u = ease(k); if (u < .02) { encaixar(t, i); return; } soltar(t); t.position.copy(sobreFuro(i).lerp(posFim(i), u)); t.scale.setScalar(ESC + (1 - ESC) * u); }); rl.forEach(r => r.visible = k > .6); }]
   ] };
 };
 

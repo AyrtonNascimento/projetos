@@ -1,6 +1,7 @@
 /* SeparaLab 360° · Central Matéria e suas transformações (seção 33) */
 import { $, $$, esc, t, fmt, embaralhar, pontuar, registrar, aviso, botaoOuvir, reduzMov } from "./util.js";
-import { miniaturas, abrirGrande } from "./materia3d.js?v=2";
+import { miniaturas, abrirGrande } from "./materia3d.js?v=3";
+import { FQ, CENAS_FQ, quadroParticulas } from "./fenomenos3d.js?v=1";
 
 const CONCEITOS = [
   ["🌍", "Matéria", { fund: "Tudo o que tem massa e ocupa lugar no espaço: ar, água, você.", medio: "Tudo o que tem massa e ocupa espaço (tem volume). Luz, calor e som não são matéria: são formas de energia." }, "O ar de um balão de festa é matéria: tem massa e ocupa espaço."],
@@ -21,17 +22,8 @@ const CONCEITOS = [
   ["↩️", "Reversível × irreversível", { fund: "Algumas mudanças podem ser desfeitas (gelo ↔ água); outras não (ovo frito).", medio: "Muitas transformações físicas são facilmente revertidas; muitas químicas, não. Mas há exceções: a eletrólise reverte a formação da água; o vidro quebrado não volta sozinho." }, "Derreter manteiga (reversível) × assar pão (irreversível)."],
   ["⚖️", "Conservação da massa", { fund: "Num recipiente fechado, a massa total não muda numa transformação.", medio: "Lei de Lavoisier (1785): num sistema fechado, a massa dos reagentes é igual à dos produtos. Em sistema aberto, gases escapam e a balança “engana”." }, "Teste com vinagre e bicarbonato abaixo."]
 ];
-const FENOMENOS = [
-  ["Gelo derretendo", "f", "Mudança de estado: continua sendo água."], ["Papel queimando", "q", "Combustão: formam-se CO₂, água e cinzas."],
-  ["Prego enferrujando", "q", "O ferro reage com O₂ e água formando óxido de ferro."], ["Açúcar dissolvendo no café", "f", "Dissolução: a sacarose continua sacarose; evaporando, ela volta."],
-  ["Leite azedando", "q", "Bactérias transformam a lactose em ácido lático."], ["Água fervendo", "f", "Vaporização: o vapor é água. As bolhas são de vapor, não de gás novo."],
-  ["Comprimido efervescente na água", "q", "O bicarbonato reage com o ácido e libera CO₂ (gás novo)."], ["Sal e areia separados por dissolução e filtração", "f", "Separar misturas é sempre um processo físico."],
-  ["Bolo assando", "q", "Proteínas e açúcares se transformam (reação de Maillard), e o fermento libera CO₂."], ["Naftalina sumindo no armário", "f", "Sublimação: sólido → gás, mesma substância."],
-  ["Fogos de artifício", "q", "Combustão com emissão de luz e calor."], ["Vidro quebrando", "f", "Muda a forma, não a composição. É físico, embora não seja reversível na prática."],
-  ["Fotossíntese", "q", "CO₂ + H₂O → glicose + O₂, com energia luminosa."], ["Ferro + enxofre aquecidos formando FeS", "q", "Nova substância: o ímã já não separa o ferro."]
-];
 
-export function montar(el){
+export function montar(el, [fq] = []){
   el.innerHTML = `<h1>🌍 Matéria e suas transformações</h1>
   <p class="lead">${t({ fund: "Comece aqui: o que é matéria, como as partículas se organizam e como saber se uma transformação é física ou química.", medio: "Base conceitual para os processos de separação: matéria, propriedades, estados físicos, fenômenos físicos e químicos e conservação da massa." })}</p>
   <div class="grade" id="mtC"></div>
@@ -39,7 +31,7 @@ export function montar(el){
     <p class="dica">Mude a temperatura da água e observe a organização e a agitação das partículas (modelo de partículas, fora de escala).</p>
     <label class="campo">Temperatura: <b id="mtTv">25 °C</b><input type="range" id="mtT" min="-30" max="130" value="25"></label>
     <div class="duas"><canvas id="mtCv" width="420" height="260" style="width:100%;max-width:420px;background:#0e2230;border-radius:12px" role="img"></canvas><div id="mtDesc" aria-live="polite"></div></div></section>
-  <section class="painel"><h2 style="margin-top:0">🔬 Físico ou químico?</h2><p class="dica">Classifique cada transformação. Conta para o painel.</p><div id="mtQ"></div></section>
+  <section class="painel"><h2 style="margin-top:0">🔬 Físico ou químico?</h2><p class="dica">Observe o material na cena 3D (antes → depois) e classifique. Depois da resposta, veja as partículas. Conta para o painel.</p><div id="mtQ"></div></section>
   <section class="painel"><h2 style="margin-top:0">⚖️ Conservação da massa (Lavoisier)</h2>
     <p>Vinagre (50,00 g) + bicarbonato de sódio (2,00 g) reagem e liberam gás carbônico. Escolha o sistema e misture:</p>
     <div class="linha"><button type="button" class="bt" data-sis="aberto">Frasco aberto</button><button type="button" class="bt" data-sis="fechado">Frasco fechado com balão</button></div>
@@ -75,14 +67,27 @@ export function montar(el){
   $("#mtT", el).oninput = e => { T = +e.target.value; if (Math.abs(T) <= 1) T = 0; if (Math.abs(T - 100) <= 1) T = 100; desc(); if (reduzMov()) desenhar(); };
   desc(); desenhar();
   // físico ou químico
-  const lista = embaralhar(FENOMENOS).slice(0, 10); let k = 0, ac = 0;
-  const prox = () => { const box = $("#mtQ", el);
+  const primeira = FQ.find(x => x.id === fq), lista = (primeira ? [primeira, ...embaralhar(FQ.filter(x => x !== primeira))] : embaralhar(FQ)).slice(0, 10);
+  let k = 0, ac = 0, mq = null, vez = 0;
+  const pararQ = () => { if (mq) { mq.parar(); mq = null; } };
+  const prox = () => { const box = $("#mtQ", el), minha = ++vez; pararQ();
     if (k >= lista.length) { aviso(box, "ok", `Você acertou ${ac} de ${lista.length}. <button type="button" class="bt mini" id="mtDe">Jogar de novo</button>`); pontuar("fenomenos", ac * 3, lista.length * 3); $("#mtDe", el).onclick = () => { k = 0; ac = 0; prox(); }; return; }
-    const [n, cert, exp] = lista[k];
-    box.innerHTML = `<p><b>${k + 1}/${lista.length}.</b> ${esc(n)}</p><div class="linha"><button type="button" class="bt" data-r="f">💧 Físico</button><button type="button" class="bt" data-r="q">⚗️ Químico</button></div><div class="fb" aria-live="polite"></div>`;
-    $$("[data-r]", box).forEach(b => b.onclick = () => { const ok = b.dataset.r === cert; ac += ok; registrar("reconstrucao", ok, "pratica", "fenomeno"); $$("[data-r]", box).forEach(x => x.disabled = true);
-      aviso($(".fb", box), ok ? "ok" : "erro", `${ok ? "✅" : "❌"} ${cert === "f" ? "Físico" : "Químico"}: ${esc(exp)} <button type="button" class="bt mini" id="mtPx">Próximo</button>`); $("#mtPx", el).onclick = () => { k++; prox(); }; }); };
+    const it = lista[k];
+    box.innerHTML = `<div class="fq-card"><div class="fq-cena"><div class="fq-ph">⏳ Montando a cena 3D…</div><button type="button" class="bt mini fq-zoom" hidden>🔍 Girar em 3D</button></div>
+      <div class="fq-info"><p class="fq-n"><b>${k + 1}/${lista.length}.</b> ${esc(it.n)}</p><p class="fq-ve">👀 ${esc(it.ve)}</p>
+        <p class="dica">Pista: veja se aparece alguma <b>substância nova</b> (gás, cor, cheiro, luz) ou se só muda a forma ou o estado físico.</p>
+        <div class="linha"><button type="button" class="bt" data-r="f">💧 Físico</button><button type="button" class="bt" data-r="q">⚗️ Químico</button>${botaoOuvir(it.n + ". " + it.ve)}</div>
+        <div class="fb" aria-live="polite"></div></div></div>`;
+    miniaturas([{ nome: it.cena, el: $(".fq-ph", box), texto: `${it.n}. ${it.ve}` }], { mapa: CENAS_FQ, w: 440, h: 300, classe: "fq-cv", rotulo: "Cena 3D animada: " }).then(m => {
+      if (minha !== vez) { m && m.parar(); return; }
+      if (!m) { const ph = $(".fq-ph", box); if (ph) ph.textContent = "Este aparelho não mostra 3D. Leia a descrição ao lado."; return; }
+      mq = m; const z = $(".fq-zoom", box); z.hidden = false; const abre = () => abrirGrande(it.cena, it.n, it.ve, CENAS_FQ); z.onclick = abre; m.lista[0].cv.style.cursor = "zoom-in"; m.lista[0].cv.onclick = abre; });
+    $$("[data-r]", box).forEach(b => b.onclick = () => { const ok = b.dataset.r === it.r; ac += ok; registrar("reconstrucao", ok, "pratica", "fenomeno"); $$("[data-r]", box).forEach(x => { x.disabled = true; x.classList.toggle("certa", x.dataset.r === it.r); });
+      aviso($(".fb", box), ok ? "ok" : "erro", `${ok ? "✅" : "❌"} <b>${it.r === "f" ? "Físico" : "Químico"}.</b> ${esc(it.exp)}
+        <ul class="fq-ev">${it.ev.map(e => `<li>${esc(e)}</li>`).join("")}</ul>${it.discutir ? `<p class="dica">💬 Para discutir: ${esc(it.discutir)}</p>` : ""}
+        ${quadroParticulas(it)}<button type="button" class="bt mini" id="mtPx">Próximo</button>`); $("#mtPx", el).onclick = () => { k++; prox(); }; }); };
   prox();
+  if (primeira) setTimeout(() => $("#mtQ", el).closest("section").scrollIntoView({ block: "start" }), 300);
   // Lavoisier: NaHCO3 + CH3COOH → CH3COONa + H2O + CO2 ; 2,00 g de NaHCO3 → 1,05 g de CO2
   $$("[data-sis]", el).forEach(b => b.onclick = () => { const ab = b.dataset.sis === "aberto", m0 = 52.00 + (ab ? 0 : 3.50), co2 = 2.00 * 44.01 / 84.01;
     const fim = ab ? m0 - co2 : m0;
@@ -90,5 +95,5 @@ export function montar(el){
       <p class="feedback ${ab ? "info" : "ok"}">${ab ? `A balança marcou ${fmt(co2, 2)} g a menos: o CO₂ escapou para o ar. A massa <b>não</b> desapareceu, só saiu do sistema aberto.` : "Com o balão preso à boca do frasco, o CO₂ fica no sistema e a massa total se conserva (Lavoisier). O balão enche."}</p>
       <p class="dica">NaHCO₃ + CH₃COOH → CH₃COONa + H₂O + CO₂ · 2,00 g de bicarbonato liberam ${fmt(co2, 2)} g de CO₂. Pequeno empuxo do balão cheio desprezado.</p>`;
     registrar("reconstrucao", true, "pratica", "lavoisier"); });
-  return { desmontar(){ cancelAnimationFrame(raf); if (m3) m3.parar(); } };
+  return { desmontar(){ cancelAnimationFrame(raf); if (m3) m3.parar(); vez++; pararQ(); } };
 }
