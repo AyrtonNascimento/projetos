@@ -130,11 +130,11 @@ function moleculas(f, R, y0, y1){
 
 /* ---------- conteúdo de um recipiente cilíndrico a partir das regiões do desenho 2D ----------
    regs: regiões de desenho.js; L: geometria 2D; R, yb, Hin: raio interno, fundo e altura útil (m). */
-export function conteudo(base, regs, L, { R, yb, Hin, corFase, T = null, modo = "real" }){
+export function conteudo(base, regs, L, { R, yb, Hin, corFase, T = null, modo = "real", ferve = false }){
   const g = new THREE.Group(), anims = [], porFase = new Map();
   const Y = px => yb + (L.base - px) / L.bh * Hin;
   const add = (o, i) => { g.add(o); if (o.userData.anim) anims.push(o.userData.anim); o.traverse(x => { if (x.userData.anim && x !== o) anims.push(x.userData.anim); }); if (i >= 0) { if (!porFase.has(i)) porFase.set(i, []); porFase.get(i).push(o); o.traverse(x => x.userData.fase = i); } return o; };
-  let topo = yb;
+  let topo = yb, topoFerve = 0;
   const princ = f => { const ids = Object.keys(f.subs); return ids.find(id => SUBST[id].tipo === "solvente") || ids.find(id => SUBST[id].tipo !== "soluto") || ids[0]; };
   for (const r of regs) {
     const f = r.f, i = r.i ?? -1;
@@ -154,7 +154,7 @@ export function conteudo(base, regs, L, { R, yb, Hin, corFase, T = null, modo = 
       top.rotation.x = -Math.PI / 2; top.position.y = y1; top.userData.anim = t => { top.rotation.y = Math.sin(t * .8) * .02; top.position.y = y1 + Math.sin(t * 2.2) * .00015; }; add(top, i);
       if (r.emulsao) add(gotas(SUBST.oleo.cor, R * .95, y0, y1, 50), i);
       if (r.susp) r.susp.forEach(s => { const sid = Object.keys(s.subs)[0]; add(nuvem(sid, R * .95, y0, y1, Math.round(220 * (s.suspenso || .5)) + 20), s.__i ?? -1); });
-      const te = SUBST[id].te; if (T !== null && te != null && T >= te - .5) { add(bolhas(R * .95, y0, y1, 46), i); }
+      const te = SUBST[id].te; if (ferve || (T !== null && te != null && T >= te - .5)) { add(bolhas(R * .95, y0, y1, 46), i); topoFerve = Math.max(topoFerve, y1); }
       topo = Math.max(topo, y1); continue;
     }
     if (r.disperso) { const sid = Object.keys(f.subs)[0]; if (!f.micro) add(nuvem(sid, R * .95, y0, y1, 160, false), i); continue; }
@@ -177,6 +177,7 @@ export function conteudo(base, regs, L, { R, yb, Hin, corFase, T = null, modo = 
       else { const c = new THREE.Mesh(new THREE.CylinderGeometry(R * .99, R * .99, h, 40, 1, true), matLiquido(corFase(f), .07)); c.position.y = y0 + h / 2; add(c, i); }
     }
   }
+  if (topoFerve && modo !== "mol" && !regs.some(r => r.f && r.f.estado === "g")) { const v = vapor(R * .85, topoFerve, .07, 24, .8); g.add(v); anims.push(v.userData.anim); }
   return { g, anims, porFase };
 }
 
@@ -202,9 +203,10 @@ export async function bequer3D(el, { altura = 300, corFase, aoEscolher }){
   mesa.add(chapa, banho, bq, termo);
   const R = .0315 * ESC, Hin = .084 * ESC;
   let cont = null, R_ = null, L_ = null, regs_ = [], ctx_ = {}, modo = "real", dest = null, hora = 0, ultimo = performance.now();
-  const ybase = () => (ctx_.tend < 0 ? .004 : .034);
+  const gelado = () => ctx_.tend < 0 && (ctx_.T ?? 25) <= 25;
+  const ybase = () => (gelado() ? .004 : .034);
   function posicionar(){
-    const y = ybase(); chapa.visible = ctx_.tend >= 0; banho.visible = ctx_.tend < 0; bq.position.y = y; termo.position.y = y + .006;
+    const y = ybase(); chapa.visible = !gelado(); banho.visible = gelado(); bq.position.y = y; termo.position.y = y + .006;
     if (cont) cont.g.position.y = y;
     const T = ctx_.T ?? 25, f = Math.max(.02, Math.min(1, (T + 30) / 150)); col.scale.y = .15 * f; col.position.y = .004 + .075 * f;
     topoC.material.emissiveIntensity = ctx_.tend > 0 ? Math.min(1.4, .25 + Math.max(0, T - 20) / 90) : 0;
@@ -224,8 +226,8 @@ export async function bequer3D(el, { altura = 300, corFase, aoEscolher }){
     R_.fases.forEach((f, i) => f.__i = i);
     regs_.forEach(r => { if (r.susp) r.susp.forEach(s => s.__i = R_.fases.indexOf(s)); });
     const temLiq = R_.fases.some(f => f.estado === "l");
-    ctx_.ferve = ctx_.T != null && temLiq && R_.fases.some(f => f.estado === "l" && (() => { const id = Object.keys(f.subs).find(id => SUBST[id].tipo === "solvente"); return id && SUBST[id].te != null && ctx_.T >= SUBST[id].te - .5; })());
-    cont = conteudo(base, regs_, L_, { R, yb: .004 * ESC, Hin, corFase, T: ctx_.T, modo });
+    ctx_.ferve = ctx_.forcaFerver || ctx_.T != null && temLiq && R_.fases.some(f => f.estado === "l" && (() => { const id = Object.keys(f.subs).find(id => SUBST[id].tipo === "solvente"); return id && SUBST[id].te != null && ctx_.T >= SUBST[id].te - .5; })());
+    cont = conteudo(base, regs_, L_, { R, yb: .004 * ESC, Hin, corFase, T: ctx_.T, modo, ferve: !!ctx_.forcaFerver });
     mesa.add(cont.g); posicionar(); aplicarDestaque(); hudTxt();
   }
   function aplicarDestaque(){
