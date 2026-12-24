@@ -4,7 +4,7 @@
 import * as THREE from "three";
 import { esc, ler, reduzMov } from "./util.js";
 import { carregarLab, gravador } from "./bequer3d.js?v=5";
-import { kit, CENA_DE } from "./cenas3d.js?v=3";
+import { kit, CENA_DE } from "./cenas3d.js?v=4";
 
 const MOD = new URL("../../vidrariasequipamentos/", import.meta.url).href, V = "?v=20261220a";
 let rv = null; const carregarRV = () => rv || (rv = import(MOD + "js/rarv.js" + V));
@@ -12,6 +12,11 @@ function cssRV(){ if (document.getElementById("cssRarv")) return; const l = docu
 export const temCena = id => !!CENA_DE[id];
 /* o que há no recipiente quando a simulação começa (componentes e fases), mostrado na própria cena */
 const INICIO = {
+  sedimentacao: "água barrenta: água com areia e argila misturadas (mistura heterogênea)",
+  prensagem: "pedaços de cana: fibras sólidas encharcadas de caldo líquido",
+  cristalizacao: "sulfato de cobre sólido e água, ainda separados",
+  recristalizacao: "ácido benzoico impuro: com carvão (insolúvel) e um corante amarelo (solúvel)",
+  "destilacao-vacuo": "suco de fruta: água com açúcares e aromas dissolvidos (uma só fase)",
   catacao: "feijão misturado com pedrinhas e grãos estragados (sólidos de cor, forma e tamanho diferentes)",
   peneiracao: "areia misturada com pedras (dois sólidos de tamanhos diferentes)",
   ventilacao: "grãos com cascas e palha soltas (sólidos de densidades diferentes)",
@@ -46,6 +51,11 @@ const DEST_INICIO = { "destilacao-simples": "água com sal dissolvido: uma solu�
 
 /* materiais de cada cena, mostrados separados (como no dia a dia) antes de misturar: [objeto do MixBuilder, nome e estado] */
 const MATS = {
+  sedimentacao: [["areia", "areia (sólido, grãos maiores)"], ["argila", "argila (sólido, grãos muito finos)"], ["agua", "água (líquido)"]],
+  prensagem: [["cana", "pedaços de cana-de-açúcar (fibras com caldo)"]],
+  cristalizacao: [["cuso4", "sulfato de cobre (sólido azul)"], ["agua", "água (líquido)"]],
+  recristalizacao: [["benzoico", "ácido benzoico impuro (sólido)"], ["carvao", "impureza insolúvel: carvão em pó"], ["agua", "água (líquido)"]],
+  "destilacao-vacuo": [["agua", "água: a maior parte do suco"], ["acucar", "açúcares e aromas dissolvidos no suco"]],
   catacao: [["feijao", "feijão (sólido)"], ["pedras", "pedrinhas (sólido)"]],
   peneiracao: [["areia", "areia (sólido, grãos finos)"], ["pedras", "pedras (sólido, grãos grandes)"]],
   ventilacao: [["feijao", "grãos (sólido)"], ["casca", "cascas e palha (sólido leve)"]],
@@ -114,7 +124,7 @@ function instanciar(L, id, X, EMB = {}){
 export async function cena3D(el, id, { altura = 420, aoPasso } = {}){
   if (!CENA_DE[id]) { el.innerHTML = ""; return null; }
   el.innerHTML = `<p class="dica">Carregando a simulação 3D…</p>`;
-  const [L, dest, mix] = await Promise.all([carregarLab(), id.startsWith("destilacao") ? import("./destilacao.js?v=3") : Promise.resolve({}), import("./mix3d.js?v=2").catch(() => ({}))]).catch(() => [null]);
+  const [L, dest, mix] = await Promise.all([carregarLab(), id.startsWith("destilacao") ? import("./destilacao.js?v=3") : Promise.resolve({}), import("./mix3d.js?v=3").catch(() => ({}))]).catch(() => [null]);
   if (!L || !L.suporta3D()) { el.innerHTML = `<p class="nota">Este aparelho não exibe 3D (WebGL). Os passos do processo aparecem em texto logo abaixo.</p>`; return null; }
   const X = { PLANO: dest.PLANO }, EMB = (mix && mix.EMBALAGENS) || {};
   let I = instanciar(L, id, X, EMB); const { cena } = I, N = cena.passos.length;

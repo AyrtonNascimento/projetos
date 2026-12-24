@@ -393,15 +393,72 @@ export const FICHAS = {
     cond: Q("Onde fica o nível do solvente no início?", ["Abaixo da linha de partida", "Acima da linha", "Na linha", "Tanto faz"], 0, "Senão a amostra se dissolve no solvente do fundo."),
     res: Q("Um ponto subiu 3,0 cm e a frente do solvente, 6,0 cm. Qual é o Rf?", ["0,50", "2,0", "3,0", "0,30"], 0, "Rf = 3,0 ÷ 6,0 = 0,50 (sempre entre 0 e 1)."),
     mix: "agua:20,pigmento:1"
+  },
+  sedimentacao: {
+    conceito: { fund: "Deixar a mistura parada: o sólido mais pesado desce sozinho e se junta no fundo.", medio: "Num líquido em repouso, a gravidade faz as partículas sólidas mais densas que o líquido descerem e formarem o sedimento. Grãos maiores assentam primeiro; os muito finos demoram horas.", superior: "A velocidade terminal de queda segue a lei de Stokes, v = 2r²(ρp − ρf)g / 9η: cresce com o quadrado do raio e com a diferença de densidade. Partículas coloidais quase não sedimentam (movimento browniano), por isso se usam coagulantes ou centrifugação." },
+    usar: "Sólido insolúvel e mais denso que o líquido, em mistura heterogênea (água barrenta, suco com polpa).", naoUsar: "Soluções (o soluto dissolvido não sedimenta) e coloides estáveis, como o leite.",
+    exemplo: "A terra que assenta no fundo do balde de água barrenta; a borra do café no fundo da xícara.", pratica: "Água com um pouco de terra num copo transparente: observar a cada 5 minutos.",
+    lab: ["bequer", "proveta", "bastao", "pisseta", "oculos"], extra: ["cronômetro"],
+    passos: ["Colocar água e terra no béquer", "Agitar com o bastão até a mistura ficar uniforme", "Deixar em repouso, sem mexer", "Observar e anotar o tempo: primeiro a areia, depois a argila", "Identificar o sedimento e o sobrenadante"],
+    cuidados: ["Não mexer o recipiente durante o repouso", "A água sobrenadante não é potável só porque clareou"], erros: ["Confundir sedimentação (o sólido assentar) com decantação (retirar o líquido de cima)", "Achar que o sal dissolvido sedimenta"],
+    aplicacao: "Tanques de sedimentação das estações de tratamento de água e de esgoto; formação de rochas sedimentares.",
+    hip: Q("Na água barrenta em repouso, o que assenta primeiro?", ["A areia, de grãos maiores", "A argila, de grãos muito finos", "Os dois ao mesmo tempo", "Nada assenta"], 0, "A velocidade de queda cresce com o tamanho do grão: a areia chega ao fundo antes da argila."),
+    cond: Q("Para a sedimentação funcionar, o líquido deve ficar…", ["Em repouso", "Sendo agitado", "Fervendo", "Congelado"], 0, "A agitação mantém as partículas espalhadas; o repouso deixa a gravidade agir."),
+    res: Q("Como se chama o sólido acumulado no fundo?", ["Sedimento", "Filtrado", "Destilado", "Soluto"], 0, "O líquido de cima é o sobrenadante, que pode depois ser decantado."),
+    mix: "agua:200,areia:30,argila:15"
+  },
+  prensagem: {
+    conceito: { fund: "Apertar com força para tirar o líquido que está dentro de um sólido, como espremer uma laranja.", medio: "A pressão comprime o material sólido e força o líquido preso entre as fibras a sair por frestas ou por um tecido. O sólido que sobra é a torta ou o bagaço.", superior: "Separação mecânica sólido-líquido por expressão: o rendimento depende da pressão, do tempo, da umidade e da estrutura celular do material. Na extração de óleos, a prensagem a frio costuma ser seguida de extração com solvente para recuperar o óleo restante na torta." },
+    usar: "Líquido retido num sólido fibroso ou poroso (cana, frutas, sementes oleaginosas, uvas).", naoUsar: "Líquidos misturados entre si ou sólidos dissolvidos: a pressão não separa uma solução.",
+    exemplo: "Caldo de cana na moenda; espremer limão; azeite de oliva extraído a frio; vinho (prensagem das uvas).", pratica: "Espremer uma laranja num espremedor de mão, ou um pedaço de pano com polpa de fruta.",
+    lab: ["almofariz", "bequer", "funil-vidro", "bastao", "luvas"], extra: ["prensa de parafuso ou espremedor doméstico", "pano limpo (voal)"],
+    passos: ["Cortar o material em pedaços", "Colocar na prensa (ou envolver no pano)", "Aplicar pressão aos poucos", "Recolher o líquido no béquer", "Separar o sólido que sobrou (bagaço ou torta)"],
+    cuidados: ["Cuidado com os dedos no parafuso e nas lâminas", "Lavar as mãos e os utensílios: é alimento"], erros: ["Achar que o caldo obtido é uma substância pura (é uma mistura de água, açúcares e sais)", "Confundir prensagem com filtração: aqui o líquido sai de dentro do sólido"],
+    aplicacao: "Usinas de açúcar e etanol (moendas), produção de azeite e óleos vegetais, sucos, vinhos e queijos (retirada do soro).",
+    hip: Q("O caldo de cana obtido na prensa é…", ["Uma mistura de água, açúcares e sais", "Água pura", "Sacarose pura", "Uma substância simples"], 0, "A prensagem só separa o líquido das fibras; o caldo ainda pode ser filtrado e evaporado."),
+    cond: Q("O que acontece se a pressão aumentar?", ["Sai mais líquido, mas sempre sobra um pouco no bagaço", "Sai menos líquido", "O bagaço vira caldo", "Nada muda"], 0, "Por isso as usinas passam a cana por vários conjuntos de rolos."),
+    res: Q("Como se chama o sólido que sobra na prensagem da cana?", ["Bagaço", "Destilado", "Filtrado", "Sobrenadante"], 0, "O bagaço é queimado nas caldeiras das usinas para gerar energia.")
+  },
+  cristalizacao: {
+    conceito: { fund: "Fazer o sólido que estava dissolvido voltar a aparecer, em forma de cristais, esfriando a solução ou deixando a água evaporar.", medio: "Quando a solução tem mais soluto do que consegue manter dissolvido (fica supersaturada), o excesso sai na forma de cristais. Isso acontece ao resfriar (se a solubilidade cai com a temperatura) ou ao evaporar o solvente.", superior: "A cristalização tem duas etapas: nucleação (formação de núcleos estáveis) e crescimento. Supersaturação baixa e resfriamento lento favorecem poucos núcleos e cristais grandes; o cristal-semente elimina a nucleação espontânea. A rede cristalina tende a excluir impurezas, por isso o método também purifica." },
+    usar: "Recuperar um sólido dissolvido numa solução (sal, açúcar, sulfato de cobre) ou obter cristais grandes e puros.", naoUsar: "Separar dois líquidos ou sólidos insolúveis; quando o sólido se decompõe ao aquecer a solução.",
+    exemplo: "Açúcar cristal das usinas; o sal que cristaliza nas salinas; o mel que 'açucara' na geladeira.", pratica: "Cristal de açúcar (ou de pedra-ume) crescendo num barbante, em água quente bem concentrada.",
+    lab: ["bequer", "bastao", "termometro", "balanca", "espatula", "vidro-relogio", "luvas", "oculos"], extra: ["chapa de aquecimento", "lápis e linha de algodão"],
+    passos: ["Aquecer a água e dissolver o máximo de soluto, mexendo", "Desligar o aquecimento", "Pendurar o cristal-semente numa linha presa ao lápis", "Deixar esfriar devagar, coberto, sem mexer", "Retirar o cristal e secar no papel"],
+    cuidados: ["Sulfato de cobre é tóxico e irritante: só com professor, luvas e óculos; não descartar na pia", "Em casa, use açúcar ou pedra-ume"], erros: ["Achar que o cristal 'nasce' do nada: ele cresce porque a solução fica supersaturada", "Mexer ou esfriar rápido demais e obter só cristais pequenos"],
+    aplicacao: "Produção de açúcar, sal, medicamentos e fertilizantes; purificação de produtos na indústria química e farmacêutica.",
+    hip: Q("Por que os cristais aparecem quando a solução quente esfria?", ["A solubilidade diminui e o excesso de soluto sai da solução", "A água vira cristal", "O sal reage com o ar", "O vidro libera sal"], 0, "Com menos soluto cabendo dissolvido, a solução fica supersaturada e cristaliza."),
+    cond: Q("Para obter cristais grandes, o resfriamento deve ser…", ["Lento, sem agitação", "Rápido, no gelo", "Com agitação forte", "Não importa"], 0, "Resfriar devagar forma poucos núcleos, que crescem bastante."),
+    res: Q("A solução que sobra depois de tirar o cristal…", ["Continua com soluto dissolvido (é a solução-mãe)", "Vira água pura", "Fica sem nenhum soluto", "Vira um sólido"], 0, "Ela fica saturada na temperatura final: por isso continua azul."),
+    mix: "agua:100,cuso4:30"
+  },
+  recristalizacao: {
+    conceito: { fund: "Limpar um sólido: dissolver na água quente, tirar a sujeira e deixar o sólido voltar a se formar limpinho.", medio: "Dissolve-se o sólido impuro na menor quantidade possível de solvente quente. As impurezas insolúveis saem na filtração a quente; ao esfriar devagar, o sólido cristaliza e as impurezas solúveis, em pouca quantidade, ficam na solução (água-mãe).", superior: "O solvente ideal dissolve muito o composto a quente e pouco a frio, e dissolve bem as impurezas em qualquer temperatura. O rendimento nunca é 100% (parte fica na água-mãe). A pureza é verificada pelo ponto de fusão: impurezas o abaixam e alargam a faixa." },
+    usar: "Purificar um sólido cuja solubilidade aumenta muito com a temperatura (ácido benzoico, acetanilida, sais).", naoUsar: "Separar líquidos; sólidos que se decompõem ao aquecer; quando a impureza tem a mesma solubilidade do produto.",
+    exemplo: "Purificação de medicamentos (como o ácido acetilsalicílico) e do açúcar refinado.", pratica: null, virtual: true,
+    lab: ["erlenmeyer", "funil-vidro", "papel-filtro", "bequer", "bastao", "termometro", "funil-buchner", "kitassato", "luvas", "oculos"], extra: ["chapa de aquecimento", "banho de gelo"],
+    passos: ["Dissolver o sólido impuro no mínimo de água quente", "Filtrar a quente para retirar as impurezas insolúveis", "Deixar o filtrado esfriar devagar e depois no gelo", "Filtrar os cristais (de preferência a vácuo)", "Secar e medir o ponto de fusão"],
+    cuidados: ["Solução quente e vidraria quente: usar pinça e luvas térmicas", "Ácido benzoico irrita olhos e pele: atividade com supervisão no laboratório"], erros: ["Usar solvente demais: quase nada cristaliza", "Esfriar rápido e prender impurezas dentro dos cristais"],
+    aplicacao: "Indústria farmacêutica e química fina: etapa final de purificação de quase todo princípio ativo sólido.",
+    hip: Q("Por que dissolver no MÍNIMO de solvente quente?", ["Para que, ao esfriar, o máximo do sólido cristalize", "Para gastar menos energia apenas", "Para as impurezas cristalizarem", "Não faz diferença"], 0, "Com solvente demais, a solução fria ainda dissolve boa parte do produto."),
+    cond: Q("Por que a filtração é feita a quente?", ["Para o produto não cristalizar no funil junto com as impurezas", "Para secar o papel", "Para evaporar a água", "Para esterilizar"], 0, "Esfriando no funil, o produto cristalizaria e ficaria retido com o carvão."),
+    res: Q("Onde fica o corante amarelo (impureza solúvel) no final?", ["Dissolvido na água-mãe", "Dentro dos cristais", "No papel de filtro", "Evapora"], 0, "Em pouca quantidade, ele não satura a solução e continua dissolvido.")
+  },
+  "destilacao-vacuo": {
+    conceito: { fund: "Destilar com menos ar dentro do aparelho: assim o líquido ferve numa temperatura mais baixa e nada queima.", medio: "Um líquido ferve quando a pressão do seu vapor iguala a pressão sobre ele. Baixando a pressão com uma bomba de vácuo, a ebulição acontece em temperatura menor: a água, a cerca de 0,2 atm, ferve perto de 60 °C.", superior: "A relação entre pressão de vapor e temperatura segue a equação de Clausius-Clapeyron. A destilação a pressão reduzida evita decomposição térmica de compostos com ponto de ebulição alto (acima de cerca de 150 °C) ou sensíveis ao calor. Exige vidraria resistente a vácuo e agitação (ou capilar) para evitar ebulição tumultuosa." },
+    usar: "Componentes que se decompõem perto do seu ponto de ebulição normal ou que fervem a temperaturas muito altas (vitaminas, aromas, resíduo do petróleo).", naoUsar: "Líquidos voláteis comuns que destilam bem à pressão ambiente; quando não há vidraria adequada para vácuo.",
+    exemplo: "Concentrar suco e leite (leite condensado e em pó); o resíduo da torre de petróleo é destilado a vácuo para dar óleos lubrificantes.", pratica: null, virtual: true,
+    lab: ["balao-fundo-redondo", "manta", "condensador", "termometro", "erlenmeyer", "suporte", "garra", "agitador", "barra-magnetica", "oculos", "luvas"], extra: ["bomba de vácuo", "adaptador de vácuo e mangueira grossa", "manômetro"],
+    passos: ["Conferir que a vidraria não tem trincas e é própria para vácuo", "Montar com agitação magnética e vedar as juntas", "Ligar a água do condensador e depois a bomba", "Aquecer devagar e anotar pressão e temperatura", "No fim: desligar o aquecimento, esfriar, deixar o ar entrar e só então desligar a bomba"],
+    cuidados: ["Risco de implosão do vidro: óculos e tela de proteção; só no laboratório com supervisão", "Nunca usar erlenmeyer comum de paredes finas em vácuo"], erros: ["Achar que o vácuo 'puxa' o líquido: ele só reduz a pressão e baixa a temperatura de ebulição", "Desligar a bomba antes de quebrar o vácuo e fazer a água da linha voltar para o sistema"],
+    aplicacao: "Refino de petróleo (lubrificantes), indústria de alimentos (sucos concentrados, leite em pó), óleos essenciais e fármacos.",
+    hip: Q("O que acontece com a temperatura de ebulição da água quando a pressão diminui?", ["Diminui", "Aumenta", "Não muda", "A água não ferve mais"], 0, "Com menos pressão sobre o líquido, basta menos energia para o vapor escapar."),
+    cond: Q("Por que se usa agitação magnética em vez de pedras de ebulição no vácuo?", ["As pedras perdem o ar dos poros e deixam de funcionar", "Para misturar o suco", "Para aquecer mais rápido", "Para fazer espuma"], 0, "Sem núcleos de bolhas, o líquido superaquece e ferve de repente (tumulto)."),
+    res: Q("Por que o suco concentrado a vácuo fica com mais sabor?", ["Porque foi aquecido a temperatura menor e os aromas não se degradaram", "Porque recebeu açúcar", "Porque o vácuo adiciona aroma", "Porque ferveu a 100 °C"], 0, "Menos calor preserva vitaminas e compostos de aroma.")
   }
 };
 /* fichas curtas para os processos fora do Tópico 5 (sem etapas completas) */
 export const CURTAS = {
-  sedimentacao: "Deposição de partículas sólidas pela gravidade num líquido em repouso. É o fenômeno que antecede a decantação.",
-  prensagem: "Aplicação de pressão para separar um líquido de um sólido (ex.: extração do suco da cana e do óleo de sementes).",
-  cristalizacao: "Formação de cristais a partir de uma solução supersaturada, por resfriamento ou evaporação do solvente.",
-  recristalizacao: "Purificação de um sólido: dissolve-se a quente no mínimo de solvente, filtra-se e resfria-se devagar; as impurezas ficam na solução.",
-  "destilacao-vacuo": "Destilação a pressão reduzida: os líquidos fervem em temperaturas menores, o que evita a decomposição (ex.: resíduo do petróleo, vitaminas).",
   "destilacao-arraste": "O vapor de água arrasta compostos voláteis imiscíveis em água abaixo de 100 °C (ex.: óleos essenciais de capim-santo, eucalipto e laranja).",
   "extracao-ll": "O soluto passa de um solvente para outro, imiscível, em que é mais solúvel (coeficiente de partição). Usa o funil de separação.",
   "extracao-sl": "Um solvente retira componentes solúveis de um sólido (ex.: fazer café ou chá).",
