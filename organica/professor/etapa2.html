@@ -1,0 +1,442 @@
+<!-- OrganiLab 3D · Caderno do Professor · Etapa 2. Aberto pela aba "🎓 Professor" do editar.html (professor-aba.js). -->
+<h2>🎨 Etapa 2 · O visor e as quatro representações</h2>
+<p style="font-weight:700;color:var(--pf-mut)">A mesma lista de átomos vista de quatro jeitos (esferas e varetas, bastões, espacial e superfície), com rótulos, ângulos do átomo tocado e o destaque das funções orgânicas. Tudo isso vem de um só arquivo: <code>js/visor.js</code>.</p>
+<nav class="pf-sum" aria-label="Partes desta etapa"></nav>
+
+<h3 id="e2-abertura">1. Para começar</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>🎯 Ao final você vai saber</b><ul>
+    <li>explicar o que cada uma das <b>quatro representações</b> mostra e esconde;</li>
+    <li>dizer como o visor descobre em que átomo o dedo tocou e como desenha os <b>ângulos</b> em volta dele;</li>
+    <li>explicar a <b>superfície molecular</b> como o lugar onde um “campo” vale zero;</li>
+    <li>mostrar como os <b>rótulos</b> e o <b>destaque das funções</b> são desenhados sobre o 3D.</li></ul></div>
+  <div class="pf-box"><b>⏱️ Tempo</b><p>Uns <b>50 minutos</b> para estudar sozinho.</p><p>Na formação, use o roteiro de <b>2 horas</b> do item 8.</p></div>
+  <div class="pf-box"><b>🧰 Você vai precisar</b><ul>
+    <li>ter feito a <b>Etapa 1</b> (de onde vêm os átomos e as posições);</li>
+    <li>computador ou celular com navegador atualizado;</li>
+    <li>opcional: um kit de modelos moleculares, para comparar as representações.</li></ul></div>
+</div>
+<div class="pf-alerta"><b>Um visor emprestado e melhorado.</b> O OrganiLab não começou o 3D do zero: o seu visor <b>herda</b> do visor do GeoMol Quest (<code>geometriamolecular/js/visor3d.js</code>) a câmera, o girar com o dedo, o teclado e a exportação para RA (GLB, USDZ) e impressão 3D (STL). Ele troca só o desenho da molécula: os quatro estilos, os rótulos, os ângulos e o destaque das funções. Por isso, quando o visor do GeoMol muda, é preciso testar o OrganiLab também.</div>
+
+<h3 id="e2-ideia">2. A ideia central: um modelo, quatro óculos</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>🔭 Quatro representações</b><p><b>Esferas e varetas</b> mostram átomos e ligações (bom para contar e ver ângulos). <b>Bastões</b> escondem os átomos e realçam o esqueleto. <b>Espacial</b> usa o raio de van der Waals: mostra o espaço que a molécula ocupa e esconde as ligações. <b>Superfície</b> é a “pele” da molécula, colorida pelo átomo mais próximo.</p></div>
+  <div class="pf-box"><b>👆 Tocar e medir</b><p>Ao tocar, um raio sai da câmera, passa pelo ponto do dedo e o visor procura a primeira esfera que ele atravessa (o <b>Raycaster</b>). O átomo tocado ganha uma casca verde e até três <b>arcos</b> com o ângulo entre os vizinhos: cerca de 109,5° num carbono saturado e 120° num carbono de dupla.</p></div>
+  <div class="pf-box"><b>🏷️ Etiquetas que sempre olham para você</b><p>Os símbolos dos átomos e os nomes das funções são textos desenhados num canvas 2D e colados num <b>Sprite</b>, uma figura plana que fica sempre de frente para a câmera e por cima de tudo. O destaque de uma função é uma esfera translúcida em cada átomo do grupo, na cor da família (oxigenadas em vermelho, nitrogenadas em azul).</p></div>
+</div>
+<figure class="pf-fig">
+  <svg viewBox="0 0 760 250" role="img" aria-label="Quatro quadros com a mesma molécula de acetona. Esferas e varetas: bolas médias ligadas por varetas, com a dupla C=O em duas varetas. Bastões: só o esqueleto em varetas grossas. Espacial: esferas grandes que se fundem. Superfície: uma pele contínua translúcida, vermelha perto do oxigênio. Embaixo, um dedo toca o carbono central e aparece o arco de 120 graus.">
+    <text x="20" y="24" font-size="14" font-weight="900" fill="#14213D">A mesma acetona, quatro representações</text>
+    <g>
+      <rect x="20" y="40" width="170" height="150" rx="12" fill="#fff" stroke="#9aa6c2" stroke-width="2"/>
+      <line x1="60" y1="140" x2="105" y2="115" stroke="#3c444b" stroke-width="5"/><line x1="105" y1="115" x2="150" y2="140" stroke="#3c444b" stroke-width="5"/>
+      <line x1="100" y1="113" x2="100" y2="76" stroke="#3c444b" stroke-width="3.5"/><line x1="110" y1="113" x2="110" y2="76" stroke="#d93a33" stroke-width="3.5"/>
+      <circle cx="60" cy="140" r="12" fill="#3c444b"/><circle cx="150" cy="140" r="12" fill="#3c444b"/><circle cx="105" cy="115" r="12" fill="#3c444b"/><circle cx="105" cy="70" r="11" fill="#d93a33"/>
+      <text x="30" y="180" font-size="11" font-weight="900" fill="#14213D">Esferas e varetas</text>
+    </g>
+    <g>
+      <rect x="205" y="40" width="170" height="150" rx="12" fill="#fff" stroke="#9aa6c2" stroke-width="2"/>
+      <path d="M245 140 L290 115 L335 140" stroke="#3c444b" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <line x1="284" y1="113" x2="284" y2="72" stroke="#3c444b" stroke-width="7" stroke-linecap="round"/><line x1="296" y1="113" x2="296" y2="72" stroke="#d93a33" stroke-width="7" stroke-linecap="round"/>
+      <text x="215" y="180" font-size="11" font-weight="900" fill="#14213D">Bastões</text>
+    </g>
+    <g>
+      <rect x="390" y="40" width="170" height="150" rx="12" fill="#fff" stroke="#9aa6c2" stroke-width="2"/>
+      <circle cx="430" cy="138" r="30" fill="#3c444b"/><circle cx="520" cy="138" r="30" fill="#3c444b"/><circle cx="475" cy="115" r="30" fill="#4b545c"/><circle cx="475" cy="72" r="27" fill="#d93a33"/>
+      <text x="400" y="180" font-size="11" font-weight="900" fill="#14213D">Espacial (van der Waals)</text>
+    </g>
+    <g>
+      <rect x="575" y="40" width="170" height="150" rx="12" fill="#fff" stroke="#9aa6c2" stroke-width="2"/>
+      <path d="M600 140 C600 110 630 100 645 90 C640 60 690 50 690 80 C705 95 725 110 722 140 C720 165 605 165 600 140 Z" fill="#8a949c" fill-opacity=".45" stroke="#5f6b7a" stroke-width="2"/>
+      <path d="M645 90 C640 60 690 50 690 80 C680 90 655 92 645 90 Z" fill="#d93a33" fill-opacity=".55"/>
+      <text x="585" y="180" font-size="11" font-weight="900" fill="#14213D">Superfície</text>
+    </g>
+    <g class="anel"><path d="M85 226 A22 22 0 0 1 125 226" fill="none" stroke="#0b6b4f" stroke-width="3"/></g>
+    <text x="132" y="230" font-size="12" font-weight="900" fill="#0b6b4f">120° (carbono da C═O)</text>
+    <text x="40" y="232" font-size="18">👆</text>
+    <text x="330" y="232" font-size="11" font-weight="800" fill="#5f6b7a">Mesmos dados, só muda o raio das esferas, a espessura das varetas e o que é desenhado.</text>
+  </svg>
+  <figcaption>Figura 1. Os quatro estilos do visor usam os mesmos átomos e as mesmas posições. Esferas e varetas e bastões mostram as ligações; espacial e superfície mostram o volume. Tocar num átomo mostra os ângulos em volta dele.</figcaption>
+</figure>
+<div class="pf-fala">Nenhuma representação é “a molécula de verdade”: cada uma é um par de óculos que realça uma coisa e esconde outra. Saber trocar de óculos é parte de aprender Química.</div>
+
+<h3 id="e2-mao">3. Mão na massa</h3>
+<p>Como na Etapa 1: <b>leia</b>, <b>▶ Rodar</b>, <b>mude algo</b> e rode de novo. Os dados são os do OrganiLab; as tabelas de cores e raios são as do <code>js/visor.js</code>.</p>
+
+<div class="pf-passo">
+  <h4><span>1</span>Tocar num átomo e medir os ângulos</h4>
+  <p>Ao soltar o dedo, o código confere se ele andou menos de 7 pixels (senão era um giro, não um toque). Então o <code>Raycaster</code> lança um raio da câmera pelo ponto tocado e devolve as esferas atravessadas, da mais próxima à mais distante; cada esfera guarda em <code>userData.atomo</code> o número do seu átomo. A função <code>angulosDe</code> pega os vizinhos do átomo, mede o ângulo entre cada par e não repete valores parecidos. Cada ângulo vira um <b>arco</b>: o vetor de um vizinho é girado aos poucos até o outro (<code>slerp</code>), e os 25 pontos viram uma linha.</p>
+  <div class="pf-play"><pre class="pf-cod">import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+// --- o palco ---
+const cena = new THREE.Scene(); cena.background = new THREE.Color("#eef3f0");
+const camera = new THREE.PerspectiveCamera(40, innerWidth / innerHeight, 0.1, 100); camera.position.set(0.6, 0.8, 9);
+const desenhista = new THREE.WebGLRenderer({ antialias: true }); desenhista.setSize(innerWidth, innerHeight);
+document.body.style.margin = "0"; document.body.appendChild(desenhista.domElement);
+cena.add(new THREE.HemisphereLight("#ffffff", "#667788", 1.6));
+const sol = new THREE.DirectionalLight("#ffffff", 2); sol.position.set(4, 6, 8); cena.add(sol);
+const controle = new OrbitControls(camera, desenhista.domElement);
+
+// === dados reais (dados/moleculas.json) e as tabelas do js/visor.js ===
+const MOLS = {"etanol":{"nome":"Etanol","formula":"C₂H₆O","at":[["C",-1.02,-0.13,0],["C",0.42,0.33,0],["O",1.28,-0.8,0],["H",-1.7,0.72,0],["H",-1.22,-0.75,-0.88],["H",-1.22,-0.75,0.88],["H",0.64,0.93,-0.89],["H",0.64,0.93,0.89],["H",2.19,-0.47,0]],"lig":[[0,1,1],[1,2,1],[0,3,1],[0,4,1],[0,5,1],[1,6,1],[1,7,1],[2,8,1]]},"acetona":{"nome":"Acetona","formula":"C₃H₆O","at":[["C",-1.28,0.17,0],["C",0,-0.62,0],["O",0,-1.85,0],["C",1.28,0.17,0],["H",-1.33,0.79,-0.9],["H",-1.33,0.79,0.9],["H",-2.14,-0.51,0],["H",1.33,0.79,-0.9],["H",1.33,0.79,0.9],["H",2.14,-0.51,0]],"lig":[[0,1,1],[1,2,2],[1,3,1],[0,4,1],[0,5,1],[0,6,1],[3,7,1],[3,8,1],[3,9,1]]},"acido-acetico":{"nome":"Ácido acético","formula":"C₂H₄O₂","at":[["C",-0.96,0.08,0],["C",0.48,-0.3,0],["O",0.93,-1.43,0],["O",1.3,0.77,0],["H",-1.57,-0.82,0],["H",-1.19,0.66,-0.9],["H",-1.19,0.66,0.9],["H",2.2,0.38,0]],"lig":[[0,1,1],[1,2,2],[1,3,1],[0,4,1],[0,5,1],[0,6,1],[3,7,1]]},"acetato-de-etila":{"nome":"Acetato de etila","formula":"C₄H₈O₂","at":[["C",2.45,0.4,0],["C",1.25,-0.5,0],["O",1.29,-1.72,0],["O",0.11,0.25,0],["C",-1.1,-0.52,0],["C",-2.27,0.45,0],["H",2.45,1.02,0.9],["H",3.35,-0.21,0],["H",2.45,1.02,-0.9],["H",-1.14,-1.14,-0.9],["H",-1.14,-1.14,0.9],["H",-2.24,1.1,0.88],["H",-2.24,1.1,-0.88],["H",-3.22,-0.1,0]],"lig":[[0,1,1],[1,2,2],[1,3,1],[3,4,1],[4,5,1],[0,6,1],[0,7,1],[0,8,1],[4,9,1],[4,10,1],[5,11,1],[5,12,1],[5,13,1]]}};
+const COR = { C: 0x3c444b, H: 0xe9edf0, O: 0xd93a33, N: 0x3566dd }, RAIO = { H: 0.24, C: 0.38, N: 0.37, O: 0.36 };
+const V = a =&gt; new THREE.Vector3(a[1], a[2], a[3]);
+
+// === RÓTULO: um texto desenhado num canvas 2D vira textura de um Sprite (sempre de frente para quem olha) ===
+function rotulo(texto, cor = "#1b2126", fundo = "rgba(255,255,255,.9)", tam = 0.3) {
+  const c = document.createElement("canvas"), g = c.getContext("2d"), f = "700 52px system-ui";
+  g.font = f; const w = Math.ceil(g.measureText(texto).width) + 34, h = 78; c.width = w; c.height = h;
+  g.fillStyle = fundo; g.beginPath(); g.roundRect(0, 0, w, h, 20); g.fill();
+  g.font = f; g.fillStyle = cor; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(texto, w / 2, h / 2 + 3);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthTest: false, transparent: true }));
+  s.scale.set(tam * w / h, tam, 1); s.renderOrder = 10; return s;
+}
+function vareta(a, b, r, cor) {
+  const d = b.clone().sub(a), c = new THREE.Mesh(new THREE.CylinderGeometry(r, r, d.length(), 14), new THREE.MeshStandardMaterial({ color: cor, roughness: 0.45 }));
+  c.position.copy(a).addScaledVector(d, 0.5); c.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()); return c;
+}
+
+// === ÂNGULOS em volta do átomo i (como angulosDe): cada par de vizinhos; valores parecidos aparecem uma vez só ===
+function angulosDe(m, i) {
+  const viz = m.lig.filter(l =&gt; l[0] === i || l[1] === i).map(l =&gt; (l[0] === i ? l[1] : l[0])), C = V(m.at[i]), out = [];
+  for (let a = 0; a &lt; viz.length; a++) for (let b = a + 1; b &lt; viz.length; b++) {
+    const grau = V(m.at[viz[a]]).sub(C).angleTo(V(m.at[viz[b]]).sub(C)) * 180 / Math.PI, par = [m.at[viz[a]][0], m.at[viz[b]][0]].sort().join("");
+    if (!out.some(o =&gt; o.par === par &amp;&amp; Math.abs(o.grau - grau) &lt; 2.5)) out.push({ i: viz[a], j: viz[b], par, grau });
+  }
+  return out.sort((x, y) =&gt; (x.par.match(/H/g) || []).length - (y.par.match(/H/g) || []).length).slice(0, 3);
+}
+
+let grupo = null, id = "acetona", sel = null;
+function desenhar() {
+  if (grupo) cena.remove(grupo);
+  grupo = new THREE.Group(); cena.add(grupo);
+  const m = MOLS[id];
+  m.at.forEach((a, i) =&gt; {
+    const bola = new THREE.Mesh(new THREE.SphereGeometry(RAIO[a[0]], 32, 22), new THREE.MeshStandardMaterial({ color: COR[a[0]], roughness: 0.45 }));
+    bola.position.copy(V(a)); bola.userData.atomo = i; grupo.add(bola);
+    if (a[0] !== "C" &amp;&amp; a[0] !== "H") { const s = rotulo(a[0]); s.position.copy(V(a)).add(new THREE.Vector3(0, RAIO[a[0]] + 0.25, 0)); grupo.add(s); }  // rótulos só nos heteroátomos
+  });
+  for (const [a, b] of m.lig) { const A = V(m.at[a]), B = V(m.at[b]), M = A.clone().add(B).multiplyScalar(0.5); grupo.add(vareta(A, M, 0.1, COR[m.at[a][0]]), vareta(M, B, 0.1, COR[m.at[b][0]])); }
+  if (sel === null) return;
+  // casca verde em volta do átomo tocado (BackSide: só a parte de trás aparece, como um contorno)
+  const casca = new THREE.Mesh(new THREE.SphereGeometry(RAIO[m.at[sel][0]] * 1.05 + 0.09, 32, 22), new THREE.MeshBasicMaterial({ color: 0x0b9c72, transparent: true, opacity: 0.55, side: THREE.BackSide }));
+  casca.position.copy(V(m.at[sel])); grupo.add(casca);
+  // um arco por ângulo: gira o vetor u até w aos pouquinhos (slerp) e liga os pontos
+  angulosDe(m, sel).forEach((a, n) =&gt; {
+    const C = V(m.at[sel]), u = V(m.at[a.i]).sub(C).normalize(), w = V(m.at[a.j]).sub(C).normalize(), r = 0.64 + n * 0.1, pts = [];
+    const q = new THREE.Quaternion().setFromUnitVectors(u, w), um = new THREE.Quaternion();
+    for (let t = 0; t &lt;= 24; t++) pts.push(u.clone().applyQuaternion(um.clone().slerp(q, t / 24)).multiplyScalar(r).add(C));
+    const L = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: 0x0b6b4f, depthTest: false })); L.renderOrder = 9; grupo.add(L);
+    const s = rotulo(a.grau.toFixed(0) + "°", "#fff", "#0b6b4f", 0.28); s.position.copy(pts[12].clone().sub(C).multiplyScalar(1 + 0.42 / r).add(C)); grupo.add(s);
+  });
+}
+
+// === TOCAR: só conta como toque se o dedo andou menos de 7 px (senão era um giro) ===
+const ray = new THREE.Raycaster(), p = new THREE.Vector2(); let ini = null;
+desenhista.domElement.addEventListener("pointerdown", e =&gt; { ini = [e.clientX, e.clientY]; });
+desenhista.domElement.addEventListener("pointerup", e =&gt; {
+  if (!ini || Math.hypot(e.clientX - ini[0], e.clientY - ini[1]) &gt; 7) return;
+  p.set((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
+  ray.setFromCamera(p, camera);
+  const h = ray.intersectObjects(grupo.children).find(x =&gt; x.object.userData.atomo !== undefined);
+  sel = h ? h.object.userData.atomo : null; desenhar(); legenda();
+});
+
+// === botões e legenda ===
+const topo = document.createElement("div"), info = document.createElement("div");
+topo.style.cssText = "position:fixed;top:6px;left:6px;right:6px;display:flex;flex-wrap:wrap;gap:4px";
+info.style.cssText = "position:fixed;left:8px;right:8px;bottom:8px;background:#fffd;border-radius:10px;padding:5px 8px;font:600 12px/1.4 system-ui";
+const est = "font:600 12px system-ui;padding:4px 8px;border-radius:999px;border:2px solid #0b6b4f;background:#fff;color:#0b6b4f";
+topo.innerHTML = Object.keys(MOLS).map(k =&gt; '&lt;button data-m="' + k + '" style="' + est + '"&gt;' + MOLS[k].nome + '&lt;/button&gt;').join("");
+document.body.append(topo, info);
+topo.onclick = e =&gt; { if (e.target.dataset.m) { id = e.target.dataset.m; sel = null; desenhar(); legenda(); } };
+const NOME = { C: "carbono", H: "hidrogênio", O: "oxigênio", N: "nitrogênio" };
+function legenda() {
+  const m = MOLS[id];
+  info.innerHTML = "&lt;b&gt;" + m.nome + "&lt;/b&gt; · " + (sel === null ? "toque num átomo para ver os ângulos em volta dele" :
+    NOME[m.at[sel][0]] + " nº " + (sel + 1) + ": " + angulosDe(m, sel).map(a =&gt; a.par + " " + a.grau.toFixed(1).replace(".", ",") + "°").join(" · "));
+}
+desenhar(); legenda();
+// para o exemplo começar mostrando algo: o carbono da carbonila da acetona já vem tocado
+sel = 1; desenhar(); legenda();
+desenhista.setAnimationLoop(() =&gt; { controle.update(); desenhista.render(cena, camera); });
+addEventListener("resize", () =&gt; { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); desenhista.setSize(innerWidth, innerHeight); });
+</pre></div>
+  <p><b>👀 O que observar:</b> o exemplo começa com o carbono da carbonila da acetona tocado: os ângulos ficam perto de 120° (geometria trigonal plana). Toque num carbono de CH₃: perto de 109,5° (tetraédrica). Toque no oxigênio do etanol: cerca de 107°, um pouco menos que o tetraédrico. Gire a molécula arrastando: o arrastar não troca o átomo tocado.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Troque <code>&gt; 7</code> por <code>&gt; 70</code> no toque. O que acontece quando você gira a molécula?</li>
+      <li>Por que <code>angulosDe</code> junta valores parecidos (diferença menor que 2,5°) num só?</li>
+      <li>No ácido acético, toque no oxigênio do OH e depois no carbono da carboxila. Compare os ângulos e explique pela geometria.</li>
+      <li>Por que a linha do arco usa <code>depthTest: false</code>?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Quase todo giro passa a contar como toque e troca o átomo selecionado ao soltar o dedo: irritante no celular. O limite pequeno separa o “tocar” do “arrastar”. (2) Num CH₃ há seis pares H─C─H e C─C─H quase iguais; mostrar todos encheria a tela de arcos. O visor mostra no máximo três, um de cada tipo, começando pelos que não têm H. (3) O carbono da carboxila tem dupla: cerca de 120° (trigonal). O oxigênio do OH tem dois pares de elétrons livres: ângulo perto de 104° a 105°, como na água: geometria angular. (4) Para o arco aparecer mesmo quando passa por trás de uma esfera: ele é uma informação, e não um objeto da molécula. Os rótulos usam o mesmo truque.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>2</span>A superfície: onde o campo vale zero</h4>
+  <p>Imagine medir, em cada ponto do espaço, “quão longe estou da borda das esferas de van der Waals”. A função <code>campo</code> faz isso de um jeito <b>suave</b>: soma uma exponencial por átomo e tira o logaritmo, o que funde as esferas vizinhas sem quinas. Dentro da molécula o campo é negativo; fora, positivo. A superfície é onde ele vale zero. O exemplo mostra um <b>corte</b> no plano z = 0: mede o campo numa grade de pontos (azuis dentro, cinzas fora) e, em cada quadradinho onde o sinal muda, liga os pontos de cruzamento.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: controles em cima, o "corte" da molécula no meio ---
+document.body.style.cssText = "margin:0;padding:6px 8px;font:600 12.5px/1.4 system-ui,sans-serif;color:#1b2126;background:#eef3f0";
+const topo = document.createElement("div"), tela = document.createElement("canvas"), info = document.createElement("div");
+document.body.append(topo, tela, info);
+
+// === dados reais e os raios de van der Waals do js/visor.js ===
+const MOLS = {"acetona":{"nome":"Acetona","at":[["C",-1.28,0.17,0],["C",0,-0.62,0],["O",0,-1.85,0],["C",1.28,0.17,0],["H",-1.33,0.79,-0.9],["H",-1.33,0.79,0.9],["H",-2.14,-0.51,0],["H",1.33,0.79,-0.9],["H",1.33,0.79,0.9],["H",2.14,-0.51,0]]},"etanol":{"nome":"Etanol","at":[["C",-1.02,-0.13,0],["C",0.42,0.33,0],["O",1.28,-0.8,0],["H",-1.7,0.72,0],["H",-1.22,-0.75,-0.88],["H",-1.22,-0.75,0.88],["H",0.64,0.93,-0.89],["H",0.64,0.93,0.89],["H",2.19,-0.47,0]]},"acido-acetico":{"nome":"Ácido acético","at":[["C",-0.96,0.08,0],["C",0.48,-0.3,0],["O",0.93,-1.43,0],["O",1.3,0.77,0],["H",-1.57,-0.82,0],["H",-1.19,0.66,-0.9],["H",-1.19,0.66,0.9],["H",2.2,0.38,0]]}};
+const VDW = { H: 1.2, C: 1.7, N: 1.55, O: 1.52 }, COR = { C: "#3c444b", H: "#9aa3aa", O: "#d93a33", N: "#3566dd" };
+
+// === O CAMPO: em cada ponto, uma "distância suavizada" até a borda das esferas de van der Waals ===
+// negativo = dentro da molécula, positivo = fora. A SUPERFÍCIE é onde o campo vale zero.
+let K = 5.5;   // suavidade (o OrganiLab usa 5,5): número pequeno = superfície mais "derretida"
+function campo(x, y, z, at) {
+  let s = 0;
+  for (const a of at) s += Math.exp(-K * (Math.hypot(x - a[1], y - a[2], z - a[3]) - VDW[a[0]]));
+  return -Math.log(s + 1e-30) / K;
+}
+
+// === O CORTE: medimos o campo numa grade de pontos do plano z = 0 e ligamos onde ele troca de sinal ===
+// (em 2D chama-se "quadrados marchantes"; o OrganiLab faz o mesmo em 3D com "tetraedros marchantes")
+let passo = 0.3, id = "acetona", mostrarGrade = true, mostrarEsferas = true;
+function desenhar() {
+  const W = tela.width = Math.min(innerWidth - 16, 600) * 2, H = tela.height = Math.max(160, innerHeight - 110) * 2;
+  tela.style.width = W / 2 + "px"; tela.style.height = H / 2 + "px";
+  const g = tela.getContext("2d"), at = MOLS[id].at, esc = Math.min(W / 10, H / 8);       // 1 Å = esc pixels
+  const X = px =&gt; W / 2 + px * esc, Y = py =&gt; H / 2 - py * esc;
+  g.fillStyle = "#fff"; g.fillRect(0, 0, W, H);
+  const nx = Math.ceil(W / esc / passo) + 1, ny = Math.ceil(H / esc / passo) + 1, x0 = -W / 2 / esc, y0 = -H / 2 / esc;
+  const val = []; let medidas = 0;
+  for (let j = 0; j &lt; ny; j++) { val[j] = []; for (let i = 0; i &lt; nx; i++) { val[j][i] = campo(x0 + i * passo, y0 + j * passo, 0, at); medidas++; } }
+  // pontinhos da grade: azul = dentro, cinza = fora
+  if (mostrarGrade) for (let j = 0; j &lt; ny; j++) for (let i = 0; i &lt; nx; i++) { g.fillStyle = val[j][i] &lt; 0 ? "#257de0" : "#d5dbe0"; g.fillRect(X(x0 + i * passo) - 2, Y(y0 + j * passo) - 2, 4, 4); }
+  // esferas de van der Waals cortadas pelo plano (círculos tracejados)
+  if (mostrarEsferas) for (const a of at) { const r2 = VDW[a[0]] ** 2 - a[3] ** 2; if (r2 &lt;= 0) continue; g.setLineDash([8, 8]); g.strokeStyle = COR[a[0]]; g.lineWidth = 2; g.beginPath(); g.arc(X(a[1]), Y(a[2]), Math.sqrt(r2) * esc, 0, 7); g.stroke(); }
+  g.setLineDash([]);
+  // a superfície: em cada quadradinho, os pontos onde o campo cruza o zero (interpolando) viram um segmento
+  g.strokeStyle = "#0b6b4f"; g.lineWidth = 5; g.beginPath();
+  const corte = (xa, ya, va, xb, yb, vb) =&gt; { const t = va / (va - vb); return [xa + t * (xb - xa), ya + t * (yb - ya)]; };
+  for (let j = 0; j &lt; ny - 1; j++) for (let i = 0; i &lt; nx - 1; i++) {
+    const xs = [x0 + i * passo, x0 + (i + 1) * passo], ys = [y0 + j * passo, y0 + (j + 1) * passo];
+    const c = [[xs[0], ys[0], val[j][i]], [xs[1], ys[0], val[j][i + 1]], [xs[1], ys[1], val[j + 1][i + 1]], [xs[0], ys[1], val[j + 1][i]]];
+    const pts = [];
+    for (let k = 0; k &lt; 4; k++) { const a = c[k], b = c[(k + 1) % 4]; if ((a[2] &lt; 0) !== (b[2] &lt; 0)) pts.push(corte(a[0], a[1], a[2], b[0], b[1], b[2])); }
+    for (let k = 0; k + 1 &lt; pts.length; k += 2) { g.moveTo(X(pts[k][0]), Y(pts[k][1])); g.lineTo(X(pts[k + 1][0]), Y(pts[k + 1][1])); }
+  }
+  g.stroke();
+  // os núcleos (os que estão perto do plano aparecem maiores)
+  for (const a of at) { g.fillStyle = COR[a[0]]; g.beginPath(); g.arc(X(a[1]), Y(a[2]), (Math.abs(a[3]) &lt; 0.1 ? 9 : 5), 0, 7); g.fill(); }
+  info.innerHTML = MOLS[id].nome + " cortada no plano z = 0 · grade de " + passo.toFixed(2).replace(".", ",") + " Å · &lt;b&gt;" + medidas + "&lt;/b&gt; medidas do campo";
+}
+
+const est = "font:600 12px system-ui;padding:3px 8px;border-radius:999px;border:2px solid #0b6b4f;background:#fff;color:#0b6b4f";
+topo.innerHTML = Object.keys(MOLS).map(k =&gt; '&lt;button data-m="' + k + '" style="' + est + '"&gt;' + MOLS[k].nome + '&lt;/button&gt;').join(" ") +
+  '&lt;br&gt;suavidade K &lt;input id="k" type="range" min="1" max="15" step="0.5" value="5.5" style="width:80px;vertical-align:middle"&gt; &lt;b id="kv"&gt;5,5&lt;/b&gt;' +
+  ' · grade &lt;input id="p" type="range" min="0.1" max="0.8" step="0.05" value="0.3" style="width:70px;vertical-align:middle"&gt;' +
+  ' · &lt;label&gt;&lt;input type="checkbox" id="gr" checked&gt;pontos&lt;/label&gt; &lt;label&gt;&lt;input type="checkbox" id="es" checked&gt;esferas&lt;/label&gt;';
+topo.onclick = e =&gt; { if (e.target.dataset.m) { id = e.target.dataset.m; desenhar(); } };
+const $ = s =&gt; document.getElementById(s);
+$("k").oninput = () =&gt; { K = +$("k").value; $("kv").textContent = String(K).replace(".", ","); desenhar(); };
+$("p").oninput = () =&gt; { passo = +$("p").value; desenhar(); };
+$("gr").onchange = () =&gt; { mostrarGrade = $("gr").checked; desenhar(); };
+$("es").onchange = () =&gt; { mostrarEsferas = $("es").checked; desenhar(); };
+addEventListener("resize", desenhar);
+desenhar();
+</pre></div>
+  <p><b>👀 O que observar:</b> a linha verde (a superfície) envolve os círculos tracejados (as esferas cortadas) e preenche os “vales” entre elas. Diminua a <b>suavidade K</b> para 1 ou 2: a pele incha e vira uma bolha. Aumente para 15: ela gruda nas esferas, com cantos. Aumente a <b>grade</b>: a linha fica serrilhada, mas as medidas caem muito. É a troca entre beleza e velocidade.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Com a grade em 0,1 Å e em 0,8 Å, quantas medidas o exemplo faz? Quantas faria em 3D, num cubo, com a grade de 0,1 Å?</li>
+      <li>Por que alguns hidrogênios aparecem como pontinho pequeno e quase sem círculo?</li>
+      <li>Troque o sinal: <code>return Math.log(s + 1e-30) / K;</code>. O que acontece com as cores dos pontos? E com a linha?</li>
+      <li>O OrganiLab escolhe a grade do 3D pelo tamanho da molécula (cerca de 90 mil pontos no total). Por que não usar sempre 0,1 Å?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) O número aparece embaixo: com 0,1 Å são dezenas de milhares de medidas, com 0,8 Å poucas centenas. Em 3D o número é multiplicado mais uma vez pela profundidade: com 0,1 Å passaria de um milhão, cada uma somando todos os átomos. (2) Eles estão fora do plano do corte (z ≈ ±0,9 Å): o plano passa pela borda da esfera deles, e o círculo cortado é pequeno ou nem existe. (3) Azul e cinza trocam de lugar (dentro vira positivo), mas a linha continua no mesmo lugar: o zero não muda de lugar quando trocamos o sinal. (4) Num celular, a superfície de uma molécula grande demoraria muito. O visor calcula o passo para dar cerca de 90 mil pontos, guarda o resultado (cache) e só refaz quando a molécula muda.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>3</span>Rótulos e destaque das funções</h4>
+  <p>A lista <code>fun</code> de cada molécula é o que a função <code>funcoes</code> (<code>js/estrutura.js</code>) devolve: o nome da função, a família e os átomos do grupo (no ácido acético, o carbono e os dois oxigênios da carboxila). O destaque põe, em cada átomo do grupo, uma esfera um pouco maior, translúcida, na cor da família, e uma etiqueta “para fora” da molécula: na direção que vai do centro da molécula ao centro do grupo. As opções <code>hidrogenios</code>, <code>rotulos</code> e <code>grupos</code> são as mesmas do visor.</p>
+  <div class="pf-play"><pre class="pf-cod">import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+// --- o palco ---
+const cena = new THREE.Scene(); cena.background = new THREE.Color("#eef3f0");
+const camera = new THREE.PerspectiveCamera(40, innerWidth / innerHeight, 0.1, 100); camera.position.set(0.6, 0.6, 10);
+const desenhista = new THREE.WebGLRenderer({ antialias: true }); desenhista.setSize(innerWidth, innerHeight);
+document.body.style.margin = "0"; document.body.appendChild(desenhista.domElement);
+cena.add(new THREE.HemisphereLight("#ffffff", "#667788", 1.6));
+const sol = new THREE.DirectionalLight("#ffffff", 2); sol.position.set(4, 6, 8); cena.add(sol);
+const controle = new OrbitControls(camera, desenhista.domElement); controle.autoRotate = true;
+
+// === dados reais; "fun" é o que a função funcoes() de js/estrutura.js devolve: nome, categoria e átomos do grupo ===
+const MOLS = {"etanol":{"nome":"Etanol","formula":"C₂H₆O","at":[["C",-1.02,-0.13,0],["C",0.42,0.33,0],["O",1.28,-0.8,0],["H",-1.7,0.72,0],["H",-1.22,-0.75,-0.88],["H",-1.22,-0.75,0.88],["H",0.64,0.93,-0.89],["H",0.64,0.93,0.89],["H",2.19,-0.47,0]],"lig":[[0,1,1],[1,2,1],[0,3,1],[0,4,1],[0,5,1],[1,6,1],[1,7,1],[2,8,1]],"fun":[{"nome":"Álcool","cat":"ox","at":[1,2]}]},"acetona":{"nome":"Acetona","formula":"C₃H₆O","at":[["C",-1.28,0.17,0],["C",0,-0.62,0],["O",0,-1.85,0],["C",1.28,0.17,0],["H",-1.33,0.79,-0.9],["H",-1.33,0.79,0.9],["H",-2.14,-0.51,0],["H",1.33,0.79,-0.9],["H",1.33,0.79,0.9],["H",2.14,-0.51,0]],"lig":[[0,1,1],[1,2,2],[1,3,1],[0,4,1],[0,5,1],[0,6,1],[3,7,1],[3,8,1],[3,9,1]],"fun":[{"nome":"Cetona","cat":"ox","at":[1,2]}]},"acido-acetico":{"nome":"Ácido acético","formula":"C₂H₄O₂","at":[["C",-0.96,0.08,0],["C",0.48,-0.3,0],["O",0.93,-1.43,0],["O",1.3,0.77,0],["H",-1.57,-0.82,0],["H",-1.19,0.66,-0.9],["H",-1.19,0.66,0.9],["H",2.2,0.38,0]],"lig":[[0,1,1],[1,2,2],[1,3,1],[0,4,1],[0,5,1],[0,6,1],[3,7,1]],"fun":[{"nome":"Ácido carboxílico","cat":"ox","at":[1,2,3]}]},"acetato-de-etila":{"nome":"Acetato de etila","formula":"C₄H₈O₂","at":[["C",2.45,0.4,0],["C",1.25,-0.5,0],["O",1.29,-1.72,0],["O",0.11,0.25,0],["C",-1.1,-0.52,0],["C",-2.27,0.45,0],["H",2.45,1.02,0.9],["H",3.35,-0.21,0],["H",2.45,1.02,-0.9],["H",-1.14,-1.14,-0.9],["H",-1.14,-1.14,0.9],["H",-2.24,1.1,0.88],["H",-2.24,1.1,-0.88],["H",-3.22,-0.1,0]],"lig":[[0,1,1],[1,2,2],[1,3,1],[3,4,1],[4,5,1],[0,6,1],[0,7,1],[0,8,1],[4,9,1],[4,10,1],[5,11,1],[5,12,1],[5,13,1]],"fun":[{"nome":"Éster","cat":"ox","at":[1,2,3]}]}};
+const COR = { C: 0x3c444b, H: 0xe9edf0, O: 0xd93a33, N: 0x3566dd }, RAIO = { H: 0.24, C: 0.38, N: 0.37, O: 0.36 };
+const COR_CAT = { ox: "#c2312b", n: "#2553c4", s: "#8a6100", mix: "#6a3d9a" };   // cor de cada família de funções (js/desenho2d.js)
+const V = a =&gt; new THREE.Vector3(a[1], a[2], a[3]);
+
+function rotulo(texto, cor = "#1b2126", fundo = "rgba(255,255,255,.9)", tam = 0.3) {
+  const c = document.createElement("canvas"), g = c.getContext("2d"), f = "700 52px system-ui";
+  g.font = f; const w = Math.ceil(g.measureText(texto).width) + 34, h = 78; c.width = w; c.height = h;
+  g.fillStyle = fundo; g.beginPath(); g.roundRect(0, 0, w, h, 20); g.fill();
+  g.font = f; g.fillStyle = cor; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(texto, w / 2, h / 2 + 3);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthTest: false, transparent: true })); s.scale.set(tam * w / h, tam, 1); s.renderOrder = 10; return s;
+}
+function vareta(a, b, r, cor) {
+  const d = b.clone().sub(a), c = new THREE.Mesh(new THREE.CylinderGeometry(r, r, d.length(), 14), new THREE.MeshStandardMaterial({ color: cor, roughness: 0.45 }));
+  c.position.copy(a).addScaledVector(d, 0.5); c.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()); return c;
+}
+
+// === AS OPÇÕES do visor (como PADRAO em js/visor.js) ===
+const op = { hidrogenios: true, rotulos: "hetero", grupos: true };
+let grupo = null, id = "acido-acetico";
+function desenhar() {
+  if (grupo) cena.remove(grupo);
+  grupo = new THREE.Group(); cena.add(grupo);
+  const m = MOLS[id], vis = new Set(m.at.map((a, i) =&gt; i).filter(i =&gt; op.hidrogenios || m.at[i][0] !== "H"));
+  vis.forEach(i =&gt; {
+    const a = m.at[i], b = new THREE.Mesh(new THREE.SphereGeometry(RAIO[a[0]], 32, 22), new THREE.MeshStandardMaterial({ color: COR[a[0]], roughness: 0.45 }));
+    b.position.copy(V(a)); grupo.add(b);
+    const mostra = op.rotulos === "todos" || (op.rotulos === "hetero" &amp;&amp; a[0] !== "C" &amp;&amp; a[0] !== "H");
+    if (mostra) { const s = rotulo(a[0], "#1b2126", "rgba(255,255,255,.9)", a[0] === "H" ? 0.24 : 0.32); s.position.copy(V(a)).add(new THREE.Vector3(0, RAIO[a[0]] + 0.24, 0)); grupo.add(s); }
+  });
+  for (const [a, b, o] of m.lig) {
+    if (!vis.has(a) || !vis.has(b)) continue;
+    const A = V(m.at[a]), B = V(m.at[b]), M = A.clone().add(B).multiplyScalar(0.5);
+    grupo.add(vareta(A, M, o === 2 ? 0.14 : 0.1, COR[m.at[a][0]]), vareta(M, B, o === 2 ? 0.14 : 0.1, COR[m.at[b][0]]));
+  }
+  if (!op.grupos) return;
+  // === O DESTAQUE: uma esfera translúcida maior em cada átomo do grupo e uma etiqueta colorida pela família ===
+  for (const f of m.fun) {
+    const cor = COR_CAT[f.cat], mat = new THREE.MeshBasicMaterial({ color: cor, transparent: true, opacity: 0.26, depthWrite: false }), c = new THREE.Vector3();
+    f.at.forEach(i =&gt; { const e = new THREE.Mesh(new THREE.SphereGeometry(RAIO[m.at[i][0]] + 0.2, 24, 16), mat); e.position.copy(V(m.at[i])); grupo.add(e); c.add(V(m.at[i])); });
+    c.multiplyScalar(1 / f.at.length);
+    const fora = c.length() &gt; 0.3 ? c.clone().normalize() : new THREE.Vector3(0, 1, 0);    // a etiqueta sai "para fora" da molécula
+    const s = rotulo(f.nome, "#fff", cor, 0.36); s.position.copy(c).addScaledVector(fora, 1.15).add(new THREE.Vector3(0, 0.35, 0)); grupo.add(s);
+  }
+}
+
+// === controles ===
+const topo = document.createElement("div");
+topo.style.cssText = "position:fixed;top:6px;left:6px;right:6px;display:flex;flex-wrap:wrap;gap:4px;font:600 12px system-ui";
+const est = "font:600 12px system-ui;padding:3px 8px;border-radius:999px;border:2px solid #0b6b4f;background:#fff;color:#0b6b4f";
+topo.innerHTML = Object.keys(MOLS).map(k =&gt; '&lt;button data-m="' + k + '" style="' + est + '"&gt;' + MOLS[k].nome + '&lt;/button&gt;').join("") +
+  '&lt;label style="' + est + '"&gt;&lt;input type="checkbox" id="h" checked&gt; H&lt;/label&gt;' +
+  '&lt;label style="' + est + '"&gt;&lt;input type="checkbox" id="g" checked&gt; funções&lt;/label&gt;' +
+  '&lt;select id="r" style="' + est + '"&gt;&lt;option value="nenhum"&gt;sem rótulos&lt;/option&gt;&lt;option value="hetero" selected&gt;rótulos: O, N, S&lt;/option&gt;&lt;option value="todos"&gt;todos os rótulos&lt;/option&gt;&lt;/select&gt;';
+document.body.appendChild(topo);
+topo.onclick = e =&gt; { if (e.target.dataset.m) { id = e.target.dataset.m; desenhar(); } };
+document.getElementById("h").onchange = e =&gt; { op.hidrogenios = e.target.checked; desenhar(); };
+document.getElementById("g").onchange = e =&gt; { op.grupos = e.target.checked; desenhar(); };
+document.getElementById("r").onchange = e =&gt; { op.rotulos = e.target.value; desenhar(); };
+desenhar();
+desenhista.setAnimationLoop(() =&gt; { controle.update(); desenhista.render(cena, camera); });
+addEventListener("resize", () =&gt; { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); desenhista.setSize(innerWidth, innerHeight); });
+</pre></div>
+  <p><b>👀 O que observar:</b> compare o ácido acético (carboxila: C, O e O) com o acetato de etila (éster: o mesmo trio, mas o oxigênio de baixo liga-se a outro carbono e não a um H). Desligue os H: a molécula fica mais limpa e o grupo, mais visível. Troque para “todos os rótulos”: a tela se enche, e por isso o padrão do OrganiLab mostra só os heteroátomos (O, N, S).</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Mude a opacidade do destaque de 0,26 para 0,8. O que se perde?</li>
+      <li>Por que a etiqueta da função vai “para fora” (<code>fora</code>) e não exatamente em cima do grupo?</li>
+      <li>Por que o destaque do etanol tem só dois átomos (C e O), e não o H do OH?</li>
+      <li>O padrão do OrganiLab começa com <code>grupos: false</code>. Por que não deixar o destaque sempre ligado?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) As esferas ficam opacas e escondem os átomos e as ligações do grupo, justamente o que se quer ver. Translúcido mostra “onde” sem esconder “o quê”. (2) Em cima do grupo, a etiqueta cobriria os átomos; empurrada para fora, ela fica na borda, como uma legenda num livro. (3) A função guarda os átomos que definem o grupo para os nomes e o destaque: o carbono e o oxigênio do C─OH. O H vem junto na leitura, mas não precisa de esfera própria. (4) Para o estudante primeiro observar e tentar reconhecer a função sozinho; o destaque é a conferência. É a mesma ideia de “hipótese antes da resposta” das unidades de estudo.</p>
+  </details>
+</div>
+<div class="pf-ideia"><b>💡 O desenho certo para cada pergunta.</b> “Quantas ligações faz este carbono?” pede esferas e varetas. “Qual é o esqueleto?” pede bastões. “Esta molécula cabe naquela cavidade?” pede o espacial ou a superfície. No OrganiLab, a troca é um botão: vale pedir aos estudantes que escolham o estilo antes de responder.</div>
+
+<h3 id="e2-plataforma">4. Onde isso está no OrganiLab</h3>
+<table class="pf-tab"><thead><tr><th>No código</th><th>Papel (comparação)</th><th>O que você viu aqui que está lá</th></tr></thead><tbody>
+  <tr><td><code>ESTILOS</code>, <code>PADRAO</code>, <code>COR3D</code>, <code>RAIO</code> e <code>VDW</code> em <code>js/visor.js</code></td><td>Os quatro óculos</td><td>Os quatro estilos, as opções iniciais (com H, rótulos só nos heteroátomos, sem destaque, com ângulos) e as tabelas de cor e raio usadas nos três exemplos.</td></tr>
+  <tr><td><code>construirGrupo</code></td><td>O escultor</td><td>Esferas, varetas de duas cores, duplas, triplas e aromáticas, rótulos, destaque das funções e arcos dos ângulos, conforme as opções (os seus Passos 1 e 3).</td></tr>
+  <tr><td><code>superficie</code></td><td>A pele</td><td>O mesmo campo suave do seu Passo 2 (K = 5,5), medido em 3D numa grade de cerca de 90 mil pontos e transformado em triângulos por tetraedros marchantes; a cor vem do átomo mais próximo, e o resultado fica em cache.</td></tr>
+  <tr><td><code>angulosDe</code> e <code>_clique</code></td><td>A régua do dedo</td><td>O toque com limite de 7 px, o Raycaster, a casca verde (<code>BackSide</code>) e até três arcos com o valor do ângulo (o seu Passo 1).</td></tr>
+  <tr><td><code>rotulo</code> e <code>placaNome</code></td><td>As etiquetas</td><td>Textos em canvas colados em Sprites; a placa com o nome da molécula e “OrganiLab 3D” aparece até na RA e na RV.</td></tr>
+  <tr><td><code>class Visor extends VisorBase</code></td><td>O visor emprestado</td><td>Herda do GeoMol a câmera, o girar, o teclado (setas, + e −, R) e a exportação GLB, USDZ e STL; acrescenta o nome da molécula, o toque e uma descrição para leitores de tela.</td></tr>
+  <tr><td><code>capturarVisor</code></td><td>A câmera do administrador</td><td>Foto e gravação de qualquer visor 3D, com a marca “OrganiLab 3D · GEPTEC/IFAL”.</td></tr>
+</tbody></table>
+<p>Para comparar com o seu: <a href="index.html#/molecula/acetona" target="_blank" rel="noopener">Acetona no visor (troque os estilos) ↗</a> · <a href="index.html#/molecula/acido-acetico" target="_blank" rel="noopener">Ácido acético ↗</a> · <a href="index.html#/comparar" target="_blank" rel="noopener">Comparar moléculas ↗</a></p>
+
+<h3 id="e2-erros">5. Deu errado? Os tropeços mais comuns</h3>
+<table class="pf-tab"><thead><tr><th>O que aparece</th><th>Causa provável</th><th>Como resolver</th></tr></thead><tbody>
+  <tr><td>Girar a molécula troca o átomo selecionado</td><td>Todo “soltar o dedo” conta como toque.</td><td>Só aceite o toque se o dedo andou pouco (7 px no OrganiLab).</td></tr>
+  <tr><td>O toque pega o rótulo, e não o átomo</td><td>O Raycaster também atravessa os Sprites.</td><td>Filtre os resultados pelos objetos que têm <code>userData.atomo</code>.</td></tr>
+  <tr><td>Os rótulos ficam borrados</td><td>Canvas pequeno para o tamanho na tela.</td><td>Desenhe o texto grande (52 px) e reduza o Sprite; ligue a anisotropia da textura.</td></tr>
+  <tr><td>A superfície demora no celular</td><td>Grade fina demais em molécula grande.</td><td>Escolha o passo pelo tamanho da molécula e guarde o resultado (cache).</td></tr>
+  <tr><td>A superfície mostra “paredes” por dentro</td><td>Material translúcido desenha as faces de trás.</td><td>Desenhe primeiro só a profundidade e depois a cor, como o OrganiLab faz.</td></tr>
+  <tr><td>O destaque esconde o grupo</td><td>Opacidade alta.</td><td>Use cerca de 0,26 e <code>depthWrite: false</code>.</td></tr>
+  <tr><td>O OrganiLab quebrou depois de uma mudança no GeoMol</td><td>O visor do OrganiLab herda o do GeoMol.</td><td>Teste os dois projetos sempre que mexer no <code>visor3d.js</code>.</td></tr>
+</tbody></table>
+
+<h3 id="e2-teste">6. Teste rápido</h3>
+<div class="pf-quiz"><p class="pf-q">1. Qual representação é melhor para ver o espaço que a molécula ocupa?</p>
+  <ol class="pf-ops"><li>Bastões.</li><li data-certa>Espacial (raios de van der Waals) ou superfície.</li><li>Esferas e varetas.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>Essas duas usam o tamanho “de contato” dos átomos. Em troca, escondem as ligações.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">2. Ao tocar no carbono da C═O da acetona, que ângulo aparece?</p>
+  <ol class="pf-ops"><li>Cerca de 109,5°.</li><li data-certa>Cerca de 120°.</li><li>180°.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>O carbono da dupla tem três regiões de elétrons em volta: geometria trigonal plana.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">3. Como o visor sabe em que átomo o dedo tocou?</p>
+  <ol class="pf-ops"><li>Pela cor do pixel tocado.</li><li data-certa>Lança um raio da câmera pelo ponto do toque e pega a primeira esfera atravessada, que guarda o número do átomo.</li><li>Pergunta ao estudante.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>É o Raycaster do Three.js. O número do átomo fica em userData.atomo de cada esfera.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">4. Por que o destaque das funções começa desligado?</p>
+  <ol class="pf-ops"><li>Porque é lento.</li><li data-certa>Para o estudante tentar reconhecer a função antes de conferir.</li><li>Porque nem toda molécula tem função.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>Primeiro a hipótese, depois a conferência: o destaque é a resposta, não o ponto de partida.</p></details></div>
+
+<h3 id="e2-check">7. Eu consigo…</h3>
+<p>Marque o que você já domina. Fica salvo neste aparelho e aparece na barrinha do mapa.</p>
+<ul class="pf-check" data-id="org-e2">
+  <li>Dizer o que cada uma das quatro representações mostra e esconde.</li>
+  <li>Explicar como o visor separa um toque de um giro.</li>
+  <li>Explicar como o Raycaster encontra o átomo tocado.</li>
+  <li>Relacionar os ângulos de 109,5° e 120° com a geometria do carbono.</li>
+  <li>Explicar a superfície como o lugar onde o campo vale zero.</li>
+  <li>Explicar como rótulos e destaques ficam sempre visíveis.</li>
+  <li>Conduzir com uma turma a oficina “Quatro óculos para uma molécula” (item 8).</li>
+</ul>
+
+<h3 id="e2-formacao">8. Leve para a sua formação</h3>
+<p><b>Oficina “Quatro óculos para uma molécula”</b>, para professores da educação básica e licenciandos. Não exige saber programar.</p>
+<table class="pf-tab"><thead><tr><th>Tempo</th><th>Momento</th><th>O que os cursistas fazem</th></tr></thead><tbody>
+  <tr><td>0–15 min</td><td>Provocação</td><td>Mostre quatro imagens da acetona (uma de cada estilo) sem dizer que são a mesma molécula. Pergunte: <i>“São moléculas diferentes?”</i></td></tr>
+  <tr><td>15–40 min</td><td>Que óculos para que pergunta?</td><td>Em grupos, recebem cartões com perguntas (“quantas ligações?”, “qual o esqueleto?”, “cabe numa cavidade?”, “onde está o oxigênio?”) e escolhem o estilo no OrganiLab para responder cada uma.</td></tr>
+  <tr><td>40–65 min</td><td>Medir ângulos</td><td>Montam um CH₄ e uma acetona com massinha e palitos, medem os ângulos com transferidor e comparam com o toque no Passo 1 e no OrganiLab.</td></tr>
+  <tr><td>65–85 min</td><td>A pele da molécula</td><td>Rodam o Passo 2 e discutem: a superfície é “real”? O que a suavidade K muda? Desenham à mão a “pele” de uma molécula pequena sobre papel quadriculado.</td></tr>
+  <tr><td>85–105 min</td><td>Achar a função</td><td>Com o destaque desligado, cada grupo identifica a função de quatro moléculas; depois liga o destaque (Passo 3) para conferir.</td></tr>
+  <tr><td>105–120 min</td><td>Fechamento</td><td>Teste rápido e “Eu consigo…”, e a reflexão: <i>“Que representação os seus estudantes mais confundem com a molécula ‘de verdade’?”</i></td></tr>
+</tbody></table>
+<div class="pf-2">
+  <div class="pf-box"><b>🧑‍🏫 Dicas de mediação</b><ul>
+    <li>Peça sempre “qual estilo você escolheu e por quê?” antes da resposta.</li>
+    <li>Use o espacial para falar de tamanho e de contato entre moléculas (forças intermoleculares).</li>
+    <li>Compare com os modelos físicos da escola: cada kit também é um “par de óculos”.</li>
+    <li>Deixe claro que a superfície é um modelo matemático, não uma casca de verdade.</li></ul></div>
+  <div class="pf-box"><b>♿ Para incluir todo mundo</b><ul>
+    <li>O visor descreve a molécula para leitores de tela (nome, fórmula, funções e cadeia).</li>
+    <li>O teclado gira (setas), aproxima (+ e −) e volta à vista inicial (R), sem mouse.</li>
+    <li>Rótulos com o símbolo do elemento evitam depender só da cor.</li>
+    <li>Os modelos de massinha e o transferidor permitem medir pelo tato.</li></ul></div>
+</div>
+<div class="pf-box" style="margin-top:10px"><b>📊 Como avaliar</b><p>Produto: os grupos escolheram estilos adequados para cada pergunta e justificaram? Processo: as medidas de ângulo com transferidor se aproximaram de 109,5° e 120°? Reflexão: cada cursista escreve uma vantagem e um limite de cada representação.</p></div>
+<div class="pf-alerta"><b>Segurança:</b> a atividade usa só modelos e telas. Se for usar palitos de churrasco nos modelos, corte as pontas. Para quem tem sensibilidade a telas, alterne o uso do visor com o trabalho com os modelos físicos.</div>
+<div class="pf-fala">Quando o estudante escolhe a representação certa para cada pergunta, ele mostra que entendeu o que cada modelo representa, e isso vale mais do que decorar a imagem de uma molécula.</div>
+
+<h3 id="e2-glossario">9. Glossário da etapa</h3>
+<dl class="pf-glos">
+  <dt>Esferas e varetas</dt><dd>Representação com átomos como bolas pequenas e ligações como cilindros.</dd>
+  <dt>Bastões</dt><dd>Representação só com as ligações, em cilindros grossos; destaca o esqueleto.</dd>
+  <dt>Espacial</dt><dd>Representação com esferas do tamanho do raio de van der Waals, que se encostam; mostra o volume.</dd>
+  <dt>Raio de van der Waals</dt><dd>“Tamanho de contato” de um átomo: até onde outro átomo pode chegar sem se ligar.</dd>
+  <dt>Superfície molecular</dt><dd>Pele suave que envolve a molécula, calculada como o lugar onde um campo vale zero.</dd>
+  <dt>Campo</dt><dd>Um número calculado em cada ponto do espaço; aqui, a distância suavizada até a borda dos átomos.</dd>
+  <dt>Quadrados / tetraedros marchantes</dt><dd>Métodos que percorrem uma grade e ligam os pontos onde o campo troca de sinal, formando a linha (2D) ou a superfície (3D).</dd>
+  <dt>Raycaster</dt><dd>Ferramenta do Three.js que lança um raio a partir da câmera e diz em que objetos ele bate.</dd>
+  <dt>Sprite</dt><dd>Figura plana que sempre fica de frente para a câmera; usada para rótulos.</dd>
+  <dt>Heteroátomo</dt><dd>Átomo diferente de carbono e hidrogênio numa molécula orgânica (O, N, S…).</dd>
+  <dt>Grupo funcional</dt><dd>Conjunto de átomos que dá à molécula a sua função orgânica (carboxila, carbonila, hidroxila…).</dd>
+  <dt>Herança (extends)</dt><dd>Quando um código reaproveita outro e muda só uma parte, como o visor do OrganiLab sobre o do GeoMol.</dd>
+</dl>
+<p style="color:var(--pf-mut);font-weight:700;margin-top:14px">Próxima etapa (em breve): <b>✏️ Do 3D ao papel</b>. Fórmulas estrutural, condensada e em bastão a partir dos mesmos dados, como nos livros.</p>
