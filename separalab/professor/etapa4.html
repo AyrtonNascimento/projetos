@@ -1,0 +1,477 @@
+<!-- SeparaLab 360° · Caderno do Professor · Etapa 4. Aberto pela aba "🎓 Professor" do editar.html (professor-aba.js). -->
+<h2>🔀 Etapa 4 · SeparaFlow: o fluxograma que calcula</h2>
+<p style="font-weight:700;color:var(--pf-mut)">O estudante encadeia processos como blocos, e o SeparaLab calcula o que sai de cada lado, recusa o que não faz sentido e mede a pureza no fim.</p>
+<nav class="pf-sum" aria-label="Partes desta etapa"></nav>
+
+<h3 id="e4-abertura">1. Para começar</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>🎯 Ao final você vai saber</b><ul>
+    <li>guardar uma <b>fração</b> (uma porção da mistura) como um mapa de substâncias e massas;</li>
+    <li>escrever um <b>bloco</b> de processo que separa uma fração ou <b>recusa com o motivo</b>;</li>
+    <li>executar um <b>fluxograma</b> inteiro e medir a <b>pureza</b> de cada fração final;</li>
+    <li>desenhar o fluxograma como uma árvore, com o material correndo pelas setas.</li></ul></div>
+  <div class="pf-box"><b>⏱️ Tempo</b><p>Uns <b>50 minutos</b> para estudar sozinho.</p><p>Na formação, use o roteiro de <b>2 horas</b> do item 8.</p></div>
+  <div class="pf-box"><b>🧰 Você vai precisar</b><ul>
+    <li>ter feito a <b>Etapa 3</b> (as fichas e o motor);</li>
+    <li>computador ou celular com internet;</li>
+    <li>opcional: água, areia, sal, óleo, um ímã, filtro de café, copos e um prato raso.</li></ul></div>
+</div>
+<div class="pf-alerta"><b>Por que um fluxograma.</b> Na vida real, quase nenhuma mistura se separa com um processo só. A água do mar com areia pede filtração e depois evaporação; a reciclagem pede ímã, depois água, depois catação. O estudante que só decora “processo X separa mistura Y” não sabe <b>encadear</b>. O SeparaFlow pede justamente isso: montar a sequência, ver o que cada passo produz e descobrir sozinho quando um passo não faz sentido.</div>
+
+<h3 id="e4-ideia">2. A ideia central: frações, blocos e uma fila</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>🧪 A fração é uma sacola etiquetada</b><p>Cada porção da mistura é guardada como uma lista do tipo <code>{ água: 100, sal: 10, areia: 20 }</code>, em gramas. Nada de desenho ainda: só o que tem dentro e quanto.</p></div>
+  <div class="pf-box"><b>🧱 O bloco é uma máquina com regra</b><p>Cada processo recebe uma fração e devolve as frações que saem (e o que se perde, como o vapor). Se a regra não se aplica, ele <b>recusa e diz por quê</b>: “o sal dissolvido atravessa o papel”.</p></div>
+  <div class="pf-box"><b>📋 O fluxograma é uma fila</b><p>Os blocos são aplicados na ordem. Cada um procura a <b>primeira fração em que funciona</b> e a substitui pelas suas saídas. No fim, a fração conta como separada se a substância principal tiver pelo menos <b>95%</b> da massa.</p></div>
+</div>
+<figure class="pf-fig">
+  <svg viewBox="0 0 760 250" role="img" aria-label="Uma mistura de água, sal e areia entra na filtração, que a divide em filtrado (água e sal) e areia retida. O filtrado entra na evaporação, que deixa o sal e manda o vapor de água para o ar. Ao lado, uma filtração aplicada a água com sal recusa, porque não há sólido sem dissolver.">
+    <text x="20" y="24" font-size="14" font-weight="900" fill="#14213D">Um fluxograma de dois blocos (a Missão Salina)</text>
+    <rect x="30" y="40" width="150" height="46" rx="10" fill="#fff" stroke="#9aa6c2" stroke-width="2"/>
+    <text x="42" y="58" font-size="12" font-weight="900" fill="#14213D">Mistura inicial</text>
+    <rect x="42" y="66" width="80" height="9" fill="#5aa9e6"/><rect x="122" y="66" width="8" height="9" fill="#c9ccd2"/><rect x="130" y="66" width="16" height="9" fill="#d8b36a"/>
+    <path d="M105 86 V112" stroke="#14213D" stroke-width="2.5"/>
+    <rect x="50" y="112" width="110" height="26" rx="13" fill="#14213D"/><text x="68" y="130" font-size="12" font-weight="900" fill="#fff">▶ Filtração</text>
+    <path class="anel" d="M80 138 L60 168 M130 138 L170 168" stroke="#0E9F8E" stroke-width="2.5" stroke-dasharray="6 5"/>
+    <rect x="10" y="168" width="110" height="40" rx="10" fill="#fff" stroke="#9aa6c2" stroke-width="2"/><text x="20" y="185" font-size="11" font-weight="900" fill="#14213D">Filtrado</text>
+    <rect x="20" y="192" width="80" height="8" fill="#5aa9e6"/><rect x="100" y="192" width="8" height="8" fill="#c9ccd2"/>
+    <rect x="130" y="168" width="100" height="40" rx="10" fill="#fff" stroke="#15803d" stroke-width="3"/><text x="140" y="185" font-size="11" font-weight="900" fill="#14213D">Areia retida</text>
+    <rect x="140" y="192" width="80" height="8" fill="#d8b36a"/><text x="140" y="221" font-size="10.5" font-weight="900" fill="#15803d">100% ✔</text>
+    <path d="M120 188 H262" stroke="#14213D" stroke-width="2.5"/><path d="M262 181 l12 7 l-12 7 z" fill="#14213D"/>
+    <rect x="276" y="175" width="120" height="26" rx="13" fill="#14213D"/><text x="290" y="193" font-size="12" font-weight="900" fill="#fff">▶ Evaporação</text>
+    <path d="M396 188 H430" stroke="#0E9F8E" stroke-width="2.5" stroke-dasharray="6 5"/>
+    <rect x="430" y="168" width="100" height="40" rx="10" fill="#fff" stroke="#15803d" stroke-width="3"/><text x="440" y="185" font-size="11" font-weight="900" fill="#14213D">Sal (cristais)</text>
+    <rect x="440" y="192" width="80" height="8" fill="#c9ccd2"/><text x="440" y="221" font-size="10.5" font-weight="900" fill="#15803d">100% ✔</text>
+    <g class="sobe"><text x="306" y="160" font-size="11" font-weight="900" fill="#5f6b7a">🌫️ vapor de água (perdido)</text></g>
+    <rect x="560" y="40" width="186" height="150" rx="12" fill="#fde8e8" stroke="#C62828" stroke-width="2"/>
+    <text x="574" y="62" font-size="12.5" font-weight="900" fill="#9b1c1c">E quando não serve?</text>
+    <text x="574" y="84" font-size="11" font-weight="800" fill="#14213D">Fração: água + sal dissolvido</text>
+    <text x="574" y="104" font-size="11" font-weight="800" fill="#14213D">Bloco: filtração</text>
+    <text x="574" y="128" font-size="11" font-weight="900" fill="#9b1c1c">⛔ recusa: o sal dissolvido</text>
+    <text x="574" y="144" font-size="11" font-weight="900" fill="#9b1c1c">atravessa o papel.</text>
+    <text x="574" y="170" font-size="11" font-weight="800" fill="#5f6b7a">O motivo vira aprendizagem.</text>
+  </svg>
+  <figcaption>Figura 1. Cada bloco transforma uma fração em outras. As frações finais marcadas com ✔ têm pelo menos 95% de uma substância. A recusa, com o motivo, é parte do ensino.</figcaption>
+</figure>
+<div class="pf-fala">O SeparaFlow não diz “errado”. Ele diz o que a Química diria: “isto não separa, porque…”. O erro passa a ser uma pista.</div>
+
+<h3 id="e4-mao">3. Mão na massa</h3>
+<p>Estes três exemplos também não usam 3D. Como antes: <b>leia</b>, <b>▶ Rodar</b>, <b>mude algo</b> e rode de novo.</p>
+
+<div class="pf-passo">
+  <h4><span>1</span>Uma fração e três blocos</h4>
+  <p>A fração de entrada é <code>{ agua: 100, sal: 10, areia: 20 }</code>. Cada botão aplica um bloco a ela. Cada bloco é uma <b>função</b> que devolve as saídas (e as perdas) ou um <code>recusa</code> com o motivo. Repare que a filtração usa a <b>solubilidade</b> da Etapa 3 para saber quanto sal está dissolvido.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: a fração em cima, os botões dos blocos e o que saiu embaixo ---
+document.body.style.cssText = "margin:0;padding:8px 10px;font:600 14px/1.4 system-ui,sans-serif;color:#14213D;background:#eef3fa";
+const caixa = document.createElement("div"), botoes = document.createElement("div"), saida = document.createElement("div");
+botoes.style.cssText = "display:flex;flex-wrap:wrap;gap:6px;margin:8px 0";
+document.body.append(caixa, botoes, saida);
+
+// === UMA FRAÇÃO é só um mapa: substância → massa em gramas ===
+let fracao = { agua: 100, sal: 10, areia: 20 };
+
+// a ficha mínima de cada substância (no SeparaLab ela é bem maior: js/materiais.js)
+const FICHA = {
+  agua:  { nome: "Água",  cor: "#5aa9e6", tipo: "líquido", volatil: true },
+  sal:   { nome: "Sal",   cor: "#c9ccd2", tipo: "soluto", solubilidade: 36 },   // g em 100 g de água, a 25 °C
+  areia: { nome: "Areia", cor: "#d8b36a", tipo: "insolúvel" },
+};
+
+// quanto do sal está dissolvido? (até o limite da solubilidade, como na Etapa 3)
+function dissolvido(s) {
+  return Math.min(s.sal || 0, (FICHA.sal.solubilidade * (s.agua || 0)) / 100);
+}
+
+// === UM BLOCO é uma função: recebe a fração e devolve as saídas... ou recusa, com o motivo ===
+const BLOCOS = {
+  "Filtração": (s) =&gt; {
+    if (!s.agua) return { recusa: "Não há líquido: a filtração separa um sólido de um líquido." };
+    const solido = { areia: s.areia || 0, sal: (s.sal || 0) - dissolvido(s) };   // o que não dissolveu fica no papel
+    if (solido.areia + solido.sal &lt; 0.01) return { recusa: "Não há sólido sem dissolver: o sal dissolvido atravessa o papel." };
+    return { saidas: [["Filtrado (líquido)", { agua: s.agua, sal: dissolvido(s) }], ["Retido no papel", solido]] };
+  },
+  "Evaporação": (s) =&gt; {
+    if (!s.agua) return { recusa: "Não há líquido para evaporar." };
+    const fica = { sal: s.sal || 0, areia: s.areia || 0 };
+    if (fica.sal + fica.areia &lt; 0.01) return { recusa: "Só há água: evaporar faria tudo sumir no ar, sem separar nada." };
+    return { saidas: [["Fica no recipiente", fica]], perdas: [["Vapor de água (vai para o ar)", { agua: s.agua }]] };
+  },
+  "Ímã": (s) =&gt; {
+    const presos = Object.keys(s).filter((id) =&gt; FICHA[id].magnetico &amp;&amp; s[id] &gt; 0);   // quem o ímã atrai?
+    if (!presos.length) return { recusa: "Nenhum material desta fração é atraído pelo ímã." };
+    const resto = Object.fromEntries(Object.entries(s).filter(([id]) =&gt; !presos.includes(id)));
+    return { saidas: [["Preso no ímã", Object.fromEntries(presos.map((id) =&gt; [id, s[id]]))], ["O restante", resto]] };
+  },
+};
+
+// --- desenho de uma fração: uma barrinha por substância, proporcional à massa ---
+function desenhar(rotulo, s, cor = "#fff") {
+  const total = Object.values(s).reduce((a, b) =&gt; a + b, 0);
+  const linhas = Object.entries(s).filter(([, m]) =&gt; m &gt; 0.01).map(([id, m]) =&gt;
+    `&lt;div style="display:flex;align-items:center;gap:6px;margin:2px 0"&gt;
+      &lt;i style="display:inline-block;width:${Math.max(6, m * 0.8)}px;height:12px;border-radius:4px;background:${FICHA[id].cor}"&gt;&lt;/i&gt;
+      ${FICHA[id].nome}: &lt;b&gt;${m.toFixed(1).replace(".", ",")} g&lt;/b&gt; (${Math.round((100 * m) / total)}%)&lt;/div&gt;`).join("");
+  return `&lt;div style="background:${cor};border-radius:12px;padding:8px 10px;margin:6px 0;border:2px solid #d5deeb"&gt;&lt;b&gt;${rotulo}&lt;/b&gt;${linhas}&lt;/div&gt;`;
+}
+
+function mostrar() { caixa.innerHTML = desenhar("🧪 Fração de entrada", fracao, "#fff"); }
+
+for (const nome of Object.keys(BLOCOS)) {
+  const b = document.createElement("button");
+  b.textContent = "▶ " + nome;
+  b.style.cssText = "font:inherit;padding:6px 12px;border-radius:999px;border:2px solid #0E9F8E;background:#fff;color:#0b6b60;cursor:pointer";
+  b.onclick = () =&gt; {
+    const r = BLOCOS[nome](fracao);
+    if (r.recusa) { saida.innerHTML = `&lt;div style="background:#fde8e8;border-radius:12px;padding:8px 10px;color:#9b1c1c"&gt;⛔ &lt;b&gt;${nome}&lt;/b&gt; recusou: ${r.recusa}&lt;/div&gt;`; return; }
+    saida.innerHTML = `&lt;div style="font-weight:900;color:#0b6b60"&gt;✔ ${nome} separou em:&lt;/div&gt;` +
+      r.saidas.map(([rot, s]) =&gt; desenhar(rot, s, "#eef7f5")).join("") +
+      (r.perdas || []).map(([rot, s]) =&gt; desenhar("🌫️ " + rot, s, "#f3f3f3")).join("");
+  };
+  botoes.append(b);
+}
+mostrar();</pre></div>
+  <p><b>👀 O que observar:</b> a filtração separa a areia, mas o sal passa junto com a água. A evaporação deixa sal e areia juntos no prato, porque ela não sabe separar um do outro. E o ímã recusa: não há nada magnético. Cada bloco resolve uma parte, e por isso é preciso <b>encadear</b>.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Troque o sal por <code>sal: 50</code>. O que a filtração passa a reter, e por quê?</li>
+      <li>Ponha limalha de ferro: acrescente <code>ferro: 5</code> na fração e <code>ferro: { nome: "Ferro", cor: "#5b5f66", tipo: "insolúvel", magnetico: true }</code> nas fichas. Agora o ímã funciona?</li>
+      <li>Tire a água da fração (<code>{ sal: 10, areia: 20 }</code>). O que cada bloco responde?</li>
+      <li>Escreva um bloco “Catação” que recusa sempre que os grãos forem pequenos, com um motivo que um estudante entenda.</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Em 100 g de água só dissolvem cerca de 36 g: os 14 g que sobram ficam retidos no papel junto com a areia. A filtração separa o que <b>não</b> se dissolveu. (2) Sim: o bloco do ímã lê a propriedade <code>magnetico</code> na ficha, em vez de ter uma lista de respostas. (3) Filtração e evaporação recusam: não há líquido. (4) Por exemplo: <code>"Catação": (s) =&gt; ({ recusa: "Os grãos são pequenos demais para catar com a mão ou a pinça." })</code>. No SeparaLab, a catação só aceita pedaços de 4 mm ou mais.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>2</span>O fluxograma inteiro: executar e medir a pureza</h4>
+  <p>Escolha a mistura, toque nos blocos para montar a sequência e clique em <b>▶ Executar</b>. A função <code>executar</code> é a mesma ideia do SeparaLab: cada bloco é aplicado à <b>primeira fração em que funciona</b>, que é substituída pelas suas saídas. Cada fração mostra a barra de composição e a <b>pureza</b> da substância principal; com 95% ou mais, ganha o ✔.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: mistura e blocos em cima, o fluxograma e a execução embaixo ---
+document.body.style.cssText = "margin:0;padding:8px 10px;font:600 13.5px/1.4 system-ui,sans-serif;color:#14213D;background:#eef3fa";
+const topo = document.createElement("div"), fluxo = document.createElement("div"), log = document.createElement("div");
+document.body.append(topo, fluxo, log);
+
+// === AS FICHAS (valores do SeparaLab, a 25 °C) ===
+const F = {
+  agua:   { nome: "Água", cor: "#5aa9e6", liq: "polar", te: 100 },
+  etanol: { nome: "Etanol", cor: "#bfe3f3", liq: "polar", te: 78.4 },
+  oleo:   { nome: "Óleo", cor: "#e9b82d", liq: "apolar", te: null },   // não ferve: decompõe antes
+  sal:    { nome: "Sal", cor: "#c9ccd2", sol: 36 },                    // g em 100 g de água
+  areia:  { nome: "Areia", cor: "#d8b36a" },
+  ferro:  { nome: "Ferro", cor: "#5b5f66", magnetico: true },
+};
+const MISTURAS = {
+  "Água + areia + sal": { agua: 100, areia: 20, sal: 10 },
+  "Água + óleo + sal": { agua: 100, oleo: 50, sal: 10 },
+  "Água + etanol + areia": { agua: 100, etanol: 50, areia: 20 },
+  "Óleo + água + areia + ferro": { oleo: 50, agua: 100, areia: 20, ferro: 10 },
+};
+
+// --- ajudantes: pegar parte de uma fração, somar massas ---
+const pega = (s, f) =&gt; Object.fromEntries(Object.entries(s).filter(([id, m]) =&gt; m &gt; 1e-6 &amp;&amp; f(id)));
+const total = (s) =&gt; Object.values(s).reduce((a, b) =&gt; a + b, 0);
+const liquidos = (s) =&gt; Object.keys(s).filter((id) =&gt; F[id].liq);
+const dissolvido = (s) =&gt; Math.min(s.sal || 0, (F.sal.sol * (s.agua || 0)) / 100);
+const solidoSolto = (s) =&gt; ({ ...pega(s, (id) =&gt; !F[id].liq &amp;&amp; id !== "sal"), ...((s.sal || 0) - dissolvido(s) &gt; 1e-6 ? { sal: s.sal - dissolvido(s) } : {}) });
+const parteLiquida = (s, f = () =&gt; true) =&gt; ({ ...pega(s, (id) =&gt; F[id].liq &amp;&amp; f(id)), ...(dissolvido(s) &gt; 1e-6 &amp;&amp; f("agua") ? { sal: dissolvido(s) } : {}) });
+const nao = (motivo) =&gt; ({ ok: false, motivo });
+
+// === OS BLOCOS: cada um recebe uma fração e devolve saídas (e perdas), ou recusa com o motivo ===
+const BLOCOS = {
+  "Filtração": (s) =&gt; {
+    if (!liquidos(s).length) return nao("não há líquido nesta fração");
+    const ret = solidoSolto(s);
+    if (!total(ret)) return nao("não há sólido sem dissolver (o dissolvido atravessa o papel)");
+    return { ok: true, saidas: [["Filtrado", parteLiquida(s)], ["Retido no papel", ret]] };
+  },
+  "Funil de separação": (s) =&gt; {
+    const L = liquidos(s);
+    if (!(L.some((id) =&gt; F[id].liq === "polar") &amp;&amp; L.some((id) =&gt; F[id].liq === "apolar"))) return nao("não há dois líquidos imiscíveis (os desta fração se misturam)");
+    return { ok: true, saidas: [["Camada de cima (óleo)", pega(s, (id) =&gt; F[id].liq === "apolar")], ["Camada de baixo (aquosa)", { ...parteLiquida(s, (id) =&gt; F[id].liq === "polar"), ...solidoSolto(s) }]] };
+  },
+  "Ímã": (s) =&gt; {
+    const mg = pega(s, (id) =&gt; F[id].magnetico);
+    if (!total(mg)) return nao("nada aqui é atraído pelo ímã");
+    return { ok: true, saidas: [["Preso no ímã", mg], ["O restante", pega(s, (id) =&gt; !F[id].magnetico)]] };
+  },
+  "Evaporação": (s) =&gt; {
+    const V = liquidos(s).filter((id) =&gt; F[id].te);
+    if (!V.length) return nao("não há líquido que evapore");
+    const fica = pega(s, (id) =&gt; !V.includes(id));
+    if (!total(fica)) return nao("só há líquido: tudo iria para o ar, sem separar nada");
+    return { ok: true, saidas: [["Fica no recipiente", fica]], perdas: [["Vapor (perdido)", pega(s, (id) =&gt; V.includes(id))]] };
+  },
+  "Destilação fracionada": (s) =&gt; {
+    const V = liquidos(s).filter((id) =&gt; F[id].te).sort((a, b) =&gt; F[a].te - F[b].te);   // quem ferve primeiro sai primeiro
+    if (V.length &lt; 2 &amp;&amp; !total(pega(s, (id) =&gt; !V.includes(id)))) return nao("já é um líquido só: não há o que destilar");
+    if (!V.length) return nao("nenhum líquido desta fração ferve sem se decompor");
+    const saidas = [], resto = { ...s };
+    for (const id of V) {
+      const f = { [id]: resto[id] }; resto[id] = 0;
+      if (id === "etanol" &amp;&amp; resto.agua) { f.agua = (f.etanol * 0.044) / 0.956; resto.agua -= f.agua; }   // azeótropo: ~95,6% de etanol
+      saidas.push([`Fração a ${String(F[id].te).replace(".", ",")} °C`, f]);
+    }
+    const res = pega(resto, () =&gt; true);
+    if (total(res)) saidas.push(["Resíduo no balão", res]);
+    return { ok: true, saidas };
+  },
+};
+
+// === EXECUTAR: cada bloco vai para a PRIMEIRA fração em que funciona (igual ao SeparaLab) ===
+function executar(inicial, passos) {
+  let ativas = [["Mistura inicial", inicial]];
+  const registro = [];
+  for (const nome of passos) {
+    let feito = null, motivo = "";
+    for (let i = 0; i &lt; ativas.length &amp;&amp; !feito; i++) {
+      const r = BLOCOS[nome](ativas[i][1]);
+      if (r.ok &amp;&amp; r.saidas.length + (r.perdas || []).length &gt;= 2) feito = { i, r };
+      else if (!motivo) motivo = r.ok ? "nada foi separado" : r.motivo;
+    }
+    if (!feito) { registro.push({ nome, ok: false, motivo }); continue; }
+    const entrada = ativas[feito.i][0];
+    ativas.splice(feito.i, 1, ...feito.r.saidas);
+    registro.push({ nome, ok: true, entrada, saidas: feito.r.saidas, perdas: feito.r.perdas || [] });
+  }
+  return { ativas, registro };
+}
+
+// --- a pureza de uma fração: a parte da substância principal na massa total ---
+function cartao([rot, s]) {
+  const t = total(s), [top, m] = Object.entries(s).sort((a, b) =&gt; b[1] - a[1])[0] || ["", 0], p = t ? (100 * m) / t : 0;
+  const cores = Object.entries(s).map(([id, mm]) =&gt; `&lt;i title="${F[id].nome}" style="display:inline-block;height:10px;width:${(70 * mm) / t}px;background:${F[id].cor}"&gt;&lt;/i&gt;`).join("");
+  return `&lt;div style="display:inline-block;vertical-align:top;background:#fff;border:2px solid ${p &gt;= 95 ? "#15803d" : "#d5deeb"};border-radius:10px;padding:5px 8px;margin:3px"&gt;
+    &lt;b&gt;${rot}&lt;/b&gt;&lt;br&gt;${cores}&lt;br&gt;${Object.entries(s).map(([id, mm]) =&gt; `${F[id].nome} ${mm.toFixed(1).replace(".", ",")} g`).join(" · ")}
+    &lt;br&gt;&lt;small style="color:${p &gt;= 95 ? "#15803d" : "#5f6b7a"}"&gt;${F[top] ? F[top].nome : ""} ${p.toFixed(1).replace(".", ",")}% ${p &gt;= 95 ? "✔ puro (≥ 95%)" : ""}&lt;/small&gt;&lt;/div&gt;`;
+}
+
+// --- os controles ---
+let passos = [];
+const estilo = "font:inherit;padding:4px 10px;border-radius:999px;border:2px solid #0E9F8E;background:#fff;color:#0b6b60;cursor:pointer;margin:2px";
+topo.innerHTML = `&lt;label&gt;Mistura &lt;select id="mx"&gt;${Object.keys(MISTURAS).map((n) =&gt; `&lt;option&gt;${n}&lt;/option&gt;`).join("")}&lt;/select&gt;&lt;/label&gt;
+  &lt;div&gt;${Object.keys(BLOCOS).map((n) =&gt; `&lt;button data-b="${n}" style="${estilo}"&gt;➕ ${n}&lt;/button&gt;`).join("")}&lt;/div&gt;`;
+function redesenhar() {
+  fluxo.innerHTML = `&lt;div style="margin:6px 0"&gt;&lt;b&gt;Fluxograma:&lt;/b&gt; ${passos.length ? passos.map((n, i) =&gt; `&lt;span style="background:#14213D;color:#fff;border-radius:8px;padding:2px 8px;margin:2px;display:inline-block"&gt;${i + 1}. ${n}&lt;/span&gt;`).join(" → ") : "&lt;i&gt;toque nos blocos para montar&lt;/i&gt;"}&lt;/div&gt;
+    &lt;button id="ex" style="${estilo};background:#0E9F8E;color:#fff"&gt;▶ Executar&lt;/button&gt; &lt;button id="lp" style="${estilo}"&gt;Limpar&lt;/button&gt;`;
+  document.getElementById("ex").onclick = rodar;
+  document.getElementById("lp").onclick = () =&gt; { passos = []; log.innerHTML = ""; redesenhar(); };
+}
+function rodar() {
+  const r = executar(MISTURAS[document.getElementById("mx").value], passos);
+  log.innerHTML = r.registro.map((l, i) =&gt; l.ok
+    ? `&lt;div style="margin:6px 0"&gt;✔ &lt;b&gt;${i + 1}. ${l.nome}&lt;/b&gt; &lt;small&gt;(aplicado em: ${l.entrada})&lt;/small&gt;&lt;br&gt;${l.saidas.map(cartao).join("")}${l.perdas.map(([rot]) =&gt; `&lt;div style="display:inline-block;margin:3px;color:#5f6b7a"&gt;🌫️ ${rot}&lt;/div&gt;`).join("")}&lt;/div&gt;`
+    : `&lt;div style="margin:6px 0;background:#fde8e8;border-radius:10px;padding:5px 8px;color:#9b1c1c"&gt;⛔ &lt;b&gt;${i + 1}. ${l.nome}&lt;/b&gt;: ${l.motivo}&lt;/div&gt;`).join("") +
+    `&lt;div style="margin-top:8px"&gt;&lt;b&gt;Frações finais:&lt;/b&gt;&lt;br&gt;${r.ativas.map(cartao).join("")}&lt;/div&gt;`;
+}
+topo.onclick = (e) =&gt; { const b = e.target.closest("[data-b]"); if (b &amp;&amp; passos.length &lt; 12) { passos.push(b.dataset.b); redesenhar(); } };
+topo.onchange = () =&gt; { log.innerHTML = ""; };
+redesenhar();</pre></div>
+  <p><b>👀 O que observar:</b> em “Água + etanol + areia”, monte Filtração → Destilação fracionada. O etanol sai com <b>95,6%</b>, e não 100%: água e etanol formam um <b>azeótropo</b>, uma mistura que ferve como se fosse uma substância só. Agora inverta a ordem dos blocos e veja que o resultado final pode ser o mesmo ou não: a ordem importa em alguns casos e em outros não.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Resolva “Água + óleo + sal” para obter as três substâncias com ✔. Quantos blocos você usou?</li>
+      <li>Em “Óleo + água + areia + ferro”, ponha a Evaporação como último bloco. Por que ela é recusada, se ainda há água numa das frações?</li>
+      <li>Em “Água + areia + sal”, use só a Evaporação. A água fica pura?</li>
+      <li>Crie uma mistura nova em <code>MISTURAS</code>, por exemplo <code>"Areia + ferro": { areia: 30, ferro: 10 }</code>, e resolva com um bloco só.</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Dois: Funil de separação (óleo em cima) e Destilação fracionada na camada de baixo (a água destila e o sal fica no balão). (2) A evaporação vai para a primeira fração em que funciona. A camada aquosa é água pura: evaporar faria tudo sumir no ar, sem separar nada, então ela recusa e o motivo exibido é o da primeira fração testada. No SeparaLab, o motivo também vem da primeira fração em que o bloco falhou. (3) Não: a água vai para o ar e se perde. Para recuperar a água, é preciso destilar. (4) O Ímã: o ferro fica preso e a areia sobra, as duas com ✔.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>3</span>Desenhar o fluxograma: uma árvore que se divide</h4>
+  <p>O resultado de uma execução vira uma <b>árvore</b>: cada fração é uma caixa, e cada bloco divide uma caixa em outras. O código calcula a posição de cada caixa (as folhas ficam lado a lado e cada “mãe” fica no meio das filhas) e faz bolinhas da cor do material correrem pelas setas. A barra mostra a execução passo a passo, como o botão k da Etapa 1.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: controles em cima, desenho embaixo (sem 3D: o motor é feito de regras e contas) ---
+document.body.style.cssText = "margin:0;font:600 14px/1.35 system-ui,sans-serif;color:#14213D;background:#eef3fa";
+const topo = document.createElement("div");
+topo.style.cssText = "display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;padding:8px 10px";
+const tela = document.createElement("canvas");
+tela.style.cssText = "display:block;width:100%";
+const lapis = tela.getContext("2d");
+document.body.append(topo, tela);
+function ajustarTela() {   // a tela acompanha o tamanho do quadro e fica nítida no celular
+  const w = innerWidth, h = Math.max(180, innerHeight - topo.offsetHeight - 4), p = devicePixelRatio || 1;
+  tela.width = w * p; tela.height = h * p; tela.style.height = h + "px";
+  lapis.setTransform(p, 0, 0, p, 0, 0);
+  return { w, h };
+}
+
+// === O REGISTRO de uma execução (o que o executar do Passo 2 devolve), já pronto ===
+// mistura: óleo + água + areia + ferro · fluxograma: Ímã → Filtração → Funil de separação
+const CORES = { agua: "#5aa9e6", oleo: "#e9b82d", areia: "#d8b36a", ferro: "#5b5f66", sal: "#c9ccd2" };
+const NOMES = { agua: "água", oleo: "óleo", areia: "areia", ferro: "ferro", sal: "sal" };
+const NOS = [   // cada nó é uma fração; "de" diz de qual fração ela saiu e por qual bloco
+  { id: 0, rot: "Mistura inicial", s: { oleo: 50, agua: 100, areia: 20, ferro: 10 } },
+  { id: 1, de: 0, bloco: "Ímã", rot: "Preso no ímã", s: { ferro: 10 } },
+  { id: 2, de: 0, bloco: "Ímã", rot: "O restante", s: { oleo: 50, agua: 100, areia: 20 } },
+  { id: 3, de: 2, bloco: "Filtração", rot: "Filtrado", s: { oleo: 50, agua: 100 } },
+  { id: 4, de: 2, bloco: "Filtração", rot: "Retido no papel", s: { areia: 20 } },
+  { id: 5, de: 3, bloco: "Funil de separação", rot: "Camada de cima", s: { oleo: 50 } },
+  { id: 6, de: 3, bloco: "Funil de separação", rot: "Camada de baixo", s: { agua: 100 } },
+];
+const BLOCOS = [...new Set(NOS.filter((n) =&gt; n.bloco).map((n) =&gt; n.bloco))];
+
+topo.innerHTML = `&lt;label&gt;Mostrar até o passo &lt;b id="pv"&gt;${BLOCOS.length}&lt;/b&gt; &lt;input id="p" type="range" min="0" max="${BLOCOS.length}" value="${BLOCOS.length}"&gt;&lt;/label&gt;`;
+const $ = (id) =&gt; document.getElementById(id);
+
+// --- montar a árvore: o nível de cada nó e a posição na horizontal (as folhas lado a lado) ---
+const filhos = (n) =&gt; NOS.filter((m) =&gt; m.de === n.id);
+function posicionar(visiveis) {
+  let folha = 0;
+  const pos = {};
+  (function visita(n, nivel) {
+    const fs = filhos(n).filter((m) =&gt; visiveis.includes(m));
+    if (!fs.length) pos[n.id] = { x: folha++, nivel };
+    else { fs.forEach((m) =&gt; visita(m, nivel + 1)); pos[n.id] = { x: fs.reduce((a, m) =&gt; a + pos[m.id].x, 0) / fs.length, nivel }; }
+  })(NOS[0], 0);
+  return { pos, largura: Math.max(1, folha) };
+}
+
+function desenhar(agora) {
+  const passo = Number($("p").value); $("pv").textContent = passo;
+  const visiveis = NOS.filter((n) =&gt; !n.bloco || BLOCOS.indexOf(n.bloco) &lt; passo);
+  const { pos, largura } = posicionar(visiveis);
+  const { w, h } = ajustarTela();
+  lapis.clearRect(0, 0, w, h);
+  const niveis = Math.max(...Object.values(pos).map((p) =&gt; p.nivel)) + 1;
+  const cw = Math.min(118, (w - 10) / largura - 6), ch = 44;
+  const X = (n) =&gt; 5 + ((pos[n.id].x + 0.5) * (w - 10)) / largura, Y = (n) =&gt; 8 + (pos[n.id].nivel * (h - ch - 16)) / Math.max(1, niveis - 1);
+  const rotulos = [];
+  // as setas, com bolinhas da cor do material correndo por elas (o fluxo do material)
+  for (const n of visiveis.filter((n) =&gt; n.bloco)) {
+    const pai = NOS[n.de], x0 = X(pai), y0 = Y(pai) + ch, x1 = X(n), y1 = Y(n);
+    lapis.strokeStyle = "#9aa6c2"; lapis.lineWidth = 2;
+    lapis.beginPath(); lapis.moveTo(x0, y0); lapis.lineTo(x1, y1); lapis.stroke();
+    const ids = Object.keys(n.s);
+    for (let i = 0; i &lt; 4; i++) {
+      const u = ((agora / 1400 + i / 4) % 1);
+      lapis.fillStyle = CORES[ids[i % ids.length]];
+      lapis.beginPath(); lapis.arc(x0 + (x1 - x0) * u, y0 + (y1 - y0) * u, 3.5, 0, Math.PI * 2); lapis.fill();
+    }
+    if (n === filhos(pai)[0]) rotulos.push(["▶ " + n.bloco, x0, y0 + 14]);   // o nome do bloco, uma vez por divisão
+  }
+  // as caixas de cada fração: nome, barra de composição e pureza
+  for (const n of visiveis) {
+    const x = X(n) - cw / 2, y = Y(n), tot = Object.values(n.s).reduce((a, b) =&gt; a + b, 0);
+    const [top, m] = Object.entries(n.s).sort((a, b) =&gt; b[1] - a[1])[0], p = (100 * m) / tot;
+    const folha = !filhos(n).some((f) =&gt; visiveis.includes(f));
+    lapis.fillStyle = "#fff"; lapis.strokeStyle = folha &amp;&amp; p &gt;= 95 ? "#15803d" : "#9aa6c2"; lapis.lineWidth = folha &amp;&amp; p &gt;= 95 ? 3 : 1.5;
+    lapis.beginPath(); lapis.roundRect(x, y, cw, ch, 8); lapis.fill(); lapis.stroke();
+    lapis.fillStyle = "#14213D"; lapis.font = "800 10.5px system-ui"; lapis.fillText(n.rot, x + 5, y + 13, cw - 10);
+    let bx = x + 5;
+    for (const [id, mm] of Object.entries(n.s)) { const bw = ((cw - 10) * mm) / tot; lapis.fillStyle = CORES[id]; lapis.fillRect(bx, y + 18, bw, 8); bx += bw; }
+    lapis.fillStyle = folha &amp;&amp; p &gt;= 95 ? "#15803d" : "#5f6b7a"; lapis.font = "700 10px system-ui";
+    lapis.fillText(folha ? `${NOMES[top]} ${Math.round(p)}%${p &gt;= 95 ? " ✔" : ""}` : `${Math.round(tot)} g`, x + 5, y + 39, cw - 10);
+  }
+  // os nomes dos blocos por último, logo abaixo da caixa que eles dividem, para nada os cobrir
+  lapis.font = "900 11px system-ui";
+  for (const [t, x, y] of rotulos) {
+    const tw = lapis.measureText(t).width;
+    lapis.fillStyle = "#0E9F8E"; lapis.beginPath(); lapis.roundRect(x - tw / 2 - 5, y - 11, tw + 10, 15, 7); lapis.fill();
+    lapis.fillStyle = "#fff"; lapis.fillText(t, x - tw / 2, y);
+  }
+  requestAnimationFrame(desenhar);
+}
+requestAnimationFrame(desenhar);</pre></div>
+  <p><b>👀 O que observar:</b> arraste a barra de 0 a 3. A cada passo, uma caixa se divide em duas. As caixas finais com borda verde são as frações puras. Repare nas bolinhas: na seta da areia elas são amarelas; na do filtrado, azuis e amarelo-ouro, porque água e óleo ainda estão juntos.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Acrescente uma quarta divisão: depois do funil, uma evaporação na camada de baixo com sal. Ponha <code>sal: 10</code> nas frações 0, 2, 3 e 6, e dois nós novos saindo do nó 6.</li>
+      <li>Troque a ordem: faça a Filtração antes do Ímã (o ferro fica retido no papel junto com a areia). Como fica a árvore?</li>
+      <li>Ponha o rótulo da pureza também nas caixas do meio.</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Dois nós com <code>de: 6</code> e <code>bloco: "Evaporação"</code>: “Fica no recipiente” <code>{ sal: 10 }</code> e “Vapor (perdido)” <code>{ agua: 100 }</code>. A árvore ganha um nível. (2) A filtração separa “Filtrado” (água e óleo) e “Retido” (areia e ferro); depois o ímã divide o retido. O resultado final é o mesmo, mas a árvore muda de forma: há mais de um caminho certo. (3) Na última linha das caixas, troque <code>folha ?</code> por <code>true ?</code>: todas passam a mostrar a substância principal e a porcentagem.</p>
+  </details>
+</div>
+<div class="pf-ideia"><b>💡 Mais de uma resposta certa.</b> Como o SeparaFlow calcula em vez de comparar com um gabarito, ele aceita qualquer sequência que funcione. Nas missões, dois grupos podem chegar ao mesmo resultado por caminhos diferentes, e isso é ótimo para discutir qual caminho gasta menos energia, perde menos material ou é mais seguro.</div>
+
+<h3 id="e4-plataforma">4. Onde isso está no SeparaLab</h3>
+<table class="pf-tab"><thead><tr><th>No código</th><th>Papel (comparação)</th><th>O que você viu aqui que está lá</th></tr></thead><tbody>
+  <tr><td><code>fracaoDe</code> e <code>analisar</code> em <code>js/fluxo.js</code></td><td>Abrir a sacola</td><td>Transforma os materiais (leite, água do mar…) em substâncias e decide, a 25 °C, o que está dissolvido, o que é sólido solto, o que é gás e o que é dispersão.</td></tr>
+  <tr><td><code>REGRAS</code> em <code>js/fluxo.js</code></td><td>As máquinas</td><td>Um bloco para cada processo do SeparaFlow (27 no editor), cada um com entrada, saídas, condições, resíduos e a função que separa ou recusa com o motivo, como no seu Passo 1.</td></tr>
+  <tr><td><code>executar(inicial, passos)</code> em <code>js/fluxo.js</code></td><td>A fila</td><td>Aplica cada bloco à primeira fração em que funciona e guarda o registro de cada passo (o seu Passo 2).</td></tr>
+  <tr><td><code>melhorPureza</code> e <code>pureza</code> em <code>js/fluxo.js</code></td><td>A balança do fim</td><td>Calcula a fração em massa da substância; nas missões, o alvo é 95%.</td></tr>
+  <tr><td><code>editor</code> em <code>js/separaflow.js</code></td><td>A bancada do estudante</td><td>Arrastar ou tocar nos blocos, até 12 por fluxograma, executar, salvar, e “ver a execução passo a passo na bancada”.</td></tr>
+  <tr><td><code>MISSOES</code> e <code>MISTERIOS</code> em <code>js/separaflow.js</code></td><td>Os desafios</td><td>10 missões com contexto real (Água Limpa, Reciclagem, Salina, Minerais sem mercúrio, Ar Atmosférico…) e misturas misteriosas com pistas.</td></tr>
+  <tr><td><code>testes/fluxo.test.mjs</code></td><td>A prova dos nove</td><td>23 casos: fluxogramas que têm de funcionar e 5 que têm de ser recusados (filtrar sal dissolvido, aquecer ferro com enxofre, separar etanol e água por destilação simples…). Terminam com “fluxo: tudo certo”.</td></tr>
+</tbody></table>
+<div class="pf-alerta"><b>As recusas também ensinam Química.</b> Algumas recusas do SeparaLab carregam conceitos importantes: aquecer ferro com enxofre <b>forma sulfeto de ferro</b> (deixa de ser separação física); argila atravessa e entope o papel de filtro; iodo e naftalina sublimam os dois, então a sublimação não os separa; água e etanol não se separam por destilação simples. Vale ler essas mensagens com a turma.</div>
+<p>Para comparar com o seu: <a href="index.html#/separaflow" target="_blank" rel="noopener">SeparaFlow ↗</a> · <a href="index.html#/missoes" target="_blank" rel="noopener">Missões ↗</a> · <a href="index.html#/missoes/salina" target="_blank" rel="noopener">Missão Salina ↗</a> · <a href="index.html#/missoes/reciclagem" target="_blank" rel="noopener">Missão Reciclagem ↗</a></p>
+
+<h3 id="e4-erros">5. Deu errado? Os tropeços mais comuns</h3>
+<table class="pf-tab"><thead><tr><th>O que aparece</th><th>Causa provável</th><th>Como resolver</th></tr></thead><tbody>
+  <tr><td>A massa total aumenta ou diminui depois de um bloco</td><td>Uma saída esqueceu uma substância, ou ela entrou em duas saídas.</td><td>Confira: a soma das saídas mais as perdas tem de ser igual à entrada. É a conservação da massa.</td></tr>
+  <tr><td>O sal aparece retido no papel mesmo dissolvido</td><td>O bloco não separou o dissolvido do sólido solto.</td><td>Calcule o dissolvido pela solubilidade antes; só o excesso fica no papel.</td></tr>
+  <tr><td>Um bloco “funciona” mas não separa nada</td><td>Ele devolveu uma única saída igual à entrada.</td><td>Exija pelo menos duas saídas (ou uma saída e uma perda), como o <code>executar</code> faz.</td></tr>
+  <tr><td>O motivo da recusa não corresponde à fração esperada</td><td>O motivo exibido é o da primeira fração testada.</td><td>É o comportamento do SeparaLab; ao explicar, diga “nenhuma fração aceitou este bloco”.</td></tr>
+  <tr><td>A árvore fica com caixas sobrepostas</td><td>Muitas folhas para a largura do celular.</td><td>Diminua a largura das caixas com o número de folhas, ou use o modo deitado.</td></tr>
+  <tr><td>O etanol nunca chega a 100%</td><td>Não é erro: é o azeótropo água–etanol (cerca de 95,6%).</td><td>Use o caso para discutir por que o álcool comum é 96 °GL.</td></tr>
+</tbody></table>
+
+<h3 id="e4-teste">6. Teste rápido</h3>
+<div class="pf-quiz"><p class="pf-q">1. No SeparaFlow, o que é uma fração?</p>
+  <ol class="pf-ops"><li>Uma fórmula matemática.</li><li data-certa>Uma porção da mistura, guardada como uma lista de substâncias e suas massas.</li><li>O nome de um processo.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>Por exemplo { água: 100, sal: 10 }. Os blocos recebem frações e devolvem frações.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">2. Por que a filtração recusa uma fração de água com sal dissolvido?</p>
+  <ol class="pf-ops"><li>Porque o papel de filtro é caro.</li><li>Porque o sal é mais denso que a água.</li><li data-certa>Porque o sal dissolvido está em partículas tão pequenas que atravessam o papel junto com a água.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>A filtração separa o sólido que não se dissolveu. Para obter o sal dissolvido, é preciso evaporar ou destilar a água.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">3. Na Missão Salina (água do mar com areia), qual sequência recupera o sal e a areia?</p>
+  <ol class="pf-ops"><li data-certa>Filtração e depois evaporação.</li><li>Evaporação e depois filtração, sem água.</li><li>Ímã e depois funil de separação.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>A filtração tira a areia; a evaporação tira a água e deixa o sal. Ao contrário, a evaporação deixaria sal e areia juntos e a filtração não teria mais líquido.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">4. Por que o etanol obtido por destilação fracionada da mistura com água fica com cerca de 95,6%?</p>
+  <ol class="pf-ops"><li>Porque a coluna é curta.</li><li data-certa>Porque água e etanol formam um azeótropo, que ferve com composição constante.</li><li>Porque parte do etanol evapora.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>O azeótropo não se separa por destilação. Para chegar perto de 100% é preciso outro método, como um agente desidratante.</p></details></div>
+
+<h3 id="e4-check">7. Eu consigo…</h3>
+<p>Marque o que você já domina. Fica salvo neste aparelho e aparece na barrinha do mapa.</p>
+<ul class="pf-check" data-id="sl-e4">
+  <li>Escrever uma fração como lista de substâncias e massas.</li>
+  <li>Explicar o que um bloco faz e por que ele pode recusar.</li>
+  <li>Montar e executar um fluxograma no Passo 2 e ler a pureza das frações.</li>
+  <li>Explicar por que a ordem dos blocos às vezes importa.</li>
+  <li>Conferir a conservação da massa num bloco.</li>
+  <li>Explicar o azeótropo água–etanol com minhas palavras.</li>
+  <li>Conduzir com uma turma a oficina “Fluxograma de verdade” (item 8).</li>
+</ul>
+
+<h3 id="e4-formacao">8. Leve para a sua formação</h3>
+<p><b>Oficina “Fluxograma de verdade”</b>, para professores da educação básica e licenciandos. Não exige saber programar.</p>
+<table class="pf-tab"><thead><tr><th>Tempo</th><th>Momento</th><th>O que os cursistas fazem</th></tr></thead><tbody>
+  <tr><td>0–15 min</td><td>Provocação</td><td>Um copo com água, areia, sal e limalha (ou clipes picados). Pergunta: <i>“Com um processo só, dá para separar tudo?”</i></td></tr>
+  <tr><td>15–45 min</td><td>Bancada real</td><td>Em grupos, desenham o fluxograma no papel antes de mexer. Depois executam: ímã envolto em plástico, filtro de café, prato raso ao sol ou perto da janela. Pesam ou estimam o que sobrou de cada fração.</td></tr>
+  <tr><td>45–65 min</td><td>Cartões de blocos</td><td>Recebem cartões com os blocos e cartões de frações. Um cursista “é o motor”: aceita ou recusa cada cartão e diz o motivo.</td></tr>
+  <tr><td>65–90 min</td><td>SeparaFlow</td><td>Resolvem duas missões no SeparaLab (por exemplo, Salina e Reciclagem) e comparam os caminhos dos grupos.</td></tr>
+  <tr><td>90–105 min</td><td>Mexer no código</td><td>Fazem os desafios dos passos 1 e 2, em especial o bloco do ímã que lê a ficha.</td></tr>
+  <tr><td>105–120 min</td><td>Fechamento</td><td>Teste rápido e “Eu consigo…”, e a reflexão: <i>“Qual caminho é melhor quando dois funcionam? Por quê?”</i></td></tr>
+</tbody></table>
+<div class="pf-2">
+  <div class="pf-box"><b>🧑‍🏫 Dicas de mediação</b><ul>
+    <li>Peça o fluxograma no papel <b>antes</b> de qualquer tela: é a previsão.</li>
+    <li>Trate cada recusa como pista: “o que a mensagem diz sobre a mistura?”.</li>
+    <li>Compare caminhos: energia gasta, material perdido, segurança.</li>
+    <li>Ligue ao dia a dia: estação de tratamento de água, cooperativa de reciclagem, salina.</li></ul></div>
+  <div class="pf-box"><b>♿ Para incluir todo mundo</b><ul>
+    <li>Os cartões de blocos podem ter relevo, cores fortes e texto ampliado.</li>
+    <li>No SeparaFlow, os blocos funcionam por toque (não só arrastando) e o resultado é lido pelo leitor de tela.</li>
+    <li>Na bancada, o ímã e o filtro dão retorno pelo tato e pelo som.</li>
+    <li>Dê papéis no grupo: quem prevê, quem executa, quem registra, quem explica.</li></ul></div>
+</div>
+<div class="pf-box" style="margin-top:10px"><b>📊 Como avaliar</b><p>Produto: o fluxograma do grupo separa tudo com pureza alta e respeita a massa? Processo: cada bloco vem justificado por uma propriedade? Reflexão: cada cursista escreve por que escolheria um caminho e não outro.</p></div>
+<div class="pf-alerta"><b>Segurança:</b> na bancada, use água, areia, sal, óleo de cozinha e um ímã envolto em plástico. Não aqueça óleo e não use chama. A evaporação pode ser feita ao sol, sem fogo. O hexano, o petróleo e o sangue das missões ficam só no laboratório virtual.</div>
+<div class="pf-fala">Separar uma mistura de verdade é uma sequência de decisões. Quando o estudante desenha o próprio fluxograma e a ciência responde a cada passo, ele aprende a decidir.</div>
+
+<h3 id="e4-glossario">9. Glossário da etapa</h3>
+<dl class="pf-glos">
+  <dt>Fração</dt><dd>Uma porção da mistura em algum ponto do processo, descrita pelas substâncias e massas.</dd>
+  <dt>Bloco</dt><dd>Um processo de separação no fluxograma, com uma regra que separa ou recusa.</dd>
+  <dt>Fluxograma</dt><dd>A sequência de processos, do material inicial às frações finais.</dd>
+  <dt>Recusa</dt><dd>A resposta de um bloco que não se aplica àquela fração, com o motivo.</dd>
+  <dt>Perda</dt><dd>O que sai do sistema e não é recolhido, como o vapor de água na evaporação.</dd>
+  <dt>Pureza (fração em massa)</dt><dd>A massa da substância dividida pela massa total da fração.</dd>
+  <dt>Conservação da massa</dt><dd>Numa separação física, a soma das saídas e das perdas é igual à massa que entrou.</dd>
+  <dt>Azeótropo</dt><dd>Mistura de líquidos que ferve com composição constante e não se separa por destilação (água e etanol, cerca de 95,6% de etanol).</dd>
+  <dt>Filtrado</dt><dd>O líquido que atravessa o filtro.</dd>
+  <dt>Resíduo</dt><dd>O que fica no balão ou no papel depois do processo.</dd>
+  <dt>Árvore</dt><dd>Um desenho em que cada caixa se divide em outras; serve para mostrar o fluxograma executado.</dd>
+  <dt>Registro (log)</dt><dd>A lista do que cada bloco fez: em qual fração foi aplicado e o que saiu.</dd>
+</dl>
+<p style="color:var(--pf-mut);font-weight:700;margin-top:14px">Próxima etapa (em breve): <b>⚛️ Matéria e moléculas em 3D</b>. Como o SeparaLab mostra as partículas de cada estado físico e as moléculas das substâncias em 3D.</p>
