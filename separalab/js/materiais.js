@@ -41,7 +41,7 @@ export const SUBST = {
               simplificado: "Argila é uma mistura de minerais com grãos menores que 0,002 mm. Conta aqui como um único componente (simplificação didática)." },
   serragem: { nome: "Serragem", formula: "celulose, lignina", tipo: "insoluvel", rho: { s: 0.45 }, d: 1.5, cor: "#c98f4a", padrao: "lascas",
               simplificado: "Serragem é madeira moída (celulose, hemicelulose e lignina). Conta como um componente. A densidade 0,45 g/mL é a aparente, com ar nos poros: encharcada, ela acaba afundando." },
-  ferro:    { nome: "Ferro (limalha)", formula: "Fe", tipo: "insoluvel", tf: 1538, rho: { s: 7.87 }, d: 0.2, magnetico: true, cor: "#5b5f66", padrao: "agulhas" },
+  ferro:    { nome: "Ferro (limalha)", formula: "Fe", tipo: "insoluvel", tf: 1538, rho: { s: 7.87 }, d: 0.2, magnetico: true, condutor: true, cor: "#5b5f66", padrao: "agulhas" },
   enxofre:  { nome: "Enxofre", formula: "S₈", tipo: "insoluvel", tf: 115, te: 445, rho: { s: 2.07 }, d: 0.1, hidrofobico: true, solCS2: true, cor: "#f2d33a", padrao: "graos" },
   pedras:   { nome: "Pedras", formula: "minerais diversos", tipo: "insoluvel", rho: { s: 2.6 }, d: 12, cor: "#8a8f95", padrao: "pedras", simplificado: "Pedras são rochas (misturas de minerais). Contam como um componente." },
   feijao:   { nome: "Grãos de feijão", formula: "amido, proteínas, fibras", tipo: "insoluvel", rho: { s: 1.3 }, d: 9, cor: "#6b2f2a", padrao: "pedras", simplificado: "Grão é material biológico com muitas substâncias. Conta como um componente." },
@@ -51,7 +51,9 @@ export const SUBST = {
   carvao:   { nome: "Carvão em pó", formula: "C (com impurezas)", tipo: "insoluvel", rho: { s: 1.4 }, d: 0.05, hidrofobico: true, cor: "#222", padrao: "fino", simplificado: "Carvão é principalmente carbono, com impurezas. Conta como um componente." },
   plastico_pet: { nome: "Flocos de PET", formula: "(C₁₀H₈O₄)ₙ", tipo: "insoluvel", rho: { s: 1.38 }, d: 8, cor: "#9fd3c7", padrao: "lascas" },
   plastico_pp:  { nome: "Flocos de PP (tampinhas)", formula: "(C₃H₆)ₙ", tipo: "insoluvel", rho: { s: 0.91 }, d: 8, cor: "#ef6f6c", padrao: "lascas" },
-  aluminio: { nome: "Latas de alumínio (picadas)", formula: "Al", tipo: "insoluvel", tf: 660, rho: { s: 2.70 }, d: 10, cor: "#c7ccd1", padrao: "lascas" },
+  aluminio: { nome: "Latas de alumínio (picadas)", formula: "Al", tipo: "insoluvel", tf: 660, rho: { s: 2.70 }, d: 10, condutor: true, cor: "#c7ccd1", padrao: "lascas" },
+  cobre:    { nome: "Cobre (fios picados)", formula: "Cu", tipo: "insoluvel", tf: 1085, rho: { s: 8.96 }, d: 4, condutor: true, cor: "#c8703a", padrao: "agulhas" },
+  pvc:      { nome: "PVC (capa dos fios, picada)", formula: "(C₂H₃Cl)ₙ", tipo: "insoluvel", rho: { s: 1.38 }, d: 4, cor: "#3a4350", padrao: "lascas" },
   vidro:    { nome: "Cacos de vidro", formula: "silicatos", tipo: "insoluvel", rho: { s: 2.5 }, d: 10, cor: "#cfe9e6", padrao: "losangos", simplificado: "Vidro é um sólido amorfo de silicatos. Conta como um componente." },
   n2:       { nome: "Nitrogênio", formula: "N₂", tipo: "gas", tf: -210, te: -196, M: 28.0, cor: "#cfd8ff", padrao: "pontos" },
   o2:       { nome: "Oxigênio", formula: "O₂", tipo: "gas", tf: -218, te: -183, M: 32.0, cor: "#d8f0ff", padrao: "pontos" },
@@ -102,7 +104,8 @@ export const MATERIAIS = [
   { id: "pet", nome: "Flocos de PET", emoji: "♻️", subs: [["plastico_pet", 1, "s"]], massa: 10, so: "temas" },
   { id: "pp", nome: "Tampinhas de PP", emoji: "♻️", subs: [["plastico_pp", 1, "s"]], massa: 10, so: "temas" },
   { id: "aluminio", nome: "Alumínio picado", emoji: "🥫", subs: [["aluminio", 1, "s"]], massa: 10, so: "temas" },
-  { id: "vidro", nome: "Cacos de vidro", emoji: "🍾", subs: [["vidro", 1, "s"]], massa: 10, so: "temas" }
+  { id: "vidro", nome: "Cacos de vidro", emoji: "🍾", subs: [["vidro", 1, "s"]], massa: 10, so: "temas" },
+  { id: "cabos", nome: "Fios elétricos picados (cobre + PVC)", emoji: "🔌", subs: [["cobre", .6, "s"], ["pvc", .4, "s"]], massa: 10, so: "temas" }
 ];
 export const MAT = Object.fromEntries(MATERIAIS.map(m => [m.id, m]));
 

@@ -24,7 +24,7 @@ function matSolido(id){
   const s = SUBST[id] || {}, c = s.cor || "#999";
   if (id === "ouro") return new THREE.MeshStandardMaterial({ color: 0xffc928, metalness: 1, roughness: .16, emissive: 0x6a4500, emissiveIntensity: .55 });
   if (id === "areia") return new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: .9 });   // cor de cada grão vem da instância
-  if (["ferro", "aluminio", "ouro"].includes(id)) return new THREE.MeshStandardMaterial({ color: cor(c), metalness: .9, roughness: id === "ferro" ? .55 : .3 });
+  if (["ferro", "aluminio", "ouro", "cobre"].includes(id)) return new THREE.MeshStandardMaterial({ color: cor(c), metalness: .9, roughness: id === "ferro" ? .55 : .3 });
   if (["nacl", "sacarose", "kno3", "cuso4", "naftaleno", "vidro"].includes(id)) return new THREE.MeshPhysicalMaterial({ color: cor(c), roughness: .15, clearcoat: 1, transparent: true, opacity: id === "vidro" ? .5 : .9 });
   if (["feijao", "plastico_pet", "plastico_pp"].includes(id)) return new THREE.MeshPhysicalMaterial({ color: cor(c), roughness: .35, clearcoat: .8 });
   return new THREE.MeshStandardMaterial({ color: cor(c), roughness: .92 });

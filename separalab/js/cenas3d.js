@@ -5,7 +5,7 @@
    f(k) define o estado ABSOLUTO do passo para k de 0 a 1 (os passos anteriores são aplicados com k = 1),
    então dá para pular, voltar e repetir sem reconstruir nada. */
 import * as THREE from "three";
-import { graos, vapor, matLiquido } from "./bequer3d.js?v=5";
+import { graos, vapor, matLiquido } from "./bequer3d.js?v=6";
 
 const PI = Math.PI, V3 = THREE.Vector3;
 export const ease = k => k < .5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2;
@@ -1061,6 +1061,175 @@ C.eletroforese = K => {
   ] };
 };
 
+/* ---------- processos novos, bloco A: liofilização, CO₂ supercrítico, eletrostática, correntes de Foucault ---------- */
+const metal = (c, r = .32) => new THREE.MeshStandardMaterial({ color: c, metalness: .85, roughness: r });
+const vidroG = (c = 0xe8f6ff, o = .16) => new THREE.MeshPhysicalMaterial({ color: c, transparent: true, opacity: o, roughness: .03, depthWrite: false, side: THREE.DoubleSide });
+/* painel com texto ou desenho (visor de equipamento), redesenhado só quando muda */
+function painel(K, w, h, x, y, z, { ry = 0, rx = 0, tela = false } = {}){
+  const c = document.createElement("canvas"); c.width = 512; c.height = Math.round(512 * h / w); const g = c.getContext("2d"), t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  const m = tela ? K.add(new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthTest: false, sizeAttenuation: false, toneMapped: false }))) : K.add(new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: t, toneMapped: false })));
+  if (tela) { m.scale.set(w, h, 1); m.renderOrder = 9; } else m.rotation.set(rx, ry, 0); m.position.set(x, y, z); let ult = "";
+  m.desenhar = (chave, f) => { if (chave === ult) return; ult = chave; g.clearRect(0, 0, c.width, c.height); f(g, c.width, c.height); t.needsUpdate = true; };
+  m.texto = (linhas, { fundo = "#0d2a22", cor = "#7dffb0" } = {}) => m.desenhar(linhas.join("|"), (g, W, H) => { g.fillStyle = fundo; g.fillRect(0, 0, W, H); g.fillStyle = cor; const fs = Math.min(H / (linhas.length + .6), 64); g.font = `700 ${fs}px ui-monospace, monospace`; g.textBaseline = "middle"; linhas.forEach((l, i) => g.fillText(l, 22, (i + .8) * H / (linhas.length + .6))); });
+  return m;
+}
+const corEntre = (a, b, k) => new THREE.Color(a).lerp(new THREE.Color(b), k);
+
+C.liofilizacao = K => {
+  mesa(K, .52, .3);
+  const base = K.add(new THREE.Mesh(new THREE.BoxGeometry(.2, .05, .16), metal(0xc9ced3, .4))); base.position.set(-.09, .025, 0);
+  const sino = K.add(new THREE.Mesh(new THREE.CylinderGeometry(.075, .075, .13, 48, 1, true), vidroG(0xe2f2fb, .26)));
+  [[-.05, -.04], [.05, -.04], [-.05, .04], [.05, .04]].forEach(([dx, dz]) => { const h = K.add(new THREE.Mesh(new THREE.CylinderGeometry(.0025, .0025, .085, 10), metal(0x9aa1a8))); h.position.set(-.09 + dx, .0925, dz); }); sino.position.set(-.09, .115, 0);
+  const tampa = K.add(new THREE.Mesh(new THREE.SphereGeometry(.075, 40, 16, 0, PI * 2, 0, PI / 2), vidroG(0xe2f2fb, .26))); tampa.position.set(-.09, .18, 0);
+  const anel = K.add(new THREE.Mesh(new THREE.TorusGeometry(.075, .003, 8, 48), metal(0x9aa1a8))); anel.rotation.x = PI / 2; anel.position.set(-.09, .051, 0);
+  const prat = [.075, .125].map(y => { const p = K.add(new THREE.Mesh(new THREE.BoxGeometry(.12, .004, .1), metal(0xb8bec4, .3))); p.position.set(-.09, y, 0); p.material = p.material.clone(); return p; });
+  const n = 20, fat = new THREE.InstancedMesh(new THREE.CylinderGeometry(.011, .011, .004, 22), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: .55 }), n), d = new THREE.Object3D(), F = [];
+  for (let i = 0; i < n; i++) { const pr = i < 10 ? 0 : 1, j = i % 10, x = -.09 + ((j % 5) - 2) * .023, z = j < 5 ? -.02 : .02; F.push(new V3(x, (pr ? .125 : .075) + .0045, z)); }
+  K.add(fat); const corF = c => { for (let i = 0; i < n; i++) fat.setColorAt(i, new THREE.Color(c).offsetHSL(0, 0, (i % 3) * .02)); fat.instanceColor.needsUpdate = true; };
+  const esc = s => { for (let i = 0; i < n; i++) { d.position.copy(F[i]); d.scale.set(s, s * (s < 1 ? .8 : 1), s); d.updateMatrix(); fat.setMatrixAt(i, d.matrix); } fat.instanceMatrix.needsUpdate = true; };
+  const geada = new THREE.InstancedMesh(new THREE.OctahedronGeometry(.0016, 0), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: .2 }), 120); { for (let i = 0; i < 120; i++) { const f = F[i % n]; d.position.set(f.x + (rnd() - .5) * .018, f.y + .003, f.z + (rnd() - .5) * .018); d.scale.setScalar(.6 + rnd()); d.updateMatrix(); geada.setMatrixAt(i, d.matrix); } } K.add(geada);
+  const cond = K.add(new THREE.Mesh(new THREE.CylinderGeometry(.045, .045, .13, 40, 1, true), vidroG(0xdff1ff, .22))); cond.position.set(.12, .085, 0);
+  const condB = K.add(new THREE.Mesh(new THREE.CylinderGeometry(.05, .05, .02, 40), metal(0x8d959d))); condB.position.set(.12, .01, 0);
+  const serp = K.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([...Array(60)].map((_, i) => new V3(.12 + Math.cos(i * .6) * .03, .03 + i * .0017, Math.sin(i * .6) * .03))), 200, .003, 8), metal(0xb8c4cc, .25)));
+  const gelo = K.add(new THREE.Mesh(new THREE.CylinderGeometry(.036, .036, .11, 40, 1, true), new THREE.MeshStandardMaterial({ color: 0xf4fbff, roughness: .35, transparent: true, opacity: 0, side: THREE.DoubleSide }))); gelo.position.set(.12, .087, 0);
+  const cano = [[-.03, .16, 0], [.02, .2, 0], [.09, .2, 0], [.12, .155, 0]]; K.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(cano.map(p => new V3(...p))), 40, .007, 12), vidroG(0xe8f6ff, .25)));
+  const bomba = K.add(new THREE.Mesh(new THREE.BoxGeometry(.07, .05, .06), new THREE.MeshStandardMaterial({ color: 0x2f6fd6, roughness: .5 }))); bomba.position.set(.2, .025, -.06);
+  K.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new V3(.15, .03, -.02), new V3(.17, .05, -.05), new V3(.19, .05, -.06)]), 20, .004, 8), new THREE.MeshStandardMaterial({ color: 0x333 })));
+  const vap = K.fluxo([[-.09, .1, 0], [-.07, .17, 0], [-.02, .17, 0], [.04, .2, 0], [.1, .2, 0], [.12, .14, 0], [.12 + .025, .09, .02]], { n: 36, cor: 0xffffff, r: .0021, vel: .45, op: .55 });
+  const visor = painel(K, .14, .034, -.09, .026, .081);
+  const brilhoP = v => prat.forEach(p => { p.material.emissive.set(0xff5a1a); p.material.emissiveIntensity = v; });
+  const rC = K.rotulo("câmara sob vácuo", -.09, .27, 0), rG = K.rotulo("gelo → vapor (sublimação)", -.2, .14, 0), rD = K.rotulo("condensador a −50 °C: vapor → gelo", .14, .25, 0), rM = K.rotulo("morango seco: leve e poroso", -.09, .02, .12), rA = K.rotulo("a água ficou aqui, como gelo", .17, .02, .08);
+  const so = () => [rC, rG, rD, rM, rA].forEach(r => r.visible = false);
+  const est = ({ cor, s = 1, geo = 0, g = 0, P, T, br = 0, v = false }) => { corF(cor); esc(s); geada.visible = geo > 0; geada.material.opacity = geo; geada.material.transparent = true; gelo.material.opacity = g * .85; brilhoP(br); vap.ligar(v); visor.texto([`${T} · ${P}`]); };
+  return { titulo: "Liofilização: tirar a água sem ferver", passos: [
+    ["Congelar o alimento", "As fatias de morango são congeladas rapidamente, a cerca de −40 °C. A água que está dentro delas vira gelo, em cristais pequenos.", 4, k => { so(); est({ cor: corEntre(0xd8232f, 0xe7a3aa, ease(k)), geo: ease(k), P: "1 atm", T: `${Math.round(lerp(20, -40, ease(k)))} °C` }); }],
+    ["Fazer vácuo na câmara", "A bomba tira o ar da câmara. A pressão cai muito abaixo de 611 Pa (cerca de 0,006 atm), o ponto triplo da água. Nessa pressão a água não consegue ficar líquida: o gelo só pode virar vapor.", 4, k => { so(); est({ cor: 0xe7a3aa, geo: 1, P: k < .5 ? "0,3 atm" : "20 Pa", T: "−40 °C" }); rC.visible = k > .3; }],
+    ["Sublimação: o gelo vira vapor", "A prateleira aquece só um pouco, para dar a energia da sublimação sem derreter o gelo. O vapor vai para o condensador gelado (cerca de −50 °C) e lá vira gelo de novo (deposição).", 7, k => { so(); est({ cor: corEntre(0xe7a3aa, 0xc94a5c, ease(k)), geo: 1 - ease(k), g: ease(k) * .8, br: .35, v: true, P: "20 Pa", T: "−20 °C" }); rG.visible = rD.visible = true; }],
+    ["Secagem final", "Uma secagem leve, com a prateleira um pouco mais quente (de 20 a 30 °C), tira a água presa na estrutura do alimento. Sobra de 1 a 4% de água.", 4, k => { so(); est({ cor: 0xc94a5c, s: lerp(1, .93, ease(k)), g: .8 + .2 * ease(k), br: .55, v: k < .7, P: "10 Pa", T: "25 °C" }); rD.visible = true; }],
+    ["Resultado: alimento seco e leve", "O morango fica leve, crocante e poroso, com forma e cor quase iguais às de antes. A água está no condensador, como gelo. Como nada ferveu, aroma e vitaminas se conservam bem melhor do que na secagem com calor.", 4, k => { so(); est({ cor: 0xc94a5c, s: .93, g: 1, P: "1 atm", T: "20 °C" }); rM.visible = rA.visible = true; }]
+  ] };
+};
+
+C.supercritico = K => {
+  mesa(K, .6, .3);
+  const cil = K.add(new THREE.Mesh(new THREE.CylinderGeometry(.026, .026, .22, 32), new THREE.MeshStandardMaterial({ color: 0x5d6b74, roughness: .45, metalness: .4 }))); cil.position.set(-.25, .11, -.03);
+  const ogiva = K.add(new THREE.Mesh(new THREE.SphereGeometry(.026, 24, 12, 0, PI * 2, 0, PI / 2), cil.material)); ogiva.position.set(-.25, .22, -.03);
+  const bomba = K.add(new THREE.Mesh(new THREE.BoxGeometry(.08, .07, .07), new THREE.MeshStandardMaterial({ color: 0x2f6fd6, roughness: .5 }))); bomba.position.set(-.15, .035, 0);
+  const pist = [-.17, -.13].map(x => { const p = K.add(new THREE.Mesh(new THREE.CylinderGeometry(.007, .007, .04, 16), metal(0xd0d4d8))); p.position.set(x, .09, 0); return p; });
+  const ext = K.add(new THREE.Mesh(new THREE.CylinderGeometry(.04, .04, .2, 40, 1, true), vidroG(0xe9f2f6, .2))); ext.position.set(-.02, .13, 0);
+  [.03, .23].forEach(y => { const t = K.add(new THREE.Mesh(new THREE.CylinderGeometry(.046, .046, .02, 40), metal(0x9aa1a8))); t.position.set(-.02, y, 0); });
+  const nb = 90, gr = new THREE.InstancedMesh((() => { const g = new THREE.SphereGeometry(.006, 12, 8); g.scale(1.25, .7, 1); return g; })(), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: .55 }), nb), d = new THREE.Object3D(), B = [];
+  for (let i = 0; i < nb; i++) { const a = rnd() * 6.3, r = Math.sqrt(rnd()) * .032; B.push(new V3(-.02 + Math.cos(a) * r, .05 + rnd() * .12, Math.sin(a) * r)); d.position.copy(B[i]); d.rotation.set(rnd() * 6, rnd() * 6, 0); d.updateMatrix(); gr.setMatrixAt(i, d.matrix); } K.add(gr);
+  const corGr = c => { for (let i = 0; i < nb; i++) gr.setColorAt(i, new THREE.Color(c).offsetHSL(0, 0, (i % 4 - 1.5) * .025)); gr.instanceColor.needsUpdate = true; };
+  const sep = K.add(new THREE.Mesh(new THREE.CylinderGeometry(.033, .033, .13, 36, 1, true), vidroG(0xeef6fa, .22))); sep.position.set(.13, .085, 0);
+  [.02, .15].forEach(y => { const t = K.add(new THREE.Mesh(new THREE.CylinderGeometry(.038, .038, .014, 36), metal(0x9aa1a8))); t.position.set(.13, y, 0); });
+  const po = K.add(new THREE.Mesh(new THREE.ConeGeometry(.03, .03, 32), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: .9 }))); po.position.set(.13, .028, 0);
+  const valv = K.add(new THREE.Mesh(new THREE.BoxGeometry(.02, .02, .02), new THREE.MeshStandardMaterial({ color: 0xd23c3c, roughness: .4 }))); valv.position.set(.06, .22, 0);
+  const linha = (pts, c = 0x8d959d) => K.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(p => new V3(...p))), 40, .0045, 8), metal(c, .3)));
+  linha([[-.25, .2, -.03], [-.2, .1, -.01], [-.15, .075, 0]]); linha([[-.11, .05, 0], [-.07, .02, 0], [-.02, .02, 0]]); linha([[-.02, .24, 0], [.02, .26, 0], [.06, .22, 0], [.1, .2, 0], [.13, .16, 0]]); linha([[.13, .155, 0], [.16, .2, -.05], [0, .28, -.08], [-.15, .2, -.05], [-.15, .075, -.02]]);
+  const fIda = K.fluxo([[-.11, .05, 0], [-.04, .02, 0], [-.02, .06, 0], [-.02, .22, 0], [.02, .26, 0], [.1, .2, 0], [.13, .13, 0]], { n: 34, cor: 0x9fd8ff, r: .0024, vel: .4, op: .6 });
+  const fVolta = K.fluxo([[.13, .16, 0], [.16, .2, -.05], [0, .28, -.08], [-.15, .2, -.05], [-.15, .08, -.02]], { n: 26, cor: 0xcfe7f5, r: .0019, vel: .35, op: .45 });
+  const nc = 50, caf = new THREE.InstancedMesh(new THREE.OctahedronGeometry(.0018, 0), new THREE.MeshBasicMaterial({ color: 0xfffbe6 }), nc), CP = [...Array(nc)].map((_, i) => ({ de: B[(i * 7) % nb], f: i / nc })); K.add(caf);
+  const caminho = new THREE.CatmullRomCurve3([new V3(-.02, .22, 0), new V3(.02, .26, 0), new V3(.1, .2, 0), new V3(.13, .1, 0), new V3(.13, .045, 0)]);
+  let modoC = 0; K.anims.push(t => { caf.visible = modoC > 0; if (!modoC) return; for (let i = 0; i < nc; i++) { const p = CP[i], u = (p.f + t * .22) % 1; let q; if (modoC === 1) q = u < .45 ? p.de.clone().lerp(new V3(-.02, .22, 0), u / .45) : caminho.getPointAt(Math.min(1, (u - .45) / .55 * .6)); else q = u < .3 ? p.de.clone().lerp(new V3(-.02, .22, 0), u / .3) : caminho.getPointAt((u - .3) / .7); d.position.copy(q); d.rotation.set(t + i, i, 0); d.scale.setScalar(1); d.updateMatrix(); caf.setMatrixAt(i, d.matrix); } caf.instanceMatrix.needsUpdate = true; });
+  const visor = painel(K, .07, .03, -.15, .045, .0352);
+  const diag = painel(K, .26, .18, .12, .31, -.12, { tela: true });
+  const desenhaDiag = (fase) => diag.desenhar("d" + fase, (g, W, H) => { g.fillStyle = "#ffffff"; g.fillRect(0, 0, W, H); const x0 = 60, y0 = H - 46, X = v => x0 + v * (W - 90), Y = v => y0 - v * (H - 90);
+    g.fillStyle = "rgba(47,111,214,.16)"; g.fillRect(X(.55), Y(1), X(1) - X(.55), Y(.55) - Y(1)); g.strokeStyle = "#0b2e4a"; g.lineWidth = 4; g.beginPath(); g.moveTo(x0, Y(1.05)); g.lineTo(x0, y0); g.lineTo(X(1.04), y0); g.stroke();
+    g.lineWidth = 5; g.strokeStyle = "#555"; g.beginPath(); g.moveTo(X(.05), Y(.05)); g.quadraticCurveTo(X(.25), Y(.18), X(.3), Y(.3)); g.stroke(); g.beginPath(); g.moveTo(X(.3), Y(.3)); g.lineTo(X(.27), Y(1)); g.stroke(); g.beginPath(); g.moveTo(X(.3), Y(.3)); g.quadraticCurveTo(X(.45), Y(.38), X(.55), Y(.55)); g.stroke();
+    g.fillStyle = "#d23c3c"; g.beginPath(); g.arc(X(.55), Y(.55), 9, 0, 7); g.fill(); g.fillStyle = "#0b2e4a"; g.font = "700 26px system-ui"; g.fillText("ponto crítico", X(.57), Y(.52)); g.fillText("31 °C · 74 bar", X(.57), Y(.45));
+    g.font = "800 28px system-ui"; g.fillStyle = "#2f6fd6"; g.fillText("supercrítico", X(.68), Y(.85)); g.fillStyle = "#555"; g.fillText("sólido", X(.06), Y(.7)); g.fillText("líquido", X(.33), Y(.75)); g.fillText("gás", X(.7), Y(.2));
+    g.font = "700 24px system-ui"; g.fillStyle = "#0b2e4a"; g.fillText("temperatura →", X(.6), y0 + 34); g.save(); g.translate(26, Y(.35)); g.rotate(-PI / 2); g.fillText("pressão →", 0, 0); g.restore();
+    const [px, py] = fase === "sc" ? [.8, .82] : [.72, .12]; g.fillStyle = "#ff7a1a"; g.beginPath(); g.arc(X(px), Y(py), 15, 0, 7); g.fill(); g.strokeStyle = "#fff"; g.lineWidth = 4; g.stroke(); g.font = "800 26px system-ui"; g.fillStyle = "#ff7a1a"; g.fillText("CO₂", X(px) - 28, Y(py) + 44); });
+  const rE = K.rotulo("vaso extrator (em corte)", -.07, .25, .06), rS = K.rotulo("separador: pressão baixa", .13, .2, .05), rCf = K.rotulo("cafeína em pó", .13, .0, .07), rD = K.rotulo("café descafeinado", -.02, .0, .07), rCO = K.rotulo("CO₂ volta a ser gás e é reaproveitado", 0, .32, -.08);
+  const so = () => [rE, rS, rCf, rD, rCO].forEach(r => r.visible = false);
+  const est = ({ c = 0x9fae6a, ida = false, volta = false, modo = 0, p = 0, fase = "gas", P, T, bomb = false }) => { corGr(c); fIda.ligar(ida); fVolta.ligar(volta); modoC = modo; po.scale.set(Math.max(.01, p), Math.max(.01, p), Math.max(.01, p)); po.visible = p > .02; po.position.y = .027 + .015 * p; desenhaDiag(fase); visor.texto([P, T]); S.bomb = bomb; };
+  const S = { bomb: false }; K.anims.push(t => pist.forEach((p, i) => { p.position.y = .09 + (S.bomb ? Math.sin(t * 9 + i * PI) * .008 : 0); }));
+  return { titulo: "Extração com CO₂ supercrítico: descafeinar o café", passos: [
+    ["Carregar o café verde", "Os grãos de café verde (ainda crus) são umedecidos com água, o que ajuda a cafeína a sair, e vão para o vaso extrator, um cilindro de aço que aguenta pressões muito altas.", 4, k => { so(); est({ P: "1 bar", T: "25 °C" }); rE.visible = k > .3; }],
+    ["Levar o CO₂ ao estado supercrítico", "A bomba comprime o CO₂ e um trocador de calor o aquece. Acima de 31 °C e 74 bar (o ponto crítico) o CO₂ já não é gás nem líquido: é um fluido supercrítico, que se espalha como um gás e dissolve como um líquido.", 5, k => { so(); est({ fase: k > .5 ? "sc" : "gas", P: k > .5 ? "250 bar" : "60 bar", T: k > .5 ? "80 °C" : "30 °C", bomb: true }); }],
+    ["O CO₂ dissolve a cafeína", "O fluido atravessa os grãos e dissolve a cafeína, que sai junto com ele. O sabor do café fica quase todo nos grãos, porque a cafeína é muito mais solúvel no CO₂ supercrítico úmido do que os compostos do aroma.", 7, k => { so(); est({ c: corEntre(0x9fae6a, 0xa9b27a, ease(k)), ida: true, modo: 1, p: .15 * ease(k), fase: "sc", P: "250 bar", T: "80 °C", bomb: true }); rE.visible = true; }],
+    ["Baixar a pressão no separador", "Ao passar pela válvula, a pressão cai: o CO₂ volta a ser gás e perde o poder de dissolver. A cafeína se deposita no fundo como um pó branco. O gás é comprimido de novo e reaproveitado.", 6, k => { so(); est({ c: 0xa9b27a, ida: true, volta: true, modo: 2, p: .15 + .85 * ease(k), fase: k > .3 ? "gas" : "sc", P: "50 bar", T: "40 °C", bomb: true }); rS.visible = rCO.visible = true; }],
+    ["Resultado: café sem cafeína e sem solvente", "Cerca de 97% da cafeína sai do grão. Não sobra resto de solvente, porque o CO₂ simplesmente vira gás. A cafeína recuperada vai para refrigerantes e remédios, e o café segue para a torra.", 4, k => { so(); est({ c: 0xa9b27a, p: 1, P: "1 bar", T: "25 °C" }); rCf.visible = rD.visible = true; }]
+  ] };
+};
+
+C.eletrostatica = K => {
+  mesa(K, .62, .34); const R = .055, cx = 0, cy = .125;
+  const tambor = K.add(new THREE.Group()); tambor.position.set(cx, cy, 0);
+  const cilT = new THREE.Mesh(new THREE.CylinderGeometry(R, R, .15, 56), metal(0xc9ced3, .25)); cilT.rotation.x = PI / 2; tambor.add(cilT);
+  for (let i = 0; i < 12; i++) { const r = new THREE.Mesh(new THREE.BoxGeometry(.002, .004, .152), metal(0x8d959d)); const a = i * PI / 6; r.position.set(Math.cos(a) * R, Math.sin(a) * R, 0); r.rotation.z = a; tambor.add(r); }
+  [-1, 1].forEach(s => { const e = K.add(new THREE.Mesh(new THREE.CylinderGeometry(.004, .004, .2, 12), metal(0x5d6670))); e.rotation.x = PI / 2; e.position.set(cx, cy, s * .085); });
+  const coroa = K.add(new THREE.Mesh(new THREE.CylinderGeometry(.0012, .0012, .16, 8), new THREE.MeshStandardMaterial({ color: 0x9fc8ff, emissive: 0x3d7bff, emissiveIntensity: 0 }))); coroa.rotation.x = PI / 2; coroa.position.set(cx + .085, cy + .04, 0);
+  const halo = K.add(new THREE.Mesh(new THREE.CylinderGeometry(.008, .008, .16, 16), new THREE.MeshBasicMaterial({ color: 0x6fa8ff, transparent: true, opacity: 0, depthWrite: false }))); halo.rotation.x = PI / 2; halo.position.copy(coroa.position);
+  const eletr = K.add(new THREE.Mesh(new THREE.CylinderGeometry(.012, .012, .16, 24), metal(0xa9b0b7))); eletr.rotation.x = PI / 2; eletr.position.set(cx + .1, cy - .01, 0);
+  const funil = K.add(new THREE.Mesh(new THREE.CylinderGeometry(.05, .012, .06, 32, 1, true), new THREE.MeshStandardMaterial({ color: 0xd9dde1, metalness: .6, roughness: .4, side: THREE.DoubleSide }))); funil.position.set(cx - .03, cy + .12, 0);
+  const esc = K.add(new THREE.Mesh(new THREE.BoxGeometry(.02, .008, .15), new THREE.MeshStandardMaterial({ color: 0x3a2a1a, roughness: .9 }))); esc.position.set(cx - .062, cy - .025, 0); esc.rotation.z = .5;
+  const caixa = (x, w, c) => { const g = new THREE.Group(), m = new THREE.MeshStandardMaterial({ color: c, roughness: .6 }); [[w, .004, .14, 0, .002, 0], [.004, .035, .14, -w / 2, .0175, 0], [.004, .035, .14, w / 2, .0175, 0], [w, .035, .004, 0, .0175, -.07], [w, .035, .004, 0, .0175, .07]].forEach(([a, b, c2, x2, y2, z2]) => { const o = new THREE.Mesh(new THREE.BoxGeometry(a, b, c2), m); o.position.set(x2, y2, z2); g.add(o); }); g.position.x = x; K.add(g); };
+  caixa(-.08, .09, 0x3a4350); caixa(.03, .05, 0x8d959d); caixa(.15, .1, 0xc8703a);
+  const nCu = 70, nPv = 60, ang = u => lerp(1.9, -3.0, u);
+  const gerar = (cobre) => i => { const p = { f: rnd(), z: (rnd() - .5) * .12, h: (rnd() - .5) * .006, s: cobre ? .0042 : .0055, rot: new THREE.Euler(rnd() * 6, rnd() * 6, rnd() * 6), pilha: new V3(cobre ? .15 + (rnd() - .5) * .08 : -.08 + (rnd() - .5) * .075, .005 + rnd() * .012, (rnd() - .5) * .12), funil: new V3(cx - .03 + (rnd() - .5) * .05, cy + .11 + rnd() * .03, (rnd() - .5) * .05) }; p.pos = p.funil; return p; };
+  const cu = K.lote("cobre", nCu, gerar(true)), pv = K.lote("pvc", nPv, gerar(false));
+  const naSup = (a, p) => new V3(cx + Math.cos(a) * (R + .004 + p.h), cy + Math.sin(a) * (R + .004 + p.h), p.z);
+  const traj = (p, u, cobre) => { if (u < .12) return new V3(cx - .03, cy + .09, p.z * .4).lerp(naSup(1.9, p), u / .12);
+    const v = (u - .12) / .88, a = ang(Math.min(v, cobre ? .42 : .9)); if (cobre && v > .42) { const w = (v - .42) / .58, a0 = ang(.42), p0 = naSup(a0, p); return new V3(p0.x + w * (.11 + p.f * .05), Math.max(.006, p0.y + w * .02 - w * w * .2), p.z); }
+    if (!cobre && v > .9) { const w = (v - .9) / .1, p0 = naSup(ang(.9), p); return new V3(p0.x - w * .025, Math.max(.006, p0.y - w * .13), p.z); } return naSup(a, p); };
+  let modo = "funil"; const S = { gira: false };
+  const pos = (lote, cobre) => lote.mover((i, p) => { if (modo === "funil") return { pos: p.funil }; if (modo === "fim") return { pos: p.pilha }; const u = (p.f + S.t * .16) % 1; return { pos: traj(p, u, cobre) }; });
+  const ions = K.fluxo([[cx + .085, cy + .04, 0], [cx + .07, cy + .045, 0], [cx + .055, cy + .04, 0]], { n: 24, cor: 0x7fb0ff, r: .0012, vel: 1.2, op: .7 });
+  K.anims.push(t => { S.t = t; if (S.gira) tambor.rotation.z = -t * 1.2; halo.material.opacity = S.coroa ? .18 + Math.sin(t * 30) * .05 : 0; coroa.material.emissiveIntensity = S.coroa ? 2 : 0; if (modo === "roda") { pos(cu, true); pos(pv, false); } });
+  const rT = K.rotulo("tambor de metal aterrado (gira)", cx - .02, cy + .1, .1), rCo = K.rotulo("fio de alta tensão: efeito corona", cx + .13, cy + .09, 0), rCu = K.rotulo("cobre: conduz, perde a carga e é lançado", .17, .1, .08), rP = K.rotulo("PVC: isolante, gruda no tambor", -.12, .1, .08), rR = K.rotulo("escova raspa o PVC", -.12, cy - .02, -.08);
+  const so = () => [rT, rCo, rCu, rP, rR].forEach(r => r.visible = false);
+  const est = (m, gira, cor) => { modo = m; S.gira = gira; S.coroa = cor; ions.ligar(cor); if (m !== "roda") { pos(cu, true); pos(pv, false); } };
+  return { titulo: "Separação eletrostática: cobre e PVC dos fios", passos: [
+    ["Triturar os fios e alimentar a máquina", "Os fios velhos são moídos em grãos de poucos milímetros, para soltar o cobre da capa de PVC. A mistura seca vai para o funil, sobre um tambor de metal ligado à terra.", 4, k => { so(); est("funil", false, false); rT.visible = k > .3; }],
+    ["Ligar a alta tensão: efeito corona", "Um fio fino, com dezenas de milhares de volts, ioniza o ar em volta (efeito corona). Os íons caem sobre os grãos e deixam todos eletricamente carregados.", 4, k => { so(); est("funil", true, k > .2); rT.visible = rCo.visible = true; }],
+    ["Condutores e isolantes se separam", "O cobre conduz eletricidade: encosta no tambor aterrado, perde a carga logo e é lançado para fora pelo giro. O PVC é isolante: segura a carga e fica grudado no tambor (por atração elétrica) até a escova raspar.", 9, k => { so(); est("roda", true, true); rCu.visible = rP.visible = rR.visible = true; }],
+    ["Resultado: cobre de um lado, PVC do outro", "Sem água e sem produtos químicos, o cobre é recuperado para virar fio de novo e o plástico vai para a reciclagem. A mesma ideia separa minerais condutores (como rutilo e ilmenita) dos não condutores (como zircão).", 4, k => { so(); est("fim", false, false); rCu.visible = rP.visible = true; }]
+  ] };
+};
+
+C.foucault = K => {
+  mesa(K, .6, .3); const yB = .08, x0 = -.24, x1 = .12, RR = .028;
+  const tb = document.createElement("canvas"); tb.width = 256; tb.height = 32; { const g = tb.getContext("2d"); g.fillStyle = "#2b2e33"; g.fillRect(0, 0, 256, 32); g.fillStyle = "#3d4249"; for (let x = 0; x < 256; x += 16) g.fillRect(x, 0, 6, 32); }
+  const tx = new THREE.CanvasTexture(tb); tx.wrapS = THREE.RepeatWrapping; tx.repeat.set(10, 1);
+  const esteira = K.add(new THREE.Mesh(new THREE.BoxGeometry(x1 - x0, .006, .11), new THREE.MeshStandardMaterial({ map: tx, roughness: .8 }))); esteira.position.set((x0 + x1) / 2, yB, 0);
+  const rolo = K.add(new THREE.Mesh(new THREE.CylinderGeometry(RR - .004, RR - .004, .11, 32), metal(0x8d959d))); rolo.rotation.x = PI / 2; rolo.position.set(x0, yB - RR + .003, 0);
+  const casca = K.add(new THREE.Mesh(new THREE.CylinderGeometry(RR, RR, .115, 40, 1, true), vidroG(0xdde7ee, .25))); casca.rotation.x = PI / 2; casca.position.set(x1, yB - RR + .003, 0);
+  const rotor = K.add(new THREE.Group()); rotor.position.copy(casca.position);
+  for (let i = 0; i < 8; i++) { const s = new THREE.Mesh(new THREE.CylinderGeometry(RR - .006, RR - .006, .1, 8, 1, false, i * PI / 4, PI / 4), new THREE.MeshStandardMaterial({ color: i % 2 ? 0xd23c3c : 0x2f6fd6, roughness: .4 })); s.rotation.x = PI / 2; rotor.add(s); }
+  [[x0 + .02, .06], [x1 - .03, .06]].forEach(([x]) => [-1, 1].forEach(s => { const p = K.add(new THREE.Mesh(new THREE.BoxGeometry(.012, yB, .006), metal(0x5d6670))); p.position.set(x, yB / 2 - .01, s * .06); }));
+  const ima = K.add(new THREE.Mesh(new THREE.BoxGeometry(.08, .03, .09), new THREE.MeshStandardMaterial({ color: 0xd3302a, roughness: .45 }))); ima.position.set(-.12, .2, 0);
+  [-1, 1].forEach(s => { const h = K.add(new THREE.Mesh(new THREE.BoxGeometry(.006, .21, .006), metal(0x5d6670))); h.position.set(-.12, .105, s * .06); }); { const t = K.add(new THREE.Mesh(new THREE.BoxGeometry(.006, .006, .126), metal(0x5d6670))); t.position.set(-.12, .21, 0); }
+  const lam = K.add(new THREE.Mesh(new THREE.BoxGeometry(.004, .075, .12), metal(0xa9b0b7))); lam.position.set(.235, .037, 0);
+  const caixa = (x, w, c) => { const g = new THREE.Group(), m = new THREE.MeshStandardMaterial({ color: c, roughness: .6 }); [[w, .004, .12, 0, .002, 0], [.004, .04, .12, -w / 2, .02, 0], [.004, .04, .12, w / 2, .02, 0], [w, .04, .004, 0, .02, -.06], [w, .04, .004, 0, .02, .06]].forEach(([a, b, c2, x2, y2, z2]) => { const o = new THREE.Mesh(new THREE.BoxGeometry(a, b, c2), m); o.position.set(x2, y2, z2); g.add(o); }); g.position.x = x; K.add(g); };
+  caixa(.18, .1, 0x2fa35a); caixa(.29, .1, 0x8d959d);
+  const tipos = [["aluminio", 16, .013], ["plastico_pet", 14, .013], ["vidro", 12, .009], ["ferro", 8, .009]];
+  const L = {}; tipos.forEach(([id, n, s], ti) => { L[id] = K.lote(id, n, i => ({ f: (i + ti * .37) / n % 1, z: (rnd() - .5) * .08, s, rot: new THREE.Euler(rnd() * 6, rnd() * 6, rnd() * 6), alc: .9 + rnd() * .3, pos: new V3() })); });
+  const naEst = (x, p) => new V3(x, yB + .006, p.z);
+  const trajeto = (id, p, u) => { const xa = lerp(x0 + .02, x1, u / .7);
+    if (id === "ferro") { if (xa < -.12) return naEst(xa, p); const w = Math.min(1, (xa + .12) / .04); return new V3(-.12 + p.z * .2, lerp(yB + .006, .18, ease(w)), p.z); }
+    if (u < .7) return naEst(xa, p); const w = (u - .7) / .3;
+    if (id === "aluminio" && S.rotor) return new V3(x1 + w * .17 * p.alc, yB + .01 + w * .07 - w * w * .16, p.z);
+    return new V3(x1 + w * .055, yB + .006 - w * w * .085, p.z); };
+  const pilha = (id, p, i) => id === "ferro" ? new V3(-.12 + p.z * .2, .18, p.z) : new V3((id === "aluminio" ? .29 : .18) + ((i * 37) % 9 - 4) * .009, .008 + (i % 3) * .006, p.z);
+  let modo = "parado"; const S = { rotor: false, est: false, t: 0 };
+  const mover = () => Object.entries(L).forEach(([id, lo]) => lo.mover((i, p) => { if (modo === "parado") return { pos: naEst(lerp(x0 + .03, x1 - .06, p.f), p) }; if (modo === "fim") return { pos: pilha(id, p, i) };
+    if (modo === "ima") return { pos: id === "ferro" ? new V3(-.12 + p.z * .2, .18, p.z) : naEst(lerp(x0 + .03, x1 - .06, p.f), p) };
+    const u = (p.f + S.t * .12) % 1; return { pos: trajeto(id, p, u) }; }));
+  K.anims.push(t => { S.t = t; if (S.rotor) rotor.rotation.z = -t * 18; if (S.est) tx.offset.x = -t * .5; if (modo === "roda") mover(); });
+  const rI = K.rotulo("ímã suspenso: tira o aço", -.12, .26, .05), rR = K.rotulo("rotor de ímãs girando rápido", x1, .015, .09), rA = K.rotulo("alumínio é empurrado longe", .2, .1, .08), rN = K.rotulo("PET e vidro só caem", .15, .14, -.07), rF = K.rotulo("o alumínio não é atraído por ímã comum", -.05, .14, .07);
+  const so = () => [rI, rR, rA, rN, rF].forEach(r => r.visible = false);
+  const est = (m, est, rot) => { modo = m; S.est = est; S.rotor = rot; mover(); };
+  return { titulo: "Correntes de Foucault: alumínio que pula", passos: [
+    ["Material misturado na esteira", "Da coleta seletiva chegam, triturados, pedaços de latas de alumínio, de aço, de PET e de vidro. Todos andam juntos na esteira.", 4, k => { so(); est("parado", false, false); }],
+    ["O ímã suspenso tira o aço", "O aço (ferro) é atraído por um ímã comum e sai primeiro. O alumínio também é metal, mas não é atraído por ímã: ele não é ferromagnético.", 4, k => { so(); est("ima", k > .2, false); rI.visible = rF.visible = k > .3; }],
+    ["Rotor magnético girando rápido", "No rolo da ponta, um rotor com ímãs de polos alternados gira a cerca de 3000 rotações por minuto. O campo magnético que muda depressa induz correntes elétricas (correntes de Foucault) em todo pedaço que conduz eletricidade.", 4, k => { so(); est("ima", true, true); rR.visible = true; }],
+    ["O alumínio é lançado para longe", "As correntes induzidas no alumínio criam um campo magnético contrário ao do rotor (lei de Lenz), e o pedaço é empurrado com força para a frente. PET e vidro não conduzem: só caem da ponta da esteira.", 9, k => { so(); est("roda", true, true); rA.visible = rN.visible = true; }],
+    ["Resultado: três frações", "Aço no ímã, alumínio na caixa da frente e PET com vidro na caixa de perto. É assim que as usinas de reciclagem recuperam o alumínio das latas.", 4, k => { so(); est("fim", false, false); rA.visible = rN.visible = rI.visible = true; }]
+  ] };
+};
+
 export const CENA_DE = {
   catacao: K => C.catacao(K), peneiracao: K => C.peneiracao(K), ventilacao: K => C.ventilacao(K), levigacao: K => C.levigacao(K), "levigacao-garimpo": K => C.levigacao(K, true),
   "separacao-magnetica": K => C.magnetica(K), flotacao: K => C.flotacao(K), "flotacao-densidade": K => C.flotacao(K, "plastico"), "flotacao-bolhas": K => C.flotacaoBolhas(K),
@@ -1072,6 +1241,6 @@ export const CENA_DE = {
   "cromatografia-papel": K => C.cromatografia(K), eta: K => C.eta(K),
   sedimentacao: K => C.sedimentacaoSimples(K), prensagem: K => C.prensagem(K), cristalizacao: K => C.cristalizacaoCu(K), recristalizacao: K => C.recristalizacao(K), "destilacao-vacuo": (K, X) => C.destilacao(K, X.PLANO, "vacuo"),
   "destilacao-arraste": (K, X) => C.destilacao(K, X.PLANO, "arraste"), "extracao-ll": K => C.extracaoLL(K), "extracao-sl": K => C.extracaoSL(K), soxhlet: K => C.soxhlet(K), ccd: K => C.ccd(K),
-  "cromatografia-coluna": K => C.coluna(K), cg: K => C.cromInstr(K, "cg"), hplc: K => C.cromInstr(K, "hplc"), adsorcao: K => C.adsorcao(K), dialise: K => C.dialise(K),
+  "cromatografia-coluna": K => C.coluna(K), cg: K => C.cromInstr(K, "cg"), hplc: K => C.cromInstr(K, "hplc"), adsorcao: K => C.adsorcao(K), dialise: K => C.dialise(K), liofilizacao: K => C.liofilizacao(K), "extracao-supercritica": K => C.supercritico(K), "separacao-eletrostatica": K => C.eletrostatica(K), "correntes-foucault": K => C.foucault(K),
   "osmose-reversa": K => C.membrana(K, "osmose-reversa"), ultrafiltracao: K => C.membrana(K, "ultrafiltracao"), nanofiltracao: K => C.membrana(K, "nanofiltracao"), "troca-ionica": K => C.trocaIonica(K), eletroforese: K => C.eletroforese(K)
 };

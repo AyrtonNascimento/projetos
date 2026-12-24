@@ -3,7 +3,7 @@ import { $, $$, esc, embaralhar, fmt, P, salvar, pontuar, registrar, aviso, ques
 import { classificar } from "./motor.js";
 import { SUBST } from "./materiais.js";
 import { METODOS, PROPRIEDADES } from "./metodos.js";
-import { FICHAS } from "./fichas.js?v=5";
+import { FICHAS } from "./fichas.js?v=6";
 import { EST } from "./comparador.js";
 import { nomeLab } from "./lab3d.js?v=3";
 import { criarVisor } from "./desenho.js?v=3";
@@ -11,7 +11,7 @@ import { REGRAS, fracaoDe, executar, melhorPureza, pureza, total, nome } from ".
 
 const receita = s => s.split(",").map(p => { const [mat, q] = p.split(":"); return { mat, massa: +q }; });
 const GRUPOS = [
-  ["Sólidos secos", ["catacao", "peneiracao", "ventilacao", "levigacao", "separacao-magnetica", "flotacao-densidade", "dissolucao-fracionada", "fusao-fracionada", "sublimacao"]],
+  ["Sólidos secos", ["catacao", "peneiracao", "ventilacao", "levigacao", "separacao-magnetica", "flotacao-densidade", "dissolucao-fracionada", "fusao-fracionada", "sublimacao", "separacao-eletrostatica", "correntes-foucault"]],
   ["Sólido e líquido", ["decantacao", "decantacao-sl", "sifonacao", "sedimentacao-fracionada", "filtracao", "filtracao-vacuo", "centrifugacao", "centrifugacao-sangue"]],
   ["Líquidos e soluções", ["decantacao-ll", "evaporacao", "evaporacao-solvente", "cristalizacao-fracionada", "destilacao-simples", "destilacao-fracionada"]],
   ["Gases e análise", ["liquefacao-fracionada", "cromatografia-papel"]]

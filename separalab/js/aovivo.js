@@ -5,7 +5,7 @@ import { $, $$, esc, embaralhar, P, registrar, ler, CATEGORIAS } from "./util.js
 import { sala, logado } from "./rede.js";
 import { BANCO } from "./quiz.js";
 import { SISTEMAS } from "./sistemas.js";
-import { FICHAS } from "./fichas.js?v=5";
+import { FICHAS } from "./fichas.js?v=6";
 import { METODOS } from "./metodos.js";
 import { CENA_DE } from "./cenas3d.js";
 import { baixarCsv } from "./turmas.js";
@@ -137,7 +137,7 @@ function atividade(box, A, E){
       box.innerHTML = `<div class="av-atv"><p class="av-tipo">🎬 Processo em 3D · atividade ${A.n}</p><h2>${esc(A.titulo)}</h2>
         <p class="dica">${host ? "Mude a etapa na cena: a turma acompanha a sua etapa." : "A etapa acompanha a de quem conduz a aula. Você pode girar e aproximar a cena."}</p><div id="avCena"></div></div>`;
       const n = A.n;
-      import("./processo3d.js?v=9").then(m => m.cena3D($("#avCena", box), A.dados.id, { altura: 380, aoPasso: host ? p => sala("passo", { codigo: S.cod, passo: p }).catch(() => {}) : null }))
+      import("./processo3d.js?v=10").then(m => m.cena3D($("#avCena", box), A.dados.id, { altura: 380, aoPasso: host ? p => sala("passo", { codigo: S.cod, passo: p }).catch(() => {}) : null }))
         .then(c => { if (!S || S.cenaN !== n) { c && c.parar(); return; } S.c3 = c; if (c && !host) c.irPara(S.est.atv ? S.est.atv.passo : 0); });
     } else if (!host) S.c3.irPara(A.passo);
     return;

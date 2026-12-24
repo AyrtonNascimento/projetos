@@ -6,7 +6,7 @@ import { criarVisor, descreverFase } from "./desenho.js?v=3";
 import { fasecheck, editorPesos } from "./fasecheck.js?v=2";
 import { nomeMetodo } from "./metodos.js";
 import { miniaturas, abrirGrande } from "./materia3d.js?v=5";
-import { EMBALAGENS } from "./mix3d.js?v=7";
+import { EMBALAGENS } from "./mix3d.js?v=8";
 
 const REPOUSOS = [[5, "5 s"], [60, "1 min"], [600, "10 min"], [3600, "1 h"], [86400, "1 dia"]];
 export function montar(el, params){

@@ -4,7 +4,7 @@ export const PROPRIEDADES = {
   densidade: "Densidade", massa: "Massa", volume: "Volume", tamanho: "Tamanho das partículas", forma: "Forma das partículas", solubilidade: "Solubilidade",
   miscibilidade: "Miscibilidade", volatilidade: "Volatilidade", tfusao: "Temperatura de fusão", tebulicao: "Temperatura de ebulição", magnetismo: "Magnetismo",
   viscosidade: "Viscosidade", pvapor: "Pressão de vapor", afinidade: "Afinidade química", adsorcao: "Adsorção", polaridade: "Polaridade",
-  superficie: "Propriedades superficiais", permeabilidade: "Permeabilidade", carga: "Carga elétrica"
+  superficie: "Propriedades superficiais", permeabilidade: "Permeabilidade", carga: "Carga elétrica", condutividade: "Condutividade elétrica"
 };
 /* [id, nome, papel, pai, propriedades, tipo de mistura, está no Tópico 5?] */
 const L = [
@@ -57,7 +57,11 @@ const L = [
   ["ultrafiltracao", "Ultrafiltração", "variacao", "osmose-reversa", ["permeabilidade", "tamanho"], "hom", false],
   ["nanofiltracao", "Nanofiltração", "variacao", "osmose-reversa", ["permeabilidade", "carga"], "hom", false],
   ["troca-ionica", "Troca iônica", "principal", null, ["carga", "afinidade"], "hom", false],
-  ["eletroforese", "Eletroforese", "principal", null, ["carga", "tamanho"], "hom", false]
+  ["eletroforese", "Eletroforese", "principal", null, ["carga", "tamanho"], "hom", false],
+  ["liofilizacao", "Liofilização (secagem por congelamento)", "aplicacao", "sublimacao", ["pvapor", "volatilidade"], "het", false],
+  ["extracao-supercritica", "Extração com CO₂ supercrítico", "variacao", "extracao-sl", ["solubilidade"], "het", false],
+  ["separacao-eletrostatica", "Separação eletrostática", "principal", null, ["condutividade", "carga"], "het", false],
+  ["correntes-foucault", "Separação por correntes de Foucault", "principal", null, ["condutividade"], "het", false]
 ];
 export const METODOS = Object.fromEntries(L.map(([id, nome, papel, pai, props, tipo, material]) => [id, { id, nome, papel, pai, props, tipo, material }]));
 export const nomeMetodo = id => METODOS[id] ? METODOS[id].nome : id;

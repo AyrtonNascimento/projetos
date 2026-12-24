@@ -3,7 +3,7 @@
    cada cartão recebe só uma imagem 2D, atualizada enquanto o cartão está na tela. Clicar abre a cena
    grande, que gira com o dedo ou o mouse. Peças de laboratório vêm do LABQUIM; o resto é criado aqui. */
 import * as THREE from "three";
-import { carregarLab, reduz } from "./bequer3d.js?v=5";
+import { carregarLab, reduz } from "./bequer3d.js?v=6";
 import { esc } from "./util.js";
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);

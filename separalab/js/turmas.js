@@ -3,7 +3,7 @@
 import { $, $$, esc, P, CATEGORIAS, NIVEIS, NIVEL_CURTO, nivelXp } from "./util.js";
 import { turmas, sala, logado } from "./rede.js";
 import { METODOS } from "./metodos.js";
-import { FICHAS } from "./fichas.js?v=5";
+import { FICHAS } from "./fichas.js?v=6";
 import { LABS } from "./laboratorios.js";
 import { MISSOES } from "./separaflow.js";
 import { imprimir, barraPdf } from "./relatorio.js";
