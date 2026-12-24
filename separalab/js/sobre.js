@@ -38,7 +38,7 @@ export function montar(el){
     <p>Para não haver botões falsos, as funções abaixo ainda <b>não</b> existem nesta versão:</p>
     <ul>
       <li>Salas ao vivo, turmas, painel do professor e do administrador, e a configuração central dos pesos por turma (hoje os pesos valem por aparelho ou conta).</li>
-      <li>Laboratório 3D próprio para montar qualquer aparelho. Hoje há a montagem 3D da destilação simples, e as demais peças aparecem uma a uma em 3D, RA e RV, pelo LABQUIM. A torre da refinaria e as unidades industriais estão em esquemas 2D.</li>
+      <li>Laboratório 3D livre, em que a pessoa monte qualquer aparelho peça por peça. Hoje cada um dos 30 processos (incluindo a torre da refinaria, o alambique, a coluna criogênica, a salina e a ETA) tem uma cena 3D animada passo a passo, com RA e RV, e a destilação simples tem montagem guiada; mas a montagem livre ainda não existe.</li>
       <li>QuimiTutor (assistente com IA), relatórios em PDF/DOCX e cartões com QR próprios.</li>
       <li>Instrumentos específicos do GEPTEC Valida para este produto.</li>
     </ul></section>
