@@ -5,7 +5,7 @@
    f(k) define o estado ABSOLUTO do passo para k de 0 a 1 (os passos anteriores são aplicados com k = 1),
    então dá para pular, voltar e repetir sem reconstruir nada. */
 import * as THREE from "three";
-import { graos, vapor, matLiquido } from "./bequer3d.js?v=3";
+import { graos, vapor, matLiquido } from "./bequer3d.js?v=4";
 
 const PI = Math.PI, V3 = THREE.Vector3;
 export const ease = k => k < .5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2;

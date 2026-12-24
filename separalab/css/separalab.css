@@ -256,3 +256,6 @@ th{ background:var(--realce) }
 .info-card{ background:var(--cartao); border:1px solid var(--borda); border-radius:14px; padding:.8rem 1rem; border-top:4px solid var(--azul) }
 .info-card h3{ margin:0 0 .4rem } .info-card ul{ margin:.2rem 0 .4rem; padding-left:1.1rem }
 .info-card.dia{ border-top-color:#12a37a } .info-card.curio{ border-top-color:#f59e0b }
+.lab-cena{ margin:.8rem 0 1rem }
+.lab-cena-esc{ display:flex; flex-wrap:wrap; gap:.4rem; margin:.3rem 0 .6rem }
+.lab-cena-esc [aria-pressed=true]{ background:var(--azul); color:#fff }

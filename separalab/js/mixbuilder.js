@@ -2,7 +2,7 @@
 import { $, $$, esc, fmt, P, salvar, t, ehSuperior, botaoOuvir, ler } from "./util.js";
 import { MATERIAIS, MAT, SUBST, tEbulicao } from "./materiais.js";
 import { classificar, tempo, nomeFases } from "./motor.js";
-import { criarVisor, descreverFase } from "./desenho.js?v=2";
+import { criarVisor, descreverFase } from "./desenho.js?v=3";
 import { fasecheck, editorPesos } from "./fasecheck.js";
 import { nomeMetodo } from "./metodos.js";
 

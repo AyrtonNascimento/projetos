@@ -3,7 +3,7 @@
 import { $, $$, esc, fmt, P, registrar, pontuar, aviso, reduzMov, questao } from "./util.js";
 import { classificar, tempo, nomeEstado } from "./motor.js";
 import { MAT } from "./materiais.js";
-import { criarVisor, descreverFase } from "./desenho.js?v=2";
+import { criarVisor, descreverFase } from "./desenho.js?v=3";
 
 /* var: T (°C) ou repouso (s). quadros: valores da variável. */
 const CENAS = [

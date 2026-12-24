@@ -3,8 +3,8 @@
    registrada só enquanto o estudante está na página. */
 import * as THREE from "three";
 import { esc, ler, reduzMov } from "./util.js";
-import { carregarLab, gravador } from "./bequer3d.js?v=3";
-import { kit, CENA_DE } from "./cenas3d.js?v=1";
+import { carregarLab, gravador } from "./bequer3d.js?v=4";
+import { kit, CENA_DE } from "./cenas3d.js?v=2";
 
 const MOD = new URL("../../vidrariasequipamentos/", import.meta.url).href, V = "?v=20261220a";
 let rv = null; const carregarRV = () => rv || (rv = import(MOD + "js/rarv.js" + V));
@@ -22,7 +22,7 @@ function instanciar(L, id, X){
 export async function cena3D(el, id, { altura = 420 } = {}){
   if (!CENA_DE[id]) { el.innerHTML = ""; return null; }
   el.innerHTML = `<p class="dica">Carregando a simulação 3D…</p>`;
-  const [L, dest] = await Promise.all([carregarLab(), id.startsWith("destilacao") ? import("./destilacao.js?v=2") : Promise.resolve({})]).catch(() => [null]);
+  const [L, dest] = await Promise.all([carregarLab(), id.startsWith("destilacao") ? import("./destilacao.js?v=3") : Promise.resolve({})]).catch(() => [null]);
   if (!L || !L.suporta3D()) { el.innerHTML = `<p class="nota">Este aparelho não exibe 3D (WebGL). Os passos do processo aparecem em texto logo abaixo.</p>`; return null; }
   const X = { PLANO: dest.PLANO };
   let I = instanciar(L, id, X); const { cena } = I, N = cena.passos.length;

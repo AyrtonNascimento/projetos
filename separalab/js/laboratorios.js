@@ -196,9 +196,32 @@ function agro(el){
 }
 
 const FN = { sangue, refinaria, cachaca, ar, salina, mineral, cromatografia, eta, agro };
+/* cena 3D animada de cada laboratório (as mesmas cenas da página de cada processo) */
+const CENAS = {
+  sangue: [["centrifugacao-sangue", "Centrífuga com tubos de sangue"]], refinaria: [["destilacao-petroleo", "Torre de refinaria"]],
+  cachaca: [["destilacao-cachaca", "Alambique"]], ar: [["liquefacao-fracionada", "Separação criogênica do ar"]],
+  salina: [["evaporacao-solvente", "Salina"]], cromatografia: [["cromatografia-papel", "Cromatografia em papel"]], eta: [["eta", "Estação de tratamento"]],
+  mineral: [["levigacao-garimpo", "Bateia"], ["separacao-magnetica", "Ímã"], ["flotacao-bolhas", "Flotação por espuma"]],
+  agro: [["catacao", "Catação de grãos"], ["ventilacao", "Ventilação"], ["peneiracao", "Peneiração"]]
+};
+function palco3D(box, id){
+  const l = CENAS[id]; if (!l) return null;
+  const sec = document.createElement("section"); sec.className = "painel lab-cena";
+  sec.innerHTML = `<h3>🎬 Veja acontecer em 3D</h3>${l.length > 1 ? `<div class="lab-cena-esc" role="group" aria-label="Escolha a cena">${l.map(([c, n], i) => `<button type="button" class="bt mini" data-c="${c}" aria-pressed="${i === 0}">${esc(n)}</button>`).join("")}</div>` : ""}<div class="lab-cena-palco"></div>`;
+  const h2 = box.querySelector("h2"), et = h2 && h2.nextElementSibling, ap = et && et.matches(".etiqueta") ? et : h2;
+  if (ap) ap.after(sec); else box.prepend(sec);
+  let atual = null, vez = 0; const palco = sec.querySelector(".lab-cena-palco");
+  const abrir = async c => { const v = ++vez; if (atual) { atual.parar(); atual = null; } palco.innerHTML = "";
+    const { cena3D } = await import("./processo3d.js?v=2"); if (v !== vez) return;
+    const c3 = await cena3D(palco, c, { altura: 400 }); if (v !== vez) { if (c3) c3.parar(); return; } atual = c3; };
+  $$("[data-c]", sec).forEach(b => b.onclick = () => { $$("[data-c]", sec).forEach(x => x.setAttribute("aria-pressed", String(x === b))); abrir(b.dataset.c); });
+  abrir(l[0][0]);
+  return { parar(){ vez++; if (atual) atual.parar(); } };
+}
 export function montar(el, params = []){
   const id = params[0];
-  if (FN[id]) { const box = document.createElement("div"); el.appendChild(box); const t = FN[id](box); return { desmontar(){ if (t && t.parar) t.parar(); } }; }
+  if (FN[id]) { const box = document.createElement("div"); el.appendChild(box); const t = FN[id](box); const c3 = palco3D(box, id);
+    return { desmontar(){ if (t && t.parar) t.parar(); if (c3) c3.parar(); } }; }
   el.innerHTML = `<h1>🏭 Laboratórios temáticos</h1><p class="lead">A separação de misturas na saúde, na indústria, no campo e no ambiente.</p>
     <div class="grade">${LABS.map(([k, e, n, t, v]) => `<a class="cartao" href="#/laboratorios/${k}"><span class="emoji" aria-hidden="true">${e}</span><b>${esc(n)}</b><span>${esc(t)}</span>${v ? `<span class="etiqueta virtual">só virtual</span>` : ""}</a>`).join("")}</div>`;
 }

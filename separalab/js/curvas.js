@@ -2,7 +2,7 @@
 import { $, $$, esc, t, fmt, embaralhar, pontuar, registrar, aviso, ehSuperior } from "./util.js";
 import { tEbulicao } from "./materiais.js";
 import { classificar } from "./motor.js";
-import { criarVisor } from "./desenho.js?v=2";
+import { criarVisor } from "./desenho.js?v=3";
 
 /* segmentos: [Tinicial, Tfinal, duração (s), estado, explicação] */
 function agua(P = 1){

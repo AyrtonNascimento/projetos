@@ -86,10 +86,17 @@ export async function montagem3D(el, plano, { altura = 380 } = {}){
   for (const p of plano) { const o = m.construir(p.id); if (!o) continue; pecas[p.id] = o; if (o.userData.pronto) await o.userData.pronto.catch(() => {}); T[p.id] = o.userData.tamanho; }
   for (const p of plano) { const o = pecas[p.id]; if (!o) continue; const q = p.pos(T); o.position.set(q.x || 0, q.y || 0, q.z || 0); o.rotation.set(0, q.ry || 0, q.rz || 0); o.userData.passo = p.passo; g.add(o); }
   const medir = () => { const b = new THREE.Box3().setFromObject(g), t = b.getSize(new THREE.Vector3()), c = b.getCenter(new THREE.Vector3()); g.children.forEach(o => { o.position.x -= c.x; o.position.z -= c.z; }); g.userData.tamanho = { x: t.x, y: t.y, z: t.z, max: Math.max(t.x, t.y, t.z) }; };
-  medir(); visor.mostrar("montagem", g);
+  medir();
+  /* antes de montar, as peças esperam separadas na frente da bancada, em duas fileiras (as compridas, deitadas) */
+  const ordem = plano.map(p => pecas[p.id]).filter(Boolean), COL = 4, DX = .17;
+  ordem.forEach((o, k) => { o.userData.montada = { p: o.position.clone(), r: o.rotation.clone() };
+    const t = o.userData.tamanho || {}, deitar = (t.y || 0) > .3 && k > 0, c = k % COL, l = Math.floor(k / COL), n = Math.min(COL, ordem.length - l * COL);
+    o.userData.separada = { p: new THREE.Vector3((c - (n - 1) / 2) * DX, deitar ? .02 : 0, .2 + l * .17 + (deitar ? (t.y || 0) / 2 : 0)), r: new THREE.Euler(deitar ? -Math.PI / 2 : 0, 0, 0) }; });
+  g.userData.tamanho = { ...g.userData.tamanho, z: Math.max(g.userData.tamanho.z || 0, .5) };
+  visor.mostrar("montagem", g);
   let caixa = null;   // contorno da peça em destaque (os materiais do LABQUIM são compartilhados: não se mexe neles)
   return {
-    ate(n){ g.children.forEach(o => o.visible = (o.userData.passo ?? 0) <= n); },
+    ate(n){ g.children.forEach(o => { const m = (o.userData.passo ?? 0) <= n, q = m ? o.userData.montada : o.userData.separada; o.visible = true; if (q) { o.position.copy(q.p); o.rotation.copy(q.r); } }); if (caixa) caixa.update(); },
     destacar(id){
       if (caixa) { visor.cena.remove(caixa); caixa = null; }
       const o = pecas[id]; if (!o || !o.visible) return;

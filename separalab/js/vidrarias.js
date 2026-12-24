@@ -1,6 +1,6 @@
 /* SeparaLab 360° · Vidrarias e equipamentos: acervo do LABQUIM com 3D, RA e RV (reaproveitados, não copiados) */
 import { $, $$, esc, embaralhar, pontuar, registrar, aviso } from "./util.js";
-import { ACERVO, painel3D } from "./lab3d.js";
+import { ACERVO, painel3D } from "./lab3d.js?v=2";
 
 const BASE = "../vidrariasequipamentos/";
 // peças do acervo que aparecem nos processos de separação deste projeto
