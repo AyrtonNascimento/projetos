@@ -273,3 +273,66 @@ th{ background:var(--realce) }
 .mat-bt:has(.mat3d){ flex-direction:column; align-items:stretch; text-align:center; padding:.3rem }
 .mat3d{ display:block; width:100%; aspect-ratio:1.5; border-radius:7px; background:radial-gradient(ellipse at 50% 35%, #ffffff, #dde6ee 80%) }
 .mat-bt .mat-nome{ font-size:.82rem; line-height:1.2 }
+
+/* ===== redesign lúdico: Erlen, jornada, portais, avisos de XP ===== */
+.erlen{ display:flex; align-items:flex-end; gap:.5rem; flex-direction:row-reverse; justify-content:flex-end }
+.erlen-c{ width:118px; height:118px; flex:none }
+.erlen-c svg{ width:100%; height:100% }
+.erlen-c canvas{ cursor:pointer; display:block }
+.erlen .balao{ position:relative; margin:0 0 1.6rem; background:var(--cartao); color:var(--texto); border:2px solid var(--borda); border-radius:16px; padding:.55rem .8rem; font-size:.92rem; font-weight:600; max-width:300px; box-shadow:var(--sombra) }
+.erlen .balao::after{ content:""; position:absolute; right:-11px; bottom:14px; border:9px solid transparent; border-left-color:var(--borda) }
+.erlen .balao.pula{ animation:balao .45s ease }
+@keyframes balao{ 0%{ transform:scale(.9); opacity:.3 } 70%{ transform:scale(1.04) } 100%{ transform:none; opacity:1 } }
+.erlen.grande{ flex-direction:column-reverse; align-items:center }
+.erlen.grande .erlen-c{ width:min(260px, 62vw); height:min(260px, 62vw) }
+.erlen.grande .balao{ margin:0; max-width:340px; background:#fff; color:#0b3a5e; border-color:#fff; text-align:center }
+.erlen.grande .balao::after{ right:auto; left:50%; bottom:-18px; transform:translateX(-50%); border-left-color:transparent; border-top-color:#fff }
+.cab-erlen{ display:flex; align-items:center; justify-content:space-between; gap:1rem; background:linear-gradient(135deg, var(--realce), transparent 80%); border:1px solid var(--borda); border-radius:18px; padding:.6rem .9rem; margin:0 0 1rem }
+.cab-erlen .cab-t{ flex:1; min-width:0 }
+.cab-erlen .cab-t h1, .cab-erlen .cab-t h2{ margin:.2rem 0 }
+@media (max-width:640px){ .cab-erlen{ flex-direction:column; align-items:stretch } .cab-erlen .erlen{ justify-content:flex-start; flex-direction:row } .cab-erlen .erlen .balao::after{ right:auto; left:-11px; border-left-color:transparent; border-right-color:var(--borda) } .erlen-c{ width:88px; height:88px } }
+.heroi-erlen{ grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); position:relative; overflow:hidden }
+.heroi-erlen::before{ content:""; position:absolute; inset:auto -60px -80px auto; width:260px; height:260px; border-radius:50%; background:radial-gradient(circle, rgba(242,194,58,.35), transparent 70%) }
+.heroi-m{ display:flex; justify-content:center }
+@media (max-width:760px){ .heroi-erlen{ grid-template-columns:1fr } }
+.nivel-xp{ margin-top:.9rem; background:rgba(255,255,255,.12); border-radius:14px; padding:.6rem .8rem; display:grid; gap:.35rem }
+.nivel-xp div:first-child{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:.4rem }
+.nivel-xp span{ color:#d8f1ea; font-size:.88rem }
+.xpb{ height:12px; border-radius:99px; background:rgba(0,0,0,.25); overflow:hidden }
+.xpb i{ display:block; height:100%; border-radius:99px; background:linear-gradient(90deg,#f2c23a,#34c79a); transition:width .8s ease }
+.niveis-box{ margin-top:1rem }
+.niveis-box .niveis button{ color:var(--texto); border-color:var(--borda); background:var(--cartao) }
+.niveis-box .niveis button[aria-pressed=true]{ background:var(--azul); color:#fff; border-color:var(--azul) }
+.prefs{ margin-top:.6rem; align-items:center }
+/* jornada: estações ligadas por uma trilha tracejada */
+.jornada{ list-style:none; margin:0; padding:0; display:grid; gap:.7rem; position:relative; counter-reset:j }
+.jornada::before{ content:""; position:absolute; left:39px; top:30px; bottom:30px; border-left:4px dashed var(--borda) }
+.jornada a{ display:flex; align-items:center; gap:.9rem; text-decoration:none; color:var(--texto); background:var(--cartao); border:1px solid var(--borda); border-radius:18px; padding:.6rem .9rem; position:relative; transition:transform .2s }
+.jornada a:hover{ transform:translateX(4px); border-color:var(--verde) }
+.jornada .est{ width:58px; height:58px; flex:none; border-radius:50%; display:grid; place-items:center; font-size:1.7rem; background:conic-gradient(var(--verde) var(--p), var(--borda) 0); position:relative }
+.jornada .est > span{ width:46px; height:46px; border-radius:50%; background:var(--cartao); display:grid; place-items:center }
+.jornada .est-t{ display:grid; gap:.1rem }
+.jornada .est-t span{ color:var(--suave); font-size:.9rem }
+.jornada .est-p{ font-weight:700; color:var(--azul) !important }
+.jornada li.feita .est > span{ background:var(--realce) }
+.jornada li.aqui a{ border:2px solid var(--ambar); box-shadow:0 0 0 4px rgba(233,162,27,.18) }
+.jornada li.aqui .est{ animation:pulsa 1.8s ease-in-out infinite }
+@keyframes pulsa{ 50%{ transform:scale(1.08) } }
+/* portais coloridos */
+.portais{ display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr)); gap:.8rem }
+.portal{ display:grid; gap:.2rem; text-decoration:none; color:#fff; border-radius:18px; padding:1rem; min-height:130px; position:relative; overflow:hidden; transition:transform .2s, box-shadow .2s }
+.portal:hover{ transform:translateY(-3px) rotate(-.5deg); box-shadow:0 8px 22px rgba(0,0,0,.18) }
+.portal .p-ic{ font-size:2rem; width:52px; height:52px; display:grid; place-items:center; border-radius:14px; background:rgba(255,255,255,.2) }
+.portal span{ color:rgba(255,255,255,.9); font-size:.9rem }
+.portal.laranja{ background:linear-gradient(135deg,#d9480f,#f59f00) } .portal.azul{ background:linear-gradient(135deg,#0b5ea8,#228be6) } .portal.verde{ background:linear-gradient(135deg,#0c7a5b,#20c997) }
+.portal.vermelho{ background:linear-gradient(135deg,#b02a37,#f06595) } .portal.roxo{ background:linear-gradient(135deg,#5f3dc4,#9775fa) } .portal.ciano{ background:linear-gradient(135deg,#0b7285,#3bc9db) }
+.portal.amarelo{ background:linear-gradient(135deg,#b7791f,#fcc419) } .portal.cinza{ background:linear-gradient(135deg,#364fc7,#495057) }
+.autoria-in{ margin-top:1.2rem; font-size:.88rem; color:var(--suave); border-top:1px solid var(--borda); padding-top:.7rem }
+/* avisos de XP e confete */
+.xp-avisos{ position:fixed; right:1rem; bottom:5.2rem; z-index:1200; display:grid; gap:.4rem; pointer-events:none }
+.xp-a{ background:#0b3a5e; color:#fff; border-radius:14px; padding:.55rem .9rem; box-shadow:0 6px 18px rgba(0,0,0,.25); font-size:.92rem; animation:xpEntra .35s ease; max-width:min(320px, 80vw) }
+.xp-a b{ color:#f2c23a; margin-right:.35rem }
+.xp-a.nivel{ background:linear-gradient(135deg,#0c7a5b,#12a37a) }
+@keyframes xpEntra{ from{ transform:translateY(20px); opacity:0 } }
+.confete{ position:fixed; inset:0; pointer-events:none; z-index:1300 }
+.sl-calmo *, .sl-calmo *::before{ animation:none !important; transition:none !important }

@@ -43,10 +43,12 @@ export function salvar(){ try { localStorage.setItem("sl_local", JSON.stringify(
 /* atividade pontuada: guarda a MELHOR pontuação (refazer nunca tira pontos) e quantas tentativas */
 export function pontuar(id, pontos, max, extra = {}){
   const a = P.ativ[id] || (P.ativ[id] = { p: 0, max, n: 0 });
-  a.n++; a.max = max; a.ult = hoje(); a.p = Math.max(a.p, Math.round(pontos)); Object.assign(a, extra); salvar(); return a;
+  a.n++; a.max = max; a.ult = hoje(); a.p = Math.max(a.p, Math.round(pontos)); Object.assign(a, extra); salvar(); document.dispatchEvent(new Event("sl:pontos")); return a;
 }
 /* registro de aprendizagem por categoria (dashboard); fase: diag | final | pratica */
-export function registrar(cat, acerto, fase = "pratica", ref = ""){ if (!CATEGORIAS[cat]) return; P.reg.push([cat, acerto ? 1 : 0, fase, hoje(), ref]); if (P.reg.length > 2000) P.reg.splice(0, P.reg.length - 2000); salvar(); }
+let ultResp = 0; /* avisa o mascote e os sons (no máximo um aviso a cada 0,6 s, para correções em lote) */
+export const avisarResposta = ok => { const t = Date.now(); if (t - ultResp < 600) return; ultResp = t; document.dispatchEvent(new CustomEvent("sl:resposta", { detail: !!ok })); };
+export function registrar(cat, acerto, fase = "pratica", ref = ""){ if (!CATEGORIAS[cat]) return; avisarResposta(acerto); P.reg.push([cat, acerto ? 1 : 0, fase, hoje(), ref]); if (P.reg.length > 2000) P.reg.splice(0, P.reg.length - 2000); salvar(); }
 export const xpTotal = () => Object.values(P.ativ).reduce((s, a) => s + (a.p || 0), 0);
 const LIMIARES = [0, 100, 300, 600, 1000, 1600, 2400, 3500, 5000];
 const NOMES_NIVEL = ["Observador", "Aprendiz de bancada", "Separador iniciante", "Técnico de bancada", "Analista de misturas", "Especialista em fases", "Mestre da separação", "Pesquisador(a) SeparaLab", "Lenda do laboratório"];
@@ -85,7 +87,7 @@ export function questao(el, q, { cat, fase = "pratica", ref = "", aoResponder } 
       $$("input", el).forEach(i => { i.disabled = true; const lb = i.closest(".op"); if (+i.value === q.c) lb.classList.add("certa"); else if (i === m) lb.classList.add("errada"); });
       $(".responder", el).remove();
       aviso($(".fb", el), certo ? "ok" : "erro", `${certo ? "✅ Isso mesmo." : "❌ Ainda não."} ${q.exp || ""}`);
-      if (cat) registrar(cat, certo, fase, ref);
+      if (cat) registrar(cat, certo, fase, ref); else avisarResposta(certo);
       if (aoResponder) aoResponder(certo); res(certo);
     };
   });
@@ -124,3 +126,5 @@ export function marcarTodos(el, opcoes, corretos, { titulo, aoConferir, nomes } 
 export function barra(frac, rot = ""){ const p = Math.round(Math.max(0, Math.min(1, frac)) * 100); return `<div class="barra" role="img" aria-label="${esc(rot)} ${p}%"><span style="width:${p}%"></span></div>`; }
 export function cartao({ href, emoji, titulo, texto, selo }){ return `<a class="cartao" href="${href}"><span class="emoji" aria-hidden="true">${emoji}</span><b>${titulo}</b><span>${texto}</span>${selo ? `<em class="selo">${selo}</em>` : ""}</a>`; }
 export const LABQUIM = "../vidrariasequipamentos/";
+
+export function suporta3D(){ try { const c = document.createElement("canvas"); return !!(window.WebGLRenderingContext && (c.getContext("webgl2") || c.getContext("webgl"))); } catch (e) { return false; } }

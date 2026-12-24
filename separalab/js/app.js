@@ -1,5 +1,8 @@
 /* SeparaLab 360° · rotas, nível de ensino e progresso */
 import { $, $$, esc, P, aplicarProgresso, salvar, NIVEIS, NIVEL_CURTO, xpTotal, nivelXp, atualizarChip, medalhas } from "./util.js";
+import { vestir } from "./mascote.js?v=1";
+import { ligarFesta, zerar } from "./festa.js?v=1";
+ligarFesta({ xpTotal, nivelXp, medalhas });
 
 const ROTAS = {
   inicio: ["inicio", "Início"], aprender: ["aprender", "Aprender"], materia: ["materia", "Matéria e suas transformações"], substancias: ["substancias", "Substâncias puras e misturas"],
@@ -11,22 +14,22 @@ const ROTAS = {
 };
 /* módulos já publicados; os demais mostram, com honestidade, que ainda estão em preparação */
 const PRONTOS = new Set(["inicio", "aprender", "fases", "mixbuilder", "vidrarias", "sobre", "processos", "processo", "destilacao", "materia", "substancias", "propriedades", "simular", "transformacoes", "curvas", "comparador", "separaflow", "laboratorios", "quiz", "painel"]);
-let atual = null, pedido = 0, jaAbriu = false, aqui = "";
+let atual = null, pedido = 0, jaAbriu = false, aqui = "", tirar = null;
 
 async function rota(){
   const [nome, ...params] = location.hash.replace(/^#\/?/, "").split("/").map(s => { try { return decodeURIComponent(s) || undefined; } catch (e) { return undefined; } });
   const r = aqui = ROTAS[nome] ? nome : "inicio", n = ++pedido, el = $("#conteudo");
-  if (atual && atual.desmontar) atual.desmontar(); atual = null;
+  if (tirar) { tirar(); tirar = null; } if (atual && atual.desmontar) atual.desmontar(); atual = null;
   $("#abas").classList.remove("aberto"); $("#menuBt").setAttribute("aria-expanded", "false");
   $$("#abas a").forEach(a => a.dataset.r.split(" ").includes(r) ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
   document.title = `${ROTAS[r][1]} · SeparaLab 360°`;
   if (!PRONTOS.has(ROTAS[r][0])) { el.innerHTML = `<h1>${esc(ROTAS[r][1])}</h1><div class="feedback info" role="status">🚧 Esta área ainda está em preparação e será publicada nas próximas etapas do SeparaLab 360°. Nada aqui é simulado ou fictício: quando estiver pronta, ela aparece funcionando.</div><p><a class="bt" href="#/aprender">Ir para o que já está pronto</a></p>`; scrollTo(0, 0); return; }
   try {
-    const mod = await import(`./${ROTAS[r][0]}.js?v=4`); if (n !== pedido) return;
+    const mod = await import(`./${ROTAS[r][0]}.js?v=5`); if (n !== pedido) return;
     el.innerHTML = ""; scrollTo(0, 0);
     const t = await mod.montar(el, params, r);
     if (n !== pedido) { if (t && t.desmontar) t.desmontar(); return; }
-    atual = t || null;
+    atual = t || null; if (r !== "inicio") tirar = vestir(el, r);
     if (!P.vistos.includes(r)) { P.vistos.push(r); salvar(); }
     if (jaAbriu) el.focus({ preventScroll: true }); jaAbriu = true;
   } catch (e) { console.error(e); if (n === pedido) el.innerHTML = `<p class="vazio">Não foi possível abrir esta página: ${esc(e.message)}<br><a href="#/inicio">Voltar ao início</a></p>`; }
@@ -45,6 +48,6 @@ window.SL_STATS = () => { const x = xpTotal(), n = nivelXp(x); const a = Object.
 
 /* progresso: primeiro o deste aparelho; quando a conta responde, vale o da conta */
 try { const l = JSON.parse(localStorage.getItem("sl_local") || "null"); if (l) aplicarProgresso(l); else P.nivel = localStorage.getItem("sl_nivel") || "medio"; } catch (e) {}
-mostrarNivel(); atualizarChip();
-if (window.GEPTEC_AUTH) GEPTEC_AUTH.progresso("separalab", { obter: () => P, aplicar: d => { if (d) { aplicarProgresso(d); mostrarNivel(); atualizarChip(); if (["painel", "inicio", "processo", "separaflow", "missoes"].includes(aqui)) rota(); } } });
+mostrarNivel(); atualizarChip(); zerar();
+if (window.GEPTEC_AUTH) GEPTEC_AUTH.progresso("separalab", { obter: () => P, aplicar: d => { if (d) { aplicarProgresso(d); zerar(); mostrarNivel(); atualizarChip(); if (["painel", "inicio", "processo", "separaflow", "missoes"].includes(aqui)) rota(); } } });
 window.addEventListener("hashchange", rota); rota();
