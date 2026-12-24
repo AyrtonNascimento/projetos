@@ -6,6 +6,7 @@ import { METODOS } from "./metodos.js";
 import { FICHAS } from "./fichas.js";
 import { LABS } from "./laboratorios.js";
 import { MISSOES } from "./separaflow.js";
+import { imprimir, barraPdf } from "./relatorio.js";
 
 /* o que o professor pode pedir: rota do SeparaLab → nome */
 const OPCOES = [
@@ -121,7 +122,7 @@ async function abrirTurma(box, id){
   box.innerHTML = `<p><a href="#/turmas">← Turmas</a></p>
     <div class="tu-cab"><div><h2>${esc(T.nome)}</h2><p class="dica">${esc(NIVEIS[T.nivel] || "")} · ${al.length} estudante(s)</p></div>
       <div class="tu-codigo" aria-label="Código da turma ${esc(T.codigo.split("").join(" "))}"><span>código da turma</span><b>${esc(T.codigo)}</b></div></div>
-    <div class="linha"><button class="bt pri" id="tuAula">📡 Abrir aula ao vivo com esta turma</button><button class="bt" id="tuCsv">⬇️ Baixar tabela (CSV)</button>
+    <div class="linha"><button class="bt pri" id="tuAula">📡 Abrir aula ao vivo com esta turma</button><button class="bt" id="tuPdf">🖨️ Relatório (PDF)</button><button class="bt" id="tuCsv">⬇️ Baixar tabela (CSV)</button>
       <button class="bt" id="tuRen">✏️ Renomear</button><button class="bt perigo" id="tuDel">🗑️ Excluir turma</button></div>
     <p class="nota">🔒 Você vê pontos, atividades feitas e acertos por eixo dos estudantes desta turma. As justificativas escritas por eles ficam só na conta de cada um. Dos recursos de acessibilidade, aparecem só os ajustes ligados (por exemplo, ⏱ mais tempo), nunca o motivo.</p>
 
@@ -174,6 +175,22 @@ async function abrirTurma(box, id){
   $("#tuRen", box).onclick = async () => { const n = prompt("Novo nome da turma:", T.nome); if (!n) return; try { await turmas("turma_editar", { id, nome: n, nivel: T.nivel }); abrirTurma(box, id); } catch (er) { alert(er.message); } };
   $("#tuDel", box).onclick = async () => { if (!confirm(`Excluir a turma "${T.nome}"? As tarefas somem; o progresso dos estudantes continua na conta de cada um.`)) return; try { await turmas("turma_excluir", { id }); location.hash = "#/turmas"; } catch (er) { alert(er.message); } };
   $("#tuAula", box).onclick = async () => { try { const r = await sala("criar", { nome: `${T.nome} · ${new Date().toLocaleDateString("pt-BR")}`, turma_id: id, so_turma: true }); location.hash = "#/aovivo/" + r.codigo; } catch (er) { alert(er.message); } };
+  $("#tuPdf", box).onclick = () => {
+    const rota = tar.filter(x => x.tipo === "rota");
+    const corpo = `<section class="rp-resumo"><div><b>${al.length}</b><span>estudantes</span></div><div><b>${tar.length}</b><span>tarefas</span></div>
+        <div><b>${linhas.length ? Math.round(linhas.reduce((s, l) => s + l.xp, 0) / linhas.length) : 0}</b><span>XP médio</span></div><div><b>${D.salas.length}</b><span>aulas ao vivo</span></div></section>
+      <h2>Progresso por estudante</h2>
+      ${al.length ? `<table><thead><tr><th>Estudante</th><th>XP</th><th>Nível</th><th>Atividades</th><th>Tarefas</th><th>Diagnóstica</th><th>Final</th><th>Prática</th><th>Última vez</th></tr></thead><tbody>
+        ${linhas.map(l => `<tr><td>${esc(l.a.nome)}${l.a.fator > 1 ? ` <span class="rp-nota">(tempo ×${String(l.a.fator).replace(".", ",")})</span>` : ""}</td><td>${l.xp}</td><td>${l.nivel}</td><td>${l.n}</td><td>${l.feitas}/${rota.length}</td>
+          <td>${l.diag == null ? "—" : l.diag + "%"}</td><td>${l.fin == null ? "—" : l.fin + "%"}</td><td>${l.prat == null ? "—" : l.prat + "%"}</td><td>${data(l.a.ultima)}</td></tr>`).join("")}</tbody></table>` : `<p>Nenhum estudante na turma ainda.</p>`}
+      <h2>Acertos da turma por eixo</h2>
+      <table><thead><tr><th>Eixo</th><th>Acertos</th><th></th></tr></thead><tbody>${eixos.map(k => { const p = media(k); return `<tr><td>${esc(CATEGORIAS[k])}</td><td>${p == null ? "—" : p + "%"}</td><td>${p == null ? "" : barraPdf(p / 100)}</td></tr>`; }).join("")}</tbody></table>
+      ${eixos.some(k => { const p = media(k); return p != null && p < 50; }) ? `<p><b>Para revisar:</b> ${eixos.filter(k => { const p = media(k); return p != null && p < 50; }).map(k => esc(CATEGORIAS[k])).join(", ")}.</p>` : ""}
+      ${tar.length ? `<h2>Tarefas</h2><table><thead><tr><th>Tarefa</th><th>Atividade</th><th>Prazo</th><th>Feita por</th></tr></thead><tbody>${tar.map(x => `<tr><td>${esc(x.titulo)}</td><td>${x.tipo === "rota" ? esc(NOME[x.ref] || x.ref) : "link externo"}</td><td>${data(x.prazo)}</td>
+        <td>${x.tipo === "rota" ? `${linhas.filter(l => feita(x.ref, l.a.prog.ativ)).length} de ${al.length}` : "—"}</td></tr>`).join("")}</tbody></table>` : ""}
+      <p class="rp-nota">Dados pedagógicos da turma, para uso do professor. As justificativas escritas pelos estudantes não aparecem aqui; da acessibilidade, só o tempo extra definido na turma.</p>`;
+    imprimir({ titulo: `Relatório da turma ${T.nome}`, subtitulo: `${esc(NIVEIS[T.nivel] || "")} · código ${esc(T.codigo)}`, corpo, arquivo: `separalab-turma-${T.codigo}` });
+  };
   $("#tuCsv", box).onclick = () => {
     const cab = ["Estudante", "XP", "Nível", "Atividades", "Tarefas feitas", "Diagnóstica %", "Final %", "Prática %", "Última vez", ...eixos.map(k => CATEGORIAS[k] + " %")];
     const rows = linhas.map(l => [l.a.nome, l.xp, l.nivel, l.n, l.feitas, l.diag ?? "", l.fin ?? "", l.prat ?? "", l.a.ultima || "", ...eixos.map(k => { const c = l.cat[k]; if (!c) return ""; const t = c.diag[0] + c.pratica[0] + c.final[0]; return pct(c.diag[1] + c.pratica[1] + c.final[1], t) ?? ""; })]);

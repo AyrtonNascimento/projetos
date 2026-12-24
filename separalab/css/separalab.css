@@ -405,3 +405,54 @@ input.codigo{ width:9.5rem }
 .av-opsform input[name^=op]{ flex:1; min-width:0 }
 .av-painel details > summary{ cursor:pointer; margin:.5rem 0 }
 @media (max-width:520px){ .tu-codigo b{ font-size:1.4rem } .av-topo{ padding:.5rem } .av-topo .av-acoes{ width:100% } .av-topo .av-acoes .bt{ flex:1 } .tu-bloco{ padding:.8rem } }
+/* QuimiTutor */
+.sr{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap }
+.qt-bt{ position:fixed; right:1rem; bottom:4.6rem; z-index:60; display:flex; align-items:center; gap:.4rem; padding:.55rem .9rem; border:0; border-radius:999px; cursor:pointer;
+  font:inherit; font-weight:700; color:#fff; background:linear-gradient(135deg,#0f9d8a,#0b5ea8); box-shadow:0 6px 18px rgba(11,58,94,.35) }
+.qt-bt span{ font-size:1.3rem } .qt-bt.ativo{ outline:3px solid var(--ambar) }
+.qt-painel{ position:fixed; right:1rem; bottom:8.2rem; z-index:61; width:min(400px,calc(100vw - 1.4rem)); height:min(560px,calc(100vh - 10rem)); display:flex; flex-direction:column;
+  background:var(--cartao); color:var(--texto); border:1px solid var(--borda); border-radius:16px; box-shadow:0 12px 40px rgba(0,0,0,.3); overflow:hidden }
+.qt-cab{ display:flex; justify-content:space-between; align-items:center; gap:.5rem; padding:.6rem .8rem; background:var(--realce); border-bottom:1px solid var(--borda) }
+.qt-cab span{ display:block; font-size:.78rem; color:var(--suave) } .qt-cab > div:last-child{ display:flex; gap:.3rem }
+.qt-log{ flex:1; overflow-y:auto; padding:.7rem; display:flex; flex-direction:column; gap:.55rem }
+.qt-msg{ position:relative; max-width:88%; padding:.5rem .7rem; border-radius:12px; font-size:.95rem; line-height:1.45 }
+.qt-msg p{ margin:.2rem 0 } .qt-msg ul{ margin:.2rem 0; padding-left:1.1rem }
+.qt-msg.tutor{ align-self:flex-start; background:var(--fundo); border:1px solid var(--borda); padding-right:2rem }
+.qt-msg.eu{ align-self:flex-end; background:var(--azul); color:#fff }
+.qt-msg.erro{ border-color:var(--verm) }
+.qt-ouvir{ position:absolute; top:.3rem; right:.3rem; border:0; background:none; cursor:pointer; font-size:.9rem; opacity:.7 } .qt-ouvir:hover{ opacity:1 }
+.qt-pensa{ letter-spacing:.2em; animation:qtPensa 1.2s infinite } @keyframes qtPensa{ 50%{ opacity:.3 } }
+@media (prefers-reduced-motion:reduce){ .qt-pensa{ animation:none } } :root.a11y-movimento .qt-pensa{ animation:none }
+.qt-sug{ display:flex; flex-wrap:wrap; gap:.35rem; padding:0 .7rem .4rem }
+.qt-sug .feedback{ margin:0; width:100% }
+.qt-chip{ font:inherit; font-size:.82rem; padding:.3rem .6rem; border-radius:999px; border:1px solid var(--azul); background:none; color:var(--azul); cursor:pointer; text-align:left }
+.qt-form{ display:flex; gap:.4rem; padding:.5rem .7rem; border-top:1px solid var(--borda) }
+.qt-form textarea{ flex:1; resize:none; min-width:0 }
+.qt-nota{ margin:0; padding:0 .7rem .5rem; font-size:.72rem; color:var(--suave) }
+@media (max-width:520px){ .qt-bt b{ display:none } .qt-bt{ padding:.6rem; bottom:4.4rem } .qt-painel{ right:.7rem; left:.7rem; width:auto; bottom:7.8rem; height:calc(100vh - 9.5rem) } }
+/* relatórios em PDF (impressão) */
+.rp-folha{ display:none }
+@media print{
+  @page{ size:A4; margin:14mm 13mm }
+  html.imprimindo body > *:not(#rpFolha){ display:none !important }
+  html.imprimindo,html.imprimindo body{ height:auto !important; min-height:0 !important; margin:0 !important; padding:0 !important; overflow:visible !important }
+  html.imprimindo body{ background:#fff !important; color:#111 }
+  html.imprimindo .rp-folha > :last-child{ margin-bottom:0 }
+  html.imprimindo body::before,html.imprimindo body::after{ display:none !important }   /* auth.js põe um espaço de 64px para a barra da conta */
+  html.imprimindo .rp-folha{ display:block; font:10.5pt/1.45 "Segoe UI",system-ui,sans-serif; color:#111 }
+  .rp-folha *{ -webkit-print-color-adjust:exact; print-color-adjust:exact }
+  .rp-cab{ display:flex; justify-content:space-between; align-items:flex-end; border-bottom:2.5pt solid #0f9d8a; padding-bottom:4pt; margin-bottom:8pt }
+  .rp-cab b{ display:block; font-size:15pt; color:#0b3a5e } .rp-cab span{ display:block; font-size:8.5pt; color:#4b6272 } .rp-cab-d{ text-align:right }
+  .rp-folha h1{ font-size:17pt; margin:2pt 0; color:#0b3a5e } .rp-sub{ margin:0 0 8pt; color:#333 }
+  .rp-folha h2{ font-size:12pt; margin:12pt 0 4pt; color:#0c7a5b; break-after:avoid }
+  .rp-folha table{ width:100%; border-collapse:collapse; font-size:9pt; margin:3pt 0 }
+  .rp-folha th,.rp-folha td{ border:.6pt solid #b8c7d1; padding:2.5pt 4pt; text-align:left; vertical-align:top; background:#fff; color:#111 }
+  .rp-folha th{ background:#e8f4f1 !important } .rp-folha tr{ break-inside:avoid }
+  .rp-resumo{ display:flex; gap:6pt; margin:6pt 0 } .rp-resumo div{ flex:1; border:.8pt solid #b8c7d1; border-radius:6pt; padding:4pt; text-align:center }
+  .rp-resumo b{ display:block; font-size:15pt; color:#0b5ea8 } .rp-resumo span{ font-size:8pt; color:#4b6272 }
+  .rp-barra{ display:inline-block; vertical-align:middle; width:70pt; height:6pt; background:#e3e9ee !important; border-radius:3pt; overflow:hidden }
+  .rp-barra i{ display:block; height:100%; background:#12a37a !important } .rp-barra.d i{ background:#e9a21b !important } .rp-barra.f i{ background:#0b5ea8 !important }
+  .rp-col-b{ width:80pt } .rp-nota{ font-size:8pt; color:#4b6272 }
+  .rp-ok{ color:#0c7a5b; font-weight:700 } .rp-nao{ color:#a3330c }
+  .rp-rod{ margin-top:14pt; padding-top:4pt; border-top:.6pt solid #b8c7d1; font-size:7.5pt; color:#4b6272 } .rp-rod p{ margin:1pt 0 }
+}

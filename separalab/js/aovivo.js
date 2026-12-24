@@ -9,6 +9,7 @@ import { FICHAS } from "./fichas.js";
 import { METODOS } from "./metodos.js";
 import { CENA_DE } from "./cenas3d.js";
 import { baixarCsv } from "./turmas.js";
+import { imprimir, barraPdf } from "./relatorio.js";
 
 const POLL = 1500;
 const LETRAS = "ABCDEF";
@@ -123,7 +124,7 @@ function fim(E){
   const eu = E.eu;
   return `<div class="av-espera"><span aria-hidden="true">🏁</span><h2>Aula encerrada</h2>
     ${eu ? `<p>Você acertou <b>${eu.ac}</b> de <b>${eu.n}</b> respostas e fez <b>${eu.pts}</b> pontos nesta aula.</p>` : ""}
-    ${E.sou_host ? `<p><button class="bt pri" data-host="csv">⬇️ Baixar o relatório (CSV)</button> <button class="bt perigo" data-host="excluir">🗑️ Excluir a aula</button></p>` : ""}
+    ${E.sou_host ? `<p><button class="bt pri" data-host="pdf">🖨️ Relatório (PDF)</button> <button class="bt" data-host="csv">⬇️ Relatório (CSV)</button> <button class="bt perigo" data-host="excluir">🗑️ Excluir a aula</button></p>` : ""}
     <p><a class="bt" href="#/aovivo">← Aulas ao vivo</a></p></div>`;
 }
 
@@ -231,7 +232,7 @@ function painelHost(E){
   }
   $("#avCtl", box).innerHTML = `${A && A.tipo !== "cena" && A.fase === "aberta" ? `<button class="bt" data-host="fechar">⏸ Encerrar respostas</button>` : ""}
     ${A && A.tipo !== "cena" && A.fase !== "revelada" ? `<button class="bt pri" data-host="revelar">✅ Mostrar a correção</button>` : ""}
-    <button class="bt" data-host="csv">⬇️ Relatório (CSV)</button><button class="bt perigo" data-host="encerrar">🏁 Encerrar a aula</button>`;
+    <button class="bt" data-host="pdf">🖨️ Relatório (PDF)</button><button class="bt" data-host="csv">⬇️ Relatório (CSV)</button><button class="bt perigo" data-host="encerrar">🏁 Encerrar a aula</button>`;
   $("#avParts", box).innerHTML = htmlParts;
   marcarOnline(); ligarHost(box);
 }
@@ -248,6 +249,7 @@ function marcarOnline(){
 async function acaoHost(a){
   try {
     if (a === "csv") return relatorio();
+    if (a === "pdf") return relatorioPdf();
     if (a === "encerrar" && !confirm("Encerrar a aula para todos? Depois dá para baixar o relatório.")) return;
     if (a === "excluir") { if (!confirm("Excluir a aula e todas as respostas? Isto não pode ser desfeito.")) return; await sala("excluir", { codigo: S.cod }); location.hash = "#/aovivo"; return; }
     await sala(a, { codigo: S.cod }); puxar(true);
@@ -291,4 +293,27 @@ async function relatorio(){
   const linhas = [["Atividade", "Tipo", "Enunciado", "Estudante", "Resposta", "Resposta certa", "Acertou", "Pontos", "Tempo (s)"],
     ...R.respostas.map(r => { const a = at[r.n]; return [r.n, a ? a.tipo : "", a ? (a.dados.p || a.dados.nome || a.titulo) : "", r.nome, txt(a, r.resposta), certa(a), a && a.tipo !== "enq" ? (r.acertou ? "sim" : "não") : "", r.pontos, (r.tempo_ms / 1000).toFixed(1)]; })];
   baixarCsv(`separalab-aula-${R.codigo}.csv`, linhas);
+}
+
+/* relatório da aula em PDF: acerto por atividade (com a distribuição) e resumo por participante */
+async function relatorioPdf(){
+  const R = await sala("relatorio", null, "&codigo=" + encodeURIComponent(S.cod));
+  const por = {}; R.respostas.forEach(r => (por[r.n] = por[r.n] || []).push(r));
+  const pessoas = {}; R.respostas.forEach(r => { const p = pessoas[r.usuario_id] = pessoas[r.usuario_id] || { nome: r.nome, n: 0, ac: 0, pts: 0 }; const a = R.atividades.find(x => x.n === r.n); if (a && a.tipo !== "enq") { p.n++; p.ac += r.acertou; } p.pts += r.pontos; });
+  const tipo = { perg: "Pergunta", sistema: "Fases e componentes", enq: "Enquete", cena: "Cena 3D" };
+  const linhaAtv = a => {
+    const L = por[a.n] || [], ok = L.filter(r => r.acertou).length;
+    if (a.tipo === "cena") return `<tr><td>${a.n}</td><td>${tipo[a.tipo]}</td><td>${esc(a.dados.nome || a.titulo)}</td><td colspan="2">—</td></tr>`;
+    const dist = {}; L.forEach(r => dist[r.resposta] = (dist[r.resposta] || 0) + 1);
+    const nomeR = k => a.tipo === "sistema" ? k.replace(",", " fase(s), ") + " comp." : `${LETRAS[+k]}) ${(a.dados.op || [])[+k] || ""}`;
+    const certa = a.tipo === "perg" ? `${LETRAS[a.gabarito.certa]}) ${a.dados.op[a.gabarito.certa]}` : a.tipo === "sistema" ? `${a.gabarito.f} fase(s), ${a.gabarito.c} componente(s)` : "";
+    return `<tr><td>${a.n}</td><td>${tipo[a.tipo] || a.tipo}</td><td>${esc(a.dados.p || a.dados.nome || a.titulo)}${certa ? `<br><span class="rp-ok">Certa: ${esc(certa)}</span>` : ""}
+      <br><span class="rp-nota">${Object.entries(dist).sort((x, y) => y[1] - x[1]).map(([k, q]) => `${esc(nomeR(k))}: ${q}`).join(" · ") || "sem respostas"}</span></td>
+      <td>${L.length}</td><td>${a.tipo === "enq" ? "—" : L.length ? `${Math.round(ok / L.length * 100)}% ${barraPdf(ok / L.length)}` : "—"}</td></tr>`;
+  };
+  const corpo = `<section class="rp-resumo"><div><b>${R.atividades.length}</b><span>atividades</span></div><div><b>${Object.keys(pessoas).length}</b><span>participantes que responderam</span></div><div><b>${R.respostas.length}</b><span>respostas</span></div></section>
+    <h2>Atividades</h2><table><thead><tr><th>#</th><th>Tipo</th><th>Enunciado e respostas</th><th>Respostas</th><th>Acerto</th></tr></thead><tbody>${R.atividades.map(linhaAtv).join("")}</tbody></table>
+    <h2>Participantes</h2>${Object.keys(pessoas).length ? `<table><thead><tr><th>Participante</th><th>Acertos</th><th>Pontos</th></tr></thead><tbody>${Object.values(pessoas).sort((a, b) => a.nome.localeCompare(b.nome, "pt")).map(p => `<tr><td>${esc(p.nome)}</td><td>${p.ac}/${p.n}</td><td>${p.pts}</td></tr>`).join("")}</tbody></table>` : "<p>Ninguém respondeu.</p>"}
+    <p class="rp-nota">Relatório para uso de quem conduziu a aula. Os nomes não aparecem para a turma durante a aula.</p>`;
+  imprimir({ titulo: `Aula ao vivo: ${R.nome}`, subtitulo: `código ${esc(R.codigo)}`, corpo, arquivo: `separalab-aula-${R.codigo}` });
 }

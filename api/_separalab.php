@@ -172,7 +172,7 @@ function slResumo(?string $json): array {
     $cat = [];
     foreach (array_slice(is_array($d['reg'] ?? null) ? $d['reg'] : [], -2000) as $r) {
         if (!is_array($r) || !in_array($r[0] ?? '', SL_CATEGORIAS, true)) continue;
-        $f = in_array($r[2] ?? '', ['diag', 'final'], true) ? $r[2] : 'pratica';
+        $f = ['diagnostico' => 'diag', 'diag' => 'diag', 'final' => 'final'][$r[2] ?? ''] ?? 'pratica';   // P.reg grava "diagnostico", "final" ou "pratica"
         $c = &$cat[$r[0]]; if (!$c) $c = ['diag' => [0, 0], 'pratica' => [0, 0], 'final' => [0, 0]];
         $c[$f][0]++; if (!empty($r[1])) $c[$f][1]++;
         unset($c);
