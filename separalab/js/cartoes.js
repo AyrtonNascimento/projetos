@@ -28,11 +28,14 @@ const AREAS = [
   ["quiz", "❓", "Quiz", "Questões do material didático e questões autorais, com explicação."]
 ];
 
+/* QR com o símbolo do GEPTEC no centro: correção de erro H (até 30%); o símbolo cobre ~6% da área */
+const LOGO = new URL("../../geptec/geptec-circulo.png", import.meta.url).href, LOGO_H = new URL("../../geptec/geptec-horizontal.png", import.meta.url).href;
 function qrSvg(txt, rot){
-  const q = qrcode(0, "M"); q.addData(txt); q.make();
-  const n = q.getModuleCount(), m = n + 8; let d = "";
+  const q = qrcode(0, "H"); q.addData(txt); q.make();
+  const n = q.getModuleCount(), m = n + 8, c0 = m / 2, L = n * .24; let d = "";
   for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) d += `M${c + 4} ${r + 4}h1v1h-1z`;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${m} ${m}" shape-rendering="crispEdges" role="img" aria-label="QR Code: ${esc(rot)}"><rect width="${m}" height="${m}" fill="#fff"/><path d="${d}" fill="#000"/></svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${m} ${m}" role="img" aria-label="QR Code: ${esc(rot)}"><rect width="${m}" height="${m}" fill="#fff"/><path d="${d}" fill="#000" shape-rendering="crispEdges"/>
+    <circle cx="${c0}" cy="${c0}" r="${L / 2 + .9}" fill="#fff"/><image href="${LOGO}" x="${c0 - L / 2}" y="${c0 - L / 2}" width="${L}" height="${L}"/></svg>`;
 }
 
 const corte = s => s.length > 170 ? s.slice(0, s.lastIndexOf(" ", 165)) + "…" : s;
@@ -47,7 +50,7 @@ function itens(){
 
 const cartaoHtml = x => `<article class="qr-cartao">
   <div class="qr-qr">${qrSvg(link(x.rota), x.nome)}</div>
-  <div class="qr-txt"><p class="qr-marca">SeparaLab 360° · GEPTEC</p><h3>${x.emoji} ${esc(x.nome)}</h3>
+  <div class="qr-txt"><p class="qr-marca"><img src="${LOGO_H}" alt="GEPTEC"><span>SeparaLab 360°</span></p><h3>${x.emoji} ${esc(x.nome)}</h3>
     ${x.selo.length ? `<p class="qr-selos">${x.selo.map(s => `<span>${esc(s)}</span>`).join("")}</p>` : ""}
     ${x.prop ? `<p class="qr-prop"><b>Propriedade:</b> ${esc(x.prop)}</p>` : ""}<p class="qr-desc">${esc(x.texto)}</p>
     <p class="qr-acao">📱 Aponte a câmera${x.grupo === "proc" ? ": ficha, cena 3D, RA e RV" : ""}</p></div></article>`;

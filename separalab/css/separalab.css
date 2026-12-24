@@ -500,23 +500,23 @@ html.calmo .fq-sp i,:root.a11y-movimento .fq-sp i{ animation:none !important }
 /* ---------- cartões com QR Code ---------- */
 .qr-ctl{ display:flex; flex-wrap:wrap; gap:.6rem 1rem; align-items:flex-end } .qr-ctl label{ display:flex; flex-direction:column; gap:.2rem; font-weight:600; font-size:.9rem }
 .qr-ctl .linha,.qr-ctl .dica{ flex-basis:100%; margin:0 }
-.qr-grade{ display:grid; grid-template-columns:repeat(auto-fill,minmax(330px,1fr)); gap:.8rem; margin-top:1rem }
+.qr-grade{ display:grid; grid-template-columns:repeat(auto-fill,minmax(380px,1fr)); gap:.8rem; margin-top:1rem }
 .qr-item{ position:relative; display:block; cursor:pointer } .qr-item > input{ position:absolute; top:.55rem; right:.55rem; width:1.25rem; height:1.25rem; z-index:1 }
 .qr-item.fora .qr-cartao{ opacity:.45; filter:grayscale(.7) }
 .qr-cartao{ display:flex; gap:.8rem; align-items:flex-start; background:#fff; color:#14212b; border:2px dashed #9fb3c0; border-radius:14px; padding:.8rem; height:100% }
-.qr-qr{ flex:0 0 118px } .qr-qr svg{ display:block; width:118px; height:118px }
+.qr-qr{ flex:0 0 156px } .qr-qr svg{ display:block; width:156px; height:156px }
 .qr-txt{ min-width:0; padding-right:1.2rem } .qr-txt p{ margin:.15rem 0 } .qr-txt h3{ margin:.1rem 0 .25rem; font-size:1.02rem; line-height:1.2; color:#0b3a5e }
-.qr-marca{ font-size:.7rem; letter-spacing:.04em; text-transform:uppercase; color:#0f9d8a; font-weight:700 }
+.qr-marca{ display:flex; align-items:center; gap:.45rem; font-size:.72rem; letter-spacing:.04em; text-transform:uppercase; color:#0f9d8a; font-weight:700 } .qr-marca img{ height:34px; width:auto }
 .qr-selos span{ display:inline-block; font-size:.68rem; background:#e8f4f1; color:#0c5a49; border-radius:99px; padding:.05rem .45rem; margin:0 .25rem .2rem 0 }
 .qr-prop{ font-size:.78rem } .qr-desc{ font-size:.78rem; color:#33444f; display:-webkit-box; -webkit-line-clamp:4; -webkit-box-orient:vertical; overflow:hidden }
 .qr-acao{ font-size:.74rem; font-weight:700; color:#0b5ea8 }
-@media (max-width:420px){ .qr-grade{ grid-template-columns:1fr } .qr-qr{ flex-basis:96px } .qr-qr svg{ width:96px; height:96px } }
+@media (max-width:420px){ .qr-grade{ grid-template-columns:1fr } .qr-cartao{ flex-direction:column; align-items:center; text-align:center } .qr-qr{ flex-basis:auto } .qr-qr svg{ width:190px; height:190px } .qr-txt{ padding-right:0 } .qr-marca{ justify-content:center } }
 @media print{
   .rp-folha .qr-imp{ display:grid; grid-template-columns:1fr 1fr; gap:0; margin:0 }
   .rp-folha .qr-imp .qr-cartao{ border:1pt dashed #8a9aa5; border-radius:0; padding:6pt; height:6.1cm; break-inside:avoid; overflow:hidden }
-  .rp-folha .qr-imp .qr-qr{ flex-basis:3.4cm } .rp-folha .qr-imp .qr-qr svg{ width:3.4cm; height:3.4cm }
+  .rp-folha .qr-imp .qr-qr{ flex-basis:4.3cm } .rp-folha .qr-imp .qr-qr svg{ width:4.3cm; height:4.3cm } .rp-folha .qr-imp .qr-marca img{ height:.8cm }
   .rp-folha .qr-imp .qr-txt{ padding-right:0 } .rp-folha .qr-imp h3{ font-size:11pt } .rp-folha .qr-imp .qr-desc,.rp-folha .qr-imp .qr-prop{ font-size:8pt }
   .rp-folha .qr-imp.q2{ grid-template-columns:1fr }
   .rp-folha .qr-imp.q2 .qr-cartao{ height:12.2cm; flex-direction:column; align-items:center; text-align:center; padding:12pt }
-  .rp-folha .qr-imp.q2 .qr-qr{ flex-basis:auto } .rp-folha .qr-imp.q2 .qr-qr svg{ width:7cm; height:7cm } .rp-folha .qr-imp.q2 h3{ font-size:16pt } .rp-folha .qr-imp.q2 .qr-desc{ font-size:10pt; -webkit-line-clamp:3 }
+  .rp-folha .qr-imp.q2 .qr-qr{ flex-basis:auto } .rp-folha .qr-imp.q2 .qr-qr svg{ width:8.2cm; height:8.2cm } .rp-folha .qr-imp.q2 .qr-marca{ justify-content:center } .rp-folha .qr-imp.q2 .qr-marca img{ height:1.3cm } .rp-folha .qr-imp.q2 h3{ font-size:16pt } .rp-folha .qr-imp.q2 .qr-desc{ font-size:10pt; -webkit-line-clamp:3 }
 }
