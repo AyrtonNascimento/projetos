@@ -5,6 +5,8 @@ import { FICHAS } from "./fichas.js";
 import { painel3D, nomeLab, ACERVO } from "./lab3d.js";
 import { classificar } from "./motor.js";
 import { criarVisor } from "./desenho.js?v=2";
+import { cena3D, temCena } from "./processo3d.js?v=1";
+import { DIA } from "./curiosidades.js?v=1";
 
 export const PESOS_EXP = { hipotese: 10, propriedade: 10, materiais: 10, seguranca: 10, montagem: 15, execucao: 20, resultados: 10, erros: 10, aplicacao: 5 };
 export const ROT_EXP = { hipotese: "Hipótese", propriedade: "Propriedade explorada", materiais: "Materiais e vidrarias", seguranca: "Segurança", montagem: "Montagem", execucao: "Execução", resultados: "Resultados", erros: "Erros comuns", aplicacao: "Aplicação real" };
@@ -22,6 +24,12 @@ export function montar(el, [id]){
   const pai = m.pai ? METODOS[m.pai] : null, var_ = filhos(id);
   el.innerHTML = `<p><a href="#/processos">← Processos</a></p><h1>${esc(m.nome)}</h1>
     <p>${m.material ? `<span class="etiqueta azul">Tópico 5 – Prof. Ayrton</span>` : ""} ${f.virtual ? `<span class="etiqueta virtual">só virtual</span>` : ""} ${pai ? `<span class="dica">${m.papel === "variacao" ? "Variação" : "Aplicação"} de <a href="#/processo/${pai.id}">${esc(pai.nome)}</a></span>` : ""}</p>
+    ${temCena(id) ? `<section class="painel"><h2 style="margin-top:0">🎬 Veja o processo acontecendo</h2><div id="prCena"></div></section>` : ""}
+    <div class="cards-info">
+      <div class="info-card conceito"><h3>📘 Conceito</h3><p>${esc(t(f.conceito))}</p><p><b>Propriedade explorada:</b> ${m.props.map(p => esc(PROPRIEDADES[p])).join(", ")}</p><p class="dica"><b>✅ Use quando:</b> ${esc(f.usar)}<br><b>⛔ Não use quando:</b> ${esc(f.naoUsar)}</p></div>
+      ${DIA[id] ? `<div class="info-card dia"><h3>🏠 No dia a dia</h3><ul>${DIA[id].dia.map(x => `<li>${esc(x)}</li>`).join("")}</ul><p class="dica">${esc(f.aplicacao)}</p></div><div class="info-card curio"><h3>💡 Curiosidade</h3><p>${esc(DIA[id].curio)}</p></div>` : ""}
+    </div>
+    <h2>🧩 Agora é com você: 12 etapas</h2>
     <nav class="etapas-nav" aria-label="Etapas" id="prNav"></nav><section class="painel" id="prEt" tabindex="-1"></section>
     <div class="linha"><button type="button" class="bt" id="prAnt">← Anterior</button><button type="button" class="bt pri" id="prProx">Próxima →</button></div>`;
   const nota = (chave, frac) => { if (feito.has(chave)) return; feito.add(chave); notas[chave] = Math.round(W[chave] * frac); };
@@ -72,5 +80,6 @@ export function montar(el, [id]){
   $("#prAnt", el).onclick = () => { if (k > 0) { k--; etapa(); } };
   $("#prProx", el).onclick = () => { if (k < ETAPAS.length - 1) { k++; etapa(); scrollTo({ top: el.offsetTop, behavior: "smooth" }); } };
   etapa();
-  return { desmontar(){ if (p3d) p3d.parar(); if (visor) visor.parar(); } };
+  let c3 = null, morto = false; if (temCena(id)) cena3D($("#prCena", el), id).then(c => { if (morto) { c && c.parar(); } else c3 = c; });
+  return { desmontar(){ morto = true; if (c3) c3.parar(); if (p3d) p3d.parar(); if (visor) visor.parar(); } };
 }

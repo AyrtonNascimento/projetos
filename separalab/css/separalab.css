@@ -242,3 +242,17 @@ th{ background:var(--realce) }
 .registro li{ position:relative; padding:.35rem .6rem; background:var(--cartao); border:1px solid var(--borda); border-radius:10px; font-size:.92rem }
 .registro li::before{ content:""; position:absolute; left:-1.35rem; top:.7rem; width:.7rem; height:.7rem; border-radius:50%; background:var(--azul) }
 .registro li.sobe::before{ background:#d9412b } .registro li.desce::before{ background:#1f7fd6 }
+.c3d-topo{ display:flex; flex-wrap:wrap; gap:.5rem; align-items:baseline; margin-bottom:.4rem }
+.c3d-leg{ position:absolute; left:.6rem; top:.5rem; z-index:2; background:rgba(255,255,255,.88); color:#10202c; padding:.2rem .6rem; border-radius:999px; font-weight:700; font-size:.9rem; pointer-events:none; max-width:calc(100% - 1.2rem) }
+.c3d-barra{ height:6px; background:var(--borda); border-radius:99px; margin:.5rem 0; overflow:hidden } .c3d-barra i{ display:block; height:100%; width:0; background:linear-gradient(90deg,#12a37a,#1c8fd6); transition:width .2s }
+.c3d-ctl{ gap:.35rem; margin:.25rem 0 }
+.c3d-passos{ list-style:none; margin:.5rem 0; padding:0; display:flex; flex-wrap:wrap; gap:.35rem }
+.c3d-passos button{ border:1px solid var(--borda); background:var(--cartao); color:inherit; border-radius:10px; padding:.35rem .6rem; font:inherit; font-size:.88rem; cursor:pointer; text-align:left }
+.c3d-passos button b{ display:inline-grid; place-items:center; width:1.4rem; height:1.4rem; border-radius:50%; background:var(--borda); margin-right:.3rem; font-size:.78rem }
+.c3d-passos button.feito b{ background:#12a37a; color:#fff } .c3d-passos button.atual{ border-color:#f59e0b; box-shadow:0 0 0 2px rgba(245,158,11,.35) } .c3d-passos button.atual b{ background:#f59e0b; color:#fff }
+.c3d-agora{ background:var(--cartao); border:1px solid var(--borda); border-left:4px solid #12a37a; border-radius:12px; padding:.6rem .9rem }
+.c3d-agora h3{ margin:.1rem 0 .3rem } .c3d-num{ margin:0; font-size:.8rem; opacity:.75; text-transform:uppercase; letter-spacing:.04em }
+.cards-info{ display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:.75rem; margin:1rem 0 }
+.info-card{ background:var(--cartao); border:1px solid var(--borda); border-radius:14px; padding:.8rem 1rem; border-top:4px solid var(--azul) }
+.info-card h3{ margin:0 0 .4rem } .info-card ul{ margin:.2rem 0 .4rem; padding-left:1.1rem }
+.info-card.dia{ border-top-color:#12a37a } .info-card.curio{ border-top-color:#f59e0b }

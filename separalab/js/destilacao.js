@@ -14,7 +14,7 @@ function geom(T){
   const ye = fim.y - 0.012 - e.y, sobe = Math.max(0, -ye);   // se o coletor ficaria abaixo da mesa, ergue o aparelho
   return { cx, yb0, braco, fim, ye: ye + sobe, sobe };
 }
-const PLANO = [
+export const PLANO = [
   { id: "suporte", passo: 6, pos: T => { const G = geom(T); return { x: G.cx, y: 0, z: -0.102 }; } },
   { id: "manta", passo: 7, pos: T => { const G = geom(T); return { x: G.cx, y: G.sobe }; } },
   { id: "balao-destilacao", passo: 8, pos: T => { const G = geom(T); return { x: 0, y: G.yb0 + G.sobe }; } },

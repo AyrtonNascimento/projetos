@@ -18,7 +18,7 @@ export const reduz = () => matchMedia("(prefers-reduced-motion: reduce)").matche
 const rnd = (() => { let s = 7; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
 
 /* ---------- materiais realistas por substância ---------- */
-const cor = c => new THREE.Color(c);
+const cor = c => new THREE.Color(typeof c === "string" && c.startsWith("rgba") ? c.replace(/rgba\(([^,]+),([^,]+),([^,]+),[^)]*\)/, "rgb($1,$2,$3)") : c);
 export function matLiquido(c, op = .5){ return new THREE.MeshPhysicalMaterial({ color: cor(c), transparent: true, opacity: op, roughness: .04, clearcoat: 1, clearcoatRoughness: .05, depthWrite: false, side: THREE.DoubleSide }); }
 function matSolido(id){
   const s = SUBST[id] || {}, c = s.cor || "#999";
