@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Diagnóstico do servidor · Ecossistema GEPTEC</title>
+<link rel="icon" href="../geptec/geptec-circulo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--s0:#f3f5f9;--line:#e3e8ef;--tx:#191919;--tx2:#5f6b7a;--navy:#0d3b66;--green:#1f8a3b;--red:#dc3c3d;--amb:#b26a00}
+*{box-sizing:border-box}
+body{margin:0;background:var(--s0);color:var(--tx);font-family:'Nunito','Segoe UI',system-ui,sans-serif;line-height:1.5}
+[hidden]{display:none!important}
+.barra{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 16px}
+.barra b{font-size:1rem}.barra .sp{flex:1}
+.btn{border:2px solid var(--line);background:#fff;color:var(--navy);border-radius:10px;padding:8px 13px;font-weight:800;font-size:.9rem;cursor:pointer;text-decoration:none;display:inline-block;font-family:inherit;min-height:40px}
+.btn:hover{border-color:var(--navy)}.btn.pri{background:var(--navy);color:#fff;border-color:var(--navy)}.btn:disabled{opacity:.55;cursor:wait}
+.barra .btn{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+main{max-width:1100px;margin:0 auto;padding:16px}
+section{background:#fff;border-radius:16px;padding:18px 20px;margin-bottom:14px;box-shadow:0 2px 8px rgba(13,59,102,.06)}
+@media(max-width:600px){main{padding:10px}section{padding:14px 12px}}
+h1{color:var(--navy);font-size:clamp(1.3rem,3vw,1.8rem);margin:0 0 6px}
+h2{color:var(--navy);font-size:1.1rem;margin:0 0 8px}
+.nota{color:var(--tx2);font-size:.88rem;font-weight:700}
+.projs{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin:10px 0}
+.projs label{display:flex;gap:8px;align-items:flex-start;border:2px solid var(--line);border-radius:12px;padding:9px 10px;cursor:pointer;font-weight:800}
+.projs label:has(input:checked){border-color:var(--navy);background:#f2f7fd}
+.projs small{display:block;font-weight:700;color:var(--tx2);font-size:.78rem}
+.projs input{width:18px;height:18px;margin-top:2px;flex:none}
+.linha{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.resumo{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin-top:10px}
+.resumo div{border-radius:12px;padding:8px 10px;font-weight:800;background:#eef6f0;color:#14532d}
+.resumo div.mal{background:#fdecec;color:#8a1c1c}.resumo div.roda{background:#eef3fb;color:var(--navy)}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th,td{border-bottom:1px solid var(--line);padding:6px 7px;text-align:left;vertical-align:top}
+thead th{background:#f6f9fd;color:var(--tx2);font-size:.74rem;text-transform:uppercase}
+td.ms{color:var(--tx2);white-space:nowrap}
+tr.g td{background:#f6f9fd;font-weight:900;color:var(--navy)}
+@media(max-width:700px){thead{display:none}tr{display:block;border-bottom:2px solid var(--line);padding:5px 0}td{display:block;border:0;padding:2px 4px}tr.g td{border-radius:8px}}
+.login{max-width:380px;margin:40px auto}
+.login input{width:100%;padding:10px;border:2px solid var(--line);border-radius:10px;font:inherit;margin:4px 0 10px}
+.erro{color:var(--red);font-weight:800}
+a{color:var(--navy)}
+</style>
+</head>
+<body>
+<div class="barra"><b>🩺 Diagnóstico do servidor</b><span class="sp"></span><a class="btn" href="index.html">📊 Painel</a><button class="btn" id="bSair" type="button">Sair</button></div>
+
+<main>
+  <section class="login" id="telaLogin" hidden>
+    <h1>Entrar</h1>
+    <p class="nota">Só administrador do GEPTEC.</p>
+    <form id="formLogin"><label>E-mail<input id="lEmail" type="email" autocomplete="username" required></label>
+      <label>Senha<input id="lSenha" type="password" autocomplete="current-password" required></label>
+      <p class="erro" id="lErr" hidden></p><button class="btn pri" type="submit">Entrar</button></form>
+  </section>
+
+  <div id="tela" hidden>
+    <section>
+      <h1>🩺 Diagnóstico do servidor</h1>
+      <p>Testa no servidor de verdade as APIs de cada projeto do GEPTEC: leitura, permissões e o ciclo completo de turma e aula ao vivo (criar, editar, abrir, encerrar, apagar).
+        O que é criado leva o nome <b>[TESTE]</b> e é <b>apagado no final</b>, mesmo se algum passo der erro. As salas de jogo que não têm botão de apagar são testadas só na leitura, para não deixar nada para trás.</p>
+      <p class="nota">O relatório mostra só o resultado de cada passo: nenhum nome, e-mail ou dado de estudante. Nada é enviado para fora do GEPTEC.</p>
+      <div class="projs" id="projs"></div>
+      <div class="linha">
+        <button class="btn" type="button" id="bTodos">Marcar todos</button><button class="btn" type="button" id="bNenhum">Desmarcar</button>
+        <span class="sp" style="flex:1"></span>
+        <button class="btn pri" type="button" id="bIr">▶️ Rodar o diagnóstico</button><button class="btn" type="button" id="bCopiar" hidden>📋 Copiar o resultado</button>
+      </div>
+      <p class="nota" id="estado" role="status"></p>
+      <div class="resumo" id="resumo"></div>
+    </section>
+    <section id="secTab" hidden>
+      <h2>Passo a passo</h2>
+      <div style="overflow-x:auto"><table id="tab"><thead><tr><th>#</th><th>Passo</th><th>Esperado</th><th>Resultado</th><th>ms</th></tr></thead><tbody></tbody></table></div>
+    </section>
+  </div>
+</main>
+
+<script src="../acessibilidade.js?v=2"></script>
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const API = (n) => new URL("../api/" + n, location.href).href;
+
+/* chamada às APIs do GEPTEC; erro com status para comparar com o esperado */
+async function chamar(arq, acao, corpo, extra = "", param = "acao") {
+  let r;
+  const url = API(`${arq}.php${acao ? `?${param}=${encodeURIComponent(acao)}` : ""}${extra ? (acao ? "&" : "?") + extra : ""}`);
+  try {
+    r = await fetch(url, { method: corpo ? "POST" : "GET", credentials: "same-origin", cache: "no-store",
+      headers: corpo ? { "Content-Type": "application/json", Accept: "application/json" } : { Accept: "application/json" }, body: corpo ? JSON.stringify(corpo) : undefined });
+  } catch (e) { const x = new Error("sem conexão"); x.status = 0; throw x; }
+  const j = await r.json().catch(() => null);
+  if (!j) { const x = new Error(`resposta sem JSON (HTTP ${r.status})`); x.status = r.status || 500; throw x; }
+  if (!r.ok || String(j.success) !== "true") { const x = new Error(j.message || `HTTP ${r.status}`); x.status = r.status; throw x; }
+  return j;
+}
+const cham = (arq, param) => (acao, corpo, extra) => chamar(arq, acao, corpo, extra, param);
+const hora = () => new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+const nomeT = (s) => `[TESTE] Diagnóstico ${hora()}${s ? " " + s : ""}`;
+const FALSO = "ZZ9ZZ9";   // código que não existe: a API deve recusar
+
+/* ---------- conjuntos de testes, um por projeto ---------- */
+/* P(nome, fn, esperado, conf): esperado "ok", um código (403, 404…) ou "recusa" (qualquer 4xx).
+   conf(j) devolve o texto do resultado, ou false se a resposta não for a esperada.
+   ctx.limpar(nome, fn) registra a limpeza, que roda no fim (ordem inversa), mesmo com erro. */
+const PROJ = [
+  { id: "geral", nome: "GEPTEC (site e conta)", sub: "saúde da API, sessão, conteúdos", fn: async (P) => {
+    await P("Saúde da API (conexões ao banco)", () => chamar("saude"), "ok", (j) => j.agora ? `ok · último limite: ${j.ultimo_limite || "nenhum"}` : false);
+    await P("Sessão: quem sou eu", () => chamar("me"), "ok", (j) => j.usuario && j.usuario.admin ? "administrador" : false);
+    await P("Conteúdo do site (textos editáveis)", () => chamar("geptec-conteudo"));
+    await P("Painel de resultados (dados do admin)", () => chamar("admin-dados", "", null, "atividade=&dias=0"));
+    await P("Progresso salvo (leitura)", () => chamar("progresso", "", null, "jogo=roleta"), "ok", (j) => "dados" in j ? "lido" : false);
+    await P("Progresso: recusar nome de jogo inválido", () => chamar("progresso", "", null, "jogo=" + encodeURIComponent("Nome Inválido!")), 422);
+  } },
+  { id: "labquim", nome: "LABQUIM", sub: "vidrarias e equipamentos", fn: async (P) => {
+    const lq = cham("labquim");
+    await P("Conteúdo editável do LABQUIM", () => chamar("labquim-conteudo"));
+    await P("Sala ao vivo: recusar código inexistente", () => lq("estado", null, "codigo=" + FALSO), "recusa");
+    await P("Cenas do Estúdio 3D para o LABQUIM", () => chamar("estudio3d", "", null, "lista=1&p=labquim"), "ok", (j) => Array.isArray(j.cenas) ? `${j.cenas.length} cena(s)` : false);
+  } },
+  { id: "auraorganica", nome: "Aura Orgânica", sub: "sala de jogo", fn: async (P) => {
+    const au = cham("aura");
+    await P("Sala de jogo: recusar código inexistente", () => au("estado", null, "codigo=" + FALSO), "recusa");
+    await P("Sala de jogo: recusar ação sem POST", () => au("criar"), "recusa");
+  } },
+  { id: "organica", nome: "OrganiLab 3D", sub: "turmas, tarefas e aula ao vivo", fn: async (P, ctx) => {
+    const ol = cham("organica"), os = cham("organica-sala");
+    await P("Quem sou eu", () => ol("eu"));
+    const t = await P("Criar turma de teste", () => ol("turma_criar", { nome: nomeT(), trilha: "medio" }), "ok", (j) => j.id ? `código ${j.codigo}` : false);
+    if (!t) return;
+    ctx.limpar("Limpeza: a turma sumiu", () => ol("turma", null, "id=" + t.id), "recusa");
+    ctx.limpar("Limpeza: apagar a turma de teste", () => ol("turma_excluir", { id: t.id }));
+    await P("Editar a turma (trilha superior)", () => ol("turma_editar", { id: t.id, nome: nomeT("(editada)"), trilha: "superior" }));
+    await P("Abrir a turma", () => ol("turma", null, "id=" + t.id), "ok", (j) => j.turma && j.turma.trilha === "superior" ? `trilha superior, ${j.alunos.length} estudante(s)` : false);
+    const s = await P("Aula ao vivo: criar (ligada à turma)", () => os("criar", { nome: nomeT("aula"), turma_id: t.id }), "ok", (j) => j.codigo ? `código ${j.codigo}` : false);
+    if (!s) return;
+    ctx.limpar("Limpeza: a aula sumiu", () => os("estado", null, "codigo=" + s.codigo), "recusa");
+    ctx.limpar("Limpeza: apagar a aula de teste", () => os("excluir", { codigo: s.codigo }));
+    await P("Aula: aparece em minhas aulas", () => os("minhas"), "ok", (j) => JSON.stringify(j).includes(s.codigo) ? "sim" : false);
+    await P("Aula: estado", () => os("estado", null, "codigo=" + s.codigo));
+    await P("Aula: relatório", () => os("relatorio", null, "codigo=" + s.codigo));
+    await P("Aula: encerrar", () => os("encerrar", { codigo: s.codigo }));
+  } },
+  { id: "geomol", nome: "Geometria Molecular", sub: "turmas e sala ao vivo", fn: async (P, ctx) => {
+    const gm = cham("geomol"), gs = cham("geomol-sala");
+    await P("Quem sou eu", () => gm("eu"));
+    const t = await P("Criar turma de teste", () => gm("turma_criar", { nome: nomeT() }), "ok", (j) => j.id ? `código ${j.codigo}` : false);
+    if (!t) return;
+    ctx.limpar("Limpeza: a turma sumiu da lista", () => gm("turmas"), "ok", (j) => j.turmas.some((x) => x.id === t.id) ? false : "sumiu");
+    ctx.limpar("Limpeza: apagar a turma de teste", () => gm("turma_excluir", { id: t.id }));
+    await P("Editar a turma", () => gm("turma_editar", { id: t.id, nome: nomeT("(editada)") }));
+    await P("Turma aparece na lista do professor", () => gm("turmas"), "ok", (j) => j.turmas.some((x) => x.id === t.id) ? "sim" : false);
+    await P("Estudantes da turma", () => gm("turma_alunos", null, "id=" + t.id));
+    await P("Sala: recusar sem questões", () => gs("criar", { nome: nomeT("sala"), modulo: "quiz", itens: [] }), 422);
+    const s = await P("Sala ao vivo: criar (1 questão)", () => gs("criar", { nome: nomeT("sala"), modulo: "quiz", turma_id: t.id,
+      itens: [{ enunciado: "[TESTE] Qual é a geometria da molécula de CO2?", opcoes: ["Linear", "Angular"], correta: 0, topico: "conceitos" }] }), "ok", (j) => j.codigo ? `código ${j.codigo}` : false);
+    if (!s) return;
+    ctx.limpar("Limpeza: apagar a sala de teste", () => gs("excluir", { codigo: s.codigo }));
+    await P("Sala: aparece em minhas salas", () => gs("minhas"), "ok", (j) => JSON.stringify(j).includes(s.codigo) ? "sim" : false);
+    await P("Sala: estado", () => gs("estado", null, "codigo=" + s.codigo));
+    await P("Sala: encerrar", () => gs("encerrar", { codigo: s.codigo }));
+  } },
+  { id: "farm", nome: "FarmAtômico", sub: "turmas e sala ao vivo", fn: async (P, ctx) => {
+    const fa = cham("farm"), fs = cham("farm-sala");
+    await P("Quem sou eu", () => fa("eu"));
+    const t = await P("Criar turma de teste", () => fa("turma_criar", { nome: nomeT(), descricao: "Criada pelo diagnóstico; é apagada no final." }), "ok", (j) => j.id ? `código ${j.codigo}` : false);
+    if (!t) return;
+    ctx.limpar("Limpeza: a turma sumiu da lista", () => fa("turmas"), "ok", (j) => j.turmas.some((x) => x.id === t.id) ? false : "sumiu");
+    ctx.limpar("Limpeza: apagar a turma de teste", () => fa("turma_excluir", { id: t.id }));
+    await P("Editar a turma", () => fa("turma_editar", { id: t.id, nome: nomeT("(editada)"), descricao: "" }));
+    await P("Turma aparece na lista do professor", () => fa("turmas"), "ok", (j) => j.turmas.some((x) => x.id === t.id) ? "sim" : false);
+    await P("Estudantes da turma", () => fa("turma_alunos", null, "id=" + t.id));
+    await P("Sala ao vivo: minhas salas", () => fs("minhas"));
+    await P("Sala ao vivo: recusar código inexistente", () => fs("estado", null, "codigo=" + FALSO), "recusa");
+    await P("Sala: recusar sem questões", () => fs("criar", { nome: nomeT("sala"), questoes: [] }), 422);
+  } },
+  { id: "nucleo", nome: "NÚCLEO LAB", sub: "turmas e avaliações", fn: async (P, ctx) => {
+    const nl = cham("nucleo");
+    await P("Quem sou eu", () => nl("eu"));
+    await P("Painel do professor", () => nl("prof"), "ok", (j) => Array.isArray(j.turmas) ? `${j.turmas.length} turma(s)` : false);
+    const t = await P("Criar turma de teste", () => nl("turma_salvar", { nome: nomeT(), descricao: "Criada pelo diagnóstico; é apagada no final." }), "ok", (j) => j.id ? `código ${j.codigo}` : false);
+    if (!t) return;
+    ctx.limpar("Limpeza: a turma sumiu", () => nl("turma", null, "id=" + t.id), "recusa");
+    ctx.limpar("Limpeza: apagar a turma de teste", () => nl("turma_excluir", { id: t.id }));
+    await P("Editar a turma (desativar)", () => nl("turma_salvar", { id: t.id, nome: nomeT("(editada)"), descricao: "", ativa: 0 }));
+    await P("Abrir a turma", () => nl("turma", null, "id=" + t.id), "ok", (j) => j.turma && j.turma.ativa === false ? "desativada, como pedido" : false);
+  } },
+  { id: "separalab", nome: "SeparaLab 360°", sub: "turmas, aula ao vivo e QuimiTutor", fn: async (P) => {
+    const sl = cham("separalab");
+    await P("QuimiTutor: está disponível?", () => chamar("separalab-tutor", "estado"), "ok", (j) => j.ligado ? "ligado" : `desligado (${j.motivo})`);
+    await P("Turmas: quem sou eu (papel)", () => sl("eu"), "ok", (j) => `papel: ${j.papel}`);
+    await P("Aula ao vivo: minhas aulas", () => chamar("separalab-sala", "minhas"));
+    await P("Aula: recusar código inexistente", () => chamar("separalab-sala", "estado", null, "codigo=" + FALSO), "recusa");
+    await P("Cenas do Estúdio 3D para o SeparaLab", () => chamar("estudio3d", "", null, "lista=1&p=separalab"), "ok", (j) => Array.isArray(j.cenas) ? `${j.cenas.length} cena(s)` : false);
+  }, extra: '<a href="../separalab/#/diagnostico">teste completo (45 passos)</a>' },
+  { id: "publicacoes", nome: "GEPTEC Publicações", sub: "portal e acervo", fn: async (P) => {
+    const pu = cham("publicacoes", "a");
+    await P("Quem sou eu", () => pu("eu"));
+    await P("Catálogo do portal", () => pu("catalogo"));
+  } },
+  { id: "valida", nome: "GEPTEC Valida", sub: "validação de produtos", fn: async (P) => {
+    const va = cham("valida", "a");
+    await P("Quem sou eu", () => va("eu"));
+    await P("Catálogo de produtos", () => va("catalogo"));
+  } },
+  { id: "estudio3d", nome: "Estúdio 3D", sub: "cenas 3D, RA e RV", fn: async (P) => {
+    await P("Lista pública de cenas", () => chamar("estudio3d", "", null, "lista=1"), "ok", (j) => Array.isArray(j.cenas) ? `${j.cenas.length} cena(s)` : false);
+  } },
+  { id: "pauling", nome: "Linus Pauling, Dados e Roleta", sub: "progresso salvo dos jogos", fn: async (P) => {
+    for (const j of ["roleta", "dadospauling", "probabilidade"]) await P(`Progresso de "${j}" (leitura)`, () => chamar("progresso", "", null, "jogo=" + j), "ok", (r) => r.dados ? "tem progresso salvo" : "sem progresso (normal)");
+  } },
+];
+/* o ?p= que o chip do administrador manda (nome do GDD) → conjunto de testes */
+const APELIDO = { roleta: "pauling", dadospauling: "pauling", probabilidade: "pauling" };
+
+/* ---------- tela ---------- */
+const pedido = new URLSearchParams(location.search).get("p");
+const marcado = (id) => !pedido || pedido === "geral" ? true : (APELIDO[pedido] || pedido) === id || id === "geral";
+$("projs").innerHTML = PROJ.map((p) => `<label><input type="checkbox" value="${p.id}"${marcado(p.id) ? " checked" : ""}><span>${esc(p.nome)}<small>${esc(p.sub)}</small>${p.extra ? `<small>${p.extra}</small>` : ""}</span></label>`).join("");
+const caixas = () => [...$("projs").querySelectorAll("input")];
+$("bTodos").onclick = () => caixas().forEach((c) => (c.checked = true));
+$("bNenhum").onclick = () => caixas().forEach((c) => (c.checked = false));
+
+let texto = "";
+$("bIr").onclick = async () => {
+  const sel = PROJ.filter((p) => caixas().some((c) => c.checked && c.value === p.id));
+  if (!sel.length) { $("estado").textContent = "Marque pelo menos um projeto."; return; }
+  $("bIr").disabled = true; $("bCopiar").hidden = true; $("secTab").hidden = false;
+  const tb = $("tab").querySelector("tbody"); tb.innerHTML = ""; $("resumo").innerHTML = "";
+  const linhas = []; let n = 0;
+  const quando = new Date();
+  for (const proj of sel) {
+    const R = [];
+    tb.insertAdjacentHTML("beforeend", `<tr class="g"><td colspan="5">${esc(proj.nome)}</td></tr>`);
+    const caixa = document.createElement("div"); caixa.className = "roda"; caixa.textContent = `${proj.nome}: testando…`; $("resumo").append(caixa);
+    const linha = (nome, esp, ok, msg, ms) => {
+      R.push({ nome, esp, ok, msg, ms }); n++;
+      tb.insertAdjacentHTML("beforeend", `<tr><td>${n}</td><td>${esc(nome)}</td><td>${esc(esp)}</td><td>${ok === "pulado" ? "⏭️" : ok ? "✅" : "❌"} ${esc(msg)}</td><td class="ms">${ms}</td></tr>`);
+      $("estado").textContent = `${proj.nome}: passo ${R.length}…`;
+    };
+    const rotulo = (e) => e === "ok" ? "ok" : e === "recusa" ? "recusar (4xx)" : `erro ${e}`;
+    async function P(nome, fn, esperado = "ok", conf = () => "ok") {
+      const t0 = performance.now();
+      try {
+        const j = await fn(), ms = Math.round(performance.now() - t0);
+        if (esperado !== "ok") { linha(nome, rotulo(esperado), false, "a API aceitou, mas devia recusar", ms); return j; }
+        let m; try { m = conf(j); } catch (e) { m = false; }
+        linha(nome, "ok", m !== false, m === false ? "resposta diferente do esperado" : m, ms); return m === false ? null : j;
+      } catch (e) {
+        const ms = Math.round(performance.now() - t0);
+        const certo = esperado === "recusa" ? e.status >= 400 && e.status < 500 && e.status !== 401 : e.status === esperado;
+        linha(nome, rotulo(esperado), certo, `erro ${e.status || "rede"}: ${e.message}`, ms); return null;
+      }
+    }
+    const limpezas = [];
+    const ctx = { limpar: (nome, fn, esperado, conf) => limpezas.push([nome, fn, esperado, conf]) };
+    try { await proj.fn(P, ctx); }
+    catch (e) { linha("Erro inesperado no teste", "ok", false, String(e && e.message || e), 0); }
+    finally { for (const l of limpezas.reverse()) await P(...l); }
+    const bons = R.filter((r) => r.ok === true).length, ruins = R.filter((r) => r.ok === false).length;
+    caixa.className = ruins ? "mal" : ""; caixa.textContent = `${ruins ? "❌" : "✅"} ${proj.nome}: ${bons}/${bons + ruins}`;
+    linhas.push(`\n== ${proj.nome}: ${bons}/${bons + ruins} passos certos`);
+    R.forEach((r, i) => linhas.push(`${i + 1}. ${r.ok === "pulado" ? "PULADO" : r.ok ? "OK  " : "ERRO"} ${r.nome} (esperado: ${r.esp}) → ${r.msg} [${r.ms} ms]`));
+  }
+  const tot = linhas.filter((l) => /^\d+\. /.test(l)), ok = tot.filter((l) => / OK  /.test(l)).length;
+  $("estado").textContent = `Pronto: ${ok} de ${tot.length} passos certos.`;
+  texto = `Ecossistema GEPTEC · diagnóstico do servidor · ${quando.toLocaleString("pt-BR")}\n${location.host}\n${ok}/${tot.length} passos certos\n${linhas.join("\n")}\n`;
+  $("bIr").disabled = false; $("bCopiar").hidden = false;
+};
+$("bCopiar").onclick = async () => {
+  try { await navigator.clipboard.writeText(texto); $("estado").textContent = "Resultado copiado. Cole na conversa."; }
+  catch (e) { const t = document.createElement("textarea"); t.value = texto; document.body.append(t); t.select(); document.execCommand("copy"); t.remove(); $("estado").textContent = "Resultado copiado."; }
+};
+
+/* ---------- login (só administrador) ---------- */
+function telaLogin(msg) { $("tela").hidden = true; $("telaLogin").hidden = false; $("lErr").hidden = !msg; $("lErr").textContent = msg || ""; setTimeout(() => $("lEmail").focus(), 30); }
+async function simples(nome, corpo) {
+  const r = await fetch(API(nome), { method: corpo ? "POST" : "GET", credentials: "same-origin", cache: "no-store", headers: corpo ? { "Content-Type": "application/json" } : {}, body: corpo ? JSON.stringify(corpo) : undefined });
+  const j = await r.json().catch(() => ({})); return { ok: r.ok && String(j.success) === "true", j };
+}
+$("formLogin").onsubmit = async (e) => {
+  e.preventDefault();
+  const r = await simples("login.php", { email: $("lEmail").value, senha: $("lSenha").value }).catch(() => null);
+  if (!r) return telaLogin("Sem conexão com o servidor.");
+  if (!r.ok) return telaLogin(r.j.message || "Não foi possível entrar.");
+  if (!r.j.usuario || !r.j.usuario.admin) return telaLogin("Esta conta não é de administrador.");
+  $("telaLogin").hidden = true; $("tela").hidden = false;
+};
+$("bSair").onclick = async () => { await simples("logout.php", {}).catch(() => {}); location.reload(); };
+(async () => {
+  const r = await simples("me.php").catch(() => null);
+  if (r && r.ok && r.j.usuario && r.j.usuario.admin) $("tela").hidden = false;
+  else telaLogin(r && r.j.usuario ? "Esta conta não é de administrador." : "");
+})();
+</script>
+</body>
+</html>
