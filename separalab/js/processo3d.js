@@ -4,7 +4,7 @@
 import * as THREE from "three";
 import { esc, ler, reduzMov } from "./util.js";
 import { carregarLab, gravador } from "./bequer3d.js?v=6";
-import { kit, CENA_DE } from "./cenas3d.js?v=8";
+import { kit, CENA_DE } from "./cenas3d.js?v=9";
 
 const MOD = new URL("../../vidrariasequipamentos/", import.meta.url).href, V = "?v=20261220a";
 let rv = null; const carregarRV = () => rv || (rv = import(MOD + "js/rarv.js" + V));
@@ -21,6 +21,10 @@ const INICIO = {
   cg: "gasolina: um líquido só, mas é uma mistura de centenas de substâncias voláteis, com etanol",
   hplc: "refrigerante: solução com açúcar, cafeína, conservantes e corantes, tudo dissolvido",
   adsorcao: "água com corante dissolvido: uma fase só; filtrar não tira a cor",
+  "separacao-ciclonica": "ar com pó fino de serragem: um sólido espalhado num gás (mistura heterogênea)",
+  "coagulacao-floculacao": "água barrenta com argila tão fina que não assenta, e o coagulante (sulfato de alumínio)",
+  "peneira-molecular": "etanol hidratado (cerca de 95,6% de etanol e 4,4% de água): uma mistura azeotrópica, e as bolinhas de zeólita",
+  crioconcentracao: "suco de laranja: água com açúcares, ácidos, vitaminas e aromas dissolvidos (mistura homogênea na parte líquida)",
   liofilizacao: "morango fresco: cerca de 90% de água, presa numa estrutura sólida de fibras e açúcares",
   "extracao-supercritica": "café verde em grãos: a cafeína está espalhada dentro do grão, junto com centenas de outras substâncias",
   "separacao-eletrostatica": "fios elétricos picados: cobre (metal, conduz eletricidade) misturado com PVC (plástico isolante)",
@@ -79,6 +83,10 @@ const MATS = {
   cg: [["gasolina", "amostra de gasolina"], ["etanol", "padrão de etanol"]],
   hplc: [["refri", "refrigerante (sem gás, filtrado)"], ["agua", "fase móvel (água com metanol)"]],
   adsorcao: [["pigmento", "corante azul"], ["agua", "água"], ["carvao", "carvão ativado"]],
+  "separacao-ciclonica": [["serragem", "serragem fina (sólido)"], ["ar", "ar (gás)"]],
+  "coagulacao-floculacao": [["agua", "água"], ["argila", "argila (partículas muito finas)"], ["coagulante", "sulfato de alumínio (coagulante)"]],
+  "peneira-molecular": [["etanol", "etanol hidratado (95,6%)"], ["agua", "água (4,4%)"], ["zeolita", "zeólita 3A (peneira molecular)"]],
+  crioconcentracao: [["laranja", "suco de laranja"]],
   liofilizacao: [["morango", "morangos frescos (cerca de 90% de água)"]],
   "extracao-supercritica": [["cafe", "café verde em grãos"], ["agua", "água (para umedecer os grãos)"], ["co2", "gás carbônico (CO₂)"]],
   "separacao-eletrostatica": [["cabos", "fios elétricos picados: cobre + capa de PVC"]],
@@ -162,7 +170,7 @@ function instanciar(L, id, X, EMB = {}){
 export async function cena3D(el, id, { altura = 420, aoPasso } = {}){
   if (!CENA_DE[id]) { el.innerHTML = ""; return null; }
   el.innerHTML = `<p class="dica">Carregando a simulação 3D…</p>`;
-  const [L, dest, mix] = await Promise.all([carregarLab(), id.startsWith("destilacao") ? import("./destilacao.js?v=4") : Promise.resolve({}), import("./mix3d.js?v=8").catch(() => ({}))]).catch(() => [null]);
+  const [L, dest, mix] = await Promise.all([carregarLab(), id.startsWith("destilacao") ? import("./destilacao.js?v=4") : Promise.resolve({}), import("./mix3d.js?v=9").catch(() => ({}))]).catch(() => [null]);
   if (!L || !L.suporta3D()) { el.innerHTML = `<p class="nota">Este aparelho não exibe 3D (WebGL). Os passos do processo aparecem em texto logo abaixo.</p>`; return null; }
   const X = { PLANO: dest.PLANO }, EMB = (mix && mix.EMBALAGENS) || {};
   let I = instanciar(L, id, X, EMB); const { cena } = I, N = cena.passos.length;

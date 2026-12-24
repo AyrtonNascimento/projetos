@@ -61,7 +61,11 @@ const L = [
   ["liofilizacao", "Liofilização (secagem por congelamento)", "aplicacao", "sublimacao", ["pvapor", "volatilidade"], "het", false],
   ["extracao-supercritica", "Extração com CO₂ supercrítico", "variacao", "extracao-sl", ["solubilidade"], "het", false],
   ["separacao-eletrostatica", "Separação eletrostática", "principal", null, ["condutividade", "carga"], "het", false],
-  ["correntes-foucault", "Separação por correntes de Foucault", "principal", null, ["condutividade"], "het", false]
+  ["correntes-foucault", "Separação por correntes de Foucault", "principal", null, ["condutividade"], "het", false],
+  ["separacao-ciclonica", "Separação ciclônica (ciclone)", "variacao", "centrifugacao", ["densidade", "tamanho"], "het", false],
+  ["coagulacao-floculacao", "Coagulação e floculação", "variacao", "sedimentacao", ["tamanho", "carga"], "het", false],
+  ["peneira-molecular", "Peneira molecular (zeólita)", "variacao", "adsorcao", ["tamanho", "adsorcao"], "hom", false],
+  ["crioconcentracao", "Crioconcentração (concentração por congelamento)", "variacao", "cristalizacao", ["tfusao", "solubilidade"], "hom", false]
 ];
 export const METODOS = Object.fromEntries(L.map(([id, nome, papel, pai, props, tipo, material]) => [id, { id, nome, papel, pai, props, tipo, material }]));
 export const nomeMetodo = id => METODOS[id] ? METODOS[id].nome : id;

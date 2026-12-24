@@ -3,7 +3,7 @@ import { $, $$, esc, registrar, aviso } from "./util.js";
 import { classificar } from "./motor.js";
 import { MAT } from "./materiais.js";
 import { METODOS, PROPRIEDADES, nomeMetodo } from "./metodos.js";
-import { FICHAS } from "./fichas.js?v=6";
+import { FICHAS } from "./fichas.js?v=7";
 import { criarVisor } from "./desenho.js?v=3";
 import { nomeLab } from "./lab3d.js?v=3";
 
@@ -21,7 +21,9 @@ export const EST = {
   "fusao-fracionada": ["dezenas de minutos", "média", "alta", "médio"], sublimacao: ["dezenas de minutos", "alta", "média", "médio"], "cromatografia-papel": ["dezenas de minutos", "alta para identificar; quantidade mínima", "nenhuma", "baixo"],
   "liquefacao-fracionada": ["contínuo (industrial)", "alta", "muito alta", "muito alto"], "centrifugacao-sangue": ["minutos", "alta", "média", "alto"],
   liofilizacao: ["um a três dias", "muito alta (1 a 4% de água residual)", "alta (frio e vácuo)", "alto"], "extracao-supercritica": ["horas", "alta (~97% da cafeína)", "alta (compressão)", "muito alto"],
-  "separacao-eletrostatica": ["contínuo", "alta para grãos secos e de tamanho parecido", "média (alta tensão)", "alto"], "correntes-foucault": ["contínuo", "alta para pedaços maiores que ~5 mm", "média", "alto"]
+  "separacao-eletrostatica": ["contínuo", "alta para grãos secos e de tamanho parecido", "média (alta tensão)", "alto"], "correntes-foucault": ["contínuo", "alta para pedaços maiores que ~5 mm", "média", "alto"],
+  "separacao-ciclonica": ["contínuo", "alta acima de ~10 µm; baixa para pó muito fino", "baixa (ventilador)", "baixo a médio"], "coagulacao-floculacao": ["30 a 60 minutos", "alta para turbidez", "baixa", "baixo"],
+  "peneira-molecular": ["minutos a horas (por ciclo)", "muito alta (> 99,3% de etanol)", "média (regeneração)", "alto"], crioconcentracao: ["horas", "média a alta", "média (refrigeração)", "médio a alto"]
 };
 const MISTURAS = [
   ["Água + areia", "agua:100,areia:30"], ["Água + sal dissolvido", "agua:100,sal:10"], ["Água + óleo", "agua:100,oleo:50"], ["Ferro + enxofre (pós)", "ferro:20,enxofre:20"],
