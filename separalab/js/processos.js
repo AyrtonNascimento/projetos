@@ -1,7 +1,7 @@
 /* SeparaLab 360° · catálogo dos processos de separação */
 import { $, $$, esc, P } from "./util.js";
 import { METODOS, PROPRIEDADES, filhos } from "./metodos.js";
-import { FICHAS, CURTAS } from "./fichas.js?v=4";
+import { FICHAS, CURTAS } from "./fichas.js?v=5";
 
 const selo = m => [m.material ? `<span class="etiqueta azul">Tópico 5</span>` : "", FICHAS[m.id]?.virtual ? `<span class="etiqueta virtual">só virtual</span>` : "",
   P.ativ["processo:" + m.id] ? `<span class="etiqueta">${P.ativ["processo:" + m.id].p} pts</span>` : ""].join(" ");
@@ -12,7 +12,7 @@ const item = m => FICHAS[m.id]
 export function montar(el){
   const principais = Object.values(METODOS).filter(m => m.papel === "principal");
   el.innerHTML = `<h1>🧪 Processos de separação</h1>
-    <p class="lead">${Object.keys(FICHAS).length} processos completos, com 12 etapas e cena 3D (hipótese, propriedade, materiais em 3D, segurança, montagem, execução, resultados e aplicações). O selo Tópico 5 marca os que estão no material do Prof. Ayrton. Ainda há ${Object.keys(CURTAS).length} fichas curtas de técnicas complementares, que vão virar completas.</p>
+    <p class="lead">${Object.keys(FICHAS).length} processos completos, com 12 etapas e cena 3D (hipótese, propriedade, materiais em 3D, segurança, montagem, execução, resultados e aplicações). O selo Tópico 5 marca os que estão no material do Prof. Ayrton.${Object.keys(CURTAS).length ? ` Ainda há ${Object.keys(CURTAS).length} fichas curtas de técnicas complementares, que vão virar completas.` : " As técnicas complementares, fora do Tópico 5, também têm ficha completa e cena 3D."}</p>
     <div class="cond"><label class="campo">Buscar <input type="search" id="prBusca" placeholder="ex.: filtração, densidade"></label>
     <label class="campo">Tipo de mistura <select id="prTipo"><option value="">Todas</option><option value="het">Heterogênea</option><option value="hom">Homogênea</option></select></label>
     <label class="campo">Propriedade <select id="prProp"><option value="">Todas</option>${Object.entries(PROPRIEDADES).map(([k, v]) => `<option value="${k}">${v}</option>`).join("")}</select></label></div>

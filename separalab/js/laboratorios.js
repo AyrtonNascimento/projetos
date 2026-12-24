@@ -212,7 +212,7 @@ function palco3D(box, id){
   if (ap) ap.after(sec); else box.prepend(sec);
   let atual = null, vez = 0; const palco = sec.querySelector(".lab-cena-palco");
   const abrir = async c => { const v = ++vez; if (atual) { atual.parar(); atual = null; } palco.innerHTML = "";
-    const { cena3D } = await import("./processo3d.js?v=7"); if (v !== vez) return;
+    const { cena3D } = await import("./processo3d.js?v=8"); if (v !== vez) return;
     const c3 = await cena3D(palco, c, { altura: 400 }); if (v !== vez) { if (c3) c3.parar(); return; } atual = c3; };
   $$("[data-c]", sec).forEach(b => b.onclick = () => { $$("[data-c]", sec).forEach(x => x.setAttribute("aria-pressed", String(x === b))); abrir(b.dataset.c); });
   abrir(l[0][0]);
