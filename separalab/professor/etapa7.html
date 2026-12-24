@@ -1,0 +1,453 @@
+<!-- SeparaLab 360° · Caderno do Professor · Etapa 7. Aberto pela aba "🎓 Professor" do editar.html (professor-aba.js). -->
+<h2>👩‍🏫 Etapa 7 · Turmas, aula ao vivo e QuimiTutor</h2>
+<p style="font-weight:700;color:var(--pf-mut)">O que acontece fora do celular: o servidor que guarda as turmas, o banco de dados que lembra de tudo, a aula ao vivo que funciona numa hospedagem simples e o tutor com inteligência artificial que ajuda sem entregar a resposta.</p>
+<nav class="pf-sum" aria-label="Partes desta etapa"></nav>
+
+<h3 id="e7-abertura">1. Para começar</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>🎯 Ao final você vai saber</b><ul>
+    <li>explicar a diferença entre a <b>página</b> (no celular), o <b>servidor</b> (PHP) e o <b>banco de dados</b> (MySQL);</li>
+    <li>dizer por que o servidor <b>confere quem pede</b> antes de responder, e o que significam os códigos 200, 403, 404 e 422;</li>
+    <li>explicar como a aula ao vivo atualiza 40 celulares <b>sem derrubar</b> a hospedagem;</li>
+    <li>dizer o que o QuimiTutor <b>envia</b> à IA, o que ele <b>nunca envia</b> e por que ele está desligado enquanto falta a chave.</li></ul></div>
+  <div class="pf-box"><b>⏱️ Tempo</b><p>Uns <b>50 minutos</b> para estudar sozinho.</p><p>Na formação, use o roteiro de <b>2 horas</b> do item 8.</p></div>
+  <div class="pf-box"><b>🧰 Você vai precisar</b><ul>
+    <li>ter feito a <b>Etapa 1</b> (o roteiro de passos) e, se possível, a <b>Etapa 4</b> (o SeparaFlow);</li>
+    <li>computador e, para o item 8, celulares com internet;</li>
+    <li>opcional: uma conta de professor aprovada no SeparaLab, para criar uma turma de verdade.</li></ul></div>
+</div>
+<div class="pf-alerta"><b>Servidor de mentira, ideias de verdade.</b> Os exemplos desta etapa rodam só no seu navegador: o “servidor” e o “banco” são objetos de JavaScript que imitam o PHP e o MySQL do SeparaLab. Assim você pode criar turmas, errar o código e simular 6 celulares sem mexer em dados reais de ninguém. Os nomes das ações, as mensagens de erro e os limites são os mesmos do servidor real.</div>
+
+<h3 id="e7-ideia">2. A ideia central: um restaurante, uma sala com número de versão e um tutor discreto</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>🍽️ O restaurante</b><p>O <b>salão</b> é a página no celular. O <b>garçom</b> é <code>js/rede.js</code>: leva o pedido (“criar turma”, “entrar com o código”) e traz a resposta, sempre no mesmo formato. A <b>cozinha</b> é o PHP, que confere quem pediu e prepara a resposta. A <b>despensa</b> é o banco MySQL, onde as turmas e o progresso ficam guardados. O cliente nunca entra na cozinha nem na despensa.</p></div>
+  <div class="pf-box"><b>🔢 A sala com número de versão</b><p>Na aula ao vivo, cada celular pergunta ao servidor, a cada 1,5 segundo: “mudou algo desde a versão 7?”. Quase sempre a resposta é curtinha: <code>mudou: false</code>. Quando quem conduz lança uma pergunta ou alguém responde, a versão sobe e os celulares recebem a novidade. O gabarito fica guardado na cozinha até o momento de revelar.</p></div>
+  <div class="pf-box"><b>🤖 O tutor discreto</b><p>O QuimiTutor é um assistente de IA que faz perguntas de volta em vez de dar a resposta pronta. Ele recebe só a conversa, o nível de ensino e a página aberta. Nome, e-mail e progresso <b>não saem</b> do servidor. A chave da IA fica num arquivo secreto do servidor (<code>segredos.php</code>), nunca no celular.</p></div>
+</div>
+<figure class="pf-fig">
+  <svg viewBox="0 0 760 250" role="img" aria-label="Da esquerda para a direita: um celular (o salão), uma seta com o garçom rede.js levando o pedido entrar com código K7M2QX, a cozinha PHP que confere o papel e o código, e a despensa MySQL com as tabelas turmas e turma_alunos. A resposta volta com 200 e o nome da turma. Embaixo, a cozinha chama a IA com a chave do segredos.php, levando só a conversa, o nível e a página, sem nome nem e-mail.">
+    <text x="20" y="24" font-size="14" font-weight="900" fill="#14213D">Um pedido, do celular à despensa e de volta</text>
+    <rect x="20" y="50" width="96" height="150" rx="16" fill="#fff" stroke="#14213D" stroke-width="2.5"/>
+    <rect x="30" y="66" width="76" height="110" rx="6" fill="#e6f6f3"/>
+    <text x="36" y="88" font-size="10.5" font-weight="900" fill="#0b6b60">SeparaLab</text>
+    <rect x="36" y="98" width="64" height="18" rx="9" fill="#0E9F8E"/><text x="42" y="111" font-size="9" font-weight="900" fill="#fff">🔑 Entrar</text>
+    <text x="36" y="136" font-size="9.5" font-weight="800" fill="#14213D">K7M2QX</text>
+    <text x="30" y="218" font-size="11.5" font-weight="900" fill="#14213D">🍽️ salão</text>
+    <path class="anel" d="M122 100 H262" stroke="#0E9F8E" stroke-width="2.5" stroke-dasharray="7 5"/><path d="M258 94 l8 6 l-8 6 z" fill="#0E9F8E"/>
+    <text x="132" y="90" font-size="10.5" font-weight="900" fill="#0b6b60">rede.js: entrar {K7M2QX}</text>
+    <path d="M262 150 H122" stroke="#257de0" stroke-width="2.5"/><path d="M128 144 l-8 6 l8 6 z" fill="#257de0"/>
+    <text x="132" y="170" font-size="10.5" font-weight="900" fill="#1d4f91">← 200 {turma: "1º ano A"}</text>
+    <rect x="270" y="50" width="200" height="130" rx="12" fill="#fff7e0" stroke="#e0a400" stroke-width="2"/>
+    <text x="282" y="72" font-size="12" font-weight="900" fill="#8a5a00">👩‍🍳 cozinha (PHP)</text>
+    <text x="282" y="94" font-size="10.5" font-weight="800" fill="#14213D">1. quem é? (sessão)</text>
+    <text x="282" y="112" font-size="10.5" font-weight="800" fill="#14213D">2. pode? (papel, dono)</text>
+    <text x="282" y="130" font-size="10.5" font-weight="800" fill="#14213D">3. código válido? (6 sinais)</text>
+    <text x="282" y="148" font-size="10.5" font-weight="800" fill="#14213D">4. SQL com “?” (preparado)</text>
+    <text x="282" y="166" font-size="10.5" font-weight="800" fill="#9b1c1c">403 · 404 · 422 se não</text>
+    <path d="M470 115 H530" stroke="#14213D" stroke-width="2.5"/><path d="M524 109 l8 6 l-8 6 z" fill="#14213D"/>
+    <rect x="534" y="50" width="206" height="130" rx="12" fill="#eef3fb" stroke="#257de0" stroke-width="2"/>
+    <text x="546" y="72" font-size="12" font-weight="900" fill="#1d4f91">🗄️ despensa (MySQL)</text>
+    <rect x="546" y="82" width="182" height="40" rx="6" fill="#fff" stroke="#9aa6c2"/>
+    <text x="554" y="98" font-size="10" font-weight="900" fill="#14213D">turmas</text><text x="554" y="114" font-size="9.5" font-weight="800" fill="#5f6b7a">K7M2QX · prof 1 · 1º ano A</text>
+    <rect x="546" y="128" width="182" height="40" rx="6" fill="#fff" stroke="#9aa6c2"/>
+    <text x="554" y="144" font-size="10" font-weight="900" fill="#14213D">turma_alunos</text><text x="554" y="160" font-size="9.5" font-weight="800" fill="#5f6b7a">turma 1 · estudante 3</text>
+    <path d="M370 180 V214 H520" fill="none" stroke="#7a4cc2" stroke-width="2.5" stroke-dasharray="6 5"/>
+    <rect x="522" y="198" width="218" height="40" rx="10" fill="#f3ecfb" stroke="#7a4cc2" stroke-width="2"/>
+    <text x="532" y="214" font-size="10.5" font-weight="900" fill="#5b2f9a">🤖 IA (com a chave do segredos.php)</text>
+    <text x="532" y="230" font-size="9.5" font-weight="800" fill="#5b2f9a">vai: conversa, nível, página · não vai: nome, e-mail</text>
+  </svg>
+  <figcaption>Figura 1. O celular nunca fala com o banco nem com a IA. Ele faz pedidos ao PHP, que confere quem é, se pode e se o pedido faz sentido, e só então mexe nas tabelas ou chama a IA com a chave guardada no servidor.</figcaption>
+</figure>
+<div class="pf-fala">Tudo o que roda no celular pode ser visto e alterado por quem o usa. Por isso as regras importantes (quem é professor, qual é a resposta certa, quanto tempo valeu) moram no servidor.</div>
+
+<h3 id="e7-mao">3. Mão na massa</h3>
+<p>Como antes: <b>leia</b>, <b>▶ Rodar</b>, <b>mude algo</b> e rode de novo. Nenhum exemplo usa a internet: o servidor e o banco são simulados dentro da página.</p>
+
+<div class="pf-passo">
+  <h4><span>1</span>Criar uma turma e entrar com o código: quem pede, o servidor confere</h4>
+  <p>O <code>BANCO</code> tem quatro pessoas (Ana e Beto são professores; Caio e Duda, estudantes), as turmas e o progresso. O <code>SERVIDOR</code> tem três ações, como o <code>api/separalab.php</code>: <code>criarTurma</code>, <code>entrar</code> e <code>verTurma</code>. A função <code>pedir</code> faz o papel do garçom: devolve sempre <code>status</code>, <code>success</code> e, se der errado, <code>message</code>. Escolha quem está usando, toque nos botões e acompanhe os pedidos no quadro escuro e as tabelas embaixo.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: quem está usando, os botões, o "garçom" (pedidos e respostas) e as tabelas do banco ---
+document.body.style.cssText = "margin:0;padding:8px 10px;font:600 13.5px/1.4 system-ui,sans-serif;color:#14213D;background:#eef3fa";
+const topo = document.createElement("div"), log = document.createElement("div"), tabelas = document.createElement("div");
+log.style.cssText = "background:#0e2230;color:#cfe8ff;font:600 12px/1.45 ui-monospace,monospace;border-radius:10px;padding:8px;margin:8px 0;max-height:150px;overflow:auto";
+document.body.append(topo, log, tabelas);
+
+// ================= O BANCO DE DADOS (a despensa): tabelas com linhas =================
+const BANCO = {
+  usuarios: [
+    { id: 1, nome: "Ana Souza", papel: "professor" }, { id: 2, nome: "Beto Lima", papel: "professor" },
+    { id: 3, nome: "Caio Melo", papel: "estudante" }, { id: 4, nome: "Duda Reis", papel: "estudante" },
+  ],
+  turmas: [],          // { id, codigo, professor_id, nome }
+  turma_alunos: [],    // { turma_id, usuario_id }
+  progresso: [         // o que cada estudante fez; "textos" são as justificativas escritas
+    { usuario_id: 3, pontos: 42, acertos: { fases: [7, 9] }, textos: ["Acho que são 2 fases porque o óleo boia…"] },
+    { usuario_id: 4, pontos: 30, acertos: { fases: [5, 9] }, textos: ["O sal some, então é uma fase só."] },
+  ],
+};
+
+// ================= O SERVIDOR (a cozinha): cada "ação" confere quem pede e o que pede =================
+class Erro extends Error { constructor(status, msg) { super(msg); this.status = status; } }
+const ALFA = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";   // sem I, L, O, 0 e 1: não dá para confundir ao ditar
+function novoCodigo() {
+  for (;;) {
+    let c = ""; for (let i = 0; i &lt; 6; i++) c += ALFA[Math.floor(Math.random() * ALFA.length)];
+    if (!BANCO.turmas.some((t) =&gt; t.codigo === c)) return c;   // repetido? sorteia de novo
+  }
+}
+function limparCodigo(c) {   // aceita "abc-123" ou "ABC 123"; precisa dar 6 letras e números
+  c = String(c || "").replace(/[^A-Za-z0-9]/g, "").toUpperCase();
+  if (c.length !== 6) throw new Erro(422, "Código inválido: são 6 letras e números.");
+  return c;
+}
+const SERVIDOR = {
+  criarTurma(eu, { nome }) {
+    if (eu.papel !== "professor") throw new Erro(403, "Esta parte é do professor.");
+    if (!nome || nome.length &lt; 3) throw new Erro(422, "Dê um nome à turma.");
+    const t = { id: BANCO.turmas.length + 1, codigo: novoCodigo(), professor_id: eu.id, nome };
+    BANCO.turmas.push(t);
+    return { codigo: t.codigo };
+  },
+  entrar(eu, { codigo }) {
+    const t = BANCO.turmas.find((x) =&gt; x.codigo === limparCodigo(codigo));
+    if (!t) throw new Erro(404, "Turma não encontrada. Confira o código.");
+    if (!BANCO.turma_alunos.some((a) =&gt; a.turma_id === t.id &amp;&amp; a.usuario_id === eu.id)) BANCO.turma_alunos.push({ turma_id: t.id, usuario_id: eu.id });
+    return { turma: t.nome };
+  },
+  verTurma(eu, { codigo }) {
+    const t = BANCO.turmas.find((x) =&gt; x.codigo === limparCodigo(codigo));
+    if (!t) throw new Erro(404, "Turma não encontrada.");
+    if (t.professor_id !== eu.id) throw new Erro(403, "Esta turma é de outro professor.");   // cada um vê só as suas
+    const alunos = BANCO.turma_alunos.filter((a) =&gt; a.turma_id === t.id).map((a) =&gt; {
+      const u = BANCO.usuarios.find((x) =&gt; x.id === a.usuario_id), p = BANCO.progresso.find((x) =&gt; x.usuario_id === a.usuario_id) || {};
+      return { nome: u.nome, pontos: p.pontos || 0, acertos: p.acertos || {} };   // os "textos" NÃO saem daqui
+    });
+    return { turma: t.nome, alunos };
+  },
+};
+// o "garçom": leva o pedido à cozinha e traz a resposta, sempre no mesmo formato
+function pedir(eu, acao, corpo) {
+  try { return { status: 200, success: true, ...SERVIDOR[acao](eu, corpo) }; }
+  catch (e) { return { status: e.status || 500, success: false, message: e.message }; }
+}
+
+// ================= A PÁGINA (o salão) =================
+let eu = BANCO.usuarios[0], ultimoCodigo = "";
+const estilo = "font:inherit;padding:4px 10px;border-radius:999px;border:2px solid #0E9F8E;background:#fff;color:#0b6b60;cursor:pointer;margin:2px";
+topo.innerHTML = `&lt;label&gt;Quem está usando: &lt;select id="quem"&gt;${BANCO.usuarios.map((u) =&gt; `&lt;option value="${u.id}"&gt;${u.nome} (${u.papel})&lt;/option&gt;`).join("")}&lt;/select&gt;&lt;/label&gt;
+  &lt;div&gt;&lt;button data-a="criar" style="${estilo}"&gt;➕ Criar turma&lt;/button&gt;&lt;button data-a="entrar" style="${estilo}"&gt;🔑 Entrar com o código&lt;/button&gt;
+  &lt;button data-a="ver" style="${estilo}"&gt;👀 Ver a turma&lt;/button&gt;&lt;/div&gt;
+  &lt;label&gt;Código: &lt;input id="cod" size="8" placeholder="ex.: K7M2QX"&gt;&lt;/label&gt;`;
+const $ = (id) =&gt; document.getElementById(id);
+$("quem").onchange = () =&gt; (eu = BANCO.usuarios.find((u) =&gt; u.id === Number($("quem").value)));
+topo.onclick = (e) =&gt; {
+  const a = e.target.dataset.a; if (!a) return;
+  const cod = $("cod").value || ultimoCodigo;
+  const [acao, corpo] = a === "criar" ? ["criarTurma", { nome: "1º ano A (" + eu.nome.split(" ")[0] + ")" }] : [a === "entrar" ? "entrar" : "verTurma", { codigo: cod }];
+  const r = pedir(eu, acao, corpo);
+  if (r.codigo) { ultimoCodigo = r.codigo; $("cod").value = r.codigo; }
+  log.innerHTML += `&lt;div&gt;&lt;span style="color:#7fe0cf"&gt;→ ${eu.nome.split(" ")[0]} pede ${acao} ${JSON.stringify(corpo)}&lt;/span&gt;&lt;br&gt;&lt;span style="color:${r.success ? "#b8f5c8" : "#ffb4b4"}"&gt;← ${r.status} ${JSON.stringify(r)}&lt;/span&gt;&lt;/div&gt;`;
+  log.scrollTop = log.scrollHeight; mostrarTabelas();
+};
+function tabela(nome, linhas) {
+  if (!linhas.length) return `&lt;div&gt;&lt;b&gt;${nome}&lt;/b&gt;: &lt;i&gt;vazia&lt;/i&gt;&lt;/div&gt;`;
+  const cols = Object.keys(linhas[0]);
+  return `&lt;div style="margin:4px 0"&gt;&lt;b&gt;${nome}&lt;/b&gt;&lt;table style="border-collapse:collapse;font-size:12px;background:#fff"&gt;
+    &lt;tr&gt;${cols.map((c) =&gt; `&lt;th style="border:1px solid #d5deeb;padding:2px 6px"&gt;${c}&lt;/th&gt;`).join("")}&lt;/tr&gt;
+    ${linhas.map((l) =&gt; `&lt;tr&gt;${cols.map((c) =&gt; `&lt;td style="border:1px solid #d5deeb;padding:2px 6px"&gt;${typeof l[c] === "object" ? JSON.stringify(l[c]) : l[c]}&lt;/td&gt;`).join("")}&lt;/tr&gt;`).join("")}&lt;/table&gt;&lt;/div&gt;`;
+}
+function mostrarTabelas() { tabelas.innerHTML = "&lt;b&gt;🗄️ O banco agora:&lt;/b&gt;" + tabela("turmas", BANCO.turmas) + tabela("turma_alunos", BANCO.turma_alunos); }
+mostrarTabelas();
+</pre></div>
+  <p><b>👀 O que observar:</b> faça nesta ordem: <b>Ana</b> cria a turma (o código aparece no campo); troque para <b>Caio</b> e toque em Entrar (a linha nova em <code>turma_alunos</code>); troque para <b>Beto</b> e toque em Ver a turma (403: a turma é da Ana); volte para <b>Ana</b> e veja a turma. Repare que a resposta traz os pontos e os acertos do Caio, mas <b>não</b> o texto que ele escreveu. Experimente também Caio tentando criar uma turma e um código digitado com hífen, como <code>k7m-2qx</code>.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Por que o alfabeto <code>ALFA</code> não tem as letras I, L e O nem os números 0 e 1?</li>
+      <li>Apague a linha do <code>if (t.professor_id !== eu.id)</code>. O que o Beto consegue fazer agora? Por que isso é grave?</li>
+      <li>Em <code>verTurma</code>, troque <code>return { nome: u.nome, pontos…}</code> por <code>return { nome: u.nome, ...p }</code>. O que passa a sair do servidor?</li>
+      <li>Por que não basta esconder o botão “Criar turma” na tela de quem é estudante?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Para ninguém confundir ao ditar ou copiar do quadro: I com 1, O com 0, L com I. Com 31 sinais e 6 posições há perto de 900 milhões de códigos, e o servidor sorteia de novo se sair um repetido (no SeparaLab, até 30 tentativas). (2) Ele vê a turma de outro professor: nomes, pontos e acertos de estudantes que não são dele. É vazamento de dados pessoais. No servidor real essa conferência se chama <code>slTurmaMinha</code> e responde com a mesma mensagem. (3) Os <code>textos</code>, as justificativas que o Caio escreveu, que só ele deveria ver. É por isso que o servidor monta a resposta campo a campo (no real, a função <code>slResumo</code>) em vez de mandar a linha inteira do banco. (4) Porque qualquer pessoa pode mandar o pedido sem usar o botão, por exemplo pelo console do navegador. A tela ajuda quem usa direito; quem protege é o servidor, que confere o papel a cada pedido.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>2</span>A aula ao vivo: 6 celulares perguntando “mudou?” a cada 1,5 segundo</h4>
+  <p>A sala tem uma <code>versao</code>. Cada celular simulado chama <code>estado(quem, v)</code> a cada 1,5 s, como o <code>js/aovivo.js</code>. Se nada mudou, a resposta é só <code>{ mudou: false }</code>. Toque em <b>▶ Lançar pergunta</b>: a versão sobe, os celulares mostram a pergunta e os estudantes simulados respondem alguns segundos depois (às vezes errando). Toque em <b>👁️ Revelar</b>: só então o gabarito sai do servidor e aparecem ✅ e ❌. Embaixo, o placar conta as consultas e as idas ao banco.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: controles de quem conduz, os celulares dos estudantes e o placar do servidor ---
+document.body.style.cssText = "margin:0;padding:8px 10px;font:600 13px/1.4 system-ui,sans-serif;color:#14213D;background:#eef3fa";
+const topo = document.createElement("div"), cels = document.createElement("div"), placar = document.createElement("div");
+cels.style.cssText = "display:flex;flex-wrap:wrap;gap:6px;margin:8px 0";
+placar.style.cssText = "background:#0e2230;color:#cfe8ff;border-radius:10px;padding:8px;font:600 12px/1.5 ui-monospace,monospace";
+document.body.append(topo, cels, placar);
+
+// ================= O SERVIDOR DA AULA =================
+// a sala tem uma VERSÃO: toda mudança (pergunta nova, resposta, revelar) soma 1
+const sala = { versao: 1, atv: null, respostas: {} };
+const GABARITO = { certa: 2 };                          // fica só no servidor até "revelar"
+let consultas = 0, semMudanca = 0, idasAoBanco = 0, cache = null;
+let compartilhar = true;                                 // o arquivo compartilhado de _sala_rapida.php
+function mudou() { sala.versao++; cache = null; }        // gravou algo: o arquivo é esvaziado
+
+// ação "estado": cada celular pergunta "mudou algo desde a versão v?"
+function estado(quem, v) {
+  consultas++;
+  if (compartilhar &amp;&amp; cache) { /* lê do arquivo: não vai ao banco */ }
+  else { idasAoBanco++; cache = JSON.parse(JSON.stringify(sala)); }   // vai ao banco buscar tudo
+  const s = compartilhar ? cache : sala;
+  if (v === s.versao) { semMudanca++; return { mudou: false }; }      // resposta curtinha
+  const atv = s.atv &amp;&amp; { ...s.atv };
+  if (atv &amp;&amp; atv.fase === "revelada") atv.gabarito = GABARITO;       // o gabarito só sai depois de revelado
+  return { mudou: true, v: s.versao, atv, respostas: Object.keys(s.respostas).length, minha: s.respostas[quem] };
+}
+function responder(quem, r) {
+  if (!sala.atv || sala.atv.fase !== "aberta") return;
+  sala.respostas[quem] = r; mudou();
+}
+
+// ================= OS CELULARES: cada um pergunta a cada 1,5 s =================
+const NOMES = ["Participante 1", "Participante 2", "Participante 3", "Participante 4", "Participante 5", "Participante 6"];
+const ALUNOS = NOMES.map((nome, i) =&gt; {
+  const el = document.createElement("div");
+  el.style.cssText = "background:#fff;border:2px solid #d5deeb;border-radius:12px;padding:5px 7px;flex:1 1 96px;max-width:170px;min-height:64px;font-size:11.5px";
+  cels.append(el);
+  const a = { nome, el, v: 0, visto: null, timer: 0 };
+  (function puxar() {                                    // como js/aovivo.js: puxar → esperar 1,5 s → puxar
+    const r = estado(i, a.v);
+    if (r.mudou) { a.v = r.v; a.visto = r; desenhar(a, i); }
+    a.timer = setTimeout(puxar, 1500 + Math.random() * 100);
+  })();
+  return a;
+});
+function desenhar(a, i) {
+  const r = a.visto, at = r.atv;
+  let h = `&lt;b&gt;📱 ${a.nome}&lt;/b&gt;&lt;br&gt;`;
+  if (!at) h += "Aguardando a primeira atividade…";
+  else {
+    h += `${at.p}&lt;br&gt;`;
+    if (r.minha !== undefined) h += `Respondi: ${at.op[r.minha]}`;
+    else if (at.fase === "aberta") h += "&lt;i&gt;pensando…&lt;/i&gt;";
+    if (at.gabarito) h += r.minha === at.gabarito.certa ? " ✅" : " ❌";
+  }
+  a.el.innerHTML = h;
+  // o estudante simulado responde alguns segundos depois de ver a pergunta (às vezes erra)
+  if (at &amp;&amp; at.fase === "aberta" &amp;&amp; r.minha === undefined &amp;&amp; !a.pensando) {
+    a.pensando = true;
+    setTimeout(() =&gt; { a.pensando = false; responder(i, Math.random() &lt; 0.7 ? 2 : Math.floor(Math.random() * 3)); }, 1500 + Math.random() * 5000);
+  }
+}
+
+// ================= QUEM CONDUZ =================
+const estilo = "font:inherit;padding:4px 10px;border-radius:999px;border:2px solid #0E9F8E;background:#fff;color:#0b6b60;cursor:pointer;margin:2px";
+topo.innerHTML = `&lt;b&gt;🧑‍🏫 Quem conduz:&lt;/b&gt; &lt;button data-a="lancar" style="${estilo}"&gt;▶ Lançar pergunta&lt;/button&gt;&lt;button data-a="revelar" style="${estilo}"&gt;👁️ Revelar&lt;/button&gt;
+  &lt;label style="margin-left:6px"&gt;&lt;input type="checkbox" id="comp" checked&gt; arquivo compartilhado&lt;/label&gt;`;
+topo.onclick = (e) =&gt; {
+  const a = e.target.dataset.a;
+  if (a === "lancar") { sala.atv = { p: "Água + óleo + sal dissolvido: quantas fases?", op: ["1", "3", "2"], fase: "aberta" }; sala.respostas = {}; mudou(); }
+  if (a === "revelar" &amp;&amp; sala.atv) { sala.atv.fase = "revelada"; mudou(); }
+};
+document.getElementById("comp").onchange = (e) =&gt; { compartilhar = e.target.checked; consultas = semMudanca = idasAoBanco = 0; };
+
+setInterval(() =&gt; {
+  placar.innerHTML = `versão da sala: &lt;b&gt;${sala.versao}&lt;/b&gt; · respostas: ${Object.keys(sala.respostas).length}/${ALUNOS.length}&lt;br&gt;` +
+    `consultas recebidas: &lt;b&gt;${consultas}&lt;/b&gt; · respondidas com "mudou: false": &lt;b&gt;${semMudanca}&lt;/b&gt;&lt;br&gt;` +
+    `idas ao banco de dados: &lt;b style="color:#ffd27f"&gt;${idasAoBanco}&lt;/b&gt; ${compartilhar ? "(com o arquivo compartilhado)" : "(cada consulta vai ao banco)"}`;
+}, 300);
+</pre></div>
+  <p><b>👀 O que observar:</b> as consultas crescem umas 4 por segundo (6 celulares ÷ 1,5 s), e a maioria é respondida com <code>mudou: false</code> (quase todas, quando ninguém está mexendo). Com o <b>arquivo compartilhado</b> ligado, as idas ao banco só sobem quando algo muda. Desligue a caixinha e veja: cada consulta vira uma ida ao banco. Com 40 estudantes numa aula de 50 minutos, isso daria mais de 80 mil idas.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Troque <code>1500</code> por <code>300</code> em <code>puxar</code>. O que acontece com o placar? Por que o SeparaLab não faz isso?</li>
+      <li>Apague a condição <code>if (atv &amp;&amp; atv.fase === "revelada")</code> e deixe só <code>atv.gabarito = GABARITO</code>. Que problema isso cria, mesmo que a tela não mostre o gabarito?</li>
+      <li>O <code>js/aovivo.js</code> triplica o intervalo quando a aba fica escondida (<code>document.hidden</code>). Por quê?</li>
+      <li>Por que a lista de quem respondeu mostra “Participante 1, 2…” e não o nome de cada um?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) As consultas quintuplicam, e a hospedagem compartilhada tem limite de conexões por hora (o erro 1226 do MySQL); a aula travaria para todos. 1,5 s é rápido o bastante para a turma sentir “ao vivo”. (2) O gabarito viajaria para todos os celulares e qualquer um poderia lê-lo no navegador antes de responder. No servidor real, a resposta certa fica numa coluna que só o servidor lê (<code>gabarito</code>) e só sai quando a fase é <code>revelada</code>. (3) Para poupar bateria, dados e servidor: quem trocou de aba não está olhando a tela. (4) Para ninguém ser exposto ao errar. Quem conduz vê a distribuição das respostas sem nomes, não há ranking público, e o nome só aparece se o estudante escolher mostrar.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>3</span>O QuimiTutor por dentro: o que vai para a IA, o que fica e por que ele está desligado</h4>
+  <p>Este exemplo imita o <code>api/separalab-tutor.php</code>. A função <code>disponivel</code> confere, nesta ordem, se o <code>segredos.php</code> tem a linha <code>IA_CHAVE</code>, se ela está preenchida e se o administrador não desligou o tutor. A função <code>montarPedido</code> junta só as 12 mensagens mais recentes, corta cada mensagem do estudante em 1500 caracteres, junta duas mensagens seguidas do mesmo lado e põe o contexto (nível e página) na última mensagem. Envie a pergunta com a caixinha desmarcada; depois marque e envie de novo.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: a conversa à esquerda, o pedido que iria para a IA embaixo ---
+document.body.style.cssText = "margin:0;padding:8px 10px;font:600 13px/1.4 system-ui,sans-serif;color:#14213D;background:#eef3fa";
+const topo = document.createElement("div"), chat = document.createElement("div"), forma = document.createElement("form"), raio = document.createElement("pre");
+chat.style.cssText = "background:#fff;border-radius:10px;padding:6px 8px;margin:6px 0;max-height:140px;overflow:auto";
+raio.style.cssText = "background:#0e2230;color:#cfe8ff;border-radius:10px;padding:8px;font:600 11px/1.4 ui-monospace,monospace;white-space:pre-wrap;max-height:190px;overflow:auto;margin:0";
+document.body.append(topo, chat, forma, raio);
+
+// ================= O SERVIDOR (api/separalab-tutor.php), em miniatura =================
+const SEGREDOS = { IA_CHAVE: "" };                       // no servidor: o arquivo segredos.php, fora do site e do Git
+const LIMITE_MES = 1500000;                               // tokens por mês só do SeparaLab
+let usoMes = 0, porHora = 0;
+const SISTEMA = "Você é o QuimiTutor, o tutor do SeparaLab 360°… Seja um tutor, não um gabarito… (instruções fixas)";
+
+function disponivel() {                                   // a mesma ordem de conferência do PHP
+  if (!("IA_CHAVE" in SEGREDOS)) return [false, "o segredos.php lido não tem a linha IA_CHAVE"];
+  if (!SEGREDOS.IA_CHAVE.trim()) return [false, "a linha IA_CHAVE existe, mas está vazia"];
+  if (LIMITE_MES === 0) return [false, "desligado pelo administrador"];
+  return [true, ""];
+}
+
+// monta o pedido: só as 12 mensagens mais recentes, até 1500 caracteres cada, alternando estudante e tutor
+function montarPedido(conversa, contexto) {
+  const msgs = [];
+  for (const m of conversa.slice(-12)) {
+    const role = m.papel === "tutor" ? "assistant" : "user";
+    const t = m.texto.trim().slice(0, role === "user" ? 1500 : 4000);
+    if (!t) continue;
+    if (msgs.length &amp;&amp; msgs[msgs.length - 1].role === role) msgs[msgs.length - 1].content += "\n\n" + t;   // duas seguidas viram uma
+    else msgs.push({ role, content: t });
+  }
+  while (msgs.length &amp;&amp; msgs[0].role !== "user") msgs.shift();                                   // começa com o estudante
+  // o contexto entra na ÚLTIMA mensagem, e não nas instruções fixas: assim as instruções ficam em cache
+  msgs[msgs.length - 1].content = `&lt;contexto&gt;Nível de ensino: ${contexto.nivel}. Página aberta no SeparaLab: ${contexto.pagina}.&lt;/contexto&gt;\n\n` + msgs[msgs.length - 1].content;
+  return {
+    model: "claude-opus-5-5", max_tokens: 8000, output_config: { effort: "low" },
+    system: [{ type: "text", text: SISTEMA, cache_control: { type: "ephemeral" } }],
+    messages: msgs,
+  };
+}
+
+function perguntar(conversa, contexto) {
+  const [ok, motivo] = disponivel();
+  if (!ok) return { status: 503, message: "O QuimiTutor ainda não foi configurado neste servidor (" + motivo + ")." };
+  if (++porHora &gt; 30) return { status: 429, message: "Você fez muitas perguntas na última hora." };
+  if (usoMes &gt;= LIMITE_MES) return { status: 503, message: "O QuimiTutor atingiu o limite de uso deste mês." };
+  const pedido = montarPedido(conversa, contexto);
+  // aqui o PHP chamaria a API da IA com a chave; neste exemplo, um "tutor de mentira" responde
+  usoMes += 900;
+  return { status: 200, pedido, resposta: "(resposta simulada) Boa pergunta! Antes de eu responder: o óleo e a água se misturam quando você agita? O que acontece depois de um tempo?" };
+}
+
+// ================= A PÁGINA (js/tutor.js, em miniatura) =================
+const PERFIL = { nome: "Caio Melo", email: "caio@escola.br", nivel: "Ensino Médio" };   // existe no aparelho, mas não vai para a IA
+let conversa = [];
+topo.innerHTML = `&lt;label&gt;&lt;input type="checkbox" id="chave"&gt; pôr a IA_CHAVE no segredos.php&lt;/label&gt; · &lt;span id="st"&gt;&lt;/span&gt;`;
+forma.innerHTML = `&lt;input id="txt" style="width:70%;font:inherit;padding:4px" maxlength="1500" placeholder="Pergunte algo…" value="Água e óleo formam quantas fases?"&gt; &lt;button style="font:inherit"&gt;Enviar&lt;/button&gt;`;
+const $ = (id) =&gt; document.getElementById(id);
+function status() { const [ok, m] = disponivel(); $("st").textContent = ok ? "✔ QuimiTutor ligado" : "✖ desligado: " + m; }
+$("chave").onchange = (e) =&gt; { SEGREDOS.IA_CHAVE = e.target.checked ? "sk-…(segredo)" : ""; status(); };
+function desenhar() { chat.innerHTML = conversa.map((m) =&gt; `&lt;p style="margin:3px 0"&gt;&lt;b&gt;${m.papel === "eu" ? "🧑 Você" : "🤖 Tutor"}:&lt;/b&gt; ${m.texto}&lt;/p&gt;`).join("") || "&lt;i&gt;Converse com o tutor.&lt;/i&gt;"; chat.scrollTop = 1e6; }
+forma.onsubmit = (e) =&gt; {
+  e.preventDefault();
+  const t = $("txt").value.trim(); if (!t) return;
+  conversa.push({ papel: "eu", texto: t }); $("txt").value = "";
+  const r = perguntar(conversa, { nivel: PERFIL.nivel, pagina: "Fases e Componentes" });
+  if (r.status === 200) { conversa.push({ papel: "tutor", texto: r.resposta }); raio.textContent = "O que iria para a IA (repare: sem nome, sem e-mail):\n" + JSON.stringify(r.pedido, null, 2); }
+  else raio.textContent = "Nada foi enviado à IA: " + r.status + " " + r.message;
+  desenhar();
+  if (r.status !== 200) chat.innerHTML += `&lt;p style="margin:3px 0;color:#9b1c1c"&gt;⚠️ ${r.message}&lt;/p&gt;`;   // o aviso aparece, mas não entra na conversa
+};
+status(); desenhar();
+raio.textContent = "Envie uma pergunta com a chave desligada e depois ligada.";
+</pre></div>
+  <p><b>👀 O que observar:</b> sem a chave, o aviso explica o motivo e <b>nada</b> é enviado. Com a chave, o quadro escuro mostra o pedido inteiro que iria para a IA: o modelo, as instruções fixas marcadas para cache, a conversa e o contexto. Procure “Caio” ou o e-mail no pedido: não estão lá, embora existam no <code>PERFIL</code> da página.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Envie 31 perguntas seguidas com a chave ligada. O que acontece na 31ª? Por que existe esse limite?</li>
+      <li>Mova o <code>&lt;contexto&gt;</code> para o fim do texto de <code>SISTEMA</code>. Por que o SeparaLab não faz isso?</li>
+      <li>Por que a chave fica no servidor e não no <code>js/tutor.js</code>, que seria mais simples?</li>
+      <li>Escreva no campo uma pergunta com o seu nome. O nome vai para a IA? O que isso ensina aos estudantes?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Volta 429, “muitas perguntas na última hora”. No real são 30 por hora e 120 por dia por estudante, além de um teto mensal de uso só do SeparaLab (1,5 milhão de tokens, ajustável; zero desliga). Isso protege a conta do projeto e incentiva o estudante a pensar antes de perguntar. (2) As instruções fixas são guardadas em cache pela IA e reaproveitadas de uma pergunta para outra, o que deixa a resposta mais rápida e barata. Se o contexto mudasse dentro delas a cada página, o cache se perderia. (3) Qualquer coisa enviada ao celular pode ser lida por quem o usa. Com a chave no navegador, alguém poderia copiá-la e gastar a conta do projeto. No servidor, ela fica no <code>segredos.php</code>, fora do site público e fora do Git. (4) Vai, porque o servidor não lê nem filtra o que o estudante escreve. O tutor real avisa na tela que a conversa não deve trazer dados pessoais: é uma boa conversa sobre privacidade com a turma.</p>
+  </details>
+</div>
+<div class="pf-ideia"><b>💡 O tutor que pergunta de volta.</b> As instruções fixas do QuimiTutor pedem que ele seja um tutor, não um gabarito: ele devolve perguntas, dá pistas e só depois explica. Ele também fica em pausa nos questionários diagnóstico e final e durante a aula ao vivo, para não virar “cola”. A conversa fica só no aparelho do estudante (as 20 últimas mensagens, enquanto a aba estiver aberta), e o servidor não guarda conversas.</div>
+
+<h3 id="e7-plataforma">4. Onde isso está no SeparaLab</h3>
+<table class="pf-tab"><thead><tr><th>No código</th><th>Papel (comparação)</th><th>O que você viu aqui que está lá</th></tr></thead><tbody>
+  <tr><td><code>api(arquivo, acao, corpo)</code> em <code>js/rede.js</code></td><td>O garçom</td><td>Todo pedido vai para <code>../api/&lt;arquivo&gt;.php?acao=…</code> e volta com <code>success</code>. Um 401 (sessão vencida) abre o login em vez de mostrar um erro técnico (o seu Passo 1).</td></tr>
+  <tr><td><code>slEstrutura</code> em <code>api/_separalab.php</code></td><td>A planta da despensa</td><td>Cria as tabelas na primeira vez: professores, turmas (com o código de 6 sinais), turma_alunos (com o fator de tempo de cada estudante), tarefas, salas, atividades, participantes, respostas e pesos da turma. Tudo em <code>utf8mb4</code>, para acentos e emojis.</td></tr>
+  <tr><td><code>slPapel</code>, <code>slTurmaMinha</code> e <code>slCodigo</code></td><td>O porteiro da cozinha</td><td>Quem é admin, professor aprovado ou estudante; se a turma é sua (403 “Esta turma é de outro professor.”); se o código tem 6 letras e números (422). As mesmas mensagens do seu Passo 1.</td></tr>
+  <tr><td><code>slQ</code>, <code>slV</code> e <code>slX</code></td><td>A receita com lacunas</td><td>Toda consulta ao banco usa comandos preparados: o SQL tem <code>?</code> e os valores vão separados. Assim um texto malicioso digitado no nome da turma nunca vira comando (proteção contra injeção de SQL).</td></tr>
+  <tr><td><code>slResumo</code></td><td>O prato montado</td><td>O professor recebe pontos, tentativas, datas e acertos por categoria. As justificativas escritas pelo estudante nunca saem da conta dele (o desafio 3 do Passo 1).</td></tr>
+  <tr><td><code>api/separalab-sala.php</code> e <code>js/aovivo.js</code></td><td>A sala com número de versão</td><td>Atividades de pergunta, sistema (fases e componentes), enquete e cena; 10 pontos por acerto; até 120 participantes e 100 atividades; o tempo vale o limite × o fator do estudante + 3 s de tolerância; consulta a cada 1,5 s com a versão (o seu Passo 2).</td></tr>
+  <tr><td><code>api/_sala_rapida.php</code></td><td>O quadro de avisos na porta</td><td>Guarda o estado da sala num arquivo temporário que todos leem; só um pedido por vez vai ao banco, e toda gravação esvazia o arquivo. A consulta “mudou?” libera a sessão logo no começo, para os pedidos de um mesmo aparelho não ficarem em fila (o seu Passo 2).</td></tr>
+  <tr><td><code>api/separalab-tutor.php</code> e <code>js/tutor.js</code></td><td>O tutor discreto</td><td>O botão 🤖, as sugestões por página, os limites por hora, dia e mês, o cache das instruções e a conferência da chave (o seu Passo 3).</td></tr>
+  <tr><td><code>js/turmas.js</code> e <code>js/pesosturma.js</code></td><td>A secretaria</td><td>Criar turma, tarefas por rota ou link, o painel da turma e os pesos da avaliação (0 a 50) que valem para toda a turma no lugar dos pesos pessoais.</td></tr>
+  <tr><td><code>admin/diagnostico.html</code></td><td>A vistoria</td><td>Testa as APIs do SeparaLab no servidor de verdade, passo a passo, e mostra o que falta configurar (por exemplo, a chave da IA).</td></tr>
+</tbody></table>
+<div class="pf-alerta"><b>Situação atual do QuimiTutor.</b> O código do tutor está no ar, mas o <code>segredos.php</code> do servidor ainda não tem a linha <code>IA_CHAVE</code>. Por isso o botão 🤖 mostra “O QuimiTutor ainda não foi configurado neste servidor”, exatamente como no Passo 3 com a caixinha desmarcada. Basta o administrador acrescentar a linha no arquivo, à mão, pelo painel da hospedagem. Ela nunca vai para o GitHub.</div>
+<p>Para comparar com o seu: <a href="index.html#/turmas" target="_blank" rel="noopener">Turmas ↗</a> · <a href="index.html#/aovivo" target="_blank" rel="noopener">Aula ao vivo ↗</a> · <a href="../admin/diagnostico.html" target="_blank" rel="noopener">Diagnóstico do servidor (admin) ↗</a></p>
+
+<h3 id="e7-erros">5. Deu errado? Os tropeços mais comuns</h3>
+<table class="pf-tab"><thead><tr><th>O que aparece</th><th>Causa provável</th><th>Como resolver</th></tr></thead><tbody>
+  <tr><td>“Código inválido” para um código certo</td><td>O estudante digitou com espaço, hífen ou letra minúscula, ou trocou O por 0.</td><td>Limpe o código antes de conferir (como <code>limparCodigo</code>) e use um alfabeto sem sinais parecidos.</td></tr>
+  <tr><td>Erro 1267 (“Illegal mix of collations”) no servidor</td><td>O SQL comparou um <code>?</code> com um texto fixo, e o banco usa outra regra de comparação de textos.</td><td>Passe também o texto fixo como parâmetro, ou compare colunas com colunas. Teste com o banco em <code>utf8mb4_unicode_ci</code>.</td></tr>
+  <tr><td>Erro 1226 (“max_connections_per_hour”) no meio da aula</td><td>Muitos celulares consultando e cada consulta abrindo o banco.</td><td>Consultas espaçadas, resposta curta quando nada mudou e um arquivo compartilhado na frente do banco (Passo 2).</td></tr>
+  <tr><td>A página fica “pensando” e os pedidos andam um de cada vez</td><td>A sessão do PHP fica trancada enquanto um pedido demorado roda.</td><td>Feche a sessão (<code>session_write_close</code>) assim que souber quem é o usuário, como faz a consulta “mudou?”.</td></tr>
+  <tr><td>Um nome de turma com aspas quebra a página ou o banco</td><td>O texto foi colado direto no SQL ou no HTML.</td><td>No banco, comandos preparados com <code>?</code>; na tela, escape o texto antes de mostrar.</td></tr>
+  <tr><td>O tutor responde “não foi configurado neste servidor”</td><td>Falta a linha <code>IA_CHAVE</code> no <code>segredos.php</code>, ou ela está vazia.</td><td>O administrador acrescenta a linha à mão no servidor e confere no Diagnóstico.</td></tr>
+  <tr><td>Um estudante vê a resposta antes de todos</td><td>O gabarito foi enviado junto com a pergunta.</td><td>Mande o gabarito só quando a fase for “revelada” e confira o acerto no servidor, nunca no celular.</td></tr>
+</tbody></table>
+
+<h3 id="e7-teste">6. Teste rápido</h3>
+<div class="pf-quiz"><p class="pf-q">1. Por que o servidor confere se a turma é do professor, se a tela já não mostra turmas de outros?</p>
+  <ol class="pf-ops"><li>Para o servidor ficar mais lento.</li><li data-certa>Porque qualquer pedido pode ser enviado sem passar pela tela; quem protege os dados é o servidor.</li><li>Porque a tela pode estar desatualizada.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>A tela ajuda quem usa direito. A segurança precisa estar onde o usuário não mexe: no servidor, a cada pedido.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">2. Na aula ao vivo, o que significa a resposta <code>mudou: false</code>?</p>
+  <ol class="pf-ops"><li>Que a internet caiu.</li><li>Que o estudante errou.</li><li data-certa>Que a versão da sala é a mesma que o celular já tem, então não há nada novo para mostrar.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>A resposta curta economiza dados e servidor. A versão só sobe quando alguém grava algo: pergunta nova, resposta, revelar.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">3. O que o QuimiTutor envia à IA?</p>
+  <ol class="pf-ops"><li data-certa>As mensagens mais recentes da conversa, o nível de ensino e a página aberta.</li><li>O nome, o e-mail e o progresso do estudante, para personalizar.</li><li>A conversa inteira de todas as aulas.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>O mínimo para ajudar. Dados pessoais e progresso ficam no servidor, e o servidor não guarda as conversas.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">4. Onde deve ficar a chave da IA?</p>
+  <ol class="pf-ops"><li>No código da página, para o celular chamar a IA direto.</li><li data-certa>Num arquivo secreto do servidor, fora do site público e fora do Git.</li><li>No GitHub, para não se perder.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>O que chega ao celular pode ser copiado. Uma chave exposta permite que outros gastem a conta do projeto.</p></details></div>
+
+<h3 id="e7-check">7. Eu consigo…</h3>
+<p>Marque o que você já domina. Fica salvo neste aparelho e aparece na barrinha do mapa.</p>
+<ul class="pf-check" data-id="sl-e7">
+  <li>Explicar o papel da página, do servidor e do banco com a comparação do restaurante.</li>
+  <li>Dizer o que significam os códigos 200, 403, 404 e 422.</li>
+  <li>Explicar por que as regras importantes ficam no servidor, e não na tela.</li>
+  <li>Explicar como a versão da sala e o arquivo compartilhado poupam o banco na aula ao vivo.</li>
+  <li>Dizer quando o gabarito sai do servidor.</li>
+  <li>Dizer o que o QuimiTutor envia e o que ele nunca envia à IA.</li>
+  <li>Conduzir com uma turma a oficina “Turma conectada, dados protegidos” (item 8).</li>
+</ul>
+
+<h3 id="e7-formacao">8. Leve para a sua formação</h3>
+<p><b>Oficina “Turma conectada, dados protegidos”</b>, para professores da educação básica e licenciandos. Não exige saber programar. Uma pessoa precisa de conta de professor aprovada no SeparaLab; os demais usam o celular.</p>
+<table class="pf-tab"><thead><tr><th>Tempo</th><th>Momento</th><th>O que os cursistas fazem</th></tr></thead><tbody>
+  <tr><td>0–15 min</td><td>Provocação</td><td>Pergunta: <i>“Quando você usa um aplicativo com a turma, para onde vão os dados dos estudantes? Quem pode vê-los?”</i> As respostas ficam no quadro para voltar a elas no fim.</td></tr>
+  <tr><td>15–35 min</td><td>Teatro do restaurante</td><td>Quatro voluntários fazem o salão, o garçom, a cozinha e a despensa, com pedidos em papel. A cozinha recusa pedidos sem crachá (403) ou com código errado (422). Depois, o mesmo com o Passo 1 na tela.</td></tr>
+  <tr><td>35–65 min</td><td>Aula ao vivo de verdade</td><td>A pessoa com conta cria uma turma e uma sala ao vivo com 3 perguntas sobre fases. Todos entram pelo código, respondem e conferem: os nomes aparecem? Quando sai o gabarito? Alguém sai e volta pelo botão Sair.</td></tr>
+  <tr><td>65–85 min</td><td>Por baixo do capô</td><td>Rodam o Passo 2, desligam o arquivo compartilhado e calculam quantas idas ao banco teria uma turma de 40 numa aula de 50 minutos.</td></tr>
+  <tr><td>85–105 min</td><td>O tutor e a privacidade</td><td>Rodam o Passo 3 e leem o pedido que iria para a IA. Em grupos, escrevem três combinados de uso de IA para a própria turma (quando usar, o que não escrever, como citar).</td></tr>
+  <tr><td>105–120 min</td><td>Fechamento</td><td>Teste rápido e “Eu consigo…”, e voltam às respostas do começo: <i>“O que mudou no que você sabe sobre os dados da sua turma?”</i></td></tr>
+</tbody></table>
+<div class="pf-2">
+  <div class="pf-box"><b>🧑‍🏫 Dicas de mediação</b><ul>
+    <li>Teste a sala ao vivo antes da oficina, com dois celulares, na mesma rede da escola.</li>
+    <li>Use perguntas curtas e de uma ideia só: a aula ao vivo é para conversar sobre as respostas, não para provar.</li>
+    <li>Mostre a distribuição das respostas e pergunte “por que alguém marcaria a outra?” antes de revelar.</li>
+    <li>Ligue à Lei Geral de Proteção de Dados (LGPD): dados de crianças e adolescentes pedem cuidado redobrado.</li></ul></div>
+  <div class="pf-box"><b>♿ Para incluir todo mundo</b><ul>
+    <li>O ajuste “Mais tempo” do estudante e o fator da turma aumentam o tempo de resposta na aula ao vivo, sem expor ninguém.</li>
+    <li>Quem conduz vê só os ajustes ligados (como “Mais tempo”), nunca o tipo de deficiência.</li>
+    <li>Ninguém fica preso: há sempre o botão Sair durante a partida.</li>
+    <li>Quem não tem celular pode responder em dupla ou usar o computador da escola.</li></ul></div>
+</div>
+<div class="pf-box" style="margin-top:10px"><b>📊 Como avaliar</b><p>Produto: os três combinados de uso de IA são claros e possíveis de cumprir? Processo: o grupo explicou com as próprias palavras por que o gabarito e a chave ficam no servidor? Reflexão: cada cursista escreve que cuidado com os dados da turma passará a tomar.</p></div>
+<div class="pf-alerta"><b>Privacidade e segurança:</b> use turmas de teste e apelidos na oficina, nunca dados reais de estudantes. Não fotografe telas com nomes ou respostas de colegas. Não escreva nome, telefone ou endereço na conversa com a IA. Senhas e chaves não se compartilham nem em grupo de mensagens.</div>
+<div class="pf-fala">Uma plataforma educacional cuida de aprendizagem e também de pessoas. Saber para onde vão os dados da turma faz parte de usar tecnologia com responsabilidade.</div>
+
+<h3 id="e7-glossario">9. Glossário da etapa</h3>
+<dl class="pf-glos">
+  <dt>Servidor</dt><dd>Computador que recebe os pedidos das páginas e responde; no SeparaLab, os arquivos PHP da pasta <code>api</code>.</dd>
+  <dt>Banco de dados</dt><dd>Onde os dados ficam guardados em tabelas com linhas e colunas; no SeparaLab, o MySQL.</dd>
+  <dt>API</dt><dd>O cardápio de pedidos que o servidor aceita, cada um com um nome (a “ação”) e um formato de resposta.</dd>
+  <dt>Sessão</dt><dd>A lembrança, no servidor, de quem fez login naquele navegador.</dd>
+  <dt>Código de status</dt><dd>Número que resume a resposta: 200 deu certo, 401 precisa entrar, 403 não pode, 404 não achou, 422 pedido mal preenchido, 429 pedidos demais.</dd>
+  <dt>Comando preparado</dt><dd>Consulta ao banco com lacunas (<code>?</code>) preenchidas à parte, o que impede a injeção de SQL.</dd>
+  <dt>Injeção de SQL</dt><dd>Ataque em que um texto digitado vira comando do banco; evitado com comandos preparados.</dd>
+  <dt>Consulta periódica (polling)</dt><dd>O celular pergunta de tempos em tempos se algo mudou.</dd>
+  <dt>Versão da sala</dt><dd>Número que sobe a cada mudança; permite responder “nada mudou” em poucas letras.</dd>
+  <dt>Cache</dt><dd>Cópia guardada de algo já calculado, para não refazer o trabalho; vale para o arquivo da sala e para as instruções da IA.</dd>
+  <dt>Chave de API</dt><dd>Senha que autoriza o servidor a usar o serviço de IA; fica só no servidor.</dd>
+  <dt>Token</dt><dd>Pedaço de texto contado pela IA; o uso e o limite mensal são medidos em tokens.</dd>
+  <dt>LGPD</dt><dd>Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018), que regula o uso de dados pessoais no Brasil.</dd>
+</dl>
+<p style="color:var(--pf-mut);font-weight:700;margin-top:14px">Próxima etapa (em breve): <b>🚀 Publicar sem travar e formar</b>. Como pôr cada versão no ar sem quebrar o que já funciona e como levar o SeparaLab para a formação de professores.</p>
