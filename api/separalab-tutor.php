@@ -65,7 +65,9 @@ function sltUso(PDO $pdo): int {
 }
 function sltDisponivel(): array {
     $s = segredos();
-    if (empty($s['IA_CHAVE']) || !function_exists('curl_init')) return [false, 'O QuimiTutor ainda não foi configurado neste servidor.'];
+    if (!function_exists('curl_init')) return [false, 'O QuimiTutor ainda não foi configurado neste servidor (falta a extensão curl do PHP).'];
+    if (!array_key_exists('IA_CHAVE', $s)) return [false, 'O QuimiTutor ainda não foi configurado neste servidor (o segredos.php lido não tem a linha IA_CHAVE).'];
+    if (!is_string($s['IA_CHAVE']) || trim($s['IA_CHAVE']) === '') return [false, 'O QuimiTutor ainda não foi configurado neste servidor (a linha IA_CHAVE existe, mas está vazia).'];
     if (sltLimiteMes() === 0) return [false, 'O QuimiTutor está desligado pelo administrador.'];
     return [true, ''];
 }
