@@ -1,5 +1,6 @@
 /* SeparaLab 360° · Central Matéria e suas transformações (seção 33) */
 import { $, $$, esc, t, fmt, embaralhar, pontuar, registrar, aviso, botaoOuvir, reduzMov } from "./util.js";
+import { miniaturas, abrirGrande } from "./materia3d.js?v=1";
 
 const CONCEITOS = [
   ["🌍", "Matéria", { fund: "Tudo o que tem massa e ocupa lugar no espaço: ar, água, você.", medio: "Tudo o que tem massa e ocupa espaço (tem volume). Luz, calor e som não são matéria: são formas de energia." }, "O ar de um balão de festa é matéria: tem massa e ocupa espaço."],
@@ -43,7 +44,11 @@ export function montar(el){
     <p>Vinagre (50,00 g) + bicarbonato de sódio (2,00 g) reagem e liberam gás carbônico. Escolha o sistema e misture:</p>
     <div class="linha"><button type="button" class="bt" data-sis="aberto">Frasco aberto</button><button type="button" class="bt" data-sis="fechado">Frasco fechado com balão</button></div>
     <div id="mtM" aria-live="polite"></div></section>`;
-  $("#mtC", el).innerHTML = CONCEITOS.map(([e, n, d, ex]) => `<div class="cartao"><span class="emoji" aria-hidden="true">${e}</span><b>${n}</b><span>${esc(t(d))}</span><span class="dica">Exemplo: ${esc(ex)}</span>${botaoOuvir(n + ". " + t(d) + " Exemplo: " + ex)}</div>`).join("");
+  $("#mtC", el).innerHTML = CONCEITOS.map(([e, n, d, ex]) => `<div class="cartao cartao-3d"><span class="emoji" aria-hidden="true" data-m3d="${esc(n)}">${e}</span><b>${n}</b><span>${esc(t(d))}</span><span class="dica">Exemplo: ${esc(ex)}</span><span class="linha">${botaoOuvir(n + ". " + t(d) + " Exemplo: " + ex)}<button type="button" class="bt mini" data-g3d="${esc(n)}">🔍 Girar em 3D</button></span></div>`).join("");
+  let m3 = null; const ph = $$("[data-m3d]", el).map(x => ({ nome: x.dataset.m3d, el: x }));
+  const abre = n => { const c = CONCEITOS.find(k => k[1] === n); abrirGrande(n, n, t(c[2]) + " Exemplo: " + c[3]); };
+  miniaturas(ph).then(r => { m3 = r; if (!r) $$("[data-g3d]", el).forEach(b => b.hidden = true); else r.lista.forEach(x => { x.cv.style.cursor = "zoom-in"; x.cv.onclick = () => abre(x.nome); }); });
+  $$("[data-g3d]", el).forEach(b => b.onclick = () => abre(b.dataset.g3d));
   // partículas
   const cv = $("#mtCv", el), c = cv.getContext("2d"), N = 36, ps = [];
   for (let i = 0; i < N; i++) { const gx = i % 6, gy = Math.floor(i / 6); ps.push({ hx: 130 + gx * 28, hy: 110 + gy * 24, x: 130 + gx * 28, y: 110 + gy * 24, vx: Math.random() - 0.5, vy: Math.random() - 0.5 }); }
@@ -85,5 +90,5 @@ export function montar(el){
       <p class="feedback ${ab ? "info" : "ok"}">${ab ? `A balança marcou ${fmt(co2, 2)} g a menos: o CO₂ escapou para o ar. A massa <b>não</b> desapareceu, só saiu do sistema aberto.` : "Com o balão preso à boca do frasco, o CO₂ fica no sistema e a massa total se conserva (Lavoisier). O balão enche."}</p>
       <p class="dica">NaHCO₃ + CH₃COOH → CH₃COONa + H₂O + CO₂ · 2,00 g de bicarbonato liberam ${fmt(co2, 2)} g de CO₂. Pequeno empuxo do balão cheio desprezado.</p>`;
     registrar("reconstrucao", true, "pratica", "lavoisier"); });
-  return { desmontar(){ cancelAnimationFrame(raf); } };
+  return { desmontar(){ cancelAnimationFrame(raf); if (m3) m3.parar(); } };
 }
