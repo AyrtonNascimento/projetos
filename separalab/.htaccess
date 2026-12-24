@@ -1,0 +1,24 @@
+# SeparaLab 360° em https://institutoidv.org/geptec/separalab/
+# A página e o código são sempre conferidos (304 quando nada mudou),
+# para o celular nunca misturar arquivo novo com arquivo antigo guardado.
+Options -Indexes
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|js|mjs|css|json)$">
+    Header set Cache-Control "no-cache"
+    Header unset Expires
+  </FilesMatch>
+  <FilesMatch "\.(png|jpe?g|svg|webp|woff2?|ttf|pdf|glb)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+  Header always set X-Content-Type-Options "nosniff"
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType text/javascript "access plus 0 seconds"
+  ExpiresByType application/javascript "access plus 0 seconds"
+  ExpiresByType text/css "access plus 0 seconds"
+  ExpiresByType application/json "access plus 0 seconds"
+</IfModule>

@@ -1,11 +1,11 @@
 /* SeparaLab 360° · Comparador de métodos (seção 44): dois métodos lado a lado para a mesma mistura */
-import { $, $$, esc, registrar, aviso } from "./util.js";
-import { classificar } from "./motor.js";
-import { MAT } from "./materiais.js";
-import { METODOS, PROPRIEDADES, nomeMetodo } from "./metodos.js";
-import { FICHAS } from "./fichas.js?v=7";
-import { criarVisor } from "./desenho.js?v=4";
-import { nomeLab } from "./lab3d.js?v=3";
+import { $, $$, esc, registrar, aviso } from "./util.js?v=20261224c";
+import { classificar } from "./motor.js?v=20261224c";
+import { MAT } from "./materiais.js?v=20261224c";
+import { METODOS, PROPRIEDADES, nomeMetodo } from "./metodos.js?v=20261224c";
+import { FICHAS } from "./fichas.js?v=20261224c";
+import { criarVisor } from "./desenho.js?v=20261224c";
+import { nomeLab } from "./lab3d.js?v=20261224c";
 
 /* estimativas qualitativas de bancada (ordem de grandeza): tempo, eficiência, energia, custo do equipamento */
 export const EST = {

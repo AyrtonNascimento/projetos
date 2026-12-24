@@ -2,8 +2,8 @@
    Coordenadas em ångström, geometria aproximada (didática). Materiais complexos (óleo, areia, argila,
    madeira, plásticos) aparecem pela unidade que os representa, e a legenda diz isso. */
 import * as THREE from "three";
-import { ELEM, MOL, infoMol } from "./molecdados.js";
-export { ELEM, MOL, infoMol, ELEM_NOME, corHex, elementosDe } from "./molecdados.js";
+import { ELEM, MOL, infoMol } from "./molecdados.js?v=20261224c";
+export { ELEM, MOL, infoMol, ELEM_NOME, corHex, elementosDe } from "./molecdados.js?v=20261224c";
 
 const geoE = new THREE.SphereGeometry(1, 18, 12), geoL = new THREE.CylinderGeometry(1, 1, 1, 10, 1, true);
 const mats = new Map();

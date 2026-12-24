@@ -1,10 +1,10 @@
 /* SeparaLab 360° · Propriedades físicas aplicadas à separação (seção 41), com simuladores */
-import { $, $$, esc, t, fmt, embaralhar, pontuar, registrar, aviso, questao } from "./util.js";
-import { PROPRIEDADES, METODOS } from "./metodos.js";
-import { SUBST, tEbulicao, pVapor, solubilidade } from "./materiais.js";
-import { classificar, stokes, tempo } from "./motor.js";
-import { temCena } from "./cenasids.js?v=1";
-const cena3D = async (...a) => (await import("./processo3d.js?v=11")).cena3D(...a);
+import { $, $$, esc, t, fmt, embaralhar, pontuar, registrar, aviso, questao } from "./util.js?v=20261224c";
+import { PROPRIEDADES, METODOS } from "./metodos.js?v=20261224c";
+import { SUBST, tEbulicao, pVapor, solubilidade } from "./materiais.js?v=20261224c";
+import { classificar, stokes, tempo } from "./motor.js?v=20261224c";
+import { temCena } from "./cenasids.js?v=20261224c";
+const cena3D = async (...a) => (await import("./processo3d.js?v=20261224c")).cena3D(...a);
 
 const DEF = {
   densidade: ["Massa por unidade de volume (d = m/V). Um sólido insolúvel flutua num líquido mais denso que ele e afunda num menos denso.", "Água 1,00 g/mL; óleo 0,92; etanol 0,79; areia 2,65; ferro 7,87; ouro 19,3 g/cm³."],

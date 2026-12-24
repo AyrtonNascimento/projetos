@@ -4,8 +4,8 @@
    Tudo em metros. A posição de cada fase vem do mesmo cálculo do desenho 2D (desenho.js), então o 2D e o 3D
    mostram exatamente o que o motor classificou. */
 import * as THREE from "three";
-import { SUBST } from "./materiais.js";
-import { molecula, infoMol } from "./moleculas3d.js";
+import { SUBST } from "./materiais.js?v=20261224c";
+import { molecula, infoMol } from "./moleculas3d.js?v=20261224c";
 
 const MOD = new URL("../../vidrariasequipamentos/js/", import.meta.url).href, V = "?v=20261220a";
 let libs = null;
