@@ -268,3 +268,8 @@ th{ background:var(--realce) }
 .m3d-topo{ display:flex; justify-content:space-between; align-items:center; gap:.5rem; margin-bottom:.5rem }
 .m3d-palco{ height:min(60vh, 460px); border-radius:12px; background:radial-gradient(ellipse at 50% 35%, #ffffff, #dfe8ef 75%) }
 .m3d-tx{ margin:.6rem 0 .2rem }
+/* MixBuilder: materiais em 3D na prateleira */
+.prateleira{ max-height:460px }
+.mat-bt:has(.mat3d){ flex-direction:column; align-items:stretch; text-align:center; padding:.3rem }
+.mat3d{ display:block; width:100%; aspect-ratio:1.5; border-radius:7px; background:radial-gradient(ellipse at 50% 35%, #ffffff, #dde6ee 80%) }
+.mat-bt .mat-nome{ font-size:.82rem; line-height:1.2 }

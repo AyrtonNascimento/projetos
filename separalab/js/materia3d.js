@@ -128,24 +128,24 @@ const CENAS = {
 let R = null, L = null;
 async function prep(){ if (R) return true; L = await carregarLab().catch(() => null); if (!L || !L.suporta3D()) return false;
   R = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }); R.outputColorSpace = THREE.SRGBColorSpace; R.setClearColor(0, 0); return true; }
-function montarCena(nome){
-  const fc = CENAS[nome]; if (!fc) return null; const cena = new THREE.Scene(); L.luzes(cena, R); const f = fc(L), { g, tick } = f; cena.add(g);
+function montarCena(nome, mapa = CENAS, asp = 1.4){
+  const fc = mapa[nome]; if (!fc) return null; const cena = new THREE.Scene(); L.luzes(cena, R); const f = fc(L), { g, tick } = f; cena.add(g);
   const piso = malha(new THREE.CircleGeometry(.4, 48), std({ color: 0xeef2f5, roughness: .95 }), 0, -.0005, 0); piso.rotation.x = -Math.PI / 2; cena.add(piso);
-  g.updateMatrixWorld(true); const b = new THREE.Box3(); g.traverse(o => { if (o.isMesh && !o.isInstancedMesh) b.expandByObject(o); }); const t = b.getSize(V()), c = b.getCenter(V());
-  const cam = new THREE.PerspectiveCamera(30, 1.4, .005, 20), tg = Math.tan(15 * Math.PI / 180), dir = V(...(f.vista || [.5, .42, 1])).normalize();
-  const r = Math.max(t.y / (2 * tg), Math.hypot(t.x, t.z) / (2 * tg * 1.4)) * 1.12 + Math.max(t.x, t.z) * .35; cam.position.copy(c).addScaledVector(dir, r); cam.lookAt(c);
+  g.updateMatrixWorld(true); const b = new THREE.Box3(); g.traverse(o => { if (o.isMesh && !o.isInstancedMesh) b.expandByObject(o); }); if (b.isEmpty()) g.traverse(o => { if (o.isInstancedMesh) { o.computeBoundingBox(); b.union(o.boundingBox.clone().applyMatrix4(o.matrixWorld)); } }); const t = b.getSize(V()), c = b.getCenter(V());
+  const cam = new THREE.PerspectiveCamera(30, asp, .005, 20), tg = Math.tan(15 * Math.PI / 180), dir = V(...(f.vista || [.5, .42, 1])).normalize();
+  const r = Math.max(t.y / (2 * tg), Math.hypot(t.x, t.z) / (2 * tg * asp)) * 1.12 + Math.max(t.x, t.z) * .35; cam.position.copy(c).addScaledVector(dir, r); cam.lookAt(c);
   g.userData.tamanho = { x: t.x, y: t.y, z: t.z };
   return { cena, cam, g, tick, alvo: c, raio: r };
 }
-export async function miniaturas(cartoes){ // cartoes: [{ nome, el }]
+export async function miniaturas(cartoes, { mapa = CENAS, w = 280, h = 200, rotulo = "Ilustração 3D animada: ", classe = "mini3d" } = {}){ // cartoes: [{ nome, el, rotulo }]
   if (!(await prep())) return null;
-  const parado = reduz(), lista = cartoes.map(({ nome, el }) => { const s = montarCena(nome); if (!s) return null;
-    const cv = document.createElement("canvas"); cv.className = "mini3d"; cv.width = 280; cv.height = 200; cv.setAttribute("role", "img"); cv.setAttribute("aria-label", "Ilustração 3D animada: " + nome); el.replaceWith(cv); return { ...s, cv, ctx: cv.getContext("2d"), vis: false, nome }; }).filter(Boolean);
+  const parado = reduz(), lista = cartoes.map(({ nome, el, texto }) => { const s = montarCena(nome, mapa, w / h); if (!s) return null;
+    const cv = document.createElement("canvas"); cv.className = classe; cv.width = w; cv.height = h; cv.setAttribute("role", "img"); cv.setAttribute("aria-label", rotulo + (texto || nome)); el.replaceWith(cv); return { ...s, cv, ctx: cv.getContext("2d"), vis: false, nome }; }).filter(Boolean);
   const io = new IntersectionObserver(es => es.forEach(e => { const x = lista.find(l => l.cv === e.target); if (x) x.vis = e.isIntersecting; }));
   lista.forEach(x => io.observe(x.cv));
-  const dpr = Math.min(devicePixelRatio || 1, 2); R.setPixelRatio(1); R.setSize(280 * dpr, 200 * dpr, false);
-  lista.forEach(x => { x.cv.width = 280 * dpr; x.cv.height = 200 * dpr; });
-  const desenhar = (x, t) => { x.tick(t); R.render(x.cena, x.cam); x.ctx.clearRect(0, 0, x.cv.width, x.cv.height); x.ctx.drawImage(R.domElement, 0, 0); };
+  const dpr = Math.min(devicePixelRatio || 1, 2); R.setPixelRatio(1); const ajusta = () => R.setSize(w * dpr, h * dpr, false); ajusta();
+  lista.forEach(x => { x.cv.width = w * dpr; x.cv.height = h * dpr; });
+  const desenhar = (x, t) => { if (R.domElement.width !== w * dpr || R.domElement.height !== h * dpr) ajusta(); x.tick(t); R.render(x.cena, x.cam); x.ctx.clearRect(0, 0, x.cv.width, x.cv.height); x.ctx.drawImage(R.domElement, 0, 0); };
   lista.forEach(x => desenhar(x, 1.5));
   let raf = 0, i0 = 0; const t0 = performance.now();
   const loop = () => { raf = requestAnimationFrame(loop); const t = (performance.now() - t0) / 1000, vis = lista.filter(x => x.vis); if (!vis.length) return;
@@ -155,15 +155,16 @@ export async function miniaturas(cartoes){ // cartoes: [{ nome, el }]
 }
 
 /* ---------- cena grande, para girar e aproximar ---------- */
-export async function abrirGrande(nome, titulo, texto){
+export async function abrirGrande(nome, titulo, texto, mapa = CENAS){
   if (!(await prep())) return;
   const ov = document.createElement("div"); ov.className = "m3d-ov"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.setAttribute("aria-label", titulo);
   ov.innerHTML = `<div class="m3d-caixa"><div class="m3d-topo"><b>${esc(titulo)}</b><button type="button" class="bt mini" data-f>✕ Fechar</button></div><div class="m3d-palco"></div><p class="m3d-tx">${esc(texto)}</p><p class="dica">Arraste para girar; pinça ou roda do mouse para aproximar.</p></div>`;
   document.body.appendChild(ov);
-  const visor = new L.Visor(ov.querySelector(".m3d-palco"), { autoGirar: true }), s = CENAS[nome](L); { s.g.updateMatrixWorld(true); const b = new THREE.Box3(); s.g.traverse(o => { if (o.isMesh && !o.isInstancedMesh) b.expandByObject(o); }); const t = b.getSize(V()); s.g.userData.tamanho = { x: t.x, y: t.y, z: t.z }; } visor.mostrar("materia-" + nome, s.g);
+  const visor = new L.Visor(ov.querySelector(".m3d-palco"), { autoGirar: true }), s = mapa[nome](L); { s.g.updateMatrixWorld(true); const b = new THREE.Box3(); s.g.traverse(o => { if (o.isMesh && !o.isInstancedMesh) b.expandByObject(o); }); const t = b.getSize(V()); s.g.userData.tamanho = { x: t.x, y: t.y, z: t.z }; } visor.mostrar("materia-" + nome, s.g);
   const t0 = performance.now(), q0 = visor.quadro; visor.quadro = () => { s.tick((performance.now() - t0) / 1000); q0(); }; visor.renderer.setAnimationLoop(reduz() ? q0 : visor.quadro);
   const fechar = () => { visor.destruir(); ov.remove(); document.removeEventListener("keydown", tecla); volta && volta.focus(); };
   const volta = document.activeElement, tecla = e => { if (e.key === "Escape") fechar(); };
   ov.querySelector("[data-f]").onclick = fechar; ov.onclick = e => { if (e.target === ov) fechar(); }; document.addEventListener("keydown", tecla); ov.querySelector("[data-f]").focus();
 }
 export const temCena = nome => !!CENAS[nome];
+export { malha, agua, gelo, vidroCopo, copo, bolhas, fumaca, cuboGelo, particulas, std, fis, V, ciclo, entre };

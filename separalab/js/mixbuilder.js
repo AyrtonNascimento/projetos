@@ -5,6 +5,8 @@ import { classificar, tempo, nomeFases } from "./motor.js";
 import { criarVisor, descreverFase } from "./desenho.js?v=3";
 import { fasecheck, editorPesos } from "./fasecheck.js";
 import { nomeMetodo } from "./metodos.js";
+import { miniaturas, abrirGrande } from "./materia3d.js?v=2";
+import { EMBALAGENS } from "./mix3d.js?v=1";
 
 const REPOUSOS = [[5, "5 s"], [60, "1 min"], [600, "10 min"], [3600, "1 h"], [86400, "1 dia"]];
 export function montar(el, params){
@@ -62,13 +64,15 @@ export function montar(el, params){
       <li>Recipiente aberto: o que vira gás sai do sistema. O ar e o vapor acima da amostra só contam quando você inclui o espaço gasoso.</li>
       <li>O MixBuilder não simula reações químicas. Quando uma reação aconteceria (ex.: ferro e enxofre aquecidos), ele avisa.</li>
     </ul></details>`;
-  const visor = criarVisor($("#mbVisor", el), { altura: 300 });
+  let m3 = null; const visor = criarVisor($("#mbVisor", el), { altura: 300 });
   const atual = () => classificar({ itens: S.itens, T: S.T, P: S.P, fechado: S.fechado, gas: S.gas, agitado: S.agitado, repouso: S.repouso });
   let R = null;
 
   function prateleira(){
     const v = $("#mbVirt", el).checked;
-    $("#mbPrat", el).innerHTML = MATERIAIS.filter(m => m.so !== "sistemas" && (v || !m.virtual)).map(m => `<button type="button" class="mat-bt" data-m="${m.id}" title="Adicionar ${esc(m.nome)}"><span aria-hidden="true">${m.emoji}</span> ${esc(m.nome)}</button>`).join("");
+    $("#mbPrat", el).innerHTML = MATERIAIS.filter(m => m.so !== "sistemas" && (v || !m.virtual)).map(m => `<button type="button" class="mat-bt" data-m="${m.id}" title="Adicionar ${esc(m.nome)}"><span class="mat-ico" aria-hidden="true" data-e3d="${m.id}">${m.emoji}</span><span class="mat-nome">${esc(m.nome)}</span></button>`).join("");
+    if (m3) m3.parar(); m3 = null; const ph = $$("[data-e3d]", el).filter(x => EMBALAGENS[x.dataset.e3d]).map(x => ({ nome: x.dataset.e3d, el: x, texto: MAT[x.dataset.e3d].nome }));
+    miniaturas(ph, { mapa: EMBALAGENS, w: 150, h: 100, classe: "mat3d", rotulo: "Imagem 3D: " }).then(r => { if (r && !el.isConnected) r.parar(); else m3 = r; });
     $$("[data-m]", el).forEach(b => b.onclick = () => { const m = MAT[b.dataset.m], ja = S.itens.find(i => i.mat === m.id); if (ja) ja.massa += m.massa; else S.itens.push({ mat: m.id, massa: m.massa }); S.agitado = false; atualizar(); ler(`${m.nome} adicionado`); });
   }
   function lista(){
@@ -85,7 +89,7 @@ export function montar(el, params){
     $("#mbFech", el).checked = S.fechado; $("#mbGas", el).checked = S.gas;
     const te = tEbulicao("agua", S.P);
     $("#mbCondTxt", el).textContent = `A ${fmt(S.P, 3)} atm, a água pura ferve a ${fmt(te)} °C. ${S.agitado ? `Agitado; em repouso há ${REPOUSOS.find(r => r[0] === S.repouso)[1]}.` : "Em repouso."}`;
-    lista(); R = atual(); visor.atualizar(R);
+    lista(); R = atual(); visor.atualizar(R, { T: S.T, tend: S.tend || 0 });
     const rev = S.revelar;
     $("#mbResumo", el).innerHTML = !S.itens.length ? "" : `<div class="resumo-sis">
       <div><b>${rev ? R.nFases : "?"}</b><span>fases</span></div><div><b>${rev ? R.nComp : "?"}</b><span>componentes</span></div>
@@ -108,9 +112,9 @@ export function montar(el, params){
     $$("[data-apaga]", el).forEach(b => b.onclick = () => { L.splice(+b.dataset.apaga, 1); salvar(); meus(); });
   }
   $("#mbVirt", el).onchange = prateleira;
-  $("#mbT", el).oninput = e => { S.T = +e.target.value; atualizar(); };
+  $("#mbT", el).oninput = e => { S.tend = Math.sign(+e.target.value - S.T); S.T = +e.target.value; atualizar(); };
   $("#mbP", el).onchange = e => { S.P = +e.target.value; atualizar(); };
-  $$("[data-dt]", el).forEach(b => b.onclick = () => { S.T = Math.max(-30, Math.min(150, S.T + +b.dataset.dt)); atualizar(); });
+  $$("[data-dt]", el).forEach(b => b.onclick = () => { S.tend = Math.sign(+b.dataset.dt); S.T = Math.max(-30, Math.min(150, S.T + +b.dataset.dt)); atualizar(); });
   $("#mbAgitar", el).onclick = () => { S.agitado = true; S.repouso = 5; $("#mbRep", el).value = "5"; atualizar(); };
   $("#mbRep", el).onchange = e => { S.repouso = +e.target.value; atualizar(); };
   $("#mbFech", el).onchange = e => { S.fechado = e.target.checked; atualizar(); };
@@ -122,5 +126,5 @@ export function montar(el, params){
   $("#mbRev", el).onchange = e => { S.revelar = e.target.checked; atualizar(); };
   editorPesos($("#mbPesos", el));
   prateleira(); atualizar();
-  return { desmontar(){ visor.parar(); } };
+  return { desmontar(){ visor.parar(); if (m3) m3.parar(); } };
 }

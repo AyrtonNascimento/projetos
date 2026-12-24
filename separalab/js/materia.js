@@ -1,6 +1,6 @@
 /* SeparaLab 360° · Central Matéria e suas transformações (seção 33) */
 import { $, $$, esc, t, fmt, embaralhar, pontuar, registrar, aviso, botaoOuvir, reduzMov } from "./util.js";
-import { miniaturas, abrirGrande } from "./materia3d.js?v=1";
+import { miniaturas, abrirGrande } from "./materia3d.js?v=2";
 
 const CONCEITOS = [
   ["🌍", "Matéria", { fund: "Tudo o que tem massa e ocupa lugar no espaço: ar, água, você.", medio: "Tudo o que tem massa e ocupa espaço (tem volume). Luz, calor e som não são matéria: são formas de energia." }, "O ar de um balão de festa é matéria: tem massa e ocupa espaço."],
