@@ -2,7 +2,7 @@
 import { $, $$, esc, P, salvar, CATEGORIAS, xpTotal, nivelXp, medalhas, barra, aviso } from "./util.js";
 import { editorPesos } from "./fasecheck.js?v=2";
 import { PESOS_EXP, ROT_EXP } from "./pesosturma.js";
-import { relatorioEstudante } from "./relatorio.js";
+import { relatorioEstudante, emFormato } from "./relatorio.js?v=2";
 import { avisoTurma } from "./pesosturma.js";
 
 const REC = {
@@ -24,7 +24,7 @@ export function montar(el){
   const temComp = porCat.some(x => x.nd && x.nf);
   const ativ = Object.entries(P.ativ).sort((a, b) => String(b[1].ult || "").localeCompare(String(a[1].ult || "")));
   el.innerHTML = `<h1>📊 Painel de aprendizagem</h1><p class="lead">Calculado só com as suas respostas registradas neste aparelho (e na sua conta, se você entrou). Nada aqui é estimado ou inventado.</p>
-    <p><button type="button" class="bt pri" id="pzPdf">🖨️ Relatório em PDF</button> <span class="dica">Abre a impressão: escolha “Salvar como PDF”.</span></p>
+    <p><button type="button" class="bt pri" id="pzPdf">🖨️ Relatório em PDF</button> <button type="button" class="bt" id="pzDocx">📄 Relatório em Word (DOCX)</button> <span class="dica">O PDF abre a impressão: escolha “Salvar como PDF”. O Word baixa um arquivo .docx editável.</span></p>
     <div class="grade"><div class="cartao" style="cursor:default"><b>${xp} XP</b><span>Nível ${nv.n}: ${esc(nv.nome)}</span>${nv.prox ? barra((xp - nv.base) / (nv.prox - nv.base), "Progresso até o próximo nível") + `<span class="nota">${nv.prox - xp} XP para o próximo nível</span>` : ""}</div>
       <div class="cartao" style="cursor:default"><b>${reg.length} respostas</b><span>${Object.keys(P.ativ).length} atividades com pontuação</span></div></div>
     <h2>Desempenho por eixo</h2>${comDados.length ? `<div class="tabela"><table><thead><tr><th>Eixo</th><th>Respostas</th><th>Acertos</th><th>Progresso</th></tr></thead><tbody>
@@ -43,7 +43,9 @@ export function montar(el){
     <details><summary>Pesos do FaseCheck (classificação de misturas, 100 pontos)</summary><div id="pzF"></div></details>
     <details><summary>Pesos dos processos (12 etapas, 100 pontos)</summary><div id="pzE"></div></details>
     <h2>Seus dados</h2><p>Os registros ficam neste aparelho e, se você entrou, na sua conta GEPTEC. Não há ranking público. <button type="button" class="bt mini" id="pzBx">Baixar meus dados (JSON)</button> <button type="button" class="bt mini" id="pzApg">Apagar meu progresso</button></p><div id="pzFb" aria-live="polite"></div>`;
-  $("#pzPdf", el).onclick = () => relatorioEstudante(window.GEPTEC_AUTH && GEPTEC_AUTH.usuario ? GEPTEC_AUTH.usuario.nome : "", REC);
+  const nomeEu = () => window.GEPTEC_AUTH && GEPTEC_AUTH.usuario ? GEPTEC_AUTH.usuario.nome : "";
+  $("#pzPdf", el).onclick = () => relatorioEstudante(nomeEu(), REC);
+  $("#pzDocx", el).onclick = () => emFormato("docx", () => relatorioEstudante(nomeEu(), REC));
   editorPesos($("#pzF", el));
   const W = { ...PESOS_EXP, ...(P.pesosExp || {}) };
   $("#pzE", el).innerHTML = `<div class="cond">${Object.entries(ROT_EXP).map(([k, n]) => `<label class="campo">${esc(n)}<input type="number" min="0" max="50" step="1" data-e="${k}" value="${W[k]}"></label>`).join("")}</div><p class="somaE"></p><button type="button" class="bt" id="pzEs">Salvar pesos</button> <button type="button" class="bt" id="pzEr">Voltar ao padrão</button>`;

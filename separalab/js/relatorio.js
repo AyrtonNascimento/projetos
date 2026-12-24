@@ -1,5 +1,6 @@
-/* SeparaLab 360° · relatórios em PDF. Monta uma página limpa (A4) e abre a impressão do navegador,
-   onde a pessoa escolhe "Salvar como PDF". Sem biblioteca extra e sem enviar nada a servidor. */
+/* SeparaLab 360° · relatórios em PDF e Word. O PDF monta uma página limpa (A4) e abre a impressão do navegador,
+   onde a pessoa escolhe "Salvar como PDF". O Word (.docx) usa o gerador do GEPTEC Valida (valida/exportar.js).
+   Tudo acontece no próprio navegador: nada é enviado a servidor. */
 import { esc, P, CATEGORIAS, NIVEIS, xpTotal, nivelXp, medalhas } from "./util.js";
 
 const CREDITO = `Conteúdo de referência: <i>Tópico 5 – Processos de Separação de Misturas</i>, série Alquimia com o Prof. Ayrton (Prof. Dr. Ayrton Matheus da Silva Nascimento), revisado cientificamente.`;
@@ -7,9 +8,42 @@ const agora = () => new Date().toLocaleString("pt-BR", { dateStyle: "long", time
 export const pctTxt = x => x == null ? "—" : Math.round(x * 100) + "%";
 export const barraPdf = (x, cls = "") => `<span class="rp-barra ${cls}"><i style="width:${Math.round(Math.max(0, Math.min(1, x || 0)) * 100)}%"></i></span>`;
 
+/* formato da próxima chamada de imprimir(): emFormato("docx", gerar) faz o mesmo relatório sair em Word */
+let modo = "pdf";
+export async function emFormato(f, gerar){ modo = f; try { await gerar(); } finally { modo = "pdf"; } }
+
+let exp = null;
+const EXP = () => exp || (exp = new Promise((ok, no) => {
+  if (window.GV_EXP) return ok(window.GV_EXP);
+  const s = document.createElement("script"); s.src = new URL("../../valida/exportar.js?v=1", import.meta.url).href;
+  s.onload = () => window.GV_EXP ? ok(window.GV_EXP) : no(new Error("gerador indisponível"));
+  s.onerror = () => { exp = null; no(new Error("Não foi possível carregar o gerador de Word. Verifique a conexão.")); };
+  document.head.appendChild(s);
+}));
+
+/* Word: o mesmo conteúdo do PDF; os cartões de resumo viram tabela e as barras (só visuais) saem */
+async function baixarDocx({ titulo, subtitulo = "", corpo, arquivo }){
+  const d = document.createElement("div");
+  d.innerHTML = `<p><b>SeparaLab 360°</b> · GEPTEC · IFAL Campus Batalha · ${esc(agora())} · Linhas de Pesquisa 1, 3, 4 e 5</p>
+    <h1>${esc(titulo)}</h1>${subtitulo ? `<p>${subtitulo}</p>` : ""}${corpo}<p>${CREDITO}</p>
+    <p>Gerado pelo SeparaLab 360° (institutoidv.org/geptec/separalab). Os números vêm só dos registros reais; nada é estimado.</p>`;
+  d.querySelectorAll(".rp-barra").forEach(e => e.remove());
+  d.querySelectorAll(".rp-resumo").forEach(sec => {
+    const cel = [...sec.children].map(c => [c.querySelector("span")?.textContent || "", c.querySelector("b")?.textContent || ""]);
+    const t = document.createElement("table");
+    t.innerHTML = `<thead><tr>${cel.map(c => `<th>${esc(c[0])}</th>`).join("")}</tr></thead><tbody><tr>${cel.map(c => `<td>${esc(c[1])}</td>`).join("")}</tr></tbody>`;
+    sec.replaceWith(t);
+  });
+  try {
+    const X = await EXP(), blob = await X.docx(d, titulo);
+    await X.baixar(blob, `${arquivo}.docx`);
+  } catch (e) { alert(e.message || "Não foi possível gerar o arquivo Word."); }
+}
+
 /* abre a impressão com o conteúdo; depois de imprimir (ou cancelar) a página volta ao normal */
 let limpar = null;
 export function imprimir({ titulo, subtitulo = "", corpo, arquivo = "separalab-relatorio" }){
+  if (modo === "docx") return baixarDocx({ titulo, subtitulo, corpo, arquivo });
   if (limpar) limpar();
   document.getElementById("rpFolha")?.remove();
   const f = document.createElement("div"); f.id = "rpFolha"; f.className = "rp-folha";

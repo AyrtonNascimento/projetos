@@ -9,7 +9,7 @@ import { FICHAS } from "./fichas.js?v=7";
 import { METODOS } from "./metodos.js";
 import { CENA_DE } from "./cenas3d.js";
 import { baixarCsv } from "./turmas.js";
-import { imprimir, barraPdf } from "./relatorio.js";
+import { imprimir, barraPdf, emFormato } from "./relatorio.js?v=2";
 
 const POLL = 1500;
 const LETRAS = "ABCDEF";
@@ -124,7 +124,7 @@ function fim(E){
   const eu = E.eu;
   return `<div class="av-espera"><span aria-hidden="true">🏁</span><h2>Aula encerrada</h2>
     ${eu ? `<p>Você acertou <b>${eu.ac}</b> de <b>${eu.n}</b> respostas e fez <b>${eu.pts}</b> pontos nesta aula.</p>` : ""}
-    ${E.sou_host ? `<p><button class="bt pri" data-host="pdf">🖨️ Relatório (PDF)</button> <button class="bt" data-host="csv">⬇️ Relatório (CSV)</button> <button class="bt perigo" data-host="excluir">🗑️ Excluir a aula</button></p>` : ""}
+    ${E.sou_host ? `<p><button class="bt pri" data-host="pdf">🖨️ Relatório (PDF)</button> <button class="bt" data-host="docx">📄 Relatório (Word)</button> <button class="bt" data-host="csv">⬇️ Relatório (CSV)</button> <button class="bt perigo" data-host="excluir">🗑️ Excluir a aula</button></p>` : ""}
     <p><a class="bt" href="#/aovivo">← Aulas ao vivo</a></p></div>`;
 }
 
@@ -232,7 +232,7 @@ function painelHost(E){
   }
   $("#avCtl", box).innerHTML = `${A && A.tipo !== "cena" && A.fase === "aberta" ? `<button class="bt" data-host="fechar">⏸ Encerrar respostas</button>` : ""}
     ${A && A.tipo !== "cena" && A.fase !== "revelada" ? `<button class="bt pri" data-host="revelar">✅ Mostrar a correção</button>` : ""}
-    <button class="bt" data-host="pdf">🖨️ Relatório (PDF)</button><button class="bt" data-host="csv">⬇️ Relatório (CSV)</button><button class="bt perigo" data-host="encerrar">🏁 Encerrar a aula</button>`;
+    <button class="bt" data-host="pdf">🖨️ Relatório (PDF)</button><button class="bt" data-host="docx">📄 Relatório (Word)</button><button class="bt" data-host="csv">⬇️ Relatório (CSV)</button><button class="bt perigo" data-host="encerrar">🏁 Encerrar a aula</button>`;
   $("#avParts", box).innerHTML = htmlParts;
   marcarOnline(); ligarHost(box);
 }
@@ -250,6 +250,7 @@ async function acaoHost(a){
   try {
     if (a === "csv") return relatorio();
     if (a === "pdf") return relatorioPdf();
+    if (a === "docx") return emFormato("docx", relatorioPdf);
     if (a === "encerrar" && !confirm("Encerrar a aula para todos? Depois dá para baixar o relatório.")) return;
     if (a === "excluir") { if (!confirm("Excluir a aula e todas as respostas? Isto não pode ser desfeito.")) return; await sala("excluir", { codigo: S.cod }); location.hash = "#/aovivo"; return; }
     await sala(a, { codigo: S.cod }); puxar(true);
