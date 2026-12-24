@@ -1,6 +1,6 @@
 /* SeparaLab 360° · rotas, nível de ensino e progresso */
 import { $, $$, esc, P, aplicarProgresso, salvar, NIVEIS, NIVEL_CURTO, xpTotal, nivelXp, atualizarChip, medalhas } from "./util.js";
-import { vestir } from "./mascote.js?v=1";
+import { vestir } from "./mascote.js?v=2";
 import { ligarFesta, zerar } from "./festa.js?v=1";
 ligarFesta({ xpTotal, nivelXp, medalhas });
 
@@ -10,10 +10,10 @@ const ROTAS = {
   simular: ["simular", "Simular"], transformacoes: ["transformacoes", "Simulador de transformação das fases"], curvas: ["curvas", "Curvas de aquecimento e resfriamento"],
   processos: ["processos", "Processos de separação"], processo: ["processo", "Processo"], comparador: ["comparador", "Comparador de métodos"],
   destilacao: ["destilacao", "Destilação simples guiada"], separaflow: ["separaflow", "SeparaFlow"], missoes: ["separaflow", "Missões científicas"],
-  laboratorios: ["laboratorios", "Laboratórios temáticos"], vidrarias: ["vidrarias", "Vidrarias e equipamentos"], quiz: ["quiz", "Quiz"], painel: ["painel", "Painel de aprendizagem"], sobre: ["sobre", "Autoria, revisão e requisitos"]
+  laboratorios: ["laboratorios", "Laboratórios temáticos"], vidrarias: ["vidrarias", "Vidrarias e equipamentos"], quiz: ["quiz", "Quiz"], painel: ["painel", "Painel de aprendizagem"], turmas: ["turmas", "Turmas"], aovivo: ["aovivo", "Aula ao vivo"], sobre: ["sobre", "Autoria, revisão e requisitos"]
 };
 /* módulos já publicados; os demais mostram, com honestidade, que ainda estão em preparação */
-const PRONTOS = new Set(["inicio", "aprender", "fases", "mixbuilder", "vidrarias", "sobre", "processos", "processo", "destilacao", "materia", "substancias", "propriedades", "simular", "transformacoes", "curvas", "comparador", "separaflow", "laboratorios", "quiz", "painel"]);
+const PRONTOS = new Set(["inicio", "aprender", "fases", "mixbuilder", "vidrarias", "sobre", "processos", "processo", "destilacao", "materia", "substancias", "propriedades", "simular", "transformacoes", "curvas", "comparador", "separaflow", "laboratorios", "quiz", "painel", "turmas", "aovivo"]);
 let atual = null, pedido = 0, jaAbriu = false, aqui = "", tirar = null;
 
 async function rota(){
@@ -25,7 +25,7 @@ async function rota(){
   document.title = `${ROTAS[r][1]} · SeparaLab 360°`;
   if (!PRONTOS.has(ROTAS[r][0])) { el.innerHTML = `<h1>${esc(ROTAS[r][1])}</h1><div class="feedback info" role="status">🚧 Esta área ainda está em preparação e será publicada nas próximas etapas do SeparaLab 360°. Nada aqui é simulado ou fictício: quando estiver pronta, ela aparece funcionando.</div><p><a class="bt" href="#/aprender">Ir para o que já está pronto</a></p>`; scrollTo(0, 0); return; }
   try {
-    const mod = await import(`./${ROTAS[r][0]}.js?v=5`); if (n !== pedido) return;
+    const mod = await import(`./${ROTAS[r][0]}.js?v=6`); if (n !== pedido) return;
     el.innerHTML = ""; scrollTo(0, 0);
     const t = await mod.montar(el, params, r);
     if (n !== pedido) { if (t && t.desmontar) t.desmontar(); return; }

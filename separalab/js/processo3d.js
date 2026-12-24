@@ -19,7 +19,7 @@ function instanciar(L, id, X){
   return { K, cena, aplicar, tick: t => K.anims.forEach(f => f(t)) };
 }
 
-export async function cena3D(el, id, { altura = 420 } = {}){
+export async function cena3D(el, id, { altura = 420, aoPasso } = {}){
   if (!CENA_DE[id]) { el.innerHTML = ""; return null; }
   el.innerHTML = `<p class="dica">Carregando a simulação 3D…</p>`;
   const [L, dest] = await Promise.all([carregarLab(), id.startsWith("destilacao") ? import("./destilacao.js?v=3") : Promise.resolve({})]).catch(() => [null]);
@@ -65,7 +65,7 @@ export async function cena3D(el, id, { altura = 420 } = {}){
     if (voz) ler(`${tit}. ${conc}`);
   };
   const barra = () => { $q(".c3d-barra i").style.width = ((s + k) / N * 100) + "%"; $q(".c3d-barra").setAttribute("aria-valuenow", String(s + 1)); };
-  const ir = (n, kk = 0) => { s = Math.max(0, Math.min(N - 1, n)); k = kk; I.aplicar(s, k); mostrar(); barra(); };
+  const ir = (n, kk = 0) => { const antes = s; s = Math.max(0, Math.min(N - 1, n)); k = kk; I.aplicar(s, k); mostrar(); barra(); if (aoPasso && s !== antes) aoPasso(s); };
   const parar = () => { play = false; $q("[data-a=play]").textContent = s === N - 1 && k >= 1 ? "↺ Ver de novo" : "▶ Continuar"; };
   const q0 = visor.quadro;
   visor.quadro = () => {
@@ -111,5 +111,7 @@ export async function cena3D(el, id, { altura = 420 } = {}){
   }
   carregarRV().then(async R => { if (await R.suportaXR("immersive-ar")) $q("[data-a=ra]").hidden = false; if (await R.suportaXR("immersive-vr")) $q("[data-a=xr]").hidden = false; }).catch(() => {});
   ir(0); parar(); $q("[data-a=play]").textContent = "▶ Ver o processo";
-  return { parar(){ io.disconnect(); clearInterval(anima); desregistrar(); if ("speechSynthesis" in window && voz) speechSynthesis.cancel(); visor.destruir(); } };
+  /* aula ao vivo: quem conduz muda a etapa e a turma acompanha (a etapa é tocada até o fim, sem pular para a próxima) */
+  const irPara = n => { if (n === s) return; play = false; ir(n); parar(); if (!reduzMov()) { const t0 = performance.now(), dur = cena.passos[s][2] * 1000, alvo = s; const passo = () => { if (s !== alvo || play) return; k = Math.min(1, (performance.now() - t0) / dur); I.aplicar(s, k); barra(); if (k < 1) requestAnimationFrame(passo); }; requestAnimationFrame(passo); } else ir(n, 1); };
+  return { total: N, passo: () => s, irPara, parar(){ io.disconnect(); clearInterval(anima); desregistrar(); if ("speechSynthesis" in window && voz) speechSynthesis.cancel(); visor.destruir(); } };
 }

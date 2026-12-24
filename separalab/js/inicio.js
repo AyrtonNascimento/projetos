@@ -1,6 +1,6 @@
 /* SeparaLab 360° · início: Erlen dá as boas-vindas, nível de ensino, jornada com o progresso real e portais */
 import { $, $$, P, NIVEIS, esc, xpTotal, nivelXp, medalhas } from "./util.js";
-import { mascote } from "./mascote.js?v=1";
+import { mascote } from "./mascote.js?v=2";
 import { calmo, comSom, definirCalmo, definirSom, confete } from "./festa.js?v=1";
 const trocarNivel = n => document.dispatchEvent(new CustomEvent("sl:trocarNivel", { detail: n }));
 
@@ -24,7 +24,9 @@ const PORTAIS = [
   ["#/comparador", "⚖️", "Comparador", "Métodos lado a lado", "roxo"],
   ["#/vidrarias", "🧫", "Vidrarias 3D · RA · RV", "O acervo do LABQUIM", "ciano"],
   ["#/quiz", "❓", "Quiz", "Lista 5 e questões autorais", "amarelo"],
-  ["#/painel", "📊", "Painel", "Progresso, medalhas e recomendações", "cinza"]
+  ["#/painel", "📊", "Painel", "Progresso, medalhas e recomendações", "cinza"],
+  ["#/turmas", "👩‍🏫", "Turmas", "Tarefas do professor e progresso da turma", "verde"],
+  ["#/aovivo", "📡", "Ao vivo", "Aula em tempo real com perguntas e cenas 3D", "vermelho"]
 ];
 const OLA = ["Olá! Eu sou o Erlen. Dentro de mim tem água e óleo: duas fases, dois componentes!", "Bem-vindo ao laboratório! Vamos separar umas misturas hoje?", "Oi! Sabia que a água do mar vira água doce por destilação?"];
 

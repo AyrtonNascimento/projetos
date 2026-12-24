@@ -5,7 +5,7 @@ import { FICHAS } from "./fichas.js";
 import { painel3D, nomeLab, ACERVO } from "./lab3d.js?v=2";
 import { classificar } from "./motor.js";
 import { criarVisor } from "./desenho.js?v=3";
-import { cena3D, temCena } from "./processo3d.js?v=2";
+import { cena3D, temCena } from "./processo3d.js?v=3";
 import { DIA } from "./curiosidades.js?v=1";
 
 export const PESOS_EXP = { hipotese: 10, propriedade: 10, materiais: 10, seguranca: 10, montagem: 15, execucao: 20, resultados: 10, erros: 10, aplicacao: 5 };

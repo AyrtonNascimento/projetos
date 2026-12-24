@@ -7,6 +7,8 @@ const BOAS = ["Isso! Fase separada com sucesso.", "Certo! Você leu bem as propr
 const QUASE = ["Quase. Leia o porquê: ele mostra o caminho.", "Essa engana muita gente. Tente de novo.", "Tudo bem errar aqui: é laboratório virtual!", "Hmm, olhe de novo as fases e os componentes."];
 const sorteia = l => l[Math.floor(Math.random() * l.length)];
 export const FALAS = {
+  turmas: "Entre na turma com o código do professor. As tarefas feitas ganham um ✅ sozinhas!",
+  aovivo: "Aula ao vivo! Responda no seu tempo. Se precisar, o botão Sair fica sempre aqui em cima.",
   aprender: "Comece pela matéria: tudo o que tem massa e ocupa espaço.",
   materia: "Toque nas imagens: elas giram em 3D. Até o ar do balão é matéria!",
   substancias: "Água pura tem uma substância. Água com sal, duas. E eu tenho água e óleo!",
