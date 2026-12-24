@@ -3,7 +3,7 @@ import { $, $$, esc, embaralhar, fmt, P, salvar, pontuar, registrar, aviso, ques
 import { classificar } from "./motor.js";
 import { SUBST } from "./materiais.js";
 import { METODOS, PROPRIEDADES } from "./metodos.js";
-import { FICHAS } from "./fichas.js?v=3";
+import { FICHAS } from "./fichas.js?v=4";
 import { EST } from "./comparador.js";
 import { nomeLab } from "./lab3d.js?v=3";
 import { criarVisor } from "./desenho.js?v=3";
