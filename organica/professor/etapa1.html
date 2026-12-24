@@ -1,0 +1,461 @@
+<!-- OrganiLab 3D · Caderno do Professor · Etapa 1. Aberto pela aba "🎓 Professor" do editar.html (professor-aba.js). -->
+<h2>🧬 Etapa 1 · Como nasce uma molécula 3D</h2>
+<p style="font-weight:700;color:var(--pf-mut)">De uma “receita” de uma linha (o SMILES) até a molécula que gira na tela: como o OrganiLab descobre os átomos, completa os hidrogênios, confere a química e escolhe a forma 3D de menor energia.</p>
+<nav class="pf-sum" aria-label="Partes desta etapa"></nav>
+
+<h3 id="e1-abertura">1. Para começar</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>🎯 Ao final você vai saber</b><ul>
+    <li>ler uma receita <b>SMILES</b> simples e dizer quais átomos e ligações ela descreve;</li>
+    <li>explicar como o programa completa os <b>hidrogênios</b> pela valência e calcula a fórmula e a massa molar;</li>
+    <li>dizer como uma lista de átomos com posições vira <b>esferas e varetas</b>, inclusive a ligação dupla;</li>
+    <li>explicar por que o programa tenta <b>várias formas</b> 3D e fica com a de <b>menor energia</b>.</li></ul></div>
+  <div class="pf-box"><b>⏱️ Tempo</b><p>Uns <b>50 minutos</b> para estudar sozinho.</p><p>Na formação, use o roteiro de <b>2 horas</b> do item 8.</p></div>
+  <div class="pf-box"><b>🧰 Você vai precisar</b><ul>
+    <li>um computador com navegador atualizado (Chrome, Edge ou Firefox);</li>
+    <li>nenhum programa instalado e nenhum conhecimento de programação;</li>
+    <li>opcional: um kit de modelos moleculares (ou massinha e palitos) para comparar.</li></ul></div>
+</div>
+<div class="pf-alerta"><b>Como este caderno funciona.</b> Cada etapa explica uma parte do OrganiLab com exemplos que rodam aqui mesmo: leia o código, toque em <b>▶ Rodar</b>, mude um número e rode de novo. Se algo quebrar, <b>Voltar ao código original</b> desfaz tudo. Os exemplos são versões curtas do código de verdade, com os mesmos nomes e os mesmos valores.</div>
+
+<h3 id="e1-ideia">2. A ideia central: uma receita, uma conferência e muitas tentativas</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>📝 A receita (SMILES)</b><p>Cada molécula do OrganiLab começa como uma linha de texto: o etanol é <code>CCO</code>, a acetona é <code>CC(=O)C</code>. Letras são átomos, <code>=</code> é ligação dupla e os parênteses abrem um galho. Os hidrogênios não são escritos: o programa os deduz pela <b>valência</b> (C faz 4 ligações, N faz 3, O faz 2).</p></div>
+  <div class="pf-box"><b>✅ A conferência</b><p>Antes de publicar, um programa (<code>scripts/gerar-dados.mjs</code>) confere cada uma das 55 moléculas: as valências fecham? O nome IUPAC da ficha bate com o que o motor de nomes calcula? A fórmula do 3D é igual à do 2D? Cada ligação mede entre 0,9 e 2,15 Å? Se algo falhar, ele para e diz qual molécula está errada.</p></div>
+  <div class="pf-box"><b>🎲 Muitas tentativas</b><p>Uma molécula pode se torcer de vários jeitos. A biblioteca OpenChemLib sorteia <b>24 formas</b> diferentes, ajusta cada uma com um campo de força (MMFF94, uma “física de molas” entre os átomos) e o OrganiLab fica com a de <b>menor energia</b>, a mais estável. É ela que você vê girar.</p></div>
+</div>
+<figure class="pf-fig">
+  <svg viewBox="0 0 760 250" role="img" aria-label="Quatro etapas da esquerda para a direita. 1: a receita CC(=O)C num cartão. 2: a lista de átomos C, C, O, C com as ligações e os hidrogênios completados, e a fórmula C3H6O. 3: três tentativas de forma 3D com a energia de cada uma; a de menor energia ganha um selo. 4: a acetona em esferas e varetas, com a dupla C=O em duas varetas paralelas.">
+    <text x="20" y="24" font-size="14" font-weight="900" fill="#14213D">Da receita à molécula na tela (acetona)</text>
+    <rect x="20" y="70" width="130" height="80" rx="12" fill="#fff7e0" stroke="#e0a400" stroke-width="2"/>
+    <text x="32" y="92" font-size="11" font-weight="900" fill="#8a5a00">1. Receita</text>
+    <text x="32" y="126" font-size="17" font-weight="900" fill="#14213D" font-family="monospace">CC(=O)C</text>
+    <path d="M150 110 H182" stroke="#14213D" stroke-width="2.5"/><path d="M176 104 l8 6 l-8 6 z" fill="#14213D"/>
+    <rect x="186" y="50" width="170" height="120" rx="12" fill="#fff" stroke="#9aa6c2" stroke-width="2"/>
+    <text x="198" y="72" font-size="11" font-weight="900" fill="#14213D">2. Átomos e conferência</text>
+    <text x="198" y="94" font-size="10.5" font-weight="800" fill="#5f6b7a">C1 ─ C2 ═ O3, C2 ─ C4</text>
+    <text x="198" y="112" font-size="10.5" font-weight="800" fill="#5f6b7a">H: C1 3 · C2 0 · O3 0 · C4 3</text>
+    <text x="198" y="130" font-size="10.5" font-weight="800" fill="#0b6b4f">✓ valências fecham</text>
+    <text x="198" y="155" font-size="15" font-weight="900" fill="#14213D">C₃H₆O · 58,08 g/mol</text>
+    <path d="M356 110 H388" stroke="#14213D" stroke-width="2.5"/><path d="M382 104 l8 6 l-8 6 z" fill="#14213D"/>
+    <rect x="392" y="50" width="170" height="120" rx="12" fill="#eef3fb" stroke="#257de0" stroke-width="2"/>
+    <text x="404" y="72" font-size="11" font-weight="900" fill="#1d4f91">3. 24 tentativas</text>
+    <text x="404" y="96" font-size="10.5" font-weight="800" fill="#14213D">forma 1 · 12,4</text>
+    <text x="404" y="116" font-size="10.5" font-weight="800" fill="#14213D">forma 2 · 9,8</text>
+    <text x="404" y="136" font-size="10.5" font-weight="900" fill="#0b6b4f">forma 7 · 8,1 ✓ menor</text>
+    <text x="404" y="158" font-size="10" font-weight="800" fill="#5f6b7a">energia (MMFF94)</text>
+    <path d="M562 110 H594" stroke="#14213D" stroke-width="2.5"/><path d="M588 104 l8 6 l-8 6 z" fill="#14213D"/>
+    <g class="sobe">
+      <line x1="630" y1="130" x2="670" y2="108" stroke="#3c444b" stroke-width="6"/>
+      <line x1="670" y1="108" x2="710" y2="130" stroke="#3c444b" stroke-width="6"/>
+      <line x1="665" y1="106" x2="665" y2="70" stroke="#3c444b" stroke-width="4"/><line x1="675" y1="106" x2="675" y2="70" stroke="#d93a33" stroke-width="4"/>
+      <circle cx="630" cy="130" r="13" fill="#3c444b"/><circle cx="710" cy="130" r="13" fill="#3c444b"/><circle cx="670" cy="108" r="13" fill="#3c444b"/>
+      <circle cx="670" cy="64" r="12" fill="#d93a33"/>
+    </g>
+    <text x="604" y="172" font-size="11" font-weight="900" fill="#14213D">4. Na tela</text>
+    <text x="604" y="190" font-size="10" font-weight="800" fill="#5f6b7a">C═O: duas varetas</text>
+    <text x="20" y="225" font-size="11" font-weight="800" fill="#5f6b7a">Os passos 1 a 3 acontecem uma vez, no computador de quem programa, e o resultado vai para dados/moleculas.json. O celular só faz o passo 4.</text>
+  </svg>
+  <figcaption>Figura 1. A acetona vem de uma linha de texto. O programa descobre os átomos, completa os hidrogênios e confere a química; depois sorteia formas 3D e guarda a de menor energia. O celular do estudante recebe a molécula pronta.</figcaption>
+</figure>
+<div class="pf-fala">O trabalho pesado (calcular as formas 3D) é feito uma vez só, antes de publicar. Assim, mesmo um celular simples abre as 55 moléculas na hora.</div>
+
+<h3 id="e1-mao">3. Mão na massa</h3>
+<p>Para cada exemplo: <b>leia</b> o código (os comentários explicam cada parte), toque em <b>▶ Rodar</b>, <b>mude algo</b> e rode de novo.</p>
+
+<div class="pf-passo">
+  <h4><span>1</span>Ler a receita: átomos, ligações, hidrogênios e fórmula</h4>
+  <p>A função <code>lerSmiles</code> percorre a receita letra por letra. Cada letra vira um átomo ligado ao anterior; <code>=</code> faz a próxima ligação ser dupla; <code>(</code> guarda o átomo atual para o galho voltar a ele no <code>)</code>. Depois, <code>completar</code> soma as ligações de cada átomo e põe os hidrogênios que faltam para fechar a valência (a tabela <code>VALENCIA</code>, a mesma de <code>js/estrutura.js</code>). Por fim, <code>formula</code> conta tudo na ordem de Hill (C, H e os outros) e calcula a massa molar.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: o campo da receita, os exemplos e o resultado ---
+document.body.style.cssText = "margin:0;padding:8px 10px;font:600 13.5px/1.45 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+const topo = document.createElement("div"), saida = document.createElement("div");
+document.body.append(topo, saida);
+
+// ================= A QUÍMICA QUE O PROGRAMA PRECISA SABER =================
+const VALENCIA = { C: 4, N: 3, O: 2, S: 2 };            // quantas ligações cada átomo faz (como em js/estrutura.js)
+const MASSA = { H: 1.008, C: 12.011, N: 14.007, O: 15.999, S: 32.06 };
+const SUB = "₀₁₂₃₄₅₆₇₈₉", sub = n =&gt; n === 1 ? "" : String(n).replace(/\d/g, d =&gt; SUB[d]);
+
+// ================= LER A RECEITA (um SMILES simples, sem anéis) =================
+// "CCO" = C ligado a C ligado a O; "=" é ligação dupla; "( )" abre um galho.
+function lerSmiles(s) {
+  const atomos = [], ligacoes = [], pilha = [];
+  let anterior = null, ordem = 1;
+  for (const ch of s) {
+    if (ch === "(") { pilha.push(anterior); continue; }
+    if (ch === ")") { anterior = pilha.pop(); continue; }
+    if (ch === "=") { ordem = 2; continue; }
+    if (ch === "#") { ordem = 3; continue; }
+    const el = ch.toUpperCase();
+    if (!VALENCIA[el]) throw new Error(`não conheço o símbolo "${ch}"`);
+    atomos.push({ el });
+    const i = atomos.length - 1;
+    if (anterior !== null) ligacoes.push({ a: anterior, b: i, ordem });
+    anterior = i; ordem = 1;
+  }
+  return { atomos, ligacoes };
+}
+
+// ================= COMPLETAR COM HIDROGÊNIOS E CONFERIR =================
+// cada átomo ganha os H que faltam para completar a valência; se passar da valência, é erro de química
+function completar(m) {
+  const problemas = [];
+  m.atomos.forEach((a, i) =&gt; {
+    const soma = m.ligacoes.filter(l =&gt; l.a === i || l.b === i).reduce((s, l) =&gt; s + l.ordem, 0);
+    a.h = VALENCIA[a.el] - soma;
+    if (a.h &lt; 0) problemas.push(`o ${a.el} nº ${i + 1} faz ${soma} ligações, mas só pode fazer ${VALENCIA[a.el]}`);
+  });
+  return problemas;
+}
+function formula(m) {
+  const n = { C: 0, H: 0, N: 0, O: 0, S: 0 };
+  m.atomos.forEach(a =&gt; { n[a.el]++; n.H += Math.max(0, a.h); });
+  const ordem = ["C", "H", "N", "O", "S"].filter(e =&gt; n[e]);       // ordem de Hill: C, H e os outros
+  return { texto: ordem.map(e =&gt; e + sub(n[e])).join(""), massa: ordem.reduce((s, e) =&gt; s + MASSA[e] * n[e], 0) };
+}
+
+// ================= A PÁGINA =================
+const EXEMPLOS = { "etanol": "CCO", "acetona": "CC(=O)C", "ácido acético": "CC(=O)O", "metilamina": "CN", "eteno": "C=C", "erro proposital": "CC(=O)(C)C" };
+const est = "font:inherit;padding:3px 9px;border-radius:999px;border:2px solid #0b6b4f;background:#fff;color:#0b6b4f;cursor:pointer;margin:2px";
+topo.innerHTML = `&lt;label&gt;Receita (SMILES): &lt;input id="sm" value="CCO" style="font:600 15px ui-monospace,monospace;width:9em;padding:3px"&gt;&lt;/label&gt;
+  &lt;button id="ler" style="${est}"&gt;🔍 Ler&lt;/button&gt;&lt;div&gt;${Object.entries(EXEMPLOS).map(([n, s]) =&gt; `&lt;button data-s="${s}" style="${est}"&gt;${n}&lt;/button&gt;`).join("")}&lt;/div&gt;`;
+const NOME = { C: "carbono", N: "nitrogênio", O: "oxigênio", S: "enxofre" };
+function mostrar() {
+  const s = document.getElementById("sm").value.trim();
+  let m; try { m = lerSmiles(s); } catch (e) { saida.innerHTML = `&lt;p style="color:#b42318"&gt;⚠️ ${e.message}&lt;/p&gt;`; return; }
+  const prob = completar(m), f = formula(m);
+  const linhas = m.atomos.map((a, i) =&gt; `&lt;tr&gt;&lt;td&gt;${i + 1}&lt;/td&gt;&lt;td&gt;&lt;b&gt;${a.el}&lt;/b&gt; (${NOME[a.el]})&lt;/td&gt;&lt;td&gt;${m.ligacoes.filter(l =&gt; l.a === i || l.b === i).map(l =&gt; (l.ordem === 2 ? "═" : l.ordem === 3 ? "≡" : "─") + " " + ((l.a === i ? l.b : l.a) + 1)).join(", ") || "—"}&lt;/td&gt;&lt;td&gt;${Math.max(0, a.h)}&lt;/td&gt;&lt;/tr&gt;`).join("");
+  saida.innerHTML = `&lt;table style="border-collapse:collapse;background:#fff;margin:6px 0;font-size:12.5px"&gt;
+    &lt;tr&gt;&lt;th style="padding:2px 6px"&gt;nº&lt;/th&gt;&lt;th style="padding:2px 6px"&gt;átomo&lt;/th&gt;&lt;th style="padding:2px 6px"&gt;ligado a&lt;/th&gt;&lt;th style="padding:2px 6px"&gt;H que completam&lt;/th&gt;&lt;/tr&gt;${linhas}&lt;/table&gt;
+    ${prob.length ? `&lt;p style="color:#b42318"&gt;⛔ ${prob.join("; ")}. Esta receita não vira molécula.&lt;/p&gt;`
+      : `&lt;p&gt;✅ Fórmula molecular: &lt;b style="font-size:17px"&gt;${f.texto}&lt;/b&gt; · massa molar ≈ &lt;b&gt;${f.massa.toFixed(2).replace(".", ",")} g/mol&lt;/b&gt;&lt;/p&gt;`}`;
+}
+topo.onclick = e =&gt; { if (e.target.dataset.s) { document.getElementById("sm").value = e.target.dataset.s; mostrar(); } };
+document.getElementById("ler").onclick = mostrar;
+mostrar();
+</pre></div>
+  <p><b>👀 O que observar:</b> toque nos exemplos. No etanol, o C1 ganha 3 H, o C2 ganha 2 e o O ganha 1: C₂H₆O. Na acetona, o carbono do meio não ganha nenhum H, porque já faz 4 ligações (duas simples e uma dupla). O “erro proposital” põe 5 ligações num carbono, e o programa recusa a receita.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Escreva a receita do propan-1-ol e a do propan-2-ol. As fórmulas são iguais? E as tabelas?</li>
+      <li>Escreva <code>C#N</code> e depois <code>CC#N</code>. Que moléculas são essas?</li>
+      <li>Mude a valência do O de 2 para 3 na tabela e leia <code>CCO</code> de novo. O que muda? Por que isso seria um erro de química?</li>
+      <li>O programa real usa a biblioteca OpenChemLib para ler o SMILES, e não um leitor feito à mão como este. Por quê?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) <code>CCCO</code> e <code>CC(O)C</code>: as duas dão C₃H₈O (60,10 g/mol), mas na tabela o O está ligado a um carbono da ponta ou ao do meio. São isômeros: mesma fórmula, estruturas diferentes. (2) <code>C#N</code> é o cianeto de hidrogênio (HCN) e <code>CC#N</code> é a acetonitrila (C₂H₃N), uma das moléculas do OrganiLab. (3) O oxigênio passa a ganhar 2 H, e o etanol viraria C₂H₇O, uma fórmula que não existe como molécula neutra. A tabela de valências é química pura: se ela errar, tudo o que vem depois erra junto. (4) O SMILES completo tem anéis (<code>c1ccccc1</code>), cargas, aromaticidade e estereoquímica; um leitor caseiro erraria nesses casos. A OpenChemLib é uma biblioteca aberta, testada por químicos, que também calcula o 2D, o 3D e o código de cada estrutura (<code>idcode</code>).</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>2</span>Dos dados à tela: esferas, varetas e a ligação dupla</h4>
+  <p>Agora as moléculas de verdade, copiadas de <code>dados/moleculas.json</code>: cada átomo com o elemento e a posição em ångström (1 Å = um décimo de bilionésimo de metro), cada ligação com os dois átomos e a ordem. As cores e os raios são os do <code>js/visor.js</code>. Para a ligação dupla, o código calcula uma direção <b>perpendicular</b> à ligação (o <code>lado</code>) e desenha duas varetas afastadas para os dois lados. Embaixo, a mesma conferência do gerador: toda ligação entre 0,9 e 2,15 Å.</p>
+  <div class="pf-play"><pre class="pf-cod">import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+// --- o palco: cena, câmera, desenhista, luz e o girar com o dedo ---
+const cena = new THREE.Scene();
+cena.background = new THREE.Color("#eef3f0");
+const camera = new THREE.PerspectiveCamera(40, innerWidth / innerHeight, 0.1, 100);
+camera.position.set(0, 0, 9);
+const desenhista = new THREE.WebGLRenderer({ antialias: true });
+desenhista.setSize(innerWidth, innerHeight);
+document.body.style.margin = "0";
+document.body.appendChild(desenhista.domElement);
+cena.add(new THREE.HemisphereLight("#ffffff", "#667788", 1.6));
+const sol = new THREE.DirectionalLight("#ffffff", 2); sol.position.set(4, 6, 8); cena.add(sol);
+const controle = new OrbitControls(camera, desenhista.domElement);
+controle.autoRotate = true;
+
+// === OS DADOS, copiados de dados/moleculas.json (posições em Å; ligação: [átomo a, átomo b, ordem]) ===
+const MOLS = {"etanol":{"nome":"Etanol","formula":"C₂H₆O","at":[["C",-1.02,-0.13,0],["C",0.42,0.33,0],["O",1.28,-0.8,0],["H",-1.7,0.72,0],["H",-1.22,-0.75,-0.88],["H",-1.22,-0.75,0.88],["H",0.64,0.93,-0.89],["H",0.64,0.93,0.89],["H",2.19,-0.47,0]],"lig":[[0,1,1],[1,2,1],[0,3,1],[0,4,1],[0,5,1],[1,6,1],[1,7,1],[2,8,1]]},"acetona":{"nome":"Acetona","formula":"C₃H₆O","at":[["C",-1.28,0.17,0],["C",0,-0.62,0],["O",0,-1.85,0],["C",1.28,0.17,0],["H",-1.33,0.79,-0.9],["H",-1.33,0.79,0.9],["H",-2.14,-0.51,0],["H",1.33,0.79,-0.9],["H",1.33,0.79,0.9],["H",2.14,-0.51,0]],"lig":[[0,1,1],[1,2,2],[1,3,1],[0,4,1],[0,5,1],[0,6,1],[3,7,1],[3,8,1],[3,9,1]]},"acido-acetico":{"nome":"Ácido acético","formula":"C₂H₄O₂","at":[["C",-0.96,0.08,0],["C",0.48,-0.3,0],["O",0.93,-1.43,0],["O",1.3,0.77,0],["H",-1.57,-0.82,0],["H",-1.19,0.66,-0.9],["H",-1.19,0.66,0.9],["H",2.2,0.38,0]],"lig":[[0,1,1],[1,2,2],[1,3,1],[0,4,1],[0,5,1],[0,6,1],[3,7,1]]}};
+
+// === AS TABELAS DO VISOR (os mesmos valores de js/visor.js) ===
+const COR = { C: 0x3c444b, H: 0xe9edf0, O: 0xd93a33, N: 0x3566dd, S: 0xe3b015 };
+const RAIO = { H: 0.24, C: 0.38, N: 0.37, O: 0.36, S: 0.46 };       // esferas e varetas
+const VDW = { H: 1.2, C: 1.7, N: 1.55, O: 1.52, S: 1.8 };           // espacial: o "tamanho" do átomo
+const material = el =&gt; new THREE.MeshStandardMaterial({ color: COR[el], roughness: 0.45 });
+
+// uma vareta (cilindro) de a até b
+function vareta(a, b, r, mat) {
+  const d = new THREE.Vector3().subVectors(b, a), c = new THREE.Mesh(new THREE.CylinderGeometry(r, r, d.length(), 16), mat);
+  c.position.copy(a).addScaledVector(d, 0.5);
+  c.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize());
+  return c;
+}
+
+let grupo = null;
+function desenhar(id, estilo) {
+  if (grupo) cena.remove(grupo);
+  grupo = new THREE.Group(); cena.add(grupo);
+  const m = MOLS[id], P = m.at.map(a =&gt; new THREE.Vector3(a[1], a[2], a[3]));
+  const raio = el =&gt; estilo === "espaco" ? VDW[el] : estilo === "palitos" ? 0.17 : RAIO[el];
+  m.at.forEach((a, i) =&gt; {
+    const bola = new THREE.Mesh(new THREE.SphereGeometry(raio(a[0]), 32, 22), material(a[0]));
+    bola.position.copy(P[i]); grupo.add(bola);
+  });
+  if (estilo === "espaco") return conferir(m, P);            // no espacial as esferas se tocam: sem varetas
+  const r = estilo === "palitos" ? 0.17 : 0.1;
+  for (const [a, b, ordem] of m.lig) {
+    const A = P[a], B = P[b], eixo = B.clone().sub(A).normalize(), meio = A.clone().add(B).multiplyScalar(0.5);
+    // "lado": uma direção perpendicular à ligação, no plano de um vizinho, para afastar as duas varetas da dupla
+    const viz = m.lig.find(l =&gt; (l[0] === a &amp;&amp; l[1] !== b) || (l[1] === a &amp;&amp; l[0] !== b));
+    const outro = viz ? (viz[0] === a ? viz[1] : viz[0]) : null;
+    const lado = (outro !== null ? P[outro].clone().sub(A) : new THREE.Vector3(0, 1, 0));
+    lado.addScaledVector(eixo, -lado.dot(eixo)).normalize();
+    // cada metade da vareta com a cor do seu átomo
+    const barra = (d, rr) =&gt; {
+      const p = [A, meio, B].map(q =&gt; q.clone().addScaledVector(lado, d));
+      grupo.add(vareta(p[0], p[1], rr, material(m.at[a][0])), vareta(p[1], p[2], rr, material(m.at[b][0])));
+    };
+    if (ordem === 2) { barra(-0.12, estilo === "palitos" ? 0.095 : 0.075); barra(0.12, estilo === "palitos" ? 0.095 : 0.075); }
+    else barra(0, r);
+  }
+  conferir(m, P);
+}
+
+// a mesma conferência do scripts/gerar-dados.mjs: toda ligação entre 0,9 e 2,15 Å
+const info = document.createElement("div");
+info.style.cssText = "position:fixed;left:8px;bottom:8px;right:8px;background:#fffd;border-radius:10px;padding:6px 8px;font:600 12px/1.4 system-ui;max-height:38%;overflow:auto";
+document.body.appendChild(info);
+function conferir(m, P) {
+  const L = m.lig.map(([a, b, o]) =&gt; ({ txt: m.at[a][0] + (o === 2 ? "═" : "─") + m.at[b][0], d: P[a].distanceTo(P[b]) }));
+  const ruins = L.filter(x =&gt; x.d &lt; 0.9 || x.d &gt; 2.15);
+  const tipos = {}; L.forEach(x =&gt; (tipos[x.txt] ||= []).push(x.d));
+  info.innerHTML = "&lt;b&gt;" + m.nome + " (" + m.formula + ")&lt;/b&gt; · " + m.at.length + " átomos, " + m.lig.length + " ligações&lt;br&gt;" +
+    Object.entries(tipos).map(([t, ds]) =&gt; t + ": " + (ds.reduce((s, x) =&gt; s + x, 0) / ds.length).toFixed(2).replace(".", ",") + " Å").join(" · ") +
+    "&lt;br&gt;" + (ruins.length ? "⛔ " + ruins.length + " ligação(ões) fora de 0,9–2,15 Å" : "✅ todas as ligações entre 0,9 e 2,15 Å");
+}
+
+// === os botões ===
+const barra = document.createElement("div");
+barra.style.cssText = "position:fixed;top:6px;left:6px;right:6px;display:flex;flex-wrap:wrap;gap:4px";
+const est = "font:600 12px system-ui;padding:4px 8px;border-radius:999px;border:2px solid #0b6b4f;background:#fff;color:#0b6b4f";
+let id = "etanol", estilo = "bolas";
+barra.innerHTML = Object.keys(MOLS).map(k =&gt; '&lt;button data-m="' + k + '" style="' + est + '"&gt;' + MOLS[k].nome + '&lt;/button&gt;').join("") +
+  '&lt;select id="es" style="' + est + '"&gt;&lt;option value="bolas"&gt;Esferas e varetas&lt;/option&gt;&lt;option value="palitos"&gt;Bastões&lt;/option&gt;&lt;option value="espaco"&gt;Espacial&lt;/option&gt;&lt;/select&gt;';
+document.body.appendChild(barra);
+barra.onclick = e =&gt; { if (e.target.dataset.m) { id = e.target.dataset.m; desenhar(id, estilo); } };
+document.getElementById("es").onchange = e =&gt; { estilo = e.target.value; desenhar(id, estilo); };
+desenhar(id, estilo);
+
+desenhista.setAnimationLoop(() =&gt; { controle.update(); desenhista.render(cena, camera); });
+addEventListener("resize", () =&gt; { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); desenhista.setSize(innerWidth, innerHeight); });
+</pre></div>
+  <p><b>👀 O que observar:</b> na acetona e no ácido acético, a C═O aparece em duas varetas, metade cinza (carbono) e metade vermelha (oxigênio). No quadro de baixo, a C═O (cerca de 1,23 Å) é mais curta que a C─O (cerca de 1,36 a 1,43 Å), que é mais curta que a C─C (cerca de 1,5 Å): a dupla “puxa” os átomos para mais perto. Troque para <b>Espacial</b>: as esferas ficam do tamanho de van der Waals e se encostam, mostrando o espaço que a molécula ocupa.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Mude <code>barra(-0.12, …)</code> e <code>barra(0.12, …)</code> para <code>±0.3</code>. Como fica a dupla? Por que o OrganiLab usa 0,12?</li>
+      <li>Por que o “lado” é calculado no plano de um átomo vizinho, e não sempre “para cima”?</li>
+      <li>No ácido acético, as duas ligações entre C e O têm comprimentos diferentes. Qual é qual, e o que isso diz sobre o grupo carboxila?</li>
+      <li>Desenhe a ligação tripla: acrescente um caso <code>ordem === 3</code> com três varetas (em <code>-0.19</code>, <code>0</code> e <code>0.19</code>). Por que nenhuma molécula deste exemplo a usa?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) As varetas saem de dentro das esferas e parecem duas ligações separadas. Com 0,12 Å elas ficam dentro do diâmetro do átomo e se leem como “uma ligação dupla”. (2) Para as duas varetas ficarem no plano dos átomos vizinhos, como nos livros: na acetona, a dupla fica no plano C─C─C. “Para cima” fixo faria a dupla aparecer de lado em algumas posições e sumir atrás de si mesma em outras. (3) A C═O é a mais curta (≈1,23 Å) e a C─OH a mais longa (≈1,36 Å). A carboxila tem uma ligação dupla e uma simples, e é isso que a torna diferente do álcool e da cetona. (4) Nenhuma das três tem tripla; ela aparece, por exemplo, na acetonitrila (C≡N), que está no catálogo do OrganiLab. O <code>js/visor.js</code> real tem os três casos, além da ligação “meio-dupla” dos anéis aromáticos, desenhada com uma vareta tracejada.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>3</span>Muitas tentativas, fica a de menor energia: o butano</h4>
+  <p>O butano pode girar em torno da ligação do meio. Em cima, a curva de <b>energia</b> conforme o ângulo de giro (φ): há um vale fundo em 180° (forma <b>anti</b>, carbonos das pontas bem afastados) e dois vales rasos perto de ±60° (forma <b>gauche</b>). Cada tentativa começa num ângulo sorteado (○) e <code>minimizar</code> desce a ladeira até parar num vale (●). No fim, <code>procurar</code> guarda a de menor energia (● vermelho), e o 3D gira até ela. É o que <code>gerar3D</code> (<code>js/quim3d.js</code>) faz em três dimensões, com 24 tentativas.</p>
+  <div class="pf-play"><pre class="pf-cod">import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+// --- o palco (metade de baixo da tela) e o gráfico de energia (metade de cima) ---
+document.body.style.cssText = "margin:0;font:600 12px/1.35 system-ui,sans-serif;color:#1b2126;background:#eef3f0";
+const topo = document.createElement("div"), graf = document.createElement("canvas");
+topo.style.cssText = "padding:4px 6px";
+document.body.append(topo, graf);
+const altG = 84; graf.width = innerWidth * 2; graf.height = altG * 2; graf.style.cssText = `width:100%;height:${altG}px;display:block`;
+const cena = new THREE.Scene(); cena.background = new THREE.Color("#eef3f0");
+const alt3 = () =&gt; Math.max(140, innerHeight - altG - topo.offsetHeight);
+const camera = new THREE.PerspectiveCamera(40, innerWidth / 200, 0.1, 100); camera.position.set(0.8, 1.2, 9);
+const desenhista = new THREE.WebGLRenderer({ antialias: true }); document.body.appendChild(desenhista.domElement);
+cena.add(new THREE.HemisphereLight("#ffffff", "#667788", 1.6));
+const sol = new THREE.DirectionalLight("#ffffff", 2); sol.position.set(4, 6, 8); cena.add(sol);
+const controle = new OrbitControls(camera, desenhista.domElement); controle.target.set(0.76, 0.5, 0);
+
+// ================= A ENERGIA DO BUTANO conforme o giro da ligação do meio (φ, em graus) =================
+// valores aproximados em kJ/mol: anti (180°) = 0, gauche (±60°) ≈ 3,8, eclipsada (120°) ≈ 16, sin (0°) ≈ 19
+const rad = g =&gt; g * Math.PI / 180;
+const energia = phi =&gt; 2.27 * (1 + Math.cos(rad(phi))) + 0.27 * (1 - Math.cos(rad(2 * phi))) + 7.23 * (1 + Math.cos(rad(3 * phi)));
+
+// "minimizar": a partir do ângulo de partida, descer a ladeira da energia até parar num vale (como o MMFF94 faz em 3D)
+function minimizar(phi) {
+  for (let i = 0; i &lt; 400; i++) {
+    const inclinacao = (energia(phi + 0.5) - energia(phi - 0.5)) / 1;
+    phi -= 2 * inclinacao;                       // anda para o lado em que a energia diminui
+  }
+  return ((phi % 360) + 540) % 360 - 180;        // volta para a faixa de −180° a 180°
+}
+// sorteio que se repete com a mesma semente (como OCL.ConformerGenerator(semente))
+function sorteador(semente) {
+  let s = semente &gt;&gt;&gt; 0;
+  return () =&gt; { s = (s + 0x6d2b79f5) &gt;&gt;&gt; 0; let t = Math.imul(s ^ (s &gt;&gt;&gt; 15), 1 | s); t ^= t + Math.imul(t ^ (t &gt;&gt;&gt; 7), 61 | t); return ((t ^ (t &gt;&gt;&gt; 14)) &gt;&gt;&gt; 0) / 4294967296; };
+}
+
+// ================= O QUE O PROGRAMA FAZ: várias tentativas, fica a de MENOR energia =================
+let tentativas = [], melhor = null;
+function procurar(n, semente) {
+  const sorte = sorteador(semente);
+  tentativas = [];
+  for (let s = 0; s &lt; n; s++) {
+    const inicio = sorte() * 360 - 180, fim = minimizar(inicio);
+    tentativas.push({ inicio, fim, e: energia(fim) });
+  }
+  melhor = tentativas.reduce((a, b) =&gt; (b.e &lt; a.e - 1e-3 ? b : a));
+  desenharGrafico(); animar(melhor.inicio, melhor.fim);
+  document.getElementById("phi").value = Math.round(melhor.fim);   // a barra acompanha a forma escolhida
+  const nome = Math.abs(Math.abs(melhor.fim) - 180) &lt; 10 ? "anti" : "gauche";
+  document.getElementById("res").innerHTML = `Melhor de ${n}: φ = &lt;b&gt;${melhor.fim.toFixed(0)}°&lt;/b&gt; (${nome}), energia ${melhor.e.toFixed(1).replace(".", ",")} kJ/mol`;
+}
+
+// ================= O BUTANO EM 3D (só os 4 carbonos, para enxergar o giro) =================
+const mat = new THREE.MeshStandardMaterial({ color: 0x3c444b, roughness: 0.45 });
+const bolas = [0, 1, 2, 3].map(() =&gt; { const b = new THREE.Mesh(new THREE.SphereGeometry(0.38, 32, 22), mat); cena.add(b); return b; });
+const varetas = [0, 1, 2].map(() =&gt; { const c = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 1, 16), mat); cena.add(c); return c; });
+function posicoes(phi) {   // C–C = 1,53 Å e ângulo de 109,5°; φ = 0 põe C1 e C4 do mesmo lado
+  const L = 1.53, a = rad(109.5);
+  return [
+    new THREE.Vector3(L * Math.cos(a), L * Math.sin(a), 0), new THREE.Vector3(0, 0, 0), new THREE.Vector3(L, 0, 0),
+    new THREE.Vector3(L - L * Math.cos(a), L * Math.sin(a) * Math.cos(rad(phi)), L * Math.sin(a) * Math.sin(rad(phi))),
+  ];
+}
+function pose(phi) {
+  const P = posicoes(phi);
+  P.forEach((p, i) =&gt; bolas[i].position.copy(p));
+  varetas.forEach((v, i) =&gt; { const d = P[i + 1].clone().sub(P[i]); v.position.copy(P[i]).addScaledVector(d, 0.5); v.scale.set(1, d.length(), 1); v.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()); });
+  atual = phi; desenharGrafico();
+}
+let atual = 180, anim = null;
+function animar(de, ate) { const t0 = performance.now(); anim = t =&gt; { const k = Math.min(1, (t - t0) / 1200); pose(de + (ate - de) * (1 - (1 - k) ** 3)); if (k === 1) anim = null; }; }
+
+// ================= O GRÁFICO: a curva de energia, as partidas (○) e onde cada tentativa parou (●) =================
+function desenharGrafico() {
+  const g = graf.getContext("2d"), W = graf.width, H = graf.height, x = p =&gt; (p + 180) / 360 * (W - 110) + 50, y = e =&gt; H - 30 - e / 20 * (H - 44);
+  g.clearRect(0, 0, W, H); g.fillStyle = "#fff"; g.fillRect(0, 0, W, H);
+  g.strokeStyle = "#0b6b4f"; g.lineWidth = 4; g.beginPath();
+  for (let p = -180; p &lt;= 180; p += 2) g[p === -180 ? "moveTo" : "lineTo"](x(p), y(energia(p))); g.stroke();
+  g.fillStyle = "#5f6b7a"; g.font = "600 22px system-ui";
+  [-180, -60, 0, 60, 180].forEach(p =&gt; g.fillText(p + "°", x(p) - 22, H - 4));
+  g.fillText("energia", 4, 22);
+  for (const t of tentativas) {
+    g.strokeStyle = "#e0a400"; g.lineWidth = 3; g.beginPath(); g.arc(x(t.inicio), y(energia(t.inicio)), 7, 0, 7); g.stroke();
+    g.fillStyle = t === melhor ? "#d93a33" : "#e0a400"; g.beginPath(); g.arc(x(t.fim), y(t.e), t === melhor ? 11 : 7, 0, 7); g.fill();
+  }
+  g.strokeStyle = "#3566dd"; g.lineWidth = 2; g.setLineDash([6, 6]); g.beginPath(); g.moveTo(x(atual), 10); g.lineTo(x(atual), H - 30); g.stroke(); g.setLineDash([]);
+}
+
+// ================= OS CONTROLES =================
+topo.innerHTML = `Tentativas: &lt;input id="n" type="range" min="1" max="24" value="1" style="width:90px;vertical-align:middle"&gt; &lt;b id="nv"&gt;1&lt;/b&gt;
+  · semente &lt;input id="sem" type="number" value="1" style="width:3.2em"&gt; &lt;button id="ir"&gt;🔍 Procurar a forma&lt;/button&gt;&lt;br&gt;
+  Girar: &lt;input id="phi" type="range" min="-180" max="180" value="180" style="width:110px;vertical-align:middle"&gt; &lt;span id="res"&gt;&lt;/span&gt;`;
+const $ = id =&gt; document.getElementById(id);
+$("n").oninput = () =&gt; ($("nv").textContent = $("n").value);
+$("ir").onclick = () =&gt; procurar(+$("n").value, +$("sem").value);
+$("phi").oninput = () =&gt; { anim = null; pose(+$("phi").value); $("res").textContent = `φ = ${$("phi").value}°, energia ${energia(+$("phi").value).toFixed(1).replace(".", ",")} kJ/mol`; };
+function tamanho() { const h = alt3(); camera.aspect = innerWidth / h; camera.updateProjectionMatrix(); desenhista.setSize(innerWidth, h); }
+addEventListener("resize", tamanho); tamanho();
+pose(180); procurar(1, 1);
+desenhista.setAnimationLoop(t =&gt; { if (anim) anim(t); controle.update(); desenhista.render(cena, camera); });
+</pre></div>
+  <p><b>👀 O que observar:</b> com <b>1 tentativa</b> e semente 1, o programa para num vale raso (gauche, cerca de 61°): achou uma forma estável, mas não a melhor. Troque a semente algumas vezes e veja a resposta mudar. Agora ponha <b>24 tentativas</b>: a anti (180°) sai sempre. Use a barra “Girar” para passar pela forma eclipsada (0°), em que os carbonos das pontas ficam de frente um para o outro e a energia é a maior.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Com 1 tentativa, teste as sementes de 1 a 10. Em quantas sai anti? Com 3 tentativas, quantas?</li>
+      <li>Por que não basta uma tentativa bem caprichada?</li>
+      <li>Por que a mesma semente sempre dá o mesmo resultado? Isso é bom ou ruim?</li>
+      <li>As energias são aproximadas (anti 0, gauche ≈ 3,8, eclipsada ≈ 16 e sin ≈ 19 kJ/mol). Por que a gauche é mais alta que a anti?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Com 1 tentativa, mais ou menos um terço das sementes dá anti, porque o vale da anti ocupa cerca de um terço da volta. Com 3 tentativas, perto de dois terços; com 24, praticamente todas. (2) O método desce a ladeira a partir do ponto de partida e para no primeiro vale: ele não “enxerga” que existe um vale mais fundo do outro lado do morro. Partir de vários pontos é a forma simples de achar o melhor. (3) O sorteio é “de mentira”: uma conta que, a partir da semente, sempre gera a mesma sequência. Isso é bom: quem rodar o gerador de novo obtém exatamente as mesmas 55 moléculas, e os cartões de RA continuam batendo com a tela. (4) Na gauche, os dois CH₃ das pontas ficam mais próximos e as nuvens de elétrons se repelem (impedimento estérico). Na anti, eles ficam o mais longe possível.</p>
+  </details>
+</div>
+<div class="pf-ideia"><b>💡 Dados prontos, celular leve.</b> Gerar o 3D de 55 moléculas, com 24 tentativas e um campo de força cada, leva alguns segundos num computador; num celular simples seria lento. Por isso o OrganiLab faz esse trabalho antes de publicar e envia ao estudante só o resultado, em <code>dados/moleculas.json</code> (cerca de 100 KB). As 112 estruturas das unidades de estudo seguem o mesmo caminho, em <code>dados/estruturas.json</code>.</div>
+
+<h3 id="e1-plataforma">4. Onde isso está no OrganiLab</h3>
+<table class="pf-tab"><thead><tr><th>No código</th><th>Papel (comparação)</th><th>O que você viu aqui que está lá</th></tr></thead><tbody>
+  <tr><td><code>scripts/moleculas-spec.mjs</code></td><td>O livro de receitas</td><td>As 55 moléculas, cada uma com marcador do cartão de RA, nome, nome IUPAC, <b>SMILES</b>, nível, aplicações, pontos de fusão e de ebulição, solubilidade e usos. O número do marcador nunca muda, porque há cartões impressos (o seu Passo 1).</td></tr>
+  <tr><td><code>scripts/gerar-dados.mjs</code></td><td>A cozinha que confere</td><td>Lê cada SMILES com a OpenChemLib, confere valências, nome, fórmula do 3D e comprimento das ligações (0,9 a 2,15 Å), e grava <code>dados/moleculas.json</code>. Se algo falhar, para e lista os erros (os seus Passos 1 e 2).</td></tr>
+  <tr><td><code>gerar3D</code> em <code>js/quim3d.js</code></td><td>As 24 tentativas</td><td><code>OCL.ConformerGenerator(semente + s)</code> sorteia uma forma, <code>ForceFieldMMFF94</code> ajusta, e fica a de menor energia. Depois marca os anéis aromáticos (ligações de ordem 1,5) e alinha a molécula para ela aparecer de frente (o seu Passo 3).</td></tr>
+  <tr><td><code>VALENCIA</code>, <code>verificar</code>, <code>formula</code> e <code>massaMolar</code> em <code>js/estrutura.js</code></td><td>A régua da química</td><td>As mesmas valências e massas atômicas do seu Passo 1. Também servem ao construtor de moléculas (Etapa 4), que confere o que o estudante monta.</td></tr>
+  <tr><td><code>construirGrupo</code> em <code>js/visor.js</code></td><td>O escultor</td><td>Esferas, varetas com metade de cada cor, duplas e triplas lado a lado, aromáticas tracejadas, quatro estilos, rótulos e ângulos. A Etapa 2 é toda sobre ele (o seu Passo 2).</td></tr>
+  <tr><td><code>scripts/gerar-estruturas.mjs</code></td><td>A segunda cozinha</td><td>O mesmo caminho para as 112 estruturas das unidades de estudo, com fórmula condensada e ajustes conferidos à mão quando o motor de nomes não cobre o caso.</td></tr>
+</tbody></table>
+<p>Para comparar com o seu: <a href="index.html#/moleculas" target="_blank" rel="noopener">Moléculas (catálogo) ↗</a> · <a href="index.html#/molecula/acetona" target="_blank" rel="noopener">Acetona em 3D ↗</a> · <a href="index.html#/construtor" target="_blank" rel="noopener">Construtor ↗</a></p>
+
+<h3 id="e1-erros">5. Deu errado? Os tropeços mais comuns</h3>
+<table class="pf-tab"><thead><tr><th>O que aparece</th><th>Causa provável</th><th>Como resolver</th></tr></thead><tbody>
+  <tr><td>A fórmula sai com hidrogênios a mais ou a menos</td><td>Uma dupla esquecida (<code>CCO</code> no lugar de <code>CC=O</code>) ou um galho no lugar errado.</td><td>Confira a receita átomo por átomo, com a tabela do Passo 1, antes de pôr no catálogo.</td></tr>
+  <tr><td>O gerador recusa: “ficha "…", motor "…"”</td><td>O nome IUPAC escrito na ficha não é o que o motor de nomes calcula.</td><td>Confira o nome no livro ou no PubChem; se o motor não cobre o caso, marque a estrutura como conferida à mão.</td></tr>
+  <tr><td>“ligação de 2,40 Å”</td><td>A forma 3D saiu esticada (tentativa ruim ou receita estranha).</td><td>Aumente as tentativas ou revise a receita; ligações reais ficam entre 0,9 e 2,15 Å.</td></tr>
+  <tr><td>A ligação dupla aparece “de lado”, fora do plano da molécula</td><td>A direção perpendicular foi fixada (sempre “para cima”).</td><td>Calcule o lado no plano de um átomo vizinho, como no Passo 2.</td></tr>
+  <tr><td>A molécula muda de forma a cada vez que o gerador roda</td><td>O sorteio sem semente fixa.</td><td>Use sempre a mesma semente: o resultado fica reprodutível.</td></tr>
+  <tr><td>A página abre devagar no celular</td><td>O 3D sendo calculado no aparelho.</td><td>Calcule antes, no computador, e envie os dados prontos (como o <code>moleculas.json</code>).</td></tr>
+</tbody></table>
+
+<h3 id="e1-teste">6. Teste rápido</h3>
+<div class="pf-quiz"><p class="pf-q">1. Na receita <code>CC(=O)O</code>, o que significam os parênteses?</p>
+  <ol class="pf-ops"><li>Que o oxigênio é opcional.</li><li data-certa>Um galho: o <code>=O</code> se liga ao segundo carbono, e o último <code>O</code> também.</li><li>Uma carga elétrica.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>É o ácido acético: o segundo carbono tem um O de dupla (no galho) e um O de simples, que ganha o H da carboxila.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">2. Como o programa sabe quantos hidrogênios cada átomo tem, se a receita não os escreve?</p>
+  <ol class="pf-ops"><li>Sorteia.</li><li data-certa>Completa a valência: soma as ligações do átomo e põe H até chegar a 4 (C), 3 (N) ou 2 (O).</li><li>Usa sempre 3 hidrogênios por carbono.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>É o mesmo raciocínio que o estudante faz no papel. Se as ligações passam da valência, a receita está errada.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">3. Por que o OrganiLab tenta 24 formas 3D para cada molécula?</p>
+  <ol class="pf-ops"><li>Para ter 24 desenhos diferentes na tela.</li><li>Porque o celular pede.</li><li data-certa>Porque cada tentativa para no vale de energia mais próximo; partindo de vários pontos, é quase certo achar a forma mais estável.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>No butano, uma tentativa só pode parar na gauche; com várias, a anti aparece. Fica a de menor energia.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">4. Onde é calculada a forma 3D das moléculas que o estudante vê?</p>
+  <ol class="pf-ops"><li>No celular do estudante, toda vez que ele abre a página.</li><li data-certa>Uma vez, no computador de quem programa, antes de publicar; o celular recebe os dados prontos.</li><li>No servidor, a cada visita.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>Assim a página abre rápido até em aparelhos simples e todos veem exatamente a mesma molécula.</p></details></div>
+
+<h3 id="e1-check">7. Eu consigo…</h3>
+<p>Marque o que você já domina. Fica salvo neste aparelho e aparece na barrinha do mapa.</p>
+<ul class="pf-check" data-id="org-e1">
+  <li>Ler uma receita SMILES simples e dizer os átomos e as ligações.</li>
+  <li>Completar os hidrogênios pela valência e chegar à fórmula molecular.</li>
+  <li>Explicar como a ligação dupla é desenhada com duas varetas.</li>
+  <li>Dizer por que a C═O é mais curta que a C─O.</li>
+  <li>Explicar por que o programa tenta várias formas e fica com a de menor energia.</li>
+  <li>Explicar por que o 3D é calculado antes de publicar, e não no celular.</li>
+  <li>Conduzir com uma turma a oficina “Da receita à molécula” (item 8).</li>
+</ul>
+
+<h3 id="e1-formacao">8. Leve para a sua formação</h3>
+<p><b>Oficina “Da receita à molécula”</b>, para professores da educação básica e licenciandos. Não exige saber programar.</p>
+<table class="pf-tab"><thead><tr><th>Tempo</th><th>Momento</th><th>O que os cursistas fazem</th></tr></thead><tbody>
+  <tr><td>0–15 min</td><td>Provocação</td><td>Mostre só a receita <code>CC(=O)C</code> e pergunte: <i>“Isso é uma molécula? Qual? Como um computador poderia desenhá-la?”</i> Anote as hipóteses.</td></tr>
+  <tr><td>15–40 min</td><td>Receitas no papel</td><td>Em duplas, cada uma recebe 4 receitas (etanol, acetona, ácido acético, metilamina) e desenha a fórmula estrutural completando os H. Depois conferem no Passo 1.</td></tr>
+  <tr><td>40–60 min</td><td>Do papel ao 3D</td><td>Montam a acetona com massinha e palitos (dois palitos para a dupla) e comparam com o Passo 2 e com o OrganiLab. Medem, na régua dos números, qual ligação é mais curta.</td></tr>
+  <tr><td>60–85 min</td><td>A torção do butano</td><td>Com o modelo físico do butano, giram a ligação do meio e procuram a posição “mais confortável”. Depois rodam o Passo 3 com 1 e com 24 tentativas.</td></tr>
+  <tr><td>85–105 min</td><td>Mexer no código</td><td>Fazem os desafios 1 e 3 do Passo 1 (isômeros e a valência errada) e o desafio 1 do Passo 3 (sementes).</td></tr>
+  <tr><td>105–120 min</td><td>Fechamento</td><td>Teste rápido e “Eu consigo…”, e a reflexão: <i>“O que o modelo 3D mostra que a fórmula molecular esconde?”</i></td></tr>
+</tbody></table>
+<div class="pf-2">
+  <div class="pf-box"><b>🧑‍🏫 Dicas de mediação</b><ul>
+    <li>Comece pelo papel e pela massinha: o código confirma o que as mãos já descobriram.</li>
+    <li>Use isômeros (propan-1-ol e propan-2-ol) para mostrar que a fórmula molecular não basta.</li>
+    <li>Ligue ao dia a dia: acetona do removedor de esmalte, ácido acético do vinagre, etanol do álcool em gel.</li>
+    <li>Lembre que todo modelo simplifica: as esferas não são “bolinhas de verdade”.</li></ul></div>
+  <div class="pf-box"><b>♿ Para incluir todo mundo</b><ul>
+    <li>Os modelos de massinha e palitos permitem explorar pelo tato; use texturas diferentes para cada elemento.</li>
+    <li>No OrganiLab, as cores vêm sempre acompanhadas do símbolo do elemento (rótulos), não só da cor.</li>
+    <li>Leia a receita em voz alta, letra por letra, enquanto alguém desenha.</li>
+    <li>Dê papéis: quem lê a receita, quem conta os H, quem monta, quem confere no computador.</li></ul></div>
+</div>
+<div class="pf-box" style="margin-top:10px"><b>📊 Como avaliar</b><p>Produto: as fórmulas estruturais e moleculares das 4 receitas estão corretas? Processo: a dupla explicou com as próprias palavras por que a dupla C═O é mais curta e por que a anti é mais estável? Reflexão: cada cursista escreve uma vantagem e um limite do modelo de esferas e varetas.</p></div>
+<div class="pf-alerta"><b>Segurança:</b> várias moléculas desta etapa são reais e de uso comum, mas não são inofensivas: o metanol é muito tóxico, a acetona é inflamável e o ácido acético concentrado causa queimaduras. Na oficina, trabalhe só com os modelos e com a tela; não leve os produtos para a sala.</div>
+<div class="pf-fala">Quando o professor entende de onde vem a molécula na tela, ele passa a usá-la com mais confiança e a enxergar os limites do modelo, o que também é ensinar Química.</div>
+
+<h3 id="e1-glossario">9. Glossário da etapa</h3>
+<dl class="pf-glos">
+  <dt>SMILES</dt><dd>Forma de escrever uma molécula numa linha de texto: letras são átomos, <code>=</code> e <code>#</code> são ligações dupla e tripla, parênteses são galhos.</dd>
+  <dt>Valência</dt><dd>Número de ligações que um átomo costuma fazer: 4 para o carbono, 3 para o nitrogênio, 2 para o oxigênio e o enxofre, 1 para o hidrogênio.</dd>
+  <dt>Fórmula molecular</dt><dd>Quantos átomos de cada elemento a molécula tem, como C₃H₆O.</dd>
+  <dt>Ordem de Hill</dt><dd>Regra para escrever a fórmula: primeiro o C, depois o H, depois os outros em ordem alfabética.</dd>
+  <dt>Massa molar</dt><dd>Massa de um mol da substância, em g/mol, somando as massas dos átomos.</dd>
+  <dt>Ångström (Å)</dt><dd>Unidade de comprimento das ligações: 1 Å = 0,0000000001 m.</dd>
+  <dt>Isômeros</dt><dd>Moléculas com a mesma fórmula molecular e estruturas diferentes.</dd>
+  <dt>Conformação</dt><dd>Cada forma que a molécula assume girando em torno de ligações simples, como a anti e a gauche do butano.</dd>
+  <dt>Campo de força (MMFF94)</dt><dd>Conjunto de regras que estima a energia de uma forma 3D, tratando as ligações como molas.</dd>
+  <dt>Minimização</dt><dd>Ajustar a forma passo a passo até a energia parar de diminuir (chegar a um vale).</dd>
+  <dt>Semente</dt><dd>Número que inicia um sorteio feito por conta; a mesma semente sempre gera a mesma sequência.</dd>
+  <dt>OpenChemLib</dt><dd>Biblioteca aberta de Química para computador, usada pelo OrganiLab para ler receitas e calcular o 2D e o 3D.</dd>
+</dl>
+<p style="color:var(--pf-mut);font-weight:700;margin-top:14px">Próxima etapa (em breve): <b>🎨 O visor e as quatro representações</b>. Esferas e varetas, bastões, espacial e superfície; rótulos, ângulos do átomo tocado e destaque das funções.</p>

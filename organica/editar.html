@@ -12,10 +12,26 @@
 <script src="../acessibilidade.js?v=2"></script>
 <script src="../auth.js?v=17"></script>
 <script src="../editor-projeto.js?v=4"></script>
+<script src="../professor-aba.js?v=4"></script>
 <script>
-/* OrganiLab 3D · painel de edição (só administrador): por enquanto, a página de contato própria do projeto.
-   Textos e botões entram aqui sozinhos quando a página do jogo ganhar data-tx / data-bt. */
-EditorProjeto.iniciar({ projeto: "organica", nome: "OrganiLab 3D", pagina: "index.html", painel: "organica" });
+/* OrganiLab 3D · painel de edição (só administrador): a página de contato própria do projeto e a
+   aba "🎓 Professor", caderno didático de como o OrganiLab foi construído, uma etapa por vez (professor/etapaN.html). */
+const abaProfessor = ProfessorAba.criar({
+  projeto: "organica", nome: "OrganiLab 3D", linhas: [1, 3, 4],
+  apresentacao: `<p>O OrganiLab 3D reúne <b>55 moléculas reais</b> de funções oxigenadas, nitrogenadas, sulfuradas e mistas, um construtor de moléculas, 40 unidades de estudo na Jornada do Carbono, Realidade Aumentada com cartões, Realidade Virtual, turmas e aula ao vivo. Foi construído com HTML, CSS e JavaScript, a biblioteca Three.js para o 3D (reaproveitando o visor do GeoMol Quest), a OpenChemLib para a química e PHP com MySQL no servidor, com apoio de um assistente de programação.</p>
+  <p>Este caderno mostra, etapa por etapa, <b>como cada parte foi feita</b>, com exemplos para rodar e mexer, testes rápidos e um roteiro para levar à sua formação. Não é preciso saber programar.</p>`,
+  etapas: [
+    { n: 1, emoji: "🧬", titulo: "Como nasce uma molécula 3D", resumo: "Da receita SMILES à forma de menor energia.", arquivo: "professor/etapa1.html?v=1" },
+    { n: 2, emoji: "🎨", titulo: "O visor e as quatro representações", resumo: "Esferas, bastões, espacial e superfície; rótulos e ângulos." },
+    { n: 3, emoji: "✏️", titulo: "Do 3D ao papel", resumo: "Estrutural, condensada e bastão a partir dos mesmos dados." },
+    { n: 4, emoji: "🧩", titulo: "O construtor de moléculas", resumo: "Valência, hidrogênios que faltam e desafios." },
+    { n: 5, emoji: "🏷️", titulo: "Funções e nomes pelo código", resumo: "Reconhecer grupos funcionais e nomear pela IUPAC." },
+    { n: 6, emoji: "🗺️", titulo: "Aprender jogando", resumo: "Unidades vivas, Jornada do Carbono, XP e mascote." },
+    { n: 7, emoji: "📱", titulo: "RA, RV e cartões", resumo: "Marcadores, a molécula na mesa e nos óculos." },
+    { n: 8, emoji: "👩‍🏫", titulo: "Turmas, aula ao vivo e formação", resumo: "Salas com código, publicar sem travar e formar." }
+  ]
+});
+EditorProjeto.iniciar({ projeto: "organica", nome: "OrganiLab 3D", pagina: "index.html", painel: "organica", abas: [abaProfessor] });
 </script>
 </body>
 </html>
