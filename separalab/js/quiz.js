@@ -1,6 +1,6 @@
 /* SeparaLab 360° · Quiz (seção 49): Lista 5 do material (com as fontes indicadas no original) + questões autorais.
    Nenhuma questão é apresentada como do ENEM ou de vestibular sem que o material traga essa indicação. */
-import { $, $$, esc, embaralhar, P, pontuar, registrar, aviso, questao, CATEGORIAS } from "./util.js?v=20261224c";
+import { $, $$, esc, embaralhar, P, pontuar, registrar, aviso, questao, CATEGORIAS } from "./util.js?v=20261224d";
 
 const L5 = "Lista 5 – Processos de Separação de Misturas, Prof. Ayrton Nascimento (IFMA – Viana)";
 const SEM = L5 + "; origem externa não identificada no material";

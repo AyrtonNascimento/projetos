@@ -1,5 +1,5 @@
 /* SeparaLab 360° · Simular (hub) */
-import { P, cartao } from "./util.js?v=20261224c";
+import { P, cartao } from "./util.js?v=20261224d";
 const AREAS = [
   ["#/mixbuilder", "🧪", "MixBuilder", "Monte misturas, mude temperatura e pressão, agite e espere; o FaseCheck avalia sua classificação", "mixbuilder"],
   ["#/transformacoes", "🎞️", "Transformação das fases", "Aqueça, resfrie, dissolva e aguarde, quadro a quadro", "transformacoes"],

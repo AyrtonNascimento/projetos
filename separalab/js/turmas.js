@@ -1,13 +1,13 @@
 /* SeparaLab 360° · Turmas: o estudante entra com o código e vê as tarefas; o professor cria turmas,
    acompanha o progresso (pontos, atividades e acertos por eixo — nunca as justificativas escritas) e abre aulas ao vivo. */
-import { $, $$, esc, P, CATEGORIAS, NIVEIS, NIVEL_CURTO, nivelXp } from "./util.js?v=20261224c";
-import { turmas, sala, logado } from "./rede.js?v=20261224c";
-import { METODOS } from "./metodos.js?v=20261224c";
-import { FICHAS } from "./fichas.js?v=20261224c";
-import { LABS } from "./laboratorios.js?v=20261224c";
-import { MISSOES } from "./separaflow.js?v=20261224c";
-import { imprimir, barraPdf, emFormato } from "./relatorio.js?v=20261224c";
-import { PESOS_PADRAO, ROTULOS_PESOS, PESOS_EXP, ROT_EXP, definirPesosDe } from "./pesosturma.js?v=20261224c";
+import { $, $$, esc, P, CATEGORIAS, NIVEIS, NIVEL_CURTO, nivelXp } from "./util.js?v=20261224d";
+import { turmas, sala, logado } from "./rede.js?v=20261224d";
+import { METODOS } from "./metodos.js?v=20261224d";
+import { FICHAS } from "./fichas.js?v=20261224d";
+import { LABS } from "./laboratorios.js?v=20261224d";
+import { MISSOES } from "./separaflow.js?v=20261224d";
+import { imprimir, barraPdf, emFormato } from "./relatorio.js?v=20261224d";
+import { PESOS_PADRAO, ROTULOS_PESOS, PESOS_EXP, ROT_EXP, definirPesosDe } from "./pesosturma.js?v=20261224d";
 
 /* o que o professor pode pedir: rota do SeparaLab → nome */
 const OPCOES = [

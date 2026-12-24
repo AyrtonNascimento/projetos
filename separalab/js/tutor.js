@@ -1,8 +1,8 @@
 /* SeparaLab 360° · QuimiTutor: conversa com IA sobre matéria, misturas e processos de separação.
    Fica num botão flutuante em todas as páginas. Precisa de login e do servidor do GEPTEC; pausa durante as
    avaliações (Quiz diagnóstico e final) e a aula ao vivo. A conversa fica só nesta aba (sessionStorage). */
-import { esc, P, NIVEIS, ler } from "./util.js?v=20261224c";
-import { api } from "./rede.js?v=20261224c";
+import { esc, P, NIVEIS, ler } from "./util.js?v=20261224d";
+import { api } from "./rede.js?v=20261224d";
 
 const CHAVE = "sl_tutor";
 const SUGESTOES = {

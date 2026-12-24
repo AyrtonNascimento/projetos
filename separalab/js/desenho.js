@@ -1,7 +1,7 @@
 /* SeparaLab 360° · visor de sistemas: recipiente com fases (cor + textura + rótulo) e modo de partículas */
-import { SUBST } from "./materiais.js?v=20261224c";
-import { reduzMov, esc } from "./util.js?v=20261224c";
-import { infoMol, elementosDe, corHex, ELEM_NOME } from "./molecdados.js?v=20261224c";
+import { SUBST } from "./materiais.js?v=20261224d";
+import { reduzMov, esc } from "./util.js?v=20261224d";
+import { infoMol, elementosDe, corHex, ELEM_NOME } from "./molecdados.js?v=20261224d";
 const usar3D = () => { try { return localStorage.getItem("sl_vis") !== "2d"; } catch (e) { return true; } };
 
 const padroes = new Map();
@@ -170,14 +170,14 @@ export function criarVisor(el, { altura = 300, rotulos = true } = {}){
     molLeg.innerHTML = `<b>Modelo de partículas</b> (ampliado cerca de 10 milhões de vezes; esquemático): ` + ids.map(id => `${esc(SUBST[id].nome)}: ${esc(infoMol(id).nome || "partícula")} ${elementosDe(id).map(e => `<span class="atomo" style="background:${corHex(e)}" title="${ELEM_NOME[e] || e}"></span>${ELEM_NOME[e] || e}`).join(" ")}`).join(" · "); };
   function ligar3D(){
     caixa3.hidden = false; cv.hidden = true;
-    import("./bequer3d.js?v=20261224c").then(m => m.bequer3D(caixa3, { altura, corFase, aoEscolher: i => { api.destacar(dest === i ? null : i); if (aoClicar) aoClicar(dest); } }).then(b => {
+    import("./bequer3d.js?v=20261224d").then(m => m.bequer3D(caixa3, { altura, corFase, aoEscolher: i => { api.destacar(dest === i ? null : i); if (aoClicar) aoClicar(dest); } }).then(b => {
       if (morto) { b && b.parar(); return; }
       if (!b) { desligar3D(); return; } b3 = b; if (part) b3.modo("mol"); sync3(); prepGrav();
     })).catch(() => desligar3D());
   }
   function desligar3D(){ if (b3) { b3.parar(); b3 = null; } caixa3.hidden = true; caixa3.innerHTML = ""; cv.hidden = false; desenhar(); prepGrav(); }
   function prepGrav(){
-    import("./bequer3d.js?v=20261224c").then(m => { grav = m.gravador(b3 ? b3.canvas : cv, () => `${ctxT.T != null ? (Math.round(ctxT.T * 10) / 10 + " °C · ").replace(".", ",") : ""}${R ? R.nome + " · " + R.nFases + " fase(s), " + R.nComp + " componente(s)" : ""}`, "separalab-sistema");
+    import("./bequer3d.js?v=20261224d").then(m => { grav = m.gravador(b3 ? b3.canvas : cv, () => `${ctxT.T != null ? (Math.round(ctxT.T * 10) / 10 + " °C · ").replace(".", ",") : ""}${R ? R.nome + " · " + R.nFases + " fase(s), " + R.nComp + " componente(s)" : ""}`, "separalab-sistema");
       bts.querySelector("[data-v=grav]").hidden = !grav.podeGravar(); });
   }
   bts.onclick = e => { const b = e.target.closest("[data-v]"); if (!b) return;

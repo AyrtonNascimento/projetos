@@ -1,7 +1,7 @@
 /* SeparaLab 360° · catálogo dos processos de separação */
-import { $, $$, esc, P } from "./util.js?v=20261224c";
-import { METODOS, PROPRIEDADES, filhos } from "./metodos.js?v=20261224c";
-import { FICHAS, CURTAS } from "./fichas.js?v=20261224c";
+import { $, $$, esc, P } from "./util.js?v=20261224d";
+import { METODOS, PROPRIEDADES, filhos } from "./metodos.js?v=20261224d";
+import { FICHAS, CURTAS } from "./fichas.js?v=20261224d";
 
 const selo = m => [m.material ? `<span class="etiqueta azul">Tópico 5</span>` : "", FICHAS[m.id]?.virtual ? `<span class="etiqueta virtual">só virtual</span>` : "",
   P.ativ["processo:" + m.id] ? `<span class="etiqueta">${P.ativ["processo:" + m.id].p} pts</span>` : ""].join(" ");

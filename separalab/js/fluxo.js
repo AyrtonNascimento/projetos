@@ -1,7 +1,7 @@
 /* SeparaLab 360° · motor de frações do SeparaFlow (seção 46)
    Uma fração é um mapa { substância: massa em g }. Cada bloco aplica um método a uma fração e devolve as frações de saída,
    ou recusa explicando por quê. Regras a partir das propriedades cadastradas em materiais.js (sem tabela de "respostas"). */
-import { SUBST, MAT } from "./materiais.js?v=20261224c";
+import { SUBST, MAT } from "./materiais.js?v=20261224d";
 
 const POLAR = ["agua", "etanol", "acetona", "plasma"], APOLAR = ["oleo", "hexano"];
 const CLASSE = { agua: "aquoso", plasma: "aquoso", etanol: "anfifilico", acetona: "anfifilico", hexano: "apolar", oleo: "apolar" };

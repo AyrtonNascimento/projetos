@@ -2,12 +2,14 @@
    Coordenadas em ångström, geometria aproximada (didática). Materiais complexos (óleo, areia, argila,
    madeira, plásticos) aparecem pela unidade que os representa, e a legenda diz isso. */
 import * as THREE from "three";
-import { ELEM, MOL, infoMol } from "./molecdados.js?v=20261224c";
-export { ELEM, MOL, infoMol, ELEM_NOME, corHex, elementosDe } from "./molecdados.js?v=20261224c";
+import { ELEM, MOL, infoMol } from "./molecdados.js?v=20261224d";
+export { ELEM, MOL, infoMol, ELEM_NOME, corHex, elementosDe } from "./molecdados.js?v=20261224d";
 
 const geoE = new THREE.SphereGeometry(1, 18, 12), geoL = new THREE.CylinderGeometry(1, 1, 1, 10, 1, true);
 const mats = new Map();
 const matE = (cor, op = 1) => { const k = cor + ":" + op; if (!mats.has(k)) mats.set(k, new THREE.MeshPhysicalMaterial({ color: cor, roughness: .28, clearcoat: .7, clearcoatRoughness: .2, transparent: op < 1, opacity: op })); return mats.get(k); };
+/* vareta só se a distância for menor que 1,6 × a soma dos raios: liga O–H (0,96 Å) e não H···H (1,52 Å) na água, e liga o I–I (2,67 Å) */
+export const ligados = (e1, e2, d) => d > .5 && d < 1.6 * ((ELEM[e1] || ELEM.C)[1] + (ELEM[e2] || ELEM.C)[1]);
 export const ESCALA = 0.0011;   // m por Å na cena do béquer (o modelo fica ampliado ~10 milhões de vezes)
 
 /* uma unidade pronta (THREE.Group) com raio aproximado em userData.r */
@@ -20,7 +22,7 @@ export function molecula(id, s = ESCALA){
   const pos = at.map(([, x, y, z]) => new THREE.Vector3(x, y, z).sub(c));
   at.forEach(([e], i) => { const [cor, r] = ELEM[e] || ELEM.C; const b = new THREE.Mesh(geoE, matE(cor)); b.scale.setScalar(r * s); b.position.copy(pos[i]).multiplyScalar(s); g.add(b); });
   if (!m.ions) for (let i = 0; i < at.length; i++) for (let j = i + 1; j < at.length; j++) {
-    const d = pos[i].distanceTo(pos[j]); if (d > 1.95 || d < .5) continue;
+    const d = pos[i].distanceTo(pos[j]); if (!ligados(at[i][0], at[j][0], d)) continue;
     const l = new THREE.Mesh(geoL, matE(0xb8bec6)); l.scale.set(.14 * s, d * s, .14 * s);
     l.position.copy(pos[i]).add(pos[j]).multiplyScalar(s / 2); l.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), pos[j].clone().sub(pos[i]).normalize()); g.add(l);
   }

@@ -1,7 +1,7 @@
 /* SeparaLab 360° · Substâncias puras e misturas (seção 34), com construtor de modelos de partículas */
-import { $, $$, esc, t, embaralhar, pontuar, registrar, aviso, botaoOuvir } from "./util.js?v=20261224c";
-import { miniaturas, abrirGrande } from "./materia3d.js?v=20261224c";
-import { CENAS_SUB } from "./conceitos3d.js?v=20261224c";
+import { $, $$, esc, t, embaralhar, pontuar, registrar, aviso, botaoOuvir } from "./util.js?v=20261224d";
+import { miniaturas, abrirGrande } from "./materia3d.js?v=20261224d";
+import { CENAS_SUB } from "./conceitos3d.js?v=20261224d";
 
 const ATOMO = { H: ["#f4f4f4", 7], O: ["#e0533d", 10], N: ["#3d7be0", 10], C: ["#444", 10], Cl: ["#3fbf5a", 11], Na: ["#9b5de5", 12], He: ["#f2c94c", 8], Fe: ["#d9822b", 11] };
 /* espécie: [fórmula, nome, átomos com deslocamento (px)] */

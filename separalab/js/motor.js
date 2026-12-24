@@ -10,7 +10,7 @@
    - Líquidos: água e os líquidos miscíveis com ela formam uma fase; óleo e hexano formam outra.
    - O ar e o vapor acima da amostra só entram no sistema quando "incluir o espaço gasoso" está ligado.
 */
-import { SUBST, MAT, interp, tEbulicao, pVapor } from "./materiais.js?v=20261224c";
+import { SUBST, MAT, interp, tEbulicao, pVapor } from "./materiais.js?v=20261224d";
 
 const TOL = 0.5, G = 9.81;
 export const NOME_FASES = ["", "monofásico", "bifásico", "trifásico", "tetrafásico"];

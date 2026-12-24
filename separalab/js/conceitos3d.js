@@ -3,8 +3,8 @@
    as fases reais e setas de matéria e energia. Usa o mesmo renderizador das miniaturas da Matéria e abre
    em tamanho grande com RA e RV. Modelos de partículas fora de escala. */
 import * as THREE from "three";
-import { malha, agua, copo, cuboGelo, fumaca, bolhas, std, fis, V, ciclo, entre } from "./materia3d.js?v=20261224c";
-import { ELEM } from "./moleculas3d.js?v=20261224c";
+import { malha, agua, copo, cuboGelo, fumaca, bolhas, std, fis, V, ciclo, entre } from "./materia3d.js?v=20261224d";
+import { ELEM, ligados } from "./moleculas3d.js?v=20261224d";
 
 const PI = Math.PI, rnd = (() => { let s = 11; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
 
@@ -23,7 +23,7 @@ const matCache = {}, matA = c => matCache[c] || (matCache[c] = fis({ color: c, r
 function mol(id, s = .009){
   const g = new THREE.Group(), at = MOLS[id], ions = id === "NaCl" || id === "Na" || id === "Cl";
   at.forEach(([e, x, y, z]) => { const [c, r] = ELEM[e] || COR_EXTRA[e] || [0x888888, .5]; const m = new THREE.Mesh(geoA, matA(c)); m.scale.setScalar(r * s * (ions ? 1.3 : 1)); m.position.set(x * s, y * s, z * s); g.add(m); });
-  if (!ions) for (let i = 0; i < at.length; i++) for (let j = i + 1; j < at.length; j++) { const a = V(at[i][1], at[i][2], at[i][3]), b = V(at[j][1], at[j][2], at[j][3]), d = a.distanceTo(b); if (d > 1.6 || d < .5) continue;
+  if (!ions) for (let i = 0; i < at.length; i++) for (let j = i + 1; j < at.length; j++) { const a = V(at[i][1], at[i][2], at[i][3]), b = V(at[j][1], at[j][2], at[j][3]), d = a.distanceTo(b); if (!ligados(at[i][0], at[j][0], d)) continue;
     const l = new THREE.Mesh(geoB, matA(0xb8bec6)); l.scale.set(.13 * s, d * s, .13 * s); l.position.copy(a).add(b).multiplyScalar(s / 2); l.quaternion.setFromUnitVectors(V(0, 1, 0), b.clone().sub(a).normalize()); g.add(l); }
   return g;
 }

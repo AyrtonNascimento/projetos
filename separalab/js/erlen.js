@@ -2,11 +2,11 @@
    e duas fases dentro (água embaixo, óleo em cima) que balançam quando ele se mexe. Reage às respostas
    (pula no acerto, balança a cabeça no erro) e acena de vez em quando. Sem WebGL, aparece um desenho. */
 import * as THREE from "three";
-import { calmo } from "./festa.js?v=20261224c";
+import { calmo } from "./festa.js?v=20261224d";
 
 const mat = (c, x = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: .38, metalness: .05, ...x });
 const bola = (r, m, s = 28) => new THREE.Mesh(new THREE.SphereGeometry(r, s, Math.round(s * .7)), m);
-export { DESENHO } from "./erlen-desenho.js?v=20261224c";
+export { DESENHO } from "./erlen-desenho.js?v=20261224d";
 
 export function criarErlen(){
   const g = new THREE.Group(), corpo = new THREE.Group();

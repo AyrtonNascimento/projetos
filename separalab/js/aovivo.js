@@ -1,15 +1,15 @@
 /* SeparaLab 360° · aula ao vivo. Quem conduz lança perguntas do Quiz, sistemas para contar fases e componentes,
    enquetes e cenas 3D dos processos (a etapa acompanha a de quem conduz). O botão "Sair da aula" fica sempre na tela:
    ninguém fica preso, e dá para voltar com o mesmo código. Sem ranking público: cada estudante vê só os próprios pontos. */
-import { $, $$, esc, embaralhar, P, registrar, ler, CATEGORIAS } from "./util.js?v=20261224c";
-import { sala, logado } from "./rede.js?v=20261224c";
-import { BANCO } from "./quiz.js?v=20261224c";
-import { SISTEMAS } from "./sistemas.js?v=20261224c";
-import { FICHAS } from "./fichas.js?v=20261224c";
-import { METODOS } from "./metodos.js?v=20261224c";
-import { CENAS as LISTA_CENAS } from "./cenasids.js?v=20261224c";
-import { baixarCsv } from "./turmas.js?v=20261224c";
-import { imprimir, barraPdf, emFormato } from "./relatorio.js?v=20261224c";
+import { $, $$, esc, embaralhar, P, registrar, ler, CATEGORIAS } from "./util.js?v=20261224d";
+import { sala, logado } from "./rede.js?v=20261224d";
+import { BANCO } from "./quiz.js?v=20261224d";
+import { SISTEMAS } from "./sistemas.js?v=20261224d";
+import { FICHAS } from "./fichas.js?v=20261224d";
+import { METODOS } from "./metodos.js?v=20261224d";
+import { CENAS as LISTA_CENAS } from "./cenasids.js?v=20261224d";
+import { baixarCsv } from "./turmas.js?v=20261224d";
+import { imprimir, barraPdf, emFormato } from "./relatorio.js?v=20261224d";
 
 const POLL = 1500;
 const LETRAS = "ABCDEF";
@@ -137,7 +137,7 @@ function atividade(box, A, E){
       box.innerHTML = `<div class="av-atv"><p class="av-tipo">🎬 Processo em 3D · atividade ${A.n}</p><h2>${esc(A.titulo)}</h2>
         <p class="dica">${host ? "Mude a etapa na cena: a turma acompanha a sua etapa." : "A etapa acompanha a de quem conduz a aula. Você pode girar e aproximar a cena."}</p><div id="avCena"></div></div>`;
       const n = A.n;
-      import("./processo3d.js?v=20261224c").then(m => m.cena3D($("#avCena", box), A.dados.id, { altura: 380, aoPasso: host ? p => sala("passo", { codigo: S.cod, passo: p }).catch(() => {}) : null }))
+      import("./processo3d.js?v=20261224d").then(m => m.cena3D($("#avCena", box), A.dados.id, { altura: 380, aoPasso: host ? p => sala("passo", { codigo: S.cod, passo: p }).catch(() => {}) : null }))
         .then(c => { if (!S || S.cenaN !== n) { c && c.parar(); return; } S.c3 = c; if (c && !host) c.irPara(S.est.atv ? S.est.atv.passo : 0); });
     } else if (!host) S.c3.irPara(A.passo);
     return;

@@ -1,9 +1,9 @@
 /* SeparaLab 360° · cartões com QR Code para imprimir: cada técnica de separação (ficha, cena 3D, RA e RV)
    e cada área da plataforma. O QR é gerado no próprio navegador com a biblioteca do LABQUIM. */
-import { $, esc, t } from "./util.js?v=20261224c";
-import { METODOS, PROPRIEDADES } from "./metodos.js?v=20261224c";
-import { FICHAS } from "./fichas.js?v=20261224c";
-import { imprimir } from "./relatorio.js?v=20261224c";
+import { $, esc, t } from "./util.js?v=20261224d";
+import { METODOS, PROPRIEDADES } from "./metodos.js?v=20261224d";
+import { FICHAS } from "./fichas.js?v=20261224d";
+import { imprimir } from "./relatorio.js?v=20261224d";
 import qrcode from "../../vidrariasequipamentos/lib/qrcode/qrcode.js";
 
 /* no computador de teste o endereço local não serviria no celular: usa o endereço público */

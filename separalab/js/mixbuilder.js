@@ -1,12 +1,12 @@
 /* SeparaLab 360° · MixBuilder – Construtor de Misturas (seções 36 e 37) */
-import { $, $$, esc, fmt, P, salvar, t, ehSuperior, botaoOuvir, ler } from "./util.js?v=20261224c";
-import { MATERIAIS, MAT, SUBST, tEbulicao } from "./materiais.js?v=20261224c";
-import { classificar, tempo, nomeFases } from "./motor.js?v=20261224c";
-import { criarVisor, descreverFase } from "./desenho.js?v=20261224c";
-import { fasecheck, editorPesos } from "./fasecheck.js?v=20261224c";
-import { nomeMetodo } from "./metodos.js?v=20261224c";
-import { miniaturas, abrirGrande } from "./materia3d.js?v=20261224c";
-import { EMBALAGENS } from "./mix3d.js?v=20261224c";
+import { $, $$, esc, fmt, P, salvar, t, ehSuperior, botaoOuvir, ler } from "./util.js?v=20261224d";
+import { MATERIAIS, MAT, SUBST, tEbulicao } from "./materiais.js?v=20261224d";
+import { classificar, tempo, nomeFases } from "./motor.js?v=20261224d";
+import { criarVisor, descreverFase } from "./desenho.js?v=20261224d";
+import { fasecheck, editorPesos } from "./fasecheck.js?v=20261224d";
+import { nomeMetodo } from "./metodos.js?v=20261224d";
+import { miniaturas, abrirGrande } from "./materia3d.js?v=20261224d";
+import { EMBALAGENS } from "./mix3d.js?v=20261224d";
 
 const REPOUSOS = [[5, "5 s"], [60, "1 min"], [600, "10 min"], [3600, "1 h"], [86400, "1 dia"]];
 export function montar(el, params){

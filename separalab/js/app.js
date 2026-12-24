@@ -1,10 +1,10 @@
 /* SeparaLab 360° · rotas, nível de ensino e progresso */
-import { $, $$, esc, P, aplicarProgresso, salvar, NIVEIS, NIVEL_CURTO, xpTotal, nivelXp, atualizarChip, medalhas } from "./util.js?v=20261224c";
-import { vestir } from "./mascote.js?v=20261224c";
-import { ligarFesta, zerar } from "./festa.js?v=20261224c";
-import { ligarTutor } from "./tutor.js?v=20261224c";
-import { atualizarPesosTurma } from "./pesosturma.js?v=20261224c";
-import { capturaAuto } from "./captura.js?v=20261224c";
+import { $, $$, esc, P, aplicarProgresso, salvar, NIVEIS, NIVEL_CURTO, xpTotal, nivelXp, atualizarChip, medalhas } from "./util.js?v=20261224d";
+import { vestir } from "./mascote.js?v=20261224d";
+import { ligarFesta, zerar } from "./festa.js?v=20261224d";
+import { ligarTutor } from "./tutor.js?v=20261224d";
+import { atualizarPesosTurma } from "./pesosturma.js?v=20261224d";
+import { capturaAuto } from "./captura.js?v=20261224d";
 ligarTutor(); capturaAuto();
 atualizarPesosTurma();
 document.addEventListener("geptec:login", () => atualizarPesosTurma(true));
@@ -31,7 +31,7 @@ async function rota(){
   document.title = `${ROTAS[r][1]} · SeparaLab 360°`;
   if (!PRONTOS.has(ROTAS[r][0])) { el.innerHTML = `<h1>${esc(ROTAS[r][1])}</h1><div class="feedback info" role="status">🚧 Esta área ainda está em preparação e será publicada nas próximas etapas do SeparaLab 360°. Nada aqui é simulado ou fictício: quando estiver pronta, ela aparece funcionando.</div><p><a class="bt" href="#/aprender">Ir para o que já está pronto</a></p>`; scrollTo(0, 0); return; }
   try {
-    const mod = await import(`./${ROTAS[r][0]}.js?v=20261224c`); if (n !== pedido) return;
+    const mod = await import(`./${ROTAS[r][0]}.js?v=20261224d`); if (n !== pedido) return;
     el.innerHTML = ""; scrollTo(0, 0);
     const t = await mod.montar(el, params, r);
     if (n !== pedido) { if (t && t.desmontar) t.desmontar(); return; }

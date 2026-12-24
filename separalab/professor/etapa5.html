@@ -1,0 +1,495 @@
+<!-- SeparaLab 360° · Caderno do Professor · Etapa 5. Aberto pela aba "🎓 Professor" do editar.html (professor-aba.js). -->
+<h2>⚛️ Etapa 5 · Matéria e moléculas em 3D</h2>
+<p style="font-weight:700;color:var(--pf-mut)">Do béquer à partícula: como o SeparaLab desenha cada molécula a partir de uma lista de átomos, faz as partículas se mexerem conforme o estado físico e troca de escala com um botão.</p>
+<nav class="pf-sum" aria-label="Partes desta etapa"></nav>
+
+<h3 id="e5-abertura">1. Para começar</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>🎯 Ao final você vai saber</b><ul>
+    <li>guardar uma molécula como uma <b>lista de átomos</b> com posições, e desenhá-la em <b>bola e vareta</b>;</li>
+    <li>decidir onde há <b>ligação</b> (vareta) pela distância e pelo tamanho dos átomos;</li>
+    <li>fazer as mesmas moléculas se comportarem como <b>sólido, líquido ou gás</b> trocando só a regra de movimento;</li>
+    <li>trocar a vista de um béquer pela vista das <b>partículas</b>, na proporção certa.</li></ul></div>
+  <div class="pf-box"><b>⏱️ Tempo</b><p>Uns <b>50 minutos</b> para estudar sozinho.</p><p>Na formação, use o roteiro de <b>2 horas</b> do item 8.</p></div>
+  <div class="pf-box"><b>🧰 Você vai precisar</b><ul>
+    <li>ter feito as <b>Etapas 1 e 2</b> (o palco do Three.js e as camadas no vidro);</li>
+    <li>computador ou celular com internet;</li>
+    <li>opcional: massinha de modelar de três cores, palitos de dente, um copo com gelo e um com água.</li></ul></div>
+</div>
+<div class="pf-alerta"><b>Por que ir até a molécula.</b> O estudante vê duas camadas num béquer e decora “óleo e água não se misturam”. Quando ele <b>entra</b> no béquer e vê moléculas de água de um lado e cadeias de carbono do outro, a explicação deixa de ser uma frase e vira uma imagem: são partículas diferentes, que não se misturam. Em toda a plataforma, a ponte entre o que se vê (macroscópico) e o que se explica (submicroscópico) é o modelo de partículas.</div>
+
+<h3 id="e5-ideia">2. A ideia central: uma lista, uma regra e três escalas</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>📋 A molécula é uma lista</b><p>A água é guardada como <code>[["O", 0, 0, 0], ["H", 0.76, 0.59, 0], ["H", -0.76, 0.59, 0]]</code>: o elemento e onde ele fica, em <b>ångström</b> (1 Å é um décimo de bilionésimo de metro). Uma tabela diz a <b>cor</b> (cores CPK: oxigênio vermelho, hidrogênio branco, carbono cinza-escuro) e o <b>raio</b> de cada elemento.</p></div>
+  <div class="pf-box"><b>📏 A vareta é uma regra</b><p>Ninguém desenha as ligações uma por uma. O código mede a distância entre cada par de átomos: se estiverem <b>perto o bastante para o tamanho deles</b>, põe uma vareta. Íons, como Na⁺ e Cl⁻, ficam sem vareta: a atração entre eles é elétrica, não um par de elétrons compartilhado.</p></div>
+  <div class="pf-box"><b>🔍 Três escalas, um botão</b><p>O mesmo béquer pode ser visto como vidro com líquido (centímetros) ou como partículas (ångström). No SeparaLab, o modelo fica ampliado cerca de <b>10 milhões de vezes</b>, e a legenda avisa que é <b>esquemático e fora de escala</b>.</p></div>
+</div>
+<figure class="pf-fig">
+  <svg viewBox="0 0 760 250" role="img" aria-label="À esquerda, um béquer com água e sal embaixo e óleo em cima. Uma lupa amplia a camada de baixo e mostra moléculas de água e íons de sódio e cloro. À direita, uma molécula de água em bola e vareta: oxigênio vermelho no meio, dois hidrogênios brancos, duas varetas O–H de 0,96 ångström e nenhuma vareta entre os hidrogênios, que ficam a 1,52 ångström.">
+    <text x="20" y="24" font-size="14" font-weight="900" fill="#14213D">Do béquer à molécula: ampliar cerca de 10 milhões de vezes</text>
+    <path d="M60 60 V200 Q60 212 72 212 H158 Q170 212 170 200 V60" fill="none" stroke="#9aa6c2" stroke-width="3"/>
+    <rect x="63" y="150" width="104" height="59" fill="#5aa9e6" opacity=".7"/>
+    <rect x="63" y="120" width="104" height="30" fill="#e9b82d" opacity=".75"/>
+    <text x="72" y="140" font-size="11" font-weight="900" fill="#14213D">óleo</text>
+    <text x="72" y="184" font-size="11" font-weight="900" fill="#14213D">água + sal</text>
+    <text x="60" y="232" font-size="11" font-weight="800" fill="#5f6b7a">centímetros (o que se vê)</text>
+    <circle cx="150" cy="178" r="14" fill="none" stroke="#14213D" stroke-width="2.5"/>
+    <path d="M164 172 L262 112 M162 188 L262 222" stroke="#14213D" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <circle cx="340" cy="165" r="74" fill="#eaf4fc" stroke="#14213D" stroke-width="3"/>
+    <g class="anel">
+      <g transform="translate(300 130)"><circle r="7" fill="#e0352b"/><circle cx="7" cy="6" r="4.5" fill="#f4f4f4" stroke="#bbb"/><circle cx="-7" cy="6" r="4.5" fill="#f4f4f4" stroke="#bbb"/></g>
+      <g transform="translate(355 118) rotate(40)"><circle r="7" fill="#e0352b"/><circle cx="7" cy="6" r="4.5" fill="#f4f4f4" stroke="#bbb"/><circle cx="-7" cy="6" r="4.5" fill="#f4f4f4" stroke="#bbb"/></g>
+      <g transform="translate(385 170) rotate(-30)"><circle r="7" fill="#e0352b"/><circle cx="7" cy="6" r="4.5" fill="#f4f4f4" stroke="#bbb"/><circle cx="-7" cy="6" r="4.5" fill="#f4f4f4" stroke="#bbb"/></g>
+      <g transform="translate(305 200) rotate(80)"><circle r="7" fill="#e0352b"/><circle cx="7" cy="6" r="4.5" fill="#f4f4f4" stroke="#bbb"/><circle cx="-7" cy="6" r="4.5" fill="#f4f4f4" stroke="#bbb"/></g>
+      <g transform="translate(350 215) rotate(150)"><circle r="7" fill="#e0352b"/><circle cx="7" cy="6" r="4.5" fill="#f4f4f4" stroke="#bbb"/><circle cx="-7" cy="6" r="4.5" fill="#f4f4f4" stroke="#bbb"/></g>
+      <circle cx="335" cy="165" r="8" fill="#9c5fe0"/><text x="330" y="169" font-size="8" font-weight="900" fill="#fff">+</text>
+      <circle cx="285" cy="170" r="11" fill="#2fc457"/><text x="281" y="174" font-size="9" font-weight="900" fill="#fff">−</text>
+    </g>
+    <text x="440" y="70" font-size="12" font-weight="900" fill="#14213D">Uma molécula de água (H₂O)</text>
+    <line x1="590" y1="192" x2="532" y2="140" stroke="#b8bec6" stroke-width="7"/>
+    <line x1="590" y1="192" x2="648" y2="140" stroke="#b8bec6" stroke-width="7"/>
+    <path d="M551 140 H629" stroke="#C62828" stroke-width="2" stroke-dasharray="4 4"/>
+    <text x="537" y="114" font-size="11" font-weight="900" fill="#9b1c1c">1,52 Å: sem vareta</text>
+    <circle cx="590" cy="192" r="30" fill="#e0352b"/><text x="582" y="197" font-size="14" font-weight="900" fill="#fff">O</text>
+    <circle cx="532" cy="140" r="19" fill="#f4f4f4" stroke="#bbb"/><text x="526" y="145" font-size="13" font-weight="900" fill="#14213D">H</text>
+    <circle cx="648" cy="140" r="19" fill="#f4f4f4" stroke="#bbb"/><text x="642" y="145" font-size="13" font-weight="900" fill="#14213D">H</text>
+    <text x="478" y="182" font-size="11" font-weight="900" fill="#0b6b60">0,96 Å ✔</text>
+    <text x="440" y="90" font-size="11" font-weight="800" fill="#5f6b7a">Lista: O (0; 0) · H (0,76; 0,59) · H (−0,76; 0,59)</text>
+  </svg>
+  <figcaption>Figura 1. A lupa mostra a camada de baixo como partículas: moléculas de água e os íons Na⁺ (roxo) e Cl⁻ (verde). À direita, a água em bola e vareta: há vareta entre o oxigênio e cada hidrogênio, mas não entre os dois hidrogênios.</figcaption>
+</figure>
+<div class="pf-fala">Um modelo não é uma foto da molécula: é uma ferramenta para pensar. Por isso o SeparaLab sempre diz o que foi simplificado.</div>
+
+<h3 id="e5-mao">3. Mão na massa</h3>
+<p>Os três exemplos usam o Three.js, como nas Etapas 1 e 2. Como antes: <b>leia</b>, <b>▶ Rodar</b>, <b>mude algo</b> e rode de novo. Arraste para girar.</p>
+
+<div class="pf-passo">
+  <h4><span>1</span>Uma molécula a partir de uma lista de átomos</h4>
+  <p>Cada molécula do menu é só uma lista. O código põe uma bola por átomo (cor e raio da tabela <code>ELEM</code>) e, para cada par de átomos, decide se há vareta com a função <code>ligados</code>: a distância tem de ser menor que <b>1,6 vez a soma dos raios</b>. Repare que <b>uma só esfera e um só cilindro</b> servem para todos os átomos e varetas: o código só muda o tamanho e a posição.</p>
+  <div class="pf-play"><pre class="pf-cod">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+// --- o palco: cena, câmera, desenhista, luz e o girar com o dedo (como nas etapas anteriores) ---
+const cena = new THREE.Scene();
+cena.background = new THREE.Color("#e8f1f8");
+const camera = new THREE.PerspectiveCamera(40, innerWidth / innerHeight, 0.1, 100);
+camera.position.set(0, 0, 10);
+const desenhista = new THREE.WebGLRenderer({ antialias: true });
+desenhista.setSize(innerWidth, innerHeight);
+document.body.appendChild(desenhista.domElement);
+cena.add(new THREE.HemisphereLight("#ffffff", "#667788", 1.6));
+const sol = new THREE.DirectionalLight("#ffffff", 2);
+sol.position.set(4, 6, 8);
+cena.add(sol);
+const controle = new OrbitControls(camera, desenhista.domElement);
+controle.autoRotate = true;
+
+// === A TABELA DOS ELEMENTOS: [cor CPK, raio em Å] (os mesmos valores de js/molecdados.js) ===
+const ELEM = {
+  H: ["#f4f4f4", 0.32], C: ["#3a3d42", 0.55], O: ["#e0352b", 0.52],
+  N: ["#3060e8", 0.53], Na: ["#9c5fe0", 0.62], Cl: ["#2fc457", 0.85],
+};
+
+// === CADA MOLÉCULA é só uma lista de átomos: [elemento, x, y, z], em ångström (1 Å = 0,0000000001 m) ===
+const MOL = {
+  "Água (H₂O)": [["O", 0, 0, 0], ["H", 0.76, 0.59, 0], ["H", -0.76, 0.59, 0]],
+  "Gás carbônico (CO₂)": [["O", -1.16, 0, 0], ["C", 0, 0, 0], ["O", 1.16, 0, 0]],
+  "Etanol (C₂H₅OH)": [["C", 0, 0, 0], ["C", 1.52, 0, 0], ["O", 2.05, 1.3, 0], ["H", 2.95, 1.25, 0],
+    ["H", -0.4, -1, 0], ["H", -0.4, 0.5, 0.85], ["H", -0.4, 0.5, -0.85], ["H", 1.9, -0.6, 0.85], ["H", 1.9, -0.6, -0.85]],
+  "Sal (íons Na⁺ e Cl⁻)": [["Na", 0, 0, 0], ["Cl", 2.8, 0, 0]],
+};
+const IONS = ["Sal (íons Na⁺ e Cl⁻)"];   // íons não têm vareta: a atração é elétrica, entre unidades separadas
+
+// uma esfera e um cilindro servem para TODOS os átomos e varetas: só mudamos o tamanho (economiza memória)
+const bola = new THREE.SphereGeometry(1, 24, 16);
+const tubo = new THREE.CylinderGeometry(1, 1, 1, 12);
+const cinza = new THREE.MeshStandardMaterial({ color: "#b8bec6", roughness: 0.4 });
+
+// === A REGRA DA VARETA: dois átomos estão ligados se estiverem perto o bastante para o tamanho deles ===
+const FATOR = 1.6;   // quanto além da soma dos raios ainda conta como ligação
+function ligados(A, B) {
+  const d = Math.hypot(A[1] - B[1], A[2] - B[2], A[3] - B[3]);
+  return d &gt; 0.5 &amp;&amp; d &lt; FATOR * (ELEM[A[0]][1] + ELEM[B[0]][1]);
+}
+
+function montar(nome) {
+  const at = MOL[nome], g = new THREE.Group();
+  // o centro da molécula, para ela girar em torno do meio
+  const c = at.reduce((s, a) =&gt; [s[0] + a[1] / at.length, s[1] + a[2] / at.length, s[2] + a[3] / at.length], [0, 0, 0]);
+  const pos = at.map(([, x, y, z]) =&gt; new THREE.Vector3(x - c[0], y - c[1], z - c[2]));
+  at.forEach(([e], i) =&gt; {   // um átomo = uma bola com a cor e o raio da tabela
+    const b = new THREE.Mesh(bola, new THREE.MeshStandardMaterial({ color: ELEM[e][0], roughness: 0.3 }));
+    b.scale.setScalar(ELEM[e][1]);
+    b.position.copy(pos[i]);
+    g.add(b);
+  });
+  let n = 0;
+  if (!IONS.includes(nome)) for (let i = 0; i &lt; at.length; i++) for (let j = i + 1; j &lt; at.length; j++) {
+    if (!ligados(at[i], at[j])) continue;
+    const v = new THREE.Mesh(tubo, cinza), d = pos[i].distanceTo(pos[j]);
+    v.scale.set(0.14, d, 0.14);                                         // fino e do comprimento da distância
+    v.position.copy(pos[i]).add(pos[j]).multiplyScalar(0.5);            // no meio do caminho
+    v.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), pos[j].clone().sub(pos[i]).normalize());   // apontando de um átomo ao outro
+    g.add(v); n++;
+  }
+  placa.textContent = `${nome}: ${at.length} átomos, ${n} varetas`;
+  return g;
+}
+
+// --- o menu para escolher a molécula ---
+const menu = document.createElement("select");
+menu.innerHTML = Object.keys(MOL).map((n) =&gt; `&lt;option&gt;${n}&lt;/option&gt;`).join("");
+menu.style.cssText = "position:fixed;left:8px;bottom:12px;font:700 15px sans-serif;padding:6px;border-radius:10px";
+menu.setAttribute("aria-label", "Molécula");
+const placa = document.createElement("div");
+placa.style.cssText = "position:fixed;left:8px;top:8px;background:#fff;border-radius:10px;padding:6px 10px;font:700 14px sans-serif;color:#14213D";
+document.body.append(menu, placa);
+let atual = null;
+menu.onchange = () =&gt; { if (atual) cena.remove(atual); atual = montar(menu.value); cena.add(atual); };
+menu.onchange();
+
+desenhista.setAnimationLoop(() =&gt; {
+  controle.update();
+  desenhista.render(cena, camera);
+});
+</pre></div>
+  <p><b>👀 O que observar:</b> a água tem 3 átomos e <b>2</b> varetas, o etanol tem 9 átomos e <b>8</b> varetas, e o sal tem 2 íons e nenhuma. A regra não sabe nada de Química além de distâncias e tamanhos, e mesmo assim acerta.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Troque <code>FATOR</code> para <code>2.5</code>. O que acontece com a água? E com o etanol?</li>
+      <li>Troque a regra pela antiga, de distância fixa: <code>return d &gt; 0.5 &amp;&amp; d &lt; 1.95;</code>. Conte as varetas da água.</li>
+      <li>Acrescente o metano: <code>"Metano (CH₄)": [["C", 0, 0, 0], ["H", 0.63, 0.63, 0.63], ["H", -0.63, -0.63, 0.63], ["H", -0.63, 0.63, -0.63], ["H", 0.63, -0.63, -0.63]]</code>. Qual é a forma dele?</li>
+      <li>Aproxime os íons, com o cloro em <code>["Cl", 2.0, 0, 0]</code>, e tire o sal da lista <code>IONS</code>. O que aparece, e por que está errado?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Surgem varetas entre os hidrogênios: a água vira um triângulo e o etanol ganha varetas H–H que não existem. Com uma regra frouxa demais, átomos vizinhos que não estão ligados parecem ligados. (2) A água mostra <b>3</b> varetas: os hidrogênios estão a 1,52 Å, menos que 1,95. O SeparaLab usava essa regra até a versão 1.30 e desenhava a água como um triângulo; na 1.31 ele passou a usar a regra pelo tamanho dos átomos, a mesma deste exemplo. (3) Um tetraedro: o carbono no centro e os quatro hidrogênios nos vértices, a 109,5° uns dos outros. (4) Aparece uma vareta Na–Cl, porque 2,0 Å é menos que 1,6 × (0,62 + 0,85) ≈ 2,35 Å. Mas ela está errada: entre os íons não há elétrons compartilhados, só atração elétrica. A distância sozinha não basta, e por isso existe a lista <code>IONS</code>: no SeparaLab, os sais (NaCl, KNO₃, CuSO₄) são marcados como íons e nunca ganham vareta entre o cátion e o ânion.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>2</span>Sólido, líquido e gás: o mesmo código, três regras de movimento</h4>
+  <p>São 27 moléculas de água numa caixa. Cada uma guarda um <b>endereço</b> na grade do gelo e uma <b>direção</b> própria. A barra muda a temperatura; a função <code>estadoDe</code> escolhe o estado (a 1 atm, a água funde a 0 °C e ferve a 100 °C) e a função <code>mover</code> aplica a regra do estado. No gás, a função <code>vai</code> faz a molécula bater na parede e voltar, sem nunca escapar.</p>
+  <div class="pf-play"><pre class="pf-cod">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+// --- o palco ---
+const cena = new THREE.Scene();
+cena.background = new THREE.Color("#0e2230");   // fundo escuro, como o quadro de partículas da Central Matéria
+const camera = new THREE.PerspectiveCamera(40, innerWidth / innerHeight, 0.1, 200);
+camera.position.set(0, 6, 34);
+const desenhista = new THREE.WebGLRenderer({ antialias: true });
+desenhista.setSize(innerWidth, innerHeight);
+document.body.appendChild(desenhista.domElement);
+cena.add(new THREE.HemisphereLight("#ffffff", "#334455", 1.8));
+const sol = new THREE.DirectionalLight("#ffffff", 2);
+sol.position.set(5, 10, 8);
+cena.add(sol);
+const controle = new OrbitControls(camera, desenhista.domElement);
+
+// --- a caixa de vidro (lado L, em Å: o modelo está fora de escala, as moléculas aparecem bem maiores) ---
+const L = 16;
+const caixa = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(L, L, L)), new THREE.LineBasicMaterial({ color: "#9bb7c9" }));
+cena.add(caixa);
+
+// --- uma molécula de água (a mesma lista do Passo 1) ---
+const bola = new THREE.SphereGeometry(1, 16, 12);
+const matO = new THREE.MeshStandardMaterial({ color: "#e0352b", roughness: 0.3 }), matH = new THREE.MeshStandardMaterial({ color: "#f4f4f4", roughness: 0.3 });
+function agua() {
+  const g = new THREE.Group();
+  for (const [m, r, x, y] of [[matO, 0.52, 0, 0], [matH, 0.32, 0.76, 0.59], [matH, 0.32, -0.76, 0.59]]) {
+    const b = new THREE.Mesh(bola, m); b.scale.setScalar(r * 1.5); b.position.set(x * 1.5, y * 1.5, 0); g.add(b);
+  }
+  return g;
+}
+
+// === 27 moléculas, cada uma com um "endereço" fixo na grade do gelo e uma direção própria para o gás ===
+const N = 27, passo = L / 3.6, sorteio = () =&gt; Math.random() - 0.5;
+const mols = [];
+for (let i = 0; i &lt; N; i++) {
+  const m = agua();
+  const casa = new THREE.Vector3((i % 3) - 1, Math.floor(i / 3) % 3 - 1, Math.floor(i / 9) - 1).multiplyScalar(passo);
+  casa.y -= L / 2 - passo * 1.6;               // o gelo fica no fundo da caixa
+  m.userData = { casa, dir: new THREE.Vector3(sorteio(), sorteio(), sorteio()).normalize(), giro: Math.random() + 0.5 };
+  cena.add(m); mols.push(m);
+}
+
+// o "vai e volta" entre duas paredes: a molécula bate e volta sem nunca sair (no SeparaLab: bequer3d.js)
+function vai(q, lo, hi) {
+  const tam = hi - lo, m = (((q - lo) % (2 * tam)) + 2 * tam) % (2 * tam);
+  return lo + (m &gt; tam ? 2 * tam - m : m);
+}
+
+// === AS TRÊS REGRAS DE MOVIMENTO: o mesmo código, só muda a regra conforme o estado ===
+function mover(m, i, t, estado, T) {
+  const u = m.userData, b = L / 2 - 1;
+  if (estado === "sólido") {         // treme no lugar; quanto mais quente, mais treme
+    const a = 0.08 + Math.max(0, T + 30) * 0.006;
+    m.position.set(u.casa.x + Math.sin(t * 22 + i) * a, u.casa.y + Math.cos(t * 19 + i) * a, u.casa.z + Math.sin(t * 17 + i * 2) * a);
+    m.rotation.set(0.3, 0.5, 0);
+  } else if (estado === "líquido") { // escorrega pelas vizinhas, perto do fundo, e gira
+    const v = 0.5 + T / 100;
+    m.position.set(u.casa.x + Math.sin(t * 0.9 * v + i) * passo * 0.6, -b + 1 + ((i * 7) % 9) * 0.55 + Math.abs(Math.sin(t * 0.7 * v + i * 1.7)) * 1.2,
+      u.casa.z + Math.cos(t * 0.8 * v + i * 1.3) * passo * 0.6);
+    m.rotation.y = t * u.giro; m.rotation.x = t * 0.4 * u.giro;
+  } else {                           // gás: anda em linha reta e quica nas paredes, rápido
+    const v = 4 + (T - 100) * 0.05, p = u.casa.clone().addScaledVector(u.dir, t * v);
+    m.position.set(vai(p.x, -b, b), vai(p.y, -b, b), vai(p.z, -b, b));
+    m.rotation.set(t * 2 * u.giro, t * 3, 0);
+  }
+}
+
+// --- a barra da temperatura escolhe o estado (água a 1 atm: funde a 0 °C, ferve a 100 °C) ---
+const barra = Object.assign(document.createElement("input"), { type: "range", min: -30, max: 130, step: 1, value: -10 });
+barra.style.cssText = "position:fixed;left:5%;bottom:14px;width:90%;height:28px";
+barra.setAttribute("aria-label", "Temperatura (°C)");
+const placa = document.createElement("div");
+placa.style.cssText = "position:fixed;left:8px;top:8px;background:#fff;border-radius:10px;padding:6px 10px;font:700 14px sans-serif;color:#14213D";
+document.body.append(barra, placa);
+const estadoDe = (T) =&gt; (T &lt;= 0 ? "sólido" : T &lt; 100 ? "líquido" : "gás");
+
+const relogio = new THREE.Clock();
+desenhista.setAnimationLoop(() =&gt; {
+  const t = relogio.getElapsedTime(), T = Number(barra.value), e = estadoDe(T);
+  placa.textContent = `Água a ${T} °C: ${e}`;
+  mols.forEach((m, i) =&gt; mover(m, i, t, e, T));
+  controle.update();
+  desenhista.render(cena, camera);
+});
+</pre></div>
+  <p><b>👀 O que observar:</b> de −30 a 0 °C as moléculas só tremem, cada uma no seu lugar, e tremem mais à medida que esquenta. Acima de 0 °C elas escorregam umas sobre as outras, no fundo da caixa. A 100 °C se espalham pela caixa toda, em linha reta, e só mudam de direção ao bater na parede. As moléculas são <b>as mesmas</b> nos três estados: muda a organização e a agitação, não a substância.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Leve a barra a 99 °C e depois a 100 °C. A mudança é gradual ou de repente? Na vida real, é assim?</li>
+      <li>Troque a água pelo etanol: ele funde a −114 °C e ferve a 78,4 °C. Que linha você muda?</li>
+      <li>No gás, mude <code>4 + (T - 100) * 0.05</code> para <code>4 + (T - 100) * 0.3</code>. O que a velocidade tem a ver com a temperatura?</li>
+      <li>Por que as moléculas do líquido não sobem até o teto?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) De repente, porque o modelo escolhe um estado só. Na vida real, a 100 °C líquido e vapor convivem enquanto a água ferve, e a temperatura fica parada até tudo virar vapor (é o patamar da curva de aquecimento, na rota Curvas do SeparaLab). Na Central Matéria, o mesmo cuidado aparece: perto de 0 °C e de 100 °C a barra “gruda” no valor exato. (2) A função <code>estadoDe</code>: <code>T &lt;= -114 ? "sólido" : T &lt; 78.4 ? "líquido" : "gás"</code>. (3) A temperatura mede a agitação média das partículas: mais quente, mais rápido. (4) No líquido, as partículas continuam próximas e se atraem: ocupam o volume próprio, no fundo do recipiente. Por isso o código prende a altura de cada uma entre o fundo e mais ou menos o meio da caixa (a parte <code>-b + 1 + …</code>).</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>3</span>Do béquer à partícula: o botão que troca de escala</h4>
+  <p>Um béquer com as duas camadas que o motor decidiu na Etapa 3: água com sal embaixo, óleo em cima. O botão <b>⚛️ Ver partículas</b> esconde os cilindros coloridos e enche cada camada de moléculas. Quantas? A função <code>unidades</code> faz a conta pelos <b>mols</b> (massa ÷ massa molar), como o SeparaLab: 100 g de água são 5,5 mol, e 10 g de sal são só 0,17 mol. Um <b>mínimo de 12%</b> garante que o sal não suma da vista.</p>
+  <div class="pf-play"><pre class="pf-cod">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+// --- o palco (em cm, como o béquer da Etapa 2) ---
+const cena = new THREE.Scene();
+cena.background = new THREE.Color("#e8f1f8");
+const camera = new THREE.PerspectiveCamera(40, innerWidth / innerHeight, 0.1, 200);
+camera.position.set(0, 7, 24);
+const desenhista = new THREE.WebGLRenderer({ antialias: true });
+desenhista.setSize(innerWidth, innerHeight);
+document.body.appendChild(desenhista.domElement);
+cena.add(new THREE.HemisphereLight("#ffffff", "#8a7a66", 1.5));
+const sol = new THREE.DirectionalLight("#ffffff", 2);
+sol.position.set(6, 12, 8);
+cena.add(sol);
+const controle = new OrbitControls(camera, desenhista.domElement);
+controle.target.set(0, 4, 0);
+
+// --- o béquer: perfil (raio, altura) girado no torno, como na Etapa 2 ---
+const vidro = new THREE.Mesh(
+  new THREE.LatheGeometry([[0, 0], [3.1, 0], [3.4, 0.4], [3.4, 9]].map(([r, y]) =&gt; new THREE.Vector2(r, y)), 64),
+  new THREE.MeshPhysicalMaterial({ color: "#fff", transparent: true, opacity: 0.22, roughness: 0.05, side: THREE.DoubleSide, depthWrite: false })
+);
+vidro.renderOrder = 3;
+cena.add(vidro);
+
+// === AS FICHAS e AS MOLÉCULAS (listas de átomos em Å, regra da vareta do Passo 1) ===
+const ELEM = { H: ["#f4f4f4", 0.32], C: ["#3a3d42", 0.55], O: ["#e0352b", 0.52], Na: ["#9c5fe0", 0.62], Cl: ["#2fc457", 0.85] };
+const FICHA = {
+  agua: { nome: "água", M: 18.02, at: [["O", 0, 0, 0], ["H", 0.76, 0.59, 0], ["H", -0.76, 0.59, 0]] },
+  sal:  { nome: "sal (par Na⁺ e Cl⁻)", M: 58.44, ions: true, at: [["Na", 0, 0, 0], ["Cl", 2.8, 0, 0]] },
+  // óleo: no SeparaLab é um triglicerídeo simplificado (três cadeias presas ao glicerol); aqui, uma cadeia só
+  oleo: { nome: "óleo (uma cadeia de carbono)", M: 880, at: Array.from({ length: 8 }, (_, i) =&gt; ["C", i * 1.26, (i % 2) * 0.85, 0]) },
+};
+const ligados = (A, B) =&gt; { const d = Math.hypot(A[1] - B[1], A[2] - B[2], A[3] - B[3]); return d &gt; 0.5 &amp;&amp; d &lt; 1.6 * (ELEM[A[0]][1] + ELEM[B[0]][1]); };
+const bola = new THREE.SphereGeometry(1, 14, 10), tubo = new THREE.CylinderGeometry(1, 1, 1, 8);
+const mat = {}, cor = (c) =&gt; mat[c] || (mat[c] = new THREE.MeshStandardMaterial({ color: c, roughness: 0.3 }));   // um material por cor, reaproveitado
+const ESCALA = 0.3;   // cm por Å: o modelo fica ampliado cerca de 30 milhões de vezes
+function molecula(id) {
+  const f = FICHA[id], g = new THREE.Group();
+  const c = f.at.reduce((s, a) =&gt; s.add(new THREE.Vector3(a[1], a[2], a[3])), new THREE.Vector3()).divideScalar(f.at.length);
+  const pos = f.at.map(([, x, y, z]) =&gt; new THREE.Vector3(x, y, z).sub(c).multiplyScalar(ESCALA));
+  f.at.forEach(([e], i) =&gt; { const b = new THREE.Mesh(bola, cor(ELEM[e][0])); b.scale.setScalar(ELEM[e][1] * ESCALA); b.position.copy(pos[i]); g.add(b); });
+  if (!f.ions) for (let i = 0; i &lt; f.at.length; i++) for (let j = i + 1; j &lt; f.at.length; j++) {
+    if (!ligados(f.at[i], f.at[j])) continue;
+    const v = new THREE.Mesh(tubo, cor("#b8bec6")), d = pos[i].distanceTo(pos[j]);
+    v.scale.set(0.14 * ESCALA, d, 0.14 * ESCALA); v.position.copy(pos[i]).add(pos[j]).multiplyScalar(0.5);
+    v.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), pos[j].clone().sub(pos[i]).normalize()); g.add(v);
+  }
+  return g;
+}
+
+// === AS CAMADAS que o motor decidiu (Etapa 3): a fração de cada uma, em gramas, e onde ela fica ===
+const CAMADAS = [
+  { rot: "Camada de baixo", s: { agua: 100, sal: 10 }, y0: 0.4, y1: 4.4, cor: "#5aa9e6" },
+  { rot: "Camada de cima", s: { oleo: 50 }, y0: 4.4, y1: 6.4, cor: "#e9b82d" },
+];
+
+// quantas unidades de cada substância? proporcional aos MOLS (massa ÷ massa molar), com um mínimo de 12%
+function unidades(s) {
+  const ids = Object.keys(s), tot = ids.reduce((a, id) =&gt; a + s[id] / FICHA[id].M, 0);
+  return ids.map((id) =&gt; ({ id, p: Math.max(0.12, s[id] / FICHA[id].M / tot) }));
+}
+
+const R = 3.2, real = new THREE.Group(), modelo = new THREE.Group(), anima = [];
+cena.add(real, modelo);
+const legenda = [];
+for (const c of CAMADAS) {
+  // o modo "real": um cilindro colorido para cada camada
+  const liq = new THREE.Mesh(new THREE.CylinderGeometry(R, R, c.y1 - c.y0, 48),
+    new THREE.MeshPhysicalMaterial({ color: c.cor, transparent: true, opacity: 0.7, roughness: 0.05, depthWrite: false }));
+  liq.position.y = (c.y0 + c.y1) / 2; real.add(liq);
+  // o modo "partículas": o número total cresce com o volume da camada (entre 4 e 34)
+  const vol = Math.PI * R * R * (c.y1 - c.y0), n = Math.max(4, Math.min(34, Math.round(vol / 4)));
+  const un = unidades(c.s), soma = un.reduce((a, u) =&gt; a + u.p, 0), lista = [];
+  un.forEach((u) =&gt; { const k = Math.max(1, Math.round((n * u.p) / soma)); for (let i = 0; i &lt; k; i++) lista.push(u.id); legenda.push(`${c.rot}: ${k} × ${FICHA[u.id].nome}`); });
+  lista.forEach((id, i) =&gt; {
+    const m = molecula(id), meia = new THREE.Box3().setFromObject(m).getSize(new THREE.Vector3()).x / 2;   // metade do comprimento
+    const a = Math.random() * 6.3, r = Math.sqrt(Math.random()) * Math.max(0.3, R - meia - 0.6);           // longe do vidro
+    const b0 = new THREE.Vector3(Math.cos(a) * r, c.y0 + 0.4 + Math.random() * (c.y1 - c.y0 - 0.8), Math.sin(a) * r), w = Math.random() + 0.5, h = c.y1 - c.y0;
+    m.rotation.set((Math.random() - 0.5) * 0.6, Math.random() * 6, (Math.random() - 0.5) * 0.6);   // quase deitadas: ficam na sua camada
+    anima.push((t) =&gt; {   // a regra do LÍQUIDO (Passo 2): escorrega em volta do seu lugar e gira
+      m.position.set(b0.x + Math.sin(t * 0.9 + i) * 0.5, b0.y + Math.sin(t * 0.7 + i * 1.7) * Math.min(0.4, h * 0.15), b0.z + Math.cos(t * 0.8 + i * 1.3) * 0.5);
+      m.rotation.y = t * w;
+    });
+    modelo.add(m);
+  });
+  // no modo partículas, a camada continua levemente tingida para o olho achar a fronteira
+  const veu = liq.clone(); veu.material = liq.material.clone(); veu.material.opacity = 0.1; modelo.add(veu);
+}
+
+// --- o botão que troca de escala, como o "⚛️ Ver partículas" do MixBuilder ---
+const bt = document.createElement("button");
+bt.style.cssText = "position:fixed;left:8px;bottom:12px;font:800 15px sans-serif;padding:8px 14px;border-radius:999px;border:2px solid #0E9F8E;background:#fff;color:#0b6b60";
+const placa = document.createElement("div");
+placa.style.cssText = "position:fixed;left:8px;top:8px;right:8px;background:#fff;border-radius:10px;padding:6px 10px;font:700 13px sans-serif;color:#14213D";
+document.body.append(bt, placa);
+let particulas = false;
+function trocar() {
+  real.visible = !particulas; modelo.visible = particulas;
+  bt.textContent = particulas ? "🧪 Ver o béquer" : "⚛️ Ver partículas";
+  placa.innerHTML = particulas ? "&lt;b&gt;Modelo de partículas&lt;/b&gt; (fora de escala, esquemático)&lt;br&gt;" + legenda.join("&lt;br&gt;") : "Água com sal embaixo, óleo em cima: duas fases.";
+}
+bt.onclick = () =&gt; { particulas = !particulas; trocar(); };
+trocar();
+
+const relogio = new THREE.Clock();
+desenhista.setAnimationLoop(() =&gt; {
+  const t = relogio.getElapsedTime();
+  if (particulas) anima.forEach((f) =&gt; f(t));
+  controle.update();
+  desenhista.render(cena, camera);
+});
+</pre></div>
+  <p><b>👀 O que observar:</b> na camada de baixo há <b>28</b> moléculas de água e <b>4</b> pares de íons; na de cima, <b>16</b> cadeias de carbono. A fronteira entre as camadas continua lá, levemente tingida: são duas fases, porque as partículas de um lado não se misturam com as do outro. A legenda diz “fora de escala, esquemático”, como no SeparaLab.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Tire o mínimo de 12% (troque <code>Math.max(0.12, …)</code> só pela conta de dentro). Quantos pares de íons sobram?</li>
+      <li>Ponha mais sal: <code>{ agua: 100, sal: 30 }</code>. A proporção muda?</li>
+      <li>Por que o modelo engana um pouco ao mostrar cada par Na⁺ e Cl⁻ andando junto?</li>
+      <li>Troque <code>ESCALA</code> para <code>0.6</code>. O que acontece com o béquer cheio de moléculas?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Um só, porque a proporção real é de cerca de 32 moléculas de água para cada par de íons. O mínimo exagera o sal de propósito, para ele aparecer, e por isso a legenda diz “esquemático”. (2) Não: com 30 g são 0,51 mol de sal, cerca de 8% dos mols, ainda abaixo do mínimo de 12%, e o modelo continua com 4 pares. A conta só mudaria acima de uns 44 g de sal em 100 g de água, mas a solubilidade é de cerca de 36 g (Etapa 3): o excesso ficaria no fundo, como corpo de fundo, e não dissolvido. (3) Dissolvidos, os íons se separam e cada um fica rodeado de moléculas de água (dissociação e solvatação). O SeparaLab também representa o sal por uma unidade com os dois íons, e isso é uma boa pergunta para a turma: “o que este modelo não mostra?”. (4) As moléculas ficam grandes demais e atravessam o vidro e umas às outras: a escala do modelo é uma escolha de quem desenha, entre caber e ser visível.</p>
+  </details>
+</div>
+<div class="pf-ideia"><b>💡 Uma lista, muitos usos.</b> Como cada molécula é só uma lista de átomos, a mesma lista serve para o 3D do béquer, para as miniaturas dos cartões e para as bolinhas coloridas da legenda (no SeparaLab, os dados ficam num arquivo sem Three.js, <code>js/molecdados.js</code>, que até os desenhos 2D usam). Mudar a lista muda tudo de uma vez.</div>
+
+<h3 id="e5-plataforma">4. Onde isso está no SeparaLab</h3>
+<table class="pf-tab"><thead><tr><th>No código</th><th>Papel (comparação)</th><th>O que você viu aqui que está lá</th></tr></thead><tbody>
+  <tr><td><code>ELEM</code> e <code>MOL</code> em <code>js/molecdados.js</code></td><td>O caderno de receitas</td><td>A cor CPK e o raio de 17 elementos e a lista de átomos de <b>35 unidades</b>: água, etanol, acetona, hexano, sal, sacarose, iodo, enxofre (anel S₈), quartzo da areia, ferro, gases do ar… Materiais complexos (óleo, areia, madeira, plásticos, sangue) aparecem pela unidade que os representa, e o nome diz isso.</td></tr>
+  <tr><td><code>molecula(id)</code> em <code>js/moleculas3d.js</code></td><td>A montadora</td><td>Lê a lista, centraliza, põe as bolas e as varetas pela regra do tamanho dos átomos (o seu Passo 1), com uma esfera e um cilindro compartilhados e um material por cor. <code>ESCALA = 0.0011</code>: 1 Å vira 1,1 mm, cerca de 10 milhões de vezes.</td></tr>
+  <tr><td><code>unidadesDe</code> e <code>moleculas</code> em <code>js/bequer3d.js</code></td><td>O enchimento</td><td>Conta as unidades pelos mols com o mínimo de 12%, calcula quantas cabem pelo volume da fase (até 46 no sólido e 34 no líquido, 10 no gás) e aplica as três regras de movimento (os seus Passos 2 e 3).</td></tr>
+  <tr><td>Botão “⚛️ Ver partículas” no MixBuilder (<code>js/mixbuilder.js</code> e <code>js/desenho.js</code>)</td><td>A lupa</td><td>Troca o béquer realista pelo modelo de partículas e escreve a legenda: “ampliado cerca de 10 milhões de vezes; esquemático”, com as bolinhas da cor de cada elemento.</td></tr>
+  <tr><td><code>particulas</code> e <code>CENAS</code> em <code>js/materia3d.js</code></td><td>Os cartões vivos</td><td>Uma cena animada para cada um dos 17 conceitos da Central Matéria; em “Organização das partículas”, três caixas com 27 partículas, uma para cada estado.</td></tr>
+  <tr><td><code>miniaturas</code> em <code>js/materia3d.js</code></td><td>Um fotógrafo para todos</td><td>O navegador limita quantos 3D podem existir ao mesmo tempo. Por isso <b>um único</b> renderizador desenha os cartões, um de cada vez, e copia a imagem para cada um; só os cartões visíveis na tela são atualizados, até 4 por quadro.</td></tr>
+  <tr><td><code>mol</code> e <code>caixaMols</code> em <code>js/conceitos3d.js</code></td><td>As caixas de moléculas</td><td>Substâncias puras e misturas, simples e compostas: H₂, O₂, O₃, CH₄, H₂O₂, CO₂… em caixas de vidro, como gás ou líquido.</td></tr>
+  <tr><td>As “lupas” em <code>js/cenas3d.js</code></td><td>O zoom dentro do processo</td><td>No carvão ativado, as moléculas de corante grudam nos poros (adsorção); na resina, um Ca²⁺ entra e dois Na⁺ saem; na zeólita, a água entra nos poros e o etanol não.</td></tr>
+</tbody></table>
+<div class="pf-alerta"><b>Uma correção que nasceu desta etapa.</b> Ao escrever o Passo 1, conferimos a regra das varetas do SeparaLab: ela ligava dois átomos sempre que estivessem entre 0,5 e 1,95 Å, sem olhar o tamanho deles. Resultado: a água aparecia como um triângulo (os hidrogênios ficam a 1,52 Å), o etanol, a acetona e o hexano ganhavam varetas H–H, e o I₂ (2,67 Å) ficava sem a sua ligação. Na versão 1.31, <code>js/moleculas3d.js</code> e <code>js/conceitos3d.js</code> passaram a usar a regra do Passo 1 (menos que 1,6 vez a soma dos raios). Vale contar à turma: até o modelo do professor se corrige quando alguém confere.</div>
+<p>Para comparar com o seu: <a href="index.html#/materia" target="_blank" rel="noopener">Central Matéria ↗</a> · <a href="index.html#/substancias" target="_blank" rel="noopener">Substâncias e misturas ↗</a> · <a href="index.html#/mixbuilder" target="_blank" rel="noopener">MixBuilder (⚛️ Ver partículas) ↗</a> · <a href="index.html#/fases" target="_blank" rel="noopener">Fases e Componentes ↗</a></p>
+
+<h3 id="e5-erros">5. Deu errado? Os tropeços mais comuns</h3>
+<table class="pf-tab"><thead><tr><th>O que aparece</th><th>Causa provável</th><th>Como resolver</th></tr></thead><tbody>
+  <tr><td>Varetas entre átomos que não estão ligados</td><td>A regra de distância está frouxa ou não olha o tamanho dos átomos.</td><td>Compare com a soma dos raios, como no Passo 1, e confira com uma molécula conhecida (a água tem só 2 varetas).</td></tr>
+  <tr><td>A vareta aparece deitada no lugar errado</td><td>O cilindro do Three.js nasce em pé, no eixo y, e não foi girado.</td><td>Use <code>quaternion.setFromUnitVectors</code> do eixo y até a direção entre os dois átomos, e ponha o cilindro no meio do caminho.</td></tr>
+  <tr><td>A molécula gira em volta de um átomo da ponta</td><td>As posições não foram centralizadas.</td><td>Subtraia a média das posições de todos os átomos antes de montar.</td></tr>
+  <tr><td>A página fica lenta com muitas moléculas</td><td>Cada átomo criou a própria esfera e o próprio material.</td><td>Compartilhe uma geometria e um material por cor; para milhares de iguais, use <code>InstancedMesh</code> (Etapa 2).</td></tr>
+  <tr><td>Alguns cartões 3D ficam em branco</td><td>Contextos WebGL demais na mesma página: o navegador derruba os mais antigos.</td><td>Um renderizador só, copiando a imagem para cada cartão, como as <code>miniaturas</code> do SeparaLab.</td></tr>
+  <tr><td>Moléculas do gás escapam da caixa</td><td>A posição cresce sem limite.</td><td>Use o “vai e volta” do Passo 2 ou inverta a velocidade ao tocar a parede.</td></tr>
+  <tr><td>O estudante pensa que a molécula “é” assim, colorida e com palitos</td><td>O modelo foi apresentado como foto.</td><td>Diga sempre o que é convenção: as cores são CPK, as varetas representam ligações e o tamanho está fora de escala.</td></tr>
+</tbody></table>
+
+<h3 id="e5-teste">6. Teste rápido</h3>
+<div class="pf-quiz"><p class="pf-q">1. Como o SeparaLab guarda uma molécula para desenhá-la em 3D?</p>
+  <ol class="pf-ops"><li>Como uma foto tirada no microscópio.</li><li data-certa>Como uma lista de átomos, cada um com o elemento e a posição em ångström.</li><li>Como um arquivo de vídeo.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>A lista, mais a tabela de cores e raios, basta para montar a molécula. Nenhum microscópio comum enxerga moléculas, e o modelo é uma representação.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">2. Por que não há vareta entre os dois hidrogênios da água?</p>
+  <ol class="pf-ops"><li>Porque o hidrogênio é branco.</li><li data-certa>Porque eles não estão ligados entre si: ficam a 1,52 Å, longe demais para o tamanho deles.</li><li>Porque o programa esqueceu.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>Cada hidrogênio está ligado só ao oxigênio (0,96 Å). A regra pelo tamanho dos átomos acerta isso; a regra antiga, de distância fixa, errava.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">3. No modelo do Passo 2, o que muda quando a água passa de líquido a gás?</p>
+  <ol class="pf-ops"><li>As moléculas viram outras substâncias.</li><li>As moléculas ficam maiores.</li><li data-certa>A organização e a agitação: as moléculas se afastam e se movem rápido em linha reta, mas continuam sendo H₂O.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>Mudança de estado é um fenômeno físico: a substância é a mesma. O tamanho das moléculas também não muda; o que aumenta é a distância entre elas.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">4. Na água com sal, por que o modelo mostra 4 pares de íons para 28 moléculas de água, se a proporção real é de cerca de 1 para 32?</p>
+  <ol class="pf-ops"><li>Porque o sal pesa mais.</li><li data-certa>Porque há um mínimo de 12% para o sal aparecer: é um exagero proposital, e por isso a legenda diz “esquemático”.</li><li>Porque metade da água evaporou.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>Com a proporção real, haveria um único par perdido entre as moléculas. O modelo troca exatidão por visibilidade e avisa isso na legenda.</p></details></div>
+
+<h3 id="e5-check">7. Eu consigo…</h3>
+<p>Marque o que você já domina. Fica salvo neste aparelho e aparece na barrinha do mapa.</p>
+<ul class="pf-check" data-id="sl-e5">
+  <li>Escrever uma molécula como lista de átomos e posições.</li>
+  <li>Explicar a regra da vareta e por que íons ficam sem ela.</li>
+  <li>Acrescentar uma molécula nova ao Passo 1 e conferir as varetas.</li>
+  <li>Explicar as três regras de movimento do Passo 2 com minhas palavras.</li>
+  <li>Calcular quantas unidades de cada substância aparecem numa camada (pelos mols).</li>
+  <li>Dizer à turma o que o modelo de partículas simplifica.</li>
+  <li>Conduzir com uma turma a oficina “Do béquer à molécula” (item 8).</li>
+</ul>
+
+<h3 id="e5-formacao">8. Leve para a sua formação</h3>
+<p><b>Oficina “Do béquer à molécula”</b>, para professores da educação básica e licenciandos. Não exige saber programar.</p>
+<table class="pf-tab"><thead><tr><th>Tempo</th><th>Momento</th><th>O que os cursistas fazem</th></tr></thead><tbody>
+  <tr><td>0–15 min</td><td>Provocação</td><td>Um copo com gelo, um com água e uma chaleira com vapor (ou uma foto). Pergunta: <i>“Se pudéssemos ampliar 10 milhões de vezes, o que veríamos em cada um? Desenhe.”</i></td></tr>
+  <tr><td>15–40 min</td><td>Massinha e palitos</td><td>Em grupos, montam água, gás carbônico e etanol com massinha (vermelho para oxigênio, branco para hidrogênio, preto para carbono). Depois, escrevem a “lista” de uma das moléculas: elemento e onde fica.</td></tr>
+  <tr><td>40–60 min</td><td>Teatro das partículas</td><td>Os cursistas são as moléculas: no “sólido”, de braços dados, só balançam; no “líquido”, de mãos soltas, andam juntos; no “gás”, espalham-se pela sala em linha reta. Comparam com os desenhos do início.</td></tr>
+  <tr><td>60–85 min</td><td>SeparaLab</td><td>Na Central Matéria, mexem na temperatura das partículas; no MixBuilder, montam água + óleo + sal e tocam em “⚛️ Ver partículas”. Anotam o que a legenda diz que foi simplificado.</td></tr>
+  <tr><td>85–105 min</td><td>Mexer no código</td><td>Fazem os desafios 1 e 3 do Passo 1 (a regra frouxa e o metano) e o desafio 1 do Passo 3 (sem o mínimo de 12%).</td></tr>
+  <tr><td>105–120 min</td><td>Fechamento</td><td>Teste rápido e “Eu consigo…”, e a reflexão: <i>“O que um modelo mostra e o que ele esconde? Como dizer isso ao estudante?”</i></td></tr>
+</tbody></table>
+<div class="pf-2">
+  <div class="pf-box"><b>🧑‍🏫 Dicas de mediação</b><ul>
+    <li>Peça o desenho das partículas <b>antes</b> de qualquer tela: ele revela as ideias prévias (por exemplo, “a molécula do gelo é dura”).</li>
+    <li>Pergunte sempre “o que este modelo não mostra?”.</li>
+    <li>Use os três níveis: o que se vê (macro), o que se explica (partículas) e como se escreve (H₂O).</li>
+    <li>Ligue ao dia a dia: por que o perfume se espalha pela sala, por que o gelo boia.</li></ul></div>
+  <div class="pf-box"><b>♿ Para incluir todo mundo</b><ul>
+    <li>Os modelos de massinha e palitos podem ser explorados pelo tato; use tamanhos diferentes para cada elemento.</li>
+    <li>No SeparaLab, cada cena 3D tem descrição em texto para o leitor de tela, e a legenda das partículas diz o nome de cada elemento, não só a cor.</li>
+    <li>Com movimento reduzido ativado no aparelho, as animações param e a cena fica estática.</li>
+    <li>Dê papéis no grupo: quem monta, quem escreve a lista, quem confere, quem explica.</li></ul></div>
+</div>
+<div class="pf-box" style="margin-top:10px"><b>📊 Como avaliar</b><p>Produto: os modelos de massinha têm as ligações certas e a lista corresponde ao modelo? Processo: o grupo explica a diferença entre os estados pela organização e pela agitação das partículas? Reflexão: cada cursista escreve uma limitação do modelo de partículas e como a apresentaria aos estudantes.</p></div>
+<div class="pf-alerta"><b>Segurança:</b> para o vapor, prefira uma foto ou vídeo, ou uma chaleira manuseada só pelo formador, longe dos cursistas. Massinha e palitos de dente exigem atenção com crianças pequenas (pontas e peças miúdas). Nenhum reagente é necessário nesta oficina.</div>
+<div class="pf-fala">Quando o estudante consegue passar do béquer à molécula e voltar, ele deixa de decorar regras e passa a explicar o que vê.</div>
+
+<h3 id="e5-glossario">9. Glossário da etapa</h3>
+<dl class="pf-glos">
+  <dt>Modelo de partículas</dt><dd>Representação da matéria como partículas (átomos, moléculas, íons) que se organizam e se movem; é uma ferramenta para explicar, não uma foto.</dd>
+  <dt>Bola e vareta</dt><dd>Modelo em que cada átomo é uma esfera e cada ligação é um bastão.</dd>
+  <dt>Cores CPK</dt><dd>Convenção de cores para os elementos: oxigênio vermelho, hidrogênio branco, carbono cinza-escuro ou preto, nitrogênio azul, cloro verde.</dd>
+  <dt>Ångström (Å)</dt><dd>Unidade de comprimento igual a 0,1 nanômetro, ou 10⁻¹⁰ m; as ligações químicas medem de 1 a 3 Å.</dd>
+  <dt>Ligação covalente</dt><dd>Ligação em que dois átomos compartilham elétrons; no modelo, vira uma vareta.</dd>
+  <dt>Íon</dt><dd>Átomo ou grupo de átomos com carga elétrica (Na⁺, Cl⁻); num sal, os íons se atraem sem formar moléculas.</dd>
+  <dt>Massa molar</dt><dd>Massa de um mol de partículas, em g/mol (água: 18,02 g/mol; cloreto de sódio: 58,44 g/mol).</dd>
+  <dt>Mol</dt><dd>Quantidade de partículas igual a 6,02 × 10²³; serve para comparar números de partículas, não massas.</dd>
+  <dt>Dissociação</dt><dd>Separação dos íons de um sal quando ele se dissolve na água.</dd>
+  <dt>Agitação térmica</dt><dd>O movimento das partículas, que aumenta com a temperatura.</dd>
+  <dt>Escala</dt><dd>Quantas vezes o modelo foi ampliado em relação ao real (no SeparaLab, cerca de 10 milhões de vezes).</dd>
+  <dt>Contexto WebGL</dt><dd>Cada área de desenho 3D aberta pelo navegador; há um limite de quantas podem existir ao mesmo tempo.</dd>
+</dl>
+<p style="color:var(--pf-mut);font-weight:700;margin-top:14px">Próxima etapa (em breve): <b>📱 Foto, vídeo, RA e RV</b>. Como o SeparaLab reaproveita o LABQUIM para levar qualquer cena 3D à mesa (RA) e aos óculos (RV), e como capturar foto e vídeo.</p>

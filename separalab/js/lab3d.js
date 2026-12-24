@@ -2,7 +2,7 @@
    Nada é copiado: os modelos (modelos3d.js), o visor (visor3d.js) e a RA/RV (rarv.js) são importados
    da pasta do LABQUIM, então qualquer melhoria feita lá aparece aqui. O "three" vem do importmap do index.html.
    Os módulos só carregam quando o estudante pede o 3D (economia de dados no celular). */
-import { esc } from "./util.js?v=20261224c";
+import { esc } from "./util.js?v=20261224d";
 
 const BASE = "../vidrariasequipamentos/";   // links e CSS (relativos ao index.html)
 const MOD = new URL("../../vidrariasequipamentos/", import.meta.url).href;   // import() é relativo a este arquivo

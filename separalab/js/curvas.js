@@ -1,8 +1,8 @@
 /* SeparaLab 360° · Curvas de aquecimento e resfriamento (seção 40) */
-import { $, $$, esc, t, fmt, embaralhar, pontuar, registrar, aviso, ehSuperior } from "./util.js?v=20261224c";
-import { tEbulicao } from "./materiais.js?v=20261224c";
-import { classificar } from "./motor.js?v=20261224c";
-import { criarVisor } from "./desenho.js?v=20261224c";
+import { $, $$, esc, t, fmt, embaralhar, pontuar, registrar, aviso, ehSuperior } from "./util.js?v=20261224d";
+import { tEbulicao } from "./materiais.js?v=20261224d";
+import { classificar } from "./motor.js?v=20261224d";
+import { criarVisor } from "./desenho.js?v=20261224d";
 
 /* segmentos: [Tinicial, Tfinal, duração (s), estado, explicação] */
 function agua(P = 1){
