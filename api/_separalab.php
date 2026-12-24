@@ -168,7 +168,8 @@ function slCodigo($c): string {
 }
 function slTurmaMinha(PDO $pdo, array $u, int $id): array {
     $t = slQ($pdo, 'SELECT id, codigo, professor_id, nome, nivel FROM separalab_turmas WHERE id = ?', [$id]);
-    if (!$t || ((int)$t[0]['professor_id'] !== $u['id'] && !$u['admin'])) erro(403, 'Esta turma é de outro professor.');
+    if (!$t) erro(404, 'Turma não encontrada. Ela pode ter sido apagada.');
+    if ((int)$t[0]['professor_id'] !== $u['id'] && !$u['admin']) erro(403, 'Esta turma é de outro professor.');
     return ['id' => (int)$t[0]['id'], 'professor_id' => (int)$t[0]['professor_id']] + $t[0];
 }
 function slHttps($v): string {

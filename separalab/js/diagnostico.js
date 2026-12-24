@@ -24,9 +24,9 @@ export function montar(el){
     $("#dgIr", el).disabled = true; $("#dgCopiar", el).hidden = true;
     const tb = $("#dgTab tbody", el); tb.innerHTML = ""; $("#dgTab", el).hidden = false;
     const R = []; let turma = null, cod = null;
-    const linha = (nome, esp, ok, msg, ms) => {
+    const linha = (nome, esp, ok, msg, ms) => {   // ok: true, false ou "pulado"
       R.push({ nome, esp, ok, msg, ms });
-      tb.insertAdjacentHTML("beforeend", `<tr><td>${R.length}</td><td>${esc(nome)}</td><td>${esc(esp)}</td><td>${ok ? "✅" : "❌"} ${esc(msg)}</td><td>${ms}</td></tr>`);
+      tb.insertAdjacentHTML("beforeend", `<tr><td>${R.length}</td><td>${esc(nome)}</td><td>${esc(esp)}</td><td>${ok === "pulado" ? "⏭️" : ok ? "✅" : "❌"} ${esc(msg)}</td><td>${ms}</td></tr>`);
       $("#dgResumo", el).textContent = `Passo ${R.length}…`;
     };
     /* esperado: "ok" ou o código de erro que a API deve dar; conf(j) confere a resposta e devolve o texto do resultado */
@@ -97,14 +97,14 @@ export function montar(el){
       }
       if ($("#dgIa", el).checked) {
         if (est && est.ligado) await passo("QuimiTutor: responder uma pergunta", () => tutor("perguntar", { mensagens: [{ papel: "eu", texto: "Em uma frase: água e gelo são quantas fases e quantos componentes?" }], contexto: { pagina: "Diagnóstico", nivel: "medio" } }), "ok", j => j.resposta ? `respondeu (${j.resposta.length} caracteres)` : false);
-        else linha("QuimiTutor: responder uma pergunta", "ok", false, "pulado: o tutor está desligado neste servidor", 0);
+        else linha("QuimiTutor: responder uma pergunta", "ok", "pulado", "pulado: o tutor está desligado neste servidor (falta IA_CHAVE no segredos.php)", 0);
       }
     } finally {
       if (cod) { await passo("Limpeza: apagar a aula de teste", () => sala("excluir", { codigo: cod })); await passo("Limpeza: a aula sumiu", () => sala("estado", null, "&codigo=" + cod), 404); }
-      if (turma) { await passo("Limpeza: apagar a turma de teste", () => turmas("turma_excluir", { id: turma.id })); await passo("Limpeza: a turma sumiu", () => turmas("turma", null, "&id=" + turma.id), 403); }
-      const ok = R.filter(r => r.ok).length;
-      $("#dgResumo", el).innerHTML = `<b>${ok} de ${R.length} passos certos.</b> ${ok === R.length ? "O servidor está pronto para turmas e aulas ao vivo." : "Os passos com ❌ mostram a mensagem do servidor."}`;
-      texto = `SeparaLab 360° · diagnóstico do servidor · ${hoje()} ${hora}\n${location.host}\n${ok}/${R.length} passos certos\n\n` + R.map((r, i) => `${i + 1}. ${r.ok ? "OK " : "ERRO"} ${r.nome} (esperado: ${r.esp}) → ${r.msg} [${r.ms} ms]`).join("\n");
+      if (turma) { await passo("Limpeza: apagar a turma de teste", () => turmas("turma_excluir", { id: turma.id })); await passo("Limpeza: a turma sumiu", () => turmas("turma", null, "&id=" + turma.id), 404); }
+      const T = R.filter(r => r.ok !== "pulado"), ok = T.filter(r => r.ok === true).length, pul = R.length - T.length;
+      $("#dgResumo", el).innerHTML = `<b>${ok} de ${T.length} passos certos${pul ? ` (${pul} pulado${pul > 1 ? "s" : ""})` : ""}.</b> ${ok === T.length ? "O servidor está pronto para turmas e aulas ao vivo." : "Os passos com ❌ mostram a mensagem do servidor."}`;
+      texto = `SeparaLab 360° · diagnóstico do servidor · ${hoje()} ${hora}\n${location.host}\n${ok}/${T.length} passos certos${pul ? `, ${pul} pulado(s)` : ""}\n\n` + R.map((r, i) => `${i + 1}. ${r.ok === "pulado" ? "PULADO" : r.ok ? "OK " : "ERRO"} ${r.nome} (esperado: ${r.esp}) → ${r.msg} [${r.ms} ms]`).join("\n");
       $("#dgCopiar", el).hidden = false; $("#dgIr", el).disabled = false;
     }
   };
