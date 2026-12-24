@@ -110,7 +110,7 @@ const FALSO = "ZZ9ZZ9";   // código que não existe: a API deve recusar
    ctx.limpar(nome, fn) registra a limpeza, que roda no fim (ordem inversa), mesmo com erro. */
 const PROJ = [
   { id: "geral", nome: "GEPTEC (site e conta)", sub: "saúde da API, sessão, conteúdos", fn: async (P) => {
-    await P("Saúde da API (conexões ao banco)", () => chamar("saude"), "ok", (j) => j.agora ? `ok · último limite: ${j.ultimo_limite || "nenhum"}` : false);
+    await P("Saúde da API (conexões ao banco)", () => chamar("saude"), "ok", (j) => j.agora ? `ok · último limite de conexões: ${j.ultimo_limite ? (j.ultimo_limite.quando || "?") + " (horário de Brasília)" : "nenhum registrado"}` : false);
     await P("Sessão: quem sou eu", () => chamar("me"), "ok", (j) => j.usuario && j.usuario.admin ? "administrador" : false);
     await P("Conteúdo do site (textos editáveis)", () => chamar("geptec-conteudo"));
     await P("Painel de resultados (dados do admin)", () => chamar("admin-dados", "", null, "atividade=&dias=0"));
