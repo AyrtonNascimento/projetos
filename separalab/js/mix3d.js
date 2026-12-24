@@ -3,7 +3,7 @@
    ou, nos reagentes só virtuais, no frasco de laboratório com rótulo de perigo. Usa o mesmo motor de
    miniaturas da Central Matéria (um renderizador para todas as imagens). */
 import * as THREE from "three";
-import { malha, agua, gelo, vidroCopo, copo, fumaca, cuboGelo, std, fis, V } from "./materia3d.js?v=3";
+import { malha, agua, gelo, vidroCopo, copo, fumaca, cuboGelo, std, fis, V } from "./materia3d.js?v=4";
 
 const R2 = Math.PI * 2;
 function tex(w, h, desenha){ const c = document.createElement("canvas"); c.width = w; c.height = h; desenha(c.getContext("2d"), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; }
@@ -105,6 +105,19 @@ export const EMBALAGENS = {
     [[-.03, 0, .9], [0, .02, -.3], [.03, -.01, .4]].forEach(([x, z, ry]) => { const t = new THREE.Group(); t.add(malha(new THREE.CylinderGeometry(.011, .012, .16, 24), casca, 0, 0, 0)); for (let k = -1; k <= 1; k++) t.add(malha(new THREE.TorusGeometry(.0115, .0022, 8, 24), no, 0, k * .055, 0).rotateX(Math.PI / 2)); t.add(malha(new THREE.CircleGeometry(.0105, 24), miolo, 0, .0801, 0).rotateX(-Math.PI / 2)); t.rotation.set(0, ry, Math.PI / 2); t.position.set(x, .013, z); g.add(t); });
     return { g, tick: oscila(g) }; },
   benzoico: () => { const g = new THREE.Group(); g.add(frascoReagente("ác. benzoico", 0xf3efe2, false, "!")); g.add(monte(graoTex("#efe9d6", ["#d8cfae", "#8a7f66", "#e6d36a"], 2600), .03, .012).translateX(.065)); return { g, tick: oscila(g) }; },
+  laranja: () => { const g = new THREE.Group(), casca = std({ map: graoTex("#f08a12", ["#f59a2a", "#e07a0a", "#f7b04a"], 3000), roughness: .55 }), polpa = std({ color: 0xf7c04a, roughness: .7 }), branco = std({ color: 0xfbf3df, roughness: .9 });
+    const meia = malha(new THREE.SphereGeometry(.035, 40, 20, 0, Math.PI * 2, 0, Math.PI / 2), casca, -.03, 0, 0); meia.rotation.x = Math.PI; meia.position.y = .035; g.add(meia);
+    const face = malha(new THREE.CircleGeometry(.033, 40), polpa, -.03, .0352, 0); face.rotation.x = -Math.PI / 2; g.add(face); g.add(malha(new THREE.CircleGeometry(.006, 16), branco, -.03, .0356, 0).rotateX(-Math.PI / 2));
+    for (let k = 0; k < 9; k++) { const gm = malha(new THREE.BoxGeometry(.0012, .0003, .03), branco, -.03, .0354, 0); gm.rotation.y = k / 9 * Math.PI; g.add(gm); }
+    for (let k = 0; k < 4; k++) { const c = malha(new THREE.CylinderGeometry(.03, .03, .012, 20, 1, true, 0, 1.4), std({ color: 0xf08a12, roughness: .55, side: THREE.DoubleSide }), .04 + (k % 2) * .02, .006 + k * .004, (k - 1.5) * .015); c.rotation.set(Math.PI / 2, 0, k); c.scale.set(.6, .6, .6); g.add(c); }
+    return { g, tick: oscila(g) }; },
+  cha: () => { const g = new THREE.Group(), cx = new THREE.Group(); cx.add(malha(new THREE.BoxGeometry(.07, .05, .028), std({ color: 0x2f7d4a, roughness: .6 }), 0, .025, 0));
+    const t = tex(256, 128, (c, w, h) => { c.fillStyle = "#2f7d4a"; c.fillRect(0, 0, w, h); c.fillStyle = "#fff"; c.font = "800 40px system-ui"; c.textAlign = "center"; c.fillText("CHÁ", w / 2, 58); c.font = "26px system-ui"; c.fillText("camomila", w / 2, 98); });
+    const f = malha(new THREE.PlaneGeometry(.068, .048), std({ map: t, roughness: .6 }), 0, .025, .0142); cx.add(f); cx.position.x = -.035; g.add(cx);
+    const sache = malha(new THREE.BoxGeometry(.032, .04, .005), fis({ color: 0xf5efe0, roughness: .9, transparent: true, opacity: .92 }), .035, .003, 0); sache.rotation.x = -Math.PI / 2; g.add(sache);
+    g.add(espalhar(26, new THREE.BoxGeometry(.003, .0008, .002), std({ color: 0xb59a3a, roughness: .9 }), .012, .0055, .0005).translateX(.035));
+    g.add(malha(new THREE.BoxGeometry(.012, .001, .014), std({ color: 0xe8d35a }), .07, .001, .0)); return { g, tick: oscila(g) }; },
+  sementes: () => { const g = new THREE.Group(); g.add(tigela(.065, 0xe9e1d2)); const geo = new THREE.SphereGeometry(.006, 14, 10); geo.scale(1.6, .9, 1); g.add(espalhar(70, geo, std({ color: 0xd9b27a, roughness: .55 }), .045, .016, .018, true, [.8, 1.15])); return { g, tick: oscila(g) }; },
   ouro: () => { const g = new THREE.Group(), tb = new THREE.Group(); tb.add(lathe([[0, 0], [.012, 0], [.013, .002], [.013, .05], [.011, .055]], transp(0xeef7fb, .3)), malha(new THREE.CylinderGeometry(.0122, .0122, .012, 32), std({ map: graoTex("#d4a017", ["#ffd84a", "#b8860b", "#fff1a0"]), metalness: 1, roughness: .35 }), 0, .007, 0), malha(new THREE.CylinderGeometry(.0135, .0135, .012, 32), plast(0x222222), 0, .061, 0)); g.add(tb);
     g.add(espalhar(14, new THREE.DodecahedronGeometry(.0025, 0), std({ color: 0xe6b422, metalness: 1, roughness: .3 }), .025, .0015, .001).translateX(.04)); return { g, tick: oscila(g) }; },
   ar: () => { const g = cilindroGas(0x9aa5ad, "AR"); return { g, tick: oscila(g) }; },

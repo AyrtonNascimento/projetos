@@ -3,9 +3,9 @@ import { $, $$, esc, registrar, aviso } from "./util.js";
 import { classificar } from "./motor.js";
 import { MAT } from "./materiais.js";
 import { METODOS, PROPRIEDADES, nomeMetodo } from "./metodos.js";
-import { FICHAS } from "./fichas.js?v=2";
+import { FICHAS } from "./fichas.js?v=3";
 import { criarVisor } from "./desenho.js?v=3";
-import { nomeLab } from "./lab3d.js?v=2";
+import { nomeLab } from "./lab3d.js?v=3";
 
 /* estimativas qualitativas de bancada (ordem de grandeza): tempo, eficiência, energia, custo do equipamento */
 export const EST = {

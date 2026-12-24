@@ -4,7 +4,7 @@
 import * as THREE from "three";
 import { esc, ler, reduzMov } from "./util.js";
 import { carregarLab, gravador } from "./bequer3d.js?v=5";
-import { kit, CENA_DE } from "./cenas3d.js?v=4";
+import { kit, CENA_DE } from "./cenas3d.js?v=5";
 
 const MOD = new URL("../../vidrariasequipamentos/", import.meta.url).href, V = "?v=20261220a";
 let rv = null; const carregarRV = () => rv || (rv = import(MOD + "js/rarv.js" + V));
@@ -12,6 +12,11 @@ function cssRV(){ if (document.getElementById("cssRarv")) return; const l = docu
 export const temCena = id => !!CENA_DE[id];
 /* o que há no recipiente quando a simulação começa (componentes e fases), mostrado na própria cena */
 const INICIO = {
+  "destilacao-arraste": "cascas de laranja: o óleo essencial (limoneno) fica em glândulas da casca",
+  "extracao-ll": "iodo dissolvido em água (uma fase) e o hexano à parte",
+  "extracao-sl": "folhas secas de camomila (sólido) e água quente (líquido)",
+  soxhlet: "amendoim moído: sólido com óleo dentro; hexano como solvente",
+  ccd: "corante verde: parece uma substância só, mas é uma mistura",
   sedimentacao: "água barrenta: água com areia e argila misturadas (mistura heterogênea)",
   prensagem: "pedaços de cana: fibras sólidas encharcadas de caldo líquido",
   cristalizacao: "sulfato de cobre sólido e água, ainda separados",
@@ -51,6 +56,11 @@ const DEST_INICIO = { "destilacao-simples": "água com sal dissolvido: uma solu�
 
 /* materiais de cada cena, mostrados separados (como no dia a dia) antes de misturar: [objeto do MixBuilder, nome e estado] */
 const MATS = {
+  "destilacao-arraste": [["laranja", "cascas de laranja (o óleo está nelas)"], ["agua", "água (vira vapor)"]],
+  "extracao-ll": [["iodo", "iodo (sólido)"], ["agua", "água"], ["hexano", "hexano (solvente apolar, inflamável)"]],
+  "extracao-sl": [["cha", "folhas secas no sachê (sólido)"], ["agua", "água (o solvente)"]],
+  soxhlet: [["sementes", "amendoim moído (sólido com óleo)"], ["hexano", "hexano (solvente, inflamável)"]],
+  ccd: [["pigmento", "corantes alimentícios (verde, amarelo, azul)"], ["etanol", "eluente (álcool)"]],
   sedimentacao: [["areia", "areia (sólido, grãos maiores)"], ["argila", "argila (sólido, grãos muito finos)"], ["agua", "água (líquido)"]],
   prensagem: [["cana", "pedaços de cana-de-açúcar (fibras com caldo)"]],
   cristalizacao: [["cuso4", "sulfato de cobre (sólido azul)"], ["agua", "água (líquido)"]],
@@ -124,7 +134,7 @@ function instanciar(L, id, X, EMB = {}){
 export async function cena3D(el, id, { altura = 420, aoPasso } = {}){
   if (!CENA_DE[id]) { el.innerHTML = ""; return null; }
   el.innerHTML = `<p class="dica">Carregando a simulação 3D…</p>`;
-  const [L, dest, mix] = await Promise.all([carregarLab(), id.startsWith("destilacao") ? import("./destilacao.js?v=3") : Promise.resolve({}), import("./mix3d.js?v=3").catch(() => ({}))]).catch(() => [null]);
+  const [L, dest, mix] = await Promise.all([carregarLab(), id.startsWith("destilacao") ? import("./destilacao.js?v=4") : Promise.resolve({}), import("./mix3d.js?v=4").catch(() => ({}))]).catch(() => [null]);
   if (!L || !L.suporta3D()) { el.innerHTML = `<p class="nota">Este aparelho não exibe 3D (WebGL). Os passos do processo aparecem em texto logo abaixo.</p>`; return null; }
   const X = { PLANO: dest.PLANO }, EMB = (mix && mix.EMBALAGENS) || {};
   let I = instanciar(L, id, X, EMB); const { cena } = I, N = cena.passos.length;

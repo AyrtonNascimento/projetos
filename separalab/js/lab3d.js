@@ -54,7 +54,7 @@ export function painel3D(el, ids, { titulo = "Peças em 3D, RA e RV", aberto = f
     if (!m) { msg("Não foi possível carregar os modelos 3D agora. Verifique a conexão."); return; }
     if (!m.suporta3D()) { msg("Este aparelho ou navegador não exibe 3D (WebGL). Use a ficha do LABQUIM, com foto e descrição."); return; }
     $q(".p3d-palco").hidden = false; $q("[data-a=ver]").hidden = true;
-    visor = new m.Visor($q(".p3d-visor")); visor.aoMedir = () => { $q(".p3d-med").textContent = nomeLab(atual) + " · " + visor.medida(); };
+    visor = new m.Visor($q(".p3d-visor"), { foto: true }); visor.aoMedir = () => { $q(".p3d-med").textContent = nomeLab(atual) + " · " + visor.medida(); };
     visor.mostrar(atual); $q(".p3d-med").textContent = nomeLab(atual) + (visor.medida() ? " · " + visor.medida() : "");
   };
   $q("[data-a=ver]").onclick = ver;
@@ -81,7 +81,7 @@ export async function montagem3D(el, plano, { altura = 380 } = {}){
   if (!m || !m.suporta3D()) { el.innerHTML = `<p class="nota">Este aparelho não exibe 3D (WebGL). A montagem segue em texto.</p>`; return null; }
   const THREE = await import("three");
   el.innerHTML = `<div class="p3d-visor" style="height:${altura}px" aria-label="Montagem em 3D com as peças do LABQUIM"></div><p class="dica">Arraste para girar; pinça ou roda do mouse para aproximar. Peças do LABQUIM em tamanho real.</p>`;
-  const visor = new m.Visor(el.firstElementChild, { autoGirar: false });
+  const visor = new m.Visor(el.firstElementChild, { autoGirar: false, foto: true });
   const g = new THREE.Group(), pecas = {}, T = {};
   for (const p of plano) { const o = m.construir(p.id); if (!o) continue; pecas[p.id] = o; if (o.userData.pronto) await o.userData.pronto.catch(() => {}); T[p.id] = o.userData.tamanho; }
   for (const p of plano) { const o = pecas[p.id]; if (!o) continue; const q = p.pos(T); o.position.set(q.x || 0, q.y || 0, q.z || 0); o.rotation.set(0, q.ry || 0, q.rz || 0); o.userData.passo = p.passo; g.add(o); }

@@ -4,7 +4,8 @@ import { vestir } from "./mascote.js?v=2";
 import { ligarFesta, zerar } from "./festa.js?v=1";
 import { ligarTutor } from "./tutor.js?v=1";
 import { atualizarPesosTurma } from "./pesosturma.js";
-ligarTutor();
+import { capturaAuto } from "./captura.js?v=1";
+ligarTutor(); capturaAuto();
 atualizarPesosTurma();
 document.addEventListener("geptec:login", () => atualizarPesosTurma(true));
 ligarFesta({ xpTotal, nivelXp, medalhas });
@@ -30,7 +31,7 @@ async function rota(){
   document.title = `${ROTAS[r][1]} · SeparaLab 360°`;
   if (!PRONTOS.has(ROTAS[r][0])) { el.innerHTML = `<h1>${esc(ROTAS[r][1])}</h1><div class="feedback info" role="status">🚧 Esta área ainda está em preparação e será publicada nas próximas etapas do SeparaLab 360°. Nada aqui é simulado ou fictício: quando estiver pronta, ela aparece funcionando.</div><p><a class="bt" href="#/aprender">Ir para o que já está pronto</a></p>`; scrollTo(0, 0); return; }
   try {
-    const mod = await import(`./${ROTAS[r][0]}.js?v=10`); if (n !== pedido) return;
+    const mod = await import(`./${ROTAS[r][0]}.js?v=11`); if (n !== pedido) return;
     el.innerHTML = ""; scrollTo(0, 0);
     const t = await mod.montar(el, params, r);
     if (n !== pedido) { if (t && t.desmontar) t.desmontar(); return; }

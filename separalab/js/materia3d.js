@@ -160,7 +160,7 @@ export async function abrirGrande(nome, titulo, texto, mapa = CENAS){
   const ov = document.createElement("div"); ov.className = "m3d-ov"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.setAttribute("aria-label", titulo);
   ov.innerHTML = `<div class="m3d-caixa"><div class="m3d-topo"><b>${esc(titulo)}</b><button type="button" class="bt mini" data-f>✕ Fechar</button></div><div class="m3d-palco"></div><p class="m3d-tx">${esc(texto)}</p><p class="dica">Arraste para girar; pinça ou roda do mouse para aproximar.</p></div>`;
   document.body.appendChild(ov);
-  const visor = new L.Visor(ov.querySelector(".m3d-palco"), { autoGirar: true }), s = mapa[nome](L); { s.g.updateMatrixWorld(true); const b = new THREE.Box3(); s.g.traverse(o => { if (o.isMesh && !o.isInstancedMesh) b.expandByObject(o); }); const t = b.getSize(V()); s.g.userData.tamanho = { x: t.x, y: t.y, z: t.z }; } visor.mostrar("materia-" + nome, s.g);
+  const visor = new L.Visor(ov.querySelector(".m3d-palco"), { autoGirar: true, foto: true }), s = mapa[nome](L); { s.g.updateMatrixWorld(true); const b = new THREE.Box3(); s.g.traverse(o => { if (o.isMesh && !o.isInstancedMesh) b.expandByObject(o); }); const t = b.getSize(V()); s.g.userData.tamanho = { x: t.x, y: t.y, z: t.z }; } visor.mostrar("materia-" + nome, s.g);
   const t0 = performance.now(), q0 = visor.quadro; visor.quadro = () => { s.tick((performance.now() - t0) / 1000); q0(); }; visor.renderer.setAnimationLoop(reduz() ? q0 : visor.quadro);
   const fechar = () => { visor.destruir(); ov.remove(); document.removeEventListener("keydown", tecla); volta && volta.focus(); };
   const volta = document.activeElement, tecla = e => { if (e.key === "Escape") fechar(); };
