@@ -1,0 +1,476 @@
+<!-- SeparaLab 360° · Caderno do Professor · Etapa 3. Aberto pela aba "🎓 Professor" do editar.html (professor-aba.js). -->
+<h2>⚙️ Etapa 3 · O motor científico</h2>
+<p style="font-weight:700;color:var(--pf-mut)">Densidade, solubilidade e Stokes decidem as fases. O SeparaLab não decora respostas: ele raciocina a partir das propriedades.</p>
+<nav class="pf-sum" aria-label="Partes desta etapa"></nav>
+
+<h3 id="e3-abertura">1. Para começar</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>🎯 Ao final você vai saber</b><ul>
+    <li>ler uma <b>curva de solubilidade</b> e prever quando sobra sólido no fundo;</li>
+    <li>montar um pequeno <b>motor</b> que conta as fases, diz quem fica em cima e sugere o processo, com o porquê;</li>
+    <li>usar a <b>lei de Stokes</b> para estimar quanto tempo um grão leva para assentar e por que a centrífuga acelera isso;</li>
+    <li>encontrar essas regras no código do SeparaLab.</li></ul></div>
+  <div class="pf-box"><b>⏱️ Tempo</b><p>Uns <b>50 minutos</b> para estudar sozinho.</p><p>Na formação, use o roteiro de <b>2 horas</b> do item 8.</p></div>
+  <div class="pf-box"><b>🧰 Você vai precisar</b><ul>
+    <li>ter feito as <b>Etapas 1 e 2</b>;</li>
+    <li>computador ou celular com internet;</li>
+    <li>opcional: copos, água, sal, açúcar, óleo, areia e um termômetro de cozinha.</li></ul></div>
+</div>
+<div class="pf-alerta"><b>Uma decisão da construção.</b> O jeito mais rápido de fazer um simulador de misturas seria uma tabela: “água + óleo → 2 fases”. Mas tabela só responde o que alguém já escreveu, e erra quando a quantidade ou a temperatura muda. Por isso o SeparaLab foi feito <b>sem tabela de respostas prontas</b>: cada substância tem uma ficha com as suas propriedades, e o motor decide a partir delas. Se o estudante põe 50 g de sal em 100 g de água, o motor calcula que sobram 14 g no fundo, mesmo que ninguém tenha previsto essa mistura.</div>
+
+<h3 id="e3-ideia">2. A ideia central: um detetive com fichas</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>🗂️ As fichas</b><p>Cada substância tem uma ficha: densidade, temperaturas de fusão e ebulição, com quem se mistura, curva de solubilidade, se é atraída por ímã, tamanho do grão. São <b>37 substâncias</b> que formam <b>35 materiais</b> do dia a dia (o leite, por exemplo, é água, gordura, caseína e açúcar).</p></div>
+  <div class="pf-box"><b>🕵️ O detetive</b><p>O motor lê as fichas e segue sempre os <b>mesmos passos, na mesma ordem</b>, como um detetive que não pula etapas: primeiro o que dissolve, depois quem se mistura, depois quem afunda.</p></div>
+  <div class="pf-box"><b>✅ A prova</b><p>Para garantir que o detetive não erra, há <b>39 verificações automáticas</b> (<code>testes/motor.test.mjs</code>): sistemas conhecidos dos livros, com a resposta esperada. Qualquer mudança no motor roda essas verificações antes de ir para o site.</p></div>
+</div>
+<figure class="pf-fig">
+  <svg viewBox="0 0 760 250" role="img" aria-label="Os sete passos do motor em sequência: 1 dissolver, 2 o gás escapa, 3 líquidos que se misturam, 4 dispersões, 5 sólidos, 6 posição por densidade e Stokes, 7 classificar e sugerir processos.">
+    <text x="20" y="26" font-size="14" font-weight="900" fill="#14213D">Os 7 passos do motor (função classificar)</text>
+    <g font-size="11" font-weight="800" fill="#14213D">
+      <rect x="20" y="46" width="96" height="78" rx="12" fill="#eef7f5" stroke="#0E9F8E" stroke-width="2"/>
+      <text x="60" y="68" font-size="18" font-weight="900" fill="#0E9F8E">1</text><text x="30" y="90">Dissolver</text><text x="30" y="106" fill="#5f6b7a">curvas de</text><text x="30" y="118" fill="#5f6b7a">solubilidade</text>
+      <rect x="126" y="46" width="96" height="78" rx="12" fill="#eef7f5" stroke="#0E9F8E" stroke-width="2"/>
+      <text x="166" y="68" font-size="18" font-weight="900" fill="#0E9F8E">2</text><text x="136" y="90">Gás escapa</text><text x="136" y="106" fill="#5f6b7a">se o frasco</text><text x="136" y="118" fill="#5f6b7a">está aberto</text>
+      <rect x="232" y="46" width="96" height="78" rx="12" fill="#eef7f5" stroke="#0E9F8E" stroke-width="2"/>
+      <text x="272" y="68" font-size="18" font-weight="900" fill="#0E9F8E">3</text><text x="242" y="90">Líquidos</text><text x="242" y="106" fill="#5f6b7a">quem se mistura</text><text x="242" y="118" fill="#5f6b7a">vira 1 fase</text>
+      <rect x="338" y="46" width="96" height="78" rx="12" fill="#eef7f5" stroke="#0E9F8E" stroke-width="2"/>
+      <text x="378" y="68" font-size="18" font-weight="900" fill="#0E9F8E">4</text><text x="348" y="90">Dispersões</text><text x="348" y="106" fill="#5f6b7a">coloides e</text><text x="348" y="118" fill="#5f6b7a">emulsões</text>
+      <rect x="444" y="46" width="96" height="78" rx="12" fill="#eef7f5" stroke="#0E9F8E" stroke-width="2"/>
+      <text x="484" y="68" font-size="18" font-weight="900" fill="#0E9F8E">5</text><text x="454" y="90">Sólidos</text><text x="454" y="106" fill="#5f6b7a">cada um que não</text><text x="454" y="118" fill="#5f6b7a">dissolve: 1 fase</text>
+      <rect x="550" y="46" width="96" height="78" rx="12" fill="#eef7f5" stroke="#0E9F8E" stroke-width="2"/>
+      <text x="590" y="68" font-size="18" font-weight="900" fill="#0E9F8E">6</text><text x="560" y="90">Posição</text><text x="560" y="106" fill="#5f6b7a">densidade</text><text x="560" y="118" fill="#5f6b7a">e Stokes</text>
+      <rect x="656" y="46" width="96" height="78" rx="12" fill="#fff4e0" stroke="#E07A1F" stroke-width="2"/>
+      <text x="696" y="68" font-size="18" font-weight="900" fill="#E07A1F">7</text><text x="666" y="90">Classificar</text><text x="666" y="106" fill="#5f6b7a">e sugerir os</text><text x="666" y="118" fill="#5f6b7a">processos</text>
+    </g>
+    <g class="pisca" fill="#14213D"><path d="M117 85 l8 0 l-3 -4 M117 85 l8 0 l-3 4" stroke="#14213D" stroke-width="2"/><path d="M223 85 l8 0" stroke="#14213D" stroke-width="2"/><path d="M329 85 l8 0" stroke="#14213D" stroke-width="2"/><path d="M435 85 l8 0" stroke="#14213D" stroke-width="2"/><path d="M541 85 l8 0" stroke="#14213D" stroke-width="2"/><path d="M647 85 l8 0" stroke="#14213D" stroke-width="2"/></g>
+    <rect x="20" y="150" width="732" height="80" rx="12" fill="#f6f8fc" stroke="#9aa6c2" stroke-width="1.5"/>
+    <text x="36" y="174" font-size="12" font-weight="900" fill="#14213D">Exemplo: água + óleo + areia + sal (10 g)</text>
+    <text x="36" y="196" font-size="11.5" font-weight="700" fill="#14213D">1) o sal dissolve (10 g &lt; 35,9 g)  3) água e óleo não se misturam: 2 fases líquidas  5) a areia é outra fase</text>
+    <text x="36" y="216" font-size="11.5" font-weight="700" fill="#14213D">6) óleo 0,92 em cima, água salgada ≈ 1,07 embaixo, areia 2,65 no fundo  7) heterogênea trifásica → funil, filtração, evaporação</text>
+  </svg>
+  <figcaption>Figura 1. O motor segue sempre esta ordem. Cada passo usa uma propriedade das fichas, e o passo 7 explica o porquê de cada processo sugerido.</figcaption>
+</figure>
+<div class="pf-fala">O motor não sabe a resposta antes de pensar. Ele sabe as propriedades e as regras da Química, como o estudante deveria saber ao final da aula.</div>
+
+<h3 id="e3-mao">3. Mão na massa</h3>
+<p>Estes três exemplos não usam 3D: são gráficos e contas desenhados num quadro simples (<code>canvas</code>), para o raciocínio ficar à vista. Como antes: <b>leia</b>, <b>▶ Rodar</b>, <b>mude algo</b> e rode de novo.</p>
+
+<div class="pf-passo">
+  <h4><span>1</span>Quanto dissolve? A curva de solubilidade</h4>
+  <p>Escolha o soluto, a temperatura e quantos gramas foram colocados em <b>100 g de água</b>. O código procura na curva o limite naquela temperatura (interpolando entre os pontos da tabela) e decide: <b>tudo dissolve</b> (1 fase) ou <b>sobra corpo de fundo</b> (2 fases). O ponto no gráfico fica verde abaixo da curva e vermelho acima dela.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: controles em cima, desenho embaixo (sem 3D: o motor é feito de regras e contas) ---
+document.body.style.cssText = "margin:0;font:600 14px/1.35 system-ui,sans-serif;color:#14213D;background:#eef3fa";
+const topo = document.createElement("div");
+topo.style.cssText = "display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;padding:8px 10px";
+const tela = document.createElement("canvas");
+tela.style.cssText = "display:block;width:100%";
+const lapis = tela.getContext("2d");
+document.body.append(topo, tela);
+function ajustarTela() {   // a tela acompanha o tamanho do quadro e fica nítida no celular
+  const w = innerWidth, h = Math.max(180, innerHeight - topo.offsetHeight - 4), p = devicePixelRatio || 1;
+  tela.width = w * p; tela.height = h * p; tela.style.height = h + "px";
+  lapis.setTransform(p, 0, 0, p, 0, 0);
+  return { w, h };
+}
+
+// === A FICHA de cada soluto: curva de solubilidade em água (°C → g por 100 g de água) ===
+// os mesmos números do banco do SeparaLab (js/materiais.js, de tabelas como o CRC Handbook)
+const CURVAS = {
+  "Nitrato de potássio (KNO₃)": [[0, 13.3], [20, 31.6], [40, 63.9], [60, 110], [80, 169], [100, 246]],
+  "Sulfato de cobre(II)": [[0, 23.1], [20, 32.0], [40, 44.6], [60, 61.8], [80, 83.8], [100, 114]],
+  "Cloreto de sódio (sal)": [[0, 35.7], [20, 35.9], [40, 36.4], [60, 37.1], [80, 38.0], [100, 39.2]],
+};
+
+// entre dois pontos da tabela, uma reta: interpolação linear (no SeparaLab, a função interp)
+function interp(tab, x) {
+  if (x &lt;= tab[0][0]) return tab[0][1];
+  for (let i = 1; i &lt; tab.length; i++) {
+    const [x0, y0] = tab[i - 1], [x1, y1] = tab[i];
+    if (x &lt;= x1) return y0 + (y1 - y0) * (x - x0) / (x1 - x0);
+  }
+  return tab[tab.length - 1][1];
+}
+
+// --- controles: soluto, temperatura e massa colocada em 100 g de água ---
+topo.innerHTML = `
+  &lt;label&gt;Soluto &lt;select id="s"&gt;${Object.keys(CURVAS).map((n) =&gt; `&lt;option&gt;${n}&lt;/option&gt;`).join("")}&lt;/select&gt;&lt;/label&gt;
+  &lt;label&gt;T = &lt;b id="tv"&gt;40&lt;/b&gt; °C &lt;input id="t" type="range" min="0" max="100" value="40"&gt;&lt;/label&gt;
+  &lt;label&gt;massa = &lt;b id="mv"&gt;80&lt;/b&gt; g &lt;input id="m" type="range" min="0" max="250" value="80"&gt;&lt;/label&gt;
+  &lt;div id="frase" style="flex-basis:100%;background:#fff;border-radius:10px;padding:6px 10px"&gt;&lt;/div&gt;`;
+const $ = (id) =&gt; document.getElementById(id);
+
+const br = (x) =&gt; x.toFixed(1).replace(".", ",");   // número com vírgula, como se escreve no Brasil
+
+function desenhar() {
+  const nome = $("s").value, curva = CURVAS[nome], T = Number($("t").value), m = Number($("m").value);
+  $("tv").textContent = T; $("mv").textContent = m;
+  const limite = interp(curva, T);                 // o máximo que dissolve nessa temperatura
+  const dissolve = Math.min(m, limite), sobra = m - dissolve;
+  $("frase").innerHTML = `A ${T} °C, 100 g de água dissolvem até &lt;b&gt;${br(limite)} g&lt;/b&gt;. Você pôs ${m} g: ` +
+    (sobra &gt; 0 ? `dissolvem ${br(dissolve)} g e &lt;b style="color:#C62828"&gt;sobram ${br(sobra)} g no fundo&lt;/b&gt; (corpo de fundo) → &lt;b&gt;2 fases&lt;/b&gt;.`
+               : `&lt;b style="color:#15803d"&gt;tudo dissolve&lt;/b&gt; → solução, &lt;b&gt;1 fase&lt;/b&gt;.`);
+
+  const { w, h } = ajustarTela();
+  lapis.clearRect(0, 0, w, h);
+  // --- o gráfico ---
+  const gx = 44, gy = 12, gw = w * 0.62 - 60, gh = h - 40, maxY = 250;
+  const X = (t) =&gt; gx + gw * t / 100, Y = (g) =&gt; gy + gh - gh * Math.min(g, maxY) / maxY;
+  lapis.strokeStyle = "#9aa6c2"; lapis.lineWidth = 1;
+  lapis.strokeRect(gx, gy, gw, gh);
+  lapis.fillStyle = "#5f6b7a"; lapis.font = "700 11px system-ui";
+  for (let t = 0; t &lt;= 100; t += 20) lapis.fillText(t + " °C", X(t) - 12, gy + gh + 14);
+  for (let g = 0; g &lt;= maxY; g += 50) lapis.fillText(g, 8, Y(g) + 4);
+  // a curva (a linha da saturação)
+  lapis.strokeStyle = "#0E9F8E"; lapis.lineWidth = 3; lapis.beginPath();
+  curva.forEach(([t, g], i) =&gt; (i ? lapis.lineTo(X(t), Y(g)) : lapis.moveTo(X(t), Y(g))));
+  lapis.stroke();
+  lapis.fillStyle = "#0b6b60"; lapis.fillText("curva de solubilidade", X(4), Y(interp(curva, 4)) - 8);
+  // o ponto da sua mistura: abaixo da curva dissolve tudo; acima, sobra sólido
+  lapis.fillStyle = sobra &gt; 0 ? "#C62828" : "#15803d";
+  lapis.beginPath(); lapis.arc(X(T), Y(m), 7, 0, Math.PI * 2); lapis.fill();
+  // --- o béquer ao lado ---
+  const bx = w * 0.62 + 10, bw = Math.min(140, w * 0.32), by = gy + 20, bh = gh - 20;
+  const cor = nome.includes("cobre") ? "#4aa3ff" : "#dfefff";
+  lapis.fillStyle = cor; lapis.globalAlpha = 0.85; lapis.fillRect(bx + 4, by + bh * 0.25, bw - 8, bh * 0.75 - 4); lapis.globalAlpha = 1;
+  const alturaSobra = Math.min(bh * 0.5, sobra * 0.6);   // o corpo de fundo cresce com a sobra
+  for (let i = 0; i &lt; sobra * 3; i++) {                  // cristais desenhados como pontinhos
+    const px = bx + 8 + Math.random() * (bw - 16), py = by + bh - 6 - Math.random() * alturaSobra;
+    lapis.fillStyle = nome.includes("cobre") ? "#2f6fd6" : "#ffffff"; lapis.strokeStyle = "#9aa6c2";
+    lapis.fillRect(px, py, 4, 4); lapis.strokeRect(px, py, 4, 4);
+  }
+  lapis.strokeStyle = "#3a6ea5"; lapis.lineWidth = 3;
+  lapis.beginPath(); lapis.moveTo(bx, by); lapis.lineTo(bx, by + bh); lapis.lineTo(bx + bw, by + bh); lapis.lineTo(bx + bw, by); lapis.stroke();
+}
+topo.oninput = desenhar;
+addEventListener("resize", desenhar);
+desenhar();</pre></div>
+  <p><b>👀 O que observar:</b> com o nitrato de potássio, mova só a temperatura. O limite sobe muito: 31,6 g a 20 °C e 110 g a 60 °C. Com o sal de cozinha quase nada muda (35,9 g a 20 °C e 39,2 g a 100 °C). É essa diferença que decide o processo: o nitrato de potássio se separa por <b>cristalização</b> (esfriando), e o sal por <b>evaporação</b> (tirando a água).</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Ponha 100 g de nitrato de potássio a 60 °C (tudo dissolve) e baixe para 20 °C. Quantos gramas cristalizam?</li>
+      <li>Faça o mesmo com 37 g de sal, de 60 °C para 20 °C. Por que quase nada cristaliza?</li>
+      <li>Acrescente o açúcar ao objeto <code>CURVAS</code>: <code>"Açúcar (sacarose)": [[0, 179], [20, 204], [40, 238], [60, 287], [80, 362], [100, 487]]</code> (e aumente o <code>max</code> da barra de massa e o <code>maxY</code>).</li>
+      <li>O que acontece com o ponto quando ele fica exatamente em cima da curva?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) 100 − 31,6 = <b>68,4 g</b> de cristais: é a recristalização usada para purificar sais. (2) A curva do sal é quase plana: de 37,1 g para 35,9 g, sobra só 1,1 g. Para o sal, esfriar não funciona; é preciso evaporar a água, como nas salinas. (3) A 20 °C dissolvem 204 g de açúcar em 100 g de água: por isso a calda fica tão concentrada. (4) É a <b>solução saturada</b>: dissolveu o máximo possível naquela temperatura.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>2</span>Quantas fases? Um motor de bolso</h4>
+  <p>Marque os materiais. O <b>mesmo raciocínio do SeparaLab</b>, em tamanho pequeno, decide: quem se mistura com quem, se o sal dissolve, a densidade de cada camada (massa ÷ volume), quem fica em cima e quem afunda, e quais processos servem, <b>cada um com o porquê</b>. O béquer à esquerda é desenhado na ordem que o motor decidiu.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: controles em cima, desenho embaixo (sem 3D: o motor é feito de regras e contas) ---
+document.body.style.cssText = "margin:0;font:600 14px/1.35 system-ui,sans-serif;color:#14213D;background:#eef3fa";
+const topo = document.createElement("div");
+topo.style.cssText = "display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;padding:8px 10px";
+const tela = document.createElement("canvas");
+tela.style.cssText = "display:block;width:100%";
+const lapis = tela.getContext("2d");
+document.body.append(topo, tela);
+function ajustarTela() {   // a tela acompanha o tamanho do quadro e fica nítida no celular
+  const w = innerWidth, h = Math.max(180, innerHeight - topo.offsetHeight - 4), p = devicePixelRatio || 1;
+  tela.width = w * p; tela.height = h * p; tela.style.height = h + "px";
+  lapis.setTransform(p, 0, 0, p, 0, 0);
+  return { w, h };
+}
+
+// === O BANCO: a ficha de cada material (valores do SeparaLab, a 25 °C e 1 atm) ===
+// grupo: com quem o líquido se mistura. "aquoso" mistura com água; "apolar" não.
+const BANCO = {
+  agua:     { nome: "Água (100 g)", estado: "l", grupo: "aquoso", massa: 100, rho: 1.00, cor: "#5aa9e6" },
+  etanol:   { nome: "Etanol (40 g)", estado: "l", grupo: "misto", massa: 40, rho: 0.789, cor: "#bfe3f3" },
+  oleo:     { nome: "Óleo de soja (46 g)", estado: "l", grupo: "apolar", massa: 46, rho: 0.92, cor: "#e9b82d" },
+  sal:      { nome: "Sal (10 g)", estado: "soluto", massa: 10, sol: 35.9, rho: 2.16, cor: "#f4f6f8" },
+  areia:    { nome: "Areia", estado: "s", rho: 2.65, d: 0.5, cor: "#d8b36a" },
+  ferro:    { nome: "Limalha de ferro", estado: "s", rho: 7.87, d: 0.2, magnetico: true, cor: "#5b5f66" },
+  serragem: { nome: "Serragem", estado: "s", rho: 0.45, d: 1.5, cor: "#c98f4a" },
+};
+
+// === O MOTOR, em pequeno: as mesmas regras, na mesma ordem do SeparaLab ===
+function classificar(ids) {
+  const tem = (id) =&gt; ids.includes(id), fases = [];
+  // 1) LÍQUIDOS: quem se mistura forma UMA fase (miscibilidade)
+  if (tem("agua")) fases.push({ nome: "Solução aquosa", estado: "l", subs: ["agua", ...(tem("etanol") ? ["etanol"] : [])] });
+  else if (tem("etanol")) fases.push({ nome: "Etanol líquido", estado: "l", subs: ["etanol"] });
+  if (tem("oleo")) fases.push({ nome: "Óleo", estado: "l", subs: ["oleo"] });
+  // 2) SOLUTO: o sal se dissolve na água até o limite de solubilidade (35,9 g em 100 g de água)
+  if (tem("sal")) {
+    if (tem("agua")) fases[0].subs.push("sal");
+    else fases.push({ nome: "Sal (cristais)", estado: "s", subs: ["sal"], rho: 2.16, d: 0.4 });   // sem água, não dissolve
+  }
+  // 3) SÓLIDOS: cada sólido que não dissolve é uma fase própria
+  for (const id of ["areia", "ferro", "serragem"]) if (tem(id)) fases.push({ nome: BANCO[id].nome, estado: "s", subs: [id], rho: BANCO[id].rho, d: BANCO[id].d });
+  // 4) DENSIDADE de cada fase líquida: massa total ÷ volume total
+  for (const f of fases.filter((f) =&gt; f.estado === "l")) {
+    let m = 0, v = 0;
+    for (const id of f.subs) { const b = BANCO[id]; m += b.massa; v += id === "sal" ? b.massa * 0.28 : b.massa / b.rho; }
+    f.rho = m / v;
+  }
+  // 5) POSIÇÃO: líquidos do menos denso (em cima) para o mais denso (embaixo); sólidos afundam ou boiam
+  const liq = fases.filter((f) =&gt; f.estado === "l").sort((a, b) =&gt; a.rho - b.rho);
+  for (const f of fases) {
+    if (f.estado === "l") f.pos = liq.length === 1 ? "camada líquida" : f === liq[0] ? "camada de cima" : "camada de baixo";
+    else if (!liq.length) f.pos = "no recipiente, entre os outros sólidos";
+    else if (f.rho &gt; liq[liq.length - 1].rho) f.pos = "no fundo";
+    else if (f.rho &lt; liq[0].rho) f.pos = "boiando em cima";
+    else f.pos = "entre as camadas";
+  }
+  // 6) PROCESSOS possíveis, cada um com o porquê
+  const proc = [], sol = fases.filter((f) =&gt; f.estado === "s");
+  if (liq.length &gt;= 2) proc.push(["Decantação com funil de separação", "há líquidos imiscíveis com densidades diferentes"]);
+  if (liq.length &amp;&amp; sol.some((f) =&gt; f.pos === "no fundo")) proc.push(["Filtração ou decantação", "há sólido que não se dissolveu e assenta"]);
+  if (liq.length &amp;&amp; sol.some((f) =&gt; f.pos === "boiando em cima")) proc.push(["Flotação", "um sólido é menos denso que o líquido e boia"]);
+  if (liq.some((f) =&gt; f.subs.includes("sal"))) proc.push(["Evaporação ou destilação simples", "há sólido dissolvido na água"]);
+  if (liq.some((f) =&gt; f.subs.includes("agua") &amp;&amp; f.subs.includes("etanol"))) proc.push(["Destilação fracionada", "líquidos miscíveis com ebulições diferentes (78 °C e 100 °C)"]);
+  if (sol.length &gt;= 2) {
+    if (sol.some((f) =&gt; f.subs.includes("ferro"))) proc.push(["Separação magnética", "a limalha de ferro é atraída pelo ímã"]);
+    const ds = sol.map((f) =&gt; f.d), rs = sol.map((f) =&gt; f.rho);
+    if (Math.max(...ds) / Math.min(...ds) &gt;= 4) proc.push(["Peneiração", "grãos de tamanhos bem diferentes"]);
+    if (Math.max(...rs) / Math.min(...rs) &gt;= 2.5) proc.push(["Levigação", "densidades muito diferentes: a água corrente leva o mais leve"]);
+  }
+  const nC = ids.length, nF = fases.length;
+  const tipo = nC === 0 ? "—" : nC === 1 ? (nF === 1 ? "substância pura" : "substância pura em mais de um estado") : nF === 1 ? "mistura homogênea" : "mistura heterogênea";
+  return { fases, liq, nC, nF, tipo, proc };
+}
+
+// --- controles: escolha os materiais ---
+topo.innerHTML = Object.entries(BANCO).map(([id, b]) =&gt; `&lt;label style="background:#fff;border-radius:999px;padding:3px 10px"&gt;&lt;input type="checkbox" value="${id}" ${["agua", "oleo", "areia"].includes(id) ? "checked" : ""}&gt; ${b.nome}&lt;/label&gt;`).join("");
+const NOMEF = ["", "monofásica", "bifásica", "trifásica", "tetrafásica"];
+
+function desenhar() {
+  const ids = [...topo.querySelectorAll("input:checked")].map((c) =&gt; c.value);
+  const r = classificar(ids);
+  const { w, h } = ajustarTela();
+  lapis.clearRect(0, 0, w, h);
+  // --- o béquer, desenhado de baixo para cima na ordem que o motor decidiu ---
+  const bx = 14, bw = Math.min(150, w * 0.34), bh = h - 20, fundo = bh + 6;
+  let y = fundo;
+  const faixa = (alt, cor, texto) =&gt; { lapis.fillStyle = cor; lapis.fillRect(bx + 3, y - alt, bw - 6, alt); y -= alt; };
+  const graos = (alt, cor, cima) =&gt; { const y0 = cima ? y - 6 : y; for (let i = 0; i &lt; 160; i++) { lapis.fillStyle = cor; lapis.fillRect(bx + 5 + Math.random() * (bw - 14), y0 - Math.random() * alt, 4, 4); } if (!cima) y -= alt; };
+  for (const f of r.fases.filter((f) =&gt; f.pos === "no fundo" || f.pos.startsWith("no recipiente"))) graos(18, BANCO[f.subs[0]].cor);
+  for (const f of [...r.liq].reverse()) {
+    const vol = f.subs.reduce((a, id) =&gt; a + (id === "sal" ? 0 : BANCO[id].massa / BANCO[id].rho), 0);
+    faixa(vol * 0.55, BANCO[f.subs[0]].cor);
+    for (const g of r.fases.filter((g) =&gt; g.pos === "entre as camadas")) if (f === r.liq[r.liq.length - 1]) graos(8, BANCO[g.subs[0]].cor, true);
+  }
+  for (const f of r.fases.filter((f) =&gt; f.pos === "boiando em cima")) graos(8, BANCO[f.subs[0]].cor, true);
+  lapis.strokeStyle = "#3a6ea5"; lapis.lineWidth = 3; lapis.beginPath();
+  lapis.moveTo(bx, 6); lapis.lineTo(bx, fundo); lapis.lineTo(bx + bw, fundo); lapis.lineTo(bx + bw, 6); lapis.stroke();
+  // --- o resultado, escrito ao lado ---
+  let tx = bx + bw + 16, ty = 22;
+  // escreve uma linha e quebra o texto quando ele não cabe na largura
+  const linha = (t, cor = "#14213D", peso = 700) =&gt; {
+    lapis.fillStyle = cor; lapis.font = `${peso} 12px system-ui`;
+    let resto = "";
+    for (const p of t.split(" ")) {
+      const teste = resto ? resto + " " + p : p;
+      if (lapis.measureText(teste).width &gt; w - tx - 6 &amp;&amp; resto) { lapis.fillText(resto, tx, ty); ty += 15; resto = "  " + p; }
+      else resto = teste;
+    }
+    lapis.fillText(resto, tx, ty); ty += 15;
+  };
+  linha(r.nC ? `${r.tipo}${r.nF &gt; 1 ? " " + (NOMEF[r.nF] || "polifásica") : ""}` : "escolha os materiais", "#0b6b60", 900);
+  linha(`${r.nF} fase(s) · ${r.nC} componente(s)`);
+  for (const f of r.fases) linha(`• ${f.nome}: ${f.pos}${f.rho ? " (" + f.rho.toFixed(2) + " g/cm³)" : ""}`, "#14213D", 600);
+  ty += 4; if (r.proc.length) linha("Processos possíveis:", "#0b6b60", 900);
+  for (const [p, pq] of r.proc) linha("→ " + p + ": " + pq, "#14213D", 600);
+}
+topo.oninput = desenhar;
+addEventListener("resize", desenhar);
+desenhar();</pre></div>
+  <p><b>👀 O que observar:</b> marque água e etanol: uma fase só (miscíveis), e aparece a destilação fracionada. Agora troque o etanol pelo óleo: duas fases, e o óleo fica em cima porque é menos denso. Marque o sal e veja a densidade da camada de água subir de 1,00 para cerca de 1,07 g/cm³. Tire a água e deixe só sal e areia: sem água, o sal não dissolve e vira mais um sólido.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Marque só <b>água, areia e serragem</b>. Onde fica cada sólido e que processos aparecem?</li>
+      <li>Marque <b>areia e limalha de ferro</b> sem nenhum líquido. Por que aparecem separação magnética e levigação?</li>
+      <li>Acrescente o açúcar ao <code>BANCO</code> como soluto (<code>estado: "soluto", massa: 10, rho: 1.59</code>) e trate-o como o sal no passo 2 do motor.</li>
+      <li>No passo 2 do motor, o sal sempre dissolve. Que regra falta para ele formar corpo de fundo se a massa passar de 35,9 g?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) A areia (2,65 g/cm³) vai para o fundo e a serragem (0,45 g/cm³) boia: filtração ou decantação para a areia e <b>flotação</b> para a serragem. (2) O ferro é atraído pelo ímã; e as densidades (7,87 e 2,65) diferem quase 3 vezes, então a água corrente leva a areia e deixa o ferro. (3) A camada de água fica mais densa e aparece a evaporação. (4) Comparar <code>massa</code> com <code>sol</code>: dissolve só até o limite, e o que sobra vira uma fase sólida no fundo. É exatamente o que o SeparaLab faz, e o que você viu no Passo 1.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>3</span>Quanto tempo para assentar? Stokes e a centrífuga</h4>
+  <p>A lei de Stokes calcula a velocidade com que um grão pequeno cai num líquido: <b>v = 2/9 · (ρ<sub>grão</sub> − ρ<sub>líquido</sub>) · g · r² / μ</b>. Escolha o grão, o diâmetro (a barra anda em potências de 10, do micrômetro ao milímetro) e quantas vezes a gravidade é multiplicada. O motor do SeparaLab usa o mesmo critério daqui: quanto tempo o grão leva para descer <b>8 cm</b>.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: controles em cima, desenho embaixo (sem 3D: o motor é feito de regras e contas) ---
+document.body.style.cssText = "margin:0;font:600 14px/1.35 system-ui,sans-serif;color:#14213D;background:#eef3fa";
+const topo = document.createElement("div");
+topo.style.cssText = "display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;padding:8px 10px";
+const tela = document.createElement("canvas");
+tela.style.cssText = "display:block;width:100%";
+const lapis = tela.getContext("2d");
+document.body.append(topo, tela);
+function ajustarTela() {   // a tela acompanha o tamanho do quadro e fica nítida no celular
+  const w = innerWidth, h = Math.max(180, innerHeight - topo.offsetHeight - 4), p = devicePixelRatio || 1;
+  tela.width = w * p; tela.height = h * p; tela.style.height = h + "px";
+  lapis.setTransform(p, 0, 0, p, 0, 0);
+  return { w, h };
+}
+
+// === LEI DE STOKES: velocidade de queda de um grão pequeno num líquido ===
+// v = 2/9 · (ρgrão − ρlíquido) · g · r² / μ   (unidades SI: kg/m³, m/s², m, Pa·s)
+function stokes(rhoP, rhoF, r, mu = 1e-3, g = 9.81) {
+  return (2 / 9) * (rhoP - rhoF) * g * r * r / mu;
+}
+// o tempo escrito do jeito que o SeparaLab escreve
+function tempo(s) {
+  if (s &lt; 90) return s.toFixed(1).replace(".", ",") + " s";
+  if (s &lt; 5400) return Math.round(s / 60) + " min";
+  if (s &lt; 172800) return (s / 3600).toFixed(1).replace(".", ",") + " h";
+  return Math.round(s / 86400) + " dias";
+}
+const GRAOS = { "Areia fina": 2650, "Argila": 2600, "Amido": 1500, "Limalha de ferro": 7870, "Ouro em pó": 19300 };   // densidade em kg/m³
+
+topo.innerHTML = `
+  &lt;label&gt;Grão &lt;select id="g"&gt;${Object.keys(GRAOS).map((n) =&gt; `&lt;option&gt;${n}&lt;/option&gt;`).join("")}&lt;/select&gt;&lt;/label&gt;
+  &lt;label&gt;diâmetro = &lt;b id="dv"&gt;&lt;/b&gt; &lt;input id="d" type="range" min="-3.3" max="-1" step="0.01" value="-2"&gt;&lt;/label&gt;
+  &lt;label&gt;gravidade × &lt;b id="xv"&gt;&lt;/b&gt; &lt;input id="x" type="range" min="0" max="3.5" step="0.01" value="0"&gt;&lt;/label&gt;
+  &lt;div id="frase" style="flex-basis:100%;background:#fff;border-radius:10px;padding:6px 10px"&gt;&lt;/div&gt;`;
+const $ = (id) =&gt; document.getElementById(id);
+let queda = 0, duracaoFilme = 4, inicio = performance.now();
+
+function calcular() {
+  const dmm = 10 ** Number($("d").value);                     // a barra anda em escala de potências de 10
+  const vezes = Math.round(10 ** Number($("x").value));        // 1 = repouso; milhares = centrífuga
+  const v = stokes(GRAOS[$("g").value], 1000, dmm / 2 / 1000, 1e-3, 9.81 * vezes);
+  const t = 0.08 / v;                                          // tempo para cair 8 cm (o mesmo critério do motor)
+  $("dv").textContent = dmm &gt;= 0.01 ? dmm.toFixed(3).replace(".", ",") + " mm" : (dmm * 1000).toFixed(1).replace(".", ",") + " µm";
+  $("xv").textContent = vezes.toLocaleString("pt-BR");
+  $("frase").innerHTML = `Velocidade: &lt;b&gt;${(v * 1000).toPrecision(2).replace(".", ",")} mm/s&lt;/b&gt;. Para descer 8 cm: &lt;b&gt;${tempo(t)}&lt;/b&gt;` +
+    (vezes &gt; 1 ? ` (numa centrífuga a ${vezes.toLocaleString("pt-BR")} g).` : t &gt; 3600 ? " — por isso a água fica turva por tanto tempo." : ".");
+  duracaoFilme = Math.min(t, 4); inicio = performance.now();
+  return t;
+}
+
+function desenhar(agora) {
+  const { w, h } = ajustarTela();
+  lapis.clearRect(0, 0, w, h);
+  const tx = w / 2 - 40, tw = 80, ty = 10, th = h - 30;
+  const k = Math.min(1, (agora - inicio) / 1000 / duracaoFilme);   // 0 → 1 enquanto o "filme" passa
+  lapis.fillStyle = "#cfe6fb"; lapis.fillRect(tx, ty, tw, th);
+  lapis.strokeStyle = "#3a6ea5"; lapis.lineWidth = 3; lapis.strokeRect(tx, ty, tw, th);
+  lapis.fillStyle = "#8a6a48";
+  for (let i = 0; i &lt; 12; i++) {                                   // 12 grãos iguais caindo juntos
+    const gx = tx + 10 + (i % 6) * 11, gy = ty + 8 + (i &lt; 6 ? 0 : 12) + (th - 34) * k;
+    lapis.beginPath(); lapis.arc(gx, gy, 4, 0, Math.PI * 2); lapis.fill();
+  }
+  lapis.fillStyle = "#5f6b7a"; lapis.font = "700 12px system-ui";
+  lapis.fillText("8 cm", tx + tw + 8, ty + th / 2);
+  const t = Number(tela.dataset.t);
+  if (t &gt; 4) lapis.fillText("filme acelerado " + Math.round(t / 4).toLocaleString("pt-BR") + "×", tx - 30, ty + th + 16);
+  requestAnimationFrame(desenhar);
+}
+topo.oninput = () =&gt; (tela.dataset.t = calcular());
+tela.dataset.t = calcular();
+requestAnimationFrame(desenhar);</pre></div>
+  <p><b>👀 O que observar:</b> areia fina de 0,1 mm desce 8 cm em menos de 10 segundos. Leve o diâmetro para 0,002 mm (argila) e o tempo vira mais de 6 horas: é a água barrenta que não clareia. Agora suba a gravidade para alguns milhares: é a <b>centrífuga</b>, que separa em minutos o que levaria dias parado. Por isso, no MixBuilder, uma suspensão de argila aparece como “turva” e não como duas fases.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Com a areia fina, dobre o diâmetro. Quanto muda a velocidade?</li>
+      <li>Compare o ouro em pó com a areia fina, no mesmo diâmetro. Qual cai mais rápido, e quantas vezes?</li>
+      <li>Troque o líquido: no lugar de <code>1000</code> (água) e <code>1e-3</code> (viscosidade da água), use <code>1260</code> e <code>1.4</code> (glicerina). O que acontece?</li>
+      <li>Com o amido de 0,01 mm, que gravidade faz o tempo cair para menos de 1 minuto?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Fica <b>4 vezes</b> maior: a velocidade cresce com o quadrado do raio. (2) O ouro: (19 300 − 1000) ÷ (2650 − 1000) ≈ <b>11 vezes</b> mais rápido. É o princípio da bateia e da levigação. (3) Os grãos quase param: a glicerina é cerca de 1400 vezes mais viscosa que a água. (4) Cerca de <b>50 g</b>: parado, ele leva quase 50 minutos; uma centrífuga de bancada comum passa de 1000 g e faz isso em poucos segundos.</p>
+  </details>
+</div>
+<div class="pf-ideia"><b>💡 O mesmo número em três lugares.</b> A curva do Passo 1, as densidades do Passo 2 e a conta de Stokes do Passo 3 são as mesmas do SeparaLab. Quando o estudante vê uma cena 3D de sedimentação, o tempo e a ordem de assentamento vêm dessa conta; quando o MixBuilder diz “sobram 14 g no fundo”, vem da curva.</div>
+
+<h3 id="e3-plataforma">4. Onde isso está no SeparaLab</h3>
+<table class="pf-tab"><thead><tr><th>No código</th><th>Papel (comparação)</th><th>O que você viu aqui que está lá</th></tr></thead><tbody>
+  <tr><td><code>SUBST</code> e <code>MAT</code> em <code>js/materiais.js</code></td><td>O fichário</td><td>37 fichas de substâncias e 35 materiais do dia a dia, cada um como uma receita de substâncias (o seu <code>BANCO</code> do Passo 2, em grande).</td></tr>
+  <tr><td><code>SOL</code> e <code>interp</code> em <code>js/materiais.js</code></td><td>As curvas de solubilidade</td><td>As mesmas curvas do Passo 1 e a mesma interpolação linear entre os pontos.</td></tr>
+  <tr><td><code>tEbulicao</code> (equação de Antoine) em <code>js/materiais.js</code></td><td>A panela de pressão</td><td>Calcula a temperatura de ebulição em outra pressão: a água ferve abaixo de 100 °C no alto de uma montanha.</td></tr>
+  <tr><td><code>classificar(cfg)</code> em <code>js/motor.js</code></td><td>O detetive</td><td>Os 7 passos da Figura 1, com quantidades, temperatura, pressão, agitação e tempo de repouso. O seu Passo 2 é uma versão de bolso.</td></tr>
+  <tr><td><code>gruposLiquidos</code> em <code>js/motor.js</code></td><td>Quem se mistura com quem</td><td>Água e líquidos miscíveis com ela formam uma fase; óleo e hexano, outra. Sem água, etanol e óleo também ficam separados.</td></tr>
+  <tr><td>propriedades coligativas em <code>js/motor.js</code></td><td>O sal que muda a fervura</td><td>ΔT = K · m · i (K = 1,86 para a fusão e 0,512 para a ebulição da água): a água salgada congela abaixo de 0 °C e ferve acima de 100 °C.</td></tr>
+  <tr><td><code>stokes(...)</code> e <code>tempo(...)</code> em <code>js/motor.js</code></td><td>O cronômetro da queda</td><td>A mesma fórmula do Passo 3 e o mesmo critério de 8 cm para decidir se o sólido assenta ou fica em suspensão.</td></tr>
+  <tr><td><code>metodosPossiveis</code> em <code>js/motor.js</code></td><td>A recomendação com o porquê</td><td>Para cada processo sugerido, uma frase com a propriedade que o justifica, como no seu Passo 2.</td></tr>
+  <tr><td><code>testes/motor.test.mjs</code></td><td>A prova dos nove</td><td>39 verificações: 18 sistemas clássicos e 21 casos especiais. Rodam com <code>node testes/motor.test.mjs</code> e terminam com “Tudo certo.”</td></tr>
+</tbody></table>
+<div class="pf-alerta"><b>Todo modelo simplifica, e o SeparaLab diz onde.</b> Exemplos: dois solutos na mesma água são tratados como independentes; o estado é o de equilíbrio na temperatura escolhida; os grãos são tratados como esferas. Essas simplificações aparecem para o estudante na caixa “Como o MixBuilder decide”. Na aula, vale abrir essa caixa e perguntar: <i>“em que situação real esse modelo erraria?”</i></div>
+<p>Para comparar com o seu: <a href="index.html#/mixbuilder" target="_blank" rel="noopener">MixBuilder ↗</a> · <a href="index.html#/fases" target="_blank" rel="noopener">fases e componentes ↗</a> · <a href="index.html#/propriedades" target="_blank" rel="noopener">propriedades aplicadas à separação ↗</a> · <a href="index.html#/processo/centrifugacao" target="_blank" rel="noopener">centrifugação ↗</a></p>
+
+<h3 id="e3-erros">5. Deu errado? Os tropeços mais comuns</h3>
+<table class="pf-tab"><thead><tr><th>O que aparece</th><th>Causa provável</th><th>Como resolver</th></tr></thead><tbody>
+  <tr><td>O tempo de Stokes dá um número absurdo (bilhões de anos ou frações de segundo)</td><td>Unidades misturadas: diâmetro em mm, densidade em g/cm³.</td><td>Use tudo no SI: metros, kg/m³, Pa·s. E lembre que a fórmula usa o <b>raio</b>, metade do diâmetro.</td></tr>
+  <tr><td>A velocidade sai negativa</td><td>O grão é menos denso que o líquido.</td><td>Não é erro: o grão sobe. É a flotação (a serragem boiando).</td></tr>
+  <tr><td>O sal “dissolve” sem água</td><td>A regra do soluto não confere se há solvente.</td><td>Antes de dissolver, procure a fase aquosa; sem ela, o soluto é uma fase sólida.</td></tr>
+  <tr><td>Etanol aparece por cima da água</td><td>Os líquidos foram empilhados por densidade antes de juntar os miscíveis.</td><td>Primeiro junte quem se mistura (uma fase); só depois ordene as fases por densidade.</td></tr>
+  <tr><td>A curva fica reta entre 0 e 100 °C</td><td>A tabela tem só dois pontos.</td><td>Use pontos a cada 20 °C: entre eles a reta é uma boa aproximação.</td></tr>
+  <tr><td>Aparecem “2,5 fases” ou números com ponto</td><td>Contas soltas na tela.</td><td>Conte fases como inteiros e formate com vírgula, como no <code>br()</code> do Passo 1.</td></tr>
+</tbody></table>
+
+<h3 id="e3-teste">6. Teste rápido</h3>
+<div class="pf-quiz"><p class="pf-q">1. Por que o SeparaLab não usa uma tabela “mistura → resposta”?</p>
+  <ol class="pf-ops"><li>Porque a tabela ocuparia muito espaço.</li><li data-certa>Porque a resposta depende de quantidades e condições; com as propriedades, o motor responde também misturas que ninguém previu.</li><li>Porque tabelas não funcionam no celular.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>10 g de sal em 100 g de água dão 1 fase; 50 g dão 2. Uma tabela precisaria de uma linha para cada caso. As propriedades resolvem todos.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">2. A 20 °C, 100 g de água dissolvem 31,6 g de nitrato de potássio. Se forem colocados 50 g, o sistema tem:</p>
+  <ol class="pf-ops"><li>1 fase, porque o sal se dissolve.</li><li data-certa>2 fases: a solução saturada e 18,4 g de corpo de fundo.</li><li>3 fases: água, sal dissolvido e sal sólido.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>O sal dissolvido faz parte da solução (uma fase só). O excesso, 50 − 31,6 = 18,4 g, fica no fundo como uma segunda fase.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">3. Na mistura água + óleo, por que o óleo fica em cima?</p>
+  <ol class="pf-ops"><li>Porque é mais viscoso.</li><li>Porque tem mais massa.</li><li data-certa>Porque não se mistura com a água e é menos denso (0,92 contra 1,00 g/cm³).</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>São duas condições: primeiro, ser imiscível (senão seria uma fase só); depois, a densidade decide a ordem das camadas.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">4. Um grão de argila 10 vezes menor que um grão de areia fina leva quanto tempo a mais para assentar?</p>
+  <ol class="pf-ops"><li>10 vezes mais.</li><li data-certa>Cerca de 100 vezes mais, porque a velocidade cresce com o quadrado do tamanho.</li><li>O mesmo tempo, porque as densidades são parecidas.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>Na lei de Stokes, v cresce com r². Com um raio 10 vezes menor, a velocidade fica 100 vezes menor e o tempo 100 vezes maior.</p></details></div>
+
+<h3 id="e3-check">7. Eu consigo…</h3>
+<p>Marque o que você já domina. Fica salvo neste aparelho e aparece na barrinha do mapa.</p>
+<ul class="pf-check" data-id="sl-e3">
+  <li>Ler uma curva de solubilidade e dizer se sobra corpo de fundo.</li>
+  <li>Explicar por que o nitrato de potássio cristaliza ao esfriar e o sal de cozinha não.</li>
+  <li>Dizer a ordem dos passos do motor e por que a ordem importa.</li>
+  <li>Calcular a densidade de uma camada (massa ÷ volume) e prever a posição das fases.</li>
+  <li>Usar a lei de Stokes para comparar o tempo de assentamento de dois grãos.</li>
+  <li>Explicar como a centrífuga acelera a sedimentação.</li>
+  <li>Conduzir com uma turma a oficina “Detetives das misturas” (item 8).</li>
+</ul>
+
+<h3 id="e3-formacao">8. Leve para a sua formação</h3>
+<p><b>Oficina “Detetives das misturas”</b>, para professores da educação básica e licenciandos. Não exige saber programar.</p>
+<table class="pf-tab"><thead><tr><th>Tempo</th><th>Momento</th><th>O que os cursistas fazem</th></tr></thead><tbody>
+  <tr><td>0–15 min</td><td>Provocação</td><td>Recebem cartões “água + sal”. Pergunta: <i>“Quantas fases?”</i> As respostas divergem até alguém perguntar: <i>“quanto sal?”</i> É a porta para o motor sem tabela.</td></tr>
+  <tr><td>15–40 min</td><td>Copo saturado</td><td>Em grupos, colocam colheres de sal em 100 mL de água, mexendo, até sobrar sal no fundo. Repetem com açúcar. Comparam com o Passo 1.</td></tr>
+  <tr><td>40–60 min</td><td>Fichas e detetive</td><td>Cada grupo recebe fichas de propriedades (densidade, solubilidade, miscibilidade, ímã) e, seguindo os 7 passos em papel, prevê as fases de uma mistura sorteada. Depois confere no MixBuilder.</td></tr>
+  <tr><td>60–85 min</td><td>Corrida da sedimentação</td><td>Agitam garrafas com areia e com terra fina, cronometram e comparam com o Passo 3. Discutem a centrífuga (secador de salada, máquina de lavar no centrifugar).</td></tr>
+  <tr><td>85–105 min</td><td>Mexer no motor</td><td>Fazem os desafios dos passos 1 a 3, em especial a regra do corpo de fundo (desafio 4 do Passo 2).</td></tr>
+  <tr><td>105–120 min</td><td>Fechamento</td><td>Teste rápido e “Eu consigo…”, e a reflexão: <i>“Que simplificação do modelo eu preciso contar aos meus estudantes?”</i></td></tr>
+</tbody></table>
+<div class="pf-2">
+  <div class="pf-box"><b>🧑‍🏫 Dicas de mediação</b><ul>
+    <li>Peça sempre o <b>porquê</b>: “trifásica” sem justificar pela propriedade não vale.</li>
+    <li>Use quantidades: “quanto sal?” é a pergunta que derruba a tabela decorada.</li>
+    <li>Mostre a caixa “Como o MixBuilder decide” e discuta as simplificações.</li>
+    <li>Mude <b>uma propriedade de cada vez</b> e preveja o efeito antes de rodar.</li></ul></div>
+  <div class="pf-box"><b>♿ Para incluir todo mundo</b><ul>
+    <li>As fichas podem ter texto ampliado e versão em braile ou com relevo.</li>
+    <li>O corpo de fundo se sente com a colher; a camada de óleo, pelo cheiro e pelo toque.</li>
+    <li>Leia em voz alta o resultado do motor e o porquê de cada processo.</li>
+    <li>No celular, use o modo deitado para o gráfico ficar maior.</li></ul></div>
+</div>
+<div class="pf-box" style="margin-top:10px"><b>📊 Como avaliar</b><p>Produto: a previsão do grupo nas fichas confere com o MixBuilder? Processo: cada fase e cada processo vêm justificados por uma propriedade? Reflexão: cada cursista escreve uma situação real em que o modelo simplificado erraria.</p></div>
+<div class="pf-alerta"><b>Segurança:</b> na oficina, use só água, sal, açúcar, óleo, areia e terra, com água da torneira e sem aquecimento forte. O nitrato de potássio e o sulfato de cobre(II) dos exemplos ficam só na tela: o sulfato de cobre é tóxico se ingerido e irrita a pele e os olhos, e o nitrato de potássio é oxidante. Fora da tela, só em laboratório, com supervisão e equipamento de proteção.</div>
+<div class="pf-fala">Quando o estudante pergunta “por que o óleo fica em cima?”, a resposta não pode ser “porque sim” nem “porque o simulador mostrou”. Tem de ser uma propriedade. O motor do SeparaLab foi feito para responder assim.</div>
+
+<h3 id="e3-glossario">9. Glossário da etapa</h3>
+<dl class="pf-glos">
+  <dt>Propriedade (ficha)</dt><dd>Característica de uma substância, como densidade, temperatura de ebulição ou solubilidade.</dd>
+  <dt>Solubilidade</dt><dd>A massa máxima de soluto que se dissolve numa quantidade de solvente, numa temperatura.</dd>
+  <dt>Curva de solubilidade</dt><dd>O gráfico da solubilidade em função da temperatura.</dd>
+  <dt>Solução saturada</dt><dd>A que já dissolveu o máximo possível naquela temperatura.</dd>
+  <dt>Corpo de fundo</dt><dd>O soluto que sobra sem dissolver, no fundo do recipiente.</dd>
+  <dt>Interpolação linear</dt><dd>Estimar um valor entre dois pontos da tabela ligando-os por uma reta.</dd>
+  <dt>Miscível / imiscível</dt><dd>Líquidos que se misturam numa fase só / que formam camadas.</dd>
+  <dt>Densidade</dt><dd>Massa dividida pelo volume (g/cm³). Decide a ordem das camadas e se um sólido afunda ou boia.</dd>
+  <dt>Fase</dt><dd>Cada porção do sistema com aspecto e propriedades iguais em todos os pontos.</dd>
+  <dt>Regra das fases de Gibbs</dt><dd>F = C − P + 2: relaciona componentes, fases e as condições que podem variar. Aparece no MixBuilder no nível superior.</dd>
+  <dt>Lei de Stokes</dt><dd>v = 2/9 · (ρ<sub>grão</sub> − ρ<sub>líquido</sub>) · g · r² / μ: a velocidade de queda de um grão pequeno num líquido.</dd>
+  <dt>Viscosidade (μ)</dt><dd>A “resistência a escorrer” de um líquido. Mel e glicerina são muito viscosos.</dd>
+  <dt>Centrífuga</dt><dd>Aparelho que gira rápido e multiplica a gravidade efetiva, acelerando a sedimentação.</dd>
+  <dt>Propriedades coligativas</dt><dd>Efeitos que dependem do número de partículas dissolvidas, como a água salgada congelar abaixo de 0 °C.</dd>
+  <dt>Teste automático</dt><dd>Um programa que confere sozinho se o motor continua dando as respostas certas.</dd>
+</dl>
+<p style="color:var(--pf-mut);font-weight:700;margin-top:14px">Próxima etapa (em breve): <b>🔀 SeparaFlow: o fluxograma que calcula</b>. Como o estudante encadeia processos num fluxograma e o SeparaLab calcula, a cada etapa, o que sai de cada lado.</p>
