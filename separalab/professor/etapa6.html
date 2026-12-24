@@ -1,0 +1,504 @@
+<!-- SeparaLab 360° · Caderno do Professor · Etapa 6. Aberto pela aba "🎓 Professor" do editar.html (professor-aba.js). -->
+<h2>📱 Etapa 6 · Foto, vídeo, RA e RV</h2>
+<p style="font-weight:700;color:var(--pf-mut)">Como o SeparaLab leva qualquer cena para a mesa (RA) e para os óculos (RV) sem reescrever nada, reaproveitando o LABQUIM, e como põe foto e vídeo em toda tela 3D de uma vez.</p>
+<nav class="pf-sum" aria-label="Partes desta etapa"></nav>
+
+<h3 id="e6-abertura">1. Para começar</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>🎯 Ao final você vai saber</b><ul>
+    <li><b>reaproveitar</b> o 3D, a RA e a RV de outro projeto, importando em vez de copiar;</li>
+    <li>transformar uma cena animada numa <b>peça temporária</b> do acervo, para ela abrir na RA e na RV;</li>
+    <li>tirar <b>foto</b> e gravar <b>vídeo</b> de uma tela 3D, com uma faixa com o nome da tela;</li>
+    <li>mostrar só os botões que <b>funcionam</b> no aparelho e pôr 📷 em toda tela grande, automaticamente.</li></ul></div>
+  <div class="pf-box"><b>⏱️ Tempo</b><p>Uns <b>50 minutos</b> para estudar sozinho.</p><p>Na formação, use o roteiro de <b>2 horas</b> do item 8.</p></div>
+  <div class="pf-box"><b>🧰 Você vai precisar</b><ul>
+    <li>ter feito as <b>Etapas 1 e 5</b> (o roteiro de passos e as moléculas);</li>
+    <li>computador e, se possível, um <b>celular</b> para abrir o SeparaLab de verdade;</li>
+    <li>opcional: óculos de papelão do tipo VR Box e um cartão QR impresso pela rota Cartões.</li></ul></div>
+</div>
+<div class="pf-alerta"><b>Já viu isto no LABQUIM?</b> As Etapas 4, 5 e 6 do caderno do LABQUIM ensinam a base: o MediaRecorder, a câmera sobreposta, o marcador ArUco, a StereoCamera e o WebXR. Esta etapa não repete esse conteúdo. Ela mostra o que o SeparaLab fez <b>em cima</b> disso: usar tudo sem copiar uma linha, levar cenas que se mexem (e não só peças paradas) e capturar qualquer tela com um único módulo.</div>
+
+<h3 id="e6-ideia">2. A ideia central: pedir emprestado, crachá de visitante e um fotógrafo de plantão</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>📚 Pedir emprestado, não copiar</b><p>O SeparaLab não tem uma cópia da RA e da RV. Ele <b>importa</b> os arquivos da pasta do LABQUIM (<code>visor3d.js</code>, <code>rarv.js</code>, <code>modelos3d.js</code>) na hora em que o estudante pede o 3D. Melhorou lá, melhora aqui. É como a biblioteca da escola: um livro só, muitos leitores.</p></div>
+  <div class="pf-box"><b>🪪 O crachá de visitante</b><p>A RV do LABQUIM só abre peças do <b>acervo</b>, cada uma com um <b>construtor</b>. Para abrir uma cena do SeparaLab, ele entrega um crachá na portaria: põe a cena no acervo com um id próprio (<code>sl-cena-…</code>), deixa a animação rodando sozinha e, ao sair, devolve o crachá (tira a cena do acervo).</p></div>
+  <div class="pf-box"><b>📸 O fotógrafo de plantão</b><p>Em vez de pôr botões de foto tela por tela, um vigia olha a página o tempo todo. Apareceu uma tela grande (canvas ou figura SVG)? Ele põe 📷 e ⏺ nela. Os botões de RA e RV seguem a mesma lógica: <b>só aparecem se o aparelho aguentar</b>.</p></div>
+</div>
+<figure class="pf-fig">
+  <svg viewBox="0 0 760 250" role="img" aria-label="À esquerda, a pasta do SeparaLab com uma cena de decantação. Uma seta tracejada mostra o import dos arquivos visor3d.js, rarv.js e modelos3d.js, que estão na pasta do LABQUIM. No meio, o acervo do LABQUIM: béquer, erlenmeyer e, com um crachá, a Decantação do SeparaLab. À direita, a mesma cena em três saídas: RA na mesa, óculos VR Box com duas imagens lado a lado e uma foto com faixa SeparaLab 360°.">
+    <text x="20" y="24" font-size="14" font-weight="900" fill="#14213D">Uma cena do SeparaLab, três saídas, nenhuma cópia</text>
+    <rect x="20" y="44" width="180" height="96" rx="12" fill="#e6f6f3" stroke="#0E9F8E" stroke-width="2"/>
+    <text x="32" y="64" font-size="12" font-weight="900" fill="#0b6b60">📁 separalab/</text>
+    <text x="32" y="84" font-size="11" font-weight="800" fill="#14213D">cena: Decantação</text>
+    <path d="M60 96 V128 Q60 132 64 132 H96 Q100 132 100 128 V96" fill="#bcd7a0" stroke="#9aa6c2" stroke-width="2"/>
+    <g class="sobe"><circle cx="72" cy="104" r="2.5" fill="#d8b36a"/><circle cx="86" cy="110" r="2.5" fill="#d8b36a"/></g>
+    <rect x="66" y="124" width="28" height="6" fill="#d8b36a"/>
+    <text x="112" y="118" font-size="10.5" font-weight="800" fill="#5f6b7a">lab3d.js</text>
+    <rect x="20" y="166" width="180" height="70" rx="12" fill="#eef3fb" stroke="#257de0" stroke-width="2"/>
+    <text x="32" y="186" font-size="12" font-weight="900" fill="#1d4f91">📁 vidrariasequipamentos/</text>
+    <text x="32" y="204" font-size="10.5" font-weight="800" fill="#14213D">visor3d.js · rarv.js</text>
+    <text x="32" y="222" font-size="10.5" font-weight="800" fill="#14213D">modelos3d.js (LABQUIM)</text>
+    <path class="anel" d="M150 140 V166" stroke="#257de0" stroke-width="2.5" stroke-dasharray="6 5"/>
+    <text x="158" y="158" font-size="10.5" font-weight="900" fill="#257de0">import()</text>
+    <rect x="250" y="56" width="200" height="150" rx="12" fill="#fff" stroke="#9aa6c2" stroke-width="2"/>
+    <text x="262" y="78" font-size="12" font-weight="900" fill="#14213D">Acervo do LABQUIM</text>
+    <text x="266" y="102" font-size="11" font-weight="800" fill="#14213D">🧪 Béquer</text>
+    <text x="266" y="122" font-size="11" font-weight="800" fill="#14213D">🧪 Erlenmeyer</text>
+    <text x="266" y="142" font-size="11" font-weight="800" fill="#14213D">🧪 … 56 peças</text>
+    <rect x="260" y="154" width="180" height="40" rx="8" fill="#fff7e0" stroke="#e0a400" stroke-width="2" stroke-dasharray="5 4"/>
+    <text x="268" y="171" font-size="11" font-weight="900" fill="#8a5a00">🪪 Decantação (SeparaLab)</text>
+    <text x="268" y="187" font-size="10" font-weight="800" fill="#8a5a00">id sl-cena-decantacao · temporária</text>
+    <path d="M200 92 H250" stroke="#14213D" stroke-width="2.5"/><path d="M244 86 l8 6 l-8 6 z" fill="#14213D"/>
+    <path d="M450 130 H490" stroke="#14213D" stroke-width="2.5"/>
+    <path d="M490 130 V70 H520 M490 130 H520 M490 130 V196 H520" fill="none" stroke="#14213D" stroke-width="2.5"/>
+    <rect x="522" y="50" width="220" height="40" rx="10" fill="#fff" stroke="#9aa6c2" stroke-width="2"/>
+    <text x="534" y="75" font-size="11.5" font-weight="900" fill="#14213D">📱 RA: a cena sobre a mesa</text>
+    <rect x="522" y="110" width="220" height="40" rx="10" fill="#fff" stroke="#9aa6c2" stroke-width="2"/>
+    <rect x="530" y="116" width="48" height="28" rx="4" fill="#dfe9ef"/><rect x="580" y="116" width="48" height="28" rx="4" fill="#dfe9ef"/>
+    <text x="638" y="135" font-size="11.5" font-weight="900" fill="#14213D">🥽 VR Box</text>
+    <rect x="522" y="170" width="220" height="52" rx="10" fill="#fff" stroke="#9aa6c2" stroke-width="2"/>
+    <rect x="530" y="176" width="110" height="40" rx="4" fill="#e8f1f8"/><rect x="530" y="206" width="110" height="10" fill="#14213D"/>
+    <text x="534" y="214" font-size="7" font-weight="800" fill="#7fe0cf">SeparaLab 360°</text>
+    <text x="648" y="200" font-size="11.5" font-weight="900" fill="#14213D">📷 ⏺ foto e vídeo</text>
+  </svg>
+  <figcaption>Figura 1. O SeparaLab importa o 3D, a RA e a RV da pasta do LABQUIM. Para abrir uma cena sua, ele a põe no acervo com um crachá de visitante (um id próprio, só enquanto ela está aberta). A mesma cena vai para a mesa, para os óculos e para a foto.</figcaption>
+</figure>
+<div class="pf-fala">Construir uma vez e usar em muitos lugares economiza trabalho e, principalmente, evita que duas cópias do mesmo código fiquem diferentes com o tempo.</div>
+
+<h3 id="e6-mao">3. Mão na massa</h3>
+<p>Como antes: <b>leia</b>, <b>▶ Rodar</b>, <b>mude algo</b> e rode de novo. <b>Um aviso:</b> os exemplos rodam num quadro isolado, e o navegador não deixa um quadro isolado usar a câmera nem o WebXR. Por isso aqui a RV é mostrada na tela e a RA real fica para o SeparaLab no celular (item 4).</p>
+
+<div class="pf-passo">
+  <h4><span>1</span>Foto e vídeo de uma tela 3D, com a faixa do título</h4>
+  <p>Um béquer com água fervendo. O botão <b>📷 Foto</b> não fotografa a tela 3D direto: ele <b>monta</b> a foto num canvas 2D, com fundo branco, a imagem 3D por cima e uma faixa com o nome da tela e a marca. O <b>⏺ Gravar</b> faz o mesmo 30 vezes por segundo e entrega o canvas de montagem ao <code>MediaRecorder</code>. Repare em <code>preserveDrawingBuffer: true</code> logo no começo, e na função <code>vazia</code>, que recusa uma foto toda branca.</p>
+  <div class="pf-play"><pre class="pf-cod">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+// --- o palco ---
+const cena = new THREE.Scene();
+cena.background = new THREE.Color("#e8f1f8");
+const camera = new THREE.PerspectiveCamera(40, innerWidth / innerHeight, 0.1, 200);
+camera.position.set(0, 7, 22);
+// preserveDrawingBuffer: true guarda a última imagem desenhada; sem isso, a foto pode sair em branco
+const desenhista = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+desenhista.setSize(innerWidth, innerHeight);
+document.body.appendChild(desenhista.domElement);
+cena.add(new THREE.HemisphereLight("#ffffff", "#8a7a66", 1.5));
+const sol = new THREE.DirectionalLight("#ffffff", 2);
+sol.position.set(6, 12, 8);
+cena.add(sol);
+const controle = new OrbitControls(camera, desenhista.domElement);
+controle.target.set(0, 4, 0);
+
+// --- a cena: um béquer com água fervendo (bolhas que sobem) ---
+const vidro = new THREE.Mesh(
+  new THREE.LatheGeometry([[0, 0], [3.1, 0], [3.4, 0.4], [3.4, 9]].map(([r, y]) =&gt; new THREE.Vector2(r, y)), 64),
+  new THREE.MeshPhysicalMaterial({ color: "#fff", transparent: true, opacity: 0.22, roughness: 0.05, side: THREE.DoubleSide, depthWrite: false }));
+vidro.renderOrder = 2;
+const agua = new THREE.Mesh(new THREE.CylinderGeometry(3.2, 3.2, 5.6, 48),
+  new THREE.MeshPhysicalMaterial({ color: "#5aa9e6", transparent: true, opacity: 0.6, depthWrite: false }));
+agua.position.y = 3.2;
+cena.add(vidro, agua);
+const bolhas = Array.from({ length: 40 }, () =&gt; {
+  const b = new THREE.Mesh(new THREE.SphereGeometry(0.12 + Math.random() * 0.15, 10, 8), new THREE.MeshStandardMaterial({ color: "#ffffff", transparent: true, opacity: 0.7 }));
+  b.userData = { a: Math.random() * 6.3, r: Math.random() * 2.6, f: Math.random() };
+  cena.add(b); return b;
+});
+
+// === A FOTO: junta a tela 3D com uma faixa com o nome da tela, num canvas 2D "de montagem" ===
+const montagem = document.createElement("canvas");
+const TITULO = "Ebulição da água";
+function pintar() {
+  const cv = desenhista.domElement, W = cv.width, H = cv.height, g = montagem.getContext("2d");
+  montagem.width = W; montagem.height = H;
+  g.fillStyle = "#ffffff"; g.fillRect(0, 0, W, H);        // fundo branco (se a tela 3D for transparente)
+  g.drawImage(cv, 0, 0);                                     // a tela 3D, como está agora
+  const s = Math.max(12, W / 40);                            // a faixa embaixo, com o título e a marca
+  g.fillStyle = "rgba(10,20,30,.7)"; g.fillRect(0, H - s * 2, W, s * 2);
+  g.font = `600 ${s}px system-ui`; g.fillStyle = "#fff"; g.fillText(TITULO, s * 0.6, H - s * 0.7);
+  g.font = `700 ${s * 0.8}px system-ui`; g.textAlign = "right"; g.fillStyle = "#7fe0cf"; g.fillText("SeparaLab 360°", W - s * 0.6, H - s * 0.7); g.textAlign = "left";
+}
+// a imagem ficou toda branca? então a tela 3D estava vazia (o SeparaLab confere isto antes de salvar)
+function vazia() {
+  const d = montagem.getContext("2d").getImageData(0, 0, montagem.width, montagem.height * 0.8).data;
+  for (let i = 0; i &lt; d.length; i += 4 * 97) if (d[i] &lt; 250 || d[i + 1] &lt; 250 || d[i + 2] &lt; 250) return false;
+  return true;
+}
+function baixar(blob, ext) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "separalab-ebulicao-" + new Date().toISOString().slice(0, 19).replace(/[:T]/g, "-") + "." + ext;
+  a.click(); setTimeout(() =&gt; URL.revokeObjectURL(a.href), 4000);
+}
+
+// === O VÍDEO: o MediaRecorder grava o canvas de montagem, repintado a cada quadro ===
+let rec = null, partes = [], laco = 0;
+function gravar() {
+  if (rec) { rec.stop(); return; }
+  const tipo = ["video/mp4", "video/webm;codecs=vp9", "video/webm"].find((t) =&gt; MediaRecorder.isTypeSupported(t)) || "";
+  pintar();
+  rec = new MediaRecorder(montagem.captureStream(30), tipo ? { mimeType: tipo } : {});
+  partes = [];
+  rec.ondataavailable = (e) =&gt; e.data.size &amp;&amp; partes.push(e.data);
+  rec.onstop = () =&gt; { cancelAnimationFrame(laco); baixar(new Blob(partes, { type: rec.mimeType }), rec.mimeType.includes("mp4") ? "mp4" : "webm"); rec = null; btV.textContent = "⏺ Gravar"; aviso("Vídeo salvo"); };
+  const repinta = () =&gt; { pintar(); laco = requestAnimationFrame(repinta); }; repinta();
+  rec.start(500);
+  btV.textContent = "⏹ Parar"; aviso("Gravando… toque em ⏹ para parar");
+}
+
+// --- a barra de captura e a miniatura da última foto ---
+const barra = document.createElement("div");
+barra.style.cssText = "position:fixed;right:8px;top:8px;display:flex;gap:6px;align-items:center";
+const estilo = "font:800 14px sans-serif;padding:6px 10px;border-radius:999px;border:2px solid #0E9F8E;background:#fff;color:#0b6b60";
+const btF = Object.assign(document.createElement("button"), { textContent: "📷 Foto" }), btV = Object.assign(document.createElement("button"), { textContent: "⏺ Gravar" });
+btF.style.cssText = btV.style.cssText = estilo;
+const msg = document.createElement("span"); msg.style.cssText = "font:700 12px sans-serif;color:#14213D;background:#fff;border-radius:8px;padding:2px 6px";
+const mini = document.createElement("img"); mini.alt = "Última foto"; mini.style.cssText = "position:fixed;left:8px;bottom:8px;width:34%;border:3px solid #fff;border-radius:8px;box-shadow:0 2px 8px #0004;display:none";
+barra.append(btF, btV, msg); document.body.append(barra, mini);
+const aviso = (t) =&gt; { msg.textContent = t; clearTimeout(aviso.t); aviso.t = setTimeout(() =&gt; (msg.textContent = ""), 3000); };
+btF.onclick = () =&gt; {
+  pintar();
+  if (vazia()) { aviso("Mexa a tela um pouco e tente de novo."); return; }
+  mini.src = montagem.toDataURL("image/png"); mini.style.display = "block";
+  montagem.toBlob((b) =&gt; b &amp;&amp; baixar(b, "png"), "image/png");
+  aviso("Foto salva");
+};
+btV.onclick = gravar;
+if (typeof MediaRecorder === "undefined" || !montagem.captureStream) btV.hidden = true;   // sem gravador, sem botão
+
+const relogio = new THREE.Clock();
+desenhista.setAnimationLoop(() =&gt; {
+  const t = relogio.getElapsedTime();
+  bolhas.forEach((b) =&gt; { const u = b.userData, k = (u.f + t * 0.25) % 1; b.position.set(Math.cos(u.a) * u.r, 0.6 + k * 5.4, Math.sin(u.a) * u.r); });
+  controle.update();
+  desenhista.render(cena, camera);
+});
+</pre></div>
+  <p><b>👀 O que observar:</b> a miniatura da foto aparece no canto, com a faixa escura e “SeparaLab 360°” à direita, e o arquivo é baixado com a data e a hora no nome. O vídeo também leva a faixa, porque é gravado do canvas de montagem, e não da tela 3D. Se o navegador não tiver gravador, o botão ⏺ nem aparece.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Troque <code>preserveDrawingBuffer: true</code> por <code>false</code> e tire várias fotos. O que acontece, e o que a função <code>vazia</code> faz?</li>
+      <li>Mude o título da faixa para o passo da cena, por exemplo <code>"Ebulição · passo 2: as bolhas sobem"</code>.</li>
+      <li>Tire o fundo branco (apague a linha do <code>fillRect</code> branco) e ponha <code>alpha: true</code> no desenhista. Como fica a foto?</li>
+      <li>Por que gravar o canvas de montagem, e não <code>desenhista.domElement.captureStream()</code> direto?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Algumas fotos saem brancas: sem guardar a imagem, o navegador pode apagar a tela 3D logo depois de mostrá-la, e a cópia pega a tela vazia. A função <code>vazia</code> percebe e pede “Mexa a tela um pouco e tente de novo”, em vez de salvar uma foto em branco. Todos os visores do SeparaLab e do LABQUIM são criados com <code>preserveDrawingBuffer</code> ligado quando há foto. (2) É o que a cena dos processos faz em <code>gravador</code> (<code>js/bequer3d.js</code>): o vídeo leva o título e o texto do passo em várias linhas, e vira material de aula pronto. (3) O fundo transparente vira preto ou xadrez, conforme o programa que abrir a imagem; o branco garante uma foto igual em todo lugar. (4) Para o vídeo levar a faixa do título. Bônus: na RA com câmera, a montagem também desenha a imagem da câmera por baixo do 3D, coisa que a tela 3D sozinha não tem.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>2</span>O crachá de visitante: a cena vira peça do acervo</h4>
+  <p>A primeira metade do código finge ser o LABQUIM: um <code>ACERVO</code>, um <code>CONSTRUTOR</code> por peça e uma <code>iniciarRV</code> que <b>só sabe abrir ids</b>. A segunda metade é o SeparaLab: uma cena de decantação e as funções <code>registrar</code> e <code>desregistrar</code>, que põem e tiram a cena do acervo. Toque num dos botões: a cena entra no acervo, abre na RV e, ao sair (✕), some de novo.</p>
+  <div class="pf-play"><pre class="pf-cod">
+import * as THREE from "three";
+
+// ================= O "LABQUIM" (o outro projeto) =================
+// Ele não sabe nada do SeparaLab: só conhece um ACERVO (a lista de peças) e um CONSTRUTOR para cada id.
+const ACERVO = [
+  { id: "bequer", nome: "Béquer", categoria: "Vidrarias" },
+  { id: "erlenmeyer", nome: "Erlenmeyer", categoria: "Vidrarias" },
+];
+const vidroM = () =&gt; new THREE.MeshPhysicalMaterial({ color: "#fff", transparent: true, opacity: 0.3, roughness: 0.05, side: THREE.DoubleSide, depthWrite: false });
+const torno = (perfil) =&gt; new THREE.LatheGeometry(perfil.map(([r, y]) =&gt; new THREE.Vector2(r, y)), 48);
+const CONSTRUTORES = {
+  bequer: () =&gt; new THREE.Mesh(torno([[0, 0], [3.1, 0], [3.4, 0.4], [3.4, 9]]), vidroM()),
+  erlenmeyer: () =&gt; new THREE.Mesh(torno([[0, 0], [3.8, 0], [4.1, 0.4], [4.1, 0.9], [1.5, 9.5], [1.3, 10], [1.3, 13.5]]), vidroM()),
+};
+
+// a "RV" do LABQUIM: abre uma tela cheia, mostra a peça pedida e um menu com as peças da lista
+// modo "tela": uma imagem só; modo "caixa": duas imagens lado a lado, uma para cada olho (óculos VR Box)
+function iniciarRV(lista, idInicial, modo, aoSair) {
+  const ov = document.createElement("div");
+  ov.style.cssText = "position:fixed;inset:0;background:#dfe9ef;z-index:9";
+  const r = new THREE.WebGLRenderer({ antialias: true });
+  r.setSize(innerWidth, innerHeight); ov.append(r.domElement);
+  const cena = new THREE.Scene(); cena.background = new THREE.Color("#dfe9ef");
+  cena.add(new THREE.HemisphereLight("#fff", "#889", 1.6), new THREE.GridHelper(40, 40, "#0e9f8e", "#a9c4cf"));
+  const sol = new THREE.DirectionalLight("#fff", 2); sol.position.set(5, 10, 6); cena.add(sol);
+  const cam = new THREE.PerspectiveCamera(60, innerWidth / innerHeight, 0.1, 200);
+  const olhos = new THREE.StereoCamera(); olhos.eyeSep = 0.6;   // a distância entre os olhos (na escala da cena)
+  let peca = null;
+  function mostrar(id) {
+    if (peca) cena.remove(peca);
+    peca = CONSTRUTORES[id]();                              // a RV só chama o construtor: não importa quem o escreveu
+    cena.add(peca); rotulo.textContent = ACERVO.find((m) =&gt; m.id === id).nome;
+  }
+  const topo = document.createElement("div");
+  topo.style.cssText = "position:fixed;left:8px;right:8px;top:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center";
+  const rotulo = document.createElement("b"); rotulo.style.cssText = "background:#fff;border-radius:8px;padding:4px 8px;font:800 14px sans-serif";
+  const sair = Object.assign(document.createElement("button"), { textContent: "✕ Sair" });
+  topo.append(sair, rotulo, ...lista.map((id) =&gt; { const b = Object.assign(document.createElement("button"), { textContent: ACERVO.find((m) =&gt; m.id === id).nome }); b.onclick = () =&gt; mostrar(id); return b; }));
+  topo.querySelectorAll("button").forEach((b) =&gt; (b.style.cssText = "font:700 13px sans-serif;padding:4px 10px;border-radius:999px;border:2px solid #14213D;background:#fff"));
+  ov.append(topo); document.body.append(ov);
+  mostrar(idInicial);
+  const t0 = performance.now();
+  r.setAnimationLoop(() =&gt; {
+    const a = (performance.now() - t0) / 6000;                   // a cabeça "gira" devagar (no celular, quem gira é o giroscópio)
+    cam.position.set(Math.sin(a) * 20, 9, Math.cos(a) * 20); cam.lookAt(0, 5, 0);
+    const W = innerWidth, H = innerHeight;
+    if (modo === "caixa") {                                     // VR Box: metade esquerda e metade direita
+      cam.aspect = W / 2 / H; cam.updateProjectionMatrix(); olhos.update(cam);
+      r.setScissorTest(true);
+      r.setScissor(0, 0, W / 2, H); r.setViewport(0, 0, W / 2, H); r.render(cena, olhos.cameraL);
+      r.setScissor(W / 2, 0, W / 2, H); r.setViewport(W / 2, 0, W / 2, H); r.render(cena, olhos.cameraR);
+      r.setScissorTest(false);
+    } else { cam.aspect = W / H; cam.updateProjectionMatrix(); r.setViewport(0, 0, W, H); r.render(cena, cam); }
+  });
+  sair.onclick = () =&gt; { r.setAnimationLoop(null); r.dispose(); ov.remove(); aoSair(); };
+}
+
+// ================= O SEPARALAB =================
+// uma cena do SeparaLab: decantação (água turva; a areia desce e se junta no fundo)
+function cenaDecantacao() {
+  const g = new THREE.Group();
+  g.add(new THREE.Mesh(torno([[0, 0], [3.1, 0], [3.4, 0.4], [3.4, 9]]), vidroM()));
+  const agua = new THREE.Mesh(new THREE.CylinderGeometry(3.2, 3.2, 6, 40), new THREE.MeshPhysicalMaterial({ color: "#8fc6e8", transparent: true, opacity: 0.45, depthWrite: false }));
+  agua.position.y = 3.4; g.add(agua);
+  const graos = Array.from({ length: 120 }, () =&gt; {
+    const m = new THREE.Mesh(new THREE.SphereGeometry(0.1, 6, 5), new THREE.MeshStandardMaterial({ color: "#d8b36a" }));
+    m.userData = { x: (Math.random() - 0.5) * 5, z: (Math.random() - 0.5) * 5, y0: 1 + Math.random() * 5, v: 0.4 + Math.random() * 0.8 };
+    g.add(m); return m;
+  });
+  const tick = (t) =&gt; {                                          // a função que descreve o estado no tempo t (Etapa 1)
+    const k = (t % 12) / 12;
+    graos.forEach((m) =&gt; { const u = m.userData; m.position.set(u.x * 0.9, Math.max(0.55, u.y0 - u.v * k * 8), u.z * 0.9); });
+    agua.material.color.set(k &lt; 0.7 ? "#a9b98f" : "#8fc6e8");     // a água clareia quando a areia assenta
+  };
+  tick(0);
+  return { g, tick };
+}
+
+// === TRANSFORMAR A CENA EM PEÇA TEMPORÁRIA DO ACERVO (o mesmo truque de js/processo3d.js) ===
+const ID = "sl-cena-decantacao";
+let anima = 0;
+function registrar() {
+  CONSTRUTORES[ID] = () =&gt; {
+    const s = cenaDecantacao(); let tt = 0;
+    clearInterval(anima);
+    anima = setInterval(() =&gt; { tt += 0.033; s.tick(tt); }, 33);   // a animação roda sozinha: a RV não sabe animar a cena
+    return s.g;
+  };
+  if (!ACERVO.some((m) =&gt; m.id === ID)) ACERVO.push({ id: ID, nome: "Decantação (SeparaLab)", categoria: "Processos de separação (SeparaLab)" });
+  painel();
+}
+function desregistrar() {                                        // ao sair, tudo volta como era
+  clearInterval(anima);
+  delete CONSTRUTORES[ID];
+  const i = ACERVO.findIndex((m) =&gt; m.id === ID); if (i &gt;= 0) ACERVO.splice(i, 1);
+  painel();
+}
+
+// --- a página: o acervo do LABQUIM agora e os botões ---
+document.body.style.cssText = "margin:0;padding:10px;font:600 14px/1.45 system-ui,sans-serif;color:#14213D;background:#eef3fa";
+const info = document.createElement("div"), bts = document.createElement("div");
+bts.style.cssText = "display:flex;flex-wrap:wrap;gap:6px;margin-top:8px";
+document.body.append(info, bts);
+function painel() {
+  info.innerHTML = "&lt;b&gt;Acervo do LABQUIM neste momento:&lt;/b&gt;&lt;ul style='margin:4px 0'&gt;" +
+    ACERVO.map((m) =&gt; `&lt;li&gt;${m.nome} &lt;small style="color:#5f6b7a"&gt;(${m.categoria}${CONSTRUTORES[m.id] ? ", com construtor" : ""})&lt;/small&gt;&lt;/li&gt;`).join("") + "&lt;/ul&gt;";
+}
+for (const [modo, rot] of [["tela", "📱 Bancada virtual"], ["caixa", "🥽 Óculos VR Box"]]) {
+  const b = Object.assign(document.createElement("button"), { textContent: rot });
+  b.style.cssText = "font:800 14px sans-serif;padding:8px 14px;border-radius:999px;border:2px solid #0E9F8E;background:#fff;color:#0b6b60";
+  b.onclick = () =&gt; { registrar(); iniciarRV([ID, "bequer", "erlenmeyer"], ID, modo, desregistrar); };
+  bts.append(b);
+}
+painel();
+</pre></div>
+  <p><b>👀 O que observar:</b> antes de abrir, o acervo tem 2 peças; durante a RV, 3; ao sair, 2 de novo. Na RV, troque para o béquer e volte para a decantação: a animação recomeça, porque o construtor é chamado outra vez. No modo VR Box, as duas metades parecem iguais, mas a câmera de cada olho está um pouco deslocada; nos óculos, isso vira profundidade.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Apague a linha <code>clearInterval(anima);</code> de dentro do construtor. Entre e saia da decantação várias vezes na RV. O que pode dar errado?</li>
+      <li>Abra a RV, saia e confira o acervo. Agora troque <code>desregistrar</code> por <code>() =&gt; {}</code> no botão. O que muda?</li>
+      <li>Por que a animação usa <code>setInterval</code>, e não o laço de desenho da RV?</li>
+      <li>Mude <code>olhos.eyeSep</code> para <code>3</code> no modo VR Box. O que acontece?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Cada nova cena criaria mais um relógio, e os antigos continuariam animando cenas que nem estão mais na tela: trabalho jogado fora, que deixa o celular lento e quente. (2) A decantação fica no acervo para sempre, como um visitante que não devolveu o crachá: apareceria no menu de outras telas da RV. O SeparaLab sempre desregistra ao sair e ao fechar a cena. (3) Porque a RV é do LABQUIM e não sabe animar uma cena do SeparaLab: ela só desenha o que recebe. O relógio próprio (33 ms, cerca de 30 vezes por segundo) faz a cena se mexer sozinha, e serve igual para a RA, a VR Box e o visor WebXR. (4) A distância entre os olhos fica exagerada e a imagem não se funde nos óculos: dá desconforto. Valores pequenos, perto da distância real entre os olhos na escala da cena, funcionam melhor.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>3</span>A tela que se adapta: botões que só aparecem se funcionam, e 📷 automático</h4>
+  <p>Em cima, o código pergunta ao aparelho o que ele sabe fazer e diz qual botão apareceria. A pergunta da RA e da RV tem um <b>tempo-limite de 2,5 segundos</b>, para a página não ficar esperando um aparelho que não responde. Embaixo, um vigia (<code>MutationObserver</code>) olha a página: toque em <b>➕ Nova tela</b> e, quando a tela nova for grande (pelo menos 160 × 110), ela ganha um 📷 sozinha.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: o que este aparelho sabe fazer, em cima; telas que aparecem, embaixo ---
+document.body.style.cssText = "margin:0;padding:10px;font:600 13.5px/1.45 system-ui,sans-serif;color:#14213D;background:#eef3fa";
+const tabela = document.createElement("div"), area = document.createElement("div"), fotos = document.createElement("div");
+area.style.cssText = "display:flex;flex-wrap:wrap;gap:8px;margin:8px 0";
+document.body.append(tabela, area, fotos);
+
+// === PARTE 1: perguntar ao aparelho antes de mostrar o botão (como js/lab3d.js) ===
+async function suportaXR(modo) {           // RA e RV imersivas: precisa de contexto seguro e de navigator.xr
+  if (!navigator.xr || !window.isSecureContext) return false;
+  try { return await Promise.race([navigator.xr.isSessionSupported(modo), new Promise((r) =&gt; setTimeout(() =&gt; r(false), 2500))]); }
+  catch (e) { return false; }                // num quadro isolado (como este), o navegador recusa
+}
+const temWebGL = () =&gt; { try { return !!document.createElement("canvas").getContext("webgl2"); } catch (e) { return false; } };
+const PERGUNTAS = [
+  ["Contexto seguro (https)", async () =&gt; window.isSecureContext, "os botões que exigem https (câmera, giroscópio, WebXR)"],
+  ["3D (WebGL 2)", async () =&gt; temWebGL(), "🧊 Ver em 3D (sem ele: a ficha com foto e texto)"],
+  ["RA imersiva (WebXR)", () =&gt; suportaXR("immersive-ar"), "📱 RA na mesa"],
+  ["RV imersiva (WebXR)", () =&gt; suportaXR("immersive-vr"), "🕶️ Visor de RV"],
+  ["Gravador de vídeo", async () =&gt; typeof MediaRecorder !== "undefined" &amp;&amp; !!document.createElement("canvas").captureStream, "⏺ Gravar"],
+  ["Giroscópio", async () =&gt; "DeviceOrientationEvent" in window, "🥽 a VR Box que gira com a cabeça"],
+];
+(async () =&gt; {
+  const linhas = [];
+  for (const [nome, teste, botao] of PERGUNTAS) {
+    const ok = await teste();
+    linhas.push(`&lt;tr&gt;&lt;td&gt;${ok ? "✔" : "✖"} ${nome}&lt;/td&gt;&lt;td style="color:${ok ? "#15803d" : "#9b1c1c"}"&gt;${ok ? "mostra: " : "esconde: "}${botao}&lt;/td&gt;&lt;/tr&gt;`);
+  }
+  tabela.innerHTML = `&lt;b&gt;Este aparelho, agora:&lt;/b&gt;&lt;table style="border-collapse:collapse;margin-top:4px"&gt;${linhas.join("")}&lt;/table&gt;`;
+  tabela.querySelectorAll("td").forEach((td) =&gt; (td.style.cssText += ";padding:2px 8px 2px 0;border-bottom:1px solid #d5deeb"));
+})();
+
+// === PARTE 2: pôr 📷 em toda tela grande que aparecer (como js/captura.js) ===
+const MIN_L = 160, MIN_A = 110, feitos = new WeakSet();
+function varrer() {
+  document.querySelectorAll("canvas").forEach((cv) =&gt; {
+    if (feitos.has(cv)) return;
+    const r = cv.getBoundingClientRect();
+    if (r.width &lt; MIN_L || r.height &lt; MIN_A) return;   // ícones e enfeites pequenos ficam sem botão
+    feitos.add(cv);
+    const bt = Object.assign(document.createElement("button"), { textContent: "📷" });
+    bt.title = "Tirar foto desta tela";
+    bt.style.cssText = "position:absolute;right:4px;top:4px;font-size:16px;border-radius:999px;border:0;background:#fffd;cursor:pointer";
+    bt.onclick = () =&gt; {   // a foto: copia o canvas para uma imagem (no SeparaLab ela também é baixada)
+      const img = new Image(); img.src = cv.toDataURL("image/png"); img.alt = "Foto";
+      img.style.cssText = "width:90px;margin:2px;border:2px solid #fff;border-radius:6px";
+      fotos.append(img);
+    };
+    cv.parentElement.append(bt);
+  });
+}
+// o vigia: sempre que a página muda, espera ela parar de mudar e varre de novo
+let espera = 0;
+new MutationObserver(() =&gt; { clearTimeout(espera); espera = setTimeout(varrer, 400); }).observe(document.body, { childList: true, subtree: true });
+
+// --- o botão que cria telas novas: umas grandes (ganham 📷), outras pequenas (não ganham) ---
+let n = 0;
+const novo = Object.assign(document.createElement("button"), { textContent: "➕ Nova tela" });
+novo.style.cssText = "font:800 14px sans-serif;padding:6px 14px;border-radius:999px;border:2px solid #0E9F8E;background:#fff;color:#0b6b60";
+tabela.after(novo);
+novo.onclick = () =&gt; {
+  const grande = n++ % 3 !== 2, w = grande ? 200 : 90, h = grande ? 130 : 60;
+  const caixa = document.createElement("div"); caixa.style.cssText = "position:relative";
+  const cv = document.createElement("canvas"); cv.width = w; cv.height = h;
+  cv.style.cssText = `width:${w}px;height:${h}px;border-radius:10px;background:#0e2230`;
+  caixa.append(cv); area.append(caixa);
+  const g = cv.getContext("2d"), cor = `hsl(${(n * 67) % 360} 70% 60%)`;
+  (function anima(t) {   // uma animação simples: partículas girando
+    g.clearRect(0, 0, w, h);
+    for (let i = 0; i &lt; 12; i++) { const a = t / 900 + i * 0.52; g.fillStyle = cor; g.beginPath(); g.arc(w / 2 + Math.cos(a) * w * 0.35, h / 2 + Math.sin(a * 1.3) * h * 0.35, 5, 0, 7); g.fill(); }
+    g.fillStyle = "#fff"; g.font = "700 11px sans-serif"; g.fillText(grande ? "tela grande" : "pequena", 6, 14);
+    requestAnimationFrame(anima);
+  })(0);
+};
+</pre></div>
+  <p><b>👀 O que observar:</b> aqui a RA e a RV aparecem com ✖, mesmo num celular que as tenha: o quadro isolado não deixa usar o WebXR. Abra o SeparaLab no mesmo aparelho e compare. Crie quatro ou cinco telas: as grandes ganham 📷 depois de um instante (o vigia espera a página parar de mudar), e a pequena fica sem.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Troque <code>MIN_L = 160</code> por <code>MIN_L = 60</code>. O que acontece com as telas pequenas? Por que o SeparaLab não faz isso?</li>
+      <li>Tire o <code>Promise.race</code> e deixe só <code>await navigator.xr.isSessionSupported(modo)</code>. Que risco isso traz?</li>
+      <li>Ponha um <code>console.log("varreu")</code> dentro de <code>varrer</code> e crie várias telas rápido. Quantas vezes ele varre?</li>
+      <li>Por que esconder o botão é melhor do que mostrá-lo e dar erro ao tocar?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Todas ganham 📷, inclusive ícones e enfeites. No SeparaLab, os desenhos pequenos (o mascote, o erlenmeyer animado do topo, os botões) ficam de fora, e as telas que já têm botões próprios (a cena dos processos, o simulador) também. (2) Em alguns aparelhos a resposta demora ou nunca vem, e o botão de RV ficaria esperando para sempre. Com o limite, depois de 2,5 s a resposta é “não”. (3) Uma vez para cada pausa de 400 ms: o vigia espera a página sossegar. Sem essa espera, ele varreria a cada pequena mudança. (4) Um botão que falha frustra e passa a impressão de que a plataforma está quebrada. Sem o botão, o estudante usa o que funciona (a bancada virtual e a VR Box funcionam em quase todo celular) e encontra os outros modos no link “Mais modos”.</p>
+  </details>
+</div>
+<div class="pf-ideia"><b>💡 Funciona em qualquer celular, melhora nos melhores.</b> A ordem de preferência do SeparaLab é: sem 3D, a ficha com foto e texto; com 3D, o visor que gira com o dedo; com giroscópio, a VR Box de papelão; com WebXR, a RA na mesa e o visor de RV. Cada camada só aparece se a de baixo existir. Assim nenhuma escola fica de fora por ter aparelhos simples.</div>
+
+<h3 id="e6-plataforma">4. Onde isso está no SeparaLab</h3>
+<table class="pf-tab"><thead><tr><th>No código</th><th>Papel (comparação)</th><th>O que você viu aqui que está lá</th></tr></thead><tbody>
+  <tr><td><code>carregar</code> em <code>js/lab3d.js</code></td><td>O empréstimo da biblioteca</td><td>Importa <code>visor3d.js</code>, <code>rarv.js</code> e <code>modelos3d.js</code> da pasta do LABQUIM com <code>import()</code>, só quando o estudante pede o 3D (economia de dados no celular), e carrega o CSS da RV só quando ela é usada. O endereço é montado a partir de <code>import.meta.url</code>, o endereço do próprio arquivo.</td></tr>
+  <tr><td><code>painel3D</code> em <code>js/lab3d.js</code></td><td>A vitrine das peças</td><td>As vidrarias do LABQUIM com 🧊 Ver em 3D, 📱 RA na mesa, 🥽 Óculos VR Box, 🕶️ Visor de RV, 📱 Bancada virtual e o link “Mais modos (iPhone, câmera, cartão QR)”, que abre o <code>ra.html</code> do LABQUIM. RA e visor de RV só aparecem se <code>suportaXR</code> disser que sim (o seu Passo 3).</td></tr>
+  <tr><td><code>registrar</code> e <code>abrirRV</code> em <code>js/processo3d.js</code></td><td>O crachá dos processos</td><td>Cada uma das 58 cenas de processo vira a peça <code>sl-cena-&lt;técnica&gt;</code>, na categoria “Processos de separação (SeparaLab)”. Na RA e na RV, a cena começa no passo em que estava e segue tocando os passos sozinha, em ciclo (o seu Passo 2).</td></tr>
+  <tr><td><code>abrirGrande</code> em <code>js/materia3d.js</code></td><td>O crachá dos conceitos</td><td>As cenas dos cartões da Central Matéria, de Substâncias, de Fases e do MixBuilder abrem grandes e também vão para a RA e a RV, como <code>sl-conceito-&lt;nome&gt;</code>.</td></tr>
+  <tr><td><code>capturaAuto</code> em <code>js/captura.js</code></td><td>O fotógrafo de plantão</td><td>Põe 📷 e ⏺ em todo canvas a partir de 160 × 110 e 📷 em toda figura SVG grande, inclusive na RV com óculos e na RA com câmera; na RA, a foto junta a imagem da câmera com o 3D por cima. Pula as telas que já têm botões próprios (o seu Passo 3).</td></tr>
+  <tr><td><code>gravador</code> em <code>js/bequer3d.js</code></td><td>A câmera da aula</td><td>Na cena dos processos, a foto e o vídeo levam o título e o texto do passo; se a cena estiver parada, tocar em ⏺ a leva ao passo 1 e começa a tocar, para o vídeo pegar o processo inteiro (o seu Passo 1).</td></tr>
+  <tr><td><code>iniciarRV</code> e <code>iniciarWebXR</code> em <code>vidrariasequipamentos/js/rarv.js</code></td><td>A sala de RV emprestada</td><td>Os modos “caixa” (VR Box, duas imagens e giroscópio), “tela” (bancada virtual) e “xr” (visor WebXR), e a RA com o anel no chão e o toque para colocar. No visor WebXR o navegador não deixa copiar a imagem, por isso lá não há foto.</td></tr>
+  <tr><td><code>js/cartoes.js</code> (rota Cartões)</td><td>A porta de papel</td><td>Cartões para imprimir com QR Code de cada técnica e de cada área. O QR usa correção de erro alta (até 30%) e leva o símbolo do GEPTEC no meio; no computador de teste, aponta para o endereço público, para funcionar no celular.</td></tr>
+</tbody></table>
+<div class="pf-alerta"><b>Por que a RA de verdade não roda aqui.</b> A câmera e o WebXR exigem uma página segura (https) e uma origem conhecida. Os exemplos deste caderno rodam num quadro isolado, de origem desconhecida, para que nenhum código de teste mexa no seu painel. Isso é uma proteção, não um defeito. Para ver a RA, abra o SeparaLab no celular (Processos → uma técnica → 📱 RA na mesa) ou use “Mais modos”, que funciona com a câmera comum e com o cartão QR.</div>
+<p>Para comparar com o seu: <a href="index.html#/processos" target="_blank" rel="noopener">Processos (cena, RA e RV) ↗</a> · <a href="index.html#/vidrarias" target="_blank" rel="noopener">Vidrarias 3D · RA · RV ↗</a> · <a href="index.html#/materia" target="_blank" rel="noopener">Central Matéria (cartões que abrem em RA) ↗</a> · <a href="index.html#/cartoes" target="_blank" rel="noopener">Cartões com QR Code ↗</a></p>
+
+<h3 id="e6-erros">5. Deu errado? Os tropeços mais comuns</h3>
+<table class="pf-tab"><thead><tr><th>O que aparece</th><th>Causa provável</th><th>Como resolver</th></tr></thead><tbody>
+  <tr><td>A foto sai toda branca ou preta</td><td>O desenhista foi criado sem <code>preserveDrawingBuffer</code>.</td><td>Ligue a opção ao criar o desenhista, ou tire a foto logo depois de <code>render</code>; confira com uma função como <code>vazia</code>.</td></tr>
+  <tr><td>O vídeo não grava no iPhone antigo</td><td>O navegador não tem <code>MediaRecorder</code> ou só grava em MP4.</td><td>Teste os formatos em ordem (mp4, webm) e esconda o botão se nenhum servir.</td></tr>
+  <tr><td>O botão de RA nunca aparece</td><td>Página sem https, aparelho sem ARCore ou navegador sem WebXR.</td><td>Abra pelo endereço https; no iPhone, use “Mais modos” (Quick Look); em qualquer celular, a câmera comum com o cartão.</td></tr>
+  <tr><td>A cena aparece parada na RV</td><td>A animação dependia do laço de desenho da página, que a RV pausa.</td><td>Dê à cena um relógio próprio (<code>setInterval</code>) no construtor, como no Passo 2.</td></tr>
+  <tr><td>O celular esquenta depois de abrir e fechar a RV várias vezes</td><td>Relógios antigos continuam rodando.</td><td>Pare o relógio anterior no construtor e ao sair (<code>clearInterval</code>), e desregistre a cena.</td></tr>
+  <tr><td>Uma peça “fantasma” aparece no menu da RV</td><td>A cena foi registrada e não foi tirada do acervo.</td><td>Chame <code>desregistrar</code> ao sair da RV e ao fechar a tela.</td></tr>
+  <tr><td>Depois de melhorar a RV no LABQUIM, o SeparaLab continua igual</td><td>O celular guardou o arquivo antigo.</td><td>Troque o carimbo de versão (<code>?v=…</code>) dos imports; a Etapa 8 mostra como o SeparaLab faz isso de uma vez.</td></tr>
+</tbody></table>
+
+<h3 id="e6-teste">6. Teste rápido</h3>
+<div class="pf-quiz"><p class="pf-q">1. Como o SeparaLab tem RA e RV sem ter escrito uma cópia delas?</p>
+  <ol class="pf-ops"><li>Baixando um aplicativo.</li><li data-certa>Importando os arquivos de RA e RV da pasta do LABQUIM na hora em que o estudante pede o 3D.</li><li>Copiando e colando o código do LABQUIM.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>Um código só, usado pelos dois projetos: uma melhoria feita no LABQUIM aparece no SeparaLab, e as duas versões nunca ficam diferentes.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">2. O que é preciso para uma cena do SeparaLab abrir na RV do LABQUIM?</p>
+  <ol class="pf-ops"><li>Reescrever a cena dentro do LABQUIM.</li><li data-certa>Pôr a cena no acervo, com um id e um construtor, enquanto ela estiver aberta, e tirá-la ao sair.</li><li>Gravar um vídeo da cena e abri-lo nos óculos.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>É o crachá de visitante: a RV só conhece ids do acervo. O id temporário começa com sl-cena- ou sl-conceito-.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">3. Por que a foto do SeparaLab é montada num canvas 2D, e não copiada direto da tela 3D?</p>
+  <ol class="pf-ops"><li>Porque o canvas 2D tem mais cores.</li><li>Porque a tela 3D não pode ser copiada.</li><li data-certa>Para pôr fundo branco, a faixa com o nome da tela e a marca e, na RA, a imagem da câmera por baixo.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>A tela 3D pode ser copiada, mas sozinha não tem título nem câmera. A montagem transforma a captura em material de aula identificado.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">4. Num celular sem WebXR, o que o estudante encontra?</p>
+  <ol class="pf-ops"><li>Um botão de RA que dá erro.</li><li data-certa>O 3D que gira com o dedo, a bancada virtual e a VR Box, sem o botão de RA na mesa, e o link “Mais modos”.</li><li>Uma página em branco.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>Os botões aparecem conforme o aparelho. O que não funciona fica escondido, e há sempre um caminho que funciona.</p></details></div>
+
+<h3 id="e6-check">7. Eu consigo…</h3>
+<p>Marque o que você já domina. Fica salvo neste aparelho e aparece na barrinha do mapa.</p>
+<ul class="pf-check" data-id="sl-e6">
+  <li>Explicar a diferença entre importar e copiar o código de outro projeto.</li>
+  <li>Montar uma foto com faixa de título e salvar com data no nome.</li>
+  <li>Explicar para que serve o preserveDrawingBuffer.</li>
+  <li>Registrar e desregistrar uma cena no acervo, como no Passo 2.</li>
+  <li>Explicar por que a cena na RV tem um relógio próprio.</li>
+  <li>Dizer quais botões aparecem num celular simples e num celular com WebXR.</li>
+  <li>Conduzir com uma turma a oficina “Laboratório no bolso” (item 8).</li>
+</ul>
+
+<h3 id="e6-formacao">8. Leve para a sua formação</h3>
+<p><b>Oficina “Laboratório no bolso”</b>, para professores da educação básica e licenciandos. Não exige saber programar. Peça que tragam o celular carregado.</p>
+<table class="pf-tab"><thead><tr><th>Tempo</th><th>Momento</th><th>O que os cursistas fazem</th></tr></thead><tbody>
+  <tr><td>0–15 min</td><td>Provocação</td><td>Pergunta: <i>“Que processo de separação a sua escola não consegue fazer de verdade? Por quê?”</i> (destilação fracionada, centrifugação, refinaria…). A lista vira o roteiro da oficina.</td></tr>
+  <tr><td>15–40 min</td><td>Inventário dos celulares</td><td>Cada um abre o SeparaLab no próprio celular, numa técnica da lista, e anota quais botões aparecem (RA, VR Box, visor de RV). O grupo monta um quadro: que modos a turma real terá?</td></tr>
+  <tr><td>40–65 min</td><td>RA e RV</td><td>Põem a cena na mesa (quem tiver RA) e nos óculos de papelão (todos). Em duplas: um narra o processo passo a passo enquanto o outro observa nos óculos.</td></tr>
+  <tr><td>65–85 min</td><td>Material de aula</td><td>Gravam um vídeo curto de uma cena (⏺) e tiram fotos de três passos. Montam uma ficha de uma página com as fotos e as legendas da faixa.</td></tr>
+  <tr><td>85–105 min</td><td>Mexer no código</td><td>Fazem o desafio 1 do Passo 1 (a foto em branco) e os desafios 1 e 2 do Passo 2 (o relógio e o crachá).</td></tr>
+  <tr><td>105–120 min</td><td>Fechamento</td><td>Teste rápido e “Eu consigo…”, e a reflexão: <i>“Quando a RV ajuda a aprender, e quando ela só distrai?”</i></td></tr>
+</tbody></table>
+<div class="pf-2">
+  <div class="pf-box"><b>🧑‍🏫 Dicas de mediação</b><ul>
+    <li>Combine antes o que observar: a RV sem pergunta vira passeio.</li>
+    <li>Use os óculos por poucos minutos de cada vez e alterne as duplas.</li>
+    <li>Faça o inventário dos celulares: ele mostra o que a sua turma real vai conseguir.</li>
+    <li>Ligue ao dia a dia: refinaria, estação de tratamento de água, laboratório de análises.</li></ul></div>
+  <div class="pf-box"><b>♿ Para incluir todo mundo</b><ul>
+    <li>Nem todos se sentem bem com óculos de RV (enjoo, visão monocular, epilepsia fotossensível): ofereça sempre a bancada virtual e o 3D na tela.</li>
+    <li>As fotos e os vídeos com legenda servem para quem precisa rever no próprio ritmo.</li>
+    <li>Os botões de captura têm nome para o leitor de tela (“Tirar foto desta tela”).</li>
+    <li>Dê papéis no grupo: quem narra, quem observa, quem fotografa, quem escreve a ficha.</li></ul></div>
+</div>
+<div class="pf-box" style="margin-top:10px"><b>📊 Como avaliar</b><p>Produto: a ficha de uma página explica o processo com fotos e legendas corretas? Processo: a dupla narrou os passos usando as propriedades (densidade, temperatura de ebulição…)? Reflexão: cada cursista escreve quando usaria RA ou RV e quando preferiria a bancada real.</p></div>
+<div class="pf-alerta"><b>Segurança:</b> com os óculos, a pessoa não vê o ambiente: use sentado ou em pé parado, longe de mesas, escadas e janelas, com um colega ao lado. Pare se sentir enjoo ou tontura. A RV e a RA não substituem as regras do laboratório real: o que é perigoso (chama, solventes, hexano) continua só no virtual.</div>
+<div class="pf-fala">A melhor tecnologia é a que chega ao celular que o estudante já tem. Por isso o SeparaLab começa no mais simples e só acrescenta o que o aparelho aguenta.</div>
+
+<h3 id="e6-glossario">9. Glossário da etapa</h3>
+<dl class="pf-glos">
+  <dt>Realidade aumentada (RA)</dt><dd>O 3D aparece sobre a imagem real da câmera, como se estivesse na mesa.</dd>
+  <dt>Realidade virtual (RV)</dt><dd>A pessoa vê só o ambiente 3D, que acompanha o movimento da cabeça.</dd>
+  <dt>VR Box</dt><dd>Óculos simples (de papelão ou plástico) em que o celular mostra duas imagens lado a lado, uma para cada olho.</dd>
+  <dt>WebXR</dt><dd>Recurso dos navegadores para RA e RV imersivas, com rastreamento do ambiente ou dos óculos.</dd>
+  <dt>Import</dt><dd>Usar um arquivo de código de outro lugar sem copiá-lo; <code>import()</code> carrega na hora em que é pedido.</dd>
+  <dt>Acervo</dt><dd>A lista de peças do LABQUIM; cada peça tem um id e um construtor que monta o modelo 3D.</dd>
+  <dt>Construtor</dt><dd>Função que monta e devolve o modelo 3D de uma peça.</dd>
+  <dt>Registrar e desregistrar</dt><dd>Pôr uma cena no acervo enquanto ela está aberta e tirá-la ao fechar.</dd>
+  <dt>preserveDrawingBuffer</dt><dd>Opção do desenhista do Three.js que guarda a última imagem desenhada, para ela poder ser copiada.</dd>
+  <dt>MediaRecorder</dt><dd>Recurso do navegador que grava um vídeo a partir de um canvas ou da câmera.</dd>
+  <dt>MutationObserver</dt><dd>Vigia que avisa quando a página muda (algo foi criado, aberto ou escondido).</dd>
+  <dt>Detecção de recursos</dt><dd>Perguntar ao aparelho se ele sabe fazer algo antes de mostrar o botão correspondente.</dd>
+  <dt>Contexto seguro</dt><dd>Página aberta por https (ou no próprio computador), condição para câmera, giroscópio e WebXR.</dd>
+</dl>
+<p style="color:var(--pf-mut);font-weight:700;margin-top:14px">Próxima etapa (em breve): <b>👩‍🏫 Turmas, aula ao vivo e QuimiTutor</b>. O servidor, o banco de dados e a inteligência artificial por trás das turmas e da aula ao vivo.</p>
