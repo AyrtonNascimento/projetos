@@ -1,0 +1,495 @@
+<!-- SeparaLab 360° · Caderno do Professor · Etapa 2. Aberto pela aba "🎓 Professor" do editar.html (professor-aba.js). -->
+<h2>🌊 Etapa 2 · Líquidos, grãos e fluxos</h2>
+<p style="font-weight:700;color:var(--pf-mut)">Os três “atores” de toda separação: o líquido que toma a forma do vidro, os milhares de grãos e o filete que escorre.</p>
+<nav class="pf-sum" aria-label="Partes desta etapa"></nav>
+
+<h3 id="e2-abertura">1. Para começar</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>🎯 Ao final você vai saber</b><ul>
+    <li>fazer um líquido que <b>acompanha a parede</b> de qualquer vidraria e calcular o seu volume;</li>
+    <li>desenhar <b>milhares de grãos</b> sem travar o celular;</li>
+    <li>animar uma <b>sedimentação</b> em que os grãos grandes assentam primeiro;</li>
+    <li>fazer um <b>filete contínuo</b> de água e saber quando usar gotas.</li></ul></div>
+  <div class="pf-box"><b>⏱️ Tempo</b><p>Uns <b>50 minutos</b> para estudar sozinho.</p><p>Na formação, use o roteiro de <b>2 horas</b> do item 8.</p></div>
+  <div class="pf-box"><b>🧰 Você vai precisar</b><ul>
+    <li>ter feito a <b>Etapa 1</b> (o roteiro de passos e o botão k);</li>
+    <li>computador ou celular com internet;</li>
+    <li>opcional: um erlenmeyer ou garrafa, areia, terra, água e uma torneira.</li></ul></div>
+</div>
+<div class="pf-alerta"><b>Uma história real da construção.</b> Nas primeiras versões, a água que passava de um recipiente para outro aparecia como uma fila de bolinhas. O coordenador do projeto apontou que não é assim que a água escorre, e a partir daí ficou combinado que líquido escorrendo é sempre um <b>filete contínuo</b>; gotas só aparecem quando o processo realmente pinga, como na torneira de um funil. Este é o espírito da etapa: o desenho tem de obedecer à ciência.</div>
+
+<h3 id="e2-ideia">2. As três ideias da etapa</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>🍰 O líquido é massa de bolo</b><p>Ele toma a forma da vidraria. Copiamos o <b>perfil do vidro</b> só entre o fundo e o nível e giramos no torno: num erlenmeyer, o líquido fica cônico; num béquer, cilíndrico.</p></div>
+  <div class="pf-box"><b>🖃 Os grãos são um carimbo</b><p>Um só desenho de grão (o carimbo) é “carimbado” milhares de vezes, cada vez com posição, giro, tamanho e cor próprios. O computador manda tudo de uma vez para a placa de vídeo.</p></div>
+  <div class="pf-box"><b>🚰 O filete é um tubo que escorre</b><p>Um tubo fino ao longo do caminho da água, que vai aparecendo do bico até o fim, com listras claras correndo por ele: parece água em movimento.</p></div>
+</div>
+<figure class="pf-fig">
+  <svg viewBox="0 0 760 270" role="img" aria-label="À esquerda, o perfil do erlenmeyer e o líquido copiando o perfil até o nível. No meio, um carimbo de grão e muitas cópias com tamanhos e cores diferentes. À direita, o caminho em parábola da água saindo de uma torneira e o tubo que escorre por ele.">
+    <!-- líquido que copia o perfil -->
+    <text x="20" y="26" font-size="14" font-weight="900" fill="#14213D">1. Copiar o perfil até o nível</text>
+    <line x1="60" y1="240" x2="60" y2="50" stroke="#9aa6c2" stroke-width="2" stroke-dasharray="6 5"/>
+    <polyline points="60,240 150,240 157,231 157,219 96,80 91,68 91,46" fill="none" stroke="#3a6ea5" stroke-width="3" stroke-linejoin="round"/>
+    <polygon points="60,238 148,238 154,230 154,219 128,160 60,160" fill="#8e44ad" opacity=".55"/>
+    <line x1="56" y1="160" x2="200" y2="160" stroke="#0E9F8E" stroke-width="2.5" stroke-dasharray="7 4"/>
+    <text x="164" y="154" font-size="12" font-weight="900" fill="#0E9F8E">nível</text>
+    <text x="70" y="262" font-size="11" font-weight="800" fill="#5f6b7a">o líquido segue a parede inclinada</text>
+    <!-- carimbo -->
+    <text x="268" y="26" font-size="14" font-weight="900" fill="#14213D">2. Um carimbo, mil grãos</text>
+    <polygon points="300,70 322,58 344,70 344,94 322,106 300,94" fill="#e6d3a8" stroke="#8a6a48" stroke-width="2.5"/>
+    <text x="290" y="128" font-size="11" font-weight="800" fill="#5f6b7a">1 desenho</text>
+    <path d="M356 84 H392" stroke="#14213D" stroke-width="3"/><path d="M392 77 l12 7 l-12 7 z" fill="#14213D"/>
+    <g class="pisca">
+      <polygon points="420,70 430,64 440,70 440,82 430,88 420,82" fill="#d9c08a"/><polygon points="452,96 458,92 464,96 464,104 458,108 452,104" fill="#9c8f80"/>
+      <polygon points="476,62 490,54 504,62 504,78 490,86 476,78" fill="#b98f5a"/><polygon points="430,112 438,107 446,112 446,122 438,127 430,122" fill="#8a6a48"/>
+      <polygon points="470,110 482,103 494,110 494,124 482,131 470,124" fill="#c9a56a"/><polygon points="508,96 514,92 520,96 520,104 514,108 508,104" fill="#f0e2c0"/>
+    </g>
+    <text x="414" y="152" font-size="11" font-weight="800" fill="#5f6b7a">cada cópia: posição, giro,</text>
+    <text x="414" y="166" font-size="11" font-weight="800" fill="#5f6b7a">tamanho e cor próprios</text>
+    <rect x="268" y="190" width="250" height="56" rx="12" fill="#eef7f5"/>
+    <text x="282" y="212" font-size="12" font-weight="900" fill="#0b6b60">3000 grãos como objetos separados: lento</text>
+    <text x="282" y="234" font-size="12" font-weight="900" fill="#0b6b60">3000 carimbadas (InstancedMesh): leve</text>
+    <!-- filete -->
+    <text x="560" y="26" font-size="14" font-weight="900" fill="#14213D">3. Caminho + tubo</text>
+    <rect x="540" y="56" width="60" height="12" rx="5" fill="#9aa6b5"/>
+    <path d="M600 62 Q640 64 655 110 T672 236" fill="none" stroke="#4aa3ea" stroke-width="9" stroke-linecap="round" opacity=".8"/>
+    <path class="anel" d="M600 62 Q640 64 655 110 T672 236" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="8 22"/>
+    <path d="M640 160 V236 Q640 246 672 246 Q704 246 704 236 V160" fill="#f4faff" stroke="#3a6ea5" stroke-width="2.5" opacity=".9"/>
+    <rect x="642" y="212" width="60" height="32" rx="5" fill="#4aa3ea" opacity=".45"/>
+    <text x="560" y="262" font-size="11" font-weight="800" fill="#5f6b7a">listras correndo = água em movimento</text>
+  </svg>
+  <figcaption>Figura 1. As três técnicas desta etapa: copiar o perfil, carimbar grãos e fazer um tubo escorrer pelo caminho da água.</figcaption>
+</figure>
+<div class="pf-fala">O computador não sabe o que é água ou areia. A gente ensina: a água toma a forma do vidro, a areia é feita de muitos grãos parecidos, e o que escorre segue um caminho.</div>
+
+<h3 id="e2-mao">3. Mão na massa</h3>
+<p>Como na Etapa 1: <b>leia</b> os comentários, clique em <b>▶ Rodar</b>, <b>mude algo</b> e rode de novo. Se quebrar, <b>↩️ Voltar ao código original</b>.</p>
+
+<div class="pf-passo">
+  <h4><span>1</span>O líquido toma a forma do vidro</h4>
+  <p>Um erlenmeyer com o perfil do LABQUIM e uma solução de permanganato de potássio. A barra escolhe o <b>nível</b>; o código copia o perfil do vidro até ali e ainda calcula o <b>volume</b>, somando fatias finas como moedas empilhadas.</p>
+  <div class="pf-play"><pre class="pf-cod">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+// --- o palco: cena, câmera, desenhista e luz (como na Etapa 1 do LABQUIM) ---
+const cena = new THREE.Scene();
+cena.background = new THREE.Color("#e8f1f8");
+const camera = new THREE.PerspectiveCamera(40, innerWidth / innerHeight, 0.1, 200);
+camera.position.set(0, 9, 30);
+const desenhista = new THREE.WebGLRenderer({ antialias: true });
+desenhista.setSize(innerWidth, innerHeight);
+document.body.appendChild(desenhista.domElement);
+cena.add(new THREE.HemisphereLight("#ffffff", "#8a7a66", 1.4));
+const sol = new THREE.DirectionalLight("#ffffff", 2.2);
+sol.position.set(6, 12, 8);
+cena.add(sol);
+const controle = new OrbitControls(camera, desenhista.domElement);   // girar com o dedo
+controle.target.set(0, 6, 0);
+
+const pontos = (lista) =&gt; lista.map(([r, y]) =&gt; new THREE.Vector2(r, y));
+
+// --- o erlenmeyer do LABQUIM: perfil (raio, altura) em cm ---
+const PERFIL = [[0, 0], [3.8, 0], [4.1, 0.4], [4.1, 0.9], [1.5, 9.5], [1.3, 10], [1.3, 13.5]];
+const vidro = new THREE.Mesh(
+  new THREE.LatheGeometry(pontos(PERFIL), 64),
+  new THREE.MeshPhysicalMaterial({ color: "#fff", transparent: true, opacity: 0.25, roughness: 0.05, clearcoat: 1, side: THREE.DoubleSide, depthWrite: false })
+);
+vidro.renderOrder = 2;
+cena.add(vidro);
+
+// raio do vidro numa altura y: acha o trecho do perfil e interpola (no SeparaLab: vaso.raio)
+function raioEm(y) {
+  for (let i = 1; i &lt; PERFIL.length; i++) {
+    const [r0, y0] = PERFIL[i - 1], [r1, y1] = PERFIL[i];
+    if (y &lt;= y1) return r0 + (r1 - r0) * (y - y0) / ((y1 - y0) || 1);
+  }
+  return PERFIL[PERFIL.length - 1][0];
+}
+
+// --- o LÍQUIDO: copia o perfil do vidro entre h0 e h1, um pouquinho para dentro ---
+// é como despejar massa numa forma de bolo: ela toma o formato da forma
+function liquido(h0, h1, cor) {
+  const p = [[0, h0], [raioEm(h0) * 0.97, h0]];
+  for (const [r, y] of PERFIL) if (y &gt; h0 &amp;&amp; y &lt; h1) p.push([r * 0.97, y]);   // as "quinas" do vidro
+  p.push([raioEm(h1) * 0.97, h1], [0, h1]);
+  return new THREE.Mesh(
+    new THREE.LatheGeometry(pontos(p), 64),
+    new THREE.MeshPhysicalMaterial({ color: cor, transparent: true, opacity: 0.75, roughness: 0.05, depthWrite: false })
+  );
+}
+
+// volume até a altura h: soma fatias finas de cilindro (π · r² · espessura); 1 cm³ = 1 mL
+function volume(h) {
+  let v = 0;
+  for (let y = 0.05; y &lt; h; y += 0.05) v += Math.PI * (raioEm(y) * 0.97) ** 2 * 0.05;
+  return v;
+}
+
+// --- a barra escolhe o nível; o líquido é refeito só quando o nível muda ---
+let atual = null;
+function encher(h) {
+  if (atual) { cena.remove(atual); atual.geometry.dispose(); atual.material.dispose(); }
+  atual = liquido(0.05, h, "#8e44ad");     // solução de permanganato de potássio
+  atual.renderOrder = 1;
+  cena.add(atual);
+  placa.textContent = "nível: " + h.toFixed(1) + " cm · volume ≈ " + Math.round(volume(h)) + " mL";
+}
+const barra = Object.assign(document.createElement("input"), { type: "range", min: 0.3, max: 12, step: 0.1, value: 4 });
+barra.style.cssText = "position:fixed;left:5%;bottom:14px;width:90%;height:28px";
+barra.setAttribute("aria-label", "Nível do líquido (cm)");
+const placa = document.createElement("div");
+placa.style.cssText = "position:fixed;left:8px;top:8px;background:#fff;border-radius:10px;padding:6px 10px;font:700 14px sans-serif;color:#14213D";
+document.body.append(barra, placa);
+barra.oninput = () =&gt; encher(Number(barra.value));
+encher(4);
+
+desenhista.setAnimationLoop(() =&gt; {
+  controle.update();
+  desenhista.render(cena, camera);
+});
+</pre></div>
+  <p><b>👀 O que observar:</b> suba o nível devagar. Na parte de baixo o volume cresce rápido; perto do gargalo, cada centímetro acrescenta pouco. É por isso que a <b>graduação do erlenmeyer não é igualmente espaçada</b> e é só aproximada: ela serve para estimar, não para medir com precisão (para isso usamos proveta, pipeta ou balão volumétrico).</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Leve o nível até onde o volume dá cerca de <b>250 mL</b>. Em que altura isso acontece?</li>
+      <li>Troque o perfil pelo de um béquer: <code>[[0, 0], [3.1, 0], [3.4, 0.4], [3.4, 9]]</code> (e o máximo da barra para <code>9</code>). O volume agora cresce de modo regular. Por quê?</li>
+      <li>Ponha duas camadas: chame <code>liquido</code> duas vezes, por exemplo de 0,05 a 3 cm (água) e de 3 a 4 cm (óleo).</li>
+    </ol>
+    <p><b>Respostas:</b> (1) perto da base do gargalo (cerca de 9 cm): o erlenmeyer de 250 mL tem esse volume quase todo no corpo cônico. (2) No béquer a parede é reta, o raio é o mesmo em todas as alturas, então cada centímetro acrescenta o mesmo volume (π · 3,3² ≈ 34 mL por cm). (3) Duas chamadas, com cores diferentes e renderOrder 1; é o que o SeparaLab faz em <code>vaso.camadas</code>.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>2</span>Três mil grãos de areia: um carimbo só</h4>
+  <p>Água barrenta acabada de agitar, com <b>3000 grãos</b> de areia de tamanhos diferentes. Todos usam o <b>mesmo desenho</b> (<code>InstancedMesh</code>, “malha instanciada”): para cada grão guardamos só posição, giro, tamanho e cor. A barra k (da Etapa 1) leva da água agitada à sedimentação completa.</p>
+  <div class="pf-play"><pre class="pf-cod">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+// --- o palco: cena, câmera, desenhista e luz (como na Etapa 1 do LABQUIM) ---
+const cena = new THREE.Scene();
+cena.background = new THREE.Color("#e8f1f8");
+const camera = new THREE.PerspectiveCamera(40, innerWidth / innerHeight, 0.1, 200);
+camera.position.set(0, 8, 20);
+const desenhista = new THREE.WebGLRenderer({ antialias: true });
+desenhista.setSize(innerWidth, innerHeight);
+document.body.appendChild(desenhista.domElement);
+cena.add(new THREE.HemisphereLight("#ffffff", "#8a7a66", 1.4));
+const sol = new THREE.DirectionalLight("#ffffff", 2.2);
+sol.position.set(6, 12, 8);
+cena.add(sol);
+const controle = new OrbitControls(camera, desenhista.domElement);   // girar com o dedo
+controle.target.set(0, 4, 0);
+
+const pontos = (lista) =&gt; lista.map(([r, y]) =&gt; new THREE.Vector2(r, y));
+
+// --- béquer e água (como na Etapa 1) ---
+const vidro = new THREE.Mesh(
+  new THREE.LatheGeometry(pontos([[0, 0], [3.1, 0], [3.4, 0.4], [3.4, 9], [3.6, 9.3], [3.2, 9.3], [3.2, 0.6], [0, 0.6]]), 64),
+  new THREE.MeshPhysicalMaterial({ color: "#fff", transparent: true, opacity: 0.25, roughness: 0.05, clearcoat: 1, side: THREE.DoubleSide, depthWrite: false })
+);
+vidro.renderOrder = 2;
+const pinturaAgua = new THREE.MeshPhysicalMaterial({ color: "#a88a55", transparent: true, opacity: 0.55, roughness: 0.1, depthWrite: false });
+const agua = new THREE.Mesh(new THREE.LatheGeometry(pontos([[0, 0.6], [3.18, 0.6], [3.18, 8], [0, 8]]), 64), pinturaAgua);
+agua.renderOrder = 1;
+cena.add(vidro, agua);
+
+// === OS GRÃOS: um carimbo, muitas carimbadas ===
+const N = 3000;
+const carimbo = new THREE.IcosahedronGeometry(1, 0);                     // um grão de 20 faces
+const tinta = new THREE.MeshStandardMaterial({ color: "#ffffff", roughness: 0.9 });
+const areia = new THREE.InstancedMesh(carimbo, tinta, N);                 // N grãos numa ida só à placa de vídeo
+cena.add(areia);
+
+// os 7 tons de areia do SeparaLab: cada grão sorteia um
+const TONS = ["#d9c08a", "#c9a56a", "#b98f5a", "#e6d3a8", "#9c8f80", "#8a6a48", "#f0e2c0"].map((c) =&gt; new THREE.Color(c));
+const graos = [];
+for (let i = 0; i &lt; N; i++) {
+  const t = 0.04 + Math.random() * 0.08;                                  // tamanho: 0,4 a 1,2 mm
+  const r = 2.9 * Math.sqrt(Math.random()), a = Math.random() * Math.PI * 2;
+  graos.push({
+    x: r * Math.cos(a), z: r * Math.sin(a), t,
+    y0: 1 + Math.random() * 6.8,                                          // espalhado na água agitada
+    yFim: 0.65 + Math.random() * 0.45,                                    // assentado no fundo
+    vel: (t / 0.04) ** 2,                                                 // Stokes: velocidade cresce com o quadrado do tamanho
+    giro: Math.random() * 6,
+  });
+  areia.setColorAt(i, TONS[Math.floor(Math.random() * TONS.length)]);
+}
+
+// --- O ESTADO para cada k (como na Etapa 1): k = 0 agitado ... k = 1 assentado ---
+const barrenta = new THREE.Color("#a88a55"), limpa = new THREE.Color("#7fc3ff");
+const molde = new THREE.Object3D();                                       // ajudante para montar cada carimbada
+function estado(k) {
+  graos.forEach((g, i) =&gt; {
+    const kg = Math.min(1, k * g.vel);                                    // cada grão no seu ritmo
+    molde.position.set(g.x, g.y0 + (g.yFim - g.y0) * kg, g.z);
+    molde.rotation.set(g.giro, g.giro * 2, 0);
+    molde.scale.setScalar(g.t);
+    molde.updateMatrix();
+    areia.setMatrixAt(i, molde.matrix);                                   // grava a posição do grão i
+  });
+  areia.instanceMatrix.needsUpdate = true;                                // avisa: as posições mudaram
+  pinturaAgua.color.lerpColors(barrenta, limpa, Math.min(1, k * 1.3));    // a água clareia
+  placa.textContent = N + " grãos, 1 desenho só · k = " + k.toFixed(2) + (k &lt; 0.05 ? " · agitado" : k &lt; 1 ? " · os grãos grandes assentam primeiro" : " · sedimentado");
+}
+
+const barra = Object.assign(document.createElement("input"), { type: "range", min: 0, max: 1, step: 0.01, value: 0 });
+barra.style.cssText = "position:fixed;left:5%;bottom:14px;width:90%;height:28px";
+barra.setAttribute("aria-label", "Andamento da sedimentação (k)");
+const placa = document.createElement("div");
+placa.style.cssText = "position:fixed;left:8px;right:8px;top:8px;background:#fff;border-radius:10px;padding:6px 10px;font:700 14px sans-serif;color:#14213D";
+document.body.append(barra, placa);
+barra.oninput = () =&gt; estado(Number(barra.value));
+estado(0);
+
+desenhista.setAnimationLoop(() =&gt; {
+  controle.update();
+  desenhista.render(cena, camera);
+});
+</pre></div>
+  <p><b>👀 O que observar:</b> com k ainda pequeno, os grãos grandes já estão no fundo e os finos continuam descendo, e a água vai clareando. Na lei de Stokes, a velocidade de queda cresce com o <b>quadrado</b> do tamanho: um grão 3 vezes maior cai 9 vezes mais rápido. Por isso a argila, muito fina, deixa a água turva por horas, e a sedimentação na estação de tratamento precisa de ajuda (a floculação junta as partículas finas em flocos maiores).</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Troque <code>3000</code> por <code>30000</code>. O celular aguenta?</li>
+      <li>Faça todos os grãos do mesmo tamanho: <code>const t = 0.08;</code>. O que se perdeu na explicação?</li>
+      <li>Ponha <b>limalha de ferro</b>: troque os 7 tons por <code>["#5b5f66", "#3f4247"]</code> e o carimbo por <code>new THREE.BoxGeometry(1, 0.3, 0.6)</code>.</li>
+      <li>Faça os grãos grandes ficarem por baixo da camada no fundo (estratificação): calcule <code>yFim</code> a partir de <code>t</code>.</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Em geral, sim: são 30 mil carimbadas, mas uma ida só à placa de vídeo. Com 30 mil objetos separados, quase todo celular travaria. (2) Todos chegam juntos: some a ideia de que o tamanho decide a velocidade, que é o coração da sedimentação e da levigação. (3) O formato e a cor mudam o “jeito” do material; o SeparaLab tem um carimbo para cada tipo de sólido. (4) Por exemplo <code>yFim: 0.65 + (0.12 - t) * 4</code>: os maiores (t perto de 0,12) ficam embaixo.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>3</span>O filete que escorre (e as gotas)</h4>
+  <p>Uma torneira enche um béquer. O caminho da água é uma <b>parábola</b>, calculada como o de uma bola atirada na horizontal. Ao longo dele colocamos um <b>tubo fino</b> (<code>TubeGeometry</code>) que “escorre” do bico até o fim, com listras claras correndo. O botão 💧 troca para o modo <b>gotas</b>, para comparar.</p>
+  <div class="pf-play"><pre class="pf-cod">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+// --- o palco: cena, câmera, desenhista e luz (como na Etapa 1 do LABQUIM) ---
+const cena = new THREE.Scene();
+cena.background = new THREE.Color("#e8f1f8");
+const camera = new THREE.PerspectiveCamera(40, innerWidth / innerHeight, 0.1, 200);
+camera.position.set(2, 10, 32);
+const desenhista = new THREE.WebGLRenderer({ antialias: true });
+desenhista.setSize(innerWidth, innerHeight);
+document.body.appendChild(desenhista.domElement);
+cena.add(new THREE.HemisphereLight("#ffffff", "#8a7a66", 1.4));
+const sol = new THREE.DirectionalLight("#ffffff", 2.2);
+sol.position.set(6, 12, 8);
+cena.add(sol);
+const controle = new OrbitControls(camera, desenhista.domElement);   // girar com o dedo
+controle.target.set(2, 7, 0);
+
+if (camera.aspect &lt; 1) camera.position.z = 32 / camera.aspect;   // tela em pé (celular): câmera mais longe
+
+const pontos = (lista) =&gt; lista.map(([r, y]) =&gt; new THREE.Vector2(r, y));
+const AGUA = "#4aa3ea";
+
+// --- a torneira: um cano e um bico, apontando para a direita ---
+const metal = new THREE.MeshStandardMaterial({ color: "#cfd6dd", metalness: 0.4, roughness: 0.35 });   // metal sem reflexo do ambiente fica escuro: pouco metalness
+const cano = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.5, 8, 24), metal);
+cano.rotation.z = Math.PI / 2;
+cano.position.set(-4, 14, 0);
+const registro = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 0.9, 0.4, 24), new THREE.MeshStandardMaterial({ color: "#d33" }));
+registro.position.set(-2, 15, 0);
+cena.add(cano, registro);
+
+// --- o béquer que recebe a água, com nível que sobe ---
+const vidro = new THREE.Mesh(
+  new THREE.LatheGeometry(pontos([[0, 0], [3.1, 0], [3.4, 0.4], [3.4, 9], [3.6, 9.3], [3.2, 9.3], [3.2, 0.6], [0, 0.6]]), 64),
+  new THREE.MeshPhysicalMaterial({ color: "#fff", transparent: true, opacity: 0.25, roughness: 0.05, clearcoat: 1, side: THREE.DoubleSide, depthWrite: false })
+);
+vidro.renderOrder = 3;
+vidro.position.x = 5;
+cena.add(vidro);
+let liquidoB = null;
+function nivelB(h) {
+  if (liquidoB) { cena.remove(liquidoB); liquidoB.geometry.dispose(); }
+  liquidoB = new THREE.Mesh(new THREE.LatheGeometry(pontos([[0, 0.6], [3.18, 0.6], [3.18, h], [0, h]]), 64),
+    new THREE.MeshPhysicalMaterial({ color: AGUA, transparent: true, opacity: 0.6, roughness: 0.05, depthWrite: false }));
+  liquidoB.position.x = 5;
+  liquidoB.renderOrder = 1;
+  cena.add(liquidoB);
+}
+
+// === O CAMINHO da água: uma parábola, como uma bola atirada na horizontal ===
+// sai do bico a 31 cm/s e cai com a gravidade (981 cm/s²)
+const caminho = [];
+for (let i = 0; i &lt;= 12; i++) {
+  const t = 0.165 * i / 12;                                    // tempo de queda, em segundos
+  caminho.push(new THREE.Vector3(31 * t, 14 - 490.5 * t * t, 0));
+}
+const curva = new THREE.CatmullRomCurve3(caminho);             // uma curva suave passando pelos pontos
+
+// --- modo 1: FILETE CONTÍNUO, um tubo ao longo da curva ---
+const SEG = 80;                                                 // o tubo é feito de 80 pedaços
+const tubo = new THREE.TubeGeometry(curva, SEG, 0.22, 12, false);
+// listras claras que "correm" pelo tubo dão a impressão de água escorrendo
+const tela = document.createElement("canvas"); tela.width = 128; tela.height = 16;
+const c2d = tela.getContext("2d"), grad = c2d.createLinearGradient(0, 0, 128, 0);
+grad.addColorStop(0, "#ffffff"); grad.addColorStop(0.2, "#cfe3ee"); grad.addColorStop(0.5, "#ffffff"); grad.addColorStop(0.65, "#bcd6e6"); grad.addColorStop(1, "#ffffff");
+c2d.fillStyle = grad; c2d.fillRect(0, 0, 128, 16);
+const listras = new THREE.CanvasTexture(tela);
+listras.wrapS = listras.wrapT = THREE.RepeatWrapping;
+listras.repeat.set(curva.getLength() / 3.5, 1);                  // uma listra a cada 3,5 cm
+const filete = new THREE.Mesh(tubo, new THREE.MeshPhysicalMaterial({ color: AGUA, map: listras, transparent: true, opacity: 0.8, roughness: 0.04, clearcoat: 1, depthWrite: false }));
+filete.renderOrder = 2;
+cena.add(filete);
+const porPedaco = tubo.index.count / SEG;
+
+// --- modo 2: GOTAS, bolinhas correndo pela mesma curva ---
+const NG = 30;
+const gotas = new THREE.InstancedMesh(new THREE.SphereGeometry(0.3, 10, 8), new THREE.MeshPhysicalMaterial({ color: AGUA, transparent: true, opacity: 0.85, roughness: 0.05 }), NG);
+cena.add(gotas);
+const molde = new THREE.Object3D();
+
+// --- botões ---
+let aberta = false, modo = "filete", tAberta = 0, nivel = 0.6;
+const botoes = document.createElement("div");
+botoes.style.cssText = "position:fixed;left:0;right:0;bottom:10px;display:flex;gap:8px;justify-content:center";
+botoes.innerHTML = '&lt;button data-a="abrir"&gt;🚰 Abrir / fechar&lt;/button&gt;&lt;button data-a="modo"&gt;💧 Filete ou gotas&lt;/button&gt;&lt;button data-a="zerar"&gt;↺ Esvaziar&lt;/button&gt;';
+botoes.querySelectorAll("button").forEach((b) =&gt; (b.style.cssText = "font:800 14px sans-serif;padding:8px 10px;border-radius:10px;border:2px solid #14213D;background:#fff"));
+const placa = document.createElement("div");
+placa.style.cssText = "position:fixed;left:8px;top:8px;background:#fff;border-radius:10px;padding:6px 10px;font:700 14px sans-serif;color:#14213D";
+document.body.append(botoes, placa);
+if (innerHeight &lt; 420) botoes.querySelectorAll("button").forEach((b) =&gt; { b.style.font = "800 12px sans-serif"; b.style.padding = "5px 7px"; });   // celular
+botoes.onclick = (ev) =&gt; {
+  const a = ev.target.dataset.a;
+  if (a === "abrir") { aberta = !aberta; tAberta = 0; }
+  if (a === "modo") modo = modo === "filete" ? "gotas" : "filete";
+  if (a === "zerar") { nivel = 0.6; nivelB(nivel); }
+};
+nivelB(nivel);
+
+const relogio = new THREE.Clock();
+desenhista.setAnimationLoop(() =&gt; {
+  const dt = relogio.getDelta(), t = relogio.elapsedTime;
+  if (aberta) tAberta += dt;
+  // FILETE: ao abrir, ele "escorre" até o fim em 0,4 s (desenha só os primeiros pedaços)
+  filete.visible = aberta &amp;&amp; modo === "filete";
+  const f = Math.min(1, tAberta / 0.4);
+  tubo.setDrawRange(0, Math.max(1, Math.round(SEG * f)) * porPedaco);
+  listras.offset.x -= dt * 2.5;                                  // as listras correm
+  // GOTAS: cada uma num ponto da curva; u * u faz a queda acelerar
+  gotas.visible = aberta &amp;&amp; modo === "gotas";
+  for (let i = 0; i &lt; NG; i++) {
+    const u = (i / NG + t * 0.8) % 1;
+    molde.position.copy(curva.getPointAt(u * u));
+    molde.updateMatrix();
+    gotas.setMatrixAt(i, molde.matrix);
+  }
+  gotas.instanceMatrix.needsUpdate = true;
+  // o béquer enche enquanto a torneira está aberta (gotas enchem mais devagar)
+  if (aberta &amp;&amp; f &gt;= 1 &amp;&amp; nivel &lt; 8.5) { nivel += dt * (modo === "filete" ? 0.8 : 0.15); nivelB(nivel); }
+  placa.textContent = (aberta ? (modo === "filete" ? "torneira aberta: filete contínuo" : "torneira pingando: gotas") : "torneira fechada") + " · nível " + nivel.toFixed(1) + " cm";
+  controle.update();
+  desenhista.render(cena, camera);
+});
+</pre></div>
+  <p><b>👀 O que observar:</b> abra a torneira no modo filete e depois troque para gotas. O filete parece água; as gotas parecem uma torneira pingando, e enchem o béquer bem mais devagar. Cada modo conta uma história diferente, e o desenho tem de contar a certa.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Abra mais a torneira: troque a velocidade de saída <code>31</code> por <code>40</code>. A água ainda cai dentro do béquer?</li>
+      <li>Engrosse o filete: troque <code>0.22</code> por <code>0.4</code>.</li>
+      <li>Ponha um líquido colorido: troque <code>AGUA</code> por <code>"#8e44ad"</code>.</li>
+      <li>Escreva, para cada modo, uma separação em que ele é o certo.</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Com 40 cm/s a água vai mais longe e passa a acertar a outra parede ou cair fora: o caminho é física, não enfeite. (4) Filete: despejar o sobrenadante na decantação, filtração, sifonação, água entrando no condensador. Gotas: a torneira do funil de separação no fim do escoamento, o destilado pingando do condensador, a bureta.</p>
+  </details>
+</div>
+<div class="pf-ideia"><b>💡 O mesmo caminho serve para tudo o que corre.</b> No SeparaLab, a mesma função que faz o filete também faz as gotas, o vapor e o gás correndo nos tubos: muda só o caminho, a cor, a espessura e o modo.</div>
+
+<h3 id="e2-plataforma">4. Onde isso está no SeparaLab</h3>
+<table class="pf-tab"><thead><tr><th>No código</th><th>Papel (comparação)</th><th>O que você viu aqui que está lá</th></tr></thead><tbody>
+  <tr><td><code>liquido(perfil, h1, cor, h0)</code> em <code>vidrariasequipamentos/js/base3d.js</code></td><td>A forma de bolo, emprestada do LABQUIM</td><td>Copia o perfil do vidro entre h0 e h1 (o seu Passo 1). O SeparaLab não tem uma cópia: usa a do LABQUIM.</td></tr>
+  <tr><td><code>K.vaso(...).camadas([[h0, h1, cor]])</code> em <code>js/cenas3d.js</code></td><td>As camadas de cada recipiente</td><td>Refaz o líquido só quando algo muda; as alturas são arredondadas a 0,25 mm para não refazer à toa.</td></tr>
+  <tr><td><code>graos(...)</code> em <code>js/bequer3d.js</code></td><td>A caixa de carimbos</td><td>Um carimbo por tipo de sólido (feijão em cápsula, pedra em dodecaedro, ouro amassado, gelo em cubo, cristais em losango…) e os mesmos 7 tons de areia do seu Passo 2.</td></tr>
+  <tr><td><code>tamGrao</code> em <code>js/bequer3d.js</code></td><td>A régua dos grãos</td><td>Tamanho real quando dá para ver; grãos microscópicos são desenhados com no mínimo 1,1 mm (e no máximo 1,3 cm), para não sumirem.</td></tr>
+  <tr><td><code>K.lote(...).mover(...)</code> em <code>js/cenas3d.js</code></td><td>Grãos que se movem um a um</td><td>Na catação, 46 feijões e 8 pedrinhas; a pinça leva cada pedrinha à placa de Petri, uma de cada vez.</td></tr>
+  <tr><td><code>K.fluxo(caminho, opções)</code> em <code>js/cenas3d.js</code></td><td>Tudo o que corre</td><td>Filete (tubo com um pedaço a cada 4 mm, que escorre ao ligar e tem listras a cada 3,5 cm) ou gotas (bolinhas que aceleram, com <code>u * u</code>). Líquido mais opaco que 0,8 vira filete sozinho: é a regra “água não cai em bolinhas”.</td></tr>
+</tbody></table>
+<div class="pf-alerta"><b>Grão “aumentado” não é erro, mas precisa ser dito.</b> Argila e amido têm partículas menores que um fio de cabelo. Se fossem desenhadas no tamanho real, seriam invisíveis. O SeparaLab as desenha maiores; na aula, avise que o tamanho foi ampliado para enxergar, como numa lupa.</div>
+<p>Para comparar com o seu: <a href="index.html#/processo/sedimentacao" target="_blank" rel="noopener">sedimentação ↗</a> · <a href="index.html#/processo/catacao" target="_blank" rel="noopener">catação ↗</a> · <a href="index.html#/processo/filtracao" target="_blank" rel="noopener">filtração (filete) ↗</a> · <a href="index.html#/processo/decantacao-ll" target="_blank" rel="noopener">funil de separação (gotas) ↗</a></p>
+
+<h3 id="e2-erros">5. Deu errado? Os tropeços mais comuns</h3>
+<table class="pf-tab"><thead><tr><th>O que aparece</th><th>Causa provável</th><th>Como resolver</th></tr></thead><tbody>
+  <tr><td>O líquido atravessa a parede do erlenmeyer</td><td>O líquido usa um raio fixo, e não o perfil do vidro.</td><td>Use <code>raioEm(y)</code> e copie as “quinas” do perfil que estão entre o fundo e o nível.</td></tr>
+  <tr><td>Os grãos não se mexem ao arrastar a barra</td><td>Faltou avisar que as posições mudaram.</td><td><code>areia.instanceMatrix.needsUpdate = true</code> depois do laço.</td></tr>
+  <tr><td>Todos os grãos ficaram brancos</td><td>A pintura tem cor, mas a cor de cada grão não foi gravada.</td><td>Pintura branca e <code>setColorAt(i, cor)</code> para cada grão.</td></tr>
+  <tr><td>O celular trava com muitos grãos</td><td>Cada grão foi criado como um objeto separado (<code>new THREE.Mesh</code> num laço).</td><td>Use <code>InstancedMesh</code>: um carimbo, muitas carimbadas.</td></tr>
+  <tr><td>O filete aparece inteiro de uma vez</td><td>O tubo não está sendo revelado aos poucos.</td><td><code>setDrawRange</code> com a fração dos pedaços, crescendo depois de abrir.</td></tr>
+  <tr><td>A água cai fora do béquer</td><td>O caminho não confere com a posição do recipiente.</td><td>Calcule o ponto de chegada (ou mude a velocidade de saída) antes de posicionar o béquer.</td></tr>
+</tbody></table>
+
+<h3 id="e2-teste">6. Teste rápido</h3>
+<div class="pf-quiz"><p class="pf-q">1. Por que o líquido num erlenmeyer precisa ser feito a partir do perfil do vidro?</p>
+  <ol class="pf-ops"><li>Para ficar com uma cor mais bonita.</li><li data-certa>Porque o líquido toma a forma do recipiente: a parede inclinada muda o raio a cada altura.</li><li>Porque o torno só funciona com perfis.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>Líquidos não têm forma própria. Copiar o perfil até o nível garante que o líquido encoste na parede em qualquer altura e que o volume calculado seja o certo.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">2. O que o <code>InstancedMesh</code> economiza?</p>
+  <ol class="pf-ops"><li>A memória das cores.</li><li data-certa>O trabalho de mandar milhares de objetos, um por um, para a placa de vídeo.</li><li>O tempo de digitar o código.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>Cada objeto separado é um pedido à placa de vídeo. Com um carimbo só, milhares de grãos vão num único pedido, e o celular continua leve.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">3. Na cena de sedimentação, os grãos maiores chegam antes ao fundo. Isso é:</p>
+  <ol class="pf-ops"><li>Um efeito visual para a cena ficar mais bonita.</li><li data-certa>A física da lei de Stokes: a velocidade de queda cresce com o quadrado do tamanho.</li><li>Um erro: todos os grãos deveriam cair juntos.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>No ar, sem resistência, tudo cai junto. Num líquido, a resistência freia mais os grãos pequenos. Um grão 3 vezes maior cai 9 vezes mais rápido.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">4. Na filtração, a água passa do béquer para o funil. Como ela deve aparecer?</p>
+  <ol class="pf-ops"><li>Como uma fila de bolinhas, para o estudante contar.</li><li data-certa>Como um filete contínuo, porque é assim que um líquido escorre.</li><li>Tanto faz: é só uma simulação.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>A simulação ensina pelo que mostra. Bolinhas sugeririam que a água cai em pedaços. Gotas só quando o processo pinga de verdade.</p></details></div>
+
+<h3 id="e2-check">7. Eu consigo…</h3>
+<p>Marque o que você já domina. Fica salvo neste aparelho e aparece na barrinha do mapa.</p>
+<ul class="pf-check" data-id="sl-e2">
+  <li>Explicar por que o líquido copia o perfil do vidro.</li>
+  <li>Mudar o nível no Passo 1 e explicar por que a graduação do erlenmeyer não é regular.</li>
+  <li>Explicar a ideia do carimbo (InstancedMesh) com minhas palavras.</li>
+  <li>Mudar a quantidade, o tamanho e a cor dos grãos no Passo 2.</li>
+  <li>Explicar por que os grãos grandes assentam primeiro.</li>
+  <li>Abrir a torneira no Passo 3 e dizer quando usar filete e quando usar gotas.</li>
+  <li>Conduzir com uma turma a atividade da garrafa de sedimentação (item 8).</li>
+</ul>
+
+<h3 id="e2-formacao">8. Leve para a sua formação</h3>
+<p><b>Oficina “O que o desenho precisa respeitar”</b>, para professores da educação básica e licenciandos. Não exige saber programar.</p>
+<table class="pf-tab"><thead><tr><th>Tempo</th><th>Momento</th><th>O que os cursistas fazem</th></tr></thead><tbody>
+  <tr><td>0–15 min</td><td>Provocação</td><td>Veem duas versões de uma filtração: com o filete e com bolinhas. Pergunta: <i>“Qual delas ensina errado? Por quê?”</i></td></tr>
+  <tr><td>15–40 min</td><td>Garrafa de sedimentação</td><td>Em grupos, agitam uma garrafa com água, areia e terra, e fotografam a cada 30 segundos. Observam que a areia assenta logo e a terra fina demora.</td></tr>
+  <tr><td>40–60 min</td><td>Erlenmeyer de medidas</td><td>Põem 50 mL de água de cada vez num erlenmeyer (ou garrafa) e marcam o nível. As marcas ficam cada vez mais longe umas das outras. Comparam com o Passo 1.</td></tr>
+  <tr><td>60–90 min</td><td>Do real para a tela</td><td>Fazem os passos 1 a 3 e ajustam os grãos e o filete ao que viram na garrafa e na torneira.</td></tr>
+  <tr><td>90–105 min</td><td>Caça ao erro</td><td>Cada grupo esconde um “erro científico” no código de outro grupo (por exemplo, grãos finos caindo primeiro). O outro grupo encontra e explica.</td></tr>
+  <tr><td>105–120 min</td><td>Fechamento</td><td>Teste rápido e “Eu consigo…”, e a reflexão: <i>“Que regras da ciência uma simulação nunca pode quebrar?”</i></td></tr>
+</tbody></table>
+<div class="pf-2">
+  <div class="pf-box"><b>🧑‍🏫 Dicas de mediação</b><ul>
+    <li>Sempre do real para a tela: primeiro a garrafa, depois o código.</li>
+    <li>Discuta as simplificações: grãos ampliados, tempo acelerado, cores para distinguir.</li>
+    <li>A “caça ao erro” funciona muito bem para avaliar se o conceito foi entendido.</li>
+    <li>Peça que mudem <b>uma coisa de cada vez</b> e rodem.</li></ul></div>
+  <div class="pf-box"><b>♿ Para incluir todo mundo</b><ul>
+    <li>A garrafa pode ser tocada: a areia no fundo se sente pela parede ao virar a garrafa.</li>
+    <li>Descreva em voz alta: “a água está clareando de cima para baixo”.</li>
+    <li>Use contrastes fortes (areia escura em água clara) para baixa visão.</li>
+    <li>No celular, use a tela cheia e o modo deitado.</li></ul></div>
+</div>
+<div class="pf-box" style="margin-top:10px"><b>📊 Como avaliar</b><p>Produto: a cena do grupo respeita a forma do vidro, a ordem de assentamento e o modo certo de escoar? Processo: o grupo explica por que os grãos grandes assentam antes? Reflexão: cada cursista lista três cuidados para não ensinar errado com uma simulação.</p></div>
+<div class="pf-alerta"><b>Segurança:</b> use água, areia, terra e garrafas plásticas. O permanganato de potássio do Passo 1 fica só na tela: ele mancha a pele e as roupas e não deve ir para a oficina sem laboratório e supervisão.</div>
+<div class="pf-fala">Uma simulação pode ampliar, acelerar e colorir. O que ela não pode é contrariar a ciência: a água não cai em bolinhas, e o grão grande não espera o pequeno.</div>
+
+<h3 id="e2-glossario">9. Glossário da etapa</h3>
+<dl class="pf-glos">
+  <dt>Perfil</dt><dd>Metade do contorno de uma vidraria, em pontos (raio, altura).</dd>
+  <dt>Interpolar</dt><dd>Calcular um valor entre dois pontos conhecidos (por exemplo, o raio numa altura qualquer).</dd>
+  <dt>Volume por fatias</dt><dd>Somar muitos cilindros finos (π · r² · espessura) para achar o volume de uma forma curva.</dd>
+  <dt>InstancedMesh (malha instanciada)</dt><dd>Um desenho repetido muitas vezes, cada cópia com posição, giro, tamanho e cor próprios.</dd>
+  <dt>setMatrixAt / setColorAt</dt><dd>Gravam a posição (e o giro e o tamanho) e a cor de uma cópia.</dd>
+  <dt>needsUpdate</dt><dd>Aviso de que algo mudou e precisa ser enviado de novo à placa de vídeo.</dd>
+  <dt>Sedimentação</dt><dd>Os sólidos mais densos que o líquido assentam no fundo pela ação da gravidade.</dd>
+  <dt>Lei de Stokes</dt><dd>A velocidade de queda de um grão num líquido cresce com o quadrado do tamanho e com a diferença de densidade.</dd>
+  <dt>Floculação</dt><dd>Juntar partículas muito finas em flocos maiores, para que assentem mais rápido.</dd>
+  <dt>Parábola</dt><dd>O caminho curvo de algo lançado na horizontal e puxado pela gravidade.</dd>
+  <dt>Curva (CatmullRomCurve3)</dt><dd>Uma linha suave que passa por uma lista de pontos.</dd>
+  <dt>TubeGeometry</dt><dd>Um tubo construído ao longo de uma curva.</dd>
+  <dt>setDrawRange</dt><dd>Desenha só uma parte da forma; usado para o filete “escorrer” até o fim.</dd>
+</dl>
+<p style="color:var(--pf-mut);font-weight:700;margin-top:14px">Próxima etapa (em breve): <b>⚙️ O motor científico</b>. Como o SeparaLab decide, a partir das propriedades das substâncias, quantas fases uma mistura tem, quem fica em cima e qual processo separa cada componente.</p>
