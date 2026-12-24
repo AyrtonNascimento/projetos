@@ -1,5 +1,7 @@
 /* SeparaLab 360° · Substâncias puras e misturas (seção 34), com construtor de modelos de partículas */
 import { $, $$, esc, t, embaralhar, pontuar, registrar, aviso, botaoOuvir } from "./util.js";
+import { miniaturas, abrirGrande } from "./materia3d.js?v=5";
+import { CENAS_SUB } from "./conceitos3d.js?v=1";
 
 const ATOMO = { H: ["#f4f4f4", 7], O: ["#e0533d", 10], N: ["#3d7be0", 10], C: ["#444", 10], Cl: ["#3fbf5a", 11], Na: ["#9b5de5", 12], He: ["#f2c94c", 8], Fe: ["#d9822b", 11] };
 /* espécie: [fórmula, nome, átomos com deslocamento (px)] */
@@ -54,7 +56,10 @@ export function montar(el){
         <div class="cond">${["H", "O", "N", "C", "Cl"].map(e => `<label class="campo">${e}<input type="number" min="0" max="4" value="0" data-at="${e}"></label>`).join("")}</div><button type="button" class="bt mini" id="sbNova">Criar e adicionar</button></details>
       <div id="sbClass"></div></div></div></section>
   <section class="painel"><h2 style="margin-top:0">🎯 Classifique o modelo</h2><div class="duas"><canvas id="sbCv2" width="360" height="220" style="width:100%;max-width:360px;background:#0e2230;border-radius:12px" role="img"></canvas><div id="sbQ"></div></div></section>`;
-  $("#sbT", el).innerHTML = TEORIA.map(([n, d]) => `<div class="cartao"><b>${n}</b><span>${esc(t(d))}</span>${botaoOuvir(n + ". " + t(d))}</div>`).join("");
+  $("#sbT", el).innerHTML = TEORIA.map(([n, d]) => `<div class="cartao cartao-3d"><span class="emoji" aria-hidden="true" data-m3d="${esc(n)}">⚗️</span><b>${n}</b><span>${esc(t(d))}</span><span class="linha">${botaoOuvir(n + ". " + t(d))}<button type="button" class="bt mini" data-g3d="${esc(n)}">🔍 Girar em 3D · RA · RV</button></span></div>`).join("");
+  { const abre = n => { const c = TEORIA.find(k => k[0] === n); abrirGrande(n, n, t(c[1]), CENAS_SUB); };
+    miniaturas($$("[data-m3d]", $("#sbT", el)).map(x => ({ nome: x.dataset.m3d, el: x })), { mapa: CENAS_SUB }).then(r => { if (!r) $$("[data-g3d]", el).forEach(b => b.hidden = true); else r.lista.forEach(x => { x.cv.style.cursor = "zoom-in"; x.cv.onclick = () => abre(x.nome); }); });
+    $$("[data-g3d]", $("#sbT", el)).forEach(b => b.onclick = () => abre(b.dataset.g3d)); }
   const chips = () => $("#sbEsp", el).innerHTML = Object.entries(ESP).map(([id, [f, n]]) => `<button type="button" class="chip" data-e="${id}" title="${esc(n)}">+ ${f}</button>`).join("");
   const atualizar = () => {
     const ids = Object.keys(cont).filter(k => cont[k] > 0); desenharCaixa($("#sbCv", el), cont);

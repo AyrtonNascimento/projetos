@@ -1,5 +1,7 @@
 /* SeparaLab 360° · Fases e Componentes (seção 35) e Banco de sistemas (seção 38) */
 import { $, $$, esc, P, t, ehSuperior, questao, botaoOuvir, registrar, pontuar } from "./util.js";
+import { miniaturas, abrirGrande } from "./materia3d.js?v=5";
+import { CENAS_FASES } from "./conceitos3d.js?v=1";
 import { SUBST, MAT } from "./materiais.js";
 import { classificar } from "./motor.js";
 import { SISTEMAS, cfgDe } from "./sistemas.js";
@@ -61,7 +63,10 @@ export function montar(el){
     <div class="grade" id="bcLista"></div>
     <div id="bcAberto"></div>
   </section>`;
-  $("#fcConc", el).innerHTML = CONCEITOS.map(([n, d]) => `<div class="cartao"><b>${n}</b><span>${esc(t(d))}</span>${botaoOuvir(n + ". " + t(d))}</div>`).join("");
+  $("#fcConc", el).innerHTML = CONCEITOS.map(([n, d]) => `<div class="cartao cartao-3d"><span class="emoji" aria-hidden="true" data-m3d="${esc(n)}">🧩</span><b>${n}</b><span>${esc(t(d))}</span><span class="linha">${botaoOuvir(n + ". " + t(d))}<button type="button" class="bt mini" data-g3d="${esc(n)}">🔍 Girar em 3D · RA · RV</button></span></div>`).join("");
+  { const abre = n => { const c = CONCEITOS.find(k => k[0] === n); abrirGrande(n, n, t(c[1]), CENAS_FASES); };
+    miniaturas($$("[data-m3d]", $("#fcConc", el)).map(x => ({ nome: x.dataset.m3d, el: x })), { mapa: CENAS_FASES }).then(r => { if (!r) $$("[data-g3d]", el).forEach(b => b.hidden = true); else r.lista.forEach(x => { x.cv.style.cursor = "zoom-in"; x.cv.onclick = () => abre(x.nome); }); });
+    $$("[data-g3d]", $("#fcConc", el)).forEach(b => b.onclick = () => abre(b.dataset.g3d)); }
   // aberto/fechado/isolado
   let k = 0, acertos = 0;
   const proxAb = () => { if (k >= ABERTO.length) { $("#fcAb", el).innerHTML += `<p class="feedback ok">Você acertou ${acertos} de ${ABERTO.length}.</p>`; pontuar("sistemas-abertos", acertos / ABERTO.length * 30, 30); return; }

@@ -131,9 +131,9 @@ async function prep(){ if (R) return true; L = await carregarLab().catch(() => n
 function montarCena(nome, mapa = CENAS, asp = 1.4){
   const fc = mapa[nome]; if (!fc) return null; const cena = new THREE.Scene(); L.luzes(cena, R); const f = fc(L), { g, tick } = f; cena.add(g);
   const piso = malha(new THREE.CircleGeometry(.4, 48), std({ color: 0xeef2f5, roughness: .95 }), 0, -.0005, 0); piso.rotation.x = -Math.PI / 2; cena.add(piso);
-  g.updateMatrixWorld(true); const b = new THREE.Box3(); g.traverse(o => { if (o.isMesh && !o.isInstancedMesh) b.expandByObject(o); }); if (b.isEmpty()) g.traverse(o => { if (o.isInstancedMesh) { o.computeBoundingBox(); b.union(o.boundingBox.clone().applyMatrix4(o.matrixWorld)); } }); const t = b.getSize(V()), c = b.getCenter(V());
+  g.updateMatrixWorld(true); const b = new THREE.Box3(); g.traverse(o => { if (o.isMesh && !o.isInstancedMesh) b.expandByObject(o); }); if (b.isEmpty()) g.traverse(o => { if (o.isInstancedMesh) { o.computeBoundingBox(); b.union(o.boundingBox.clone().applyMatrix4(o.matrixWorld)); } }); g.traverse(o => { if (o.isSprite && o.visible) { const p = o.getWorldPosition(V()), h = V(o.scale.x / 2, o.scale.y / 2, 0); b.expandByPoint(p.clone().add(h)); b.expandByPoint(p.clone().sub(h)); } }); const t = b.getSize(V()), c = b.getCenter(V());
   const cam = new THREE.PerspectiveCamera(30, asp, .005, 20), tg = Math.tan(15 * Math.PI / 180), dir = V(...(f.vista || [.5, .42, 1])).normalize();
-  const r = Math.max(t.y / (2 * tg), Math.hypot(t.x, t.z) / (2 * tg * asp)) * 1.12 + Math.max(t.x, t.z) * .35; cam.position.copy(c).addScaledVector(dir, r); cam.lookAt(c);
+  const r = Math.max(t.y / (2 * tg), Math.hypot(t.x, t.z) / (2 * tg * asp)) * 1.12 * (f.zoom || 1) + Math.max(t.x, t.z) * .35; cam.position.copy(c).addScaledVector(dir, r); cam.lookAt(c);
   g.userData.tamanho = { x: t.x, y: t.y, z: t.z };
   return { cena, cam, g, tick, alvo: c, raio: r };
 }
@@ -155,15 +155,32 @@ export async function miniaturas(cartoes, { mapa = CENAS, w = 280, h = 200, rotu
 }
 
 /* ---------- cena grande, para girar e aproximar ---------- */
+const MOD = new URL("../../vidrariasequipamentos/", import.meta.url).href, VR = "?v=20261220a";
+let rv = null; const carregarRV = () => rv || (rv = import(MOD + "js/rarv.js" + VR));
+function cssRV(){ if (document.getElementById("cssRarv")) return; const l = document.createElement("link"); l.id = "cssRarv"; l.rel = "stylesheet"; l.href = "../vidrariasequipamentos/rarv.css" + VR; document.head.appendChild(l); }
+const tamanho = g => { g.updateMatrixWorld(true); const b = new THREE.Box3(); g.traverse(o => { if (o.isMesh && !o.isInstancedMesh) b.expandByObject(o); }); if (b.isEmpty()) g.traverse(o => { if (o.isInstancedMesh) { o.computeBoundingBox?.(); b.expandByObject(o); } }); const t = b.getSize(V()); g.userData.tamanho = { x: t.x || .1, y: t.y || .1, z: t.z || .1 }; return g; };
 export async function abrirGrande(nome, titulo, texto, mapa = CENAS){
   if (!(await prep())) return;
   const ov = document.createElement("div"); ov.className = "m3d-ov"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.setAttribute("aria-label", titulo);
-  ov.innerHTML = `<div class="m3d-caixa"><div class="m3d-topo"><b>${esc(titulo)}</b><button type="button" class="bt mini" data-f>✕ Fechar</button></div><div class="m3d-palco"></div><p class="m3d-tx">${esc(texto)}</p><p class="dica">Arraste para girar; pinça ou roda do mouse para aproximar.</p></div>`;
+  ov.innerHTML = `<div class="m3d-caixa"><div class="m3d-topo"><b>${esc(titulo)}</b><button type="button" class="bt mini" data-f>✕ Fechar</button></div><div class="m3d-palco"></div><p class="m3d-tx">${esc(texto)}</p>
+    <div class="linha m3d-rv"><button type="button" class="bt mini" data-v="ra" hidden>📱 RA na mesa</button><button type="button" class="bt mini" data-v="caixa">🥽 Óculos VR Box</button><button type="button" class="bt mini" data-v="tela">📱 Bancada virtual</button><button type="button" class="bt mini" data-v="xr" hidden>🕶️ Visor de RV</button></div>
+    <p class="dica m3d-msg" role="status">Arraste para girar; pinça ou roda do mouse para aproximar.</p></div>`;
   document.body.appendChild(ov);
-  const visor = new L.Visor(ov.querySelector(".m3d-palco"), { autoGirar: true, foto: true }), s = mapa[nome](L); { s.g.updateMatrixWorld(true); const b = new THREE.Box3(); s.g.traverse(o => { if (o.isMesh && !o.isInstancedMesh) b.expandByObject(o); }); const t = b.getSize(V()); s.g.userData.tamanho = { x: t.x, y: t.y, z: t.z }; } visor.mostrar("materia-" + nome, s.g);
+  const visor = new L.Visor(ov.querySelector(".m3d-palco"), { autoGirar: true, foto: true }), s = mapa[nome](L); tamanho(s.g); visor.mostrar("materia-" + nome, s.g);
   const t0 = performance.now(), q0 = visor.quadro; visor.quadro = () => { s.tick((performance.now() - t0) / 1000); q0(); }; visor.renderer.setAnimationLoop(reduz() ? q0 : visor.quadro);
-  const fechar = () => { visor.destruir(); ov.remove(); document.removeEventListener("keydown", tecla); volta && volta.focus(); };
-  const volta = document.activeElement, tecla = e => { if (e.key === "Escape") fechar(); };
+  /* RA e RV: a cena vira uma peça temporária do acervo do LABQUIM, com a animação rodando sozinha */
+  const ID = "sl-conceito-" + nome.normalize("NFD").replace(/[^\w]+/g, "-").toLowerCase(); let anima = 0;
+  const registrarRV = () => { L.CONSTRUTORES[ID] = () => { const s2 = mapa[nome](L); tamanho(s2.g); let tt = 0; clearInterval(anima); anima = setInterval(() => { tt += .033; s2.tick(tt); }, 33); return s2.g; };
+    const A = window.LABQUIM_ACERVO; if (A && !A.some(m => m.id === ID)) A.push({ id: ID, nome: titulo, categoria: "Conceitos (SeparaLab)", modelo3d: "original" }); };
+  const desregistrar = () => { clearInterval(anima); if (L.CONSTRUTORES) delete L.CONSTRUTORES[ID]; const A = window.LABQUIM_ACERVO; if (A) { const i = A.findIndex(m => m.id === ID); if (i >= 0) A.splice(i, 1); } };
+  const msg = ov.querySelector(".m3d-msg");
+  ov.querySelector(".m3d-rv").onclick = async e => { const b = e.target.closest("[data-v]"); if (!b) return; const modo = b.dataset.v;
+    const R = await carregarRV().catch(() => null); if (!R || !L.CONSTRUTORES) { msg.textContent = "Não foi possível carregar a RA/RV agora."; return; }
+    cssRV(); registrarRV(); visor.renderer.setAnimationLoop(null); const volta = () => { clearInterval(anima); visor.renderer.setAnimationLoop(reduz() ? q0 : visor.quadro); };
+    try { if (modo === "ra") await R.iniciarWebXR(ID, volta); else await R.iniciarRV([ID], ID, modo, volta); } catch (er) { msg.textContent = "A RA/RV não iniciou: " + (er.message || er); volta(); } };
+  carregarRV().then(async R => { if (await R.suportaXR("immersive-ar")) ov.querySelector("[data-v=ra]").hidden = false; if (await R.suportaXR("immersive-vr")) ov.querySelector("[data-v=xr]").hidden = false; }).catch(() => {});
+  const fechar = () => { desregistrar(); visor.destruir(); ov.remove(); document.removeEventListener("keydown", tecla); volta && volta.focus(); };
+  const volta = document.activeElement, tecla = e => { if (e.key === "Escape" && document.body.contains(ov)) fechar(); };
   ov.querySelector("[data-f]").onclick = fechar; ov.onclick = e => { if (e.target === ov) fechar(); }; document.addEventListener("keydown", tecla); ov.querySelector("[data-f]").focus();
 }
 export const temCena = nome => !!CENAS[nome];
