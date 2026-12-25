@@ -1,0 +1,391 @@
+<!-- OrganiLab 3D · Caderno do Professor · Etapa 4. Aberto pela aba "🎓 Professor" do editar.html (professor-aba.js). -->
+<h2>🧩 Etapa 4 · O construtor de moléculas</h2>
+<p style="font-weight:700;color:var(--pf-mut)">Como o OrganiLab deixa o estudante montar uma molécula átomo a átomo, completa os hidrogênios sozinho, aponta as valências erradas sem proibir o erro e confere os desafios na própria estrutura.</p>
+<nav class="pf-sum" aria-label="Partes desta etapa"></nav>
+
+<h3 id="e4-abertura">1. Para começar</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>🎯 Ao final você vai saber</b><ul>
+    <li>explicar que a molécula da lousa é só uma <b>lista de átomos e de ligações</b>;</li>
+    <li>dizer como o programa escolhe onde pôr o novo átomo (o <b>maior vão</b> e o <b>zigue-zague</b>);</li>
+    <li>explicar como os <b>hidrogênios entram sozinhos</b> e como a conferência de valência aponta o erro;</li>
+    <li>escrever um <b>critério de desafio</b> como uma pergunta feita à estrutura.</li></ul></div>
+  <div class="pf-box"><b>⏱️ Tempo</b><p>Uns <b>50 minutos</b> para estudar sozinho.</p><p>Na formação, use o roteiro de <b>2 horas</b> do item 8.</p></div>
+  <div class="pf-box"><b>🧰 Você vai precisar</b><ul>
+    <li>ter feito as <b>Etapas 1 e 3</b> (valência e desenho 2D);</li>
+    <li>computador ou celular com navegador atualizado;</li>
+    <li>para a oficina: o <a href="index.html#/construtor" target="_blank" rel="noopener">Construtor</a> aberto e um kit de modelos (bolinhas e palitos, ou massinha).</li></ul></div>
+</div>
+<div class="pf-alerta"><b>A regra de ouro do construtor:</b> a estrutura errada <b>pode ser desenhada</b>, porque errar faz parte de aprender, mas <b>nunca é aceita</b>. Ela fica marcada em vermelho, com a explicação do erro, e não vira 3D, não ganha nome e não conta nos desafios até ser corrigida.</div>
+
+<h3 id="e4-ideia">2. A ideia central: uma lousa que sabe Química</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>📋 A molécula é uma lista</b><p>Para o programa, o que está na lousa são duas listas: átomos (elemento e posição no papel) e ligações (quem com quem, e se é simples, dupla ou tripla). Cada toque muda as listas, e tudo o que aparece na tela é redesenhado a partir delas.</p></div>
+  <div class="pf-box"><b>🧮 A conta da valência</b><p>Para cada átomo, o programa soma as ordens das ligações (a dupla vale 2, a tripla vale 3). O que falta para a valência vira hidrogênio, que entra sozinho. Se a soma passa da valência, o átomo fica marcado e uma explicação aparece.</p></div>
+  <div class="pf-box"><b>✅ Desafio é pergunta</b><p>Cada desafio é uma lista de perguntas à estrutura: “tem 6 carbonos?”, “a cadeia é ramificada?”, “tem cetona?”. A primeira é sempre a mesma: as valências estão certas? Se não estiverem, nenhum outro critério conta.</p></div>
+</div>
+<figure class="pf-fig">
+  <svg viewBox="0 0 760 250" role="img" aria-label="O caminho de um toque no construtor: o toque muda a lista de átomos e ligações; a conferência soma as ligações de cada átomo; se está certo, os H entram e a fórmula aparece; se passou da valência, o átomo fica vermelho com uma explicação; a molécula certa pode virar 3D, ganhar nome e valer nos desafios.">
+    <text x="20" y="24" font-size="14" font-weight="900" fill="#14213D">O caminho de um toque na lousa</text>
+    <g font-size="13" font-weight="800">
+      <rect x="20" y="50" width="130" height="64" rx="12" fill="#e7efe9" stroke="#0b6b4f" stroke-width="2"/><text x="85" y="78" text-anchor="middle" fill="#0b6b4f">👆 Toque</text><text x="85" y="98" text-anchor="middle" font-size="11" fill="#14213D">num átomo ou ligação</text>
+      <rect x="180" y="50" width="140" height="64" rx="12" fill="#fff" stroke="#9aa6c2" stroke-width="2"/><text x="250" y="78" text-anchor="middle" fill="#14213D">📋 Listas mudam</text><text x="250" y="98" text-anchor="middle" font-size="11" fill="#14213D">átomos + ligações</text>
+      <rect x="350" y="50" width="150" height="64" rx="12" fill="#fff" stroke="#9aa6c2" stroke-width="2"/><text x="425" y="78" text-anchor="middle" fill="#14213D">🧮 Conferência</text><text x="425" y="98" text-anchor="middle" font-size="11" fill="#14213D">soma das ligações</text>
+      <rect x="540" y="30" width="200" height="56" rx="12" fill="#e3f5ec" stroke="#0b6b4f" stroke-width="2"/><text x="640" y="54" text-anchor="middle" fill="#0b6b4f">✅ Certo</text><text x="640" y="73" text-anchor="middle" font-size="11" fill="#14213D">H entram, fórmula aparece</text>
+      <rect x="540" y="100" width="200" height="56" rx="12" fill="#fde2e0" stroke="#b42318" stroke-width="2"/><text x="640" y="124" text-anchor="middle" fill="#b42318">⛔ Passou da valência</text><text x="640" y="143" text-anchor="middle" font-size="11" fill="#14213D">átomo vermelho + explicação</text>
+      <rect x="440" y="186" width="300" height="50" rx="12" fill="#fff" stroke="#0b6b4f" stroke-width="2"/><text x="590" y="216" text-anchor="middle" fill="#0b6b4f">🧊 3D · 🏷️ nome · 🏆 desafios</text>
+    </g>
+    <g stroke="#5f6b7a" stroke-width="2.5" fill="none"><path d="M150 82 H176"/><path d="M320 82 H346"/><path d="M500 75 L536 60"/><path d="M500 90 L536 122"/><path d="M640 86 V182"/><path d="M540 140 C470 170 360 150 330 118" stroke-dasharray="5 4"/></g>
+    <text x="300" y="178" font-size="11" font-weight="800" fill="#b42318">o estudante corrige e toca de novo</text>
+  </svg>
+  <figcaption>Figura 1. Cada toque passa pela conferência. Só a estrutura com as valências certas segue para o 3D, o nome e os desafios.</figcaption>
+</figure>
+<div class="pf-fala">O construtor não impede o erro: ele mostra o erro e explica. É assim que o estudante descobre, por conta própria, por que o carbono faz quatro ligações.</div>
+
+<h3 id="e4-mao">3. Mão na massa</h3>
+<p>Como nas etapas anteriores: <b>leia</b>, <b>▶ Rodar</b>, <b>mude algo</b> e rode de novo.</p>
+
+<div class="pf-passo">
+  <h4><span>1</span>Um mini construtor: tocar, crescer e completar os H</h4>
+  <p>Uma versão curta de <code>js/construtor.js</code>. A lousa começa com o propano. Tocar num átomo liga a ele um novo átomo do elemento escolhido; tocar numa ligação troca simples → dupla → tripla. A função <code>anguloLivre</code> decide a direção do novo átomo: numa ponta de cadeia, ele sai a 120°, longe do vizinho do vizinho, o que forma o zigue-zague; no meio, vai para o meio do maior vão. Os H aparecem dentro da bolinha (CH₃, CH₂…) e são recalculados a cada toque. Antes de cada mudança, uma cópia da molécula é guardada, e é isso que permite desfazer.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: botões, lousa e conferência ---
+document.body.style.cssText = "margin:0;padding:8px 10px;font:600 13px/1.45 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+const barra = document.createElement("div"), lousa = document.createElementNS("http://www.w3.org/2000/svg", "svg"), info = document.createElement("div");
+lousa.style.cssText = "width:100%;height:150px;background:#fff;border:2px dashed #b9c6bf;border-radius:10px;touch-action:none;display:block;margin:4px 0";
+document.body.append(barra, lousa, info);
+
+// === A MOLÉCULA É SÓ UMA LISTA: átomos (elemento e posição) e ligações (quem com quem, e a ordem) ===
+let m = { atomos: [], ligacoes: [] }, elem = "C", hist = [];
+const VALENCIA = { C: 4, N: 3, O: 2 }, COR = { C: "#1b2126", N: "#2553c4", O: "#c2312b" }, U = 34;
+const copia = x =&gt; JSON.parse(JSON.stringify(x));
+const soma = i =&gt; m.ligacoes.filter(l =&gt; l.a === i || l.b === i).reduce((s, l) =&gt; s + l.ordem, 0);
+const vizinhos = i =&gt; m.ligacoes.filter(l =&gt; l.a === i || l.b === i).map(l =&gt; (l.a === i ? l.b : l.a));
+// os H que faltam entram sozinhos: valência menos a soma das ligações (nunca negativo)
+const hFaltando = i =&gt; Math.max(0, VALENCIA[m.atomos[i].el] - soma(i));
+
+// === ONDE PÔR O NOVO ÁTOMO: na direção mais vazia; numa ponta, em zigue-zague de 120° ===
+function anguloLivre(i) {
+  const a = m.atomos[i], v = vizinhos(i).map(j =&gt; Math.atan2(m.atomos[j].y - a.y, m.atomos[j].x - a.x)).sort((p, q) =&gt; p - q);
+  if (!v.length) return -Math.PI / 6;
+  if (v.length === 1) {
+    const op = [v[0] + 2 * Math.PI / 3, v[0] - 2 * Math.PI / 3], j = vizinhos(i)[0], avo = vizinhos(j).find(k =&gt; k !== i);
+    if (avo === undefined) return Math.cos(op[0]) &gt;= Math.cos(op[1]) ? op[0] : op[1];
+    const longe = t =&gt; Math.hypot(a.x + Math.cos(t) - m.atomos[avo].x, a.y + Math.sin(t) - m.atomos[avo].y);
+    return longe(op[0]) &gt; longe(op[1]) ? op[0] : op[1];          // longe do "avô": sai o zigue-zague
+  }
+  let melhor = 0, larg = -1;
+  v.forEach((t, k) =&gt; { const prox = k + 1 &lt; v.length ? v[k + 1] : v[0] + 2 * Math.PI; if (prox - t &gt; larg) { larg = prox - t; melhor = (t + prox) / 2; } });
+  return melhor;                                                  // o meio do maior vão
+}
+
+// === AS AÇÕES: cada uma guarda uma cópia antes de mudar (é o que permite desfazer) ===
+const mudar = f =&gt; { hist.push(copia(m)); f(); desenhar(); };
+function tocarAtomo(i) { mudar(() =&gt; { const t = anguloLivre(i), a = m.atomos[i];
+  m.atomos.push({ el: elem, x: a.x + Math.cos(t), y: a.y + Math.sin(t) }); m.ligacoes.push({ a: i, b: m.atomos.length - 1, ordem: 1 }); }); }
+function tocarLigacao(k) { mudar(() =&gt; { m.ligacoes[k].ordem = m.ligacoes[k].ordem % 3 + 1; }); }   // simples → dupla → tripla → simples
+
+// === A CONFERÊNCIA: a estrutura errada pode ser desenhada, mas fica marcada e explicada ===
+function erros() {
+  return m.atomos.map((a, i) =&gt; ({ i, a, s: soma(i) })).filter(x =&gt; x.s &gt; VALENCIA[x.a.el]).map(x =&gt;
+    ({ i: x.i, texto: `${x.a.el === "C" ? "Carbono" : x.a.el === "N" ? "Nitrogênio" : "Oxigênio"} com ${x.s} ligações (o máximo é ${VALENCIA[x.a.el]}).` }));
+}
+function formula() {
+  const c = { C: 0, H: 0, N: 0, O: 0 }; m.atomos.forEach((a, i) =&gt; { c[a.el]++; c.H += hFaltando(i); });
+  const sub = n =&gt; n &gt; 1 ? String(n).replace(/\d/g, d =&gt; "₀₁₂₃₄₅₆₇₈₉"[d]) : "";
+  return ["C", "H", "N", "O"].filter(e =&gt; c[e]).map(e =&gt; e + sub(c[e])).join("");
+}
+
+function desenhar() {
+  const xs = m.atomos.map(a =&gt; a.x), ys = m.atomos.map(a =&gt; a.y), f = 1.2;
+  const vb = m.atomos.length ? [Math.min(...xs) - f, Math.min(...ys) - f, Math.max(...xs) - Math.min(...xs) + 2 * f, Math.max(...ys) - Math.min(...ys) + 2 * f] : [-3, -2, 6, 4];
+  lousa.setAttribute("viewBox", vb.map(v =&gt; v * U).join(" "));
+  const ruins = new Set(erros().map(e =&gt; e.i));
+  let s = "";
+  m.ligacoes.forEach((l, k) =&gt; {
+    const A = m.atomos[l.a], B = m.atomos[l.b], dx = B.x - A.x, dy = B.y - A.y, L = Math.hypot(dx, dy), px = -dy / L * 4, py = dx / L * 4;
+    const linha = d =&gt; `&lt;line x1="${A.x * U + px * d}" y1="${A.y * U + py * d}" x2="${B.x * U + px * d}" y2="${B.y * U + py * d}"/&gt;`;
+    const traços = l.ordem === 1 ? [0] : l.ordem === 2 ? [-0.6, 0.6] : [-1, 0, 1];
+    s += `&lt;g data-l="${k}" stroke="#1b2126" stroke-width="2.4"&gt;${traços.map(linha).join("")}&lt;line x1="${A.x * U}" y1="${A.y * U}" x2="${B.x * U}" y2="${B.y * U}" stroke="transparent" stroke-width="16"/&gt;&lt;/g&gt;`;
+  });
+  m.atomos.forEach((a, i) =&gt; {
+    const h = hFaltando(i), rot = a.el + (h ? "H" + (h &gt; 1 ? "₀₁₂₃₄₅₆₇₈₉"[h] : "") : "");
+    s += `&lt;g data-a="${i}" style="cursor:pointer"&gt;${ruins.has(i) ? `&lt;circle cx="${a.x * U}" cy="${a.y * U}" r="17" fill="#fde2e0" stroke="#b42318" stroke-width="2.5"/&gt;` : ""}
+      &lt;circle cx="${a.x * U}" cy="${a.y * U}" r="13" fill="#fff" stroke="${COR[a.el]}" stroke-width="1.5"/&gt;
+      &lt;text x="${a.x * U}" y="${a.y * U + 5}" text-anchor="middle" font-size="${rot.length &gt; 2 ? 11 : 14}" fill="${COR[a.el]}"&gt;${rot}&lt;/text&gt;&lt;/g&gt;`;
+  });
+  lousa.innerHTML = s;
+  const er = erros();
+  info.innerHTML = !m.atomos.length ? "Toque na lousa para pôr o primeiro átomo."
+    : er.length ? er.map(e =&gt; `&lt;p style="margin:2px 0;color:#b42318"&gt;⛔ ${e.texto} Troque uma ligação múltipla por simples.&lt;/p&gt;`).join("")
+    : `&lt;p style="margin:2px 0;color:#0b6b4f"&gt;✅ Valências certas · fórmula &lt;b&gt;${formula()}&lt;/b&gt; (os H entraram sozinhos)&lt;/p&gt;`;
+}
+
+// === OS TOQUES: num átomo (cresce), numa ligação (muda a ordem) ou no vazio (primeiro átomo) ===
+lousa.onclick = e =&gt; {
+  const ga = e.target.closest("[data-a]"), gl = e.target.closest("[data-l]");
+  if (ga) tocarAtomo(+ga.dataset.a);
+  else if (gl) tocarLigacao(+gl.dataset.l);
+  else if (!m.atomos.length) mudar(() =&gt; m.atomos.push({ el: elem, x: 0, y: 0 }));
+};
+barra.innerHTML = "Elemento: " + ["C", "N", "O"].map(x =&gt; `&lt;label style="margin-right:6px"&gt;&lt;input type="radio" name="el" value="${x}" ${x === "C" ? "checked" : ""}&gt; ${x}&lt;/label&gt;`).join("") +
+  ` &lt;button id="vz"&gt;↶ Desfazer&lt;/button&gt; &lt;button id="lp"&gt;Limpar&lt;/button&gt;&lt;br&gt;&lt;small&gt;Toque num átomo para ligar outro; toque numa ligação para trocar simples → dupla → tripla.&lt;/small&gt;`;
+barra.onchange = e =&gt; { if (e.target.name === "el") elem = e.target.value; };
+document.getElementById("vz").onclick = () =&gt; { if (hist.length) { m = hist.pop(); desenhar(); } };
+document.getElementById("lp").onclick = () =&gt; mudar(() =&gt; { m = { atomos: [], ligacoes: [] }; });
+// começa com o propano, para já ter o que tocar
+m = { atomos: [{ el: "C", x: 0, y: 0 }, { el: "C", x: 0.866, y: -0.5 }, { el: "C", x: 1.732, y: 0 }], ligacoes: [{ a: 0, b: 1, ordem: 1 }, { a: 1, b: 2, ordem: 1 }] };
+desenhar();
+</pre></div>
+  <p><b>👀 O que observar:</b> toque no carbono da ponta várias vezes: a cadeia cresce em zigue-zague, como nos livros. Volte ao propano (↶ Desfazer) e toque numa ligação: ela vira dupla e cada carbono perde um H (C₃H₆). Toque de novo: vira tripla (C₃H₄). Agora toque uma vez na outra ligação: o carbono do meio fica com 3 + 2 = 5 ligações e fica vermelho. Escolha O e toque num carbono: aparece um OH. Use ↶ Desfazer para voltar.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Monte o eteno (C₂H₄) e depois o etino (C₂H₂) a partir de dois carbonos. Quantos toques foram?</li>
+      <li>Em <code>anguloLivre</code>, troque <code>2 * Math.PI / 3</code> por <code>Math.PI / 2</code>. O que acontece com a cadeia?</li>
+      <li>Monte uma molécula com um carbono vermelho e tente “consertar” só com Desfazer. Por que o Desfazer sempre funciona?</li>
+      <li>Por que <code>hFaltando</code> usa <code>Math.max(0, …)</code>?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Partindo do propano, limpe a lousa, toque no vazio (1 C) e no carbono (2 C); um toque na ligação dá o eteno e mais um dá o etino. Os H mudam sozinhos: CH₂=CH₂ e CH≡CH. (2) Os ângulos passam a 90° e a cadeia vira uma escada em ângulo reto, que não parece com as fórmulas dos livros. Os 120° imitam a forma real das cadeias desenhadas no papel. (3) Porque cada ação guarda uma cópia inteira da molécula antes de mudar; desfazer é só voltar para a cópia anterior. O OrganiLab guarda até 80 passos e também tem Refazer. (4) Quando o átomo passa da valência, a conta daria um número negativo de H. O máximo com zero evita “−1 H” na tela; o erro aparece pela conferência.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>2</span>A conferência por dentro, átomo por átomo</h4>
+  <p>A função <code>verificar</code> (a mesma ideia de <code>js/estrutura.js</code>) recebe a estrutura e devolve uma lista de erros. Cada erro guarda os <b>átomos culpados</b> (para pintar de vermelho), um <b>texto</b> curto e uma <b>dica</b> que explica a Química. Ela confere a soma das ligações de cada átomo, o hidrogênio solto, a ligação tripla em lugar errado e se a estrutura está em mais de um <b>pedaço</b>. Para contar os pedaços, ela sai de um átomo e visita todos os vizinhos, e os vizinhos dos vizinhos: o que sobrar sem visita é outro pedaço.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: escolher uma estrutura e ver a conferência átomo por átomo ---
+document.body.style.cssText = "margin:0;padding:8px 10px;font:600 13px/1.45 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+const topo = document.createElement("div"), saida = document.createElement("div");
+document.body.append(topo, saida);
+
+// === estruturas de "estudantes": átomos [elemento] e ligações [a, b, ordem] ===
+const CASOS = {
+  "Etanol (certo)":            { at: ["C", "C", "O"], lig: [[0, 1, 1], [1, 2, 1]] },
+  "Carbono com 5 ligações":    { at: ["C", "C", "C", "O"], lig: [[0, 1, 2], [1, 2, 1], [1, 3, 2]] },
+  "H com duas ligações":       { at: ["C", "H", "C"], lig: [[0, 1, 1], [1, 2, 1]] },
+  "Oxigênio com 3 ligações":   { at: ["C", "O", "C", "C"], lig: [[0, 1, 1], [1, 2, 1], [1, 3, 1]] },
+  "Dois pedaços":              { at: ["C", "C", "O", "C"], lig: [[0, 1, 1], [2, 3, 1]] },
+  "Tripla C≡O":                { at: ["C", "C", "O"], lig: [[0, 1, 1], [1, 2, 3]] },
+};
+const VALENCIA = { H: 1, C: 4, N: 3, O: 2 }, NOME = { H: "Hidrogênio", C: "Carbono", N: "Nitrogênio", O: "Oxigênio" };
+const DICA = {
+  H: "O hidrogênio tem só um elétron para compartilhar: faz uma única ligação simples.",
+  C: "O carbono é tetravalente: a soma das ligações é sempre 4. Uma dupla vale 2 e uma tripla vale 3.",
+  O: "O oxigênio é bivalente: faz duas ligações simples ou uma dupla.",
+  N: "O nitrogênio neutro faz 3 ligações.",
+};
+
+// === PREPARAR: para cada átomo, os vizinhos e a SOMA das ordens das ligações ===
+function preparar(c) {
+  const viz = c.at.map(() =&gt; []);
+  c.lig.forEach(([a, b, o]) =&gt; { viz[a].push({ j: b, o }); viz[b].push({ j: a, o }); });
+  const soma = viz.map(v =&gt; v.reduce((s, x) =&gt; s + x.o, 0));
+  const hImp = soma.map((s, i) =&gt; c.at[i] === "H" ? 0 : Math.max(0, VALENCIA[c.at[i]] - s));
+  return { viz, soma, hImp };
+}
+// === PEDAÇOS: quantos grupos de átomos ligados entre si (uma molécula é um pedaço só) ===
+function pedacos(c, G) {
+  const vis = new Set(), out = [];
+  c.at.forEach((_, i) =&gt; { if (vis.has(i)) return; const fila = [i], grupo = []; vis.add(i);
+    while (fila.length) { const a = fila.pop(); grupo.push(a); G.viz[a].forEach(x =&gt; { if (!vis.has(x.j)) { vis.add(x.j); fila.push(x.j); } }); }
+    out.push(grupo); });
+  return out;
+}
+// === VERIFICAR: devolve a lista de erros, cada um com os átomos culpados, o texto e a dica ===
+function verificar(c) {
+  const G = preparar(c), out = [];
+  c.at.forEach((e, i) =&gt; {
+    const s = G.soma[i];
+    if (s &gt; VALENCIA[e]) out.push({ atomos: [i], texto: `${NOME[e]} com ${s} ligações.`, dica: DICA[e] });
+    if (e === "H" &amp;&amp; s === 0) out.push({ atomos: [i], texto: "Há um hidrogênio solto.", dica: "Ligue-o a um átomo ou apague-o." });
+    if (e === "C" &amp;&amp; G.viz[i].some(x =&gt; x.o === 3 &amp;&amp; !["C", "N"].includes(c.at[x.j])))
+      out.push({ atomos: [i], texto: "Ligação tripla com um átomo que não a aceita.", dica: "Aqui, a tripla só existe entre C e C ou entre C e N." });
+  });
+  const p = pedacos(c, G);
+  if (p.length &gt; 1) out.push({ atomos: p.slice(1).flat(), texto: `A estrutura está em ${p.length} pedaços separados.`, dica: "Uma molécula é contínua: ligue os pedaços ou apague o que sobrou." });
+  return { G, out };
+}
+
+let atual = Object.keys(CASOS)[0];
+topo.innerHTML = Object.keys(CASOS).map(k =&gt; `&lt;button data-k="${k}" style="font:600 12px system-ui;margin:1px;padding:3px 7px;border-radius:999px;border:2px solid #0b6b4f;background:#fff;color:#0b6b4f"&gt;${k}&lt;/button&gt;`).join("");
+topo.onclick = e =&gt; { if (e.target.dataset.k) { atual = e.target.dataset.k; mostrar(); } };
+function mostrar() {
+  const c = CASOS[atual], { G, out } = verificar(c), culpados = new Set(out.flatMap(e =&gt; e.atomos));
+  const linhas = c.at.map((e, i) =&gt; `&lt;tr style="${culpados.has(i) ? "background:#fde2e0" : ""}"&gt;&lt;td&gt;${i}&lt;/td&gt;&lt;td&gt;${e}&lt;/td&gt;&lt;td&gt;${G.viz[i].map(x =&gt; c.at[x.j] + x.j + (x.o &gt; 1 ? "(" + "=≡"[x.o - 2] + ")" : "")).join(", ") || "—"}&lt;/td&gt;&lt;td&gt;&lt;b&gt;${G.soma[i]}&lt;/b&gt; / ${VALENCIA[e]}&lt;/td&gt;&lt;td&gt;${G.hImp[i]}&lt;/td&gt;&lt;/tr&gt;`).join("");
+  saida.innerHTML = `&lt;table style="border-collapse:collapse;margin:6px 0;font-size:12px" border="1" cellpadding="3"&gt;&lt;tr style="background:#e7efe9"&gt;&lt;th&gt;nº&lt;/th&gt;&lt;th&gt;el.&lt;/th&gt;&lt;th&gt;vizinhos&lt;/th&gt;&lt;th&gt;soma / máx.&lt;/th&gt;&lt;th&gt;H que entram&lt;/th&gt;&lt;/tr&gt;${linhas}&lt;/table&gt;` +
+    (out.length ? out.map(e =&gt; `&lt;p style="margin:3px 0;color:#b42318"&gt;⛔ &lt;b&gt;${e.texto}&lt;/b&gt; ${e.dica}&lt;/p&gt;`).join("") + `&lt;p style="margin:3px 0"&gt;A estrutura fica desenhada, mas &lt;b&gt;não é aceita&lt;/b&gt;: não vira 3D, não ganha nome e não conta nos desafios.&lt;/p&gt;`
+      : `&lt;p style="color:#0b6b4f"&gt;✅ Nenhum erro: a molécula pode ir para o 3D e ganhar nome.&lt;/p&gt;`);
+}
+mostrar();
+</pre></div>
+  <p><b>👀 O que observar:</b> no “Carbono com 5 ligações”, a tabela mostra a soma de cada átomo; a linha vermelha é a do carbono do meio, com 5 de 4. No “Dois pedaços”, nenhum átomo passa da valência, mas a molécula não é uma só. Na “Tripla C≡O”, aparecem dois erros ao mesmo tempo: o oxigênio com 3 ligações e a tripla com um átomo que não a aceita.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Acrescente um caso novo: o metanal (H₂C=O), com átomos <code>["C", "O"]</code> e ligação <code>[0, 1, 2]</code>. Ele passa?</li>
+      <li>No caso “Dois pedaços”, acrescente a ligação <code>[1, 2, 1]</code>. O que muda?</li>
+      <li>Por que cada erro guarda a lista de átomos culpados?</li>
+      <li>Escreva um erro novo: avisar quando houver um O ligado a outro O (peróxido).</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Passa: o C tem soma 2 e ganha 2 H; o O tem soma 2 de 2. (2) A estrutura vira uma só (C–C–O–C, um éter) e o erro some. (3) Para a lousa saber quem pintar de vermelho; sem isso, o estudante leria “Carbono com 5 ligações” sem saber qual é. (4) Por exemplo, dentro de <code>c.at.forEach</code>: <code>if (e === "O" &amp;&amp; G.viz[i].some(x =&gt; c.at[x.j] === "O")) out.push({ atomos: [i], texto: "Ligação O–O.", dica: "Os peróxidos são instáveis." })</code>. No OrganiLab, esse caso é um <b>aviso</b>, não um erro: a valência está certa, só é uma estrutura incomum.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>3</span>Desafios conferidos na estrutura</h4>
+  <p>Os desafios do construtor não comparam a resposta com um desenho pronto: eles fazem <b>perguntas</b> à estrutura. Cada critério é um par: o texto que o estudante lê e uma função que responde sim ou não. A função <code>conferir</code> põe sempre na frente o critério das valências; se ele falha, todos os outros ficam desmarcados. Assim, qualquer resposta certa vale, desenhada do jeito que o estudante quiser.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: escolher um desafio e uma resposta de estudante, e ver a conferência ---
+document.body.style.cssText = "margin:0;padding:8px 10px;font:600 13px/1.45 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+const topo = document.createElement("div"), saida = document.createElement("div");
+document.body.append(topo, saida);
+
+// === ferramentas de leitura da estrutura (versões curtas das de js/estrutura.js) ===
+const VALENCIA = { C: 4, O: 2, N: 3 };
+const viz = (m, i) =&gt; m.lig.filter(l =&gt; l[0] === i || l[1] === i).map(l =&gt; ({ j: l[0] === i ? l[1] : l[0], o: l[2] }));
+const soma = (m, i) =&gt; viz(m, i).reduce((s, x) =&gt; s + x.o, 0);
+const nC = m =&gt; m.at.filter(e =&gt; e === "C").length;
+const soCH = m =&gt; m.at.every(e =&gt; e === "C");
+const valenciaOk = m =&gt; m.at.every((e, i) =&gt; soma(m, i) &lt;= VALENCIA[e]);
+function formula(m) {
+  let H = 0; m.at.forEach((e, i) =&gt; { H += Math.max(0, VALENCIA[e] - soma(m, i)); });
+  const c = { C: nC(m), H, N: m.at.filter(e =&gt; e === "N").length, O: m.at.filter(e =&gt; e === "O").length };
+  return ["C", "H", "N", "O"].filter(e =&gt; c[e]).map(e =&gt; e + (c[e] &gt; 1 ? c[e] : "")).join("");
+}
+// ramificada: algum carbono ligado a 3 ou mais carbonos (numa cadeia aberta)
+const ramificada = m =&gt; m.at.some((e, i) =&gt; e === "C" &amp;&amp; viz(m, i).filter(x =&gt; m.at[x.j] === "C").length &gt;= 3);
+// cetona: C=O em que o carbono também se liga a dois carbonos
+const cetona = m =&gt; m.at.some((e, i) =&gt; e === "C" &amp;&amp; viz(m, i).some(x =&gt; m.at[x.j] === "O" &amp;&amp; x.o === 2) &amp;&amp; viz(m, i).filter(x =&gt; m.at[x.j] === "C").length === 2);
+
+// === OS DESAFIOS: cada critério é uma pergunta (função) feita à estrutura ===
+const DESAFIOS = {
+  "Cadeia com seis carbonos": [["Tem exatamente 6 carbonos", m =&gt; nC(m) === 6], ["Só tem C e H", soCH], ["A cadeia é normal (sem ramos)", m =&gt; !ramificada(m)]],
+  "De normal a ramificada (C₅H₁₂)": [["A fórmula continua C5H12", m =&gt; formula(m) === "C5H12"], ["A cadeia é ramificada", ramificada]],
+  "Inserir uma cetona (4 C)": [["Tem a função cetona", cetona], ["Tem 4 carbonos", m =&gt; nC(m) === 4]],
+};
+// === respostas de estudantes (átomos e ligações [a, b, ordem]) ===
+const RESPOSTAS = {
+  "Hexano":            { at: ["C", "C", "C", "C", "C", "C"], lig: [[0, 1, 1], [1, 2, 1], [2, 3, 1], [3, 4, 1], [4, 5, 1]] },
+  "Hexan-1-ol":        { at: ["C", "C", "C", "C", "C", "C", "O"], lig: [[0, 1, 1], [1, 2, 1], [2, 3, 1], [3, 4, 1], [4, 5, 1], [5, 6, 1]] },
+  "Pentano":           { at: ["C", "C", "C", "C", "C"], lig: [[0, 1, 1], [1, 2, 1], [2, 3, 1], [3, 4, 1]] },
+  "Metilbutano":       { at: ["C", "C", "C", "C", "C"], lig: [[0, 1, 1], [1, 2, 1], [2, 3, 1], [1, 4, 1]] },
+  "Butanona":          { at: ["C", "C", "C", "C", "O"], lig: [[0, 1, 1], [1, 2, 1], [2, 3, 1], [1, 4, 2]] },
+  "Butanal":           { at: ["C", "C", "C", "C", "O"], lig: [[0, 1, 1], [1, 2, 1], [2, 3, 1], [0, 4, 2]] },
+  "Cetona com C de 5 ligações": { at: ["C", "C", "C", "C", "O"], lig: [[0, 1, 2], [1, 2, 1], [2, 3, 1], [1, 4, 2]] },
+};
+
+// === CONFERIR: a valência certa vem SEMPRE primeiro; se ela falha, nenhum outro critério conta ===
+function conferir(criterios, m) {
+  const ok = valenciaOk(m);
+  return [["Todas as valências estão certas", () =&gt; ok], ...criterios].map(([texto, f]) =&gt; ({ texto, ok: ok ? !!f(m) : false }));
+}
+
+topo.innerHTML = `&lt;label&gt;Desafio: &lt;select id="d"&gt;${Object.keys(DESAFIOS).map(k =&gt; `&lt;option&gt;${k}&lt;/option&gt;`).join("")}&lt;/select&gt;&lt;/label&gt;&lt;br&gt;
+  &lt;label&gt;Resposta: &lt;select id="r"&gt;${Object.keys(RESPOSTAS).map(k =&gt; `&lt;option&gt;${k}&lt;/option&gt;`).join("")}&lt;/select&gt;&lt;/label&gt;`;
+const $ = id =&gt; document.getElementById(id);
+function mostrar() {
+  const m = RESPOSTAS[$("r").value], res = conferir(DESAFIOS[$("d").value], m), tudo = res.every(x =&gt; x.ok);
+  saida.innerHTML = `&lt;p style="margin:6px 0"&gt;Fórmula da resposta: &lt;b&gt;${formula(m).replace(/\d+/g, n =&gt; [...n].map(d =&gt; "₀₁₂₃₄₅₆₇₈₉"[d]).join(""))}&lt;/b&gt;&lt;/p&gt;
+    &lt;ul style="list-style:none;padding:0;margin:4px 0"&gt;${res.map(x =&gt; `&lt;li style="margin:2px 0"&gt;${x.ok ? "✅" : "⬜"} ${x.texto}&lt;/li&gt;`).join("")}&lt;/ul&gt;
+    &lt;p style="font-size:15px;margin:6px 0"&gt;${tudo ? "🏆 Desafio concluído!" : "Ainda não: confira os critérios que faltam."}&lt;/p&gt;`;
+}
+$("d").onchange = mostrar; $("r").onchange = mostrar;
+mostrar();
+</pre></div>
+  <p><b>👀 O que observar:</b> em “De normal a ramificada”, o pentano tem a fórmula certa mas não é ramificado; o metilbutano cumpre tudo. Em “Inserir uma cetona”, o butanal tem 4 carbonos e uma C═O, mas na ponta da cadeia: é um aldeído, e o critério da cetona não passa. Escolha “Cetona com C de 5 ligações”: o carbono da carbonila tem as ligações certas para ser cetona, mas como passou da valência, nada é marcado.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Por que o hexan-1-ol falha em “Cadeia com seis carbonos”, se tem 6 carbonos e cadeia normal?</li>
+      <li>Crie o desafio “Álcool com 3 carbonos ou mais” com dois critérios. Que função você precisa escrever?</li>
+      <li>Por que a valência vem antes de todos os critérios?</li>
+      <li>O desafio da cetona aceitaria a butanona desenhada “de trás para a frente” (o O no terceiro carbono)? Por quê?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Porque o critério “Só tem C e H” falha: há um oxigênio. (2) Uma função <code>alcool</code> que procure um O com ligação simples a um carbono e nenhuma outra ligação a carbono, por exemplo <code>m =&gt; m.at.some((e, i) =&gt; e === "O" &amp;&amp; viz(m, i).length === 1 &amp;&amp; viz(m, i)[0].o === 1)</code>, e <code>m =&gt; nC(m) &gt;= 3</code>. No OrganiLab, a função usa <code>funcoes()</code>, que também separa álcool de fenol e de ácido. (3) Porque sem ela uma estrutura impossível poderia “vencer” um desafio, como a do caso de 5 ligações; o estudante aprenderia que errar a valência não tem importância. (4) Sim: o critério pergunta se existe um carbono com C═O e dois vizinhos carbono, não em que posição ele está. É a mesma molécula (butan-2-ona), só desenhada ao contrário.</p>
+  </details>
+</div>
+<div class="pf-ideia"><b>💡 Conferir a estrutura, não o desenho.</b> Como os critérios olham para as ligações, e não para a posição dos átomos na tela, o estudante pode montar a molécula do jeito dele. Para o professor, isso quer dizer que dá para criar desafios abertos (“monte um éster qualquer”), com muitas respostas certas.</div>
+
+<h3 id="e4-plataforma">4. Onde isso está no OrganiLab</h3>
+<table class="pf-tab"><thead><tr><th>No código</th><th>Papel (comparação)</th><th>O que você viu aqui que está lá</th></tr></thead><tbody>
+  <tr><td><code>montar</code> em <code>js/construtor.js</code></td><td>A lousa</td><td>Elementos C, H, O, N e S; ligação simples, dupla e tripla; as ações Ligar, Trocar, Mover e Apagar; arrastar de um átomo a outro para fechar um anel; zoom; e a molécula continua na lousa ao trocar de página (o seu Passo 1).</td></tr>
+  <tr><td><code>anguloLivre</code> e <code>crescer</code></td><td>Onde pôr o novo átomo</td><td>O zigue-zague de 120°, a ligação tripla em linha reta (180°) e o desvio de 30° em 30° quando o lugar já está ocupado.</td></tr>
+  <tr><td><code>mudar</code>, Desfazer e Refazer</td><td>A memória dos passos</td><td>Uma cópia antes de cada mudança, até 80 passos, com Ctrl+Z e Ctrl+Y no teclado.</td></tr>
+  <tr><td><code>GRUPOS</code></td><td>Peças prontas</td><td>15 botões (–OH, C═O, –CHO, –COOH, éster, éter, amina, amida, nitrila, nitro com as cargas, tiol, sulfeto, ácido sulfônico, metil e fenil) e cadeias prontas de 2 a 8 carbonos.</td></tr>
+  <tr><td><code>verificar</code> em <code>js/estrutura.js</code></td><td>A conferência</td><td>Erros (valência de H, C, N, O e S, cargas fora do nitro, tripla em lugar errado, pedaços separados) e avisos (sem carbono, duas OH no mesmo carbono, peróxido), sempre com a dica (o seu Passo 2).</td></tr>
+  <tr><td><code>DESAFIOS</code> e <code>conferir</code></td><td>Os desafios</td><td>8 desafios, de “Cadeia com seis carbonos” a “Encontrar e corrigir o erro”, e o desafio próprio de cada unidade de estudo (<code>#/construtor/u/…</code>) (o seu Passo 3).</td></tr>
+  <tr><td><code>arrumar2D</code>, <code>gerar3D</code> e <code>idcode</code> em <code>js/quim3d.js</code></td><td>Depois de certa</td><td>O botão que redesenha a molécula com ângulos bonitos, o 3D gerado pela OpenChemLib (Etapa 1), o nome IUPAC (Etapa 5) e o reconhecimento de que a molécula montada já está no acervo.</td></tr>
+  <tr><td>O construtor na aula ao vivo</td><td>A lousa compartilhada</td><td>O mesmo <code>montar</code>, sem cabeçalho nem desafios, dentro da sala ao vivo (Etapa 8).</td></tr>
+</tbody></table>
+<p>Para comparar com o seu: <a href="index.html#/construtor" target="_blank" rel="noopener">Abrir o Construtor ↗</a> · <a href="index.html#/molecula/acetona" target="_blank" rel="noopener">Acetona no acervo (a cetona mais simples) ↗</a></p>
+
+<h3 id="e4-erros">5. Deu errado? Os tropeços mais comuns</h3>
+<table class="pf-tab"><thead><tr><th>O que aparece</th><th>Causa provável</th><th>Como resolver</th></tr></thead><tbody>
+  <tr><td>A cadeia cresce em linha reta ou se dobra sobre si mesma</td><td>O novo átomo vai sempre na mesma direção.</td><td>Use o maior vão em volta do átomo e, nas pontas, os 120° longe do vizinho do vizinho.</td></tr>
+  <tr><td>Aparece “−1 H” ou um número estranho de H</td><td>A conta dos H não trata o átomo que passou da valência.</td><td>Use o máximo com zero e deixe a conferência apontar o erro.</td></tr>
+  <tr><td>O estudante não sabe qual átomo está errado</td><td>O erro não guarda os átomos culpados.</td><td>Guarde a lista de átomos em cada erro e pinte-os na lousa.</td></tr>
+  <tr><td>Uma estrutura impossível vence o desafio</td><td>Os critérios rodam sem conferir a valência.</td><td>Ponha a valência como primeiro critério e bloqueie os outros se ela falhar.</td></tr>
+  <tr><td>Uma resposta certa é recusada</td><td>O desafio compara com um desenho pronto (posições, ordem dos átomos).</td><td>Escreva critérios que perguntem pela estrutura (quantos C, qual função), não pela posição.</td></tr>
+  <tr><td>Desfazer volta “demais” ou “de menos”</td><td>A cópia foi guardada depois da mudança, ou guardada duas vezes.</td><td>Guarde uma única cópia, sempre antes de mudar, num só lugar (<code>mudar</code>).</td></tr>
+</tbody></table>
+
+<h3 id="e4-teste">6. Teste rápido</h3>
+<div class="pf-quiz"><p class="pf-q">1. Como o construtor sabe quantos H pôr num carbono?</p>
+  <ol class="pf-ops"><li>O estudante põe os H um a um.</li><li data-certa>Subtrai da valência (4) a soma das ordens das ligações do carbono.</li><li>Conta os vizinhos do carbono.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>A dupla vale 2 e a tripla vale 3; por isso contar vizinhos não basta.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">2. O estudante desenhou um carbono com 5 ligações. O que o construtor faz?</p>
+  <ol class="pf-ops"><li>Apaga a última ligação.</li><li>Não deixa desenhar.</li><li data-certa>Deixa desenhada, pinta o carbono de vermelho e explica o erro; a molécula não segue para 3D, nome ou desafios.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>Errar faz parte; aceitar o erro, não.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">3. Por que a cadeia cresce em zigue-zague?</p>
+  <ol class="pf-ops"><li data-certa>Porque, numa ponta, o novo átomo sai a 120°, longe do vizinho do vizinho.</li><li>Porque o programa sorteia a direção.</li><li>Porque o estudante sempre arrasta.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>É a mesma forma das fórmulas em linha dos livros (Etapa 3).</p></details></div>
+<div class="pf-quiz"><p class="pf-q">4. No desafio “Inserir uma cetona”, por que o butanal não passa?</p>
+  <ol class="pf-ops"><li>Porque tem 5 carbonos.</li><li data-certa>Porque a C═O está na ponta da cadeia: o carbono da carbonila tem só um vizinho carbono, e isso é aldeído.</li><li>Porque o desenho está em outra posição.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>O critério pergunta pela estrutura: C═O com dois carbonos vizinhos.</p></details></div>
+
+<h3 id="e4-check">7. Eu consigo…</h3>
+<p>Marque o que você já domina. Fica salvo neste aparelho e aparece na barrinha do mapa.</p>
+<ul class="pf-check" data-id="org-e4">
+  <li>Explicar que a molécula da lousa é uma lista de átomos e de ligações.</li>
+  <li>Explicar como o novo átomo encontra o seu lugar (maior vão e zigue-zague).</li>
+  <li>Calcular os H que faltam pela valência e pela soma das ordens das ligações.</li>
+  <li>Ler a conferência: o átomo culpado, o texto e a dica.</li>
+  <li>Explicar como o programa conta os pedaços de uma estrutura.</li>
+  <li>Escrever um critério de desafio como uma pergunta à estrutura.</li>
+  <li>Conduzir com uma turma a oficina “Construir, errar e corrigir” (item 8).</li>
+</ul>
+
+<h3 id="e4-formacao">8. Leve para a sua formação</h3>
+<p><b>Oficina “Construir, errar e corrigir”</b>, para professores da educação básica e licenciandos. Não exige saber programar.</p>
+<table class="pf-tab"><thead><tr><th>Tempo</th><th>Momento</th><th>O que os cursistas fazem</th></tr></thead><tbody>
+  <tr><td>0–15 min</td><td>Provocação</td><td>Com o kit de bolinhas e palitos, cada dupla monta “a molécula mais estranha que conseguir”. Depois, todos conferem: algum carbono ficou com 5 palitos?</td></tr>
+  <tr><td>15–40 min</td><td>O construtor</td><td>No <a href="index.html#/construtor" target="_blank" rel="noopener">Construtor</a>, montam etanol, eteno e etino e observam os H entrarem sozinhos. Depois, erram de propósito e leem a explicação.</td></tr>
+  <tr><td>40–65 min</td><td>Desafios</td><td>Fazem 4 dos 8 desafios do construtor e comparam as respostas: duas duplas montaram moléculas diferentes e as duas valeram?</td></tr>
+  <tr><td>65–90 min</td><td>Por dentro</td><td>Rodam o Passo 2 e o Passo 3 desta etapa e fazem os desafios 1 e 2 de cada um.</td></tr>
+  <tr><td>90–110 min</td><td>Criar um desafio</td><td>Em grupo, escrevem em português um desafio para a sua turma, com 2 ou 3 critérios (“tem…”, “a cadeia é…”), e testam com respostas certas e erradas.</td></tr>
+  <tr><td>110–120 min</td><td>Fechamento</td><td>Teste rápido e “Eu consigo…”, e a reflexão: <i>“O que muda na aula quando o erro é explicado na hora, em vez de proibido?”</i></td></tr>
+</tbody></table>
+<div class="pf-2">
+  <div class="pf-box"><b>🧑‍🏫 Dicas de mediação</b><ul>
+    <li>Peça que o estudante leia a dica em voz alta antes de corrigir.</li>
+    <li>Use o desafio “Encontrar e corrigir o erro” como diagnóstico no começo da aula.</li>
+    <li>Peça duas respostas diferentes para o mesmo desafio aberto (“monte um éster qualquer”).</li>
+    <li>Ligue o construtor ao kit físico: monte na mão e confira na tela, ou o contrário.</li></ul></div>
+  <div class="pf-box"><b>♿ Para incluir todo mundo</b><ul>
+    <li>O erro não depende só da cor: o átomo ganha um anel em volta, e o texto diz o que está errado.</li>
+    <li>Os botões têm nome para leitores de tela, e o resultado da conferência é anunciado.</li>
+    <li>No computador, Ctrl+Z e Ctrl+Y desfazem e refazem.</li>
+    <li>O kit de bolinhas e palitos permite contar as ligações pelo tato, com o mesmo raciocínio da tela.</li></ul></div>
+</div>
+<div class="pf-box" style="margin-top:10px"><b>📊 Como avaliar</b><p>Produto: o desafio criado pelo grupo aceita todas as respostas certas e recusa as erradas? Processo: os cursistas usaram a explicação do erro para corrigir, ou apagaram e recomeçaram? Reflexão: cada um escreve como usaria o construtor numa aula sobre funções orgânicas.</p></div>
+<div class="pf-alerta"><b>Segurança:</b> a oficina usa só tela e kits de modelos. Com bolinhas pequenas e crianças, cuide para que ninguém as ponha na boca; prefira massinha para os mais novos.</div>
+<div class="pf-fala">Quando o erro vira conversa, a valência deixa de ser regra decorada e passa a ser algo que o estudante verifica sozinho.</div>
+
+<h3 id="e4-glossario">9. Glossário da etapa</h3>
+<dl class="pf-glos">
+  <dt>Lousa</dt><dd>A área do construtor onde a molécula é montada.</dd>
+  <dt>Valência</dt><dd>Quantas ligações um átomo faz: C 4, N 3, O 2, H 1.</dd>
+  <dt>Ordem da ligação</dt><dd>1 para simples, 2 para dupla, 3 para tripla; é o que entra na soma da valência.</dd>
+  <dt>H implícito</dt><dd>Hidrogênio que o programa acrescenta sozinho para completar a valência.</dd>
+  <dt>Zigue-zague</dt><dd>A forma da cadeia desenhada com ângulos de 120°, como nas fórmulas em linha.</dd>
+  <dt>Pedaço</dt><dd>Grupo de átomos ligados entre si; uma molécula tem um pedaço só.</dd>
+  <dt>Critério</dt><dd>Uma pergunta de sim ou não feita à estrutura (“tem 6 carbonos?”).</dd>
+  <dt>Desfazer</dt><dd>Voltar ao passo anterior, usando a cópia guardada antes de cada mudança.</dd>
+  <dt>Erro e aviso</dt><dd>Erro impede a molécula de seguir (valência errada); aviso só chama a atenção (estrutura possível, mas incomum).</dd>
+</dl>
+<p style="color:var(--pf-mut);font-weight:700;margin-top:14px">Próxima etapa (em breve): <b>🏷️ Funções e nomes pelo código</b>. Como o programa reconhece as funções orgânicas e monta o nome IUPAC a partir da estrutura.</p>
