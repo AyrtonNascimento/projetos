@@ -3,8 +3,8 @@
    as fases reais e setas de matéria e energia. Usa o mesmo renderizador das miniaturas da Matéria e abre
    em tamanho grande com RA e RV. Modelos de partículas fora de escala. */
 import * as THREE from "three";
-import { malha, agua, copo, cuboGelo, fumaca, bolhas, std, fis, V, ciclo, entre } from "./materia3d.js?v=20261224d";
-import { ELEM, ligados } from "./moleculas3d.js?v=20261224d";
+import { malha, agua, copo, cuboGelo, fumaca, bolhas, std, fis, V, ciclo, entre } from "./materia3d.js?v=20261225w";
+import { ELEM, ligados } from "./moleculas3d.js?v=20261225w";
 
 const PI = Math.PI, rnd = (() => { let s = 11; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
 

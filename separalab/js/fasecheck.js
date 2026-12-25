@@ -1,10 +1,10 @@
 /* SeparaLab 360° · FaseCheck: identificação guiada de materiais, componentes, fases e processos
    Pontuação inicial de 100 pontos (seção 48), com pesos configuráveis pelo professor. */
-import { $, $$, esc, embaralhar, P, salvar, pontuar, registrar, marcarTodos, aviso, ehSuperior } from "./util.js?v=20261224d";
-import { SUBST, MAT } from "./materiais.js?v=20261224d";
-import { METODOS, PROPRIEDADES, nomeMetodo } from "./metodos.js?v=20261224d";
-import { nomeFases } from "./motor.js?v=20261224d";
-import { pesosDaTurma, avisoTurma, PESOS_PADRAO, ROTULOS_PESOS } from "./pesosturma.js?v=20261224d";
+import { $, $$, esc, embaralhar, P, salvar, pontuar, registrar, marcarTodos, aviso, ehSuperior } from "./util.js?v=20261225w";
+import { SUBST, MAT } from "./materiais.js?v=20261225w";
+import { METODOS, PROPRIEDADES, nomeMetodo } from "./metodos.js?v=20261225w";
+import { nomeFases } from "./motor.js?v=20261225w";
+import { pesosDaTurma, avisoTurma, PESOS_PADRAO, ROTULOS_PESOS } from "./pesosturma.js?v=20261225w";
 
 export { PESOS_PADRAO, ROTULOS_PESOS };
 /* vale o peso da turma (definido pelo professor) quando houver; senão, o pessoal */

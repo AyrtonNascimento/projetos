@@ -2,7 +2,7 @@
    Quando o estudante está numa turma com pesos, eles valem no lugar dos pesos pessoais
    (FaseCheck e as 12 etapas de cada processo). Sem turma ou sem login, valem os pesos da conta.
    A resposta fica guardada nesta aba por 10 minutos, para não chamar o servidor a cada página. */
-import { api, logado } from "./rede.js?v=20261224d";
+import { api, logado } from "./rede.js?v=20261225w";
 
 /* pesos padrão (100 pontos cada) e nomes dos critérios */
 export const PESOS_PADRAO = { materiais: 10, componentes: 15, nComp: 10, fases: 15, nFases: 10, classificacao: 10, propriedades: 10, processos: 10, justificativa: 10 };

@@ -1,7 +1,7 @@
 /* SeparaLab 360° · Destilação simples guiada (20 passos, 5 pontos cada).
    Montagem em 3D com as peças do LABQUIM; simulação térmica de água + NaCl com ebulioscopia. */
-import { $, $$, esc, fmt, embaralhar, pontuar, registrar, aviso, marcarTodos, ordenar, questao, t } from "./util.js?v=20261224d";
-import { montagem3D, nomeLab } from "./lab3d.js?v=20261224d";
+import { $, $$, esc, fmt, embaralhar, pontuar, registrar, aviso, marcarTodos, ordenar, questao, t } from "./util.js?v=20261225w";
+import { montagem3D, nomeLab } from "./lab3d.js?v=20261225w";
 
 /* ---------- montagem: posições calculadas pelo tamanho real de cada peça (m) ---------- */
 const ANG = 65 * Math.PI / 180;   // condensador a 65° da vertical (descendo para o coletor)

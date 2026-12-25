@@ -525,3 +525,13 @@ html.calmo .fq-sp i,:root.a11y-movimento .fq-sp i{ animation:none !important }
 .pr-dupla{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.25fr); gap:1.2rem; align-items:start }
 .pr-cena .chips{ margin:.2rem 0 .5rem } .pr-cena .c3d-passos{ max-height:10rem; overflow:auto }
 @media (max-width:820px){ .pr-dupla{ grid-template-columns:1fr } }
+
+/* tela cheia da simulação do processo (botão ⛶ Tela cheia) */
+.c3d.c3d-cheia{ position:fixed; inset:0; z-index:9000; margin:0; overflow:auto; background:var(--fundo); color:var(--texto); padding:.6rem .8rem calc(.6rem + env(safe-area-inset-bottom)); box-sizing:border-box }
+.c3d.c3d-cheia .c3d-palco{ height:calc(100vh - 9.5rem) !important; height:calc(100dvh - 9.5rem) !important; min-height:260px }
+.c3d.c3d-cheia .c3d-ocorre{ font-size:1.02rem; max-width:60rem; margin:0 auto }
+.c3d.c3d-cheia .c3d-leg{ font-size:1rem }
+.c3d-gire{ display:none } @media (orientation:portrait) and (max-width:600px){ .c3d.c3d-cheia .c3d-gire{ display:block; width:100% } .c3d.c3d-cheia .c3d-topo .dica:not(.c3d-gire){ display:none } }
+.c3d.c3d-cheia .c3d-ctl{ padding-left:3.9rem }   /* o botão redondo de acessibilidade fica no canto de baixo */
+@media (max-width:600px){ .c3d.c3d-cheia{ padding:.4rem .4rem calc(.4rem + env(safe-area-inset-bottom)) } .c3d.c3d-cheia .c3d-palco{ height:calc(100dvh - 11.5rem) !important } .c3d.c3d-cheia .c3d-ocorre{ font-size:.8rem } }
+html.c3d-trava, html.c3d-trava body{ overflow:hidden }

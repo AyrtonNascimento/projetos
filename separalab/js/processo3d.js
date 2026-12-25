@@ -2,9 +2,9 @@
    A cena (cenas3d.js) usa os modelos do LABQUIM; na RA e na RV ela entra como uma peça a mais do acervo,
    registrada só enquanto o estudante está na página. */
 import * as THREE from "three";
-import { esc, ler, reduzMov } from "./util.js?v=20261224d";
-import { carregarLab, gravador } from "./bequer3d.js?v=20261224d";
-import { kit, CENA_DE } from "./cenas3d.js?v=20261224d";
+import { esc, ler, reduzMov } from "./util.js?v=20261225w";
+import { carregarLab, gravador } from "./bequer3d.js?v=20261225w";
+import { kit, CENA_DE } from "./cenas3d.js?v=20261225w";
 
 const MOD = new URL("../../vidrariasequipamentos/", import.meta.url).href, V = "?v=20261220a";
 let rv = null; const carregarRV = () => rv || (rv = import(MOD + "js/rarv.js" + V));
@@ -170,12 +170,12 @@ function instanciar(L, id, X, EMB = {}){
 export async function cena3D(el, id, { altura = 420, aoPasso } = {}){
   if (!CENA_DE[id]) { el.innerHTML = ""; return null; }
   el.innerHTML = `<p class="dica">Carregando a simulação 3D…</p>`;
-  const [L, dest, mix] = await Promise.all([carregarLab(), id.startsWith("destilacao") ? import("./destilacao.js?v=20261224d") : Promise.resolve({}), import("./mix3d.js?v=20261224d").catch(() => ({}))]).catch(() => [null]);
+  const [L, dest, mix] = await Promise.all([carregarLab(), id.startsWith("destilacao") ? import("./destilacao.js?v=20261225w") : Promise.resolve({}), import("./mix3d.js?v=20261225w").catch(() => ({}))]).catch(() => [null]);
   if (!L || !L.suporta3D()) { el.innerHTML = `<p class="nota">Este aparelho não exibe 3D (WebGL). Os passos do processo aparecem em texto logo abaixo.</p>`; return null; }
   const X = { PLANO: dest.PLANO }, EMB = (mix && mix.EMBALAGENS) || {};
   let I = instanciar(L, id, X, EMB); const { cena } = I, N = cena.passos.length;
   el.innerHTML = `<div class="c3d">
-    <div class="c3d-topo"><b>🎬 ${esc(cena.titulo)}</b><span class="dica">simulação 3D com as vidrarias do LABQUIM em tamanho real</span></div>
+    <div class="c3d-topo"><b>🎬 ${esc(cena.titulo)}</b><span class="dica">simulação 3D com as vidrarias do LABQUIM em tamanho real</span><span class="dica c3d-gire">📱↻ Gire o celular para a cena ficar maior.</span></div>
     <div class="b3d-palco c3d-palco" style="height:${altura}px"><div class="c3d-leg" aria-hidden="true"></div><div class="c3d-ocorre" aria-hidden="true"></div></div>
     <div class="c3d-barra" role="progressbar" aria-label="Progresso da simulação" aria-valuemin="0" aria-valuemax="${N}"><i></i></div>
     <div class="linha c3d-ctl">
@@ -183,6 +183,7 @@ export async function cena3D(el, id, { altura = 420, aoPasso } = {}){
       <button type="button" class="bt pri" data-a="play">▶ Ver o processo</button>
       <button type="button" class="bt mini" data-a="prox" aria-label="Próximo passo">⏭</button>
       <button type="button" class="bt mini" data-a="re">↺ Recomeçar</button>
+      <button type="button" class="bt mini" data-a="cheia" aria-pressed="false">⛶ Tela cheia</button>
       <button type="button" class="bt mini" data-a="voz" aria-pressed="false">🔊 Narrar</button>
       <button type="button" class="bt mini" data-a="info" aria-pressed="true">ℹ️ Explicação na cena</button>
       <button type="button" class="bt mini" data-a="foto">📷 Foto</button>
@@ -204,7 +205,10 @@ export async function cena3D(el, id, { altura = 420, aoPasso } = {}){
   if (box.isEmpty()) box.setFromObject(I.K.g);
   const t3 = box.getSize(new THREE.Vector3()), cx = box.getCenter(new THREE.Vector3());
   I.K.g.userData.tamanho = { x: t3.x, y: t3.y, z: t3.z, max: Math.max(t3.x, t3.y, t3.z) };
-  visor.mostrar("sl-cena", I.K.g); visor.controles.target.set(cx.x, cx.y, cx.z); visor.camera.position.x += cx.x; visor.camera.position.z += cx.z; visor.controles.update();
+  const centrar = () => { visor.controles.target.set(cx.x, cx.y, cx.z); visor.camera.position.x += cx.x; visor.camera.position.z += cx.z; visor.controles.update(); };
+  visor.mostrar("sl-cena", I.K.g); centrar();
+  // ao entrar ou sair da tela cheia o formato da área muda (no celular em pé fica alta): enquadra a cena de novo
+  const reenquadrar = () => requestAnimationFrame(() => requestAnimationFrame(() => { visor.redimensionar(); visor.enquadrar(); centrar(); }));
   const ini = cena.inicio || INICIO[id] || DEST_INICIO[id] || ""; let info = true;
   let s = 0, k = 0, play = false, voz = false, hora = 0, ult = performance.now(), espera = 0;
   const mostrar = () => {
@@ -243,8 +247,29 @@ export async function cena3D(el, id, { altura = 420, aoPasso } = {}){
     if (a === "info") { info = !info; b.setAttribute("aria-pressed", String(info)); $q(".c3d-ocorre").hidden = !info; }
     if (a === "foto") grav.foto();
     if (a === "grav") { const on = grav.gravar(); b.textContent = on ? "⏹ Parar e salvar o vídeo" : "⏺ Gravar vídeo"; b.classList.toggle("pri", on); if (on && !play) { ir(0); play = true; $q("[data-a=play]").textContent = "⏸ Pausar"; } }
+    if (a === "cheia") alternarCheia();
     if (["ra", "caixa", "tela", "xr"].includes(a)) abrirRV(a);
   });
+  /* tela cheia: a cena, os controles e a explicação ocupam a tela toda.
+     Sem a API de tela cheia (iPhone), a mesma área cobre a página. Esc ou o botão saem. */
+  const caixa = $q(".c3d"), bCheia = $q("[data-a=cheia]");
+  const nativa = () => document.fullscreenElement === caixa || document.webkitFullscreenElement === caixa;
+  const marcarCheia = on => {
+    caixa.classList.toggle("c3d-cheia", on); document.documentElement.classList.toggle("c3d-trava", on && !nativa());
+    bCheia.textContent = on ? "✕ Sair da tela cheia" : "⛶ Tela cheia"; bCheia.setAttribute("aria-pressed", String(on));
+    reenquadrar();
+  };
+  const naCheia = () => caixa.classList.contains("c3d-cheia");
+  function alternarCheia(){
+    if (naCheia()) { if (nativa()) (document.exitFullscreen || document.webkitExitFullscreen).call(document); else marcarCheia(false); bCheia.focus(); return; }
+    const pedir = caixa.requestFullscreen || caixa.webkitRequestFullscreen;
+    if (pedir) { const r = pedir.call(caixa); marcarCheia(true); if (r && r.catch) r.catch(() => marcarCheia(true)); }
+    else marcarCheia(true);
+  }
+  const aoMudar = () => { if (!nativa() && naCheia() && !document.documentElement.classList.contains("c3d-trava")) marcarCheia(false); else if (nativa()) marcarCheia(true); };
+  document.addEventListener("fullscreenchange", aoMudar); document.addEventListener("webkitfullscreenchange", aoMudar);
+  const teclaCheia = e => { if (e.key === "Escape" && naCheia() && !nativa()) { marcarCheia(false); bCheia.focus(); } };
+  document.addEventListener("keydown", teclaCheia);
   /* RA e RV: a cena vira uma peça do acervo (temporária), com a animação rodando por conta própria */
   const ID = "sl-cena-" + id; let anima = 0;
   const registrar = () => {
@@ -265,5 +290,6 @@ export async function cena3D(el, id, { altura = 420, aoPasso } = {}){
   ir(0); parar(); $q("[data-a=play]").textContent = "▶ Ver o processo";
   /* aula ao vivo: quem conduz muda a etapa e a turma acompanha (a etapa é tocada até o fim, sem pular para a próxima) */
   const irPara = n => { if (n === s) return; play = false; ir(n); parar(); if (!reduzMov()) { const t0 = performance.now(), dur = cena.passos[s][2] * 1000, alvo = s; const passo = () => { if (s !== alvo || play) return; k = Math.min(1, (performance.now() - t0) / dur); I.aplicar(s, k); barra(); if (k < 1) requestAnimationFrame(passo); }; requestAnimationFrame(passo); } else ir(n, 1); };
-  return { total: N, passo: () => s, irPara, parar(){ io.disconnect(); clearInterval(anima); desregistrar(); if ("speechSynthesis" in window && voz) speechSynthesis.cancel(); visor.destruir(); } };
+  return { total: N, passo: () => s, irPara, parar(){ if (naCheia()) { if (nativa()) (document.exitFullscreen || document.webkitExitFullscreen).call(document); marcarCheia(false); }
+    document.removeEventListener("fullscreenchange", aoMudar); document.removeEventListener("webkitfullscreenchange", aoMudar); document.removeEventListener("keydown", teclaCheia); io.disconnect(); clearInterval(anima); desregistrar(); if ("speechSynthesis" in window && voz) speechSynthesis.cancel(); visor.destruir(); } };
 }

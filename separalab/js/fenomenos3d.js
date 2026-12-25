@@ -4,8 +4,8 @@
    substâncias continuam as mesmas (físico) ou se surgem substâncias novas (químico).
    Esquemas de partículas simplificados: mostram quais substâncias existem antes e depois, não quantas. */
 import * as THREE from "three";
-import { kit } from "./cenas3d.js?v=20261224d";
-import { malha, agua, copo, bolhas, fumaca, std, fis, ciclo, entre, prego } from "./materia3d.js?v=20261224d";
+import { kit } from "./cenas3d.js?v=20261225w";
+import { malha, agua, copo, bolhas, fumaca, std, fis, ciclo, entre, prego } from "./materia3d.js?v=20261225w";
 
 const PI = Math.PI, V = (x, y, z) => new THREE.Vector3(x, y, z), lerp = (a, b, k) => a + (b - a) * k;
 let semente = 7; const rnd = () => (semente = (semente * 16807) % 2147483647) / 2147483647;
