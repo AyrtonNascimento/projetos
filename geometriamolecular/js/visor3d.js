@@ -8,7 +8,7 @@
 import * as THREE from "three";
 import { OrbitControls } from "../vendor/three/addons/controls/OrbitControls.js";
 import { corElemento, raioCov, EL } from "./quimica.js";
-import { v, perpendicular, angulosRepresentativos, simuladorRepulsao } from "./vsepr.js";
+import { v, perpendicular, angulosRepresentativos, simuladorRepulsao, sementeVSEPR } from "./vsepr.js";
 import { num, semMovimento } from "./util.js";
 
 export const OPCOES_PADRAO = {
@@ -482,7 +482,7 @@ export class Visor {
     const viz = vizinhos(this.mol, c);
     const pares = (this.mol.pares_isolados || []).filter(p => p.atomo === c);
     const tipos = [...viz.map(() => "L"), ...pares.map(() => "E")];
-    const sim = simuladorRepulsao(tipos, semente || (1 + Math.floor(Math.random() * 9999)));
+    const sim = simuladorRepulsao(tipos, semente || sementeVSEPR(tipos));   // partida ao acaso que termina no arranjo do VSEPR
     const L = viz.length ? viz.reduce((s, k) => s + v.len(v.sub(this.mol.atomos[k].pos, C)), 0) / viz.length : 1.4;
     const g = new THREE.Group();
     const centro = new THREE.Mesh(new THREE.SphereGeometry(raioVisual(this.mol.atomos[c].el, "bolas"), 32, 20), mat(corElemento(this.mol.atomos[c].el)));

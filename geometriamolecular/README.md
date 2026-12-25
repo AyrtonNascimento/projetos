@@ -43,7 +43,7 @@ Os dados científicos ficam separados da interface, em `dados/`:
 
 ```bash
 node scripts/gerar-dados.mjs   # gera os JSON
-node scripts/testar.mjs        # 3.005 verificações
+node scripts/testar.mjs        # 3.009 verificações
 ```
 
 Os testes conferem a forma de cada fórmula AXE com o livro, a diferença entre geometria eletrônica e molecular, os pares isolados no 3D, os ângulos medidos nas coordenadas, a polaridade, as cargas formais, as regras do construtor, o banco de questões e o gerador de questões.

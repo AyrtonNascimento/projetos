@@ -1,0 +1,343 @@
+<!-- GeoMol Quest · Caderno do Professor · Etapa 1. Aberto pela aba "🎓 Professor" do editar.html (professor-aba.js). -->
+<h2>📐 Etapa 1 · O motor VSEPR: da fórmula AXE à forma</h2>
+<p style="font-weight:700;color:var(--pf-mut)">Como o GeoMol transforma "quantos átomos e quantos pares isolados há em volta do átomo central" na geometria da molécula, por que os pares isolados fecham os ângulos e por que, na bipirâmide, eles vão para o equador. É o coração do GeoMol: todo o resto (o 3D, o construtor, a Arena, a RA) usa este motor.</p>
+<nav class="pf-sum" aria-label="Partes desta etapa"></nav>
+
+<h3 id="e1-abertura">1. Para começar</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>🎯 Ao final você vai saber</b><ul>
+    <li>explicar a notação <b>AX<sub>n</sub>E<sub>m</sub></b> e as regiões de elétrons;</li>
+    <li>distinguir <b>geometria eletrônica</b> de <b>forma molecular</b>;</li>
+    <li>explicar a <b>repulsão</b> que fecha os ângulos, e os limites desse modelo;</li>
+    <li>explicar, pelas <b>repulsões a 90°</b>, onde ficam os pares isolados.</li></ul></div>
+  <div class="pf-box"><b>⏱️ Tempo</b><p>Uns <b>50 minutos</b> para estudar sozinho.</p><p>Na formação, use o roteiro de <b>2 horas</b> do item 8.</p></div>
+  <div class="pf-box"><b>🧰 Você vai precisar</b><ul>
+    <li>um navegador atualizado (celular ou computador);</li>
+    <li>saber desenhar estruturas de Lewis simples;</li>
+    <li>para a oficina: bexigas (balões) e barbante, ou massinha e palitos.</li></ul></div>
+</div>
+<div class="pf-alerta"><b>Como usar este caderno.</b> Cada etapa tem uma ideia central, três exemplos para rodar e mexer (o código é o do próprio GeoMol, simplificado), uma tabela de onde aquilo está no GeoMol, os tropeços mais comuns, um teste rápido e um roteiro de oficina. Não é preciso saber programar: leia, toque em <b>▶ Rodar</b>, mude um número e rode de novo. A teoria segue Atkins &amp; Jones, <i>Princípios de Química</i>, cap. 3.</div>
+
+<h3 id="e1-ideia">2. A ideia central: contar regiões e olhar só os átomos</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>🔢 Contar as regiões</b><p>Em volta do átomo central (A), conta-se cada <b>átomo ligado</b> (X), qualquer que seja a ligação (simples, dupla ou tripla conta 1), e cada <b>par isolado</b> (E). Um elétron sozinho, como no NO<sub>2</sub>, também conta como uma região. A soma dá o número de regiões, de 2 a 7.</p></div>
+  <div class="pf-box"><b>🎈 O arranjo das regiões</b><p>As regiões se repelem e ficam o mais longe possível umas das outras: 2 em linha, 3 num triângulo, 4 num tetraedro, 5 numa bipirâmide trigonal, 6 num octaedro, 7 numa bipirâmide pentagonal. Esse arranjo é a <b>geometria eletrônica</b>.</p></div>
+  <div class="pf-box"><b>👀 O nome vem dos átomos</b><p>A <b>forma molecular</b> olha só os átomos, porque os pares isolados não aparecem num experimento de estrutura. CH<sub>4</sub>, NH<sub>3</sub> e H<sub>2</sub>O têm 4 regiões (geometria eletrônica tetraédrica), mas formas diferentes: tetraédrica, piramidal trigonal e angular.</p></div>
+</div>
+<figure class="pf-fig">
+  <svg viewBox="0 0 760 250" role="img" aria-label="Três moléculas com 4 regiões de elétrons: CH4 com 4 átomos e forma tetraédrica, ângulo 109,5 graus; NH3 com 3 átomos e 1 par isolado, forma piramidal trigonal, 107 graus; H2O com 2 átomos e 2 pares isolados, forma angular, 104,5 graus. Os pares isolados fecham o ângulo.">
+    <text x="20" y="24" font-size="14" font-weight="900" fill="#14213D">Mesma geometria eletrônica (4 regiões), formas diferentes</text>
+    <g font-size="12" font-weight="800" text-anchor="middle">
+      <g transform="translate(130 120)"><line x1="0" y1="0" x2="0" y2="-55" stroke="#9aa6c2" stroke-width="4"/><line x1="0" y1="0" x2="-50" y2="25" stroke="#9aa6c2" stroke-width="4"/><line x1="0" y1="0" x2="50" y2="25" stroke="#9aa6c2" stroke-width="4"/><line x1="0" y1="0" x2="12" y2="40" stroke="#9aa6c2" stroke-width="4"/>
+        <circle r="14" fill="#1b2126"/><circle cy="-55" r="9" fill="#cfd8dc"/><circle cx="-50" cy="25" r="9" fill="#cfd8dc"/><circle cx="50" cy="25" r="9" fill="#cfd8dc"/><circle cx="12" cy="40" r="9" fill="#cfd8dc"/>
+        <text y="80" fill="#14213D">CH₄ · AX₄</text><text y="98" fill="#0b6b4f">tetraédrica · 109,5°</text></g>
+      <g transform="translate(380 120)"><ellipse cx="0" cy="-48" rx="16" ry="24" fill="#ffd23f" opacity=".8"/><line x1="0" y1="0" x2="-50" y2="25" stroke="#9aa6c2" stroke-width="4"/><line x1="0" y1="0" x2="50" y2="25" stroke="#9aa6c2" stroke-width="4"/><line x1="0" y1="0" x2="12" y2="40" stroke="#9aa6c2" stroke-width="4"/>
+        <circle r="14" fill="#3050f8"/><circle cx="-50" cy="25" r="9" fill="#cfd8dc"/><circle cx="50" cy="25" r="9" fill="#cfd8dc"/><circle cx="12" cy="40" r="9" fill="#cfd8dc"/>
+        <text y="80" fill="#14213D">NH₃ · AX₃E</text><text y="98" fill="#0b6b4f">piramidal trigonal · 107°</text></g>
+      <g transform="translate(630 120)"><ellipse cx="-22" cy="-44" rx="15" ry="23" fill="#ffd23f" opacity=".8" transform="rotate(-25 -22 -44)"/><ellipse cx="22" cy="-44" rx="15" ry="23" fill="#ffd23f" opacity=".8" transform="rotate(25 22 -44)"/><line x1="0" y1="0" x2="-45" y2="32" stroke="#9aa6c2" stroke-width="4"/><line x1="0" y1="0" x2="45" y2="32" stroke="#9aa6c2" stroke-width="4"/>
+        <circle r="14" fill="#c2312b"/><circle cx="-45" cy="32" r="9" fill="#cfd8dc"/><circle cx="45" cy="32" r="9" fill="#cfd8dc"/>
+        <text y="80" fill="#14213D">H₂O · AX₂E₂</text><text y="98" fill="#0b6b4f">angular · 104,5°</text></g>
+    </g>
+    <g class="sobe"><text x="380" y="243" text-anchor="middle" font-size="13" font-weight="800" fill="#5f6b7a">🟡 par isolado: ocupa mais espaço e fecha o ângulo entre os átomos</text></g>
+  </svg>
+  <figcaption>Figura 1. Os ângulos experimentais são os que o GeoMol mostra no laboratório, com a fonte (Atkins &amp; Jones). O par isolado não é um átomo: aparece como um lóbulo amarelo.</figcaption>
+</figure>
+<div class="pf-fala">O modelo cabe numa frase: <i>as regiões de elétrons se afastam o máximo possível, e os pares isolados empurram mais</i>. Tudo o que o GeoMol mostra sai dessa frase, transformada em tabela e em geometria.</div>
+
+<h3 id="e1-mao">3. Mão na massa</h3>
+<p>Para cada exemplo: <b>leia</b>, toque em <b>▶ Rodar</b>, <b>mude algo</b> e rode de novo. Se quebrar, use "Voltar ao código original".</p>
+
+<div class="pf-passo">
+  <h4><span>1</span>Da fórmula AXE ao nome da forma</h4>
+  <p>A função <code>classificar</code> é a mesma de <code>js/vsepr.js</code>. Ela soma as regiões (<code>D = n + E</code>), recusa o que o modelo não cobre e consulta duas tabelas: a geometria eletrônica pelo número de regiões e a forma molecular pela chave "n,E". A lista "No GeoMol" é tirada dos dados das 39 moléculas e íons do projeto.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: escolha quantos átomos (X) e quantos pares isolados (E) há em volta do átomo central ---
+document.body.style.cssText = "margin:0;padding:8px 10px;font:600 13px/1.45 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+const ctl = document.createElement("div"), saida = document.createElement("div");
+document.body.append(ctl, saida);
+
+// === o motor: as mesmas tabelas de js/vsepr.js (Atkins &amp; Jones, cap. 3) ===
+const GEO_ELETRONICA = { 2: "Linear", 3: "Trigonal plana", 4: "Tetraédrica", 5: "Bipiramidal trigonal", 6: "Octaédrica", 7: "Bipiramidal pentagonal" };
+const FORMAS = {              // chave "n,E" → nome da forma (só a posição dos ÁTOMOS dá o nome) e ângulos
+  "2,0": ["Linear", "180°"], "3,0": ["Trigonal plana", "120°"], "2,1": ["Angular", "&lt; 120°"],
+  "4,0": ["Tetraédrica", "109,5°"], "3,1": ["Piramidal trigonal", "&lt; 109,5°"], "2,2": ["Angular", "&lt; 109,5°"],
+  "5,0": ["Bipiramidal trigonal", "90°, 120° e 180°"], "4,1": ["Gangorra", "&lt; 90°, &lt; 120° e &lt; 180°"],
+  "3,2": ["Em T", "&lt; 90° e &lt; 180°"], "2,3": ["Linear", "180°"],
+  "6,0": ["Octaédrica", "90° e 180°"], "5,1": ["Piramidal quadrada", "&lt; 90°"], "4,2": ["Quadrado planar", "90° e 180°"],
+  "3,3": ["Em T (sem exemplo conhecido)", "&lt; 90°"], "2,4": ["Linear (sem exemplo conhecido)", "180°"],
+  "7,0": ["Bipiramidal pentagonal", "72°, 90° e 180°"], "6,1": ["Piramidal pentagonal", "≈ 72° e ≈ 90°"], "5,2": ["Pentagonal plana", "72°"] };
+const sub = k =&gt; String(k).split("").map(d =&gt; "₀₁₂₃₄₅₆₇₈₉"[+d]).join("");
+const axe = (n, E) =&gt; "AX" + (n &gt; 1 ? sub(n) : "") + (E &gt; 0 ? "E" + (E &gt; 1 ? sub(E) : "") : "");
+
+function classificar(n, E) {
+  const D = n + E;                                   // regiões de elétrons em volta do átomo central
+  if (n &lt; 1) return { ok: false, motivo: "Sem átomos ligados não há forma molecular." };
+  if (n === 1 &amp;&amp; E === 0) return { ok: true, D: 1, axe: "AX", eletronica: "—", molecular: "Linear (diatômica)", angulos: "não há ângulo: são só dois átomos" };
+  if (D &gt; 7) return { ok: false, motivo: "Mais de 7 regiões: fora do alcance do modelo VSEPR." };
+  const f = FORMAS[n + "," + E];
+  if (!f) return { ok: false, motivo: "Combinação não prevista pelo modelo." };
+  return { ok: true, D, axe: axe(n, E), eletronica: GEO_ELETRONICA[D], molecular: f[0], angulos: f[1] };
+}
+// as moléculas do GeoMol com um só átomo central, agrupadas por "n,E" (tiradas de dados/moleculas.json)
+const EXEMPLOS = {"2,0":["CO₂","BeCl₂","N₂O"],"2,2":["H₂O","ClO₂⁻"],"3,1":["NH₃","SO₃²⁻","NF₃"],"4,0":["CH₄","CCl₄","CHCl₃","CH₃Cl"],"3,0":["BF₃","SO₃","NO₃⁻","CO₃²⁻","CH₂O","COCl₂"],"5,0":["PF₅","PCl₅","AsF₅"],"6,0":["SF₆"],"4,1":["SF₄","IF₄⁺"],"4,2":["XeF₄"],"3,2":["ClF₃","IF₃"],"2,1":["SO₂","NO₂⁻","O₃","NO₂ (1 elétron sozinho)"],"2,3":["I₃⁻","XeF₂"],"5,1":["IF₅"],"7,0":["IF₇"]};
+
+let n = 3, E = 1;
+function mostrar() {
+  ctl.innerHTML = "Átomos ligados (X): " + [1, 2, 3, 4, 5, 6, 7].map(k =&gt; `&lt;button data-n="${k}" ${k === n ? 'style="background:#0b6b4f;color:#fff"' : ""}&gt;${k}&lt;/button&gt;`).join("") +
+    "&lt;br&gt;Pares isolados (E): " + [0, 1, 2, 3, 4].map(k =&gt; `&lt;button data-e="${k}" ${k === E ? 'style="background:#b7791f;color:#fff"' : ""}&gt;${k}&lt;/button&gt;`).join("");
+  const r = classificar(n, E), ex = EXEMPLOS[n + "," + E];
+  saida.innerHTML = r.ok ? `&lt;p style="margin:8px 0 4px;font-size:18px"&gt;&lt;b&gt;${r.axe}&lt;/b&gt; · ${r.D} regiões&lt;/p&gt;
+    &lt;p style="margin:2px 0"&gt;Geometria eletrônica (todas as regiões): &lt;b&gt;${r.eletronica}&lt;/b&gt;&lt;/p&gt;
+    &lt;p style="margin:2px 0"&gt;Forma molecular (só os átomos): &lt;b style="color:#0b6b4f"&gt;${r.molecular}&lt;/b&gt;&lt;/p&gt;
+    &lt;p style="margin:2px 0"&gt;Ângulos: ${r.angulos}&lt;/p&gt;
+    &lt;p style="margin:6px 0 0;color:#5f6b7a"&gt;No GeoMol: ${ex ? ex.join(", ") : "nenhuma molécula deste tipo"}&lt;/p&gt;`
+    : `&lt;p style="margin:8px 0;color:#c2312b"&gt;❌ ${r.motivo}&lt;/p&gt;`;
+  ctl.querySelectorAll("[data-n]").forEach(b =&gt; b.onclick = () =&gt; { n = +b.dataset.n; mostrar(); });
+  ctl.querySelectorAll("[data-e]").forEach(b =&gt; b.onclick = () =&gt; { E = +b.dataset.e; mostrar(); });
+}
+mostrar();
+</pre></div>
+  <p><b>👀 O que observar:</b> X = 3 e E = 1 dá AX<sub>3</sub>E, piramidal trigonal (NH<sub>3</sub>). Troque E para 0 e para 2 com o mesmo total de 4 regiões: a geometria eletrônica não muda, mas a forma sim. Tente X = 2 e E = 3: são 5 regiões e a forma é <b>linear</b> (XeF<sub>2</sub>, I<sub>3</sub><sup>−</sup>). Com X = 4 e E = 4, o motor recusa.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Por que AX<sub>2</sub> e AX<sub>2</sub>E<sub>3</sub> têm a mesma forma, mas geometrias eletrônicas diferentes?</li>
+      <li>O NO<sub>2</sub> aparece em AX<sub>2</sub>E. Por quê, se ele não tem par isolado no nitrogênio?</li>
+      <li>Escolha X = 2 e E = 4. O que a tabela diz, e o que isso significa?</li>
+      <li>Por que o motor recusa mais de 7 regiões?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Nos dois, os dois átomos ficam em lados opostos (180°). No AX<sub>2</sub> são só 2 regiões em linha; no AX<sub>2</sub>E<sub>3</sub> são 5, numa bipirâmide, com os 3 pares no equador e os 2 átomos nos polos. (2) Porque um elétron sozinho também ocupa uma região. (3) "Linear (sem exemplo conhecido)": o modelo prevê a forma, mas nenhuma molécula real com 2 átomos e 4 pares no átomo central é conhecida (Fig. 3.7). (4) Porque o modelo VSEPR do livro vai até 7 regiões; além disso, ele não é uma boa descrição.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>2</span>A repulsão que fecha os ângulos, e os vales do modelo</h4>
+  <p>É o motor do botão <b>🌀 Animar repulsão</b> do laboratório. Cada região vira um ponto numa esfera; todos se empurram, os pares isolados mais forte (par–par 1,9, par–átomo 1,4, átomo–átomo 1,0), e os pontos só deslizam sobre a esfera até pararem. Esse modelo simples mostra a <b>tendência</b>, mas tem mais de um "vale": partindo do acaso, ele às vezes para num arranjo que o VSEPR não prevê. Por isso o GeoMol testa partidas sem mostrar e anima uma que termina no arranjo certo (a função <code>sementeVSEPR</code>).</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: regiões de elétrons numa esfera que se empurram até parar ---
+document.body.style.cssText = "margin:0;padding:8px 10px;font:600 13px/1.45 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+const ctl = document.createElement("div"), tela = document.createElement("canvas"), info = document.createElement("p");
+tela.width = 300; tela.height = 170; tela.style.cssText = "display:block;max-width:100%;background:#14213d;border-radius:10px;margin:6px 0";
+info.style.margin = "0"; document.body.append(ctl, tela, info);
+const MOLS = { "CH₄": "LLLL", "NH₃": "LLLE", "H₂O": "LLEE", "XeF₂": "LLEEE", "XeF₄": "LLLLEE" };
+ctl.innerHTML = Object.keys(MOLS).map(m =&gt; `&lt;button data-m="${m}"&gt;${m}&lt;/button&gt;`).join("") +
+  `&lt;br&gt;&lt;label&gt;&lt;input type="checkbox" id="conf" checked&gt; partida conferida (como o GeoMol)&lt;/label&gt; &lt;button id="de"&gt;🎲 De novo&lt;/button&gt;`;
+
+// === o simulador: o mesmo de simuladorRepulsao em js/vsepr.js ===
+const v = { sub: (a, b) =&gt; a.map((x, i) =&gt; x - b[i]), add: (a, b) =&gt; a.map((x, i) =&gt; x + b[i]), mul: (a, k) =&gt; a.map(x =&gt; x * k),
+  dot: (a, b) =&gt; a[0] * b[0] + a[1] * b[1] + a[2] * b[2], len: a =&gt; Math.hypot(...a), norm: a =&gt; { const l = Math.hypot(...a) || 1; return a.map(x =&gt; x / l); },
+  ang: (a, b) =&gt; Math.acos(Math.max(-1, Math.min(1, a[0] * b[0] + a[1] * b[1] + a[2] * b[2]))) * 180 / Math.PI };
+const peso = (a, b) =&gt; a === "E" &amp;&amp; b === "E" ? 1.9 : (a === "E" || b === "E") ? 1.4 : 1.0;  // par isolado empurra mais
+function simulador(tipos, semente) {
+  let x = semente; const rnd = () =&gt; (x = (x * 16807) % 2147483647) / 2147483647;
+  const P = tipos.map(() =&gt; v.norm([rnd() * 2 - 1, rnd() * 2 - 1, rnd() * 2 - 1]));   // começa ao acaso
+  return { P, passo() {
+    const F = P.map(() =&gt; [0, 0, 0]);
+    for (let i = 0; i &lt; P.length; i++) for (let j = 0; j &lt; P.length; j++) if (i !== j) {
+      const d = v.sub(P[i], P[j]), r = Math.max(v.len(d), 0.05); F[i] = v.add(F[i], v.mul(d, peso(tipos[i], tipos[j]) / r ** 3)); }
+    for (let i = 0; i &lt; P.length; i++) { const t = v.sub(F[i], v.mul(P[i], v.dot(F[i], P[i]))); P[i] = v.norm(v.add(P[i], v.mul(t, 0.03))); }  // só desliza sobre a esfera
+  } };
+}
+// o maior ângulo entre átomos: o teste do "vale certo" (180° no XeF₂ e no XeF₄)
+const angLig = (S, tipos) =&gt; { const L = S.P.filter((_, i) =&gt; tipos[i] === "L"); let a = []; L.forEach((p, i) =&gt; L.slice(i + 1).forEach(q =&gt; a.push(v.ang(p, q)))); return a; };
+function sementeConferida(tipos) {          // simplificação de sementeVSEPR: testa partidas sem mostrar
+  const certo = { LLEEE: a =&gt; Math.max(...a) &gt; 178, LLLLEE: a =&gt; Math.min(...a) &gt; 88 }[tipos] || (() =&gt; true);
+  for (let t = 0; t &lt; 200; t++) { const s = 1 + Math.floor(Math.random() * 1e6), S = simulador(tipos.split(""), s);
+    for (let k = 0; k &lt; 3000; k++) S.passo(); if (certo(angLig(S, tipos))) return s; }
+  return 1;
+}
+
+let mol = "XeF₄", S, tipos, quadros = 0;
+function comecar() {
+  tipos = MOLS[mol]; const sem = document.getElementById("conf").checked ? sementeConferida(tipos) : 1 + Math.floor(Math.random() * 1e6);
+  S = simulador(tipos.split(""), sem); quadros = 0;
+}
+function desenhar(t) {
+  if (quadros++ &lt; 900) for (let k = 0; k &lt; 3; k++) S.passo();
+  const c = tela.getContext("2d"), a = t / 4000, ca = Math.cos(a), sa = Math.sin(a);
+  c.fillStyle = "#14213d"; c.fillRect(0, 0, 300, 170);
+  const pts = S.P.map((p, i) =&gt; ({ x: p[0] * ca + p[2] * sa, y: p[1], z: -p[0] * sa + p[2] * ca, e: tipos[i] === "E" })).sort((p, q) =&gt; p.z - q.z);
+  for (const p of pts) {
+    const X = 150 + p.x * 62, Y = 85 - p.y * 62;
+    c.strokeStyle = "#9aa6c2"; c.lineWidth = 3; if (!p.e) { c.beginPath(); c.moveTo(150, 85); c.lineTo(X, Y); c.stroke(); }
+    c.fillStyle = p.e ? "rgba(255,210,63,.75)" : "#7fd1c7"; c.beginPath(); c.arc(X, Y, p.e ? 13 + 3 * p.z : 9 + 2 * p.z, 0, 7); c.fill();
+  }
+  c.fillStyle = "#e9edf0"; c.beginPath(); c.arc(150, 85, 11, 0, 7); c.fill();
+  const ang = angLig(S, tipos).map(x =&gt; Math.round(x)), grupos = [...new Set(ang)].sort((p, q) =&gt; p - q);
+  info.textContent = `${mol}: ângulos entre os átomos ${grupos.join("°, ")}° ${quadros &lt; 900 ? "(ainda se mexendo)" : "· parou"}`;
+  requestAnimationFrame(desenhar);
+}
+ctl.querySelectorAll("[data-m]").forEach(b =&gt; b.onclick = () =&gt; { mol = b.dataset.m; comecar(); });
+document.getElementById("de").onclick = comecar;
+comecar(); requestAnimationFrame(desenhar);
+</pre></div>
+  <p><b>👀 O que observar:</b> no NH<sub>3</sub> e na H<sub>2</sub>O o ângulo fecha abaixo de 109,5° (cerca de 105° e 102°; os valores reais são 107° e 104,5°). Desmarque "partida conferida" e toque várias vezes em 🎲 com o XeF<sub>4</sub> e o XeF<sub>2</sub>: muitas vezes os átomos param em ângulos errados. Marque de novo: o resultado é sempre o certo (90° e 180°; 180°).</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Mude os pesos para <code>1.0</code> nos três casos. O que acontece com o ângulo do NH<sub>3</sub>?</li>
+      <li>Os ângulos da simulação (105° e 102°) não são os experimentais (107° e 104,5°). Isso é um erro?</li>
+      <li>Por que o modelo de cargas tem "vales" errados, se o VSEPR acerta?</li>
+      <li>"Escolher a partida" é trapacear? Como explicar isso para a turma?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Ele fica em 109,5°: sem par isolado mais forte, todas as regiões são iguais e o tetraedro fica perfeito. (2) Não: o modelo serve para mostrar a tendência (o ângulo fecha), não para medir. Os valores medidos vêm dos experimentos e aparecem no laboratório com a fonte. (3) Porque o VSEPR é uma regra sobre os pares isolados (veja o Passo 3), e uma soma de empurrões entre pontos não reproduz essa regra em todos os casos. (4) Não é trapaça se for dito: é escolher, entre as partidas possíveis, uma que mostra o que o modelo do livro prevê. É uma boa conversa sobre os limites de qualquer modelo.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>3</span>Por que o par isolado vai para o equador</h4>
+  <p>Na bipirâmide trigonal há dois tipos de posição: 3 no equador e 2 nos polos. O critério do livro (Fig. 3.4) é contar as repulsões a <b>90°</b>, que são as mais fortes: um par num polo tem 3 vizinhos a 90°; no equador, só 2. A função <code>contar</code> faz essa conta, e <code>melhor</code> testa todos os arranjos. Toque nas posições para pôr ou tirar pares isolados.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: toque nas posições para pôr ou tirar um par isolado (E) ---
+document.body.style.cssText = "margin:0;padding:8px 10px;font:600 13px/1.45 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+const ctl = document.createElement("div"), tela = document.createElement("canvas"), info = document.createElement("div");
+tela.width = 300; tela.height = 165; tela.style.cssText = "display:block;max-width:100%;background:#fff;border-radius:10px;margin:6px 0;cursor:pointer";
+document.body.append(ctl, tela, info);
+ctl.innerHTML = `&lt;button data-d="5"&gt;5 regiões (bipirâmide)&lt;/button&gt; &lt;button data-d="6"&gt;6 regiões (octaedro)&lt;/button&gt;`;
+
+// === as posições ideais de js/vsepr.js (posicoesIdeais) ===
+const c = Math.cos, s = Math.sin, R = Math.PI / 180;
+const POS = {
+  5: [...[0, 1, 2].map(k =&gt; [c(120 * k * R), 0, s(120 * k * R)]), [0, 1, 0], [0, -1, 0]],   // 3 no equador, 2 nos polos
+  6: [[0, 1, 0], [0, -1, 0], [1, 0, 0], [-1, 0, 0], [0, 0, 1], [0, 0, -1]] };
+const ang = (a, b) =&gt; Math.acos(Math.max(-1, Math.min(1, a[0] * b[0] + a[1] * b[1] + a[2] * b[2]))) / R;
+
+// === o critério da Fig. 3.4 (contarRepulsoes90): quantas repulsões a 90° cada arranjo tem? ===
+function contar(D, E) {                      // E = índices das posições com par isolado
+  let EE = 0, EL = 0;
+  POS[D].forEach((p, i) =&gt; POS[D].forEach((q, j) =&gt; {
+    if (j &lt;= i || Math.abs(ang(p, q) - 90) &gt; 2) return;
+    const a = E.includes(i), b = E.includes(j);
+    if (a &amp;&amp; b) EE++; else if (a || b) EL++;
+  }));
+  return { EE, EL };
+}
+// o melhor arranjo para k pares: o de menos E–E a 90° e, empatando, o de menos E–L a 90°
+function melhor(D, k) {
+  let m = null;
+  const comb = (ini, esc) =&gt; { if (esc.length === k) { const r = contar(D, esc); if (!m || r.EE &lt; m.EE || (r.EE === m.EE &amp;&amp; r.EL &lt; m.EL)) m = { ...r, E: [...esc] }; return; }
+    for (let i = ini; i &lt; D; i++) comb(i + 1, [...esc, i]); };
+  comb(0, []); return m;
+}
+
+// vista oblíqua: a profundidade (z) desloca um pouco para o lado e para cima
+const xy = p =&gt; [150 + (p[0] + p[2] * 0.35) * 60, 82 - (p[1] + p[2] * 0.45) * 60];
+let D = 5, E = [3];                           // começa com o par num polo (posição axial)
+function desenhar() {
+  const g = tela.getContext("2d"), cx = 150, cy = 82;
+  g.clearRect(0, 0, 300, 165);
+  // o equador, tracejado (bipirâmide: 3 posições; octaedro: as 4 do quadrado)
+  const eq = D === 5 ? [0, 1, 2] : [2, 4, 3, 5];
+  g.setLineDash([5, 4]); g.strokeStyle = "#5f6b7a"; g.lineWidth = 1.5; g.beginPath();
+  eq.forEach((i, k) =&gt; { const [x, y] = xy(POS[D][i]); k ? g.lineTo(x, y) : g.moveTo(x, y); }); g.closePath(); g.stroke(); g.setLineDash([]);
+  g.fillStyle = "#5f6b7a"; g.font = "700 11px system-ui"; g.textAlign = "left"; g.fillText("- - - equador", 8, 158);
+  POS[D].forEach((p, i) =&gt; { const [x, y] = xy(p); g.strokeStyle = "#9aa6c2"; g.lineWidth = 3; g.beginPath(); g.moveTo(cx, cy); g.lineTo(x, y); g.stroke();
+    const e = E.includes(i); g.fillStyle = e ? "#ffd23f" : "#7fd1c7"; g.beginPath(); g.arc(x, y, e ? 15 : 11, 0, 7); g.fill();
+    g.fillStyle = "#14213d"; g.font = "800 12px system-ui"; g.textAlign = "center"; g.fillText(e ? "E" : "X", x, y + 4); });
+  g.fillStyle = "#c2312b"; g.beginPath(); g.arc(cx, cy, 9, 0, 7); g.fill();
+  const r = contar(D, E), m = melhor(D, E.length), igual = r.EE === m.EE &amp;&amp; r.EL === m.EL;
+  info.innerHTML = `${E.length} par(es) isolado(s): &lt;b&gt;${r.EE}&lt;/b&gt; repulsões E–E a 90° e &lt;b&gt;${r.EL}&lt;/b&gt; E–X a 90°.&lt;br&gt;` +
+    (igual ? `✅ É o arranjo de menor repulsão: é o que o VSEPR escolhe.` : `❌ Há um arranjo melhor: ${m.EE} E–E e ${m.EL} E–X a 90°.`);
+}
+tela.onclick = ev =&gt; {
+  const b = tela.getBoundingClientRect(), x = (ev.clientX - b.left) * 300 / b.width, y = (ev.clientY - b.top) * 165 / b.height;
+  const i = POS[D].findIndex(p =&gt; { const [px, py] = xy(p); return Math.hypot(px - x, py - y) &lt; 18; });
+  if (i &lt; 0) return; E = E.includes(i) ? E.filter(j =&gt; j !== i) : [...E, i]; desenhar();
+};
+ctl.querySelectorAll("[data-d]").forEach(b =&gt; b.onclick = () =&gt; { D = +b.dataset.d; E = D === 6 ? [0, 2] : [3]; desenhar(); });
+desenhar();
+</pre></div>
+  <p><b>👀 O que observar:</b> o par começa num polo: 3 repulsões a 90°, e o veredito diz que há um arranjo melhor. Leve o par ao equador: 2, e ✅. Com 2 e 3 pares, todos no equador ganham (ClF<sub>3</sub> em T, XeF<sub>2</sub> linear). No octaedro, 2 pares lado a lado se repelem a 90°; em lados opostos, não: é o quadrado planar do XeF<sub>4</sub>.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Com 1 par no octaedro, importa onde ele fica?</li>
+      <li>Com 3 pares no equador da bipirâmide, onde ficam os 2 átomos? Que forma é essa?</li>
+      <li>Por que a regra olha primeiro as repulsões par–par a 90°?</li>
+      <li>Ligue esta regra ao Passo 2: qual "vale errado" do XeF<sub>4</sub> ela proíbe?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Não: no octaedro todas as posições são iguais, e qualquer uma tem 4 vizinhos a 90° (piramidal quadrada, IF<sub>5</sub>). (2) Nos dois polos, a 180°: forma linear. (3) Porque par isolado–par isolado é a repulsão mais forte, depois par–átomo, depois átomo–átomo. (4) O dos dois pares lado a lado, a 90°: no arranjo certo eles ficam opostos.</p>
+  </details>
+</div>
+<div class="pf-ideia"><b>💡 Um modelo, três jeitos de ver.</b> A tabela (Passo 1) dá o nome, a repulsão (Passo 2) dá a tendência dos ângulos, e a contagem a 90° (Passo 3) decide onde ficam os pares. O GeoMol usa os três, e confere tudo com os dados experimentais antes de publicar.</div>
+
+<h3 id="e1-plataforma">4. Onde isso está no GeoMol</h3>
+<table class="pf-tab"><thead><tr><th>No código</th><th>Papel (comparação)</th><th>O que você viu aqui que está lá</th></tr></thead><tbody>
+  <tr><td><code>js/vsepr.js</code></td><td>O livro de regras</td><td>As tabelas de geometria eletrônica e forma molecular, os sinônimos (gangorra ou tetraedro distorcido…), <code>classificar</code>, as posições ideais, <code>indicesPares</code> (onde ficam os pares), os ângulos experimentais, o simulador de repulsão, <code>sementeVSEPR</code> e a contagem a 90° (os seus Passos 1 a 3).</td></tr>
+  <tr><td><code>js/quimica.js</code></td><td>O contador de elétrons</td><td>A partir da estrutura, conta os átomos ligados e os pares isolados de cada átomo central e chama o motor (Etapa 2).</td></tr>
+  <tr><td><code>scripts/moleculas-spec.mjs</code> e <code>scripts/gerar-dados.mjs</code></td><td>A receita das 39 moléculas</td><td>As fórmulas, as estruturas e os ângulos medidos, com a fonte; o gerador usa o motor para montar <code>dados/moleculas.json</code>.</td></tr>
+  <tr><td><code>scripts/testar.mjs</code></td><td>A banca examinadora</td><td>3.009 verificações: a forma de cada AXE, os ângulos medidos nas coordenadas 3D, a regra dos 90°, a animação que termina no arranjo certo, a polaridade e o banco de questões.</td></tr>
+  <tr><td><code>js/visor3d.js</code> e <code>js/lab.js</code></td><td>A vitrine</td><td>O laboratório de cada molécula, com AXE, as duas geometrias, ângulos ideal e real e o botão 🌀 Animar repulsão.</td></tr>
+  <tr><td><code>js/biblioteca.js</code></td><td>O álbum</td><td>As 12 geometrias e a comparação lado a lado.</td></tr>
+</tbody></table>
+<p>Para comparar com o seu: <a href="index.html#/laboratorio/nh3" target="_blank" rel="noopener">Laboratório: NH₃ ↗</a> · <a href="index.html#/biblioteca" target="_blank" rel="noopener">Biblioteca das geometrias ↗</a></p>
+
+<h3 id="e1-erros">5. Deu errado? Os tropeços mais comuns</h3>
+<table class="pf-tab"><thead><tr><th>O que aparece</th><th>Causa provável</th><th>Como resolver</th></tr></thead><tbody>
+  <tr><td>A forma sai igual à geometria eletrônica</td><td>Os pares isolados foram contados como átomos.</td><td>A forma olha só os átomos: conte X e E separados.</td></tr>
+  <tr><td>CO<sub>2</sub> classificado com 4 regiões</td><td>Cada ligação dupla foi contada como 2.</td><td>Ligação simples, dupla ou tripla conta 1 região.</td></tr>
+  <tr><td>NO<sub>2</sub> sai linear</td><td>O elétron sozinho foi esquecido.</td><td>Um elétron desemparelhado conta como uma região.</td></tr>
+  <tr><td>Par isolado posto num polo da bipirâmide</td><td>Faltou a regra das repulsões a 90°.</td><td>Na bipirâmide, os pares vão para o equador.</td></tr>
+  <tr><td>A animação termina num arranjo estranho</td><td>O modelo de cargas parou num "vale" errado (versões antigas do GeoMol).</td><td>Use a partida conferida (<code>sementeVSEPR</code>), já ligada no laboratório.</td></tr>
+  <tr><td>"Mais de 7 regiões… fora do alcance"</td><td>A estrutura de Lewis está errada, ou a molécula foge do modelo.</td><td>Confira a estrutura de Lewis (Etapa 2).</td></tr>
+</tbody></table>
+
+<h3 id="e1-teste">6. Teste rápido</h3>
+<div class="pf-quiz"><p class="pf-q">1. O que conta como uma região de elétrons em volta do átomo central?</p>
+  <ol class="pf-ops"><li>Só os pares isolados.</li><li data-certa>Cada átomo ligado (com qualquer tipo de ligação) e cada par isolado.</li><li>Cada elétron de valência.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>Uma ligação dupla ou tripla conta uma região só; um elétron sozinho também conta uma.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">2. NH<sub>3</sub> tem geometria eletrônica tetraédrica. Por que a forma é piramidal trigonal?</p>
+  <ol class="pf-ops"><li>Porque o nitrogênio é grande.</li><li data-certa>Porque a forma olha só os átomos, e uma das 4 regiões é um par isolado.</li><li>Porque o livro errou.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>As 4 regiões ficam num tetraedro; os 3 hidrogênios formam uma pirâmide com o nitrogênio no topo.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">3. Por que o ângulo H–O–H (104,5°) é menor que 109,5°?</p>
+  <ol class="pf-ops"><li data-certa>Porque os dois pares isolados repelem mais que os pares ligantes e empurram os hidrogênios.</li><li>Porque o oxigênio atrai os hidrogênios.</li><li>Porque a molécula é polar.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>Par–par &gt; par–átomo &gt; átomo–átomo.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">4. No SF<sub>4</sub> (AX<sub>4</sub>E), onde fica o par isolado?</p>
+  <ol class="pf-ops"><li>Num polo da bipirâmide.</li><li data-certa>No equador, onde tem só 2 vizinhos a 90° (num polo teria 3).</li><li>Tanto faz.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>A forma resultante é a gangorra.</p></details></div>
+
+<h3 id="e1-check">7. Eu consigo…</h3>
+<p>Marque o que você já domina. Fica salvo neste aparelho e aparece na barrinha do mapa.</p>
+<ul class="pf-check" data-id="geo-e1">
+  <li>Escrever a fórmula AXE de uma molécula a partir da estrutura de Lewis.</li>
+  <li>Distinguir geometria eletrônica de forma molecular.</li>
+  <li>Dizer as 6 geometrias eletrônicas (2 a 7 regiões).</li>
+  <li>Explicar por que os pares isolados fecham os ângulos.</li>
+  <li>Explicar o que o modelo de repulsão mostra e o que ele não mede.</li>
+  <li>Usar a regra das repulsões a 90° na bipirâmide e no octaedro.</li>
+  <li>Conduzir com uma turma a oficina "Bexigas, regras e telas" (item 8).</li>
+</ul>
+
+<h3 id="e1-formacao">8. Leve para a sua formação</h3>
+<p><b>Oficina "Bexigas, regras e telas"</b>, para professores da educação básica e licenciandos. Não exige saber programar.</p>
+<table class="pf-tab"><thead><tr><th>Tempo</th><th>Momento</th><th>O que os cursistas fazem</th></tr></thead><tbody>
+  <tr><td>0–20 min</td><td>Bexigas</td><td>Amarram 2, 3, 4, 5 e 6 bexigas pelo bico: elas se ajeitam sozinhas em linha, triângulo, tetraedro, bipirâmide e octaedro. Uma bexiga maior (de outra cor) faz o papel do par isolado.</td></tr>
+  <tr><td>20–40 min</td><td>A regra</td><td>Com o Passo 1, montam uma tabela de AXE e forma para as moléculas que a turma conhece, e conferem no <a href="index.html#/laboratorio/h2o" target="_blank" rel="noopener">laboratório</a>.</td></tr>
+  <tr><td>40–65 min</td><td>A repulsão</td><td>Rodam o Passo 2: o ângulo fecha. Comparam com o valor medido e discutem: "o modelo mede ou mostra?".</td></tr>
+  <tr><td>65–85 min</td><td>O equador</td><td>Rodam o Passo 3 e, com as bexigas, contam os vizinhos a 90° de um par num polo e no equador.</td></tr>
+  <tr><td>85–110 min</td><td>Planejar</td><td>Em grupos, planejam uma aula de 50 min que começa nas bexigas e termina no GeoMol, com uma pergunta de previsão ("qual é a forma do SF<sub>4</sub>?").</td></tr>
+  <tr><td>110–120 min</td><td>Fechamento</td><td>Teste rápido e "Eu consigo…", e a reflexão: <i>"O que a bexiga ensina que a tela não ensina? E o contrário?"</i></td></tr>
+</tbody></table>
+<div class="pf-2">
+  <div class="pf-box"><b>🧑‍🏫 Dicas de mediação</b><ul>
+    <li>Peça sempre a previsão antes de abrir o 3D.</li>
+    <li>Use os dois nomes quando houver (gangorra ou tetraedro distorcido): o GeoMol mostra os sinônimos.</li>
+    <li>Deixe claro o que é modelo e o que é medida: os ângulos experimentais têm fonte.</li>
+    <li>Comece pelo Ensino Médio (até 4 regiões) e deixe 5 a 7 regiões para o Ensino Superior.</li></ul></div>
+  <div class="pf-box"><b>♿ Para incluir todo mundo</b><ul>
+    <li>As bexigas e os modelos de massinha permitem explorar a forma pelo tato.</li>
+    <li>O laboratório tem o botão "Ouvir", que lê a descrição da molécula.</li>
+    <li>No 3D, o par isolado tem forma própria (lóbulo), e não só cor.</li>
+    <li>O menu ♿ do GEPTEC ajusta fonte, contraste e movimento.</li></ul></div>
+</div>
+<div class="pf-box" style="margin-top:10px"><b>📊 Como avaliar</b><p>Produto: a aula planejada pede uma previsão e a confere com o modelo e com a medida? Processo: os cursistas explicaram a diferença entre geometria eletrônica e forma? Reflexão: cada um escreve um limite do modelo VSEPR que diria à sua turma.</p></div>
+<div class="pf-alerta"><b>Segurança:</b> bexigas de látex podem causar alergia: tenha bexigas sem látex ou use massinha. Não deixe bexigas murchas ou pedaços com crianças pequenas (risco de engasgo).</div>
+<div class="pf-fala">A bexiga, a tabela e a tela contam a mesma história de três jeitos. Quando o estudante vê a mesma forma nos três, ele começa a entender por que ela é assim.</div>
+
+<h3 id="e1-glossario">9. Glossário da etapa</h3>
+<dl class="pf-glos">
+  <dt>VSEPR (TRPECV)</dt><dd>Teoria da repulsão dos pares de elétrons da camada de valência.</dd>
+  <dt>Região de elétrons</dt><dd>Cada átomo ligado ao átomo central (qualquer ligação) ou cada par isolado (ou elétron sozinho).</dd>
+  <dt>AX<sub>n</sub>E<sub>m</sub></dt><dd>Notação com o átomo central (A), n átomos ligados (X) e m pares isolados (E).</dd>
+  <dt>Geometria eletrônica</dt><dd>O arranjo de todas as regiões de elétrons.</dd>
+  <dt>Forma molecular</dt><dd>O arranjo só dos átomos; é o nome da geometria da molécula.</dd>
+  <dt>Par isolado</dt><dd>Par de elétrons do átomo central que não participa de ligação.</dd>
+  <dt>Posição axial e equatorial</dt><dd>Na bipirâmide, os 2 polos e as 3 posições do meio.</dd>
+  <dt>Vale (mínimo de energia)</dt><dd>Arranjo em que o modelo de repulsão para; um modelo pode ter mais de um.</dd>
+  <dt>Semente</dt><dd>O número que decide a partida ao acaso de uma simulação; a mesma semente dá sempre a mesma partida.</dd>
+</dl>
+<p style="color:var(--pf-mut);font-weight:700;margin-top:14px">Próxima etapa (em breve): <b>⚛️ Lewis, cargas formais e polaridade</b>. Como o GeoMol conta os elétrons de uma estrutura, escolhe a melhor estrutura pelas cargas formais e decide se a molécula é polar.</p>

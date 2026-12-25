@@ -21,9 +21,9 @@ function desenharCover(c, v, W, H){
   c.drawImage(v, (W - w) / 2, (H - h) / 2, w, h);
 }
 /* vista de formato diferente do vídeo: atrás dela entra a própria câmera, desfocada, em vez de faixas lisas */
-const mini = document.createElement("canvas");
+let mini = null;                                  // criado no primeiro uso: o arquivo também é carregado pelos testes no Node, sem document
 function desfocado(c, video, W, H){
-  mini.width = 32; mini.height = Math.max(2, Math.round(32 * H / W)); desenharCover(mini.getContext("2d"), video, mini.width, mini.height);
+  mini = mini || document.createElement("canvas"); mini.width = 32; mini.height = Math.max(2, Math.round(32 * H / W)); desenharCover(mini.getContext("2d"), video, mini.width, mini.height);
   c.imageSmoothingEnabled = true; c.drawImage(mini, 0, 0, W, H); c.fillStyle = "rgba(0,0,0,.35)"; c.fillRect(0, 0, W, H);
 }
 /* fundo: uma cor ou [centro, borda] (degradê radial) */

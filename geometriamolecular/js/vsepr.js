@@ -258,6 +258,33 @@ export function simuladorRepulsao(tipos, semente = 7){
   };
 }
 
+/* Escolhe a semente (o ponto de partida ao acaso) da animação.
+   O modelo simples de cargas numa esfera tem mais de um "vale": partindo do acaso, ele pode parar num arranjo
+   que o VSEPR não prevê (por exemplo, o XeF2 dobrado ou os pares do XeF4 lado a lado). Para não ensinar errado,
+   o programa testa partidas sem mostrar e devolve a primeira que termina no mesmo arranjo que o VSEPR,
+   comparando todos os ângulos (ligante–ligante, ligante–par e par–par) com o arranjo certo relaxado.
+   tipos: "L"… depois "E"…, na mesma ordem de direcoesIdeais. */
+export function sementeVSEPR(tipos, base = 1 + Math.floor(Math.random() * 9999), { tentativas = 80, passos = 3000, tolerancia = 4 } = {}){
+  const n = tipos.filter(t => t === "L").length, E = tipos.length - n;
+  if (!E || !FORMAS[`${n},${E}`]) return base;     // sem par isolado, qualquer partida chega ao lugar certo
+  const assinatura = s => {
+    const g = { LL: [], LE: [], EE: [] };
+    for (let i = 0; i < tipos.length; i++) for (let j = i + 1; j < tipos.length; j++)
+      g[[tipos[i], tipos[j]].sort().join("").replace("EL", "LE")].push(v.angulo(s.posicoes[i], s.posicoes[j]));
+    return [...g.LL.sort((a, b) => a - b), ...g.LE.sort((a, b) => a - b), ...g.EE.sort((a, b) => a - b)];
+  };
+  const d = direcoesIdeais(n, E), certo = simuladorRepulsao(tipos, 1);
+  [...d.ligantes, ...d.pares].forEach((p, i) => { certo.posicoes[i] = v.norm(v.add(p, [0.01 * i, 0.013, -0.007 * i])); });
+  for (let k = 0; k < passos; k++) certo.passo(0.03);
+  const alvo = assinatura(certo);
+  for (let t = 0; t < tentativas; t++) {
+    const semente = 1 + (base + t * 7919) % 2147483000, s = simuladorRepulsao(tipos, semente);
+    for (let k = 0; k < passos; k++) s.passo(0.03);
+    if (assinatura(s).every((a, i) => Math.abs(a - alvo[i]) < tolerancia)) return semente;
+  }
+  return base;
+}
+
 /* Repulsões a 90° (critério da Fig. 3.4) – usado para explicar por que o par isolado fica no equador. */
 export function contarRepulsoes90(dirsPares, dirsLig){
   let n = 0;

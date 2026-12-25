@@ -31,6 +31,25 @@
 <script src="../acessibilidade.js?v=2"></script>
 <script src="../auth.js?v=17"></script>
 <script src="../editor-projeto.js?v=4"></script>
+<script src="../professor-aba.js?v=4"></script>
+<script>
+/* aba "🎓 Professor": caderno didático de como o GeoMol foi construído, uma etapa por vez (professor/etapaN.html) */
+window.abaProfessorGeoMol = ProfessorAba.criar({
+  projeto: "geomol", nome: "GeoMol Quest", linhas: [1, 2, 4],
+  apresentacao: `<p>O GeoMol Quest ensina <b>geometria molecular</b> pelo modelo VSEPR, nos níveis médio e superior: 39 moléculas e íons com Lewis, AXE, geometrias e ângulos medidos, as 12 geometrias, um construtor de moléculas, a Arena de questões comentadas, Realidade Aumentada, Realidade Virtual, cartões com QR Code, salas ao vivo e o painel do professor.</p>
+  <p>Este caderno mostra, etapa por etapa, <b>como cada parte foi feita</b>, com exemplos para rodar e mexer, testes rápidos e um roteiro para levar à sua formação. Não é preciso saber programar.</p>`,
+  etapas: [
+    { n: 1, emoji: "📐", titulo: "O motor VSEPR: da fórmula AXE à forma", resumo: "Regiões, geometria eletrônica, forma e pares no equador.", arquivo: "professor/etapa1.html?v=1" },
+    { n: 2, emoji: "⚛️", titulo: "Lewis, cargas formais e polaridade", resumo: "Contar elétrons, escolher a estrutura e somar os dipolos." },
+    { n: 3, emoji: "🎨", titulo: "O visor 3D e a impressão 3D", resumo: "Pares isolados, ângulos medidos, GLB, USDZ e STL." },
+    { n: 4, emoji: "🧩", titulo: "O construtor de moléculas", resumo: "Tabela periódica, ligações e validação ao vivo." },
+    { n: 5, emoji: "🎯", titulo: "A Arena e o banco de questões", resumo: "Questões comentadas e questões geradas dos dados." },
+    { n: 6, emoji: "🏆", titulo: "Gamificação e painel do professor", resumo: "Níveis, missões, conquistas e os 9 gráficos." },
+    { n: 7, emoji: "📱", titulo: "RA, RV e cartões", resumo: "WebXR, Quick Look, óculos de celular e QR Code." },
+    { n: 8, emoji: "👩‍🏫", titulo: "Salas ao vivo, publicar e formar", resumo: "Salas com código, testes e formação de professores." }
+  ]
+});
+</script>
 <script type="module">
 /* =========================================================
    GeoMol Quest · painel de edição (só administrador)
@@ -171,7 +190,7 @@ const abaMoleculas = {
 };
 
 EditorProjeto.iniciar({ projeto: "geomol", nome: "GeoMol Quest", pagina: "index.html", painel: "geomol",
-  abas: [abaQuestoes, abaMoleculas], textos: EDITAVEIS_INICIO.textos, botoes: EDITAVEIS_INICIO.botoes });
+  abas: [abaQuestoes, abaMoleculas, window.abaProfessorGeoMol], textos: EDITAVEIS_INICIO.textos, botoes: EDITAVEIS_INICIO.botoes });
 </script>
 </body>
 </html>

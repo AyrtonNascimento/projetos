@@ -3,7 +3,7 @@
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
-import { classificar, direcoesIdeais, v, FORMAS, contarRepulsoes90, simuladorRepulsao, angulosRepresentativos } from "../js/vsepr.js";
+import { classificar, direcoesIdeais, v, FORMAS, contarRepulsoes90, simuladorRepulsao, angulosRepresentativos, sementeVSEPR } from "../js/vsepr.js";
 import { analisar, polaridade, formulaDe, chaveEstrutura } from "../js/quimica.js";
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -141,6 +141,20 @@ for (const [tipos, esperado, nome] of [[["L","L","L","L"], 109.47, "4 regiões �
   for (let i = 0; i < 4000; i++) s.passo(0.03);
   const ang = v.angulo(s.posicoes[0], s.posicoes[1]);
   t("simulação: pares isolados fecham o ângulo L–A–L abaixo de 109,5°", ang < 109, ang.toFixed(1));
+}
+
+{ // a semente escolhida leva a animação ao arranjo do VSEPR (XeF2 linear, pares do XeF4 opostos, ClF3 em T)
+  for (const [n, E, max, nome] of [[2, 3, 179, "AX2E3 linear"], [4, 2, 179, "AX4E2 quadrado planar"], [3, 2, 160, "AX3E2 em T"], [4, 1, 155, "AX4E gangorra"]]) {
+    const tipos = [...Array(n).fill("L"), ...Array(E).fill("E")];
+    let certas = 0;
+    for (const base of [11, 222, 3333, 4444, 5555]) {
+      const s = simuladorRepulsao(tipos, sementeVSEPR(tipos, base));
+      for (let i = 0; i < 7500; i++) s.passo(0.03);
+      const a = angulosRepresentativos(s.posicoes.filter((_, i) => tipos[i] === "L"), 2).map(x => x.valor);
+      if (Math.max(...a) > max && (E !== 2 || n !== 4 || Math.min(...a) > 88)) certas++;
+    }
+    t(`animação: ${nome} em 5 de 5 partidas`, certas === 5, String(certas));
+  }
 }
 
 /* 10. banco de questões */
