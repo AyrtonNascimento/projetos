@@ -1,0 +1,291 @@
+<!-- Farm Atômico · Caderno do Professor · Etapa 2. Aberto pela aba "🎓 Professor" do editar.html (professor-aba.js). -->
+<h2>📚 Etapa 2 · O banco auditado</h2>
+<p style="font-weight:700;color:var(--pf-mut)">As 40 questões do Farm vieram do jogo original e foram <b>auditadas sem inventar questões</b>: o texto é lido do arquivo original, e cada correção fica escrita, com o motivo. Um programa refaz o banco do zero e para se algum problema ficar sem justificativa. Nesta etapa você vê como isso funciona, como o professor revisa uma questão ou cria a sua e por que cada alternativa errada tem a própria explicação.</p>
+<nav class="pf-sum" aria-label="Partes desta etapa"></nav>
+
+<h3 id="e2-abertura">1. Para começar</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>🎯 Ao final você vai saber</b><ul>
+    <li>o que a <b>auditoria</b> encontrou no jogo original e o que mudou;</li>
+    <li>como o banco é <b>gerado</b> a partir do original, sem reescrever as questões;</li>
+    <li>o que o servidor <b>exige</b> de uma questão nova do professor;</li>
+    <li>como ler o banco <b>em números</b>: eixos, dificuldade e letra da resposta.</li></ul></div>
+  <div class="pf-box"><b>⏱️ Tempo</b><p>Uns <b>45 minutos</b> para estudar sozinho.</p><p>Na formação, use o roteiro de <b>2 horas</b> do item 8.</p></div>
+  <div class="pf-box"><b>🧰 Você vai precisar</b><ul>
+    <li>só do navegador: os exemplos rodam aqui mesmo;</li>
+    <li>o <a href="index.html#/sobre" target="_blank" rel="noopener">Relatório da auditoria</a> aberto numa outra aba;</li>
+    <li>para a oficina: as questões impressas de um eixo, uma por folha.</li></ul></div>
+</div>
+
+<h3 id="e2-ideia">2. A ideia central: corrigir sem reescrever</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>📜 O original é a fonte</b><p>O texto das questões não foi copiado à mão: o programa <code>scripts/gerar-banco.mjs</code> lê o array <code>questions</code> do arquivo <code>originais/FarmAtomico.HTML</code>, como ele é. Assim, ninguém "melhora" uma questão sem deixar registro.</p></div>
+  <div class="pf-box"><b>✍️ Cada correção tem um motivo</b><p>O arquivo <code>scripts/banco-spec.mjs</code> guarda só o que a equipe acrescentou: eixo, dificuldade, mídia, a explicação de cada alternativa e as correções, cada uma com uma nota de auditoria. É essa nota que aparece no relatório.</p></div>
+  <div class="pf-box"><b>🛑 O programa para no erro</b><p>Se uma questão ficar com alternativas repetidas, sem explicação para uma alternativa errada ou com uma imagem trocada, o gerador para e diz qual é. O banco publicado, <code>dados/questoes.json</code>, sai sempre igual ao que o programa gera.</p></div>
+</div>
+<figure class="pf-fig">
+  <svg viewBox="0 0 760 250" role="img" aria-label="Caminho de uma questão: o arquivo original e a especificação entram no gerador, que produz dados/questoes.json. No servidor, o banco junta as 40 originais, as revisões do administrador e as questões dos professores, e entrega às páginas.">
+    <text x="20" y="24" font-size="14" font-weight="900" fill="#14213D">O caminho de uma questão até o estudante</text>
+    <g font-size="12" font-weight="800">
+      <rect x="20" y="50" width="150" height="54" rx="10" fill="#fff4dd" stroke="#b7791f" stroke-width="2"/><text x="95" y="73" text-anchor="middle" fill="#14213D">📜 Jogo original</text><text x="95" y="92" text-anchor="middle" fill="#8a5a12" font-size="10">originais/FarmAtomico.HTML</text>
+      <rect x="20" y="130" width="150" height="54" rx="10" fill="#e8f6f1" stroke="#00b894" stroke-width="2"/><text x="95" y="153" text-anchor="middle" fill="#14213D">✍️ Especificação</text><text x="95" y="172" text-anchor="middle" fill="#00785f" font-size="10">eixo, feedback, correções</text>
+      <path d="M170 77 L222 108 M170 157 L222 126" stroke="#14213D" stroke-width="2" fill="none"/>
+      <rect x="222" y="90" width="140" height="54" rx="10" fill="#14213D"/><text x="292" y="113" text-anchor="middle" fill="#fff">⚙️ Gerador</text><text x="292" y="132" text-anchor="middle" fill="#cfe3ff" font-size="10">para se faltar motivo</text>
+      <path d="M362 117 L400 117" stroke="#14213D" stroke-width="2"/><path d="M394 111 L402 117 L394 123" fill="#14213D"/>
+      <rect x="402" y="90" width="130" height="54" rx="10" fill="#e9f1ff" stroke="#0984e3" stroke-width="2"/><text x="467" y="113" text-anchor="middle" fill="#14213D">📦 40 questões</text><text x="467" y="132" text-anchor="middle" fill="#0767b0" font-size="10">dados/questoes.json</text>
+      <g class="sobe">
+      <path d="M532 117 L570 117" stroke="#14213D" stroke-width="2"/><path d="M564 111 L572 117 L564 123" fill="#14213D"/>
+      <rect x="572" y="50" width="170" height="134" rx="10" fill="#fff" stroke="#e17055" stroke-width="2"/>
+      <text x="657" y="72" text-anchor="middle" fill="#14213D">🖥️ Banco no servidor</text>
+      <text x="584" y="96" fill="#14213D" font-size="11">• as 40 originais</text>
+      <text x="584" y="118" fill="#14213D" font-size="11">• revisões (só admin):</text>
+      <text x="596" y="134" fill="#14213D" font-size="11">substituem a original</text>
+      <text x="584" y="156" fill="#14213D" font-size="11">• questões dos professores,</text>
+      <text x="596" y="172" fill="#14213D" font-size="11">só para as suas turmas</text>
+      </g>
+      <text x="380" y="222" text-anchor="middle" fill="#3d4a55" font-size="11">O Farm Individual usa só as 40 originais (ou a revisão de cada uma); as questões dos professores entram nos outros modos.</text>
+    </g>
+  </svg>
+  <figcaption>Figura 1. O texto vem do original; o que a equipe acrescentou fica separado e justificado; o servidor junta tudo na hora de servir.</figcaption>
+</figure>
+<div class="pf-fala">Conte aos cursistas: "Essas questões não são nossas; são do jogo original, com as correções anotadas". Mostrar o relatório da auditoria ensina a turma que questão também se revisa, e que toda mudança precisa de motivo.</div>
+
+<h3 id="e2-mao">3. Mão na massa</h3>
+<p>Em cada passo: <b>leia</b> o código, toque em <b>▶ Rodar</b>, <b>mude algo</b> e rode de novo. As conferências são as de <code>scripts/gerar-banco.mjs</code> e de <code>api/farm.php</code>.</p>
+
+<div class="pf-passo">
+  <h4><span>1</span>A auditoria de um trecho do original</h4>
+  <p>Um trecho resumido do array do jogo original, com os mesmos tipos de problema que o banco tinha: uma vírgula dupla, uma questão repetida e uma alternativa repetida. O programa encontra cada um e conta quantas questões sobram.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: a auditoria de um trecho do array original ---
+document.body.style.cssText = "margin:0;padding:6px 8px;font:600 12px/1.35 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+// um trecho resumido do jogo original, com os mesmos tipos de problema que o banco tinha
+const questions = [
+  { q: "A representação 19K41 indica que o átomo do Potássio apresenta a seguinte composição nuclear:",
+    a: ["19 prótons, 19 elétrons e 22 nêutrons.", "19 elétrons e 22 nêutrons.", "19 prótons, 19 elétrons e 22 nêutrons.",
+        "19 prótons e 19 elétrons.", "19 prótons e 22 nêutrons."], c: 4 },
+  { q: "Qual modelo atômico explica o teste de chama?",
+    a: ["Dalton", "Thomson", "Rutherford-Bohr", "Demócrito", "Sommerfeld"], c: 2 },,
+  { q: "O átomo no modelo de Thomson é constituído por?",
+    a: ["Orbitais", "Níveis de energia", "Cargas negativas e positivas", "Núcleo e eletrosfera", "Subníveis quânticos"], c: 2 },
+  { q: "A representação 19K41 indica que o átomo do Potássio apresenta a seguinte composição nuclear:",
+    a: ["19 prótons, 19 elétrons e 22 nêutrons.", "19 elétrons e 22 nêutrons.", "19 prótons, 19 elétrons e 22 nêutrons.",
+        "19 prótons e 19 elétrons.", "19 prótons e 22 nêutrons."], c: 4 }
+];
+
+// === as mesmas conferências de scripts/gerar-banco.mjs ===
+const achados = [], objetos = [];
+for (let i = 0; i &lt; questions.length; i++) {
+  if (!(i in questions)) { achados.push(`🕳️ posição ${i + 1} vazia (vírgula dupla &lt;code&gt;},,&lt;/code&gt;)`); continue; }
+  objetos.push({ pos: i + 1, ...questions[i] });
+}
+const unicas = [];
+objetos.forEach(o =&gt; {
+  const igual = unicas.find(u =&gt; u.q === o.q &amp;&amp; u.c === o.c &amp;&amp; JSON.stringify(u.a) === JSON.stringify(o.a));
+  if (igual) { achados.push(`👯 posição ${o.pos} é cópia exata da ${igual.pos}: fica uma só`); return; }
+  const parecida = unicas.find(u =&gt; u.q === o.q);
+  if (parecida) achados.push(`🔀 posição ${o.pos} tem o mesmo enunciado da ${parecida.pos}, mas muda: confira à mão`);
+  const rep = o.a.filter((x, i) =&gt; o.a.indexOf(x) !== i);
+  if (rep.length) achados.push(`🔁 posição ${o.pos}: alternativa repetida ("${rep[0]}")`);
+  unicas.push(o);
+});
+
+document.body.innerHTML = `&lt;b&gt;Relatório da auditoria&lt;/b&gt;
+  &lt;ul style="margin:4px 0 6px;padding-left:18px"&gt;${achados.map(a =&gt; `&lt;li&gt;${a}&lt;/li&gt;`).join("") || "&lt;li&gt;✅ nada a corrigir&lt;/li&gt;"}&lt;/ul&gt;
+  📦 ${questions.length} posições → ${objetos.length} objetos → &lt;b&gt;${unicas.length} questões no banco&lt;/b&gt;`;
+</pre></div>
+  <p><b>👀 O que observar:</b> são 5 posições, 4 objetos e <b>3 questões</b>. A vírgula dupla depois da segunda questão cria uma posição vazia; no jogo original, o jogo travava ao chegar nela. A última questão é cópia exata da primeira, e a primeira tem as alternativas A e C iguais. Apague uma das vírgulas: a posição vazia some. Mude o <code>c: 4</code> da última para <code>c: 3</code>: ela deixa de ser cópia e vira "mesmo enunciado, mas muda".</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Por que uma vírgula a mais travava o jogo inteiro?</li>
+      <li>Por que a cópia exata é removida, mas a de "mesmo enunciado" vai para conferência à mão?</li>
+      <li>No banco real, a cópia do potássio estava nas posições 1 e 38. Quantas questões sobraram, e por que isso é bom?</li>
+      <li>Como corrigir a alternativa repetida sem inventar uma questão nova?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Porque <code>},,{</code> deixa um buraco no array; quando o jogo chegava ali, tentava ler o enunciado de algo que não existe. (2) Porque a cópia exata não perde nada; já a parecida pode ser uma <b>variante</b>, com outras alternativas ou outra resposta, e só uma pessoa decide se vale manter. (3) Sobraram 40, exatamente uma para cada degrau dos 40 da escala de Aura. (4) Trocando só a alternativa repetida por um distrator que teste um erro comum, e anotando o motivo. Na q01, a C virou "19 prótons, 19 elétrons e 41 nêutrons", que testa a confusão entre número de massa e número de nêutrons.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>2</span>O servidor confere a questão do professor</h4>
+  <p>O professor pode escrever questões novas no painel. Antes de guardar, o servidor confere a questão. Algumas falhas fazem o servidor <b>recusar</b>; outras ele aceita, mas a questão fica abaixo do padrão do banco auditado.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: o servidor confere uma questão nova do professor ---
+document.body.style.cssText = "margin:0;padding:6px 8px;font:600 12px/1.35 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+const EIXOS = ["atomismo", "dalton", "thomson", "rutherford", "bohr", "atual", "laminaouro", "catodicos", "chama", "particulas", "numeros", "isotopos"];
+
+// a questão que o professor escreveu (mude os campos e rode de novo)
+const minha = {
+  eixo: "rutherford",
+  enunciado: "No experimento da lâmina de ouro, a maioria das partículas alfa atravessou a lâmina. O que isso indica?",
+  alternativas: ["O átomo é maciço.", "O átomo tem muito espaço vazio.", "O elétron tem carga positiva.", "O núcleo é negativo."],
+  correta: 1,
+  explicacao: "Se quase tudo passa reto, quase todo o átomo é espaço vazio; o núcleo é pequeno e denso.",
+  porque: ["Se fosse maciço, as partículas seriam barradas.", null, "", "O núcleo é positivo: por isso desvia as partículas alfa, que também são positivas."],
+  imagem: false, imagem_alt: ""
+};
+
+// === de api/farm.php, ação questao_salvar: o que faz o servidor RECUSAR ===
+function recusa(q) {
+  if (!EIXOS.includes(q.eixo)) return "Escolha o eixo de Modelos Atômicos da questão.";
+  if (q.enunciado.replace(/&lt;[^&gt;]*&gt;/g, "").trim().length &lt; 10) return "Escreva o enunciado (pelo menos 10 caracteres).";
+  const a = q.alternativas.map(x =&gt; x.trim());
+  if (a.length &lt; 2 || a.length &gt; 5 || a.includes("")) return "Escreva de 2 a 5 alternativas, todas preenchidas.";
+  if (new Set(a).size !== a.length) return "Há alternativas repetidas.";
+  if (!(q.correta &gt;= 0 &amp;&amp; q.correta &lt; a.length)) return "Marque a alternativa correta.";
+  if (q.imagem &amp;&amp; q.imagem_alt.trim().length &lt; 5) return "Descreva a imagem (texto alternativo) para quem usa leitor de tela.";
+  return null;
+}
+// === o padrão do banco original (scripts/gerar-banco.mjs): o servidor aceita sem isso, mas o estudante perde ===
+function avisos(q) {
+  const av = [];
+  if (!q.explicacao.trim()) av.push("sem explicação da resposta certa");
+  q.alternativas.forEach((x, i) =&gt; { if (i !== q.correta &amp;&amp; !(q.porque[i] || "").trim()) av.push(`a ${"ABCDE"[i]} está errada, mas não diz por quê`); });
+  return av;
+}
+
+const r = recusa(minha), av = r ? [] : avisos(minha);
+document.body.innerHTML = r ? `⛔ O servidor recusa: &lt;b&gt;${r}&lt;/b&gt;`
+  : `✅ O servidor aceita a questão.&lt;br&gt;${av.length ? `⚠️ Mas, no padrão do banco auditado:&lt;ul style="margin:3px 0;padding-left:18px"&gt;${av.map(x =&gt; `&lt;li&gt;${x}&lt;/li&gt;`).join("")}&lt;/ul&gt;` : "🌟 E ela segue o padrão do banco: toda alternativa errada explica o erro."}
+  ${(() =&gt; { const i = minha.alternativas.findIndex((x, k) =&gt; k !== minha.correta &amp;&amp; !(minha.porque[k] || "").trim()), k = i &lt; 0 ? (minha.correta === 0 ? 1 : 0) : i;
+    return `&lt;div style="margin-top:5px;padding:5px 7px;background:#fff;border-radius:7px"&gt;👀 Quem marca a &lt;b&gt;${"ABCDE"[k]}&lt;/b&gt; lê no jogo: &lt;i&gt;${(minha.porque[k] || "").trim() || "esta alternativa não responde corretamente ao que foi pedido."}&lt;/i&gt;&lt;/div&gt;`; })()}`;
+</pre></div>
+  <p><b>👀 O que observar:</b> a questão de exemplo é aceita, mas a alternativa C não diz por que está errada. Quem marcar a C lê só "esta alternativa não responde corretamente ao que foi pedido." Escreva o motivo da C: a questão passa a seguir o padrão. Repita uma alternativa, apague o enunciado ou ponha <code>imagem: true</code> sem descrição: cada caso mostra a mensagem do servidor, igual à do painel.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Por que o servidor exige a descrição da imagem?</li>
+      <li>Por que o "porquê" da alternativa correta fica vazio (<code>null</code>)?</li>
+      <li>O servidor aceita uma questão sem explicar as alternativas erradas. O banco original aceitaria?</li>
+      <li>Escreva um bom "porquê" para a alternativa "O átomo é maciço."</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Porque quem usa leitor de tela precisa saber o que a imagem mostra para responder. (2) Porque, para a correta, o jogo mostra a <b>explicação</b> da resposta; o "porquê" é só para os erros. (3) Não: o gerador do banco para se faltar a explicação de uma alternativa errada. O servidor é mais flexível com o professor, mas o padrão é o mesmo. (4) Por exemplo: "Se o átomo fosse maciço, quase todas as partículas alfa seriam barradas ou desviadas, e não foi o que Rutherford viu." Um bom "porquê" nomeia o equívoco e diz como a evidência o desmente.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>3</span>O banco em números, e um plano para equilibrá-lo</h4>
+  <p>As contagens reais das 40 questões: quantas há em cada eixo e em que letra está a resposta certa. Mude o plano de questões novas e veja como o banco fica.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: o banco em números, e um plano para equilibrá-lo ---
+document.body.style.cssText = "margin:0;padding:6px 8px;font:600 12px/1.35 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+// contagens reais de dados/questoes.json (40 questões)
+const POR_EIXO = { "Atomismo": 3, "Dalton": 3, "Thomson": 7, "Rutherford": 3, "Rutherford-Bohr": 5, "Modelo atual": 1,
+  "Lâmina de ouro": 4, "Raios catódicos": 2, "Teste de chama": 4, "Partículas": 2, "Z e A": 4, "Isótopos e íons": 2 };
+const GABARITO = { A: 11, B: 12, C: 7, D: 7, E: 3 };
+
+// o seu plano de questões novas (mude e rode de novo)
+const PLANO = { "Modelo atual": 2, "Raios catódicos": 1 };
+const GABARITO_DAS_NOVAS = "EE D";   // a letra certa de cada questão nova (espaços são ignorados)
+
+const eixos = Object.entries(POR_EIXO).map(([e, n]) =&gt; [e, n + (PLANO[e] || 0), PLANO[e] || 0]);
+const gab = { ...GABARITO }; GABARITO_DAS_NOVAS.replace(/[^A-E]/g, "").split("").forEach(l =&gt; gab[l]++);
+const total = eixos.reduce((s, e) =&gt; s + e[1], 0), totGab = Object.values(gab).reduce((s, n) =&gt; s + n, 0);
+const barra = (n, max, cor) =&gt; `&lt;span style="display:inline-block;height:9px;width:${Math.round(n / max * 110)}px;background:${cor};border-radius:3px;vertical-align:middle"&gt;&lt;/span&gt;`;
+const max = Math.max(...eixos.map(e =&gt; e[1]));
+const menor = Math.min(...eixos.map(e =&gt; e[1]));
+
+document.body.innerHTML = `&lt;b&gt;Questões por eixo&lt;/b&gt; (total ${total})
+  &lt;div style="display:grid;grid-template-columns:auto 1fr;gap:1px 6px;margin:3px 0 6px"&gt;${eixos.map(([e, n, novas]) =&gt;
+    `&lt;span&gt;${e}&lt;/span&gt;&lt;span&gt;${barra(n, max, n === menor ? "#e17055" : "#00b894")} ${n}${novas ? ` &lt;small&gt;(+${novas})&lt;/small&gt;` : ""}&lt;/span&gt;`).join("")}&lt;/div&gt;
+  &lt;b&gt;Letra da resposta certa&lt;/b&gt; · ${Object.entries(gab).map(([l, n]) =&gt; `${l}: ${n} (${Math.round(n / totGab * 100)}%)`).join(" · ")}
+  ${Object.entries(gab).filter(([l, n]) =&gt; n / totGab &lt; 0.15).map(([l, n]) =&gt; `&lt;br&gt;⚠️ A letra ${l} é rara: quem nunca marca ${l} perde só ${Math.round(n / totGab * 100)}% das questões (o equilíbrio seria 20%).`).join("") || "&lt;br&gt;✅ Nenhuma letra ficou rara demais."}`;
+</pre></div>
+  <p><b>👀 O que observar:</b> Thomson tem 7 questões, e o Modelo atual tem só 1. A resposta certa está na E em só 3 das 40 (7,5%); um estudante que nunca marca E quase não perde. Com o plano de exemplo, de 3 questões novas, o Modelo atual sobe para 3 e a E para 12%. Mude o plano até nenhum eixo ficar com menos de 3 questões.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Por que poucas respostas na E são um problema?</li>
+      <li>Quantas questões novas são precisas para que todo eixo tenha pelo menos 3?</li>
+      <li>Por que a equipe não trocou a ordem das alternativas das questões originais para equilibrar as letras?</li>
+      <li>Dificuldade: são 13 de nível 1, 10 de nível 2, 12 de nível 3 e 5 de nível 4. Onde faltam questões?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Porque o estudante aprende a desconfiar da E sem pensar no conteúdo; a letra vira pista. (2) Cinco: 2 para o Modelo atual e 1 para cada um de Raios catódicos, Partículas e Isótopos e íons. Confira no exemplo com <code>{ "Modelo atual": 2, "Raios catódicos": 1, "Partículas": 1, "Isótopos e íons": 1 }</code>. (3) Porque seria mudar o original sem motivo pedagógico; a auditoria só corrige o que está errado. As questões novas é que podem equilibrar. (4) No nível 4, de Mestre: só 5, o que deixa pouco desafio para os estudantes mais adiantados.</p>
+  </details>
+</div>
+<div class="pf-ideia"><b>💡 Por que o banco tem uma explicação para cada alternativa errada.</b> Cada distrator foi escolhido para pegar um equívoco comum: contar elétrons no núcleo, trocar número de massa por número de nêutrons, confundir Thomson com Rutherford. Quando o estudante erra, ele lê exatamente o equívoco que cometeu. É essa explicação que transforma o erro em aula.</div>
+
+<h3 id="e2-plataforma">4. Onde isso está no Farm Atômico</h3>
+<table class="pf-tab"><thead><tr><th>No código</th><th>Papel (comparação)</th><th>O que você viu aqui que está lá</th></tr></thead><tbody>
+  <tr><td><code>originais/FarmAtomico.HTML</code></td><td>O livro original</td><td>O array <code>questions</code> do jogo, guardado como estava, com as imagens originais.</td></tr>
+  <tr><td><code>scripts/banco-spec.mjs</code></td><td>As anotações na margem</td><td>Os 12 eixos, a dificuldade, a mídia, o "porquê" de cada alternativa e cada correção com a nota de auditoria.</td></tr>
+  <tr><td><code>scripts/gerar-banco.mjs</code></td><td>O revisor</td><td>As conferências do Passo 1 e as regras que fazem o programa parar.</td></tr>
+  <tr><td><code>dados/questoes.json</code></td><td>O livro revisado</td><td>As 40 questões, os eixos, a escala de Aura e o resumo da auditoria (Passo 3).</td></tr>
+  <tr><td><code>questao_salvar</code>, em <code>api/farm.php</code>, e <code>faBanco</code>, em <code>api/_farm.php</code></td><td>A secretaria</td><td>As regras do Passo 2 e a junção das originais com as revisões e as questões dos professores.</td></tr>
+  <tr><td>Painel do professor, aba de questões</td><td>A mesa do professor</td><td>Escrever questões, ver a taxa de acerto de cada original e, para o administrador, revisar uma original.</td></tr>
+</tbody></table>
+<p><b>O que a auditoria encontrou</b> (está no <a href="index.html#/sobre" target="_blank" rel="noopener">relatório</a>):</p>
+<ul>
+  <li><b>Estrutura:</b> 41 objetos e uma posição vazia (a vírgula dupla); a questão do potássio-41 estava repetida nas posições 1 e 38. Sobraram 40.</li>
+  <li><b>1 gabarito corrigido:</b> na q11, de B para C. Na charge, Eugênia compara o átomo a um pudim (Thomson) e Lolita a uma cebola, em camadas (Rutherford-Bohr); as alternativas são da UPE 2016, cuja resposta é a C.</li>
+  <li><b>5 questões com alternativas corrigidas:</b> duas tinham alternativas repetidas (q01 e q37), e três tinham erros de grafia, como "Thompson" e "Sommerfield" (q10, q13 e q15).</li>
+  <li><b>6 variantes</b> mantidas: o mesmo assunto com outras alternativas, por exemplo a q12, variante da q04.</li>
+  <li><b>4 para o professor revisar:</b> a q04, porque "Rutherford" (o gabarito) e "Rutherford-Chadwick" podem ser defendidas; e as q19, q22 e q29, que citam um texto, figura ou poema que não estava no original. Na q19 e na q22, a equipe criou o apoio e pede que o professor confira com a fonte.</li>
+</ul>
+<p><b>A revisão de uma original</b>, só pelo administrador, <b>substitui</b> a questão em todo o Farm, inclusive no Farm Individual. A original continua no arquivo do banco e volta se a revisão for excluída. As questões novas de um professor aparecem só para os estudantes das turmas dele.</p>
+
+<h3 id="e2-erros">5. Deu errado? Os tropeços mais comuns</h3>
+<table class="pf-tab"><thead><tr><th>O que aparece</th><th>Causa provável</th><th>Como resolver</th></tr></thead><tbody>
+  <tr><td>"Há alternativas repetidas."</td><td>Duas alternativas com o mesmo texto, às vezes só com espaço diferente.</td><td>Troque uma por um distrator que teste outro erro.</td></tr>
+  <tr><td>"Escreva de 2 a 5 alternativas, todas preenchidas."</td><td>Uma caixa de alternativa ficou vazia.</td><td>Preencha ou apague a caixa.</td></tr>
+  <tr><td>"Descreva a imagem (texto alternativo)…"</td><td>A questão tem imagem, mas não tem descrição.</td><td>Escreva o que a imagem mostra, com o que é preciso para responder.</td></tr>
+  <tr><td>"Só o administrador revisa as questões originais do banco."</td><td>Um professor tentou revisar uma das 40.</td><td>Escreva uma questão nova ou peça a revisão à coordenação.</td></tr>
+  <tr><td>"Já existe uma revisão desta questão: edite a revisão."</td><td>A original já tem uma revisão.</td><td>Abra a revisão existente e edite-a.</td></tr>
+  <tr><td>A minha questão não aparece no Farm Individual</td><td>O Farm usa só as 40 originais.</td><td>Ela aparece na Revisão, no Simulado e nas atividades das suas turmas.</td></tr>
+</tbody></table>
+
+<h3 id="e2-teste">6. Teste rápido</h3>
+<div class="pf-quiz"><p class="pf-q">1. De onde vem o texto das 40 questões?</p>
+  <ol class="pf-ops"><li>Foi reescrito pela equipe.</li><li data-certa>É lido do arquivo do jogo original pelo gerador.</li><li>Vem de uma IA.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>O original é a fonte; a equipe só anota correções, cada uma com motivo.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">2. Uma alternativa errada sem "porquê"…</p>
+  <ol class="pf-ops"><li>faz o servidor recusar a questão do professor.</li><li data-certa>é aceita, mas o estudante lê só uma frase genérica.</li><li>vira a resposta correta.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>O servidor aceita, mas o padrão do banco é explicar cada erro.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">3. O que acontece quando o administrador revisa uma questão original?</p>
+  <ol class="pf-ops"><li>A original é apagada para sempre.</li><li>As duas aparecem no Farm.</li><li data-certa>A revisão a substitui, e a original volta se a revisão for excluída.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>A original fica guardada no arquivo do banco.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">4. Por que o banco tem exatamente 40 questões?</p>
+  <ol class="pf-ops"><li>Por acaso.</li><li data-certa>Uma questão repetida foi unificada, e sobrou uma para cada um dos 40 degraus.</li><li>A equipe apagou 2 questões difíceis.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>Eram 41 objetos, com a do potássio-41 repetida.</p></details></div>
+
+<h3 id="e2-check">7. Eu consigo…</h3>
+<p>Marque o que você já domina. Fica salvo neste aparelho e aparece na barrinha do mapa.</p>
+<ul class="pf-check" data-id="farm-e2">
+  <li>Explicar o que a auditoria encontrou e o que mudou.</li>
+  <li>Dizer por que o texto das questões é lido do original.</li>
+  <li>Escrever uma questão que o servidor aceita.</li>
+  <li>Escrever um "porquê" que nomeia o equívoco de cada alternativa errada.</li>
+  <li>Ler o banco em números e propor questões para equilibrá-lo.</li>
+  <li>Explicar a diferença entre revisar uma original e criar uma questão nova.</li>
+  <li>Conduzir com uma turma a oficina "Auditar uma questão" (item 8).</li>
+</ul>
+
+<h3 id="e2-formacao">8. Leve para a sua formação</h3>
+<p><b>Oficina "Auditar uma questão"</b>, para professores da educação básica e licenciandos. Não exige saber programar.</p>
+<table class="pf-tab"><thead><tr><th>Tempo</th><th>Momento</th><th>O que os cursistas fazem</th></tr></thead><tbody>
+  <tr><td>0–20 min</td><td>Ler o relatório</td><td>Leem o relatório da auditoria e escolhem a correção que mais os surpreendeu.</td></tr>
+  <tr><td>20–50 min</td><td>Auditar</td><td>Em grupos, recebem as questões impressas de um eixo e procuram problemas: gabarito, alternativas repetidas, grafia, falta de apoio. Anotam cada achado com o motivo.</td></tr>
+  <tr><td>50–80 min</td><td>Os porquês</td><td>Para uma questão, escrevem o "porquê" de cada alternativa errada, nomeando o equívoco. Comparam com o do banco.</td></tr>
+  <tr><td>80–105 min</td><td>Questão nova</td><td>Com o Passo 3, escolhem o eixo com menos questões e escrevem uma questão nova, com a resposta numa letra pouco usada.</td></tr>
+  <tr><td>105–120 min</td><td>Troca</td><td>Cada grupo audita a questão de outro grupo, com as regras do Passo 2.</td></tr>
+</tbody></table>
+<div class="pf-2">
+  <div class="pf-box"><b>🧭 Mediação</b><ul>
+    <li>Mostre que revisar uma questão não é desmerecer quem a escreveu: é cuidar da aprendizagem.</li>
+    <li>Peça sempre o motivo: "está errada" não basta; "está errada porque…" é o que entra no relatório.</li>
+    <li>Discuta a q04: duas alternativas defensáveis pedem uma decisão do professor, não do programa.</li></ul></div>
+  <div class="pf-box"><b>♿ Inclusão</b><ul>
+    <li>Toda imagem precisa de descrição; o servidor recusa a questão sem ela.</li>
+    <li>Prefira enunciados curtos e diretos; o contexto longo vai no campo de texto de apoio.</li>
+    <li>Leia em voz alta as questões impressas para os grupos que precisarem.</li></ul></div>
+</div>
+<div class="pf-box"><b>📊 Como avaliar</b><p>Peça a questão nova (Momento 4), com o "porquê" de cada alternativa errada. Bom critério: cada "porquê" nomeia um equívoco diferente, e a questão passa nas regras do servidor?</p></div>
+<div class="pf-alerta"><b>Atenção às fontes.</b> Ao usar uma questão de vestibular, como a da UPE 2016, escreva a fonte. Questões escritas pela equipe ou pelo professor não são de nenhum exame; se forem parecidas, diga "no estilo do vestibular", nunca que são de um exame.</div>
+
+<h3 id="e2-glossario">9. Glossário</h3>
+<dl class="pf-glos">
+  <dt>Auditoria</dt><dd>A revisão das questões do jogo original, com cada correção anotada e justificada.</dd>
+  <dt>Gabarito</dt><dd>A resposta certa de cada questão.</dd>
+  <dt>Distrator</dt><dd>Uma alternativa errada, escolhida para pegar um equívoco comum.</dd>
+  <dt>"Porquê"</dt><dd>A explicação de por que uma alternativa errada está errada; aparece ao estudante que a marca.</dd>
+  <dt>Variante</dt><dd>Uma questão do mesmo assunto que outra, mas com outras alternativas.</dd>
+  <dt>Eixo</dt><dd>Cada um dos 12 temas do Módulo 01, dos atomistas gregos aos isótopos e íons.</dd>
+  <dt>Revisão de original</dt><dd>Uma nova versão de uma das 40 questões, feita pelo administrador, que a substitui em todo o Farm.</dd>
+  <dt>Gerador</dt><dd>O programa que monta o banco a partir do original e das anotações, e para se algo ficar sem motivo.</dd>
+</dl>
+<p style="color:var(--pf-mut);font-weight:700;margin-top:14px">Próxima etapa (em breve): <b>Etapa 3 · 🔬 O Laboratório da Aura</b>, sobre os 12 eixos, as animações com legenda e a fixação.</p>
