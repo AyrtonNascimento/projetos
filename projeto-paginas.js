@@ -256,6 +256,24 @@
     });
   }
 
-  const iniciar = () => (TIPO === "acessos" ? acessos() : contato());
+  /* Acessos é só para o administrador: quem não é vê um aviso, e o link some do menu */
+  const css = document.createElement("style");
+  css.textContent = 'html:not(.ga-admin) a[href$="acessos.html"]{display:none!important}';
+  document.head.appendChild(css);
+  async function ehAdmin(){
+    try {
+      const r = await fetch(new URL("api/me.php", BASE).href, { credentials: "same-origin", cache: "no-store", headers: { Accept: "application/json" } });
+      const j = await r.json(); return !!(j && j.usuario && j.usuario.admin);
+    } catch (e) { return false; }
+  }
+  function soAdmin(){
+    document.body.insertAdjacentHTML("afterbegin", topo("Acessos", "Esta página é só para o administrador do projeto.") +
+      `<main class="pp-w"><div class="pp-card" style="padding:18px;margin:18px 0"><p style="margin:0 0 10px">Os números de acessos ficam no painel do administrador. Entre no jogo com a conta de administrador e volte a esta página.</p><a href="./" style="font-weight:800;color:var(--pc)">← Voltar ao jogo</a></div></main>` + rodape);
+  }
+  const iniciar = async () => {
+    const adm = await ehAdmin();
+    document.documentElement.classList.toggle("ga-admin", adm);
+    if (TIPO === "acessos") { if (adm) acessos(); else soAdmin(); } else contato();
+  };
   if (document.body) iniciar(); else document.addEventListener("DOMContentLoaded", iniciar);
 })();

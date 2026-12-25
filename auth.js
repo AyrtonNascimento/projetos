@@ -26,6 +26,8 @@ const EDITAR_DO_JOGO = { labquim: "vidrariasequipamentos/editar.html", geomol: "
   nucleo: "NucleoLab/editar.html", auraorganica: "auraorganica/editar.html", dadospauling: "dadospauling/editar.html", roleta: "diagramadelinuspauling/editar.html", probabilidade: "roleta/editar.html", organica: "organica/editar.html", separalab: "separalab/editar.html" };
 const gddAqui = () => { const partes = location.pathname.split("/").filter(Boolean), pasta = (location.pathname.endsWith("/") ? partes.slice(-1) : partes.slice(-2, -1))[0] || ""; return GDD_DO_JOGO[pasta] || "geral"; };
 const API = nome => new URL("api/" + nome, BASE).href;
+/* o link "Acessos" (estatísticas do projeto) aparece só para o administrador */
+(function(){ const s = document.createElement("style"); s.textContent = 'html:not(.ga-admin) a[href$="acessos.html"]{display:none!important}'; (document.head || document.documentElement).appendChild(s); })();
 
 const UFS = ["Acre","Alagoas","Amapá","Amazonas","Bahia","Ceará","Distrito Federal","Espírito Santo","Goiás","Maranhão",
   "Mato Grosso","Mato Grosso do Sul","Minas Gerais","Pará","Paraíba","Paraná","Pernambuco","Piauí","Rio de Janeiro",
@@ -331,6 +333,7 @@ function mostrarLogin(){
 
 function entrou(u){
   usuario = u; window.GEPTEC_AUTH.usuario = u;
+  document.documentElement.classList.toggle("ga-admin", !!u.admin);
   if (window.GEPTEC_A11Y) GEPTEC_A11Y.doUsuario(u); // adaptações salvas na conta valem em qualquer aparelho
   if (ov){ ov.hidden = true; document.documentElement.style.overflow = ""; }
   garantirCss();
