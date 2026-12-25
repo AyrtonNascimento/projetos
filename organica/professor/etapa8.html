@@ -1,0 +1,323 @@
+<!-- OrganiLab 3D · Caderno do Professor · Etapa 8. Aberto pela aba "🎓 Professor" do editar.html (professor-aba.js). -->
+<h2>👩‍🏫 Etapa 8 · Turmas, aula ao vivo e formação</h2>
+<p style="font-weight:700;color:var(--pf-mut)">Como funcionam a turma e a aula ao vivo do OrganiLab: o código de 6 símbolos, quem vê o nome de quem, o tempo extra, a lousa que o grupo divide com uma caneta só e o gabarito que fica guardado até a hora de revelar. No fim, como publicar sem travar e como levar tudo para a formação de professores.</p>
+<nav class="pf-sum" aria-label="Partes desta etapa"></nav>
+
+<h3 id="e8-abertura">1. Para começar</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>🎯 Ao final você vai saber</b><ul>
+    <li>explicar por que o código da sala não tem <b>0, O, 1, I nem L</b>;</li>
+    <li>dizer <b>quem vê o nome</b> de quem, e o que o professor vê a mais;</li>
+    <li>explicar a <b>caneta</b> da lousa do grupo e a <b>versão</b> da molécula;</li>
+    <li>explicar por que o <b>gabarito</b> só sai do servidor depois de “Revelar”.</li></ul></div>
+  <div class="pf-box"><b>⏱️ Tempo</b><p>Uns <b>50 minutos</b> para estudar sozinho.</p><p>Na formação, use o roteiro de <b>2 horas</b> do item 8.</p></div>
+  <div class="pf-box"><b>🧰 Você vai precisar</b><ul>
+    <li>ter feito as Etapas 4 (o construtor) e 6 (aprender jogando);</li>
+    <li>uma conta de professor no OrganiLab, para testar de verdade;</li>
+    <li>para a oficina: um celular por cursista e um projetor.</li></ul></div>
+</div>
+<div class="pf-alerta"><b>Base em comum.</b> A ideia geral da aula ao vivo (o navegador pergunta ao servidor “mudou?” a cada 1,5 s, e um arquivo compartilhado evita o erro 1226 de conexões demais) e o caminho da publicação estão nas Etapas 7 e 8 do SeparaLab. Aqui, o foco é o que é próprio do OrganiLab: o código, a privacidade dos nomes, o tempo extra, a lousa do grupo e a correção das moléculas. Nos exemplos, o servidor é simulado dentro da página: nada é enviado pela internet.</div>
+
+<h3 id="e8-ideia">2. A ideia central: o servidor é o juiz</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>🔑 Um código para entrar</b><p>A turma e a aula ao vivo têm um código de 6 símbolos, sorteado entre 31 letras e números. Ficaram de fora os que se confundem na lousa ou ditados em voz alta: 0 e O, 1, I e L. São quase 900 milhões de códigos possíveis. Quem entra escolhe se o seu nome aparece para os colegas.</p></div>
+  <div class="pf-box"><b>⚖️ Quem decide é o servidor</b><p>O celular do estudante só <b>pede</b>: “quero responder B”, “quero pôr um carbono na lousa”. Quem confere e grava é o servidor, que guarda o gabarito, o relógio e a vez de cada um. As moléculas construídas são conferidas pelo motor químico no navegador de <b>quem conduz</b> a aula, nunca no do estudante.</p></div>
+  <div class="pf-box"><b>🚪 Ninguém fica preso</b><p>O botão <b>Sair</b> aparece o tempo todo, inclusive no meio de uma atividade. O que a pessoa já respondeu fica guardado, e ela volta com o mesmo código. Se ela estava com a caneta do grupo, a caneta fica livre para os colegas.</p></div>
+</div>
+<figure class="pf-fig">
+  <svg viewBox="0 0 760 250" role="img" aria-label="O caminho de uma resposta na aula ao vivo: o celular do estudante pede para responder; o servidor confere a alternativa com o gabarito, que ele guarda, e grava os pontos; os outros celulares perguntam a cada 1,5 segundo se algo mudou; o gabarito só vai para os estudantes quando quem conduz toca em Revelar.">
+    <text x="20" y="24" font-size="14" font-weight="900" fill="#14213D">O caminho de uma resposta na aula ao vivo</text>
+    <g font-size="12" font-weight="800" text-anchor="middle">
+      <rect x="16" y="50" width="150" height="110" rx="12" fill="#fff" stroke="#9aa6c2" stroke-width="2"/><text x="91" y="86" fill="#14213D">📱 estudante</text><text x="91" y="108" font-size="11" fill="#14213D">“quero responder B”</text><text x="91" y="126" font-size="11" fill="#5f6b7a">não sabe o gabarito</text>
+      <rect x="230" y="50" width="300" height="110" rx="12" fill="#e7efe9" stroke="#0b6b4f" stroke-width="2"/><text x="380" y="80" fill="#0b6b4f">🗄️ servidor (o juiz)</text>
+      <text x="380" y="102" font-size="11" fill="#14213D">guarda o gabarito, o relógio e a caneta</text><text x="380" y="120" font-size="11" fill="#14213D">corrige, grava os pontos e a versão</text><text x="380" y="138" font-size="11" fill="#14213D">recusa o que não pode</text>
+      <rect x="594" y="50" width="150" height="110" rx="12" fill="#fff3c4" stroke="#b7791f" stroke-width="2"/><text x="669" y="86" fill="#14213D">👩‍🏫 quem conduz</text><text x="669" y="108" font-size="11" fill="#14213D">vê todas as respostas</text><text x="669" y="126" font-size="11" fill="#14213D">toca em “Revelar”</text>
+    </g>
+    <g stroke="#5f6b7a" stroke-width="2.5" fill="none"><path d="M166 90 H226"/><path d="M226 90 l-8 -5 M226 90 l-8 5"/><path d="M534 120 H590"/><path d="M534 120 l8 -5 M534 120 l8 5"/></g>
+    <g class="sobe"><text x="380" y="200" text-anchor="middle" font-size="13" font-weight="800" fill="#5f6b7a">a cada 1,5 s, cada celular pergunta: “mudou?” · o gabarito só desce depois de “Revelar”</text></g>
+  </svg>
+  <figcaption>Figura 1. O celular de cada um nunca recebe o que não deve ver: o gabarito antes da hora, o nome de quem preferiu não aparecer ou a resposta dos colegas.</figcaption>
+</figure>
+<div class="pf-fala">Numa aula ao vivo, a confiança vem de o estudante saber que todos jogam pelas mesmas regras: ninguém vê a resposta antes, e ninguém “dá um jeito” de ganhar pontos pelo próprio celular.</div>
+
+<h3 id="e8-mao">3. Mão na massa</h3>
+<p>Como nas etapas anteriores: <b>leia</b>, <b>▶ Rodar</b>, <b>mude algo</b> e rode de novo.</p>
+
+<div class="pf-passo">
+  <h4><span>1</span>O código, os nomes e o tempo de cada um</h4>
+  <p>A função <code>limpar</code> aceita o código do jeito que o estudante digitar (minúsculas, espaços, traços) e exige 6 letras e números, como <code>olCodigo</code> no servidor. Depois, a sala é vista por dois olhos diferentes. Quem conduz vê todos os nomes (abreviados, como “Ana L.”), os ajustes de acessibilidade ♿ e o tempo de cada um. O estudante vê o próprio nome e o de quem escolheu aparecer; os demais são “Participante N”. O tempo de cada pessoa é o maior entre o ajuste ♿ “tempo” (× 1,5) e o tempo marcado pelo professor na turma (× 1, 1,5, 2 ou 3).</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: entrar com o código e ver a sala "pelos olhos" de cada um ---
+document.body.style.cssText = "margin:0;padding:8px 10px;font:600 13px/1.45 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+const caixa = document.createElement("div"), saida = document.createElement("div");
+caixa.innerHTML = `&lt;input id="cod" value="k7 pq-2m" maxlength="12" style="width:110px;font:inherit;padding:4px 6px"&gt;
+  &lt;button id="ent"&gt;Entrar&lt;/button&gt; &lt;button id="ger"&gt;Gerar código&lt;/button&gt;
+  &lt;p id="msg" style="margin:6px 0"&gt;&lt;/p&gt;
+  Ver como: &lt;label&gt;&lt;input type="radio" name="v" value="host" checked&gt; quem conduz&lt;/label&gt;
+  &lt;label&gt;&lt;input type="radio" name="v" value="2"&gt; Bruno (estudante)&lt;/label&gt;`;
+document.body.append(caixa, saida);
+const $ = id =&gt; document.getElementById(id);
+
+// === 1) o código: 6 símbolos de um alfabeto SEM 0/O e 1/I/L (como olNovoCodigo e olCodigo, em api/_organica.php) ===
+const ALFA = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";            // 31 símbolos, nada que se confunda na lousa
+function gerar() { let c = ""; for (let i = 0; i &lt; 6; i++) c += ALFA[Math.floor(Math.random() * ALFA.length)]; return c; }
+function limpar(c) {                                       // aceita minúsculas, espaços e traços
+  c = c.replace(/[^A-Za-z0-9]/g, "").toUpperCase();
+  if (c.length !== 6) throw new Error("Código inválido: são 6 letras e números.");
+  return c;
+}
+const SALAS = { K7PQ2M: "Álcoois e fenóis" };              // as aulas abertas (no servidor, uma tabela)
+
+// === 2) quem está na sala (dados fictícios) ===
+const PARTS = [
+  { num: 1, nome: "Ana Paula Lima", mostrar: true,  ajustes: ["fonte"], fator: 1 },
+  { num: 2, nome: "Bruno Sá",       mostrar: false, ajustes: [],        fator: 1 },
+  { num: 3, nome: "Caio Reis",      mostrar: false, ajustes: ["tempo"], fator: 1 },
+  { num: 4, nome: "Duda Melo",      mostrar: true,  ajustes: [],        fator: 2 }];
+const curto = n =&gt; { const p = n.split(" "); return p.length &lt; 2 ? p[0] : p[0] + " " + p[p.length - 1][0] + "."; };
+// o nome que CADA UM recebe: quem conduz vê todos; o estudante vê o seu e os de quem escolheu aparecer
+const nomeDe = (p, eu) =&gt; eu === "host" || p.num === eu || p.mostrar ? curto(p.nome) : "Participante " + p.num;
+// tempo extra: o maior entre o ajuste ♿ "tempo" (×1,5) e o tempo que o professor marcou na turma (×1, 1,5, 2 ou 3)
+const fator = p =&gt; Math.max(p.ajustes.includes("tempo") ? 1.5 : 1, p.fator);
+const TEMPO = 60;                                           // segundos da pergunta lançada
+
+function mostrar() {
+  const eu = document.querySelector("[name=v]:checked").value, ehHost = eu === "host", me = ehHost ? "host" : +eu;
+  const linhas = PARTS.map(p =&gt; `&lt;tr&gt;&lt;td&gt;${nomeDe(p, me)}&lt;/td&gt;` + (ehHost ? `&lt;td&gt;${p.ajustes.join(", ") || "—"}&lt;/td&gt;` : "") +
+    `&lt;td&gt;${ehHost || p.num === me ? Math.round(TEMPO * fator(p)) + " s" : "—"}&lt;/td&gt;&lt;/tr&gt;`).join("");
+  saida.innerHTML = `&lt;table style="border-collapse:collapse;width:100%;margin-top:6px;background:#fff" border="1" cellpadding="3"&gt;
+    &lt;tr style="background:#e7efe9"&gt;&lt;th&gt;Nome que aparece&lt;/th&gt;${ehHost ? "&lt;th&gt;Ajustes ♿&lt;/th&gt;" : ""}&lt;th&gt;Tempo p/ 60 s&lt;/th&gt;&lt;/tr&gt;${linhas}&lt;/table&gt;
+    &lt;p style="margin:6px 0 0;color:#5f6b7a"&gt;${ehHost ? "Quem conduz vê nomes, ajustes e o tempo de cada um." : "O estudante vê o próprio tempo; os colegas que não escolheram aparecer são “Participante N”."}&lt;/p&gt;`;
+}
+$("ent").onclick = () =&gt; {
+  try { const c = limpar($("cod").value); $("msg").textContent = SALAS[c] ? `✅ ${c}: você entrou em “${SALAS[c]}”.` : `❌ ${c}: Aula não encontrada. Confira o código.`; }
+  catch (e) { $("msg").textContent = "❌ " + e.message; }
+};
+$("ger").onclick = () =&gt; { $("cod").value = gerar(); $("msg").textContent = `Código novo. Há ${(31 ** 6).toLocaleString("pt-BR")} combinações.`; };
+document.querySelectorAll("[name=v]").forEach(r =&gt; r.onclick = mostrar);
+mostrar(); $("ent").onclick();
+</pre></div>
+  <p><b>👀 O que observar:</b> “k7 pq-2m” entra na aula “K7PQ2M”. Apague um símbolo: “Código inválido”. Troque para “Bruno (estudante)”: Caio vira “Participante 3”, e a coluna de ajustes some. Caio tem 90 s porque usa o ajuste “tempo”; Duda tem 120 s porque o professor marcou × 2 na turma.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Toque em “Gerar código” várias vezes. Aparece algum 0, O, 1, I ou L? Por quê?</li>
+      <li>Mude <code>fator: 1</code> do Caio para <code>fator: 3</code>. Quanto tempo ele passa a ter?</li>
+      <li>Por que o tempo extra de cada um não aparece para os colegas?</li>
+      <li>Ana escolheu aparecer. O que muda para ela se o professor projetar a lista na lousa?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Não: eles não estão no alfabeto. Um código ditado ou copiado da lousa não pode ser confundido. (2) 180 s: vale o maior dos dois tempos (× 3 contra × 1,5), e eles não se somam. (3) Porque um ajuste de acessibilidade é informação pessoal: só quem conduz precisa saber, para planejar. O servidor nem envia esse dado para os outros celulares. (4) Os colegas já viam o nome dela; o que só o professor vê (ajustes e tempo) não deve ir para a tela projetada. A tela de quem conduz não é para projetar.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>2</span>A lousa do grupo: uma caneta e uma versão</h4>
+  <p>Numa construção em grupo, os celulares do grupo dividem <b>uma</b> molécula. Para ninguém apagar o trabalho do outro, o servidor usa duas regras, as mesmas da ação <code>lousa</code>. <b>A caneta:</b> quem grava fica com ela; outra pessoa só pode escrever depois que ela passar a caneta ou ficar <b>20 s</b> parada. <b>A versão:</b> cada gravação aumenta o número da versão, e o celular precisa dizer qual versão viu. Se ela estiver velha, o pedido é recusado com “Veja a versão nova antes de continuar”. Nos celulares de verdade, “Atualizar” acontece sozinho, a cada 1,5 s.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: três celulares do mesmo grupo e uma lousa no "servidor" ---
+document.body.style.cssText = "margin:0;padding:8px 10px;font:600 13px/1.45 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+const topo = document.createElement("div"), cels = document.createElement("div"), log = document.createElement("pre");
+cels.style.cssText = "display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0";
+log.style.cssText = "margin:0;white-space:pre-wrap;font:12px/1.4 ui-monospace,monospace;background:#fff;padding:6px;border-radius:8px;min-height:54px";
+document.body.append(topo, cels, log);
+
+// === o servidor: a lousa do grupo (como a ação "lousa" de api/organica-sala.php) ===
+let agora = 0;                                   // relógio do servidor, em ms (aqui, simulado)
+let CANETA_MS = 20000;                           // caneta parada por mais que isso: outra pessoa pode pegar
+const lousa = { carbonos: 0, rev: 0, caneta: null, canetaMs: 0 };
+function servidor(quem, pedido) {
+  const dono = lousa.caneta;
+  if (dono &amp;&amp; dono !== quem &amp;&amp; agora - lousa.canetaMs &lt;= CANETA_MS) return { erro: "Outra pessoa do grupo está com a caneta." };
+  if (pedido.passar) { lousa.caneta = null; return { ok: true }; }
+  if (pedido.rev !== lousa.rev) return { erro: "O grupo mudou a molécula. Veja a versão nova antes de continuar." };
+  lousa.carbonos = pedido.carbonos; lousa.rev++; lousa.caneta = quem; lousa.canetaMs = agora;
+  return { ok: true, rev: lousa.rev };
+}
+
+// === cada celular guarda a última versão que viu ===
+const GENTE = ["Ana", "Bruno", "Caio"].map(n =&gt; ({ n, rev: 0, carbonos: 0 }));
+function escrever(p) {
+  const r = servidor(p.n, { rev: p.rev, carbonos: p.carbonos + 1 });
+  if (r.ok) { p.rev = r.rev; p.carbonos++; }
+  registrar(p.n + " põe um C → " + (r.ok ? "gravado (versão " + r.rev + ")" : "recusado: " + r.erro));
+}
+function passar(p) { const r = servidor(p.n, { passar: true }); registrar(p.n + " passa a caneta → " + (r.ok ? "caneta livre" : "recusado: " + r.erro)); }
+function atualizar(p) { p.rev = lousa.rev; p.carbonos = lousa.carbonos; registrar(p.n + " atualiza → vê a versão " + p.rev); } // é o que a consulta de 1,5 s faz
+function sair(p) { if (lousa.caneta === p.n) lousa.caneta = null; registrar(p.n + " sai da aula → a caneta fica livre"); }
+
+const linhas = [];
+function registrar(t) { linhas.unshift(`[${(agora / 1000).toFixed(0)} s] ${t}`); linhas.length = Math.min(linhas.length, 4); desenhar(); }
+function desenhar() {
+  const livre = !lousa.caneta || agora - lousa.canetaMs &gt; CANETA_MS;
+  topo.innerHTML = `Lousa: &lt;b&gt;${"C–".repeat(lousa.carbonos).slice(0, -1) || "vazia"}&lt;/b&gt; · versão ${lousa.rev} · caneta: &lt;b&gt;${livre ? "livre" : lousa.caneta}&lt;/b&gt;
+    &lt;button id="t10"&gt;⏱ +10 s&lt;/button&gt;`;
+  cels.innerHTML = GENTE.map((p, i) =&gt; `&lt;div style="background:#fff;border-radius:8px;padding:5px;text-align:center"&gt;
+    📱 &lt;b&gt;${p.n}&lt;/b&gt;&lt;br&gt;&lt;small&gt;vê versão ${p.rev}${p.rev &lt; lousa.rev ? " ⚠️" : ""}&lt;/small&gt;&lt;br&gt;
+    &lt;button data-a="e" data-i="${i}"&gt;Pôr C&lt;/button&gt;&lt;button data-a="p" data-i="${i}"&gt;Passar&lt;/button&gt;
+    &lt;button data-a="u" data-i="${i}"&gt;Atualizar&lt;/button&gt;&lt;button data-a="s" data-i="${i}"&gt;Sair&lt;/button&gt;&lt;/div&gt;`).join("");
+  log.textContent = linhas.join("\n");
+  document.getElementById("t10").onclick = () =&gt; { agora += 10000; registrar("passaram 10 segundos"); };
+  cels.querySelectorAll("button").forEach(b =&gt; b.onclick = () =&gt; ({ e: escrever, p: passar, u: atualizar, s: sair })[b.dataset.a](GENTE[+b.dataset.i]));
+}
+registrar("Ana, Bruno e Caio no grupo 1. Toque em “Pôr C”.");
+</pre></div>
+  <p><b>👀 O que observar:</b> Ana põe um C e fica com a caneta. Bruno tenta: recusado. Toque “+10 s” três vezes (com 20 s exatos, ela ainda é da Ana): a caneta fica livre, mas Bruno ainda é recusado, porque viu a versão 0. Ele atualiza e consegue. Se Caio sair da aula com a caneta, ela fica livre na hora.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Mude <code>CANETA_MS</code> para <code>0</code>. O que acontece no grupo?</li>
+      <li>Por que só a caneta não basta, e é preciso também a versão?</li>
+      <li>Por que “Sair” libera a caneta?</li>
+      <li>O que a caneta ensina sobre trabalho em grupo?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) A caneta deixa de proteger: qualquer um escreve a qualquer hora, e só a versão evita que um apague o outro. (2) Porque, quando a caneta fica livre, quem pega pode estar olhando uma molécula velha. Sem a versão, ele gravaria por cima do que o colega acabou de fazer. (3) Para ninguém ficar preso: senão o grupo esperaria 20 s por alguém que já saiu. (4) Combinar a vez, falar antes de mexer e conferir o que o outro fez. São as regras de uma boa bancada de laboratório.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>3</span>O gabarito guardado e a correção no servidor</h4>
+  <p>A pergunta lançada vive no servidor com a alternativa certa (<code>certa</code>) e a explicação (<code>ex</code>). A ação <code>estado</code> monta, para cada celular, só o que ele pode ver: antes de “Revelar”, o do estudante recebe a pergunta <b>sem</b> o gabarito. A ação <code>responder</code> compara a alternativa com o gabarito e grava 10 pontos se acertou. O estudante pode mudar de ideia até a revelação. O que vier a mais no pedido, como “acertou: true”, é ignorado.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: uma pergunta lançada na aula, vista por quem conduz e pelo celular da Bia ---
+document.body.style.cssText = "margin:0;padding:8px 10px;font:600 13px/1.45 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+const ctl = document.createElement("div"), vis = document.createElement("pre"), info = document.createElement("p");
+ctl.innerHTML = `Bia responde: &lt;button data-r="0"&gt;A&lt;/button&gt;&lt;button data-r="1"&gt;B&lt;/button&gt;&lt;button data-r="2"&gt;C&lt;/button&gt;
+  &lt;button id="fura"&gt;Bia manda “acertou: true”&lt;/button&gt; &lt;button id="rev"&gt;👩‍🏫 Revelar&lt;/button&gt;&lt;br&gt;
+  Ver o que chega em: &lt;label&gt;&lt;input type="radio" name="v" value="aluno" checked&gt; celular da Bia&lt;/label&gt;
+  &lt;label&gt;&lt;input type="radio" name="v" value="host"&gt; quem conduz&lt;/label&gt;`;
+vis.style.cssText = "margin:6px 0;white-space:pre-wrap;font:12px/1.4 ui-monospace,monospace;background:#fff;padding:6px;border-radius:8px";
+info.style.margin = "0";
+document.body.append(ctl, vis, info);
+
+// === o servidor guarda a atividade inteira, gabarito incluído ===
+const atv = { tipo: "perg", fase: "aberta", dados: { p: "Qual destas moléculas é um álcool?", op: ["propanona", "etanol", "etanal"], certa: 1,
+  ex: "No etanol, o –OH está num carbono saturado." } };
+const resp = {};                                  // usuario → { resposta, acertou, pontos }
+const PONTOS = { perg: 10, montar: 20 };
+
+// ação "responder": QUEM CORRIGE É O SERVIDOR; o que vier a mais no pedido é ignorado
+function responder(quem, pedido) {
+  if (atv.fase !== "aberta") return "Esta atividade já foi encerrada.";
+  const r = pedido.resposta;
+  if (!Number.isInteger(r) || r &lt; 0 || r &gt;= atv.dados.op.length) return "Alternativa inválida.";
+  const ac = r === atv.dados.certa ? 1 : 0;      // pedido.acertou nunca é lido
+  resp[quem] = { resposta: r, acertou: ac, pontos: ac * PONTOS.perg };   // pode mudar de ideia até revelar
+  return "ok";
+}
+// ação "estado": antes de revelar, o estudante recebe a atividade SEM o gabarito e sem a explicação
+function estado(ehHost) {
+  const pub = { ...atv.dados };
+  if (!ehHost &amp;&amp; atv.fase !== "revelada") { delete pub.certa; delete pub.ex; }
+  const o = { fase: atv.fase, dados: pub, respondidas: Object.keys(resp).length };
+  if (ehHost) o.resp = resp;                                       // quem conduz vê as respostas de todos
+  else if (atv.fase === "revelada" &amp;&amp; resp.Bia) o.eu = resp.Bia;   // a Bia vê os próprios pontos só depois
+  return o;
+}
+
+function mostrar(msg) {
+  const host = document.querySelector("[name=v]:checked").value === "host";
+  vis.textContent = JSON.stringify(estado(host), null, 1);
+  if (msg) info.textContent = msg;
+}
+ctl.querySelectorAll("[data-r]").forEach(b =&gt; b.onclick = () =&gt; mostrar("responder → " + responder("Bia", { resposta: +b.dataset.r })));
+document.getElementById("fura").onclick = () =&gt; mostrar("responder (com acertou:true e resposta 0) → " + responder("Bia", { resposta: 0, acertou: true, pontos: 999 }));
+document.getElementById("rev").onclick = () =&gt; { atv.fase = "revelada"; mostrar("revelar → agora o gabarito vai para todos."); };
+document.querySelectorAll("[name=v]").forEach(r =&gt; r.onclick = () =&gt; mostrar());
+mostrar("Abra o JSON: no celular da Bia não há “certa” nem “ex”.");
+</pre></div>
+  <p><b>👀 O que observar:</b> no celular da Bia não há <code>certa</code> nem <code>ex</code>. Troque para “quem conduz”: o gabarito e as respostas aparecem. Toque “Bia manda acertou: true”: a resposta é gravada com 0 pontos. Toque “Revelar”: o gabarito chega à Bia, com os pontos dela, e ninguém pode mais responder.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Apague a linha <code>delete pub.certa</code>. O que um estudante curioso conseguiria fazer?</li>
+      <li>Por que a correção acontece no servidor, e não no celular do estudante?</li>
+      <li>Numa construção, quem confere se a molécula está certa? Por quê?</li>
+      <li>Por que a Bia só vê os próprios pontos depois de “Revelar”?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Abrir as ferramentas do navegador e ler a resposta antes de todo mundo. Esconder o botão não basta: o dado não pode nem chegar ao celular. (2) Porque o celular do estudante pode ser alterado por ele; o servidor, não. (3) O navegador de quem conduz, com o motor químico, quando toca em “Revelar”. Ele envia ao servidor a lista de quem acertou, e o grupo inteiro recebe 20 pontos. A molécula do estudante nunca é corrigida pelo navegador dele. (4) Se visse antes, saberia se acertou e, portanto, qual é a resposta certa, e poderia contar aos colegas.</p>
+  </details>
+</div>
+<div class="pf-ideia"><b>💡 Nunca confie no celular que pede.</b> Nos três exemplos, a mesma atitude: o celular do estudante só pede, e o servidor confere tudo (o código, a vez da caneta, a versão, a alternativa, o relógio). E cada celular recebe só o que pode ver. Isso protege a turma e também os dados de cada estudante.</div>
+
+<h3 id="e8-plataforma">4. Onde isso está no OrganiLab</h3>
+<table class="pf-tab"><thead><tr><th>No código</th><th>Papel (comparação)</th><th>O que você viu aqui que está lá</th></tr></thead><tbody>
+  <tr><td><code>js/turmas.js</code> e <code>api/organica.php</code></td><td>A secretaria</td><td>Entrar na turma com o código, as tarefas (unidade, construtor, investigação, Mundo Real, molécula, material) que se marcam sozinhas, o prazo e o acompanhamento de quem conduz, inclusive o tempo de cada estudante (× 1, 1,5, 2 ou 3). O professor não vê o texto das reflexões.</td></tr>
+  <tr><td><code>js/aovivo.js</code></td><td>A sala de aula</td><td>Entrar, criar e rever as aulas; a consulta a cada 1,5 s; o botão Sair o tempo todo; mão levantada, chat (que quem conduz pode fechar) e placar.</td></tr>
+  <tr><td><code>js/sala-host.js</code> e <code>js/sala-pecas.js</code></td><td>O quadro do professor e as peças</td><td>Os seis tipos de atividade: molécula em 3D, conteúdo, pergunta, enquete, construção e quadro; os grupos; o “Revelar”, com a conferência das moléculas pelo motor químico.</td></tr>
+  <tr><td><code>api/organica-sala.php</code></td><td>O juiz</td><td>O gabarito escondido, a correção, os 10 pontos da pergunta e os 20 da construção, a caneta de 20 s e a versão da lousa, o tempo extra com 3 s de folga e os nomes (Passos 1 a 3).</td></tr>
+  <tr><td><code>api/_organica.php</code></td><td>As regras comuns</td><td>O alfabeto sem 0/O, 1/I/L, o código de 6 símbolos e o nome abreviado.</td></tr>
+  <tr><td><code>scripts/conferir-unidades.mjs</code> e <code>scripts/servidor-local.mjs</code></td><td>O ensaio antes da estreia</td><td>Antes de publicar: o primeiro confere o conteúdo das unidades contra o motor químico; o segundo abre o OrganiLab no computador, sem PHP e sem banco, com uma conta de mentira, e nunca entrega os arquivos <code>.php</code> nem os segredos.</td></tr>
+  <tr><td><code>admin/diagnostico.html</code></td><td>A vistoria no servidor</td><td>Cria uma turma e uma aula de teste, abre, encerra e apaga tudo no fim (Etapa 8 do SeparaLab).</td></tr>
+</tbody></table>
+<p>Para comparar com o seu: <a href="index.html#/turmas" target="_blank" rel="noopener">Turmas ↗</a> · <a href="index.html#/aovivo" target="_blank" rel="noopener">Aula ao vivo ↗</a></p>
+
+<h3 id="e8-erros">5. Deu errado? Os tropeços mais comuns</h3>
+<table class="pf-tab"><thead><tr><th>O que aparece</th><th>Causa provável</th><th>Como resolver</th></tr></thead><tbody>
+  <tr><td>“Código inválido: são 6 letras e números.”</td><td>Faltou ou sobrou um símbolo.</td><td>Confira na lousa: o código nunca tem 0, O, 1, I nem L.</td></tr>
+  <tr><td>“Aula não encontrada. Confira o código.”</td><td>Código de outra aula, ou de uma turma (que é outro código).</td><td>Use o código da aula ao vivo, que aparece na tela de quem conduz.</td></tr>
+  <tr><td>“Outra pessoa do grupo está com a caneta.”</td><td>Um colega está construindo.</td><td>Combine a vez; quem terminou toca em passar a caneta (ou ela fica livre em 20 s).</td></tr>
+  <tr><td>“O grupo mudou a molécula. Veja a versão nova…”</td><td>O celular estava olhando uma versão velha.</td><td>Espere a tela atualizar (1,5 s) e continue sobre a versão nova.</td></tr>
+  <tr><td>“O tempo desta atividade acabou.”</td><td>Passou o tempo da pessoa (com o extra e 3 s de folga).</td><td>Se ela precisa de mais, marque o tempo dela na turma.</td></tr>
+  <tr><td>“Esta parte é do professor.”</td><td>A conta ainda não tem o perfil de professor.</td><td>Peça o perfil na página Turmas; o administrador aprova. Quem já foi aprovado em outro projeto do GEPTEC não precisa pedir de novo.</td></tr>
+  <tr><td>A página nova não aparece depois de publicar</td><td>O celular guardou os arquivos antigos.</td><td>Troque o carimbo <code>?v=</code> dos arquivos mudados (Etapa 8 do SeparaLab).</td></tr>
+</tbody></table>
+
+<h3 id="e8-teste">6. Teste rápido</h3>
+<div class="pf-quiz"><p class="pf-q">1. Por que o código da sala não tem 0, O, 1, I nem L?</p>
+  <ol class="pf-ops"><li>Para o código ficar mais curto.</li><li data-certa>Porque se confundem quando o código é ditado ou copiado da lousa.</li><li>Porque o servidor não aceita esses símbolos em nenhum lugar.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>São 31 símbolos que não se confundem, e quase 900 milhões de códigos possíveis.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">2. Quando o estudante vê a alternativa certa de uma pergunta?</p>
+  <ol class="pf-ops"><li>Assim que a pergunta aparece, mas escondida.</li><li data-certa>Só depois que quem conduz toca em “Revelar”: antes, o gabarito nem chega ao celular dele.</li><li>Quando ele responde.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>Esconder na tela não basta; o dado não pode sair do servidor antes da hora.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">3. Para que serve a versão da lousa do grupo?</p>
+  <ol class="pf-ops"><li>Para contar quantas moléculas o grupo fez.</li><li data-certa>Para recusar a gravação de quem está olhando uma molécula velha, e assim ninguém apagar o trabalho do colega.</li><li>Para dar mais pontos a quem grava mais.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>A caneta organiza a vez; a versão garante que a vez é usada sobre a molécula certa.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">4. Quem confere se a molécula construída pelo estudante está certa?</p>
+  <ol class="pf-ops"><li>O celular do próprio estudante.</li><li>Ninguém: vale o que o estudante disser.</li><li data-certa>O motor químico no navegador de quem conduz, ao revelar; o servidor grava os pontos.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>O celular do estudante só pede; nunca é ele quem dá a nota.</p></details></div>
+
+<h3 id="e8-check">7. Eu consigo…</h3>
+<p>Marque o que você já domina. Fica salvo neste aparelho e aparece na barrinha do mapa.</p>
+<ul class="pf-check" data-id="org-e8">
+  <li>Explicar o código de 6 símbolos e o alfabeto sem símbolos parecidos.</li>
+  <li>Dizer quem vê o nome, os ajustes ♿ e o tempo de cada estudante.</li>
+  <li>Explicar o tempo extra: o maior entre o ajuste ♿ e o da turma.</li>
+  <li>Explicar a caneta e a versão da lousa do grupo.</li>
+  <li>Explicar por que o gabarito fica no servidor até “Revelar”.</li>
+  <li>Explicar o ensaio antes de publicar (conferir as unidades, servidor local, diagnóstico).</li>
+  <li>Conduzir com uma turma a oficina “Uma aula ao vivo, do começo ao fim” (item 8).</li>
+</ul>
+
+<h3 id="e8-formacao">8. Leve para a sua formação</h3>
+<p><b>Oficina “Uma aula ao vivo, do começo ao fim”</b>, para professores da educação básica e licenciandos. Não exige saber programar. Ela fecha o caderno: os cursistas planejam, conduzem e avaliam uma aula com o OrganiLab.</p>
+<table class="pf-tab"><thead><tr><th>Tempo</th><th>Momento</th><th>O que os cursistas fazem</th></tr></thead><tbody>
+  <tr><td>0–15 min</td><td>Turma</td><td>A pessoa formadora cria uma <a href="index.html#/turmas" target="_blank" rel="noopener">turma</a>, projeta o código, e os cursistas entram pelo celular. Ela passa uma tarefa (uma unidade curta) e mostra o acompanhamento.</td></tr>
+  <tr><td>15–45 min</td><td>Aula ao vivo, como estudantes</td><td>Os cursistas participam de uma <a href="index.html#/aovivo" target="_blank" rel="noopener">aula ao vivo</a>: uma molécula em 3D, uma pergunta, uma enquete e uma construção em grupo com a lousa dividida. Alguém sai no meio e volta com o código.</td></tr>
+  <tr><td>45–65 min</td><td>Por dentro</td><td>Rodam os Passos 2 e 3 desta etapa e ligam cada regra ao que viveram: “por que meu colega foi recusado?”, “por que eu não via a resposta?”.</td></tr>
+  <tr><td>65–95 min</td><td>Planejar</td><td>Em duplas, planejam uma aula ao vivo de 20 minutos para a sua turma, com pelo menos uma construção em grupo, e escolhem o tempo de quem precisa de mais.</td></tr>
+  <tr><td>95–110 min</td><td>Conduzir</td><td>Uma dupla conduz a aula planejada; os outros cursistas participam como estudantes. Depois, abrem juntos o relatório da aula.</td></tr>
+  <tr><td>110–120 min</td><td>Fechamento</td><td>Teste rápido e “Eu consigo…”, e a reflexão: <i>“O que a aula ao vivo mostra do pensamento da turma que uma prova escrita não mostra?”</i></td></tr>
+</tbody></table>
+<div class="pf-2">
+  <div class="pf-box"><b>🧑‍🏫 Dicas de mediação</b><ul>
+    <li>Teste a aula antes, com dois celulares: um conduz, o outro participa.</li>
+    <li>Projete a tela do estudante, nunca a de quem conduz: ela mostra nomes, ajustes e respostas.</li>
+    <li>Combine com os grupos quem começa com a caneta.</li>
+    <li>Use o placar com cuidado: em turmas com muita competição, prefira o placar por grupo ou desligue o placar.</li></ul></div>
+  <div class="pf-box"><b>♿ Para incluir todo mundo</b><ul>
+    <li>Marque na turma o tempo de quem precisa de mais (× 1,5, 2 ou 3), sem expor ninguém.</li>
+    <li>Os ajustes ♿ do estudante aparecem para quem conduz: use-os para planejar a aula.</li>
+    <li>Quem não tem celular participa em dupla, ou pela lousa do grupo.</li>
+    <li>O estudante escolhe se o seu nome aparece para os colegas.</li></ul></div>
+</div>
+<div class="pf-box" style="margin-top:10px"><b>📊 Como avaliar</b><p>Produto: a aula planejada usa a construção em grupo para uma pergunta de Química (por exemplo, “montem um isômero do etanol”), e não só para repetir uma resposta? Processo: a dupla conduziu e soube explicar as recusas (caneta, versão, tempo)? Reflexão: cada cursista escreve como usaria o relatório da aula para planejar a próxima.</p></div>
+<div class="pf-alerta"><b>Privacidade:</b> o OrganiLab mostra a quem conduz o nome, o progresso, os acertos e os ajustes ♿ de cada estudante, mas não o texto das reflexões. Trate esses dados como dados pessoais (LGPD): não projete a tela de quem conduz, não compartilhe o relatório fora da escola e apague as aulas de teste.</div>
+<div class="pf-fala">A aula ao vivo transforma a pergunta do professor numa conversa com a turma inteira ao mesmo tempo. A Química continua no centro; a tecnologia só faz todo mundo responder.</div>
+
+<h3 id="e8-glossario">9. Glossário da etapa</h3>
+<dl class="pf-glos">
+  <dt>Turma</dt><dd>Grupo de estudantes ligado a quem conduz, com tarefas e acompanhamento; tem um código próprio.</dd>
+  <dt>Aula ao vivo</dt><dd>Sala com código em que quem conduz lança atividades e a turma responde ao mesmo tempo.</dd>
+  <dt>Código</dt><dd>Seis letras e números, sem símbolos que se confundem, para entrar numa turma ou numa aula.</dd>
+  <dt>Consulta curta</dt><dd>O celular pergunta ao servidor “mudou?” a cada 1,5 s e só recebe dados quando a versão da sala mudou.</dd>
+  <dt>Caneta</dt><dd>A vez de escrever na lousa do grupo; fica livre quando é passada, quando a pessoa sai ou depois de 20 s parada.</dd>
+  <dt>Versão</dt><dd>Número que aumenta a cada gravação; recusa quem tenta gravar sobre uma molécula velha.</dd>
+  <dt>Gabarito</dt><dd>A alternativa certa e a explicação; ficam no servidor até “Revelar”.</dd>
+  <dt>Tempo extra (fator)</dt><dd>Quanto o tempo de uma atividade é multiplicado para um estudante: o ajuste ♿ (× 1,5) ou o marcado na turma.</dd>
+  <dt>Diagnóstico</dt><dd>Página do administrador que testa as funções do servidor e apaga o que criou.</dd>
+</dl>
+<p style="color:var(--pf-mut);font-weight:700;margin-top:14px">🎓 Fim do caderno do OrganiLab. Você percorreu as 8 etapas: da molécula 3D à aula ao vivo. Volte a qualquer etapa pelo mapa no alto desta aba.</p>
