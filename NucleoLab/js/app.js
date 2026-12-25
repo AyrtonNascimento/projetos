@@ -2,9 +2,9 @@
    NÚCLEO LAB · aplicação (roteador, sessão, topo, início e sobre)
    ========================================================= */
 import { $, $$, esc, api, msgErro, num, pref, salvarPref, simples, semMovimento } from "./util.js?v=20261220b";
-import { TRILHAS } from "./conteudo.js?v=20261220b";
+import { TRILHAS } from "./conteudo.js?v=20261225d";
 
-const V = "20261225c";
+const V = "20261225d";
 const main = $("#conteudo");
 const S = { pronto: false, perfil: null, nivel: null, papel: "estudante", pedidoProfessor: null, trilhas: [], simUsados: [], simuladores: {},
             desafios: [], turmas: [], avaliacoes: [], respostas: { total: 0, certas: 0 }, niveis: [] };

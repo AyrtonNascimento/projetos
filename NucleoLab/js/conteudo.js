@@ -32,7 +32,7 @@ export const TRILHAS = [
     ligacoes: [["#/xr/atomo", "🧊 Ver o átomo em 3D, RA e RV"]]
   },
   {
-    n: 2, ic: "🧬", titulo: "Isótopos e estabilidade nuclear", bncc: ["EM13CNT101", "EM13CNT105"], xp: 50,
+    n: 2, ic: "🧬", titulo: "Isótopos e estabilidade nuclear", bncc: ["EM13CNT101", "EM13CNT103"], xp: 50,
     enem: "Isótopos do hidrogênio, razão N/Z, estabilidade e manejo do trítio.",
     brasil: "Isótopos aplicados à ciência, ao meio ambiente e à pesquisa em energia.",
     objetivos: [
@@ -60,7 +60,7 @@ export const TRILHAS = [
     ligacoes: [["#/glossario/isotopos-hidrogenio", "📖 Isótopos do hidrogênio no glossário"]]
   },
   {
-    n: 3, ic: "☢️", titulo: "Radioatividade", bncc: ["EM13CNT105", "EM13CNT309"], xp: 60,
+    n: 3, ic: "☢️", titulo: "Radioatividade", bncc: ["EM13CNT103", "EM13CNT309"], xp: 60,
     enem: "Decaimento alfa, beta e gama, meia-vida, becquerel (Bq), gray (Gy) e radioproteção.",
     brasil: "Medicina nuclear, radiofármacos, controle de qualidade industrial e normas da CNEN.",
     objetivos: [

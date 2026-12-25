@@ -4,7 +4,7 @@
    ========================================================= */
 import { $, $$, esc, api, celebrar, msgErro, simples, toast } from "./util.js?v=20261220b";
 import { montarQuestao, TIPOS, DIFICULDADES } from "./questoes.js?v=20261220b";
-import { TRILHAS } from "./conteudo.js?v=20261220b";
+import { TRILHAS } from "./conteudo.js?v=20261225d";
 
 const F = { trilha: "", tipo: "", dif: "", situacao: "" };
 

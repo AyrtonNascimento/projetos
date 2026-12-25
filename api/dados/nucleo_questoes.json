@@ -59,7 +59,7 @@
     },
     {
       "id": "n05", "trilha": 3, "tipo": "enem", "dificuldade": "intermediario",
-      "assunto": "Radioatividade e meia-vida", "competencia": "CA1 / EM13CNT105", "habilidade": "H05",
+      "assunto": "Radioatividade e meia-vida", "competencia": "CA1 / EM13CNT103", "habilidade": "H05",
       "enunciado": "Em um serviço de medicina nuclear, uma amostra de 640 mg de um radioisótopo usado em diagnóstico tem meia-vida de 6 horas. Para o descarte seguro, a equipe acompanha o decaimento até que a massa restante seja de 20 mg. Quantas horas são necessárias para chegar exatamente a 20 mg?",
       "alternativas": [{"k": "A", "t": "18 horas"}, {"k": "B", "t": "24 horas"}, {"k": "C", "t": "30 horas"}, {"k": "D", "t": "36 horas"}, {"k": "E", "t": "192 horas"}],
       "gabarito": "C",
@@ -83,7 +83,7 @@
     },
     {
       "id": "n07", "trilha": 3, "tipo": "grafico", "dificuldade": "intermediario",
-      "assunto": "Leitura de curva de decaimento", "competencia": "CA1 / EM13CNT105", "habilidade": "H05",
+      "assunto": "Leitura de curva de decaimento", "competencia": "CA1 / EM13CNT103", "habilidade": "H05",
       "enunciado": "O gráfico mostra a massa de um radioisótopo ao longo do tempo em um laboratório. Qual é a meia-vida e qual será a massa restante após 20 dias?",
       "grafico": {"titulo": "Massa remanescente do radioisótopo", "eixoX": "Tempo (dias)", "eixoY": "Massa (g)", "pontos": [{"x": 0, "y": 800}, {"x": 4, "y": 400}, {"x": 8, "y": 200}, {"x": 12, "y": 100}]},
       "alternativas": [
@@ -99,7 +99,7 @@
     },
     {
       "id": "n08", "trilha": 3, "tipo": "multipla", "dificuldade": "intermediario",
-      "assunto": "Emissão alfa", "competencia": "CA1 / EM13CNT105", "habilidade": "H17",
+      "assunto": "Emissão alfa", "competencia": "CA1 / EM13CNT103", "habilidade": "H17",
       "enunciado": "O urânio-238 (Z = 92) emite uma partícula alfa (⁴He, com 2 prótons e 2 nêutrons). Qual núcleo se forma?",
       "alternativas": [
         {"k": "A", "t": "Tório-234 (Z = 90)"},

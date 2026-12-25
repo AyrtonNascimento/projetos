@@ -1,0 +1,318 @@
+<!-- NÚCLEO LAB · Caderno do Professor · Etapa 5. Aberto pela aba "🎓 Professor" do editar.html (professor-aba.js). -->
+<h2>🧭 Etapa 5 · As 8 trilhas e o glossário</h2>
+<p style="font-weight:700;color:var(--pf-mut)">Os laboratórios e as cenas 3D mostram; as <b>trilhas</b> explicam. São 8 trilhas, do átomo aos impactos sociais da energia nuclear, cada uma com objetivos, explicação, exemplo resolvido, situação-problema e referências, ligadas à BNCC e ao ENEM. O <b>glossário</b> traz 19 termos em linguagem simples e técnica, com leitura em voz alta e apoio em Libras. Tudo está num só arquivo, <code>js/conteudo.js</code>: é a parte do NÚCLEO LAB que um professor consegue revisar sem saber programar.</p>
+<nav class="pf-sum" aria-label="Partes desta etapa"></nav>
+
+<h3 id="e5-abertura">1. Para começar</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>🎯 Ao final você vai saber</b><ul>
+    <li>dizer o que cada uma das <b>8 trilhas</b> ensina e como ela está organizada;</li>
+    <li>ler e conferir o <b>alinhamento com a BNCC</b> de cada trilha;</li>
+    <li>avaliar se um texto está mesmo em <b>linguagem simples</b>;</li>
+    <li>usar o <b>glossário</b>: busca, voz, Libras e os dois níveis de texto.</li></ul></div>
+  <div class="pf-box"><b>⏱️ Tempo</b><p>Uns <b>50 minutos</b> para estudar sozinho.</p><p>Na formação, use o roteiro de <b>2 horas</b> do item 8.</p></div>
+  <div class="pf-box"><b>🧰 Você vai precisar</b><ul>
+    <li>só do navegador: os exemplos rodam aqui mesmo;</li>
+    <li>as <a href="index.html#/trilhas/1" target="_blank" rel="noopener">trilhas</a> e o <a href="index.html#/glossario" target="_blank" rel="noopener">glossário</a> abertos numa outra aba;</li>
+    <li>para a oficina: o texto da BNCC de Ciências da Natureza do Ensino Médio (impresso ou na tela) e fichas de papel.</li></ul></div>
+</div>
+
+<h3 id="e5-ideia">2. A ideia central: um conteúdo, dois níveis de texto, várias portas de entrada</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>📚 Conteúdo separado do código</b><p>As trilhas e o glossário são <b>dados</b>: listas de textos em <code>js/conteudo.js</code>. As páginas só leem esses dados e montam a tela. Para corrigir uma frase ou um código da BNCC, basta mexer no texto, sem tocar na lógica.</p></div>
+  <div class="pf-box"><b>🟢 Dois níveis de texto</b><p>Cada trilha e cada verbete têm um texto <b>simples</b> e um <b>técnico</b>. Com a "linguagem simples" ligada no painel de acessibilidade, o simples vem primeiro e o técnico fica num "ver mais"; sem ela, o técnico vem primeiro. Ninguém perde o conteúdo.</p></div>
+  <div class="pf-box"><b>🚪 Várias portas</b><p>Cada trilha leva aos laboratórios, às cenas 3D, ao glossário e às questões da trilha. O botão 🔊 lê em voz alta; o verbete do glossário traz palavras-chave para apoio em Libras e liga o VLibras.</p></div>
+</div>
+<figure class="pf-fig">
+  <svg viewBox="0 0 760 250" role="img" aria-label="A estrutura de uma trilha: título, códigos da BNCC e foco ENEM; explicação em dois níveis, simples e técnico; objetivos; exemplo resolvido em passos; situação-problema com hipótese e síntese; referências; e ligações para o laboratório, a cena 3D, o glossário e as questões. Ao concluir, o servidor dá o XP uma vez.">
+    <text x="20" y="24" font-size="14" font-weight="900" fill="#14213D">Por dentro de uma trilha</text>
+    <g font-size="12" font-weight="800">
+      <rect x="20" y="38" width="440" height="200" rx="12" fill="#fff" stroke="#14213D" stroke-width="2"/>
+      <text x="36" y="62" fill="#14213D">🏷️ título · BNCC · foco ENEM · contexto no Brasil</text>
+      <text x="36" y="88" fill="#00785f">📘 explicação: 🟢 simples  |  técnica</text>
+      <text x="36" y="114" fill="#14213D">🎯 objetivos de aprendizagem</text>
+      <text x="36" y="140" fill="#14213D">💡 exemplo resolvido, passo a passo</text>
+      <text x="36" y="166" fill="#14213D">🔎 situação-problema: hipótese → síntese</text>
+      <text x="36" y="192" fill="#14213D">📚 referências científicas e normativas</text>
+      <text x="36" y="218" fill="#b7791f">✅ concluir: +50 a +70 XP, uma vez (servidor)</text>
+      <defs><marker id="n5s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#5f6b7a"/></marker></defs>
+      <line x1="462" y1="138" x2="520" y2="138" stroke="#5f6b7a" stroke-width="2.5" marker-end="url(#n5s)"/>
+      <g text-anchor="middle">
+        <rect x="524" y="40" width="216" height="40" rx="9" fill="#e6f7f2" stroke="#00b894" stroke-width="2"/><text x="632" y="65" fill="#14213D">🔬 laboratório (Etapa 2)</text>
+        <rect x="524" y="90" width="216" height="40" rx="9" fill="#e6f7f2" stroke="#00b894" stroke-width="2"/><text x="632" y="115" fill="#14213D">🧊 cena 3D (Etapas 3 e 4)</text>
+        <g class="sobe"><rect x="524" y="140" width="216" height="40" rx="9" fill="#fff8e6" stroke="#b7791f" stroke-width="2"/><text x="632" y="165" fill="#14213D">📖 glossário · 🔊 · 🤟</text></g>
+        <rect x="524" y="190" width="216" height="40" rx="9" fill="#e6f7f2" stroke="#00b894" stroke-width="2"/><text x="632" y="215" fill="#14213D">📝 questões (Etapa 6)</text>
+      </g>
+    </g>
+  </svg>
+  <figcaption>Figura 1. A trilha é o fio da meada: ela leva o estudante às outras partes do NÚCLEO LAB.</figcaption>
+</figure>
+<table class="pf-tab"><thead><tr><th>Trilha</th><th>BNCC</th><th>XP</th><th>Leva a</th></tr></thead><tbody>
+  <tr><td>⚛️ 1. Estrutura atômica e núcleo</td><td>EM13CNT101, EM13CNT301</td><td>50</td><td>Átomo em 3D</td></tr>
+  <tr><td>🧬 2. Isótopos e estabilidade nuclear</td><td>EM13CNT101, EM13CNT103</td><td>50</td><td>Glossário: isótopos do hidrogênio</td></tr>
+  <tr><td>☢️ 3. Radioatividade</td><td>EM13CNT103, EM13CNT309</td><td>60</td><td>Laboratório de meia-vida e blindagem</td></tr>
+  <tr><td>💥 4. Fissão nuclear</td><td>EM13CNT106, EM13CNT302</td><td>60</td><td>Laboratório de fissão; fissão em 3D</td></tr>
+  <tr><td>☀️ 5. Fusão nuclear</td><td>EM13CNT106, EM13CNT306</td><td>65</td><td>Laboratório de fusão; fusão em 3D</td></tr>
+  <tr><td>🏭 6. Usinas nucleares</td><td>EM13CNT106, EM13CNT307</td><td>65</td><td>Usina virtual; usina em 3D</td></tr>
+  <tr><td>🩺 7. Aplicações da energia nuclear</td><td>EM13CNT301, EM13CNT309</td><td>55</td><td>Glossário: radiofármaco</td></tr>
+  <tr><td>🌍 8. Impactos ambientais, sociais e tecnológicos</td><td>EM13CNT306, EM13CNT310</td><td>70</td><td>Glossário: rejeito radioativo</td></tr>
+</tbody></table>
+<div class="pf-fala">Uma trilha não precisa ser feita de uma vez nem sozinha. Em sala, use a situação-problema como abertura: a turma escreve a hipótese, vai ao laboratório testar e só depois abre a síntese. A hipótese fica guardada no aparelho do estudante, e ninguém mais a vê.</div>
+
+<h3 id="e5-mao">3. Mão na massa</h3>
+<p>Em cada passo: <b>leia</b> o código, toque em <b>▶ Rodar</b>, <b>mude algo</b> e rode de novo. Os textos são os de <code>js/conteudo.js</code> e a busca é a de <code>js/glossario.js</code>, copiados como estão.</p>
+
+<div class="pf-passo">
+  <h4><span>1</span>A linguagem simples, medida</h4>
+  <p>Como saber se um texto está mesmo simples? Uma pista é o <b>índice de facilidade de leitura de Flesch</b>, adaptado ao português: ele cai com frases longas e com palavras de muitas sílabas. De 75 para cima, o texto é fácil; abaixo de 50, difícil. O exemplo mede a explicação conceitual e o resumo simples de cada trilha, e você pode reescrever o resumo e medir de novo.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: a linguagem simples, medida ---
+document.body.style.cssText = "margin:0;padding:6px 8px;font:600 12px/1.35 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+// os dois textos de cada trilha, copiados de js/conteudo.js
+const TRILHAS = [{"n":1,"ic":"⚛️","titulo":"Estrutura atômica e núcleo","simples":"O átomo tem um núcleo no centro, com prótons (carga positiva) e nêutrons (sem carga), e elétrons em volta. O número de prótons diz qual é o elemento.","conceito":"Enquanto os elétrons ocupam a eletrosfera e determinam as interações químicas, o núcleo concentra quase toda a massa do átomo. A repulsão eletrostática entre os prótons é vencida, a distâncias muito curtas (da ordem de 10⁻¹⁵ m), pela interação nuclear forte."},
+  {"n":2,"ic":"🧬","titulo":"Isótopos e estabilidade nuclear","simples":"Isótopos são versões do mesmo elemento com quantidades diferentes de nêutrons. O hidrogênio tem prótio (¹H), deutério (²H) e trítio (³H, que é instável).","conceito":"O prótio (¹H) tem apenas um próton; o deutério (²H) tem um próton e um nêutron; o trítio (³H) tem um próton e dois nêutrons e decai por emissão beta com meia-vida de cerca de 12,3 anos, o que exige sistemas fechados e monitorados em pesquisa."},
+  {"n":3,"ic":"☢️","titulo":"Radioatividade","simples":"Núcleos instáveis liberam radiação para ficar estáveis. Meia-vida é o tempo para metade dos átomos decair. Para se proteger: distância, pouco tempo perto da fonte e blindagem.","conceito":"A atividade A mede decaimentos por segundo (1 Bq = 1 s⁻¹); o gray mede a energia absorvida por unidade de massa (1 Gy = 1 J/kg). A interação depende do tipo e da energia da radiação e da densidade e espessura do material."},
+  {"n":4,"ic":"💥","titulo":"Fissão nuclear","simples":"Na fissão, um nêutron atinge um núcleo pesado, como o urânio-235, que se divide em dois núcleos menores e solta nêutrons e energia (cerca de 200 MeV por fissão, em média).","conceito":"A absorção de um nêutron pelo ²³⁵U forma o ²³⁶U em estado excitado e instável, que se divide em fragmentos de massa intermediária e emite 2 ou 3 nêutrons. No reator, barras de controle e moderador mantêm a reação em regime estável (k = 1) para gerar calor continuamente."},
+  {"n":5,"ic":"☀️","titulo":"Fusão nuclear","simples":"Na fusão D–T, deutério e trítio se unem a altíssima temperatura e liberam 17,6 MeV (3,5 MeV no hélio e 14,1 MeV no nêutron). Esse movimento vira calor, que pode produzir eletricidade.","conceito":"Vencer a repulsão entre núcleos positivos exige plasma a cerca de 150 milhões de kelvins, confinado por campos magnéticos (tokamak). Na geração elétrica, a energia cinética dos produtos é convertida em calor no revestimento do reator, o que difere radicalmente, em finalidade e controle, de dispositivos bélicos."},
+  {"n":6,"ic":"🏭","titulo":"Usinas nucleares","simples":"Na usina nuclear, o calor do reator ferve água para girar uma turbina, que faz o gerador produzir a eletricidade enviada pela rede até as casas.","conceito":"Em reatores do tipo PWR (como Angra 1 e Angra 2), o circuito primário, pressurizado, transfere calor ao gerador de vapor, que produz vapor no circuito secundário para acionar a turbina e o gerador elétrico. Há perdas inevitáveis na conversão (eficiência perto de 33%) e na transmissão."},
+  {"n":7,"ic":"🩺","titulo":"Aplicações da energia nuclear","simples":"A tecnologia nuclear ajuda em exames médicos, tratamentos de saúde, conservação de alimentos, análises na indústria e geração de energia elétrica.","conceito":"Radioisótopos e radiações ionizantes são usados de forma controlada no diagnóstico por imagem, na radioterapia, na esterilização de materiais médico-hospitalares, no controle de processos industriais e na geração firme de eletricidade."},
+  {"n":8,"ic":"🌍","titulo":"Impactos ambientais, sociais e tecnológicos","simples":"Toda fonte de energia tem vantagens e desafios. É preciso cuidar dos rejeitos, manter a segurança rigorosa e usar a ciência para o bem social e ambiental.","conceito":"A avaliação socioambiental compara emissões de gases de efeito estufa, uso do território, disponibilidade contínua, gestão de rejeitos e marcos regulatórios, além de reconhecer os graves impactos humanitários e ambientais das armas nucleares."}];
+document.body.innerHTML = `&lt;label&gt;trilha &lt;select id="tr"&gt;${TRILHAS.map(t =&gt; `&lt;option value="${t.n}"&gt;T${t.n} ${t.ic} ${t.titulo}&lt;/option&gt;`).join("")}&lt;/select&gt;&lt;/label&gt;
+  &lt;div id="res" style="margin-top:4px"&gt;&lt;/div&gt;
+  &lt;label style="display:block;margin-top:4px"&gt;reescreva o resumo simples e toque fora da caixa para medir:&lt;textarea id="meu" rows="3" style="width:100%;box-sizing:border-box;font:inherit"&gt;&lt;/textarea&gt;&lt;/label&gt;
+  &lt;div id="medida"&gt;&lt;/div&gt;`;
+const $ = s =&gt; document.querySelector(s);
+
+// índice de facilidade de leitura de Flesch, adaptado ao português (Martins e colegas, 1996):
+// F = 248,835 − 1,015 × (palavras por frase) − 84,6 × (sílabas por palavra). Quanto maior, mais fácil (75 ou mais: fácil).
+const silabas = p =&gt; Math.max(1, (p.toLowerCase().match(/[aeiouáéíóúâêôãõàü]+/g) || []).length);   // estimativa: grupos de vogais
+function medir(texto) {
+  const frases = texto.split(/[.!?]+(?:\s|$)/).filter(f =&gt; f.trim().length &gt; 2).length || 1;
+  const palavras = texto.match(/[A-Za-zÀ-ÿ]+/g) || [];
+  const sil = palavras.reduce((a, p) =&gt; a + silabas(p), 0), n = palavras.length || 1;
+  return { ppf: n / frases, spp: sil / n, F: 248.835 - 1.015 * n / frases - 84.6 * sil / n, longas: palavras.filter(p =&gt; silabas(p) &gt;= 4).length };
+}
+const faixa = F =&gt; F &gt;= 75 ? ["fácil", "#00b894"] : F &gt;= 50 ? ["médio", "#b7791f"] : ["difícil", "#d63031"];
+const linha = (rot, m) =&gt; { const [f, c] = faixa(m.F); return `&lt;div&gt;${rot}: &lt;b style="color:${c}"&gt;${Math.round(m.F)} (${f})&lt;/b&gt; · ${m.ppf.toFixed(0)} palavras por frase · ${m.longas} palavras de 4 sílabas ou mais&lt;/div&gt;`; };
+function mostrar() {
+  const t = TRILHAS[+$("#tr").value - 1];
+  $("#res").innerHTML = linha("📘 explicação conceitual", medir(t.conceito)) + linha("🟢 resumo simples", medir(t.simples)) +
+    `&lt;p style="margin:3px 0;padding:4px 6px;background:#fff;border-radius:6px"&gt;${t.simples}&lt;/p&gt;`;
+  $("#meu").value = t.simples; $("#medida").innerHTML = "";
+}
+$("#tr").onchange = mostrar;
+$("#meu").onchange = () =&gt; { $("#medida").innerHTML = linha("✏️ a sua versão", medir($("#meu").value)); };
+mostrar();
+</pre></div>
+  <p><b>👀 O que observar:</b> na Trilha 1, o resumo simples tira <b>90</b> (fácil) e a explicação, 42. Na Trilha 7, o resumo simples tira só <b>14</b>: é uma frase só, de 21 palavras, e várias palavras longas, como "tratamentos", "conservação" e "elétrica". Escrevendo duas frases curtas ("A tecnologia nuclear ajuda a fazer exames e a tratar doenças. Ela também conserva alimentos, testa peças na indústria e gera energia."), o índice sobe para <b>57</b>. Na Trilha 2, a explicação técnica tira 62, porque o índice não percebe que os pontos e vírgulas formam uma frase de 46 palavras.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Por que a Trilha 7 tira um índice tão baixo, se o resumo parece fácil?</li>
+      <li>Reescreva o resumo da Trilha 6 (50, médio) para passar de 75. O que você mudou?</li>
+      <li>Por que a explicação técnica da Trilha 2 parece "média", se é difícil?</li>
+      <li>O índice pode substituir a leitura de um estudante?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Porque o índice pesa as frases longas e as palavras longas, e o resumo tem as duas coisas. (2) Em geral, quebrar a frase em duas ou três e trocar palavras longas por curtas (uma palavra comum no lugar de um termo longo, quando o sentido não muda). (3) Porque o índice conta palavras curtas como fáceis e não lê o sentido: "decai por emissão beta" tem palavras curtas e ideias difíceis. (4) Não: ele é uma pista rápida. O melhor teste é pedir a um estudante que explique o texto com as próprias palavras.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>2</span>O glossário: a busca sem acento e o apoio em Libras</h4>
+  <p>A busca do glossário procura a palavra no termo, no resumo simples, na definição técnica e no exemplo. Antes de comparar, a função <code>norm</code> tira os acentos e passa tudo para minúsculas, para "neutron" achar "nêutron". A contagem dos resultados vai para uma área <code>aria-live</code>, que o leitor de tela anuncia. Cada verbete termina com <b>palavras-chave em glosa</b>, a escrita em maiúsculas usada para apoiar a sinalização em Libras.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: o glossário, a busca sem acento e o apoio em Libras ---
+document.body.style.cssText = "margin:0;padding:6px 8px;font:600 12px/1.35 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+// 9 dos 19 verbetes de js/conteudo.js, copiados como estão
+const CATEGORIAS = ["Estrutura e isótopos","Radioatividade e dose","Reações e usinas"];
+const GLOSSARIO = [
+  {"id":"z-a","termo":"Número atômico (Z) e número de massa (A)","cat":0,"simples":"Z é a quantidade de prótons e diz qual é o elemento. A é a soma de prótons e nêutrons.","tecnico":"Z = número de prótons do núcleo (identidade química); A = Z + N, em que N é o número de nêutrons. Notação: ᴬX, por exemplo ²³⁵U (Z = 92).","exemplo":"O ¹²C tem Z = 6 e A = 12, portanto 6 nêutrons.","glosa":"NÚMERO + PRÓTON · SOMAR + NÊUTRON"},
+  {"id":"isotopos-hidrogenio","termo":"Isótopos do hidrogênio (prótio, deutério e trítio)","cat":0,"simples":"Três formas do hidrogênio: todas com 1 próton, mas com 0, 1 ou 2 nêutrons.","tecnico":"Prótio (¹H: 1 próton, 0 nêutron), deutério (²H: 1 próton, 1 nêutron) e trítio (³H: 1 próton, 2 nêutrons; instável, emissor beta, T½ ≈ 12,3 anos).","exemplo":"Deutério e trítio são os combustíveis da fusão estudada para gerar energia.","glosa":"HIDROGÊNIO + TIPOS + NÊUTRON"},
+  {"id":"meia-vida","termo":"Meia-vida (T½)","cat":1,"simples":"Tempo para metade dos núcleos radioativos de uma amostra decair.","tecnico":"Intervalo característico de um radionuclídeo em que o número de núcleos instáveis N(t) e a atividade A(t) caem à metade: T½ = ln 2 / λ, em que λ é a constante de decaimento.","exemplo":"800 g com meia-vida de 4 dias: restam 400 g em 4 dias e 200 g em 8 dias.","glosa":"METADE + TEMPO + TRANSFORMAR"},
+  {"id":"becquerel","termo":"Becquerel (Bq)","cat":1,"simples":"Mede quantos decaimentos radioativos acontecem por segundo na fonte.","tecnico":"Unidade do SI de atividade radioativa: 1 Bq = 1 desintegração por segundo (s⁻¹).","exemplo":"Uma fonte de 500 Bq tem, em média, 500 decaimentos por segundo.","glosa":"MEDIDA + ATIVIDADE + SEGUNDO"},
+  {"id":"gray","termo":"Gray (Gy)","cat":1,"simples":"Mede quanta energia de radiação cada quilograma de material ou de tecido absorveu.","tecnico":"Unidade do SI de dose absorvida: 1 Gy = 1 joule depositado por quilograma de matéria (J/kg).","exemplo":"Bq fala da fonte (quantos decaimentos); Gy fala de quem recebe (quanta energia absorveu).","glosa":"DOSE + ENERGIA + ABSORVER + QUILO"},
+  {"id":"moderador","termo":"Moderador","cat":2,"simples":"Material que freia os nêutrons para que eles causem mais fissões no urânio-235.","tecnico":"Meio de núcleos leves (água leve, água pesada, grafite) que reduz a energia dos nêutrons rápidos por colisões até a faixa térmica, em que a probabilidade de fissão do ²³⁵U é muito maior.","exemplo":"Nos reatores PWR de Angra, a própria água do circuito primário é o moderador.","glosa":"FREAR + NÊUTRON + ÁGUA"},
+  {"id":"fusao-dt","termo":"Fusão nuclear (deutério–trítio)","cat":2,"simples":"Dois núcleos leves (²H e ³H) se unem a altíssima temperatura e formam hélio-4, um nêutron e 17,6 MeV.","tecnico":"²H + ³H → ⁴He (3,5 MeV) + n (14,1 MeV). Exige plasma a cerca de 150 milhões de K e confinamento; a energia cinética vira calor no revestimento do reator.","exemplo":"É a reação estudada no ITER, um projeto internacional de pesquisa em fusão.","glosa":"UNIR + NÚCLEO + CALOR"},
+  {"id":"mev","termo":"Elétron-volt (eV e MeV)","cat":2,"simples":"Unidade de energia bem pequena, usada para medir a energia de partículas e reações nucleares.","tecnico":"1 eV = 1,602 × 10⁻¹⁹ J, a energia adquirida por um elétron ao atravessar 1 volt. 1 MeV = 10⁶ eV = 1,602 × 10⁻¹³ J.","exemplo":"Uma fissão libera cerca de 200 MeV; uma reação química típica libera poucos eV.","glosa":"ENERGIA + PEQUENA + PARTÍCULA"},
+  {"id":"rejeito","termo":"Rejeito radioativo","cat":2,"simples":"Material radioativo que não tem mais uso e precisa ser guardado com segurança até perder a atividade.","tecnico":"Classificado por atividade e meia-vida (baixa, média e alta atividade). Exige acondicionamento, barreiras de engenharia, monitoramento e fiscalização (no Brasil, pela CNEN) até decair a níveis seguros.","exemplo":"O combustível usado de Angra fica em piscinas e depois em armazenamento a seco, monitorado.","glosa":"LIXO + RADIOATIVO + GUARDAR + SEGURO"}
+];
+document.body.innerHTML = `&lt;div style="display:grid;grid-template-columns:1fr auto;gap:6px;align-items:end"&gt;
+    &lt;label&gt;buscar &lt;input type="search" id="busca" value="meia vida" style="width:100%;box-sizing:border-box"&gt;&lt;/label&gt;
+    &lt;label&gt;&lt;input type="checkbox" id="antiga"&gt; busca antiga&lt;/label&gt;&lt;/div&gt;
+  &lt;p id="conta" aria-live="polite" style="margin:3px 0"&gt;&lt;/p&gt;
+  &lt;div id="lista" style="display:flex;flex-wrap:wrap;gap:3px"&gt;&lt;/div&gt;
+  &lt;div id="verbete" style="margin-top:4px;background:#fff;border-radius:8px;padding:4px 6px"&gt;&lt;/div&gt;`;
+const $ = s =&gt; document.querySelector(s);
+
+// === de js/glossario.js ===
+// a busca antiga só tirava os acentos; a nova também troca hífen, travessão e pontuação por espaço
+const normAntiga = s =&gt; String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const norm = s =&gt; normAntiga(s).replace(/[-‐‑–—_/().,;:]+/g, " ").replace(/\s+/g, " ").trim();
+let atual = GLOSSARIO[0].id;
+function filtrar() {
+  const n = $("#antiga").checked ? normAntiga : norm, b = $("#busca").value;
+  return GLOSSARIO.filter(g =&gt; !b || n(`${g.termo} ${g.simples} ${g.tecnico} ${g.exemplo}`).includes(n(b)));
+}
+function lista() {
+  const f = filtrar();
+  if (f.length &amp;&amp; !f.some(g =&gt; g.id === atual)) { atual = f[0].id; verbete(); }   // mostra o primeiro achado
+  $("#conta").textContent = `${f.length} termo(s) encontrado(s).`;      // o leitor de tela ouve a contagem
+  $("#lista").innerHTML = f.map(g =&gt; `&lt;button type="button" data-id="${g.id}" aria-current="${g.id === atual}"&gt;${g.termo}&lt;/button&gt;`).join("") || "Nenhum termo encontrado. Tente outra palavra.";
+  document.querySelectorAll("[data-id]").forEach(b =&gt; b.onclick = () =&gt; { atual = b.dataset.id; lista(); verbete(); });
+}
+function verbete() {
+  const g = GLOSSARIO.find(x =&gt; x.id === atual);
+  $("#verbete").innerHTML = `&lt;b&gt;${g.termo}&lt;/b&gt; &lt;small&gt;(${CATEGORIAS[g.cat]})&lt;/small&gt;&lt;br&gt;🟢 ${g.simples}&lt;br&gt;📘 ${g.tecnico}&lt;br&gt;💡 ${g.exemplo}&lt;br&gt;🤟 palavras-chave para apoio em Libras: &lt;code&gt;${g.glosa}&lt;/code&gt;`;
+}
+$("#busca").oninput = lista;          // só redesenha a lista e a contagem, não a caixa de busca
+$("#antiga").onchange = lista;
+lista(); verbete();
+</pre></div>
+  <p><b>👀 O que observar:</b> com a busca nova, "meia vida" (sem hífen) acha "Meia-vida" e "Rejeito radioativo". Marque "busca antiga": a mesma busca não acha nada, porque "meia vida" e "meia-vida" eram textos diferentes para o programa. Busque "becquerel", "neutron" ou "eletron volt" e veja a contagem mudar. Toque num termo para ver os dois níveis de texto e a glosa.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Por que a busca tira os acentos antes de comparar?</li>
+      <li>Por que "meia vida" também acha "Rejeito radioativo"?</li>
+      <li>A glosa "FREAR + NÊUTRON + ÁGUA" é uma tradução para Libras?</li>
+      <li>Por que a busca redesenha só a lista, e não a caixa onde se digita?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Porque muita gente digita sem acento, principalmente no celular; "neutron" e "nêutron" precisam dar o mesmo. (2) Porque o texto técnico do rejeito fala em "meia-vida": a busca olha os quatro campos do verbete. (3) Não: é um apoio visual com palavras-chave. A Libras tem gramática própria; a tradução vem do VLibras ou, melhor ainda, de um intérprete. (4) Para o cursor não sair da caixa a cada letra, o que atrapalharia quem digita e quem usa leitor de tela.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>3</span>O mapa curricular das 8 trilhas</h4>
+  <p>Cada trilha diz que habilidades da BNCC ela trabalha. O exemplo mostra, para a trilha escolhida, o começo do texto oficial de cada habilidade, o foco ENEM, os objetivos e o XP. Embaixo, o <b>mapa</b> conta quantas trilhas usam cada habilidade. A lista inclui a EM13CNT209 (evolução estelar e origem dos elementos), que nenhuma trilha usa, para você julgar.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: o mapa curricular das 8 trilhas ---
+document.body.style.cssText = "margin:0;padding:6px 8px;font:600 12px/1.35 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+// de js/conteudo.js: códigos da BNCC, XP, foco ENEM e objetivos de cada trilha
+const TRILHAS = [
+  {"n":1,"ic":"⚛️","titulo":"Estrutura atômica e núcleo","bncc":["EM13CNT101","EM13CNT301"],"xp":50,"enem":"Constituição da matéria, prótons, nêutrons, elétrons e estabilidade nuclear.","objetivos":["Diferenciar prótons, nêutrons e elétrons quanto à carga, à massa relativa e à localização no átomo.","Relacionar o número atômico (Z) e o número de massa (A) à identidade e à composição do núcleo.","Compreender como a interação nuclear forte mantém os prótons unidos apesar da repulsão elétrica."]},
+  {"n":2,"ic":"🧬","titulo":"Isótopos e estabilidade nuclear","bncc":["EM13CNT101","EM13CNT103"],"xp":50,"enem":"Isótopos do hidrogênio, razão N/Z, estabilidade e manejo do trítio.","objetivos":["Identificar isótopos de um mesmo elemento (mesmo Z, diferente A), incluindo prótio, deutério e trítio.","Analisar a relação entre o número de nêutrons e de prótons na estabilidade nuclear.","Reconhecer os cuidados de contenção e manejo do trítio em instalações de pesquisa."]},
+  {"n":3,"ic":"☢️","titulo":"Radioatividade","bncc":["EM13CNT103","EM13CNT309"],"xp":60,"enem":"Decaimento alfa, beta e gama, meia-vida, becquerel (Bq), gray (Gy) e radioproteção.","objetivos":["Distinguir as emissões alfa (α), beta (β) e gama (γ) e sua interação com diferentes materiais.","Calcular massas ou atividades remanescentes usando o conceito de meia-vida.","Diferenciar atividade (Bq) de dose absorvida (Gy) e aplicar os princípios da proteção radiológica."]},
+  {"n":4,"ic":"💥","titulo":"Fissão nuclear","bncc":["EM13CNT106","EM13CNT302"],"xp":60,"enem":"Fissão do ²³⁵U, reação em cadeia, fator de multiplicação e balanço de cerca de 200 MeV.","objetivos":["Descrever a fissão do ²³⁵U induzida por nêutron, que forma núcleos menores e libera nêutrons e energia.","Explicar a reação em cadeia controlada em reatores civis.","Interpretar o valor aproximado de 200 MeV por fissão e suas principais parcelas."]},
+  {"n":5,"ic":"☀️","titulo":"Fusão nuclear","bncc":["EM13CNT106","EM13CNT306"],"xp":65,"enem":"Reação ²H + ³H → ⁴He + n + 17,6 MeV, conversão térmica e diferença entre fusão para energia e armas termonucleares.","objetivos":["Representar a fusão D–T e a divisão aproximada da energia (3,5 MeV no ⁴He e 14,1 MeV no nêutron).","Acompanhar como a energia cinética dos produtos vira calor e pode gerar eletricidade.","Distinguir a fusão controlada para gerar eletricidade das armas termonucleares."]},
+  {"n":6,"ic":"🏭","titulo":"Usinas nucleares","bncc":["EM13CNT106","EM13CNT307"],"xp":65,"enem":"Cadeia de conversão de energia, componentes da usina e cálculos de energia em kWh e distribuição.","objetivos":["Identificar a função do reator, combustível, refrigeração, gerador de vapor, turbina, gerador, condensador e rede.","Acompanhar a sequência: energia nuclear → térmica → mecânica → elétrica → distribuição.","Calcular energia em kWh, perdas na transmissão e estimativas de residências e pessoas atendidas."]},
+  {"n":7,"ic":"🩺","titulo":"Aplicações da energia nuclear","bncc":["EM13CNT301","EM13CNT309"],"xp":55,"enem":"Aplicações médicas, agrícolas, industriais, ambientais e geração de energia elétrica.","objetivos":["Reconhecer aplicações da tecnologia nuclear na saúde (diagnóstico e terapia), indústria, agricultura e ciência.","Avaliar benefícios e cuidados necessários em cada aplicação tecnológica."]},
+  {"n":8,"ic":"🌍","titulo":"Impactos ambientais, sociais e tecnológicos","bncc":["EM13CNT306","EM13CNT310"],"xp":70,"enem":"Gestão de rejeitos, segurança, matriz energética, ética científica e contexto histórico e humanitário das armas nucleares.","objetivos":["Analisar impactos ambientais, sociais e econômicos da geração nuclear em comparação com outras fontes.","Compreender a gestão de rejeitos radioativos e a importância da cultura de segurança e da transparência.","Refletir sobre o contexto histórico e as consequências humanitárias e ambientais das armas nucleares."]}
+];
+// o começo do texto oficial de cada habilidade da BNCC (Ensino Médio, Ciências da Natureza)
+const BNCC = {
+  EM13CNT101: "Analisar e representar as transformações e conservações em sistemas que envolvam quantidade de matéria, de energia e de movimento.",
+  EM13CNT103: "Utilizar o conhecimento sobre as radiações e suas origens para avaliar as potencialidades e os riscos de sua aplicação (cotidiano, saúde, ambiente, indústria, agricultura, energia elétrica).",
+  EM13CNT106: "Avaliar tecnologias e soluções para a geração, o transporte, a distribuição e o consumo de energia elétrica.",
+  EM13CNT209: "Analisar a evolução estelar associando-a aos modelos de origem e distribuição dos elementos químicos no Universo.",
+  EM13CNT301: "Construir questões, elaborar hipóteses, previsões e estimativas, empregar instrumentos de medição e interpretar modelos explicativos.",
+  EM13CNT302: "Comunicar, para públicos variados, resultados de análises, pesquisas e/ou experimentos.",
+  EM13CNT306: "Avaliar os riscos envolvidos em atividades cotidianas, para justificar equipamentos, recursos e comportamentos de segurança.",
+  EM13CNT307: "Analisar as propriedades dos materiais para avaliar a adequação de seu uso em diferentes aplicações.",
+  EM13CNT309: "Analisar questões socioambientais, políticas e econômicas da dependência dos recursos não renováveis e discutir novas tecnologias energéticas.",
+  EM13CNT310: "Investigar e analisar os efeitos de programas de infraestrutura e serviços básicos (saneamento, energia elétrica, transporte e outros)."
+};
+document.body.innerHTML = `&lt;label&gt;trilha &lt;select id="tr"&gt;${TRILHAS.map(t =&gt; `&lt;option value="${t.n}"&gt;T${t.n} ${t.ic} ${t.titulo}&lt;/option&gt;`).join("")}&lt;/select&gt;&lt;/label&gt;
+  &lt;div id="ficha" style="margin-top:4px;background:#fff;border-radius:8px;padding:4px 6px"&gt;&lt;/div&gt;&lt;div id="mapa" style="margin-top:4px"&gt;&lt;/div&gt;`;
+const $ = s =&gt; document.querySelector(s);
+function mostrar() {
+  const t = TRILHAS[+$("#tr").value - 1];
+  $("#ficha").innerHTML = `&lt;b&gt;T${t.n} ${t.ic} ${t.titulo}&lt;/b&gt; · &lt;b&gt;+${t.xp} XP&lt;/b&gt; ao concluir (uma vez)&lt;br&gt;${t.bncc.map(c =&gt; `&lt;div&gt;&lt;code&gt;${c}&lt;/code&gt; ${BNCC[c] || "(código não encontrado)"}&lt;/div&gt;`).join("")}
+    &lt;div&gt;🎯 ENEM: ${t.enem} · 📝 ${t.objetivos.length} objetivos&lt;/div&gt;`;
+  // quantas trilhas usam cada habilidade (as que nenhuma usa aparecem com 0)
+  const uso = Object.keys(BNCC).map(c =&gt; [c, TRILHAS.filter(x =&gt; x.bncc.includes(c)).map(x =&gt; "T" + x.n)]);
+  const xp = TRILHAS.reduce((a, x) =&gt; a + x.xp, 0);
+  $("#mapa").innerHTML = `&lt;b&gt;Mapa&lt;/b&gt; (XP das 8 trilhas: &lt;b&gt;${xp}&lt;/b&gt;): ${uso.map(([c, ts]) =&gt; `&lt;span style="display:inline-block;margin:1px 3px 1px 0;padding:0 4px;border-radius:5px;background:${ts.length ? "#e6f7f2" : "#fde2e2"}"&gt;${c.slice(4)}: ${ts.join(" ") || "nenhuma"}&lt;/span&gt;`).join("")}`;
+}
+$("#tr").onchange = mostrar;
+mostrar();
+</pre></div>
+  <p><b>👀 O que observar:</b> a EM13CNT106 (energia elétrica) aparece em 3 trilhas, e a EM13CNT103 (radiações), em 2. As 8 trilhas somam <b>475 XP</b>, dados pelo servidor uma vez por trilha. Leia o texto da habilidade ao lado do título: em algumas o encaixe é direto (a 103 na radioatividade), em outras é mais fraco (a 307, propriedades dos materiais, nas usinas). A EM13CNT209 fala da fusão nas estrelas e não aparece em nenhuma trilha.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Em que trilha a EM13CNT209 caberia melhor? Por quê?</li>
+      <li>A Trilha 7 (aplicações na saúde, na indústria e na agricultura) usa a 301 e a 309. Qual habilidade descreve melhor essas aplicações?</li>
+      <li>Quem decide o XP de cada trilha: a página ou o servidor? Por que isso importa?</li>
+      <li>Por que vale conferir os códigos da BNCC de um material digital?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Na Trilha 5 (fusão): a fusão nas estrelas forma os elementos químicos, e é a mesma reação estudada para energia. (2) A EM13CNT103, que fala de radiações "na saúde, no ambiente, na indústria, na agricultura". É uma sugestão para a equipe avaliar. (3) O servidor: a página só mostra o número. Assim ninguém ganha XP mexendo na página, e concluir duas vezes não soma de novo. (4) Porque o professor usa esses códigos no planejamento e no diário; um código errado leva a habilidade errada para o plano de aula.</p>
+  </details>
+</div>
+<div class="pf-ideia"><b>💡 Duas correções que esta etapa trouxe para o próprio NÚCLEO LAB.</b> (1) As trilhas 2 e 3 e três questões de radioatividade citavam a EM13CNT105, que é sobre os <b>ciclos biogeoquímicos</b>. Agora citam a EM13CNT103, a habilidade das <b>radiações</b>, que antes nenhuma trilha usava. (2) A busca do glossário não achava "meia-vida" quando se digitava "meia vida", nem "elétron-volt" com "eletron volt": agora hífen, travessão e pontuação contam como espaço.</div>
+
+<h3 id="e5-plataforma">4. Onde isso está no NÚCLEO LAB</h3>
+<table class="pf-tab"><thead><tr><th>No código</th><th>Papel (comparação)</th><th>O que você viu aqui que está lá</th></tr></thead><tbody>
+  <tr><td><code>TRILHAS</code>, em <code>js/conteudo.js</code></td><td>O livro didático</td><td>As 8 trilhas, com BNCC, foco ENEM, contexto no Brasil, objetivos, textos simples e técnico, exemplo, situação-problema, referências e ligações (Passos 1 e 3).</td></tr>
+  <tr><td><code>GLOSSARIO</code> e <code>CATEGORIAS</code></td><td>O dicionário</td><td>Os 19 verbetes em 3 categorias, cada um com resumo simples, definição técnica, exemplo e glosa (Passo 2).</td></tr>
+  <tr><td><code>js/trilhas.js</code></td><td>A página do livro</td><td>A navegação pelas 8 trilhas, o texto simples ou técnico, o 🔊, a hipótese guardada no aparelho e o botão de concluir.</td></tr>
+  <tr><td><code>js/glossario.js</code></td><td>A página do dicionário</td><td>A busca sem acento, a categoria, o 🔊 Ouvir e ⏹ Parar, o apoio em Libras e o botão que liga o VLibras (Passo 2).</td></tr>
+  <tr><td><code>trilha_concluir</code>, em <code>api/nucleo.php</code></td><td>O caderno de notas</td><td>O XP de cada trilha (de 50 a 70), dado uma vez; ao concluir, o servidor confere os desafios e conquistas (Etapa 7).</td></tr>
+  <tr><td><code>api/dados/nucleo_questoes.json</code></td><td>O banco de questões</td><td>As 20 questões das trilhas, cada uma com assunto, competência e habilidade (Etapa 6).</td></tr>
+</tbody></table>
+<p>Para comparar com o seu: <a href="index.html#/trilhas/1" target="_blank" rel="noopener">Trilha 1 ↗</a> · <a href="index.html#/trilhas/7" target="_blank" rel="noopener">Trilha 7 ↗</a> · <a href="index.html#/glossario/meia-vida" target="_blank" rel="noopener">Glossário: meia-vida ↗</a></p>
+
+<h3 id="e5-erros">5. Deu errado? Os tropeços mais comuns</h3>
+<table class="pf-tab"><thead><tr><th>O que aparece</th><th>Causa provável</th><th>Como resolver</th></tr></thead><tbody>
+  <tr><td>"Concluí a trilha e não ganhei XP"</td><td>A trilha já estava concluída, ou o estudante não estava conectado.</td><td>O XP vem uma vez só; confira o "✓ concluída" e se o estudante entrou com a conta.</td></tr>
+  <tr><td>A hipótese sumiu</td><td>Ela fica só no aparelho (e no navegador) em que foi escrita.</td><td>Peça para escrever no caderno também, ou usar sempre o mesmo aparelho.</td></tr>
+  <tr><td>A trilha aparece só no texto simples</td><td>A "linguagem simples" está ligada no painel de acessibilidade.</td><td>É de propósito; o texto técnico está no "ver mais". Para trocar, use o painel ♿.</td></tr>
+  <tr><td>A busca do glossário não acha o termo</td><td>O termo não está entre os 19, ou foi escrito de outro jeito.</td><td>Tente uma palavra do meio ("nêutron", "dose") ou escolha a categoria.</td></tr>
+  <tr><td>O VLibras não aparece</td><td>Ele leva alguns segundos para carregar, e precisa de internet.</td><td>Espere a mãozinha azul no canto; com rede fraca, use as palavras-chave da glosa.</td></tr>
+  <tr><td>O código da BNCC não bate com o plano da escola</td><td>A trilha cobre várias habilidades, e o plano escolhe uma.</td><td>Use o Passo 3 para ler o texto oficial e escolher a mais próxima do seu objetivo.</td></tr>
+</tbody></table>
+
+<h3 id="e5-teste">6. Teste rápido</h3>
+<div class="pf-quiz"><p class="pf-q">1. Onde estão os textos das trilhas e do glossário?</p>
+  <ol class="pf-ops"><li>No banco de dados do servidor.</li><li data-certa>No arquivo <code>js/conteudo.js</code>, como dados.</li><li>Dentro de cada página, misturados ao código.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>Separar o conteúdo do código deixa a revisão mais fácil para a equipe pedagógica.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">2. O que o índice de Flesch mede?</p>
+  <ol class="pf-ops"><li>Se o texto está certo.</li><li data-certa>Se as frases e as palavras são curtas ou longas: uma pista da facilidade de leitura.</li><li>Quanto o estudante aprendeu.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>É uma pista rápida; não lê o sentido nem substitui o estudante.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">3. Qual habilidade da BNCC trata das radiações e dos seus riscos e usos?</p>
+  <ol class="pf-ops"><li>EM13CNT105.</li><li data-certa>EM13CNT103.</li><li>EM13CNT307.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>A 105 é sobre os ciclos biogeoquímicos, e a 307, sobre as propriedades dos materiais.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">4. As palavras-chave em glosa do glossário são…</p>
+  <ol class="pf-ops"><li>uma tradução completa para Libras.</li><li data-certa>um apoio visual; a tradução vem do VLibras ou de um intérprete.</li><li>um código para o leitor de tela.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>A Libras tem gramática própria; a glosa só ajuda a lembrar os sinais principais.</p></details></div>
+
+<h3 id="e5-check">7. Eu consigo…</h3>
+<p>Marque o que você já domina. Fica salvo neste aparelho e aparece na barrinha do mapa.</p>
+<ul class="pf-check" data-id="nuc-e5">
+  <li>Dizer o que cada uma das 8 trilhas ensina.</li>
+  <li>Explicar as partes de uma trilha, da situação-problema à síntese.</li>
+  <li>Conferir os códigos da BNCC de uma trilha com o texto oficial.</li>
+  <li>Medir e melhorar um texto em linguagem simples.</li>
+  <li>Usar a busca, a voz e o apoio em Libras do glossário.</li>
+  <li>Explicar por que o XP das trilhas é dado pelo servidor.</li>
+  <li>Conduzir com uma turma a oficina "Revisores de trilha" (item 8).</li>
+</ul>
+
+<h3 id="e5-formacao">8. Leve para a sua formação</h3>
+<p><b>Oficina "Revisores de trilha"</b>, para professores da educação básica e licenciandos. Não exige saber programar.</p>
+<table class="pf-tab"><thead><tr><th>Tempo</th><th>Momento</th><th>O que os cursistas fazem</th></tr></thead><tbody>
+  <tr><td>0–20 min</td><td>Uma trilha como estudante</td><td>Em duplas, fazem a Trilha 3 (radioatividade): escrevem a hipótese da situação-problema, vão ao laboratório de meia-vida e só depois abrem a síntese.</td></tr>
+  <tr><td>20–45 min</td><td>Conferir a BNCC</td><td>Cada grupo fica com duas trilhas e confere os códigos com o texto oficial da BNCC, usando o Passo 3. Anotam: o encaixe é direto, fraco ou errado? Que código faltou?</td></tr>
+  <tr><td>45–75 min</td><td>Linguagem simples</td><td>Medem os resumos no Passo 1 e reescrevem o de pior índice. Trocam com outro grupo, que lê o texto novo para um colega de outra área e conta se ele entendeu.</td></tr>
+  <tr><td>75–100 min</td><td>Um verbete novo</td><td>Cada grupo escreve um verbete que falta no glossário (por exemplo, "dose" ou "contaminação × irradiação"): resumo simples, definição técnica, exemplo e palavras-chave em glosa.</td></tr>
+  <tr><td>100–120 min</td><td>Parecer</td><td>Juntam tudo num parecer curto para a equipe do NÚCLEO LAB: o que mudar nas trilhas e os verbetes novos.</td></tr>
+</tbody></table>
+<div class="pf-2">
+  <div class="pf-box"><b>🧭 Mediação</b><ul>
+    <li>Mostre que revisar material é trabalho do professor: os cursistas são coautores, não só usuários.</li>
+    <li>Peça sempre o texto oficial: o código da BNCC é conferido lendo a habilidade, não pelo título.</li>
+    <li>Na linguagem simples, simplificar não é tirar o conteúdo: é dizer o mesmo com frases mais curtas.</li></ul></div>
+  <div class="pf-box"><b>♿ Inclusão</b><ul>
+    <li>Na glosa para Libras, convide um intérprete ou uma pessoa surda da comunidade, se houver: ela sabe que sinais existem para os termos técnicos.</li>
+    <li>Os verbetes novos precisam dos dois níveis de texto, para servir a quem precisa de texto simples e a quem quer o técnico.</li>
+    <li>O 🔊 lê a trilha e o verbete; teste com o leitor de tela do celular.</li></ul></div>
+</div>
+<div class="pf-box"><b>📊 Como avaliar</b><p>Peça a conferência da BNCC (Momento 2), o texto reescrito com o índice antes e depois (Momento 3) e o verbete novo (Momento 4). Bom critério: o verbete simples se entende sem o técnico, e o técnico está correto?</p></div>
+<div class="pf-alerta"><b>Cuidado com o tema.</b> Acidentes, armas e o césio-137 de Goiânia costumam aparecer nas trilhas 7 e 8. Trate com dados e respeito às vítimas e às suas famílias, sem sensacionalismo; as referências de cada trilha indicam fontes confiáveis.</div>
+
+<h3 id="e5-glossario">9. Glossário</h3>
+<dl class="pf-glos">
+  <dt>Trilha</dt><dd>No NÚCLEO LAB, uma unidade de estudo com objetivos, explicação, exemplo, situação-problema e referências.</dd>
+  <dt>BNCC</dt><dd>Base Nacional Comum Curricular: o documento que diz o que os estudantes devem aprender em cada etapa.</dd>
+  <dt>Habilidade (BNCC)</dt><dd>Um objetivo de aprendizagem com código, como EM13CNT103: Ensino Médio, Ciências da Natureza, competência 1, habilidade 3.</dd>
+  <dt>Linguagem simples</dt><dd>Jeito de escrever com frases curtas e palavras comuns, para que mais pessoas entendam na primeira leitura.</dd>
+  <dt>Índice de Flesch</dt><dd>Número que estima a facilidade de leitura a partir do tamanho das frases e das palavras; há uma versão para o português.</dd>
+  <dt>Situação-problema</dt><dd>Uma pergunta real que o estudante tenta responder com uma hipótese antes de ver a explicação.</dd>
+  <dt>Glosa</dt><dd>Palavras em maiúsculas que representam os sinais principais de uma frase em Libras; serve de apoio, não de tradução.</dd>
+  <dt>VLibras</dt><dd>Tradutor automático do português para a Libras, do governo federal, que aparece como uma mãozinha azul na página.</dd>
+  <dt>Normalizar (texto)</dt><dd>Deixar o texto num formato padrão antes de comparar: sem acento, em minúsculas e sem hífen.</dd>
+</dl>
+<p style="color:var(--pf-mut);font-weight:700;margin-top:14px">Próxima etapa (em breve): <b>Etapa 6 · 📝 Questões e avaliações</b>, sobre os 7 formatos, a correção no servidor e o cronômetro.</p>

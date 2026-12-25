@@ -2,9 +2,9 @@
    NÚCLEO LAB · glossário nuclear acessível (linguagem simples, leitura em voz alta, apoio em Libras)
    ========================================================= */
 import { $, $$, esc, simples, ler, pararLeitura, anunciar, toast } from "./util.js?v=20261220b";
-import { GLOSSARIO, CATEGORIAS } from "./conteudo.js?v=20261220b";
+import { GLOSSARIO, CATEGORIAS } from "./conteudo.js?v=20261225d";
 
-const norm = s => String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+const norm = s => String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[-‐‑–—_/().,;:]+/g, " ").replace(/\s+/g, " ").trim();
 
 export function montar(el, ctx, args){
   let busca = "", cat = "todas", atual = GLOSSARIO.find(g => g.id === args[0]) ? args[0] : GLOSSARIO[0].id;

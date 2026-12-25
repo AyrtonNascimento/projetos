@@ -3,7 +3,7 @@
    O gabarito nunca vem antes da resposta: quem corrige é o servidor.
    ========================================================= */
 import { $, $$, esc, rico, semTags, num, embaralhar, rndSemente, ler } from "./util.js?v=20261220b";
-import { TRILHAS } from "./conteudo.js?v=20261220b";
+import { TRILHAS } from "./conteudo.js?v=20261225d";
 
 export const TIPOS = {
   multipla: "Múltipla escolha", vf: "Verdadeiro ou falso", associacao: "Associação", ordenacao: "Ordenação",

@@ -8,7 +8,7 @@
    ========================================================= */
 import { $, $$, esc, rico, semTags, api, num, dataTxt, tempoTxt, barras, baixar, msgErro, toast, confirmar } from "./util.js?v=20261220b";
 import { montarQuestao, TIPOS, DIFICULDADES } from "./questoes.js?v=20261220b";
-import { TRILHAS } from "./conteudo.js?v=20261220b";
+import { TRILHAS } from "./conteudo.js?v=20261225d";
 
 const AJUSTES = { fonte: "texto maior", contraste: "alto contraste", brilho: "menos brilho", cores: "cores com símbolos", movimento: "sem animações", leitura: "fonte de fácil leitura",
   voz: "leitura em voz alta", libras: "Libras (VLibras)", legendas: "legendas dos sons", alvos: "botões maiores", foco: "foco do teclado visível", tempo: "mais tempo (+50%)" };
