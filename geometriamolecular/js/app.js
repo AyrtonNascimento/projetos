@@ -84,7 +84,7 @@ const ROTAS = {
   "cartoes-ra": () => import("./cartoesra.js?v=20261220a"),
   laboratorio: () => import("./lab.js?v=20261220a"),
   construtor: () => import("./construtor.js?v=20261220a"),
-  biblioteca: () => import("./biblioteca.js?v=20261220a"),
+  biblioteca: () => import("./biblioteca.js?v=20261225a"),
   arena: () => import("./arena.js"),
   salas: () => import("./salas.js?v=20261216e"),
   sala: () => import("./salas.js?v=20261216e"),

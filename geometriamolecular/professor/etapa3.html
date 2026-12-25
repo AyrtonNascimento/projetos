@@ -254,7 +254,7 @@ function mostrar() {
       ? `&lt;p style="margin:2px 0;color:#c2312b"&gt;${m.pc.reduce((s, e) =&gt; s + e, 0)} bolinhas de ${(0.11 * escala).toFixed(1).replace(".", ",")} mm soltas no ar, a ${vao.toFixed(1).replace(".", ",")} mm do ${central}: a impressora tentaria imprimir no vazio.&lt;/p&gt;`
       : `&lt;p style="margin:2px 0;color:#0b6b4f"&gt;Os ${m.pc.length} par(es) isolado(s) do ${central} ficam de fora: na tela eles aparecem, na peça não.&lt;/p&gt;`) : "");
   ctl.querySelectorAll("[data-k]").forEach(b =&gt; b.onclick = () =&gt; { atual = b.dataset.k; mostrar(); });
-  ctl.querySelector("[data-e]").oninput = e =&gt; { escala = +e.target.value; mostrar(); };
+  ctl.querySelector("[data-e]").onchange = e =&gt; { escala = +e.target.value; mostrar(); };
   ctl.querySelector("[data-a]").onchange = e =&gt; { antigo = e.target.checked; mostrar(); };
 }
 mostrar();

@@ -1,0 +1,313 @@
+<!-- GeoMol Quest · Caderno do Professor · Etapa 5. Aberto pela aba "🎓 Professor" do editar.html (professor-aba.js). -->
+<h2>🎯 Etapa 5 · A Arena e o banco de questões</h2>
+<p style="font-weight:700;color:var(--pf-mut)">Como a Arena Quiz do GeoMol junta dois tipos de questão: as 50 escritas à mão, com explicação para cada alternativa errada, e as centenas geradas a partir dos dados das moléculas. E como ela embaralha as alternativas sem perder o gabarito, sorteia o quiz e conta os pontos.</p>
+<nav class="pf-sum" aria-label="Partes desta etapa"></nav>
+
+<h3 id="e5-abertura">1. Para começar</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>🎯 Ao final você vai saber</b><ul>
+    <li>ler e escrever uma <b>questão do banco</b> como dado, com explicação e comentário por alternativa;</li>
+    <li>explicar como a Arena <b>embaralha</b> as alternativas e mantém o gabarito;</li>
+    <li>dizer como o GeoMol <b>gera questões</b> a partir das moléculas, e de onde vêm os distratores;</li>
+    <li>prever quantas questões um quiz terá e <b>quantos pontos</b> vale cada acerto.</li></ul></div>
+  <div class="pf-box"><b>⏱️ Tempo</b><p>Uns <b>50 minutos</b> para estudar sozinho.</p><p>Na formação, use o roteiro de <b>2 horas</b> do item 8.</p></div>
+  <div class="pf-box"><b>🧰 Você vai precisar</b><ul>
+    <li>ter feito as Etapas 1 e 2;</li>
+    <li>a <a href="index.html#/arena" target="_blank" rel="noopener">Arena</a> aberta numa outra aba, para comparar;</li>
+    <li>para a oficina: papel e caneta, para escrever questões, e celulares para jogar em equipes.</li></ul></div>
+</div>
+<div class="pf-alerta"><b>Autoria e "estilo ENEM".</b> As 50 questões do banco são autorais da plataforma, baseadas no capítulo 3 do <i>Princípios de Química</i> (Atkins e Jones). Oito delas são contextualizadas e aparecem com o selo "Estilo ENEM": seguem o formato do exame, mas <b>não são itens oficiais</b>, e o próprio arquivo de questões diz isso.</div>
+
+<h3 id="e5-ideia">2. A ideia central: escrever pouco, conferir muito</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>✍️ O banco</b><p>Cada questão é um objeto em <code>dados/questoes.json</code>: o nível (médio, superior ou os dois), o conteúdo, a dificuldade, o enunciado, as alternativas, o gabarito, a explicação e um comentário para cada alternativa errada. São 30 no Ensino Médio e 50 no Superior.</p></div>
+  <div class="pf-box"><b>⚙️ O gerador</b><p>Para cada molécula dos dados, a Arena cria até 9 questões: forma molecular, forma eletrônica, AXE, pares isolados, regiões (quando há ligação múltipla), ângulo medido, por que o ângulo é menor, polaridade e leitura do modelo 3D. São <b>115</b> no Ensino Médio (15 moléculas) e <b>254</b> no Superior (35).</p></div>
+  <div class="pf-box"><b>🎲 O sorteio</b><p>O quiz junta as duas fontes, filtra pelos conteúdos e pela dificuldade escolhidos e sorteia, com <b>no máximo 2 questões da mesma molécula</b>. Cada acerto vale 10 pontos, mais um bônus de até 5 pelo tempo que sobrou.</p></div>
+</div>
+<figure class="pf-fig">
+  <svg viewBox="0 0 760 250" role="img" aria-label="Duas fontes de questões alimentam a Arena. À esquerda, o banco com 50 questões escritas à mão. Ao centro, os dados de 35 moléculas passam pelo gerador, que cria até 9 questões por molécula. As duas fontes se juntam no sorteio, que filtra por conteúdo e dificuldade e limita a 2 questões por molécula. Cada questão é embaralhada antes de aparecer na tela.">
+    <text x="20" y="24" font-size="14" font-weight="900" fill="#14213D">Duas fontes, um sorteio, alternativas embaralhadas</text>
+    <defs><marker id="e5s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#5f6b7a"/></marker></defs>
+    <g font-size="12" font-weight="800" text-anchor="middle">
+      <rect x="20" y="50" width="170" height="60" rx="10" fill="#fff8e6" stroke="#b7791f" stroke-width="2"/><text x="105" y="74" fill="#14213D">✍️ banco</text><text x="105" y="94" font-size="11" fill="#5f6b7a">50 questões autorais</text>
+      <rect x="20" y="140" width="170" height="60" rx="10" fill="#e8f3ee" stroke="#0b6b4f" stroke-width="2"/><text x="105" y="164" fill="#14213D">🧪 35 moléculas</text><text x="105" y="184" font-size="11" fill="#5f6b7a">AXE, formas, ângulos</text>
+      <line x1="192" y1="170" x2="238" y2="170" stroke="#5f6b7a" stroke-width="2.5" marker-end="url(#e5s)"/>
+      <rect x="240" y="140" width="150" height="60" rx="10" fill="#fff" stroke="#14213D" stroke-width="2"/><text x="315" y="164" fill="#14213D">⚙️ gerador</text><text x="315" y="184" font-size="11" fill="#5f6b7a">até 9 por molécula</text>
+      <line x1="192" y1="80" x2="448" y2="112" stroke="#5f6b7a" stroke-width="2.5" marker-end="url(#e5s)"/><line x1="392" y1="165" x2="448" y2="135" stroke="#5f6b7a" stroke-width="2.5" marker-end="url(#e5s)"/>
+      <rect x="450" y="92" width="150" height="66" rx="10" fill="#fff" stroke="#6b46c1" stroke-width="2"/><text x="525" y="114" fill="#14213D">🎲 sorteio</text><text x="525" y="132" font-size="11" fill="#5f6b7a">conteúdo, dificuldade</text><text x="525" y="148" font-size="11" fill="#5f6b7a">máx. 2 por molécula</text>
+      <g class="sobe"><line x1="602" y1="125" x2="636" y2="125" stroke="#5f6b7a" stroke-width="2.5" marker-end="url(#e5s)"/><rect x="638" y="98" width="110" height="54" rx="10" fill="#e8f3ee" stroke="#0b6b4f" stroke-width="2"/><text x="693" y="120" fill="#0b6b4f">🔀 embaralha</text><text x="693" y="138" font-size="11" fill="#0b6b4f">e mostra</text></g>
+    </g>
+  </svg>
+  <figcaption>Figura 1. Os números valem para o Ensino Superior. No Ensino Médio, são 30 questões do banco e 15 moléculas (115 geradas).</figcaption>
+</figure>
+<div class="pf-fala">O banco traz o que só um professor escreve: o contexto, a pegadinha, o comentário de cada erro. O gerador traz o volume: centenas de questões que se conferem sozinhas contra os dados, para treinar sem repetir.</div>
+
+<h3 id="e5-mao">3. Mão na massa</h3>
+<p>Como nas etapas anteriores: <b>leia</b>, <b>▶ Rodar</b>, <b>mude algo</b> e rode de novo.</p>
+
+<div class="pf-passo">
+  <h4><span>1</span>Uma questão é um objeto (e o embaralhamento)</h4>
+  <p>Estas são três questões de <code>dados/questoes.json</code>, como estão no arquivo: uma de múltipla escolha, uma "Estilo ENEM" com contexto e uma de verdadeiro ou falso. A função <code>normalizar</code> é a da Arena. Ela embaralha as alternativas e calcula a nova posição do gabarito; o comentário de cada alternativa (<code>por_opcao</code>) vai junto com ela. Escolha uma alternativa e embaralhe de novo.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: uma questão do banco é um objeto; a Arena embaralha as alternativas sem perder o gabarito ---
+document.body.style.cssText = "margin:0;padding:8px 10px;font:600 13px/1.45 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+const ctl = document.createElement("div"), caixa = document.createElement("div"), saida = document.createElement("div");
+document.body.append(ctl, caixa, saida);
+// três questões de dados/questoes.json, como estão no arquivo
+const BANCO = [{"id":"c01","nivel":["medio","superior"],"topico":"conceitos","dificuldade":1,"tipo":"multipla","enunciado":"Segundo o modelo VSEPR (TRPECV), o que determina a forma de uma molécula?","opcoes":["A repulsão entre as regiões de elétrons da camada de valência do átomo central","A atração entre os núcleos dos átomos ligados","A massa dos átomos ligados ao átomo central","O número de nêutrons do átomo central"],"correta":0,"explicacao":"As regiões de alta concentração de elétrons (ligações e pares isolados) se repelem e se afastam o máximo possível em volta do átomo central. Esse arranjo define a posição dos átomos.","por_opcao":["","A atração núcleo–elétron mantém a ligação, mas não explica os ângulos.","A massa não interfere na posição das regiões de elétrons.","Os nêutrons ficam no núcleo e não participam das ligações."]},{"id":"en01","nivel":["medio","superior"],"topico":"polaridade","dificuldade":2,"tipo":"multipla","enem":true,"contexto":"Ao preparar um café, a água quente dissolve substâncias do pó. Já o óleo de cozinha não se mistura com a água e forma uma camada separada.","enunciado":"A explicação para a água dissolver muitos compostos iônicos e polares, mas não o óleo, está relacionada:","opcoes":["à geometria angular da água, que a torna polar, enquanto o óleo é formado por moléculas pouco polares","à geometria linear da água, que a torna apolar","ao fato de o óleo ser mais denso que a água","à água ter ligações iônicas entre H e O"],"correta":0,"explicacao":"A forma angular impede que os dipolos O–H se cancelem: a água é polar. Semelhante dissolve semelhante: o óleo, pouco polar, não se mistura.","por_opcao":["","A água é angular, não linear.","O óleo é MENOS denso que a água (por isso fica por cima) e a densidade não explica a solubilidade.","As ligações O–H são covalentes polares."]},{"id":"c02","nivel":["medio","superior"],"topico":"conceitos","dificuldade":1,"tipo":"vf","enunciado":"A sigla TRPECV significa Teoria da Repulsão dos Pares de Elétrons da Camada de Valência, que é a tradução de VSEPR.","correta":true,"explicacao":"VSEPR vem do inglês Valence Shell Electron Pair Repulsion. Em português usa-se TRPECV ou RPECV."}];
+
+const embaralhar = a =&gt; { const b = [...a]; for (let i = b.length - 1; i &gt; 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+// === normalizar (js/arena.js): verdadeiro/falso vira duas alternativas fixas; as outras são embaralhadas ===
+function normalizar(q, { misturar = true } = {}) {
+  let opcoes, correta, por = q.por_opcao || [];
+  if (q.tipo === "vf") { opcoes = ["Verdadeiro", "Falso"]; correta = q.correta ? 0 : 1; por = []; misturar = false; }
+  else { opcoes = q.opcoes; correta = q.correta; }
+  let ordem = opcoes.map((_, i) =&gt; i);
+  if (misturar &amp;&amp; !q.manterOrdem) ordem = embaralhar(ordem);
+  // "ordem" diz de onde veio cada alternativa; o gabarito novo é a posição onde foi parar a antiga
+  return { ordem, opcoes: ordem.map(i =&gt; opcoes[i]), correta: ordem.indexOf(correta), por_opcao: ordem.map(i =&gt; por[i] || ""), explicacao: q.explicacao };
+}
+
+let qi = 0, n = null, escolhida = null;
+function mostrar() {
+  const q = BANCO[qi]; if (!n) n = normalizar(q);
+  ctl.innerHTML = BANCO.map((x, i) =&gt; `&lt;button data-i="${i}" ${i === qi ? 'style="background:#0b6b4f;color:#fff"' : ""}&gt;${x.id} · ${x.tipo}${x.enem ? " · estilo ENEM" : ""}&lt;/button&gt;`).join("") + ` &lt;button data-m&gt;🔀 embaralhar de novo&lt;/button&gt;`;
+  caixa.innerHTML = (q.contexto ? `&lt;p style="margin:6px 0 2px;color:#5f6b7a"&gt;${q.contexto}&lt;/p&gt;` : "") + `&lt;p style="margin:6px 0 4px;font-weight:800"&gt;${q.enunciado}&lt;/p&gt;` +
+    n.opcoes.map((o, k) =&gt; `&lt;button data-k="${k}" style="display:block;width:100%;text-align:left;margin:2px 0;padding:5px 7px;border-radius:8px;border:2px solid ${escolhida === null ? "#ccd" : k === n.correta ? "#0b6b4f" : k === escolhida ? "#c2312b" : "#ccd"};background:#fff"&gt;${"ABCDE"[k]}) ${o}&lt;/button&gt;`).join("");
+  saida.innerHTML = `&lt;p style="margin:4px 0 2px;color:#5f6b7a"&gt;no arquivo, o gabarito é a alternativa ${q.tipo === "vf" ? (q.correta ? "Verdadeiro" : "Falso") : "ABCDE"[q.correta]}; depois de embaralhar, de onde veio cada uma: [${n.ordem.join(", ")}] → gabarito &lt;b&gt;${"ABCDE"[n.correta]}&lt;/b&gt;&lt;/p&gt;` +
+    (escolhida !== null ? `&lt;p style="margin:2px 0"&gt;${escolhida === n.correta ? "✅ Correto!" : "❌ Não foi dessa vez."} ${n.por_opcao[escolhida] ? "&lt;i&gt;" + n.por_opcao[escolhida] + "&lt;/i&gt;" : ""}&lt;/p&gt;&lt;p style="margin:2px 0;color:#5f6b7a"&gt;${n.explicacao}&lt;/p&gt;` : "");
+  ctl.querySelectorAll("[data-i]").forEach(b =&gt; b.onclick = () =&gt; { qi = +b.dataset.i; n = null; escolhida = null; mostrar(); });
+  ctl.querySelector("[data-m]").onclick = () =&gt; { n = null; escolhida = null; mostrar(); };
+  caixa.querySelectorAll("[data-k]").forEach(b =&gt; b.onclick = () =&gt; { escolhida = +b.dataset.k; mostrar(); });
+}
+mostrar();
+</pre></div>
+  <p><b>👀 O que observar:</b> a lista "de onde veio cada uma" muda a cada embaralhada, e o gabarito acompanha. Ao errar, aparece o comentário daquela alternativa (por exemplo, por que a atração núcleo–elétron não explica a forma) e, depois, a explicação geral. No verdadeiro ou falso, as alternativas nunca trocam de lugar.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Por que o gabarito não pode ser guardado como "a alternativa A"?</li>
+      <li>Por que o verdadeiro ou falso não é embaralhado?</li>
+      <li>Para que serve o comentário por alternativa, se já existe a explicação?</li>
+      <li>Por que as questões de número (pares isolados, ângulos) mantêm a ordem?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Porque, depois de embaralhar, a alternativa certa muda de letra: o arquivo guarda a posição original e a Arena calcula a nova com <code>ordem.indexOf(correta)</code>. (2) Porque "Verdadeiro, Falso" é a ordem que todos esperam; trocar só confundiria. (3) Para responder ao erro que o estudante cometeu: cada distrator costuma vir de uma ideia errada diferente, e o comentário fala dela. (4) Porque números em ordem crescente são mais fáceis de ler, e a ordem não entrega a resposta. Essas questões têm <code>manterOrdem</code>.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>2</span>Questões geradas a partir dos dados</h4>
+  <p>O gerador lê cada molécula (central, ligados, pares, regiões, formas, ordens das ligações e um ângulo medido) e monta o enunciado, as alternativas e a explicação. Os <b>distratores</b> não são ao acaso: na pergunta da forma, o primeiro é a <b>geometria eletrônica</b>, o erro mais comum; na das regiões, é a soma das ordens das ligações, o erro de quem conta a dupla como duas. Estes são quatro dos nove tipos, copiados de <code>gerarQuestoes</code>.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: cada molécula dos dados vira várias questões, com distratores e explicação ---
+document.body.style.cssText = "margin:0;padding:8px 10px;font:600 13px/1.45 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+const ctl = document.createElement("div"), saida = document.createElement("div");
+document.body.append(ctl, saida);
+// um resumo de dados/moleculas.json: central, ligados (n), pares (E), regiões (D), formas, ordens das ligações, um ângulo medido
+const MOLS = {"H₂O":{"nome":"Água","ce":"O","n":2,"E":2,"rad":0,"axe":"AX₂E₂","D":4,"ele":"Tetraédrica","molec":"Angular","ordens":[1,1],"ang":["H–O–H",109.5,104.5],"polar":true,"mu":1.85,"medio":true},"CO₂":{"nome":"Dióxido de carbono","ce":"C","n":2,"E":0,"rad":0,"axe":"AX₂","D":2,"ele":"Linear","molec":"Linear","ordens":[2,2],"ang":["O–C–O",180,180],"polar":false,"mu":0,"medio":true},"NH₃":{"nome":"Amônia","ce":"N","n":3,"E":1,"rad":0,"axe":"AX₃E","D":4,"ele":"Tetraédrica","molec":"Piramidal trigonal","ordens":[1,1,1],"ang":["H–N–H",109.5,107],"polar":true,"mu":1.47,"medio":true},"SO₂":{"nome":"Dióxido de enxofre","ce":"S","n":2,"E":1,"rad":0,"axe":"AX₂E","D":3,"ele":"Trigonal plana","molec":"Angular","ordens":[1,2],"ang":["O–S–O",120,119.3],"polar":true,"mu":1.63,"medio":true},"SF₄":{"nome":"Tetrafluoreto de enxofre","ce":"S","n":4,"E":1,"rad":0,"axe":"AX₄E","D":5,"ele":"Bipiramidal trigonal","molec":"Gangorra","ordens":[1,1,1,1],"ang":["F(ax)–S–F(ax)",180,173.1],"polar":true,"mu":0.63,"medio":false},"XeF₄":{"nome":"Tetrafluoreto de xenônio","ce":"Xe","n":4,"E":2,"rad":0,"axe":"AX₄E₂","D":6,"ele":"Octaédrica","molec":"Quadrado planar","ordens":[1,1,1,1],"ang":["F–Xe–F (vizinhos)",90,90],"polar":false,"mu":0,"medio":false},"CH₄":{"nome":"Metano","ce":"C","n":4,"E":0,"rad":0,"axe":"AX₄","D":4,"ele":"Tetraédrica","molec":"Tetraédrica","ordens":[1,1,1,1],"ang":["H–C–H",109.5,109.5],"polar":false,"mu":0,"medio":true},"BF₃":{"nome":"Trifluoreto de boro","ce":"B","n":3,"E":0,"rad":0,"axe":"AX₃","D":3,"ele":"Trigonal plana","molec":"Trigonal plana","ordens":[1,1,1],"ang":["F–B–F",120,120],"polar":false,"mu":0,"medio":true}};
+const NOMES = ["Linear", "Angular", "Trigonal plana", "Piramidal trigonal", "Tetraédrica", "Gangorra", "Em T", "Bipiramidal trigonal", "Quadrado planar", "Piramidal quadrada", "Octaédrica", "Bipiramidal pentagonal"];
+const embaralhar = a =&gt; { const b = [...a]; for (let i = b.length - 1; i &gt; 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+const sub = n =&gt; String(n).replace(/\d/g, d =&gt; "₀₁₂₃₄₅₆₇₈₉"[d]);
+
+// === trechos de gerarQuestoes (js/arena.js) ===
+// distratores: primeiro o "erro típico" (extra), depois outras formas ao acaso
+const outras = (certa, n = 3, extra = []) =&gt; [...new Set([...extra.filter(x =&gt; x &amp;&amp; x !== certa), ...embaralhar(NOMES.filter(x =&gt; x !== certa))])].slice(0, n);
+const GERA = {
+  forma: (F, m) =&gt; { const dist = outras(m.molec, 3, [m.ele !== m.molec ? m.ele : null]);
+    return { enunciado: `Qual é a geometria molecular de ${F} (${m.nome.toLowerCase()})?`, opcoes: [m.molec, ...dist],
+      por: ["", ...dist.map(d =&gt; d === m.ele ? "Essa é a geometria eletrônica (o arranjo de todas as regiões, inclusive os pares isolados)." : "")],
+      explicacao: `${F}: ${m.n} ligado(s) e ${m.E} par(es) (${m.axe}) → ${m.D} regiões. ${m.E ? "Com pares isolados, a forma dos átomos é " + m.molec.toLowerCase() + "." : "Sem pares isolados, a forma coincide com o arranjo."}` }; },
+  AXE: (F, m) =&gt; { const ax = (n, e) =&gt; "AX" + (n &gt; 1 ? sub(n) : "") + (e ? "E" + (e &gt; 1 ? sub(e) : "") : ""), E = m.E + m.rad, certa = ax(m.n, E);
+    const cand = embaralhar([ax(m.n, E + 1), ax(m.n + 1, Math.max(0, E - 1)), ax(m.n, Math.max(0, E - 1)), ax(m.n + E, 0), ax(m.n - 1 || 1, E + 1)]).filter((x, i, a) =&gt; x !== certa &amp;&amp; a.indexOf(x) === i).slice(0, 3);
+    return { enunciado: `Qual notação AXE descreve o átomo central de ${F}?`, opcoes: [certa, ...cand], por: [], explicacao: `A = ${m.ce}, X = ${m.n} ligados, E = ${m.E} pares. Logo, ${certa}.` }; },
+  regiões: (F, m) =&gt; { if (!m.ordens.some(o =&gt; o &gt; 1)) return null;
+    const errado = m.ordens.reduce((s, o) =&gt; s + o, 0) + m.E, op = [...new Set([m.D, errado, m.D + 1, Math.max(1, m.D - 1)])].slice(0, 4).sort((a, b) =&gt; a - b);
+    return { enunciado: `Quantas regiões de elétrons há em volta do átomo central de ${F}?`, opcoes: op.map(String), certaTxt: String(m.D), manterOrdem: true,
+      por: op.map(x =&gt; x === errado &amp;&amp; errado !== m.D ? "Você contou cada ligação da dupla separadamente. Uma ligação múltipla conta como uma única região." : ""),
+      explicacao: `Cada átomo ligado conta 1 região (simples, dupla ou tripla) e cada par isolado conta 1: ${m.n} + ${m.E} = ${m.D}.` }; },
+  ângulo: (F, m) =&gt; { if (!m.ang) return null; const [rot, ideal, val] = m.ang;
+    const op = [val, ...embaralhar([90, 101.6, 104.5, 107, 109.5, 117, 120, 134, 180, 72].filter(x =&gt; Math.abs(x - val) &gt; 4)).slice(0, 3)].sort((x, y) =&gt; x - y);
+    return { enunciado: `O ângulo ${rot} medido em ${F} é de aproximadamente:`, opcoes: op.map(x =&gt; String(x).replace(".", ",") + "°"), certaTxt: String(val).replace(".", ",") + "°", manterOrdem: true, por: [],
+      explicacao: `Valor medido: ${String(val).replace(".", ",")}° (ideal do modelo: ${String(ideal).replace(".", ",")}°).` }; }
+};
+
+let F = "H₂O", tipo = "forma", q = null, esc = null;
+function mostrar() {
+  const m = MOLS[F];
+  if (!q) q = GERA[tipo](F, m);
+  ctl.innerHTML = Object.keys(MOLS).map(k =&gt; `&lt;button data-f="${k}" ${k === F ? 'style="background:#0b6b4f;color:#fff"' : ""}&gt;${k}&lt;/button&gt;`).join("") +
+    `&lt;div style="margin-top:3px"&gt;${Object.keys(GERA).map(t =&gt; `&lt;button data-t="${t}" ${t === tipo ? 'style="background:#6b46c1;color:#fff"' : ""}&gt;${t}&lt;/button&gt;`).join("")} &lt;button data-g&gt;🎲 gerar de novo&lt;/button&gt;&lt;/div&gt;`;
+  if (!q) { saida.innerHTML = `&lt;p style="margin:6px 0;color:#b7791f"&gt;O gerador pula este tipo em ${F}: ${tipo === "regiões" ? "não há ligação dupla ou tripla no central" : "não há ângulo medido nos dados"}.&lt;/p&gt;`; ligar(); return; }
+  const certa = q.certaTxt ?? q.opcoes[0];
+  saida.innerHTML = `&lt;p style="margin:6px 0 4px;font-weight:800"&gt;${q.enunciado}&lt;/p&gt;` +
+    q.opcoes.map((o, k) =&gt; `&lt;button data-k="${k}" style="display:block;width:100%;text-align:left;margin:2px 0;padding:4px 7px;border-radius:8px;border:2px solid ${esc === null ? "#ccd" : o === certa ? "#0b6b4f" : k === esc ? "#c2312b" : "#ccd"};background:#fff"&gt;${o}&lt;/button&gt;`).join("") +
+    (esc !== null ? `&lt;p style="margin:3px 0"&gt;${q.opcoes[esc] === certa ? "✅" : "❌"} ${q.por[esc] ? "&lt;i&gt;" + q.por[esc] + "&lt;/i&gt; " : ""}${q.explicacao}&lt;/p&gt;` : `&lt;p style="margin:3px 0;color:#5f6b7a"&gt;${m.medio ? "no Ensino Médio e no Superior" : "só no Ensino Superior"} · ${q.manterOrdem ? "alternativas em ordem crescente" : "a Arena embaralha as alternativas"}&lt;/p&gt;`);
+  ligar();
+}
+function ligar() {
+  ctl.querySelectorAll("[data-f]").forEach(b =&gt; b.onclick = () =&gt; { F = b.dataset.f; q = null; esc = null; mostrar(); });
+  ctl.querySelectorAll("[data-t]").forEach(b =&gt; b.onclick = () =&gt; { tipo = b.dataset.t; q = null; esc = null; mostrar(); });
+  ctl.querySelector("[data-g]").onclick = () =&gt; { q = null; esc = null; mostrar(); };
+  saida.querySelectorAll("[data-k]").forEach(b =&gt; b.onclick = () =&gt; { esc = +b.dataset.k; mostrar(); });
+}
+mostrar();
+</pre></div>
+  <p><b>👀 O que observar:</b> na H<sub>2</sub>O, a pergunta da forma sempre traz "Tetraédrica" entre as alternativas, com o comentário de que essa é a geometria eletrônica. No CO<sub>2</sub>, a pergunta das regiões tem 4 como distrator (2 + 2 ligações da dupla). Em "🎲 gerar de novo", os outros distratores mudam. No CH<sub>4</sub>, não há pergunta de regiões, porque não há ligação múltipla.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Por que, no CH<sub>4</sub>, a pergunta da forma não traz um distrator "de geometria eletrônica"?</li>
+      <li>No SF<sub>4</sub>, quais são as alternativas erradas da pergunta AXE? De onde elas vêm?</li>
+      <li>Por que o gerador só usa no Ensino Médio as moléculas marcadas como destaque?</li>
+      <li>Como o GeoMol garante que o gabarito de uma questão gerada está certo?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Porque, sem pares isolados, as duas geometrias são a mesma: o "erro típico" não existe, e os distratores são outras formas ao acaso. (2) Saem de pequenas trocas no certo (AX<sub>4</sub>E): um par a mais (AX<sub>4</sub>E<sub>2</sub>), um ligado a mais e um par a menos (AX<sub>5</sub>), um par a menos (AX<sub>4</sub>), todos como ligados (AX<sub>5</sub>) e um ligado a menos e um par a mais (AX<sub>3</sub>E<sub>2</sub>), sem repetir. Três delas aparecem. (3) Para ficar no que o Ensino Médio estuda: SF<sub>4</sub> e XeF<sub>4</sub>, por exemplo, só entram no Superior. (4) O gabarito sai dos mesmos dados que o laboratório mostra, e o script de testes confere, para cada questão gerada, que o gabarito é a forma dos dados, que as alternativas são diferentes e que há pelo menos 3.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>3</span>O sorteio do quiz e os pontos</h4>
+  <p>A função <code>montarQuiz</code> é a da Arena: junta as questões do nível, filtra e sorteia, pulando a terceira questão de uma mesma molécula. Os dados aqui são todas as questões reais que a Arena pode usar, resumidas em conteúdo, dificuldade e molécula. Embaixo, a conta dos pontos: 10 por acerto e um bônus de até 5, proporcional ao tempo que sobrou. A opção "mais tempo", da acessibilidade do GEPTEC, multiplica o cronômetro por 1,5.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: como a Arena sorteia o quiz e quanto vale cada acerto ---
+document.body.style.cssText = "margin:0;padding:8px 10px;font:600 13px/1.45 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+const ctl = document.createElement("div"), saida = document.createElement("div");
+document.body.append(ctl, saida);
+// todas as questões que a Arena pode usar, resumidas em "tópico|dificuldade|molécula" (molécula vazia = questão do banco)
+const POOL = {"topicos":{"conceitos":"Conceitos de geometria molecular e VSEPR","pares":"Pares ligantes e pares isolados","axe":"Notação AXE e regiões de elétrons","geo_eletronica":"Geometria eletrônica × molecular","geo_molecular":"Classificação da geometria molecular","angulos":"Ângulos de ligação","multiplas":"Ligações múltiplas","polaridade":"Polaridade das ligações e das moléculas","expansao":"Camada de valência expandida","limites":"Limitações do modelo VSEPR","modelo3d":"Interpretação de modelos 3D"},"medio":"conceitos|1|;conceitos|1|;conceitos|1|;conceitos|2|;pares|1|;pares|2|;pares|2|;pares|1|;axe|2|;geo_eletronica|2|;geo_eletronica|1|;geo_molecular|1|;geo_molecular|2|;angulos|1|;angulos|2|;angulos|2|;multiplas|1|;multiplas|2|;multiplas|2|;polaridade|1|;polaridade|2|;polaridade|2|;polaridade|2|;polaridade|2|;geo_molecular|2|;geo_molecular|3|;angulos|2|;polaridade|2|;geo_molecular|2|;multiplas|2|;geo_molecular|1|co2;geo_eletronica|2|co2;axe|2|co2;pares|1|co2;multiplas|2|co2;angulos|3|co2;polaridade|2|co2;modelo3d|2|co2;geo_molecular|2|h2o;geo_eletronica|2|h2o;axe|2|h2o;pares|1|h2o;angulos|3|h2o;angulos|2|h2o;polaridade|2|h2o;modelo3d|2|h2o;geo_molecular|2|nh3;geo_eletronica|2|nh3;axe|2|nh3;pares|1|nh3;angulos|3|nh3;angulos|2|nh3;polaridade|2|nh3;modelo3d|2|nh3;geo_molecular|1|ch4;geo_eletronica|2|ch4;axe|2|ch4;pares|1|ch4;angulos|3|ch4;polaridade|2|ch4;modelo3d|2|ch4;geo_molecular|1|bf3;geo_eletronica|2|bf3;axe|2|bf3;pares|1|bf3;angulos|3|bf3;polaridade|2|bf3;modelo3d|2|bf3;geo_molecular|2|so2;geo_eletronica|2|so2;axe|2|so2;pares|1|so2;multiplas|2|so2;angulos|3|so2;angulos|2|so2;polaridade|2|so2;modelo3d|2|so2;geo_molecular|1|so3;geo_eletronica|2|so3;axe|2|so3;pares|1|so3;multiplas|2|so3;angulos|3|so3;polaridade|2|so3;modelo3d|2|so3;geo_molecular|2|no2-;geo_eletronica|2|no2-;axe|2|no2-;pares|1|no2-;multiplas|2|no2-;angulos|3|no2-;angulos|2|no2-;modelo3d|2|no2-;geo_molecular|1|no3-;geo_eletronica|2|no3-;axe|2|no3-;pares|1|no3-;multiplas|2|no3-;angulos|3|no3-;modelo3d|2|no3-;geo_molecular|2|o3;geo_eletronica|2|o3;axe|2|o3;pares|1|o3;multiplas|2|o3;angulos|3|o3;angulos|2|o3;polaridade|2|o3;modelo3d|2|o3;geo_molecular|1|co3-2;geo_eletronica|2|co3-2;axe|2|co3-2;pares|1|co3-2;multiplas|2|co3-2;angulos|3|co3-2;modelo3d|2|co3-2;geo_molecular|1|becl2;geo_eletronica|2|becl2;axe|2|becl2;pares|1|becl2;angulos|3|becl2;polaridade|2|becl2;modelo3d|2|becl2;geo_molecular|1|ch2o;geo_eletronica|2|ch2o;axe|2|ch2o;pares|1|ch2o;multiplas|2|ch2o;angulos|3|ch2o;polaridade|2|ch2o;modelo3d|2|ch2o;geo_molecular|1|ccl4;geo_eletronica|2|ccl4;axe|2|ccl4;pares|1|ccl4;angulos|3|ccl4;polaridade|2|ccl4;modelo3d|2|ccl4;geo_molecular|1|chcl3;geo_eletronica|2|chcl3;axe|2|chcl3;pares|1|chcl3;angulos|3|chcl3;polaridade|2|chcl3;modelo3d|2|chcl3","superior":"conceitos|1|;conceitos|1|;conceitos|1|;conceitos|2|;pares|1|;pares|2|;pares|2|;pares|1|;axe|1|;axe|2|;axe|2|;axe|2|;geo_eletronica|2|;geo_eletronica|1|;geo_eletronica|3|;geo_molecular|1|;geo_molecular|2|;geo_molecular|2|;geo_molecular|2|;geo_molecular|2|;angulos|1|;angulos|2|;angulos|3|;angulos|3|;angulos|2|;multiplas|1|;multiplas|2|;multiplas|2|;polaridade|1|;polaridade|2|;polaridade|2|;polaridade|2|;polaridade|2|;polaridade|3|;polaridade|3|;expansao|2|;expansao|2|;limites|3|;limites|2|;polaridade|2|;polaridade|2|;geo_molecular|2|;geo_molecular|3|;angulos|2|;polaridade|2|;geo_molecular|2|;multiplas|2|;axe|3|;geo_eletronica|3|;pares|3|;geo_molecular|1|co2;geo_eletronica|2|co2;axe|2|co2;pares|1|co2;multiplas|2|co2;angulos|3|co2;polaridade|2|co2;modelo3d|2|co2;geo_molecular|2|h2o;geo_eletronica|2|h2o;axe|2|h2o;pares|1|h2o;angulos|3|h2o;angulos|2|h2o;polaridade|2|h2o;modelo3d|2|h2o;geo_molecular|2|nh3;geo_eletronica|2|nh3;axe|2|nh3;pares|1|nh3;angulos|3|nh3;angulos|2|nh3;polaridade|2|nh3;modelo3d|2|nh3;geo_molecular|1|ch4;geo_eletronica|2|ch4;axe|2|ch4;pares|1|ch4;angulos|3|ch4;polaridade|2|ch4;modelo3d|2|ch4;geo_molecular|1|bf3;geo_eletronica|2|bf3;axe|2|bf3;pares|1|bf3;angulos|3|bf3;polaridade|2|bf3;modelo3d|2|bf3;geo_molecular|1|pf5;geo_eletronica|2|pf5;axe|2|pf5;pares|1|pf5;angulos|3|pf5;polaridade|2|pf5;modelo3d|2|pf5;geo_molecular|1|sf6;geo_eletronica|2|sf6;axe|2|sf6;pares|1|sf6;angulos|3|sf6;polaridade|2|sf6;modelo3d|2|sf6;geo_molecular|2|sf4;geo_eletronica|2|sf4;axe|2|sf4;pares|1|sf4;angulos|3|sf4;angulos|2|sf4;polaridade|2|sf4;modelo3d|2|sf4;geo_molecular|2|xef4;geo_eletronica|2|xef4;axe|2|xef4;pares|1|xef4;angulos|3|xef4;polaridade|2|xef4;modelo3d|2|xef4;geo_molecular|2|clf3;geo_eletronica|2|clf3;axe|2|clf3;pares|1|clf3;angulos|3|clf3;angulos|2|clf3;polaridade|2|clf3;modelo3d|2|clf3;geo_molecular|2|so2;geo_eletronica|2|so2;axe|2|so2;pares|1|so2;multiplas|2|so2;angulos|3|so2;angulos|2|so2;polaridade|2|so2;modelo3d|2|so2;geo_molecular|1|so3;geo_eletronica|2|so3;axe|2|so3;pares|1|so3;multiplas|2|so3;angulos|3|so3;polaridade|2|so3;modelo3d|2|so3;geo_molecular|2|no2-;geo_eletronica|2|no2-;axe|2|no2-;pares|1|no2-;multiplas|2|no2-;angulos|3|no2-;angulos|2|no2-;modelo3d|2|no2-;geo_molecular|1|no3-;geo_eletronica|2|no3-;axe|2|no3-;pares|1|no3-;multiplas|2|no3-;angulos|3|no3-;modelo3d|2|no3-;geo_molecular|2|i3-;geo_eletronica|2|i3-;axe|2|i3-;pares|1|i3-;angulos|3|i3-;modelo3d|2|i3-;geo_molecular|2|o3;geo_eletronica|2|o3;axe|2|o3;pares|1|o3;multiplas|2|o3;angulos|3|o3;angulos|2|o3;polaridade|2|o3;modelo3d|2|o3;geo_molecular|1|co3-2;geo_eletronica|2|co3-2;axe|2|co3-2;pares|1|co3-2;multiplas|2|co3-2;angulos|3|co3-2;modelo3d|2|co3-2;geo_molecular|1|becl2;geo_eletronica|2|becl2;axe|2|becl2;pares|1|becl2;angulos|3|becl2;polaridade|2|becl2;modelo3d|2|becl2;geo_molecular|1|pcl5;geo_eletronica|2|pcl5;axe|2|pcl5;pares|1|pcl5;angulos|3|pcl5;polaridade|2|pcl5;modelo3d|2|pcl5;geo_molecular|1|ch2o;geo_eletronica|2|ch2o;axe|2|ch2o;pares|1|ch2o;multiplas|2|ch2o;angulos|3|ch2o;polaridade|2|ch2o;modelo3d|2|ch2o;geo_molecular|2|so3-2;geo_eletronica|2|so3-2;axe|2|so3-2;pares|1|so3-2;angulos|3|so3-2;angulos|2|so3-2;modelo3d|2|so3-2;geo_molecular|1|no2;geo_eletronica|2|no2;axe|2|no2;pares|1|no2;multiplas|2|no2;angulos|3|no2;polaridade|2|no2;modelo3d|2|no2;geo_molecular|2|nf3;geo_eletronica|2|nf3;axe|2|nf3;pares|1|nf3;angulos|3|nf3;angulos|2|nf3;polaridade|2|nf3;modelo3d|2|nf3;geo_molecular|2|if5;geo_eletronica|2|if5;axe|2|if5;pares|1|if5;angulos|3|if5;angulos|2|if5;polaridade|2|if5;modelo3d|2|if5;geo_molecular|2|clo2-;geo_eletronica|2|clo2-;axe|2|clo2-;pares|1|clo2-;modelo3d|2|clo2-;geo_molecular|2|if4+;geo_eletronica|2|if4+;axe|2|if4+;pares|1|if4+;modelo3d|2|if4+;geo_molecular|1|asf5;geo_eletronica|2|asf5;axe|2|asf5;pares|1|asf5;angulos|3|asf5;polaridade|2|asf5;modelo3d|2|asf5;geo_molecular|1|ccl4;geo_eletronica|2|ccl4;axe|2|ccl4;pares|1|ccl4;angulos|3|ccl4;polaridade|2|ccl4;modelo3d|2|ccl4;geo_molecular|1|chcl3;geo_eletronica|2|chcl3;axe|2|chcl3;pares|1|chcl3;angulos|3|chcl3;polaridade|2|chcl3;modelo3d|2|chcl3;geo_molecular|1|ch3cl;geo_eletronica|2|ch3cl;axe|2|ch3cl;pares|1|ch3cl;polaridade|2|ch3cl;modelo3d|2|ch3cl;geo_molecular|2|xef2;geo_eletronica|2|xef2;axe|2|xef2;pares|1|xef2;angulos|3|xef2;polaridade|2|xef2;modelo3d|2|xef2;geo_molecular|1|n2o;geo_eletronica|2|n2o;axe|2|n2o;pares|1|n2o;multiplas|2|n2o;angulos|3|n2o;polaridade|2|n2o;modelo3d|2|n2o;geo_molecular|1|cocl2;geo_eletronica|2|cocl2;axe|2|cocl2;pares|1|cocl2;multiplas|2|cocl2;angulos|3|cocl2;polaridade|2|cocl2;modelo3d|2|cocl2;geo_molecular|2|if3;geo_eletronica|2|if3;axe|2|if3;pares|1|if3;polaridade|2|if3;modelo3d|2|if3;geo_molecular|1|if7;geo_eletronica|2|if7;axe|2|if7;pares|1|if7;polaridade|2|if7;modelo3d|2|if7"};
+const embaralhar = a =&gt; { const b = [...a]; for (let i = b.length - 1; i &gt; 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+
+// === montarQuiz (js/arena.js): filtra pelo nível, pelos conteúdos e pela dificuldade; no máximo 2 questões da mesma molécula ===
+function montarQuiz(nivel, topico, dif, n) {
+  let pool = POOL[nivel].split(";").map(s =&gt; { const [t, d, m] = s.split("|"); return { t, d: +d, m }; });
+  if (topico) pool = pool.filter(q =&gt; q.t === topico);
+  if (dif) pool = pool.filter(q =&gt; q.d === dif);
+  const porMol = {}, escolhidas = [];
+  for (const q of embaralhar(pool)) {
+    if (q.m) { porMol[q.m] = (porMol[q.m] || 0) + 1; if (porMol[q.m] &gt; 2) continue; }
+    escolhidas.push(q); if (escolhidas.length &gt;= n) break;
+  }
+  return { pool: pool.length, banco: pool.filter(q =&gt; !q.m).length, escolhidas };
+}
+// === pontos de um acerto (js/arena.js): 10 + até 5 de bônus pelo tempo que sobrou ===
+const fatorTempo = maisTempo =&gt; maisTempo ? 1.5 : 1;   // GEPTEC_A11Y.fatorTempo(): "mais tempo" na acessibilidade
+const pontos = (ok, tempo, maisTempo, gastou) =&gt; {
+  const tempoQ = tempo ? Math.round(tempo * fatorTempo(maisTempo)) : 0, restante = tempoQ ? Math.max(0, tempoQ - gastou) : 0;
+  return { tempoQ, pts: ok ? 10 + (tempoQ ? Math.round(5 * restante / tempoQ) : 0) : 0 };
+};
+
+let cfg = { nivel: "medio", topico: "modelo3d", dif: 0, n: 20, tempo: 60, mais: false, gastou: 20, ok: true };
+function mostrar() {
+  const r = montarQuiz(cfg.nivel, cfg.topico, cfg.dif, cfg.n), p = pontos(cfg.ok, cfg.tempo, cfg.mais, cfg.gastou);
+  const sel = (k, ops) =&gt; `&lt;select data-c="${k}"&gt;${ops.map(([v, t]) =&gt; `&lt;option value="${v}" ${String(cfg[k]) === String(v) ? "selected" : ""}&gt;${t}&lt;/option&gt;`).join("")}&lt;/select&gt;`;
+  ctl.innerHTML = `&lt;div&gt;${sel("nivel", [["medio", "Ensino Médio"], ["superior", "Ensino Superior"]])} ${sel("topico", [["", "todos os conteúdos"], ...Object.entries(POOL.topicos)])}&lt;/div&gt;
+    &lt;div style="margin-top:3px"&gt;${sel("dif", [[0, "todas"], [1, "fácil"], [2, "média"], [3, "difícil"]])} ${sel("n", [[5, "5"], [10, "10"], [15, "15"], [20, "20"]])} questões&lt;/div&gt;`;
+  const mols = new Set(r.escolhidas.filter(q =&gt; q.m).map(q =&gt; q.m)).size;
+  saida.innerHTML = `&lt;p style="margin:6px 0 2px"&gt;combinam com os filtros: &lt;b&gt;${r.pool}&lt;/b&gt; (${r.banco} do banco, ${r.pool - r.banco} geradas)&lt;/p&gt;` +
+    (r.escolhidas.length ? `&lt;p style="margin:2px 0"&gt;sorteadas: &lt;b&gt;${r.escolhidas.length}&lt;/b&gt; de ${cfg.n} pedidas · ${r.escolhidas.filter(q =&gt; !q.m).length} do banco, ${r.escolhidas.length - r.escolhidas.filter(q =&gt; !q.m).length} geradas sobre ${mols} moléculas&lt;/p&gt;` +
+      (r.escolhidas.length &lt; cfg.n ? `&lt;p style="margin:2px 0;color:#b7791f"&gt;⚠️ Não há questões suficientes: o quiz fica com ${r.escolhidas.length}.&lt;/p&gt;` : "")
+      : `&lt;p style="margin:2px 0;color:#c2312b"&gt;"Não há questões com esses filtros. Tente outra dificuldade ou mais conteúdos."&lt;/p&gt;`) +
+    `&lt;hr style="border:0;border-top:1px solid #ccd;margin:6px 0"&gt;
+     &lt;div&gt;tempo por questão: ${sel("tempo", [[0, "sem tempo"], [30, "30 s"], [60, "60 s"], [90, "90 s"]])} &lt;label&gt;&lt;input type="checkbox" data-x="mais" ${cfg.mais ? "checked" : ""}&gt; mais tempo (×1,5)&lt;/label&gt;&lt;/div&gt;
+     &lt;div&gt;respondeu aos &lt;input type="range" min="0" max="${p.tempoQ || 90}" value="${Math.min(cfg.gastou, p.tempoQ || 90)}" data-g style="width:110px;vertical-align:middle"&gt; &lt;b&gt;${cfg.gastou} s&lt;/b&gt; &lt;label&gt;&lt;input type="checkbox" data-x="ok" ${cfg.ok ? "checked" : ""}&gt; acertou&lt;/label&gt;&lt;/div&gt;
+     &lt;p style="margin:3px 0"&gt;cronômetro: &lt;b&gt;${p.tempoQ ? p.tempoQ + " s" : "desligado"}&lt;/b&gt; → &lt;b&gt;+${p.pts} pontos&lt;/b&gt; ${cfg.ok &amp;&amp; p.tempoQ ? `(10 + bônus ${p.pts - 10})` : ""}&lt;/p&gt;`;
+  document.querySelectorAll("[data-c]").forEach(s =&gt; s.onchange = () =&gt; { const k = s.dataset.c; cfg[k] = ["dif", "n", "tempo"].includes(k) ? +s.value : s.value; mostrar(); });
+  document.querySelectorAll("[data-x]").forEach(c =&gt; c.onchange = () =&gt; { cfg[c.dataset.x] = c.checked; mostrar(); });
+  document.querySelector("[data-g]").onchange = e =&gt; { cfg.gastou = +e.target.value; mostrar(); };
+}
+mostrar();
+</pre></div>
+  <p><b>👀 O que observar:</b> no Ensino Médio, pedir 20 questões de "Interpretação de modelos 3D" dá só 15: há uma por molécula e são 15 moléculas. "Camada de valência expandida" no Ensino Médio não tem nenhuma questão, e a Arena avisa. Com 60 s, acertar aos 20 s vale 13 pontos; com "mais tempo", o cronômetro vai a 90 s e o mesmo acerto vale 14.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Por que limitar a 2 questões por molécula?</li>
+      <li>Quanto vale um acerto sem cronômetro? E no último segundo?</li>
+      <li>Por que a opção "mais tempo" aumenta o bônus de quem responde aos 20 s?</li>
+      <li>No Ensino Superior, com todos os conteúdos, o quiz de 20 questões sempre sai completo?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Para o quiz não virar "o quiz da água": sem o limite, uma molécula com 9 questões poderia ocupar meio quiz. (2) Sem cronômetro, 10. No último segundo, também 10 (quase nada de bônus). (3) Porque o bônus é a fração do tempo que sobrou: 70 de 90 s é uma fração maior que 40 de 60 s. Quem precisa de mais tempo não perde pontos por isso. (4) Sim: há 50 questões do banco e 254 geradas, muito mais do que 20, mesmo com o limite por molécula.</p>
+  </details>
+</div>
+<div class="pf-ideia"><b>💡 Um ajuste de texto feito nesta etapa.</b> As explicações geradas diziam "4 regiões em arranjo tetraédrica", com a concordância errada, e a Biblioteca dizia "os pares se arrumam como tetraédrica". Agora o texto é "em geometria eletrônica tetraédrica" e "se arrumam numa forma tetraédrica". Os testes continuam passando.</div>
+
+<h3 id="e5-plataforma">4. Onde isso está no GeoMol</h3>
+<table class="pf-tab"><thead><tr><th>No código</th><th>Papel (comparação)</th><th>O que você viu aqui que está lá</th></tr></thead><tbody>
+  <tr><td><code>dados/questoes.json</code></td><td>O caderno de questões</td><td>As 50 questões autorais, com a fonte, os 11 conteúdos, o nível, a dificuldade, o comentário por alternativa e o selo "Estilo ENEM" (Passo 1).</td></tr>
+  <tr><td><code>js/arena.js</code></td><td>O apresentador do quiz</td><td><code>normalizar</code> (Passo 1), <code>gerarQuestoes</code> (Passo 2), <code>montarQuiz</code> e a pontuação (Passo 3), o modo em grupo e o histórico com o desempenho por conteúdo.</td></tr>
+  <tr><td><code>dados/moleculas.json</code></td><td>A fonte das questões geradas</td><td>AXE, formas, ângulos medidos e polaridade de cada molécula, e a marca de destaque do Ensino Médio.</td></tr>
+  <tr><td><code>js/professor.js</code></td><td>A sala dos professores</td><td>"➕ Novo quiz": a atividade da turma, com questões escolhidas e questões próprias do professor.</td></tr>
+  <tr><td><code>../acessibilidade.js</code></td><td>Os ajustes de acessibilidade do GEPTEC</td><td><code>fatorTempo</code>: 1,5 quando a pessoa escolhe "mais tempo".</td></tr>
+  <tr><td><code>scripts/testar.mjs</code></td><td>A banca examinadora</td><td>Para cada questão gerada: identificador único, pelo menos 3 alternativas, alternativas diferentes, gabarito válido e igual aos dados. E que o embaralhamento preserva o gabarito.</td></tr>
+</tbody></table>
+<p>Para comparar com o seu: <a href="index.html#/arena" target="_blank" rel="noopener">Arena ↗</a> · <a href="index.html#/biblioteca" target="_blank" rel="noopener">Biblioteca ↗</a></p>
+
+<h3 id="e5-erros">5. Deu errado? Os tropeços mais comuns</h3>
+<table class="pf-tab"><thead><tr><th>O que aparece</th><th>Causa provável</th><th>Como resolver</th></tr></thead><tbody>
+  <tr><td>"Não há questões com esses filtros."</td><td>O conteúdo não tem questões nesse nível ou nessa dificuldade (por exemplo, camada expandida no Ensino Médio).</td><td>Escolha mais conteúdos ou "todas" as dificuldades.</td></tr>
+  <tr><td>O quiz veio com menos questões do que pedi</td><td>Os filtros deixaram poucas questões, ou o limite de 2 por molécula cortou as repetidas.</td><td>Junte mais conteúdos no mesmo quiz.</td></tr>
+  <tr><td>A mesma molécula aparece em duas questões</td><td>É permitido: o limite é 2.</td><td>Use isso a favor: a segunda questão costuma cobrar outro aspecto.</td></tr>
+  <tr><td>Questão nova escrita à mão com o gabarito errado</td><td>O índice do gabarito conta a partir de 0, não de 1.</td><td>Em <code>"correta": 0</code>, a certa é a primeira alternativa.</td></tr>
+  <tr><td>O estudante reclama que o tempo é curto</td><td>O cronômetro está em 30 s, ou a pessoa precisa de mais tempo.</td><td>Use 60 ou 90 s, ou ative "mais tempo" na acessibilidade (×1,5).</td></tr>
+  <tr><td>Chamar uma questão autoral de "questão do ENEM"</td><td>Confusão com o selo "Estilo ENEM".</td><td>Diga "no estilo do ENEM": são autorais, não itens oficiais.</td></tr>
+</tbody></table>
+
+<h3 id="e5-teste">6. Teste rápido</h3>
+<div class="pf-quiz"><p class="pf-q">1. Depois de embaralhar, como a Arena sabe qual é a alternativa certa?</p>
+  <ol class="pf-ops"><li>Ela pergunta ao servidor.</li><li data-certa>Ela guarda de onde veio cada alternativa e procura a posição da original.</li><li>A certa é sempre a primeira.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>É o <code>ordem.indexOf(correta)</code> do Passo 1.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">2. Na pergunta "Qual é a geometria molecular da H<sub>2</sub>O?", por que "Tetraédrica" sempre aparece como alternativa?</p>
+  <ol class="pf-ops"><li>Por acaso.</li><li data-certa>Porque é a geometria eletrônica: o erro mais comum, colocado de propósito como distrator.</li><li>Porque também é uma resposta aceita.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>E quem escolhe essa alternativa recebe o comentário que explica a diferença.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">3. Com cronômetro de 60 s, um acerto aos 30 s vale quantos pontos?</p>
+  <ol class="pf-ops"><li>10.</li><li data-certa>13: 10 + 5 × 30/60 = 12,5, arredondado para 13.</li><li>15.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>O bônus vai de 0 a 5, conforme a fração do tempo que sobrou.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">4. As questões com o selo "Estilo ENEM" são itens oficiais do exame?</p>
+  <ol class="pf-ops"><li>Sim, de provas anteriores.</li><li data-certa>Não: são autorais da plataforma e seguem o formato do exame.</li><li>Só as de polaridade.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>O arquivo de questões registra a fonte: autorais, baseadas em Atkins e Jones.</p></details></div>
+
+<h3 id="e5-check">7. Eu consigo…</h3>
+<p>Marque o que você já domina. Fica salvo neste aparelho e aparece na barrinha do mapa.</p>
+<ul class="pf-check" data-id="geo-e5">
+  <li>Escrever uma questão como objeto, com gabarito, explicação e comentário por alternativa.</li>
+  <li>Explicar como o embaralhamento preserva o gabarito.</li>
+  <li>Escolher distratores a partir dos erros mais comuns dos estudantes.</li>
+  <li>Dizer quais tipos de questão o GeoMol gera a partir de uma molécula.</li>
+  <li>Prever quantas questões um quiz terá com certos filtros.</li>
+  <li>Calcular os pontos de um acerto com e sem cronômetro.</li>
+  <li>Conduzir com uma turma a oficina "Questões que ensinam" (item 8).</li>
+</ul>
+
+<h3 id="e5-formacao">8. Leve para a sua formação</h3>
+<p><b>Oficina "Questões que ensinam"</b>, para professores da educação básica e licenciandos. Não exige saber programar.</p>
+<table class="pf-tab"><thead><tr><th>Tempo</th><th>Momento</th><th>O que os cursistas fazem</th></tr></thead><tbody>
+  <tr><td>0–20 min</td><td>Jogar</td><td>Em equipes, jogam um quiz de 10 questões no modo em grupo da <a href="index.html#/arena" target="_blank" rel="noopener">Arena</a>, num só aparelho, com cronômetro de 60 s.</td></tr>
+  <tr><td>20–40 min</td><td>Dissecar</td><td>Escolhem duas questões que erraram e respondem: de que ideia errada veio cada distrator? O comentário da alternativa ajudou?</td></tr>
+  <tr><td>40–70 min</td><td>Escrever</td><td>Em duplas, escrevem uma questão no formato do Passo 1: enunciado, 4 alternativas, gabarito, explicação e um comentário para cada distrator, cada um ligado a um erro real de estudante.</td></tr>
+  <tr><td>70–90 min</td><td>Gerar</td><td>Rodam o Passo 2 e comparam: o que a questão gerada faz bem e o que só a questão escrita à mão faz (contexto, cotidiano, leitura)?</td></tr>
+  <tr><td>90–110 min</td><td>Planejar</td><td>Montam no painel do professor um quiz para a turma, com questões do banco, geradas e as próprias.</td></tr>
+  <tr><td>110–120 min</td><td>Fechamento</td><td>Teste rápido e "Eu consigo…", e a reflexão: <i>"Minhas provas avaliam o erro do estudante ou só contam acertos?"</i></td></tr>
+</tbody></table>
+<div class="pf-2">
+  <div class="pf-box"><b>🧑‍🏫 Dicas de mediação</b><ul>
+    <li>Leia a explicação em voz alta depois de cada questão, também nas certas.</li>
+    <li>No modo em grupo, peça que a equipe combine a resposta antes de tocar.</li>
+    <li>Use o desempenho por conteúdo do histórico para escolher o que retomar.</li>
+    <li>Ao falar das questões contextualizadas, diga "no estilo do ENEM", nunca "do ENEM".</li></ul></div>
+  <div class="pf-box"><b>♿ Para incluir todo mundo</b><ul>
+    <li>A opção "mais tempo" da acessibilidade multiplica o cronômetro por 1,5, sem perder bônus.</li>
+    <li>O quiz pode ser jogado sem tempo.</li>
+    <li>O botão 🔊 Ouvir lê em voz alta o enunciado e as alternativas; a explicação, o mediador pode ler para a turma.</li>
+    <li>As questões de leitura do modelo 3D podem ser trocadas por modelos de massinha, para exploração pelo tato.</li></ul></div>
+</div>
+<div class="pf-box" style="margin-top:10px"><b>📊 Como avaliar</b><p>Produto: a questão escrita tem distratores ligados a erros reais e comentários que ensinam? Processo: as duplas explicaram de onde vem cada distrator das questões que erraram? Reflexão: cada um reescreve uma questão de uma prova sua, com um comentário para cada alternativa errada.</p></div>
+<div class="pf-alerta"><b>Segurança:</b> esta oficina não usa reagentes. No modo em grupo, combine as regras de convivência antes de começar: a competição é entre equipes, e o erro de alguém é material de estudo, não motivo de piada.</div>
+<div class="pf-fala">Uma boa questão não só mede: ela ensina, porque cada erro tem uma resposta preparada. O banco e o gerador juntos dão ao professor as duas coisas: qualidade e quantidade.</div>
+
+<h3 id="e5-glossario">9. Glossário da etapa</h3>
+<dl class="pf-glos">
+  <dt>Banco de questões</dt><dd>As questões escritas à mão em <code>dados/questoes.json</code>.</dd>
+  <dt>Questão gerada</dt><dd>Questão criada pelo programa a partir dos dados de uma molécula.</dd>
+  <dt>Gabarito</dt><dd>A alternativa certa; no arquivo, a posição dela, contada a partir de 0.</dd>
+  <dt>Distrator</dt><dd>Alternativa errada pensada para atrair quem tem uma ideia errada específica.</dd>
+  <dt>Comentário por alternativa</dt><dd>Explicação curta mostrada a quem escolheu aquela alternativa errada.</dd>
+  <dt>Embaralhamento</dt><dd>Troca da ordem das alternativas a cada vez que a questão aparece.</dd>
+  <dt>Estilo ENEM</dt><dd>Questão autoral, com contexto do cotidiano, no formato do exame, mas que não é um item oficial.</dd>
+  <dt>Bônus de tempo</dt><dd>Até 5 pontos extras num acerto, conforme a fração do tempo que sobrou.</dd>
+  <dt>Fator de tempo</dt><dd>Multiplicador do cronômetro: 1,5 com o ajuste "mais tempo" da acessibilidade.</dd>
+</dl>
+<p style="color:var(--pf-mut);font-weight:700;margin-top:14px">Próxima etapa (em breve): <b>🏆 Gamificação e painel do professor</b>. Como funcionam os níveis, as missões e as conquistas do GeoMol, e o que mostram os 9 gráficos do painel do professor.</p>

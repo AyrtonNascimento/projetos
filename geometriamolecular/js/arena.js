@@ -38,7 +38,7 @@ export function gerarQuestoes(D, nivel){
       out.push({ id: `g:mol:${m.id}`, topico: "geo_molecular", dificuldade: E ? 2 : 1, tipo: "multipla", molecula: m.id,
         enunciado: `Qual é a geometria molecular de ${F} (${m.nome.toLowerCase()})?`, opcoes: [mNome, ...dist], correta: 0,
         por_opcao: ["", ...dist.map(d => d === eNome ? "Essa é a geometria eletrônica (o arranjo de todas as regiões, inclusive os pares isolados). A geometria molecular considera só os átomos." : "")],
-        explicacao: `${base} em arranjo ${(eNome || "").toLowerCase()}. ${E ? `Como ${E > 1 ? "há pares isolados" : "há um par isolado"}, a forma dos átomos é ${mNome.toLowerCase()}.` : "Sem pares isolados, a forma dos átomos coincide com o arranjo."}` });
+        explicacao: `${base}, em geometria eletrônica ${(eNome || "").toLowerCase()}. ${E ? `Como ${E > 1 ? "há pares isolados" : "há um par isolado"}, a forma dos átomos é ${mNome.toLowerCase()}.` : "Sem pares isolados, a forma dos átomos coincide com o arranjo."}` });
     }
     // geometria eletrônica
     if (eNome) {
@@ -46,7 +46,7 @@ export function gerarQuestoes(D, nivel){
       out.push({ id: `g:ele:${m.id}`, topico: "geo_eletronica", dificuldade: 2, tipo: "multipla", molecula: m.id,
         enunciado: `Qual é a geometria eletrônica (arranjo das regiões de elétrons) em volta do átomo central de ${F}?`, opcoes: [eNome, ...dist.slice(0, 3)], correta: 0,
         por_opcao: ["", ...dist.slice(0, 3).map(d => d === mNome ? "Essa é a geometria molecular (só os átomos). A pergunta é sobre o arranjo de todas as regiões." : "")],
-        explicacao: `${base}, que se arrumam como ${eNome.toLowerCase()}.` });
+        explicacao: `${base}, que se arrumam numa geometria ${eNome.toLowerCase()}.` });
     }
     // AXE
     {

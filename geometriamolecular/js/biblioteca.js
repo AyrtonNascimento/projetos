@@ -84,7 +84,7 @@ export async function montar(el, ctx, params){
         <div><dt>Geometria eletrônica</dt><dd>${esc(t.geo_eletronica ? t.geo_eletronica.nome : "—")}</dd></div>
         <div><dt>Ângulos ideais</dt><dd>${esc((t.angulos_ideais || []).join(", "))}</dd></div>
       </dl>
-      ${t.E ? `<p class="dica">🔎 Diferença importante: os ${t.n + t.E} pares se arrumam como ${esc((t.geo_eletronica?.nome || "").toLowerCase())} (geometria eletrônica), mas, como ${t.E} ${t.E > 1 ? "são pares isolados" : "é par isolado"}, a forma dos átomos é ${esc(g.nome.toLowerCase())}.</p>` : `<p class="dica">Sem pares isolados: a geometria eletrônica e a molecular têm o mesmo nome.</p>`}
+      ${t.E ? `<p class="dica">🔎 Diferença importante: os ${t.n + t.E} pares se arrumam numa forma ${esc((t.geo_eletronica?.nome || "").toLowerCase())} (geometria eletrônica), mas, como ${t.E} ${t.E > 1 ? "são pares isolados" : "é par isolado"}, a forma dos átomos é ${esc(g.nome.toLowerCase())}.</p>` : `<p class="dica">Sem pares isolados: a geometria eletrônica e a molecular têm o mesmo nome.</p>`}
       <h3>Exemplos no laboratório</h3>
       <p class="chips-rapidos">${g.exemplos.map(id => ctx.molecula(id)).filter(Boolean).filter(m => m.centros.some(c => c.n === t.n && c.E + (c.radical || 0) === t.E) || g.tipos.length === 1)
         .map(m => `<a class="chip" href="#/laboratorio/${encodeURIComponent(m.id)}">${esc(m.formula)}</a>`).join("") || "—"}</p>`;
