@@ -263,7 +263,7 @@ export function rodar(el, ctx, cfg){
     $("#jgUni", el).innerHTML = `<section class="uni-box" aria-labelledby="uniT"><h3 id="uniT">🎓 Os universitários votaram</h3>
       <div class="uni-barras" aria-hidden="true">${v.map((p, k) => `<div><b>${p}%</b><i style="height:${p}%"></i><span>${LETRAS[k]}</span></div>`).join("")}</div>
       <p class="so-leitor">${v.map((p, k) => `${LETRAS[k]}: ${p}%`).join("; ")}.</p>
-      <p class="dica">A maioria costuma acertar, mas não sempre: confira com o que você sabe.</p>
+      <p class="dica">A mais votada é sempre a correta. Antes de confirmar, pense no porquê: na prova não há universitários.</p>
       <button type="button" class="btn peq" id="uniFechar">Fechar</button></section>`;
     $("#uniFechar", el).onclick = () => { $("#jgUni", el).innerHTML = ""; };
     const b = $("#jgAjuda", el); if (b) { b.disabled = true; b.textContent = "🎓 Universitários (0)"; }

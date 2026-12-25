@@ -19,6 +19,7 @@
 <script src="../acessibilidade.js?v=2"></script>
 <script src="../auth.js?v=17"></script>
 <script src="../editor-projeto.js?v=4"></script>
+<script src="../professor-aba.js?v=4"></script>
 <script type="module">
 /* =========================================================
    Farm Atômico · painel de edição (só administrador)
@@ -39,8 +40,24 @@ const abaConteudo = {
   ajuda: "O Farm Atômico já guarda <b>questões, materiais, atividades e turmas</b> no banco de dados, pelo painel do professor. Os atalhos abaixo abrem cada parte numa aba nova. Nas abas <b>Textos</b> e <b>Botões</b> você muda o resto da plataforma.",
   desenhar(el){ el.innerHTML = `<div class="fa-at">${atalhos.map(([h, t, d]) => `<a href="index.html${h}" target="_blank" rel="noopener"><b>${t} ↗</b><span>${d}</span></a>`).join("")}</div>`; }
 };
+/* Aba "🎓 Professor": o caderno didático de como o Farm Atômico foi construído, uma etapa por vez (professor/etapaN.html). */
+const abaProfessor = window.ProfessorAba.criar({
+  projeto: "farm", nome: "Farm Atômico", linhas: [1, 4],
+  apresentacao: `<p>O Farm Atômico ensina <b>modelos atômicos e estrutura atômica</b> no Ensino Médio, em 12 eixos: o jogo de perguntas com 3 vidas, 3 pulos e a ajuda dos universitários, o Desafio Diário, a Revisão e os Simulados, o Laboratório da Aura, a Jornada 3D de Demócrito ao modelo quântico, Realidade Aumentada e Virtual, a Arena ao vivo e o painel do professor.</p>
+  <p>Este caderno mostra, etapa por etapa, <b>como cada parte foi feita</b>, com exemplos para rodar e mexer, testes rápidos e um roteiro para levar à sua formação. Não é preciso saber programar.</p>`,
+  etapas: [
+    { n: 1, emoji: "🎲", titulo: "O motor do Farm: vidas, pulos e Aura", resumo: "As regras do jogo e a conta da Aura no servidor.", arquivo: "professor/etapa1.html?v=1" },
+    { n: 2, emoji: "📚", titulo: "O banco auditado", resumo: "40 questões, 12 eixos e uma auditoria sem inventar questões." },
+    { n: 3, emoji: "🔬", titulo: "O Laboratório da Aura", resumo: "Os 12 eixos, as animações com legenda e a fixação." },
+    { n: 4, emoji: "🧭", titulo: "A Jornada 3D dos modelos atômicos", resumo: "Retratos vivos, linha do tempo e experimentos históricos." },
+    { n: 5, emoji: "📱", titulo: "RA, RV e Moléculas 3D", resumo: "O mesmo motor 3D na mesa e nos óculos." },
+    { n: 6, emoji: "🏟️", titulo: "A Arena ao vivo", resumo: "Salas, equipes e o gabarito só depois de revelar." },
+    { n: 7, emoji: "👩‍🏫", titulo: "Turmas, adaptações e painel", resumo: "Atividades, tempo extra por estudante e os 7 gráficos." },
+    { n: 8, emoji: "🚀", titulo: "Publicar e formar", resumo: "Testes, publicação e a formação de professores." }
+  ]
+});
 EditorProjeto.iniciar({ projeto: "farm", nome: "Farm Atômico", pagina: "index.html", painel: "farm",
-  abas: [abaConteudo], textos: EDITAVEIS_INICIO.textos, botoes: EDITAVEIS_INICIO.botoes });
+  abas: [abaConteudo, abaProfessor], textos: EDITAVEIS_INICIO.textos, botoes: EDITAVEIS_INICIO.botoes });
 </script>
 </body>
 </html>
