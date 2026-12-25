@@ -1,0 +1,366 @@
+<!-- OrganiLab 3D · Caderno do Professor · Etapa 3. Aberto pela aba "🎓 Professor" do editar.html (professor-aba.js). -->
+<h2>✏️ Etapa 3 · Do 3D ao papel</h2>
+<p style="font-weight:700;color:var(--pf-mut)">Como o OrganiLab desenha as fórmulas que aparecem nos livros (em linha, com C e H, plana com todos os hidrogênios) e como confere uma fórmula condensada escrita pelo estudante, tudo a partir dos mesmos dados das moléculas.</p>
+<nav class="pf-sum" aria-label="Partes desta etapa"></nav>
+
+<h3 id="e3-abertura">1. Para começar</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>🎯 Ao final você vai saber</b><ul>
+    <li>explicar a diferença entre a fórmula <b>em linha</b> (esqueletal), a <b>com C e H</b> e a <b>estrutural plana</b>;</li>
+    <li>dizer como o programa decide onde escrever os H e para que lado vai a segunda linha da <b>ligação dupla</b>;</li>
+    <li>explicar como os H da fórmula plana são espalhados no <b>maior vão</b> entre as ligações;</li>
+    <li>conferir uma <b>fórmula condensada</b> pela soma dos átomos e reconhecer o limite dessa conferência.</li></ul></div>
+  <div class="pf-box"><b>⏱️ Tempo</b><p>Uns <b>50 minutos</b> para estudar sozinho.</p><p>Na formação, use o roteiro de <b>2 horas</b> do item 8.</p></div>
+  <div class="pf-box"><b>🧰 Você vai precisar</b><ul>
+    <li>ter feito a <b>Etapa 1</b> (receita SMILES e valência);</li>
+    <li>computador ou celular com navegador atualizado;</li>
+    <li>para a oficina: papel, lápis de cor e um livro didático de Química Orgânica.</li></ul></div>
+</div>
+<div class="pf-alerta"><b>Por que o 2D não é “o 3D achatado”.</b> Achatar a forma 3D sobrepõe átomos e deixa ângulos tortos. Por isso cada molécula do OrganiLab guarda dois desenhos: o <code>d3</code> (posições reais, em Å) e o <code>d2</code> (posições de papel, em que <b>1 unidade = 1 ligação</b>, calculadas pela OpenChemLib a partir da mesma receita). O desenho 2D é um <b>SVG</b>: linhas e textos que ficam nítidos em qualquer tamanho de tela ou de impressão.</div>
+
+<h3 id="e3-ideia">2. A ideia central: o mesmo esqueleto, três jeitos de escrever</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>〰️ Em linha</b><p>A fórmula dos químicos: os carbonos não são escritos. Cada <b>quina</b> e cada <b>ponta</b> de linha é um carbono, e os H dos carbonos ficam subentendidos. Só os heteroátomos (O, N, S) ganham letra, com os seus H. É rápida de desenhar e mostra bem o esqueleto.</p></div>
+  <div class="pf-box"><b>🔤 Com C e H</b><p>Os mesmos traços, mas cada carbono ganha a letra e os H que completam a valência: CH₃, CH₂, CH. O programa escreve os H do lado livre do átomo: à esquerda, se as ligações saem para a direita; em cima ou embaixo, se o carbono está no meio da cadeia. É a ponte entre a fórmula em linha e a contagem dos átomos.</p></div>
+  <div class="pf-box"><b>🕸️ Plana, com todos os H</b><p>Cada hidrogênio é desenhado com a sua ligação. Ocupa mais espaço, mas é a melhor para quem está começando: dá para contar as 4 ligações de cada carbono com o dedo. O OrganiLab usa a plana para as moléculas pequenas e confere se todos os H estão lá.</p></div>
+</div>
+<figure class="pf-fig">
+  <svg viewBox="0 0 760 250" role="img" aria-label="Três desenhos do etanol lado a lado. Em linha: um zigue-zague de dois traços com OH na ponta. Com C e H: CH3, CH2 e OH ligados por traços. Plana: dois carbonos e um oxigênio com todos os seis hidrogênios desenhados com seus traços. Embaixo, a fórmula condensada CH3CH2OH e a contagem C2H6O.">
+    <text x="20" y="24" font-size="14" font-weight="900" fill="#14213D">Etanol, três fórmulas e uma conta</text>
+    <rect x="20" y="40" width="220" height="140" rx="12" fill="#fff" stroke="#9aa6c2" stroke-width="2"/>
+    <path d="M60 130 L110 100 L150 124" stroke="#1b2126" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="155" y="132" font-size="18" font-weight="700" fill="#c2312b">OH</text>
+    <text x="32" y="168" font-size="11" font-weight="900" fill="#14213D">Em linha (os C são quinas)</text>
+    <rect x="270" y="40" width="220" height="140" rx="12" fill="#fff" stroke="#9aa6c2" stroke-width="2"/>
+    <text x="282" y="122" font-size="17" font-weight="700" fill="#1b2126">CH₃</text>
+    <line x1="318" y1="116" x2="340" y2="116" stroke="#1b2126" stroke-width="2.5"/>
+    <text x="344" y="122" font-size="17" font-weight="700" fill="#1b2126">CH₂</text>
+    <line x1="380" y1="116" x2="402" y2="116" stroke="#1b2126" stroke-width="2.5"/>
+    <text x="406" y="122" font-size="17" font-weight="700" fill="#c2312b">OH</text>
+    <text x="282" y="168" font-size="11" font-weight="900" fill="#14213D">Com C e H</text>
+    <rect x="520" y="40" width="220" height="140" rx="12" fill="#fff" stroke="#9aa6c2" stroke-width="2"/>
+    <g font-size="15" font-weight="700" fill="#1b2126"><text x="574" y="116">C</text><text x="624" y="116">C</text><text x="672" y="116" fill="#c2312b">O</text>
+      <text x="546" y="116" fill="#5d6870">H</text><text x="574" y="80" fill="#5d6870">H</text><text x="574" y="152" fill="#5d6870">H</text>
+      <text x="624" y="80" fill="#5d6870">H</text><text x="624" y="152" fill="#5d6870">H</text><text x="702" y="116" fill="#5d6870">H</text></g>
+    <g stroke="#1b2126" stroke-width="2"><line x1="586" y1="111" x2="620" y2="111"/><line x1="636" y1="111" x2="668" y2="111"/><line x1="558" y1="111" x2="571" y2="111"/>
+      <line x1="579" y1="84" x2="579" y2="100"/><line x1="579" y1="120" x2="579" y2="138"/><line x1="629" y1="84" x2="629" y2="100"/><line x1="629" y1="120" x2="629" y2="138"/><line x1="686" y1="111" x2="699" y2="111"/></g>
+    <text x="532" y="168" font-size="11" font-weight="900" fill="#14213D">Plana (todos os H)</text>
+    <g class="sobe"><text x="200" y="222" font-size="18" font-weight="900" fill="#14213D" font-family="monospace">CH₃CH₂OH</text></g>
+    <text x="340" y="222" font-size="14" font-weight="800" fill="#5f6b7a">→ conta os átomos →</text>
+    <text x="500" y="222" font-size="18" font-weight="900" fill="#0b6b4f">C₂H₆O ✓</text>
+  </svg>
+  <figcaption>Figura 1. Os três desenhos saem do mesmo <code>d2</code> do etanol; só muda quem ganha letra e quais H são desenhados. A fórmula condensada é um quarto jeito, em texto, que o programa confere somando os átomos.</figcaption>
+</figure>
+<div class="pf-fala">Cada fórmula é uma convenção, e convenções se aprendem comparando. Ver as três lado a lado, da mesma molécula, ajuda o estudante a ler a fórmula em linha dos livros sem medo.</div>
+
+<h3 id="e3-mao">3. Mão na massa</h3>
+<p>Como nas etapas anteriores: <b>leia</b>, <b>▶ Rodar</b>, <b>mude algo</b> e rode de novo. Os desenhos usam o <code>d2</code> real de cada molécula.</p>
+
+<div class="pf-passo">
+  <h4><span>1</span>Em linha ou com C e H: quem ganha letra, e a regra da dupla</h4>
+  <p>A função <code>desenhar</code> é uma versão curta de <code>pecas</code> (<code>js/desenho2d.js</code>). A regra <code>temLetra</code> decide quem é escrito: todo átomo que não é carbono e, no modo “com C e H”, também os carbonos. Cada linha de ligação para 11,5 px antes de uma letra, para não passar por cima dela, e cada letra tem um círculo branco por trás (o “furo”). A ligação dupla segue uma regra: se ela está no meio da cadeia ou num anel, a segunda linha vai para o lado em que estão os outros átomos (no anel, para dentro); se está na ponta (como a C═O da acetona), as duas linhas ficam centradas.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: botões em cima, o desenho em SVG no meio ---
+document.body.style.cssText = "margin:0;padding:6px 8px;font:600 12.5px/1.4 system-ui,sans-serif;color:#1b2126;background:#fff";
+const topo = document.createElement("div"), caixa = document.createElement("div"), info = document.createElement("p");
+document.body.append(topo, caixa, info);
+
+// === os desenhos 2D do OrganiLab (campo d2 de dados/moleculas.json): 1 unidade = 1 ligação ===
+const MOLS = {"etanol":{"nome":"Etanol","formula":"C₂H₆O","at":[["C",0.866,0.25],["C",0,-0.25],["O",-0.866,0.25]],"lig":[[0,1,1],[1,2,1]]},"acetona":{"nome":"Acetona","formula":"C₃H₆O","at":[["C",0.866,0.75],["C",0,0.25],["O",0,-0.75],["C",-0.866,0.75]],"lig":[[0,1,1],[1,2,2],[1,3,1]]},"acido-acetico":{"nome":"Ácido acético","formula":"C₂H₄O₂","at":[["C",0.866,0.75],["C",0,0.25],["O",0,-0.75],["O",-0.866,0.75]],"lig":[[0,1,1],[1,2,2],[1,3,1]]},"acetato-de-etila":{"nome":"Acetato de etila","formula":"C₄H₈O₂","at":[["C",1.732,0.75],["C",0.866,0.25],["O",0.866,-0.75],["O",0,0.75],["C",-0.866,0.25],["C",-1.732,0.75]],"lig":[[0,1,1],[1,2,2],[1,3,1],[3,4,1],[4,5,1]]},"fenol":{"nome":"Fenol","formula":"C₆H₆O","at":[["O",1.299,-1],["C",0.433,-0.5],["C",-0.433,-1],["C",-1.299,-0.5],["C",-1.299,0.5],["C",-0.433,1],["C",0.433,0.5]],"lig":[[0,1,1],[1,2,2],[2,3,1],[3,4,2],[4,5,1],[5,6,2],[1,6,1]]},"metilamina":{"nome":"Metilamina","formula":"CH₅N","at":[["C",0.433,-0.25],["N",-0.433,0.25]],"lig":[[0,1,1]]},"acetato-de-isopentila":{"nome":"Acetato de isopentila","formula":"C₇H₁₄O₂","at":[["C",2.598,0.75],["C",1.732,0.25],["O",1.732,-0.75],["O",0.866,0.75],["C",0,0.25],["C",-0.866,0.75],["C",-1.732,0.25],["C",-1.732,-0.75],["C",-2.598,0.75]],"lig":[[0,1,1],[1,2,2],[1,3,1],[3,4,1],[4,5,1],[5,6,1],[6,7,1],[6,8,1]]}};
+const VALENCIA = { C: 4, N: 3, O: 2, S: 2 }, COR_EL = { C: "#1b2126", O: "#c2312b", N: "#2553c4", S: "#8a6100" };
+const U = 40, SUB = "₀₁₂₃₄₅₆₇₈₉";   // 40 pixels por ligação
+
+function desenhar(m, modo, regraDupla) {
+  const X = i =&gt; m.at[i][1] * U, Y = i =&gt; m.at[i][2] * U, n = m.at.length;
+  const viz = i =&gt; m.lig.filter(l =&gt; l[0] === i || l[1] === i).map(l =&gt; (l[0] === i ? l[1] : l[0]));
+  const hImp = i =&gt; VALENCIA[m.at[i][0]] - m.lig.filter(l =&gt; l[0] === i || l[1] === i).reduce((s, l) =&gt; s + l[2], 0);
+  // QUEM GANHA LETRA: todo átomo que não é C; os C só no modo "com C e H" (em linha, o carbono é a "quina")
+  const temLetra = i =&gt; m.at[i][0] !== "C" || modo === "condensada" || viz(i).length === 0;
+  let lig = "", txt = "";
+  for (const [a, b, ordem] of m.lig) {
+    const ax = X(a), ay = Y(a), bx = X(b), by = Y(b), L = Math.hypot(bx - ax, by - ay), ux = (bx - ax) / L, uy = (by - ay) / L, px = -uy, py = ux;
+    // a linha para antes da letra (11,5 px), para não passar por cima dela
+    const ra = temLetra(a) ? 11.5 : 0, rb = temLetra(b) ? 11.5 : 0, A = [ax + ux * ra, ay + uy * ra], B = [bx - ux * rb, by - uy * rb];
+    const t = (d, c1 = 0, c2 = 0) =&gt; '&lt;line x1="' + (A[0] + px * d + ux * c1) + '" y1="' + (A[1] + py * d + uy * c1) + '" x2="' + (B[0] + px * d - ux * c2) + '" y2="' + (B[1] + py * d - uy * c2) + '"/&gt;';
+    if (ordem === 1) lig += t(0);
+    else if (ordem === 3) lig += t(0) + t(4.6) + t(-4.6);
+    else if (!regraDupla) lig += t(2.9) + t(-2.9);           // dupla sempre centrada
+    else {
+      // REGRA DA DUPLA: a segunda linha vai para o lado onde estão os outros átomos (no anel, para dentro)
+      const outros = [...viz(a).filter(j =&gt; j !== b), ...viz(b).filter(j =&gt; j !== a)];
+      const soma = outros.reduce((s, j) =&gt; s + (X(j) - ax) * px + (Y(j) - ay) * py, 0);
+      const pontaSolta = !viz(a).some(j =&gt; j !== b) || !viz(b).some(j =&gt; j !== a);   // C=O na ponta: fica centrada
+      if (pontaSolta || Math.abs(soma) &lt; 1) lig += t(2.9) + t(-2.9);
+      else { const d = 5.6 * Math.sign(soma); lig += t(0) + t(d, ra ? 1 : 5, rb ? 1 : 5); }   // a de dentro é mais curta
+    }
+  }
+  for (let i = 0; i &lt; n; i++) {
+    if (!temLetra(i)) continue;
+    const x = X(i), y = Y(i), e = m.at[i][0], h = hImp(i), hs = h ? "H" + (h &gt; 1 ? SUB[h] : "") : "";
+    // os H escritos vão para o lado livre: se as ligações saem para a direita, o "H" vai à esquerda;
+    // se saem para os dois lados (meio da cadeia), o "H" vai para cima ou para baixo
+    const dx = j =&gt; (X(j) - x) / Math.hypot(X(j) - x, Y(j) - y), dy = j =&gt; (Y(j) - y) / Math.hypot(X(j) - x, Y(j) - y);
+    const sx = viz(i).reduce((s, j) =&gt; s + dx(j), 0), sy = viz(i).reduce((s, j) =&gt; s + dy(j), 0);
+    const lado = sx &gt; 0.15 ? "esq" : sx &lt; -0.15 || !viz(i).length ? "dir" : sy &gt; 0 ? "cima" : "baixo";
+    const hTxt = { esq: [x - 6.6, y + 6, "end"], dir: [x + 6.6, y + 6, "start"], cima: [x, y - 13, "middle"], baixo: [x, y + 25, "middle"] }[lado];
+    txt += '&lt;g fill="' + COR_EL[e] + '"&gt;&lt;circle cx="' + x + '" cy="' + y + '" r="10" fill="#fff"/&gt;' +
+      '&lt;text x="' + x + '" y="' + (y + 6) + '" text-anchor="middle"&gt;' + e + '&lt;/text&gt;' +
+      (hs ? '&lt;text x="' + hTxt[0] + '" y="' + hTxt[1] + '" text-anchor="' + hTxt[2] + '"&gt;' + hs + '&lt;/text&gt;' : "") + '&lt;/g&gt;';
+  }
+  const xs = m.at.map(a =&gt; a[1] * U), ys = m.at.map(a =&gt; a[2] * U), f = 36;
+  const vb = [Math.min(...xs) - f, Math.min(...ys) - f, Math.max(...xs) - Math.min(...xs) + 2 * f, Math.max(...ys) - Math.min(...ys) + 2 * f];
+  return '&lt;svg viewBox="' + vb.join(" ") + '" style="width:100%;max-width:' + Math.round(vb[2] * 1.8) + 'px;max-height:135px"&gt;' +
+    '&lt;g stroke="#1b2126" stroke-width="2" stroke-linecap="round"&gt;' + lig + '&lt;/g&gt;' +
+    '&lt;g font-family="system-ui" font-size="17" font-weight="600"&gt;' + txt + '&lt;/g&gt;&lt;/svg&gt;';
+}
+
+let id = "acetato-de-etila", modo = "linha", regra = true;
+const est = "font:600 12px system-ui;padding:3px 8px;border-radius:999px;border:2px solid #0b6b4f;background:#fff;color:#0b6b4f;margin:1px";
+topo.innerHTML = Object.keys(MOLS).map(k =&gt; '&lt;button data-m="' + k + '" style="' + est + '"&gt;' + MOLS[k].nome + '&lt;/button&gt;').join("") +
+  '&lt;br&gt;&lt;label&gt;&lt;input type="radio" name="md" value="linha" checked&gt; em linha&lt;/label&gt; &lt;label&gt;&lt;input type="radio" name="md" value="condensada"&gt; com C e H&lt;/label&gt;' +
+  ' · &lt;label&gt;&lt;input type="checkbox" id="rg" checked&gt; regra da dupla&lt;/label&gt;';
+topo.onclick = e =&gt; { if (e.target.dataset.m) id = e.target.dataset.m; if (e.target.name === "md") modo = e.target.value; if (e.target.id === "rg") regra = e.target.checked; mostrar(); };
+function mostrar() {
+  const m = MOLS[id]; caixa.innerHTML = desenhar(m, modo, regra);
+  const cs = m.at.filter(a =&gt; a[0] === "C").length;
+  info.innerHTML = "&lt;b&gt;" + m.nome + "&lt;/b&gt; (" + m.formula + ") · " + cs + " carbonos" + (modo === "linha" ? ", nenhum escrito: cada quina e cada ponta de linha é um carbono" : ", todos escritos com seus H");
+}
+mostrar();
+</pre></div>
+  <p><b>👀 O que observar:</b> no acetato de etila em linha, conte os carbonos pelas quinas e pontas: são 4. Troque para “com C e H”: aparecem CH₃, CH₂ e o C da carbonila sem H. No fenol, a segunda linha das duplas fica <b>dentro</b> do anel, como nos livros; desmarque a “regra da dupla” e veja as duplas centradas, metade para fora do anel, diferente dos livros.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Mude <code>11.5</code> para <code>0</code>. O que acontece com as letras?</li>
+      <li>Mude <code>U = 40</code> para <code>U = 60</code>. O que muda no desenho? E no tamanho das letras?</li>
+      <li>Por que o “OH” do etanol aparece como “HO” quando a ligação chega pela direita?</li>
+      <li>Na fórmula em linha do acetato de isopentila, quantos carbonos há? Confira no modo com C e H.</li>
+    </ol>
+    <p><b>Respostas:</b> (1) As linhas entram nas letras e as atravessam; o círculo branco esconde parte da linha, mas o desenho fica sujo. Parar a linha antes da letra é o que deixa a fórmula limpa. (2) As ligações ficam mais compridas, mas as letras continuam do mesmo tamanho (17 px): a molécula parece mais “aberta”. O OrganiLab usa 40 px para equilibrar letras e traços. (3) Porque o H vai para o lado livre: se a ligação chega pela direita, escrever “OH” poria o H em cima dela. Os livros fazem o mesmo (HO─CH₂─). (4) São 7: 2 no acetato e 5 no isopentil. A fórmula em linha economiza muito espaço em moléculas grandes, e por isso os livros a usam.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>2</span>A fórmula plana: todos os H, no maior vão</h4>
+  <p>A função <code>plana</code> (a mesma ideia de <code>scripts/gerar-estruturas.mjs</code>) acrescenta cada H que falta com a sua ligação. Para cada átomo, ela mede o ângulo das ligações que ele já tem, acha o <b>maior vão</b> entre elas e reparte os H dentro desse vão, em partes iguais. No fim, mede a menor distância entre dois átomos do desenho: se ela for menor que 0,4 ligação, o desenho é recusado, porque haveria átomos encostados.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página ---
+document.body.style.cssText = "margin:0;padding:6px 8px;font:600 12.5px/1.4 system-ui,sans-serif;color:#1b2126;background:#fff";
+const topo = document.createElement("div"), caixa = document.createElement("div"), info = document.createElement("p");
+document.body.append(topo, caixa, info);
+
+const MOLS = {"etanol":{"nome":"Etanol","formula":"C₂H₆O","at":[["C",0.866,0.25],["C",0,-0.25],["O",-0.866,0.25]],"lig":[[0,1,1],[1,2,1]]},"acetona":{"nome":"Acetona","formula":"C₃H₆O","at":[["C",0.866,0.75],["C",0,0.25],["O",0,-0.75],["C",-0.866,0.75]],"lig":[[0,1,1],[1,2,2],[1,3,1]]},"acido-acetico":{"nome":"Ácido acético","formula":"C₂H₄O₂","at":[["C",0.866,0.75],["C",0,0.25],["O",0,-0.75],["O",-0.866,0.75]],"lig":[[0,1,1],[1,2,2],[1,3,1]]},"metilamina":{"nome":"Metilamina","formula":"CH₅N","at":[["C",0.433,-0.25],["N",-0.433,0.25]],"lig":[[0,1,1]]},"acetato-de-etila":{"nome":"Acetato de etila","formula":"C₄H₈O₂","at":[["C",1.732,0.75],["C",0.866,0.25],["O",0.866,-0.75],["O",0,0.75],["C",-0.866,0.25],["C",-1.732,0.75]],"lig":[[0,1,1],[1,2,2],[1,3,1],[3,4,1],[4,5,1]]}};
+const VALENCIA = { C: 4, N: 3, O: 2 }, COR_EL = { C: "#1b2126", H: "#5d6870", O: "#c2312b", N: "#2553c4" }, U = 40, V = 2 * Math.PI;
+
+// === A FÓRMULA ESTRUTURAL PLANA: desenhar TODOS os hidrogênios (como plana() em scripts/gerar-estruturas.mjs) ===
+function plana(m, jeito) {
+  const at = m.at.map(a =&gt; ({ el: a[0], x: a[1], y: a[2] })), lig = m.lig.map(l =&gt; [...l]), n = at.length;
+  for (let i = 0; i &lt; n; i++) {
+    const a = at[i], vizinhos = m.lig.filter(l =&gt; l[0] === i || l[1] === i);
+    let h = VALENCIA[a.el] - vizinhos.reduce((s, l) =&gt; s + l[2], 0);
+    if (h &lt;= 0) continue;
+    // direções (ângulos) das ligações que o átomo já tem
+    const dir = vizinhos.map(l =&gt; { const j = l[0] === i ? l[1] : l[0]; return Math.atan2(m.at[j][2] - a.y, m.at[j][1] - a.x); }).sort((p, q) =&gt; p - q);
+    const por = t =&gt; { at.push({ el: "H", x: a.x + Math.cos(t) * 0.8, y: a.y + Math.sin(t) * 0.8 }); lig.push([i, at.length - 1, 1]); };
+    if (jeito === "igual") { for (let k = 0; k &lt; h; k++) por(V * k / h); continue; }   // jeito ingênuo: espalha em volta, sem olhar as ligações
+    // jeito do OrganiLab: acha o MAIOR VÃO entre as ligações e reparte os H dentro dele
+    let k = 0, vao = -1;
+    dir.forEach((x, j) =&gt; { const v = (j + 1 &lt; dir.length ? dir[j + 1] : dir[0] + V) - x; if (v &gt; vao + 1e-6) { vao = v; k = j; } });
+    if (!dir.length) { for (let q = 0; q &lt; h; q++) por(V * q / h); continue; }
+    for (let q = 1; q &lt;= h; q++) por(dir[k] + vao * q / (h + 1));
+  }
+  // a conferência: nenhum par de átomos pode ficar perto demais (o gerador exige mais de 0,4 ligação)
+  let min = 9; at.forEach((p, i) =&gt; at.forEach((q, j) =&gt; { if (j &gt; i) min = Math.min(min, Math.hypot(p.x - q.x, p.y - q.y)); }));
+  return { at, lig, min };
+}
+
+function svg({ at, lig }) {
+  const X = i =&gt; at[i].x * U, Y = i =&gt; at[i].y * U; let L = "", T = "";
+  for (const [a, b, o] of lig) {
+    const ux = (X(b) - X(a)), uy = (Y(b) - Y(a)), d = Math.hypot(ux, uy), px = -uy / d, py = ux / d, A = [X(a) + ux / d * 11, Y(a) + uy / d * 11], B = [X(b) - ux / d * 11, Y(b) - uy / d * 11];
+    const t = s =&gt; '&lt;line x1="' + (A[0] + px * s) + '" y1="' + (A[1] + py * s) + '" x2="' + (B[0] + px * s) + '" y2="' + (B[1] + py * s) + '"/&gt;';
+    L += o === 2 ? t(2.9) + t(-2.9) : t(0);
+  }
+  at.forEach((a, i) =&gt; { T += '&lt;text x="' + X(i) + '" y="' + (Y(i) + 6) + '" fill="' + COR_EL[a.el] + '" text-anchor="middle"&gt;' + a.el + '&lt;/text&gt;'; });
+  const xs = at.map(a =&gt; a.x * U), ys = at.map(a =&gt; a.y * U), f = 22, vb = [Math.min(...xs) - f, Math.min(...ys) - f, Math.max(...xs) - Math.min(...xs) + 2 * f, Math.max(...ys) - Math.min(...ys) + 2 * f];
+  return '&lt;svg viewBox="' + vb.join(" ") + '" style="width:100%;max-width:' + Math.round(vb[2] * 1.6) + 'px;max-height:180px"&gt;&lt;g stroke="#1b2126" stroke-width="2" stroke-linecap="round"&gt;' + L + '&lt;/g&gt;&lt;g font-family="system-ui" font-size="17" font-weight="600"&gt;' + T + '&lt;/g&gt;&lt;/svg&gt;';
+}
+
+let id = "etanol", jeito = "vao";
+const est = "font:600 12px system-ui;padding:3px 8px;border-radius:999px;border:2px solid #0b6b4f;background:#fff;color:#0b6b4f;margin:1px";
+topo.innerHTML = Object.keys(MOLS).map(k =&gt; '&lt;button data-m="' + k + '" style="' + est + '"&gt;' + MOLS[k].nome + '&lt;/button&gt;').join("") +
+  '&lt;br&gt;&lt;label&gt;&lt;input type="radio" name="j" value="vao" checked&gt; no maior vão (OrganiLab)&lt;/label&gt; &lt;label&gt;&lt;input type="radio" name="j" value="igual"&gt; em volta, por igual&lt;/label&gt;';
+topo.onclick = e =&gt; { if (e.target.dataset.m) id = e.target.dataset.m; if (e.target.name === "j") jeito = e.target.value; mostrar(); };
+function mostrar() {
+  const p = plana(MOLS[id], jeito), nH = p.at.filter(a =&gt; a.el === "H").length;
+  caixa.innerHTML = svg(p);
+  info.innerHTML = "&lt;b&gt;" + MOLS[id].nome + "&lt;/b&gt; (" + MOLS[id].formula + "): " + nH + " H desenhados · menor distância entre átomos: &lt;b&gt;" + p.min.toFixed(2).replace(".", ",") + "&lt;/b&gt; ligação · " +
+    (p.min &gt; 0.4 ? "✅ aceita" : "⛔ recusada: átomos quase encostados (o gerador avisa e não usa esta fórmula plana)");
+}
+mostrar();
+</pre></div>
+  <p><b>👀 O que observar:</b> no etanol, os três H do CH₃ ficam abertos em leque, longe do outro carbono. Troque para “em volta, por igual”: os H são postos a 0°, 120° e 240° sem olhar as ligações. Alguns ficam a só 30° de uma ligação, e dois átomos chegam a 0,39 ligação um do outro: a conferência percebe e recusa o desenho.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Mude <code>0.8</code> (o comprimento da ligação C─H no desenho) para <code>1</code>. O que melhora e o que piora?</li>
+      <li>Por que o OrganiLab só usa a fórmula plana em moléculas pequenas?</li>
+      <li>No acetato de etila, troque para “em volta, por igual”. A conferência aceita? O desenho ficou bom?</li>
+      <li>Por que a conferência mede a distância entre <b>todos</b> os pares de átomos, e não só entre vizinhos?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) As ligações com H ficam do mesmo tamanho das outras (mais “certinho”), mas os H de átomos vizinhos chegam mais perto uns dos outros. Os livros costumam desenhar o C─H um pouco mais curto, como o OrganiLab. (2) Com muitos átomos, os H se amontoam e a fórmula fica ilegível. O gerador só tenta a plana com até 9 átomos pesados, e as unidades de estudo a mostram nas moléculas com até 4 átomos pesados. Nas maiores, a fórmula em linha é mais clara. (3) Aceita: a menor distância fica em 0,50, acima do limite de 0,4. Mas há H a só 30° de uma ligação, e o desenho fica torto e apertado. A conferência mede só a distância entre átomos; ela pega os casos graves, não todos. Por isso o jeito de espalhar os H (o maior vão) importa tanto quanto a conferência, e o desenho também é olhado por quem revisa. (4) Porque o problema costuma ser entre átomos que não estão ligados: um H de um carbono quase em cima do H do carbono vizinho.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>3</span>A fórmula condensada escrita pelo estudante</h4>
+  <p>A função <code>contar</code> lê uma fórmula condensada, como <code>CH3CH2OH</code> ou <code>(CH₃)₂CHOH</code>, e soma os átomos. Ela aceita índices comuns ou pequenos, ignora os traços de ligação (=, ≡, –) e trata o parêntese como um <b>grupo</b>: o número depois dele multiplica tudo o que está dentro. A soma é comparada com a fórmula molecular da molécula escolhida. É a conferência que o gerador do OrganiLab faz com todas as fórmulas condensadas das unidades de estudo.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: escolher a molécula, escrever a fórmula condensada, conferir ---
+document.body.style.cssText = "margin:0;padding:8px 10px;font:600 13px/1.45 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+const topo = document.createElement("div"), saida = document.createElement("div");
+document.body.append(topo, saida);
+
+// === as moléculas e a contagem de átomos de cada uma (a fórmula molecular do OrganiLab) ===
+const ALVOS = {
+  "Etanol": { C: 2, H: 6, O: 1 }, "Acetona": { C: 3, H: 6, O: 1 }, "Ácido acético": { C: 2, H: 4, O: 2 },
+  "Acetato de etila": { C: 4, H: 8, O: 2 }, "Propan-2-ol": { C: 3, H: 8, O: 1 }, "Metilamina": { C: 1, H: 5, N: 1 },
+};
+
+// === CONTAR os átomos de uma fórmula condensada, como contar() em scripts/gerar-estruturas.mjs ===
+// aceita índices comuns (CH3) ou pequenos (CH₃), parênteses com multiplicador ((CH₃)₂) e ignora traços de ligação (=, ≡, –)
+function contar(texto) {
+  const s = texto.replace(/[₀-₉]/g, d =&gt; "₀₁₂₃₄₅₆₇₈₉".indexOf(d)).replace(/[=≡–\-\s]/g, "");
+  let i = 0;
+  function bloco() {                       // lê até fechar um parêntese (ou acabar o texto)
+    const c = {};
+    while (i &lt; s.length &amp;&amp; s[i] !== ")") {
+      let parte;
+      if (s[i] === "(") { i++; parte = bloco(); i++; }                       // um grupo entre parênteses
+      else if (/[A-Z]/.test(s[i])) { let el = s[i++]; if (/[a-z]/.test(s[i] || "")) el += s[i++]; parte = { [el]: 1 }; }   // um elemento (C, O, Cl…)
+      else throw new Error(`não entendi o sinal "${s[i]}"`);
+      let n = ""; while (/\d/.test(s[i] || "")) n += s[i++];                 // o número que vem depois multiplica
+      for (const [el, q] of Object.entries(parte)) c[el] = (c[el] || 0) + q * (n ? +n : 1);
+    }
+    return c;
+  }
+  const r = bloco();
+  if (i &lt; s.length) throw new Error("tem um “)” sobrando");
+  return r;
+}
+const SUB = "₀₁₂₃₄₅₆₇₈₉", fmt = c =&gt; ["C", "H", ...Object.keys(c).filter(e =&gt; e !== "C" &amp;&amp; e !== "H").sort()].filter(e =&gt; c[e]).map(e =&gt; e + (c[e] &gt; 1 ? String(c[e]).replace(/\d/g, d =&gt; SUB[d]) : "")).join("");
+const igual = (a, b) =&gt; JSON.stringify(Object.entries(a).sort()) === JSON.stringify(Object.entries(b).sort());
+// deixa bonito: CH3 vira CH₃ enquanto se digita
+const bonito = t =&gt; t.replace(/([A-Za-z)])(\d+)/g, (_, a, n) =&gt; a + n.replace(/\d/g, d =&gt; SUB[d]));
+
+topo.innerHTML = `&lt;label&gt;Molécula: &lt;select id="alvo"&gt;${Object.keys(ALVOS).map(n =&gt; `&lt;option&gt;${n}&lt;/option&gt;`).join("")}&lt;/select&gt;&lt;/label&gt;&lt;br&gt;
+  &lt;label&gt;Fórmula condensada: &lt;input id="f" value="CH3CH2OH" style="font:600 16px ui-monospace,monospace;width:12em;padding:3px"&gt;&lt;/label&gt;
+  &lt;button id="ok" style="font:inherit"&gt;✔ Conferir&lt;/button&gt;`;
+const $ = id =&gt; document.getElementById(id);
+function conferir() {
+  const alvo = ALVOS[$("alvo").value], t = $("f").value;
+  let c; try { c = contar(t); } catch (e) { saida.innerHTML = `&lt;p style="color:#b42318"&gt;⚠️ ${e.message}&lt;/p&gt;`; return; }
+  const ok = igual(c, alvo);
+  saida.innerHTML = `&lt;p style="font-size:17px"&gt;${bonito(t)}&lt;/p&gt;
+    &lt;p&gt;Átomos contados: &lt;b&gt;${fmt(c)}&lt;/b&gt; · fórmula da molécula: &lt;b&gt;${fmt(alvo)}&lt;/b&gt;&lt;/p&gt;
+    &lt;p style="font-size:15px"&gt;${ok ? "✅ A soma dos átomos confere." : "❌ A soma não confere: " + Object.keys({ ...c, ...alvo }).filter(e =&gt; (c[e] || 0) !== (alvo[e] || 0)).map(e =&gt; `${e}: ${c[e] || 0} em vez de ${alvo[e] || 0}`).join(", ")}&lt;/p&gt;`;
+}
+$("ok").onclick = conferir; $("alvo").onchange = conferir; $("f").oninput = conferir;
+conferir();
+</pre></div>
+  <p><b>👀 O que observar:</b> com “Etanol”, escreva <code>CH3CH2OH</code> (confere) e depois <code>CH3CH2CH2OH</code> (sobram 1 C e 2 H). Escolha “Propan-2-ol” e escreva <code>(CH3)2CHOH</code>: o 2 depois do parêntese vale para o C e para os 3 H. Agora volte para “Etanol” e escreva <code>CH3OCH3</code>: a soma confere, mas essa fórmula é a do éter dimetílico, outra substância!</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Escreva a fórmula condensada da acetona de dois jeitos. Os dois conferem?</li>
+      <li>Escreva <code>CH3COOH</code> e <code>CH3CO2H</code> para o ácido acético. Por que os dois conferem?</li>
+      <li>Explique por que <code>CH3OCH3</code> “passa” para o etanol. Que tipo de conferência pegaria esse erro?</li>
+      <li>Escreva <code>(CH3)2CHOH)</code>, com um parêntese sobrando. O que o programa diz?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) <code>CH3COCH3</code> e <code>(CH3)2CO</code>: os dois somam C₃H₆O e conferem. (2) Porque contam os mesmos átomos: C₂H₄O₂. O segundo jeito é comum nos livros e lembra que a carboxila tem dois oxigênios. (3) Porque etanol e éter dimetílico são <b>isômeros</b>: mesma fórmula molecular, ligações diferentes. Somar átomos não vê a ordem das ligações. Para pegar o erro seria preciso ler a fórmula como estrutura (quem se liga a quem) e comparar com a molécula, como o construtor faz (Etapa 4). No gerador, essa parte fica com a revisão de quem escreve o conteúdo. (4) “tem um ) sobrando”: o leitor percebe parênteses que não fecham, um erro comum ao copiar do quadro.</p>
+  </details>
+</div>
+<div class="pf-ideia"><b>💡 Conferir é diferente de entender.</b> A conta de átomos é uma conferência rápida, que pega muitos erros de digitação, mas não sabe Química de verdade: ela não diferencia isômeros. Vale mostrar isso aos estudantes. O programa ajuda a achar erros; quem decide se a fórmula representa a molécula certa é quem entende a estrutura.</div>
+
+<h3 id="e3-plataforma">4. Onde isso está no OrganiLab</h3>
+<table class="pf-tab"><thead><tr><th>No código</th><th>Papel (comparação)</th><th>O que você viu aqui que está lá</th></tr></thead><tbody>
+  <tr><td><code>pecas</code> e <code>svg2D</code> em <code>js/desenho2d.js</code></td><td>O desenhista de papel</td><td>Modos “linha” e “condensada”, linhas que param antes das letras, círculo branco por trás de cada letra, H do lado livre, cargas, a regra da dupla (para dentro do anel) e a tripla, os números dos carbonos para a nomenclatura e o destaque das funções em faixa colorida (o seu Passo 1).</td></tr>
+  <tr><td><code>normalizar2D</code> em <code>js/quim3d.js</code></td><td>A régua de 1 ligação</td><td>Reescala o desenho da OpenChemLib para que a ligação típica meça 1 unidade e centraliza a molécula. Com isso, <code>U = 40</code> px vale para todas.</td></tr>
+  <tr><td><code>plana</code> em <code>scripts/gerar-estruturas.mjs</code></td><td>O desenho com todos os H</td><td>Reparte os H no maior vão, recusa desenhos com átomos a menos de 0,4 ligação e confere se todos os H estão desenhados; o resultado vai para <code>dados/estruturas.json</code> (o seu Passo 2).</td></tr>
+  <tr><td><code>contar</code> e <code>igual</code> em <code>scripts/gerar-estruturas.mjs</code></td><td>A conferência das condensadas</td><td>Soma os átomos de cada fórmula condensada das unidades e compara com a molécula; se não bater, o gerador para (o seu Passo 3).</td></tr>
+  <tr><td>Página da molécula (<code>js/molecula.js</code>)</td><td>A troca de fórmula</td><td>Os botões “Em linha” e “Com C e H” e o destaque das funções no 2D, ao tocar no nome da função.</td></tr>
+  <tr><td><code>desV</code> em <code>js/vivo.js</code></td><td>A escolha automática</td><td>Nas unidades de estudo, as moléculas com até 4 átomos pesados aparecem na fórmula plana; as maiores, em linha.</td></tr>
+  <tr><td><code>imagem2D</code></td><td>A fórmula vira figura</td><td>Transforma o SVG em imagem para desenhar nos cartões impressos e nas fotos.</td></tr>
+</tbody></table>
+<p>Para comparar com o seu: <a href="index.html#/molecula/acetato-de-etila" target="_blank" rel="noopener">Acetato de etila (troque “Em linha” e “Com C e H”) ↗</a> · <a href="index.html#/molecula/fenol" target="_blank" rel="noopener">Fenol (duplas no anel) ↗</a> · <a href="index.html#/aprender" target="_blank" rel="noopener">Unidades de estudo ↗</a></p>
+
+<h3 id="e3-erros">5. Deu errado? Os tropeços mais comuns</h3>
+<table class="pf-tab"><thead><tr><th>O que aparece</th><th>Causa provável</th><th>Como resolver</th></tr></thead><tbody>
+  <tr><td>Linhas atravessando as letras</td><td>A ligação vai de centro a centro.</td><td>Encurte a linha perto de cada átomo com letra e ponha um fundo branco atrás do texto.</td></tr>
+  <tr><td>A segunda linha da dupla fora do anel</td><td>A dupla é desenhada sempre centrada ou para um lado fixo.</td><td>Escolha o lado em que estão os outros átomos (para dentro do anel).</td></tr>
+  <tr><td>“OH” coberto pela ligação</td><td>O H escrito sempre à direita.</td><td>Escreva os H do lado livre do átomo.</td></tr>
+  <tr><td>Fórmula plana com H amontoados</td><td>H espalhados sem olhar as ligações, ou molécula grande demais.</td><td>Use o maior vão e só faça a plana em moléculas pequenas.</td></tr>
+  <tr><td>A fórmula condensada “confere”, mas é de outra substância</td><td>Isômeros têm a mesma soma de átomos.</td><td>Revise a estrutura, não só a soma; use o construtor para comparar ligações.</td></tr>
+  <tr><td>A condensada com parênteses dá número errado</td><td>O multiplicador foi aplicado só ao último átomo.</td><td>Trate o parêntese como um grupo: o número multiplica tudo o que está dentro.</td></tr>
+</tbody></table>
+
+<h3 id="e3-teste">6. Teste rápido</h3>
+<div class="pf-quiz"><p class="pf-q">1. Na fórmula em linha, onde estão os carbonos?</p>
+  <ol class="pf-ops"><li>Só onde há a letra C.</li><li data-certa>Em cada quina e em cada ponta de linha.</li><li>Só nas pontas.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>Os carbonos e os seus H ficam subentendidos; só os heteroátomos ganham letra.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">2. No anel do fenol, para que lado vai a segunda linha das ligações duplas?</p>
+  <ol class="pf-ops"><li data-certa>Para dentro do anel.</li><li>Para fora do anel.</li><li>Ela é sempre centrada.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>O programa leva a segunda linha para o lado em que estão os outros átomos; no anel, isso é o centro.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">3. Como a fórmula plana decide onde pôr os hidrogênios?</p>
+  <ol class="pf-ops"><li>Sempre em cima e embaixo do átomo.</li><li data-certa>No maior vão entre as ligações que o átomo já tem, em partes iguais.</li><li>Sorteando.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>E ainda confere se nenhum par de átomos ficou encostado.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">4. A conferência por soma de átomos aceitou <code>CH3OCH3</code> para o etanol. Por quê?</p>
+  <ol class="pf-ops"><li>Porque o programa está com defeito.</li><li data-certa>Porque o éter dimetílico e o etanol são isômeros: mesma fórmula molecular, estruturas diferentes.</li><li>Porque o O pode ficar em qualquer lugar.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>Somar átomos não vê a ordem das ligações. Para isso é preciso comparar a estrutura.</p></details></div>
+
+<h3 id="e3-check">7. Eu consigo…</h3>
+<p>Marque o que você já domina. Fica salvo neste aparelho e aparece na barrinha do mapa.</p>
+<ul class="pf-check" data-id="org-e3">
+  <li>Ler uma fórmula em linha e contar os carbonos pelas quinas e pontas.</li>
+  <li>Escrever a fórmula com C e H completando os H pela valência.</li>
+  <li>Explicar a regra da segunda linha da ligação dupla.</li>
+  <li>Explicar como a fórmula plana espalha os H no maior vão.</li>
+  <li>Conferir uma fórmula condensada pela soma dos átomos, inclusive com parênteses.</li>
+  <li>Explicar por que a soma de átomos não diferencia isômeros.</li>
+  <li>Conduzir com uma turma a oficina “Três jeitos de escrever uma molécula” (item 8).</li>
+</ul>
+
+<h3 id="e3-formacao">8. Leve para a sua formação</h3>
+<p><b>Oficina “Três jeitos de escrever uma molécula”</b>, para professores da educação básica e licenciandos. Não exige saber programar.</p>
+<table class="pf-tab"><thead><tr><th>Tempo</th><th>Momento</th><th>O que os cursistas fazem</th></tr></thead><tbody>
+  <tr><td>0–15 min</td><td>Provocação</td><td>Mostre a fórmula em linha do acetato de isopentila (aroma de banana) e pergunte: <i>“Quantos carbonos? Quantos hidrogênios?”</i> Compare as respostas.</td></tr>
+  <tr><td>15–40 min</td><td>Tradução</td><td>Em duplas, recebem 4 moléculas em linha e escrevem a fórmula com C e H e a plana com todos os H. Conferem no Passo 1 e no Passo 2.</td></tr>
+  <tr><td>40–60 min</td><td>Caça às duplas</td><td>Desenham o fenol e a acetona à mão e discutem para que lado vai a segunda linha; comparam com o livro didático e com o OrganiLab.</td></tr>
+  <tr><td>60–85 min</td><td>Condensadas e isômeros</td><td>Escrevem fórmulas condensadas no Passo 3, inclusive com parênteses, e procuram pares de isômeros que “passam” na soma (etanol e éter dimetílico, propan-1-ol e propan-2-ol).</td></tr>
+  <tr><td>85–105 min</td><td>Mexer no código</td><td>Fazem o desafio 1 do Passo 1 (as linhas sobre as letras) e o “por igual” do Passo 2, explicando por que o desenho é recusado.</td></tr>
+  <tr><td>105–120 min</td><td>Fechamento</td><td>Teste rápido e “Eu consigo…”, e a reflexão: <i>“Que fórmula você usaria primeiro com uma turma que nunca viu Química Orgânica? E depois?”</i></td></tr>
+</tbody></table>
+<div class="pf-2">
+  <div class="pf-box"><b>🧑‍🏫 Dicas de mediação</b><ul>
+    <li>Comece pela plana, passe para a com C e H e só depois chegue à em linha.</li>
+    <li>Peça para contar as 4 ligações de cada carbono com o dedo na plana.</li>
+    <li>Use moléculas do cotidiano: etanol do álcool em gel, ácido acético do vinagre, acetato de isopentila do aroma de banana.</li>
+    <li>Mostre que o livro e o OrganiLab seguem as mesmas convenções; quando houver diferença, discuta.</li></ul></div>
+  <div class="pf-box"><b>♿ Para incluir todo mundo</b><ul>
+    <li>As fórmulas em SVG podem ser ampliadas sem perder a nitidez (zoom do navegador ou impressão em tamanho grande).</li>
+    <li>Os heteroátomos têm cor e letra: a informação não depende só da cor.</li>
+    <li>Fórmulas em relevo (barbante colado ou cola em alto-relevo) permitem ler pelo tato.</li>
+    <li>Leia a fórmula condensada em voz alta, grupo por grupo (“C, H três; C, H dois; O, H”).</li></ul></div>
+</div>
+<div class="pf-box" style="margin-top:10px"><b>📊 Como avaliar</b><p>Produto: as traduções entre as três fórmulas estão corretas para as 4 moléculas? Processo: a dupla explicou por que a soma de átomos não basta para isômeros? Reflexão: cada cursista escreve em que momento da aula usaria cada fórmula.</p></div>
+<div class="pf-alerta"><b>Segurança:</b> a oficina usa só papel e tela. Se quiser levar o aroma de banana para a sala, use o aromatizante de cozinha (já diluído), nunca o reagente de laboratório, e só para cheirar de longe, abanando com a mão.</div>
+<div class="pf-fala">Quando o estudante passa de uma fórmula para outra com segurança, ele deixa de decorar desenhos e passa a ler moléculas.</div>
+
+<h3 id="e3-glossario">9. Glossário da etapa</h3>
+<dl class="pf-glos">
+  <dt>Fórmula em linha (esqueletal)</dt><dd>Desenho em que os carbonos ficam nas quinas e pontas, sem letra, e os H dos carbonos ficam subentendidos.</dd>
+  <dt>Fórmula com C e H</dt><dd>O mesmo desenho com cada carbono escrito e seus hidrogênios (CH₃, CH₂, CH).</dd>
+  <dt>Fórmula estrutural plana</dt><dd>Desenho com todos os átomos e todas as ligações, inclusive as dos hidrogênios.</dd>
+  <dt>Fórmula condensada</dt><dd>A molécula escrita numa linha de texto, grupo a grupo, como CH₃CH₂OH.</dd>
+  <dt>Fórmula molecular</dt><dd>Só a contagem de átomos, como C₂H₆O.</dd>
+  <dt>Heteroátomo</dt><dd>Átomo diferente de C e H numa molécula orgânica (O, N, S…).</dd>
+  <dt>SVG</dt><dd>Formato de imagem feito de linhas e textos descritos por números; fica nítido em qualquer tamanho.</dd>
+  <dt>Isômeros</dt><dd>Substâncias com a mesma fórmula molecular e estruturas diferentes.</dd>
+  <dt>Vão</dt><dd>Ângulo livre entre duas ligações vizinhas em volta de um átomo, no desenho.</dd>
+  <dt>Multiplicador</dt><dd>Número depois de um parêntese que multiplica tudo o que está dentro: (CH₃)₂ = dois CH₃.</dd>
+</dl>
+<p style="color:var(--pf-mut);font-weight:700;margin-top:14px">Próxima etapa (em breve): <b>🧩 O construtor de moléculas</b>. Montar átomo a átomo, conferir a valência, completar os hidrogênios e vencer os desafios.</p>
