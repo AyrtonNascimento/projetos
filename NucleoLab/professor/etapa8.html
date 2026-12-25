@@ -1,0 +1,288 @@
+<!-- NÚCLEO LAB · Caderno do Professor · Etapa 8. Aberto pela aba "🎓 Professor" do editar.html (professor-aba.js). -->
+<h2>🚀 Etapa 8 · Publicar e formar</h2>
+<p style="font-weight:700;color:var(--pf-mut)">A última etapa olha para trás e para fora. Para trás: o caminho que cada mudança faz até chegar aos estudantes, com os <b>testes automáticos</b>, o celular, o GDD, o carimbo de versão, o GitHub e o Diagnóstico. Para fora: como transformar as 8 oficinas deste caderno num <b>curso de formação de professores</b>.</p>
+<nav class="pf-sum" aria-label="Partes desta etapa"></nav>
+
+<h3 id="e8-abertura">1. Para começar</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>🎯 Ao final você vai saber</b><ul>
+    <li>o que os <b>testes automáticos</b> do NÚCLEO LAB conferem;</li>
+    <li>os <b>7 passos</b> de uma mudança até o ar, e o risco de pular cada um;</li>
+    <li>por que o <b>carimbo ?v=</b> existe;</li>
+    <li>montar um <b>curso de formação</b> com as 8 oficinas.</li></ul></div>
+  <div class="pf-box"><b>⏱️ Tempo</b><p>Uns <b>45 minutos</b> para estudar sozinho.</p><p>Na formação, use o roteiro de <b>2 horas</b> do item 8, que fecha o curso.</p></div>
+  <div class="pf-box"><b>🧰 Você vai precisar</b><ul>
+    <li>só do navegador: os exemplos rodam aqui mesmo;</li>
+    <li>para rodar os testes de verdade: o Node.js instalado e uma cópia do repositório;</li>
+    <li>para a oficina final: o caderno das 8 etapas e o plano de uma aula sua.</li></ul></div>
+</div>
+
+<h3 id="e8-ideia">2. A ideia central: publicar é um hábito, não um botão</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>🧪 Testar antes</b><p>Os testes conferem, em segundos, o que seria cansativo olhar à mão: a física dos simuladores, os códigos da BNCC, as ligações das trilhas, os gabaritos das 20 questões e os carimbos. Se um falha, a mensagem diz qual e termina com "Não publique".</p></div>
+  <div class="pf-box"><b>📝 Registrar sempre</b><p>Toda mudança entra no GDD (o documento de projeto do jogo) e no histórico de versões, no mesmo envio. Este caderno saiu nas versões 1.5 a 1.12, uma etapa por vez, cada uma com o aval da coordenação.</p></div>
+  <div class="pf-box"><b>🌐 Conferir no ar</b><p>O GitHub publica o site no servidor do GEPTEC. Depois, o Diagnóstico do painel admin chama a API de verdade: cria uma turma de teste, confere que as questões chegam sem gabarito e apaga o que criou.</p></div>
+</div>
+<figure class="pf-fig">
+  <svg viewBox="0 0 760 250" role="img" aria-label="O caminho de uma mudança: 1 testes, 2 celular a 390 px, 3 GDD e histórico, 4 carimbo de versão, 5 commit só dos arquivos certos, 6 push para o GitHub, que publica no servidor, 7 Diagnóstico no ar. Se um teste falha, volta para a mudança.">
+    <text x="20" y="24" font-size="14" font-weight="900" fill="#14213D">O caminho de uma mudança até o ar</text>
+    <defs><marker id="n8s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#5f6b7a"/></marker></defs>
+    <g font-size="11" font-weight="800" text-anchor="middle">
+      <rect x="20" y="60" width="90" height="56" rx="9" fill="#fff" stroke="#14213D" stroke-width="2"/><text x="65" y="84" fill="#14213D">✏️ mudança</text><text x="65" y="100" fill="#5f6b7a">no código</text>
+      <g class="sobe"><rect x="130" y="60" width="90" height="56" rx="9" fill="#fff8e6" stroke="#b7791f" stroke-width="2"/><text x="175" y="84" fill="#14213D">1. 🧪 testes</text><text x="175" y="100" fill="#5f6b7a">182 conferências</text></g>
+      <rect x="240" y="60" width="90" height="56" rx="9" fill="#e6f7f2" stroke="#00b894" stroke-width="2"/><text x="285" y="84" fill="#14213D">2. 📱 celular</text><text x="285" y="100" fill="#5f6b7a">390 px</text>
+      <rect x="350" y="60" width="90" height="56" rx="9" fill="#e6f7f2" stroke="#00b894" stroke-width="2"/><text x="395" y="84" fill="#14213D">3. 📝 GDD</text><text x="395" y="100" fill="#5f6b7a">e histórico</text>
+      <rect x="460" y="60" width="90" height="56" rx="9" fill="#e6f7f2" stroke="#00b894" stroke-width="2"/><text x="505" y="84" fill="#14213D">4. 🏷️ ?v=</text><text x="505" y="100" fill="#5f6b7a">carimbo novo</text>
+      <rect x="570" y="60" width="90" height="56" rx="9" fill="#e6f7f2" stroke="#00b894" stroke-width="2"/><text x="615" y="84" fill="#14213D">5. 📦 commit</text><text x="615" y="100" fill="#5f6b7a">só o que mudou</text>
+      <rect x="460" y="160" width="200" height="56" rx="9" fill="#e6f7f2" stroke="#00b894" stroke-width="2"/><text x="560" y="184" fill="#14213D">6. ⬆️ push → GitHub → servidor</text><text x="560" y="200" fill="#5f6b7a">institutoidv.org/geptec</text>
+      <rect x="240" y="160" width="190" height="56" rx="9" fill="#e6f7f2" stroke="#00b894" stroke-width="2"/><text x="335" y="184" fill="#14213D">7. 🩺 Diagnóstico no ar</text><text x="335" y="200" fill="#5f6b7a">a API de verdade</text>
+      <line x1="112" y1="88" x2="127" y2="88" stroke="#5f6b7a" stroke-width="2.5" marker-end="url(#n8s)"/>
+      <line x1="222" y1="88" x2="237" y2="88" stroke="#5f6b7a" stroke-width="2.5" marker-end="url(#n8s)"/>
+      <line x1="332" y1="88" x2="347" y2="88" stroke="#5f6b7a" stroke-width="2.5" marker-end="url(#n8s)"/>
+      <line x1="442" y1="88" x2="457" y2="88" stroke="#5f6b7a" stroke-width="2.5" marker-end="url(#n8s)"/>
+      <line x1="552" y1="88" x2="567" y2="88" stroke="#5f6b7a" stroke-width="2.5" marker-end="url(#n8s)"/>
+      <path d="M615 118 L615 140 L560 140 L560 157" fill="none" stroke="#5f6b7a" stroke-width="2.5" marker-end="url(#n8s)"/>
+      <line x1="458" y1="188" x2="433" y2="188" stroke="#5f6b7a" stroke-width="2.5" marker-end="url(#n8s)"/>
+      <path d="M175 118 L175 150 L65 150 L65 120" fill="none" stroke="#b42318" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#n8s)"/><text x="120" y="166" fill="#b42318">falhou? volta</text>
+    </g>
+  </svg>
+  <figcaption>Figura 1. Sete passos, sempre na mesma ordem. Um teste que falha manda de volta para a mudança.</figcaption>
+</figure>
+<div class="pf-fala">Este caderno mostra o NÚCLEO LAB por dentro, mas o caminho vale para qualquer material digital da escola: uma planilha de notas, um site da turma, um formulário. Testar, registrar e conferir no ar evita que o erro chegue ao estudante.</div>
+
+<h3 id="e8-mao">3. Mão na massa</h3>
+<p>Em cada passo: <b>leia</b> o código, toque em <b>▶ Rodar</b>, <b>mude algo</b> e rode de novo.</p>
+
+<div class="pf-passo">
+  <h4><span>1</span>Os testes que rodam antes de publicar</h4>
+  <p>Uma versão pequena de <code>NucleoLab/testes/testar.mjs</code>, com dados de exemplo no formato dos reais. Escolha o que "estragar" e veja qual teste pega o problema. O teste completo faz 182 conferências e roda com <code>node NucleoLab/testes/testar.mjs</code>.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: os testes que rodam antes de publicar ---
+document.body.style.cssText = "margin:0;padding:6px 8px;font:600 12px/1.35 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+// dados de exemplo, no formato dos reais (o teste completo olha tudo: node NucleoLab/testes/testar.mjs)
+const BNCC_EM = new Set(["101", "103", "106", "209", "301", "302", "306", "307", "309", "310"].map(n =&gt; "EM13CNT" + n));
+const base = () =&gt; ({
+  trilhas: [{ n: 3, bncc: ["EM13CNT103", "EM13CNT309"], ligacoes: ["#/laboratorios/radioatividade"] },
+            { n: 8, bncc: ["EM13CNT306", "EM13CNT310"], ligacoes: ["#/glossario/rejeito"] }],
+  glossario: ["meia-vida", "rejeito", "moderador"], labs: ["fusao", "fissao", "radioatividade", "usina"],
+  questoes: [{ id: "n01", tipo: "multipla", alternativas: ["A", "B", "C", "D"], gabarito: "C" },
+             { id: "n10", tipo: "ordenacao", itens: ["a", "b", "c", "d"], gabarito: ["a", "b", "c", "d"] }],
+  carimbos: { "trilhas.js": "20261225e", "glossario.js": "20261225e" }
+});
+const ESTRAGOS = {
+  "nada": d =&gt; d,
+  "gabarito que não existe (E)": d =&gt; { d.questoes[0].gabarito = "E"; return d; },
+  "ordenação sem um item": d =&gt; { d.questoes[1].gabarito.pop(); return d; },
+  "BNCC digitada errada (EM13CNT13)": d =&gt; { d.trilhas[0].bncc[0] = "EM13CNT13"; return d; },
+  "ligação para um termo apagado": d =&gt; { d.glossario = d.glossario.filter(g =&gt; g !== "rejeito"); return d; },
+  "carimbo esquecido num arquivo": d =&gt; { d.carimbos["glossario.js"] = "20261225d"; return d; }
+};
+
+// === como em NucleoLab/testes/testar.mjs ===
+function testar(d) {
+  const R = [], teste = (nome, cond) =&gt; R.push([nome, !!cond]);
+  for (const t of d.trilhas) {
+    teste(`trilha ${t.n}: os códigos da BNCC existem`, t.bncc.every(c =&gt; BNCC_EM.has(c)));
+    for (const h of t.ligacoes) { const [, rota, id] = h.split("/"); teste(`trilha ${t.n}: a ligação ${h} existe`, (rota === "glossario" ? d.glossario : d.labs).includes(id)); }
+  }
+  for (const q of d.questoes) {
+    if (q.tipo === "multipla") teste(`questão ${q.id}: o gabarito é uma das alternativas`, q.alternativas.includes(q.gabarito));
+    if (q.tipo === "ordenacao") teste(`questão ${q.id}: o gabarito usa cada item uma vez`, [...q.gabarito].sort().join() === [...q.itens].sort().join());
+  }
+  teste("conteudo.js: o mesmo carimbo em todos os imports", new Set(Object.values(d.carimbos)).size === 1);
+  return R;
+}
+
+document.body.innerHTML = `&lt;label&gt;estragar &lt;select id="estrago"&gt;${Object.keys(ESTRAGOS).map(k =&gt; `&lt;option&gt;${k}&lt;/option&gt;`).join("")}&lt;/select&gt;&lt;/label&gt;
+  &lt;div id="res" aria-live="polite" style="margin-top:4px;background:#fff;border-radius:8px;padding:4px 6px"&gt;&lt;/div&gt;`;
+const $ = s =&gt; document.querySelector(s);
+function rodar() {
+  const R = testar(ESTRAGOS[$("#estrago").value](base())), f = R.filter(r =&gt; !r[1]).length;
+  $("#res").innerHTML = R.map(([n, ok]) =&gt; `&lt;div style="color:${ok ? "#00785f" : "#b42318"}"&gt;${ok ? "✓" : "✗"} ${n}&lt;/div&gt;`).join("")
+    + `&lt;b&gt;${f ? `❌ ${R.length - f} passaram, ${f} falhou. Não publique.` : `✅ ${R.length} teste(s) passaram.`}&lt;/b&gt;`;
+}
+$("#estrago").onchange = rodar;
+rodar();
+</pre></div>
+  <p><b>👀 O que observar:</b> sem estrago, os 7 testes passam. Escolha "gabarito que não existe": o teste da questão n01 fica vermelho, e a mensagem final diz "Não publique". "Ligação para um termo apagado" quebra a Trilha 8, que leva ao verbete "rejeito". "Carimbo esquecido" pega um arquivo que pediria uma versão antiga do conteúdo.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Que erro deste caderno um teste teria pegado antes?</li>
+      <li>Um teste que passa garante que a questão está certa?</li>
+      <li>Por que o teste termina com um código de saída 1 quando falha?</li>
+      <li>Que teste você acrescentaria?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) O da BNCC confere se o código existe, mas não pegaria a EM13CNT105 da Etapa 5: ela existe, só não era a habilidade certa. Teste confere a forma; o sentido pede um leitor. (2) Não: ele garante que o gabarito é uma das alternativas, não que é a alternativa correta da física. (3) Para que outro programa (ou uma rotina de publicação) saiba que deu errado e pare. (4) Por exemplo: toda questão de gráfico tem título; todo verbete do glossário é citado por alguma trilha; nenhuma alternativa repete o texto de outra.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>2</span>O caminho de uma mudança até o ar</h4>
+  <p>Os 7 passos que cada entrega deste caderno seguiu. Desmarque um passo e veja o risco. Embaixo, o efeito do carimbo <code>?v=</code>: o navegador guarda os arquivos do jogo para abrir mais rápido, e só baixa de novo quando o endereço muda.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: o caminho de uma mudança até o ar ---
+document.body.style.cssText = "margin:0;padding:6px 8px;font:600 12px/1.35 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+// os passos que cada entrega do NÚCLEO LAB seguiu, e o que dá errado sem cada um
+const PASSOS = [
+  ["testes", "rodar os testes (node NucleoLab/testes/testar.mjs)", "um gabarito ou uma ligação quebrada chega aos estudantes"],
+  ["celular", "abrir no celular, a uns 390 px de largura", "um botão cortado ou uma tabela que sai da tela no celular"],
+  ["gdd", "anotar no GDD e no histórico de versões", "ninguém sabe o que mudou, quando e por quê"],
+  ["carimbo", "trocar o carimbo ?v= dos arquivos mudados", "o navegador continua usando o arquivo antigo, guardado"],
+  ["commit", "fazer o commit só com os arquivos desta mudança", "um arquivo pessoal ou pela metade vai junto para o GitHub"],
+  ["push", "enviar ao GitHub (push), que publica o site", "a mudança fica só no computador"],
+  ["diag", "rodar o Diagnóstico do painel admin, já no ar", "a API quebrada no servidor só aparece quando uma turma usa"]
+];
+document.body.innerHTML = `${PASSOS.map(([id, t], i) =&gt; `&lt;label style="display:block"&gt;&lt;input type="checkbox" data-p="${id}" ${i !== 3 ? "checked" : ""}&gt; ${i + 1}. ${t}&lt;/label&gt;`).join("")}
+  &lt;div id="res" aria-live="polite" style="margin-top:4px;background:#fff;border-radius:8px;padding:4px 6px"&gt;&lt;/div&gt;`;
+
+function cache(trocou) {
+  // o navegador guarda os arquivos .js; um endereço novo (?v= diferente) obriga a baixar de novo
+  const guardado = "trilhas.js?v=20261225d", pedido = trocou ? "trilhas.js?v=20261225e" : guardado;
+  return `🗂️ o navegador já tem &lt;code&gt;${guardado}&lt;/code&gt; e a página pede &lt;code&gt;${pedido}&lt;/code&gt;: ${pedido === guardado ? "usa o &lt;b&gt;antigo&lt;/b&gt;" : "baixa o &lt;b&gt;novo&lt;/b&gt;"}`;
+}
+function avaliar() {
+  const feito = id =&gt; document.querySelector(`[data-p="${id}"]`).checked;
+  const faltam = PASSOS.filter(([id]) =&gt; !feito(id));
+  document.querySelector("#res").innerHTML = (faltam.length ? `&lt;b&gt;⚠️ falta${faltam.length &gt; 1 ? "m" : ""} ${faltam.length} passo(s):&lt;/b&gt;${faltam.map(([, t, risco]) =&gt; `&lt;div&gt;• sem "${t.split(" (")[0]}": ${risco}&lt;/div&gt;`).join("")}`
+    : "&lt;b&gt;✅ pronto: a mudança está no ar, conferida e registrada&lt;/b&gt;") + `&lt;div style="margin-top:3px"&gt;${cache(feito("carimbo"))}&lt;/div&gt;`;
+}
+document.querySelectorAll("input").forEach(e =&gt; e.onchange = avaliar);
+avaliar();
+</pre></div>
+  <p><b>👀 O que observar:</b> o exemplo começa com o carimbo esquecido: a página pede <code>trilhas.js?v=20261225d</code>, o mesmo que o navegador já tem, e usa o arquivo <b>antigo</b>. O estudante não vê a correção, mesmo com ela publicada. Marque o passo 4: o endereço muda e o navegador baixa o novo. Desmarque o passo 5 para ver por que o commit leva só os arquivos da mudança.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Por que o navegador guarda os arquivos?</li>
+      <li>Por que trocar o carimbo, e não pedir ao estudante que limpe o navegador?</li>
+      <li>Por que o Diagnóstico roda depois do push, e não antes?</li>
+      <li>Que arquivo nunca vai para o GitHub?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Para abrir mais rápido e gastar menos internet, o que importa no celular. (2) Porque não dá para pedir isso a cada estudante, e quase ninguém faria; o carimbo novo resolve para todos de uma vez. (3) Porque ele testa o servidor de verdade, com o banco de dados e a versão publicada; o computador de quem programa não tem o mesmo ambiente. (4) O <code>segredos.php</code>, com as senhas do banco: o repositório é público, então ele é enviado à mão ao servidor.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>3</span>Um curso de formação com as 8 oficinas</h4>
+  <p>Cada etapa deste caderno termina com uma oficina de 2 horas. Escolha o formato do curso, as oficinas e a atividade a distância, e veja os encontros e a carga horária do certificado.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: um curso de formação com as 8 oficinas do caderno ---
+document.body.style.cssText = "margin:0;padding:6px 8px;font:600 12px/1.35 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+// as oficinas de 2 horas do item 8 de cada etapa
+const OFICINAS = [
+  [1, "Física que vira simulador"], [2, "Laboratório para todos"], [3, "Do núcleo de massinha à tela"], [4, "O núcleo em cima da carteira"],
+  [5, "Revisores de trilha"], [6, "A prova que ensina"], [7, "Dados que cuidam"], [8, "Do caderno à sala de aula"]
+];
+const FORMATOS = { "8 encontros de 2 h (semanal)": 2, "4 encontros de 4 h": 4, "2 dias de 8 h (intensivo)": 8 };
+document.body.innerHTML = `&lt;label&gt;formato &lt;select id="f"&gt;${Object.keys(FORMATOS).map(k =&gt; `&lt;option&gt;${k}&lt;/option&gt;`).join("")}&lt;/select&gt;&lt;/label&gt;
+  &lt;div style="margin-top:3px"&gt;${OFICINAS.map(([n]) =&gt; `&lt;label&gt;&lt;input type="checkbox" data-o="${n}" checked&gt;${n}&lt;/label&gt;`).join(" ")} &lt;small&gt;(oficinas)&lt;/small&gt;&lt;/div&gt;
+  &lt;label&gt;atividade a distância entre encontros: &lt;select id="ead"&gt;&lt;option value="0"&gt;nenhuma&lt;/option&gt;&lt;option value="1" selected&gt;1 h por oficina&lt;/option&gt;&lt;option value="2"&gt;2 h por oficina&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
+  &lt;div id="res" aria-live="polite" style="margin-top:4px;background:#fff;border-radius:8px;padding:4px 6px"&gt;&lt;/div&gt;`;
+const $ = s =&gt; document.querySelector(s);
+
+function planejar() {
+  const h = FORMATOS[$("#f").value], ead = +$("#ead").value;
+  const sel = OFICINAS.filter(([n]) =&gt; document.querySelector(`[data-o="${n}"]`).checked);
+  // cada encontro recebe h/2 oficinas de 2 horas, na ordem do caderno
+  const porEncontro = h / 2, encontros = [];
+  for (let i = 0; i &lt; sel.length; i += porEncontro) encontros.push(sel.slice(i, i + porEncontro));
+  const presencial = sel.length * 2, distancia = sel.length * ead, total = presencial + distancia;
+  const avisos = [];
+  if (!sel.some(([n]) =&gt; n === 8)) avisos.push("sem a oficina 8, os cursistas não planejam a própria aula");
+  if (sel.length &amp;&amp; sel[0][0] !== 1) avisos.push("a oficina 1 apresenta o motor físico que as outras usam");
+  $("#res").innerHTML = encontros.map((e, i) =&gt; `&lt;div&gt;&lt;b&gt;Encontro ${i + 1}&lt;/b&gt;: ${e.map(([n, t]) =&gt; `${n}. ${t}`).join(" · ")}&lt;/div&gt;`).join("")
+    + `&lt;div style="margin-top:3px"&gt;⏱️ &lt;b&gt;${total} h&lt;/b&gt; no certificado: ${presencial} h presenciais${distancia ? ` + ${distancia} h a distância` : ""}&lt;/div&gt;`
+    + avisos.map(a =&gt; `&lt;div&gt;⚠️ ${a}&lt;/div&gt;`).join("");
+}
+document.querySelectorAll("select,input").forEach(e =&gt; e.onchange = planejar);
+planejar();
+</pre></div>
+  <p><b>👀 O que observar:</b> com as 8 oficinas em encontros semanais e 1 hora a distância por oficina, o curso tem <b>24 horas</b>: 16 presenciais e 8 a distância. Troque para 4 encontros de 4 horas: as oficinas vão em pares, na ordem do caderno. Desmarque a oficina 8: o plano avisa que os cursistas ficam sem planejar a própria aula.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Por que a oficina 1 vem primeiro?</li>
+      <li>Com só 8 horas, que oficinas você escolheria? Por quê?</li>
+      <li>O que entra nas horas a distância?</li>
+      <li>Como saber se a formação funcionou?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Porque ela apresenta o motor físico que os laboratórios, o 3D e as questões usam. (2) Depende do grupo; por exemplo, 1, 2, 6 e 8 para quem vai usar em sala logo, ou 5, 6, 7 e 8 para quem vai revisar e avaliar. (3) Testar uma trilha com a própria turma, escrever uma questão, ler o painel e trazer o que aconteceu ao encontro seguinte. (4) Pelo que o cursista leva à sala: a aula planejada na oficina 8 e o relato de como ela foi, não só pela presença.</p>
+  </details>
+</div>
+<div class="pf-ideia"><b>💡 O que esta etapa trouxe para o próprio NÚCLEO LAB.</b> (1) Os <b>testes automáticos</b>, em <code>NucleoLab/testes/testar.mjs</code>: 182 conferências da física, das 8 trilhas, dos 19 verbetes, das 20 questões, da avaliação diagnóstica e dos carimbos. Antes, o NÚCLEO LAB não tinha testes. (2) Dois passos novos no <b>Diagnóstico</b> do painel admin: as questões chegam sem o gabarito, e o Praticar recusa uma alternativa que não existe.</div>
+
+<h3 id="e8-plataforma">4. Onde isso está no NÚCLEO LAB</h3>
+<table class="pf-tab"><thead><tr><th>No código</th><th>Papel (comparação)</th><th>O que você viu aqui que está lá</th></tr></thead><tbody>
+  <tr><td><code>NucleoLab/testes/testar.mjs</code></td><td>A revisão antes da gráfica</td><td>As 182 conferências; termina com "Não publique" se algo falha (Passo 1).</td></tr>
+  <tr><td><code>admin/diagnostico.html</code></td><td>A vistoria no local</td><td>Os passos do NÚCLEO LAB: quem sou eu, questões sem gabarito, recusa de alternativa falsa, turma de teste criada, editada e apagada.</td></tr>
+  <tr><td><code>api/_gdd_jogos.mjs</code> e <code>api/_gdd-nucleo.html</code></td><td>O diário de bordo</td><td>O GDD do NÚCLEO LAB, com o histórico de versões, visto só pelo administrador.</td></tr>
+  <tr><td><code>const V</code>, em <code>js/app.js</code>, e os <code>?v=</code> dos imports</td><td>A data na etiqueta</td><td>O carimbo que obriga o navegador a baixar o arquivo novo (Passo 2).</td></tr>
+  <tr><td><code>editar.html</code> e <code>professor/etapa1.html</code> a <code>etapa8.html</code></td><td>Este caderno</td><td>A aba 🎓 Professor e as 8 etapas, com as oficinas que formam o curso (Passo 3).</td></tr>
+</tbody></table>
+<p><b>O que o caderno mudou no NÚCLEO LAB, etapa por etapa:</b> nos laboratórios, os valores falados com unidade e as animações que param fora da tela (Etapa 2); a cena 3D com teclado (3); RA e RV que respeitam "menos movimento" e devolvem o foco (4); a BNCC das radiações e a busca do glossário (5); o cronômetro que não dá uma tentativa nova (6); as planilhas sem fórmulas escondidas (7); e os testes e o Diagnóstico (8).</p>
+
+<h3 id="e8-erros">5. Deu errado? Os tropeços mais comuns</h3>
+<table class="pf-tab"><thead><tr><th>O que aparece</th><th>Causa provável</th><th>Como resolver</th></tr></thead><tbody>
+  <tr><td>"✗ … Não publique." nos testes</td><td>Um dado ou uma regra quebrou.</td><td>Leia a linha com ✗: ela diz o que e onde. Corrija e rode de novo.</td></tr>
+  <tr><td>A correção está no GitHub, mas a turma vê a versão antiga</td><td>O carimbo <code>?v=</code> não mudou.</td><td>Troque o carimbo do arquivo e dos que o importam; os testes avisam se ficou diferente.</td></tr>
+  <tr><td>O jogo trava depois do push</td><td>Falta um segredo no servidor, ou a API quebrou.</td><td>Rode o Diagnóstico no painel admin; confira o <code>segredos.php</code> no servidor.</td></tr>
+  <tr><td>Um arquivo pessoal foi parar no GitHub</td><td>O commit levou tudo o que estava separado.</td><td>Faça o commit só dos arquivos da mudança; o repositório é público.</td></tr>
+  <tr><td>Ninguém sabe quando algo mudou</td><td>O GDD não foi atualizado.</td><td>Anote no histórico de versões no mesmo envio da mudança.</td></tr>
+  <tr><td>Tudo funciona no computador, mas não no celular</td><td>A tela não foi testada estreita.</td><td>Abra a uns 390 px de largura antes de publicar.</td></tr>
+</tbody></table>
+
+<h3 id="e8-teste">6. Teste rápido</h3>
+<div class="pf-quiz"><p class="pf-q">1. Para que serve o carimbo <code>?v=</code> no endereço dos arquivos?</p>
+  <ol class="pf-ops"><li>Para enfeitar o endereço.</li><li data-certa>Para o navegador baixar o arquivo novo em vez de usar o guardado.</li><li>Para proteger o arquivo com senha.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>Endereço novo, arquivo novo: vale para todos os estudantes de uma vez.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">2. Um teste automático passou. O que isso garante?</p>
+  <ol class="pf-ops"><li>Que o conteúdo está todo correto.</li><li data-certa>Que as regras que ele confere estão sendo cumpridas.</li><li>Que o servidor está no ar.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>O sentido pede um leitor, e o servidor pede o Diagnóstico.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">3. Por que o <code>segredos.php</code> não vai para o GitHub?</p>
+  <ol class="pf-ops"><li>Porque é grande demais.</li><li data-certa>Porque tem as senhas do banco, e o repositório é público.</li><li>Porque não é usado.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>Ele é enviado à mão ao servidor.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">4. Com as 8 oficinas de 2 horas e 1 hora a distância por oficina, qual é a carga do curso?</p>
+  <ol class="pf-ops"><li>16 horas.</li><li data-certa>24 horas.</li><li>32 horas.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>16 horas presenciais mais 8 a distância.</p></details></div>
+
+<h3 id="e8-check">7. Eu consigo…</h3>
+<p>Marque o que você já domina. Fica salvo neste aparelho e aparece na barrinha do mapa.</p>
+<ul class="pf-check" data-id="nuc-e8">
+  <li>Dizer o que os testes automáticos conferem e o que não conferem.</li>
+  <li>Seguir os 7 passos de uma mudança até o ar.</li>
+  <li>Explicar o carimbo <code>?v=</code> e o cache do navegador.</li>
+  <li>Ler o resultado do Diagnóstico do painel admin.</li>
+  <li>Montar um curso de formação com as oficinas do caderno.</li>
+  <li>Planejar uma aula com o NÚCLEO LAB para a minha turma.</li>
+  <li>Conduzir a oficina final "Do caderno à sala de aula" (item 8).</li>
+</ul>
+
+<h3 id="e8-formacao">8. Leve para a sua formação</h3>
+<p><b>Oficina "Do caderno à sala de aula"</b>, a última do curso, para professores da educação básica e licenciandos.</p>
+<table class="pf-tab"><thead><tr><th>Tempo</th><th>Momento</th><th>O que os cursistas fazem</th></tr></thead><tbody>
+  <tr><td>0–20 min</td><td>O caminho de uma mudança</td><td>Com os Passos 1 e 2, "estragam" um dado e veem o teste pegar. Discutem o que, no material da própria escola, faz o papel de teste, de GDD e de carimbo.</td></tr>
+  <tr><td>20–60 min</td><td>Planejar a aula</td><td>Cada cursista planeja uma aula de 50 minutos com o NÚCLEO LAB para uma turma real: objetivo (com o código da BNCC), trilha, laboratório ou cena 3D, questões e como vai ler o painel depois.</td></tr>
+  <tr><td>60–90 min</td><td>Revisão entre pares</td><td>Em trios, revisam os planos com três perguntas: funciona no celular e sem internet boa? Quem precisa de ajuste foi pensado? A avaliação mede o objetivo?</td></tr>
+  <tr><td>90–110 min</td><td>Uma melhoria para o NÚCLEO LAB</td><td>Cada trio escreve uma sugestão para a equipe: um erro encontrado, um verbete, uma questão ou uma ideia de laboratório, com o motivo.</td></tr>
+  <tr><td>110–120 min</td><td>Encerramento</td><td>Cada um diz que ferramenta das 8 etapas vai usar no próximo mês e combina quando trazer o relato.</td></tr>
+</tbody></table>
+<div class="pf-2">
+  <div class="pf-box"><b>🧭 Mediação</b><ul>
+    <li>Valorize o plano simples e possível: uma trilha bem usada vale mais que todas mal usadas.</li>
+    <li>Peça que o plano diga o que fazer se a internet cair: o NÚCLEO LAB também roda no celular de um grupo.</li>
+    <li>Leve as sugestões dos cursistas à equipe: é assim que o material melhora.</li></ul></div>
+  <div class="pf-box"><b>♿ Inclusão</b><ul>
+    <li>Todo plano responde: como um estudante cego, surdo ou com pouco tempo participa desta aula?</li>
+    <li>Lembre os ajustes do botão ♿ e as descrições em texto dos laboratórios (Etapa 2).</li>
+    <li>Ofereça mais de um jeito de mostrar o que aprendeu: questão, desenho, explicação oral.</li></ul></div>
+</div>
+<div class="pf-box"><b>📊 Como avaliar o curso</b><p>Peça o plano de aula (Momento 2), a revisão do trio (Momento 3) e, no encontro seguinte, o relato da aula dada. Bom critério: o plano tem objetivo, atividade, avaliação e inclusão, e o relato diz o que mudaria na próxima vez?</p></div>
+<div class="pf-alerta"><b>Antes de usar com a turma.</b> Teste a aula no celular e na rede da escola, crie a turma com antecedência e lembre que os estudantes entram com a conta do GEPTEC. Não peça laudos: os ajustes de acessibilidade são escolha de cada estudante.</div>
+
+<h3 id="e8-glossario">9. Glossário</h3>
+<dl class="pf-glos">
+  <dt>Teste automático</dt><dd>Programa que confere, sozinho e sempre do mesmo jeito, se os dados e as regras estão como deveriam.</dd>
+  <dt>Cache</dt><dd>Cópia dos arquivos que o navegador guarda para abrir o site mais rápido.</dd>
+  <dt>Carimbo de versão (?v=)</dt><dd>Marca no fim do endereço de um arquivo; quando muda, o navegador baixa o arquivo de novo.</dd>
+  <dt>Commit</dt><dd>Um pacote de mudanças guardado no histórico do repositório, com uma mensagem que explica o que mudou.</dd>
+  <dt>Push</dt><dd>Enviar os commits ao GitHub; no GEPTEC, isso publica o site no servidor.</dd>
+  <dt>GDD</dt><dd>Documento de projeto do jogo (Game Design Document), com as regras, as telas e o histórico de versões.</dd>
+  <dt>Diagnóstico</dt><dd>Página do painel admin que chama a API publicada e mostra o que passou e o que falhou.</dd>
+  <dt>Formação continuada</dt><dd>Cursos e oficinas para professores em serviço, ligados à prática da sala de aula.</dd>
+</dl>
+<p style="color:var(--pf-mut);font-weight:700;margin-top:14px">🎉 Fim do caderno. Você passou pelas 8 etapas do NÚCLEO LAB: do motor físico à formação de professores. Volte ao mapa para ver o que marcou em cada "Eu consigo…".</p>

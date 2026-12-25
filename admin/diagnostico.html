@@ -182,6 +182,9 @@ const PROJ = [
   { id: "nucleo", nome: "NÚCLEO LAB", sub: "turmas e avaliações", fn: async (P, ctx) => {
     const nl = cham("nucleo");
     await P("Quem sou eu", () => nl("eu"));
+    await P("Questões chegam sem o gabarito", () => nl("questoes"), "ok", (j) => Array.isArray(j.questoes) && j.questoes.length
+      ? (j.questoes.some(q => "gabarito" in q || "justificativa" in q || "esperado" in q) ? false : `${j.questoes.length} questões, nenhuma com gabarito`) : false);
+    await P("Praticar: recusar alternativa que não existe", () => nl("praticar", { q: "n01", resposta: "Z" }), "recusa");
     await P("Painel do professor", () => nl("prof"), "ok", (j) => Array.isArray(j.turmas) ? `${j.turmas.length} turma(s)` : false);
     const t = await P("Criar turma de teste", () => nl("turma_salvar", { nome: nomeT(), descricao: "Criada pelo diagnóstico; é apagada no final." }), "ok", (j) => j.id ? `código ${j.codigo}` : false);
     if (!t) return;
