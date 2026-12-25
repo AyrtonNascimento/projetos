@@ -39,9 +39,9 @@ export async function montar(el, ctx, params){
         <button type="button" class="modo" id="raQL" ${cap.quicklook ? "" : "disabled"}>
           <b>🍎 RA no iPhone/iPad</b><small>${cap.quicklook ? "Abre no AR Quick Look (Safari)." : cap.ios ? "Atualize o iOS e use o Safari." : "Só em iPhone/iPad com Safari."}</small></button>
         <button type="button" class="modo" id="raCam" ${cap.camera && cap.webgl ? "" : "disabled"}>
-          <b>📷 Câmera sobreposta</b><small>${cap.camera ? "O modelo aparece sobre a câmera, mas <u>não</u> fica preso ao ambiente." : "Sem acesso à câmera neste navegador."}</small></button>
+          <b>📷 Câmera sobreposta</b><small>${!cap.camera ? "Sem acesso à câmera neste navegador." : !cap.webgl ? "Sem gráficos 3D (WebGL) neste navegador." : "O modelo aparece sobre a câmera, mas <u>não</u> fica preso ao ambiente."}</small></button>
         <button type="button" class="modo" id="raCartao" ${cap.camera && cap.webgl ? "" : "disabled"}>
-          <b>🃏 Cartão impresso</b><small>${cap.camera ? "Aponte a câmera para o cartão: a molécula aparece em pé sobre ele." : "Sem acesso à câmera neste navegador."}</small></button>
+          <b>🃏 Cartão impresso</b><small>${!cap.camera ? "Sem acesso à câmera neste navegador." : !cap.webgl ? "Sem gráficos 3D (WebGL) neste navegador." : "Aponte a câmera para o cartão: a molécula aparece em pé sobre ele."}</small></button>
         <button type="button" class="btn peq" id="raImpCartao">🖨️ Imprimir o cartão desta molécula</button>
         <a class="modo" id="raRV" href="#/rv/${esc(ini)}"><b>🥽 Óculos de RV (VR Box)</b><small>Abre o modo Realidade Virtual: tela dividida para óculos de celular.</small></a>
         <button type="button" class="modo" id="ra3D" ${cap.webgl ? "" : "disabled"}>

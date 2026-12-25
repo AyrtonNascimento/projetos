@@ -78,7 +78,7 @@ async function trocarNivel(){
 const ROTAS = {
   inicio: () => ({ montar: montarInicio }),
   sobre: () => ({ montar: montarSobre }),
-  ra: () => import("./ra.js?v=20261220a"),
+  ra: () => import("./ra.js?v=20261225a"),
   rv: () => import("./rv.js?v=20261220a"),
   cartoes: () => import("./cartoes.js?v=20261220a"),
   "cartoes-ra": () => import("./cartoesra.js?v=20261220a"),

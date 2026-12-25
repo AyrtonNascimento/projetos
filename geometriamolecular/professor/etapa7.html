@@ -1,0 +1,326 @@
+<!-- GeoMol Quest · Caderno do Professor · Etapa 7. Aberto pela aba "🎓 Professor" do editar.html (professor-aba.js). -->
+<h2>📱 Etapa 7 · RA, RV e cartões</h2>
+<p style="font-weight:700;color:var(--pf-mut)">Como o GeoMol leva a molécula para a mesa (Realidade Aumentada), para dentro de óculos de celular (Realidade Virtual) e para um cartão impresso. E por que ele só oferece o modo que cada aparelho consegue fazer.</p>
+<nav class="pf-sum" aria-label="Partes desta etapa"></nav>
+
+<h3 id="e7-abertura">1. Para começar</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>🎯 Ao final você vai saber</b><ul>
+    <li>dizer quais modos de <b>RA</b> e de <b>RV</b> cada aparelho oferece, e por quê;</li>
+    <li>explicar como os óculos de celular dão a sensação de <b>profundidade</b>;</li>
+    <li>explicar como a câmera acha o <b>cartão</b> e calcula a distância até ele;</li>
+    <li>escolher o modo certo para a sua escola e preparar os cartões para imprimir.</li></ul></div>
+  <div class="pf-box"><b>⏱️ Tempo</b><p>Uns <b>50 minutos</b> para estudar sozinho.</p><p>Na formação, use o roteiro de <b>2 horas</b> do item 8.</p></div>
+  <div class="pf-box"><b>🧰 Você vai precisar</b><ul>
+    <li>ter feito a Etapa 3 (o visor 3D);</li>
+    <li>um celular com câmera e as páginas <a href="index.html#/ra" target="_blank" rel="noopener">RA</a>, <a href="index.html#/rv" target="_blank" rel="noopener">RV</a> e <a href="index.html#/cartoes-ra" target="_blank" rel="noopener">Cartões de RA</a>;</li>
+    <li>para a oficina: cartões impressos em tamanho real e, se houver, óculos de RV para celular (VR Box ou Cardboard).</li></ul></div>
+</div>
+
+<h3 id="e7-ideia">2. A ideia central: um só modelo, vários jeitos de ver</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>🕶️ RA: a molécula no seu espaço</b><p>Cinco modos: <b>rastreamento</b> (WebXR, no Android com ARCore: a molécula fica presa à mesa), <b>AR Quick Look</b> (iPhone e iPad: o GeoMol gera um arquivo USDZ na hora), <b>câmera sobreposta</b> (a imagem da câmera fica atrás, sem prender ao ambiente), <b>cartão impresso</b> e <b>3D na tela</b>. Na mesa, 1 Å vira 4 cm.</p></div>
+  <div class="pf-box"><b>🥽 RV: a molécula ao seu redor</b><p>Três modos: <b>VR Box</b> (tela dividida, uma imagem para cada olho, e o giroscópio acompanha a cabeça), <b>visor WebXR</b> (Quest, Pico) e <b>tela inteira</b> sem óculos. Com o celular dentro dos óculos, o menu é pelo <b>olhar</b>: mirar um botão por 1,2 s aciona.</p></div>
+  <div class="pf-box"><b>🃏 Cartões: o papel vira marcador</b><p>Cada molécula tem um quadrado preto com 36 quadradinhos (dicionário ArUco 36h12). A câmera reconhece o número do cartão e calcula, pelos 4 cantos, onde ele está e como está inclinado. Vários cartões na mesa mostram várias moléculas ao mesmo tempo. Há também cartões só com <b>QR Code</b>, que abrem a molécula em RA ou RV.</p></div>
+</div>
+<figure class="pf-fig">
+  <svg viewBox="0 0 760 250" role="img" aria-label="Um modelo 3D da molécula alimenta três caminhos. RA: rastreamento, Quick Look, câmera sobreposta, cartão impresso e 3D na tela. RV: VR Box com duas imagens, visor WebXR e tela inteira. Cartões: marcador ArUco e QR Code. Antes de mostrar os botões, o GeoMol pergunta ao navegador o que o aparelho consegue fazer.">
+    <text x="20" y="24" font-size="14" font-weight="900" fill="#14213D">Um modelo, três caminhos, e o aparelho decide</text>
+    <defs><marker id="e7s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#5f6b7a"/></marker></defs>
+    <g font-size="12" font-weight="800" text-anchor="middle">
+      <rect x="20" y="95" width="150" height="60" rx="10" fill="#fff" stroke="#14213D" stroke-width="2"/><text x="95" y="120" fill="#14213D">🧪 modelo 3D</text><text x="95" y="140" font-size="11" fill="#5f6b7a">átomos, pares, ângulos</text>
+      <rect x="200" y="95" width="150" height="60" rx="10" fill="#fff8e6" stroke="#b7791f" stroke-width="2"/><text x="275" y="120" fill="#14213D">❓ o aparelho</text><text x="275" y="140" font-size="11" fill="#5f6b7a">WebXR? câmera? iOS?</text>
+      <line x1="172" y1="125" x2="198" y2="125" stroke="#5f6b7a" stroke-width="2.5" marker-end="url(#e7s)"/>
+      <line x1="352" y1="112" x2="418" y2="62" stroke="#5f6b7a" stroke-width="2.5" marker-end="url(#e7s)"/><line x1="352" y1="125" x2="418" y2="125" stroke="#5f6b7a" stroke-width="2.5" marker-end="url(#e7s)"/><line x1="352" y1="138" x2="418" y2="188" stroke="#5f6b7a" stroke-width="2.5" marker-end="url(#e7s)"/>
+      <rect x="420" y="36" width="320" height="52" rx="10" fill="#e8f3ee" stroke="#0b6b4f" stroke-width="2"/><text x="580" y="58" fill="#14213D">🕶️ RA</text><text x="580" y="76" font-size="11" fill="#5f6b7a">rastreamento · Quick Look · câmera · cartão · 3D</text>
+      <rect x="420" y="99" width="320" height="52" rx="10" fill="#f1ecfb" stroke="#6b46c1" stroke-width="2"/><text x="580" y="121" fill="#14213D">🥽 RV</text><text x="580" y="139" font-size="11" fill="#5f6b7a">VR Box (2 imagens) · visor WebXR · tela inteira</text>
+      <g class="sobe"><rect x="420" y="162" width="320" height="52" rx="10" fill="#fff" stroke="#14213D" stroke-width="2"/><text x="580" y="184" fill="#14213D">🃏 cartões</text><text x="580" y="202" font-size="11" fill="#5f6b7a">marcador ArUco · QR Code</text></g>
+    </g>
+  </svg>
+  <figcaption>Figura 1. Os botões dos modos que o aparelho não faz aparecem desligados, com o motivo escrito embaixo.</figcaption>
+</figure>
+<div class="pf-fala">A RA não precisa de aplicativo nem de celular caro. Um cartão impresso e a câmera do navegador já colocam a molécula em pé na mão do estudante. O rastreamento e o Quick Look são o "melhor caso"; o cartão e o 3D na tela garantem que ninguém fique de fora.</div>
+
+<h3 id="e7-mao">3. Mão na massa</h3>
+<p>Como nas etapas anteriores: <b>leia</b>, <b>▶ Rodar</b>, <b>mude algo</b> e rode de novo.</p>
+
+<div class="pf-passo">
+  <h4><span>1</span>Que modos este aparelho oferece?</h4>
+  <p>Antes de mostrar os botões, o GeoMol pergunta ao navegador: tem WebGL? Tem WebXR de RA? É iPhone com Quick Look? Tem câmera? A página é segura (HTTPS)? A função <code>modos</code> junta as regras de <code>js/ra.js</code> e <code>js/rv.js</code>: cada modo tem uma condição e uma frase que explica o motivo. Escolha um aparelho pronto ou marque e desmarque as capacidades.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: o GeoMol só oferece o modo que o aparelho consegue fazer ---
+document.body.style.cssText = "margin:0;padding:5px 8px;font:600 12px/1.3 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+const ctl = document.createElement("div"), saida = document.createElement("div");
+document.body.append(ctl, saida);
+
+// o que o aparelho tem (no GeoMol, a função detectar() pergunta ao navegador)
+const cap = { webgl: true, webxr: false, quicklook: false, ios: false, camera: true, https: true, giro: true, xrvr: false };
+const NOMES = { webgl: "gráficos 3D (WebGL)", camera: "câmera", https: "página segura (HTTPS)", webxr: "WebXR de RA (ARCore)",
+  ios: "é iPhone/iPad", quicklook: "AR Quick Look (Safari)", giro: "giroscópio", xrvr: "WebXR de RV (visor)" };
+const APARELHOS = {
+  "Android com ARCore": { webgl: true, webxr: true, quicklook: false, ios: false, camera: true, https: true, giro: true, xrvr: false },
+  "iPhone com Safari": { webgl: true, webxr: false, quicklook: true, ios: true, camera: true, https: true, giro: true, xrvr: false },
+  "computador com webcam": { webgl: true, webxr: false, quicklook: false, ios: false, camera: true, https: true, giro: false, xrvr: false },
+  "visor Quest": { webgl: true, webxr: true, quicklook: false, ios: false, camera: false, https: true, giro: false, xrvr: true },
+  "navegador antigo": { webgl: false, webxr: false, quicklook: false, ios: false, camera: false, https: true, giro: false, xrvr: false } };
+
+// === as regras de js/ra.js e js/rv.js: cada modo tem uma condição e um texto ===
+function modos(c) {
+  const cam = c.camera &amp;&amp; c.https;   // sem HTTPS o navegador não oferece a câmera
+  const xr = c.webxr &amp;&amp; c.https;
+  return [
+    ["RA", "📱 RA com rastreamento", xr, xr ? "a molécula fica presa à mesa." : "requer Android com ARCore e Chrome" + (c.https ? "" : ", em página HTTPS") + "."],
+    ["RA", "🍎 RA no iPhone/iPad", c.quicklook, c.quicklook ? "abre no AR Quick Look (Safari)." : c.ios ? "atualize o iOS e use o Safari." : "só em iPhone/iPad com Safari."],
+    ["RA", "📷 Câmera sobreposta", cam &amp;&amp; c.webgl, !cam ? "sem acesso à câmera neste navegador." : !c.webgl ? "sem WebGL, não há como desenhar a molécula." : "o modelo aparece sobre a câmera, mas não fica preso ao ambiente."],
+    ["RA", "🃏 Cartão impresso", cam &amp;&amp; c.webgl, !cam ? "sem acesso à câmera neste navegador." : !c.webgl ? "sem WebGL, não há como desenhar a molécula." : "aponte a câmera para o cartão: a molécula aparece em pé sobre ele."],
+    ["RA", "🧊 3D na tela", c.webgl, c.webgl ? "funciona em qualquer aparelho com WebGL." : "WebGL indisponível: use a descrição em texto."],
+    ["RV", "🥽 Óculos VR Box", c.webgl, !c.webgl ? "sem WebGL." : c.giro ? "tela dividida; gire a cabeça para olhar em volta." : "tela dividida; sem giroscópio, a molécula gira sozinha."],
+    ["RV", "🕶️ Visor de RV (WebXR)", c.webgl &amp;&amp; c.xrvr &amp;&amp; c.https, c.xrvr ? "para visores com navegador; mire com o olhar ou use o gatilho." : "este navegador não oferece RV imersiva. Use o modo VR Box."],
+  ];
+}
+function mostrar() {
+  ctl.innerHTML = `&lt;div&gt;aparelho: &lt;select data-a&gt;&lt;option value=""&gt;(ajuste)&lt;/option&gt;${Object.keys(APARELHOS).map(k =&gt; `&lt;option&gt;${k}&lt;/option&gt;`).join("")}&lt;/select&gt; &lt;span data-n&gt;&lt;/span&gt;&lt;/div&gt;
+    &lt;div style="display:grid;grid-template-columns:1fr 1fr;gap:0 6px;margin-top:2px;font-size:10.5px"&gt;${Object.keys(NOMES).map(k =&gt; `&lt;label style="font-weight:600"&gt;&lt;input type="checkbox" data-k="${k}" ${cap[k] ? "checked" : ""}&gt; ${NOMES[k]}&lt;/label&gt;`).join("")}&lt;/div&gt;`;
+  const L = modos(cap);
+  saida.innerHTML = `&lt;ul style="list-style:none;margin:4px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:2px"&gt;${L.map(([g, nome, ok, txt]) =&gt;
+    `&lt;li style="margin:0;padding:2px 4px;border-radius:5px;font-size:11px;line-height:1.2;background:${ok ? "#e8f3ee" : "#eceef0"};color:${ok ? "#0b6b4f" : "#667"}"&gt;${ok ? "✅" : "🚫"} &lt;b&gt;${nome}&lt;/b&gt; &lt;br&gt;&lt;small style="font-size:10px"&gt;${g}: ${txt}&lt;/small&gt;&lt;/li&gt;`).join("")}&lt;/ul&gt;
+`;
+  document.querySelector("[data-n]").innerHTML = `✅ &lt;b&gt;${L.filter(x =&gt; x[2]).length}&lt;/b&gt; de ${L.length}${L.some(x =&gt; x[2]) ? "" : " · use o texto do Laboratório"}`;
+  document.querySelector("[data-a]").onchange = e =&gt; { if (APARELHOS[e.target.value]) Object.assign(cap, APARELHOS[e.target.value]); mostrar(); };
+  document.querySelectorAll("[data-k]").forEach(c =&gt; c.onchange = () =&gt; { cap[c.dataset.k] = c.checked; mostrar(); });
+}
+mostrar();
+</pre></div>
+  <p><b>👀 O que observar:</b> no Android com ARCore, o rastreamento fica disponível; no iPhone, é o Quick Look. No computador com webcam não há RA de verdade, mas a câmera sobreposta e o cartão funcionam. Desmarcar o HTTPS desliga a câmera e o WebXR de uma vez. No navegador antigo, sem WebGL, nada funciona, e o GeoMol indica a descrição em texto.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Por que o GeoMol mostra os botões desligados, em vez de escondê-los?</li>
+      <li>Por que, sem HTTPS, a câmera some?</li>
+      <li>Que modo funciona em mais aparelhos? E qual dá a melhor experiência?</li>
+      <li>Num laboratório de informática sem webcam, o que dá para usar?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Para o estudante saber que o modo existe e o que falta para usá-lo; a frase de baixo explica o motivo. (2) Os navegadores só oferecem a câmera em páginas seguras, para proteger a privacidade. O GeoMol está em HTTPS. (3) O 3D na tela funciona em quase todos; o rastreamento (ou o Quick Look) é a melhor experiência, porque a molécula fica presa à mesa. (4) O 3D na tela e o modo tela inteira da RV; os cartões com QR Code podem ser lidos depois, no celular.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>2</span>Uma imagem para cada olho</h4>
+  <p>Nos óculos de celular, a tela é dividida ao meio. A <code>StereoCamera</code> do three.js desenha a cena duas vezes, com duas câmeras lado a lado, separadas por <code>eyeSep</code>. No GeoMol, a separação é <b>0,28</b> na escala da cena, com a molécula a 9 unidades à frente. A função <code>projetar</code> faz isso com as posições reais dos átomos. Troque a molécula e a separação.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: duas imagens, uma para cada olho (óculos VR Box) ---
+document.body.style.cssText = "margin:0;padding:8px 10px;font:600 13px/1.45 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+const ctl = document.createElement("div"), cv = document.createElement("canvas"), saida = document.createElement("div");
+document.body.append(ctl, cv, saida);
+// moléculas reais de dados/moleculas.json: átomos (elemento e posição em Å), ligações e pares isolados do central
+const MOL = {"ch4":{"f":"CH₄","n":"Metano","at":[["C",0,0,0],["H",0,1.07,0],["H",0,-0.36,1.01],["H",-0.87,-0.36,-0.5],["H",0.87,-0.36,-0.5]],"lig":[[0,1],[0,2],[0,3],[0,4]],"pi":[]},"nh3":{"f":"NH₃","n":"Amônia","at":[["N",0,0,0],["H",0,-0.38,0.95],["H",-0.82,-0.38,-0.47],["H",0.82,-0.38,-0.47]],"lig":[[0,1],[0,2],[0,3]],"pi":[[0,1,0]]},"sf4":{"f":"SF₄","n":"Tetrafluoreto de enxofre","at":[["S",0,0,0],["F",-0.1,1.62,0],["F",-0.1,-1.62,0],["F",-1.02,0,1.25],["F",-1.02,0,-1.25]],"lig":[[0,1],[0,2],[0,3],[0,4]],"pi":[[1,0,0]]},"xef4":{"f":"XeF₄","n":"Tetrafluoreto de xenônio","at":[["Xe",0,0,0],["F",1.97,0,0],["F",-1.97,0,0],["F",0,0,1.97],["F",0,0,-1.97]],"lig":[[0,1],[0,2],[0,3],[0,4]],"pi":[[0,1,0],[0,-1,0]]},"sf6":{"f":"SF₆","n":"Hexafluoreto de enxofre","at":[["S",0,0,0],["F",0,1.62,0],["F",0,-1.62,0],["F",1.62,0,0],["F",-1.62,0,0],["F",0,0,1.62],["F",0,0,-1.62]],"lig":[[0,1],[0,2],[0,3],[0,4],[0,5],[0,6]],"pi":[]}};
+const COR = { H: "#f4f4f4", C: "#3a3f47", N: "#3b6fe0", O: "#e0453b", F: "#7ccf4a", S: "#f2c230", Xe: "#3fb5c8" };
+let id = "sf4", olhos = 0.28, giro = 0.5;
+// === a StereoCamera do three.js: duas câmeras paralelas, separadas por eyeSep ===
+function projetar(p, olho) {                         // olho = -1 (esquerdo) ou +1 (direito)
+  const c = Math.cos(giro), s = Math.sin(giro);
+  const x = c * p[0] + s * p[2], y = p[1], z = -s * p[0] + c * p[2];
+  const dist = 9 - z, f = 380;                       // a molécula fica 9 unidades à frente, como em js/rv.js
+  return { x: f * (x - olho * olhos / 2) / dist, y: -f * y / dist, z };
+}
+function desenhar() {
+  const m = MOL[id], W = Math.min(340, innerWidth - 24), H = 150, meia = W / 2;
+  cv.width = W * 2; cv.height = H * 2; cv.style.width = W + "px"; cv.style.height = H + "px";
+  const g = cv.getContext("2d"); g.scale(2, 2); g.fillStyle = "#14213d"; g.fillRect(0, 0, W, H);
+  const xs = {};
+  for (const olho of [-1, 1]) {
+    const cx = (olho &lt; 0 ? 0 : meia) + meia / 2, cy = H / 2;
+    g.save(); g.beginPath(); g.rect(olho &lt; 0 ? 0 : meia, 0, meia, H); g.clip();
+    const P = m.at.map(a =&gt; projetar(a.slice(1), olho));
+    g.strokeStyle = "#c9d1dc"; g.lineWidth = 4;
+    m.lig.forEach(([a, b]) =&gt; { g.beginPath(); g.moveTo(cx + P[a].x, cy + P[a].y); g.lineTo(cx + P[b].x, cy + P[b].y); g.stroke(); });
+    m.pi.forEach(dv =&gt; { const q = projetar(dv.map(v =&gt; v * 1.1), olho); g.fillStyle = "rgba(180,140,255,.55)"; g.beginPath(); g.ellipse(cx + q.x, cy + q.y, 13, 9, 0, 0, 7); g.fill(); });
+    m.at.map((a, i) =&gt; ({ a, p: P[i] })).sort((u, v) =&gt; u.p.z - v.p.z).forEach(({ a, p }) =&gt; {
+      g.fillStyle = COR[a[0]] || "#ccc"; g.beginPath(); g.arc(cx + p.x, cy + p.y, a[0] === "H" ? 7 : 11, 0, 7); g.fill(); });
+    xs[olho] = P.map(p =&gt; p.x);
+    g.restore();
+  }
+  g.strokeStyle = "#fff"; g.beginPath(); g.moveTo(meia, 0); g.lineTo(meia, H); g.stroke();
+  g.fillStyle = "#fff"; g.font = "600 11px system-ui"; g.fillText("olho esquerdo", 6, 14); g.fillText("olho direito", meia + 6, 14);
+  // disparidade: quanto cada átomo "anda" de uma imagem para a outra (mais perto = anda mais)
+  const disp = m.at.map((a, i) =&gt; ({ el: a[0], d: xs[-1][i] - xs[1][i], z: projetar(a.slice(1), 0).z }));
+  const perto = disp.reduce((u, v) =&gt; v.z &gt; u.z ? v : u), longe = disp.reduce((u, v) =&gt; v.z &lt; u.z ? v : u);
+  saida.innerHTML = `&lt;p style="margin:5px 0 0"&gt;diferença entre as imagens: o ${perto.el} mais perto anda &lt;b&gt;${perto.d.toFixed(1)} px&lt;/b&gt;; o ${longe.el} mais longe, &lt;b&gt;${longe.d.toFixed(1)} px&lt;/b&gt;.
+    ${olhos === 0 ? '&lt;span style="color:#c2312b"&gt;Com 0, as duas imagens são iguais: nada de profundidade.&lt;/span&gt;' : "O cérebro junta as duas e sente a profundidade por essa diferença."}&lt;/p&gt;`;
+}
+ctl.innerHTML = `&lt;div&gt;&lt;select data-m&gt;${Object.entries(MOL).map(([k, m]) =&gt; `&lt;option value="${k}" ${k === id ? "selected" : ""}&gt;${m.f} – ${m.n}&lt;/option&gt;`).join("")}&lt;/select&gt;
+  separação dos olhos &lt;select data-o&gt;${[0, 0.14, 0.28, 0.6, 1.2].map(v =&gt; `&lt;option ${v === olhos ? "selected" : ""}&gt;${v}&lt;/option&gt;`).join("")}&lt;/select&gt;&lt;/div&gt;
+  &lt;div&gt;girar &lt;input type="range" min="0" max="628" value="${giro * 100}" data-g style="width:150px;vertical-align:middle"&gt;&lt;/div&gt;`;
+document.querySelector("[data-m]").onchange = e =&gt; { id = e.target.value; desenhar(); };
+document.querySelector("[data-o]").onchange = e =&gt; { olhos = +e.target.value; desenhar(); };
+document.querySelector("[data-g]").onchange = e =&gt; { giro = +e.target.value / 100; desenhar(); };
+desenhar();
+</pre></div>
+  <p><b>👀 O que observar:</b> as duas imagens são quase iguais, mas não idênticas. O átomo mais perto "anda" mais de uma imagem para a outra do que o mais longe, e é essa diferença (a <b>disparidade</b>) que o cérebro transforma em profundidade. Com separação 0 as imagens ficam iguais. Com 1,2 a diferença fica grande demais e os olhos cansam.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>No SF<sub>4</sub>, gire até o par isolado (lilás) ficar de frente. O que acontece com a diferença do S?</li>
+      <li>Por que não usar uma separação bem maior, para "mais 3D"?</li>
+      <li>Sem óculos, com uma imagem só, ainda dá para perceber a forma? Como?</li>
+      <li>Por que o GeoMol põe o menu abaixo da molécula, e não na frente dela?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) O átomo que está mais perto passa a ter a maior diferença; quando o giro muda quem está na frente, a diferença acompanha. (2) Porque os olhos precisam convergir demais para juntar as imagens: dá desconforto e enjoo. (3) Sim, girando: o movimento também dá pistas de profundidade (por isso o modo tela inteira gira com o dedo ou com o celular). (4) Para que olhar a molécula nunca acione um botão sem querer: o menu só é mirado quando a pessoa olha para baixo.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>3</span>Como a câmera sabe onde está o cartão</h4>
+  <p>A câmera funciona como um "furo de agulha": um quadrado de lado <i>L</i> a uma distância <i>Z</i> aparece na imagem com cerca de <i>foco</i> × <i>L</i> ÷ <i>Z</i> pixels. O GeoMol reduz a imagem para 640 px e usa foco = 0,82 × 640. Com os 4 cantos, o método POSIT calcula a distância e a inclinação. Aqui a conta usa só a largura, para ficar simples. A molécula não pula para cada medida nova: anda 45% do caminho por quadro. Se o cartão some por mais de 450 ms, ela some.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: como o celular sabe onde está o cartão ---
+document.body.style.cssText = "margin:0;padding:8px 10px;font:600 12px/1.35 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+const ctl = document.createElement("div"), cv = document.createElement("canvas"), saida = document.createElement("div");
+document.body.append(ctl, cv, saida);
+
+// === números de js/marcador.js ===
+const PW = 640;                 // a imagem da câmera é reduzida para 640 px de largura antes de procurar o cartão
+const FOCO = 0.82 * PW;         // câmera traseira típica: ~63° de campo horizontal
+const LADO = 6.2;               // lado do quadrado preto no cartão impresso em tamanho real (62 mm)
+const ORDEM = ["co2", "h2o", "nh3", "ch4", "bf3", "pf5", "sf6", "sf4", "xef4", "clf3"]; // NÃO reordenar: os cartões impressos usam estes números
+let dist = 30, incl = 0, idMol = "h2o", pos = null, ultimo = -1e9, t = 0;
+
+// câmera "furo de agulha": um objeto de lado L a uma distância Z aparece com FOCO·L/Z pixels
+function cantos(Z, graus) {
+  const a = graus * Math.PI / 180, h = LADO / 2;
+  return [[-h, -h], [h, -h], [h, h], [-h, h]].map(([x, y]) =&gt; {
+    const yy = y * Math.cos(a), zz = Z + y * Math.sin(a);          // inclina o cartão para trás
+    return { x: FOCO * x / zz, y: FOCO * yy / zz };
+  });
+}
+// a conta ao contrário (o que o POSIT faz, aqui só com a largura): Z ≈ FOCO·L / largura em pixels
+const estimar = P =&gt; FOCO * LADO / Math.hypot(P[1].x - P[0].x, P[1].y - P[0].y);
+
+function quadro() {
+  t += 100;                                             // cada quadro aqui vale 100 ms
+  const visto = dist &gt; 0, P = cantos(dist, incl), largura = Math.hypot(P[1].x - P[0].x, P[1].y - P[0].y), altura = Math.abs(P[2].y - P[1].y);
+  const det = visto &amp;&amp; largura &gt;= 20 &amp;&amp; altura &gt;= 20;    // neste exemplo: menos de 20 px e não dá para ler os 36 quadradinhos
+  let z = null;
+  if (det) {
+    z = estimar(P);
+    // suavização de js/marcador.js: anda 45% até a medida nova; depois de 500 ms sem ver, pula direto
+    pos = (pos === null || t - ultimo &gt; 500) ? z : pos + 0.45 * (z - pos);
+    ultimo = t;
+  }
+  const W = Math.min(340, innerWidth - 24), H = 120, s = W / PW;
+  cv.width = W * 2; cv.height = H * 2; cv.style.width = W + "px"; cv.style.height = H + "px";
+  const g = cv.getContext("2d"); g.scale(2, 2); g.fillStyle = "#cfd8dc"; g.fillRect(0, 0, W, H);
+  g.fillStyle = "#555"; g.font = "600 10px system-ui"; g.fillText("o que a câmera vê (640 px reduzidos)", 6, 12);
+  if (visto) {
+    g.fillStyle = "#fff"; g.strokeStyle = "#111"; g.beginPath();
+    P.forEach((p, i) =&gt; (i ? g.lineTo : g.moveTo).call(g, W / 2 + p.x * s, H / 2 + p.y * s)); g.closePath(); g.fill();
+    g.fillStyle = "#111"; g.beginPath(); P.forEach((p, i) =&gt; (i ? g.lineTo : g.moveTo).call(g, W / 2 + p.x * s * 0.8, H / 2 + p.y * s * 0.8)); g.closePath(); g.fill();
+  }
+  const visivel = pos !== null &amp;&amp; t - ultimo &lt;= 450;     // some se o cartão ficou 450 ms sem aparecer
+  saida.innerHTML = `&lt;p style="margin:5px 0 0"&gt;largura do quadrado na imagem: &lt;b&gt;${visto ? largura.toFixed(0) + " px" : "—"}&lt;/b&gt; ${det ? "" : '&lt;span style="color:#c2312b"&gt;(não lido)&lt;/span&gt;'}&lt;/p&gt;
+    &lt;p style="margin:2px 0"&gt;distância calculada: &lt;b&gt;${z ? z.toFixed(1) + " cm" : "—"}&lt;/b&gt; (real: ${visto ? dist + " cm" : "cartão tapado"}) · a molécula usa &lt;b&gt;${pos !== null ? pos.toFixed(1) + " cm" : "—"}&lt;/b&gt;&lt;/p&gt;
+    &lt;p style="margin:2px 0"&gt;cartão nº &lt;b&gt;${ORDEM.indexOf(idMol)}&lt;/b&gt; → mostra &lt;b&gt;${idMol.toUpperCase()}&lt;/b&gt; ${visivel ? "✅ na tela" : "🚫 escondida"}&lt;/p&gt;`;
+}
+ctl.innerHTML = `&lt;div&gt;distância &lt;select data-d&gt;${[15, 30, 60, 120, 250].map(v =&gt; `&lt;option ${v === dist ? "selected" : ""}&gt;${v}&lt;/option&gt;`).join("")}&lt;/select&gt; cm
+  inclinação &lt;select data-i&gt;${[0, 30, 60, 80].map(v =&gt; `&lt;option ${v === incl ? "selected" : ""}&gt;${v}&lt;/option&gt;`).join("")}&lt;/select&gt;°
+  &lt;select data-m&gt;${ORDEM.map(m =&gt; `&lt;option ${m === idMol ? "selected" : ""}&gt;${m}&lt;/option&gt;`).join("")}&lt;/select&gt;&lt;/div&gt;
+  &lt;div style="margin-top:3px"&gt;&lt;button data-q&gt;⏭️ 1 quadro&lt;/button&gt; &lt;button data-q5&gt;⏭️ 5 quadros&lt;/button&gt; &lt;button data-t&gt;✋ tapar 1 quadro&lt;/button&gt; &lt;button data-tt&gt;✋ tapar 6 quadros&lt;/button&gt;&lt;/div&gt;`;
+const tapar = n =&gt; { const d0 = dist; dist = 0; for (let i = 0; i &lt; n; i++) quadro(); dist = d0; };
+document.querySelector("[data-d]").onchange = e =&gt; { dist = +e.target.value; quadro(); };
+document.querySelector("[data-i]").onchange = e =&gt; { incl = +e.target.value; quadro(); };
+document.querySelector("[data-m]").onchange = e =&gt; { idMol = e.target.value; quadro(); };
+document.querySelector("[data-q]").onclick = () =&gt; quadro();
+document.querySelector("[data-q5]").onclick = () =&gt; { for (let i = 0; i &lt; 5; i++) quadro(); };
+document.querySelector("[data-t]").onclick = () =&gt; tapar(1);
+document.querySelector("[data-tt]").onclick = () =&gt; tapar(6);
+quadro();
+</pre></div>
+  <p><b>👀 O que observar:</b> de 30 para 60 cm, o quadrado fica com metade da largura (108 para 54 px), e a conta devolve 60. A molécula chega lá aos poucos: toque em "5 quadros". Inclinado a 60°, a conta só pela largura erra (dá 27 cm); é por isso que o GeoMol usa os 4 cantos. A 80°, ou a 250 cm, o quadrado fica achatado ou pequeno demais e não é lido. Tapar 1 quadro não esconde a molécula; tapar 6 esconde.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Se o cartão for impresso menor, com "ajustar à página", o GeoMol erra a distância?</li>
+      <li>Por que a molécula anda só 45% do caminho por quadro?</li>
+      <li>Por que esperar 450 ms antes de esconder a molécula?</li>
+      <li>Por que a lista de números dos cartões não pode ser reordenada?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Ele calcula tudo em "lados de cartão" (o POSIT recebe tamanho 1), então a molécula continua em pé e proporcional ao cartão: só fica menor. Mesmo assim, imprimir em tamanho real (10,5 × 14,8 cm) ajuda a câmera a ler de mais longe. (2) Para não tremer: cada medida tem um pouco de erro, e a média com as anteriores suaviza. (3) Para não piscar quando uma mão passa na frente por um instante. (4) Porque os cartões já impressos usam esses números: trocar a ordem faria o cartão da água mostrar outra molécula. Molécula nova entra no fim da lista.</p>
+  </details>
+</div>
+<div class="pf-ideia"><b>💡 Um ajuste feito nesta etapa.</b> Num navegador com câmera mas sem gráficos 3D (WebGL), os botões "Câmera sobreposta" e "Cartão impresso" já ficavam desligados, mas a frase embaixo dizia como usá-los. Agora a frase diz o motivo: "Sem gráficos 3D (WebGL) neste navegador".</div>
+
+<h3 id="e7-plataforma">4. Onde isso está no GeoMol</h3>
+<table class="pf-tab"><thead><tr><th>No código</th><th>Papel (comparação)</th><th>O que você viu aqui que está lá</th></tr></thead><tbody>
+  <tr><td><code>js/ra.js</code></td><td>O balcão de atendimento da RA</td><td><code>detectar</code> e os 5 modos (Passo 1), a sessão WebXR com o anel que procura a mesa, os botões de girar, aumentar (×1,25) e mover, e a escala de 1 Å = 4 cm.</td></tr>
+  <tr><td><code>js/rv.js</code></td><td>A sala de projeção</td><td>Os 3 modos de RV (Passo 1), a <code>StereoCamera</code> com <code>eyeSep</code> 0,28 (Passo 2), o giroscópio, o menu pelo olhar (1,2 s) e os dois toques que recentralizam.</td></tr>
+  <tr><td><code>js/marcador.js</code></td><td>O leitor de cartões</td><td>A ordem fixa dos números, o desenho do cartão (quadrado de 62 mm), o detector ArUco, o POSIT com foco 0,82 × 640 e a suavização (Passo 3).</td></tr>
+  <tr><td><code>js/cartoes.js</code> e <code>js/cartoesra.js</code></td><td>A gráfica</td><td>Os cartões com QR Code (abrem em RA ou RV) e os cartões de RA, 4 por folha A4, em PNG ou ZIP.</td></tr>
+  <tr><td><code>js/visor3d.js</code></td><td>O ateliê do modelo</td><td>O mesmo modelo da Etapa 3, exportado em GLB e em USDZ (para o Quick Look).</td></tr>
+</tbody></table>
+<p>Para comparar com o seu: <a href="index.html#/ra" target="_blank" rel="noopener">RA ↗</a> · <a href="index.html#/rv" target="_blank" rel="noopener">RV ↗</a> · <a href="index.html#/cartoes-ra" target="_blank" rel="noopener">Cartões de RA ↗</a> · <a href="index.html#/cartoes" target="_blank" rel="noopener">Cartões com QR ↗</a></p>
+
+<h3 id="e7-erros">5. Deu errado? Os tropeços mais comuns</h3>
+<table class="pf-tab"><thead><tr><th>O que aparece</th><th>Causa provável</th><th>Como resolver</th></tr></thead><tbody>
+  <tr><td>"RA com rastreamento" desligado no Android</td><td>Falta o "Google Play Services para RA", ou o navegador não é o Chrome.</td><td>Instale o serviço pela loja ou use o cartão impresso.</td></tr>
+  <tr><td>A câmera não abre</td><td>A permissão foi negada, ou a página foi aberta sem HTTPS.</td><td>Libere a câmera nas configurações do navegador e abra pelo endereço com https.</td></tr>
+  <tr><td>O cartão não é reconhecido</td><td>Luz fraca, reflexo, cartão longe ou muito inclinado, ou a borda branca foi cortada.</td><td>Mais luz, sem reflexo, cartão a uns 20–50 cm e de frente. Não corte a margem branca do quadrado.</td></tr>
+  <tr><td>Aparece a molécula errada no cartão</td><td>Cartão de uma versão antiga, ou impresso de outro projeto.</td><td>Imprima de novo pela página Cartões de RA.</td></tr>
+  <tr><td>Enjoo com os óculos de RV</td><td>Sessões longas, ou de pé andando.</td><td>Sessões curtas (2–3 minutos), sentado; quem sentir desconforto tira os óculos.</td></tr>
+  <tr><td>O menu da RV não responde</td><td>A mira está na molécula, não no menu.</td><td>Olhe para baixo até o menu e segure o olhar no botão até o anel completar.</td></tr>
+</tbody></table>
+
+<h3 id="e7-teste">6. Teste rápido</h3>
+<div class="pf-quiz"><p class="pf-q">1. Num iPhone com Safari, qual modo de RA prende a molécula à mesa?</p>
+  <ol class="pf-ops"><li>RA com rastreamento (WebXR).</li><li data-certa>AR Quick Look, com o arquivo USDZ que o GeoMol gera na hora.</li><li>Câmera sobreposta.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>O WebXR de RA é do Android com ARCore; no iPhone, quem faz isso é o Quick Look.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">2. O que dá a sensação de profundidade nos óculos de celular?</p>
+  <ol class="pf-ops"><li>A tela mais brilhante.</li><li data-certa>Duas imagens um pouco diferentes, uma para cada olho.</li><li>O giroscópio.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>O giroscópio faz a cena acompanhar a cabeça; a profundidade vem da diferença entre as imagens.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">3. O cartão está a 30 cm e aparece com 108 px. A 60 cm, com quantos?</p>
+  <ol class="pf-ops"><li>216 px.</li><li data-certa>Cerca de 54 px: o dobro da distância, metade do tamanho.</li><li>108 px.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>Tamanho na imagem = foco × lado ÷ distância.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">4. Por que a ordem dos números dos cartões não pode mudar?</p>
+  <ol class="pf-ops"><li>Por causa do QR Code.</li><li data-certa>Porque os cartões já impressos mostrariam outra molécula.</li><li>Porque o ArUco só tem 10 números.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>O cartão guarda só um número; a lista do GeoMol diz que molécula é cada número.</p></details></div>
+
+<h3 id="e7-check">7. Eu consigo…</h3>
+<p>Marque o que você já domina. Fica salvo neste aparelho e aparece na barrinha do mapa.</p>
+<ul class="pf-check" data-id="geo-e7">
+  <li>Dizer quais modos de RA e RV um aparelho oferece, e por quê.</li>
+  <li>Explicar a diferença entre rastreamento, Quick Look e câmera sobreposta.</li>
+  <li>Explicar por que os óculos de celular usam duas imagens.</li>
+  <li>Calcular, de forma aproximada, a distância de um cartão pelo tamanho na imagem.</li>
+  <li>Imprimir os cartões em tamanho real e preparar a sala para a leitura.</li>
+  <li>Conduzir uma atividade de RV com segurança (sessões curtas, sentado).</li>
+  <li>Conduzir com uma turma a oficina "A molécula na palma da mão" (item 8).</li>
+</ul>
+
+<h3 id="e7-formacao">8. Leve para a sua formação</h3>
+<p><b>Oficina "A molécula na palma da mão"</b>, para professores da educação básica e licenciandos. Não exige saber programar.</p>
+<table class="pf-tab"><thead><tr><th>Tempo</th><th>Momento</th><th>O que os cursistas fazem</th></tr></thead><tbody>
+  <tr><td>0–20 min</td><td>Inventário</td><td>Cada um abre a página <a href="index.html#/ra" target="_blank" rel="noopener">RA</a> no próprio celular e anota quais modos aparecem ligados. O grupo monta um quadro "aparelho × modos" e compara com o Passo 1.</td></tr>
+  <tr><td>20–50 min</td><td>Cartões na mesa</td><td>Em grupos, com cartões impressos em tamanho real, colocam lado a lado a H<sub>2</sub>O, o NH<sub>3</sub> e o CH<sub>4</sub>. Giram os cartões e respondem: o que muda e o que se mantém nos três? (As 4 regiões; a forma muda com os pares isolados.)</td></tr>
+  <tr><td>50–75 min</td><td>Dentro dos óculos</td><td>Em duplas, sentados, um usa os óculos de RV por 2–3 minutos e descreve o SF<sub>4</sub> pelo menu do olhar; o outro anota. Depois trocam.</td></tr>
+  <tr><td>75–100 min</td><td>Por dentro</td><td>Rodam os Passos 2 e 3 e explicam com as próprias palavras: de onde vem a profundidade, e como a câmera sabe a distância do cartão.</td></tr>
+  <tr><td>100–120 min</td><td>Plano para a escola</td><td>Cada grupo escolhe o modo para a sua realidade (só computadores, celulares dos estudantes, um celular por grupo) e escreve uma atividade de 20 minutos com ele.</td></tr>
+</tbody></table>
+<div class="pf-2">
+  <div class="pf-box"><b>🧭 Mediação</b><ul>
+    <li>Comece pelo cartão: funciona em quase todo celular e não depende de app.</li>
+    <li>Peça descrições com palavras do conteúdo: "o par isolado empurra os F para trás", "o ângulo fechou".</li>
+    <li>RA e RV são meios: termine sempre voltando ao conceito (AXE, forma, ângulo).</li></ul></div>
+  <div class="pf-box"><b>♿ Inclusão</b><ul>
+    <li>Quem não pode usar óculos de RV (enjoo, visão de um olho só) usa a tela inteira ou o cartão.</li>
+    <li>Cada botão de modo traz, escrito nele mesmo, o motivo de estar desligado; o modo atual é anunciado ao leitor de tela.</li>
+    <li>Para estudantes cegos, use o modelo impresso em 3D da Etapa 3 junto com o cartão do colega.</li></ul></div>
+</div>
+<div class="pf-box"><b>📊 Como avaliar</b><p>Peça a atividade de 20 minutos do Momento 5, com: o modo escolhido e por quê, o que o estudante deve observar e uma pergunta que só dá para responder olhando a molécula em 3D.</p></div>
+<div class="pf-alerta"><b>Segurança e privacidade.</b> Na RV, sessões curtas e sempre sentado; quem tiver enjoo, dor de cabeça ou histórico de convulsões não usa os óculos. Na RA, ninguém anda olhando para a tela. A imagem da câmera é processada só no aparelho: nada é gravado nem enviado.</div>
+
+<h3 id="e7-glossario">9. Glossário</h3>
+<dl class="pf-glos">
+  <dt>RA (Realidade Aumentada)</dt><dd>Objetos virtuais sobre a imagem real da câmera.</dd>
+  <dt>RV (Realidade Virtual)</dt><dd>Uma cena toda virtual, que acompanha o movimento da cabeça.</dd>
+  <dt>WebXR</dt><dd>O recurso dos navegadores para RA e RV imersivas (Android com ARCore e visores como o Quest).</dd>
+  <dt>AR Quick Look</dt><dd>O visualizador de RA do iPhone e do iPad, que abre arquivos USDZ.</dd>
+  <dt>Rastreamento</dt><dd>Quando o aparelho entende o ambiente e a molécula fica presa a um lugar da mesa.</dd>
+  <dt>Disparidade</dt><dd>A pequena diferença entre o que cada olho vê; o cérebro a transforma em profundidade.</dd>
+  <dt>Marcador ArUco</dt><dd>Um quadrado preto com quadradinhos brancos que codificam um número; a câmera o reconhece em qualquer giro.</dd>
+  <dt>POSIT</dt><dd>O método que calcula a distância e a inclinação do cartão a partir dos 4 cantos na imagem.</dd>
+  <dt>QR Code</dt><dd>Um código que o celular lê para abrir um endereço; nos cartões, abre a molécula em RA ou RV.</dd>
+</dl>
+<p style="color:var(--pf-mut);font-weight:700;margin-top:14px">Próxima etapa (em breve): <b>Etapa 8 · 👩‍🏫 Salas ao vivo, publicar e formar</b>, sobre as salas com código, os testes antes de publicar e a formação de professores.</p>
