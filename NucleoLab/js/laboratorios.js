@@ -38,18 +38,24 @@ export async function montar(el, ctx, args){
     return {};
   }
   const sim = { fusao: simFusao, fissao: simFissao, radioatividade: simRadio, usina: simUsina }[atual.id](area, () => registrarUso(atual.slug), ctx);
+  // o leitor de tela anuncia o valor do controle deslizante: com aria-valuetext ele ouve "10²¹ reações" ou "20%", e não só "21" ou "20"
+  const valorFalado = () => $$('input[type="range"]', area).forEach(r => { const o = $(`label[for="${r.id}"] output`, area); if (o && o.textContent) r.setAttribute("aria-valuetext", o.textContent); });
+  area.addEventListener("input", valorFalado); area.addEventListener("change", valorFalado); valorFalado();
   return { desmontar(){ sim && sim.parar && sim.parar(); }, redesenhar(){ sim && sim.texto && sim.texto(); } };
 }
 
 /* utilitário: laço de animação que respeita "menos movimento" e para fora da tela */
-function laco(desenhar){
+function laco(desenhar, el){
   let raf = 0, pausado = semMovimento(), t0 = performance.now(), visivel = true;
   const passo = agora => { const dt = Math.min(0.05, (agora - t0) / 1000); t0 = agora; if (!pausado && visivel) desenhar(dt); raf = requestAnimationFrame(passo); };
   raf = requestAnimationFrame(passo);
+  // fora da tela (rolou a página), a animação não gasta bateria
+  const io = el && "IntersectionObserver" in window ? new IntersectionObserver(es => { visivel = es[0].isIntersecting; }, { threshold: 0.01 }) : null;
+  if (io) io.observe(el);
   return {
     get pausado(){ return pausado; }, set pausado(v){ pausado = v; },
     set visivel(v){ visivel = v; },
-    parar(){ cancelAnimationFrame(raf); }
+    parar(){ cancelAnimationFrame(raf); if (io) io.disconnect(); }
   };
 }
 function botaoPausa(bt, l, rotulo = "animação"){
@@ -138,7 +144,7 @@ function simFusao(area, usar, ctx){
     const N = Math.pow(10, +$("#fReac").value);
     const e = F.energiaReacoes(N, F.E_FUSAO_MEV);
     const massa = N * (2.014 + 3.016) * 1.66054e-27 * 1000;   // gramas de D + T
-    $("#oReac").textContent = `10${String(+$("#fReac").value).replace(".5", ",5")} reações`;
+    $("#oReac").textContent = `${cient(N, 2)} reações`;
     $("#fEnergia").innerHTML = `
       <div class="kpi"><span>Combustível consumido (D + T)</span><b>${cient(massa, 3)} g</b></div>
       <div class="kpi lar"><span>Energia liberada</span><b>${cient(e.J)} J</b><small>${cient(e.kWh)} kWh de calor</small></div>
@@ -187,7 +193,7 @@ function simFusao(area, usar, ctx){
     // legenda
     g.font = "700 11px Inter,system-ui"; g.textAlign = "left"; g.textBaseline = "alphabetic";
     [["#38d5f0", "D deutério"], ["#b79cff", "T trítio"], ["#fb923c", "⁴He"], ["#e2e8f0", "n nêutron"]].forEach(([c, t], i) => { const col = w < 400 ? i % 2 : i, lin = w < 400 ? 1 - Math.floor(i / 2) : 0, x = 10 + col * 96, y = h - 16 - lin * 16; g.fillStyle = c; g.fillRect(x, y, 10, 10); g.fillStyle = "#bcd3ea"; g.fillText(t, x + 14, y + 9); });
-  });
+  }, cv);
   botaoPausa($("#fPausa"), l);
   $("#fOuvir").onclick = () => ler(`Plasma a ${num(st.Tm)} milhões de kelvins. Reatividade ${cient(st.r.sv)} metros cúbicos por segundo. ${st.r.ignicao ? "Condição de ignição atingida." : "Abaixo da ignição."} Na animação, núcleos de deutério e trítio colidem; quando se fundem, saem um núcleo de hélio-4 e um nêutron rápido.`);
   return { parar(){ l.parar(); ro.disconnect(); v3.parar(); }, texto: calcular };
@@ -336,7 +342,7 @@ function simFissao(area, usar, ctx){
     }
     g.fillStyle = "#eef6ff"; g.font = "800 12px Inter,system-ui"; g.textAlign = "left";
     g.textAlign = "right"; g.fillText(`Geração ${geracao} · k = ${num(k, 2)}`, w - 10, 20);
-  });
+  }, cv);
   botaoPausa($("#xPausa"), l);
   $("#xReinicia").onclick = reiniciar;
   $("#xOuvir").onclick = () => ler(`Fator de multiplicação ${num(k, 3)}. ${$("#xRegime").textContent} Na animação, núcleos de urânio em verde se dividem em dois fragmentos laranja e liberam nêutrons; as barras cinzas descem conforme a inserção.`);
@@ -364,7 +370,7 @@ function simRadio(area, usar, ctx){
         <p class="dica" id="rUso"></p>
       </div>
       <div>
-        <div class="tela"><span class="rot-canto">100 núcleos: cada um decai ao acaso</span><canvas id="cvNuc" aria-hidden="true"></canvas></div>
+        <div class="tela"><span class="rot-canto">100 núcleos: cada um decai ao acaso</span><canvas id="cvNuc" role="img"></canvas></div>
       </div>
     </div>
     <div class="kpis" id="rRes" aria-live="polite"></div>
@@ -450,6 +456,7 @@ function simRadio(area, usar, ctx){
     });
     g.fillStyle = "#eef6ff"; g.font = "800 12px Inter,system-ui"; g.textAlign = "left";
     g.fillText(`🟠 ${vivos} ainda radioativos · ⚪ ${100 - vivos} já decaíram`, 8, h - 6);
+    cvN.setAttribute("aria-label", `Amostra de 100 núcleos sorteados: ${vivos} ainda radioativos e ${100 - vivos} já decaíram. A conta com 1 milhão de núcleos prevê ${num(Math.pow(0.5, tMV) * 100, 1)}%.`);
   }
   $$("#rIso,#rMeia,#rT").forEach(i => i.addEventListener("input", () => { calcular(); usar(); }));
   $("#rIso").addEventListener("change", () => { calcular(); usar(); });
@@ -552,9 +559,16 @@ function simUsina(area, usar, ctx){
 
   const PRE = { angra1: [640, 33, 720], angra2: [1350, 35, 720], dia: [1000, 33, 24] };
   $$("[data-pre]").forEach(b => b.onclick = () => { const [p, ef, hh] = PRE[b.dataset.pre]; $("#uP").value = p; $("#uEf").value = ef; $("#uH").value = hh; calcular(); usar(); });
-  function val(id, min, max){ const v = parseFloat(String($(id).value).replace(",", ".")); return Math.min(max, Math.max(min, isFinite(v) ? v : min)); }
+  // valor fora da faixa: a conta usa o limite e a página diz qual número usou (o texto nunca contradiz o campo em silêncio)
+  let ajustes = [];
+  function val(id, min, max, nome, un){
+    const v = parseFloat(String($(id).value).replace(",", ".")), u = Math.min(max, Math.max(min, isFinite(v) ? v : min));
+    if (u !== v) ajustes.push(`${nome}: ${isFinite(v) ? `${num(v)} ${un} está fora da faixa (${num(min)} a ${num(max)})` : "campo vazio"}; a conta usou ${num(u)} ${un}`);
+    return u;
+  }
   function calcular(){
-    const P = val("#uP", 100, 3000), ef = val("#uEf", 20, 50) / 100, hh = val("#uH", 1, 8760), perd = val("#uPerd", 0, 30) / 100, casa = val("#uCasa", 50, 1000), pes = val("#uPes", 20, 500);
+    ajustes = [];
+    const P = val("#uP", 100, 3000, "Potência", "MW"), ef = val("#uEf", 20, 50, "Eficiência", "%") / 100, hh = val("#uH", 1, 8760, "Tempo", "h"), perd = val("#uPerd", 0, 30, "Perdas", "%") / 100, casa = val("#uCasa", 50, 1000, "Consumo por residência", "kWh"), pes = val("#uPes", 20, 500, "Consumo por pessoa", "kWh");
     const r = F.usina({ potenciaMW: P, eficiencia: ef, horas: hh, perdas: perd, consumoCasa: casa, consumoPessoa: pes });
     const termJ = r.termica * 1e6 * hh * 3600;
     $("#uRes").innerHTML = `
@@ -563,10 +577,11 @@ function simUsina(area, usar, ctx){
       <div class="kpi cian"><span>Entregue à distribuição</span><b>${num(r.distribuida)} kWh</b><small>perdas: ${num(r.perdasKWh)} kWh</small></div>
       <div class="kpi ok"><span>Residências atendidas</span><b>${num(r.casas)}</b><small>no período de ${num(hh)} h</small></div>
       <div class="kpi ok"><span>Pessoas atendidas</span><b>${num(r.pessoas)}</b></div>
-      <div class="kpi"><span>²³⁵U fissionado no período</span><b>${num(F.massaU235(termJ) / 1000, 1)} kg</b><small>200 MeV por fissão</small></div>`;
+      <div class="kpi"><span>²³⁵U fissionado no período</span><b>${num(F.massaU235(termJ) / 1000, 1)} kg</b><small>200 MeV por fissão</small></div>
+      ${ajustes.length ? `<p class="dica" style="grid-column:1/-1">⚠️ ${ajustes.map(esc).join(". ")}.</p>` : ""}`;
     const total = r.termica * hh * 1000;
     const parte = (v, c, t) => `<div style="flex:${Math.max(0.02, v / total)};background:${c};min-width:8px" title="${esc(t)}"></div>`;
-    $("#uFluxo").innerHTML = `<div style="display:flex;height:26px;border-radius:10px;overflow:hidden;border:1px solid var(--borda)" role="img" aria-label="${esc(`Do calor do reator, ${num(ef * 100)}% vira eletricidade; ${num((1 - ef) * 100)}% é calor rejeitado no condensador; das perdas na rede saem ${num(perd * 100)}% da eletricidade.`)}">
+    $("#uFluxo").innerHTML = `<div style="display:flex;height:26px;border-radius:10px;overflow:hidden;border:1px solid var(--borda)" role="img" aria-label="${esc(`Do calor do reator, ${num(ef * 100)}% vira eletricidade; ${num((1 - ef) * 100)}% é calor rejeitado no condensador; a rede perde ${num(perd * 100)}% da eletricidade.`)}">
       ${parte(r.distribuida, "#34d399", "Entregue às residências")}${parte(r.perdasKWh, "#fbbf24", "Perdas na transmissão")}${parte(r.calorRejeitado, "#475569", "Calor rejeitado no condensador")}</div>
       <p class="dica">🟩 entregue às residências (${num(r.distribuida / total * 100, 1)}%) · 🟨 perdas na rede (${num(r.perdasKWh / total * 100, 1)}%) · ⬛ calor rejeitado no condensador (${num(r.calorRejeitado / total * 100, 1)}%).
       ${simples() ? "A maior parte do calor não vira eletricidade: isso acontece em toda usina térmica." : "A eficiência limitada é uma consequência da Segunda Lei da Termodinâmica e vale para qualquer usina térmica (nuclear, carvão, gás)."}</p>`;

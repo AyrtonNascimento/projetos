@@ -1,0 +1,335 @@
+<!-- NÚCLEO LAB · Caderno do Professor · Etapa 2. Aberto pela aba "🎓 Professor" do editar.html (professor-aba.js). -->
+<h2>🧪 Etapa 2 · Os quatro laboratórios virtuais</h2>
+<p style="font-weight:700;color:var(--pf-mut)">Na Etapa 1 você abriu o motor físico. Agora vem a bancada: os quatro laboratórios do arquivo <code>js/laboratorios.js</code>, onde o estudante mexe nos controles e vê o resultado. A regra da bancada é simples: <b>todo resultado sai em texto</b>, todo controle tem nome e <b>toda animação pode parar</b>. Assim o mesmo laboratório serve para quem enxerga, para quem usa leitor de tela, para quem usa só o teclado e para quem se incomoda com movimento.</p>
+<nav class="pf-sum" aria-label="Partes desta etapa"></nav>
+
+<h3 id="e2-abertura">1. Para começar</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>🎯 Ao final você vai saber</b><ul>
+    <li>dizer o que cada um dos <b>4 laboratórios</b> controla e mostra;</li>
+    <li>montar um <b>controle acessível</b>: rótulo ligado ao campo e valor com unidade;</li>
+    <li>explicar por que o <b>resultado em texto</b> vem antes do gráfico e da animação;</li>
+    <li>mostrar como a animação <b>pausa</b>: pelo botão, pelo "menos movimento" e fora da tela.</li></ul></div>
+  <div class="pf-box"><b>⏱️ Tempo</b><p>Uns <b>50 minutos</b> para estudar sozinho.</p><p>Na formação, use o roteiro de <b>2 horas</b> do item 8.</p></div>
+  <div class="pf-box"><b>🧰 Você vai precisar</b><ul>
+    <li>só do navegador: os exemplos rodam aqui mesmo;</li>
+    <li>os <a href="index.html#/laboratorios" target="_blank" rel="noopener">laboratórios</a> abertos numa outra aba;</li>
+    <li>para a oficina: celulares com o leitor de tela (TalkBack no Android, VoiceOver no iPhone) e, se houver, um computador com o NVDA, que é gratuito.</li></ul></div>
+</div>
+
+<h3 id="e2-ideia">2. A ideia central: o mesmo número, por vários caminhos</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>🎚️ O controle tem nome</b><p>Cada controle deslizante tem um <b>rótulo ligado a ele</b> (o <code>for</code> do rótulo aponta para o <code>id</code> do campo) e o valor aparece ao lado, com a unidade. O leitor de tela fala "Tempo decorrido, 12 h, controle deslizante", e não só "controle deslizante, 2".</p></div>
+  <div class="pf-box"><b>📝 O texto vem primeiro</b><p>Os resultados saem em <b>cartões de texto</b> numa área que avisa o leitor de tela quando muda (<code>aria-live="polite"</code>). O gráfico, o desenho e a cena 3D repetem o mesmo número, e cada desenho tem uma descrição em palavras.</p></div>
+  <div class="pf-box"><b>⏸️ A animação obedece</b><p>A animação é <b>enfeite que ensina</b>, não a única fonte do resultado. Ela tem botão de pausa, começa parada quando a pessoa pediu "menos movimento" e não roda quando está fora da tela.</p></div>
+</div>
+<figure class="pf-fig">
+  <svg viewBox="0 0 760 250" role="img" aria-label="O caminho de um controle no laboratório: o controle com rótulo e valor com unidade vai para a conta da física; a conta vai para três saídas. Primeiro o texto, anunciado ao leitor de tela; depois o desenho, com uma descrição em palavras; por fim a animação, com botão de pausa e que respeita o menos movimento.">
+    <text x="20" y="24" font-size="14" font-weight="900" fill="#14213D">Um controle, três saídas: o texto primeiro</text>
+    <defs><marker id="n2s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#5f6b7a"/></marker></defs>
+    <g font-size="12" font-weight="800" text-anchor="middle">
+      <rect x="20" y="84" width="170" height="76" rx="10" fill="#fff" stroke="#14213D" stroke-width="2"/><text x="105" y="108" fill="#14213D">🎚️ controle</text><text x="105" y="128" font-size="11" fill="#5f6b7a">rótulo ligado (for = id)</text><text x="105" y="145" font-size="11" fill="#5f6b7a">valor com unidade</text>
+      <line x1="192" y1="122" x2="248" y2="122" stroke="#5f6b7a" stroke-width="2.5" marker-end="url(#n2s)"/>
+      <rect x="250" y="92" width="170" height="60" rx="10" fill="#e6f7f2" stroke="#00b894" stroke-width="2"/><text x="335" y="118" fill="#14213D">🧮 a conta</text><text x="335" y="137" font-size="11" fill="#5f6b7a">js/fisica.js (Etapa 1)</text>
+      <line x1="422" y1="112" x2="488" y2="66" stroke="#5f6b7a" stroke-width="2.5" marker-end="url(#n2s)"/><line x1="422" y1="122" x2="488" y2="126" stroke="#5f6b7a" stroke-width="2.5" marker-end="url(#n2s)"/><line x1="422" y1="132" x2="488" y2="186" stroke="#5f6b7a" stroke-width="2.5" marker-end="url(#n2s)"/>
+      <g class="sobe"><rect x="490" y="40" width="250" height="50" rx="10" fill="#e6f7f2" stroke="#00b894" stroke-width="2"/><text x="615" y="62" fill="#00785f">1º 📝 texto (aria-live)</text><text x="615" y="80" font-size="11" fill="#5f6b7a">o leitor de tela ouve a mudança</text></g>
+      <rect x="490" y="100" width="250" height="50" rx="10" fill="#fff" stroke="#14213D" stroke-width="2"/><text x="615" y="122" fill="#14213D">2º 📈 desenho (role="img")</text><text x="615" y="140" font-size="11" fill="#5f6b7a">com descrição em palavras</text>
+      <rect x="490" y="160" width="250" height="50" rx="10" fill="#fff8e6" stroke="#b7791f" stroke-width="2"/><text x="615" y="182" fill="#14213D">3º 🎞️ animação</text><text x="615" y="200" font-size="11" fill="#5f6b7a">pausa · menos movimento · fora da tela</text>
+    </g>
+  </svg>
+  <figcaption>Figura 1. Quem não vê a tela recebe o mesmo resultado que quem vê, só que pelo texto.</figcaption>
+</figure>
+<table class="pf-tab"><thead><tr><th>Laboratório</th><th>O estudante mexe em</th><th>O resultado em texto</th><th>Desenhos e animação</th></tr></thead><tbody>
+  <tr><td>☀️ Fusão D–T</td><td>Temperatura (10 a 800 milhões de K), densidade, tempo de confinamento e número de reações</td><td>Reatividade, potência, produto triplo e a barra da meta de Lawson (que diz a porcentagem); a energia em kWh e em residências</td><td>Plasma 2D com fusões, que pode pausar; botão 🔊 Descrever; plasma em 3D</td></tr>
+  <tr><td>💥 Fissão</td><td>Barras de controle (0 a 100%), enriquecimento (0,7 a 5%), moderador e o botão SCRAM</td><td>O fator k e o regime (subcrítico, crítico, supercrítico), com a explicação</td><td>Cadeia 2D, que pode pausar; gráfico das gerações com descrição; reator em 3D</td></tr>
+  <tr><td>☢️ Meia-vida e blindagem</td><td>O isótopo (6 reais ou um personalizado), o tempo em meias-vidas e o tipo de radiação (α, β, γ)</td><td>Núcleos restantes, atividade em Bq e λ; para cada barreira, se ela barra ou não a radiação</td><td>100 núcleos sorteados e a curva, ambos com descrição; blindagem em 3D</td></tr>
+  <tr><td>🏭 Usina</td><td>As 5 partes da usina (toque, ou Tab e Enter), a potência, a eficiência, as horas, as perdas e o consumo</td><td>O caminho da energia em cada parte; o balanço em kWh, residências, pessoas e kg de ²³⁵U</td><td>Esquema que se percorre pelo teclado; barra "para onde vai a energia" com descrição; passeio em 3D</td></tr>
+</tbody></table>
+<div class="pf-fala">Faça o teste com a turma: feche os olhos, peça a um colega que mexa nas barras de controle e escute o leitor de tela. Se você souber dizer se a reação cresce ou se apaga só pelo que ouviu, o laboratório é acessível. Se precisar abrir os olhos, falta texto.</div>
+
+<h3 id="e2-mao">3. Mão na massa</h3>
+<p>Em cada passo: <b>leia</b> o código, toque em <b>▶ Rodar</b>, <b>mude algo</b> e rode de novo. As funções são as de <code>js/laboratorios.js</code> e <code>js/fisica.js</code>, copiadas como estão; só a página em volta foi simplificada.</p>
+
+<div class="pf-passo">
+  <h4><span>1</span>O controle acessível e o resultado em texto</h4>
+  <p>Este é o controle "Tempo decorrido" do laboratório de meia-vida, com um milhão de núcleos. O rótulo está ligado ao controle, o valor aparece num <code>&lt;output&gt;</code> com a unidade e o resultado sai numa área <code>aria-live</code>. O quadro escuro mostra o que um leitor de tela diria. Duas caixas "erro" desfazem, uma de cada vez, o que torna o controle acessível.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: um controle acessível e o resultado em texto (laboratório "Meia-vida") ---
+document.body.style.cssText = "margin:0;padding:6px 8px;font:600 12px/1.35 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+
+// 1) o controle, montado como no NÚCLEO LAB: rótulo ligado ao campo (for = id) e o valor num &lt;output&gt;
+document.body.innerHTML = `
+  &lt;div&gt;&lt;label for="rT" id="rot"&gt;&lt;span&gt;Tempo decorrido&lt;/span&gt; &lt;output id="oTd"&gt;&lt;/output&gt;&lt;/label&gt;&lt;br&gt;
+    &lt;input type="range" id="rT" min="0" max="8" step="0.1" value="2" style="width:100%"&gt;&lt;/div&gt;
+  &lt;div style="display:grid;grid-template-columns:1fr 1fr;gap:2px 8px"&gt;
+    &lt;label&gt;meia-vida &lt;select id="meia"&gt;&lt;option&gt;1&lt;/option&gt;&lt;option selected&gt;6&lt;/option&gt;&lt;option&gt;12&lt;/option&gt;&lt;option&gt;24&lt;/option&gt;&lt;/select&gt; h&lt;/label&gt;
+    &lt;label&gt;&lt;input type="checkbox" id="simp"&gt; linguagem simples&lt;/label&gt;
+    &lt;label&gt;&lt;input type="checkbox" id="semFor"&gt; tirar o "for" (erro)&lt;/label&gt;
+    &lt;label&gt;&lt;input type="checkbox" id="semVal"&gt; tirar o aria-valuetext (erro)&lt;/label&gt;
+  &lt;/div&gt;
+  &lt;div id="res" aria-live="polite" style="background:#fff;border-radius:8px;padding:4px 6px;margin-top:4px"&gt;&lt;/div&gt;
+  &lt;div id="ouve" style="background:#14213D;color:#fff;border-radius:8px;padding:4px 6px;margin-top:4px"&gt;&lt;/div&gt;`;
+const $ = s =&gt; document.querySelector(s);
+const num = (x, d = 1) =&gt; x.toLocaleString("pt-BR", { maximumFractionDigits: d });
+
+// 2) a conta, de js/fisica.js: N = N0 · (1/2)^(t/T½) e A = λN
+function decaimento(N0, meiaS, tS) {
+  const lambda = Math.LN2 / meiaS, N = N0 * Math.pow(0.5, tS / meiaS);
+  return { N, lambda, atividadeBq: lambda * N, fracao: N / N0 };
+}
+
+// 3) a cada mudança: o texto primeiro, e o valor "falado" do controle
+function calcular() {
+  const meiaH = +$("#meia").value, tMV = +$("#rT").value, tH = tMV * meiaH;
+  const e = decaimento(1e6, meiaH * 3600, tH * 3600);
+  $("#oTd").textContent = `${num(tH)} h (${num(tMV)} meias-vidas)`;
+  if ($("#semVal").checked) $("#rT").removeAttribute("aria-valuetext");
+  else $("#rT").setAttribute("aria-valuetext", $("#oTd").textContent);
+  $("#res").innerHTML = $("#simp").checked
+    ? `Sobraram &lt;b&gt;${num(e.fracao * 100)}%&lt;/b&gt; dos núcleos radioativos. A cada ${meiaH} h, sobra a metade.`
+    : `N(t) = &lt;b&gt;${Math.round(e.N).toLocaleString("pt-BR")}&lt;/b&gt; de 1.000.000 (${num(e.fracao * 100)}%) · A = λN = &lt;b&gt;${num(e.atividadeBq, 2)} Bq&lt;/b&gt;`;
+  // o que um leitor de tela diz ao chegar no controle (nome, papel, valor)
+  $("#rot").htmlFor = $("#semFor").checked ? "" : "rT";
+  const nome = $("#rT").labels.length ? $("#rT").labels[0].textContent.replace(/\s+/g, " ").trim() : "(sem nome)";
+  const valor = $("#rT").getAttribute("aria-valuetext") || $("#rT").value;
+  $("#ouve").innerHTML = `🔈 &lt;b&gt;Ao chegar:&lt;/b&gt; "${nome}, controle deslizante, ${valor}"&lt;br&gt;🔈 &lt;b&gt;Ao mexer:&lt;/b&gt; "${valor}"&lt;br&gt;🔈 &lt;b&gt;Depois:&lt;/b&gt; "${$("#res").textContent}"`;
+}
+$("#rT").addEventListener("input", calcular);           // só troca textos: pode rodar a cada passo
+document.querySelectorAll("select, input[type=checkbox]").forEach(c =&gt; c.onchange = calcular);
+calcular();
+</pre></div>
+  <p><b>👀 O que observar:</b> com tudo certo, o leitor de tela diz "Tempo decorrido 12 h (2 meias-vidas), controle deslizante, 12 h (2 meias-vidas)". Tirando o <code>for</code>, o controle fica <b>sem nome</b>: a pessoa ouve só "controle deslizante". Tirando o <code>aria-valuetext</code>, ela ouve o número cru, "2", sem saber se são horas, dias ou meias-vidas. A "linguagem simples" muda as palavras do resultado, não a conta: com meia-vida de 6 h e 2 meias-vidas, os dois modos dizem 25%.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Com meia-vida de 6 h, qual é a atividade no começo (tempo zero)? E depois de 1 meia-vida?</li>
+      <li>Troque a meia-vida para 1 h e depois para 24 h, sem mexer no tempo (2 meias-vidas). O que muda e o que fica igual?</li>
+      <li>Por que o controle desliza em <b>meias-vidas</b>, e não em horas?</li>
+      <li>Com o "for" tirado, o controle continua funcionando com o mouse. Então qual é o problema?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) 32,09 Bq no começo e 16,05 Bq depois de 1 meia-vida: a atividade cai junto com os núcleos. (2) A fração (25%) fica igual; mudam as horas (2 h ou 48 h) e a atividade (48,1 Bq ou 2,0 Bq), porque λ = ln 2 ÷ T½. (3) Porque assim o mesmo controle serve para o tecnécio (6 h) e para o carbono-14 (5.730 anos), e a curva fica igual para todos. (4) Quem usa leitor de tela não sabe para que serve o controle, e quem toca no rótulo não move o foco para o controle.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>2</span>A animação que pode parar</h4>
+  <p>Fusão e fissão têm animações 2D. As duas usam o mesmo "laço" (<code>laco</code>), que pede um quadro novo ao navegador umas 60 vezes por segundo. Ele só desenha se a animação não estiver pausada <b>e</b> estiver visível. Com "menos movimento" (a preferência do aparelho ou do painel de acessibilidade do GEPTEC), ela já começa pausada. O botão de pausa avisa o seu estado com <code>aria-pressed</code>.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: a animação que pode parar (o laço de js/laboratorios.js) ---
+document.body.style.cssText = "margin:0;padding:6px 8px;font:600 12px/1.35 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+document.body.innerHTML = `
+  &lt;div style="display:grid;grid-template-columns:1fr 1fr;gap:3px 8px"&gt;
+    &lt;label&gt;&lt;input type="checkbox" id="menos"&gt; "menos movimento" ligado&lt;/label&gt;
+    &lt;label&gt;&lt;input type="checkbox" id="fora"&gt; fingir que rolou para fora&lt;/label&gt;
+    &lt;button type="button" id="pausa"&gt;&lt;/button&gt;
+    &lt;button type="button" id="trava"&gt;travar a página 1 s&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;canvas id="cv" role="img" aria-label="Animação: nêutrons se movendo entre núcleos de urânio" style="display:block;margin-top:4px;border-radius:8px;background:#061224"&gt;&lt;/canvas&gt;
+  &lt;div id="info" aria-live="off" style="margin-top:3px"&gt;&lt;/div&gt;`;
+const $ = s =&gt; document.querySelector(s);
+const W = Math.min(330, innerWidth - 20), H = 96, cv = $("#cv");
+cv.width = W * 2; cv.height = H * 2; cv.style.width = W + "px"; cv.style.height = H + "px";
+const g = cv.getContext("2d"); g.scale(2, 2);
+
+// === de js/laboratorios.js, como está no NÚCLEO LAB ===
+const semMovimento = () =&gt; $("#menos").checked;    // no app: a preferência do aparelho ou do painel de acessibilidade
+function laco(desenhar, el) {
+  let raf = 0, pausado = semMovimento(), t0 = performance.now(), visivel = true;
+  const passo = agora =&gt; { const dt = Math.min(0.05, (agora - t0) / 1000); t0 = agora; if (!pausado &amp;&amp; visivel) desenhar(dt); raf = requestAnimationFrame(passo); };
+  raf = requestAnimationFrame(passo);
+  const io = el &amp;&amp; "IntersectionObserver" in window ? new IntersectionObserver(es =&gt; { visivel = es[0].isIntersecting; }, { threshold: 0.01 }) : null;
+  if (io) io.observe(el);
+  return { get pausado() { return pausado; }, set pausado(v) { pausado = v; }, set visivel(v) { visivel = v; }, parar() { cancelAnimationFrame(raf); if (io) io.disconnect(); } };
+}
+function botaoPausa(bt, l, rotulo = "animação") {
+  const upd = () =&gt; { bt.setAttribute("aria-pressed", String(l.pausado)); bt.textContent = l.pausado ? `▶ Continuar ${rotulo}` : `⏸ Pausar ${rotulo}`; };
+  bt.onclick = () =&gt; { l.pausado = !l.pausado; upd(); };
+  upd();
+}
+
+// a cena: 4 nêutrons (brancos) andando entre os núcleos (laranja)
+const P = Array.from({ length: 4 }, (_, i) =&gt; ({ x: 0.2 + 0.2 * i, y: 0.5, a: 0.7 + i * 1.3 }));
+let quadros = 0, maiorDt = 0, tempoAnimado = 0;
+function desenhar(dt) {
+  quadros++; tempoAnimado += dt; maiorDt = Math.max(maiorDt, dt);
+  g.clearRect(0, 0, W, H);
+  for (let i = 0; i &lt; 7; i++) for (let j = 0; j &lt; 2; j++) { g.beginPath(); g.arc(24 + i * 47, 28 + j * 40, 9, 0, 7); g.fillStyle = "#fb923c"; g.fill(); }
+  for (const p of P) {
+    p.x += Math.cos(p.a) * 0.4 * dt; p.y += Math.sin(p.a) * 0.4 * dt * (W / H);
+    if (p.x &lt; 0.02 || p.x &gt; 0.98) p.a = Math.PI - p.a;
+    if (p.y &lt; 0.05 || p.y &gt; 0.95) p.a = -p.a;
+    p.x = Math.min(0.98, Math.max(0.02, p.x)); p.y = Math.min(0.95, Math.max(0.05, p.y));
+    g.beginPath(); g.arc(p.x * W, p.y * H, 4, 0, 7); g.fillStyle = "#e2e8f0"; g.fill();
+  }
+}
+let l = laco(desenhar, cv);
+botaoPausa($("#pausa"), l, "");
+$("#menos").onchange = () =&gt; { l.parar(); l = laco(desenhar, cv); botaoPausa($("#pausa"), l, ""); };   // como recarregar a página
+$("#fora").onchange = e =&gt; { l.visivel = !e.target.checked; };
+$("#trava").onclick = () =&gt; { const t = performance.now(); while (performance.now() - t &lt; 1000); };       // uma travada de verdade
+
+// o painel de números (atualizado 4 vezes por segundo, fora do laço)
+const t0 = performance.now();
+setInterval(() =&gt; {
+  const real = (performance.now() - t0) / 1000;
+  $("#info").innerHTML = `quadros desenhados: &lt;b&gt;${quadros}&lt;/b&gt; · tempo animado: &lt;b&gt;${tempoAnimado.toFixed(1).replace(".", ",")} s&lt;/b&gt; de ${real.toFixed(1).replace(".", ",")} s&lt;br&gt;maior passo (dt): &lt;b&gt;${maiorDt.toFixed(3).replace(".", ",")} s&lt;/b&gt; · botão: aria-pressed="${$("#pausa").getAttribute("aria-pressed")}"`;
+}, 250);
+</pre></div>
+  <p><b>👀 O que observar:</b> pausando, os quadros desenhados param de subir, mas o tempo real continua. Com "menos movimento" ligado, o laço recomeça parado e o botão mostra "▶ Continuar". Fingindo que rolou para fora, a animação para, como no app quando a pessoa rola a página. Ao "travar a página 1 s", o maior passo fica em <b>0,050 s</b>: o laço nunca anda mais que 0,05 s de uma vez, por isso os nêutrons não "pulam" depois de uma travada.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Por que a animação pausada não muda nenhum número do laboratório?</li>
+      <li>Para que serve o limite de 0,05 s no passo?</li>
+      <li>O que o leitor de tela anuncia quando você toca no botão de pausa?</li>
+      <li>Por que vale a pena parar a animação quando ela sai da tela?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Porque os números vêm da conta (Etapa 1), não da animação: ela só ilustra. (2) Depois de uma travada ou de voltar a uma aba escondida, o passo seria enorme e as partículas atravessariam as paredes; com o limite, a animação só fica um pouco mais lenta naquele instante. (3) O nome do botão e se ele está pressionado: "Continuar, botão de alternância, pressionado". (4) Para não gastar bateria nem processador do celular com algo que ninguém vê.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>3</span>A usina: o balanço em texto, e a barra com descrição</h4>
+  <p>No balanço de energia da usina, os números entram por campos, e os botões "Angra 1", "Angra 2" e "1.000 MW por 24 h" preenchem os campos de uma vez. O resultado sai em texto. A barra colorida (verde: chega às casas; amarelo: perdas na rede; cinza: calor rejeitado) tem uma descrição em palavras, que o quadro escuro mostra. Um número fora da faixa não é usado em silêncio: a página diz qual número a conta usou.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: o balanço da usina, com o resultado em texto primeiro ---
+document.body.style.cssText = "margin:0;padding:6px 8px;font:600 12px/1.35 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+document.body.innerHTML = `
+  &lt;div style="display:grid;grid-template-columns:1fr 1fr;gap:2px 8px"&gt;
+    &lt;label&gt;Potência (MW) &lt;input id="uP" type="number" value="1350" style="width:60px"&gt;&lt;/label&gt;
+    &lt;label&gt;Eficiência (%) &lt;input id="uEf" type="number" value="33" style="width:44px"&gt;&lt;/label&gt;
+    &lt;label&gt;Horas &lt;input id="uH" type="number" value="720" style="width:52px"&gt;&lt;/label&gt;
+    &lt;label&gt;Perdas (%) &lt;input id="uPerd" type="number" value="7" style="width:40px"&gt;&lt;/label&gt;
+  &lt;/div&gt;
+  &lt;div&gt;&lt;button type="button" data-pre="640,33,720"&gt;Angra 1&lt;/button&gt; &lt;button type="button" data-pre="1350,35,720"&gt;Angra 2&lt;/button&gt; &lt;button type="button" data-pre="1000,33,24"&gt;1.000 MW por 24 h&lt;/button&gt;&lt;/div&gt;
+  &lt;div id="res" aria-live="polite" style="background:#fff;border-radius:8px;padding:4px 6px;margin-top:4px"&gt;&lt;/div&gt;
+  &lt;div id="barra" style="display:flex;height:16px;border-radius:6px;overflow:hidden;margin-top:4px"&gt;&lt;/div&gt;
+  &lt;div id="ouve" style="background:#14213D;color:#fff;border-radius:8px;padding:4px 6px;margin-top:4px"&gt;&lt;/div&gt;`;
+const $ = s =&gt; document.querySelector(s);
+const num = (x, d = 0) =&gt; x.toLocaleString("pt-BR", { maximumFractionDigits: d });
+
+// === de js/fisica.js ===
+const MEV_J = 1.602176634e-13;
+function usina({ potenciaMW, eficiencia, horas, perdas, consumoCasa }) {
+  const energia = potenciaMW * 1000 * horas;                     // kWh
+  const termica = potenciaMW / eficiencia;                       // MW térmicos
+  const calorRejeitado = (termica - potenciaMW) * 1000 * horas;
+  const perdasKWh = energia * perdas, distribuida = energia - perdasKWh;
+  return { energia, termica, calorRejeitado, perdasKWh, distribuida, casas: Math.floor(distribuida / (consumoCasa * horas / 720)) };
+}
+const massaU235 = J =&gt; J / (200 * MEV_J) / 6.02214076e23 * 235;   // gramas: 200 MeV por fissão
+
+// === de js/laboratorios.js: fora da faixa, a conta usa o limite e diz isso ===
+let ajustes = [];
+function val(id, min, max, nome, un) {
+  const v = parseFloat(String($(id).value).replace(",", ".")), u = Math.min(max, Math.max(min, isFinite(v) ? v : min));
+  if (u !== v) ajustes.push(`${nome}: ${isFinite(v) ? `${num(v)} ${un} está fora da faixa (${num(min)} a ${num(max)})` : "campo vazio"}; a conta usou ${num(u)} ${un}`);
+  return u;
+}
+function calcular() {
+  ajustes = [];
+  const P = val("#uP", 100, 3000, "Potência", "MW"), ef = val("#uEf", 20, 50, "Eficiência", "%") / 100, hh = val("#uH", 1, 8760, "Horas", "h"), perd = val("#uPerd", 0, 30, "Perdas", "%") / 100;
+  const r = usina({ potenciaMW: P, eficiencia: ef, horas: hh, perdas: perd, consumoCasa: 160 });
+  const kg = massaU235(r.termica * 1e6 * hh * 3600) / 1000, total = r.termica * hh * 1000;
+  $("#res").innerHTML = `Reator: &lt;b&gt;${num(r.termica)} MW&lt;/b&gt; de calor · gera &lt;b&gt;${num(r.energia / 1e6, 1)} GWh&lt;/b&gt; · chegam às casas &lt;b&gt;${num(r.distribuida / 1e6, 1)} GWh&lt;/b&gt;&lt;br&gt;
+    = &lt;b&gt;${num(r.casas)}&lt;/b&gt; residências de 160 kWh/mês · ²³⁵U fissionado: &lt;b&gt;${num(kg, 1)} kg&lt;/b&gt;
+    ${ajustes.length ? `&lt;br&gt;&lt;span style="color:#b45309"&gt;⚠️ ${ajustes.join(". ")}.&lt;/span&gt;` : ""}`;
+  const parte = (v, c) =&gt; `&lt;div style="flex:${v / total};background:${c}"&gt;&lt;/div&gt;`;
+  const rotulo = `Do calor do reator, ${num(ef * 100)}% vira eletricidade; ${num((1 - ef) * 100)}% é calor rejeitado no condensador; a rede perde ${num(perd * 100)}% da eletricidade.`;
+  $("#barra").innerHTML = parte(r.distribuida, "#34d399") + parte(r.perdasKWh, "#fbbf24") + parte(r.calorRejeitado, "#475569");
+  $("#barra").setAttribute("role", "img"); $("#barra").setAttribute("aria-label", rotulo);
+  $("#ouve").innerHTML = `🔈 &lt;b&gt;A barra, para o leitor de tela:&lt;/b&gt; "${rotulo}"`;
+}
+document.querySelectorAll("input").forEach(i =&gt; i.onchange = calcular);    // calcula ao sair do campo ou dar Enter
+document.querySelectorAll("[data-pre]").forEach(b =&gt; b.onclick = () =&gt; { const [p, ef, h] = b.dataset.pre.split(","); $("#uP").value = p; $("#uEf").value = ef; $("#uH").value = h; calcular(); });
+calcular();
+</pre></div>
+  <p><b>👀 O que observar:</b> com 1.350 MW, 33% e 720 h, o reator produz <b>4.091 MW de calor</b> para gerar 972 GWh. Chegam às casas 904 GWh, o bastante para <b>5.649.750 residências</b>, e são fissionados <b>129,1 kg de ²³⁵U</b>. A barra mostra que só uns 31% do calor viram eletricidade entregue; uns 67% vão embora no condensador. Digite 5000 na potência: a página avisa que usou 3.000 MW.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Compare "Angra 2" (35%) com 1.350 MW e 33%. A eletricidade muda? E o urânio?</li>
+      <li>Com "1.000 MW por 24 h", o número de residências é de 4.185.000. Por que tantas, se são só 24 h?</li>
+      <li>Por que dois terços do calor vão embora, se a usina é moderna?</li>
+      <li>Por que é melhor a página avisar "a conta usou 3.000 MW" do que trocar o número do campo sozinha?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) A eletricidade é a mesma (972 GWh), porque a potência elétrica é a mesma. Com eficiência maior, o reator precisa de menos calor (3.857 MW) e fissiona menos urânio (121,8 kg). (2) Porque o consumo também é contado em 24 h: são as casas atendidas <b>naquele período</b>. Por isso o número de casas não depende das horas, só da potência. (3) É a Segunda Lei da Termodinâmica: toda usina térmica (nuclear, carvão, gás) rejeita parte do calor. (4) Trocar o campo enquanto a pessoa digita atrapalha (ao digitar "1" de "1350", o campo viraria 100); avisar mantém o controle com ela.</p>
+  </details>
+</div>
+<div class="pf-ideia"><b>💡 Quatro melhorias que esta etapa trouxe para o próprio NÚCLEO LAB.</b> Ao escrever os exemplos, quatro falhas apareceram e foram corrigidas no laboratório: (1) os controles deslizantes agora dizem ao leitor de tela o valor com a unidade (aria-valuetext), por exemplo "1 × 10²¹ reações" em vez de "21"; (2) o controle "Número de reações" da fusão mostrava "1021 reações" e agora mostra "1 × 10²¹ reações"; (3) as animações de fusão e fissão agora param mesmo quando saem da tela, como o comentário do código prometia; (4) a usina agora avisa quando um número digitado está fora da faixa. E a amostra dos 100 núcleos da meia-vida ganhou uma descrição em palavras.</div>
+
+<h3 id="e2-plataforma">4. Onde isso está no NÚCLEO LAB</h3>
+<table class="pf-tab"><thead><tr><th>No código</th><th>Papel (comparação)</th><th>O que você viu aqui que está lá</th></tr></thead><tbody>
+  <tr><td><code>montar</code>, em <code>js/laboratorios.js</code></td><td>A porta do laboratório</td><td>O menu dos 4 laboratórios (com <code>aria-current</code> no atual), o aviso quando o administrador desliga um deles e o valor falado dos controles (Passo 1).</td></tr>
+  <tr><td><code>laco</code> e <code>botaoPausa</code></td><td>O interruptor da animação</td><td>A pausa, o "menos movimento", a parada fora da tela e o limite de 0,05 s (Passo 2).</td></tr>
+  <tr><td><code>simFusao</code>, <code>simFissao</code>, <code>simRadio</code>, <code>simUsina</code></td><td>As quatro bancadas</td><td>Os controles, os cartões de resultado, os desenhos com descrição e o aviso de faixa da usina (Passos 1 e 3).</td></tr>
+  <tr><td><code>registrarUso</code></td><td>O caderno de presença</td><td>Na primeira vez que o estudante mexe em cada laboratório, o servidor registra o uso, que conta para os desafios e conquistas (Etapa 7).</td></tr>
+  <tr><td><code>js/util.js</code></td><td>A caixa de ferramentas</td><td><code>simples()</code> (linguagem simples), <code>semMovimento()</code>, <code>ler()</code> (o botão 🔊) e <code>legendaSom()</code>, que escreve na tela os sons: "[alarme: SCRAM, barras inseridas]".</td></tr>
+</tbody></table>
+<p>Para comparar com o seu: <a href="index.html#/laboratorios/fusao" target="_blank" rel="noopener">Fusão ↗</a> · <a href="index.html#/laboratorios/fissao" target="_blank" rel="noopener">Fissão ↗</a> · <a href="index.html#/laboratorios/radioatividade" target="_blank" rel="noopener">Meia-vida e blindagem ↗</a> · <a href="index.html#/laboratorios/usina" target="_blank" rel="noopener">Usina ↗</a></p>
+
+<h3 id="e2-erros">5. Deu errado? Os tropeços mais comuns</h3>
+<table class="pf-tab"><thead><tr><th>O que aparece</th><th>Causa provável</th><th>Como resolver</th></tr></thead><tbody>
+  <tr><td>O leitor de tela diz só "controle deslizante"</td><td>O rótulo não está ligado ao controle.</td><td>Ponha no rótulo um <code>for</code> igual ao <code>id</code> do controle.</td></tr>
+  <tr><td>O leitor de tela diz "21" e ninguém entende</td><td>Falta o valor com a unidade.</td><td>Use <code>aria-valuetext</code> com o mesmo texto do valor mostrado.</td></tr>
+  <tr><td>O leitor de tela fala sem parar enquanto o controle desliza</td><td>Cada passo muda a área <code>aria-live</code>.</td><td>Use as setas do teclado, um passo por vez; o leitor anuncia o último valor.</td></tr>
+  <tr><td>"A animação não mexe"</td><td>O aparelho está com "reduzir movimento" ou o painel de acessibilidade com "menos movimento".</td><td>É de propósito: toque em "▶ Continuar". Os números já estão nos cartões.</td></tr>
+  <tr><td>"O laboratório não aparece"</td><td>O administrador desligou esse laboratório no painel.</td><td>A página avisa; escolha outro ou peça para religar.</td></tr>
+  <tr><td>O resultado da usina não bate com o campo</td><td>O número digitado está fora da faixa.</td><td>Leia o aviso ⚠️: ele diz o número que a conta usou.</td></tr>
+</tbody></table>
+
+<h3 id="e2-teste">6. Teste rápido</h3>
+<div class="pf-quiz"><p class="pf-q">1. Para que serve o <code>for</code> de um rótulo?</p>
+  <ol class="pf-ops"><li>Para deixar o texto em negrito.</li><li data-certa>Para ligar o rótulo ao controle: o leitor de tela fala o nome e o toque no rótulo leva ao controle.</li><li>Para repetir o controle.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>O <code>for</code> aponta para o <code>id</code> do controle. Sem ele, o controle fica sem nome.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">2. Por que o resultado sai em texto, e não só no gráfico?</p>
+  <ol class="pf-ops"><li>Porque o gráfico é bonito demais.</li><li data-certa>Porque o texto chega a todos, inclusive a quem usa leitor de tela, e os desenhos repetem o mesmo número.</li><li>Porque o celular não desenha gráficos.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>O texto é a fonte; o desenho e a animação repetem o resultado, cada um com uma descrição em palavras.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">3. A pessoa ligou "menos movimento". O que acontece no laboratório de fissão?</p>
+  <ol class="pf-ops"><li>O laboratório fica desligado.</li><li data-certa>A animação começa pausada, e o fator k e o regime continuam aparecendo nos cartões.</li><li>Os números param de mudar.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>Só a animação para; a conta e o texto continuam iguais.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">4. Na usina, por que o número de residências não muda quando se trocam 720 h por 24 h com a mesma potência?</p>
+  <ol class="pf-ops"><li>Porque o programa tem um erro.</li><li>Porque a usina desliga.</li><li data-certa>Porque a energia e o consumo das casas são contados no mesmo período.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>Menos horas é menos energia, mas também menos consumo: as casas atendidas dependem da potência.</p></details></div>
+
+<h3 id="e2-check">7. Eu consigo…</h3>
+<p>Marque o que você já domina. Fica salvo neste aparelho e aparece na barrinha do mapa.</p>
+<ul class="pf-check" data-id="nuc-e2">
+  <li>Dizer o que cada um dos 4 laboratórios controla e mostra.</li>
+  <li>Montar um controle com rótulo ligado e valor com unidade.</li>
+  <li>Explicar o que é uma área <code>aria-live</code> e por que o resultado vai nela.</li>
+  <li>Dizer as três situações em que a animação para.</li>
+  <li>Usar um laboratório inteiro só com o teclado.</li>
+  <li>Ouvir um laboratório com o leitor de tela do celular e dizer o resultado.</li>
+  <li>Conduzir com uma turma a oficina "Laboratório para todos" (item 8).</li>
+</ul>
+
+<h3 id="e2-formacao">8. Leve para a sua formação</h3>
+<p><b>Oficina "Laboratório para todos"</b>, para professores da educação básica e licenciandos. Não exige saber programar.</p>
+<table class="pf-tab"><thead><tr><th>Tempo</th><th>Momento</th><th>O que os cursistas fazem</th></tr></thead><tbody>
+  <tr><td>0–20 min</td><td>O laboratório de olhos fechados</td><td>Em duplas, um mexe nas barras de controle da fissão e o outro, de olhos fechados, ouve o leitor de tela do celular e diz se a reação cresce ou se apaga.</td></tr>
+  <tr><td>20–45 min</td><td>Quatro jeitos de usar</td><td>Cada grupo usa um laboratório de um jeito: só o teclado (Tab, setas, Enter), só o leitor de tela, com "menos movimento" ou com "linguagem simples". Anotam o que funcionou e o que faltou.</td></tr>
+  <tr><td>45–70 min</td><td>Ler o código</td><td>Em duplas, rodam o Passo 1 e o Passo 2 e desfazem cada cuidado de acessibilidade para ver o que quebra.</td></tr>
+  <tr><td>70–100 min</td><td>Auditoria</td><td>Com uma lista curta (o controle tem nome? o valor tem unidade? o resultado está em texto? a animação para?), cada grupo audita um material digital que usa nas aulas.</td></tr>
+  <tr><td>100–120 min</td><td>Plano</td><td>Cada grupo planeja uma aula com um dos laboratórios para uma turma com um estudante cego ou com baixa visão, e apresenta em 3 minutos.</td></tr>
+</tbody></table>
+<div class="pf-2">
+  <div class="pf-box"><b>🧭 Mediação</b><ul>
+    <li>Comece pela experiência (ouvir de olhos fechados), não pela regra técnica.</li>
+    <li>Mostre que acessibilidade ajuda todo mundo: o texto também serve a quem está num celular sem som ou numa sala com sol na tela.</li>
+    <li>Peça sempre a unidade: "21" não é resultado, "10²¹ reações" é.</li></ul></div>
+  <div class="pf-box"><b>♿ Inclusão</b><ul>
+    <li>Se houver cursistas com deficiência, convide-os a conduzir a auditoria, se quiserem: a experiência deles vale mais que a lista.</li>
+    <li>O professor vê na turma só os ajustes de acessibilidade que cada estudante ligou, nunca o tipo de deficiência.</li>
+    <li>Os sons ganham legenda na tela ("[alarme: SCRAM, barras inseridas]") para quem é surdo ou está sem som.</li></ul></div>
+</div>
+<div class="pf-box"><b>📊 Como avaliar</b><p>Peça a auditoria do Momento 4, com um problema encontrado e a correção proposta, e o plano de aula do Momento 5. Bom critério: o plano diz como o estudante cego vai saber o resultado, sem depender de alguém descrever a tela?</p></div>
+<div class="pf-alerta"><b>Respeito e privacidade.</b> Na atividade de olhos fechados, ninguém "finge ser cego": o objetivo é testar o laboratório, não simular uma deficiência. Não pergunte nem registre a deficiência de ninguém; quem quiser contar, conta.</div>
+
+<h3 id="e2-glossario">9. Glossário</h3>
+<dl class="pf-glos">
+  <dt>Leitor de tela</dt><dd>Programa que lê em voz alta o que está na tela: TalkBack (Android), VoiceOver (iPhone), NVDA (computador, gratuito).</dd>
+  <dt>Rótulo (label)</dt><dd>O texto que dá nome a um controle; o <code>for</code> liga o rótulo ao <code>id</code> do controle.</dd>
+  <dt>aria-valuetext</dt><dd>O valor de um controle dito em palavras, com a unidade, para o leitor de tela.</dd>
+  <dt>aria-live</dt><dd>Marca uma área da página cujas mudanças o leitor de tela anuncia sozinho; "polite" espera a pessoa terminar o que está ouvindo.</dd>
+  <dt>role="img" e aria-label</dt><dd>Dizem que um desenho é uma imagem e dão a ela uma descrição em palavras.</dd>
+  <dt>aria-pressed</dt><dd>Diz se um botão de ligar e desligar está ligado; o leitor de tela fala "pressionado".</dd>
+  <dt>Menos movimento</dt><dd>Preferência do aparelho ou do painel de acessibilidade para reduzir animações; no NÚCLEO LAB, as animações começam pausadas.</dd>
+  <dt>Laço de animação</dt><dd>A função que redesenha a animação a cada quadro, umas 60 vezes por segundo.</dd>
+  <dt>Linguagem simples</dt><dd>Modo do NÚCLEO LAB que troca os textos técnicos por frases curtas e diretas, sem mudar a conta.</dd>
+</dl>
+<p style="color:var(--pf-mut);font-weight:700;margin-top:14px">Próxima etapa (em breve): <b>Etapa 3 · 🎨 O palco 3D: átomo, núcleo e reações</b>, sobre as 7 cenas, as partículas, os brilhos e os rótulos no Three.js.</p>
