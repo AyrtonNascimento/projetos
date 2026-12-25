@@ -1,0 +1,363 @@
+<!-- GeoMol Quest · Caderno do Professor · Etapa 4. Aberto pela aba "🎓 Professor" do editar.html (professor-aba.js). -->
+<h2>🧩 Etapa 4 · O construtor de moléculas</h2>
+<p style="font-weight:700;color:var(--pf-mut)">Como o construtor do GeoMol transforma toques na tabela periódica numa estrutura que se confere sozinha: o pequeno objeto de dados que ele guarda, a molécula 3D montada a partir dele, a "chave" que reconhece as moléculas conhecidas e a regra que confere os desafios e dá os pontos.</p>
+<nav class="pf-sum" aria-label="Partes desta etapa"></nav>
+
+<h3 id="e4-abertura">1. Para começar</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>🎯 Ao final você vai saber</b><ul>
+    <li>descrever a <b>estrutura</b> que o construtor guarda e como cada toque a muda;</li>
+    <li>explicar como o construtor põe os átomos no 3D, com a <b>direção ideal</b> e o <b>comprimento</b> de cada ligação;</li>
+    <li>explicar como ele <b>reconhece</b> uma molécula conhecida, e por que duas estruturas de Lewis dão a mesma resposta;</li>
+    <li>prever o que um <b>desafio</b> aceita e quantos pontos ele dá.</li></ul></div>
+  <div class="pf-box"><b>⏱️ Tempo</b><p>Uns <b>50 minutos</b> para estudar sozinho.</p><p>Na formação, use o roteiro de <b>2 horas</b> do item 8.</p></div>
+  <div class="pf-box"><b>🧰 Você vai precisar</b><ul>
+    <li>ter feito as Etapas 1 a 3;</li>
+    <li>o <a href="index.html#/construtor" target="_blank" rel="noopener">construtor</a> aberto numa outra aba, para comparar;</li>
+    <li>para a oficina: cartões de papel com símbolos de elementos, de ligações e de pares isolados.</li></ul></div>
+</div>
+<div class="pf-alerta"><b>Nada de novo na química.</b> O construtor usa as contas que você já viu: a classificação AXE (Etapa 1), as cargas formais e os avisos (Etapa 2) e o visor 3D (Etapa 3). O que esta etapa mostra é a "cola" entre elas: como um toque vira dado e como o dado vira resposta.</div>
+
+<h3 id="e4-ideia">2. A ideia central: um objeto pequeno, muitas respostas</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>📦 A estrutura</b><p>O construtor guarda só isto: o <b>átomo central</b>, a lista de <b>ligantes</b> (cada um com o elemento e a ordem da ligação), o número de <b>pares isolados</b> do central e, no nível superior, se há um <b>elétron sozinho</b>. Cada toque muda esse objeto, e tudo na tela é recalculado a partir dele.</p></div>
+  <div class="pf-box"><b>🔁 Recalcular tudo</b><p>Depois de cada toque, o construtor confere a estrutura de Lewis (elétrons, cargas, avisos), classifica a forma pelo AXE, monta a molécula 3D na geometria ideal e procura a espécie entre as conhecidas. Não há uma "resposta guardada": ela sai das contas, na hora.</p></div>
+  <div class="pf-box"><b>🎯 Desafios</b><p>No modo desafio, a pergunta é uma forma (por exemplo, "angular") e, às vezes, um número de pares isolados. O construtor aceita qualquer estrutura sem erros que tenha essa forma. Vale 100 pontos; cada tentativa errada tira 25 e a dica tira 10, com mínimo de 40.</p></div>
+</div>
+<figure class="pf-fig">
+  <svg viewBox="0 0 760 250" role="img" aria-label="Fluxo do construtor. Um toque na tabela periódica muda a estrutura, um objeto com o átomo central, os ligantes e os pares isolados. Da estrutura saem quatro respostas: a análise de Lewis com cargas e avisos, a forma pelo AXE, a molécula 3D com as direções ideais e o reconhecimento da molécula conhecida. No modo desafio, a forma é comparada com a pedida.">
+    <text x="20" y="24" font-size="14" font-weight="900" fill="#14213D">Um toque muda a estrutura; a estrutura gera todas as respostas</text>
+    <defs><marker id="e4s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#5f6b7a"/></marker></defs>
+    <g font-size="12" font-weight="800" text-anchor="middle">
+      <rect x="20" y="95" width="110" height="56" rx="10" fill="#e8f3ee" stroke="#0b6b4f" stroke-width="2"/><text x="75" y="118" fill="#0b6b4f">👆 toque</text><text x="75" y="136" fill="#14213D">tabela, +, −</text>
+      <line x1="132" y1="123" x2="178" y2="123" stroke="#5f6b7a" stroke-width="2.5" marker-end="url(#e4s)"/>
+      <rect x="180" y="80" width="170" height="86" rx="10" fill="#fff" stroke="#14213D" stroke-width="2"/><text x="265" y="102" fill="#14213D">📦 estrutura</text>
+      <text x="265" y="122" font-size="11" fill="#5f6b7a">central: "S"</text><text x="265" y="138" font-size="11" fill="#5f6b7a">ligantes: O=, O–</text><text x="265" y="154" font-size="11" fill="#5f6b7a">pares: 1</text>
+      <g stroke="#5f6b7a" stroke-width="2.5"><line x1="352" y1="110" x2="418" y2="56" marker-end="url(#e4s)"/><line x1="352" y1="118" x2="418" y2="102" marker-end="url(#e4s)"/><line x1="352" y1="128" x2="418" y2="148" marker-end="url(#e4s)"/><line x1="352" y1="138" x2="418" y2="194" marker-end="url(#e4s)"/></g>
+      <rect x="420" y="38" width="210" height="34" rx="8" fill="#fff8e6" stroke="#b7791f"/><text x="525" y="60" fill="#14213D">⚛️ Lewis: cargas e avisos</text>
+      <rect x="420" y="85" width="210" height="34" rx="8" fill="#fff8e6" stroke="#b7791f"/><text x="525" y="107" fill="#14213D">📐 AX₂E → angular</text>
+      <rect x="420" y="131" width="210" height="34" rx="8" fill="#fff8e6" stroke="#b7791f"/><text x="525" y="153" fill="#14213D">🎨 molécula 3D ideal</text>
+      <rect x="420" y="177" width="210" height="34" rx="8" fill="#fff8e6" stroke="#b7791f"/><text x="525" y="199" fill="#14213D">🎉 "Você montou SO₂!"</text>
+      <g class="sobe"><line x1="632" y1="102" x2="672" y2="102" stroke="#5f6b7a" stroke-width="2.5" marker-end="url(#e4s)"/><rect x="674" y="82" width="74" height="40" rx="8" fill="#e8f3ee" stroke="#0b6b4f"/><text x="711" y="100" fill="#0b6b4f" font-size="11">🎯 desafio</text><text x="711" y="114" fill="#0b6b4f" font-size="11">confere</text></g>
+    </g>
+  </svg>
+  <figcaption>Figura 1. As quatro respostas são recalculadas a cada toque. A forma (AXE) é a que o modo desafio compara com a pedida.</figcaption>
+</figure>
+<div class="pf-fala">O estudante não "acerta uma resposta escondida": ele monta uma estrutura, e o próprio modelo diz o que ela é. Isso abre espaço para o erro produtivo, porque cada erro vem com um porquê.</div>
+
+<h3 id="e4-mao">3. Mão na massa</h3>
+<p>Como nas etapas anteriores: <b>leia</b>, <b>▶ Rodar</b>, <b>mude algo</b> e rode de novo.</p>
+
+<div class="pf-passo">
+  <h4><span>1</span>A estrutura é um pequeno objeto</h4>
+  <p>Este é um construtor de bolso. A variável <code>est</code> é a mesma que o construtor do GeoMol guarda. A função <code>molDeEstrutura</code>, resumida da de <code>js/construtor.js</code>, coloca cada ligante na sua <b>direção ideal</b> (as da Etapa 1) e à distância dada por <code>comprimento</code>: a soma dos raios covalentes, multiplicada por 0,87 na ligação dupla e por 0,78 na tripla. Escolha o central, a ligação, os ligantes e os pares.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: cada toque muda um pequeno objeto, e tudo o resto é recalculado a partir dele ---
+document.body.style.cssText = "margin:0;padding:8px 10px;font:600 13px/1.45 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+const ctl = document.createElement("div"), tela = document.createElement("canvas"), saida = document.createElement("div");
+tela.width = 300; tela.height = 120; tela.style.cssText = "display:block;max-width:100%;background:#14213d;border-radius:10px;margin:6px 0";
+document.body.append(ctl, tela, saida);
+const EL = {"H":{"V":1,"r":0.31,"per":1,"cor":"#f4f6fb"},"B":{"V":3,"r":0.84,"per":2,"cor":"#ffb59e"},"C":{"V":4,"r":0.76,"per":2,"cor":"#7d8796"},"N":{"V":5,"r":0.71,"per":2,"cor":"#4f7cff"},"O":{"V":6,"r":0.66,"per":2,"cor":"#ff4d4d"},"F":{"V":7,"r":0.57,"per":2,"cor":"#8ff0a4"},"P":{"V":5,"r":1.07,"per":3,"cor":"#ff9a1f"},"S":{"V":6,"r":1.05,"per":3,"cor":"#ffe14d"},"Cl":{"V":7,"r":1.02,"per":3,"cor":"#2fd35b"},"Br":{"V":7,"r":1.2,"per":4,"cor":"#b0413e"},"I":{"V":7,"r":1.39,"per":5,"cor":"#a64dff"},"Xe":{"V":8,"r":1.4,"per":5,"cor":"#3fc1d6"},"Be":{"V":2,"r":0.96,"per":2,"cor":"#9bd16b"}};   // valência, raio covalente (Å), período e cor, de js/quimica.js
+const DIRS = {"2,0":{"l":[[-1,0,0],[1,0,0]],"p":[]},"3,0":{"l":[[0,1,0],[-0.866,-0.5,0],[0.866,-0.5,0]],"p":[]},"2,1":{"l":[[-0.866,-0.5,0],[0.866,-0.5,0]],"p":[[0,1,0]]},"4,0":{"l":[[0,1,0],[0,-0.333,0.943],[-0.816,-0.333,-0.471],[0.816,-0.333,-0.471]],"p":[]},"3,1":{"l":[[0,-0.333,0.943],[-0.816,-0.333,-0.471],[0.816,-0.333,-0.471]],"p":[[0,1,0]]},"2,2":{"l":[[-0.816,-0.333,-0.471],[0.816,-0.333,-0.471]],"p":[[0,1,0],[0,-0.333,0.943]]},"5,0":{"l":[[1,0,0],[-0.5,0,0.866],[-0.5,0,-0.866],[0,1,0],[0,-1,0]],"p":[]},"4,1":{"l":[[-0.5,0,0.866],[-0.5,0,-0.866],[0,1,0],[0,-1,0]],"p":[[1,0,0]]},"3,2":{"l":[[-0.5,0,-0.866],[0,1,0],[0,-1,0]],"p":[[1,0,0],[-0.5,0,0.866]]},"2,3":{"l":[[0,1,0],[0,-1,0]],"p":[[1,0,0],[-0.5,0,0.866],[-0.5,0,-0.866]]},"6,0":{"l":[[0,1,0],[0,-1,0],[1,0,0],[-1,0,0],[0,0,1],[0,0,-1]],"p":[]},"5,1":{"l":[[0,-1,0],[1,0,0],[-1,0,0],[0,0,1],[0,0,-1]],"p":[[0,1,0]]},"4,2":{"l":[[1,0,0],[-1,0,0],[0,0,1],[0,0,-1]],"p":[[0,1,0],[0,-1,0]]}};   // direcoesIdeais(n, E) de js/vsepr.js: direções dos ligantes (l) e dos pares (p)
+const FORMAS = { "2,0": "Linear", "3,0": "Trigonal plana", "2,1": "Angular", "4,0": "Tetraédrica", "3,1": "Piramidal trigonal", "2,2": "Angular",
+  "5,0": "Bipiramidal trigonal", "4,1": "Gangorra", "3,2": "Em T", "2,3": "Linear", "6,0": "Octaédrica", "5,1": "Piramidal quadrada", "4,2": "Quadrado planar" };
+
+// === a estrutura: é só isto que o construtor guarda ===
+let est = { central: "S", ligantes: [{ el: "O", ordem: 2 }, { el: "O", ordem: 1 }], E: 1 };
+let ordem = 1, aviso = "";
+
+// === comprimento (js/quimica.js): soma dos raios covalentes; ligação múltipla é mais curta ===
+const comprimento = (a, b, o) =&gt; Math.round((EL[a].r + EL[b].r) * (o &gt;= 3 ? 0.78 : o &gt;= 2 ? 0.87 : 1) * 1000) / 1000;
+// === molDeEstrutura (js/construtor.js), resumida: põe cada ligante na sua direção ideal, à distância certa ===
+function molDeEstrutura(e) {
+  const n = e.ligantes.length, chave = n + "," + e.E, d = DIRS[chave];
+  if (!d) return null;
+  return { forma: FORMAS[chave], D: n + e.E,
+    atomos: e.ligantes.map((l, i) =&gt; ({ el: l.el, ordem: l.ordem, pos: d.l[i].map(x =&gt; x * comprimento(e.central, l.el, l.ordem)) })),
+    pares: d.p };
+}
+function desenhar() {
+  const m = molDeEstrutura(est), g = tela.getContext("2d");
+  g.fillStyle = "#14213d"; g.fillRect(0, 0, 300, 120);
+  const X = p =&gt; 150 + p[0] * 26 + p[2] * 10, Y = p =&gt; 60 - p[1] * 26 + p[2] * 6;
+  if (m) {
+    m.pares.forEach(p =&gt; { g.fillStyle = "rgba(180,140,255,.6)"; g.beginPath(); g.arc(X(p), Y(p), 8, 0, 7); g.fill(); });
+    m.atomos.forEach(a =&gt; { g.strokeStyle = "#9aa6c2"; g.lineWidth = a.ordem &gt; 1 ? 2 : 3;
+      for (let k = 0; k &lt; a.ordem; k++) { const s = (k - (a.ordem - 1) / 2) * 4; g.beginPath(); g.moveTo(150 + s, 60 + s); g.lineTo(X(a.pos) + s, Y(a.pos) + s); g.stroke(); } });
+    m.atomos.forEach(a =&gt; { g.fillStyle = EL[a.el].cor; g.beginPath(); g.arc(X(a.pos), Y(a.pos), 8, 0, 7); g.fill();
+      g.fillStyle = "#14213d"; g.font = "800 9px system-ui"; g.textAlign = "center"; g.fillText(a.el, X(a.pos), Y(a.pos) + 3); });
+  }
+  g.fillStyle = EL[est.central].cor; g.beginPath(); g.arc(150, 60, 10, 0, 7); g.fill();
+  g.fillStyle = "#14213d"; g.font = "800 10px system-ui"; g.textAlign = "center"; g.fillText(est.central, 150, 63.5);
+  const n = est.ligantes.length;
+  saida.innerHTML = `&lt;pre style="margin:0;font:12px/1.35 ui-monospace,monospace;background:#fff;border-radius:8px;padding:5px 7px;white-space:pre-wrap"&gt;est = ${JSON.stringify(est)}&lt;/pre&gt;` +
+    (m ? `&lt;p style="margin:4px 0 2px"&gt;AX&lt;sub&gt;${n}&lt;/sub&gt;E&lt;sub&gt;${est.E}&lt;/sub&gt; · ${m.D} regiões → &lt;b&gt;${m.forma}&lt;/b&gt;&lt;/p&gt;` +
+         `&lt;p style="margin:0;color:#5f6b7a"&gt;${m.atomos.map(a =&gt; `${est.central}${a.ordem === 2 ? "=" : a.ordem === 3 ? "≡" : "–"}${a.el} ${comprimento(est.central, a.el, a.ordem).toFixed(2).replace(".", ",")} Å`).join(" · ")}&lt;/p&gt;`
+       : `&lt;p style="margin:4px 0;color:#b7791f"&gt;${n &lt; 2 ? "Ponha pelo menos 2 átomos ligados." : "Este exemplo vai até 6 regiões de elétrons; o construtor vai até 7."}&lt;/p&gt;`) +
+    (aviso ? `&lt;p style="margin:2px 0;color:#c2312b"&gt;${aviso}&lt;/p&gt;` : "");
+}
+function mostrar() {
+  const b = (t, a, on) =&gt; `&lt;button data-a="${a}" ${on ? 'style="background:#0b6b4f;color:#fff"' : ""}&gt;${t}&lt;/button&gt;`;
+  ctl.innerHTML = `&lt;div&gt;central: ${["C", "N", "O", "S", "P", "Xe", "B"].map(s =&gt; b(s, "c:" + s, s === est.central)).join("")}&lt;/div&gt;` +
+    `&lt;div style="margin-top:3px"&gt;ligação: ${[1, 2, 3].map(o =&gt; b(["–", "=", "≡"][o - 1], "o:" + o, o === ordem)).join("")} ${["H", "O", "F", "Cl"].map(s =&gt; b("+" + s, "l:" + s)).join("")} ${b("↶", "tira")}&lt;/div&gt;` +
+    `&lt;div style="margin-top:3px"&gt;pares isolados: ${b("−", "e:-1")} &lt;b&gt;${est.E}&lt;/b&gt; ${b("+", "e:1")}&lt;/div&gt;`;
+  ctl.querySelectorAll("[data-a]").forEach(x =&gt; x.onclick = () =&gt; {
+    const [t, v] = x.dataset.a.split(":");
+    if (t === "c") est.central = v;
+    if (t === "o") ordem = +v;
+    aviso = "";
+    if (t === "l") { if (est.ligantes.length &gt;= 7) aviso = "No máximo 7 átomos ligados (limite do modelo)."; else est.ligantes.push({ el: v, ordem }); }
+    if (t === "tira") est.ligantes.pop();
+    if (t === "e") est.E = Math.max(0, Math.min(4, est.E + +v));   // de 0 a 4, como no construtor
+    mostrar();
+  });
+  desenhar();
+}
+mostrar();
+</pre></div>
+  <p><b>👀 O que observar:</b> o objeto <code>est</code> muda a cada toque, e o resto é recalculado. No SO<sub>2</sub>, a S=O sai com 1,49 Å e a S–O com 1,71 Å. Troque o S por Xe, tire os ligantes com ↶ e ponha 4 F e 2 pares: aparece o quadrado planar. Os pares vão sempre de 0 a 4, como no construtor, e o oitavo ligante é recusado.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Monte o CO<sub>2</sub> com duas duplas. Quanto mede cada C=O? E se as duas forem simples?</li>
+      <li>Por que o construtor não guarda as posições dos átomos dentro de <code>est</code>?</li>
+      <li>Monte o BF<sub>3</sub> e depois acrescente 1 par isolado. O que muda na forma?</li>
+      <li>Por que o comprimento calculado é só uma aproximação?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Com dupla, 1,24 Å (0,76 + 0,66 = 1,42, vezes 0,87); com simples, 1,42 Å. (2) Porque elas se calculam a partir do central, dos ligantes e dos pares: guardar só o essencial evita que os dados fiquem contraditórios. (3) Passa de AX<sub>3</sub> (trigonal plana) a AX<sub>3</sub>E (piramidal trigonal). O boro, na prática, não tem esse par: a estrutura do construtor ficaria com carga −2, e a análise avisaria. (4) Porque os raios covalentes são médias de muitas moléculas. As distâncias medidas aparecem no laboratório, no botão "Ver ângulos reais" quando o construtor reconhece a molécula.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>2</span>"Você montou SO<sub>2</sub>!": a chave de reconhecimento</h4>
+  <p>Para reconhecer uma molécula, o construtor monta uma <b>chave</b> de texto com <code>chaveEstrutura</code>: o central, os ligantes em ordem alfabética, os pares isolados, o elétron sozinho e a carga da espécie. Ele faz a mesma chave para as 35 espécies de um só átomo central do GeoMol e procura a igual. A ordem das ligações <b>não</b> entra nessa chave. Já a chave usada no botão "Registrar", que conta estruturas diferentes para as missões, leva a ordem.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: o construtor reconhece a espécie por uma "chave" de texto ---
+document.body.style.cssText = "margin:0;padding:8px 10px;font:600 13px/1.45 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+const ctl = document.createElement("div"), saida = document.createElement("div");
+document.body.append(ctl, saida);
+const EL = {"H":{"V":1,"per":1},"B":{"V":3,"per":2},"C":{"V":4,"per":2},"N":{"V":5,"per":2},"O":{"V":6,"per":2},"F":{"V":7,"per":2},"P":{"V":5,"per":3},"S":{"V":6,"per":3},"Cl":{"V":7,"per":3},"Br":{"V":7,"per":4},"I":{"V":7,"per":5},"Xe":{"V":8,"per":5},"Be":{"V":2,"per":2}};
+// o índice do construtor: uma chave para cada molécula ou íon de um só átomo central (35 dos 39 do GeoMol)
+const REFS = {"C|O,O|0|0|0":"Dióxido de carbono (CO₂)","O|H,H|2|0|0":"Água (H₂O)","N|H,H,H|1|0|0":"Amônia (NH₃)","C|H,H,H,H|0|0|0":"Metano (CH₄)","B|F,F,F|0|0|0":"Trifluoreto de boro (BF₃)","P|F,F,F,F,F|0|0|0":"Pentafluoreto de fósforo (PF₅)","S|F,F,F,F,F,F|0|0|0":"Hexafluoreto de enxofre (SF₆)","S|F,F,F,F|1|0|0":"Tetrafluoreto de enxofre (SF₄)","Xe|F,F,F,F|2|0|0":"Tetrafluoreto de xenônio (XeF₄)","Cl|F,F,F|2|0|0":"Trifluoreto de cloro (ClF₃)","S|O,O|1|0|0":"Dióxido de enxofre (SO₂)","S|O,O,O|0|0|0":"Trióxido de enxofre (SO₃)","N|O,O|1|0|-1":"Íon nitrito (NO₂⁻)","N|O,O,O|0|0|-1":"Íon nitrato (NO₃⁻)","I|I,I|3|0|-1":"Íon tri-iodeto (I₃⁻)","O|O,O|1|0|0":"Ozônio (O₃)","C|O,O,O|0|0|-2":"Íon carbonato (CO₃²⁻)","Be|Cl,Cl|0|0|0":"Cloreto de berílio (gás) (BeCl₂)","P|Cl,Cl,Cl,Cl,Cl|0|0|0":"Pentacloreto de fósforo (PCl₅)","C|H,H,O|0|0|0":"Formaldeído (metanal) (CH₂O)","S|O,O,O|1|0|-2":"Íon sulfito (SO₃²⁻)","N|O,O|0|1|0":"Dióxido de nitrogênio (radical) (NO₂)","N|F,F,F|1|0|0":"Trifluoreto de nitrogênio (NF₃)","I|F,F,F,F,F|1|0|0":"Pentafluoreto de iodo (IF₅)","Cl|O,O|2|0|-1":"Íon clorito (ClO₂⁻)","I|F,F,F,F|1|0|1":"Cátion tetrafluoroiodo(V) (IF₄⁺)","As|F,F,F,F,F|0|0|0":"Pentafluoreto de arsênio (AsF₅)","C|Cl,Cl,Cl,Cl|0|0|0":"Tetracloreto de carbono (tetraclorometano) (CCl₄)","C|Cl,Cl,Cl,H|0|0|0":"Clorofórmio (triclorometano) (CHCl₃)","C|Cl,H,H,H|0|0|0":"Clorometano (CH₃Cl)","Xe|F,F|3|0|0":"Difluoreto de xenônio (XeF₂)","N|N,O|0|0|0":"Óxido nitroso (N₂O)","C|Cl,Cl,O|0|0|0":"Fosgênio (dicloreto de carbonila) (COCl₂)","I|F,F,F|2|0|0":"Trifluoreto de iodo (IF₃)","I|F,F,F,F,F,F,F|0|0|0":"Heptafluoreto de iodo (IF₇)"};
+
+// === chaveEstrutura (js/quimica.js): central | ligantes em ordem alfabética | pares | radical ===
+const chaveEstrutura = (c, ligs, E, rad = 0) =&gt; `${c}|${[...ligs].sort().join(",")}|${E}|${rad ? 1 : 0}`;
+// === a conta da Etapa 2, resumida: carga da espécie e erros que impedem o reconhecimento ===
+const paresTerminal = (s, o) =&gt; s === "H" ? 0 : Math.max(0, (8 - 2 * o) / 2);
+const cargaFormal = (s, pares, soma, rad = 0) =&gt; EL[s].V - (2 * pares + soma + rad);
+function analisar(e) {
+  const soma = e.ligantes.reduce((s, l) =&gt; s + l.ordem, 0), rad = e.radical ? 1 : 0, eletrons = 2 * soma + 2 * e.E + rad;
+  const carga = cargaFormal(e.central, e.E, soma, rad) + e.ligantes.reduce((s, l) =&gt; s + cargaFormal(l.el, paresTerminal(l.el, l.ordem), l.ordem), 0);
+  const erros = [], avisos = [];
+  if (EL[e.central].per === 2 &amp;&amp; eletrons &gt; 8) erros.push(`${e.central} no 2º período com ${eletrons} elétrons`);
+  e.ligantes.forEach(l =&gt; { if ((l.el === "H" || l.el === "F") &amp;&amp; l.ordem &gt; 1) erros.push(l.el + " só faz ligação simples"); });
+  if (eletrons &lt; 8 &amp;&amp; !["Be", "B"].includes(e.central) &amp;&amp; !rad) avisos.push(`octeto incompleto (${eletrons} elétrons)`);
+  return { ok: !erros.length, erros, avisos, carga };
+}
+
+// estruturas prontas: o que o estudante poderia montar (L = ligantes [elemento, ordem])
+const CASOS = {
+  "SO₂ octeto":    { central: "S", L: [["O", 2], ["O", 1]], E: 1 },
+  "SO₂ expandida": { central: "S", L: [["O", 2], ["O", 2]], E: 1 },
+  "NO₂⁻":          { central: "N", L: [["O", 2], ["O", 1]], E: 1 },
+  "NO₂ radical":   { central: "N", L: [["O", 2], ["O", 1]], E: 0, radical: 1 },
+  "CHCl₃":         { central: "C", L: [["H", 1], ["Cl", 1], ["Cl", 1], ["Cl", 1]], E: 0 },
+  "CO₂ com C–O":   { central: "C", L: [["O", 2], ["O", 1]], E: 0 },
+  "H₂O sem pares": { central: "O", L: [["H", 1], ["H", 1]], E: 0 },
+  "CO₂ com C≡O":   { central: "C", L: [["O", 3], ["O", 2]], E: 0 }
+};
+let atual = "SO₂ octeto", invertido = false;
+function mostrar() {
+  const c = CASOS[atual], L = invertido ? [...c.L].reverse() : c.L;
+  const est = { central: c.central, ligantes: L.map(([el, ordem]) =&gt; ({ el, ordem })), E: c.E, radical: c.radical || 0 };
+  const an = analisar(est);
+  const chave = chaveEstrutura(est.central, est.ligantes.map(l =&gt; l.el), est.E, est.radical) + "|" + an.carga;
+  const ref = an.ok ? REFS[chave] : null;
+  // a chave do "Registrar" leva também a ordem das ligações: conta estruturas diferentes para as missões
+  const chaveRegistro = chaveEstrutura(est.central, est.ligantes.map(l =&gt; l.el + l.ordem), est.E, est.radical);
+  ctl.innerHTML = Object.keys(CASOS).map(k =&gt; `&lt;button data-k="${k}" ${k === atual ? 'style="background:#0b6b4f;color:#fff"' : ""}&gt;${k}&lt;/button&gt;`).join("") +
+    ` &lt;button data-inv&gt;⇄ inverter os ligantes&lt;/button&gt;`;
+  const sinal = q =&gt; q &gt; 0 ? "+" + q : q &lt; 0 ? "−" + -q : "0";
+  saida.innerHTML =
+    `&lt;p style="margin:6px 0 2px"&gt;ligantes: ${est.ligantes.map(l =&gt; est.central + ["", "–", "=", "≡"][l.ordem] + l.el).join(", ")} · pares: ${est.E}${est.radical ? " · 1 elétron sozinho" : ""} · carga: &lt;b&gt;${sinal(an.carga)}&lt;/b&gt;&lt;/p&gt;` +
+    `&lt;p style="margin:2px 0"&gt;chave: &lt;code&gt;${chave}&lt;/code&gt;&lt;/p&gt;` +
+    (an.erros.length ? `&lt;p style="margin:2px 0;color:#c2312b"&gt;⛔ ${an.erros.join("; ")}: sem reconhecimento.&lt;/p&gt;` : "") +
+    (an.avisos.length ? `&lt;p style="margin:2px 0;color:#b7791f"&gt;⚠️ ${an.avisos.join("; ")}&lt;/p&gt;` : "") +
+    (ref ? `&lt;p style="margin:2px 0;color:#0b6b4f"&gt;🎉 Você montou &lt;b&gt;${ref}&lt;/b&gt;!&lt;/p&gt;` : an.ok ? `&lt;p style="margin:2px 0;color:#5f6b7a"&gt;Nenhuma molécula do GeoMol tem esta chave.&lt;/p&gt;` : "") +
+    `&lt;p style="margin:2px 0;color:#5f6b7a"&gt;chave do registro: &lt;code&gt;${chaveRegistro}&lt;/code&gt;&lt;/p&gt;`;
+  ctl.querySelectorAll("[data-k]").forEach(b =&gt; b.onclick = () =&gt; { atual = b.dataset.k; mostrar(); });
+  ctl.querySelector("[data-inv]").onclick = () =&gt; { invertido = !invertido; mostrar(); };
+}
+mostrar();
+</pre></div>
+  <p><b>👀 O que observar:</b> o SO<sub>2</sub> com octeto e o SO<sub>2</sub> com camada expandida dão a <b>mesma</b> chave e os dois são reconhecidos: a carga da espécie (0) não depende da estrutura de Lewis escolhida. A chave do registro é diferente, então as duas contam como duas estruturas montadas. "⇄ inverter os ligantes" não muda nada. O NO<sub>2</sub><sup>−</sup> e o NO<sub>2</sub> radical só se separam pela carga e pelo elétron sozinho.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Por que os ligantes são postos em ordem alfabética antes de montar a chave?</li>
+      <li>O "CO<sub>2</sub> com C–O" é reconhecido como CO<sub>2</sub>. Isso é um erro do construtor?</li>
+      <li>Por que a "H<sub>2</sub>O sem pares" não é reconhecida?</li>
+      <li>Por que o "CO<sub>2</sub> com C≡O" não é reconhecido, se a chave é a mesma do CO<sub>2</sub>?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Para que O, S e S, O deem a mesma chave: a ordem em que o estudante toca não muda a molécula. (2) Não exatamente: o reconhecimento identifica a <b>espécie</b> (mesmo central, ligantes, pares e carga), não a melhor estrutura de Lewis. A estrutura é aceita, mas com o aviso de octeto incompleto: o carbono fica com 6 elétrons. É uma boa conversa com a turma: "você montou o CO<sub>2</sub>, mas não do jeito mais provável". (3) Sem os pares, o oxigênio fica com carga formal +4: a chave termina em "|4" e nenhuma espécie conhecida tem essa carga. (4) Porque a análise tem um erro (carbono com 10 elétrons, no 2º período), e o construtor só procura a chave de estruturas sem erros.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>3</span>Os desafios: o que conta como certo</h4>
+  <p>A função <code>conferir</code> é a <code>conferirDesafio</code> de <code>js/construtor.js</code>. Ela aceita a estrutura se: não há erros na análise, a forma molecular é a pedida e, quando o desafio fixa um número de pares isolados, esse número também bate. As mensagens de erro são as mesmas do construtor. Aqui, para encurtar, você escolhe só o número de átomos ligados e de pares; a caixa "tem um erro" faz o papel de uma estrutura inválida.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: como o construtor confere um desafio e dá os pontos ---
+document.body.style.cssText = "margin:0;padding:8px 10px;font:600 13px/1.45 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+const ctl = document.createElement("div"), saida = document.createElement("div");
+document.body.append(ctl, saida);
+const FORMAS = { "2,0": ["linear", "Linear"], "3,0": ["trigonal_plana", "Trigonal plana"], "2,1": ["angular", "Angular"], "4,0": ["tetraedrica", "Tetraédrica"],
+  "3,1": ["piramidal_trigonal", "Piramidal trigonal"], "2,2": ["angular", "Angular"], "5,0": ["bipiramidal_trigonal", "Bipiramidal trigonal"], "4,1": ["gangorra", "Gangorra"],
+  "3,2": ["em_t", "Em T"], "2,3": ["linear", "Linear"], "6,0": ["octaedrica", "Octaédrica"], "5,1": ["piramidal_quadrada", "Piramidal quadrada"], "4,2": ["quadrado_planar", "Quadrado planar"] };
+
+// alguns desafios de DESAFIOS_PADRAO (js/construtor.js); E = null quer dizer "qualquer número de pares"
+const DESAFIOS = [
+  { geometria: "angular", E: 2, enunciado: "Monte uma molécula angular com 2 pares isolados no átomo central, como a água.", dica: "AX₂E₂: um átomo do grupo 16 (O, S) com dois ligantes." },
+  { geometria: "piramidal_trigonal", E: null, enunciado: "Monte uma molécula piramidal trigonal.", dica: "Três ligantes e um par isolado (AX₃E), como na amônia." },
+  { geometria: "gangorra", E: null, enunciado: "Monte uma espécie com forma de gangorra.", dica: "Cinco regiões: quatro ligantes e um par isolado (AX₄E)." },
+  { geometria: "linear", E: 3, enunciado: "Monte uma espécie linear com 3 pares isolados no central.", dica: "AX₂E₃: os 3 pares ficam no equador (ex.: XeF₂)." }
+];
+let n = 2, E = 1, comErro = false, dIdx = 0, dTent = 0, dDica = false, dPontos = [], msg = "";
+
+// === conferirDesafio (js/construtor.js) ===
+function conferir() {
+  const d = DESAFIOS[dIdx], f = FORMAS[n + "," + E], ok = !comErro &amp;&amp; !!f;
+  const certo = ok &amp;&amp; f[0] === d.geometria &amp;&amp; (d.E === null || d.E === E);
+  if (certo) {
+    const pts = Math.max(40, 100 - 25 * dTent - (dDica ? 10 : 0));   // 100, −25 por erro, −10 pela dica, mínimo 40
+    dPontos.push(pts);
+    msg = `✅ Correto! AX${n}E${E} é ${f[1].toLowerCase()}. +${pts} pontos`;
+    dIdx++; dTent = 0; dDica = false;
+  } else {
+    dTent++;
+    msg = "❌ " + (!ok ? "A estrutura ainda tem erros (veja a análise ao lado)."
+      : f[0] !== d.geometria ? `Sua estrutura é ${f[1].toLowerCase()} (AX${n}E${E}). Reveja quantos átomos ligados e pares isolados a forma pedida precisa.`
+      : `A forma está certa, mas o desafio pede ${d.E} par(es) isolado(s) no central.`);
+  }
+  mostrar();
+}
+function mostrar() {
+  const total = dPontos.reduce((s, p) =&gt; s + p, 0);
+  if (dIdx &gt;= DESAFIOS.length) {
+    ctl.innerHTML = `&lt;p style="margin:0"&gt;&lt;b&gt;🏁 Desafios concluídos:&lt;/b&gt; ${dPontos.filter(p =&gt; p &gt; 0).length} de ${DESAFIOS.length}, ${total} pontos (${dPontos.join(" + ")}).&lt;/p&gt;&lt;button data-r&gt;Jogar de novo&lt;/button&gt;`;
+    saida.innerHTML = `&lt;p style="margin:4px 0"&gt;${msg}&lt;/p&gt;`;
+    ctl.querySelector("[data-r]").onclick = () =&gt; { dIdx = 0; dPontos = []; msg = ""; mostrar(); };
+    return;
+  }
+  const d = DESAFIOS[dIdx], f = FORMAS[n + "," + E];
+  ctl.innerHTML = `&lt;p style="margin:0 0 4px"&gt;Desafio ${dIdx + 1} de ${DESAFIOS.length} · &lt;b&gt;${total} pts&lt;/b&gt;&lt;/p&gt;
+    &lt;p style="margin:0 0 4px;font-weight:800"&gt;${d.enunciado}&lt;/p&gt;${dDica ? `&lt;p style="margin:0 0 4px;color:#0b6b4f"&gt;💡 ${d.dica}&lt;/p&gt;` : ""}
+    &lt;div&gt;ligados: &lt;button data-n="-1"&gt;−&lt;/button&gt; &lt;b&gt;${n}&lt;/b&gt; &lt;button data-n="1"&gt;+&lt;/button&gt; · pares: &lt;button data-e="-1"&gt;−&lt;/button&gt; &lt;b&gt;${E}&lt;/b&gt; &lt;button data-e="1"&gt;+&lt;/button&gt;&lt;/div&gt;
+    &lt;label&gt;&lt;input type="checkbox" data-x ${comErro ? "checked" : ""}&gt; a estrutura tem um erro (ex.: F com ligação dupla)&lt;/label&gt;
+    &lt;div style="margin-top:4px"&gt;&lt;button data-c style="background:#0b6b4f;color:#fff"&gt;✔ Conferir&lt;/button&gt; ${!dDica ? `&lt;button data-d&gt;💡 Dica (−10)&lt;/button&gt;` : ""} &lt;button data-p&gt;Pular&lt;/button&gt;&lt;/div&gt;
+    &lt;p style="margin:4px 0 0;color:#5f6b7a"&gt;${dTent ? "Tentativas erradas: " + dTent : "Vale 100 pontos; cada tentativa errada tira 25 (mínimo 40)."} · agora: AX${n}E${E} → ${f ? f[1] : "fora do exemplo"}&lt;/p&gt;`;
+  saida.innerHTML = msg ? `&lt;p style="margin:6px 0 0"&gt;${msg}&lt;/p&gt;` : "";
+  ctl.querySelectorAll("[data-n]").forEach(b =&gt; b.onclick = () =&gt; { n = Math.max(1, Math.min(6, n + +b.dataset.n)); msg = ""; mostrar(); });
+  ctl.querySelectorAll("[data-e]").forEach(b =&gt; b.onclick = () =&gt; { E = Math.max(0, Math.min(4, E + +b.dataset.e)); msg = ""; mostrar(); });
+  ctl.querySelector("[data-x]").onchange = e =&gt; { comErro = e.target.checked; };
+  ctl.querySelector("[data-c]").onclick = conferir;
+  ctl.querySelector("[data-d]")?.addEventListener("click", () =&gt; { dDica = true; mostrar(); });
+  ctl.querySelector("[data-p]").onclick = () =&gt; { dPontos.push(0); dIdx++; dTent = 0; dDica = false; msg = "Pulou: 0 ponto."; mostrar(); };
+}
+mostrar();
+</pre></div>
+  <p><b>👀 O que observar:</b> o primeiro desafio pede angular <b>com 2 pares</b>. Conferir com AX<sub>2</sub>E (a forma do SO<sub>2</sub>, também angular) dá "A forma está certa, mas o desafio pede 2 par(es)…", e a tentativa errada já tira 25 pontos. No segundo, qualquer AX<sub>3</sub>E serve: NH<sub>3</sub>, NF<sub>3</sub> ou SO<sub>3</sub><sup>2−</sup>. Peça a dica e acerte de primeira: são 90 pontos.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Qual é a pontuação mínima de um desafio resolvido? E de um desafio pulado?</li>
+      <li>Por que o desafio "piramidal trigonal" não fixa o número de pares?</li>
+      <li>No desafio linear com 3 pares, por que o AX<sub>2</sub> (como o CO<sub>2</sub>) não serve?</li>
+      <li>Por que, no construtor de verdade, um aluno pode acertar a forma e ainda assim errar?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Resolvido, 40 pontos, por mais tentativas que tenha feito; pulado, 0. (2) Porque só existe um jeito de ser piramidal trigonal no modelo: AX<sub>3</sub>E. Fixar o número não mudaria nada. (3) Porque a forma é a mesma (linear), mas o desafio pede 3 pares no central: ele quer o XeF<sub>2</sub> ou o I<sub>3</sub><sup>−</sup>, não o CO<sub>2</sub>. (4) Porque a estrutura precisa estar sem erros: um flúor com ligação dupla ou um carbono com mais de 8 elétrons tornam a análise inválida, mesmo com a forma certa.</p>
+  </details>
+</div>
+<div class="pf-ideia"><b>💡 Desafios da turma.</b> No painel do professor, "➕ Novos desafios de construção" cria uma atividade com a sua própria lista: para cada desafio, a forma, o número de pares (ou "qualquer"), o enunciado e a dica. O estudante abre a atividade, resolve no construtor e o resultado (acertos, pontos e tempo) vai para o relatório da turma.</div>
+
+<h3 id="e4-plataforma">4. Onde isso está no GeoMol</h3>
+<table class="pf-tab"><thead><tr><th>No código</th><th>Papel (comparação)</th><th>O que você viu aqui que está lá</th></tr></thead><tbody>
+  <tr><td><code>js/construtor.js</code></td><td>A bancada</td><td>A tabela periódica, a estrutura <code>est</code>, <code>molDeEstrutura</code> (Passo 1), o índice das moléculas conhecidas e o "🎉 Você montou…" (Passo 2), <code>DESAFIOS_PADRAO</code>, <code>conferirDesafio</code> e a pontuação (Passo 3).</td></tr>
+  <tr><td><code>js/quimica.js</code></td><td>O contador</td><td><code>analisar</code> (Etapa 2), <code>comprimento</code> (Passo 1) e <code>chaveEstrutura</code> (Passo 2).</td></tr>
+  <tr><td><code>js/vsepr.js</code></td><td>A régua</td><td><code>classificar</code> e <code>direcoesIdeais</code>: a forma e as direções de cada região de elétrons.</td></tr>
+  <tr><td><code>js/gamificacao.js</code></td><td>O placar</td><td>As missões "Monte 2 estruturas válidas" e "Resolva 1 desafio do Construtor". Cada estrutura diferente (com a ordem das ligações) conta uma vez.</td></tr>
+  <tr><td><code>js/professor.js</code></td><td>A sala dos professores</td><td>"➕ Novos desafios de construção": as atividades da turma, com a lista de desafios do professor.</td></tr>
+  <tr><td><code>scripts/testar.mjs</code></td><td>A banca examinadora</td><td>Confere que estruturas do construtor dão a forma certa no 3D, com os átomos e os pares no lugar, e que cada desafio pede uma forma que existe.</td></tr>
+</tbody></table>
+<p>Para comparar com o seu: <a href="index.html#/construtor" target="_blank" rel="noopener">Construtor ↗</a> · <a href="index.html#/construtor/desafios" target="_blank" rel="noopener">Construtor: desafios ↗</a></p>
+
+<h3 id="e4-erros">5. Deu errado? Os tropeços mais comuns</h3>
+<table class="pf-tab"><thead><tr><th>O que aparece</th><th>Causa provável</th><th>Como resolver</th></tr></thead><tbody>
+  <tr><td>"Primeiro escolha o átomo central."</td><td>Tocou em "+ ligação" antes de escolher o central.</td><td>Toque no elemento e depois em "central".</td></tr>
+  <tr><td>O H ou o F não ficam no centro</td><td>Eles só fazem uma ligação simples.</td><td>Use-os como ligantes.</td></tr>
+  <tr><td>"No máximo 7 átomos ligados"</td><td>É o limite do modelo VSEPR do GeoMol.</td><td>Com 7 ligantes, já se chega ao IF<sub>7</sub>.</td></tr>
+  <tr><td>Montou a molécula, mas não veio o "🎉"</td><td>A carga ou o número de pares não batem com os da espécie conhecida, ou a análise tem um erro.</td><td>Confira a carga da espécie na análise e compare com a ficha do laboratório.</td></tr>
+  <tr><td>Veio o "🎉", mas com um aviso</td><td>A espécie foi reconhecida, mas a estrutura de Lewis não é a mais provável.</td><td>Leia o aviso e troque as ligações (por exemplo, C=O em vez de C–O).</td></tr>
+  <tr><td>"A forma está certa, mas o desafio pede…"</td><td>O desafio fixa o número de pares isolados.</td><td>Ajuste os pares: angular com 1 par não é angular com 2.</td></tr>
+  <tr><td>Não aparece a caixa do elétron sozinho</td><td>Ela só existe no nível Ensino Superior.</td><td>Troque o nível no início do GeoMol.</td></tr>
+</tbody></table>
+
+<h3 id="e4-teste">6. Teste rápido</h3>
+<div class="pf-quiz"><p class="pf-q">1. O que o construtor guarda da estrutura montada?</p>
+  <ol class="pf-ops"><li>As posições 3D de todos os átomos.</li><li data-certa>O átomo central, os ligantes com a ordem das ligações, os pares isolados e, se houver, o elétron sozinho.</li><li>Uma imagem da tela.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>O resto (cargas, forma, 3D, reconhecimento) é recalculado a cada toque.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">2. O SO<sub>2</sub> com octeto e o SO<sub>2</sub> com camada expandida são reconhecidos como a mesma molécula?</p>
+  <ol class="pf-ops"><li data-certa>Sim: a chave tem o central, os ligantes, os pares e a carga, e não a ordem das ligações.</li><li>Não: só a estrutura com octeto é reconhecida.</li><li>Não: a carga da espécie muda.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>A carga total não depende da estrutura de Lewis escolhida.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">3. Num desafio, o aluno errou duas vezes e pediu a dica antes de acertar. Quantos pontos ele faz?</p>
+  <ol class="pf-ops"><li>50.</li><li data-certa>40: 100 − 50 − 10 = 40, que também é o mínimo.</li><li>0.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>Resolver sempre vale pelo menos 40; só pular dá 0.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">4. Um desafio pede "angular com 2 pares isolados". O aluno monta o SO<sub>2</sub>, que é angular. O construtor aceita?</p>
+  <ol class="pf-ops"><li>Sim: a forma está certa.</li><li data-certa>Não: o SO<sub>2</sub> tem 1 par no central (AX<sub>2</sub>E).</li><li>Depende da carga.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>Ele quer a H<sub>2</sub>O ou o H<sub>2</sub>S: AX<sub>2</sub>E<sub>2</sub>.</p></details></div>
+
+<h3 id="e4-check">7. Eu consigo…</h3>
+<p>Marque o que você já domina. Fica salvo neste aparelho e aparece na barrinha do mapa.</p>
+<ul class="pf-check" data-id="geo-e4">
+  <li>Descrever a estrutura que o construtor guarda.</li>
+  <li>Explicar como os átomos são postos no 3D (direção ideal e comprimento).</li>
+  <li>Calcular o comprimento aproximado de uma ligação simples, dupla ou tripla.</li>
+  <li>Montar a chave de reconhecimento de uma espécie e dizer por que a ordem das ligações não entra.</li>
+  <li>Explicar quando o construtor reconhece uma molécula com um aviso.</li>
+  <li>Prever se um desafio aceita uma estrutura e quantos pontos ela vale.</li>
+  <li>Conduzir com uma turma a oficina "Detetives de estruturas" (item 8).</li>
+</ul>
+
+<h3 id="e4-formacao">8. Leve para a sua formação</h3>
+<p><b>Oficina "Detetives de estruturas"</b>, para professores da educação básica e licenciandos. Não exige saber programar.</p>
+<table class="pf-tab"><thead><tr><th>Tempo</th><th>Momento</th><th>O que os cursistas fazem</th></tr></thead><tbody>
+  <tr><td>0–15 min</td><td>A estrutura no papel</td><td>Com cartões (central, ligantes com "–", "=" ou "≡" e pares isolados), cada dupla monta uma estrutura na mesa e a escreve como o objeto <code>est</code> do Passo 1.</td></tr>
+  <tr><td>15–40 min</td><td>Construir</td><td>Passam a estrutura para o <a href="index.html#/construtor" target="_blank" rel="noopener">construtor</a>, leem a análise e anotam a forma, a carga e os avisos.</td></tr>
+  <tr><td>40–60 min</td><td>Os detetives</td><td>Cada dupla monta, de propósito, uma estrutura "quase certa" (como o CO<sub>2</sub> com C–O) e a troca com outra dupla, que precisa achar o problema só pela análise.</td></tr>
+  <tr><td>60–85 min</td><td>Desafios</td><td>Resolvem os desafios do construtor e comparam as pontuações: quem usou a dica? quem errou os pares?</td></tr>
+  <tr><td>85–110 min</td><td>Planejar</td><td>Em grupos, criam no painel do professor uma atividade de 4 desafios para a própria turma, com enunciados e dicas.</td></tr>
+  <tr><td>110–120 min</td><td>Fechamento</td><td>Teste rápido e "Eu consigo…", e a reflexão: <i>"Que erro dos meus estudantes o construtor ajuda a explicar? Qual ele não pega?"</i></td></tr>
+</tbody></table>
+<div class="pf-2">
+  <div class="pf-box"><b>🧑‍🏫 Dicas de mediação</b><ul>
+    <li>Peça sempre a previsão da forma antes de montar.</li>
+    <li>Valorize o aviso: ele mostra uma estrutura possível, mas pouco provável.</li>
+    <li>Use os desafios que fixam os pares para discutir a diferença entre "forma" e "arranjo dos elétrons".</li>
+    <li>Combine com a turma que a dica não é "trapaça": ela custa só 10 pontos.</li></ul></div>
+  <div class="pf-box"><b>♿ Para incluir todo mundo</b><ul>
+    <li>O construtor tem o botão 🔊 Ouvir análise, que lê a forma, a carga e os avisos.</li>
+    <li>As listas de ligantes usam caixas de seleção com nome, que funcionam com leitor de tela e teclado.</li>
+    <li>Os cartões em papel podem ter os símbolos em relevo ou em braille.</li>
+    <li>Em dupla, um cursista pode montar e o outro ler a análise em voz alta.</li></ul></div>
+</div>
+<div class="pf-box" style="margin-top:10px"><b>📊 Como avaliar</b><p>Produto: os desafios criados pedem formas variadas e têm dicas que ajudam sem dar a resposta? Processo: os cursistas acharam o problema das estruturas "quase certas" pela análise? Reflexão: cada um escreve um erro que o construtor aponta e um que ele não aponta (por exemplo, a estrutura de Lewis menos provável).</p></div>
+<div class="pf-alerta"><b>Segurança:</b> esta oficina não usa reagentes. Se quiser mostrar substâncias reais, como a água ou o vinagre, não use as tóxicas que aparecem no construtor (fosgênio, clorofórmio, flúor e seus compostos): elas existem ali só como modelos.</div>
+<div class="pf-fala">Um construtor que confere sozinho muda o papel do professor: em vez de dar a resposta, você pergunta "o que a análise está dizendo?", e o estudante aprende a ler o próprio erro.</div>
+
+<h3 id="e4-glossario">9. Glossário da etapa</h3>
+<dl class="pf-glos">
+  <dt>Estrutura (<code>est</code>)</dt><dd>O objeto que o construtor guarda: átomo central, ligantes com a ordem das ligações, pares isolados e elétron sozinho.</dd>
+  <dt>Ligante</dt><dd>Átomo ligado ao átomo central.</dd>
+  <dt>Ordem da ligação</dt><dd>Simples (1), dupla (2) ou tripla (3).</dd>
+  <dt>Raio covalente</dt><dd>Metade da distância típica entre dois átomos iguais ligados; somado, dá o comprimento aproximado de uma ligação.</dd>
+  <dt>Geometria ideal</dt><dd>As direções do arranjo VSEPR, sem as distorções medidas nos experimentos.</dd>
+  <dt>Chave de reconhecimento</dt><dd>Texto com o central, os ligantes em ordem alfabética, os pares, o elétron sozinho e a carga, usado para achar a espécie conhecida.</dd>
+  <dt>Espécie</dt><dd>Uma molécula ou um íon, como H<sub>2</sub>O ou NO<sub>3</sub><sup>−</sup>.</dd>
+  <dt>Desafio</dt><dd>Pedido de uma forma molecular, às vezes com o número de pares isolados, que o construtor confere sozinho.</dd>
+  <dt>Radical</dt><dd>Espécie com um elétron sozinho (desemparelhado), como o NO<sub>2</sub>.</dd>
+</dl>
+<p style="color:var(--pf-mut);font-weight:700;margin-top:14px">Próxima etapa (em breve): <b>🎯 A Arena e o banco de questões</b>. Como o GeoMol monta as questões comentadas e gera questões novas a partir dos dados das moléculas.</p>
