@@ -1,0 +1,336 @@
+<!-- OrganiLab 3D · Caderno do Professor · Etapa 6. Aberto pela aba "🎓 Professor" do editar.html (professor-aba.js). -->
+<h2>🗺️ Etapa 6 · Aprender jogando</h2>
+<p style="font-weight:700;color:var(--pf-mut)">Como funciona a Jornada do Carbono: unidades de estudo escritas como dados, oito passos por unidade, pontos e níveis calculados do que o estudante fez, estrelas, medalhas e comemorações que respeitam quem prefere menos movimento.</p>
+<nav class="pf-sum" aria-label="Partes desta etapa"></nav>
+
+<h3 id="e6-abertura">1. Para começar</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>🎯 Ao final você vai saber</b><ul>
+    <li>explicar por que o <b>conteúdo</b> das unidades fica separado do <b>código</b>;</li>
+    <li>descrever os <b>oito passos</b> de uma unidade e o papel de cada um;</li>
+    <li>calcular os <b>pontos (XP)</b>, o <b>nível</b> e as <b>estrelas</b> a partir do progresso;</li>
+    <li>explicar como o progresso é <b>salvo na conta</b> e conferido ao voltar.</li></ul></div>
+  <div class="pf-box"><b>⏱️ Tempo</b><p>Uns <b>50 minutos</b> para estudar sozinho.</p><p>Na formação, use o roteiro de <b>2 horas</b> do item 8.</p></div>
+  <div class="pf-box"><b>🧰 Você vai precisar</b><ul>
+    <li>ter feito as Etapas 4 e 5 (construtor e funções);</li>
+    <li>computador ou celular com navegador atualizado;</li>
+    <li>para a oficina: a <a href="index.html#/aprender" target="_blank" rel="noopener">Jornada do Carbono</a> aberta e papel para escrever uma unidade.</li></ul></div>
+</div>
+<div class="pf-alerta"><b>O jogo está a serviço da Química.</b> Os pontos premiam o que ajuda a aprender (percorrer os passos, arriscar uma hipótese, acertar, escrever a reflexão), não a pressa. Errar não tira pontos, e refazer as questões nunca diminui o melhor resultado.</div>
+
+<h3 id="e6-ideia">2. A ideia central: dados, passos e pontos calculados</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>📚 A unidade é dados</b><p>Cada uma das 40 unidades (32 na trilha do Ensino Médio, todas na do Ensino Superior) é um objeto de texto: a situação inicial, os blocos de conceito, as moléculas para ver, as questões e o resumo. O código só sabe <b>desenhar</b> cada tipo de bloco. Para escrever uma unidade nova, ninguém precisa mexer no programa.</p></div>
+  <div class="pf-box"><b>🪜 Oito passos</b><p>Despertar, Explorar, Visualizar, Investigar, Experimentar, Aplicar, Avaliar e Refletir. A ordem segue uma sequência didática: primeiro a curiosidade e o palpite, depois o conceito, a prática e a avaliação, e por fim a reflexão escrita.</p></div>
+  <div class="pf-box"><b>🧮 Pontos são uma conta</b><p>O XP, o nível, as estrelas e as medalhas não ficam guardados: são <b>calculados</b> a cada vez a partir do que o estudante fez. Assim, nada se perde nem é contado duas vezes, e uma mudança nas regras vale na hora para todos.</p></div>
+</div>
+<figure class="pf-fig">
+  <svg viewBox="0 0 760 250" role="img" aria-label="Os oito passos de uma unidade em sequência, Despertar, Explorar, Visualizar, Investigar, Experimentar, Aplicar, Avaliar e Refletir; embaixo, o progresso guardado vira pontos, nível de Metano a Decano, estrelas e medalhas.">
+    <text x="20" y="24" font-size="14" font-weight="900" fill="#14213D">Uma unidade em oito passos, e o que sai dela</text>
+    <g font-size="11" font-weight="800" text-anchor="middle">
+      <g fill="#e7efe9" stroke="#0b6b4f" stroke-width="2">
+        <rect x="14" y="44" width="84" height="46" rx="10"/><rect x="106" y="44" width="84" height="46" rx="10"/><rect x="198" y="44" width="84" height="46" rx="10"/><rect x="290" y="44" width="84" height="46" rx="10"/>
+        <rect x="382" y="44" width="88" height="46" rx="10"/><rect x="478" y="44" width="84" height="46" rx="10"/><rect x="570" y="44" width="84" height="46" rx="10"/><rect x="662" y="44" width="84" height="46" rx="10"/></g>
+      <g fill="#0b6b4f"><text x="56" y="64">1 Despertar</text><text x="148" y="64">2 Explorar</text><text x="240" y="64">3 Visualizar</text><text x="332" y="64">4 Investigar</text><text x="426" y="64">5 Experimentar</text><text x="520" y="64">6 Aplicar</text><text x="612" y="64">7 Avaliar</text><text x="704" y="64">8 Refletir</text></g>
+      <g fill="#14213D" font-size="10"><text x="56" y="80">palpite</text><text x="148" y="80">conceitos</text><text x="240" y="80">2D, 3D, RA</text><text x="332" y="80">prever, dados</text><text x="426" y="80">atividades</text><text x="520" y="80">cotidiano</text><text x="612" y="80">questões</text><text x="704" y="80">escrita</text></g>
+    </g>
+    <rect x="200" y="120" width="360" height="40" rx="10" fill="#fff" stroke="#9aa6c2" stroke-width="2"/><text x="380" y="145" text-anchor="middle" font-size="12" font-weight="800" fill="#14213D">📒 progresso: passos vistos, respostas, reflexão…</text>
+    <path d="M380 92 V116" stroke="#5f6b7a" stroke-width="2.5"/><path d="M380 162 V180" stroke="#5f6b7a" stroke-width="2.5"/>
+    <g font-size="12" font-weight="800" text-anchor="middle">
+      <rect x="40" y="186" width="160" height="44" rx="10" fill="#fff3c4" stroke="#b7791f" stroke-width="2"/><text x="120" y="213" fill="#14213D">⚡ XP (pontos)</text>
+      <rect x="215" y="186" width="160" height="44" rx="10" fill="#fff3c4" stroke="#b7791f" stroke-width="2"/><text x="295" y="213" fill="#14213D">🔗 Nível: Metano → Decano</text>
+      <rect x="390" y="186" width="160" height="44" rx="10" fill="#fff3c4" stroke="#b7791f" stroke-width="2"/><text x="470" y="213" fill="#14213D">⭐ 3 estrelas</text>
+      <rect x="565" y="186" width="160" height="44" rx="10" fill="#fff3c4" stroke="#b7791f" stroke-width="2"/><text x="645" y="213" fill="#14213D">🏅 9 medalhas</text>
+    </g>
+  </svg>
+  <figcaption>Figura 1. O estudante percorre os passos; o programa guarda só o que ele fez e calcula, a partir disso, os pontos, o nível (cada nível acrescenta um carbono à cadeia, de metano a decano), as estrelas e as medalhas.</figcaption>
+</figure>
+<div class="pf-fala">Separar o conteúdo do código é o que permite que um professor escreva uma unidade nova: ele escreve Química, e a plataforma cuida da tela.</div>
+
+<h3 id="e6-mao">3. Mão na massa</h3>
+<p>Como nas etapas anteriores: <b>leia</b>, <b>▶ Rodar</b>, <b>mude algo</b> e rode de novo.</p>
+
+<div class="pf-passo">
+  <h4><span>1</span>Uma unidade escrita como dados</h4>
+  <p>O objeto <code>UNIDADE</code> segue o mesmo formato de <code>js/conteudo/oxigenadas.js</code>: <code>d</code> (despertar), <code>e</code> (explorar), <code>q</code> (questões) e <code>k</code> (resumo). Cada passo da lista <code>PASSOS</code> é uma função que desenha uma parte desses dados. Nas questões, a <b>primeira opção é sempre a certa</b>; a tela embaralha as opções antes de mostrar (embaralhamento de Fisher–Yates), então quem escreve não precisa se preocupar com a posição da resposta. No Despertar, a pergunta vale como palpite: não há certo nem errado.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: uma unidade de estudo em passos, montada a partir de DADOS ---
+document.body.style.cssText = "margin:0;padding:8px 10px;font:600 13px/1.45 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+const nav = document.createElement("div"), caixa = document.createElement("div");
+document.body.append(nav, caixa);
+
+// === A UNIDADE É SÓ TEXTO ORGANIZADO (como em js/conteudo/oxigenadas.js): quem escreve não precisa programar ===
+const UNIDADE = {
+  t: "Álcoois",
+  d: { x: "O mesmo etanol abastece carros, desinfeta a pele e aparece no álcool em gel misturado com água.",
+       q: "Por que o etanol se mistura com a água e a gasolina não?",
+       op: ["Porque o –OH forma ligações de hidrogênio com a água.", "Porque o etanol é mais leve.", "Porque os dois são incolores."] },
+  e: ["Álcool: –OH ligado a um carbono só com ligações simples.", "Primário, secundário ou terciário: o carbono do –OH se liga a 1, 2 ou 3 carbonos.", "Nome: troque o “o” do hidrocarboneto por “ol”, com o número antes: propan-1-ol."],
+  q: [ // a PRIMEIRA opção é sempre a certa; a tela embaralha antes de mostrar
+    { p: "Qual destas moléculas é um álcool?", op: ["butan-2-ol", "fenol", "metoximetano", "ácido propanoico"], ex: "O –OH está num carbono só com ligações simples." },
+    { p: "Butan-1-ol se dissolve menos em água que o etanol porque", op: ["a parte apolar da molécula é maior.", "não tem –OH.", "é um ácido."], ex: "Os dois têm um –OH; o que muda é o tamanho da cadeia." },
+  ],
+  k: ["Álcool: –OH em carbono saturado. Sufixo “ol”.", "Quanto maior a cadeia, menor a solubilidade em água."],
+};
+// === OS PASSOS: cada um sabe desenhar uma parte dos dados (aqui, 4 dos 8 passos do OrganiLab) ===
+const PASSOS = [
+  ["Despertar", u =&gt; `&lt;p&gt;${u.d.x}&lt;/p&gt;${pergunta({ p: u.d.q, op: u.d.op, ex: "Aqui vale o palpite: ninguém perde ponto por errar." }, true)}`],
+  ["Explorar", u =&gt; `&lt;ul&gt;${u.e.map(x =&gt; `&lt;li&gt;${x}&lt;/li&gt;`).join("")}&lt;/ul&gt;`],
+  ["Avaliar", u =&gt; u.q.map(q =&gt; pergunta(q)).join("&lt;hr&gt;")],
+  ["Refletir", u =&gt; `&lt;p&gt;&lt;b&gt;Resumo:&lt;/b&gt;&lt;/p&gt;&lt;ul&gt;${u.k.map(x =&gt; `&lt;li&gt;${x}&lt;/li&gt;`).join("")}&lt;/ul&gt;&lt;label&gt;O que mudou no seu entendimento?&lt;br&gt;&lt;textarea rows="3" style="width:95%"&gt;&lt;/textarea&gt;&lt;/label&gt;`],
+];
+const feitos = new Set();
+let n = 0, qid = 0;
+
+// embaralhar (Fisher–Yates): cada ordem tem a mesma chance
+const embaralhar = l =&gt; { const a = [...l]; for (let i = a.length - 1; i &gt; 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+function pergunta(q, palpite = false) {
+  const id = "q" + qid++, ops = embaralhar(q.op.map((x, k) =&gt; ({ x, ok: k === 0 })));
+  return `&lt;div data-q="${id}" data-ex="${q.ex}" data-palpite="${palpite}"&gt;&lt;p&gt;&lt;b&gt;${q.p}&lt;/b&gt;&lt;/p&gt;${ops.map(o =&gt; `&lt;button data-ok="${o.ok}" style="display:block;margin:3px 0;font:inherit;text-align:left;width:100%"&gt;${o.x}&lt;/button&gt;`).join("")}&lt;p data-r&gt;&lt;/p&gt;&lt;/div&gt;`;
+}
+caixa.onclick = e =&gt; {
+  const b = e.target.closest("[data-ok]"); if (!b) return;
+  const q = b.closest("[data-q]"), r = q.querySelector("[data-r]"), ok = b.dataset.ok === "true";
+  q.querySelectorAll("button").forEach(x =&gt; { x.disabled = true; if (x.dataset.ok === "true") x.style.background = "#d9f2e4"; });
+  if (!ok) b.style.background = "#fde2e0";
+  r.innerHTML = (q.dataset.palpite === "true" ? "💭 Palpite registrado. " : ok ? "✅ Certo! " : "❌ Ainda não. ") + q.dataset.ex;
+};
+function mostrar() {
+  feitos.add(n);
+  nav.innerHTML = PASSOS.map(([t], i) =&gt; `&lt;button data-n="${i}" style="font:600 12px system-ui;margin:1px;padding:3px 7px;border-radius:999px;border:2px solid #0b6b4f;background:${i === n ? "#0b6b4f" : feitos.has(i) ? "#d9f2e4" : "#fff"};color:${i === n ? "#fff" : "#0b6b4f"}"&gt;${i + 1} ${t}&lt;/button&gt;`).join("") + ` &lt;small&gt;${feitos.size} de ${PASSOS.length} passos&lt;/small&gt;`;
+  caixa.innerHTML = `&lt;h3 style="margin:6px 0"&gt;${UNIDADE.t} · ${PASSOS[n][0]}&lt;/h3&gt;` + PASSOS[n][1](UNIDADE);
+}
+nav.onclick = e =&gt; { if (e.target.dataset.n) { n = +e.target.dataset.n; mostrar(); } };
+mostrar();
+</pre></div>
+  <p><b>👀 O que observar:</b> rode duas vezes e compare a ordem das opções do passo Avaliar: ela muda. Os botões dos passos ficam verdes quando já foram vistos. No Despertar, mesmo escolhendo a opção errada, a resposta é “palpite registrado”, com a explicação.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Acrescente uma questão nova em <code>q</code>, sem mexer em nenhuma outra parte do código. Ela aparece?</li>
+      <li>Troque o título <code>"Álcoois"</code> por <code>"Cetonas"</code> e reescreva <code>d</code>, <code>e</code> e <code>k</code> para essa função. Quanto código você mudou?</li>
+      <li>Por que a resposta certa fica sempre na primeira posição dos dados?</li>
+      <li>Crie um passo novo, “Aplicar”, que mostre uma lista <code>a</code> com dois usos do etanol no cotidiano.</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Aparece: o passo Avaliar percorre toda a lista <code>q</code>. (2) Nenhum código: só os dados mudaram. É assim que o OrganiLab tem 40 unidades com um único programa de unidade. (3) Para quem escreve não errar o gabarito e para a tela poder embaralhar sem perder a resposta: ela marca a de índice 0 como certa antes de embaralhar. (4) Por exemplo, em <code>UNIDADE</code>: <code>a: ["Combustível de carros", "Antisséptico a 70%"]</code>, e em <code>PASSOS</code>: <code>["Aplicar", u =&gt; `&lt;ul&gt;${u.a.map(x =&gt; `&lt;li&gt;${x}&lt;/li&gt;`).join("")}&lt;/ul&gt;`]</code>.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>2</span>Pontos, nível e estrelas: tudo calculado</h4>
+  <p>As regras são as de <code>js/xp.js</code>. Cada passo vale 5 XP, a hipótese 5, cada resposta certa 10, cada atividade 10 e a reflexão 15, com limites (no máximo 8 passos, 8 certas e 6 atividades por unidade). A reflexão só conta se tiver 20 letras ou mais. As respostas certas vêm do <b>melhor resultado</b> já obtido: refazer e errar não tira pontos. O nível vem da soma do XP e vai de Metano (nível 1) a Decano (nível 10). As três estrelas: percorrer os 8 passos; acertar 70% das questões; acertar todas e escrever a reflexão.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: mexa no progresso de uma unidade e veja pontos, nível e estrelas ---
+document.body.style.cssText = "margin:0;padding:8px 10px;font:600 13px/1.45 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+const ctl = document.createElement("div"), saida = document.createElement("div");
+document.body.append(ctl, saida);
+
+// === as regras de js/xp.js: nada disso é guardado; tudo é CALCULADO do progresso ===
+const NIVEIS = [["Metano", 0], ["Etano", 100], ["Propano", 250], ["Butano", 500], ["Pentano", 900], ["Hexano", 1400], ["Heptano", 2000], ["Octano", 2800], ["Nonano", 3800], ["Decano", 5000]];
+const PONTOS = { passo: 5, hip: 5, certa: 10, ativ: 10, refl: 15 };
+const escrito = r =&gt; (r.t || "").trim().length &gt;= 20;                         // reflexão de verdade: 20 letras ou mais
+const certasDe = r =&gt; Math.max(r.mel || 0, Object.values(r.q).filter(Boolean).length);   // o MELHOR resultado: refazer não tira pontos
+function xpUnidade(r) {
+  return { passos: Math.min(8, r.p.length) * PONTOS.passo, hipótese: r.h !== undefined ? PONTOS.hip : 0,
+    certas: Math.min(8, certasDe(r)) * PONTOS.certa, atividades: Math.min(6, r.a.length) * PONTOS.ativ, reflexão: escrito(r) ? PONTOS.refl : 0 };
+}
+function nivel(total) {                                                       // cada nível põe mais um carbono na cadeia
+  let n = 0; while (n + 1 &lt; NIVEIS.length &amp;&amp; total &gt;= NIVEIS[n + 1][1]) n++;
+  const prox = NIVEIS[n + 1];
+  return { n: n + 1, nome: NIVEIS[n][0], prox: prox &amp;&amp; prox[0], falta: prox ? prox[1] - total : 0, frac: prox ? (total - NIVEIS[n][1]) / (prox[1] - NIVEIS[n][1]) : 1 };
+}
+// três estrelas: percorrer os 8 passos; acertar 70%; acertar tudo E escrever a reflexão
+const estrelas = (r, total) =&gt; [r.p.length &gt;= 8, certasDe(r) / total &gt;= 0.7, certasDe(r) &gt;= total &amp;&amp; escrito(r)];
+
+// === um progresso de unidade: passos vistos, hipótese, respostas, melhor resultado, atividades, reflexão ===
+const r = { p: [1, 2, 3], h: undefined, q: { 0: true, 1: false, 2: false, 3: false, 4: false }, mel: 1, a: [], t: "" }, TOTAL_Q = 5;
+let outrasUnidades = 0;                                                       // XP que já vem de outras unidades
+
+ctl.innerHTML = `&lt;label&gt;Passos vistos: &lt;input id="ps" type="range" min="0" max="8" value="3"&gt; &lt;b id="psv"&gt;&lt;/b&gt;&lt;/label&gt;&lt;br&gt;
+  &lt;label&gt;Questões certas agora: &lt;input id="qs" type="range" min="0" max="5" value="1"&gt; &lt;b id="qsv"&gt;&lt;/b&gt;&lt;/label&gt;&lt;br&gt;
+  &lt;label&gt;&lt;input type="checkbox" id="hp"&gt; registrou a hipótese&lt;/label&gt; · &lt;label&gt;Atividades: &lt;input id="at" type="number" min="0" max="6" value="0" style="width:3em"&gt;&lt;/label&gt;&lt;br&gt;
+  &lt;label&gt;Reflexão: &lt;input id="tx" placeholder="escreva aqui (20 letras ou mais)" style="width:70%"&gt;&lt;/label&gt;&lt;br&gt;
+  &lt;label&gt;XP de outras unidades: &lt;input id="ou" type="range" min="0" max="1500" step="50" value="0"&gt; &lt;b id="ouv"&gt;&lt;/b&gt;&lt;/label&gt;`;
+const $ = id =&gt; document.getElementById(id);
+ctl.oninput = () =&gt; {
+  r.p = Array.from({ length: +$("ps").value }, (_, i) =&gt; i + 1);
+  const c = +$("qs").value; r.q = Object.fromEntries(Array.from({ length: TOTAL_Q }, (_, i) =&gt; [i, i &lt; c]));
+  r.mel = Math.max(r.mel, c);                                                // guarda o melhor
+  r.h = $("hp").checked ? 0 : undefined; r.a = Array.from({ length: +$("at").value || 0 }, (_, i) =&gt; "a" + i); r.t = $("tx").value;
+  outrasUnidades = +$("ou").value; mostrar();
+};
+function mostrar() {
+  $("psv").textContent = r.p.length; $("qsv").textContent = `${$("qs").value} (melhor: ${r.mel})`; $("ouv").textContent = outrasUnidades;
+  const x = xpUnidade(r), un = Object.values(x).reduce((a, b) =&gt; a + b, 0), total = un + outrasUnidades, nv = nivel(total), e = estrelas(r, TOTAL_Q);
+  saida.innerHTML = `&lt;p style="margin:6px 0"&gt;${Object.entries(x).map(([k, v]) =&gt; `${k}: &lt;b&gt;${v}&lt;/b&gt;`).join(" · ")} → unidade: &lt;b&gt;${un} XP&lt;/b&gt;&lt;/p&gt;
+    &lt;p style="font-size:20px;margin:4px 0"&gt;${e.map(s =&gt; s ? "⭐" : "☆").join("")}&lt;/p&gt;
+    &lt;p style="margin:4px 0"&gt;Total: &lt;b&gt;${total} XP&lt;/b&gt; · Nível ${nv.n}: &lt;b&gt;${nv.nome}&lt;/b&gt; (${"C".repeat(nv.n)})&lt;/p&gt;
+    &lt;div style="background:#dfe7e2;border-radius:6px;height:10px;width:100%"&gt;&lt;div style="background:#0b6b4f;height:10px;border-radius:6px;width:${Math.round(nv.frac * 100)}%"&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;p style="margin:4px 0"&gt;${nv.prox ? `Faltam ${nv.falta} XP para ${nv.prox}.` : "Nível máximo!"}&lt;/p&gt;`;
+}
+mostrar();
+</pre></div>
+  <p><b>👀 O que observar:</b> suba “Questões certas” para 4 e depois volte para 1: os pontos das certas não caem, porque contam o melhor resultado. Escreva uma reflexão com menos de 20 letras: ela não vale. Leve “XP de outras unidades” de 450 para 500: o total passa de 500 XP e o nível muda de Propano para Butano, com a barra de progresso recomeçando.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Qual é o máximo de XP de uma unidade com 5 questões neste exemplo?</li>
+      <li>Mude <code>escrito</code> para aceitar qualquer reflexão (<code>.length &gt;= 1</code>). Que problema isso traria numa turma?</li>
+      <li>Por que a terceira estrela exige a reflexão, e não só acertar tudo?</li>
+      <li>Por que guardar só o progresso, e não o XP, deixa o sistema mais justo quando as regras mudam?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) 40 (8 passos) + 5 (hipótese) + 50 (5 certas) + 60 (6 atividades) + 15 (reflexão) = 170 XP. (2) Uma letra solta daria 15 pontos: a reflexão viraria um clique, e não um momento de pensar. O limite de 20 letras é um empurrão para escrever uma frase. (3) Porque o objetivo da unidade é entender, e não só acertar; escrever o que mudou no próprio entendimento é parte da avaliação formativa. (4) Se o valor de um passo mudar de 5 para 6, todos os estudantes ganham a diferença na mesma hora, sem nenhum dado antigo a corrigir; e ninguém ganha pontos duas vezes pela mesma ação.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>3</span>Comemorar o que é novo e salvar na conta</h4>
+  <p>O progresso é um objeto pequeno, que vai para a conta do estudante (o mesmo login dos outros projetos do GEPTEC). A cada ação, a função <code>conferir</code> tira uma <b>“foto”</b> (XP, nível, medalhas) e compara com a foto anterior: só o que é novo ganha aviso. Quando o progresso chega da conta, a função <code>zerar</code> só tira a foto, sem comemorar: voltar a abrir o site não é conquista. E o que chega de fora é <b>conferido campo a campo</b> (<code>aplicar</code>): uma lista estragada vira lista vazia, um número estragado vira zero, e campos estranhos são ignorados.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: ações do estudante, comemorações e o progresso que vai para a conta ---
+document.body.style.cssText = "margin:0;padding:8px 10px;font:600 13px/1.45 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+const ctl = document.createElement("div"), avisos = document.createElement("div"), saida = document.createElement("pre");
+saida.style.cssText = "background:#fff;border:1px solid #c9d3cd;border-radius:8px;padding:6px;font-size:11px;white-space:pre-wrap;margin:6px 0";
+document.body.append(ctl, avisos, saida);
+
+// === o PROGRESSO é um objeto pequeno: só o que o estudante fez (como P em js/app.js) ===
+let P = { desafios: [], vistas: [], quem: 0 };
+const PONTOS = { desafio: 20, vista: 2, quem: 5 };
+const xp = P =&gt; P.desafios.length * PONTOS.desafio + P.vistas.length * PONTOS.vista + Math.min(8, P.quem) * PONTOS.quem;
+const NIVEIS = [["Metano", 0], ["Etano", 100], ["Propano", 250]];
+const nivel = t =&gt; NIVEIS.filter(n =&gt; t &gt;= n[1]).length;
+const medalhas = P =&gt; [["Arquitetura molecular", P.desafios.length &gt;= 5], ["Coleção", P.vistas.length &gt;= 20]].filter(m =&gt; m[1]).map(m =&gt; m[0]);
+
+// === A COMEMORAÇÃO compara uma "foto" de antes com uma de depois (como conferir() em js/festa.js) ===
+let antes = null, calmo = false;
+const foto = P =&gt; ({ x: xp(P), n: nivel(xp(P)), m: new Set(medalhas(P)) });
+function aviso(t, festa) {
+  const d = document.createElement("p"); d.style.cssText = "margin:2px 0;padding:3px 8px;border-radius:8px;background:#fff3c4";
+  d.textContent = t + (festa &amp;&amp; !calmo ? " 🎉" : ""); avisos.prepend(d); while (avisos.children.length &gt; 4) avisos.lastChild.remove();
+}
+function conferir() {                         // chamado a cada ação: só comemora o que é NOVO
+  const d = foto(P), a = antes; antes = d; mostrar(); if (!a) return;
+  if (d.x &gt; a.x) aviso(`+${d.x - a.x} XP`);
+  if (d.n &gt; a.n) aviso(`Nível ${d.n}: ${NIVEIS[d.n - 1][0]}! Sua cadeia ganhou mais um carbono.`, true);
+  [...d.m].filter(m =&gt; !a.m.has(m)).forEach(m =&gt; aviso(`Medalha: ${m}`, true));
+}
+const zerar = () =&gt; { antes = foto(P); mostrar(); };   // progresso que chegou da conta não é ganho novo
+
+// === CARREGAR DA CONTA: o que vem de fora é conferido campo a campo (como aplicar() em js/app.js) ===
+const lista = x =&gt; Array.isArray(x) ? x : [];
+function aplicar(texto) {
+  let d; try { d = JSON.parse(texto); } catch (e) { d = {}; }
+  if (!d || typeof d !== "object" || Array.isArray(d)) d = {};
+  P = { desafios: lista(d.desafios), vistas: lista(d.vistas), quem: +d.quem || 0 }; zerar();
+}
+// marcar sem repetir: o mesmo desafio duas vezes não conta duas vezes
+const marcar = (tipo, id) =&gt; { if (!P[tipo].includes(id)) { P[tipo].push(id); conferir(); } };
+
+ctl.innerHTML = `&lt;button id="d1"&gt;🧩 Concluir desafio “seis”&lt;/button&gt; &lt;button id="dn"&gt;🧩 Concluir um desafio novo&lt;/button&gt; &lt;button id="v5"&gt;🔬 Ver 5 moléculas&lt;/button&gt;&lt;br&gt;
+  &lt;button id="ok"&gt;☁️ Carregar da conta (dados bons)&lt;/button&gt; &lt;button id="ru"&gt;☁️ Carregar dados estragados&lt;/button&gt;
+  &lt;label&gt;&lt;input type="checkbox" id="cm"&gt; menos movimento&lt;/label&gt;`;
+const $ = id =&gt; document.getElementById(id); let k = 0, v = 0;
+$("d1").onclick = () =&gt; marcar("desafios", "seis");
+$("dn").onclick = () =&gt; marcar("desafios", "d" + ++k);
+$("v5").onclick = () =&gt; { for (let i = 0; i &lt; 5; i++) { const id = "m" + ++v; if (!P.vistas.includes(id)) P.vistas.push(id); } conferir(); };
+$("ok").onclick = () =&gt; aplicar('{"desafios":["seis","ramo","cetona"],"vistas":["etanol","acetona"],"quem":3}');
+$("ru").onclick = () =&gt; aplicar('{"desafios":"muitos","vistas":null,"quem":"abc","hack":true}');
+$("cm").onchange = e =&gt; { calmo = e.target.checked; };
+function mostrar() { saida.textContent = `XP ${xp(P)} · nível ${nivel(xp(P))} · medalhas: ${medalhas(P).join(", ") || "nenhuma"}\nO que vai para a conta:\n` + JSON.stringify(P); }
+zerar();
+</pre></div>
+  <p><b>👀 O que observar:</b> toque duas vezes em “Concluir desafio ‘seis’”: só a primeira conta. Conclua 5 desafios e veja os avisos de nível e de medalha. Toque em “Carregar dados estragados”: o progresso fica vazio, mas nada quebra, e o campo <code>hack</code> não entra. Marque “menos movimento”: os avisos continuam, sem a festa.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Em <code>aplicar</code>, troque <code>zerar()</code> por <code>conferir()</code> e carregue os dados bons. O que acontece? Por que isso seria ruim?</li>
+      <li>Tire o <code>if (!P[tipo].includes(id))</code> de <code>marcar</code>. O que muda no XP?</li>
+      <li>Por que <code>aplicar</code> monta um objeto novo, campo a campo, em vez de usar o que veio da conta direto?</li>
+      <li>Para que serve o “menos movimento”? Quem ele ajuda?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Aparecem avisos de XP e de nível como se fossem conquistas novas. Seria ruim porque o estudante receberia festa toda vez que abrisse o site, e a comemoração perderia o sentido. (2) O mesmo desafio passaria a valer 20 XP a cada clique: bastaria clicar várias vezes para subir de nível. (3) Porque os dados podem vir estragados (uma versão antiga, um erro de rede) ou alterados. Conferir cada campo garante que o programa sempre trabalhe com listas e números válidos, e que nada estranho entre. (4) Pessoas com sensibilidade a animações (por exemplo, com enxaqueca, vertigem ou algumas condições do espectro autista) podem preferir telas paradas. O OrganiLab também respeita a preferência de movimento reduzido do sistema e deixa o som desligado no começo.</p>
+  </details>
+</div>
+<div class="pf-ideia"><b>💡 Gamificação com cuidado.</b> Os pontos não premiam velocidade nem cliques: premiam passos de aprendizagem. Errar não tira pontos, refazer não piora o resultado, e a comemoração pode ser desligada. São escolhas pedagógicas tanto quanto técnicas.</div>
+
+<h3 id="e6-plataforma">4. Onde isso está no OrganiLab</h3>
+<table class="pf-tab"><thead><tr><th>No código</th><th>Papel (comparação)</th><th>O que você viu aqui que está lá</th></tr></thead><tbody>
+  <tr><td><code>js/conteudo/indice.js</code></td><td>O índice da Jornada</td><td>6 mundos (Fundamentos, Oxigenadas, Nitrogenadas, Sulfuradas, Mistas e Aprofundamento), 40 unidades, as duas trilhas (Ensino Médio e Superior) e o texto de cada mundo, que só é baixado quando a unidade é aberta.</td></tr>
+  <tr><td><code>js/conteudo/*.js</code></td><td>O conteúdo</td><td>As unidades como dados: <code>d</code>, <code>e</code>, <code>v</code>, <code>i</code>, <code>desafio</code>, <code>a</code>, <code>q</code> e <code>k</code>, com a resposta certa na primeira opção e questões marcadas só para o Ensino Superior (o seu Passo 1).</td></tr>
+  <tr><td><code>js/unidade.js</code> e <code>js/blocos.js</code></td><td>O desenhista de unidades</td><td>Os 8 passos, a fala do mascote em cada passo, cerca de 30 tipos de bloco e de atividade (conceito, diferenças, nomes, prever, construtor, perguntas…), blocos que só aparecem numa trilha, as questões embaralhadas e lidas em voz alta.</td></tr>
+  <tr><td><code>js/vivo.js</code> e <code>js/atividades.js</code></td><td>Blocos vivos e atividades</td><td>Estruturas que viram 3D, galerias e as atividades do passo Experimentar (classificar carbonos, ordenar prioridades, faixas do infravermelho…).</td></tr>
+  <tr><td><code>js/xp.js</code></td><td>As regras do jogo</td><td>Pontos de cada ação, 10 níveis de Metano a Decano, 3 estrelas por unidade, 9 medalhas e o carimbo do passaporte quando um mundo é concluído (o seu Passo 2).</td></tr>
+  <tr><td><code>js/festa.js</code></td><td>As comemorações</td><td>A foto de antes e depois, os avisos de XP, nível e medalha, o confete, os sons curtos (desligados no começo) e o modo “menos movimento” (o seu Passo 3).</td></tr>
+  <tr><td><code>js/app.js</code></td><td>O progresso na conta</td><td>O objeto de progresso, salvo pelo login do GEPTEC, e a conferência campo a campo quando ele volta.</td></tr>
+  <tr><td><code>js/aprender.js</code></td><td>O mapa da Jornada</td><td>Os mundos, o nível, o passaporte, as medalhas, os 10 cientistas e o jogo “Quem fez isso?”, além das 5 investigações e dos 13 temas do Mundo Real.</td></tr>
+</tbody></table>
+<p>Para comparar com o seu: <a href="index.html#/aprender" target="_blank" rel="noopener">Abrir a Jornada do Carbono ↗</a> · <a href="index.html#/unidade/alcool/1" target="_blank" rel="noopener">Unidade Álcoois ↗</a> · <a href="index.html#/aprender/superior" target="_blank" rel="noopener">Trilha do Ensino Superior ↗</a></p>
+
+<h3 id="e6-erros">5. Deu errado? Os tropeços mais comuns</h3>
+<table class="pf-tab"><thead><tr><th>O que aparece</th><th>Causa provável</th><th>Como resolver</th></tr></thead><tbody>
+  <tr><td>A resposta certa está sempre na mesma posição</td><td>As opções não são embaralhadas.</td><td>Marque a certa pelo índice nos dados e embaralhe na hora de mostrar.</td></tr>
+  <tr><td>O estudante perde pontos ao refazer</td><td>As certas são contadas só da última tentativa.</td><td>Guarde e use o melhor resultado.</td></tr>
+  <tr><td>Clicar várias vezes no mesmo desafio dá mais pontos</td><td>A ação é registrada sem conferir se já existia.</td><td>Marque cada conquista uma única vez (por id).</td></tr>
+  <tr><td>Festa toda vez que a página abre</td><td>O progresso que veio da conta foi tratado como conquista nova.</td><td>Ao carregar, tire só a foto (<code>zerar</code>), sem comemorar.</td></tr>
+  <tr><td>O site quebra com um progresso antigo</td><td>O que veio da conta foi usado sem conferir.</td><td>Confira cada campo e use valores vazios no lugar dos estragados.</td></tr>
+  <tr><td>Para mudar uma questão, foi preciso mexer no código</td><td>O conteúdo está misturado com o programa.</td><td>Separe o conteúdo em dados e faça o código só desenhar.</td></tr>
+</tbody></table>
+
+<h3 id="e6-teste">6. Teste rápido</h3>
+<div class="pf-quiz"><p class="pf-q">1. Para escrever uma unidade nova no OrganiLab, o que é preciso mudar?</p>
+  <ol class="pf-ops"><li>O programa da unidade inteiro.</li><li data-certa>Só os dados: o texto, os blocos e as questões da unidade.</li><li>O desenho das moléculas.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>O código só sabe desenhar os tipos de bloco; o conteúdo vem dos dados.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">2. O estudante acertou 4 questões, refez e acertou 2. Quantas certas contam nos pontos?</p>
+  <ol class="pf-ops"><li>2</li><li data-certa>4, o melhor resultado</li><li>6</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>Refazer não tira pontos: incentiva revisar sem medo.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">3. Por que o XP não fica guardado?</p>
+  <ol class="pf-ops"><li>Para economizar espaço.</li><li data-certa>Porque é calculado do progresso: não se perde, não conta duas vezes e acompanha mudanças nas regras.</li><li>Porque o XP não importa.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>Só o que o estudante fez é guardado.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">4. O que acontece com os avisos e o confete no modo “menos movimento”?</p>
+  <ol class="pf-ops"><li>Somem os pontos.</li><li data-certa>Os avisos continuam, mas nada se mexe na tela.</li><li>O site fica sem som e sem texto.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>A informação continua; só a animação é retirada.</p></details></div>
+
+<h3 id="e6-check">7. Eu consigo…</h3>
+<p>Marque o que você já domina. Fica salvo neste aparelho e aparece na barrinha do mapa.</p>
+<ul class="pf-check" data-id="org-e6">
+  <li>Explicar por que o conteúdo das unidades é separado do código.</li>
+  <li>Descrever os oito passos de uma unidade.</li>
+  <li>Escrever uma questão no formato do OrganiLab (a certa em primeiro lugar).</li>
+  <li>Calcular o XP de uma unidade e dizer quantas estrelas ela tem.</li>
+  <li>Explicar por que refazer não tira pontos e por que cada conquista conta uma vez.</li>
+  <li>Explicar como o progresso é salvo na conta e conferido ao voltar.</li>
+  <li>Conduzir com uma turma a oficina “Escreva uma unidade” (item 8).</li>
+</ul>
+
+<h3 id="e6-formacao">8. Leve para a sua formação</h3>
+<p><b>Oficina “Escreva uma unidade”</b>, para professores da educação básica e licenciandos. Não exige saber programar.</p>
+<table class="pf-tab"><thead><tr><th>Tempo</th><th>Momento</th><th>O que os cursistas fazem</th></tr></thead><tbody>
+  <tr><td>0–20 min</td><td>Jogar</td><td>Cada cursista faz a <a href="index.html#/unidade/alcool/1" target="_blank" rel="noopener">unidade Álcoois</a> como estudante e anota o que fez em cada passo.</td></tr>
+  <tr><td>20–40 min</td><td>Por dentro</td><td>Rodam os Passos 1 e 2 desta etapa e calculam, à mão, o XP e as estrelas da própria tentativa.</td></tr>
+  <tr><td>40–80 min</td><td>Escrever</td><td>Em grupos, escolhem um tema da sua turma e escrevem, em papel, uma unidade curta: a situação do Despertar com uma pergunta de palpite, três frases do Explorar, duas questões (a certa em primeiro) e o resumo.</td></tr>
+  <tr><td>80–100 min</td><td>Testar</td><td>Passam as questões para o objeto <code>UNIDADE</code> do Passo 1 e rodam. Outro grupo resolve e dá retorno.</td></tr>
+  <tr><td>100–120 min</td><td>Fechamento</td><td>Teste rápido e “Eu consigo…”, e a reflexão: <i>“Que comportamento os pontos do seu jogo incentivam? É o que você quer na aula?”</i></td></tr>
+</tbody></table>
+<div class="pf-2">
+  <div class="pf-box"><b>🧑‍🏫 Dicas de mediação</b><ul>
+    <li>Use o Despertar para levantar as ideias prévias: o palpite não vale nota.</li>
+    <li>Combine com a turma o uso da trilha: mande o link já com ela (<code>#/aprender/medio</code> ou <code>#/aprender/superior</code>).</li>
+    <li>Valorize a reflexão escrita: leia algumas em voz alta, com autorização.</li>
+    <li>Evite ranking público de pontos: compare o estudante com ele mesmo.</li></ul></div>
+  <div class="pf-box"><b>♿ Para incluir todo mundo</b><ul>
+    <li>As questões podem ser ouvidas em voz alta, com as letras das opções.</li>
+    <li>O modo “menos movimento” tira as animações; o som começa desligado.</li>
+    <li>As estrelas têm descrição para leitores de tela (“2 de 3 estrelas”).</li>
+    <li>Na unidade escrita em papel, use frases curtas e uma ideia por frase.</li></ul></div>
+</div>
+<div class="pf-box" style="margin-top:10px"><b>📊 Como avaliar</b><p>Produto: a unidade escrita pelo grupo tem uma situação que provoca, conceitos corretos e questões com uma única resposta certa e explicação? Processo: os grupos testaram a unidade com outro grupo e ajustaram? Reflexão: cada cursista escreve como usaria a Jornada sem transformar a aula numa corrida por pontos.</p></div>
+<div class="pf-alerta"><b>Segurança e privacidade:</b> o progresso fica na conta do estudante. Quando ele entra numa turma, quem dá a aula vê o nome, as unidades, os desafios e os acertos, mas não o texto das reflexões. Não peça que os estudantes compartilhem a tela de pontos em redes sociais, e não exponha nomes com notas baixas.</div>
+<div class="pf-fala">Um bom jogo de aprender recompensa o caminho, não só a chegada. Por isso cada passo, cada hipótese e cada reflexão valem pontos.</div>
+
+<h3 id="e6-glossario">9. Glossário da etapa</h3>
+<dl class="pf-glos">
+  <dt>Unidade de estudo</dt><dd>Uma aula da Jornada do Carbono sobre um tema, em oito passos.</dd>
+  <dt>Trilha</dt><dd>O caminho escolhido: Ensino Médio (32 unidades) ou Ensino Superior (as 40, com aprofundamento).</dd>
+  <dt>Bloco</dt><dd>Um pedaço de conteúdo de um tipo conhecido (conceito, diferenças, nomes, prever…), que o código sabe desenhar.</dd>
+  <dt>XP</dt><dd>Pontos de experiência, calculados a partir do que o estudante fez.</dd>
+  <dt>Nível</dt><dd>A faixa de XP do estudante, de Metano (1) a Decano (10): cada nível acrescenta um carbono.</dd>
+  <dt>Estrelas</dt><dd>Até três por unidade: passos percorridos, 70% de acertos, tudo certo com reflexão.</dd>
+  <dt>Medalha</dt><dd>Uma conquista maior, como concluir 5 desafios do construtor.</dd>
+  <dt>Embaralhar (Fisher–Yates)</dt><dd>Um jeito de misturar uma lista em que todas as ordens têm a mesma chance.</dd>
+  <dt>Gamificação</dt><dd>Usar elementos de jogo (pontos, níveis, medalhas) para motivar a aprendizagem.</dd>
+</dl>
+<p style="color:var(--pf-mut);font-weight:700;margin-top:14px">Próxima etapa (em breve): <b>📱 RA, RV e cartões</b>. As moléculas na mesa com realidade aumentada, a sala virtual e os cartões com marcador impressos.</p>
