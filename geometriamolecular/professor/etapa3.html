@@ -1,0 +1,359 @@
+<!-- GeoMol Quest · Caderno do Professor · Etapa 3. Aberto pela aba "🎓 Professor" do editar.html (professor-aba.js). -->
+<h2>🎨 Etapa 3 · O visor 3D e a impressão 3D</h2>
+<p style="font-weight:700;color:var(--pf-mut)">Como o laboratório do GeoMol desenha a molécula em 3D: os átomos e as ligações, os pares isolados em lilás, os ângulos medidos nas coordenadas e os poliedros. E o que vai dentro dos arquivos que ele exporta: GLB, USDZ (para a realidade aumentada) e STL (para a impressora 3D).</p>
+<nav class="pf-sum" aria-label="Partes desta etapa"></nav>
+
+<h3 id="e3-abertura">1. Para começar</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>🎯 Ao final você vai saber</b><ul>
+    <li>explicar de onde vem cada ângulo que o visor escreve, o <b>real</b> e o <b>ideal</b>;</li>
+    <li>diferenciar o <b>poliedro eletrônico</b> do <b>molecular</b>;</li>
+    <li>dizer o que há dentro de um arquivo <b>STL</b> e por que os pares isolados ficam de fora;</li>
+    <li>escolher a escala e o modelo certos para <b>imprimir</b> uma molécula.</li></ul></div>
+  <div class="pf-box"><b>⏱️ Tempo</b><p>Uns <b>50 minutos</b> para estudar sozinho.</p><p>Na formação, use o roteiro de <b>2 horas</b> do item 8.</p></div>
+  <div class="pf-box"><b>🧰 Você vai precisar</b><ul>
+    <li>ter feito as Etapas 1 e 2;</li>
+    <li>um transferidor;</li>
+    <li>para a oficina: se possível, uma impressora 3D (ou um serviço de impressão), e massinha e palitos para quem não tiver.</li></ul></div>
+</div>
+<div class="pf-alerta"><b>Os dados mandam no desenho.</b> O visor não "sabe" química: ele recebe uma lista de átomos com as posições em ångström (Å), as ligações e os pares isolados, que já foram conferidos nas Etapas 1 e 2. Tudo o que ele escreve na tela (ângulos, formas, poliedros) é medido nessas posições ou tirado dos dados, com a fonte.</div>
+
+<h3 id="e3-ideia">2. A ideia central: medir no modelo, mostrar a referência</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>📐 Ângulos medidos</b><p>Para cada par de ligações, o visor calcula o ângulo entre as duas direções (o produto escalar) e guarda um representante de cada tipo de ângulo. Depois, procura nos dados a referência mais perto e escreve, por exemplo, <b>"104,5° real · 109,5° ideal"</b> na H<sub>2</sub>O.</p></div>
+  <div class="pf-box"><b>🔷 Dois poliedros</b><p>O <b>eletrônico</b> liga as pontas das ligações <b>e</b> dos pares isolados: mostra o arranjo das regiões de elétrons. O <b>molecular</b> liga só os átomos: mostra a forma que se "vê". Na H<sub>2</sub>O, o primeiro é um tetraedro e o segundo, um triângulo.</p></div>
+  <div class="pf-box"><b>🖨️ Arquivos</b><p>O <b>GLB</b> e o <b>USDZ</b> levam cores e transparência, para a realidade aumentada (Android e iPhone). O <b>STL</b> leva só a superfície, em triângulos, para a impressora. Os pares isolados, que são nuvens de elétrons e não "peças", não vão para o STL.</p></div>
+</div>
+<figure class="pf-fig">
+  <svg viewBox="0 0 760 250" role="img" aria-label="Três vistas da mesma molécula de água. Na primeira, o átomo de oxigênio com os dois hidrogênios, os dois pares isolados em lilás e o arco do ângulo com o rótulo 104,5 graus real e 109,5 graus ideal. Na segunda, o poliedro eletrônico, um tetraedro tracejado que liga os dois hidrogênios e as pontas dos dois pares. Na terceira, a peça impressa, só com as três esferas e as varetas, sem os pares.">
+    <text x="20" y="24" font-size="14" font-weight="900" fill="#14213D">A mesma H₂O: na tela, no poliedro e na impressora</text>
+    <g font-size="12" font-weight="800" text-anchor="middle">
+      <g transform="translate(130 125)">
+        <ellipse cx="-18" cy="-42" rx="13" ry="22" fill="#b48cff" opacity=".55" transform="rotate(-25 -18 -42)"/><ellipse cx="18" cy="-42" rx="13" ry="22" fill="#b48cff" opacity=".55" transform="rotate(25 18 -42)"/>
+        <line x1="0" y1="0" x2="-55" y2="42" stroke="#9aa6c2" stroke-width="6"/><line x1="0" y1="0" x2="55" y2="42" stroke="#9aa6c2" stroke-width="6"/>
+        <path d="M-22 17 A28 28 0 0 0 22 17" fill="none" stroke="#ffd23f" stroke-width="3"/>
+        <circle r="17" fill="#ff4d4d"/><circle cx="-55" cy="42" r="11" fill="#cfd8dc"/><circle cx="55" cy="42" r="11" fill="#cfd8dc"/>
+        <text y="80" fill="#14213D">104,5° real · 109,5° ideal</text><text y="98" fill="#5f6b7a">medido nas coordenadas</text></g>
+      <g transform="translate(380 125)">
+        <path d="M-55 42 L55 42 L22 -55 Z M-55 42 L-22 -55 L22 -55 M-22 -55 L55 42" fill="rgba(180,140,255,.12)" stroke="#6b46c1" stroke-width="2" stroke-dasharray="6 4"/>
+        <circle r="9" fill="#ff4d4d"/><circle cx="-55" cy="42" r="8" fill="#7fd1c7"/><circle cx="55" cy="42" r="8" fill="#7fd1c7"/><circle cx="-22" cy="-55" r="8" fill="#b48cff"/><circle cx="22" cy="-55" r="8" fill="#b48cff"/>
+        <text y="80" fill="#14213D">poliedro eletrônico: tetraedro</text><text y="98" fill="#5f6b7a">2 átomos + 2 pares</text></g>
+      <g transform="translate(630 125)" class="sobe">
+        <line x1="0" y1="0" x2="-55" y2="42" stroke="#8a94a6" stroke-width="8"/><line x1="0" y1="0" x2="55" y2="42" stroke="#8a94a6" stroke-width="8"/>
+        <circle r="18" fill="#a7b0bf"/><circle cx="-55" cy="42" r="12" fill="#a7b0bf"/><circle cx="55" cy="42" r="12" fill="#a7b0bf"/>
+        <text y="80" fill="#14213D">STL: 5.256 triângulos</text><text y="98" fill="#5f6b7a">sem os pares isolados</text></g>
+    </g>
+  </svg>
+  <figcaption>Figura 1. Os ângulos reais vêm de medidas publicadas (a fonte aparece no laboratório). O ideal é o do arranjo VSEPR, da Etapa 1.</figcaption>
+</figure>
+<div class="pf-fala">O visor é como uma régua e um transferidor encostados no modelo: ele não inventa o ângulo, ele mede. E, ao lado da medida, escreve o que a teoria prevê, para que o estudante compare.</div>
+
+<h3 id="e3-mao">3. Mão na massa</h3>
+<p>Como nas etapas anteriores: <b>leia</b>, <b>▶ Rodar</b>, <b>mude algo</b> e rode de novo.</p>
+
+<div class="pf-passo">
+  <h4><span>1</span>Os ângulos que o visor escreve</h4>
+  <p>A função <code>representativos</code> é a <code>angulosRepresentativos</code> de <code>js/vsepr.js</code>: mede todos os ângulos entre as ligações e guarda um de cada tipo (diferenças de até 1,5° contam como o mesmo). A função <code>rotulo</code> é a do visor: procura nos dados a referência que fica a até 2,6° do ângulo medido. Se acha, escreve "real · ideal"; se não acha, escreve só o número medido. As coordenadas são as do GeoMol.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: os ângulos que o visor 3D mostra são MEDIDOS nas coordenadas da molécula ---
+document.body.style.cssText = "margin:0;padding:8px 10px;font:600 13px/1.45 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+const ctl = document.createElement("div"), tela = document.createElement("canvas"), saida = document.createElement("div");
+tela.width = 300; tela.height = 118; tela.style.cssText = "display:block;max-width:100%;background:#14213d;border-radius:10px;margin:6px 0";
+document.body.append(ctl, tela, saida);
+
+// coordenadas (em Å) e ângulos de referência de dados/moleculas.json: [rótulo, ideal, experimental, fonte]
+const MOLS = {"H₂O":{"at":[["O",0,0,0],["H",-0.767,-0.594,0],["H",0.767,-0.594,0]],"c":0,"lig":[1,2],"pares":[[0,0.537,0.843],[0,0.537,-0.843]],"ang":[["H–O–H",109.5,104.5,"AJ"]],"eletr":"Tetraédrica","molec":"Angular"},"NH₃":{"at":[["N",0,0,0],["H",0,-0.379,0.947],["H",-0.82,-0.379,-0.473],["H",0.82,-0.379,-0.473]],"c":0,"lig":[1,2,3],"pares":[[0,1,0]],"ang":[["H–N–H",109.5,107,"AJ"]],"eletr":"Tetraédrica","molec":"Piramidal trigonal"},"CH₄":{"at":[["C",0,0,0],["H",0,1.07,0],["H",0,-0.357,1.009],["H",-0.874,-0.357,-0.504],["H",0.874,-0.357,-0.504]],"c":0,"lig":[1,2,3,4],"pares":[],"ang":[["H–C–H",109.5,109.5,"AJ"]],"eletr":"Tetraédrica","molec":"Tetraédrica"},"SO₂":{"at":[["S",0,0,0],["O",-1.476,-0.864,0],["O",1.284,-0.752,0]],"c":0,"lig":[1,2],"pares":[[0,1,0]],"ang":[["O–S–O",120,119.3,"NIST"]],"eletr":"Trigonal plana","molec":"Angular"},"SF₄":{"at":[["S",0,0,0],["F",-0.097,1.617,0],["F",-0.097,-1.617,0],["F",-1.024,0,1.255],["F",-1.024,0,-1.255]],"c":0,"lig":[1,2,3,4],"pares":[[1,0,0]],"ang":[["F(ax)–S–F(ax)",180,173.1,"CRC"],["F(eq)–S–F(eq)",120,101.6,"CRC"]],"eletr":"Bipiramidal trigonal","molec":"Gangorra"},"ClF₃":{"at":[["Cl",0,0,0],["F",-0.069,1.588,0],["F",-0.069,-1.588,0],["F",-1.59,0,0]],"c":0,"lig":[1,2,3],"pares":[[0.5,0,0.866],[0.5,0,-0.866]],"ang":[["F(ax)–Cl–F(eq)",90,87.5,"CRC"]],"eletr":"Bipiramidal trigonal","molec":"Em T"},"IF₅":{"at":[["I",0,0,0],["F",0,1.96,0],["F",1.94,0.276,0],["F",0,0.276,1.94],["F",-1.94,0.276,0],["F",0,0.276,-1.94]],"c":0,"lig":[1,2,3,4,5],"pares":[[0,-1,0]],"ang":[["F(ax)–I–F(base)",90,81.9,"CRC"]],"eletr":"Octaédrica","molec":"Piramidal quadrada"},"XeF₄":{"at":[["Xe",0,0,0],["F",1.97,0,0],["F",-1.97,0,0],["F",0,0,1.97],["F",0,0,-1.97]],"c":0,"lig":[1,2,3,4],"pares":[[0,1,0],[0,-1,0]],"ang":[["F–Xe–F (vizinhos)",90,90,"HS"],["F–Xe–F (opostos)",180,180,"HS"]],"eletr":"Octaédrica","molec":"Quadrado planar"},"CH₂O":{"at":[["C",0,0,0],["O",0,1.235,0],["H",-0.91,-0.563,0],["H",0.91,-0.563,0]],"c":0,"lig":[1,2,3],"pares":[],"ang":[["H–C–H",120,116.5,"CRC"]],"eletr":"Trigonal plana","molec":"Trigonal plana"},"PCl₅":{"at":[["P",0,0,0],["Cl",2.09,0,0],["Cl",-1.045,0,1.81],["Cl",-1.045,0,-1.81],["Cl",0,2.09,0],["Cl",0,-2.09,0]],"c":0,"lig":[1,2,3,4,5],"pares":[],"ang":[["Cl(eq)–P–Cl(eq)",120,120,"AJ"],["Cl(ax)–P–Cl(eq)",90,90,"AJ"],["Cl(ax)–P–Cl(ax)",180,180,"AJ"]],"eletr":"Bipiramidal trigonal","molec":"Bipiramidal trigonal"},"NO₂":{"at":[["N",0,0,0],["O",-1.262,-0.534,0],["O",1.098,-0.465,0]],"c":0,"lig":[1,2],"pares":[[0,1,0]],"ang":[["O–N–O",120,134.1,"CRC"]],"eletr":"Trigonal plana","molec":"Angular"},"BF₃":{"at":[["B",0,0,0],["F",0,1.41,0],["F",-1.221,-0.705,0],["F",1.221,-0.705,0]],"c":0,"lig":[1,2,3],"pares":[],"ang":[["F–B–F",120,120,"AJ"]],"eletr":"Trigonal plana","molec":"Trigonal plana"}};
+const sub = (a, b) =&gt; a.map((x, i) =&gt; x - b[i]), ang = (a, b) =&gt; Math.acos(Math.max(-1, Math.min(1, (a[0] * b[0] + a[1] * b[1] + a[2] * b[2]) / (Math.hypot(...a) * Math.hypot(...b))))) * 180 / Math.PI;
+
+// === angulosRepresentativos (js/vsepr.js): um representante de cada tipo de ângulo ===
+function representativos(dirs, tol = 1.5) {
+  const g = [];
+  for (let i = 0; i &lt; dirs.length; i++) for (let j = i + 1; j &lt; dirs.length; j++) {
+    const a = ang(dirs[i], dirs[j]);
+    if (!g.some(x =&gt; Math.abs(x.valor - a) &lt; tol)) g.push({ i, j, valor: a });
+  }
+  return g.sort((p, q) =&gt; p.valor - q.valor);
+}
+// === o rótulo do visor (construirGrupo): procura a referência mais perto do ângulo medido (até 2,6°) ===
+function rotulo(m, medido) {
+  const ref = m.ang.reduce((best, x) =&gt; { const dd = Math.abs((x[2] ?? x[1]) - medido); return dd &lt; 2.6 &amp;&amp; (!best || dd &lt; best.dd) ? { x, dd } : best; }, null);
+  if (!ref) return { txt: medido.toFixed(1) + "°" };
+  const [rot, ideal, exp, fonte] = ref.x;
+  return { txt: exp != null ? exp + "° real · " + ideal + "° ideal" : ideal + "°", rot, fonte };
+}
+
+let atual = "SF₄";
+function mostrar() {
+  ctl.innerHTML = Object.keys(MOLS).map(k =&gt; `&lt;button data-k="${k}" ${k === atual ? 'style="background:#0b6b4f;color:#fff"' : ""}&gt;${k}&lt;/button&gt;`).join("");
+  const m = MOLS[atual], C = m.at[m.c].slice(1), dirs = m.lig.map(k =&gt; sub(m.at[k].slice(1), C)), R = representativos(dirs);
+  // desenho: vista de frente (x, y), com os átomos e os pares isolados (lóbulos)
+  const g = tela.getContext("2d"), X = p =&gt; 150 + p[0] * 30 + p[2] * 11, Y = p =&gt; 59 - p[1] * 30 + p[2] * 6;
+  g.fillStyle = "#14213d"; g.fillRect(0, 0, 300, 118);
+  m.pares.forEach(d =&gt; { g.fillStyle = "rgba(180,140,255,.55)"; g.beginPath(); g.ellipse(X(d.map(z =&gt; z * 0.9)), Y(d.map(z =&gt; z * 0.9)), 10, 10, 0, 0, 7); g.fill(); });
+  m.lig.forEach(k =&gt; { const p = m.at[k].slice(1); g.strokeStyle = "#9aa6c2"; g.lineWidth = 4; g.beginPath(); g.moveTo(X(C), Y(C)); g.lineTo(X(p), Y(p)); g.stroke(); });
+  m.at.forEach(([el, ...p], i) =&gt; { g.fillStyle = i === m.c ? "#ffd23f" : "#7fd1c7"; g.beginPath(); g.arc(X(p), Y(p), i === m.c ? 11 : 9, 0, 7); g.fill();
+    g.fillStyle = "#14213d"; g.font = "800 10px system-ui"; g.textAlign = "center"; g.fillText(el, X(p), Y(p) + 3.5); });
+  saida.innerHTML = `&lt;p style="margin:0 0 4px"&gt;${m.eletr} → &lt;b&gt;${m.molec}&lt;/b&gt; · ${m.pares.length} par(es) isolado(s) (lilás)&lt;/p&gt;` +
+    R.slice(0, 3).map(r =&gt; { const l = rotulo(m, r.valor); return `&lt;p style="margin:2px 0"&gt;medido nas coordenadas: &lt;b&gt;${r.valor.toFixed(1)}°&lt;/b&gt; → rótulo: “${l.txt}” &lt;span style="color:#5f6b7a"&gt;${l.rot ? l.rot + " (" + l.fonte + ")" : ""}&lt;/span&gt;&lt;/p&gt;`; }).join("");
+  ctl.querySelectorAll("[data-k]").forEach(b =&gt; b.onclick = () =&gt; { atual = b.dataset.k; mostrar(); });
+}
+mostrar();
+</pre></div>
+  <p><b>👀 O que observar:</b> no SF<sub>4</sub> aparecem três ângulos: 87,8° (sem referência perto, só o número), 101,6° (o F–S–F do equador, que seria 120° sem o par) e 173,1° (o eixo, que seria 180°). Na H<sub>2</sub>O, o par isolado fecha o ângulo para 104,5°. No NO<sub>2</sub>, ele <b>abre</b> para 134,1°: ali o par é um elétron sozinho, que empurra menos que as duas ligações.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Mude a tolerância de <code>representativos</code> de 1.5 para 20. O que acontece no SF<sub>4</sub>?</li>
+      <li>No CH<sub>4</sub>, por que só aparece um ângulo, se há 6 pares de ligações?</li>
+      <li>No IF<sub>5</sub>, o ângulo medido é 81,9°. Por que é menor que 90°?</li>
+      <li>Mude o limite de <code>rotulo</code> de 2.6 para 0.1. O que muda na H<sub>2</sub>O?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Ângulos diferentes passam a contar como um só (87,8° e 101,6° se juntam) e a lista fica menor: a tolerância precisa ser pequena para separar os tipos. (2) Porque os seis são iguais (109,5°): a tolerância junta todos num representante. (3) Porque o par isolado, embaixo, empurra as quatro ligações da base para cima, na direção da ligação do eixo. (4) Nada: o ângulo medido é 104,49°, a 0,01° do dado. Mas num ângulo com 0,5° de diferença o rótulo sumiria e ficaria só o número: um limite apertado demais esconde as referências.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>2</span>Poliedro eletrônico e poliedro molecular</h4>
+  <p>Um poliedro é o <b>casco</b> de um conjunto de pontos: a menor forma sem "dentes" que contém todos eles. A função <code>casco</code> é a de <code>js/visor3d.js</code>. Ela testa cada trio de pontos: o plano do trio é uma face se todos os outros pontos ficam do mesmo lado. No eletrônico, os pontos são as pontas das ligações e dos pares isolados (levados à distância média das ligações); no molecular, os átomos ligados e o átomo central. Toque em ↻ para girar.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: o poliedro é o "casco" (envoltória convexa) de um conjunto de pontos ---
+document.body.style.cssText = "margin:0;padding:8px 10px;font:600 13px/1.45 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+const ctl = document.createElement("div"), tela = document.createElement("canvas"), saida = document.createElement("div");
+tela.width = 300; tela.height = 140; tela.style.cssText = "display:block;max-width:100%;background:#14213d;border-radius:10px;margin:6px 0";
+document.body.append(ctl, tela, saida);
+const MOLS = {"H₂O":{"at":[["O",0,0,0],["H",-0.767,-0.594,0],["H",0.767,-0.594,0]],"c":0,"lig":[1,2],"pares":[[0,0.537,0.843],[0,0.537,-0.843]],"ang":[["H–O–H",109.5,104.5,"AJ"]],"eletr":"Tetraédrica","molec":"Angular"},"NH₃":{"at":[["N",0,0,0],["H",0,-0.379,0.947],["H",-0.82,-0.379,-0.473],["H",0.82,-0.379,-0.473]],"c":0,"lig":[1,2,3],"pares":[[0,1,0]],"ang":[["H–N–H",109.5,107,"AJ"]],"eletr":"Tetraédrica","molec":"Piramidal trigonal"},"CH₄":{"at":[["C",0,0,0],["H",0,1.07,0],["H",0,-0.357,1.009],["H",-0.874,-0.357,-0.504],["H",0.874,-0.357,-0.504]],"c":0,"lig":[1,2,3,4],"pares":[],"ang":[["H–C–H",109.5,109.5,"AJ"]],"eletr":"Tetraédrica","molec":"Tetraédrica"},"SO₂":{"at":[["S",0,0,0],["O",-1.476,-0.864,0],["O",1.284,-0.752,0]],"c":0,"lig":[1,2],"pares":[[0,1,0]],"ang":[["O–S–O",120,119.3,"NIST"]],"eletr":"Trigonal plana","molec":"Angular"},"SF₄":{"at":[["S",0,0,0],["F",-0.097,1.617,0],["F",-0.097,-1.617,0],["F",-1.024,0,1.255],["F",-1.024,0,-1.255]],"c":0,"lig":[1,2,3,4],"pares":[[1,0,0]],"ang":[["F(ax)–S–F(ax)",180,173.1,"CRC"],["F(eq)–S–F(eq)",120,101.6,"CRC"]],"eletr":"Bipiramidal trigonal","molec":"Gangorra"},"ClF₃":{"at":[["Cl",0,0,0],["F",-0.069,1.588,0],["F",-0.069,-1.588,0],["F",-1.59,0,0]],"c":0,"lig":[1,2,3],"pares":[[0.5,0,0.866],[0.5,0,-0.866]],"ang":[["F(ax)–Cl–F(eq)",90,87.5,"CRC"]],"eletr":"Bipiramidal trigonal","molec":"Em T"},"IF₅":{"at":[["I",0,0,0],["F",0,1.96,0],["F",1.94,0.276,0],["F",0,0.276,1.94],["F",-1.94,0.276,0],["F",0,0.276,-1.94]],"c":0,"lig":[1,2,3,4,5],"pares":[[0,-1,0]],"ang":[["F(ax)–I–F(base)",90,81.9,"CRC"]],"eletr":"Octaédrica","molec":"Piramidal quadrada"},"XeF₄":{"at":[["Xe",0,0,0],["F",1.97,0,0],["F",-1.97,0,0],["F",0,0,1.97],["F",0,0,-1.97]],"c":0,"lig":[1,2,3,4],"pares":[[0,1,0],[0,-1,0]],"ang":[["F–Xe–F (vizinhos)",90,90,"HS"],["F–Xe–F (opostos)",180,180,"HS"]],"eletr":"Octaédrica","molec":"Quadrado planar"},"CH₂O":{"at":[["C",0,0,0],["O",0,1.235,0],["H",-0.91,-0.563,0],["H",0.91,-0.563,0]],"c":0,"lig":[1,2,3],"pares":[],"ang":[["H–C–H",120,116.5,"CRC"]],"eletr":"Trigonal plana","molec":"Trigonal plana"},"PCl₅":{"at":[["P",0,0,0],["Cl",2.09,0,0],["Cl",-1.045,0,1.81],["Cl",-1.045,0,-1.81],["Cl",0,2.09,0],["Cl",0,-2.09,0]],"c":0,"lig":[1,2,3,4,5],"pares":[],"ang":[["Cl(eq)–P–Cl(eq)",120,120,"AJ"],["Cl(ax)–P–Cl(eq)",90,90,"AJ"],["Cl(ax)–P–Cl(ax)",180,180,"AJ"]],"eletr":"Bipiramidal trigonal","molec":"Bipiramidal trigonal"},"NO₂":{"at":[["N",0,0,0],["O",-1.262,-0.534,0],["O",1.098,-0.465,0]],"c":0,"lig":[1,2],"pares":[[0,1,0]],"ang":[["O–N–O",120,134.1,"CRC"]],"eletr":"Trigonal plana","molec":"Angular"},"BF₃":{"at":[["B",0,0,0],["F",0,1.41,0],["F",-1.221,-0.705,0],["F",1.221,-0.705,0]],"c":0,"lig":[1,2,3],"pares":[],"ang":[["F–B–F",120,120,"AJ"]],"eletr":"Trigonal plana","molec":"Trigonal plana"}};
+const v = { sub: (a, b) =&gt; a.map((x, i) =&gt; x - b[i]), add: (a, b) =&gt; a.map((x, i) =&gt; x + b[i]), mul: (a, k) =&gt; a.map(x =&gt; x * k),
+  dot: (a, b) =&gt; a[0] * b[0] + a[1] * b[1] + a[2] * b[2], cross: (a, b) =&gt; [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]],
+  len: a =&gt; Math.hypot(...a) }; v.norm = a =&gt; v.mul(a, 1 / v.len(a));
+
+// === casco (js/visor3d.js): testa todo trio de pontos; o plano é face se todos os outros pontos ficam do mesmo lado ===
+function casco(P) {
+  const n = P.length, eps = 1e-3, planos = new Map();
+  for (let i = 0; i &lt; n; i++) for (let j = i + 1; j &lt; n; j++) for (let k = j + 1; k &lt; n; k++) {
+    let N = v.cross(v.sub(P[j], P[i]), v.sub(P[k], P[i]));
+    if (v.len(N) &lt; 1e-6) continue;               // três pontos em linha: não formam plano
+    N = v.norm(N); const d = v.dot(N, P[i]);
+    let pos = 0, neg = 0;
+    for (let m = 0; m &lt; n; m++) { const s = v.dot(N, P[m]) - d; if (s &gt; eps) pos++; else if (s &lt; -eps) neg++; }
+    if (pos &amp;&amp; neg) continue;                    // há pontos dos dois lados: não é face
+    const chave = (pos || neg) ? v.mul(N, pos ? -1 : 1).map(x =&gt; x.toFixed(2)).join() : N.map(x =&gt; Math.abs(x).toFixed(2)).join();
+    if (!planos.has(chave)) planos.set(chave, { N, idx: new Set() });
+    for (let m = 0; m &lt; n; m++) if (Math.abs(v.dot(N, P[m]) - d) &lt;= eps) planos.get(chave).idx.add(m);
+  }
+  const faces = [], arestas = new Set();
+  for (const { N, idx } of planos.values()) {
+    const ids = [...idx], c = ids.reduce((s, i) =&gt; v.add(s, P[i]), [0, 0, 0]).map(x =&gt; x / ids.length);
+    const u = v.norm(v.sub(P[ids[0]], c)), w = v.cross(N, u);
+    // contorno da face: só os cantos (um ponto no meio da face, como o Xe do XeF₄, fica de fora)
+    const q = ids.map(i =&gt; [v.dot(v.sub(P[i], c), u), v.dot(v.sub(P[i], c), w), i]).sort((a, b) =&gt; a[0] - b[0] || a[1] - b[1]);
+    const curva = (o, a, b) =&gt; (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+    const meia = l =&gt; { const h = []; for (const p of l) { while (h.length &gt; 1 &amp;&amp; curva(h[h.length - 2], h[h.length - 1], p) &lt;= 1e-6) h.pop(); h.push(p); } h.pop(); return h; };
+    ids.length = 0; ids.push(...[...meia(q), ...meia([...q].reverse())].map(p =&gt; p[2]));
+    if (ids.length &lt; 3) continue;
+    faces.push(ids);
+    ids.forEach((a, t) =&gt; { const b = ids[(t + 1) % ids.length]; arestas.add(a &lt; b ? a + "-" + b : b + "-" + a); });
+  }
+  return { faces, arestas: [...arestas].map(s =&gt; s.split("-").map(Number)) };
+}
+
+let atual = "IF₅", tipo = "eletronico", giro = 0.6;
+function pontos(m) {
+  const C = m.at[m.c].slice(1), L = m.lig.map(k =&gt; m.at[k].slice(1));
+  const media = L.reduce((s, p) =&gt; s + v.len(v.sub(p, C)), 0) / L.length;
+  // eletrônico: ligantes + pares isolados (levados à distância média das ligações); molecular: ligantes + átomo central
+  if (tipo === "eletronico") return { P: [...L, ...m.pares.map(d =&gt; v.add(C, v.mul(v.norm(d), media)))], nPar: m.pares.length, centro: false };
+  return { P: [...L, C], nPar: 0, centro: true };
+}
+function desenhar() {
+  const m = MOLS[atual], { P, nPar, centro } = pontos(m), q = casco(P);
+  const c = Math.cos(giro), s = Math.sin(giro), rot = p =&gt; [p[0] * c + p[2] * s, p[1], -p[0] * s + p[2] * c];
+  const X = p =&gt; 150 + rot(p)[0] * 25 + rot(p)[2] * 9, Y = p =&gt; 70 - rot(p)[1] * 25 + rot(p)[2] * 6;
+  const g = tela.getContext("2d"); g.fillStyle = "#14213d"; g.fillRect(0, 0, 300, 140);
+  const cor = tipo === "eletronico" ? "#b48cff" : "#4fd1a5";
+  g.fillStyle = cor + "22"; q.faces.forEach(f =&gt; { g.beginPath(); f.forEach((i, t) =&gt; t ? g.lineTo(X(P[i]), Y(P[i])) : g.moveTo(X(P[i]), Y(P[i]))); g.closePath(); g.fill(); });
+  g.setLineDash([5, 3]); g.strokeStyle = cor; g.lineWidth = 1.6; q.arestas.forEach(([a, b]) =&gt; { g.beginPath(); g.moveTo(X(P[a]), Y(P[a])); g.lineTo(X(P[b]), Y(P[b])); g.stroke(); }); g.setLineDash([]);
+  const C = m.at[m.c].slice(1);
+  P.forEach((p, i) =&gt; { const par = i &gt;= P.length - nPar &amp;&amp; nPar, cen = centro &amp;&amp; i === P.length - 1;
+    g.fillStyle = par ? "#b48cff" : cen ? "#ffd23f" : "#7fd1c7"; g.beginPath(); g.arc(X(p), Y(p), cen ? 8 : 6, 0, 7); g.fill(); });
+  if (!centro) { g.fillStyle = "#ffd23f"; g.beginPath(); g.arc(X(C), Y(C), 5, 0, 7); g.fill(); }
+  const V = new Set(q.faces.flat()).size, A = q.arestas.length, F = q.faces.length, plano = F === 1;
+  const dentro = P.length - V;
+  saida.innerHTML = `&lt;p style="margin:0"&gt;${tipo === "eletronico" ? "Poliedro eletrônico (ligantes + pares)" : "Poliedro molecular (só átomos)"}: &lt;b&gt;${tipo === "eletronico" ? m.eletr : m.molec}&lt;/b&gt;&lt;/p&gt;` +
+    `&lt;p style="margin:2px 0"&gt;${P.length} pontos · no casco: &lt;b&gt;V = ${V}&lt;/b&gt;, &lt;b&gt;A = ${A}&lt;/b&gt;, &lt;b&gt;F = ${F}&lt;/b&gt;${dentro ? ` · &lt;span style="color:#b7791f"&gt;${dentro} ponto(s) por dentro&lt;/span&gt;` : ""}&lt;/p&gt;` +
+    (plano ? `&lt;p style="margin:2px 0;color:#b7791f"&gt;Todos os pontos no mesmo plano: o "poliedro" é um polígono de ${V} lados (1 face).&lt;/p&gt;`
+           : `&lt;p style="margin:2px 0"&gt;Euler: V − A + F = ${V} − ${A} + ${F} = &lt;b&gt;${V - A + F}&lt;/b&gt; ${V - A + F === 2 ? "✓" : "✗"}&lt;/p&gt;`);
+}
+function mostrar() {
+  ctl.innerHTML = Object.keys(MOLS).map(k =&gt; `&lt;button data-k="${k}" ${k === atual ? 'style="background:#0b6b4f;color:#fff"' : ""}&gt;${k}&lt;/button&gt;`).join("") +
+    `&lt;div style="margin-top:4px"&gt;&lt;button data-t="eletronico" ${tipo === "eletronico" ? 'style="background:#6b46c1;color:#fff"' : ""}&gt;eletrônico&lt;/button&gt; &lt;button data-t="molecular" ${tipo === "molecular" ? 'style="background:#0b6b4f;color:#fff"' : ""}&gt;molecular&lt;/button&gt; &lt;button data-g&gt;↻ girar&lt;/button&gt;&lt;/div&gt;`;
+  ctl.querySelectorAll("[data-k]").forEach(b =&gt; b.onclick = () =&gt; { atual = b.dataset.k; mostrar(); });
+  ctl.querySelectorAll("[data-t]").forEach(b =&gt; b.onclick = () =&gt; { tipo = b.dataset.t; mostrar(); });
+  ctl.querySelector("[data-g]").onclick = () =&gt; { giro += 0.5; desenhar(); };
+  desenhar();
+}
+mostrar();
+</pre></div>
+  <p><b>👀 O que observar:</b> no IF<sub>5</sub>, o eletrônico é um octaedro: V = 6, A = 12, F = 8, e a relação de Euler (V − A + F = 2) confere. Na H<sub>2</sub>O, troque para "molecular": os três átomos ficam num plano e o "poliedro" vira um triângulo. No CH<sub>4</sub> molecular, o carbono fica <b>por dentro</b> do tetraedro e não entra no casco. No XeF<sub>4</sub> molecular, o Xe fica no meio do quadrado.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Por que a H<sub>2</sub>O e o NH<sub>3</sub> têm o mesmo poliedro eletrônico?</li>
+      <li>No ClF<sub>3</sub>, compare os dois poliedros. Qual forma tem cada um?</li>
+      <li>Por que a relação de Euler não aparece quando todos os pontos estão num plano?</li>
+      <li>No casco, troque <code>pos &amp;&amp; neg</code> por <code>pos</code>. O que acontece com o octaedro do IF<sub>5</sub>?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Porque os dois têm 4 regiões de elétrons em volta do central (AX<sub>2</sub>E<sub>2</sub> e AX<sub>3</sub>E): o arranjo é tetraédrico nos dois. Muda só quantas pontas são átomos. (2) O eletrônico é uma bipirâmide trigonal (5 regiões); o molecular, com os 3 F e o Cl, é plano: a forma "em T". (3) Porque a relação vale para sólidos fechados. Pontos num plano formam um polígono, com uma face só. (4) Sobram só 4 das 8 faces, e o octaedro fica cheio de buracos. O programa passa a recusar toda face cujos outros pontos ficam do lado "positivo" do plano, e esse lado depende só da ordem em que o trio foi escolhido. A regra certa é "todos do mesmo lado, seja qual for": por isso ela olha os dois sinais.</p>
+  </details>
+</div>
+<div class="pf-ideia"><b>💡 Um defeito achado ao escrever esta etapa.</b> No XeF<sub>4</sub>, no BF<sub>3</sub> e no CH<sub>2</sub>O, o poliedro molecular do laboratório passava uma aresta pelo átomo central, porque ele está no mesmo plano dos ligantes. Agora o contorno de cada face guarda só os cantos (uma "cadeia monótona" em 2D), e o central, no meio da face, fica de fora. É o mesmo código que roda no Passo 2.</div>
+
+<div class="pf-passo">
+  <h4><span>3</span>O que vai dentro do arquivo STL</h4>
+  <p>Um STL binário é simples: <b>80 bytes</b> de cabeçalho, <b>4 bytes</b> com o número de triângulos e, para cada triângulo, <b>50 bytes</b> (a direção da face, os três cantos e 2 bytes livres). O visor monta cada átomo com uma esfera de 1.656 triângulos e cada vareta com cilindros de 72 (dois por barra, um com a cor de cada átomo). Escolha a molécula e a escala; marque "versão antiga" para ver o defeito que foi corrigido nesta etapa.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: o que vai dentro do arquivo STL que o botão "🖨️ STL" baixa ---
+document.body.style.cssText = "margin:0;padding:8px 10px;font:600 13px/1.45 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+const ctl = document.createElement("div"), saida = document.createElement("div");
+document.body.append(ctl, saida);
+const { o: MOLS, R } = {"o":{"H₂O":{"at":[["O",0,0,0],["H",-0.767,-0.594,0],["H",0.767,-0.594,0]],"lig":[1,1],"pc":[2,2],"pt":0},"NH₃":{"at":[["N",0,0,0],["H",0,-0.379,0.947],["H",-0.82,-0.379,-0.473],["H",0.82,-0.379,-0.473]],"lig":[1,1,1],"pc":[2],"pt":0},"CH₄":{"at":[["C",0,0,0],["H",0,1.07,0],["H",0,-0.357,1.009],["H",-0.874,-0.357,-0.504],["H",0.874,-0.357,-0.504]],"lig":[1,1,1,1],"pc":[],"pt":0},"CO₂":{"at":[["C",0,0,0],["O",-1.235,0,0],["O",1.235,0,0]],"lig":[2,2],"pc":[],"pt":4},"SO₂":{"at":[["S",0,0,0],["O",-1.476,-0.864,0],["O",1.284,-0.752,0]],"lig":["r","r"],"pc":[2],"pt":5},"NO₃⁻":{"at":[["N",0,0,0],["O",0,1.192,0],["O",-1.186,-0.685,0],["O",1.186,-0.685,0]],"lig":["r","r","r"],"pc":[],"pt":8},"XeF₄":{"at":[["Xe",0,0,0],["F",1.97,0,0],["F",-1.97,0,0],["F",0,0,1.97],["F",0,0,-1.97]],"lig":[1,1,1,1],"pc":[2,2],"pt":12},"SF₆":{"at":[["S",0,0,0],["F",0,1.62,0],["F",0,-1.62,0],["F",1.62,0,0],["F",-1.62,0,0],["F",0,0,1.62],["F",0,0,-1.62]],"lig":[1,1,1,1,1,1],"pc":[],"pt":18}},"R":{"O":0.66,"H":0.31,"N":0.71,"C":0.76,"S":1.05,"Xe":1.4,"F":0.57}};   // átomos (Å), ligações (1, 2, 3 ou "r" = ressonância), pares do átomo central, raios covalentes
+
+// === as peças, como js/visor3d.js monta no estilo "esferas e varetas" ===
+const TRI_ESFERA = 2 * 36 * 24 - 2 * 36;   // SphereGeometry(r, 36, 24): 1656 triângulos por átomo
+const TRI_CILINDRO = 18 * 2 + 18 + 18;      // CylinderGeometry(r, r, L, 18, 1): lado (36) + duas tampas (18 + 18) = 72
+const TRI_ELETRON = 2 * 12 * 8 - 2 * 12;    // cada bolinha de elétron: SphereGeometry(…, 12, 8) = 168
+const TRI_LOBULO = 2 * 28 * 18 - 2 * 28;    // a "nuvem" do par: SphereGeometry(0.5, 28, 18) = 952
+const raioAtomo = el =&gt; 0.2 + 0.3 * R[el];  // raioVisual no estilo bolas
+const RAIO_LIG = 0.085;                     // Å; a ligação dupla usa duas varetas de 0.85 × isso
+// cada barra são 2 cilindros (meia cor de cada átomo); a tracejada da ressonância são 7 pedacinhos
+const cilindrosDa = ordem =&gt; ordem === "r" ? 2 + 7 : ordem &gt;= 3 ? 6 : ordem === 2 ? 4 : 2;
+
+let atual = "H₂O", escala = 10, antigo = false;
+function contar(m) {
+  const esferas = m.at.length, cil = m.lig.reduce((s, l) =&gt; s + cilindrosDa(l), 0);
+  let tri = esferas * TRI_ESFERA + cil * TRI_CILINDRO, extra = 0;
+  // versão antiga: as bolinhas dos elétrons entravam no arquivo (o lóbulo já ficava de fora)
+  if (antigo) extra = m.pc.reduce((s, e) =&gt; s + e * TRI_ELETRON, 0);
+  return { esferas, cil, tri: tri + extra, extra };
+}
+function mostrar() {
+  const m = MOLS[atual], c = contar(m), bytes = 84 + 50 * c.tri;
+  // tamanho da peça: a caixa que contém todas as esferas, em mm
+  const eixo = k =&gt; Math.max(...m.at.map(a =&gt; a[k + 1] + raioAtomo(a[0]))) - Math.min(...m.at.map(a =&gt; a[k + 1] - raioAtomo(a[0])));
+  const tam = [0, 1, 2].map(k =&gt; (eixo(k) * escala).toFixed(0));
+  const fina = Math.min(...m.lig.map(l =&gt; l === 1 ? 1 : 0.85)) * RAIO_LIG * 2 * escala; // diâmetro da vareta mais fina (mm)
+  const central = m.at[0][0], rc = raioAtomo(central);
+  const vao = (rc * 0.55 + 0.72 - 0.055 - rc) * escala;   // do átomo central até a bolinha do elétron
+  // o começo do arquivo: 80 bytes de cabeçalho e o número de triângulos em 4 bytes (little-endian)
+  const buf = new ArrayBuffer(84), dv = new DataView(buf), cab = "Missao Geometria Molecular - " + atual;
+  for (let i = 0; i &lt; 80; i++) dv.setUint8(i, i &lt; cab.length ? cab.charCodeAt(i) &amp; 127 : 32);
+  dv.setUint32(80, c.tri, true);
+  const hex = [...new Uint8Array(buf, 80, 4)].map(b =&gt; b.toString(16).padStart(2, "0")).join(" ");
+  ctl.innerHTML = Object.keys(MOLS).map(k =&gt; `&lt;button data-k="${k}" ${k === atual ? 'style="background:#0b6b4f;color:#fff"' : ""}&gt;${k}&lt;/button&gt;`).join("") +
+    `&lt;div style="margin:6px 0"&gt;escala: &lt;input type="range" min="4" max="20" value="${escala}" data-e style="width:120px;vertical-align:middle"&gt; &lt;b&gt;${escala} mm por Å&lt;/b&gt;&lt;/div&gt;` +
+    `&lt;label&gt;&lt;input type="checkbox" data-a ${antigo ? "checked" : ""}&gt; versão antiga (elétrons dos pares no arquivo)&lt;/label&gt;`;
+  saida.innerHTML =
+    `&lt;p style="margin:6px 0 2px"&gt;${c.esferas} esferas × ${TRI_ESFERA} + ${c.cil} cilindros × ${TRI_CILINDRO}${c.extra ? ` + &lt;span style="color:#c2312b"&gt;${c.extra} dos elétrons&lt;/span&gt;` : ""} = &lt;b&gt;${c.tri.toLocaleString("pt-BR")} triângulos&lt;/b&gt;&lt;/p&gt;` +
+    `&lt;p style="margin:2px 0"&gt;arquivo: 84 + 50 × ${c.tri.toLocaleString("pt-BR")} = &lt;b&gt;${bytes.toLocaleString("pt-BR")} bytes&lt;/b&gt; (${(bytes / 1024).toFixed(0)} KB) · bytes 80 a 83: &lt;code&gt;${hex}&lt;/code&gt;&lt;/p&gt;` +
+    `&lt;p style="margin:2px 0"&gt;peça: &lt;b&gt;${tam.join(" × ")} mm&lt;/b&gt; · vareta mais fina: &lt;b&gt;${fina.toFixed(1).replace(".", ",")} mm&lt;/b&gt;${fina &lt; 1.2 ? ' &lt;span style="color:#c2312b"&gt;⚠️ fina demais: pode quebrar ou nem sair&lt;/span&gt;' : ""}&lt;/p&gt;` +
+    (m.pc.length ? (antigo
+      ? `&lt;p style="margin:2px 0;color:#c2312b"&gt;${m.pc.reduce((s, e) =&gt; s + e, 0)} bolinhas de ${(0.11 * escala).toFixed(1).replace(".", ",")} mm soltas no ar, a ${vao.toFixed(1).replace(".", ",")} mm do ${central}: a impressora tentaria imprimir no vazio.&lt;/p&gt;`
+      : `&lt;p style="margin:2px 0;color:#0b6b4f"&gt;Os ${m.pc.length} par(es) isolado(s) do ${central} ficam de fora: na tela eles aparecem, na peça não.&lt;/p&gt;`) : "");
+  ctl.querySelectorAll("[data-k]").forEach(b =&gt; b.onclick = () =&gt; { atual = b.dataset.k; mostrar(); });
+  ctl.querySelector("[data-e]").oninput = e =&gt; { escala = +e.target.value; mostrar(); };
+  ctl.querySelector("[data-a]").onchange = e =&gt; { antigo = e.target.checked; mostrar(); };
+}
+mostrar();
+</pre></div>
+  <p><b>👀 O que observar:</b> a H<sub>2</sub>O dá 5.256 triângulos e 262.884 bytes, o mesmo número que o botão "🖨️ STL" do laboratório gera. Desça a escala para 6 mm por Å: a vareta fica com 1,0 mm e aparece o aviso. Marque "versão antiga": os 4 elétrons dos dois pares entram no arquivo como bolinhas soltas no ar, que a impressora não consegue imprimir.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Por que o SO<sub>2</sub> tem mais triângulos que a H<sub>2</sub>O, se as duas têm 3 átomos?</li>
+      <li>Qual escala deixa o SF<sub>6</sub> com cerca de 5 cm de largura?</li>
+      <li>Por que o CH<sub>4</sub> não muda quando você marca "versão antiga"?</li>
+      <li>Por que o arquivo guarda "a direção da face" de cada triângulo?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Por causa da ressonância: cada S–O tem uma barra cheia (2 cilindros) e uma tracejada (7 pedacinhos), 9 cilindros por ligação. Na H<sub>2</sub>O, são 2 por ligação. (2) Uns 12 a 13 mm por Å: com as esferas, a peça tem perto de 4 Å de largura, e 4 × 12,5 = 50 mm. (3) Porque o carbono não tem pares isolados: não há elétrons para entrar. (4) Para o programa da impressora (o fatiador) saber qual lado é "fora" e qual é "dentro" da peça.</p>
+  </details>
+</div>
+<div class="pf-ideia"><b>💡 Mais um defeito corrigido.</b> Até esta versão, o STL deixava de fora a "nuvem" lilás dos pares isolados, mas levava as bolinhas brancas dos elétrons. Elas ficavam a uns 5 mm do átomo central, soltas no ar. Agora as bolinhas também ficam de fora, e o arquivo da H<sub>2</sub>O caiu de 5.928 para 5.256 triângulos. O GLB e o USDZ continuam com os pares, porque na realidade aumentada eles são só luz.</div>
+
+<h3 id="e3-plataforma">4. Onde isso está no GeoMol</h3>
+<table class="pf-tab"><thead><tr><th>No código</th><th>Papel (comparação)</th><th>O que você viu aqui que está lá</th></tr></thead><tbody>
+  <tr><td><code>js/visor3d.js</code></td><td>O desenhista e o transferidor</td><td>As esferas e varetas (barras duplas, triplas e tracejadas da ressonância), os lóbulos lilás dos pares, os arcos e rótulos dos ângulos (Passo 1), o <code>casco</code> e os dois poliedros (Passo 2), as setas de polaridade e o <code>exportarSTL</code> (Passo 3).</td></tr>
+  <tr><td><code>js/vsepr.js</code></td><td>A régua</td><td><code>angulosRepresentativos</code> (Passo 1) e as direções ideais das regiões de elétrons.</td></tr>
+  <tr><td><code>js/lab.js</code></td><td>O painel de botões</td><td>Os controles "Pares dos ligantes", "Ângulos" (real e ideal, só o real, só o ideal), "Poliedro" e "Modelo", e os botões ⬇️ GLB e 🖨️ STL.</td></tr>
+  <tr><td><code>js/ra.js</code></td><td>A ponte para a RA</td><td>Gera o USDZ na hora para o AR Quick Look do iPhone, com 6 cm por Å (o assunto da Etapa 7).</td></tr>
+  <tr><td><code>dados/moleculas.json</code></td><td>A fonte</td><td>As posições dos átomos em Å e os ângulos ideais e reais, com a fonte de cada medida.</td></tr>
+</tbody></table>
+<p>Para comparar com o seu: <a href="index.html#/laboratorio/sf4" target="_blank" rel="noopener">Laboratório: SF₄ ↗</a> · <a href="index.html#/laboratorio/if5" target="_blank" rel="noopener">Laboratório: IF₅ ↗</a> · <a href="index.html#/laboratorio/xef4" target="_blank" rel="noopener">Laboratório: XeF₄ ↗</a></p>
+
+<h3 id="e3-erros">5. Deu errado? Os tropeços mais comuns</h3>
+<table class="pf-tab"><thead><tr><th>O que aparece</th><th>Causa provável</th><th>Como resolver</th></tr></thead><tbody>
+  <tr><td>O ângulo aparece sem "real · ideal"</td><td>Não há referência nos dados a até 2,6° do valor medido.</td><td>É esperado em ângulos sem medida publicada, como o 87,8° do SF<sub>4</sub>. O número medido continua certo.</td></tr>
+  <tr><td>"O poliedro da H<sub>2</sub>O é um triângulo?"</td><td>O poliedro escolhido foi o molecular.</td><td>Troque para "geometria eletrônica": aparece o tetraedro com os pares.</td></tr>
+  <tr><td>A peça impressa quebra nas varetas</td><td>Escala pequena: a vareta fica com menos de 1,2 mm.</td><td>Use 10 mm por Å ou mais, ou o modelo "varetas" (vareta de 3,2 mm), ou "preenchimento", que sai numa peça só.</td></tr>
+  <tr><td>O fatiador avisa de "peças soltas"</td><td>STL baixado de uma versão antiga, com os elétrons dos pares.</td><td>Baixe de novo pelo laboratório: a versão 1.16 já tira as bolinhas.</td></tr>
+  <tr><td>O GLB abre gigante em outro programa</td><td>No GLB, 1 unidade = 1 Å, e muitos programas leem a unidade como 1 metro.</td><td>Reduza a escala no programa (por exemplo, 0,05). Na RA do GeoMol, a escala já vem certa.</td></tr>
+  <tr><td>Os pares isolados não saem na impressão</td><td>É de propósito: são nuvens de elétrons, não peças.</td><td>Para mostrá-los, use massinha lilás na peça impressa, ou a RA.</td></tr>
+</tbody></table>
+
+<h3 id="e3-teste">6. Teste rápido</h3>
+<div class="pf-quiz"><p class="pf-q">1. De onde vem o "104,5° real" que o visor escreve na H<sub>2</sub>O?</p>
+  <ol class="pf-ops"><li>De uma conta da teoria VSEPR.</li><li data-certa>É medido nas posições dos átomos, que vêm de medidas publicadas; o visor mostra a fonte.</li><li>É um valor aproximado escolhido pelo programador.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>O valor ideal (109,5°) é o da teoria; o real é o medido.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">2. Qual a diferença entre o poliedro eletrônico e o molecular?</p>
+  <ol class="pf-ops"><li>O eletrônico é maior.</li><li data-certa>O eletrônico inclui as pontas dos pares isolados; o molecular, só os átomos.</li><li>Não há diferença em nenhuma molécula.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>Só coincidem quando o central não tem pares isolados, como no CH<sub>4</sub> e no PCl<sub>5</sub>.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">3. Quantos bytes tem um STL binário com 1.000 triângulos?</p>
+  <ol class="pf-ops"><li>1.000.</li><li>50.000.</li><li data-certa>50.084: 84 de cabeçalho e contagem, mais 50 por triângulo.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>Por isso o tamanho do arquivo cresce em linha reta com o número de triângulos.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">4. Por que os pares isolados não vão para o STL?</p>
+  <ol class="pf-ops"><li>Porque o arquivo ficaria grande demais.</li><li data-certa>Porque são nuvens de elétrons, não peças, e ficariam soltas no ar na impressão.</li><li>Porque a impressora não imprime a cor lilás.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>Na tela e na RA eles aparecem; na peça, o professor pode representá-los com massinha.</p></details></div>
+
+<h3 id="e3-check">7. Eu consigo…</h3>
+<p>Marque o que você já domina. Fica salvo neste aparelho e aparece na barrinha do mapa.</p>
+<ul class="pf-check" data-id="geo-e3">
+  <li>Explicar de onde vêm o ângulo real e o ideal que o visor mostra.</li>
+  <li>Explicar por que um par isolado fecha (H<sub>2</sub>O) ou abre (NO<sub>2</sub>) um ângulo.</li>
+  <li>Diferenciar o poliedro eletrônico do molecular numa molécula com pares isolados.</li>
+  <li>Conferir a relação de Euler num poliedro e dizer quando ela não se aplica.</li>
+  <li>Dizer o que há num arquivo STL e calcular o tamanho dele.</li>
+  <li>Escolher a escala e o modelo para imprimir uma molécula sem quebrar.</li>
+  <li>Conduzir com uma turma a oficina "Da tela para a mão" (item 8).</li>
+</ul>
+
+<h3 id="e3-formacao">8. Leve para a sua formação</h3>
+<p><b>Oficina "Da tela para a mão"</b>, para professores da educação básica e licenciandos. Não exige saber programar. Ela se liga à Linha 2 (materiais para a inclusão), porque a peça impressa pode ser explorada pelo tato.</p>
+<table class="pf-tab"><thead><tr><th>Tempo</th><th>Momento</th><th>O que os cursistas fazem</th></tr></thead><tbody>
+  <tr><td>0–15 min</td><td>Mãos fechadas</td><td>De olhos fechados, recebem uma peça (impressa ou de massinha e palitos) e tentam dizer a forma da molécula só pelo tato.</td></tr>
+  <tr><td>15–40 min</td><td>Medir</td><td>Em duplas, medem com o transferidor os ângulos de modelos de massinha da H<sub>2</sub>O, do NH<sub>3</sub> e do CH<sub>4</sub>, e comparam com o laboratório (real e ideal) e com o Passo 1.</td></tr>
+  <tr><td>40–60 min</td><td>Os dois poliedros</td><td>Ligam as pontas dos modelos com linha ou elástico (eletrônico e molecular), contam V, A e F e conferem no Passo 2.</td></tr>
+  <tr><td>60–85 min</td><td>Preparar a impressão</td><td>Baixam o STL de uma molécula no laboratório, abrem num fatiador gratuito, escolhem a escala com o Passo 3 e estimam o tempo e o filamento.</td></tr>
+  <tr><td>85–110 min</td><td>Planejar</td><td>Em grupos, planejam uma aula com um conjunto de peças impressas, pensada também para estudantes cegos ou com baixa visão.</td></tr>
+  <tr><td>110–120 min</td><td>Fechamento</td><td>Teste rápido e "Eu consigo…", e a reflexão: <i>"O que a peça na mão ensina que a tela não ensina? E o contrário?"</i></td></tr>
+</tbody></table>
+<div class="pf-2">
+  <div class="pf-box"><b>🧑‍🏫 Dicas de mediação</b><ul>
+    <li>Peça sempre a previsão do ângulo antes de medir.</li>
+    <li>Mostre que a medida com transferidor tem erro, e a do visor também tem uma fonte.</li>
+    <li>Use o SF<sub>4</sub> e o NO<sub>2</sub> para discutir por que o ângulo real foge do ideal.</li>
+    <li>Sem impressora, a oficina funciona com massinha: o Passo 3 vira uma conversa sobre o arquivo.</li></ul></div>
+  <div class="pf-box"><b>♿ Para incluir todo mundo</b><ul>
+    <li>Imprima cada elemento com uma textura ou um tamanho diferente, para identificar pelo tato.</li>
+    <li>Cole uma etiqueta em braille na base de cada peça.</li>
+    <li>O laboratório tem o botão 🔊 Ouvir descrição, que lê a forma e os ângulos.</li>
+    <li>Use peças grandes (15 mm por Å ou mais) para mãos com pouca precisão.</li></ul></div>
+</div>
+<div class="pf-box" style="margin-top:10px"><b>📊 Como avaliar</b><p>Produto: a aula planejada usa as peças para uma previsão que depois é conferida? Processo: os cursistas mediram os ângulos, contaram V, A e F e escolheram a escala com justificativa? Reflexão: cada um escreve uma diferença entre o modelo (na tela ou na mão) e a molécula real.</p></div>
+<div class="pf-alerta"><b>Segurança:</b> o bico e a mesa da impressora 3D ficam muito quentes (mais de 200 °C no bico): não toque durante a impressão e deixe a impressora num lugar ventilado. Peças pequenas e pontiagudas não são para crianças pequenas. Palitos de churrasco devem ter a ponta cortada.</div>
+<div class="pf-fala">Ver uma molécula girando na tela é bonito; segurar o tetraedro na mão e sentir os 109,5° é outra coisa. As duas juntas ajudam o estudante a entender que o modelo é uma representação, com escolhas e limites.</div>
+
+<h3 id="e3-glossario">9. Glossário da etapa</h3>
+<dl class="pf-glos">
+  <dt>Ångström (Å)</dt><dd>Unidade de comprimento das ligações: 1 Å = 0,1 nanômetro = 10<sup>−10</sup> m.</dd>
+  <dt>Ângulo ideal</dt><dd>O ângulo do arranjo VSEPR, sem considerar os pares isolados (109,5°, 120°, 90°…).</dd>
+  <dt>Ângulo real</dt><dd>O ângulo medido em experimentos e publicado, com a fonte.</dd>
+  <dt>Casco (envoltória convexa)</dt><dd>A menor forma sem reentrâncias que contém um conjunto de pontos.</dd>
+  <dt>Relação de Euler</dt><dd>Em todo poliedro convexo, vértices − arestas + faces = 2.</dd>
+  <dt>STL</dt><dd>Formato de arquivo para impressão 3D, que descreve a superfície da peça com triângulos.</dd>
+  <dt>GLB e USDZ</dt><dd>Formatos de modelo 3D com cores e materiais, usados na realidade aumentada (Android e iPhone).</dd>
+  <dt>Fatiador</dt><dd>Programa que corta a peça em camadas e prepara as instruções para a impressora.</dd>
+  <dt>Escala (mm por Å)</dt><dd>Quantos milímetros da peça correspondem a 1 Å da molécula; no GeoMol, 10.</dd>
+</dl>
+<p style="color:var(--pf-mut);font-weight:700;margin-top:14px">Próxima etapa (em breve): <b>🧩 O construtor de moléculas</b>. Como o estudante monta uma molécula átomo por átomo e como o GeoMol confere a estrutura, a carga e a forma enquanto ele monta.</p>

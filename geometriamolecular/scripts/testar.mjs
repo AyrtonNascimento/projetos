@@ -3,7 +3,7 @@
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
-import { classificar, direcoesIdeais, v, FORMAS, contarRepulsoes90, simuladorRepulsao, angulosRepresentativos, sementeVSEPR } from "../js/vsepr.js";
+import { classificar, direcoesIdeais, v, FORMAS, contarRepulsoes90, simuladorRepulsao, angulosRepresentativos, sementeVSEPR, casco } from "../js/vsepr.js";
 import { analisar, polaridade, formulaDe, chaveEstrutura } from "../js/quimica.js";
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -215,6 +215,15 @@ for (const [est, forma] of [[{ central: "S", ligantes: Array(4).fill({ el: "F", 
   const an = analisar(est), m = molDeEstrutura(est, an);
   t(`construtor ${an.formula}: forma ${forma}`, an.ok && an.classificacao.molecular.id === forma);
   t(`construtor ${an.formula}: átomos e pares no 3D`, m.atomos.length === est.ligantes.length + 1 && m.pares_isolados.filter(p => p.atomo === 0).length === est.E);
+}
+// poliedros: o casco guarda só os cantos de cada face (o central no meio de uma face plana fica de fora)
+for (const [id, tipo, V, A, F] of [["xef4", "m", 4, 4, 1], ["bf3", "m", 3, 3, 1], ["ch2o", "m", 3, 3, 1], ["ch4", "m", 4, 6, 4], ["if5", "e", 6, 12, 8], ["h2o", "e", 4, 6, 4], ["pcl5", "m", 5, 9, 6]]) {
+  const m = moleculas.find(x => x.id === id), c = m.atomos.findIndex(a => a.central), C = m.atomos[c].pos;
+  const viz = m.ligacoes.flatMap(l => l.a === c ? [l.b] : l.b === c ? [l.a] : []).map(k => m.atomos[k].pos);
+  const media = viz.reduce((s2, p) => s2 + v.len(v.sub(p, C)), 0) / viz.length;
+  const P = tipo === "e" ? [...viz, ...(m.pares_isolados || []).filter(p => p.atomo === c).map(p => v.add(C, v.mul(v.norm(p.dir), media)))] : [...viz, C];
+  const q = casco(P), nV = new Set(q.faces.flat()).size;
+  t(`casco ${id} (${tipo === "e" ? "eletrônico" : "molecular"}): V=${V} A=${A} F=${F}`, nV === V && q.arestas.length === A && q.faces.length === F);
 }
 DESAFIOS_PADRAO.forEach(d => t(`desafio ${d.geometria}: forma existe`, !!NOMES_FORMA[d.geometria]));
 

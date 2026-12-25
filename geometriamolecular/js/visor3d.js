@@ -8,7 +8,8 @@
 import * as THREE from "three";
 import { OrbitControls } from "../vendor/three/addons/controls/OrbitControls.js";
 import { corElemento, raioCov, EL } from "./quimica.js";
-import { v, perpendicular, angulosRepresentativos, simuladorRepulsao, sementeVSEPR } from "./vsepr.js";
+import { v, perpendicular, angulosRepresentativos, simuladorRepulsao, sementeVSEPR, casco } from "./vsepr.js";
+export { casco };
 import { num, semMovimento } from "./util.js";
 
 export const OPCOES_PADRAO = {
@@ -92,6 +93,7 @@ function lobo(origem, dir, eletrons = 2, escala = 1){
     const s = new THREE.Mesh(new THREE.SphereGeometry(0.055 * Math.max(escala, 0.8), 12, 8), pm);
     const off = eletrons === 1 ? 0 : (k ? 0.09 : -0.09);
     s.position.copy(V3(v.add(v.add(origem, v.mul(d, 0.72 * escala)), v.mul(p, off * escala))));
+    s.userData.par = true;   // os elétrons do par também ficam fora do STL: soltos no ar, não se imprimem
     g.add(s);
   }
   return g;
@@ -113,42 +115,7 @@ function pontosArco(c, a, b, r, n = 32){
   return { pontos: out, meio: v.add(c, v.mul(rot(a, th / 2), r * (th > 2.6 ? 1.9 : 1.32))) };
 }
 
-/* Casco convexo por força bruta (até 9 pontos): faces poligonais + arestas. */
-export function casco(P){
-  const n = P.length, eps = 1e-3, planos = new Map();
-  for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) for (let k = j + 1; k < n; k++) {
-    let N = v.cross(v.sub(P[j], P[i]), v.sub(P[k], P[i]));
-    if (v.len(N) < 1e-6) continue;
-    N = v.norm(N);
-    const d = v.dot(N, P[i]);
-    let pos = 0, neg = 0;
-    for (let m = 0; m < n; m++) { const s = v.dot(N, P[m]) - d; if (s > eps) pos++; else if (s < -eps) neg++; }
-    if (pos && neg) continue;
-    const sinal = pos ? -1 : 1; // normal para fora
-    const Nn = v.mul(N, sinal), dn = d * sinal;
-    const chave = (pos || neg) ? Nn.map(x => x.toFixed(2)).join(",") + "|" + dn.toFixed(2)
-                               : Nn.map(x => Math.abs(x).toFixed(2)).join(",") + "|" + Math.abs(dn).toFixed(2);
-    if (!planos.has(chave)) planos.set(chave, { N: Nn, idx: new Set() });
-    const pl = planos.get(chave);
-    for (let m = 0; m < n; m++) if (Math.abs(v.dot(N, P[m]) - d) <= eps) pl.idx.add(m);
-  }
-  const faces = [], arestas = new Set();
-  for (const { N, idx } of planos.values()) {
-    const ids = [...idx];
-    const c = ids.reduce((s, i) => v.add(s, P[i]), [0, 0, 0]).map(x => x / ids.length);
-    const u = v.norm(v.sub(P[ids[0]], c)), w = v.cross(N, u);
-    ids.sort((a, b) => Math.atan2(v.dot(v.sub(P[a], c), w), v.dot(v.sub(P[a], c), u)) - Math.atan2(v.dot(v.sub(P[b], c), w), v.dot(v.sub(P[b], c), u)));
-    faces.push(ids);
-    ids.forEach((a, t) => { const b = ids[(t + 1) % ids.length]; arestas.add(a < b ? a + "-" + b : b + "-" + a); });
-  }
-  if (!faces.length && n >= 2) { // colinear: liga os extremos
-    let melhor = [0, 1], dm = -1;
-    for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) { const d = v.len(v.sub(P[i], P[j])); if (d > dm) { dm = d; melhor = [i, j]; } }
-    arestas.add(melhor.join("-"));
-  }
-  return { faces, arestas: [...arestas].map(s => s.split("-").map(Number)) };
-}
-
+/* Poliedro tracejado sobre o casco convexo (casco em js/vsepr.js). */
 function poliedro(pontos, cor){
   const g = new THREE.Group();
   const { faces, arestas } = casco(pontos);

@@ -291,3 +291,47 @@ export function contarRepulsoes90(dirsPares, dirsLig){
   for (const p of dirsPares) for (const l of dirsLig) if (Math.abs(v.angulo(p, l) - 90) < 2) n++;
   return n;
 }
+
+/* Casco convexo (envoltória) de poucos pontos, usado nos poliedros do visor 3D.
+   Cada face guarda só os cantos, em ordem: um ponto no meio da face ou de uma aresta fica de fora. */
+export function casco(P){
+  const n = P.length, eps = 1e-3, planos = new Map();
+  for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) for (let k = j + 1; k < n; k++) {
+    let N = v.cross(v.sub(P[j], P[i]), v.sub(P[k], P[i]));
+    if (v.len(N) < 1e-6) continue;
+    N = v.norm(N);
+    const d = v.dot(N, P[i]);
+    let pos = 0, neg = 0;
+    for (let m = 0; m < n; m++) { const s = v.dot(N, P[m]) - d; if (s > eps) pos++; else if (s < -eps) neg++; }
+    if (pos && neg) continue;
+    const sinal = pos ? -1 : 1; // normal para fora
+    const Nn = v.mul(N, sinal), dn = d * sinal;
+    const chave = (pos || neg) ? Nn.map(x => x.toFixed(2)).join(",") + "|" + dn.toFixed(2)
+                               : Nn.map(x => Math.abs(x).toFixed(2)).join(",") + "|" + Math.abs(dn).toFixed(2);
+    if (!planos.has(chave)) planos.set(chave, { N: Nn, idx: new Set() });
+    const pl = planos.get(chave);
+    for (let m = 0; m < n; m++) if (Math.abs(v.dot(N, P[m]) - d) <= eps) pl.idx.add(m);
+  }
+  const faces = [], arestas = new Set();
+  for (const { N, idx } of planos.values()) {
+    const ids = [...idx];
+    const c = ids.reduce((s, i) => v.add(s, P[i]), [0, 0, 0]).map(x => x / ids.length);
+    const u = v.norm(v.sub(P[ids[0]], c)), w = v.cross(N, u);
+    // contorno da face (cadeia monótona em 2D): só os cantos ficam; um ponto no meio da face
+    // (o Xe do XeF4, o B do BF3) ou no meio de uma aresta não entra, senão o contorno passaria por ele
+    const q = ids.map(i => [v.dot(v.sub(P[i], c), u), v.dot(v.sub(P[i], c), w), i]).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    const giro = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+    const meia = lista => { const h = []; for (const p of lista) { while (h.length > 1 && giro(h[h.length - 2], h[h.length - 1], p) <= 1e-6) h.pop(); h.push(p); } h.pop(); return h; };
+    const contorno = [...meia(q), ...meia([...q].reverse())].map(p => p[2]);
+    if (contorno.length < 3) continue;
+    ids.length = 0; ids.push(...contorno);
+    faces.push(ids);
+    ids.forEach((a, t) => { const b = ids[(t + 1) % ids.length]; arestas.add(a < b ? a + "-" + b : b + "-" + a); });
+  }
+  if (!faces.length && n >= 2) { // colinear: liga os extremos
+    let melhor = [0, 1], dm = -1;
+    for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) { const d = v.len(v.sub(P[i], P[j])); if (d > dm) { dm = d; melhor = [i, j]; } }
+    arestas.add(melhor.join("-"));
+  }
+  return { faces, arestas: [...arestas].map(s => s.split("-").map(Number)) };
+}
