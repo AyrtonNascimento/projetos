@@ -1,0 +1,330 @@
+<!-- OrganiLab 3D · Caderno do Professor · Etapa 7. Aberto pela aba "🎓 Professor" do editar.html (professor-aba.js). -->
+<h2>📱 Etapa 7 · RA, RV e cartões</h2>
+<p style="font-weight:700;color:var(--pf-mut)">Como o OrganiLab põe uma molécula sobre a mesa ou sobre um cartão impresso, como ele lê o número do cartão pela câmera, por que a molécula não treme e como o menu da Realidade Virtual é acionado só com o olhar.</p>
+<nav class="pf-sum" aria-label="Partes desta etapa"></nav>
+
+<h3 id="e7-abertura">1. Para começar</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>🎯 Ao final você vai saber</b><ul>
+    <li>explicar como um <b>marcador</b> guarda um número em quadradinhos pretos e brancos;</li>
+    <li>dizer por que a leitura aceita <b>poucos erros</b> e recusa o resto;</li>
+    <li>explicar a <b>suavização</b> que tira o tremor da molécula sobre o cartão;</li>
+    <li>descrever o menu da RV <b>pelo olhar</b> e os cinco modos de RA.</li></ul></div>
+  <div class="pf-box"><b>⏱️ Tempo</b><p>Uns <b>50 minutos</b> para estudar sozinho.</p><p>Na formação, use o roteiro de <b>2 horas</b> do item 8.</p></div>
+  <div class="pf-box"><b>🧰 Você vai precisar</b><ul>
+    <li>ter feito a Etapa 2 (o visor 3D);</li>
+    <li>um celular com câmera, para testar no OrganiLab;</li>
+    <li>para a oficina: <a href="index.html#/cartoes" target="_blank" rel="noopener">cartões impressos</a> e, se houver, óculos de RV para celular.</li></ul></div>
+</div>
+<div class="pf-alerta"><b>Base em comum.</b> A câmera sobreposta, o WebXR, o AR Quick Look e a tela dividida da RV são explicados em detalhe nas Etapas 4 a 6 do caderno do LABQUIM e na Etapa 6 do SeparaLab. Aqui, o foco é o que é próprio do OrganiLab: o cartão com marcador, a leitura, a suavização e o menu pelo olhar. Nos exemplos, a câmera é simulada: dentro do caderno, o navegador não libera a câmera.</div>
+
+<h3 id="e7-ideia">2. A ideia central: um número que a câmera lê</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>🔲 O marcador</b><p>Cada uma das 55 moléculas tem um marcador próprio: um quadrado preto com uma grade de 6 × 6 quadradinhos que formam um código (dicionário ArUco MIP 36h12). Os números do OrganiLab vão de 100 a 154; os do GeoMol, de 0 a 38. Assim, os cartões dos dois projetos nunca se confundem.</p></div>
+  <div class="pf-box"><b>📐 Ler e posicionar</b><p>A cada quadro da câmera, o leitor acha os quadrados pretos, lê a grade, compara com o dicionário (nos quatro giros) e, pelos quatro cantos, calcula onde o cartão está e como está inclinado. A molécula é desenhada em 3D presa a essa posição. A imagem da câmera não sai do aparelho.</p></div>
+  <div class="pf-box"><b>👀 Mãos livres na RV</b><p>Nos óculos de celular não há botão para apertar. Por isso o menu fica abaixo da molécula e funciona pelo olhar: parar a mira sobre um botão por 1,2 segundo aciona. A RV tem três jeitos: óculos para celular (tela dividida), visor com WebXR e tela inteira.</p></div>
+</div>
+<figure class="pf-fig">
+  <svg viewBox="0 0 760 250" role="img" aria-label="Do cartão impresso à molécula na tela: a câmera filma o cartão; o leitor acha o quadrado preto e lê a grade de 6 por 6; compara com o dicionário e aceita até 4 bits errados; calcula a posição pelos quatro cantos; suaviza e desenha a molécula em 3D sobre o cartão.">
+    <text x="20" y="24" font-size="14" font-weight="900" fill="#14213D">Do cartão impresso à molécula sobre ele</text>
+    <g font-size="12" font-weight="800" text-anchor="middle">
+      <rect x="16" y="50" width="130" height="110" rx="12" fill="#fff" stroke="#9aa6c2" stroke-width="2"/>
+      <rect x="51" y="70" width="60" height="60" fill="#000"/><rect x="61" y="80" width="10" height="10" fill="#fff"/><rect x="81" y="80" width="10" height="10" fill="#fff"/><rect x="71" y="100" width="10" height="10" fill="#fff"/><rect x="91" y="110" width="10" height="10" fill="#fff"/><rect x="61" y="110" width="10" height="10" fill="#fff"/>
+      <text x="81" y="150" fill="#14213D">📷 o cartão</text>
+      <rect x="166" y="50" width="130" height="110" rx="12" fill="#e7efe9" stroke="#0b6b4f" stroke-width="2"/><text x="231" y="88" fill="#0b6b4f">🔲 achar e ler</text><text x="231" y="110" font-size="11" fill="#14213D">quadrado preto</text><text x="231" y="126" font-size="11" fill="#14213D">grade 6 × 6</text>
+      <rect x="316" y="50" width="130" height="110" rx="12" fill="#e7efe9" stroke="#0b6b4f" stroke-width="2"/><text x="381" y="88" fill="#0b6b4f">📖 dicionário</text><text x="381" y="110" font-size="11" fill="#14213D">4 giros</text><text x="381" y="126" font-size="11" fill="#14213D">até 4 bits errados</text>
+      <rect x="466" y="50" width="130" height="110" rx="12" fill="#e7efe9" stroke="#0b6b4f" stroke-width="2"/><text x="531" y="88" fill="#0b6b4f">📐 posição</text><text x="531" y="110" font-size="11" fill="#14213D">pelos 4 cantos</text><text x="531" y="126" font-size="11" fill="#14213D">+ suavização</text>
+      <rect x="616" y="50" width="130" height="110" rx="12" fill="#fff3c4" stroke="#b7791f" stroke-width="2"/>
+      <circle cx="666" cy="98" r="13" fill="#1b2126"/><circle cx="696" cy="98" r="13" fill="#1b2126"/><circle cx="681" cy="78" r="11" fill="#c2312b"/><text x="681" y="150" fill="#14213D">🧪 molécula 3D</text>
+    </g>
+    <g stroke="#5f6b7a" stroke-width="2.5"><path d="M146 105 H164"/><path d="M296 105 H314"/><path d="M446 105 H464"/><path d="M596 105 H614"/></g>
+    <g class="sobe"><text x="380" y="205" text-anchor="middle" font-size="13" font-weight="800" fill="#5f6b7a">tudo isso de novo a cada quadro, dezenas de vezes por segundo</text></g>
+  </svg>
+  <figcaption>Figura 1. O caminho de um quadro da câmera. Quando o código não confere com nenhum marcador do dicionário, nada é desenhado: é melhor não mostrar molécula nenhuma do que mostrar a errada.</figcaption>
+</figure>
+<div class="pf-fala">O cartão impresso leva a molécula para a mão do estudante: ele inclina, gira e aproxima o papel, e a molécula acompanha. É o mesmo gesto de girar um modelo de bolinhas.</div>
+
+<h3 id="e7-mao">3. Mão na massa</h3>
+<p>Como nas etapas anteriores: <b>leia</b>, <b>▶ Rodar</b>, <b>mude algo</b> e rode de novo.</p>
+
+<div class="pf-passo">
+  <h4><span>1</span>O marcador e a leitura com tolerância</h4>
+  <p>Um dicionário de brinquedo com cinco marcadores (100 a 104), sorteados e conferidos para que cada código fique bem diferente dos outros em qualquer giro (pelo menos 10 bits). A função <code>ler</code> compara a grade vista com cada código, nos 4 giros, conta os bits diferentes (a <b>distância de Hamming</b>) e aceita o mais próximo se houver no máximo 4 bits errados. É o mesmo limite do leitor do OrganiLab (<code>maxHammingDistance: 4</code>). O controle “bits estragados” imita o que acontece com luz ruim, sujeira ou uma dobra no papel; os bits trocados aparecem com borda vermelha.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: um marcador, uma "foto" com defeitos e a leitura do número ---
+document.body.style.cssText = "margin:0;padding:8px 10px;font:600 13px/1.45 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+const ctl = document.createElement("div"), tela = document.createElement("canvas"), saida = document.createElement("div");
+tela.width = 300; tela.height = 140; tela.style.cssText = "display:block;margin:4px 0;max-width:100%";
+document.body.append(ctl, tela, saida);
+
+// === UM DICIONÁRIO DE MARCADORES: cada número é uma grade 6 × 6 de bits (1 = quadradinho branco) ===
+// O OrganiLab usa o ARUCO_MIP_36h12 (os números 100 a 154 são das moléculas; o GeoMol usa 0 a 38).
+// Aqui, um dicionário de brinquedo, sorteado com semente fixa e conferido para os códigos ficarem bem diferentes.
+const N = 6, rnd = (s =&gt; () =&gt; (s = (s * 1664525 + 1013904223) &gt;&gt;&gt; 0) / 4294967296)(7);
+const girar = b =&gt; Array.from({ length: N * N }, (_, k) =&gt; b[(N - 1 - (k % N)) * N + Math.floor(k / N)]);   // 90° no sentido horário
+const distancia = (a, b) =&gt; a.reduce((s, x, k) =&gt; s + (x !== b[k]), 0);                                   // distância de Hamming: bits diferentes
+const DIC = {};
+while (Object.keys(DIC).length &lt; 5) {
+  const cod = Array.from({ length: N * N }, () =&gt; rnd() &lt; 0.5 ? 1 : 0);
+  let r = cod, ok = true;
+  for (let g = 0; g &lt; 4; g++, r = girar(r)) {                      // diferente dos outros em qualquer giro, e de si mesmo girado
+    if (g &amp;&amp; distancia(cod, r) &lt; 10) ok = false;
+    Object.values(DIC).forEach(o =&gt; { if (distancia(o, r) &lt; 10) ok = false; });
+  }
+  if (ok) DIC[100 + Object.keys(DIC).length] = cod;
+}
+const NOME = { 100: "etanol", 101: "acetona", 102: "ácido acético", 103: "acetato de etila", 104: "fenol" };
+
+// === LER: comparar a grade vista com cada código, nos 4 giros, e aceitar o mais próximo se tiver até 4 bits errados ===
+function ler(vista, limite = 4) {
+  let melhor = { id: null, d: 99, giro: 0 };
+  for (const [id, cod] of Object.entries(DIC)) { let r = cod; for (let g = 0; g &lt; 4; g++, r = girar(r)) { const d = distancia(vista, r); if (d &lt; melhor.d) melhor = { id, d, giro: g * 90 }; } }
+  return melhor.d &lt;= limite ? melhor : { ...melhor, perto: melhor.id, id: null };
+}
+
+ctl.innerHTML = `&lt;label&gt;Cartão: &lt;select id="mk"&gt;${Object.keys(DIC).map(k =&gt; `&lt;option value="${k}"&gt;${k} · ${NOME[k]}&lt;/option&gt;`).join("")}&lt;/select&gt;&lt;/label&gt;
+  &lt;label&gt;Giro: &lt;select id="gi"&gt;&lt;option&gt;0&lt;/option&gt;&lt;option&gt;90&lt;/option&gt;&lt;option&gt;180&lt;/option&gt;&lt;option&gt;270&lt;/option&gt;&lt;/select&gt;°&lt;/label&gt;&lt;br&gt;
+  &lt;label&gt;Bits estragados (luz, sujeira, dobra): &lt;input id="er" type="range" min="0" max="12" value="0"&gt; &lt;b id="erv"&gt;0&lt;/b&gt;&lt;/label&gt;`;
+const $ = id =&gt; document.getElementById(id);
+function desenhar(c, bits, x, y, lado, marcados = new Set()) {
+  const cel = lado / (N + 2);
+  c.fillStyle = "#000"; c.fillRect(x, y, lado, lado);                                // a borda preta ajuda a achar o quadrado na foto
+  bits.forEach((b, k) =&gt; { c.fillStyle = b ? "#fff" : "#000"; c.fillRect(x + (k % N + 1) * cel, y + (Math.floor(k / N) + 1) * cel, cel, cel);
+    if (marcados.has(k)) { c.strokeStyle = "#e4514a"; c.lineWidth = 2; c.strokeRect(x + (k % N + 1) * cel + 1, y + (Math.floor(k / N) + 1) * cel + 1, cel - 2, cel - 2); } });
+}
+function mostrar() {
+  $("erv").textContent = $("er").value;
+  let vista = DIC[$("mk").value]; for (let g = 0; g &lt; +$("gi").value / 90; g++) vista = girar(vista);
+  // estraga alguns bits, sempre os mesmos para o mesmo número (para dar para comparar)
+  const r2 = (s =&gt; () =&gt; (s = (s * 69069 + 1) &gt;&gt;&gt; 0) / 4294967296)(+$("mk").value), ruins = new Set();
+  while (ruins.size &lt; +$("er").value) ruins.add(Math.floor(r2() * N * N));
+  vista = vista.map((b, k) =&gt; ruins.has(k) ? 1 - b : b);
+  const c = tela.getContext("2d"); c.fillStyle = "#fff"; c.fillRect(0, 0, 300, 140);
+  desenhar(c, DIC[$("mk").value], 10, 10, 120); desenhar(c, vista, 170, 10, 120, ruins);
+  c.fillStyle = "#1b2126"; c.font = "600 11px system-ui"; c.fillText("impresso", 48, 138); c.fillText("o que a câmera viu", 182, 138);
+  const r = ler(vista);
+  saida.innerHTML = r.id ? `&lt;p&gt;✅ Lido: &lt;b&gt;${r.id} · ${NOME[r.id]}&lt;/b&gt; (girado ${r.giro}°, ${r.d} bit${r.d === 1 ? "" : "s"} diferente${r.d === 1 ? "" : "s"})&lt;/p&gt;`
+    : `&lt;p&gt;⛔ Nada lido: o código mais próximo (${r.perto}) está a ${r.d} bits. É melhor não mostrar nada do que mostrar a molécula errada.&lt;/p&gt;`;
+}
+ctl.oninput = mostrar; mostrar();
+</pre></div>
+  <p><b>👀 O que observar:</b> com até 4 bits estragados, o cartão é lido, inclusive girado. Com 5 ou mais, a leitura é recusada. Troque o giro para 90°, 180° e 270°: o número continua o mesmo, e o leitor diz de quanto o cartão está girado (é isso que permite saber para que lado a molécula deve ficar).</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Mude o limite de <code>ler</code> para <code>12</code> e estrague 12 bits em cada cartão. O que acontece?</li>
+      <li>Por que os códigos precisam ser diferentes também de si mesmos girados?</li>
+      <li>Por que o OrganiLab usa os números 100 a 154, e não 0 a 54?</li>
+      <li>O que aconteceria se alguém reordenasse os números das moléculas no arquivo de dados?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Alguns cartões passam a ser lidos como <b>outro</b> número: com muita tolerância, um código estragado fica mais perto de outro marcador do que do seu. Por isso o limite é baixo: errar a molécula é pior do que não mostrar nada. (2) Se um código girado 90° fosse igual a outro, o leitor não saberia se viu o marcador A de pé ou o B deitado. (3) Porque os números 0 a 38 já são do GeoMol: com faixas separadas, um cartão de um projeto nunca abre a molécula do outro. (4) Todos os cartões já impressos passariam a mostrar a molécula errada. Por isso os números 100 a 154 são fixos: uma molécula nova ganha um número novo, e nenhum é reaproveitado.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>2</span>Sem tremor e sem piscar</h4>
+  <p>A posição medida pela câmera nunca é exata: a cada quadro ela erra um pouco (o ponto vermelho). Se a molécula fosse desenhada direto na medida, ela tremeria. A solução do OrganiLab é andar só <b>45% do caminho</b> até a medida nova a cada quadro (para a rotação, 40%): o erro se desfaz na média e a molécula desliza. Dois tempos completam a ideia: se o cartão some por menos de <b>450 ms</b> (uma mão passando na frente), a molécula continua no lugar; se fica mais de <b>500 ms</b> sem ser visto, a próxima medida é usada direto, sem suavizar, para a molécula não “viajar” pela tela.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: um cartão "visto" pela câmera com tremor; a molécula segue suavizada ---
+document.body.style.cssText = "margin:0;padding:8px 10px;font:600 13px/1.45 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+const ctl = document.createElement("div"), tela = document.createElement("canvas"), info = document.createElement("p");
+tela.width = 320; tela.height = 170; tela.style.cssText = "display:block;max-width:100%;background:#22303a;border-radius:10px;touch-action:none";
+document.body.append(ctl, tela, info);
+
+// === o que a câmera mede a cada quadro: a posição do cartão, com um erro (tremor) que muda a cada medida ===
+let real = { x: 160, y: 85 }, tremor = 6, suave = true, tampado = false, visto = -1e9;
+const mol = { x: 160, y: 85, visivel: false };
+const PERDE = 450;   // ms sem ver o cartão: a molécula some (o OrganiLab usa 450 ms)
+const RECOMECA = 500; // ms: se ficou tanto tempo sem ver, a molécula pula direto para a nova posição
+
+function quadro(t) {
+  if (!tampado) {                                        // o cartão foi achado neste quadro
+    const medida = { x: real.x + (Math.random() - 0.5) * 2 * tremor, y: real.y + (Math.random() - 0.5) * 2 * tremor };
+    if (!suave || t - visto &gt; RECOMECA) { mol.x = medida.x; mol.y = medida.y; }
+    else { mol.x += (medida.x - mol.x) * 0.45; mol.y += (medida.y - mol.y) * 0.45; }   // anda 45% do caminho até a medida nova
+    visto = t; desenhar(medida);
+  } else desenhar(null);
+  mol.visivel = t - visto &lt;= PERDE;
+  info.textContent = tampado ? (mol.visivel ? `Cartão tampado há ${Math.round(t - visto)} ms: a molécula ainda fica…` : "Cartão fora de vista: a molécula sumiu.") : "Cartão à vista. Arraste para mover o cartão.";
+  requestAnimationFrame(quadro);
+}
+function desenhar(medida) {
+  const c = tela.getContext("2d"); c.clearRect(0, 0, 320, 170);
+  if (!tampado) { c.fillStyle = "#fff"; c.fillRect(real.x - 22, real.y - 22, 44, 44); c.fillStyle = "#000"; c.fillRect(real.x - 18, real.y - 18, 36, 36); }
+  if (medida) { c.fillStyle = "#e4514a"; c.beginPath(); c.arc(medida.x, medida.y, 3, 0, 7); c.fill(); }
+  if (mol.visivel) {                                    // a "molécula": três esferas presas ao ponto suavizado
+    [[-14, 0, "#b0bec5"], [14, 0, "#b0bec5"], [0, -16, "#e4514a"]].forEach(([dx, dy, cor]) =&gt; { c.fillStyle = cor; c.beginPath(); c.arc(mol.x + dx, mol.y + dy - 40, 10, 0, 7); c.fill(); });
+  }
+  c.fillStyle = "#cfd8dc"; c.font = "600 11px system-ui"; c.fillText("● vermelho: a medida crua de cada quadro", 8, 162);
+}
+tela.onpointermove = e =&gt; { if (e.buttons) { const r = tela.getBoundingClientRect(); real = { x: (e.clientX - r.left) * 320 / r.width, y: (e.clientY - r.top) * 170 / r.height }; } };
+ctl.innerHTML = `&lt;label&gt;Tremor da medida: &lt;input id="tr" type="range" min="0" max="20" value="6"&gt;&lt;/label&gt; &lt;label&gt;&lt;input type="checkbox" id="sv" checked&gt; suavizar&lt;/label&gt;&lt;br&gt;
+  &lt;button id="tp"&gt;✋ Tampar o cartão por 0,3 s&lt;/button&gt; &lt;button id="tl"&gt;✋ Tampar por 1 s&lt;/button&gt;`;
+const $ = id =&gt; document.getElementById(id);
+$("tr").oninput = e =&gt; { tremor = +e.target.value; }; $("sv").onchange = e =&gt; { suave = e.target.checked; };
+const tampar = ms =&gt; { tampado = true; setTimeout(() =&gt; { tampado = false; }, ms); };
+$("tp").onclick = () =&gt; tampar(300); $("tl").onclick = () =&gt; tampar(1000);
+requestAnimationFrame(quadro);
+</pre></div>
+  <p><b>👀 O que observar:</b> aumente o tremor e desmarque “suavizar”: a molécula passa a tremer junto com o ponto vermelho. Toque em “Tampar o cartão por 0,3 s”: a molécula não pisca. Com 1 s, ela some e volta quando o cartão reaparece. Arraste o cartão: com a suavização, a molécula segue com um pequeno atraso.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Troque <code>0.45</code> por <code>0.05</code>. O que melhora e o que piora?</li>
+      <li>Mude <code>PERDE</code> para <code>3000</code> e tampe o cartão por 1 s. Por que isso seria ruim com vários cartões na mesa?</li>
+      <li>Por que, depois de muito tempo sem ver o cartão, a molécula pula direto para a posição nova?</li>
+      <li>Em que situação de sala de aula o tremor fica maior?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) O tremor quase some, mas a molécula fica “mole”: demora a acompanhar quando o cartão se move. O valor é um equilíbrio entre firmeza e rapidez. (2) A molécula de um cartão que já saiu da mesa continuaria flutuando por 3 segundos; com vários cartões, as moléculas ficariam no lugar errado e confundiriam a leitura. (3) Porque a posição antiga já não vale: se a suavização continuasse, a molécula sairia deslizando do lugar antigo até o novo, atravessando a tela. (4) Com pouca luz, cartão pequeno ou longe, papel brilhante refletindo a lâmpada e mão tremendo. Iluminação boa e cartão inteiro na imagem ajudam muito.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>3</span>O menu da RV, acionado pelo olhar</h4>
+  <p>Na RV, a mira fica sempre no centro da visão. A cada quadro, o programa vê qual botão está sob a mira; se continua o mesmo, um relógio corre e um anel se enche. Ao completar <b>1,2 s</b>, o botão é acionado <b>uma vez</b>, e só volta a valer depois que o olhar sai e volta. O menu fica <b>abaixo</b> da molécula: para usá-lo, é preciso olhar para baixo de propósito, e olhar a molécula nunca aciona nada sem querer. Aqui, arrastar a tela faz o papel de virar a cabeça; no celular, quem dá os ângulos é o sensor de orientação.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: o menu da RV, acionado pelo olhar. Arraste a tela para "virar a cabeça" ---
+document.body.style.cssText = "margin:0;padding:8px 10px;font:600 13px/1.45 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+const tela = document.createElement("canvas"), info = document.createElement("p"), ctl = document.createElement("div");
+tela.width = 320; tela.height = 190; tela.style.cssText = "display:block;max-width:100%;border-radius:10px;touch-action:none;cursor:grab";
+document.body.append(tela, ctl, info);
+
+// === o mundo: a molécula à frente e o menu ABAIXO dela (como em js/rv.js), em graus de giro e inclinação da cabeça ===
+const BOTOES = [{ t: "Esferas", az: -40 }, { t: "Bastões", az: -14 }, { t: "Espacial", az: 14 }, { t: "Rótulos", az: 40 }].map(b =&gt; ({ ...b, el: -28, larg: 22, alt: 9 }));
+let cabeca = { az: 0, el: 0 }, estilo = "Esferas", rotulos = false, mirado = null, desde = 0;
+let ESPERA = 1200;                          // ms olhando para o mesmo botão até ele ser acionado
+const PX = 4;                               // pixels por grau na tela
+
+function quadro(t) {
+  // 1) o que está no centro da visão (a mira)?
+  const alvo = BOTOES.find(b =&gt; Math.abs(b.az - cabeca.az) &lt; b.larg / 2 &amp;&amp; Math.abs(b.el - cabeca.el) &lt; b.alt / 2) || null;
+  if (alvo !== mirado) { mirado = alvo; desde = t; }            // mudou de alvo: o relógio recomeça
+  const frac = mirado ? Math.min(1, (t - desde) / ESPERA) : 0;
+  if (mirado &amp;&amp; frac &gt;= 1) { acionar(mirado); desde = t + 1e9; } // aciona uma vez e espera o olhar sair
+  desenhar(frac);
+  requestAnimationFrame(quadro);
+}
+function acionar(b) { if (b.t === "Rótulos") rotulos = !rotulos; else estilo = b.t; info.textContent = `Acionado pelo olhar: ${b.t}.`; }
+function desenhar(frac) {
+  const c = tela.getContext("2d"), W = 320, H = 190, cx = W / 2, cy = H / 2;
+  const tx = az =&gt; cx + (az - cabeca.az) * PX, ty = el =&gt; cy - (el - cabeca.el) * PX;
+  c.fillStyle = "#1b2126"; c.fillRect(0, 0, W, H);
+  // a molécula (água), à frente, na altura dos olhos
+  const r = estilo === "Espacial" ? 22 : estilo === "Bastões" ? 6 : 13, mx = tx(0), my = ty(4);
+  const at = [[0, 0, "#e4514a", "O"], [-26, 18, "#e9edf0", "H"], [26, 18, "#e9edf0", "H"]];
+  if (estilo !== "Espacial") { c.strokeStyle = "#cfd8dc"; c.lineWidth = estilo === "Bastões" ? 9 : 4; at.slice(1).forEach(([x, y]) =&gt; { c.beginPath(); c.moveTo(mx, my); c.lineTo(mx + x, my + y); c.stroke(); }); }
+  at.forEach(([x, y, cor, e]) =&gt; { c.fillStyle = cor; c.beginPath(); c.arc(mx + x, my + y, e === "H" ? r * 0.75 : r, 0, 7); c.fill(); if (rotulos) { c.fillStyle = "#1b2126"; c.font = "700 11px system-ui"; c.fillText(e, mx + x - 4, my + y + 4); } });
+  // o menu
+  BOTOES.forEach(b =&gt; { const x = tx(b.az - b.larg / 2), y = ty(b.el + b.alt / 2), on = b.t === estilo || (b.t === "Rótulos" &amp;&amp; rotulos);
+    c.fillStyle = b === mirado ? "#fff3c4" : on ? "#4ecca3" : "#e9edf0"; c.fillRect(x, y, b.larg * PX - 4, b.alt * PX);
+    c.fillStyle = "#1b2126"; c.font = "700 11px system-ui"; c.fillText(b.t, x + 8, y + 22); });
+  // a mira, sempre no centro, com o anel que enche durante a espera
+  c.strokeStyle = "#fff"; c.lineWidth = 2; c.beginPath(); c.arc(cx, cy, 6, 0, 7); c.stroke();
+  if (frac &gt; 0) { c.strokeStyle = "#e3b015"; c.lineWidth = 4; c.beginPath(); c.arc(cx, cy, 11, -Math.PI / 2, -Math.PI / 2 + frac * 2 * Math.PI); c.stroke(); }
+  c.fillStyle = "#cfd8dc"; c.font = "600 11px system-ui"; c.fillText(`cabeça: giro ${Math.round(cabeca.az)}°, inclinação ${Math.round(cabeca.el)}°`, 8, H - 8);
+}
+// arrastar = virar a cabeça (no celular de verdade, quem dá esses ângulos é o sensor de orientação)
+let ultimo = null;
+tela.onpointerdown = e =&gt; { ultimo = [e.clientX, e.clientY]; tela.setPointerCapture(e.pointerId); };
+tela.onpointermove = e =&gt; { if (!ultimo) return; cabeca.az += (e.clientX - ultimo[0]) / PX; cabeca.el -= (e.clientY - ultimo[1]) / PX; cabeca.el = Math.max(-45, Math.min(45, cabeca.el)); ultimo = [e.clientX, e.clientY]; };
+tela.onpointerup = () =&gt; { ultimo = null; };
+ctl.innerHTML = `&lt;button id="bx"&gt;⬇ Olhar para o menu&lt;/button&gt; &lt;button id="fr"&gt;⬆ Olhar para a molécula&lt;/button&gt;`;
+document.getElementById("bx").onclick = () =&gt; { cabeca = { az: -40, el: -28 }; };
+document.getElementById("fr").onclick = () =&gt; { cabeca = { az: 0, el: 0 }; };
+info.textContent = "Arraste para baixo para olhar o menu e pare a mira sobre um botão.";
+requestAnimationFrame(quadro);
+</pre></div>
+  <p><b>👀 O que observar:</b> arraste para baixo até a mira chegar ao menu e pare sobre “Bastões”: o anel amarelo se enche e o estilo muda. Passe a mira rapidamente por cima dos botões: nada acontece. Pare em “Rótulos”: os símbolos aparecem; para desligar, tire a mira e volte.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Mude <code>ESPERA</code> para <code>300</code>. O que acontece quando você passa a mira pelo menu?</li>
+      <li>Por que o botão é acionado uma vez só, e não a cada 1,2 s enquanto a mira fica nele?</li>
+      <li>Por que o menu fica abaixo da molécula, e não em volta dela?</li>
+      <li>Que estudantes podem ter dificuldade com a RV, e que alternativa o OrganiLab oferece?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Os botões passam a ser acionados sem querer, só de a mira passar por cima: o “toque de Midas”. 1,2 s é tempo suficiente para mostrar intenção sem cansar. (2) Senão, o botão Rótulos ligaria e desligaria sem parar. Exigir que o olhar saia e volte é o equivalente a soltar e apertar de novo. (3) Para que olhar a molécula, que é o que mais se faz, nunca acione nada. Olhar para baixo é um gesto deliberado. (4) Quem sente enjoo de movimento, tem pouca visão em um dos olhos ou não pode usar óculos. O OrganiLab oferece a RV em tela inteira, sem óculos, e o 3D na tela; e nas outras páginas há a descrição em texto da molécula.</p>
+  </details>
+</div>
+<div class="pf-ideia"><b>💡 Tecnologia que falha com elegância.</b> Nos três exemplos há a mesma atitude: quando não há certeza (código estragado, cartão fora de vista, olhar de passagem), o programa prefere não fazer nada. Para um estudante, uma molécula errada ou um botão acionado sem querer atrapalham mais do que um “aponte de novo”.</div>
+
+<h3 id="e7-plataforma">4. Onde isso está no OrganiLab</h3>
+<table class="pf-tab"><thead><tr><th>No código</th><th>Papel (comparação)</th><th>O que você viu aqui que está lá</th></tr></thead><tbody>
+  <tr><td><code>js/ra.js</code></td><td>A porta da RA</td><td>Os cinco modos, cada um liberado só onde funciona: cartão impresso, na mesa com rastreamento (WebXR, Android), na mesa no iPhone ou iPad (AR Quick Look), câmera de fundo e 3D na tela; na mesa, 1 Å vira 4 cm.</td></tr>
+  <tr><td><code>js/marcador.js</code></td><td>O leitor de cartões</td><td>O dicionário ArUco MIP 36h12 (biblioteca js-aruco2, a mesma do GeoMol), até 4 bits errados, a posição pelos quatro cantos, a suavização de 45% e 40%, os tempos de 450 e 500 ms, vários cartões ao mesmo tempo, os botões do modelo e a foto com legenda (os seus Passos 1 e 2).</td></tr>
+  <tr><td><code>marcador</code> em <code>dados/moleculas.json</code></td><td>O número de cada molécula</td><td>Os 55 números, de 100 a 154, que nunca mudam de dono.</td></tr>
+  <tr><td><code>js/cartoes.js</code></td><td>A gráfica</td><td>Cartões de 105 × 148 mm a 300 dpi: na frente, nome, estrutura, marcador e QR; no verso, cadeia, funções, propriedades e aplicações, com QR para o leitor de RA e para a RV. Cores e texturas por categoria (que distinguem também em preto e branco), em PDF, para imprimir ou em imagens (ZIP).</td></tr>
+  <tr><td><code>js/rv.js</code></td><td>A sala virtual</td><td>Óculos para celular (tela dividida), visor com WebXR (Quest, Pico) e tela inteira; o menu abaixo da molécula, acionado pelo olhar em 1,2 s (o seu Passo 3).</td></tr>
+  <tr><td><code>js/visor.js</code></td><td>O mesmo modelo em todo lugar</td><td>A molécula 3D, a placa com o nome e os estilos (esferas, bastões, espacial, superfície), iguais na tela, na RA e na RV (Etapa 2).</td></tr>
+</tbody></table>
+<p>Para comparar com o seu: <a href="index.html#/ra" target="_blank" rel="noopener">Realidade Aumentada ↗</a> · <a href="index.html#/ra/ler" target="_blank" rel="noopener">Leitor de cartões ↗</a> · <a href="index.html#/rv" target="_blank" rel="noopener">Realidade Virtual ↗</a> · <a href="index.html#/cartoes" target="_blank" rel="noopener">Cartões para imprimir ↗</a></p>
+
+<h3 id="e7-erros">5. Deu errado? Os tropeços mais comuns</h3>
+<table class="pf-tab"><thead><tr><th>O que aparece</th><th>Causa provável</th><th>Como resolver</th></tr></thead><tbody>
+  <tr><td>O cartão não é lido</td><td>Pouca luz, reflexo no papel, cartão cortado na imagem ou sem a borda branca em volta do quadrado preto.</td><td>Ilumine bem, evite papel brilhante, mostre o cartão inteiro e não recorte a margem branca.</td></tr>
+  <tr><td>A molécula treme</td><td>A medida é usada direto, sem suavização, ou o cartão está longe e pequeno na imagem.</td><td>Suavize a posição e aproxime o cartão.</td></tr>
+  <tr><td>A molécula pisca quando a mão passa</td><td>Ela some no primeiro quadro em que o cartão não é visto.</td><td>Espere um pouco (450 ms) antes de esconder.</td></tr>
+  <tr><td>Aparece a molécula errada</td><td>Tolerância alta demais na leitura, ou números de marcador trocados.</td><td>Mantenha o limite baixo e nunca reordene os números.</td></tr>
+  <tr><td>“A câmera só funciona com a página em HTTPS”</td><td>O site foi aberto por http:// ou por um arquivo local.</td><td>Abra pelo endereço com https://.</td></tr>
+  <tr><td>Na RV, botões acionam sozinhos</td><td>Espera curta demais, ou o menu está no caminho do olhar.</td><td>Use 1,2 s e ponha o menu abaixo da molécula.</td></tr>
+</tbody></table>
+
+<h3 id="e7-teste">6. Teste rápido</h3>
+<div class="pf-quiz"><p class="pf-q">1. Como o leitor sabe qual molécula mostrar?</p>
+  <ol class="pf-ops"><li>Pela cor do cartão.</li><li data-certa>Lê a grade de quadradinhos, compara com o dicionário nos 4 giros e acha o número da molécula.</li><li>Pelo nome impresso no cartão.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>Cada molécula tem um número fixo, de 100 a 154.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">2. Por que a leitura recusa códigos com muitos bits errados?</p>
+  <ol class="pf-ops"><li>Para economizar bateria.</li><li data-certa>Porque, com muita tolerância, um código estragado pode ser lido como outra molécula.</li><li>Porque a câmera não vê bits.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>Não mostrar nada é melhor do que mostrar a molécula errada.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">3. O que impede a molécula de tremer sobre o cartão?</p>
+  <ol class="pf-ops"><li data-certa>A cada quadro, ela anda só uma parte do caminho até a medida nova (suavização).</li><li>Uma câmera melhor.</li><li>Desenhar a molécula maior.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>O erro de cada medida se desfaz na média.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">4. Na RV com óculos de celular, como se aciona um botão?</p>
+  <ol class="pf-ops"><li>Tocando na tela.</li><li data-certa>Parando a mira sobre o botão por 1,2 segundo.</li><li>Falando o nome do botão.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>O menu fica abaixo da molécula para não ser acionado sem querer.</p></details></div>
+
+<h3 id="e7-check">7. Eu consigo…</h3>
+<p>Marque o que você já domina. Fica salvo neste aparelho e aparece na barrinha do mapa.</p>
+<ul class="pf-check" data-id="org-e7">
+  <li>Explicar como um marcador guarda um número.</li>
+  <li>Explicar a distância de Hamming e o limite de bits errados.</li>
+  <li>Explicar por que os números dos cartões nunca mudam.</li>
+  <li>Explicar a suavização e os tempos de 450 e 500 ms.</li>
+  <li>Explicar o menu pelo olhar e o tempo de espera.</li>
+  <li>Escolher o modo de RA ou RV certo para cada aparelho da turma.</li>
+  <li>Conduzir com uma turma a oficina “Moléculas na palma da mão” (item 8).</li>
+</ul>
+
+<h3 id="e7-formacao">8. Leve para a sua formação</h3>
+<p><b>Oficina “Moléculas na palma da mão”</b>, para professores da educação básica e licenciandos. Não exige saber programar.</p>
+<table class="pf-tab"><thead><tr><th>Tempo</th><th>Momento</th><th>O que os cursistas fazem</th></tr></thead><tbody>
+  <tr><td>0–15 min</td><td>Preparação</td><td>Imprimem em <a href="index.html#/cartoes" target="_blank" rel="noopener">Cartões</a> um conjunto de moléculas de uma mesma função (por exemplo, álcoois) e conferem quais celulares da sala abrem cada modo.</td></tr>
+  <tr><td>15–45 min</td><td>Cartões na mesa</td><td>Em duplas, abrem o <a href="index.html#/ra/ler" target="_blank" rel="noopener">leitor</a>, põem dois cartões lado a lado e comparam as moléculas (tamanho, forma, onde está o grupo funcional).</td></tr>
+  <tr><td>45–65 min</td><td>Por dentro</td><td>Rodam os Passos 1 e 2 desta etapa; depois, testam no celular: luz fraca, cartão dobrado, mão na frente. O que acontece em cada caso?</td></tr>
+  <tr><td>65–90 min</td><td>RV</td><td>Com óculos de celular ou na tela inteira, usam o menu pelo olhar para trocar o estilo e ligar os rótulos. Quem preferir, faz o Passo 3.</td></tr>
+  <tr><td>90–110 min</td><td>Planejar</td><td>Em grupos, planejam uma atividade com os cartões para a sua turma (por exemplo, um “jogo da memória” de nome e molécula, ou uma caça às funções pela escola).</td></tr>
+  <tr><td>110–120 min</td><td>Fechamento</td><td>Teste rápido e “Eu consigo…”, e a reflexão: <i>“O que a RA acrescenta que o modelo de bolinhas não dá? E o contrário?”</i></td></tr>
+</tbody></table>
+<div class="pf-2">
+  <div class="pf-box"><b>🧑‍🏫 Dicas de mediação</b><ul>
+    <li>Teste antes da aula, na sala e com a luz da sala: a iluminação muda tudo.</li>
+    <li>Imprima em papel fosco e não plastifique com brilho.</li>
+    <li>Um celular por dupla basta: um segura o cartão e o outro filma.</li>
+    <li>Peça para os estudantes fotografarem a molécula sobre o cartão: a foto já sai com o nome.</li></ul></div>
+  <div class="pf-box"><b>♿ Para incluir todo mundo</b><ul>
+    <li>Os cartões distinguem as categorias por cor <b>e</b> por textura, e funcionam impressos em preto e branco.</li>
+    <li>Quem não pode usar óculos de RV usa a RV em tela inteira ou o 3D na tela.</li>
+    <li>O verso do cartão traz o texto da molécula, que pode ser lido em voz alta.</li>
+    <li>Combine o cartão com o modelo de bolinhas, para quem aprende melhor pelo tato.</li></ul></div>
+</div>
+<div class="pf-box" style="margin-top:10px"><b>📊 Como avaliar</b><p>Produto: a atividade planejada usa os cartões para uma pergunta de Química (comparar, classificar, prever), e não só para “ver”? Processo: os cursistas identificaram as causas das falhas de leitura e como evitá-las? Reflexão: cada um escreve quando usaria RA, RV ou o modelo físico.</p></div>
+<div class="pf-alerta"><b>Segurança:</b> na RV com óculos, use sessões curtas (de 5 a 10 minutos), sentado, com espaço livre em volta, e pare ao sentir enjoo, tontura ou dor de cabeça. Na RA, peça que ninguém ande olhando só para a tela. A imagem da câmera não sai do aparelho, mas as fotos tiradas pelos estudantes seguem as regras de imagem da escola.</div>
+<div class="pf-fala">A molécula sobre o cartão é a ponte entre o desenho do livro e o modelo de bolinhas: o estudante vê a forma 3D e ainda pode segurar o papel.</div>
+
+<h3 id="e7-glossario">9. Glossário da etapa</h3>
+<dl class="pf-glos">
+  <dt>Marcador (ArUco)</dt><dd>Quadrado preto com uma grade de quadradinhos que forma um número, feito para ser lido pela câmera.</dd>
+  <dt>Dicionário</dt><dd>A lista de todos os códigos válidos, escolhidos para ficarem bem diferentes entre si.</dd>
+  <dt>Bit</dt><dd>Um quadradinho do código: branco (1) ou preto (0).</dd>
+  <dt>Distância de Hamming</dt><dd>O número de bits diferentes entre dois códigos.</dd>
+  <dt>Pose</dt><dd>A posição e a inclinação do cartão em relação à câmera.</dd>
+  <dt>Suavização</dt><dd>Andar só uma parte do caminho até cada medida nova, para tirar o tremor.</dd>
+  <dt>Quadro</dt><dd>Cada imagem da câmera; são dezenas por segundo.</dd>
+  <dt>Mira e espera</dt><dd>Na RV, o ponto no centro da visão e o tempo que ele precisa ficar sobre um botão para acioná-lo.</dd>
+  <dt>WebXR</dt><dd>O recurso do navegador para RA e RV com rastreamento do ambiente ou da cabeça.</dd>
+</dl>
+<p style="color:var(--pf-mut);font-weight:700;margin-top:14px">Próxima etapa (em breve): <b>👩‍🏫 Turmas, aula ao vivo e formação</b>. Salas com código, a aula ao vivo, publicar sem travar e levar o OrganiLab para a formação de professores.</p>
