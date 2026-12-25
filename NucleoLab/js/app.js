@@ -4,7 +4,7 @@
 import { $, $$, esc, api, msgErro, num, pref, salvarPref, simples, semMovimento } from "./util.js?v=20261220b";
 import { TRILHAS } from "./conteudo.js?v=20261220b";
 
-const V = "20261225b";
+const V = "20261225c";
 const main = $("#conteudo");
 const S = { pronto: false, perfil: null, nivel: null, papel: "estudante", pedidoProfessor: null, trilhas: [], simUsados: [], simuladores: {},
             desafios: [], turmas: [], avaliacoes: [], respostas: { total: 0, certas: 0 }, niveis: [] };

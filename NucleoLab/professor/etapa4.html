@@ -1,0 +1,294 @@
+<!-- NÚCLEO LAB · Caderno do Professor · Etapa 4. Aberto pela aba "🎓 Professor" do editar.html (professor-aba.js). -->
+<h2>📱 Etapa 4 · RA e RV</h2>
+<p style="font-weight:700;color:var(--pf-mut)">Os botões 🕶️ RA e 🥽 RV abrem a mesma cena da Etapa 3 de outros jeitos: em cima da mesa, pela câmera do celular, ou "em volta" do estudante, com óculos de papelão. Nesta etapa você entende como o NÚCLEO LAB descobre o que cada aparelho consegue fazer, de que tamanho a cena aparece em cada modo e como funcionam os gestos e o teclado dentro dela. Tudo está na função <code>sessao</code>, do arquivo <code>js/cena3d.js</code>.</p>
+<nav class="pf-sum" aria-label="Partes desta etapa"></nav>
+
+<h3 id="e4-abertura">1. Para começar</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>🎯 Ao final você vai saber</b><ul>
+    <li>dizer a diferença entre os <b>6 modos</b>: 3 de RA e 3 de RV;</li>
+    <li>explicar por que um modo aparece <b>desligado</b> num aparelho, e o que fazer;</li>
+    <li>dizer de que <b>tamanho</b> a cena aparece em cada modo;</li>
+    <li>usar e ensinar os <b>gestos</b> e o teclado da sessão: arrastar, dois toques, Espaço, R e Esc.</li></ul></div>
+  <div class="pf-box"><b>⏱️ Tempo</b><p>Uns <b>50 minutos</b> para estudar sozinho.</p><p>Na formação, use o roteiro de <b>2 horas</b> do item 8.</p></div>
+  <div class="pf-box"><b>🧰 Você vai precisar</b><ul>
+    <li>só do navegador para os exemplos;</li>
+    <li>para testar de verdade: um celular Android (de preferência com ARCore) ou um iPhone, e a página aberta em <b>https</b>;</li>
+    <li>para a oficina: óculos de celular (VR Box ou Cardboard de papelão), uma mesa livre e uma fita métrica.</li></ul></div>
+</div>
+
+<h3 id="e4-ideia">2. A ideia central: perguntar ao aparelho e oferecer o que funciona</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>❓ Perguntar antes</b><p>Ao tocar em RA ou RV, o NÚCLEO LAB pergunta ao navegador: tem 3D (WebGL)? tem RA com rastreamento (WebXR)? é iPhone com Quick Look? tem câmera? a página é segura (https)? Ele espera no máximo 2 s por cada resposta.</p></div>
+  <div class="pf-box"><b>📋 Mostrar todos os modos</b><p>O menu mostra os 3 modos de RA ou de RV, e os que não funcionam ficam <b>desligados, com o motivo</b>: "Precisa de Android com ARCore e Chrome", "Só em iPhone/iPad com Safari". Ninguém fica sem saber por que o botão não abre.</p></div>
+  <div class="pf-box"><b>🚪 Sempre dá para sair</b><p>Toda sessão tem o botão ✕ Sair e a tecla Esc. A câmera só é usada no aparelho, nada é gravado nem enviado, e o menu avisa: "Use por poucos minutos; se sentir tontura, pare".</p></div>
+</div>
+<figure class="pf-fig">
+  <svg viewBox="0 0 760 250" role="img" aria-label="Os seis modos imersivos. Na Realidade Aumentada: RA com rastreamento, em Android com ARCore, com o modelo preso à mesa; AR Quick Look, no iPhone, com o modelo parado; e câmera sobreposta, em quase todo celular, sem prender o modelo. Na Realidade Virtual: óculos de celular, com a tela dividida em duas imagens; visor de RV WebXR, como o Quest; e tela inteira, sem óculos.">
+    <text x="20" y="24" font-size="14" font-weight="900" fill="#14213D">Seis modos, uma cena só</text>
+    <g font-size="12" font-weight="800" text-anchor="middle">
+      <rect x="20" y="40" width="350" height="196" rx="12" fill="#e6f7f2" stroke="#00b894" stroke-width="2"/><text x="195" y="62" fill="#00785f">🕶️ Realidade Aumentada: a cena no seu mundo</text>
+      <rect x="34" y="76" width="322" height="44" rx="8" fill="#fff" stroke="#14213D"/><text x="195" y="95" fill="#14213D">📱 RA com rastreamento (WebXR)</text><text x="195" y="112" font-size="11" fill="#5f6b7a">Android com ARCore · presa à mesa · anda em volta</text>
+      <rect x="34" y="128" width="322" height="44" rx="8" fill="#fff" stroke="#14213D"/><text x="195" y="147" fill="#14213D">🍎 AR Quick Look</text><text x="195" y="164" font-size="11" fill="#5f6b7a">iPhone e iPad com Safari · modelo parado</text>
+      <g class="sobe"><rect x="34" y="180" width="322" height="44" rx="8" fill="#fff" stroke="#00b894" stroke-width="2"/><text x="195" y="199" fill="#14213D">📷 câmera sobreposta</text><text x="195" y="216" font-size="11" fill="#5f6b7a">quase todo celular · animada · não fica presa</text></g>
+      <rect x="390" y="40" width="350" height="196" rx="12" fill="#eef1ff" stroke="#6c5ce7" stroke-width="2"/><text x="565" y="62" fill="#4834d4">🥽 Realidade Virtual: você dentro da cena</text>
+      <rect x="404" y="76" width="322" height="44" rx="8" fill="#fff" stroke="#14213D"/><text x="565" y="95" fill="#14213D">🥽 óculos de celular</text><text x="565" y="112" font-size="11" fill="#5f6b7a">tela dividida · uma imagem por olho · giroscópio</text>
+      <rect x="404" y="128" width="322" height="44" rx="8" fill="#fff" stroke="#14213D"/><text x="565" y="147" fill="#14213D">🕶️ visor de RV (WebXR)</text><text x="565" y="164" font-size="11" fill="#5f6b7a">Quest, Pico · controles com gatilho</text>
+      <rect x="404" y="180" width="322" height="44" rx="8" fill="#fff" stroke="#14213D"/><text x="565" y="199" fill="#14213D">📱 tela inteira, sem óculos</text><text x="565" y="216" font-size="11" fill="#5f6b7a">uma imagem · mova o celular ou arraste</text>
+    </g>
+  </svg>
+  <figcaption>Figura 1. A câmera sobreposta e a tela inteira funcionam em quase todo celular: são a garantia de que ninguém fica de fora.</figcaption>
+</figure>
+<div class="pf-fala">Numa turma com celulares diferentes, quase ninguém terá todos os modos. Isso não é problema: a câmera sobreposta, a tela inteira e o visor 3D da página funcionam em quase todos. Combine com a turma que o objetivo é observar a física, não o aparelho mais caro.</div>
+
+<h3 id="e4-mao">3. Mão na massa</h3>
+<p>Em cada passo: <b>leia</b> o código, toque em <b>▶ Rodar</b>, <b>mude algo</b> e rode de novo. As contas e os textos são os de <code>js/cena3d.js</code>, copiados como estão; a RA e a RV de verdade precisam do celular, e a área de testes não as abre.</p>
+
+<div class="pf-passo">
+  <h4><span>1</span>Que modos este aparelho oferece?</h4>
+  <p>As funções <code>opcoesRA</code> e <code>opcoesRV</code> repetem os menus do NÚCLEO LAB: para cada modo, um "funciona ou não" e o texto que o estudante lê. Escolha um aparelho para ver o menu que ele mostraria. A linha cinza mostra o que <b>este</b> navegador responde agora, às mesmas perguntas.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: que modos de RA e RV este aparelho oferece? ---
+document.body.style.cssText = "margin:0;padding:6px 8px;font:600 12px/1.35 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+document.body.innerHTML = `&lt;label&gt;aparelho &lt;select id="ap"&gt;
+    &lt;option value="android"&gt;Android com ARCore e Chrome&lt;/option&gt;&lt;option value="iphone"&gt;iPhone com Safari&lt;/option&gt;
+    &lt;option value="simples"&gt;celular simples (sem ARCore)&lt;/option&gt;&lt;option value="quest"&gt;visor Quest&lt;/option&gt;
+    &lt;option value="pc"&gt;computador com webcam&lt;/option&gt;&lt;option value="http"&gt;Android, página sem HTTPS&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
+  &lt;div id="real" style="font-size:10px;line-height:1.2;color:#556"&gt;&lt;/div&gt;&lt;div id="menus"&gt;&lt;/div&gt;`;
+const $ = s =&gt; document.querySelector(s);
+
+// o que cada aparelho responde quando o NÚCLEO LAB pergunta (no app, quem responde é o navegador: veja "real" abaixo)
+const APARELHOS = {
+  android: { webgl: true, arXR: true, vrXR: false, quicklook: false, camera: true, https: true, ios: false, giro: true },
+  iphone:  { webgl: true, arXR: false, vrXR: false, quicklook: true, camera: true, https: true, ios: true, giro: true },
+  simples: { webgl: true, arXR: false, vrXR: false, quicklook: false, camera: true, https: true, ios: false, giro: true },
+  quest:   { webgl: true, arXR: false, vrXR: true, quicklook: false, camera: false, https: true, ios: false, giro: true },
+  pc:      { webgl: true, arXR: false, vrXR: false, quicklook: false, camera: true, https: true, ios: false, giro: true },
+  http:    { webgl: true, arXR: false, vrXR: false, quicklook: false, camera: false, https: false, ios: false, giro: true }
+};
+// === de js/cena3d.js: as opções dos dois menus, com o motivo de cada uma estar desligada ===
+function opcoesRA(c) {
+  return [
+    { ok: c.arXR, rotulo: "📱 RA com rastreamento", txt: c.arXR ? "O modelo fica preso à mesa ou ao chão. Ande em volta dele." : "Indisponível aqui. Precisa de Android com ARCore e Chrome" + (c.https ? "" : ", em página HTTPS") + "." },
+    { ok: c.quicklook, rotulo: "🍎 RA no iPhone/iPad", txt: c.quicklook ? "Abre no AR Quick Look do Safari (modelo parado, sem animação)." : c.ios ? "Atualize o iOS e use o Safari." : "Só em iPhone/iPad com Safari." },
+    { ok: c.camera &amp;&amp; c.webgl, rotulo: "📷 Câmera sobreposta", txt: c.camera ? "Funciona em quase todo celular: o modelo animado aparece sobre a câmera, mas não fica preso ao ambiente." : "Sem acesso à câmera neste navegador." }
+  ];
+}
+function opcoesRV(c) {
+  return [
+    { ok: c.webgl, rotulo: "🥽 Óculos de celular", txt: "Tela dividida, uma imagem por olho." + (c.giro ? "" : " Sem giroscópio: arraste para girar.") },
+    { ok: c.vrXR, rotulo: "🕶️ Visor de RV (WebXR)", txt: c.vrXR ? "Quest, Pico e outros visores com navegador." : "Este navegador não oferece RV imersiva." },
+    { ok: c.webgl, rotulo: "📱 Tela inteira, sem óculos", txt: "Uma imagem só. Mova o celular ou arraste o dedo." }
+  ];
+}
+const lista = (t, ops) =&gt; `&lt;p style="margin:3px 0 0"&gt;&lt;b&gt;${t}&lt;/b&gt;&lt;/p&gt;` + ops.map(o =&gt;
+  `&lt;div style="margin:1px 0;padding:1px 5px;font-size:11px;line-height:1.25;border-radius:6px;background:${o.ok ? "#e6f7f2" : "#eceff1"};color:${o.ok ? "#14213D" : "#7a8590"}"&gt;${o.ok ? "✅" : "🚫"} &lt;b&gt;${o.rotulo}&lt;/b&gt;: ${o.txt}&lt;/div&gt;`).join("");
+function mostrar() {
+  const c = APARELHOS[$("#ap").value];
+  $("#menus").innerHTML = lista("🕶️ Realidade Aumentada", opcoesRA(c)) + lista("🥽 Realidade Virtual", opcoesRV(c));
+}
+// e o que ESTE navegador responde de verdade (as mesmas perguntas do app)
+const real = { webgl: !!window.WebGLRenderingContext, camera: !!(navigator.mediaDevices &amp;&amp; navigator.mediaDevices.getUserMedia), https: window.isSecureContext, xr: !!navigator.xr };
+$("#real").textContent = `Este navegador, agora: WebGL ${real.webgl ? "sim" : "não"} · câmera ${real.camera ? "sim" : "não"} · página segura ${real.https ? "sim" : "não"} · WebXR ${real.xr ? "existe" : "não existe"}`;
+$("#ap").onchange = mostrar;
+mostrar();
+</pre></div>
+  <p><b>👀 O que observar:</b> no Android com ARCore, funcionam o rastreamento e a câmera sobreposta; o Quick Look é só do iPhone. No iPhone, o rastreamento fica desligado, mas o Quick Look e a câmera funcionam. Na página <b>sem https</b>, o mesmo Android perde o rastreamento <b>e</b> a câmera: o navegador só libera os dois em página segura, e o texto avisa isso. No computador, sobram a câmera sobreposta e os modos de RV sem visor. No Quest, nenhum modo de RA funciona, mas o visor de RV sim. Em todos os aparelhos, pelo menos um modo de RV funciona.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Por que o Android sem https perde a câmera, se o celular tem câmera?</li>
+      <li>No iPhone, por que o modelo do Quick Look fica parado?</li>
+      <li>O modo "óculos de celular" avisa "Sem giroscópio: arraste para girar" quando o navegador não conhece o evento de giro. No computador o aviso quase nunca aparece. Por quê?</li>
+      <li>Qual modo usar numa turma em que cada estudante tem um celular diferente?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Por segurança: os navegadores só deixam usar a câmera e a RA em páginas seguras (https), para nenhum site espiar a pessoa. O NÚCLEO LAB publicado já está em https. (2) Porque o programa entrega ao iPhone um arquivo de modelo (USDZ) montado na hora, com a cena num instante só. (3) Porque o teste só pergunta se o navegador <b>conhece</b> o evento, e os navegadores de computador conhecem, mesmo sem giroscópio; ali o arrastar funciona do mesmo jeito. (4) A câmera sobreposta (RA) e a tela inteira (RV): funcionam em quase todos.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>2</span>De que tamanho a cena aparece?</h4>
+  <p>Cada cena tem um "raio" (4 unidades no átomo, 9 na usina). Na RA com rastreamento, a sessão multiplica a cena por <b>0,15 ÷ raio</b>; no visor de RV, por <b>0,45 ÷ raio</b>. Nos óculos de celular, as duas câmeras (uma por olho) ficam a <b>0,06 × raio</b> uma da outra, e o cérebro compara essa distância com a dos seus olhos, uns 6,3 cm. O desenho põe cada modo ao lado de uma pessoa de 1,70 m.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: de que tamanho a cena aparece em cada modo? ---
+document.body.style.cssText = "margin:0;padding:6px 8px;font:600 12px/1.35 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+document.body.innerHTML = `&lt;div style="display:grid;grid-template-columns:1fr 1fr;gap:2px 8px"&gt;
+    &lt;label&gt;cena &lt;select id="cena"&gt;&lt;option value="4"&gt;⚛️ átomo, fusão ou fissão (raio 4)&lt;/option&gt;&lt;option value="5.5"&gt;🍩 plasma (5,5)&lt;/option&gt;&lt;option value="6"&gt;⛓️ cadeia (6)&lt;/option&gt;&lt;option value="8"&gt;🛡️ blindagem (8)&lt;/option&gt;&lt;option value="9"&gt;🏭 usina (9)&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
+    &lt;label&gt;tamanho &lt;select id="mais"&gt;&lt;option value="0"&gt;como abre&lt;/option&gt;&lt;option value="1"&gt;+ uma vez&lt;/option&gt;&lt;option value="2"&gt;+ duas vezes&lt;/option&gt;&lt;option value="-1"&gt;− uma vez&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;/div&gt;
+  &lt;canvas id="cv" style="display:block;margin-top:4px;border-radius:8px;background:#fff"&gt;&lt;/canvas&gt;&lt;div id="txt"&gt;&lt;/div&gt;`;
+const $ = s =&gt; document.querySelector(s);
+
+// === de js/cena3d.js (sessao e quickLook): a escala de cada modo, em metros por unidade da cena ===
+function modos(r, k) {
+  const z = Math.pow(1.25, k);                       // os botões + e − multiplicam por 1,25
+  return [
+    { nome: "📱 RA com rastreamento", raioM: 0.15 / r * r * z, ondeM: "sobre a mesa, onde você tocou" },        // escala = 0,15 / r
+    { nome: "🍎 AR Quick Look", raioM: 0.035 * 4 / r * r, ondeM: "sobre a mesa (o Quick Look tem o próprio zoom)" }, // ≈ 14 cm
+    { nome: "🕶️ Visor de RV", raioM: 0.45 / r * r * z, ondeM: "a 1,3 m à frente, na altura de 1,4 m" },           // escala = 0,45 / r
+    // óculos de celular: as câmeras dos dois olhos ficam a 0,06·r uma da outra. O cérebro compara com os seus olhos (6,3 cm):
+    { nome: "🥽 Óculos de celular", raioM: 0.063 / (0.06 * r) * r * z, ondeM: `a ${(0.063 / (0.06 * r) * r * 2.6).toFixed(1).replace(".", ",")} m à frente (parece)` }
+  ];
+}
+const cm = m =&gt; m &lt; 1 ? `${Math.round(m * 100)} cm` : `${m.toFixed(2).replace(".", ",")} m`;
+function mostrar() {
+  const r = +$("#cena").value, k = +$("#mais").value, M = modos(r, k);
+  const W = Math.min(330, innerWidth - 20), H = 92, cv = $("#cv");
+  cv.width = W * 2; cv.height = H * 2; cv.style.width = W + "px"; cv.style.height = H + "px";
+  const g = cv.getContext("2d"); g.scale(2, 2);
+  const px = 26;                                     // 26 px por metro: uma pessoa de 1,70 m ao lado, para comparar
+  g.fillStyle = "#cbd5e1"; g.fillRect(0, H - 8, W, 8);
+  g.fillStyle = "#14213D"; g.beginPath(); g.arc(14, H - 8 - 1.55 * px, 5, 0, 7); g.fill(); g.fillRect(12, H - 8 - 1.45 * px, 4, 1.45 * px);
+  g.font = "700 9px system-ui"; g.fillText("1,70 m", 22, H - 12);
+  const cores = ["#00b894", "#e17055", "#6c5ce7", "#0984e3"];
+  M.forEach((m, i) =&gt; { const x = 70 + i * ((W - 80) / 4) + 20, rr = Math.max(1.5, Math.min(40, m.raioM * px));
+    g.beginPath(); g.arc(x, H - 8 - rr, rr, 0, 7); g.fillStyle = cores[i] + "aa"; g.fill(); g.fillStyle = "#14213D"; g.textAlign = "center"; g.fillText(m.nome.slice(0, 2), x, H - 10 - 2 * rr - 3); g.textAlign = "left"; });
+  $("#txt").innerHTML = M.map((m, i) =&gt; `&lt;span style="color:${cores[i]}"&gt;●&lt;/span&gt; &lt;b&gt;${m.nome}&lt;/b&gt;: raio de &lt;b&gt;${cm(m.raioM)}&lt;/b&gt;, ${m.ondeM}`).join("&lt;br&gt;");
+}
+document.querySelectorAll("select").forEach(s =&gt; s.onchange = mostrar);
+mostrar();
+</pre></div>
+  <p><b>👀 O que observar:</b> troque a cena: os tamanhos <b>não mudam</b>. Dividir pelo raio faz toda cena caber do mesmo jeito: <b>15 cm</b> de raio sobre a mesa, <b>14 cm</b> no Quick Look, <b>45 cm</b> no visor de RV e uns <b>1,05 m</b> nos óculos de celular, como se estivesse a 2,7 m. Cada toque em + multiplica por 1,25: duas vezes, e a RA vai a 23 cm.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Por que a cena da usina, que é maior, aparece do mesmo tamanho que a do átomo?</li>
+      <li>Um núcleo de verdade tem uns 10⁻¹⁵ m. Na RA ele aparece com 15 cm. Quantas vezes foi aumentado, mais ou menos?</li>
+      <li>Por que, nos óculos de celular, a distância entre as duas câmeras muda o tamanho que a cena "parece" ter?</li>
+      <li>Por que 15 cm na mesa, e não 1 m?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Porque a escala é 0,15 ÷ raio: a usina (raio 9) é reduzida mais que o átomo (raio 4), e as duas ficam com 15 cm. (2) Umas 10¹⁴ vezes, cem trilhões: 0,15 m ÷ 10⁻¹⁵ m ≈ 10¹⁴. Bom momento para falar de escala. (3) O cérebro mede a distância pela diferença entre as duas imagens; olhos "afastados" fazem o mundo parecer pequeno, e olhos "próximos", grande. (4) Para caber sobre uma carteira escolar e o estudante poder andar em volta sem esbarrar em nada.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>3</span>Um toque, dois toques ou arrastar?</h4>
+  <p>Dentro da sessão, o mesmo dedo faz três coisas. <b>Arrastar</b> gira o modelo. <b>Dois toques</b> em menos de 0,32 s recentralizam o modelo na frente. No modo óculos, em que não dá para alcançar botões, <b>um toque parado</b> (menos de 10 px de movimento) espera 0,34 s e, se não vier o segundo toque, avança para a próxima parte do passeio. No teclado: <b>Espaço</b> pausa, <b>R</b> recentraliza e <b>Esc</b> sai.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: um toque, dois toques ou arrastar? (os gestos da sessão imersiva) ---
+document.body.style.cssText = "margin:0;padding:6px 8px;font:600 12px/1.35 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+document.body.innerHTML = `
+  &lt;label&gt;&lt;input type="checkbox" id="oculos" checked&gt; modo óculos de celular (com passeio)&lt;/label&gt;
+  &lt;label&gt;&lt;input type="checkbox" id="menos"&gt; "menos movimento"&lt;/label&gt;
+  &lt;div id="area" tabindex="0" aria-label="Área de toque: toque, toque duas vezes ou arraste. No teclado: Espaço pausa, R recentraliza." style="margin-top:4px;height:84px;border-radius:8px;background:#071326;color:#9fd8ff;display:grid;place-items:center;touch-action:none;user-select:none"&gt;toque, toque duas vezes ou arraste aqui&lt;/div&gt;
+  &lt;div style="margin-top:3px"&gt;giro do modelo: &lt;b id="giro"&gt;0°&lt;/b&gt; · parte do passeio: &lt;b id="parte"&gt;1&lt;/b&gt; · animação: &lt;b id="estado"&gt;&lt;/b&gt;&lt;/div&gt;
+  &lt;ol id="log" style="margin:3px 0 0;padding-left:18px;font-size:11px"&gt;&lt;/ol&gt;`;
+const $ = s =&gt; document.querySelector(s);
+const anotar = t =&gt; { const li = document.createElement("li"); li.textContent = t; $("#log").prepend(li); while ($("#log").children.length &gt; 4) $("#log").lastChild.remove(); };
+
+let giroY = 0, parte = 1, pausa = false;
+const marcarPausa = v =&gt; { pausa = v; $("#estado").textContent = pausa ? "pausada" : "andando"; };
+marcarPausa($("#menos").checked);
+$("#menos").onchange = () =&gt; { marcarPausa($("#menos").checked); anotar(`a sessão reabriria ${pausa ? "pausada" : "andando"}`); };
+const recentrar = () =&gt; { giroY = 0; $("#giro").textContent = "0°"; anotar("dois toques: modelo centralizado"); };
+
+// === de js/cena3d.js (sessao): arrastar gira; dois toques em menos de 320 ms recentralizam;
+// no modo óculos, um toque parado (menos de 10 px) espera 340 ms e, se não vier o segundo, avança o passeio ===
+let arr = null, ultimoToque = 0, toqueSimples = 0;
+const cv = $("#area");
+cv.addEventListener("pointerdown", e =&gt; { arr = { x: e.clientX, y: e.clientY, ry: giroY }; });
+cv.addEventListener("pointermove", e =&gt; { if (!arr) return; giroY = arr.ry + (e.clientX - arr.x) * 0.01; $("#giro").textContent = Math.round(giroY * 180 / Math.PI) + "°"; });
+cv.addEventListener("pointerup", e =&gt; {
+  const dist = arr ? Math.hypot(e.clientX - arr.x, e.clientY - arr.y) : 0, parado = arr &amp;&amp; dist &lt; 10; arr = null; const ag = performance.now();
+  clearTimeout(toqueSimples);
+  if (ag - ultimoToque &lt; 320) { recentrar(); ultimoToque = 0; return; }
+  ultimoToque = ag;
+  if (!parado) { anotar(`arrastou ${Math.round(dist)} px: só girou`); return; }
+  if ($("#oculos").checked) toqueSimples = setTimeout(() =&gt; { parte = parte % 5 + 1; $("#parte").textContent = parte; anotar("um toque (esperou 340 ms): próxima parte"); }, 340);
+  else anotar("um toque: fora dos óculos, não faz nada (use ⏭)");
+});
+// teclado, como na sessão: Espaço pausa, R recentraliza (Esc sairia da sessão)
+cv.addEventListener("keydown", e =&gt; {
+  if (e.key === " ") { e.preventDefault(); marcarPausa(!pausa); anotar(`Espaço: animação ${pausa ? "pausada" : "andando"}`); }
+  if (e.key === "r" || e.key === "R") recentrar();
+});
+</pre></div>
+  <p><b>👀 O que observar:</b> com um toque, a próxima parte só chega depois de uma pequena espera: é o tempo de saber se vem um segundo toque. Com dois toques rápidos, a parte não muda e o modelo volta a 0°. Arrastando, ele só gira. Fora do modo óculos, o toque não faz nada: ali há o botão ⏭. Com "menos movimento" ligado, a sessão abre pausada.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Por que o toque simples espera 0,34 s antes de avançar?</li>
+      <li>Por que o toque precisa ter menos de 10 px de movimento?</li>
+      <li>No visor de RV (Quest), qual gesto faz o mesmo que o toque nos óculos?</li>
+      <li>Como uma pessoa que não usa as mãos com precisão pode usar a sessão no computador?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Para não avançar sem querer quando a pessoa queria dar dois toques; 0,34 s é um pouco mais que o limite dos dois toques (0,32 s). (2) Para separar o toque de um arrastar curto: quem gira o modelo não quer mudar de parte. (3) O gatilho do controle: ele também leva à próxima parte. (4) Pelo teclado: Tab até os botões, Espaço para pausar, R para recentralizar e Esc para sair; no visor 3D da página, as setas giram e aproximam (Etapa 3).</p>
+  </details>
+</div>
+<div class="pf-ideia"><b>💡 Três melhorias que esta etapa trouxe para o próprio NÚCLEO LAB.</b> (1) As sessões de RA e RV não respeitavam o "menos movimento": a animação começava andando. Agora elas abrem pausadas, como o visor. (2) O botão ⏸ da sessão agora diz ao leitor de tela se está pausado (Pausar ou Continuar a animação). Antes, a tecla Espaço pausava sem mudar o botão; agora os dois andam juntos. (3) Ao cancelar a escolha do modo ou ao sair da sessão, o foco do teclado volta para o botão RA ou RV, em vez de se perder no começo da página.</div>
+
+<h3 id="e4-plataforma">4. Onde isso está no NÚCLEO LAB</h3>
+<table class="pf-tab"><thead><tr><th>No código</th><th>Papel (comparação)</th><th>O que você viu aqui que está lá</th></tr></thead><tbody>
+  <tr><td><code>capacidades</code>, em <code>js/cena3d.js</code></td><td>A conversa com o aparelho</td><td>As perguntas sobre WebGL, WebXR, Quick Look, câmera e https, com espera máxima de 2 s (Passo 1).</td></tr>
+  <tr><td><code>escolher</code>, <code>abrirRA</code>, <code>abrirRV</code></td><td>O cardápio</td><td>Os menus com os modos desligados e o motivo, o aviso de privacidade e de tontura, o Esc e o Cancelar (Passo 1).</td></tr>
+  <tr><td><code>quickLook</code></td><td>A encomenda para o iPhone</td><td>O arquivo USDZ montado na hora com a cena parada, com uns 14 cm de raio (Passo 2).</td></tr>
+  <tr><td><code>sessao</code></td><td>A sala imersiva</td><td>A escala de cada modo (Passo 2), os gestos e o teclado (Passo 3), o anel que mostra onde a cena vai pousar na RA, o giroscópio e a tela dividida dos óculos.</td></tr>
+  <tr><td><code>sair</code>, dentro de <code>sessao</code></td><td>A porta de saída</td><td>Desliga a câmera, o giroscópio, a tela cheia e a sessão WebXR, libera a memória e devolve o foco ao botão que abriu.</td></tr>
+  <tr><td><code>CONSTRUTORES</code> e as cenas com passeio, em <code>js/xr.js</code></td><td>O roteiro</td><td>A mesma cena da Etapa 3; nas que têm passeio (cadeia, plasma, blindagem, usina), o toque ou o gatilho leva à próxima parte.</td></tr>
+</tbody></table>
+<p>Para comparar com o seu: <a href="index.html#/xr/atomo" target="_blank" rel="noopener">Visor 3D (botões RA e RV) ↗</a> · <a href="index.html#/xr/usina" target="_blank" rel="noopener">Usina com passeio ↗</a> · <a href="index.html#/laboratorios/fissao" target="_blank" rel="noopener">Reator no laboratório ↗</a></p>
+
+<h3 id="e4-erros">5. Deu errado? Os tropeços mais comuns</h3>
+<table class="pf-tab"><thead><tr><th>O que aparece</th><th>Causa provável</th><th>Como resolver</th></tr></thead><tbody>
+  <tr><td>"RA com rastreamento" desligada no Android</td><td>Falta o ARCore (Google Play Services para RA), o navegador não é o Chrome ou a página não está em https.</td><td>Instale o ARCore pela Play Store, abra no Chrome e confira o endereço com https. Se não der, use a câmera sobreposta.</td></tr>
+  <tr><td>O anel que marca a mesa não aparece</td><td>A mesa é lisa, brilhante ou está escura.</td><td>Use uma superfície com textura (um caderno aberto), mais luz, e mova o celular devagar.</td></tr>
+  <tr><td>"Não foi possível abrir a câmera: permissão negada"</td><td>O estudante tocou em "Bloquear".</td><td>Libere a câmera nas configurações do site, no cadeado ao lado do endereço.</td></tr>
+  <tr><td>Nos óculos, a imagem dupla não se junta</td><td>O celular não está centralizado na caixa ou a lente está desregulada.</td><td>Centralize o celular pela linha do meio da tela e ajuste as lentes; dois toques recentralizam o modelo.</td></tr>
+  <tr><td>Não acho o botão ✕ na RA com rastreamento</td><td>Alguns celulares não mostram os botões da página dentro da RA.</td><td>Use o botão "voltar" do Android: a sessão se fecha e a página continua.</td></tr>
+  <tr><td>Tontura ou enjoo</td><td>Sessão longa, ou a imagem atrasa em relação ao movimento.</td><td>Pare na hora, sente-se e descanse. Sessões de poucos minutos, sempre sentado nos óculos.</td></tr>
+</tbody></table>
+
+<h3 id="e4-teste">6. Teste rápido</h3>
+<div class="pf-quiz"><p class="pf-q">1. Qual modo funciona em quase todo celular?</p>
+  <ol class="pf-ops"><li>RA com rastreamento.</li><li data-certa>Câmera sobreposta.</li><li>Visor de RV WebXR.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>Ela só precisa da câmera e do 3D; em troca, o modelo não fica preso à mesa.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">2. Por que a RA com rastreamento e a câmera somem numa página sem https?</p>
+  <ol class="pf-ops"><li>Porque a página fica mais lenta.</li><li data-certa>Porque o navegador só libera câmera e RA em páginas seguras.</li><li>Porque o NÚCLEO LAB bloqueia.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>É uma proteção do navegador para a privacidade de quem usa.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">3. Na RA, a cena da usina e a do átomo aparecem com que tamanho?</p>
+  <ol class="pf-ops"><li>A usina, bem maior.</li><li data-certa>As duas com uns 15 cm de raio.</li><li>O átomo, do tamanho real.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>A escala é 0,15 ÷ raio da cena: toda cena cabe do mesmo jeito sobre a mesa.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">4. Nos óculos de celular, como se vai para a próxima parte do passeio?</p>
+  <ol class="pf-ops"><li>Com dois toques rápidos.</li><li>Arrastando o dedo.</li><li data-certa>Com um toque parado (ou o botão do óculos), que avança depois de uma pequena espera.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>Dois toques recentralizam; arrastar gira.</p></details></div>
+
+<h3 id="e4-check">7. Eu consigo…</h3>
+<p>Marque o que você já domina. Fica salvo neste aparelho e aparece na barrinha do mapa.</p>
+<ul class="pf-check" data-id="nuc-e4">
+  <li>Dizer os 3 modos de RA e os 3 de RV, e quando usar cada um.</li>
+  <li>Explicar por que um modo aparece desligado num aparelho.</li>
+  <li>Abrir a RA com rastreamento e pôr a cena sobre a mesa.</li>
+  <li>Dizer de que tamanho a cena aparece em cada modo.</li>
+  <li>Usar os gestos: arrastar, dois toques e o toque nos óculos.</li>
+  <li>Usar a sessão pelo teclado: Espaço, R e Esc.</li>
+  <li>Conduzir com uma turma a oficina "O núcleo em cima da carteira" (item 8).</li>
+</ul>
+
+<h3 id="e4-formacao">8. Leve para a sua formação</h3>
+<p><b>Oficina "O núcleo em cima da carteira"</b>, para professores da educação básica e licenciandos. Não exige saber programar.</p>
+<table class="pf-tab"><thead><tr><th>Tempo</th><th>Momento</th><th>O que os cursistas fazem</th></tr></thead><tbody>
+  <tr><td>0–20 min</td><td>Inventário dos aparelhos</td><td>Cada cursista abre RA e RV no próprio celular e anota quais modos aparecem ligados. O grupo monta um quadro: quantos celulares têm cada modo. Comparam com o Passo 1.</td></tr>
+  <tr><td>20–45 min</td><td>A usina na mesa</td><td>Em duplas, abrem a usina em RA (com rastreamento ou câmera sobreposta), andam em volta e percorrem as 5 partes. Medem com a fita o tamanho que a cena "ocupa" na mesa e conferem com o Passo 2.</td></tr>
+  <tr><td>45–70 min</td><td>Dentro do reator</td><td>Sentados, com os óculos de celular, abrem a reação em cadeia em RV e avançam o passeio com um toque. O colega ao lado narra o que o outro deve procurar. Trocam de papel. Sessões de no máximo 5 minutos.</td></tr>
+  <tr><td>70–95 min</td><td>Escala</td><td>Calculam quantas vezes o núcleo foi aumentado (Desafio 2 do Passo 2) e constroem uma "régua de escalas": do núcleo (10⁻¹⁵ m) ao átomo (10⁻¹⁰ m) e à cena na mesa.</td></tr>
+  <tr><td>95–120 min</td><td>Plano para a escola real</td><td>Cada grupo planeja uma aula de 20 minutos com o que a escola tem: poucos celulares, rede fraca, nenhum óculos. Qual modo usar, como revezar e o que fazer com quem não pode usar a tela.</td></tr>
+</tbody></table>
+<div class="pf-2">
+  <div class="pf-box"><b>🧭 Mediação</b><ul>
+    <li>Antes de abrir a RA, diga o que observar: "conte os nêutrons", "ache o condensador".</li>
+    <li>Use os modos simples como regra e os avançados como bônus: ninguém espera pelo aparelho do colega.</li>
+    <li>Depois de cada sessão, volte ao texto: o que a cena mostrou que o laboratório já tinha dito em números?</li></ul></div>
+  <div class="pf-box"><b>♿ Inclusão</b><ul>
+    <li>Quem não pode ou não quer usar óculos usa a tela inteira ou o visor 3D da página, com a mesma cena.</li>
+    <li>Toda cena tem descrição escrita e falada (🔊 Descrever), para quem não vê a tela.</li>
+    <li>Com "menos movimento", as sessões abrem pausadas; a pessoa decide quando a animação anda.</li></ul></div>
+</div>
+<div class="pf-box"><b>📊 Como avaliar</b><p>Peça o quadro do inventário (Momento 1), a régua de escalas (Momento 4) e o plano de aula (Momento 5). Bom critério: o plano funciona numa escola sem óculos e com metade da turma sem celular?</p></div>
+<div class="pf-alerta"><b>Segurança na RA e na RV.</b> Nos óculos, só sentado e por poucos minutos; não use com quem tem epilepsia fotossensível ou enjoo forte, nem com crianças pequenas por muito tempo. Na RA, abra espaço em volta da mesa: quem olha pela tela não vê o chão. A câmera é usada só no aparelho; nada é gravado nem enviado.</div>
+
+<h3 id="e4-glossario">9. Glossário</h3>
+<dl class="pf-glos">
+  <dt>Realidade Aumentada (RA)</dt><dd>A cena 3D aparece sobre a imagem do mundo real, pela câmera.</dd>
+  <dt>Realidade Virtual (RV)</dt><dd>A pessoa fica "dentro" da cena, que ocupa toda a visão.</dd>
+  <dt>WebXR</dt><dd>O jeito padrão de o navegador abrir RA e RV imersivas, com rastreamento do espaço.</dd>
+  <dt>ARCore</dt><dd>O serviço do Android que reconhece mesas e chãos para prender a cena no lugar.</dd>
+  <dt>AR Quick Look</dt><dd>O visualizador de RA do iPhone e do iPad; recebe um arquivo USDZ.</dd>
+  <dt>Rastreamento</dt><dd>Quando o aparelho entende o espaço e a cena fica parada no lugar enquanto você anda.</dd>
+  <dt>Giroscópio</dt><dd>O sensor que mede o giro do celular; nos óculos, faz a cena acompanhar a cabeça.</dd>
+  <dt>Visão estéreo</dt><dd>Uma imagem para cada olho, de pontos um pouco diferentes, para dar a sensação de profundidade.</dd>
+  <dt>https</dt><dd>Página segura; os navegadores só liberam câmera e RA nesse tipo de página.</dd>
+</dl>
+<p style="color:var(--pf-mut);font-weight:700;margin-top:14px">Próxima etapa (em breve): <b>Etapa 5 · 🧭 As 8 trilhas e o glossário</b>, sobre a BNCC, o ENEM, os objetivos e a linguagem simples.</p>

@@ -210,7 +210,10 @@ async function capacidades(){
   c.ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   return c;
 }
+let quemAbriu = null;   // o botão RA/RV que abriu a escolha: o foco volta para ele no fim
+const devolverFoco = () => { if (quemAbriu && quemAbriu.isConnected) quemAbriu.focus(); quemAbriu = null; };
 function escolher(titulo, opcoes){
+  quemAbriu = document.activeElement;
   return new Promise(res => {
     const d = document.createElement("div");
     d.className = "imv-escolha"; d.setAttribute("role", "dialog"); d.setAttribute("aria-modal", "true"); d.setAttribute("aria-label", titulo);
@@ -218,7 +221,7 @@ function escolher(titulo, opcoes){
       <p class="dica">A imagem da câmera é usada só no seu aparelho: nada é gravado nem enviado. Use por poucos minutos; se sentir tontura, pare.</p>
       <p class="btns"><button type="button" class="btn" data-i="-1">Cancelar</button></p></div>`;
     document.body.appendChild(d);
-    const fechar = v => { d.remove(); document.removeEventListener("keydown", esc_); res(v); };
+    const fechar = v => { d.remove(); document.removeEventListener("keydown", esc_); if (v === null) devolverFoco(); res(v); };
     const esc_ = e => { if (e.key === "Escape") fechar(null); };
     document.addEventListener("keydown", esc_);
     d.addEventListener("click", e => { const b = e.target.closest("[data-i]"); if (b) fechar(+b.dataset.i < 0 ? null : opcoes[+b.dataset.i].id); else if (e.target === d) fechar(null); });
@@ -235,7 +238,7 @@ export async function abrirRA(construir, titulo){
   ]);
   if (!id) return;
   try {
-    if (id === "ql") return quickLook(construir);
+    if (id === "ql") { await quickLook(construir); devolverFoco(); return; }
     return sessao(id === "xr" ? "ar-xr" : "camera", construir, titulo);
   } catch (e) { msgErro(e); }
 }
@@ -289,7 +292,7 @@ function sessao(modo, construir, titulo){
     ${xrAR || camera || (etapas && modo === "tela") ? `<div class="imv-bot">
       <button type="button" data-x="girarE" aria-label="Girar para a esquerda">⟲</button><button type="button" data-x="girarD" aria-label="Girar para a direita">⟳</button>
       <button type="button" data-x="menor" aria-label="Diminuir">−</button><button type="button" data-x="maior" aria-label="Aumentar">+</button>
-      ${xrAR ? `<button type="button" data-x="mover">Mover</button>` : ""}<button type="button" data-x="pausa">⏸</button>${etapas ? `<button type="button" data-x="prox" aria-label="Próxima parte">⏭ Próxima</button>` : ""}</div>` : ""}`;
+      ${xrAR ? `<button type="button" data-x="mover">Mover</button>` : ""}<button type="button" data-x="pausa" aria-label="Pausar a animação" aria-pressed="false">⏸</button>${etapas ? `<button type="button" data-x="prox" aria-label="Próxima parte">⏭ Próxima</button>` : ""}</div>` : ""}`;
   document.body.appendChild(ov);
   ov.addEventListener("beforexrselect", e => e.preventDefault());
   const msg = (t, ms = 3500) => { const m = ov.querySelector(".imv-msg"); m.textContent = t; m.classList.add("vis"); clearTimeout(msg.t); if (ms) msg.t = setTimeout(() => m.classList.remove("vis"), ms); };
@@ -317,6 +320,8 @@ function sessao(modo, construir, titulo){
   const cam = new THREE.PerspectiveCamera(estereo ? 80 : 62, 1, 0.01, 300);
   const stereo = new THREE.StereoCamera(); stereo.eyeSep = 0.06 * r;
   let pausa = false;
+  const marcarPausa = v => { pausa = v; const b = ov.querySelector('[data-x="pausa"]'); if (b) { b.textContent = pausa ? "▶" : "⏸"; b.setAttribute("aria-pressed", String(pausa)); b.setAttribute("aria-label", pausa ? "Continuar a animação" : "Pausar a animação"); } };
+  marcarPausa(semMovimento());   // "menos movimento": a sessão abre pausada, como o visor
   // nas sessões WebXR o navegador não deixa copiar a imagem
   const cap = xrAR || xrVR ? null : barraCaptura(ov, () => ({ canvas: renderer.domElement, video: camera && ov.querySelector("video"), fundo: "#071326", ...(estereo ? {} : { renderer, camera: cam, imersiva: true }) }), () => arquivoCap(titulo, camera ? "ra-camera" : estereo ? "rv-vrbox" : "rv-tela"), { classe: "cap-rv", marca: MARCA_CAP });
 
@@ -344,7 +349,7 @@ function sessao(modo, construir, titulo){
     // óculos de celular: um toque (ou o botão do Cardboard) avança a parte do passeio
     if (etapas && estereo && parado) toqueSimples = setTimeout(() => conteudo.irEtapa(conteudo.etapaAtual + 1), 340);
   });
-  const tecla = e => { if (e.key === "Escape") sair(); if (e.key === "r" || e.key === "R") recentrar(); if (e.key === " ") { e.preventDefault(); pausa = !pausa; } };
+  const tecla = e => { if (e.key === "Escape") sair(); if (e.key === "r" || e.key === "R") recentrar(); if (e.key === " ") { e.preventDefault(); marcarPausa(!pausa); } };
   document.addEventListener("keydown", tecla);
 
   ov.addEventListener("click", e => {
@@ -354,7 +359,7 @@ function sessao(modo, construir, titulo){
     if (x === "girarD") pivo.rotation.y += Math.PI / 10;
     if (x === "maior") { escala *= 1.25; suporte.scale.setScalar(escala); }
     if (x === "menor") { escala /= 1.25; suporte.scale.setScalar(escala); }
-    if (x === "pausa") { pausa = !pausa; b.textContent = pausa ? "▶" : "⏸"; }
+    if (x === "pausa") marcarPausa(!pausa);
     if (x === "prox") conteudo.irEtapa(conteudo.etapaAtual + 1);
     if (x === "mover") { posicionar = true; msg("Aponte para outro lugar e toque para colocar.", 0); }
   });
@@ -438,6 +443,7 @@ function sessao(modo, construir, titulo){
     if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); else if (document.webkitFullscreenElement && document.webkitExitFullscreen) document.webkitExitFullscreen();
     renderer.setAnimationLoop(null);
     if (conteudo.dispose) conteudo.dispose(); liberar(cena); renderer.dispose(); ov.remove();
+    devolverFoco();
   }
   return { sair };
 }
