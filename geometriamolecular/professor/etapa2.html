@@ -1,0 +1,333 @@
+<!-- GeoMol Quest · Caderno do Professor · Etapa 2. Aberto pela aba "🎓 Professor" do editar.html (professor-aba.js). -->
+<h2>⚛️ Etapa 2 · Lewis, cargas formais e polaridade</h2>
+<p style="font-weight:700;color:var(--pf-mut)">Como o GeoMol confere uma estrutura de Lewis (elétrons em volta do átomo central, octeto, camada expandida e cargas formais), por que estruturas de Lewis diferentes levam ao mesmo AXE e como ele decide se a molécula é polar, pela simetria e pela diferença de eletronegatividade.</p>
+<nav class="pf-sum" aria-label="Partes desta etapa"></nav>
+
+<h3 id="e2-abertura">1. Para começar</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>🎯 Ao final você vai saber</b><ul>
+    <li>calcular a <b>carga formal</b> de cada átomo, como o GeoMol;</li>
+    <li>explicar as regras do <b>octeto</b>, da <b>camada expandida</b> e das exceções;</li>
+    <li>mostrar que todas as estruturas de Lewis de uma espécie dão o <b>mesmo AXE</b>;</li>
+    <li>explicar por que <b>ligação polar não quer dizer molécula polar</b>.</li></ul></div>
+  <div class="pf-box"><b>⏱️ Tempo</b><p>Uns <b>50 minutos</b> para estudar sozinho.</p><p>Na formação, use o roteiro de <b>2 horas</b> do item 8.</p></div>
+  <div class="pf-box"><b>🧰 Você vai precisar</b><ul>
+    <li>ter feito a Etapa 1 (o motor VSEPR);</li>
+    <li>uma tabela periódica com eletronegatividades;</li>
+    <li>para a oficina: papel, lápis de duas cores e um ímã (ou uma régua eletrizada e um filete de água).</li></ul></div>
+</div>
+<div class="pf-alerta"><b>Da estrutura à forma.</b> Na Etapa 1, o motor recebia pronto o número de átomos ligados e de pares isolados. Aqui você vê de onde vêm esses números: da estrutura de Lewis. É o que <code>js/quimica.js</code> faz no construtor e no script que confere as 39 moléculas e íons.</div>
+
+<h3 id="e2-ideia">2. A ideia central: contar elétrons e somar vetores</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>🧮 Carga formal</b><p>Para cada átomo: <b>elétrons de valência − (elétrons dos pares isolados + número de ligações)</b>. A soma das cargas formais dá a carga da espécie. No SO<sub>2</sub> com uma S=O e uma S–O, o enxofre fica com +1 e o oxigênio da ligação simples com −1.</p></div>
+  <div class="pf-box"><b>📏 As regras da camada</b><p>Átomos do 2º período (C, N, O, F) ficam com no máximo 8 elétrons. A partir do 3º período (P, S, Cl, Xe…), a camada pode ser <b>expandida</b>, com até 14 elétrons no GeoMol. Be, B e Al são exceções conhecidas, estáveis com menos de 8.</p></div>
+  <div class="pf-box"><b>🧲 Polaridade</b><p>Cada ligação polar é uma seta que aponta para o átomo mais eletronegativo. Se a forma é simétrica, as setas se anulam e a molécula é <b>apolar</b>, mesmo com ligações polares (CO<sub>2</sub>, BF<sub>3</sub>, CH<sub>4</sub>). Se não se anulam, é <b>polar</b> (H<sub>2</sub>O, NH<sub>3</sub>).</p></div>
+</div>
+<figure class="pf-fig">
+  <svg viewBox="0 0 760 250" role="img" aria-label="Duas moléculas com ligações polares: no CO2, linear, as duas setas apontam para os oxigênios em sentidos opostos e se anulam, e a molécula é apolar; na H2O, angular, as duas setas apontam para o oxigênio e a soma não se anula, e a molécula é polar, com 1,85 debye.">
+    <text x="20" y="24" font-size="14" font-weight="900" fill="#14213D">Ligações polares nos dois; a forma decide</text>
+    <defs><marker id="e2s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#c2312b"/></marker></defs>
+    <g font-size="12" font-weight="800" text-anchor="middle">
+      <g transform="translate(200 115)"><line x1="-80" y1="0" x2="80" y2="0" stroke="#9aa6c2" stroke-width="5"/>
+        <circle r="16" fill="#1b2126"/><circle cx="-80" r="15" fill="#ff4d4d"/><circle cx="80" r="15" fill="#ff4d4d"/>
+        <line x1="-10" y1="-28" x2="-66" y2="-28" stroke="#c2312b" stroke-width="3" marker-end="url(#e2s)"/><line x1="10" y1="-28" x2="66" y2="-28" stroke="#c2312b" stroke-width="3" marker-end="url(#e2s)"/>
+        <text y="50" fill="#14213D">CO₂ · linear</text><text y="68" fill="#0b6b4f">as setas se anulam → apolar (0 D)</text></g>
+      <g transform="translate(560 105)"><line x1="0" y1="0" x2="-55" y2="40" stroke="#9aa6c2" stroke-width="5"/><line x1="0" y1="0" x2="55" y2="40" stroke="#9aa6c2" stroke-width="5"/>
+        <circle r="16" fill="#ff4d4d"/><circle cx="-55" cy="40" r="11" fill="#cfd8dc"/><circle cx="55" cy="40" r="11" fill="#cfd8dc"/>
+        <line x1="-48" y1="22" x2="-14" y2="-2" stroke="#c2312b" stroke-width="3" marker-end="url(#e2s)"/><line x1="48" y1="22" x2="14" y2="-2" stroke="#c2312b" stroke-width="3" marker-end="url(#e2s)"/>
+        <line x1="0" y1="-22" x2="0" y2="-58" stroke="#b7791f" stroke-width="4" marker-end="url(#e2s)"/>
+        <text y="72" fill="#14213D">H₂O · angular</text><text y="90" fill="#c2312b">a soma não se anula → polar (1,85 D)</text></g>
+    </g>
+    <g class="sobe"><text x="380" y="235" text-anchor="middle" font-size="13" font-weight="800" fill="#5f6b7a">seta: do átomo menos para o mais eletronegativo · Δχ (Pauling): C–O 0,89 · O–H 1,24</text></g>
+  </svg>
+  <figcaption>Figura 1. O dipolo medido (em debye, D) vem da literatura e aparece no laboratório do GeoMol, com a fonte. A regra da simetria prevê <i>se</i> a molécula é polar, não <i>quanto</i>.</figcaption>
+</figure>
+<div class="pf-fala">A estrutura de Lewis é a "contabilidade" dos elétrons; a forma é a "arquitetura". A polaridade precisa das duas: ligações polares (contabilidade) e uma forma que não as anule (arquitetura).</div>
+
+<h3 id="e2-mao">3. Mão na massa</h3>
+<p>Como nas etapas anteriores: <b>leia</b>, <b>▶ Rodar</b>, <b>mude algo</b> e rode de novo.</p>
+
+<div class="pf-passo">
+  <h4><span>1</span>A conta dos elétrons e das cargas formais</h4>
+  <p>A função <code>analisar</code> é uma versão curta da de <code>js/quimica.js</code>. Os átomos ligados (terminais) completam o octeto sozinhos (o hidrogênio, o dueto) com <code>paresTerminal</code>; a carga formal vem de <code>cargaFormal</code>; a carga da espécie é a soma. Depois, as regras da camada geram os avisos, como no construtor. Toque numa ligação para trocar o tipo e use − e + para os pares isolados do átomo central.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: monte uma estrutura de Lewis com um átomo central e veja a conta de elétrons ---
+document.body.style.cssText = "margin:0;padding:8px 10px;font:600 13px/1.45 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+const ctl = document.createElement("div"), saida = document.createElement("div");
+document.body.append(ctl, saida);
+
+// === os dados e as regras de js/quimica.js (V = elétrons de valência; per = período) ===
+const EL = { H: { V: 1, per: 1 }, B: { V: 3, per: 2 }, C: { V: 4, per: 2 }, N: { V: 5, per: 2 }, O: { V: 6, per: 2 }, F: { V: 7, per: 2 },
+  S: { V: 6, per: 3 }, Cl: { V: 7, per: 3 }, Xe: { V: 8, per: 5 } };
+const paresTerminal = (el, ordem) =&gt; el === "H" ? 0 : Math.max(0, (8 - 2 * ordem) / 2);      // completa o octeto (H: dueto)
+const cargaFormal = (el, pares, somaOrdens) =&gt; EL[el].V - (2 * pares + somaOrdens);         // V − (elétrons dos pares + ligações)
+const fmt = q =&gt; q === 0 ? "0" : q &gt; 0 ? "+" + q : "−" + -q;
+
+function analisar(est) {
+  const avisos = [], c = est.central, L = est.ligantes, E = est.E;
+  const somaOrdens = L.reduce((s, l) =&gt; s + l.ordem, 0);
+  const eletrons = 2 * somaOrdens + 2 * E;                 // elétrons em volta do átomo central
+  const fcC = cargaFormal(c, E, somaOrdens);
+  const term = L.map(l =&gt; { const p = paresTerminal(l.el, l.ordem); return { ...l, pares: p, fc: cargaFormal(l.el, p, l.ordem) }; });
+  const carga = fcC + term.reduce((s, t) =&gt; s + t.fc, 0);
+  if (EL[c].per === 2 &amp;&amp; eletrons &gt; 8) avisos.push(`❌ ${c} é do 2º período: no máximo 8 elétrons (há ${eletrons}).`);
+  if (EL[c].per &gt;= 3 &amp;&amp; eletrons &gt; 8) avisos.push(`ℹ️ Camada expandida: ${eletrons} elétrons em volta de ${c} (possível do 3º período em diante).`);
+  if (eletrons &lt; 8 &amp;&amp; c !== "B") avisos.push(`⚠️ Octeto incompleto: ${c} fica com ${eletrons} elétrons.`);
+  if (c === "B" &amp;&amp; eletrons &lt; 8) avisos.push("ℹ️ O boro é uma exceção conhecida: estável com 6 elétrons.");
+  if (Math.abs(fcC) &gt;= 2) avisos.push(`⚠️ Carga formal ${fmt(fcC)} no átomo central: estrutura pouco provável.`);
+  if (L.some(l =&gt; (l.el === "H" || l.el === "F") &amp;&amp; l.ordem &gt; 1)) avisos.push("❌ H e F fazem só ligação simples.");
+  return { eletrons, fcC, term, carga, avisos };
+}
+
+const MODELOS = {
+  "SO₂ (octeto)": { central: "S", E: 1, ligantes: [{ el: "O", ordem: 2 }, { el: "O", ordem: 1 }] },
+  "SO₂ (expandida)": { central: "S", E: 1, ligantes: [{ el: "O", ordem: 2 }, { el: "O", ordem: 2 }] },
+  "CO₂": { central: "C", E: 0, ligantes: [{ el: "O", ordem: 2 }, { el: "O", ordem: 2 }] },
+  "BF₃": { central: "B", E: 0, ligantes: [{ el: "F", ordem: 1 }, { el: "F", ordem: 1 }, { el: "F", ordem: 1 }] },
+  "NH₃": { central: "N", E: 1, ligantes: [{ el: "H", ordem: 1 }, { el: "H", ordem: 1 }, { el: "H", ordem: 1 }] },
+  "XeF₄": { central: "Xe", E: 2, ligantes: [{ el: "F", ordem: 1 }, { el: "F", ordem: 1 }, { el: "F", ordem: 1 }, { el: "F", ordem: 1 }] } };
+let est = JSON.parse(JSON.stringify(MODELOS["SO₂ (octeto)"]));
+
+function mostrar() {
+  const r = analisar(est), traco = o =&gt; ["", "–", "=", "≡"][o];
+  ctl.innerHTML = Object.keys(MODELOS).map(k =&gt; `&lt;button data-m="${k}"&gt;${k}&lt;/button&gt;`).join("") +
+    `&lt;p style="margin:6px 0 2px"&gt;Pares isolados em ${est.central}: &lt;button data-e="-1"&gt;−&lt;/button&gt; &lt;b&gt;${est.E}&lt;/b&gt; &lt;button data-e="1"&gt;+&lt;/button&gt; · toque numa ligação para trocar (simples → dupla → tripla):&lt;/p&gt;` +
+    est.ligantes.map((l, i) =&gt; `&lt;button data-l="${i}"&gt;${est.central}${traco(l.ordem)}${l.el}&lt;/button&gt;`).join(" ");
+  saida.innerHTML = `&lt;table style="border-collapse:collapse;margin-top:6px;background:#fff;width:100%" border="1" cellpadding="3"&gt;
+    &lt;tr style="background:#e7efe9"&gt;&lt;th&gt;Átomo&lt;/th&gt;&lt;th&gt;pares&lt;/th&gt;&lt;th&gt;carga formal&lt;/th&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;${est.central} (central)&lt;/td&gt;&lt;td&gt;${est.E}&lt;/td&gt;&lt;td&gt;&lt;b&gt;${fmt(r.fcC)}&lt;/b&gt;&lt;/td&gt;&lt;/tr&gt;
+    ${r.term.map(t =&gt; `&lt;tr&gt;&lt;td&gt;${t.el} (${["", "simples", "dupla", "tripla"][t.ordem]})&lt;/td&gt;&lt;td&gt;${t.pares}&lt;/td&gt;&lt;td&gt;${fmt(t.fc)}&lt;/td&gt;&lt;/tr&gt;`).join("")}&lt;/table&gt;
+    &lt;p style="margin:6px 0 2px"&gt;Elétrons em volta de ${est.central}: &lt;b&gt;${r.eletrons}&lt;/b&gt; · carga da espécie: &lt;b&gt;${fmt(r.carga)}&lt;/b&gt;&lt;/p&gt;
+    &lt;p style="margin:0;color:#5f6b7a"&gt;${r.avisos.join("&lt;br&gt;") || "✅ Nenhum aviso."}&lt;/p&gt;`;
+  ctl.querySelectorAll("[data-m]").forEach(b =&gt; b.onclick = () =&gt; { est = JSON.parse(JSON.stringify(MODELOS[b.dataset.m])); mostrar(); });
+  ctl.querySelectorAll("[data-e]").forEach(b =&gt; b.onclick = () =&gt; { est.E = Math.max(0, est.E + +b.dataset.e); mostrar(); });
+  ctl.querySelectorAll("[data-l]").forEach(b =&gt; b.onclick = () =&gt; { const l = est.ligantes[+b.dataset.l]; l.ordem = l.ordem % 3 + 1; mostrar(); });
+}
+mostrar();
+</pre></div>
+  <p><b>👀 O que observar:</b> no SO<sub>2</sub> "octeto", o S tem 8 elétrons, carga formal +1, e um O tem −1. No "expandida", todas as cargas são 0 e aparece o aviso de camada expandida (10 elétrons). Troque o CO<sub>2</sub> para uma ligação tripla: o carbono passa de 8 elétrons e o motor recusa. No BF<sub>3</sub>, o boro fica com 6 elétrons, e o aviso explica a exceção.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>No NH<sub>3</sub>, tire o par isolado do N. Que carga a espécie fica tendo? Que íon é esse?</li>
+      <li>No XeF<sub>4</sub>, por que não aparece o aviso de octeto incompleto, mesmo com o Xe fazendo só ligações simples?</li>
+      <li>Por que o hidrogênio não pode ser átomo central?</li>
+      <li>Troque uma ligação do BF<sub>3</sub> para dupla. O que muda nas cargas?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) +2: tirar um par tira 2 elétrons. O N fica com 6 elétrons e carga formal +2, e o motor avisa do octeto incompleto e da carga alta: uma espécie assim não existe na prática. Para chegar a um íon real, ponha um quarto H no lugar do par: é o NH<sub>4</sub><sup>+</sup>. (2) Porque o Xe tem 12 elétrons em volta (4 ligações e 2 pares): camada expandida, possível no 5º período. (3) Porque ele faz uma ligação só (fica com 2 elétrons). (4) O B fica com 8 elétrons e carga formal −1, e o F da dupla com +1: a carga total continua 0, mas aparece o aviso de que o flúor faz só ligação simples. Pôr carga positiva no átomo mais eletronegativo é pouco provável.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>2</span>Várias estruturas de Lewis, a mesma forma</h4>
+  <p>Para uma espécie com oxigênios ligados, o programa lista todas as combinações de ligações simples e duplas, recusa as que passam do octeto no 2º período e ordena pela <b>menor soma das cargas formais</b> (no empate, a carga negativa deve ficar no oxigênio, que é mais eletronegativo). Repare no número de pares isolados do central: ele é o mesmo em todas as linhas. A conta rápida <code>paresDoCentral</code> mostra por quê: os elétrons que sobram para o central não dependem das ligações escolhidas.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: todas as estruturas de Lewis de uma espécie, lado a lado ---
+document.body.style.cssText = "margin:0;padding:8px 10px;font:600 13px/1.45 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+const ctl = document.createElement("div"), saida = document.createElement("div");
+document.body.append(ctl, saida);
+
+const V = { C: 4, N: 5, O: 6, S: 6, H: 1 }, PER = { C: 2, N: 2, O: 2, S: 3 };
+const ESPECIES = {                 // átomo central, terminais e carga
+  "SO₂": ["S", ["O", "O"], 0], "SO₃": ["S", ["O", "O", "O"], 0], "O₃": ["O", ["O", "O"], 0],
+  "NO₃⁻": ["N", ["O", "O", "O"], -1], "CO₃²⁻": ["C", ["O", "O", "O"], -2], "CO₂": ["C", ["O", "O"], 0], "SO₃²⁻": ["S", ["O", "O", "O"], -2] };
+const fmt = q =&gt; q === 0 ? "0" : q &gt; 0 ? "+" + q : "−" + -q, sub = k =&gt; k &gt; 1 ? "₀₁₂₃₄₅₆₇₈₉"[k] : "";
+
+// a conta rápida: os pares isolados do central NÃO dependem das ligações escolhidas
+// E = (elétrons de valência − carga − 8 por terminal que não é H − 2 por H) / 2
+const paresDoCentral = (c, T, q) =&gt; (V[c] + T.reduce((s, t) =&gt; s + V[t], 0) - q - T.reduce((s, t) =&gt; s + (t === "H" ? 2 : 8), 0)) / 2;
+
+function estruturas(c, T, q) {
+  const E = paresDoCentral(c, T, q), lista = [];
+  const passo = (i, ords) =&gt; {                       // sem repetir a mesma estrutura em outra ordem
+    if (i === T.length) {
+      const soma = ords.reduce((a, b) =&gt; a + b, 0), eletrons = 2 * soma + 2 * E;
+      if (PER[c] === 2 &amp;&amp; eletrons &gt; 8) return;      // 2º período: no máximo o octeto
+      const fcC = V[c] - (2 * E + soma), fcT = ords.map(o =&gt; V.O - (8 - 2 * o + o));
+      lista.push({ ords, E, eletrons, fcC, fcT, total: Math.abs(fcC) + fcT.reduce((s, f) =&gt; s + Math.abs(f), 0), negNoCentral: fcC &lt; 0 });
+      return;
+    }
+    for (let o = ords.length ? ords[ords.length - 1] : 1; o &lt;= 2; o++) passo(i + 1, [...ords, o]);
+  };
+  passo(0, []);
+  // 1º critério: a menor soma de cargas formais; desempate: carga negativa no O (mais eletronegativo), não no central
+  return lista.sort((a, b) =&gt; a.total - b.total || a.negNoCentral - b.negNoCentral);
+}
+
+let esp = "SO₂";
+function mostrar() {
+  ctl.innerHTML = Object.keys(ESPECIES).map(k =&gt; `&lt;button data-k="${k}" ${k === esp ? 'style="background:#0b6b4f;color:#fff"' : ""}&gt;${k}&lt;/button&gt;`).join("");
+  const [c, T, q] = ESPECIES[esp], L = estruturas(c, T, q), melhor = L[0];
+  saida.innerHTML = `&lt;p style="margin:6px 0 2px"&gt;Pares isolados em ${c}: &lt;b&gt;${L[0].E}&lt;/b&gt; em todas · AXE: &lt;b&gt;AX${sub(T.length)}${L[0].E ? "E" + sub(L[0].E) : ""}&lt;/b&gt;&lt;/p&gt;
+  &lt;table style="border-collapse:collapse;background:#fff;width:100%" border="1" cellpadding="2"&gt;&lt;tr style="background:#e7efe9"&gt;&lt;th&gt;ligações&lt;/th&gt;&lt;th&gt;e⁻ em ${c}&lt;/th&gt;&lt;th&gt;cargas formais&lt;/th&gt;&lt;th&gt;Σ|cf|&lt;/th&gt;&lt;/tr&gt;
+  ${L.slice(0, 7).map(s =&gt; `&lt;tr ${s.total === melhor.total &amp;&amp; s.negNoCentral === melhor.negNoCentral ? 'style="background:#fff3c4"' : ""}&gt;&lt;td&gt;${s.ords.map(o =&gt; c + ["", "–", "=", "≡"][o] + "O").join(" ")}&lt;/td&gt;&lt;td&gt;${s.eletrons}&lt;/td&gt;
+    &lt;td&gt;${c} ${fmt(s.fcC)} · O ${s.fcT.map(fmt).join(", ")}&lt;/td&gt;&lt;td&gt;${s.total}&lt;/td&gt;&lt;/tr&gt;`).join("")}&lt;/table&gt;
+  &lt;p style="margin:4px 0 0;color:#5f6b7a"&gt;Em amarelo: a menor soma de cargas formais (desempate: carga negativa no O). Só simples e duplas. Todas as linhas dão a mesma forma.&lt;/p&gt;`;
+  ctl.querySelectorAll("[data-k]").forEach(b =&gt; b.onclick = () =&gt; { esp = b.dataset.k; mostrar(); });
+}
+mostrar();
+</pre></div>
+  <p><b>👀 O que observar:</b> no SO<sub>2</sub>, a estrutura com as duas S=O (camada expandida) tem soma 0 e fica em primeiro; a com octeto (S=O e S–O) tem soma 2. As duas dão AX<sub>2</sub>E, forma angular. No NO<sub>3</sub><sup>−</sup> e no CO<sub>3</sub><sup>2−</sup>, a melhor estrutura tem uma dupla e duas simples: como a dupla pode estar em qualquer um dos três O, há <b>ressonância</b>. O O<sub>3</sub> não pode ter as duas duplas: o oxigênio central é do 2º período.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Calcule à mão, com <code>paresDoCentral</code>, os pares isolados do S no SO<sub>3</sub><sup>2−</sup>.</li>
+      <li>Por que a escolha da estrutura de Lewis não muda o AXE?</li>
+      <li>O GeoMol mostra o SO<sub>2</sub> com octeto, mas a regra da menor carga formal escolhe a camada expandida. Quem está certo?</li>
+      <li>Por que, no NO<sub>3</sub><sup>−</sup>, as três ligações N–O têm o mesmo comprimento?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) (6 + 18 + 2 − 24) / 2 = 1 par: AX<sub>3</sub>E, piramidal trigonal. (2) Porque uma ligação dupla ou tripla conta uma região só, e o número de pares isolados do central não depende das ligações. (3) As duas são aceitas nos livros, e há discussão sobre qual descreve melhor a ligação. O GeoMol mostra o octeto para o SO<sub>2</sub> e o SO<sub>3</sub><sup>2−</sup>, e a camada expandida para o SO<sub>3</sub>, com uma nota que explica a escolha. Para a geometria, tanto faz: o AXE é o mesmo. (4) Por causa da ressonância: a molécula real é uma média das três estruturas, e cada ligação fica entre simples e dupla.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>3</span>Polar ou apolar: a regra da simetria</h4>
+  <p>A função <code>polaridade</code> é a de <code>js/quimica.js</code>. Ela soma as direções ideais das ligações e dos pares isolados. Para saber se a forma é simétrica, cada tipo de átomo recebe um <b>peso de teste</b> diferente (1,137; 1,274…) e cada par isolado, 0,731. Esses números não são o tamanho do dipolo: servem só para que átomos diferentes não se anulem por acaso. Se a soma é zero, a molécula é apolar; se não é, ela é polar, a não ser que todas as ligações sejam apolares e não haja pares isolados.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: a molécula é polar? A regra da simetria do GeoMol, passo a passo ---
+document.body.style.cssText = "margin:0;padding:8px 10px;font:600 13px/1.45 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+const ctl = document.createElement("div"), saida = document.createElement("div");
+document.body.append(ctl, saida);
+
+// moléculas do GeoMol: átomo central, átomos ligados, pares isolados (E) e o dipolo medido, em debye
+const MOLS = {"CO₂":{"c":"C","L":["O","O"],"E":0,"D":0,"fonte":"AJ"},"H₂O":{"c":"O","L":["H","H"],"E":2,"D":1.85,"fonte":"AJ"},"BF₃":{"c":"B","L":["F","F","F"],"E":0,"D":0,"fonte":"AJ"},"NH₃":{"c":"N","L":["H","H","H"],"E":1,"D":1.47,"fonte":"AJ"},"CH₄":{"c":"C","L":["H","H","H","H"],"E":0,"D":0,"fonte":"AJ"},"CHCl₃":{"c":"C","L":["H","Cl","Cl","Cl"],"E":0,"D":1.04,"fonte":"CRC"},"CH₂O":{"c":"C","L":["O","H","H"],"E":0,"D":2.33,"fonte":"CRC"},"SO₂":{"c":"S","L":["O","O"],"E":1,"D":1.63,"fonte":"CRC"},"O₃":{"c":"O","L":["O","O"],"E":1,"D":0.53,"fonte":"AJ"},"XeF₄":{"c":"Xe","L":["F","F","F","F"],"E":2,"D":0,"fonte":"CRC"},"SF₄":{"c":"S","L":["F","F","F","F"],"E":1,"D":0.63,"fonte":"CRC"},"ClF₃":{"c":"Cl","L":["F","F","F"],"E":2,"D":0.6,"fonte":"CRC"},"XeF₂":{"c":"Xe","L":["F","F"],"E":3,"D":0,"fonte":"CRC"},"PCl₅":{"c":"P","L":["Cl","Cl","Cl","Cl","Cl"],"E":0,"D":0,"fonte":"CRC"}};
+const EN = { H: 2.20, B: 2.04, C: 2.55, N: 3.04, O: 3.44, F: 3.98, P: 2.19, S: 2.58, Cl: 3.16, Xe: 2.60 };   // Pauling
+
+// === direções ideais (posicoesIdeais + indicesPares de js/vsepr.js) ===
+const c = Math.cos, s = Math.sin, R = Math.PI / 180;
+function posicoes(D) {
+  if (D === 2) return [[-1, 0, 0], [1, 0, 0]];
+  if (D === 3) return [0, 1, 2].map(k =&gt; [c((90 + 120 * k) * R), s((90 + 120 * k) * R), 0]);
+  if (D === 4) { const y = -1 / 3, r = Math.sqrt(8) / 3; return [[0, 1, 0], ...[0, 1, 2].map(k =&gt; [r * c((90 + 120 * k) * R), y, r * s((90 + 120 * k) * R)])]; }
+  if (D === 5) return [...[0, 1, 2].map(k =&gt; [c(120 * k * R), 0, s(120 * k * R)]), [0, 1, 0], [0, -1, 0]];
+  return [[0, 1, 0], [0, -1, 0], [1, 0, 0], [-1, 0, 0], [0, 0, 1], [0, 0, -1]];
+}
+function direcoes(n, E) {                       // os pares ocupam as primeiras posições (no octaedro com 3 ou 4 pares, o GeoMol tem casos especiais)
+  const P = posicoes(n + E), ip = [...Array(E).keys()];
+  return { lig: P.filter((_, i) =&gt; !ip.includes(i)), pares: ip.map(i =&gt; P[i]) };
+}
+
+// === polaridade(), como em js/quimica.js ===
+let PESOS_DIFERENTES = true;
+function polaridade(m) {
+  const { lig, pares } = direcoes(m.L.length, m.E), tipos = [...new Set(m.L)];
+  // cada tipo de átomo recebe um peso diferente só para TESTAR a simetria (não é o tamanho do dipolo)
+  const peso = el =&gt; PESOS_DIFERENTES ? 1 + 0.137 * (tipos.indexOf(el) + 1) : 1;
+  let soma = [0, 0, 0];
+  m.L.forEach((el, i) =&gt; soma = soma.map((x, k) =&gt; x + lig[i][k] * peso(el)));
+  pares.forEach(d =&gt; soma = soma.map((x, k) =&gt; x + d[k] * 0.731));
+  const tamanho = Math.hypot(...soma), simetrica = tamanho &lt; 1e-6;
+  const delta = m.L.map(el =&gt; Math.abs(EN[el] - EN[m.c]));
+  const todasApolares = delta.every(d =&gt; d &lt; 0.05);
+  return { tamanho, simetrica, delta, polar: simetrica ? false : !(todasApolares &amp;&amp; m.E === 0) };
+}
+
+let atual = "CHCl₃";
+function mostrar() {
+  ctl.innerHTML = Object.keys(MOLS).map(k =&gt; `&lt;button data-k="${k}" ${k === atual ? 'style="background:#0b6b4f;color:#fff"' : ""}&gt;${k}&lt;/button&gt;`).join("") +
+    `&lt;br&gt;&lt;label&gt;&lt;input type="checkbox" id="pd" ${PESOS_DIFERENTES ? "checked" : ""}&gt; pesos diferentes para átomos diferentes&lt;/label&gt;`;
+  const m = MOLS[atual], r = polaridade(m), tipos = [...new Set(m.L)];
+  saida.innerHTML = `&lt;p style="margin:6px 0 2px"&gt;${atual}: central ${m.c}, ${m.L.length} átomos ligados, ${m.E} par(es) isolado(s)&lt;/p&gt;
+    &lt;p style="margin:2px 0"&gt;Δχ das ligações: ${tipos.map(el =&gt; `${m.c}–${el} ${Math.abs(EN[el] - EN[m.c]).toFixed(2)}`).join(" · ")}&lt;/p&gt;
+    &lt;p style="margin:2px 0"&gt;Soma das direções: &lt;b&gt;${r.tamanho.toFixed(3)}&lt;/b&gt; → ${r.simetrica ? "se anula (simétrica)" : "não se anula"}&lt;/p&gt;
+    &lt;p style="margin:4px 0;font-size:16px"&gt;Previsão: &lt;b style="color:${r.polar ? "#c2312b" : "#0b6b4f"}"&gt;${r.polar ? "polar" : "apolar"}&lt;/b&gt;&lt;/p&gt;
+    &lt;p style="margin:0;color:#5f6b7a"&gt;Medido: ${m.D === null ? "—" : m.D + " D"} ${m.fonte ? "(" + m.fonte + ")" : ""}&lt;/p&gt;`;
+  ctl.querySelectorAll("[data-k]").forEach(b =&gt; b.onclick = () =&gt; { atual = b.dataset.k; mostrar(); });
+  document.getElementById("pd").onclick = e =&gt; { PESOS_DIFERENTES = e.target.checked; mostrar(); };
+}
+mostrar();
+</pre></div>
+  <p><b>👀 O que observar:</b> o CHCl<sub>3</sub> é polar (1,04 D) porque um H tomou o lugar de um Cl. Desmarque "pesos diferentes": a regra passa a dizer que ele é apolar, como se H e Cl fossem iguais. O mesmo acontece com o CH<sub>2</sub>O. O O<sub>3</sub> só tem ligações O–O, com Δχ = 0, e mesmo assim é polar: a forma angular e o par isolado não se anulam. XeF<sub>4</sub>, XeF<sub>2</sub> e PCl<sub>5</sub> têm ligações polares, mas são apolares.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Por que os pesos de teste são números "quebrados", como 0,137 e 0,731?</li>
+      <li>A regra prevê que NH<sub>3</sub> e SF<sub>4</sub> são polares. Ela diz qual dos dois tem o maior dipolo?</li>
+      <li>Por que, nos íons (NO<sub>3</sub><sup>−</sup>, SO<sub>3</sub><sup>2−</sup>), o GeoMol diz que a classificação polar/apolar não se aplica?</li>
+      <li>Pela regra, o O<sub>3</sub> é polar. Por que isso surpreende os estudantes?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Para que uma soma de direções diferentes não dê zero por coincidência. Com pesos "redondos", dois tipos de átomos poderiam se compensar e a regra erraria. (2) Não: ela diz só se é polar. O tamanho (1,47 D e 0,63 D) vem das medidas, mostradas com a fonte. (3) Porque um íon tem carga total; o dipolo de uma espécie com carga depende de onde se põe a origem, e a pergunta "é polar?" deixa de ter a mesma resposta simples. (4) Porque é feito de um só elemento, e costuma-se dizer que "molécula de um só elemento é apolar". No O<sub>3</sub>, o átomo central tem um ambiente diferente dos terminais.</p>
+  </details>
+</div>
+<div class="pf-ideia"><b>💡 Contas que se conferem.</b> O GeoMol não confia só nas tabelas: o script de testes refaz, para cada molécula dos dados, a carga com as regras do construtor e a polaridade com a regra da simetria, e compara com o que está nos dados e com os dipolos medidos. Se uma conta e um dado discordam, o teste falha antes de publicar.</div>
+
+<h3 id="e2-plataforma">4. Onde isso está no GeoMol</h3>
+<table class="pf-tab"><thead><tr><th>No código</th><th>Papel (comparação)</th><th>O que você viu aqui que está lá</th></tr></thead><tbody>
+  <tr><td><code>js/quimica.js</code></td><td>O contador de elétrons</td><td>Os 20 elementos do construtor, com valência, eletronegatividade, período e raio; <code>paresTerminal</code>, <code>cargaFormal</code>, <code>analisar</code> com os avisos (octeto, camada expandida, exceções, cargas altas, H e F só com simples), <code>polaridade</code> e o tipo de ligação pelo Δχ (Passos 1 e 3).</td></tr>
+  <tr><td><code>js/lewis.js</code></td><td>O desenhista</td><td>Desenha a estrutura de Lewis em SVG, com as ligações, os pares, o elétron sozinho, as cargas formais e o colchete dos íons.</td></tr>
+  <tr><td><code>scripts/moleculas-spec.mjs</code></td><td>A receita de cada molécula</td><td>A estrutura escolhida (octeto ou camada expandida), a ressonância e as notas que explicam a escolha (Passo 2).</td></tr>
+  <tr><td><code>js/lab.js</code></td><td>A vitrine</td><td>No laboratório: a estrutura de Lewis, a polaridade com o dipolo medido e a fonte, a dica "ligação polar não significa molécula polar" e as setas de polaridade no 3D.</td></tr>
+  <tr><td><code>scripts/testar.mjs</code></td><td>A banca examinadora</td><td>Confere a polaridade de cada molécula neutra, que apolar significa 0 D e que o construtor calcula a carga certa de cada espécie.</td></tr>
+</tbody></table>
+<p>Para comparar com o seu: <a href="index.html#/laboratorio/so2" target="_blank" rel="noopener">Laboratório: SO₂ ↗</a> · <a href="index.html#/laboratorio/chcl3" target="_blank" rel="noopener">Laboratório: CHCl₃ ↗</a> · <a href="index.html#/construtor" target="_blank" rel="noopener">Construtor ↗</a></p>
+
+<h3 id="e2-erros">5. Deu errado? Os tropeços mais comuns</h3>
+<table class="pf-tab"><thead><tr><th>O que aparece</th><th>Causa provável</th><th>Como resolver</th></tr></thead><tbody>
+  <tr><td>A carga da espécie não bate</td><td>Pares isolados esquecidos nos átomos terminais.</td><td>Cada terminal (menos o H) completa o octeto: O com simples tem 3 pares; com dupla, 2.</td></tr>
+  <tr><td>"Está no 2º período: não expande"</td><td>C, N, O ou F com mais de 8 elétrons.</td><td>Use menos ligações múltiplas no átomo central.</td></tr>
+  <tr><td>"Octeto incompleto"</td><td>Faltou um par isolado ou uma ligação múltipla.</td><td>Confira a contagem total de elétrons de valência.</td></tr>
+  <tr><td>Carga formal ±2 no central</td><td>Estrutura possível, mas pouco provável.</td><td>Procure a de menor soma de cargas formais.</td></tr>
+  <tr><td>"Tem ligações polares, então é polar"</td><td>A forma foi esquecida.</td><td>Some as setas: na forma simétrica, elas se anulam.</td></tr>
+  <tr><td>"É de um só elemento, então é apolar"</td><td>Vale para moléculas diatômicas, não para O<sub>3</sub>.</td><td>Olhe a forma e os pares isolados do átomo central.</td></tr>
+</tbody></table>
+
+<h3 id="e2-teste">6. Teste rápido</h3>
+<div class="pf-quiz"><p class="pf-q">1. Como se calcula a carga formal de um átomo?</p>
+  <ol class="pf-ops"><li>Número atômico menos o número de ligações.</li><li data-certa>Elétrons de valência menos (elétrons dos pares isolados + número de ligações).</li><li>Número de pares isolados vezes 2.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>A soma das cargas formais dá a carga da espécie.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">2. Duas estruturas de Lewis do SO<sub>2</sub> (octeto e camada expandida) levam a formas diferentes?</p>
+  <ol class="pf-ops"><li>Sim: uma é linear e a outra angular.</li><li data-certa>Não: as duas dão AX<sub>2</sub>E, forma angular.</li><li>Depende da carga formal.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>Ligação dupla conta uma região, e os pares isolados do central são os mesmos.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">3. Por que o CO<sub>2</sub> é apolar se as ligações C=O são polares?</p>
+  <ol class="pf-ops"><li>Porque o carbono não é eletronegativo.</li><li data-certa>Porque a forma linear faz as duas setas se anularem.</li><li>Porque tem ligações duplas.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>Ligação polar não quer dizer molécula polar.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">4. O CHCl<sub>3</sub> tem a mesma forma do CCl<sub>4</sub> (tetraédrica). Por que ele é polar?</p>
+  <ol class="pf-ops"><li data-certa>Porque o H e os Cl puxam os elétrons de modo diferente, e as setas não se anulam.</li><li>Porque tem um par isolado.</li><li>Porque é maior.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>É por isso que o GeoMol testa a simetria com um peso diferente para cada tipo de átomo.</p></details></div>
+
+<h3 id="e2-check">7. Eu consigo…</h3>
+<p>Marque o que você já domina. Fica salvo neste aparelho e aparece na barrinha do mapa.</p>
+<ul class="pf-check" data-id="geo-e2">
+  <li>Calcular a carga formal de cada átomo de uma estrutura de Lewis.</li>
+  <li>Explicar o octeto, a camada expandida e as exceções (Be, B, Al).</li>
+  <li>Escolher a estrutura de menor soma de cargas formais.</li>
+  <li>Explicar por que todas as estruturas de Lewis dão o mesmo AXE.</li>
+  <li>Explicar a ressonância no NO<sub>3</sub><sup>−</sup> e no CO<sub>3</sub><sup>2−</sup>.</li>
+  <li>Prever se uma molécula é polar pela forma e pelo Δχ.</li>
+  <li>Conduzir com uma turma a oficina "Contabilidade e arquitetura" (item 8).</li>
+</ul>
+
+<h3 id="e2-formacao">8. Leve para a sua formação</h3>
+<p><b>Oficina "Contabilidade e arquitetura"</b>, para professores da educação básica e licenciandos. Não exige saber programar.</p>
+<table class="pf-tab"><thead><tr><th>Tempo</th><th>Momento</th><th>O que os cursistas fazem</th></tr></thead><tbody>
+  <tr><td>0–15 min</td><td>O filete de água</td><td>Aproximam uma régua eletrizada (atritada no cabelo ou num pano) de um filete fino de água da torneira: o filete se desvia. Repetem com óleo de cozinha, se houver. Por que um desvia e o outro não?</td></tr>
+  <tr><td>15–40 min</td><td>A contabilidade</td><td>Em duplas, desenham à mão as estruturas de Lewis de SO<sub>2</sub>, NO<sub>3</sub><sup>−</sup> e BF<sub>3</sub>, calculam as cargas formais e conferem no Passo 1.</td></tr>
+  <tr><td>40–60 min</td><td>Muitas estruturas</td><td>Rodam o Passo 2 e discutem: "se há várias estruturas, qual o livro escolhe? E a forma muda?".</td></tr>
+  <tr><td>60–85 min</td><td>A arquitetura</td><td>Desenham as setas de polaridade com duas cores (ligação e soma), preveem polar ou apolar e conferem no Passo 3 e no <a href="index.html#/laboratorio/h2o" target="_blank" rel="noopener">laboratório</a>, com o dipolo medido.</td></tr>
+  <tr><td>85–110 min</td><td>Planejar</td><td>Em grupos, planejam uma aula de 50 minutos que liga a polaridade a algo do dia a dia (água e óleo, sabão, micro-ondas), com uma previsão antes de cada conferência.</td></tr>
+  <tr><td>110–120 min</td><td>Fechamento</td><td>Teste rápido e "Eu consigo…", e a reflexão: <i>"Que ideia sobre polaridade meus estudantes trazem que precisa ser revista?"</i></td></tr>
+</tbody></table>
+<div class="pf-2">
+  <div class="pf-box"><b>🧑‍🏫 Dicas de mediação</b><ul>
+    <li>Peça sempre a previsão antes de abrir o laboratório.</li>
+    <li>Use o O<sub>3</sub> e o CHCl<sub>3</sub> como casos que desafiam regras decoradas.</li>
+    <li>Deixe claro que octeto e camada expandida são duas convenções aceitas para o SO<sub>2</sub> e o SO<sub>3</sub>.</li>
+    <li>Separe "se é polar" (regra) de "quanto é polar" (medida, em debye).</li></ul></div>
+  <div class="pf-box"><b>♿ Para incluir todo mundo</b><ul>
+    <li>As setas de duas cores também têm formas diferentes (cheia e tracejada) no papel, para quem não distingue cores.</li>
+    <li>O laboratório tem o botão 🔊 Ouvir descrição, que lê também a polaridade.</li>
+    <li>O filete de água é uma experiência para ver e também para ouvir descrita pelos colegas.</li>
+    <li>Estruturas de Lewis podem ser montadas com botões ou grãos colados, para leitura pelo tato.</li></ul></div>
+</div>
+<div class="pf-box" style="margin-top:10px"><b>📊 Como avaliar</b><p>Produto: a aula planejada pede uma previsão de polaridade e a confere com a forma e com a medida? Processo: os cursistas calcularam as cargas formais e explicaram por que o AXE não muda? Reflexão: cada um escreve uma frase decorada ("é de um elemento só, então é apolar") e a corrige.</p></div>
+<div class="pf-alerta"><b>Segurança:</b> no filete de água, mantenha longe de tomadas e aparelhos ligados e seque a bancada ao final. Não use solventes inflamáveis para comparar com a água.</div>
+<div class="pf-fala">Quando o estudante entende que a forma decide a polaridade, a geometria molecular deixa de ser um nome para decorar: passa a explicar por que a água e o óleo não se misturam.</div>
+
+<h3 id="e2-glossario">9. Glossário da etapa</h3>
+<dl class="pf-glos">
+  <dt>Estrutura de Lewis</dt><dd>Desenho dos átomos com as ligações e os pares de elétrons de valência.</dd>
+  <dt>Carga formal</dt><dd>Elétrons de valência menos (elétrons dos pares isolados + ligações) de um átomo na estrutura.</dd>
+  <dt>Octeto</dt><dd>Oito elétrons em volta de um átomo; o máximo no 2º período.</dd>
+  <dt>Camada expandida</dt><dd>Mais de 8 elétrons em volta do átomo central, possível do 3º período em diante.</dd>
+  <dt>Ressonância</dt><dd>Quando há várias estruturas de Lewis equivalentes; a espécie real é uma média delas.</dd>
+  <dt>Eletronegatividade (χ)</dt><dd>Tendência de um átomo atrair os elétrons de uma ligação (escala de Pauling).</dd>
+  <dt>Δχ</dt><dd>Diferença de eletronegatividade entre os dois átomos de uma ligação: abaixo de 0,4, pouco polar; até 1,7, polar; acima, forte caráter iônico.</dd>
+  <dt>Momento de dipolo (μ)</dt><dd>Medida da polaridade de uma molécula, em debye (D).</dd>
+  <dt>Peso de teste</dt><dd>Número usado só para verificar se a soma das direções se anula; não é o tamanho do dipolo.</dd>
+</dl>
+<p style="color:var(--pf-mut);font-weight:700;margin-top:14px">Próxima etapa (em breve): <b>🎨 O visor 3D e a impressão 3D</b>. Como o GeoMol desenha as moléculas, os pares isolados e os ângulos medidos, e como exporta arquivos para RA (GLB, USDZ) e para impressão 3D (STL).</p>
