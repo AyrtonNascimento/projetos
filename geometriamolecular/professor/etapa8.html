@@ -1,0 +1,319 @@
+<!-- GeoMol Quest · Caderno do Professor · Etapa 8. Aberto pela aba "🎓 Professor" do editar.html (professor-aba.js). -->
+<h2>👩‍🏫 Etapa 8 · Salas ao vivo, publicar e formar</h2>
+<p style="font-weight:700;color:var(--pf-mut)">Como funciona uma sala ao vivo do GeoMol (o professor conduz, o servidor decide), como os pontos de cada estudante e de cada equipe são calculados, e o que conferir antes de publicar uma mudança. A etapa fecha o caderno com uma formação completa.</p>
+<nav class="pf-sum" aria-label="Partes desta etapa"></nav>
+
+<h3 id="e8-abertura">1. Para começar</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>🎯 Ao final você vai saber</b><ul>
+    <li>conduzir uma <b>sala ao vivo</b>: criar, iniciar, pausar, revelar, avançar e encerrar;</li>
+    <li>explicar por que o <b>servidor</b> decide o tempo, o gabarito e os pontos;</li>
+    <li>calcular os pontos de um estudante e de uma <b>equipe</b>;</li>
+    <li>dizer o que conferir <b>antes de publicar</b> uma mudança no GeoMol.</li></ul></div>
+  <div class="pf-box"><b>⏱️ Tempo</b><p>Uns <b>50 minutos</b> para estudar sozinho.</p><p>Na formação, use o roteiro de <b>2 horas</b> do item 8.</p></div>
+  <div class="pf-box"><b>🧰 Você vai precisar</b><ul>
+    <li>ter feito as Etapas 5 e 6 (a Arena e o painel);</li>
+    <li>uma conta de professor e a página <a href="index.html#/salas" target="_blank" rel="noopener">Salas ao vivo</a>;</li>
+    <li>para a oficina: um projetor e 3 ou mais celulares com contas de teste.</li></ul></div>
+</div>
+
+<h3 id="e8-ideia">2. A ideia central: o professor conduz, o servidor decide</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>🎛️ O host conduz</b><p>O professor cria a sala (quiz ou construção, individual, em equipes ou colaborativa), mostra o <b>código de 6 caracteres</b> e o QR Code e controla o ritmo: iniciar, pausar, revelar, próxima e encerrar. O código não usa 0, O, 1, I nem L, para não confundir na lousa.</p></div>
+  <div class="pf-box"><b>🖥️ O servidor decide</b><p>Cada celular pergunta a cada <b>1,5 s</b> "mudou?", mandando a versão que tem; se nada mudou, a resposta é curtinha. Antes de "revelar", o celular não recebe a resposta certa nem a explicação. O servidor confere o tempo, aceita <b>uma resposta por item</b> e calcula os pontos.</p></div>
+  <div class="pf-box"><b>🚪 Ninguém fica preso</b><p>O estudante pode <b>sair a qualquer momento</b> e voltar para a mesma equipe; o que respondeu até sair vai para o histórico dele. Para os colegas, ele aparece como "Participante N", a menos que escolha mostrar o nome. O professor sempre vê os nomes.</p></div>
+</div>
+<figure class="pf-fig">
+  <svg viewBox="0 0 760 250" role="img" aria-label="Os estados de uma sala ao vivo: espera (lobby), pergunta aberta, resposta revelada e fim. Iniciar leva da espera à pergunta. Revelar leva à resposta. Próxima volta para a pergunta seguinte, ou para o fim no último item. Pausar congela a pergunta ou a resposta. Encerrar leva ao fim de qualquer estado.">
+    <text x="20" y="24" font-size="14" font-weight="900" fill="#14213D">Os estados de uma sala ao vivo</text>
+    <defs><marker id="e8s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#5f6b7a"/></marker></defs>
+    <g font-size="12" font-weight="800" text-anchor="middle">
+      <rect x="20" y="100" width="130" height="54" rx="10" fill="#fff8e6" stroke="#b7791f" stroke-width="2"/><text x="85" y="123" fill="#14213D">⏳ espera</text><text x="85" y="141" font-size="11" fill="#5f6b7a">lobby</text>
+      <line x1="152" y1="127" x2="218" y2="127" stroke="#5f6b7a" stroke-width="2.5" marker-end="url(#e8s)"/><text x="185" y="118" font-size="11" fill="#5f6b7a">iniciar</text>
+      <rect x="220" y="100" width="150" height="54" rx="10" fill="#e8f3ee" stroke="#0b6b4f" stroke-width="2"/><text x="295" y="123" fill="#14213D">❓ pergunta</text><text x="295" y="141" font-size="11" fill="#5f6b7a">sem gabarito no celular</text>
+      <line x1="372" y1="118" x2="438" y2="118" stroke="#5f6b7a" stroke-width="2.5" marker-end="url(#e8s)"/><text x="405" y="109" font-size="11" fill="#5f6b7a">revelar</text>
+      <rect x="440" y="100" width="150" height="54" rx="10" fill="#f1ecfb" stroke="#6b46c1" stroke-width="2"/><text x="515" y="123" fill="#14213D">💡 resposta</text><text x="515" y="141" font-size="11" fill="#5f6b7a">placar das equipes</text>
+      <path d="M515 156 C 515 205, 295 205, 295 158" fill="none" stroke="#5f6b7a" stroke-width="2.5" marker-end="url(#e8s)"/><text x="405" y="214" font-size="11" fill="#5f6b7a">próxima</text>
+      <g class="sobe"><line x1="592" y1="127" x2="636" y2="127" stroke="#5f6b7a" stroke-width="2.5" marker-end="url(#e8s)"/>
+      <rect x="638" y="100" width="104" height="54" rx="10" fill="#fff" stroke="#14213D" stroke-width="2"/><text x="690" y="123" fill="#14213D">🏁 fim</text><text x="690" y="141" font-size="11" fill="#5f6b7a">grava histórico</text></g>
+      <text x="405" y="66" font-size="11" fill="#5f6b7a">⏸️ pausar congela o relógio · ⏹️ encerrar vai ao fim de qualquer estado</text>
+    </g>
+  </svg>
+  <figcaption>Figura 1. A pergunta que estava aberta quando o professor encerra não conta: só os itens já revelados vão para o histórico.</figcaption>
+</figure>
+<div class="pf-fala">Numa sala ao vivo, o celular do estudante é só uma janela. Quem sabe a resposta certa, quanto tempo passou e quantos pontos cada um fez é o servidor. Assim, ninguém "adianta" o gabarito, e a correção é a mesma para todos.</div>
+
+<h3 id="e8-mao">3. Mão na massa</h3>
+<p>Como nas etapas anteriores: <b>leia</b>, <b>▶ Rodar</b>, <b>mude algo</b> e rode de novo.</p>
+
+<div class="pf-passo">
+  <h4><span>1</span>A sala é uma máquina de estados</h4>
+  <p>As ações do host são as de <code>api/geomol-sala.php</code>, com as mesmas mensagens de recusa. Toda mudança sobe a <b>versão</b> da sala. O botão "🔄 consultar" faz o que o celular do aluno faz a cada 1,5 s: manda a versão que tem e recebe dados só se ela mudou. Tente as ações fora de ordem.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: a sala ao vivo é uma máquina de estados, e quem manda é o servidor ---
+document.body.style.cssText = "margin:0;padding:6px 8px;font:600 12px/1.35 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+const ctl = document.createElement("div"), saida = document.createElement("div");
+document.body.append(ctl, saida);
+
+// === o estado da sala (tabela geomol_salas) ===
+let s, relogio, log, vAluno;
+function nova() {
+  s = { estado: "lobby", pos: -1, itens: 5, pausada: false, pausaMs: 0, inicioQ: 0, versao: 1, participantes: 0 };
+  relogio = 0; log = []; vAluno = 0;
+}
+nova();
+const salvar = mud =&gt; { Object.assign(s, mud); s.versao++; };      // gsSalvar: toda mudança sobe a versão
+const erro = msg =&gt; { throw new Error(msg); };
+// === as ações do host (api/geomol-sala.php), com as mesmas mensagens de recusa ===
+const ACOES = {
+  entrar: () =&gt; { if (s.estado === "fim") erro("Esta atividade já terminou."); salvar({ participantes: s.participantes + 1 }); },
+  iniciar: () =&gt; { if (s.estado !== "lobby") erro("A atividade já começou."); if (!s.participantes) erro("Espere pelo menos um estudante entrar.");
+    salvar({ estado: "pergunta", pos: 0, inicioQ: relogio }); },
+  pausar: () =&gt; { if (!["pergunta", "revelada"].includes(s.estado) || s.pausada) erro("Não há atividade em andamento para pausar."); salvar({ pausada: true, pausaMs: relogio }); },
+  retomar: () =&gt; { if (!s.pausada) erro("A atividade não está pausada.");
+    salvar({ pausada: false, inicioQ: s.inicioQ + (relogio - s.pausaMs) }); },          // o tempo parado não conta
+  revelar: () =&gt; { if (s.estado !== "pergunta") erro("Não há item aberto."); salvar({ estado: "revelada", pausada: false }); },
+  proxima: () =&gt; { if (s.estado !== "revelada") erro("Mostre a resposta antes de avançar.");
+    if (s.pos + 1 &gt;= s.itens) return encerrar(); salvar({ estado: "pergunta", pos: s.pos + 1, inicioQ: relogio, pausada: false }); },
+  encerrar: () =&gt; { if (s.estado !== "fim") encerrar(); }
+};
+// gsJogados: a pergunta ainda aberta não conta; o resto vai para o histórico de cada estudante
+const jogados = () =&gt; s.estado === "lobby" || s.pos &lt; 0 ? 0 : s.estado === "pergunta" ? s.pos : Math.min(s.itens, s.pos + 1);
+function encerrar() { const j = jogados(); salvar({ estado: "fim", pausada: false, itens: j, pos: j - 1 }); log.unshift(`🏁 fim: &lt;b&gt;${j}&lt;/b&gt; item(ns) gravado(s) no histórico`); }
+
+function mostrar() {
+  const decorrido = s.estado === "pergunta" ? (s.pausada ? s.pausaMs : relogio) - s.inicioQ : null;
+  ctl.innerHTML = `&lt;div style="display:flex;flex-wrap:wrap;gap:3px"&gt;${["entrar", ...Object.keys(ACOES).slice(1)].map(a =&gt; `&lt;button data-a="${a}"&gt;${a === "entrar" ? "🙋 estudante entra" : a}&lt;/button&gt;`).join("")}
+    &lt;button data-t&gt;⏱️ +10 s&lt;/button&gt; &lt;button data-p&gt;🔄 consultar (aluno)&lt;/button&gt; &lt;button data-n&gt;↺ nova sala&lt;/button&gt;&lt;/div&gt;`;
+  saida.innerHTML = `&lt;p style="margin:5px 0 2px"&gt;estado: &lt;b style="color:#0b6b4f"&gt;${s.estado}${s.pausada ? " (pausada)" : ""}&lt;/b&gt; · item &lt;b&gt;${s.pos + 1}&lt;/b&gt; de ${s.itens} · participantes ${s.participantes} · versão &lt;b&gt;${s.versao}&lt;/b&gt;&lt;/p&gt;
+    &lt;p style="margin:2px 0"&gt;relógio ${relogio} s${decorrido !== null ? ` · tempo da pergunta: &lt;b&gt;${decorrido} s&lt;/b&gt;` : ""} · o aluno tem a versão ${vAluno}&lt;/p&gt;
+    &lt;ul style="margin:3px 0 0;padding-left:16px"&gt;${log.slice(0, 5).map(l =&gt; `&lt;li&gt;${l}&lt;/li&gt;`).join("")}&lt;/ul&gt;`;
+  document.querySelectorAll("[data-a]").forEach(b =&gt; b.onclick = () =&gt; {
+    try { ACOES[b.dataset.a](); log.unshift(`✅ ${b.dataset.a}`); } catch (e) { log.unshift(`&lt;span style="color:#c2312b"&gt;🚫 ${b.dataset.a}: "${e.message}"&lt;/span&gt;`); }
+    mostrar(); });
+  document.querySelector("[data-t]").onclick = () =&gt; { relogio += 10; mostrar(); };
+  // a cada 1,5 s o celular pergunta "mudou?" mandando a versão que tem; se for igual, a resposta é curtinha
+  document.querySelector("[data-p]").onclick = () =&gt; { log.unshift(vAluno === s.versao ? "📭 consulta: { mudou: false }" : `📬 consulta: estado novo (versão ${s.versao})`); vAluno = s.versao; mostrar(); };
+  document.querySelector("[data-n]").onclick = () =&gt; { nova(); mostrar(); };
+}
+mostrar();
+</pre></div>
+  <p><b>👀 O que observar:</b> "iniciar" sem ninguém na sala é recusado com "Espere pelo menos um estudante entrar.", e "próxima" antes de "revelar", com "Mostre a resposta antes de avançar.". Pausar e depois tocar "+10 s" não muda o tempo da pergunta. Consultar duas vezes seguidas dá <code>{ mudou: false }</code> na segunda. Encerrar com uma pergunta aberta grava só os itens já revelados.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Por que "próxima" exige "revelar" antes?</li>
+      <li>Inicie, toque "+10 s", pause, toque "+10 s" duas vezes e retome. Quanto tempo a pergunta marca?</li>
+      <li>Para que serve a versão, se o celular poderia baixar tudo a cada 1,5 s?</li>
+      <li>Na terceira pergunta (ainda aberta), o professor encerra. Quantos itens vão para o histórico?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Para que todos vejam a resposta e a explicação antes de seguir; é o momento de discutir. Também é ao revelar que o placar das equipes é calculado. (2) 10 s: os 20 s de pausa não contam, porque o início da pergunta "anda" junto. (3) Para economizar: com 40 celulares, a maioria das consultas volta vazia, e a rede da escola aguenta. (4) 2: a pergunta aberta não conta, e as respostas dela são apagadas.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>2</span>Os pontos do estudante e da equipe</h4>
+  <p>A função <code>responder</code> é a do servidor. Ela confere o tempo, com 3 s de folga para a rede e o fator 1,5 para quem tem "mais tempo" na conta, e dá 10 pontos por acerto, mais um bônus de até 5. A função <code>placar</code> é a do "revelar": cada equipe ganha <b>10 × a fração dos seus membros que acertou</b>, e quem não responde conta como erro. Mude as respostas, os tempos e o ⏳.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: os pontos de cada estudante e de cada equipe num item ---
+document.body.style.cssText = "margin:0;padding:6px 8px;font:600 12px/1.35 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+const ctl = document.createElement("div"), saida = document.createElement("div");
+document.body.append(ctl, saida);
+
+const PONTOS = 10, FATOR_TEMPO_EXTRA = 1.5;                       // api/geomol-sala.php e api/_base.php
+let tempoQ = 30;
+// cada estudante: equipe, resposta (certa, errada ou sem resposta), segundos e se a conta dele tem "mais tempo"
+const turma = [
+  { n: "Ana", eq: 0, r: "certa", s: 8, mais: false }, { n: "Bia", eq: 0, r: "certa", s: 20, mais: false },
+  { n: "Caio", eq: 1, r: "certa", s: 12, mais: false }, { n: "Davi", eq: 1, r: "errada", s: 15, mais: false },
+  { n: "Eva", eq: 1, r: "sem", s: 0, mais: false }, { n: "Fábio", eq: 1, r: "certa", s: 40, mais: true },
+];
+// === responder: o servidor confere o tempo (com 3 s de folga para a rede) e calcula os pontos ===
+function responder(a) {
+  if (a.r === "sem") return { ok: false, pts: 0, msg: "não respondeu" };
+  const fator = a.mais ? FATOR_TEMPO_EXTRA : 1;
+  if (tempoQ &gt; 0 &amp;&amp; a.s &gt; tempoQ * fator + 3) return { ok: false, pts: 0, msg: '"O tempo deste item acabou."' };
+  const acertou = a.r === "certa";
+  const bonus = acertou &amp;&amp; tempoQ &gt; 0 ? Math.round(5 * Math.max(0, 1 - a.s / (tempoQ * fator))) : 0;
+  return { ok: acertou, pts: acertou ? PONTOS + bonus : 0, msg: acertou ? `10 + ${bonus} de bônus` : "errou" };
+}
+// === revelar: a equipe ganha 10 × a fração dos seus membros que acertou (quem não responde conta como erro) ===
+function placar() {
+  const eq = [0, 1].map(e =&gt; { const m = turma.filter(a =&gt; a.eq === e), ac = m.filter(a =&gt; responder(a).ok).length;
+    return { m: m.length, ac, pts: m.length ? Math.round(PONTOS * ac / m.length) : 0 }; });
+  return eq;
+}
+function mostrar() {
+  const sel = (i, k, ops) =&gt; `&lt;select data-i="${i}" data-k="${k}"&gt;${ops.map(([v, t]) =&gt; `&lt;option value="${v}" ${String(turma[i][k]) === String(v) ? "selected" : ""}&gt;${t}&lt;/option&gt;`).join("")}&lt;/select&gt;`;
+  ctl.innerHTML = `&lt;div&gt;tempo por item: &lt;select data-q&gt;${[0, 30, 60].map(v =&gt; `&lt;option value="${v}" ${v === tempoQ ? "selected" : ""}&gt;${v ? v + " s" : "sem tempo"}&lt;/option&gt;`).join("")}&lt;/select&gt;&lt;/div&gt;
+    &lt;table style="border-collapse:collapse;margin-top:3px;font-size:11.5px"&gt;${turma.map((a, i) =&gt; { const r = responder(a);
+      return `&lt;tr&gt;&lt;td&gt;${a.eq ? "🟣" : "🟢"} ${a.n}&lt;/td&gt;&lt;td&gt;${sel(i, "r", [["certa", "certa"], ["errada", "errada"], ["sem", "—"]])}&lt;/td&gt;&lt;td&gt;${sel(i, "s", [[0, "0 s"], [8, "8 s"], [12, "12 s"], [20, "20 s"], [32, "32 s"], [40, "40 s"]])}&lt;/td&gt;
+        &lt;td&gt;&lt;label&gt;&lt;input type="checkbox" data-m="${i}" ${a.mais ? "checked" : ""}&gt;⏳&lt;/label&gt;&lt;/td&gt;&lt;td style="padding-left:4px"&gt;&lt;b&gt;${r.pts}&lt;/b&gt; &lt;small style="color:#667"&gt;${r.msg}&lt;/small&gt;&lt;/td&gt;&lt;/tr&gt;`; }).join("")}&lt;/table&gt;`;
+  const P = placar();
+  saida.innerHTML = `&lt;p style="margin:5px 0 0"&gt;🟢 Equipe A: ${P[0].ac} de ${P[0].m} acertaram → &lt;b&gt;+${P[0].pts}&lt;/b&gt; &amp;nbsp; 🟣 Equipe B: ${P[1].ac} de ${P[1].m} → &lt;b&gt;+${P[1].pts}&lt;/b&gt;&lt;/p&gt;
+    &lt;p style="margin:2px 0;color:#667"&gt;Se fosse a soma dos acertos: A ${P[0].ac} × B ${P[1].ac} — a equipe maior levaria vantagem.&lt;/p&gt;`;
+  document.querySelector("[data-q]").onchange = e =&gt; { tempoQ = +e.target.value; mostrar(); };
+  document.querySelectorAll("select[data-i]").forEach(x =&gt; x.onchange = () =&gt; { const a = turma[+x.dataset.i]; a[x.dataset.k] = x.dataset.k === "s" ? +x.value : x.value; mostrar(); });
+  document.querySelectorAll("[data-m]").forEach(c =&gt; c.onchange = () =&gt; { turma[+c.dataset.m].mais = c.checked; mostrar(); });
+}
+mostrar();
+</pre></div>
+  <p><b>👀 O que observar:</b> a Equipe A tem 2 de 2 acertos e ganha 10; a B tem 2 de 4 e ganha 5, embora as duas tenham 2 acertos. Tire o ⏳ do Fábio: aos 40 s, com 30 s de limite, a resposta é recusada ("O tempo deste item acabou."), e a Equipe B cai para 3. Com "sem tempo", ninguém ganha bônus e ninguém é recusado.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Por que a equipe ganha pela fração, e não pela soma dos acertos?</li>
+      <li>Por que a Eva, que não respondeu, conta contra a Equipe B?</li>
+      <li>Por que o servidor dá 3 s de folga?</li>
+      <li>De onde o servidor tira que o Fábio tem "mais tempo"?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Para que equipes de tamanhos diferentes disputem de igual para igual. (2) Para valer a pena todos participarem: na equipe, cada um conta. Quem sai da sala deixa de contar. (3) A resposta leva um tempo para chegar pela rede; sem a folga, quem respondeu no último segundo perderia. (4) Dos ajustes de acessibilidade da conta dele: a escolha é feita uma vez e vale em todas as salas, sem o estudante precisar pedir na frente da turma.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>3</span>Antes de publicar: os testes</h4>
+  <p>O GeoMol tem 3.022 verificações automáticas em <code>scripts/testar.mjs</code>. Aqui estão 4 testes do mesmo tipo, com o mesmo jeito de escrever (<code>t(nome, condição)</code>), rodando sobre 8 moléculas reais. Os dois primeiros (a AXE de acordo com o livro e a geometria eletrônica diferente da molecular quando há pares isolados) existem de verdade lá. "Estrague" um dado e veja o que acontece.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: antes de publicar, os testes conferem os dados ---
+document.body.style.cssText = "margin:0;padding:6px 8px;font:600 12px/1.35 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+const ctl = document.createElement("div"), saida = document.createElement("div");
+document.body.append(ctl, saida);
+
+// 8 moléculas como estão em dados/moleculas.json: id, fórmula, AXE, ligantes (X), pares do central (E),
+// geometria eletrônica, geometria molecular, ângulo ideal e ângulo experimental
+const ORIGINAL = [["h2o","H₂O","AX₂E₂",2,2,"tetraedrica","angular",109.5,104.5],["nh3","NH₃","AX₃E",3,1,"tetraedrica","piramidal_trigonal",109.5,107],["ch4","CH₄","AX₄",4,0,"tetraedrica","tetraedrica",109.5,109.5],["co2","CO₂","AX₂",2,0,"linear","linear",180,180],["sf4","SF₄","AX₄E",4,1,"bipiramidal_trigonal","gangorra",180,173.1],["xef4","XeF₄","AX₄E₂",4,2,"octaedrica","quadrado_planar",90,90],["clf3","ClF₃","AX₃E₂",3,2,"bipiramidal_trigonal","em_t",90,87.5],["bf3","BF₃","AX₃",3,0,"trigonal_plana","trigonal_plana",120,120]];
+// o que o livro diz (Atkins e Jones, cap. 3): é a lista ESPERADO de scripts/testar.mjs
+const ESPERADO = { h2o: "AX₂E₂", nh3: "AX₃E", ch4: "AX₄", co2: "AX₂", sf4: "AX₄E", xef4: "AX₄E₂", clf3: "AX₃E₂", bf3: "AX₃" };
+const SUB = "₀₁₂₃₄₅₆₇₈₉", ind = n =&gt; n &gt; 1 ? String(n).split("").map(d =&gt; SUB[d]).join("") : "";
+let dados = ORIGINAL.map(l =&gt; [...l]);
+
+// === o mesmo jeito de testar de scripts/testar.mjs: t(nome, condição) ===
+function testar() {
+  let ok = 0; const falhas = [];
+  const t = (nome, cond, extra = "") =&gt; { if (cond) ok++; else falhas.push(nome + (extra ? " — " + extra : "")); };
+  for (const [id, , axe, X, E, ge, gm, ideal, exp] of dados) {
+    t(`AXE de ${id} igual ao livro`, axe === ESPERADO[id], `${axe} ≠ ${ESPERADO[id]}`);
+    t(`AXE de ${id} confere com X e E`, axe === "AX" + ind(X) + (E ? "E" + ind(E) : ""), `X=${X}, E=${E}`);
+    t(`${id}: eletrônica ≠ molecular se há pares isolados`, E &gt; 0 ? ge !== gm : ge === gm);
+    t(`${id}: pares isolados não abrem o ângulo`, E &gt; 0 ? exp &lt;= ideal : exp === ideal, `${exp}° × ${ideal}°`);
+  }
+  return { ok, falhas };
+}
+const MUDANCAS = [
+  ["", "(nenhuma: os dados como estão)"],
+  ["h2oE", "H₂O com 1 par isolado em vez de 2"],
+  ["nh3ang", "NH₃ com ângulo de 112°"],
+  ["ch4geo", "CH₄ com geometria molecular angular"],
+  ["xef4axe", "XeF₄ escrito AX₄E"],
+];
+function aplicar(k) {
+  dados = ORIGINAL.map(l =&gt; [...l]);
+  const L = id =&gt; dados.find(l =&gt; l[0] === id);
+  if (k === "h2oE") L("h2o")[4] = 1;
+  if (k === "nh3ang") L("nh3")[8] = 112;
+  if (k === "ch4geo") L("ch4")[6] = "angular";
+  if (k === "xef4axe") L("xef4")[2] = "AX₄E";
+}
+let mud = "";
+function mostrar() {
+  aplicar(mud); const r = testar();
+  ctl.innerHTML = `&lt;div&gt;mudar um dado: &lt;select data-m&gt;${MUDANCAS.map(([v, t]) =&gt; `&lt;option value="${v}" ${v === mud ? "selected" : ""}&gt;${t}&lt;/option&gt;`).join("")}&lt;/select&gt;&lt;/div&gt;`;
+  saida.innerHTML = `&lt;p style="margin:6px 0 2px"&gt;&lt;b&gt;${r.ok} testes passaram, ${r.falhas.length} falharam.&lt;/b&gt;&lt;/p&gt;
+    ${r.falhas.length ? `&lt;ul style="margin:2px 0;padding-left:16px;color:#c2312b"&gt;${r.falhas.map(f =&gt; `&lt;li&gt;✗ ${f}&lt;/li&gt;`).join("")}&lt;/ul&gt;
+      &lt;p style="margin:3px 0;padding:4px 6px;border-radius:6px;background:#fde8e6;color:#a1261f"&gt;🚫 Não publique: corrija o dado (ou o teste, se o livro mudou) e rode de novo.&lt;/p&gt;`
+    : `&lt;p style="margin:3px 0;padding:4px 6px;border-radius:6px;background:#e8f3ee;color:#0b6b4f"&gt;✅ Pode seguir: commit, envio ao servidor e o Diagnóstico do GEPTEC.&lt;/p&gt;`}`;
+  document.querySelector("[data-m]").onchange = e =&gt; { mud = e.target.value; mostrar(); };
+}
+mostrar();
+</pre></div>
+  <p><b>👀 O que observar:</b> com os dados como estão, os 32 testes passam. Cada mudança faz pelo menos um teste falhar, e o nome do teste diz onde está o problema. O XeF<sub>4</sub> escrito AX<sub>4</sub>E derruba dois testes de uma vez: o do livro e o da contagem. O XeF<sub>4</sub> tem pares isolados e o ângulo continua 90°: os dois pares, opostos, se equilibram.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Por que comparar com uma lista "do livro", se os dados já foram gerados por um programa?</li>
+      <li>Se um teste falha porque o livro adotado mudou, o que se faz?</li>
+      <li>Por que rodar os testes antes de cada publicação, e não só uma vez?</li>
+      <li>Que teste você escreveria para a polaridade?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Porque o programa pode errar: a lista do livro é uma conferência independente. (2) Muda-se o teste junto, registrando a fonte, e roda-se tudo de novo. (3) Porque uma mudança num lugar pode quebrar outro sem ninguém perceber; os testes pegam isso em segundos. (4) Por exemplo: "molécula simétrica e com ligantes iguais é apolar"; o GeoMol tem testes de polaridade assim.</p>
+  </details>
+</div>
+
+<h3 id="e8-plataforma">4. Onde isso está no GeoMol</h3>
+<table class="pf-tab"><thead><tr><th>No código</th><th>Papel (comparação)</th><th>O que você viu aqui que está lá</th></tr></thead><tbody>
+  <tr><td><code>js/salas.js</code></td><td>A tela da sala</td><td>Criar a sala (quiz ou construção, modos, equipes, tempo, duração máxima, até 300 participantes), o código e o QR Code, os botões do host, o botão "Sair da sala" e a consulta a cada 1,5 s.</td></tr>
+  <tr><td><code>api/geomol-sala.php</code></td><td>O juiz da sala</td><td>Os estados e as recusas (Passo 1), o tempo com folga e o bônus, o placar das equipes (Passo 2), a gravação do histórico no fim e os nomes visíveis.</td></tr>
+  <tr><td><code>api/_geomol.php</code></td><td>O cartório</td><td>O código de 6 caracteres sem letras parecidas, o XP com teto do dia (5 por acerto na sala) e as tabelas.</td></tr>
+  <tr><td><code>scripts/gerar-dados.mjs</code> e <code>scripts/testar.mjs</code></td><td>A fábrica e a banca</td><td>Gerar os dados das moléculas e rodar as 3.022 verificações antes de publicar (Passo 3).</td></tr>
+  <tr><td><code>admin/diagnostico.html</code> (do GEPTEC)</td><td>A vistoria depois da mudança</td><td>Com o site já no ar, testa as APIs do GeoMol: turmas e sala ao vivo.</td></tr>
+  <tr><td><code>editar.html</code></td><td>Esta sala dos professores</td><td>Este caderno e o roteiro de validação.</td></tr>
+</tbody></table>
+<p><b>O caminho de uma mudança:</b> mudar → <code>node scripts/gerar-dados.mjs</code> (se mexeu nos dados) → <code>node scripts/testar.mjs</code> → testar no celular (390 px) → atualizar o GDD → publicar → rodar o Diagnóstico. Se um passo falha, a mudança não segue.</p>
+<p>Para comparar com o seu: <a href="index.html#/salas" target="_blank" rel="noopener">Salas ao vivo ↗</a> · <a href="index.html#/professor" target="_blank" rel="noopener">Painel do professor ↗</a></p>
+
+<h3 id="e8-erros">5. Deu errado? Os tropeços mais comuns</h3>
+<table class="pf-tab"><thead><tr><th>O que aparece</th><th>Causa provável</th><th>Como resolver</th></tr></thead><tbody>
+  <tr><td>"Espere pelo menos um estudante entrar."</td><td>O host tentou iniciar com a sala vazia.</td><td>Mostre o código ou o QR Code e espere a lista aparecer.</td></tr>
+  <tr><td>"Código inválido: são 6 letras/números."</td><td>Faltou um caractere, ou foi digitado 0 no lugar de O.</td><td>O código não tem 0, O, 1, I nem L: confira na tela.</td></tr>
+  <tr><td>"O tempo deste item acabou."</td><td>A resposta chegou depois do limite (mais os 3 s de folga).</td><td>Use 45 ou 60 s; quem precisa, ativa "mais tempo" na acessibilidade da conta.</td></tr>
+  <tr><td>"Você já respondeu este item."</td><td>Toque duplo, ou nova tentativa.</td><td>Vale a primeira resposta; é de propósito.</td></tr>
+  <tr><td>A tela do estudante parou</td><td>Wi-Fi caiu, ou o celular entrou em economia de energia.</td><td>Recarregue a página: ele volta para a sala e para a mesma equipe.</td></tr>
+  <tr><td>Um teste falhou antes de publicar</td><td>Um dado ou uma regra mudou.</td><td>Leia o nome do teste, corrija e rode de novo. Não publique com falha.</td></tr>
+</tbody></table>
+
+<h3 id="e8-teste">6. Teste rápido</h3>
+<div class="pf-quiz"><p class="pf-q">1. Antes de "revelar", o que o celular do estudante recebe?</p>
+  <ol class="pf-ops"><li>A pergunta, as alternativas e a resposta certa, escondida.</li><li data-certa>Só a pergunta e as alternativas.</li><li>Tudo, inclusive a explicação.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>A resposta certa e a explicação só são enviadas depois de "revelar".</p></details></div>
+<div class="pf-quiz"><p class="pf-q">2. Equipe A: 3 de 3 acertaram. Equipe B: 3 de 6. Quantos pontos cada uma ganha no item?</p>
+  <ol class="pf-ops"><li>3 e 3.</li><li data-certa>10 e 5.</li><li>10 e 10.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>10 × 3/3 = 10 e 10 × 3/6 = 5.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">3. O professor pausa a pergunta por 1 minuto. O que acontece com o cronômetro?</p>
+  <ol class="pf-ops"><li>Continua correndo.</li><li data-certa>Para: o tempo parado não conta.</li><li>Volta a zero.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>Ao retomar, o início da pergunta anda junto com o tempo parado.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">4. Um teste falhou depois de uma mudança. O que fazer?</p>
+  <ol class="pf-ops"><li>Publicar e corrigir depois.</li><li>Apagar o teste.</li><li data-certa>Ler o nome do teste, corrigir o dado (ou o teste, com a fonte) e rodar de novo.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>Os testes são a última barreira antes de os estudantes verem o erro.</p></details></div>
+
+<h3 id="e8-check">7. Eu consigo…</h3>
+<p>Marque o que você já domina. Fica salvo neste aparelho e aparece na barrinha do mapa.</p>
+<ul class="pf-check" data-id="geo-e8">
+  <li>Criar uma sala, mostrar o código e o QR Code e conduzir a atividade até o fim.</li>
+  <li>Explicar por que o gabarito só chega ao celular depois de revelar.</li>
+  <li>Calcular os pontos de um acerto e o placar de duas equipes de tamanhos diferentes.</li>
+  <li>Explicar o que acontece com quem sai da sala no meio.</li>
+  <li>Rodar os testes do GeoMol e ler o resultado.</li>
+  <li>Seguir o caminho de uma mudança até o Diagnóstico.</li>
+  <li>Conduzir com uma turma a oficina "Uma aula ao vivo do começo ao fim" (item 8).</li>
+</ul>
+
+<h3 id="e8-formacao">8. Leve para a sua formação</h3>
+<p><b>Oficina "Uma aula ao vivo do começo ao fim"</b>, para professores da educação básica e licenciandos. Fecha a formação do caderno e não exige saber programar.</p>
+<table class="pf-tab"><thead><tr><th>Tempo</th><th>Momento</th><th>O que os cursistas fazem</th></tr></thead><tbody>
+  <tr><td>0–25 min</td><td>Ser estudante</td><td>O formador conduz uma sala de 6 itens no modo equipes, com 45 s por item. Os cursistas participam pelo celular; um deles sai no meio e volta.</td></tr>
+  <tr><td>25–45 min</td><td>Olhar por dentro</td><td>Rodam os Passos 1 e 2 e conferem: o placar da sala bateu com a conta? O que aconteceu com quem saiu?</td></tr>
+  <tr><td>45–80 min</td><td>Planejar</td><td>Em duplas, montam uma sala para a própria turma: objetivo, módulo (quiz ou construção), modo, tempo, itens e o que discutir em cada "revelar".</td></tr>
+  <tr><td>80–110 min</td><td>Conduzir</td><td>Cada dupla conduz 3 itens da sala que planejou, com os colegas como estudantes, usando pausar e revelar.</td></tr>
+  <tr><td>110–120 min</td><td>Fechar o caderno</td><td>Cada um escolhe, das 8 etapas, uma ferramenta para usar no próximo mês e escreve como vai avaliar o resultado.</td></tr>
+</tbody></table>
+<div class="pf-2">
+  <div class="pf-box"><b>🧭 Mediação</b><ul>
+    <li>O "revelar" é o coração da aula: pergunte "por que a C é errada?" antes de avançar.</li>
+    <li>Use o modo colaborativo para turmas tímidas: a turma inteira forma uma equipe só e joga junta.</li>
+    <li>Depois da aula, abra o painel (Etapa 6) e veja os conteúdos que mais erraram.</li></ul></div>
+  <div class="pf-box"><b>♿ Inclusão</b><ul>
+    <li>"Mais tempo", leitura em voz alta, Libras e legendas vêm da conta de cada estudante; o host vê quem usa ajustes, mas não o motivo.</li>
+    <li>Quem não tem celular joga em dupla, ou a sala usa o modo equipes.</li>
+    <li>O botão "Sair da sala" está sempre visível: ninguém fica preso numa atividade.</li></ul></div>
+</div>
+<div class="pf-box"><b>📊 Como avaliar</b><p>Peça o plano de sala do Momento 3 e um relato curto da condução (Momento 4): o que funcionou no "revelar", o que mudaria e o que o painel mostrou depois. Bom critério: cada item tem uma pergunta de discussão para depois da resposta?</p></div>
+<div class="pf-alerta"><b>Privacidade.</b> Use contas de teste na oficina. Numa turma real, o ranking da sala mostra nomes só de quem escolheu aparecer; os outros são "Participante N". Não projete o painel do professor com nomes para outras turmas.</div>
+
+<h3 id="e8-glossario">9. Glossário</h3>
+<dl class="pf-glos">
+  <dt>Sala ao vivo</dt><dd>Uma atividade em tempo real em que o professor controla o ritmo e os estudantes respondem no próprio aparelho.</dd>
+  <dt>Host</dt><dd>Quem cria e conduz a sala: o professor.</dd>
+  <dt>Lobby</dt><dd>A espera antes de iniciar, enquanto os estudantes entram.</dd>
+  <dt>Versão</dt><dd>Um número que sobe a cada mudança na sala; o celular só baixa o estado novo quando ele muda.</dd>
+  <dt>Revelar</dt><dd>Mostrar a resposta certa e a explicação a todos e calcular o placar das equipes.</dd>
+  <dt>Placar da equipe</dt><dd>10 × a fração dos membros que acertou o item.</dd>
+  <dt>Folga</dt><dd>Os 3 s a mais que o servidor aceita, para compensar o atraso da rede.</dd>
+  <dt>Teste automático</dt><dd>Uma conferência que o computador faz sozinho; se falha, a mudança não é publicada.</dd>
+  <dt>Diagnóstico</dt><dd>A página do GEPTEC que testa as APIs do site já publicado.</dd>
+</dl>
+<p style="color:var(--pf-mut);font-weight:700;margin-top:14px">🎓 Fim do caderno do GeoMol. Volte ao mapa para rever qualquer etapa e conferir a sua lista "Eu consigo…".</p>
