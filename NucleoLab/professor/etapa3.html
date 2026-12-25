@@ -1,0 +1,334 @@
+<!-- NÚCLEO LAB · Caderno do Professor · Etapa 3. Aberto pela aba "🎓 Professor" do editar.html (professor-aba.js). -->
+<h2>🎨 Etapa 3 · O palco 3D: átomo, núcleo e reações</h2>
+<p style="font-weight:700;color:var(--pf-mut)">O NÚCLEO LAB mostra o que ninguém consegue ver: núcleos, nêutrons e plasma a milhões de graus. Para isso ele usa a biblioteca <b>Three.js</b>, que desenha em 3D no navegador. Nesta etapa você entende o "palco" (o arquivo <code>js/cena3d.js</code>) e as 7 cenas (o arquivo <code>js/xr.js</code>): como um núcleo vira bolinhas, como a animação segue um relógio e como nascem os rótulos e os brilhos.</p>
+<nav class="pf-sum" aria-label="Partes desta etapa"></nav>
+
+<h3 id="e3-abertura">1. Para começar</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>🎯 Ao final você vai saber</b><ul>
+    <li>dizer o que mostra cada uma das <b>7 cenas</b> e o que nelas é fora de escala;</li>
+    <li>explicar como o programa <b>monta um núcleo</b> com Z prótons e N nêutrons;</li>
+    <li>ler a <b>linha do tempo</b> de uma animação e dizer por que ela pausa sem perder nada;</li>
+    <li>explicar como funcionam os <b>rótulos</b>, os <b>brilhos</b> e a descrição em palavras de cada cena.</li></ul></div>
+  <div class="pf-box"><b>⏱️ Tempo</b><p>Uns <b>50 minutos</b> para estudar sozinho.</p><p>Na formação, use o roteiro de <b>2 horas</b> do item 8.</p></div>
+  <div class="pf-box"><b>🧰 Você vai precisar</b><ul>
+    <li>só do navegador: os exemplos rodam aqui mesmo, em 2D;</li>
+    <li>o <a href="index.html#/xr" target="_blank" rel="noopener">visor 3D</a> aberto numa outra aba, para comparar;</li>
+    <li>para a oficina: massinha de modelar em duas cores, palitos e uma lanterna.</li></ul></div>
+</div>
+
+<h3 id="e3-ideia">2. A ideia central: um palco, várias cenas, o mesmo relógio</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>🎭 O palco</b><p>O <b>Palco</b> é o mesmo em todas as páginas: a câmera, as luzes, o fundo de estrelas, o controle de girar com o dedo e a barra de botões (girar, aproximar, pausar, tela cheia, 🔊 Descrever, RA e RV). Ele também para de desenhar quando sai da tela.</p></div>
+  <div class="pf-box"><b>🎬 A cena</b><p>Cada <b>cena</b> é uma função que monta as peças e devolve três coisas: o grupo de objetos, uma <b>descrição em palavras</b> e a função <code>atualizar(dt, t)</code>, que posiciona tudo a partir do tempo <code>t</code>.</p></div>
+  <div class="pf-box"><b>⏱️ O relógio</b><p>O palco soma o tempo só quando não está pausado, no máximo 0,05 s por quadro. Como a cena calcula tudo a partir de <code>t</code>, pausar é só parar de somar, e a mesma cena abre igual no RA e no RV (Etapa 4).</p></div>
+</div>
+<figure class="pf-fig">
+  <svg viewBox="0 0 760 250" role="img" aria-label="Como uma cena entra no palco: a cena monta as peças e entrega o grupo de objetos, a descrição e a função atualizar. O palco põe o grupo no lugar, usa a descrição como texto do leitor de tela e, a cada quadro, chama atualizar com o tempo do relógio. A mesma cena serve ao visor, ao RA e ao RV.">
+    <text x="20" y="24" font-size="14" font-weight="900" fill="#14213D">A cena entrega três coisas; o palco cuida do resto</text>
+    <defs><marker id="n3s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#5f6b7a"/></marker></defs>
+    <g font-size="12" font-weight="800" text-anchor="middle">
+      <rect x="20" y="70" width="180" height="110" rx="10" fill="#e6f7f2" stroke="#00b894" stroke-width="2"/><text x="110" y="94" fill="#14213D">🎬 a cena (js/xr.js)</text><text x="110" y="118" font-size="11" fill="#5f6b7a">grupo de objetos</text><text x="110" y="138" font-size="11" fill="#5f6b7a">descrição em palavras</text><text x="110" y="158" font-size="11" fill="#5f6b7a">atualizar(dt, t)</text>
+      <line x1="202" y1="125" x2="268" y2="125" stroke="#5f6b7a" stroke-width="2.5" marker-end="url(#n3s)"/>
+      <rect x="270" y="60" width="210" height="130" rx="10" fill="#fff" stroke="#14213D" stroke-width="2"/><text x="375" y="84" fill="#14213D">🎭 o palco (js/cena3d.js)</text><text x="375" y="108" font-size="11" fill="#5f6b7a">câmera, luzes, estrelas</text><text x="375" y="128" font-size="11" fill="#5f6b7a">relógio que pausa</text><text x="375" y="148" font-size="11" fill="#5f6b7a">texto do leitor de tela</text><text x="375" y="168" font-size="11" fill="#5f6b7a">barra de botões e teclado</text>
+      <line x1="482" y1="105" x2="548" y2="70" stroke="#5f6b7a" stroke-width="2.5" marker-end="url(#n3s)"/><line x1="482" y1="125" x2="548" y2="125" stroke="#5f6b7a" stroke-width="2.5" marker-end="url(#n3s)"/><line x1="482" y1="145" x2="548" y2="180" stroke="#5f6b7a" stroke-width="2.5" marker-end="url(#n3s)"/>
+      <rect x="550" y="46" width="190" height="44" rx="10" fill="#fff" stroke="#14213D" stroke-width="2"/><text x="645" y="73" fill="#14213D">🖥️ visor na página</text>
+      <g class="sobe"><rect x="550" y="102" width="190" height="44" rx="10" fill="#e6f7f2" stroke="#00b894" stroke-width="2"/><text x="645" y="129" fill="#00785f">🕶️ RA sobre a mesa</text></g>
+      <rect x="550" y="158" width="190" height="44" rx="10" fill="#fff" stroke="#14213D" stroke-width="2"/><text x="645" y="185" fill="#14213D">🥽 RV com óculos</text>
+    </g>
+  </svg>
+  <figcaption>Figura 1. A cena é escrita uma vez e aparece em três lugares, sempre com a mesma descrição.</figcaption>
+</figure>
+<table class="pf-tab"><thead><tr><th>Cena</th><th>O que mostra</th><th>Onde aparece</th></tr></thead><tbody>
+  <tr><td>⚛️ Átomo e núcleo</td><td>Deutério, hélio-4, carbono-12 ou oxigênio-16: prótons (vermelhos), nêutrons (cinza) e elétrons (azuis) em órbitas</td><td>Visor 3D</td></tr>
+  <tr><td>☀️ Fusão D–T</td><td>Deutério e trítio se aproximam, um clarão, e saem o hélio-4 (3,5 MeV) e um nêutron (14,1 MeV)</td><td>Visor 3D</td></tr>
+  <tr><td>💥 Fissão do ²³⁵U</td><td>Um nêutron lento atinge o urânio, que se divide em bário e criptônio, soltando 3 nêutrons e uns 200 MeV</td><td>Visor 3D</td></tr>
+  <tr><td>⛓️ Reação em cadeia</td><td>Núcleos de urânio na água, barras de controle e nêutrons; passeio pelos regimes e pelo SCRAM</td><td>Visor 3D e laboratório de fissão</td></tr>
+  <tr><td>🍩 Plasma no tokamak</td><td>O plasma de D e T girando preso pelas bobinas, com clarões; passeio do plasma frio à ignição</td><td>Visor 3D e laboratório de fusão</td></tr>
+  <tr><td>🛡️ Blindagem α β γ</td><td>Uma fonte contra papel, alumínio e chumbo, e um detector que conta o que passa</td><td>Visor 3D e laboratório de meia-vida</td></tr>
+  <tr><td>🏭 Usina nuclear</td><td>O caminho da energia, do núcleo do urânio até a tomada, em 5 partes</td><td>Visor 3D e laboratório da usina</td></tr>
+</tbody></table>
+<div class="pf-fala">Antes de abrir o 3D, combine com a turma: núcleo não tem cor, não é feito de bolinhas lisas e é umas 100 mil vezes menor que o átomo. O desenho ajuda a pensar, mas é um modelo. O próprio NÚCLEO LAB escreve isso embaixo de cada cena: "fora de escala".</div>
+
+<h3 id="e3-mao">3. Mão na massa</h3>
+<p>Em cada passo: <b>leia</b> o código, toque em <b>▶ Rodar</b>, <b>mude algo</b> e rode de novo. As funções são as de <code>js/xr.js</code> e <code>js/cena3d.js</code>, copiadas como estão; como a área de testes não carrega o Three.js, o desenho final é feito em 2D, com as mesmas contas.</p>
+
+<div class="pf-passo">
+  <h4><span>1</span>O núcleo de bolinhas</h4>
+  <p>A função <code>nucleo</code> espalha Z prótons e N nêutrons numa esfera, alternando os dois tipos, pela <b>espiral de Fibonacci</b>: cada bolinha gira o "ângulo de ouro" (2,4 rad, uns 137,5°) em relação à anterior, o que espalha as bolinhas por igual. O raio do núcleo cresce com a <b>raiz cúbica</b> de A, como nos núcleos de verdade. Aqui o núcleo é visto de cima, com as bolinhas do fundo mais escuras.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: o núcleo de bolinhas, visto de cima ---
+document.body.style.cssText = "margin:0;padding:6px 8px;font:600 12px/1.35 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+document.body.innerHTML = `&lt;label&gt;núcleo &lt;select id="nuc"&gt;
+    &lt;option value="1,1"&gt;deutério ²H&lt;/option&gt;&lt;option value="2,2" selected&gt;hélio-4 ⁴He&lt;/option&gt;&lt;option value="6,6"&gt;carbono-12 ¹²C&lt;/option&gt;
+    &lt;option value="8,8"&gt;oxigênio-16 ¹⁶O&lt;/option&gt;&lt;option value="26,30"&gt;ferro-56 ⁵⁶Fe&lt;/option&gt;&lt;option value="92,143"&gt;urânio-235 ²³⁵U&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
+  &lt;canvas id="cv" style="display:block;margin-top:4px;border-radius:8px;background:#061224"&gt;&lt;/canvas&gt;&lt;div id="txt"&gt;&lt;/div&gt;`;
+const $ = s =&gt; document.querySelector(s);
+
+// === de js/xr.js: Z prótons e N nêutrons espalhados numa esfera (espiral de Fibonacci) ===
+// (no app cada posição vira uma bolinha 3D; aqui só guardamos x, y, z e o tipo)
+function nucleo(Z, N, r = 0.32) {
+  const A = Z + N, R = r * Math.cbrt(A) * 0.95, out = [];
+  const tipos = []; for (let i = 0; i &lt; A; i++) tipos.push(i % 2 === 0 ? (tipos.filter(t =&gt; t === "p").length &lt; Z ? "p" : "n") : (tipos.filter(t =&gt; t === "n").length &lt; N ? "n" : "p"));
+  for (let i = 0; i &lt; A; i++) {
+    let x = 0, y = 0, z = 0;
+    if (A &gt; 1) {
+      const yy = 1 - (i / (A - 1)) * 2, raio = Math.sqrt(1 - yy * yy), th = i * 2.39996;   // 2,39996 rad = ângulo de ouro
+      const d = R * Math.cbrt((i + 0.5) / A) * 1.15;                                        // mais bolinhas, raio ∝ ∛A
+      x = Math.cos(th) * raio * d; y = yy * d; z = Math.sin(th) * raio * d;
+    }
+    out.push({ x, y, z, t: tipos[i] });
+  }
+  return { bolas: out, R };
+}
+
+function desenhar() {
+  const [Z, N] = $("#nuc").value.split(",").map(Number), A = Z + N, { bolas, R } = nucleo(Z, N);
+  const W = Math.min(330, innerWidth - 20), H = 130, cv = $("#cv");
+  cv.width = W * 2; cv.height = H * 2; cv.style.width = W + "px"; cv.style.height = H + "px";
+  const g = cv.getContext("2d"); g.scale(2, 2);
+  const esc = 52 / 2.4;                                   // mesma escala para todos: dá para comparar os tamanhos
+  [...bolas].sort((a, b) =&gt; a.z - b.z).forEach(b =&gt; {     // desenha do fundo para a frente
+    const luz = 0.55 + 0.45 * (b.z / (R * 1.2) + 1) / 2;
+    g.beginPath(); g.arc(W / 2 + b.x * esc, H / 2 - b.y * esc, 0.32 * esc, 0, 7);
+    g.fillStyle = b.t === "p" ? `rgba(239,68,68,${luz})` : `rgba(156,163,175,${luz})`; g.fill();
+  });
+  const nP = bolas.filter(b =&gt; b.t === "p").length, tri = A * (24 * 18 * 2 - 2 * 24);
+  $("#txt").innerHTML = `${nP} prótons (vermelhos) + ${A - nP} nêutrons (cinza) = A = ${A} · raio do desenho R = 0,32 × ∛${A} × 0,95 = &lt;b&gt;${R.toFixed(2).replace(".", ",")}&lt;/b&gt;&lt;br&gt;
+    raio real ≈ 1,2 fm × ∛A = &lt;b&gt;${(1.2 * Math.cbrt(A)).toFixed(1).replace(".", ",")} fm&lt;/b&gt; · em 3D seriam &lt;b&gt;${tri.toLocaleString("pt-BR")} triângulos&lt;/b&gt;${A &gt; 60 ? " (por isso o app desenha o urânio como uma esfera só)" : ""}`;
+}
+$("#nuc").onchange = desenhar;
+desenhar();
+</pre></div>
+  <p><b>👀 O que observar:</b> o carbono-12 tem 12 bolinhas e o oxigênio-16 tem 16, mas o oxigênio é só um pouco maior: o raio vai de 0,70 para 0,77, porque cresce com ∛A. O raio real segue a mesma regra, cerca de 1,2 fm × ∛A: 1,9 fm no hélio-4 e 7,4 fm no urânio-235. Com 235 bolinhas, o urânio daria <b>191.760 triângulos</b> para a placa de vídeo desenhar (816 por bolinha). Por isso, na cena da fissão, o app desenha o urânio como uma esfera só.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>O urânio-235 tem 235 partículas, quase 20 vezes o carbono-12. Por que o raio é só 2,7 vezes maior?</li>
+      <li>Por que o programa alterna próton e nêutron, em vez de pôr todos os prótons juntos?</li>
+      <li>As bolinhas se sobrepõem um pouco no desenho. Isso é um erro?</li>
+      <li>Por que o urânio vira uma esfera só, e o hélio não?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Porque o volume cresce com A, e o raio com a raiz cúbica do volume: ∛(235 ÷ 12) ≈ 2,7. É sinal de que os núcleons ficam "empacotados" com densidade quase constante. (2) Para o desenho lembrar um núcleo real, em que prótons e nêutrons estão misturados. (3) Não: dá a ideia de um núcleo compacto; no núcleo real não há superfície lisa nem bolinhas separadas. (4) Pelo custo: 4 bolinhas são 3.264 triângulos, fácil para qualquer celular; 235 seriam 191.760, só para um núcleo.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>2</span>A linha do tempo da fusão</h4>
+  <p>A cena "Fusão D–T" repete um ciclo de 5 segundos. A função <code>atualizar</code> não guarda nada de um quadro para o outro: ela calcula a fração do ciclo, <code>f</code>, e daí sai tudo. Até 40% do ciclo, o deutério e o trítio se aproximam; em 42% eles somem e aparecem o hélio-4 e o nêutron; o clarão sobe e desce entre 38% e 60%, com o pico em 45%. Aqui a cena é vista de lado, em 2D, e você pode arrastar o tempo.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: a linha do tempo da cena "Fusão D–T" (vista de lado, em 2D) ---
+document.body.style.cssText = "margin:0;padding:6px 8px;font:600 12px/1.35 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+document.body.innerHTML = `
+  &lt;div style="display:grid;grid-template-columns:auto 1fr;gap:6px;align-items:center"&gt;
+    &lt;button type="button" id="tocar" aria-pressed="false"&gt;⏸ Pausar&lt;/button&gt;
+    &lt;label&gt;t = &lt;output id="ot"&gt;&lt;/output&gt; s&lt;br&gt;&lt;input type="range" id="t" min="0" max="5" step="0.05" value="0" style="width:100%"&gt;&lt;/label&gt;
+  &lt;/div&gt;
+  &lt;label&gt;&lt;input type="checkbox" id="menos"&gt; "menos movimento" (começa pausado)&lt;/label&gt;
+  &lt;canvas id="cv" style="display:block;margin-top:4px;border-radius:8px;background:#061224"&gt;&lt;/canvas&gt;
+  &lt;div id="txt" aria-live="off"&gt;&lt;/div&gt;`;
+const $ = s =&gt; document.querySelector(s);
+const W = Math.min(330, innerWidth - 20), H = 110, cv = $("#cv");
+cv.width = W * 2; cv.height = H * 2; cv.style.width = W + "px"; cv.style.height = H + "px";
+const g = cv.getContext("2d"); g.scale(2, 2);
+
+// === de js/xr.js: tudo sai de f, a fração do ciclo de 5 s. Nada guarda "estado": pausar e voltar no tempo é fácil ===
+const CICLO = 5;
+function estado(t) {
+  const f = (t % CICLO) / CICLO;                 // 0..1
+  const aprox = Math.min(1, f / 0.4);
+  const antes = f &lt; 0.42;                         // até 42% do ciclo: D e T; depois: He e nêutron
+  const x = 4.5 * (1 - aprox * aprox) + 0.3;     // distância de cada um ao centro
+  const s = Math.max(0, f - 0.42) / 0.58;
+  const fl = f &gt; 0.38 &amp;&amp; f &lt; 0.6 ? 1 - Math.abs(f - 0.45) / 0.15 : 0;   // o clarão: sobe e desce, pico em 45%
+  return { f, antes, D: [-x, 0], T: [x, 0], He: [-1.8 * s, 1.0 * s], n: [7 * s, -1.2 * s], flash: Math.max(0, fl) };
+}
+
+const px = ([x, y]) =&gt; [W / 2 + x * W / 17, H / 2 - y * H / 6];
+function bola([x, y], r, cor, txt) { g.beginPath(); g.arc(x, y, r, 0, 7); g.fillStyle = cor; g.fill(); g.fillStyle = "#fff"; g.font = "700 10px system-ui"; g.textAlign = "center"; g.fillText(txt, x, y - r - 3); }
+function desenhar(t) {
+  const e = estado(t);
+  g.clearRect(0, 0, W, H);
+  if (e.antes) { bola(px(e.D), 7, "#ef4444", "²H"); bola(px(e.T), 8.5, "#a78bfa", "³H"); }
+  else { bola(px(e.He), 9, "#fb923c", "⁴He 3,5 MeV"); bola(px(e.n), 5, "#e2e8f0", "n 14,1 MeV"); }
+  if (e.flash &gt; 0) { const [cx, cy] = px([0, 0]), r = 8 + e.flash * 40, gr = g.createRadialGradient(cx, cy, 0, cx, cy, r);
+    gr.addColorStop(0, `rgba(255,210,122,${e.flash})`); gr.addColorStop(1, "rgba(255,210,122,0)"); g.fillStyle = gr; g.fillRect(cx - r, cy - r, 2 * r, 2 * r); }
+  const fase = e.f &lt; 0.38 ? "aproximação" : e.flash &gt; 0 ? "clarão (fusão)" : "produtos se afastam";
+  $("#ot").textContent = t.toFixed(2).replace(".", ",");
+  $("#txt").innerHTML = `f = ${(e.f * 100).toFixed(0)}% do ciclo · fase: &lt;b&gt;${fase}&lt;/b&gt; · clarão: ${(e.flash * 100).toFixed(0)}%${e.antes ? ` · distância D–T: ${(e.T[0] * 2).toFixed(2).replace(".", ",")}` : ""}`;
+}
+
+// o relógio, como no Palco: soma dt (no máximo 0,05 s) só quando não está pausado
+let t = 0, pausado = false, antes = performance.now();
+function marcar() { pausado = $("#menos").checked; $("#tocar").setAttribute("aria-pressed", String(pausado)); $("#tocar").textContent = pausado ? "▶ Continuar" : "⏸ Pausar"; }
+(function quadro(agora) {
+  const dt = Math.min(0.05, ((agora || antes) - antes) / 1000); antes = agora || antes;
+  if (!pausado) { t = (t + dt) % CICLO; $("#t").value = t; }
+  desenhar(t); requestAnimationFrame(quadro);
+})();
+$("#tocar").onclick = () =&gt; { pausado = !pausado; $("#tocar").setAttribute("aria-pressed", String(pausado)); $("#tocar").textContent = pausado ? "▶ Continuar" : "⏸ Pausar"; };
+$("#t").addEventListener("input", () =&gt; { t = +$("#t").value; pausado = true; $("#tocar").setAttribute("aria-pressed", "true"); $("#tocar").textContent = "▶ Continuar"; });
+$("#menos").onchange = marcar;
+</pre></div>
+  <p><b>👀 O que observar:</b> em t = 0 os núcleos estão a 9,6 unidades um do outro; em t = 2 s (40%) chegam a 0,6, e o clarão já está em 67%. Em 2,25 s (45%) o clarão chega a 100%. Arrastando o tempo, a cena pausa e vai exatamente para aquele instante, para a frente ou para trás. Com "menos movimento", tudo começa pausado, como no visor.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Por que dá para voltar no tempo nesta cena sem guardar nada?</li>
+      <li>Na animação, os núcleos <b>aceleram</b> ao se aproximar (a distância cai cada vez mais rápido). Na física real, o que acontece com a velocidade deles?</li>
+      <li>Por que o clarão começa (38%) um pouco antes de os produtos aparecerem (42%)?</li>
+      <li>Por que o hélio-4 sai devagar e o nêutron sai rápido?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Porque cada posição é calculada só a partir de t: dado o mesmo t, a cena é sempre a mesma. (2) A repulsão elétrica entre os dois núcleos positivos <b>freia</b> os dois na aproximação. A animação simplifica, e é um bom ponto para discutir com a turma o que o desenho mostra e o que ele deixa de fora. (3) Para o clarão esconder a troca de peças: o olho vê o brilho e não percebe que D e T somem. (4) Os dois saem com a mesma quantidade de movimento, em sentidos opostos; o nêutron tem 1/4 da massa do hélio e leva 80% da energia (14,1 de 17,6 MeV).</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>3</span>Rótulos e brilhos</h4>
+  <p>Os <b>rótulos</b> ("²³⁵U", "nêutron lento") são desenhados em 2D num pequeno canvas, que vira a imagem de um <i>sprite</i>: uma plaquinha que sempre olha para a câmera e fica por cima de tudo (o programa desliga o teste de profundidade). A largura segue o tamanho do texto. Os <b>brilhos</b> dos elétrons e dos clarões são um degradê redondo do branco ao transparente, que <b>soma a luz</b> com o que está atrás (mistura aditiva).</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: como nascem os rótulos e os brilhos das cenas ---
+document.body.style.cssText = "margin:0;padding:6px 8px;font:600 12px/1.35 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+document.body.innerHTML = `
+  &lt;div style="display:grid;grid-template-columns:1fr 1fr;gap:2px 8px"&gt;
+    &lt;label&gt;texto &lt;select id="tx"&gt;&lt;option&gt;²³⁵U&lt;/option&gt;&lt;option&gt;nêutron lento&lt;/option&gt;&lt;option selected&gt;⁴He + 3,5 MeV&lt;/option&gt;&lt;option&gt;≈ 200 MeV + 3 nêutrons&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
+    &lt;label&gt;tamanho &lt;select id="tam"&gt;&lt;option&gt;0.24&lt;/option&gt;&lt;option selected&gt;0.26&lt;/option&gt;&lt;option&gt;0.34&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
+    &lt;label style="grid-column:1/-1"&gt;brilhos: &lt;select id="mist"&gt;&lt;option value="lighter" selected&gt;somar a luz (aditivo, como no app)&lt;/option&gt;&lt;option value="source-over"&gt;pintar por cima (normal)&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
+  &lt;/div&gt;
+  &lt;div id="rot" style="margin-top:4px;background:#061224;border-radius:8px;padding:4px;text-align:center"&gt;&lt;/div&gt;
+  &lt;canvas id="cv" style="display:block;margin-top:4px;border-radius:8px;background:#061224"&gt;&lt;/canvas&gt;
+  &lt;div id="txt"&gt;&lt;/div&gt;`;
+const $ = s =&gt; document.querySelector(s);
+
+// === de js/cena3d.js: o rótulo é um desenho 2D num canvas, que vira a textura de um "sprite" (sempre de frente para a câmera) ===
+function rotuloCanvas(texto, { cor = "#ffffff", fundo = "rgba(7,19,38,.85)", borda = "rgba(56,213,240,.9)" } = {}) {
+  const c = document.createElement("canvas"), g = c.getContext("2d");
+  const fonte = "800 54px Roboto, 'Segoe UI', system-ui, sans-serif";
+  g.font = fonte;
+  const w = Math.ceil(g.measureText(texto).width) + 40, h = 84;      // a largura segue o texto
+  c.width = w; c.height = h; g.font = fonte;                          // mudar a largura apaga a fonte: escreve de novo
+  const r = 24; g.beginPath(); g.moveTo(r, 2); g.arcTo(w - 2, 2, w - 2, h - 2, r); g.arcTo(w - 2, h - 2, 2, h - 2, r); g.arcTo(2, h - 2, 2, 2, r); g.arcTo(2, 2, w - 2, 2, r); g.closePath();
+  g.fillStyle = fundo; g.fill(); if (borda) { g.lineWidth = 4; g.strokeStyle = borda; g.stroke(); }
+  g.fillStyle = cor; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(texto, w / 2, h / 2 + 2);
+  return c;
+}
+// === de js/cena3d.js: a textura do brilho, um degradê redondo do branco ao transparente ===
+function texBrilho() {
+  const c = document.createElement("canvas"); c.width = c.height = 128;
+  const g = c.getContext("2d"), r = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+  r.addColorStop(0, "rgba(255,255,255,1)"); r.addColorStop(0.18, "rgba(255,255,255,.75)"); r.addColorStop(0.45, "rgba(255,255,255,.18)"); r.addColorStop(1, "rgba(255,255,255,0)");
+  g.fillStyle = r; g.fillRect(0, 0, 128, 128);
+  return c;
+}
+function tingir(tex, cor) {               // no app, a cor vem do material (color: 0xffd27a); aqui pintamos uma cópia
+  const c = document.createElement("canvas"); c.width = c.height = 128; const g = c.getContext("2d");
+  g.drawImage(tex, 0, 0); g.globalCompositeOperation = "source-in"; g.fillStyle = cor; g.fillRect(0, 0, 128, 128);
+  return c;
+}
+
+function desenhar() {
+  const texto = $("#tx").value, tam = +$("#tam").value, c = rotuloCanvas(texto);
+  c.style.cssText = `width:${Math.min(300, c.width / 2)}px;height:auto`;
+  $("#rot").replaceChildren(c);
+  // o brilho: três halos que se cruzam, como os clarões das fusões
+  const W = Math.min(330, innerWidth - 20), H = 84, cv = $("#cv");
+  cv.width = W * 2; cv.height = H * 2; cv.style.width = W + "px"; cv.style.height = H + "px";
+  const g = cv.getContext("2d"); g.scale(2, 2); g.globalCompositeOperation = $("#mist").value;
+  const tb = texBrilho();
+  [["#ffd27a", W / 2 - 22], ["#38d5f0", W / 2], ["#fb923c", W / 2 + 22]].forEach(([cor, x]) =&gt; g.drawImage(tingir(tb, cor), x - 40, H / 2 - 40, 80, 80));
+  $("#txt").innerHTML = `canvas do rótulo: &lt;b&gt;${c.width} × 84 px&lt;/b&gt; · no 3D: &lt;b&gt;${(tam * c.width / 84).toFixed(2).replace(".", ",")} × ${String(tam).replace(".", ",")}&lt;/b&gt; unidades (o núcleo de hélio-4 mede uns 1,7)&lt;br&gt;
+    ${$("#mist").value === "lighter" ? "Somando a luz, onde os halos se cruzam fica mais claro, quase branco: parece luz de verdade." : "Pintando por cima, cada halo esconde o de trás: parece papel recortado."}`;
+}
+document.querySelectorAll("select").forEach(s =&gt; s.onchange = desenhar);
+desenhar();
+</pre></div>
+  <p><b>👀 O que observar:</b> "²³⁵U" gera um canvas estreito, e "≈ 200 MeV + 3 nêutrons", um bem largo; a altura é sempre 84 px, e no 3D o rótulo fica com a altura escolhida (0,26 unidade) e a largura proporcional. Troque a mistura dos brilhos: somando a luz, onde os halos se cruzam fica mais claro, como luz de verdade; pintando por cima, cada halo cobre o de trás.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Por que o rótulo é desenhado com uma fonte de 54 px, se ele aparece pequeno?</li>
+      <li>Para que serve ligar o rótulo "por cima de tudo"?</li>
+      <li>Por que a mistura aditiva combina com clarões e elétrons?</li>
+      <li>O rótulo é uma imagem. Como quem usa leitor de tela fica sabendo o que ele diz?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Para o texto ficar nítido quando a pessoa aproxima a câmera ou usa a tela cheia; reduzir uma imagem grande não perde nitidez, aumentar uma pequena perde. (2) Para o nome nunca ficar escondido atrás de um núcleo quando a cena gira. (3) Porque luz somada com luz fica mais clara, como acontece com lâmpadas e com o brilho de verdade. (4) Pela descrição da cena: o palco usa a descrição como texto do leitor de tela, ela aparece escrita embaixo do visor e o botão 🔊 Descrever a lê em voz alta.</p>
+  </details>
+</div>
+<div class="pf-ideia"><b>💡 Uma melhoria que esta etapa trouxe para o próprio NÚCLEO LAB.</b> A cena 3D recebia o foco pelo Tab, mas as setas do teclado não faziam nada: o controle de câmera usado pelo Three.js ignora o teclado quando o "arrastar para o lado" está desligado, como no NÚCLEO LAB. Agora, com o foco na cena, ← e → giram, e ↑ e ↓ (ou + e −) aproximam e afastam, e o visor 3D diz isso embaixo da barra de botões.</div>
+
+<h3 id="e3-plataforma">4. Onde isso está no NÚCLEO LAB</h3>
+<table class="pf-tab"><thead><tr><th>No código</th><th>Papel (comparação)</th><th>O que você viu aqui que está lá</th></tr></thead><tbody>
+  <tr><td><code>Palco</code>, em <code>js/cena3d.js</code></td><td>O teatro</td><td>A câmera, as luzes e o fundo de estrelas; o relógio que pausa, com o passo de no máximo 0,05 s (Passo 2); a parada fora da tela; o teclado; a descrição como texto do leitor de tela.</td></tr>
+  <tr><td><code>barraPalco</code> e <code>ligarBarra</code></td><td>O painel de comando</td><td>Os botões girar, aproximar, pausar, tela cheia, 🔊 Descrever, RA e RV. Com "menos movimento", a cena já abre pausada.</td></tr>
+  <tr><td><code>rotulo</code>, <code>brilho</code>, <code>texBrilho</code></td><td>Os letreiros e os refletores</td><td>Os rótulos de canvas e os halos de mistura aditiva (Passo 3).</td></tr>
+  <tr><td><code>matBola</code>, <code>matMetal</code>, <code>matVidro</code>, <code>matBrilhante</code></td><td>O figurino</td><td>As superfícies: bolinhas brilhantes, metal das barras e da usina, vidro do plasma e peças que emitem luz.</td></tr>
+  <tr><td><code>esfera</code> e <code>liberar</code></td><td>O almoxarifado</td><td>A mesma esfera é reaproveitada por todas as bolinhas do mesmo tamanho; ao trocar de cena, <code>liberar</code> devolve a memória da placa de vídeo.</td></tr>
+  <tr><td><code>CONSTRUTORES</code>, em <code>js/xr.js</code></td><td>O roteiro</td><td>As 7 cenas, com <code>nucleo</code> (Passo 1), a linha do tempo da fusão (Passo 2) e os textos de cada descrição.</td></tr>
+</tbody></table>
+<p>Para comparar com o seu: <a href="index.html#/xr/atomo" target="_blank" rel="noopener">Átomo ↗</a> · <a href="index.html#/xr/fusao" target="_blank" rel="noopener">Fusão ↗</a> · <a href="index.html#/xr/fissao" target="_blank" rel="noopener">Fissão ↗</a> · <a href="index.html#/xr/cadeia" target="_blank" rel="noopener">Cadeia ↗</a> · <a href="index.html#/xr/plasma" target="_blank" rel="noopener">Plasma ↗</a> · <a href="index.html#/xr/blindagem" target="_blank" rel="noopener">Blindagem ↗</a> · <a href="index.html#/xr/usina" target="_blank" rel="noopener">Usina ↗</a></p>
+
+<h3 id="e3-erros">5. Deu errado? Os tropeços mais comuns</h3>
+<table class="pf-tab"><thead><tr><th>O que aparece</th><th>Causa provável</th><th>Como resolver</th></tr></thead><tbody>
+  <tr><td>"Este aparelho não exibe 3D (WebGL)"</td><td>Navegador antigo ou aceleração gráfica desligada.</td><td>A descrição da cena aparece escrita, e os laboratórios 2D funcionam. Tente outro navegador atualizado.</td></tr>
+  <tr><td>A cena está parada</td><td>"Menos movimento" ligado no aparelho ou no painel de acessibilidade.</td><td>É de propósito: toque em "▶ Continuar".</td></tr>
+  <tr><td>"O visor 3D está desativado"</td><td>O administrador desligou o visor no painel.</td><td>Peça para religar; a descrição e os laboratórios continuam.</td></tr>
+  <tr><td>O celular esquenta ou fica lento</td><td>Muitas partículas ou a tela cheia num aparelho simples.</td><td>Saia da tela cheia, pause quando estiver explicando e feche outras abas.</td></tr>
+  <tr><td>"Então o núcleo é vermelho e cinza?"</td><td>O modelo foi lido como foto.</td><td>Leia em voz alta o aviso "fora de escala" e combine as cores como legenda.</td></tr>
+  <tr><td>As setas não giram a cena</td><td>O foco não está na cena.</td><td>Use Tab até a cena (ela ganha um contorno) ou os botões ⟲ e ⟳.</td></tr>
+</tbody></table>
+
+<h3 id="e3-teste">6. Teste rápido</h3>
+<div class="pf-quiz"><p class="pf-q">1. O raio do núcleo no desenho cresce com…</p>
+  <ol class="pf-ops"><li>o número de prótons, em linha reta.</li><li data-certa>a raiz cúbica de A, como nos núcleos reais.</li><li>o número de elétrons.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>R ∝ ∛A: por isso o urânio-235 tem só uns 2,7 vezes o raio do carbono-12.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">2. Por que a cena da fusão pode pausar e voltar no tempo sem perder nada?</p>
+  <ol class="pf-ops"><li data-certa>Porque cada posição é calculada a partir do tempo t.</li><li>Porque o programa grava um vídeo.</li><li>Porque a cena não tem animação.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>Dado o mesmo t, a cena é sempre a mesma; pausar é parar de somar o tempo.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">3. Por que os brilhos usam a mistura aditiva?</p>
+  <ol class="pf-ops"><li>Para gastar menos bateria.</li><li data-certa>Porque luz somada com luz fica mais clara, como um brilho de verdade.</li><li>Para esconder o que está atrás.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>Onde dois halos se cruzam, a luz soma e fica quase branca.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">4. Como quem usa leitor de tela sabe o que a cena 3D mostra?</p>
+  <ol class="pf-ops"><li>Não sabe: o 3D é só visual.</li><li>Pelos rótulos dentro da cena.</li><li data-certa>Pela descrição em palavras, que é o texto da cena para o leitor de tela e também aparece escrita.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>Os rótulos são imagens; a descrição é texto, e o botão 🔊 Descrever a lê em voz alta.</p></details></div>
+
+<h3 id="e3-check">7. Eu consigo…</h3>
+<p>Marque o que você já domina. Fica salvo neste aparelho e aparece na barrinha do mapa.</p>
+<ul class="pf-check" data-id="nuc-e3">
+  <li>Dizer o que mostra cada uma das 7 cenas.</li>
+  <li>Explicar o que é fora de escala nos modelos 3D.</li>
+  <li>Explicar como o programa monta um núcleo com Z prótons e N nêutrons.</li>
+  <li>Explicar por que o raio do núcleo cresce com ∛A.</li>
+  <li>Ler a linha do tempo de uma cena e dizer em que fase ela está.</li>
+  <li>Usar o visor 3D só com o teclado.</li>
+  <li>Conduzir com uma turma a oficina "Do núcleo de massinha à tela" (item 8).</li>
+</ul>
+
+<h3 id="e3-formacao">8. Leve para a sua formação</h3>
+<p><b>Oficina "Do núcleo de massinha à tela"</b>, para professores da educação básica e licenciandos. Não exige saber programar.</p>
+<table class="pf-tab"><thead><tr><th>Tempo</th><th>Momento</th><th>O que os cursistas fazem</th></tr></thead><tbody>
+  <tr><td>0–25 min</td><td>Núcleos de massinha</td><td>Em grupos, montam o hélio-4, o carbono-12 e o oxigênio-16 com bolinhas de massinha de duas cores, e medem o diâmetro com a régua. Conferem: o raio cresce mais devagar que o número de bolinhas.</td></tr>
+  <tr><td>25–45 min</td><td>Comparar com o 3D</td><td>Abrem a cena "Átomo e núcleo" e comparam com a massinha: o que o modelo acerta e o que fica fora de escala (a distância até os elétrons, as cores, as superfícies).</td></tr>
+  <tr><td>45–70 min</td><td>A linha do tempo</td><td>Rodam o Passo 2 e, em duplas, desenham a fusão em 5 quadrinhos (0%, 20%, 40%, 45% e 70% do ciclo). Discutem a pergunta do Desafio 2: a animação acelera, a física freia.</td></tr>
+  <tr><td>70–95 min</td><td>Luz que soma</td><td>Com duas lanternas e uma parede, cruzam os feixes e veem a luz somar; depois rodam o Passo 3 e trocam a mistura dos brilhos.</td></tr>
+  <tr><td>95–120 min</td><td>Descrever uma cena</td><td>Cada grupo escolhe uma cena e escreve a sua descrição para o leitor de tela, em até 3 frases; comparam com a do NÚCLEO LAB, ouvindo o botão 🔊 Descrever.</td></tr>
+</tbody></table>
+<div class="pf-2">
+  <div class="pf-box"><b>🧭 Mediação</b><ul>
+    <li>Comece pelo objeto na mão (a massinha) e só depois vá para a tela.</li>
+    <li>Pergunte sempre "o que este modelo deixa de fora?": é tão importante quanto o que ele mostra.</li>
+    <li>Use a pausa para explicar: congele a cena no clarão e pergunte o que vai sair dali.</li></ul></div>
+  <div class="pf-box"><b>♿ Inclusão</b><ul>
+    <li>Os núcleos de massinha se exploram pelo tato; as duas cores podem ganhar texturas diferentes (lisa e com furinhos de palito).</li>
+    <li>Toda cena tem descrição escrita e falada; quem não usa o 3D acompanha pelo texto.</li>
+    <li>Com "menos movimento", as cenas abrem pausadas, e a pessoa decide quando andar.</li></ul></div>
+</div>
+<div class="pf-box"><b>📊 Como avaliar</b><p>Peça os 5 quadrinhos da fusão do Momento 3 e a descrição de cena do Momento 5. Bom critério: a descrição diz o que acontece e o que o modelo deixa de fora, em linguagem que um colega de outra área entende?</p></div>
+<div class="pf-alerta"><b>Cuidado com o tempo de tela.</b> As cenas 3D aquecem o celular e cansam a vista quando ficam muito tempo abertas: alterne a tela com a massinha e o papel, e pause a cena enquanto conversa. Lanternas: não apontar para os olhos.</div>
+
+<h3 id="e3-glossario">9. Glossário</h3>
+<dl class="pf-glos">
+  <dt>Three.js</dt><dd>Biblioteca gratuita que desenha cenas 3D no navegador, usando a placa de vídeo (WebGL).</dd>
+  <dt>Palco</dt><dd>No NÚCLEO LAB, o visor 3D com a câmera, as luzes, o relógio e a barra de botões.</dd>
+  <dt>Cena</dt><dd>O conjunto de objetos de uma animação, com a descrição em palavras e a função que move tudo.</dd>
+  <dt>Núcleon</dt><dd>Próton ou nêutron; A é o número de núcleons de um núcleo.</dd>
+  <dt>Espiral de Fibonacci</dt><dd>Jeito de espalhar pontos por igual numa esfera, girando o "ângulo de ouro" (uns 137,5°) a cada ponto.</dd>
+  <dt>Femtômetro (fm)</dt><dd>10⁻¹⁵ m, a escala dos núcleos; o raio de um núcleo é cerca de 1,2 fm × ∛A.</dd>
+  <dt>Sprite</dt><dd>Plaquinha 2D dentro da cena 3D que sempre olha para a câmera; os rótulos e os brilhos são sprites.</dd>
+  <dt>Mistura aditiva</dt><dd>Jeito de desenhar em que a cor nova soma com a de trás: onde há sobreposição, fica mais claro.</dd>
+  <dt>Triângulo (malha)</dt><dd>A placa de vídeo desenha toda superfície 3D como muitos triângulos; uma bolinha do NÚCLEO LAB tem 816.</dd>
+</dl>
+<p style="color:var(--pf-mut);font-weight:700;margin-top:14px">Próxima etapa (em breve): <b>Etapa 4 · 📱 RA e RV</b>, sobre o WebXR, o Quick Look, a câmera sobreposta e os óculos de celular.</p>

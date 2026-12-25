@@ -118,7 +118,11 @@ export class Palco {
     this.camera.position.set(0, 2, 11);
     this.controles = new OrbitControls(this.camera, cv);
     Object.assign(this.controles, { enableDamping: true, dampingFactor: 0.08, enablePan: false, minDistance: 2, maxDistance: 40, autoRotate: autoGirar && !semMovimento(), autoRotateSpeed: 0.8 });
-    this.controles.listenToKeyEvents(cv);
+    // teclado na cena (com o foco nela): setas giram, + e − aproximam. O OrbitControls ignora as setas quando enablePan é false.
+    cv.addEventListener("keydown", e => {
+      const k = e.key, acao = { ArrowLeft: () => this.girar(-Math.PI / 12), ArrowRight: () => this.girar(Math.PI / 12), ArrowUp: () => this.zoom(0.88), ArrowDown: () => this.zoom(1.14), "+": () => this.zoom(0.88), "=": () => this.zoom(0.88), "-": () => this.zoom(1.14) }[k];
+      if (acao) { e.preventDefault(); acao(); }
+    });
     this.relogio = new THREE.Clock(); this.t = 0; this.pausado = false; this.velocidade = 1;
     this.atual = null;
     this.ro = new ResizeObserver(() => this.redim()); this.ro.observe(el); this.redim();

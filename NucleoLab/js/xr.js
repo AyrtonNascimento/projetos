@@ -42,6 +42,7 @@ export async function montar(el, ctx, args){
     ${atual.id === "atomo" ? `<div class="btns" role="group" aria-label="Escolha o núcleo">${Object.entries(ATOMOS).map(([k, a]) => `<button type="button" class="btn peq" data-at="${k}" aria-pressed="${k === atomo}">${esc(a.nome)}</button>`).join("")}</div>` : ""}
     <div class="palco-box alto" id="xPalco"></div>
     <div id="xBarra"></div>
+    <p class="dica">⌨️ No teclado: Tab até a cena; ← e → giram, ↑ e ↓ (ou + e −) aproximam e afastam.</p>
     <p id="xDesc" class="dica" aria-live="polite"></p>
     ${atual.lab ? `<p><a class="btn" href="#/laboratorios/${atual.lab}">🔬 Mexer nos números no laboratório</a></p>` : ""}
     <p class="formula">Os modelos são representações didáticas, fora de escala: núcleos e partículas não têm cor nem superfície de verdade.</p>
