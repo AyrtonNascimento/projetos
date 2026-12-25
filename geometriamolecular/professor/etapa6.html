@@ -1,0 +1,331 @@
+<!-- GeoMol Quest · Caderno do Professor · Etapa 6. Aberto pela aba "🎓 Professor" do editar.html (professor-aba.js). -->
+<h2>🏆 Etapa 6 · Gamificação e painel do professor</h2>
+<p style="font-weight:700;color:var(--pf-mut)">Como o GeoMol transforma o estudo em jogo (XP, 9 níveis, 15 conquistas, 7 capítulos de uma história e 3 missões por dia) sem deixar que o jogo atrapalhe a aprendizagem. E como o painel do professor transforma cada tentativa em 9 gráficos.</p>
+<nav class="pf-sum" aria-label="Partes desta etapa"></nav>
+
+<h3 id="e6-abertura">1. Para começar</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>🎯 Ao final você vai saber</b><ul>
+    <li>dizer de onde vem cada ponto de <b>XP</b> e por que existe um <b>teto diário</b>;</li>
+    <li>explicar como as <b>missões do dia</b> são escolhidas e como a <b>sequência de dias</b> é contada;</li>
+    <li>ligar cada <b>conquista</b> e cada capítulo da história a uma ação de estudo;</li>
+    <li>ler os <b>9 gráficos</b> do painel e saber a conta por trás de cada um.</li></ul></div>
+  <div class="pf-box"><b>⏱️ Tempo</b><p>Uns <b>50 minutos</b> para estudar sozinho.</p><p>Na formação, use o roteiro de <b>2 horas</b> do item 8.</p></div>
+  <div class="pf-box"><b>🧰 Você vai precisar</b><ul>
+    <li>ter feito a Etapa 5 (a Arena);</li>
+    <li>a <a href="index.html#/estudante" target="_blank" rel="noopener">página do estudante</a> e o <a href="index.html#/professor" target="_blank" rel="noopener">painel do professor</a> abertos numa outra aba;</li>
+    <li>para a oficina: uma turma de teste com 3 ou 4 contas, papel e lápis de cor.</li></ul></div>
+</div>
+
+<h3 id="e6-ideia">2. A ideia central: o jogo premia estudar, e o servidor confere</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>⭐ XP e níveis (no servidor)</b><p>O XP é <b>calculado e guardado no servidor</b>. Um quiz vale 10 por acerto, mais 20 se acertar tudo com 5 questões ou mais; um desafio vale metade dos pontos. Explorar, comparar, construir e ver em RA dão poucos pontos. Há um teto de <b>1.500 XP por dia</b>, e só <b>300</b> deles podem vir de exploração, que não é avaliada. Os 9 níveis vão de "Estagiário(a) do Laboratório" (0) a "Lenda do Atlas Molecular" (5.000).</p></div>
+  <div class="pf-box"><b>🏅 Conquistas, história e missões (no aparelho e na conta)</b><p>As <b>15 conquistas</b> e os <b>7 capítulos</b> ("o Atlas Molecular perdeu as formas numa tempestade de elétrons") são contados a partir do progresso salvo na conta do estudante. As <b>3 missões do dia</b> saem da própria data, e a <b>sequência</b> conta os dias seguidos de estudo.</p></div>
+  <div class="pf-box"><b>📊 O painel (no servidor)</b><p>Cada quiz, desafio ou sala ao vivo vira uma <b>tentativa</b>: itens, acertos, tempo e o detalhe por questão (qual, conteúdo, acertou). O painel junta as tentativas da turma e desenha os 9 gráficos. As contas são feitas no servidor, e o navegador só desenha.</p></div>
+</div>
+<figure class="pf-fig">
+  <svg viewBox="0 0 760 250" role="img" aria-label="Um estudante faz ações no GeoMol. As ações com avaliação (quiz, desafio, sala) viram tentativas no servidor, que calcula o XP com teto diário e alimenta o painel do professor com 9 gráficos. As ações de exploração dão poucos pontos, com teto próprio. O progresso salvo na conta conta as conquistas, os capítulos, as missões e a sequência de dias.">
+    <text x="20" y="24" font-size="14" font-weight="900" fill="#14213D">De uma ação do estudante ao gráfico do professor</text>
+    <defs><marker id="e6s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#5f6b7a"/></marker></defs>
+    <g font-size="12" font-weight="800" text-anchor="middle">
+      <rect x="20" y="95" width="140" height="60" rx="10" fill="#fff" stroke="#14213D" stroke-width="2"/><text x="90" y="120" fill="#14213D">🧑‍🎓 estudante</text><text x="90" y="140" font-size="11" fill="#5f6b7a">explora, joga, monta</text>
+      <line x1="162" y1="110" x2="248" y2="70" stroke="#5f6b7a" stroke-width="2.5" marker-end="url(#e6s)"/><line x1="162" y1="140" x2="248" y2="182" stroke="#5f6b7a" stroke-width="2.5" marker-end="url(#e6s)"/>
+      <rect x="250" y="40" width="190" height="60" rx="10" fill="#e8f3ee" stroke="#0b6b4f" stroke-width="2"/><text x="345" y="64" fill="#14213D">🖥️ servidor</text><text x="345" y="84" font-size="11" fill="#5f6b7a">tentativas · XP com teto</text>
+      <rect x="250" y="152" width="190" height="60" rx="10" fill="#fff8e6" stroke="#b7791f" stroke-width="2"/><text x="345" y="176" fill="#14213D">💾 progresso na conta</text><text x="345" y="196" font-size="11" fill="#5f6b7a">conquistas · capítulos · missões</text>
+      <line x1="442" y1="62" x2="528" y2="62" stroke="#5f6b7a" stroke-width="2.5" marker-end="url(#e6s)"/>
+      <rect x="530" y="34" width="210" height="60" rx="10" fill="#fff" stroke="#6b46c1" stroke-width="2"/><text x="635" y="58" fill="#14213D">⭐ nível e ranking</text><text x="635" y="78" font-size="11" fill="#5f6b7a">ranking só de quem aceita</text>
+      <g class="sobe"><line x1="442" y1="88" x2="528" y2="140" stroke="#5f6b7a" stroke-width="2.5" marker-end="url(#e6s)"/>
+      <rect x="530" y="118" width="210" height="60" rx="10" fill="#e8f3ee" stroke="#0b6b4f" stroke-width="2"/><text x="635" y="142" fill="#0b6b4f">📊 painel do professor</text><text x="635" y="162" font-size="11" fill="#0b6b4f">9 gráficos · CSV · PDF</text></g>
+    </g>
+  </svg>
+  <figcaption>Figura 1. O que vale nota passa pelo servidor. O que é só incentivo (conquistas, história, missões) fica no progresso da conta.</figcaption>
+</figure>
+<div class="pf-fala">Gamificar não é dar pontos por clicar. No GeoMol, quase todo o XP vem de responder e acertar; explorar ganha um pouco, com limite. Assim, quem sobe de nível é quem estudou, e não quem descobriu um botão que dá pontos.</div>
+
+<h3 id="e6-mao">3. Mão na massa</h3>
+<p>Como nas etapas anteriores: <b>leia</b>, <b>▶ Rodar</b>, <b>mude algo</b> e rode de novo.</p>
+
+<div class="pf-passo">
+  <h4><span>1</span>Para onde vai o XP de um dia</h4>
+  <p>Estas são as regras do servidor: o XP de cada ação, o do quiz e do desafio, os dois tetos do dia e os 9 níveis. A função <code>somar</code> faz o que a <code>gmSomarXp</code> faz no servidor: soma só o que cabe no teto. Toque nas ações, envie quizzes e veja o nível subir.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: para onde vai o XP de um dia de estudo ---
+document.body.style.cssText = "margin:0;padding:8px 10px;font:600 13px/1.45 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+const ctl = document.createElement("div"), saida = document.createElement("div");
+document.body.append(ctl, saida);
+
+// === regras do servidor (api/geomol.php e api/_geomol.php) ===
+const EVENTOS = { explorar: 2, biblioteca: 2, comparar: 3, animacao: 3, construir: 5, ra: 10, missao: 30 };
+const XP_DIA = 1500, XP_EVENTOS_DIA = 300;           // teto do dia e a parte que pode vir de exploração
+const xpQuiz = (acertos, total) =&gt; 10 * acertos + (acertos === total &amp;&amp; total &gt;= 5 ? 20 : 0);
+const xpDesafio = (pontos, total) =&gt; Math.round(Math.min(pontos, 100 * total) / 2);
+// === os 9 níveis (js/gamificacao.js) ===
+const NIVEIS = [[0, "Estagiário(a) do Laboratório"], [100, "Observador(a) de Elétrons"], [300, "Explorador(a) de Formas"],
+  [600, "Arquiteto(a) Molecular"], [1000, "Analista VSEPR"], [1600, "Especialista em Geometria"],
+  [2400, "Cientista de Estruturas"], [3500, "Mestre(a) das Moléculas"], [5000, "Lenda do Atlas Molecular"]];
+function nivelDe(xp) {
+  let i = 0; while (i + 1 &lt; NIVEIS.length &amp;&amp; xp &gt;= NIVEIS[i + 1][0]) i++;
+  const prox = NIVEIS[i + 1];
+  return { n: i + 1, nome: NIVEIS[i][1], prox: prox ? prox[0] : null, pct: prox ? Math.round(100 * (xp - NIVEIS[i][0]) / (prox[0] - NIVEIS[i][0])) : 100 };
+}
+// === gmSomarXp: soma respeitando os dois tetos do dia ===
+let xp = 0, dia = { xp: 0, ev: 0 }, log = [];
+function somar(pedido, evento, rotulo) {
+  let livre = Math.max(0, XP_DIA - dia.xp);
+  if (evento) livre = Math.min(livre, Math.max(0, XP_EVENTOS_DIA - dia.ev));
+  const soma = Math.max(0, Math.min(pedido, livre));
+  dia.xp += soma; if (evento) dia.ev += soma; xp += soma;
+  log.unshift(`${rotulo}: pediu ${pedido}, ganhou &lt;b&gt;${soma}&lt;/b&gt;${soma &lt; pedido ? ' &lt;span style="color:#c2312b"&gt;(teto)&lt;/span&gt;' : ""}`);
+  log = log.slice(0, 5);
+}
+const BOT = [["explorar", "🔭 explorar (+2)"], ["comparar", "⚖️ comparar (+3)"], ["construir", "🏗️ construir (+5)"], ["ra", "🕶️ RA (+10)"], ["missao", "✅ missão (+30)"]];
+let quiz = { a: 5, t: 5 };
+function mostrar() {
+  const nv = nivelDe(xp);
+  const barra = (v, max, cor) =&gt; `&lt;span style="display:inline-block;width:80px;height:9px;background:#dde3e0;border-radius:5px;vertical-align:middle;overflow:hidden"&gt;&lt;span style="display:block;height:100%;width:${Math.min(100, 100 * v / max)}%;background:${cor}"&gt;&lt;/span&gt;&lt;/span&gt;`;
+  ctl.innerHTML = `&lt;div&gt;${BOT.map(([k, t]) =&gt; `&lt;button data-e="${k}"&gt;${t}&lt;/button&gt;`).join(" ")} &lt;button data-e="x10"&gt;🔁 10 explorações&lt;/button&gt;&lt;/div&gt;
+    &lt;div style="margin-top:4px"&gt;quiz: &lt;select data-q="a"&gt;${[...Array(quiz.t + 1).keys()].map(i =&gt; `&lt;option ${i === quiz.a ? "selected" : ""}&gt;${i}&lt;/option&gt;`).join("")}&lt;/select&gt; acertos de
+      &lt;select data-q="t"&gt;${[3, 5, 10].map(i =&gt; `&lt;option ${i === quiz.t ? "selected" : ""}&gt;${i}&lt;/option&gt;`).join("")}&lt;/select&gt; &lt;button data-e="quiz"&gt;🎯 enviar quiz&lt;/button&gt;
+      &lt;button data-e="dia"&gt;🌙 virar o dia&lt;/button&gt;&lt;/div&gt;`;
+  saida.innerHTML = `&lt;p style="margin:6px 0 2px"&gt;XP total: &lt;b&gt;${xp}&lt;/b&gt; · nível &lt;b&gt;${nv.n}&lt;/b&gt; — ${nv.nome} ${barra(nv.pct, 100, "#2a7f62")} ${nv.prox ? `${nv.pct}% até ${nv.prox}` : "nível máximo"}&lt;/p&gt;
+    &lt;p style="margin:2px 0"&gt;hoje: ${barra(dia.xp, XP_DIA, "#0d3b66")} &lt;b&gt;${dia.xp}&lt;/b&gt; / ${XP_DIA} · só de exploração: ${barra(dia.ev, XP_EVENTOS_DIA, "#b7791f")} &lt;b&gt;${dia.ev}&lt;/b&gt; / ${XP_EVENTOS_DIA}&lt;/p&gt;
+    &lt;ul style="margin:4px 0 0;padding-left:18px"&gt;${log.map(l =&gt; `&lt;li&gt;${l}&lt;/li&gt;`).join("")}&lt;/ul&gt;`;
+  document.querySelectorAll("[data-e]").forEach(b =&gt; b.onclick = () =&gt; {
+    const k = b.dataset.e;
+    if (k === "x10") for (let i = 0; i &lt; 10; i++) somar(2, true, "explorar");
+    else if (k === "quiz") somar(xpQuiz(quiz.a, quiz.t), false, `quiz ${quiz.a}/${quiz.t}`);
+    else if (k === "dia") { dia = { xp: 0, ev: 0 }; log.unshift("🌙 novo dia: os tetos voltam a zero"); }
+    else somar(EVENTOS[k], true, k);
+    mostrar();
+  });
+  document.querySelectorAll("[data-q]").forEach(s =&gt; s.onchange = () =&gt; { quiz[s.dataset.q] = +s.value; if (quiz.a &gt; quiz.t) quiz.a = quiz.t; mostrar(); });
+}
+mostrar();
+</pre></div>
+  <p><b>👀 O que observar:</b> um quiz de 5 com tudo certo vale 70 (50 + 20 do bônus); com 4 acertos, 40. Tocar 🔁 várias vezes esgota a parte de exploração aos 300, e daí em diante explorar dá 0, mas o quiz continua valendo. A missão também conta como exploração. Em 🌙 os tetos voltam a zero, e o XP total fica.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Quantas explorações seguidas esgotam a parte de exploração do dia?</li>
+      <li>Por que o bônus de 20 só vale com 5 questões ou mais?</li>
+      <li>Um quiz de 3 questões com tudo certo vale quanto? E um de 10?</li>
+      <li>Quantos dias, no mínimo, para chegar a "Lenda do Atlas Molecular"?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) 150 (150 × 2 = 300). (2) Para que ninguém faça quizzes de 1 questão só para ganhar o bônus. (3) 30 (sem bônus) e 120 (100 + 20). (4) 4 dias: são 5.000 XP e o teto é 1.500 por dia. Na prática, muito mais, e é isso que o teto quer: o nível mostra estudo ao longo do tempo.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>2</span>As missões do dia e a sequência</h4>
+  <p>A função <code>missoesDe</code> é a <code>missoesHoje</code> do GeoMol: transforma a data em um número (um <i>hash</i>) e usa pedaços desse número para escolher 3 das 9 missões, sem repetir. A <code>sequencia</code> conta os dias seguidos de estudo, de hoje para trás. Se hoje ainda não teve estudo, ela começa de ontem, para a sequência não "quebrar" de manhã. Troque a data, marque e desmarque dias.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: as missões do dia e a sequência de dias ---
+document.body.style.cssText = "margin:0;padding:8px 10px;font:600 13px/1.45 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+const ctl = document.createElement("div"), saida = document.createElement("div");
+document.body.append(ctl, saida);
+
+// === as 9 missões possíveis (js/gamificacao.js) ===
+const MISSOES = [["m_explorar", "Explore 3 moléculas no laboratório"], ["m_construir", "Monte 2 estruturas válidas no Construtor"],
+  ["m_quiz", "Responda 5 questões na Arena"], ["m_acertos", "Acerte 4 questões na Arena"], ["m_comparar", "Compare 2 geometrias na biblioteca"],
+  ["m_animacao", "Assista à animação da repulsão"], ["m_geometria", "Estude 3 geometrias na biblioteca"],
+  ["m_desafio", "Resolva 1 desafio do Construtor"], ["m_3d", "Veja uma molécula em RA ou na câmera"]];
+// === missoesHoje: a data vira um número (hash) e o número escolhe 3 missões sem repetir ===
+function missoesDe(data) {
+  let h = 0; for (const ch of data) h = (h * 31 + ch.charCodeAt(0)) &gt;&gt;&gt; 0;
+  const pool = [...MISSOES], out = [];
+  for (let k = 0; k &lt; 3; k++) { const i = (h &gt;&gt;&gt; (k * 5)) % pool.length; out.push(pool.splice(i, 1)[0]); }
+  return { h, out };
+}
+// === sequencia: conta dias seguidos para trás, a partir de hoje (ou de ontem, se hoje ainda não teve estudo) ===
+const dataLocal = d =&gt; `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+function sequencia(dias, hojeD) {
+  const set = new Set(dias), d = new Date(hojeD); let n = 0;
+  if (!set.has(dataLocal(d))) d.setDate(d.getDate() - 1);
+  while (set.has(dataLocal(d))) { n++; d.setDate(d.getDate() - 1); }
+  return n;
+}
+const HOJE = new Date(2026, 11, 25, 12);              // fixo, para todos verem o mesmo exemplo
+const ultimos = [...Array(10).keys()].map(i =&gt; { const d = new Date(HOJE); d.setDate(d.getDate() - 9 + i); return d; });
+let estudou = new Set(["2026-12-19", "2026-12-20", "2026-12-23", "2026-12-24"]), dataM = "2026-12-25", hora = 22;
+function mostrar() {
+  const m = missoesDe(dataM), seq = sequencia([...estudou], HOJE);
+  // o relógio: às 22h em Brasília (UTC−3) já é o dia seguinte em Greenwich
+  const [a, b, c] = dataM.split("-").map(Number), local = new Date(Date.UTC(a, b - 1, c, hora + 3));
+  const utc = local.toISOString().slice(0, 10);
+  ctl.innerHTML = `&lt;div&gt;missões do dia &lt;input type="date" value="${dataM}" data-d style="font:inherit"&gt;&lt;/div&gt;`;
+  saida.innerHTML = `&lt;p style="margin:5px 0 2px"&gt;hash da data: &lt;b&gt;${m.h}&lt;/b&gt; → posições ${[0, 1, 2].map(k =&gt; (m.h &gt;&gt;&gt; (k * 5))).map((x, k) =&gt; x % (9 - k)).join(", ")}&lt;/p&gt;
+    &lt;ol style="margin:2px 0;padding-left:20px"&gt;${m.out.map(([id, t]) =&gt; `&lt;li&gt;${t} &lt;small style="color:#667"&gt;(${id})&lt;/small&gt;&lt;/li&gt;`).join("")}&lt;/ol&gt;
+    &lt;p style="margin:2px 0;color:#2a7f62"&gt;Toda a turma vê estas mesmas 3 missões nesse dia, sem nada guardado no servidor.&lt;/p&gt;
+    &lt;div style="margin-top:4px"&gt;às &lt;select data-h&gt;${[18, 20, 21, 22, 23].map(x =&gt; `&lt;option ${x === hora ? "selected" : ""}&gt;${x}&lt;/option&gt;`).join("")}&lt;/select&gt; h em Brasília,
+      o dia do aparelho é &lt;b&gt;${dataM}&lt;/b&gt;; o relógio antigo (UTC) dizia &lt;b style="color:${utc === dataM ? "#2a7f62" : "#c2312b"}"&gt;${utc}&lt;/b&gt;${utc === dataM ? "" : " — as missões trocariam antes da meia-noite"}&lt;/div&gt;
+    &lt;hr style="border:0;border-top:1px solid #ccd;margin:6px 0"&gt;
+    &lt;div&gt;dias com estudo (toque para marcar):&lt;/div&gt;
+    &lt;div style="display:flex;gap:3px;flex-wrap:wrap;margin:3px 0"&gt;${ultimos.map(d =&gt; { const k = dataLocal(d), on = estudou.has(k);
+      return `&lt;button data-k="${k}" style="min-width:30px;padding:3px 2px;border-radius:6px;border:1px solid #99a;background:${on ? "#2a7f62" : "#fff"};color:${on ? "#fff" : "#1b2126"}"&gt;${d.getDate()}${k === dataLocal(HOJE) ? "&lt;br&gt;&lt;small&gt;hoje&lt;/small&gt;" : ""}&lt;/button&gt;`; }).join("")}&lt;/div&gt;
+    &lt;p style="margin:2px 0"&gt;sequência: &lt;b&gt;${seq}&lt;/b&gt; dia(s) ${seq &gt;= 3 ? "🔥 medalha &lt;b&gt;Constância&lt;/b&gt;" : `· faltam ${3 - seq} para a medalha 🔥 Constância`}&lt;/p&gt;`;
+  document.querySelector("[data-d]").onchange = e =&gt; { if (e.target.value) { dataM = e.target.value; mostrar(); } };
+  document.querySelector("[data-h]").onchange = e =&gt; { hora = +e.target.value; mostrar(); };
+  document.querySelectorAll("[data-k]").forEach(b2 =&gt; b2.onclick = () =&gt; { const k = b2.dataset.k; estudou.has(k) ? estudou.delete(k) : estudou.add(k); mostrar(); });
+}
+mostrar();
+</pre></div>
+  <p><b>👀 O que observar:</b> a mesma data dá sempre as mesmas missões, em qualquer aparelho. Datas vizinhas costumam repetir uma missão, porque o número muda pouco. Com 19, 20, 23 e 24 marcados, a sequência é 2; marcando o 25 (hoje), vira 3 e aparece a medalha. Às 21 h ou mais, o relógio antigo já dizia "amanhã".</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Por que usar a data, e não um sorteio ao acaso, para escolher as missões?</li>
+      <li>Desmarque o dia 24, deixando o 25. Qual é a sequência? Por quê?</li>
+      <li>Por que a sequência começa de ontem quando hoje ainda não está marcado?</li>
+      <li>O que acontecia com as missões às 22 h antes da correção?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Para que toda a turma tenha as mesmas missões no mesmo dia (dá para combinar em aula) e para não precisar guardar nada no servidor. (2) 1: só o dia 25, porque o 24 quebrou a corrente. (3) Para não mostrar "0 dias" a quem estudou ontem e ainda não abriu o GeoMol hoje. (4) Trocavam: o dia era o de Greenwich, que no Brasil já é o dia seguinte a partir das 21 h.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>3</span>Das tentativas aos gráficos do painel</h4>
+  <p>Uma turma de exemplo, com 8 tentativas. A função <code>painel</code> faz as mesmas contas do servidor para três dos gráficos: a <b>distribuição do aproveitamento</b> (faixas de 10%), o <b>aproveitamento por conteúdo</b> e as <b>questões mais difíceis</b>. Ela também faz a conta do aproveitamento geral e a lista "Dificuldades". Ligue e desligue tentativas.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: das tentativas da turma aos gráficos do painel ---
+document.body.style.cssText = "margin:0;padding:6px 8px;font:600 12px/1.35 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+const ctl = document.createElement("div"), saida = document.createElement("div");
+document.body.append(ctl, saida);
+
+const TOP = { pares: "Pares isolados", angulos: "Ângulos", polaridade: "Polaridade", axe: "Notação AXE" };
+const ENUN = { q1: "Quantos pares isolados há no N do NH₃?", q2: "Ângulo H–O–H da água", q3: "CO₂ é polar?", q4: "AXE do SF₄", q5: "Ângulo do BF₃", q6: "CH₂Cl₂ é polar?" };
+// cada tentativa guarda total, acertos e o detalhe por questão: q (qual), t (conteúdo), a (acertou)
+const d = (q, a) =&gt; ({ q, t: { q1: "pares", q2: "angulos", q3: "polaridade", q4: "axe", q5: "angulos", q6: "polaridade" }[q], a });
+const TENT = [
+  { quem: "Ana", tipo: "quiz", det: [d("q1", 1), d("q2", 1), d("q3", 0), d("q4", 1), d("q5", 1)] },
+  { quem: "Bruno", tipo: "quiz", det: [d("q1", 1), d("q2", 0), d("q3", 0), d("q4", 0), d("q6", 0)] },
+  { quem: "Caio", tipo: "quiz", det: [d("q1", 1), d("q2", 1), d("q3", 1), d("q5", 1), d("q6", 0)] },
+  { quem: "Duda", tipo: "quiz", det: [d("q2", 0), d("q3", 0), d("q4", 1), d("q5", 1), d("q6", 1)] },
+  { quem: "Enzo", tipo: "desafio", det: [d("q4", 1)] },
+  { quem: "Enzo", tipo: "quiz", det: [d("q1", 1), d("q3", 0), d("q6", 0)] },
+  { quem: "Ana", tipo: "desafio", det: [d("q4", 1)] },
+  { quem: "Bruno", tipo: "desafio", det: [d("q4", 0)] }
+].map(t =&gt; ({ ...t, total: t.det.length, acertos: t.det.filter(x =&gt; x.a).length }));
+let liga = TENT.map(() =&gt; true);
+
+// === as contas do servidor (case 'painel' em api/geomol.php) ===
+function painel(L) {
+  const soma = k =&gt; L.reduce((s, l) =&gt; s + l[k], 0);
+  const aprov = soma("total") ? Math.round(100 * soma("acertos") / soma("total")) : null;           // pondera pelo nº de itens
+  const media = L.length ? Math.round(L.reduce((s, l) =&gt; s + 100 * l.acertos / l.total, 0) / L.length) : null; // (o painel NÃO usa esta)
+  const faixas = Array(10).fill(0);
+  L.forEach(l =&gt; faixas[Math.min(9, Math.floor(100 * l.acertos / l.total / 10))]++);
+  const agr = campo =&gt; { const g = {}; L.forEach(l =&gt; l.det.forEach(x =&gt; { const k = x[campo]; g[k] = g[k] || { k, n: 0, ac: 0 }; g[k].n++; g[k].ac += x.a; }));
+    return Object.values(g).map(x =&gt; ({ ...x, pct: Math.round(100 * x.ac / x.n) })); };
+  const topicos = agr("t").sort((a, b) =&gt; a.pct - b.pct);
+  const questoes = agr("q").sort((a, b) =&gt; a.pct - b.pct || b.n - a.n);                          // menor % primeiro; empate: mais respondida
+  const dificuldades = questoes.filter(q =&gt; q.n &gt;= 3 &amp;&amp; q.pct &lt; 60);
+  return { aprov, media, faixas, topicos, questoes, dificuldades };
+}
+function mostrar() {
+  const L = TENT.filter((_, i) =&gt; liga[i]), r = painel(L), maxF = Math.max(1, ...r.faixas);
+  ctl.innerHTML = `&lt;div style="display:flex;flex-wrap:wrap;gap:0 7px"&gt;${TENT.map((t, i) =&gt; `&lt;label style="font-weight:600"&gt;&lt;input type="checkbox" data-i="${i}" ${liga[i] ? "checked" : ""}&gt; ${t.quem} ${t.tipo === "desafio" ? "🧩" : "🎯"} ${t.acertos}/${t.total}&lt;/label&gt;`).join("")}&lt;/div&gt;`;
+  const barraH = (pct, cor) =&gt; `&lt;span style="display:inline-block;width:40px;height:8px;background:#dde3e0;border-radius:5px;vertical-align:middle;overflow:hidden"&gt;&lt;span style="display:block;height:100%;width:${pct}%;background:${cor}"&gt;&lt;/span&gt;&lt;/span&gt;`;
+  saida.innerHTML = `&lt;p style="margin:4px 0 2px"&gt;aproveitamento: &lt;b&gt;${r.aprov ?? "—"}%&lt;/b&gt; &lt;small style="color:#667"&gt;(acertos ÷ itens; a média das % daria ${r.media ?? "—"}%)&lt;/small&gt;&lt;/p&gt;
+    &lt;div style="display:flex;gap:8px;align-items:flex-start"&gt;
+      &lt;div&gt;&lt;div&gt;📊 Faixas de 10%&lt;/div&gt;
+        &lt;svg viewBox="0 0 210 84" width="140" height="56"&gt;${r.faixas.map((n, i) =&gt; `&lt;rect x="${i * 21 + 1}" y="${68 - 52 * n / maxF}" width="19" height="${52 * n / maxF}" fill="#0d3b66"/&gt;&lt;text x="${i * 21 + 10}" y="81" font-size="11" text-anchor="middle" fill="#445"&gt;${i * 10}&lt;/text&gt;${n ? `&lt;text x="${i * 21 + 10}" y="${64 - 52 * n / maxF}" font-size="12" text-anchor="middle"&gt;${n}&lt;/text&gt;` : ""}`).join("")}&lt;/svg&gt;&lt;/div&gt;
+      &lt;div&gt;&lt;div&gt;🧭 Por conteúdo&lt;/div&gt;${r.topicos.map(t =&gt; `&lt;div&gt;${barraH(t.pct, t.pct &lt; 60 ? "#c2312b" : "#2a7f62")} ${t.pct}% ${TOP[t.k]} &lt;small&gt;(${t.n})&lt;/small&gt;&lt;/div&gt;`).join("")}&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div style="margin-top:3px"&gt;❓ Mais difíceis primeiro:&lt;/div&gt;
+    &lt;ol style="margin:1px 0;padding-left:18px"&gt;${r.questoes.slice(0, 3).map(q =&gt; `&lt;li&gt;${ENUN[q.k]} — &lt;b&gt;${q.pct}%&lt;/b&gt; de ${q.n}${r.dificuldades.includes(q) ? ' &lt;span style="color:#c2312b"&gt;⚠️ Dificuldades&lt;/span&gt;' : ""}&lt;/li&gt;`).join("")}&lt;/ol&gt;
+    &lt;p style="margin:1px 0;color:#667"&gt;⚠️ Dificuldades: 3 respostas ou mais e menos de 60%.&lt;/p&gt;`;
+  document.querySelectorAll("[data-i]").forEach(c =&gt; c.onchange = () =&gt; { liga[+c.dataset.i] = c.checked; mostrar(); });
+}
+mostrar();
+</pre></div>
+  <p><b>👀 O que observar:</b> com tudo ligado, a turma tem 58% e Polaridade é o conteúdo mais fraco (22%). "CO₂ é polar?" lidera as difíceis, com 20%. Um 100% cai na última faixa (90 a 100). As três primeiras questões têm menos de 60% e 3 respostas ou mais, por isso aparecem em "Dificuldades".</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Deixe ligados só o quiz do Bruno e o desafio da Ana. Qual é o aproveitamento? E a média simples?</li>
+      <li>Por que o painel soma acertos e itens, em vez de tirar a média das porcentagens?</li>
+      <li>Desligue o quiz da Duda. "Ângulo H–O–H da água" continua em "Dificuldades"?</li>
+      <li>Por que exigir 3 respostas para uma questão entrar em "Dificuldades"?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) 33% (2 acertos em 6 itens), contra 60% na média simples (20% e 100%). Um desafio de 1 item pesaria tanto quanto um quiz de 5. (2) Pelo mesmo motivo: cada item conta uma vez, e uma tentativa curta não distorce o resultado. (3) Não: fica com 2 de 3 (67%) e sai da lista. (4) Porque com 1 ou 2 respostas a porcentagem é quase sorte: um erro só daria 0% e colocaria a questão entre as "difíceis".</p>
+  </details>
+</div>
+<div class="pf-ideia"><b>💡 Uma correção feita nesta etapa.</b> O GeoMol usava a data de Greenwich para o "dia" do jogo. No Brasil, depois das 21 h as missões já trocavam e a sequência marcava o dia seguinte. Agora o dia é o do aparelho (<code>dataLocal</code>, em <code>js/util.js</code>), e há 6 testes novos para a data, a sequência e as missões.</div>
+
+<h3 id="e6-plataforma">4. Onde isso está no GeoMol</h3>
+<table class="pf-tab"><thead><tr><th>No código</th><th>Papel (comparação)</th><th>O que você viu aqui que está lá</th></tr></thead><tbody>
+  <tr><td><code>js/gamificacao.js</code></td><td>O livro de regras do jogo</td><td>Os 9 níveis e <code>nivelDe</code> (Passo 1), as 15 conquistas, os 7 capítulos, as 9 missões, <code>missoesHoje</code> e <code>sequencia</code> (Passo 2), e <code>registrar</code>, que recebe cada ação e mostra os avisos.</td></tr>
+  <tr><td><code>api/geomol.php</code> e <code>api/_geomol.php</code></td><td>O juiz e o contador</td><td>O XP de cada evento, do quiz e do desafio, os tetos de 1.500 e 300 (Passo 1), o ranking só de quem aceita aparecer e as contas do painel (Passo 3).</td></tr>
+  <tr><td><code>js/estudante.js</code></td><td>O boletim do estudante</td><td>Nível, conquistas, capítulos, histórico, a opção de aparecer no ranking e o download dos próprios dados.</td></tr>
+  <tr><td><code>js/professor.js</code></td><td>A sala dos professores</td><td>Turmas, atividades, salas e os 9 gráficos, com filtros por turma e período e exportação em CSV, PDF e PNG.</td></tr>
+  <tr><td><code>js/graficos.js</code></td><td>A gráfica</td><td>Carrega o Chart.js, aplica as cores e salva cada gráfico como imagem com título e rodapé.</td></tr>
+  <tr><td><code>scripts/testar.mjs</code></td><td>A banca examinadora</td><td>Os testes novos da data local, da sequência de dias e das 3 missões diferentes.</td></tr>
+</tbody></table>
+<p><b>Os 9 gráficos do painel:</b> atividades por tipo; aproveitamento por tipo; atividades por nível de ensino; aproveitamento por conteúdo; evolução semanal; atividades por dia; distribuição do aproveitamento; tempo por item × aproveitamento; acertos e erros nas questões mais difíceis (até 12).</p>
+<p>Para comparar com o seu: <a href="index.html#/estudante" target="_blank" rel="noopener">Página do estudante ↗</a> · <a href="index.html#/professor" target="_blank" rel="noopener">Painel do professor ↗</a></p>
+
+<h3 id="e6-erros">5. Deu errado? Os tropeços mais comuns</h3>
+<table class="pf-tab"><thead><tr><th>O que aparece</th><th>Causa provável</th><th>Como resolver</th></tr></thead><tbody>
+  <tr><td>"Explorei e não ganhei XP"</td><td>A molécula já tinha sido explorada (só conta a primeira vez), ou a parte de exploração do dia chegou a 300.</td><td>É de propósito. Para ganhar mais, faça quizzes e desafios.</td></tr>
+  <tr><td>O XP parou de subir no fim do dia</td><td>O teto de 1.500 XP por dia.</td><td>Volta no dia seguinte. Explique à turma que o teto existe para valorizar a constância.</td></tr>
+  <tr><td>O estudante não aparece no ranking</td><td>O ranking geral só mostra quem marcou "aparecer no ranking".</td><td>A escolha é do estudante, na página dele. O professor vê todos no painel.</td></tr>
+  <tr><td>Painel vazio</td><td>Ninguém da turma fez atividade no período escolhido, ou o filtro está numa turma sem estudantes.</td><td>Troque o período para "tudo" ou confira o código da turma.</td></tr>
+  <tr><td>Uma questão com 0% aparece como a mais difícil</td><td>Ela teve uma ou duas respostas só.</td><td>Olhe o número de respostas. A lista "Dificuldades" já pede 3 ou mais.</td></tr>
+  <tr><td>As missões "trocaram" à noite</td><td>Versão antiga, de antes da correção do dia local.</td><td>Recarregue a página.</td></tr>
+</tbody></table>
+
+<h3 id="e6-teste">6. Teste rápido</h3>
+<div class="pf-quiz"><p class="pf-q">1. Quanto vale um quiz de 10 questões com tudo certo?</p>
+  <ol class="pf-ops"><li>100.</li><li data-certa>120: 10 por acerto, mais 20 por acertar tudo.</li><li>150.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>O bônus de 20 vale para quizzes de 5 questões ou mais.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">2. Por que existe uma parte do teto só para exploração (300 XP)?</p>
+  <ol class="pf-ops"><li>Para economizar o servidor.</li><li data-certa>Porque explorar não é avaliado: sem limite, daria para subir de nível só clicando.</li><li>Porque a RA gasta bateria.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>O teto de 1.500 continua valendo para tudo; o de 300 é só para o que não tem acerto e erro.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">3. Como duas pessoas da mesma turma recebem as mesmas missões no mesmo dia?</p>
+  <ol class="pf-ops"><li>O professor escolhe.</li><li data-certa>As missões saem de uma conta feita com a data.</li><li>O servidor sorteia e manda para todos.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>É a <code>missoesHoje</code>: mesma data, mesmo número, mesmas 3 missões.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">4. Um quiz de 10 com 5 acertos e um desafio de 1 item errado. Qual é o aproveitamento no painel?</p>
+  <ol class="pf-ops"><li>25%, a média de 50% e 0%.</li><li data-certa>45%: 5 acertos em 11 itens.</li><li>50%.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>O painel soma acertos e itens; cada item pesa o mesmo.</p></details></div>
+
+<h3 id="e6-check">7. Eu consigo…</h3>
+<p>Marque o que você já domina. Fica salvo neste aparelho e aparece na barrinha do mapa.</p>
+<ul class="pf-check" data-id="geo-e6">
+  <li>Dizer quanto XP vale cada ação e por que existem os tetos do dia.</li>
+  <li>Prever o nível de um estudante a partir do XP.</li>
+  <li>Explicar como as missões do dia são escolhidas.</li>
+  <li>Contar uma sequência de dias como o GeoMol conta.</li>
+  <li>Ligar cada capítulo da história a uma ação de estudo.</li>
+  <li>Ler os 9 gráficos do painel e desconfiar de porcentagens com poucas respostas.</li>
+  <li>Conduzir com uma turma a oficina "Jogo com propósito" (item 8).</li>
+</ul>
+
+<h3 id="e6-formacao">8. Leve para a sua formação</h3>
+<p><b>Oficina "Jogo com propósito"</b>, para professores da educação básica e licenciandos. Não exige saber programar.</p>
+<table class="pf-tab"><thead><tr><th>Tempo</th><th>Momento</th><th>O que os cursistas fazem</th></tr></thead><tbody>
+  <tr><td>0–20 min</td><td>Jogar</td><td>Com contas de teste numa turma, cumprem as missões do dia e o Capítulo 1 da história. Anotam o XP antes e depois de cada ação.</td></tr>
+  <tr><td>20–45 min</td><td>Descobrir as regras</td><td>Com as anotações, tentam descobrir quanto vale cada ação. Depois conferem no Passo 1 e discutem: o que o jogo premia? O que ele não premia?</td></tr>
+  <tr><td>45–75 min</td><td>Ler o painel</td><td>O formador abre o painel da turma de teste. Em grupos, cada um lê dois gráficos e escreve uma frase do tipo "a turma precisa de… porque o gráfico mostra…". Comparam com o Passo 3.</td></tr>
+  <tr><td>75–105 min</td><td>Desenhar</td><td>Em duplas, criam no papel uma missão, uma conquista ou um capítulo novo para a própria turma, ligado a um objetivo de aprendizagem. Indicam como ele seria conferido (que ação, quantas vezes).</td></tr>
+  <tr><td>105–120 min</td><td>Fechar</td><td>Cada dupla apresenta a criação em 1 minuto. A turma responde: ela premia estudar ou premia clicar?</td></tr>
+</tbody></table>
+<div class="pf-2">
+  <div class="pf-box"><b>🧭 Mediação</b><ul>
+    <li>Pergunte sempre "o que esse ponto ensina?": todo incentivo deve apontar para uma ação de estudo.</li>
+    <li>Ranking motiva uns e desanima outros. No GeoMol ele é opcional; discuta quando usar o da turma e quando não usar.</li>
+    <li>Use o painel para decidir a próxima aula, não para dar nota a partir do XP.</li></ul></div>
+  <div class="pf-box"><b>♿ Inclusão</b><ul>
+    <li>A opção "mais tempo" da acessibilidade não tira pontos (Etapa 5); lembre a turma.</li>
+    <li>Os avisos de conquista e de missão são lidos pelo leitor de tela; se o aparelho pede para reduzir o movimento, eles aparecem sem animação.</li>
+    <li>Na oficina, quem não puder jogar no celular pode fazer a dupla "anotadora" do Momento 1.</li></ul></div>
+</div>
+<div class="pf-box"><b>📊 Como avaliar</b><p>Peça a cada cursista a missão ou conquista criada no Momento 4, com: o objetivo de aprendizagem, a ação conferida, o número de vezes e por que ela não premia só clicar. Bom critério: dá para conferir a partir de uma ação que o GeoMol já registra?</p></div>
+<div class="pf-alerta"><b>Privacidade.</b> Use contas de teste na oficina. O painel mostra nomes e resultados dos estudantes: não projete o painel de uma turma real para outras pessoas. No ranking, o nome aparece abreviado (por exemplo, "Ana S.") e só de quem aceitou aparecer.</div>
+
+<h3 id="e6-glossario">9. Glossário</h3>
+<dl class="pf-glos">
+  <dt>XP</dt><dd>Pontos de experiência: somam ao longo do tempo e definem o nível.</dd>
+  <dt>Teto diário</dt><dd>O máximo de XP que se ganha num dia: 1.500 no total e 300 vindos de exploração.</dd>
+  <dt>Nível</dt><dd>Uma das 9 faixas de XP, cada uma com um nome, de "Estagiário(a) do Laboratório" a "Lenda do Atlas Molecular".</dd>
+  <dt>Conquista (medalha)</dt><dd>Um marco do estudo, como "Explorou 15 moléculas diferentes". São 15.</dd>
+  <dt>Missão do dia</dt><dd>Uma das 3 tarefas curtas do dia, escolhidas pela data. Cada uma vale 30 XP.</dd>
+  <dt>Hash</dt><dd>Uma conta que transforma um texto (aqui, a data) num número sempre igual para o mesmo texto.</dd>
+  <dt>Sequência</dt><dd>Quantos dias seguidos a pessoa estudou, contando de hoje (ou de ontem) para trás.</dd>
+  <dt>Tentativa</dt><dd>O registro de um quiz, desafio ou sala ao vivo: itens, acertos, tempo e detalhe por questão.</dd>
+  <dt>Aproveitamento</dt><dd>Acertos divididos pelos itens, em porcentagem. No painel, é a soma de todos os acertos dividida pela soma de todos os itens.</dd>
+</dl>
+<p style="color:var(--pf-mut);font-weight:700;margin-top:14px">Próxima etapa (em breve): <b>Etapa 7 · 📱 RA, RV e cartões</b>, sobre WebXR, Quick Look, os óculos de celular e os QR Codes.</p>

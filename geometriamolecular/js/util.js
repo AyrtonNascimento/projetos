@@ -8,7 +8,9 @@ export const num = (x, d = 1) => (x === null || x === undefined || x === "") ? "
 export const grau = (x, d = 1) => x === null || x === undefined ? "—" : num(x, d) + "°";
 export const embaralhar = (a, rnd = Math.random) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 export const sorteio = (a, rnd = Math.random) => a[Math.floor(rnd() * a.length)];
-export const hoje = () => new Date().toISOString().slice(0, 10);
+/* Data no fuso do aparelho (AAAA-MM-DD). Com toISOString o "dia" viraria às 21h no Brasil. */
+export const dataLocal = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+export const hoje = () => dataLocal();
 
 /* Fórmula com índices Unicode → HTML acessível (o leitor de tela lê "S F 4"). */
 export const formulaHtml = f => `<span class="formula">${esc(f)}</span>`;

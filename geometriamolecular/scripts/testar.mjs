@@ -227,5 +227,16 @@ for (const [id, tipo, V, A, F] of [["xef4", "m", 4, 4, 1], ["bf3", "m", 3, 3, 1]
 }
 DESAFIOS_PADRAO.forEach(d => t(`desafio ${d.geometria}: forma existe`, !!NOMES_FORMA[d.geometria]));
 
+// dia do jogo no fuso do aparelho: 22h30 de 25/12 ainda é 25/12 (antes virava às 21h no Brasil)
+const { dataLocal } = await import("../js/util.js");
+const { sequencia, G } = await import("../js/gamificacao.js");
+t("dia local: 22h30 continua no mesmo dia", dataLocal(new Date(2026, 11, 25, 22, 30)) === "2026-12-25");
+t("dia local: 00h10 já é o dia seguinte", dataLocal(new Date(2026, 11, 26, 0, 10)) === "2026-12-26");
+const diaMenos = n => { const d = new Date(); d.setDate(d.getDate() - n); return dataLocal(d); };
+t("sequência: hoje, ontem e anteontem = 3", sequencia([diaMenos(2), diaMenos(1), diaMenos(0)]) === 3);
+t("sequência: hoje ainda sem estudo conta a partir de ontem", sequencia([diaMenos(3), diaMenos(2), diaMenos(1)]) === 3);
+t("sequência: um dia de folga zera a contagem", sequencia([diaMenos(4), diaMenos(3), diaMenos(1), diaMenos(0)]) === 2);
+{ const m = G.missoesHoje(); t("missões do dia: 3 diferentes", m.length === 3 && new Set(m.map(x => x.id)).size === 3); }
+
 console.log(`\n${ok} testes passaram, ${falhas} falharam.`);
 process.exit(falhas ? 1 : 0);

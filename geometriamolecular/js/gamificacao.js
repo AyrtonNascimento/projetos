@@ -3,7 +3,7 @@
    O XP é calculado e guardado no servidor (com teto diário). As conquistas e a
    narrativa ficam no progresso do aluno (GEPTEC_AUTH.progresso("geomol")).
    ========================================================= */
-import { api, toast, esc, hoje } from "./util.js";
+import { api, toast, esc, hoje, dataLocal } from "./util.js";
 
 export const NIVEIS_XP = [
   [0, "Estagiário(a) do Laboratório"], [100, "Observador(a) de Elétrons"], [300, "Explorador(a) de Formas"],
@@ -66,11 +66,11 @@ const MISSOES = [
   { id: "m_3d", txt: "Veja uma molécula em RA ou na câmera", alvo: 1, conta: "ra3d" }
 ];
 
-function sequencia(dias){
+export function sequencia(dias){
   if (!dias.length) return 0;
   const set = new Set(dias); let n = 0; const d = new Date();
-  if (!set.has(d.toISOString().slice(0, 10))) d.setDate(d.getDate() - 1);
-  while (set.has(d.toISOString().slice(0, 10))) { n++; d.setDate(d.getDate() - 1); }
+  if (!set.has(dataLocal(d))) d.setDate(d.getDate() - 1);
+  while (set.has(dataLocal(d))) { n++; d.setDate(d.getDate() - 1); }
   return n;
 }
 const novo = () => ({ v: 1, exploradas: [], geometrias: [], construidas: [], formas: [], expandida: false, animacoes: 0, comparacoes: 0,
