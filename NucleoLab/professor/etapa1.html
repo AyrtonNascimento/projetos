@@ -1,0 +1,315 @@
+<!-- NÚCLEO LAB · Caderno do Professor · Etapa 1. Aberto pela aba "🎓 Professor" do editar.html (professor-aba.js). -->
+<h2>🧮 Etapa 1 · O motor físico: da equação ao simulador</h2>
+<p style="font-weight:700;color:var(--pf-mut)">Os laboratórios do NÚCLEO LAB não são animações soltas: por trás de cada um há uma equação da física, escrita em poucas linhas de JavaScript no arquivo <code>js/fisica.js</code>. Nesta etapa você abre esse "motor" e mexe em três partes dele: a meia-vida, a reação em cadeia e a fusão.</p>
+<nav class="pf-sum" aria-label="Partes desta etapa"></nav>
+
+<h3 id="e1-abertura">1. Para começar</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>🎯 Ao final você vai saber</b><ul>
+    <li>ler uma <b>equação física</b> escrita como função de programa;</li>
+    <li>explicar a <b>meia-vida</b> e a <b>atividade</b> (em becquerel) com os isótopos do NÚCLEO LAB;</li>
+    <li>dizer como o <b>fator k</b> decide se a reação em cadeia cresce, fica estável ou se apaga;</li>
+    <li>explicar por que a fusão precisa de <b>temperatura, densidade e tempo</b> (o critério de Lawson).</li></ul></div>
+  <div class="pf-box"><b>⏱️ Tempo</b><p>Uns <b>50 minutos</b> para estudar sozinho.</p><p>Na formação, use o roteiro de <b>2 horas</b> do item 8.</p></div>
+  <div class="pf-box"><b>🧰 Você vai precisar</b><ul>
+    <li>só do navegador: os exemplos rodam aqui mesmo;</li>
+    <li>os <a href="index.html#/laboratorios" target="_blank" rel="noopener">laboratórios</a> abertos numa outra aba, para comparar;</li>
+    <li>para a oficina: papel milimetrado, 100 moedas (ou feijões) e uma calculadora.</li></ul></div>
+</div>
+
+<h3 id="e1-ideia">2. A ideia central: modelo didático, com as hipóteses na tela</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>📐 Uma equação, uma função</b><p>Cada fórmula vira uma função que recebe números e devolve números. A meia-vida, por exemplo, é <code>N = N0 · (1/2)^(t/T½)</code>: a função <code>decaimento</code> recebe N0, T½ e t e devolve quantos núcleos restam e a atividade.</p></div>
+  <div class="pf-box"><b>🔬 Dados de referência</b><p>Onde a física não cabe numa fórmula simples, o programa usa <b>tabelas de referência</b> e interpola entre os pontos. É o caso da reatividade da fusão D–T, tirada de Bosch e Hale (1992), e das meias-vidas dos isótopos médicos.</p></div>
+  <div class="pf-box"><b>🗒️ Simplificar, mas avisar</b><p>Um simulador escolar não é um código de projeto de reator. O NÚCLEO LAB simplifica, e diz isso: a chance de um nêutron causar nova fissão é um número didático, e cada laboratório mostra as hipóteses usadas. O segredo é simplificar <b>sem ensinar errado</b>.</p></div>
+</div>
+<figure class="pf-fig">
+  <svg viewBox="0 0 760 250" role="img" aria-label="O caminho de um número no NÚCLEO LAB: o controle que o estudante mexe vira um número, a função de física em js/fisica.js calcula o resultado, e o laboratório mostra o resultado em texto, num gráfico e na cena 3D. Um quadro de hipóteses acompanha o cálculo.">
+    <text x="20" y="24" font-size="14" font-weight="900" fill="#14213D">Do controle ao resultado, passando pela equação</text>
+    <defs><marker id="n1s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#5f6b7a"/></marker></defs>
+    <g font-size="12" font-weight="800" text-anchor="middle">
+      <rect x="20" y="90" width="150" height="64" rx="10" fill="#fff" stroke="#14213D" stroke-width="2"/><text x="95" y="116" fill="#14213D">🎚️ controle</text><text x="95" y="136" font-size="11" fill="#5f6b7a">temperatura, barras…</text>
+      <line x1="172" y1="122" x2="238" y2="122" stroke="#5f6b7a" stroke-width="2.5" marker-end="url(#n1s)"/>
+      <rect x="240" y="80" width="210" height="84" rx="10" fill="#e6f7f2" stroke="#00b894" stroke-width="2"/><text x="345" y="106" fill="#14213D">🧮 js/fisica.js</text><text x="345" y="126" font-size="11" fill="#5f6b7a">decaimento · fatorK · fusao</text><text x="345" y="144" font-size="11" fill="#5f6b7a">usina · massaU235</text>
+      <rect x="240" y="186" width="210" height="44" rx="10" fill="#fff8e6" stroke="#b7791f" stroke-width="2"/><text x="345" y="213" fill="#14213D">🗒️ hipóteses na tela</text>
+      <line x1="345" y1="166" x2="345" y2="184" stroke="#5f6b7a" stroke-width="2"/>
+      <line x1="452" y1="112" x2="518" y2="70" stroke="#5f6b7a" stroke-width="2.5" marker-end="url(#n1s)"/><line x1="452" y1="122" x2="518" y2="122" stroke="#5f6b7a" stroke-width="2.5" marker-end="url(#n1s)"/><line x1="452" y1="132" x2="518" y2="174" stroke="#5f6b7a" stroke-width="2.5" marker-end="url(#n1s)"/>
+      <rect x="520" y="44" width="220" height="44" rx="10" fill="#fff" stroke="#14213D" stroke-width="2"/><text x="630" y="71" fill="#14213D">📝 resultado em texto</text>
+      <rect x="520" y="100" width="220" height="44" rx="10" fill="#fff" stroke="#14213D" stroke-width="2"/><text x="630" y="127" fill="#14213D">📈 gráfico</text>
+      <g class="sobe"><rect x="520" y="156" width="220" height="44" rx="10" fill="#e6f7f2" stroke="#00b894" stroke-width="2"/><text x="630" y="183" fill="#00785f">🎨 cena 3D, RA e RV</text></g>
+    </g>
+  </svg>
+  <figcaption>Figura 1. O mesmo número calculado aparece em três lugares. O texto vem primeiro: é ele que o leitor de tela lê.</figcaption>
+</figure>
+<div class="pf-fala">Quando o estudante mexe nas barras de controle, não é a animação que decide o que acontece: é a conta. A animação só mostra a conta. Por isso dá para confiar no que se vê, e dá para conferir com lápis e papel.</div>
+
+<h3 id="e1-mao">3. Mão na massa</h3>
+<p>Em cada passo: <b>leia</b> o código, toque em <b>▶ Rodar</b>, <b>mude algo</b> e rode de novo. As funções são as de <code>js/fisica.js</code>, copiadas como estão.</p>
+
+<div class="pf-passo">
+  <h4><span>1</span>A meia-vida e a atividade</h4>
+  <p>A função <code>decaimento</code> recebe a quantidade inicial de núcleos (N0), a meia-vida (T½) e o tempo (t), tudo em segundos. Ela devolve os núcleos que restam e a <b>atividade</b>: quantos núcleos se desintegram por segundo (em becquerel, Bq), que é λ × N, com λ = ln 2 ÷ T½. Os isótopos são 5 dos 6 do laboratório "Meia-vida e blindagem", com as meias-vidas reais.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: a meia-vida, com os isótopos do NÚCLEO LAB ---
+document.body.style.cssText = "margin:0;padding:6px 8px;font:600 12px/1.35 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+const ctl = document.createElement("div"), cv = document.createElement("canvas"), saida = document.createElement("div");
+document.body.append(ctl, cv, saida);
+
+// === de js/fisica.js: N(t) = N0 · (1/2)^(t/T½) ; A = λN, com λ = ln2 / T½ ===
+function decaimento(N0, meiaVidaS, tS) {
+  const lambda = Math.LN2 / meiaVidaS;
+  const N = N0 * Math.pow(0.5, tS / meiaVidaS);
+  return { N, fracao: N / N0, lambda, atividadeBq: lambda * N, meiasVidas: tS / meiaVidaS };
+}
+const ISOTOPOS = [
+  { id: "tc99m", nome: "Tecnécio-99m", meiaVidaH: 6.0, uso: "cintilografia" },
+  { id: "f18", nome: "Flúor-18", meiaVidaH: 1.83, uso: "PET-CT" },
+  { id: "i131", nome: "Iodo-131", meiaVidaH: 8.02 * 24, uso: "tireoide" },
+  { id: "co60", nome: "Cobalto-60", meiaVidaH: 5.27 * 365.25 * 24, uso: "radioterapia" },
+  { id: "c14", nome: "Carbono-14", meiaVidaH: 5730 * 365.25 * 24, uso: "datação" }
+];
+const N0 = 1e6;                                           // o laboratório começa com 1 milhão de núcleos
+let iso = ISOTOPOS[0], m = 2;                             // m = tempo decorrido, em meias-vidas
+const tempo = h =&gt; h &lt; 48 ? `${(+h.toFixed(1)).toLocaleString("pt-BR")} h` : h &lt; 24 * 730 ? `${Math.round(h / 24).toLocaleString("pt-BR")} dias` : `${Math.round(h / 8766).toLocaleString("pt-BR")} anos`;
+const sup = e =&gt; String(e).split("").map(c =&gt; "⁰¹²³⁴⁵⁶⁷⁸⁹"["0123456789".indexOf(c)] || (c === "-" ? "⁻" : c)).join("");
+const cient = x =&gt; { if (x === 0) return "0"; const e = Math.floor(Math.log10(Math.abs(x))), b = x / 10 ** e; return e &gt;= -2 &amp;&amp; e &lt;= 5 ? Math.round(x).toLocaleString("pt-BR") : `${b.toFixed(2).replace(".", ",")} × 10${sup(e)}`; };
+
+function desenhar() {
+  const T = iso.meiaVidaH * 3600, r = decaimento(N0, T, m * T);
+  const W = Math.min(340, innerWidth - 20), H = 120;
+  cv.width = W * 2; cv.height = H * 2; cv.style.width = W + "px"; cv.style.height = H + "px";
+  const g = cv.getContext("2d"); g.scale(2, 2); g.fillStyle = "#fff"; g.fillRect(0, 0, W, H);
+  const X = k =&gt; 26 + (W - 36) * k / 8, Y = f =&gt; 10 + (H - 30) * (1 - f);
+  g.strokeStyle = "#ccd"; g.fillStyle = "#556"; g.font = "600 9px system-ui";
+  for (let k = 0; k &lt;= 8; k++) { g.beginPath(); g.moveTo(X(k), Y(0)); g.lineTo(X(k), Y(1)); g.stroke(); g.fillText(k, X(k) - 2, H - 8); }
+  [1, 0.5, 0.25].forEach(f =&gt; g.fillText(f === 1 ? "100%" : f * 100 + "%", 0, Y(f) + 3));
+  g.strokeStyle = "#00b894"; g.lineWidth = 2.5; g.beginPath();
+  for (let i = 0; i &lt;= 160; i++) { const k = i / 20; (i ? g.lineTo : g.moveTo).call(g, X(k), Y(Math.pow(0.5, k))); } g.stroke();
+  g.fillStyle = "#e17055"; g.beginPath(); g.arc(X(m), Y(r.fracao), 4.5, 0, 7); g.fill();
+  g.fillStyle = "#556"; g.fillText("meias-vidas →", W - 70, 14);
+  saida.innerHTML = `&lt;p style="margin:4px 0 0"&gt;depois de &lt;b&gt;${tempo(m * iso.meiaVidaH)}&lt;/b&gt; (${m.toLocaleString("pt-BR")} meias-vidas) restam &lt;b&gt;${cient(r.N)}&lt;/b&gt; núcleos (${(r.fracao * 100).toLocaleString("pt-BR", { maximumFractionDigits: 2 })}%).&lt;/p&gt;
+    &lt;p style="margin:2px 0"&gt;atividade: &lt;b&gt;${cient(r.atividadeBq)} Bq&lt;/b&gt; (desintegrações por segundo) · λ = ${cient(r.lambda)} por segundo&lt;/p&gt;`;
+}
+ctl.innerHTML = `&lt;div&gt;&lt;select data-i&gt;${ISOTOPOS.map((x, i) =&gt; `&lt;option value="${i}"&gt;${x.nome} · T½ ${tempo(x.meiaVidaH)} · ${x.uso}&lt;/option&gt;`).join("")}&lt;/select&gt;&lt;/div&gt;
+  &lt;div&gt;tempo decorrido: &lt;select data-m&gt;${[0, 0.5, 1, 2, 3, 5, 8].map(v =&gt; `&lt;option ${v === m ? "selected" : ""}&gt;${v}&lt;/option&gt;`).join("")}&lt;/select&gt; meias-vidas&lt;/div&gt;`;
+document.querySelector("[data-i]").onchange = e =&gt; { iso = ISOTOPOS[+e.target.value]; desenhar(); };
+document.querySelector("[data-m]").onchange = e =&gt; { m = +e.target.value; desenhar(); };
+desenhar();
+</pre></div>
+  <p><b>👀 O que observar:</b> a curva é a mesma para todos os isótopos, porque o eixo está em meias-vidas: depois de 1, resta metade; de 2, um quarto; de 8, só 3.906 de 1 milhão (0,39%). O que muda é o <b>tempo</b> e a <b>atividade</b>. Com o mesmo milhão de núcleos, o tecnécio-99m tem 32 Bq e o carbono-14, menos de 0,000004 Bq.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Por que, com o mesmo número de núcleos, o tecnécio tem uma atividade tão maior que o carbono-14?</li>
+      <li>Depois de quantas meias-vidas resta menos de 1% dos núcleos?</li>
+      <li>A curva chega a zero? O que isso quer dizer para o rejeito radioativo?</li>
+      <li>Por que o hospital usa tecnécio-99m (6 h) para exames, e não cobalto-60 (5 anos)?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Porque a atividade é λN, e λ = ln 2 ÷ T½: meia-vida curta significa muitas desintegrações por segundo. (2) 7: (1/2)⁷ ≈ 0,8%. Com 6, ainda resta 1,6%. (3) Nunca chega a zero no modelo; na prática, depois de muitas meias-vidas a atividade fica tão baixa quanto a natural. Rejeitos de meia-vida longa precisam de guarda por muito tempo. (4) Porque ele dá sinal forte durante o exame e some do corpo em poucos dias; o cobalto-60 é para fontes de radioterapia, longe do paciente.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>2</span>O fator k da reação em cadeia</h4>
+  <p>Cada fissão do ²³⁵U solta, em média, <b>2,43 nêutrons</b>. O fator k é quantos deles provocam uma nova fissão: k = 2,43 × a chance de cada nêutron "acertar". No modelo didático do NÚCLEO LAB, essa chance é 0,52 com água como moderador e 0,22 sem ela, ajustada pelo enriquecimento e multiplicada por (1 − 0,6 × inserção das barras). A função <code>geracoes</code> multiplica por k, geração após geração.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: a reação em cadeia e o fator k ---
+document.body.style.cssText = "margin:0;padding:6px 8px;font:600 12px/1.35 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+const ctl = document.createElement("div"), cv = document.createElement("canvas"), saida = document.createElement("div");
+document.body.append(ctl, cv, saida);
+
+// === de js/fisica.js (modelo didático, com as hipóteses na tela) ===
+const NU = 2.43;                       // nêutrons médios por fissão do ²³⁵U
+function fatorK({ moderador = true, insercao = 0, enriquecimento = 3.5 }) {
+  const base = moderador ? 0.52 : 0.22;                   // chance de um nêutron causar nova fissão
+  const enr = Math.min(1.25, Math.max(0.55, 0.62 + 0.11 * enriquecimento));   // 3,5% → ≈ 1,0
+  const p = base * enr * (1 - 0.6 * insercao);            // barras de controle absorvem nêutrons
+  return NU * p;
+}
+const regime = k =&gt; k &lt; 0.995 ? "sub" : k &gt; 1.005 ? "super" : "crit";
+function geracoes(k, n0 = 100, g = 12, teto = 1e9) {
+  const out = []; let n = n0;
+  for (let i = 0; i &lt;= g; i++) { out.push(n); n = Math.min(teto, n * k); }
+  return out;
+}
+const NOME = { sub: ["subcrítico", "#0984e3", "a reação se apaga"], crit: ["crítico", "#00b894", "cada geração igual à anterior: a usina em operação"], super: ["supercrítico", "#d63031", "a reação cresce a cada geração"] };
+let c = { moderador: true, insercao: 0.2, enriquecimento: 3.5 };
+
+function desenhar() {
+  const k = fatorK(c), r = regime(k), G = geracoes(k, 100, 12, 1e7);
+  const W = Math.min(340, innerWidth - 20), H = 110;
+  cv.width = W * 2; cv.height = H * 2; cv.style.width = W + "px"; cv.style.height = H + "px";
+  const g = cv.getContext("2d"); g.scale(2, 2); g.fillStyle = "#fff"; g.fillRect(0, 0, W, H);
+  const L = v =&gt; Math.log10(Math.max(1, v)) / 7;          // escala logarítmica: de 1 a 10 milhões
+  const bw = (W - 30) / G.length;
+  g.fillStyle = "#556"; g.font = "600 9px system-ui";
+  ["1", "100", "10⁴", "10⁶"].forEach((t, i) =&gt; g.fillText(t, 0, H - 14 - (H - 24) * (i * 2 / 7) + 3));
+  G.forEach((n, i) =&gt; { const h = (H - 24) * L(n); g.fillStyle = NOME[r][1]; g.fillRect(28 + i * bw, H - 14 - h, bw - 3, h); g.fillStyle = "#556"; g.fillText(i, 28 + i * bw + bw / 2 - 3, H - 3); });
+  saida.innerHTML = `&lt;p style="margin:4px 0 0"&gt;k = 2,43 × ${(k / NU).toFixed(3).replace(".", ",")} = &lt;b&gt;${k.toFixed(3).replace(".", ",")}&lt;/b&gt; → &lt;b style="color:${NOME[r][1]}"&gt;${NOME[r][0]}&lt;/b&gt;: ${NOME[r][2]}.&lt;/p&gt;
+    &lt;p style="margin:2px 0"&gt;nêutrons: 100 → ${Math.round(G[12]).toLocaleString("pt-BR")} em 12 gerações${G[12] &gt;= 1e7 ? " (o gráfico para em 10 milhões)" : ""}&lt;/p&gt;`;
+}
+const opt = (k, vs, f) =&gt; `&lt;select data-k="${k}"&gt;${vs.map(v =&gt; `&lt;option value="${v}" ${v === c[k] ? "selected" : ""}&gt;${f(v)}&lt;/option&gt;`).join("")}&lt;/select&gt;`;
+ctl.innerHTML = `&lt;div&gt;&lt;label&gt;&lt;input type="checkbox" data-mod checked&gt; água como moderador&lt;/label&gt;&lt;/div&gt;
+  &lt;div&gt;barras de controle ${opt("insercao", [0, 0.2, 0.3, 0.35, 0.36, 0.5, 1], v =&gt; Math.round(v * 100) + "%")}
+  enriquecimento ${opt("enriquecimento", [0.7, 2, 3.5, 5], v =&gt; String(v).replace(".", ",") + "%")}&lt;/div&gt;`;
+document.querySelector("[data-mod]").onchange = e =&gt; { c.moderador = e.target.checked; desenhar(); };
+document.querySelectorAll("[data-k]").forEach(s =&gt; s.onchange = () =&gt; { c[s.dataset.k] = +s.value; desenhar(); });
+desenhar();
+</pre></div>
+  <p><b>👀 O que observar:</b> sem barras, k ≈ 1,27 e a reação cresce (supercrítico). Com 20% de barras, ainda cresce (k ≈ 1,12). Por volta de 35% de barras, k ≈ 1,00: é o regime <b>crítico</b>, o de uma usina em operação. Desligar a água derruba k para 0,54 e a reação se apaga. Com urânio natural (0,7%) e água comum, também não há cadeia.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Por que, numa usina, o objetivo é k = 1, e não k maior?</li>
+      <li>Se a água do reator ferve e some, o que acontece com a reação neste modelo? Isso é bom ou ruim para a segurança?</li>
+      <li>Por que o urânio para usinas de água leve é enriquecido a uns 3 a 5%?</li>
+      <li>Quanto vale k com 100% das barras? E o que isso representa?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Com k = 1, a potência fica constante; com k maior, cresce sem parar. (2) Sem moderador, k cai para cerca de 0,54 e a reação se apaga: é um mecanismo de segurança dos reatores de água pressurizada como os de Angra. (3) Porque com 0,7% de ²³⁵U não há nêutrons suficientes acertando: no modelo, k ≈ 0,88. (4) Cerca de 0,51: é o desligamento do reator, com as barras todas dentro.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>3</span>Fusão D–T: reatividade e critério de Lawson</h4>
+  <p>A <b>reatividade</b> ⟨σv⟩ diz o quanto os núcleos de deutério e trítio reagem a cada temperatura. O programa guarda 11 pontos de referência e liga os pontos com retas no gráfico de logaritmos (a curva amarela). A potência vem de (n/2)² × ⟨σv⟩ × 17,6 MeV. Para o plasma se manter sozinho, o <b>produto triplo</b> n·T·τ (densidade, temperatura e tempo de confinamento) precisa passar de 3 × 10²¹ keV·s/m³: é o critério de Lawson.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: fusão D–T, a reatividade e o critério de Lawson ---
+document.body.style.cssText = "margin:0;padding:6px 8px;font:600 12px/1.35 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+const ctl = document.createElement("div"), cv = document.createElement("canvas"), saida = document.createElement("div");
+document.body.append(ctl, cv, saida);
+
+// === de js/fisica.js ===
+const MEV_J = 1.602176634e-13, KEV_K = 1.160452e7, E_FUSAO_MEV = 17.6, LAWSON = 3e21;
+// ⟨σv⟩ da reação D–T (m³/s) em alguns pontos de temperatura (keV), valores de referência (Bosch e Hale, 1992)
+const SIGMAV = [[1, 5.5e-27], [2, 2.6e-25], [5, 1.3e-23], [10, 1.1e-22], [15, 2.6e-22], [20, 4.2e-22], [30, 6.6e-22], [50, 8.5e-22], [70, 8.7e-22], [100, 8.5e-22], [200, 6.3e-22]];
+// entre dois pontos, a interpolação é feita em escala log-log (uma reta no gráfico de logaritmos)
+function reatividade(TkeV) {
+  const t = Math.max(SIGMAV[0][0], Math.min(SIGMAV[SIGMAV.length - 1][0], TkeV));
+  for (let i = 1; i &lt; SIGMAV.length; i++) {
+    const [x1, y1] = SIGMAV[i - 1], [x2, y2] = SIGMAV[i];
+    if (t &lt;= x2) { const f = Math.log(t / x1) / Math.log(x2 / x1); return Math.exp(Math.log(y1) + f * Math.log(y2 / y1)); }
+  }
+  return SIGMAV[SIGMAV.length - 1][1];
+}
+function fusao({ TkeV, n, tau }) {
+  const sv = reatividade(TkeV);
+  const taxa = (n / 2) * (n / 2) * sv;               // metade D, metade T: reações por m³ a cada segundo
+  const potencia = taxa * E_FUSAO_MEV * MEV_J;       // W/m³
+  const triplo = n * TkeV * tau;                     // produto triplo n·T·τ
+  return { sv, taxa, potencia, triplo, ignicao: triplo &gt;= LAWSON, fracaoLawson: triplo / LAWSON };
+}
+const sup = e =&gt; String(e).split("").map(c =&gt; "⁰¹²³⁴⁵⁶⁷⁸⁹"["0123456789".indexOf(c)] || (c === "-" ? "⁻" : c)).join("");
+const cient = x =&gt; { const e = Math.floor(Math.log10(x)); return `${(x / 10 ** e).toFixed(2).replace(".", ",")} × 10${sup(e)}`; };
+let Tm = 150, nn = 1, tau = 1;                        // como o laboratório começa: 150 milhões de K, 1 × 10²⁰ /m³, 1 s
+
+function desenhar() {
+  const TkeV = Tm * 1e6 / KEV_K, r = fusao({ TkeV, n: nn * 1e20, tau });
+  const W = Math.min(340, innerWidth - 20), H = 100;
+  cv.width = W * 2; cv.height = H * 2; cv.style.width = W + "px"; cv.style.height = H + "px";
+  const g = cv.getContext("2d"); g.scale(2, 2); g.fillStyle = "#fff"; g.fillRect(0, 0, W, H);
+  const X = t =&gt; 26 + (W - 34) * Math.log10(t / 1) / Math.log10(200), Y = s =&gt; H - 14 - (H - 22) * (Math.log10(s) + 27) / 6;
+  g.strokeStyle = "#fdcb6e"; g.lineWidth = 2; g.beginPath();
+  for (let i = 0; i &lt;= 100; i++) { const t = 200 ** (i / 100); (i ? g.lineTo : g.moveTo).call(g, X(t), Y(reatividade(t))); } g.stroke();
+  g.fillStyle = "#2d3436"; SIGMAV.forEach(([t, s]) =&gt; { g.beginPath(); g.arc(X(t), Y(s), 2.5, 0, 7); g.fill(); });
+  g.fillStyle = "#d63031"; g.beginPath(); g.arc(X(Math.max(1, TkeV)), Y(r.sv), 5, 0, 7); g.fill();
+  g.fillStyle = "#556"; g.font = "600 9px system-ui"; [1, 10, 100].forEach(t =&gt; g.fillText(t + " keV", X(t) - 8, H - 3)); g.fillText("⟨σv⟩ (escala log)", 30, 10);
+  const pct = Math.min(100, r.fracaoLawson * 100);
+  saida.innerHTML = `&lt;p style="margin:4px 0 0"&gt;${Tm} milhões de K = &lt;b&gt;${TkeV.toFixed(1).replace(".", ",")} keV&lt;/b&gt; · ⟨σv⟩ = &lt;b&gt;${cient(r.sv)}&lt;/b&gt; m³/s · potência: &lt;b&gt;${(r.potencia / 1e6).toFixed(2).replace(".", ",")} MW/m³&lt;/b&gt;&lt;/p&gt;
+    &lt;p style="margin:2px 0"&gt;n·T·τ = ${cient(r.triplo)} keV·s/m³ — &lt;b&gt;${pct.toFixed(0)}%&lt;/b&gt; da meta de Lawson (3 × 10²¹)
+      &lt;span style="display:inline-block;width:90px;height:8px;background:#dde;border-radius:4px;vertical-align:middle;overflow:hidden"&gt;&lt;span style="display:block;height:100%;width:${pct}%;background:${r.ignicao ? "#00b894" : "#fdcb6e"}"&gt;&lt;/span&gt;&lt;/span&gt;
+      ${r.ignicao ? "✅ ignição" : "abaixo da ignição"}&lt;/p&gt;`;
+}
+const opt = (k, vs, f) =&gt; `&lt;select data-k="${k}"&gt;${vs.map(v =&gt; `&lt;option value="${v}"&gt;${f(v)}&lt;/option&gt;`).join("")}&lt;/select&gt;`;
+ctl.innerHTML = `&lt;div&gt;T ${opt("Tm", [10, 50, 150, 300, 600, 800], v =&gt; v + " milhões de K")} n ${opt("nn", [0.5, 1, 2, 3], v =&gt; String(v).replace(".", ",") + " × 10²⁰")} τ ${opt("tau", [0.5, 1, 3, 6], v =&gt; String(v).replace(".", ",") + " s")}&lt;/div&gt;`;
+const V = { Tm: v =&gt; Tm = v, nn: v =&gt; nn = v, tau: v =&gt; tau = v };
+document.querySelectorAll("[data-k]").forEach(s =&gt; { s.value = { Tm, nn, tau }[s.dataset.k]; s.onchange = () =&gt; { V[s.dataset.k](+s.value); desenhar(); }; });
+desenhar();
+</pre></div>
+  <p><b>👀 O que observar:</b> 150 milhões de K são uns 13 keV, e o laboratório começa ali: 1,34 MW/m³ e 43% da meta. Dobrar a densidade multiplica a potência por 4 (ela depende de n²), mas o produto triplo só por 2. Triplicar o tempo de confinamento passa da meta sem mudar a potência. A 10 milhões de K quase nada acontece: os núcleos não vencem a repulsão elétrica.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Por que dobrar a densidade quadruplica a potência?</li>
+      <li>Por que a reatividade cai depois de uns 70 keV?</li>
+      <li>Com 150 milhões de K e 1 × 10²⁰ partículas/m³, qual o tempo mínimo de confinamento para a ignição?</li>
+      <li>O Sol funde hidrogênio a "só" 15 milhões de K. Como, se aqui quase nada acontece a 10 milhões?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Cada reação precisa de um D e um T se encontrarem: o número de encontros cresce com nD × nT, ou seja, com n². (2) Os núcleos passam rápido demais um pelo outro, e a chance de reagir diminui; a reatividade tem um máximo. (3) Uns 2,3 s: 3 × 10²¹ ÷ (10²⁰ × 12,9). (4) O Sol compensa com densidade e tempo enormes: a gravidade confina o plasma por bilhões de anos (e a reação lá é outra, mais lenta, a cadeia próton-próton).</p>
+  </details>
+</div>
+<div class="pf-ideia"><b>💡 Os limites do modelo, ditos em voz alta.</b> Duas simplificações merecem ser comentadas com a turma. A tabela de reatividade começa em 1 keV; abaixo disso (só no começo do controle, de 10 a 11 milhões de K), o programa usa o valor de 1 keV, e o valor real é um pouco menor. E o critério de Lawson com um número fixo vale melhor por volta de 10 a 20 keV; em temperaturas muito altas, a perda de energia por radiação aumenta e a meta real sobe. Para o Ensino Médio, as conclusões não mudam.</div>
+
+<h3 id="e1-plataforma">4. Onde isso está no NÚCLEO LAB</h3>
+<table class="pf-tab"><thead><tr><th>No código</th><th>Papel (comparação)</th><th>O que você viu aqui que está lá</th></tr></thead><tbody>
+  <tr><td><code>js/fisica.js</code></td><td>A calculadora científica</td><td><code>decaimento</code> e os 6 isótopos (Passo 1), <code>fatorK</code>, <code>regime</code> e <code>geracoes</code> (Passo 2), <code>reatividade</code> e <code>fusao</code> (Passo 3). Também a tabela de blindagem α, β, γ, a <code>usina</code> e a <code>massaU235</code>.</td></tr>
+  <tr><td><code>js/laboratorios.js</code></td><td>A bancada</td><td>Os 4 laboratórios: lê os controles, chama as funções de física e mostra os resultados em texto, em gráficos e no 3D (Etapa 2).</td></tr>
+  <tr><td><code>js/cena3d.js</code> e <code>js/xr.js</code></td><td>O palco</td><td>As cenas 3D que recebem os mesmos números: o reator com as barras, o plasma, a blindagem (Etapas 3 e 4).</td></tr>
+  <tr><td><code>js/conteudo.js</code></td><td>O livro</td><td>As 8 trilhas que explicam cada conceito e indicam o laboratório certo (Etapa 5).</td></tr>
+</tbody></table>
+<p>Para comparar com o seu: <a href="index.html#/laboratorios/radioatividade" target="_blank" rel="noopener">Meia-vida ↗</a> · <a href="index.html#/laboratorios/fissao" target="_blank" rel="noopener">Fissão ↗</a> · <a href="index.html#/laboratorios/fusao" target="_blank" rel="noopener">Fusão ↗</a> · <a href="index.html#/laboratorios/usina" target="_blank" rel="noopener">Usina ↗</a></p>
+
+<h3 id="e1-erros">5. Deu errado? Os tropeços mais comuns</h3>
+<table class="pf-tab"><thead><tr><th>O que aparece</th><th>Causa provável</th><th>Como resolver</th></tr></thead><tbody>
+  <tr><td>A atividade deu um número absurdo</td><td>A meia-vida foi passada em horas, e a função espera segundos.</td><td>Multiplique por 3.600 antes de chamar a função.</td></tr>
+  <tr><td>"A curva chega a zero"</td><td>O gráfico arredondou um número muito pequeno.</td><td>Mostre o número: depois de 8 meias-vidas restam 3.906 de 1 milhão.</td></tr>
+  <tr><td>"k = 1 quer dizer que a usina está parada"</td><td>Confusão entre estável e parado.</td><td>k = 1 é potência constante; parada é k bem abaixo de 1.</td></tr>
+  <tr><td>"Mais quente é sempre melhor na fusão"</td><td>O critério só olha o produto n·T·τ.</td><td>Mostre a curva: a reatividade tem um máximo, e a radiação aumenta as perdas.</td></tr>
+  <tr><td>Estudante acha que o simulador "é a realidade"</td><td>Faltou ler as hipóteses.</td><td>Peça para ler o quadro de hipóteses de cada laboratório em voz alta.</td></tr>
+  <tr><td>Graus Celsius ou kelvin?</td><td>Nesses valores, a diferença de 273 não importa.</td><td>150 milhões de K são, na prática, 150 milhões de °C.</td></tr>
+</tbody></table>
+
+<h3 id="e1-teste">6. Teste rápido</h3>
+<div class="pf-quiz"><p class="pf-q">1. Um isótopo tem meia-vida de 6 h. Depois de 18 h, que fração resta?</p>
+  <ol class="pf-ops"><li>1/3.</li><li data-certa>1/8: são 3 meias-vidas.</li><li>Nada.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>(1/2)³ = 1/8, ou 12,5%.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">2. O que significa k = 1 numa usina nuclear?</p>
+  <ol class="pf-ops"><li>A reação está desligada.</li><li data-certa>Cada geração tem o mesmo número de fissões: potência constante.</li><li>A reação está fora de controle.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>É o regime crítico, o normal de operação.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">3. No modelo, o que acontece se o reator perde a água que serve de moderador?</p>
+  <ol class="pf-ops"><li>A reação acelera.</li><li data-certa>A reação se apaga: k cai para cerca de 0,54.</li><li>Nada muda.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>Sem moderador, os nêutrons rápidos fissionam pouco o combustível pouco enriquecido.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">4. O critério de Lawson junta quais grandezas?</p>
+  <ol class="pf-ops"><li>Massa, volume e pressão.</li><li data-certa>Densidade, temperatura e tempo de confinamento.</li><li>Só a temperatura.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>O produto triplo n·T·τ precisa passar de cerca de 3 × 10²¹ keV·s/m³ na fusão D–T.</p></details></div>
+
+<h3 id="e1-check">7. Eu consigo…</h3>
+<p>Marque o que você já domina. Fica salvo neste aparelho e aparece na barrinha do mapa.</p>
+<ul class="pf-check" data-id="nuc-e1">
+  <li>Ler uma equação física escrita como função de programa.</li>
+  <li>Calcular a fração que resta depois de algumas meias-vidas.</li>
+  <li>Explicar por que meia-vida curta significa atividade alta.</li>
+  <li>Dizer o que é o fator k e os três regimes da reação em cadeia.</li>
+  <li>Explicar o papel do moderador e das barras de controle.</li>
+  <li>Explicar o critério de Lawson e por que a fusão é tão difícil.</li>
+  <li>Conduzir com uma turma a oficina "Física que vira simulador" (item 8).</li>
+</ul>
+
+<h3 id="e1-formacao">8. Leve para a sua formação</h3>
+<p><b>Oficina "Física que vira simulador"</b>, para professores da educação básica e licenciandos. Não exige saber programar.</p>
+<table class="pf-tab"><thead><tr><th>Tempo</th><th>Momento</th><th>O que os cursistas fazem</th></tr></thead><tbody>
+  <tr><td>0–25 min</td><td>Meia-vida com moedas</td><td>Em grupos, jogam 100 moedas; as que dão "cara" decaíram e saem. Repetem até sobrar poucas e fazem o gráfico no papel milimetrado. Comparam com a curva do Passo 1.</td></tr>
+  <tr><td>25–50 min</td><td>A cadeia em geração</td><td>Cada cursista é um núcleo; quem "fissiona" escolhe 2 ou 3 colegas. O formador muda a regra (só 1 de cada 3 escolhidos fissiona, como se houvesse barras) e todos veem a cadeia se apagar. Depois rodam o Passo 2.</td></tr>
+  <tr><td>50–75 min</td><td>Ler o código</td><td>Em duplas, cada uma escolhe uma função de <code>js/fisica.js</code> e escreve, ao lado de cada linha, a equação e a unidade.</td></tr>
+  <tr><td>75–100 min</td><td>Conferir com lápis</td><td>Calculam à mão um resultado do laboratório (por exemplo, o tempo de confinamento do Desafio 3 do Passo 3) e conferem no simulador.</td></tr>
+  <tr><td>100–120 min</td><td>Hipóteses</td><td>Cada grupo lista uma simplificação do modelo e escreve como explicá-la a estudantes do Ensino Médio sem ensinar errado.</td></tr>
+</tbody></table>
+<div class="pf-2">
+  <div class="pf-box"><b>🧭 Mediação</b><ul>
+    <li>Comece pela pergunta, não pela fórmula: "por que o hospital escolhe este isótopo?".</li>
+    <li>Sempre que um número aparecer, peça a unidade.</li>
+    <li>Trate as hipóteses como conteúdo: saber o que o modelo deixa de fora também é ciência.</li></ul></div>
+  <div class="pf-box"><b>♿ Inclusão</b><ul>
+    <li>Os resultados dos laboratórios saem em texto, lidos pelo leitor de tela; os gráficos não são a única forma de ver o resultado.</li>
+    <li>As moedas e a cadeia de pessoas funcionam sem tela e com o tato.</li>
+    <li>Com "menos movimento", as animações dos laboratórios param; os números continuam.</li></ul></div>
+</div>
+<div class="pf-box"><b>📊 Como avaliar</b><p>Peça a explicação de uma das funções, linha a linha, com a equação e as unidades, e a conta feita à mão do Momento 4 conferida no simulador. Bom critério: a explicação diz uma hipótese do modelo?</p></div>
+<div class="pf-alerta"><b>Segurança e respeito ao tema.</b> A oficina usa só objetos comuns, sem material radioativo. Temas como acidentes nucleares e armas podem aparecer: trate com seriedade e dados (as fontes estão nas trilhas), sem sensacionalismo.</div>
+
+<h3 id="e1-glossario">9. Glossário</h3>
+<dl class="pf-glos">
+  <dt>Meia-vida (T½)</dt><dd>O tempo para metade dos núcleos de uma amostra se desintegrar.</dd>
+  <dt>Atividade</dt><dd>Quantos núcleos se desintegram por segundo; a unidade é o becquerel (Bq).</dd>
+  <dt>Constante de decaimento (λ)</dt><dd>A chance, por segundo, de um núcleo se desintegrar: λ = ln 2 ÷ T½.</dd>
+  <dt>Fator k</dt><dd>Quantos nêutrons de uma fissão provocam uma nova fissão, em média.</dd>
+  <dt>Moderador</dt><dd>Material (no reator de Angra, a água) que freia os nêutrons para eles fissionarem melhor o ²³⁵U.</dd>
+  <dt>Barras de controle</dt><dd>Barras que absorvem nêutrons; entrando mais, k diminui.</dd>
+  <dt>Reatividade ⟨σv⟩</dt><dd>O quanto os núcleos reagem numa temperatura; na fusão D–T tem um máximo perto de 70 keV.</dd>
+  <dt>keV</dt><dd>Quiloelétron-volt: uma unidade de energia usada como temperatura; 1 keV ≈ 11,6 milhões de kelvins.</dd>
+  <dt>Critério de Lawson</dt><dd>A condição para o plasma de fusão se manter sozinho: n·T·τ acima de cerca de 3 × 10²¹ keV·s/m³.</dd>
+</dl>
+<p style="color:var(--pf-mut);font-weight:700;margin-top:14px">Próxima etapa (em breve): <b>Etapa 2 · 🧪 Os quatro laboratórios virtuais</b>, sobre os controles acessíveis, os resultados em texto e a animação que pode parar.</p>

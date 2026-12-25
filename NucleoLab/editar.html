@@ -12,10 +12,27 @@
 <script src="../acessibilidade.js?v=2"></script>
 <script src="../auth.js?v=17"></script>
 <script src="../editor-projeto.js?v=4"></script>
+<script src="../professor-aba.js?v=4"></script>
 <script>
-/* NÚCLEO LAB · painel de edição (só administrador): por enquanto, a página de contato própria do projeto.
-   Textos e botões entram aqui sozinhos quando a página do jogo ganhar data-tx / data-bt. */
-EditorProjeto.iniciar({ projeto: "nucleo", nome: "NÚCLEO LAB", pagina: "index.html", painel: "nucleo" });
+/* NÚCLEO LAB · painel de edição (só administrador): a aba "🎓 Professor" e a página de contato própria do projeto.
+   Textos e botões entram aqui sozinhos quando a página do jogo ganhar data-tx / data-bt.
+   A aba Professor é o caderno didático de como o NÚCLEO LAB foi construído, uma etapa por vez (professor/etapaN.html). */
+const abaProfessor = ProfessorAba.criar({
+  projeto: "nucleo", nome: "NÚCLEO LAB", linhas: [1, 3, 4],
+  apresentacao: `<p>O NÚCLEO LAB ensina <b>física e química nucleares</b> no Ensino Médio: 4 laboratórios virtuais (fusão D–T, fissão e reação em cadeia, meia-vida e blindagem, usina nuclear), 7 cenas em 3D com Realidade Aumentada e Virtual, 8 trilhas alinhadas à BNCC e ao ENEM, questões em 7 formatos corrigidas no servidor, avaliações e o painel do professor.</p>
+  <p>Este caderno mostra, etapa por etapa, <b>como cada parte foi feita</b>, com exemplos para rodar e mexer, testes rápidos e um roteiro para levar à sua formação. Não é preciso saber programar.</p>`,
+  etapas: [
+    { n: 1, emoji: "🧮", titulo: "O motor físico: da equação ao simulador", resumo: "Meia-vida, fator k da reação em cadeia e o critério de Lawson.", arquivo: "professor/etapa1.html?v=1" },
+    { n: 2, emoji: "🧪", titulo: "Os quatro laboratórios virtuais", resumo: "Controles acessíveis, resultados em texto e animação que pode parar." },
+    { n: 3, emoji: "🎨", titulo: "O palco 3D: átomo, núcleo e reações", resumo: "As 7 cenas, partículas, brilhos e rótulos no Three.js." },
+    { n: 4, emoji: "📱", titulo: "RA e RV", resumo: "WebXR, Quick Look, câmera sobreposta e óculos de celular." },
+    { n: 5, emoji: "🧭", titulo: "As 8 trilhas e o glossário", resumo: "BNCC, ENEM, objetivos e a linguagem simples." },
+    { n: 6, emoji: "📝", titulo: "Questões e avaliações", resumo: "Os 7 formatos, a correção no servidor e o cronômetro." },
+    { n: 7, emoji: "👩‍🏫", titulo: "Painéis do estudante e do professor", resumo: "XP, níveis, turmas e ajustes de acessibilidade." },
+    { n: 8, emoji: "🚀", titulo: "Publicar e formar", resumo: "Testes, publicação e a formação de professores." }
+  ]
+});
+EditorProjeto.iniciar({ projeto: "nucleo", nome: "NÚCLEO LAB", pagina: "index.html", painel: "nucleo", abas: [abaProfessor] });
 </script>
 </body>
 </html>
