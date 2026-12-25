@@ -1,0 +1,337 @@
+<!-- NÚCLEO LAB · Caderno do Professor · Etapa 6. Aberto pela aba "🎓 Professor" do editar.html (professor-aba.js). -->
+<h2>📝 Etapa 6 · Questões e avaliações</h2>
+<p style="font-weight:700;color:var(--pf-mut)">O NÚCLEO LAB tem 7 formatos de questão e um banco de 20 questões, e o professor pode escrever as suas. Há dois jeitos de responder: o <b>Praticar</b>, uma questão por vez com retorno na hora, e a <b>avaliação</b>, com pontos, tentativas e cronômetro opcional. Nos dois, a regra é a mesma: <b>a página nunca recebe o gabarito antes da resposta</b>. Quem corrige, soma a nota, conta o tempo e dá o XP é o servidor.</p>
+<nav class="pf-sum" aria-label="Partes desta etapa"></nav>
+
+<h3 id="e6-abertura">1. Para começar</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>🎯 Ao final você vai saber</b><ul>
+    <li>usar os <b>7 formatos</b> e saber como cada um é corrigido;</li>
+    <li>explicar por que a correção fica <b>no servidor</b>;</li>
+    <li>montar uma avaliação com <b>pontos, tentativas e cronômetro</b>;</li>
+    <li>ler a nota, as <b>pendências</b> da discursiva e o <b>XP</b>.</li></ul></div>
+  <div class="pf-box"><b>⏱️ Tempo</b><p>Uns <b>50 minutos</b> para estudar sozinho.</p><p>Na formação, use o roteiro de <b>2 horas</b> do item 8.</p></div>
+  <div class="pf-box"><b>🧰 Você vai precisar</b><ul>
+    <li>só do navegador: os exemplos rodam aqui mesmo;</li>
+    <li>o <a href="index.html#/praticar" target="_blank" rel="noopener">Praticar</a> aberto numa outra aba;</li>
+    <li>para criar avaliações: uma conta de professor aprovada no NÚCLEO LAB e uma turma.</li></ul></div>
+</div>
+
+<h3 id="e6-ideia">2. A ideia central: o gabarito mora no servidor</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>🔒 A página recebe a questão "limpa"</b><p>Antes de mandar uma questão, o servidor tira o gabarito, a justificativa, os comentários das alternativas e a resposta esperada. Quem abrir o código da página não acha a resposta, porque ela ainda não chegou.</p></div>
+  <div class="pf-box"><b>⚖️ Correção com fração</b><p>Múltipla escolha, gráfico e estilo ENEM valem tudo ou nada. V ou F, associação e ordenação dão <b>crédito parcial</b>: 2 de 3 afirmativas certas valem 2/3 dos pontos. A discursiva fica <b>pendente</b> até o professor corrigir.</p></div>
+  <div class="pf-box"><b>⏱️ Tempo contado no servidor</b><p>O cronômetro começa quando o estudante clica em Começar, e o limite fica guardado na tentativa. Recarregar a página não zera o tempo. Quem tem "mais tempo" na acessibilidade ganha 50% a mais.</p></div>
+</div>
+<figure class="pf-fig">
+  <svg viewBox="0 0 760 250" role="img" aria-label="O caminho de uma resposta: o servidor manda a questão sem o gabarito; a página mostra e coleta a resposta; a resposta volta ao servidor, que corrige com fração, guarda a resposta, soma os pontos e dá o XP uma vez; depois devolve a correção com o gabarito e a justificativa.">
+    <text x="20" y="24" font-size="14" font-weight="900" fill="#14213D">O caminho de uma resposta</text>
+    <defs><marker id="n6s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#5f6b7a"/></marker></defs>
+    <g font-size="12" font-weight="800" text-anchor="middle">
+      <rect x="20" y="50" width="220" height="180" rx="12" fill="#fff" stroke="#14213D" stroke-width="2"/>
+      <text x="130" y="76" fill="#14213D">🖥️ servidor (PHP)</text>
+      <text x="130" y="104" fill="#5f6b7a">banco de questões</text>
+      <text x="130" y="124" fill="#5f6b7a">com o gabarito</text>
+      <g class="sobe"><rect x="40" y="146" width="180" height="70" rx="9" fill="#fff8e6" stroke="#b7791f" stroke-width="2"/>
+      <text x="130" y="168" fill="#14213D">corrige com fração</text><text x="130" y="186" fill="#14213D">soma pontos · conta tempo</text><text x="130" y="204" fill="#14213D">XP uma vez por questão</text></g>
+      <rect x="520" y="50" width="220" height="180" rx="12" fill="#e6f7f2" stroke="#00b894" stroke-width="2"/>
+      <text x="630" y="76" fill="#14213D">📱 página do estudante</text>
+      <text x="630" y="120" fill="#14213D">mostra a questão</text><text x="630" y="140" fill="#14213D">e coleta a resposta</text>
+      <text x="630" y="190" fill="#14213D">mostra a correção</text>
+      <line x1="244" y1="96" x2="516" y2="96" stroke="#5f6b7a" stroke-width="2.5" marker-end="url(#n6s)"/><text x="380" y="88" fill="#5f6b7a">1. questão sem gabarito</text>
+      <line x1="516" y1="150" x2="244" y2="150" stroke="#5f6b7a" stroke-width="2.5" marker-end="url(#n6s)"/><text x="380" y="142" fill="#5f6b7a">2. resposta</text>
+      <line x1="244" y1="200" x2="516" y2="200" stroke="#00785f" stroke-width="2.5" marker-end="url(#n6s)"/><text x="380" y="192" fill="#00785f">3. correção + gabarito</text>
+    </g>
+  </svg>
+  <figcaption>Figura 1. O gabarito só viaja para a página depois que a resposta chegou ao servidor.</figcaption>
+</figure>
+<table class="pf-tab"><thead><tr><th>Formato</th><th>No banco</th><th>Como o servidor corrige</th></tr></thead><tbody>
+  <tr><td>Múltipla escolha</td><td>8</td><td>Tudo ou nada; uma letra que não existe é recusada.</td></tr>
+  <tr><td>Verdadeiro ou falso</td><td>3</td><td>Fração das afirmativas certas; a deixada sem marca conta como errada.</td></tr>
+  <tr><td>Associação</td><td>2</td><td>Fração dos pares certos.</td></tr>
+  <tr><td>Ordenação</td><td>2</td><td>Fração das etapas na posição certa; precisa usar todos os itens uma vez.</td></tr>
+  <tr><td>Discursiva</td><td>2</td><td>Fica pendente até o professor dar a nota; em branco vale 0.</td></tr>
+  <tr><td>Interpretação de gráfico</td><td>1</td><td>Como a múltipla; o gráfico tem descrição em texto para o leitor de tela.</td></tr>
+  <tr><td>Contextualizada (estilo ENEM)</td><td>2</td><td>Como a múltipla; são questões autorais no estilo do ENEM, não itens do ENEM.</td></tr>
+</tbody></table>
+<div class="pf-fala">Use o Praticar para errar sem medo: cada resposta mostra a justificativa e, na múltipla escolha, um comentário sobre a alternativa escolhida. Guarde a avaliação para quando a turma já tiver praticado.</div>
+
+<h3 id="e6-mao">3. Mão na massa</h3>
+<p>Em cada passo: <b>leia</b> o código, toque em <b>▶ Rodar</b>, <b>mude algo</b> e rode de novo. As regras são as de <code>api/_nucleo.php</code> e <code>api/nucleo.php</code>, reescritas em JavaScript para rodar aqui.</p>
+
+<div class="pf-passo">
+  <h4><span>1</span>Uma questão de cada formato, corrigida como no servidor</h4>
+  <p>Escolha o formato, responda e toque em <b>📤 Enviar</b>. Embaixo da questão aparece o que chegou à página: repare que não há gabarito. Depois do envio, você vê o que a página mandou e o que o servidor devolveu, numa questão que vale 2 pontos.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: uma questão de cada formato, corrigida como no servidor ---
+document.body.style.cssText = "margin:0;padding:6px 8px;font:600 12px/1.35 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+// questões curtas de exemplo, no mesmo formato do banco (api/dados/nucleo_questoes.json)
+const Q = {
+  multipla: { tipo: "multipla", enunciado: "Qual partícula do núcleo tem carga positiva?",
+    alternativas: [{ k: "A", t: "elétron" }, { k: "B", t: "próton" }, { k: "C", t: "nêutron" }], gabarito: "B" },
+  vf: { tipo: "vf", enunciado: "Marque V ou F.", afirmativas: [{ k: "a", t: "Isótopos têm o mesmo número de prótons." },
+    { k: "b", t: "A meia-vida depende da massa da amostra." }, { k: "c", t: "A radiação gama não tem carga." }],
+    gabarito: { a: true, b: false, c: true } },
+  associacao: { tipo: "associacao", enunciado: "Associe a radiação ao que ela é.", colunaA: [{ k: "1", t: "alfa" }, { k: "2", t: "beta" }, { k: "3", t: "gama" }],
+    colunaB: [{ k: "a", t: "núcleo de hélio" }, { k: "b", t: "elétron vindo do núcleo" }, { k: "c", t: "onda eletromagnética" }], gabarito: { 1: "a", 2: "b", 3: "c" } },
+  ordenacao: { tipo: "ordenacao", enunciado: "Ponha a reação em cadeia em ordem.", itens: [{ k: "x", t: "um nêutron atinge o U-235" },
+    { k: "y", t: "o núcleo se divide" }, { k: "z", t: "nascem 2 ou 3 nêutrons novos" }], gabarito: ["x", "y", "z"] },
+  discursiva: { tipo: "discursiva", enunciado: "Por que a água freia os nêutrons num reator?", esperado: "Choques com núcleos leves (hidrogênio)." }
+};
+const PONTOS = 2;   // quanto a questão vale na avaliação
+
+// === de api/_nucleo.php: nlParaAluno — o que o servidor tira antes de mandar a questão ===
+const paraAluno = q =&gt; { const c = { ...q }; ["gabarito", "justificativa", "distratores", "esperado"].forEach(k =&gt; delete c[k]); return c; };
+
+// === de api/_nucleo.php: nlCorrigir (resumido) ===
+function corrigir(q, resp) {
+  const t = q.tipo, branco = resp === null || resp === "" || (typeof resp === "object" &amp;&amp; !Object.keys(resp).length);
+  if (branco) return { correta: t === "discursiva" ? null : false, fracao: t === "discursiva" ? null : 0, branco: true };
+  if (t === "multipla") return { correta: resp === q.gabarito, fracao: resp === q.gabarito ? 1 : 0 };
+  if (t === "discursiva") return { correta: null, fracao: null };          // espera o professor
+  let acertos = 0, n;
+  if (t === "vf") { n = q.afirmativas.length; for (const a of q.afirmativas) if (a.k in resp &amp;&amp; resp[a.k] === q.gabarito[a.k]) acertos++; }
+  if (t === "associacao") { n = q.colunaA.length; for (const a of q.colunaA) if (resp[a.k] === q.gabarito[a.k]) acertos++; }
+  if (t === "ordenacao") { n = q.gabarito.length; q.gabarito.forEach((k, i) =&gt; { if (resp[i] === k) acertos++; }); }
+  return { correta: acertos === n, fracao: acertos / n };
+}
+
+document.body.innerHTML = `&lt;label&gt;formato &lt;select id="tipo"&gt;${Object.keys(Q).map(k =&gt; `&lt;option&gt;${k}&lt;/option&gt;`).join("")}&lt;/select&gt;&lt;/label&gt;
+  &lt;div id="q" style="margin-top:4px;background:#fff;border-radius:8px;padding:4px 6px"&gt;&lt;/div&gt;
+  &lt;button type="button" id="env" style="margin-top:4px"&gt;📤 Enviar a resposta&lt;/button&gt;
+  &lt;div id="res" aria-live="polite" style="margin-top:4px"&gt;&lt;/div&gt;`;
+const $ = s =&gt; document.querySelector(s);
+let ordem = [];
+function desenhar() {
+  const q = paraAluno(Q[$("#tipo").value]);      // a página só recebe isto: sem gabarito
+  let h = `&lt;b&gt;${q.enunciado}&lt;/b&gt;&lt;br&gt;`;
+  if (q.tipo === "multipla") h += q.alternativas.map(a =&gt; `&lt;label&gt;&lt;input type="radio" name="m" value="${a.k}"&gt; ${a.k}) ${a.t}&lt;/label&gt; `).join("");
+  if (q.tipo === "vf") h += q.afirmativas.map(a =&gt; `&lt;div&gt;${a.k}. ${a.t} &lt;select data-vf="${a.k}"&gt;&lt;option value=""&gt;?&lt;/option&gt;&lt;option value="1"&gt;V&lt;/option&gt;&lt;option value="0"&gt;F&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;`).join("");
+  if (q.tipo === "associacao") h += q.colunaA.map(a =&gt; `&lt;span&gt;${a.k}. ${a.t} &lt;select data-as="${a.k}"&gt;&lt;option value=""&gt;?&lt;/option&gt;${q.colunaB.map(b =&gt; `&lt;option value="${b.k}"&gt;(${b.k}) ${b.t}&lt;/option&gt;`).join("")}&lt;/select&gt;&lt;/span&gt;&lt;br&gt;`).join("");
+  if (q.tipo === "ordenacao") h += `&lt;ol id="ord" style="margin:2px 0;padding-left:18px"&gt;${ordem.map((k, i) =&gt; `&lt;li&gt;${q.itens.find(x =&gt; x.k === k).t} &lt;button type="button" data-up="${i}" aria-label="Subir" ${i ? "" : "disabled"}&gt;↑&lt;/button&gt;&lt;/li&gt;`).join("")}&lt;/ol&gt;`;
+  if (q.tipo === "discursiva") h += `&lt;textarea id="disc" rows="2" style="width:100%;box-sizing:border-box" placeholder="(deixe em branco para ver o que acontece)"&gt;&lt;/textarea&gt;`;
+  $("#q").innerHTML = h + `&lt;br&gt;&lt;small&gt;🔒 chegou à página: ${Object.keys(q).join(", ")} (sem o gabarito)&lt;/small&gt;`;
+  document.querySelectorAll("[data-up]").forEach(b =&gt; b.onclick = () =&gt; { const i = +b.dataset.up; [ordem[i - 1], ordem[i]] = [ordem[i], ordem[i - 1]]; desenhar(); });
+}
+function valor() {
+  const t = $("#tipo").value, o = {};
+  if (t === "multipla") { const r = document.querySelector("input[name=m]:checked"); return r ? r.value : null; }
+  if (t === "vf") document.querySelectorAll("[data-vf]").forEach(s =&gt; { if (s.value) o[s.dataset.vf] = s.value === "1"; });
+  if (t === "associacao") document.querySelectorAll("[data-as]").forEach(s =&gt; { if (s.value) o[s.dataset.as] = s.value; });
+  if (t === "ordenacao") return [...ordem];
+  if (t === "discursiva") return $("#disc").value.trim();
+  return o;
+}
+$("#tipo").onchange = () =&gt; { ordem = ["z", "x", "y"]; $("#res").textContent = ""; desenhar(); };
+$("#env").onclick = () =&gt; {
+  const q = Q[$("#tipo").value], r = valor(), c = corrigir(q, r);
+  const pts = c.correta === null ? (c.branco ? 0 : null) : Math.round(PONTOS * c.fracao * 100) / 100;
+  $("#res").innerHTML = `📤 a página envia: &lt;code&gt;${JSON.stringify(r)}&lt;/code&gt;&lt;br&gt;📥 o servidor devolve: ${c.correta === null ? "📝 aguarda o professor" : c.correta ? "✅ correta" : c.fracao &gt; 0 ? `🟡 parcial (${Math.round(c.fracao * 100)}%)` : "❌ errada"}
+    · &lt;b&gt;${pts === null ? "pendente" : `${pts.toLocaleString("pt-BR")} de ${PONTOS}`}&lt;/b&gt; ponto(s)${c.branco ? " · em branco" : ""}`;
+};
+$("#tipo").onchange();
+</pre></div>
+  <p><b>👀 O que observar:</b> no V ou F, acerte 2 de 3 e veja "parcial (67%)", com 1,33 de 2 pontos. Deixe uma afirmativa sem marcar: ela conta como errada. Na ordenação, a ordem inicial nunca vem certa; suba uma etapa e veja a fração mudar. Na discursiva, uma resposta fica "aguarda o professor", e o campo em branco vale 0 na hora.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Por que a página não pode receber o gabarito junto com a questão?</li>
+      <li>Na ordenação de 3 etapas, dá para ter exatamente 2 no lugar certo?</li>
+      <li>Por que a discursiva em branco vale 0, e não "pendente"?</li>
+      <li>Um estudante esperto manda a letra "E" numa múltipla de 3 alternativas. O que acontece?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Porque qualquer pessoa pode abrir o código da página no navegador e ler o que chegou. (2) Não: se duas estão no lugar certo, a terceira também está. Por isso as frações possíveis são 0, 1/3 e 1. (3) Porque não há o que corrigir: deixar pendente só atrasaria a nota. (4) O servidor recusa com "Alternativa inválida" e não grava nada.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>2</span>O cronômetro que conta no servidor</h4>
+  <p>Quando o estudante clica em Começar, o servidor cria a tentativa e guarda nela o limite, já com os 50% de "mais tempo" de quem tem esse ajuste. A página só mostra a contagem. Ela avisa quando faltam 5 minutos e 1 minuto (na tela e para o leitor de tela) e envia sozinha quando o tempo acaba. As respostas ficam guardadas no aparelho enquanto o estudante responde.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: o cronômetro que conta no servidor ---
+document.body.style.cssText = "margin:0;padding:6px 8px;font:600 12px/1.35 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+const FATOR_TEMPO_EXTRA = 1.5;   // api/_base.php: o ajuste "mais tempo" da acessibilidade
+const TOLERANCIA = 90;           // api/nucleo.php: segundos de folga para a conexão
+const mmss = s =&gt; `${Math.floor(s / 60)} min${s % 60 ? ` ${s % 60} s` : ""}`;
+
+document.body.innerHTML = `&lt;label&gt;avaliação de &lt;select id="t"&gt;&lt;option&gt;10&lt;/option&gt;&lt;option selected&gt;20&lt;/option&gt;&lt;option&gt;50&lt;/option&gt;&lt;/select&gt; min&lt;/label&gt;
+  &lt;label&gt;&lt;input type="checkbox" id="extra"&gt; "mais tempo"&lt;/label&gt;&lt;br&gt;
+  &lt;label&gt;o estudante fecha a página aos 5 min e volta aos &lt;select id="volta"&gt;&lt;option value=""&gt;(não fecha)&lt;/option&gt;&lt;option&gt;12&lt;/option&gt;&lt;option&gt;29&lt;/option&gt;&lt;option&gt;31&lt;/option&gt;&lt;option&gt;45&lt;/option&gt;&lt;/select&gt; min&lt;/label&gt;&lt;br&gt;
+  &lt;label&gt;&lt;input type="checkbox" id="antiga"&gt; regra antiga do servidor&lt;/label&gt;
+  &lt;div id="res" aria-live="polite" style="margin-top:4px;background:#fff;border-radius:8px;padding:4px 6px"&gt;&lt;/div&gt;`;
+const $ = s =&gt; document.querySelector(s);
+
+function calcular() {
+  // === de api/nucleo.php, ação "iniciar": o limite é guardado na tentativa, no servidor ===
+  const fator = $("#extra").checked ? FATOR_TEMPO_EXTRA : 1;
+  const limite = Math.round(+$("#t").value * 60 * fator);
+  const L = [`⏱️ limite guardado na tentativa: &lt;b&gt;${mmss(limite)}&lt;/b&gt;${fator &gt; 1 ? " (com 50% a mais)" : ""}`,
+    `🔔 avisos (falados e na tela): aos ${mmss(limite - 300)} e aos ${mmss(limite - 60)} do início; aos ${mmss(limite)}, a página envia sozinha`];
+  const v = $("#volta").value;
+  if (v) {
+    const dec = +v * 60;                                  // segundos desde o início, contados pelo relógio do servidor
+    if (dec &lt; limite) L.push(`↩️ volta aos ${v} min: continua &lt;b&gt;na mesma tentativa&lt;/b&gt;, com ${mmss(limite - dec)} restantes. Recarregar não zera o cronômetro.`);
+    else if ($("#antiga").checked) L.push(`⚠️ volta aos ${v} min: a tentativa antiga já passou do limite, então começava uma &lt;b&gt;tentativa nova, com ${mmss(limite)} de novo&lt;/b&gt;. A antiga ficava aberta, sem nota, e não contava nas tentativas.`);
+    else {
+      const fora = dec &gt; limite + TOLERANCIA;
+      L.push(`📤 volta aos ${v} min: abre a &lt;b&gt;mesma tentativa&lt;/b&gt; com 0 s, e a página envia na hora as respostas guardadas no aparelho.${fora ? ` Como passou de ${mmss(limite)} + ${TOLERANCIA} s, o professor vê "enviada depois do limite".` : ` Ficou dentro dos ${TOLERANCIA} s de folga, então não leva a marca.`}`);
+    }
+  }
+  $("#res").innerHTML = L.map(x =&gt; `&lt;div style="margin:2px 0"&gt;${x}&lt;/div&gt;`).join("");
+}
+document.querySelectorAll("select,input").forEach(e =&gt; e.onchange = calcular);
+calcular();
+</pre></div>
+  <p><b>👀 O que observar:</b> numa avaliação de 20 minutos, o estudante que fecha a página e volta aos 12 continua na mesma tentativa, com 8 minutos. Se volta aos 29, a tentativa é enviada na hora e o professor vê "enviada depois do limite". Ligue "mais tempo": o limite vira 30 minutos, e quem volta aos 31 fica dentro dos 90 segundos de folga. Marque "regra antiga" e volte aos 29: o estudante ganhava 20 minutos de novo.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Por que o tempo é contado pelo servidor, e não pelo relógio do celular?</li>
+      <li>Para que servem os 90 segundos de folga?</li>
+      <li>O que a regra antiga permitia, e por que isso era um problema?</li>
+      <li>O estudante com "mais tempo" precisa pedir o tempo extra em cada avaliação?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Porque o relógio do aparelho pode ser mudado, e recarregar a página zeraria um cronômetro feito só na página. (2) Para a internet lenta: uma resposta enviada no último segundo pode chegar um pouco depois sem levar a marca de atraso. (3) Quem fechava a página e voltava depois do limite ganhava uma tentativa nova com o tempo cheio, e a antiga ficava sem nota e não contava; dava para "ver a prova" e começar de novo. (4) Não: o ajuste fica na conta e vale em todas as avaliações; o professor vê só o ajuste, nunca o motivo.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>3</span>A nota, as pendências e o XP de uma avaliação</h4>
+  <p>Uma avaliação de 4 questões, valendo 10 pontos. Escolha o desempenho do estudante em cada uma e veja a conta do servidor: os pontos de cada questão, a nota, as discursivas a corrigir e o XP. Depois, faça o papel do professor e corrija a discursiva.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: a nota, as pendências e o XP de uma avaliação ---
+document.body.style.cssText = "margin:0;padding:6px 8px;font:600 12px/1.35 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+// uma avaliação de 4 questões: pontos (o professor escolhe) e XP (vem do banco)
+const AV = [
+  { q: "Múltipla escolha", tipo: "multipla", pontos: 2, xp: 20, n: 1 },
+  { q: "V ou F (3 afirmativas)", tipo: "vf", pontos: 3, xp: 25, n: 3 },
+  { q: "Ordenação (3 etapas)", tipo: "ordenacao", pontos: 2, xp: 30, n: 3 },
+  { q: "Discursiva", tipo: "discursiva", pontos: 3, xp: 40, n: 0 }
+];
+const opc = (id, ops, sel) =&gt; `&lt;select id="${id}"&gt;${ops.map(([v, t]) =&gt; `&lt;option value="${v}" ${v === sel ? "selected" : ""}&gt;${t}&lt;/option&gt;`).join("")}&lt;/select&gt;`;
+document.body.innerHTML = `&lt;div style="display:grid;grid-template-columns:auto 1fr;gap:2px 6px;align-items:center"&gt;
+  &lt;span&gt;múltipla&lt;/span&gt;${opc("a0", [["1", "acertou"], ["0", "errou"]], "1")}
+  &lt;span&gt;V ou F&lt;/span&gt;${opc("a1", [["3", "3 de 3"], ["2", "2 de 3"], ["0", "0 de 3"]], "2")}
+  &lt;span&gt;ordenação&lt;/span&gt;${opc("a2", [["3", "3 no lugar"], ["1", "1 no lugar"], ["0", "nenhuma"]], "3")}
+  &lt;span&gt;discursiva&lt;/span&gt;${opc("a3", [["b", "em branco"], ["r", "respondida"]], "r")}
+  &lt;span&gt;professor&lt;/span&gt;${opc("prof", [["", "ainda não corrigiu"], ["3", "deu 3"], ["2", "deu 2"], ["1", "deu 1"]], "")}
+  &lt;/div&gt;&lt;label&gt;&lt;input type="checkbox" id="ja"&gt; já tinha acertado a múltipla no "Praticar"&lt;/label&gt;
+  &lt;div id="res" aria-live="polite" style="margin-top:4px;background:#fff;border-radius:8px;padding:4px 6px"&gt;&lt;/div&gt;`;
+const $ = s =&gt; document.querySelector(s);
+
+function calcular() {
+  let nota = 0, max = 0, pend = 0, xp = 0; const linhas = [];
+  AV.forEach((it, i) =&gt; {
+    let correta, fracao, pts;
+    if (it.tipo === "discursiva") {
+      const branco = $("#a3").value === "b", p = $("#prof").value;
+      if (branco) { correta = false; pts = 0; }                     // em branco vale 0, não fica pendente
+      else if (p === "") { correta = null; pts = null; }            // espera o professor
+      else { pts = +p; fracao = pts / it.pontos; correta = fracao &gt;= 0.7; }  // ação "corrigir": 70% ou mais conta como certa
+    } else {
+      const ac = +$("#a" + i).value; fracao = ac / it.n; correta = ac === it.n;
+      pts = Math.round(it.pontos * fracao * 100) / 100;
+    }
+    // XP: só questão toda certa, só na primeira vez (INSERT IGNORE em nucleo_xp_questoes), e a discursiva não dá XP
+    const ganho = correta === true &amp;&amp; it.tipo !== "discursiva" &amp;&amp; !(i === 0 &amp;&amp; $("#ja").checked) ? it.xp : 0;
+    if (pts === null) pend++; else nota += pts;
+    max += it.pontos; xp += ganho;
+    linhas.push(`&lt;tr&gt;&lt;td&gt;${it.q}&lt;/td&gt;&lt;td&gt;${pts === null ? "pendente" : pts.toLocaleString("pt-BR")} / ${it.pontos}&lt;/td&gt;&lt;td&gt;${ganho ? "+" + ganho : "0"}&lt;/td&gt;&lt;/tr&gt;`);
+  });
+  $("#res").innerHTML = `&lt;table style="width:100%;border-collapse:collapse;font-size:11px"&gt;&lt;tr&gt;&lt;th align="left"&gt;questão&lt;/th&gt;&lt;th align="left"&gt;pontos&lt;/th&gt;&lt;th align="left"&gt;XP&lt;/th&gt;&lt;/tr&gt;${linhas.join("")}&lt;/table&gt;
+    &lt;b&gt;Nota: ${nota.toLocaleString("pt-BR")} de ${max}&lt;/b&gt;${pend ? ` · ${pend} a corrigir (a nota ainda pode subir)` : ""} · XP: +${xp}`;
+}
+document.querySelectorAll("select,input").forEach(e =&gt; e.onchange = calcular);
+calcular();
+</pre></div>
+  <p><b>👀 O que observar:</b> no começo, a nota é 6 de 10, com 1 questão a corrigir, e o XP é +50. O V ou F com 2 de 3 dá 2 pontos, mas nenhum XP: <b>XP só vem com a questão toda certa</b>. Marque "já tinha acertado a múltipla no Praticar": ela continua valendo os pontos, mas o XP cai para 0, porque cada questão dá XP uma vez só. Como professor, dê 3 na discursiva: a nota sobe para 9 e a pendência some.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Por que o XP de uma questão vem uma vez só, mesmo em avaliações diferentes?</li>
+      <li>A discursiva corrigida com 2 de 3 conta como "certa"? E com 3 de 3, dá XP?</li>
+      <li>Por que a nota pode subir depois que o estudante já viu o resultado?</li>
+      <li>Para que serve a opção "mostrar o gabarito" da avaliação?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Para que repetir a mesma questão não vire um jeito de subir de nível; o XP mede o que é novo. (2) 2 de 3 é 67%, abaixo dos 70% que contam como certa. Com 3 de 3 conta como certa, mas a correção do professor não dá XP: veja a observação no item 4. (3) Porque as discursivas ficam pendentes; quando o professor corrige, o servidor refaz a soma da tentativa. (4) Para decidir se o estudante vê a resposta certa e a justificativa logo depois de enviar, ou só a nota, quando a mesma prova vai ser aplicada a outra turma.</p>
+  </details>
+</div>
+<div class="pf-ideia"><b>💡 Uma correção que esta etapa trouxe para o próprio NÚCLEO LAB.</b> Numa avaliação com cronômetro, quem fechava a página e voltava depois do fim do tempo ganhava uma tentativa nova com o tempo cheio, e a tentativa antiga ficava aberta, sem nota e sem contar. Agora o servidor reabre a mesma tentativa com 0 segundos, e a página envia na hora as respostas guardadas no aparelho; se passou da folga de 90 segundos, o professor vê "enviada depois do limite".</div>
+
+<h3 id="e6-plataforma">4. Onde isso está no NÚCLEO LAB</h3>
+<table class="pf-tab"><thead><tr><th>No código</th><th>Papel (comparação)</th><th>O que você viu aqui que está lá</th></tr></thead><tbody>
+  <tr><td><code>api/dados/nucleo_questoes.json</code></td><td>O banco de questões</td><td>As 20 questões da equipe, cada uma com tipo, dificuldade, trilha, assunto, habilidade, gabarito, justificativa e XP (de 20 a 50).</td></tr>
+  <tr><td><code>nlParaAluno</code> e <code>nlCorrigir</code>, em <code>api/_nucleo.php</code></td><td>O fiscal e o corretor</td><td>Tirar o gabarito antes de mandar; corrigir com fração e recusar respostas inválidas (Passo 1).</td></tr>
+  <tr><td>Ações <code>praticar</code>, <code>iniciar</code> e <code>enviar</code>, em <code>api/nucleo.php</code></td><td>A secretaria da prova</td><td>Gravar cada resposta, criar a tentativa com o limite, somar a nota e marcar o atraso (Passos 2 e 3).</td></tr>
+  <tr><td>Ação <code>corrigir</code> e <code>nlRecalcularTentativa</code></td><td>A caneta do professor</td><td>Dar a nota da discursiva (até o valor da questão), com comentário, e refazer a soma (Passo 3).</td></tr>
+  <tr><td><code>js/questoes.js</code></td><td>A folha de prova</td><td>Os 7 formatos na tela, a ordenação com botões ↑ e ↓, o 🔊 Ouvir a questão e a correção colorida.</td></tr>
+  <tr><td><code>js/avaliacoes.js</code> e <code>js/praticar.js</code></td><td>A sala de prova e a sala de estudo</td><td>O cronômetro com avisos, as respostas guardadas no aparelho, o envio automático e o resultado.</td></tr>
+</tbody></table>
+<p><b>Uma observação, sem mudança:</b> a discursiva corrigida pelo professor entra na nota, mas não dá XP, mesmo com nota máxima; as outras questões dão XP no primeiro acerto. Se a equipe quiser, dar o XP da discursiva a partir de 70% é uma mudança pequena.</p>
+<p>Para comparar com o seu: <a href="index.html#/praticar" target="_blank" rel="noopener">Praticar ↗</a> · <a href="index.html#/praticar/3" target="_blank" rel="noopener">Questões da Trilha 3 ↗</a></p>
+
+<h3 id="e6-erros">5. Deu errado? Os tropeços mais comuns</h3>
+<table class="pf-tab"><thead><tr><th>O que aparece</th><th>Causa provável</th><th>Como resolver</th></tr></thead><tbody>
+  <tr><td>"Você já usou todas as tentativas desta avaliação"</td><td>O número de tentativas acabou.</td><td>O professor pode aumentar as tentativas na avaliação (de 1 a 10, ou 0 para ilimitadas).</td></tr>
+  <tr><td>"O prazo desta avaliação terminou"</td><td>A data-limite passou.</td><td>O professor pode mudar o prazo; o autor da avaliação consegue testar mesmo depois dele.</td></tr>
+  <tr><td>A avaliação foi enviada sozinha</td><td>O tempo acabou, ou o estudante voltou depois do limite.</td><td>É de propósito; as respostas guardadas no aparelho vão junto.</td></tr>
+  <tr><td>A nota aparece com "a corrigir"</td><td>Há discursivas esperando o professor.</td><td>Corrija no painel do professor, nos resultados da avaliação.</td></tr>
+  <tr><td>Acertei e não ganhei XP</td><td>A questão já tinha dado XP antes, ou o acerto foi parcial.</td><td>O XP vem uma vez por questão, e só com ela toda certa.</td></tr>
+  <tr><td>O estudante não vê o gabarito</td><td>A avaliação está com "mostrar o gabarito" desligado.</td><td>Ligue a opção se quiser que a turma veja a correção completa.</td></tr>
+</tbody></table>
+
+<h3 id="e6-teste">6. Teste rápido</h3>
+<div class="pf-quiz"><p class="pf-q">1. Quando a página recebe o gabarito de uma questão?</p>
+  <ol class="pf-ops"><li>Junto com a questão.</li><li data-certa>Depois que a resposta chega ao servidor.</li><li>Nunca.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>Na avaliação, só se o professor deixou "mostrar o gabarito" ligado.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">2. Uma questão de V ou F vale 3 pontos e o estudante acerta 2 das 3 afirmativas. Quanto ele ganha?</p>
+  <ol class="pf-ops"><li>0 pontos.</li><li data-certa>2 pontos, sem XP.</li><li>3 pontos e o XP.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>O crédito é parcial; o XP só vem com a questão toda certa.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">3. O estudante com "mais tempo" faz uma avaliação de 40 minutos. Qual é o limite dele?</p>
+  <ol class="pf-ops"><li>40 minutos.</li><li>50 minutos.</li><li data-certa>60 minutos.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>O servidor multiplica o tempo por 1,5 e guarda o limite na tentativa.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">4. O que acontece com a discursiva respondida numa avaliação?</p>
+  <ol class="pf-ops"><li>O servidor corrige sozinho.</li><li data-certa>Fica pendente até o professor dar a nota.</li><li>Vale sempre a nota máxima.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>Depois da correção, o servidor refaz a soma da tentativa.</p></details></div>
+
+<h3 id="e6-check">7. Eu consigo…</h3>
+<p>Marque o que você já domina. Fica salvo neste aparelho e aparece na barrinha do mapa.</p>
+<ul class="pf-check" data-id="nuc-e6">
+  <li>Dizer como cada um dos 7 formatos é corrigido.</li>
+  <li>Explicar por que o gabarito fica no servidor.</li>
+  <li>Calcular os pontos de uma questão com crédito parcial.</li>
+  <li>Montar uma avaliação com pontos, tentativas, prazo e cronômetro.</li>
+  <li>Explicar o que acontece se o estudante sai e volta durante a prova.</li>
+  <li>Corrigir uma discursiva e ler a nota final.</li>
+  <li>Conduzir com uma turma a oficina "A prova que ensina" (item 8).</li>
+</ul>
+
+<h3 id="e6-formacao">8. Leve para a sua formação</h3>
+<p><b>Oficina "A prova que ensina"</b>, para professores da educação básica e licenciandos. Não exige saber programar.</p>
+<table class="pf-tab"><thead><tr><th>Tempo</th><th>Momento</th><th>O que os cursistas fazem</th></tr></thead><tbody>
+  <tr><td>0–20 min</td><td>Praticar como estudante</td><td>Respondem 5 questões no Praticar, de formatos diferentes, e anotam o que a justificativa ensinou em cada erro.</td></tr>
+  <tr><td>20–45 min</td><td>Por dentro da correção</td><td>Com o Passo 1, testam respostas parciais e em branco. Discutem: o crédito parcial é justo na ordenação? E no V ou F?</td></tr>
+  <tr><td>45–80 min</td><td>Escrever questões</td><td>Em duplas, escrevem duas questões para uma trilha: uma objetiva, com justificativa e comentário para cada alternativa errada, e uma discursiva, com a resposta esperada.</td></tr>
+  <tr><td>80–105 min</td><td>Montar a avaliação</td><td>Juntam as questões numa avaliação: pontos, tentativas, prazo e tempo. Usam o Passo 2 para escolher um tempo que caiba também a quem precisa de mais tempo.</td></tr>
+  <tr><td>105–120 min</td><td>Corrigir e devolver</td><td>Trocam as avaliações, respondem, corrigem as discursivas uns dos outros e comentam a nota com o Passo 3.</td></tr>
+</tbody></table>
+<div class="pf-2">
+  <div class="pf-box"><b>🧭 Mediação</b><ul>
+    <li>Mostre que a justificativa é a parte que ensina: uma questão sem ela só mede.</li>
+    <li>Um bom distrator nasce de um erro comum da turma; peça que cada alternativa errada tenha um "porquê".</li>
+    <li>Discuta quando usar o cronômetro: ele mede a rapidez também, e nem sempre é isso que se quer avaliar.</li></ul></div>
+  <div class="pf-box"><b>♿ Inclusão</b><ul>
+    <li>O "mais tempo" é um ajuste da conta do estudante; o professor vê o ajuste, nunca o motivo.</li>
+    <li>Toda questão tem 🔊 Ouvir; a ordenação funciona com botões e teclado, sem arrastar.</li>
+    <li>No gráfico, escreva o título e os eixos: é deles que sai a descrição para o leitor de tela.</li></ul></div>
+</div>
+<div class="pf-box"><b>📊 Como avaliar</b><p>Peça as duas questões escritas (Momento 3) e a avaliação montada (Momento 4). Bom critério: a justificativa explica o conceito, cada distrator tem um porquê, e o tempo foi pensado para toda a turma?</p></div>
+<div class="pf-alerta"><b>Cuidado com a autoria e a privacidade.</b> Questões copiadas de provas e livros precisam da fonte, e as do ENEM não devem ser apresentadas como autorais. As respostas e as notas dos estudantes são dados pessoais: mostre resultados da turma sem nomes nas formações.</div>
+
+<h3 id="e6-glossario">9. Glossário</h3>
+<dl class="pf-glos">
+  <dt>Gabarito</dt><dd>A resposta certa de uma questão; no NÚCLEO LAB, só o servidor a conhece antes da resposta.</dd>
+  <dt>Crédito parcial</dt><dd>Pontos proporcionais ao que o estudante acertou numa questão de várias partes.</dd>
+  <dt>Distrator</dt><dd>Alternativa errada pensada a partir de um erro comum; o comentário dela explica o engano.</dd>
+  <dt>Tentativa</dt><dd>Cada vez que o estudante começa e envia uma avaliação; o professor escolhe quantas são permitidas.</dd>
+  <dt>Pendência</dt><dd>Discursiva respondida que ainda espera a nota do professor.</dd>
+  <dt>Tolerância</dt><dd>Os 90 segundos de folga depois do limite antes de a tentativa levar a marca de atraso.</dd>
+  <dt>"Mais tempo"</dt><dd>Ajuste de acessibilidade que multiplica o tempo das avaliações por 1,5.</dd>
+  <dt>XP</dt><dd>Pontos de experiência do jogo; cada questão dá XP uma vez, no primeiro acerto completo.</dd>
+  <dt>Estilo ENEM</dt><dd>Questão autoral contextualizada como as do ENEM; não é um item oficial da prova.</dd>
+</dl>
+<p style="color:var(--pf-mut);font-weight:700;margin-top:14px">Próxima etapa (em breve): <b>Etapa 7 · 👩‍🏫 Painéis do estudante e do professor</b>, sobre o XP, os níveis, as turmas e os ajustes de acessibilidade.</p>

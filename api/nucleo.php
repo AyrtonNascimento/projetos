@@ -192,11 +192,13 @@ case 'iniciar': {
     if ($a['tentativas'] > 0 && $feitas >= $a['tentativas'] && $a['autor_id'] !== $uid) erro(422, 'Você já usou todas as tentativas desta avaliação.');
     $questoes = nlQuestoesDaAvaliacao($pdo, $a);
     if (!$questoes) erro(422, 'Esta avaliação não tem questões.');
-    // tentativa aberta e ainda no prazo? continua nela (recarregar a página não zera o cronômetro)
+    // tentativa aberta? continua nela (recarregar a página não zera o cronômetro).
+    // Se o tempo dela já acabou, volta com 0 s e a página envia as respostas guardadas na hora:
+    // sair e voltar depois do limite não dá uma tentativa nova com o tempo cheio.
     $aberta = nlQ($pdo, 'SELECT * FROM nucleo_tentativas WHERE usuario_id = ? AND avaliacao = ? AND enviada_em IS NULL ORDER BY id DESC LIMIT 1', [$uid, $a['id']])[0] ?? null;
     $fator = in_array('tempo', $u['acessibilidade']['ajustes'] ?? [], true) ? FATOR_TEMPO_EXTRA : 1.0;
     $limite = $a['tempo_min'] ? (int)round($a['tempo_min'] * 60 * $fator) : null;
-    if ($aberta && ($aberta['limite_s'] === null || time() - strtotime($aberta['iniciada_em']) < (int)$aberta['limite_s'])) {
+    if ($aberta) {
         $tid = (int)$aberta['id']; $decorrido = time() - strtotime($aberta['iniciada_em']); $limite = $aberta['limite_s'] !== null ? (int)$aberta['limite_s'] : null;
     } else {
         $pdo->prepare('INSERT INTO nucleo_tentativas (usuario_id, avaliacao, limite_s) VALUES (?, ?, ?)')->execute([$uid, $a['id'], $limite]);
