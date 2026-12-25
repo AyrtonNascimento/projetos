@@ -1,0 +1,265 @@
+<!-- Farm Atômico · Caderno do Professor · Etapa 3. Aberto pela aba "🎓 Professor" do editar.html (professor-aba.js). -->
+<h2>🔬 Etapa 3 · O Laboratório da Aura</h2>
+<p style="font-weight:700;color:var(--pf-mut)">O Laboratório é onde o estudante <b>estuda</b> antes de jogar. Cada um dos 12 eixos tem uma página com explicação, o equívoco mais comum, uma animação com legenda, a linha do tempo, as imagens do jogo original, os vídeos do professor e uma fixação comentada. Nesta etapa você vê como as animações são feitas para todos, como uma simulação pode ensinar o contrário do texto, e o que a fixação conta.</p>
+<nav class="pf-sum" aria-label="Partes desta etapa"></nav>
+
+<h3 id="e3-abertura">1. Para começar</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>🎯 Ao final você vai saber</b><ul>
+    <li>o que tem na página de cada <b>eixo</b> e de onde vem;</li>
+    <li>como uma <b>animação com legenda</b> funciona para quem não vê ou não quer movimento;</li>
+    <li>por que uma simulação precisa <b>concordar</b> com o texto;</li>
+    <li>como a <b>fixação</b> escolhe as questões, dá Aura e mede o domínio.</li></ul></div>
+  <div class="pf-box"><b>⏱️ Tempo</b><p>Uns <b>45 minutos</b> para estudar sozinho.</p><p>Na formação, use o roteiro de <b>2 horas</b> do item 8.</p></div>
+  <div class="pf-box"><b>🧰 Você vai precisar</b><ul>
+    <li>só do navegador: os exemplos rodam aqui mesmo;</li>
+    <li>o <a href="index.html#/laboratorio/laminaouro" target="_blank" rel="noopener">eixo Lâmina de ouro</a> aberto numa outra aba;</li>
+    <li>para a oficina: bolinhas de gude, uma tábua e alguns copos.</li></ul></div>
+</div>
+
+<h3 id="e3-ideia">2. A ideia central: o mesmo conteúdo, por vários caminhos</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>📖 Texto da equipe, mídia do original</b><p>A explicação, os conceitos-chave, o equívoco e a linha do tempo de cada eixo estão em <code>dados/laboratorio.json</code>, com textos próprios do projeto. As imagens e animações vêm do jogo original, com descrição. Sete eixos indicam uma simulação PhET, em português, que abre numa outra aba.</p></div>
+  <div class="pf-box"><b>🎞️ Animação que se lê</b><p>As 10 animações (o montador de átomos serve a 3 eixos) andam por <b>passos</b>, e cada passo tem uma <b>legenda</b> que o leitor de tela lê. Há botões para voltar, pausar e avançar. Com "menos movimento", a animação começa parada e mostra o desenho final de cada passo.</p></div>
+  <div class="pf-box"><b>✍️ Estudar também conta</b><p>Abrir um eixo pela primeira vez vale <b>100 de Aura</b>. A fixação usa até 6 questões do eixo e dá 10 de Aura por resposta, mesmo errada. Estudar os 12 eixos dá a conquista "Explorador do laboratório" e é condição para o nível Mestre Supremo.</p></div>
+</div>
+<figure class="pf-fig">
+  <svg viewBox="0 0 760 250" role="img" aria-label="A página de um eixo, de cima para baixo: explicação e equívoco; animação com legenda e simulação PhET; linha do tempo e mídias do jogo original; vídeos do professor; fixação com até 6 questões; e o próximo eixo.">
+    <text x="20" y="24" font-size="14" font-weight="900" fill="#14213D">A página de um eixo no Laboratório</text>
+    <g font-size="12" font-weight="800">
+      <rect x="20" y="40" width="350" height="44" rx="9" fill="#e9f1ff" stroke="#0984e3" stroke-width="2"/><text x="36" y="60" fill="#14213D">📖 Explicação e conceitos-chave</text><text x="36" y="76" fill="#0767b0" font-size="10">⚠️ o equívoco mais comum, em destaque</text>
+      <rect x="390" y="40" width="350" height="44" rx="9" fill="#e8f6f1" stroke="#00b894" stroke-width="2"/><text x="406" y="60" fill="#14213D">🎞️ Animação com legenda</text><text x="406" y="76" fill="#00785f" font-size="10">passos, pausa e simulação PhET</text>
+      <rect x="20" y="94" width="350" height="44" rx="9" fill="#fff4dd" stroke="#b7791f" stroke-width="2"/><text x="36" y="114" fill="#14213D">🕰️ Linha do tempo</text><text x="36" y="130" fill="#8a5a12" font-size="10">de 2 a 4 datas por eixo</text>
+      <rect x="390" y="94" width="350" height="44" rx="9" fill="#fff4dd" stroke="#b7791f" stroke-width="2"/><text x="406" y="114" fill="#14213D">🖼️ Imagens do jogo original</text><text x="406" y="130" fill="#8a5a12" font-size="10">vídeo leve, com descrição e legenda</text>
+      <rect x="20" y="148" width="720" height="34" rx="9" fill="#f3eefe" stroke="#6c5ce7" stroke-width="2"/><text x="36" y="170" fill="#14213D">🎬 Vídeos e materiais do professor <tspan fill="#5b4bc4" font-size="10">· com selo de legenda (CC) e versão em Libras</tspan></text>
+      <g class="sobe"><rect x="20" y="192" width="720" height="40" rx="9" fill="#14213D"/><text x="36" y="217" fill="#fff">✍️ Fixação: até 6 questões comentadas · 🎯 domínio do eixo · 💬 fórum · → próximo eixo</text></g>
+    </g>
+  </svg>
+  <figcaption>Figura 1. A mesma ideia chega por texto, animação, imagem, vídeo e questão: quem não aprende por um caminho tem outros.</figcaption>
+</figure>
+<div class="pf-fala">Antes do Farm, peça à turma que estude um eixo no Laboratório e faça a fixação. Diga: "Aqui o erro vale 10 de Aura; é para errar e aprender". Depois do Farm, mande cada estudante de volta ao eixo em que mais errou.</div>
+
+<h3 id="e3-mao">3. Mão na massa</h3>
+<p>Em cada passo: <b>leia</b> o código, toque em <b>▶ Rodar</b>, <b>mude algo</b> e rode de novo. O código é o de <code>js/anim.js</code>, <code>js/lab.js</code> e <code>api/farm.php</code>.</p>
+
+<div class="pf-passo">
+  <h4><span>1</span>A simulação da lâmina de ouro, com 10.000 disparos</h4>
+  <p>Na simulação do eixo Lâmina de ouro, cada partícula alfa entra numa altura qualquer e desvia mais quanto mais perto passa de um núcleo. A constante <code>K</code> diz a força do desvio. O exemplo conta 10.000 disparos.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: a simulação da lâmina de ouro, com 10.000 disparos ---
+document.body.style.cssText = "margin:0;padding:6px 8px;font:600 12px/1.35 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+const K = 0.5;            // força do desvio (escala didática). Antes desta etapa, era 1.6
+const DISPAROS = 10000;
+
+// === de js/anim.js: a função novo() e a contagem do placar ===
+const nucleos = [40, 100, 160, 220];          // altura dos 4 núcleos de ouro no palco
+function disparar() {
+  const y = 10 + Math.random() * 220;         // a partícula alfa entra numa altura qualquer
+  let b = Infinity;                            // b: distância até o núcleo mais perto
+  nucleos.forEach(yy =&gt; { if (Math.abs(y - yy) &lt; Math.abs(b)) b = y - yy; });
+  const ab = Math.abs(b);
+  return Math.min(Math.PI * 0.97, ab &lt; 0.3 ? Math.PI * 0.97 : 2 * Math.atan(K / ab));   // ângulo do desvio
+}
+const placar = { reto: 0, desviou: 0, voltou: 0 };
+for (let k = 0; k &lt; DISPAROS; k++) {
+  const a = disparar();
+  if (a &gt; Math.PI / 2) placar.voltou++;        // mais de 90°: volta
+  else if (a &gt; 0.17) placar.desviou++;         // mais de 10°: desvia
+  else placar.reto++;
+}
+const pct = n =&gt; (n / DISPAROS * 100).toFixed(1).replace(".", ",") + "%";
+const barra = (n, cor) =&gt; `&lt;span style="display:inline-block;height:10px;width:${Math.max(2, n / DISPAROS * 190)}px;background:${cor};border-radius:3px;vertical-align:middle"&gt;&lt;/span&gt;`;
+document.body.innerHTML = `&lt;b&gt;${DISPAROS.toLocaleString("pt-BR")} partículas alfa&lt;/b&gt; (K = ${String(K).replace(".", ",")})&lt;br&gt;
+  ➡️ passaram reto ${barra(placar.reto, "#00b894")} ${pct(placar.reto)}&lt;br&gt;
+  ↗️ desviaram ${barra(placar.desviou, "#f6c945")} ${pct(placar.desviou)}&lt;br&gt;
+  ↩️ voltaram ${barra(placar.voltou, "#e17055")} ${pct(placar.voltou)}&lt;br&gt;
+  ${placar.reto &gt; DISPAROS / 2 ? "✅ Combina com a legenda: a maioria atravessa." : "⛔ Não combina com a legenda: a maioria desvia."}`;
+</pre></div>
+  <p><b>👀 O que observar:</b> com K = 0,5, uns <b>79% passam reto</b>, 20% desviam e 2% voltam: combina com a legenda, "a maioria atravessa". Ponha <code>K = 1.6</code>, o valor que estava no jogo: só 36% passam reto e 58% desviam. A simulação ensinava o contrário do texto. No experimento real, a proporção que volta é ainda muito menor (cerca de 1 em 8.000); a simulação exagera para que o estudante veja alguma voltar.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Por que quanto mais perto do núcleo, maior o desvio?</li>
+      <li>Ponha <code>K = 0.05</code>. O que acontece, e por que isso também seria ruim?</li>
+      <li>Por que a simulação exagera as partículas que voltam?</li>
+      <li>Como explicar ao estudante que a simulação "exagera de propósito"?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Porque o núcleo e a partícula alfa são positivos e se repelem, e a repulsão cresce quando a distância diminui. (2) Quase todas passam reto e nenhuma volta: o estudante não veria o resultado que surpreendeu Rutherford. (3) Porque, na proporção real, seria preciso disparar milhares de vezes para ver uma voltar. (4) Dizendo que o modelo é fiel na <b>ordem</b> (a maioria passa, poucas desviam, raríssimas voltam), mas não nos números exatos, como um mapa que não está em escala.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>2</span>O motor das animações: legenda, passos e pausa</h4>
+  <p>Uma versão resumida da moldura que todas as 10 animações usam, com uma animação de raios catódicos em 3 passos. Teste os botões e depois ligue "menos movimento" ou "mais tempo".</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: o motor das animações, com legenda, passos e pausa ---
+document.body.style.cssText = "margin:0;padding:6px 8px;font:600 12px/1.35 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+const MENOS_MOVIMENTO = false;   // como "Menos movimento" na Central de Acessibilidade
+const MAIS_TEMPO = false;        // como "Mais tempo": cada passo dura 1,5 vez mais
+
+// cada passo tem a sua legenda: é ela que o leitor de tela lê
+const passos = [
+  { leg: "Um tubo com gás a baixa pressão e dois eletrodos.", cor: "#9aa7b4" },
+  { leg: "Ligada a alta tensão, um feixe sai do &lt;b&gt;cátodo&lt;/b&gt; (−) em direção ao ânodo (+).", cor: "#7cc7ff" },
+  { leg: "Perto de uma placa positiva, o feixe se curva para ela: ele tem &lt;b&gt;carga negativa&lt;/b&gt;.", cor: "#ff6b6b" }
+];
+
+// === a moldura cena(), de js/anim.js, resumida ===
+const fator = MAIS_TEMPO ? 1.5 : 1;
+const S = { i: 0, auto: !MENOS_MOVIMENTO, timer: 0 };
+document.body.innerHTML = `&lt;svg viewBox="0 0 300 70" role="img" aria-labelledby="leg" style="width:100%;height:62px;background:#0b2a22;border-radius:8px"&gt;&lt;/svg&gt;
+  &lt;p id="leg" aria-live="polite" style="margin:4px 0"&gt;&lt;/p&gt;
+  &lt;button type="button" id="ant" aria-label="Passo anterior"&gt;⏮&lt;/button&gt; &lt;button type="button" id="play"&gt;&lt;/button&gt;
+  &lt;button type="button" id="prox" aria-label="Próximo passo"&gt;⏭&lt;/button&gt; &lt;span id="info"&gt;&lt;/span&gt;`;
+const $ = s =&gt; document.querySelector(s);
+function desenha() {
+  const p = passos[S.i];
+  $("svg").innerHTML = `&lt;rect x="20" y="22" width="260" height="26" rx="13" fill="none" stroke="#dffaf0"/&gt;
+    ${S.i ? `&lt;path d="M30 35 Q150 ${S.i === 2 ? 12 : 35} 270 ${S.i === 2 ? 24 : 35}" stroke="${p.cor}" stroke-width="3" fill="none"/&gt;` : ""}
+    ${S.i === 2 ? `&lt;rect x="120" y="4" width="70" height="6" fill="#ff6b6b"/&gt;` : ""}`;
+  $("#leg").innerHTML = `&lt;b&gt;${S.i + 1}/${passos.length}.&lt;/b&gt; ${p.leg}`;
+  $("#info").textContent = `Passo ${S.i + 1} de ${passos.length} · ${(4500 * fator / 1000).toLocaleString("pt-BR")} s por passo`;
+  $("#play").textContent = S.auto ? "⏸ Pausar" : "▶ Reproduzir";
+}
+const ir = i =&gt; { S.i = (i + passos.length) % passos.length; desenha(); agendar(); };
+const agendar = () =&gt; { clearTimeout(S.timer); if (S.auto) S.timer = setTimeout(() =&gt; ir(S.i + 1), 4500 * fator); };
+$("#ant").onclick = () =&gt; ir(S.i - 1);
+$("#prox").onclick = () =&gt; ir(S.i + 1);
+$("#play").onclick = () =&gt; { S.auto = !S.auto; desenha(); agendar(); };
+desenha(); agendar();
+</pre></div>
+  <p><b>👀 O que observar:</b> a animação avança sozinha a cada 4,5 s, e a legenda muda junto, com o número do passo. Com <code>MENOS_MOVIMENTO = true</code>, ela começa parada e só avança pelos botões. Com <code>MAIS_TEMPO = true</code>, cada passo dura 6,75 s. A legenda fica num trecho que o leitor de tela anuncia sozinho (<code>aria-live</code>), e o desenho aponta para ela (<code>aria-labelledby</code>).</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Escreva um quarto passo, com a sua legenda.</li>
+      <li>Por que a legenda precisa dizer o que o desenho mostra, e não "veja a figura"?</li>
+      <li>Por que, com menos movimento, a animação não some, mas fica parada?</li>
+      <li>Para que serve o "Passo 2 de 3"?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Por exemplo: <code>{ leg: "Thomson concluiu que o feixe é formado por partículas negativas: os <b>elétrons</b>.", cor: "#7cc7ff" }</code>. (2) Porque quem usa leitor de tela só recebe a legenda; ela precisa bastar sozinha. (3) Porque o conteúdo continua importante: tira-se o movimento, não a informação. (4) Para que todos saibam onde estão e quanto falta, o que ajuda principalmente quem tem dificuldade de atenção.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>3</span>A fixação: questões, Aura e domínio</h4>
+  <p>A fixação de um eixo usa até 6 questões: primeiro as do eixo, depois as de outros eixos que também usam o conteúdo. Mude o eixo, as respostas e as respostas anteriores.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: a fixação de um eixo, a Aura e o domínio ---
+document.body.style.cssText = "margin:0;padding:6px 8px;font:600 12px/1.35 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+// quantas questões cada eixo tem (do eixo / de outros eixos que usam o conteúdo), contadas em dados/questoes.json
+const BANCO = { "Atomismo grego": [3, 0], "Dalton": [3, 2], "Thomson": [7, 4], "Rutherford": [3, 4], "Rutherford-Bohr": [5, 6],
+  "Modelo atual": [1, 0], "Lâmina de ouro": [4, 0], "Raios catódicos": [2, 3], "Teste de chama": [4, 4], "Partículas": [2, 4], "Z e A": [4, 2], "Isótopos e íons": [2, 2] };
+
+const EIXO = "Thomson";
+const RESPOSTAS = "CCECCE";              // a fixação de hoje: C certa, E errada
+const DIFICULDADE = 2;                   // dificuldade média das questões
+const ANTES = "EECCECCCCC";              // todas as respostas anteriores deste eixo (da mais nova para a mais velha)
+const PRIMEIRA_VISITA = true;
+
+// === js/lab.js: até 6 questões, primeiro as do eixo, depois as relacionadas ===
+const [doEixo, rel] = BANCO[EIXO];
+const naFixacao = Math.min(6, doEixo + rel);
+// === api/farm.php, modo "lab": 30 × dificuldade por acerto, mais 10 por resposta ===
+const resp = RESPOSTAS.replace(/[^CE]/g, "").slice(0, naFixacao).split("");
+const aura = resp.reduce((s, r) =&gt; s + (r === "C" ? 30 * DIFICULDADE : 0) + 10, 0) + (PRIMEIRA_VISITA ? 100 : 0);
+// === api/_farm.php, faDominio: "recentes" (as 10 mais novas, mostrado no laboratório) e "pct" (todas, vale a medalha) ===
+const todas = [...resp.reverse(), ...ANTES.replace(/[^CE]/g, "").split("")];
+const p100 = l =&gt; Math.round(100 * l.filter(r =&gt; r === "C").length / l.length);
+const recentes = todas.slice(0, 10), dom = p100(recentes), geral = p100(todas);
+
+document.body.innerHTML = `🔬 &lt;b&gt;${EIXO}&lt;/b&gt;: ${doEixo} questões do eixo + ${rel} de outros eixos → a fixação tem &lt;b&gt;${naFixacao}&lt;/b&gt;
+  ${naFixacao &lt; 6 ? `&lt;br&gt;⚠️ Menos de 6: o eixo precisa de mais questões.` : ""}&lt;br&gt;
+  ⚡ Aura: &lt;b&gt;${aura}&lt;/b&gt;${PRIMEIRA_VISITA ? " (com +100 do primeiro estudo do eixo)" : ""}&lt;br&gt;
+  🎯 Domínio no laboratório: &lt;b&gt;${dom}%&lt;/b&gt; nas ${recentes.length} respostas mais recentes&lt;br&gt;
+  📊 No total: ${geral}% em ${todas.length} respostas ${geral &gt;= 80 &amp;&amp; todas.length &gt;= 5 ? "· 🏅 medalha Domínio de eixo" : "(a medalha pede 80% com pelo menos 5 respostas)"}`;
+</pre></div>
+  <p><b>👀 O que observar:</b> em Thomson, com 4 acertos em 6, a Aura é <b>400</b>: 4 × 60, mais 6 × 10 por responder, mais 100 do primeiro estudo. O laboratório mostra o domínio das <b>10 respostas mais recentes</b> do eixo (60%), mas a medalha Domínio de eixo olha <b>todas</b> (69% em 16). Ponha <code>EIXO = "Modelo atual"</code>: a fixação tem só 1 questão.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Por que o domínio usa as respostas mais recentes?</li>
+      <li>Por que a fixação dá 10 de Aura até para a resposta errada?</li>
+      <li>Que eixos têm menos de 6 questões para a fixação?</li>
+      <li>Como resolver a fixação de 1 questão do Modelo atual?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Para mostrar como o estudante está agora: quem errava no começo e passou a acertar vê o domínio subir. (2) Para que tentar valha a pena num lugar feito para aprender. (3) Atomismo grego (3), Modelo atual (1), Lâmina de ouro (4) e Isótopos e íons (4). (4) Escrevendo questões novas para o eixo (Etapa 2), ou marcando o Modelo atual como eixo relacionado em questões que já tocam no assunto.</p>
+  </details>
+</div>
+<div class="pf-ideia"><b>💡 Uma correção que esta etapa trouxe para o próprio Farm Atômico.</b> A simulação da lâmina de ouro dizia, na legenda, que "a maioria atravessa em linha reta", mas a conta do código fazia só 36% das partículas passarem reto. Agora a força do desvio é menor, e a simulação mostra o que o texto diz: uns 79% passam reto, 19% desviam e 2% voltam. O número de versão do Laboratório também mudou, para que os navegadores baixem a simulação nova.</div>
+
+<h3 id="e3-plataforma">4. Onde isso está no Farm Atômico</h3>
+<table class="pf-tab"><thead><tr><th>No código</th><th>Papel (comparação)</th><th>O que você viu aqui que está lá</th></tr></thead><tbody>
+  <tr><td><code>dados/laboratorio.json</code></td><td>O livro-texto</td><td>A explicação, os conceitos-chave, o equívoco, a linha do tempo, a animação e a simulação PhET de cada eixo.</td></tr>
+  <tr><td><code>js/anim.js</code></td><td>O projetor</td><td>A moldura com legenda e passos (Passo 2) e as 10 animações, como a lâmina de ouro (Passo 1) e o teste de chama, com 7 elementos.</td></tr>
+  <tr><td><code>js/lab.js</code></td><td>A sala de estudo</td><td>A página do eixo, a escolha das questões da fixação e o registro do primeiro estudo (Passo 3).</td></tr>
+  <tr><td>Ação <code>visita</code> e modo <code>lab</code>, em <code>api/farm.php</code></td><td>O diário de classe</td><td>Os 100 de Aura do primeiro estudo e a conta da fixação.</td></tr>
+  <tr><td><code>faDominio</code>, em <code>api/_farm.php</code></td><td>O boletim</td><td>O domínio de cada eixo: as 10 mais recentes e o total.</td></tr>
+  <tr><td>Painel do professor, materiais</td><td>A estante do professor</td><td>Vídeos do YouTube ou Vimeo, com selo de legenda, versão em Libras, links e textos, por eixo.</td></tr>
+</tbody></table>
+<p>Para comparar com o seu: <a href="index.html#/laboratorio" target="_blank" rel="noopener">Laboratório da Aura ↗</a> · <a href="index.html#/laboratorio/chama" target="_blank" rel="noopener">eixo Teste de chama ↗</a> · <a href="index.html#/laboratorio/isotopos" target="_blank" rel="noopener">eixo Isótopos e íons ↗</a></p>
+
+<h3 id="e3-erros">5. Deu errado? Os tropeços mais comuns</h3>
+<table class="pf-tab"><thead><tr><th>O que aparece</th><th>Causa provável</th><th>Como resolver</th></tr></thead><tbody>
+  <tr><td>A animação não se mexe</td><td>"Menos movimento" está ligado no Farm, na Central de Acessibilidade ou no próprio aparelho.</td><td>Use ⏭ para avançar; o conteúdo é o mesmo.</td></tr>
+  <tr><td>A lâmina de ouro ainda mostra quase todas desviando</td><td>O navegador guardou a simulação antiga.</td><td>Recarregue a página; se continuar, limpe o cache.</td></tr>
+  <tr><td>"Começar a fixação" está desligado</td><td>O eixo não tem nenhuma questão visível.</td><td>Escreva questões para o eixo (Etapa 2).</td></tr>
+  <tr><td>Não ganhei os 100 de Aura</td><td>O eixo já tinha sido estudado, ou você não entrou com a conta.</td><td>Os 100 valem uma vez por eixo, com a conta do GEPTEC.</td></tr>
+  <tr><td>"O(a) professor(a) ainda não indicou vídeos para este eixo."</td><td>Não há materiais cadastrados.</td><td>No painel do professor, cadastre um vídeo com legenda.</td></tr>
+  <tr><td>A simulação PhET não aparece</td><td>Só 7 eixos têm PhET, e ela abre numa outra aba.</td><td>Veja o link embaixo da animação.</td></tr>
+</tbody></table>
+
+<h3 id="e3-teste">6. Teste rápido</h3>
+<div class="pf-quiz"><p class="pf-q">1. Para que serve a legenda de cada passo das animações?</p>
+  <ol class="pf-ops"><li>Só para enfeitar.</li><li data-certa>Dizer em palavras o que o desenho mostra, inclusive para o leitor de tela.</li><li>Mostrar a Aura.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>A legenda precisa bastar sozinha para quem não vê o desenho.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">2. Com "menos movimento" ligado, a animação…</p>
+  <ol class="pf-ops"><li>some da página.</li><li data-certa>começa parada e avança pelos botões.</li><li>fica mais rápida.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>Tira-se o movimento, não a informação.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">3. Por que a simulação da lâmina de ouro foi corrigida?</p>
+  <ol class="pf-ops"><li>Era lenta.</li><li data-certa>Fazia a maioria das partículas desviar, ao contrário do que a legenda e o experimento dizem.</li><li>Mostrava núcleos negativos.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>Agora uns 79% passam reto.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">4. Quanto vale estudar um eixo pela primeira vez?</p>
+  <ol class="pf-ops"><li>Nada.</li><li data-certa>100 de Aura, uma vez por eixo.</li><li>1.000 de Aura a cada visita.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>E os 12 eixos estudados são condição do Mestre Supremo.</p></details></div>
+
+<h3 id="e3-check">7. Eu consigo…</h3>
+<p>Marque o que você já domina. Fica salvo neste aparelho e aparece na barrinha do mapa.</p>
+<ul class="pf-check" data-id="farm-e3">
+  <li>Dizer o que tem na página de um eixo e de onde vem cada parte.</li>
+  <li>Explicar como a legenda e o "menos movimento" tornam a animação acessível.</li>
+  <li>Conferir se uma simulação concorda com o texto.</li>
+  <li>Explicar por que um modelo pode exagerar de propósito.</li>
+  <li>Calcular a Aura de uma fixação.</li>
+  <li>Diferenciar o domínio recente do domínio total.</li>
+  <li>Conduzir com uma turma a oficina "Rutherford na mesa" (item 8).</li>
+</ul>
+
+<h3 id="e3-formacao">8. Leve para a sua formação</h3>
+<p><b>Oficina "Rutherford na mesa"</b>, para professores da educação básica e licenciandos. Não exige saber programar.</p>
+<table class="pf-tab"><thead><tr><th>Tempo</th><th>Momento</th><th>O que os cursistas fazem</th></tr></thead><tbody>
+  <tr><td>0–25 min</td><td>Estudar</td><td>Cada um estuda um eixo no Laboratório e faz a fixação, anotando o equívoco destacado.</td></tr>
+  <tr><td>25–55 min</td><td>Na mesa</td><td>Em grupos, rolam bolinhas de gude contra alguns copos espalhados numa tábua, sem olhar onde estão. Contam quantas passam, desviam e voltam, e comparam com a simulação.</td></tr>
+  <tr><td>55–80 min</td><td>O modelo exagera</td><td>Com o Passo 1, mudam o K e discutem: o que a simulação deve mostrar, e o que pode exagerar?</td></tr>
+  <tr><td>80–105 min</td><td>Legenda</td><td>Escrevem as legendas de uma animação de 3 passos sobre o seu eixo, testando se elas bastam sem o desenho.</td></tr>
+  <tr><td>105–120 min</td><td>Em sala</td><td>Planejam uma aula: Laboratório antes, Farm depois e volta ao eixo com mais erros.</td></tr>
+</tbody></table>
+<div class="pf-2">
+  <div class="pf-box"><b>🧭 Mediação</b><ul>
+    <li>Use o equívoco em destaque de cada eixo como pergunta inicial da aula.</li>
+    <li>Peça que comparem a simulação com o experimento real: onde ela acerta, onde exagera.</li>
+    <li>Mostre a linha do tempo: os modelos mudaram por causa de experimentos.</li></ul></div>
+  <div class="pf-box"><b>♿ Inclusão</b><ul>
+    <li>Peça que um colega leia as legendas das animações em voz alta, sem mostrar o desenho, e veja se a turma entende.</li>
+    <li>Na oficina, quem não pode rolar as bolinhas pode contar e anotar.</li>
+    <li>Cadastre vídeos com legenda e, quando houver, a versão em Libras.</li></ul></div>
+</div>
+<div class="pf-box"><b>📊 Como avaliar</b><p>Peça as legendas (Momento 4) e o plano de aula (Momento 5). Bom critério: as legendas explicam o conteúdo sem o desenho, e o plano usa o equívoco do eixo?</p></div>
+<div class="pf-alerta"><b>Simulação não é experimento.</b> Diga sempre à turma o que a simulação simplifica ou exagera. Um modelo que ensina a ordem certa (a maioria passa, poucas desviam) com números exagerados é útil; um que inverte a ordem ensina errado.</div>
+
+<h3 id="e3-glossario">9. Glossário</h3>
+<dl class="pf-glos">
+  <dt>Eixo</dt><dd>Cada um dos 12 temas do Módulo 01, com a sua página no Laboratório.</dd>
+  <dt>Equívoco</dt><dd>Uma ideia errada comum sobre o tema, destacada na página do eixo.</dd>
+  <dt>Legenda</dt><dd>O texto de cada passo da animação, lido pelo leitor de tela.</dd>
+  <dt>Menos movimento</dt><dd>A opção que deixa as animações paradas, avançando só pelos botões.</dd>
+  <dt>Partícula alfa</dt><dd>Uma partícula positiva, usada por Rutherford para bombardear a lâmina de ouro.</dd>
+  <dt>Simulação PhET</dt><dd>Simulações interativas da Universidade do Colorado, em português, de uso livre.</dd>
+  <dt>Fixação</dt><dd>As até 6 questões comentadas no fim da página do eixo.</dd>
+  <dt>Domínio</dt><dd>A porcentagem de acertos num eixo: nas 10 respostas mais recentes (no laboratório) ou em todas (na medalha).</dd>
+</dl>
+<p style="color:var(--pf-mut);font-weight:700;margin-top:14px">Próxima etapa (em breve): <b>Etapa 4 · 🧭 A Jornada 3D dos modelos atômicos</b>, sobre os retratos vivos, a linha do tempo e os experimentos históricos.</p>

@@ -219,7 +219,7 @@ function lamina(el){
     const y = 10 + Math.random() * 220;
     let b = Infinity, ny = 0; nucleos.forEach(([, yy]) => { if (Math.abs(y - yy) < Math.abs(b)) { b = y - yy; ny = yy; } });
     const ab = Math.abs(b);
-    const theta = ab < 0.3 ? Math.PI * 0.97 : 2 * Math.atan(1.6 / ab);       // fórmula de Rutherford (k/b), escala didática
+    const theta = ab < 0.3 ? Math.PI * 0.97 : 2 * Math.atan(0.5 / ab);       // fórmula de Rutherford (k/b), escala didática: ~79% passam reto, ~19% desviam, ~2% voltam
     return { x: 0, y, y0: y, b, ny, theta: Math.sign(b || 1) * Math.min(Math.PI * 0.97, theta), virou: false, vx: 3.2, vy: 0 };
   };
   return cena(el, { titulo: "Simulação: partículas alfa contra a lâmina de ouro",

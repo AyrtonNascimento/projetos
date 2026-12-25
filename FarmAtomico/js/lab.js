@@ -4,7 +4,7 @@
    simulações PhET, materiais do professor (vídeos com legenda/Libras), fixação comentada e fórum.
    ========================================================= */
 import { $, $$, esc, rico, api, msgErro, toast, estouro, celebrar, embed, embaralhar, num } from "./util.js";
-import { animar } from "./anim.js";
+import { animar } from "./anim.js?v=20261225b";
 import { rodar, midiaHTML } from "./jogo.js";
 
 const MAPA3D = { atomismo: "democrito", dalton: "dalton", thomson: "thomson", catodicos: "thomson", rutherford: "rutherford", laminaouro: "rutherford", bohr: "bohr", chama: "bohr", particulas: "chadwick", numeros: "chadwick", isotopos: "chadwick", atual: "quantico" };
