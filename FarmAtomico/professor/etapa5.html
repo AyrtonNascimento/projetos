@@ -1,0 +1,245 @@
+<!-- Farm Atômico · Caderno do Professor · Etapa 5. Aberto pela aba "🎓 Professor" do editar.html (professor-aba.js). -->
+<h2>📱 Etapa 5 · RA, RV e Moléculas 3D</h2>
+<p style="font-weight:700;color:var(--pf-mut)">Toda cena 3D do Farm Atômico, seja um modelo atômico, um experimento ou uma molécula, pode sair da tela. Os botões <b>🕶️ RA</b> e <b>🥽 RV</b> levam a mesma cena para cima da mesa, pela câmera, ou para dentro de uns óculos de celular. Nesta etapa você vê como o jogo descobre o que cada aparelho consegue fazer, como o modelo ganha o tamanho certo em cada modo e de onde vêm as moléculas da galeria Moléculas 3D.</p>
+<nav class="pf-sum" aria-label="Partes desta etapa"></nav>
+
+<h3 id="e5-abertura">1. Para começar</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>🎯 Ao final você vai saber</b><ul>
+    <li>quais são os <b>3 modos de RA</b> e os <b>3 de RV</b>, e quando cada um acende;</li>
+    <li>por que o modelo tem <b>o mesmo tamanho</b> na mesa, seja qual for a cena;</li>
+    <li>como as <b>7 moléculas</b> são montadas com distâncias e ângulos reais;</li>
+    <li>como usar RA e RV com a turma <b>com segurança</b>.</li></ul></div>
+  <div class="pf-box"><b>⏱️ Tempo</b><p>Uns <b>45 minutos</b> para estudar sozinho.</p><p>Na formação, use o roteiro de <b>2 horas</b> do item 8.</p></div>
+  <div class="pf-box"><b>🧰 Você vai precisar</b><ul>
+    <li>só do navegador: os exemplos rodam aqui mesmo;</li>
+    <li>as <a href="index.html#/moleculas" target="_blank" rel="noopener">Moléculas 3D</a> abertas num celular, para testar a RA;</li>
+    <li>para a oficina: alguns óculos de papelão (Cardboard ou VR Box), massinha e palitos.</li></ul></div>
+</div>
+
+<h3 id="e5-ideia">2. A ideia central: uma cena, vários lugares</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>🧱 Uma receita só</b><p>Cada cena tem uma função que a <b>monta</b> (<code>construir</code>). A mesma função serve para a tela, para a RA e para a RV. Por isso, quando uma molécula nova entra no jogo, ela já sai da tela sem nenhum código a mais.</p></div>
+  <div class="pf-box"><b>🔍 Perguntar antes de oferecer</b><p>Antes de abrir a escolha, o jogo pergunta ao navegador o que ele consegue fazer: RA presa ao ambiente, RV num visor, AR Quick Look do iPhone, câmera. O modo que o aparelho não tem aparece apagado, com o motivo escrito. Ninguém toca num botão que não funciona.</p></div>
+  <div class="pf-box"><b>🔒 Câmera só no aparelho</b><p>Na RA, a imagem da câmera é usada só no próprio celular: nada é gravado nem enviado. A janela de escolha diz isso e lembra de usar por poucos minutos e parar se sentir tontura.</p></div>
+</div>
+<figure class="pf-fig">
+  <svg viewBox="0 0 760 250" role="img" aria-label="A mesma função construir alimenta três lugares: a cena na tela; a RA, com três modos, RA com rastreamento, RA no iPhone e câmera sobreposta; e a RV, com três modos, óculos de celular, visor de RV e tela inteira.">
+    <text x="20" y="24" font-size="14" font-weight="900" fill="#14213D">Uma cena, vários lugares</text>
+    <g font-size="11" font-weight="800">
+      <rect x="20" y="100" width="150" height="50" rx="10" fill="#14213D"/><text x="95" y="122" text-anchor="middle" fill="#fff">construir()</text><text x="95" y="139" text-anchor="middle" fill="#cfe3ff" font-weight="700">monta a cena</text>
+      <g stroke="#14213D" stroke-width="2" fill="none"><path d="M170 125 L230 55"/><path d="M170 125 L230 125"/><path d="M170 125 L230 195"/></g>
+      <rect x="230" y="35" width="150" height="40" rx="10" fill="#e8f4ff" stroke="#0984e3" stroke-width="2"/><text x="305" y="59" text-anchor="middle" fill="#14213D">🖥️ Palco na tela</text>
+      <rect x="230" y="105" width="150" height="40" rx="10" fill="#eafaf3" stroke="#00b894" stroke-width="2"/><text x="305" y="129" text-anchor="middle" fill="#14213D">🕶️ RA</text>
+      <rect x="230" y="175" width="150" height="40" rx="10" fill="#f1edff" stroke="#6c5ce7" stroke-width="2"/><text x="305" y="199" text-anchor="middle" fill="#14213D">🥽 RV</text>
+      <g class="sobe">
+        <g stroke="#00b894" stroke-width="2" fill="none"><path d="M380 125 L430 95"/><path d="M380 125 L430 125"/><path d="M380 125 L430 155"/></g>
+        <text x="436" y="99" fill="#14213D">📱 RA com rastreamento (Android)</text>
+        <text x="436" y="129" fill="#14213D">🍎 RA no iPhone (AR Quick Look)</text>
+        <text x="436" y="159" fill="#14213D">📷 Câmera sobreposta (quase todo celular)</text>
+        <g stroke="#6c5ce7" stroke-width="2" fill="none"><path d="M380 195 L430 185"/><path d="M380 195 L430 210"/><path d="M380 195 L430 235"/></g>
+        <text x="436" y="189" fill="#14213D">🥽 Óculos de celular (tela dividida)</text>
+        <text x="436" y="214" fill="#14213D">🕶️ Visor de RV (WebXR)</text>
+        <text x="436" y="239" fill="#14213D">📱 Tela inteira, sem óculos</text>
+      </g>
+    </g>
+  </svg>
+  <figcaption>Figura 1. Os botões 🕶️ RA e 🥽 RV estão na barra de toda cena 3D: na Jornada, em cada modelo atômico, em cada experimento e nas Moléculas 3D.</figcaption>
+</figure>
+<div class="pf-fala">Diga à turma: "O modelo na mesa é o mesmo da tela; só muda o lugar". Assim a RA não vira um truque à parte: é mais um jeito de olhar a mesma ideia, agora andando em volta dela.</div>
+
+<h3 id="e5-mao">3. Mão na massa</h3>
+<p>Em cada passo: <b>leia</b> o código, toque em <b>▶ Rodar</b>, <b>mude algo</b> e rode de novo. O código é o de <code>js/cena3d.js</code> e <code>js/cenas.js</code>.</p>
+
+<div class="pf-passo">
+  <h4><span>1</span>Quais modos acendem em cada aparelho</h4>
+  <p>Ao tocar em 🕶️ RA ou 🥽 RV, o jogo pergunta ao navegador o que ele consegue fazer e monta a janela de escolha. O exemplo usa as mesmas regras, com respostas típicas de quatro casos. No aparelho de verdade, quem responde é o próprio navegador.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: quais modos de RA e RV acendem em cada aparelho ---
+document.body.style.cssText = "margin:0;padding:6px 8px;font:600 12px/1.35 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+const APARELHO = "android";   // troque por: "iphone", "computador" ou "sem-https"
+
+// o que capacidades() costuma descobrir em cada caso (cada aparelho responde por si)
+const TIPICO = {
+  android:     { webgl: true, arXR: true,  vrXR: false, quicklook: false, camera: true,  https: true,  ios: false },
+  iphone:      { webgl: true, arXR: false, vrXR: false, quicklook: true,  camera: true,  https: true,  ios: true },
+  computador:  { webgl: true, arXR: false, vrXR: false, quicklook: false, camera: true,  https: true,  ios: false },
+  "sem-https": { webgl: true, arXR: false, vrXR: false, quicklook: false, camera: false, https: false, ios: false }
+};
+const c = TIPICO[APARELHO];
+
+// === as regras de abrirRA() e abrirRV(), em js/cena3d.js ===
+const RA = [
+  { rotulo: "📱 RA com rastreamento", ok: c.arXR, porque: c.arXR ? "preso à mesa ou ao chão" : "precisa de Android com ARCore e Chrome" + (c.https ? "" : ", em HTTPS") },
+  { rotulo: "🍎 RA no iPhone/iPad",   ok: c.quicklook, porque: c.quicklook ? "AR Quick Look, modelo parado" : c.ios ? "atualize o iOS e use o Safari" : "só em iPhone/iPad com Safari" },
+  { rotulo: "📷 Câmera sobreposta",   ok: c.camera &amp;&amp; c.webgl, porque: c.camera ? "sobre a câmera, sem prender" : "sem acesso à câmera" }
+];
+const RV = [
+  { rotulo: "🥽 Óculos de celular",   ok: c.webgl, porque: "tela dividida, uma imagem por olho" },
+  { rotulo: "🕶️ Visor de RV (WebXR)", ok: c.vrXR,  porque: c.vrXR ? "Quest, Pico…" : "sem RV imersiva aqui" },
+  { rotulo: "📱 Tela inteira",        ok: c.webgl, porque: "uma imagem só" }
+];
+const lin = m =&gt; `${m.ok ? "✅" : "🚫"} ${m.rotulo} &lt;span style="color:#5b6770"&gt;· ${m.porque}&lt;/span&gt;`;
+document.body.innerHTML = `&lt;b&gt;Aparelho: ${APARELHO}&lt;/b&gt;&lt;br&gt;&lt;u&gt;🕶️ RA&lt;/u&gt;&lt;br&gt;${RA.map(lin).join("&lt;br&gt;")}&lt;br&gt;&lt;u&gt;🥽 RV&lt;/u&gt;&lt;br&gt;${RV.map(lin).join("&lt;br&gt;")}&lt;br&gt;
+  🔢 ${RA.filter(m =&gt; m.ok).length} de 3 na RA · ${RV.filter(m =&gt; m.ok).length} de 3 na RV`;
+</pre></div>
+  <p><b>👀 O que observar:</b> no Android, acendem a RA com rastreamento e a câmera. Troque para <code>"iphone"</code>: a RA com rastreamento apaga e acende a do iPhone. Em <code>"sem-https"</code>, a câmera e a RA com rastreamento apagam: o navegador só libera a câmera e o WebXR em página segura (HTTPS). Os óculos de celular e a tela inteira acendem em todos os casos, porque só precisam de 3D.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>A turma só tem iPhones. Quais modos de RA ela pode usar?</li>
+      <li>Por que o modo apagado continua na lista, em vez de sumir?</li>
+      <li>Num computador com webcam, a RA funciona?</li>
+      <li>O site foi aberto num endereço sem HTTPS. O que muda?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) A RA no iPhone, pelo AR Quick Look do Safari, e a câmera sobreposta. (2) Para dizer o motivo: o estudante entende por que não funciona ali e o que precisaria. (3) Só a câmera sobreposta; o modelo aparece sobre a imagem da webcam, sem ficar preso. (4) A câmera e a RA com rastreamento ficam apagadas; os óculos de celular e a tela inteira continuam. O site do GEPTEC está em HTTPS.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>2</span>O tamanho certo na mesa</h4>
+  <p>Cada cena tem um <b>raio</b>, que é mais ou menos o seu tamanho. Ao abrir a RA ou a RV, o jogo divide pelo raio para que todo modelo chegue com o mesmo tamanho. Mude o raio e os toques em "+".</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: o tamanho do modelo em cada modo (o motor "acerta a escala" pelo raio) ---
+document.body.style.cssText = "margin:0;padding:6px 8px;font:600 12px/1.35 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+const RAIO = 3;        // raio da cena: 3 nas moléculas, 4 no cristal de sal (NaCl)
+const TOQUES_MAIOR = 0; // quantas vezes o estudante tocou em "+" na RA
+
+// === de js/cena3d.js: 1 unidade da cena vira quantos metros ===
+const escalaRA = 0.15 / RAIO * Math.pow(1.25, TOQUES_MAIOR);   // sessao(): RA com rastreamento
+const escalaQL = 0.035 * 4 / RAIO;                              // quickLook(): iPhone
+const escalaRV = 0.45 / RAIO;                                   // sessao(): visor WebXR
+const cm = esc =&gt; (RAIO * esc * 100).toLocaleString("pt-BR", { maximumFractionDigits: 1 });
+document.body.innerHTML = `&lt;b&gt;Cena de raio ${RAIO}&lt;/b&gt; · tamanho do modelo, do centro até a borda:&lt;br&gt;
+  📱 RA com rastreamento: &lt;b&gt;${cm(escalaRA)} cm&lt;/b&gt;, a 16 cm acima da mesa&lt;br&gt;
+  🍎 iPhone (Quick Look): &lt;b&gt;${cm(escalaQL)} cm&lt;/b&gt;, e dá para mudar com dois dedos&lt;br&gt;
+  🕶️ Visor de RV: &lt;b&gt;${cm(escalaRV)} cm&lt;/b&gt;, a 1,3 m à frente e 1,4 m do chão&lt;br&gt;
+  🥽 Óculos de celular: o modelo fica a ${(RAIO * 2.6).toLocaleString("pt-BR")} unidades da câmera&lt;br&gt;
+  🔎 Mude o RAIO: os centímetros não mudam. É a escala que se ajusta.`;
+</pre></div>
+  <p><b>👀 O que observar:</b> com raio 3 ou 4, a molécula fica com uns <b>15 cm</b> do centro à borda na mesa e uns <b>45 cm</b> no visor de RV. Ponha <code>TOQUES_MAIOR = 3</code>: cada "+" aumenta 25%, e o modelo passa de 29 cm. Na RA com rastreamento, o anel verde marca a mesa; ao tocar, o modelo é posto 16 cm acima dela. O botão "Mover" escolhe outro lugar.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Por que dividir pelo raio, e não usar um tamanho fixo?</li>
+      <li>Um átomo tem uns 0,1 nanômetro. Quantas vezes o modelo da mesa é maior?</li>
+      <li>Por que o modelo do iPhone fica parado?</li>
+      <li>Por que, na RV, o modelo fica a 1,4 m do chão?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Porque o cristal de sal é maior que uma molécula de água; sem dividir, um sairia enorme e o outro, minúsculo. (2) 15 cm é mais de 1 bilhão de vezes 0,1 nanômetro. Vale fazer essa conta com a turma. (3) Porque o AR Quick Look recebe um arquivo pronto (USDZ), gerado na hora, sem animação; o estudante pode aumentar e diminuir com dois dedos. (4) Para ficar mais ou menos na altura dos olhos de quem está em pé ou sentado.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>3</span>As moléculas usam medidas reais</h4>
+  <p>A galeria Moléculas 3D tem 7 itens: água, gás carbônico, gás oxigênio, metano, amônia, etanol e o cristal de sal. Cada molécula é uma lista de átomos com a posição de cada um, em ångström (1 Å = 0,1 nm). O exemplo calcula a distância e o ângulo a partir dessas posições.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: as moléculas 3D usam distâncias e ângulos reais ---
+document.body.style.cssText = "margin:0;padding:6px 8px;font:600 12px/1.35 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+// === de js/cenas.js, MOLECULAS: [elemento, x, y, z] em ångström (Å) ===
+const MOLECULAS = [
+  { formula: "H₂O", ang: "104,5°", at: [["O", 0, 0, 0], ["H", 0.757, 0.586, 0], ["H", -0.757, 0.586, 0]] },
+  { formula: "NH₃", ang: "107°",   at: [["N", 0, 0.12, 0], ["H", 0.94, -0.26, 0], ["H", -0.47, -0.26, 0.814], ["H", -0.47, -0.26, -0.814]] },
+  { formula: "CH₄", ang: "109,5°", at: [["C", 0, 0, 0], ["H", 0.629, 0.629, 0.629], ["H", -0.629, -0.629, 0.629], ["H", -0.629, 0.629, -0.629], ["H", 0.629, -0.629, -0.629]] },
+  { formula: "CO₂", ang: "180°",   at: [["C", 0, 0, 0], ["O", 1.16, 0, 0], ["O", -1.16, 0, 0]] }
+];
+const vet = (a, b) =&gt; [b[1] - a[1], b[2] - a[2], b[3] - a[3]];
+const tam = v =&gt; Math.hypot(...v);
+const f = (n, d = 1) =&gt; n.toLocaleString("pt-BR", { minimumFractionDigits: d, maximumFractionDigits: d });
+document.body.innerHTML = MOLECULAS.map(m =&gt; {
+  const centro = m.at[0], v1 = vet(centro, m.at[1]), v2 = vet(centro, m.at[2]);   // átomo central e dois vizinhos
+  const ang = Math.acos((v1[0] * v2[0] + v1[1] * v2[1] + v1[2] * v2[2]) / (tam(v1) * tam(v2))) * 180 / Math.PI;
+  return `&lt;b&gt;${m.formula}&lt;/b&gt; · ligação ${centro[0]}–${m.at[1][0]}: ${f(tam(v1), 2)} Å · ângulo calculado &lt;b&gt;${f(ang)}°&lt;/b&gt; · na ficha: ${m.ang}`;
+}).join("&lt;br&gt;") + `&lt;br&gt;🔎 O 3D é feito com as coordenadas reais; o ângulo escrito na ficha bate com a conta.`;
+</pre></div>
+  <p><b>👀 O que observar:</b> o ângulo calculado bate com o da ficha: 104,5° na água, uns 107° na amônia, 109,5° no metano e 180° no gás carbônico. As ligações têm entre 0,96 Å e 1,16 Å, como nas tabelas. Mude o <code>0.586</code> da água para <code>0.3</code>: o ângulo abre para mais de 136°, e a molécula deixa de ser a da água.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Por que a água é angular e o gás carbônico é linear?</li>
+      <li>O cristal de sal não tem lista de átomos. Como ele é montado?</li>
+      <li>Por que os átomos têm cores?</li>
+      <li>Qual a diferença entre "Bolas e varetas" e "Preenchimento espacial"?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) O oxigênio da água tem dois pares de elétrons que não fazem ligação e "empurram" os hidrogênios; o carbono do CO₂ não tem. Na água, no gás carbônico, na amônia e no metano, a ficha leva à GeoMol Quest, que explica a geometria. (2) Por uma conta: 5 × 5 × 5 posições em cubo, alternando Na⁺ e Cl⁻. (3) É o código de cores CPK, usado na Química: hidrogênio branco, carbono cinza-escuro, oxigênio vermelho, nitrogênio azul, sódio roxo e cloro verde. Os rótulos mostram o símbolo, para não depender só da cor. (4) A primeira mostra as ligações; a segunda mostra o espaço que cada átomo ocupa.</p>
+  </details>
+</div>
+<div class="pf-ideia"><b>💡 Os óculos de papelão também funcionam.</b> No modo "Óculos de celular", a tela se divide em duas imagens, uma para cada olho, um pouco deslocadas: é isso que dá a sensação de profundidade. O giroscópio do celular move a cena quando a cabeça gira. No iPhone, o navegador pede permissão para usar o movimento; sem ela, dá para arrastar. Dois toques recentralizam o modelo.</div>
+
+<h3 id="e5-plataforma">4. Onde isso está no Farm Atômico</h3>
+<table class="pf-tab"><thead><tr><th>No código</th><th>Papel (comparação)</th><th>O que você viu aqui que está lá</th></tr></thead><tbody>
+  <tr><td><code>Palco</code> e <code>barraPalco</code>, em <code>js/cena3d.js</code></td><td>O palco e o controle remoto</td><td>A cena na tela e a barra: girar, aproximar, pausar, tela cheia, 🔊 Descrever, 🕶️ RA e 🥽 RV.</td></tr>
+  <tr><td><code>capacidades</code>, <code>abrirRA</code> e <code>abrirRV</code></td><td>A recepção</td><td>A pergunta ao navegador e a janela de escolha (Passo 1).</td></tr>
+  <tr><td><code>sessao</code></td><td>A sala de projeção</td><td>A RA com rastreamento, a câmera, os óculos, o visor e o tamanho de cada modo (Passo 2).</td></tr>
+  <tr><td><code>quickLook</code></td><td>O correio</td><td>O arquivo USDZ gerado na hora para o iPhone.</td></tr>
+  <tr><td><code>MOLECULAS</code> e <code>construirMolecula</code>, em <code>js/cenas.js</code></td><td>O kit de montar</td><td>As 7 moléculas, com posições reais (Passo 3), e os dois estilos.</td></tr>
+  <tr><td><code>montarMoleculas</code>, em <code>js/jornada.js</code></td><td>A vitrine</td><td>A galeria, a ficha de cada molécula e o link para a GeoMol Quest.</td></tr>
+</tbody></table>
+<p>Para comparar com o seu: <a href="index.html#/moleculas" target="_blank" rel="noopener">Moléculas 3D ↗</a> · <a href="index.html#/moleculas/nacl" target="_blank" rel="noopener">cristal de sal ↗</a> · <a href="index.html#/jornada/rutherford" target="_blank" rel="noopener">parada Rutherford, com RA e RV ↗</a></p>
+
+<h3 id="e5-erros">5. Deu errado? Os tropeços mais comuns</h3>
+<table class="pf-tab"><thead><tr><th>O que aparece</th><th>Causa provável</th><th>Como resolver</th></tr></thead><tbody>
+  <tr><td>"RA com rastreamento" apagada</td><td>O aparelho não tem ARCore, o navegador não é o Chrome ou a página não está em HTTPS.</td><td>Use a câmera sobreposta; ou um Android compatível, no Chrome.</td></tr>
+  <tr><td>O anel verde não aparece</td><td>Superfície lisa ou brilhante, pouca luz ou celular parado.</td><td>Aponte para uma mesa com textura, com boa luz, e mova o celular devagar.</td></tr>
+  <tr><td>"Não foi possível abrir a câmera: permissão negada"</td><td>A permissão da câmera foi recusada.</td><td>Libere a câmera nas configurações do site, no navegador.</td></tr>
+  <tr><td>No iPhone, o modelo da RA não se mexe</td><td>O AR Quick Look recebe um modelo parado.</td><td>É assim mesmo; para ver a animação, use a câmera sobreposta.</td></tr>
+  <tr><td>Nos óculos, a cena não acompanha a cabeça</td><td>Sem permissão do movimento (iPhone) ou sem giroscópio.</td><td>Aceite o pedido de movimento; sem ele, arraste para girar.</td></tr>
+  <tr><td>Nos óculos de celular, a cena fecha sozinha</td><td>O celular saiu da tela cheia.</td><td>Abra de novo; não toque nos botões do sistema com os óculos no rosto.</td></tr>
+</tbody></table>
+
+<h3 id="e5-teste">6. Teste rápido</h3>
+<div class="pf-quiz"><p class="pf-q">1. Quantos modos de RA o jogo oferece?</p>
+  <ol class="pf-ops"><li>Um só.</li><li data-certa>Três: com rastreamento, no iPhone e câmera sobreposta.</li><li>Depende da molécula.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>Só acendem os que o aparelho consegue fazer.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">2. Por que a molécula de água e o cristal de sal ficam com o mesmo tamanho na mesa?</p>
+  <ol class="pf-ops"><li>Porque têm o mesmo tamanho de verdade.</li><li data-certa>Porque a escala é dividida pelo raio de cada cena.</li><li>Porque o estudante ajusta antes.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>Todo modelo chega com uns 15 cm; o "+" aumenta 25% a cada toque.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">3. O que acontece com a imagem da câmera na RA?</p>
+  <ol class="pf-ops"><li>É enviada ao servidor.</li><li>É gravada no painel do professor.</li><li data-certa>É usada só no próprio aparelho.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>A janela de escolha avisa: nada é gravado nem enviado.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">4. O ângulo de 104,5° da água vem…</p>
+  <ol class="pf-ops"><li>de um desenho feito à mão.</li><li data-certa>das posições reais dos átomos, usadas para montar o 3D.</li><li>de um sorteio.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>As posições estão em ångström e dão as distâncias e os ângulos das tabelas.</p></details></div>
+
+<h3 id="e5-check">7. Eu consigo…</h3>
+<p>Marque o que você já domina. Fica salvo neste aparelho e aparece na barrinha do mapa.</p>
+<ul class="pf-check" data-id="farm-e5">
+  <li>Dizer os 3 modos de RA e os 3 de RV.</li>
+  <li>Explicar por que um modo aparece apagado num aparelho.</li>
+  <li>Explicar por que todo modelo chega com o mesmo tamanho.</li>
+  <li>Abrir uma molécula em RA na mesa, num celular.</li>
+  <li>Mostrar que o ângulo da água sai das posições reais dos átomos.</li>
+  <li>Combinar com a turma regras de segurança para RA e RV.</li>
+  <li>Conduzir com uma turma a oficina "Moléculas na mesa" (item 8).</li>
+</ul>
+
+<h3 id="e5-formacao">8. Leve para a sua formação</h3>
+<p><b>Oficina "Moléculas na mesa"</b>, para professores da educação básica e licenciandos. Não exige saber programar.</p>
+<table class="pf-tab"><thead><tr><th>Tempo</th><th>Momento</th><th>O que os cursistas fazem</th></tr></thead><tbody>
+  <tr><td>0–20 min</td><td>Na tela</td><td>Exploram as Moléculas 3D: giram, trocam o estilo, ligam e desligam os rótulos e ouvem o 🔊 Descrever.</td></tr>
+  <tr><td>20–45 min</td><td>Na mesa</td><td>Em grupos, com um celular por grupo, põem a água e o metano em RA na mesa e andam em volta.</td></tr>
+  <tr><td>45–70 min</td><td>Nos óculos</td><td>Revezam os óculos de papelão, de 3 a 5 minutos cada, numa parada da Jornada.</td></tr>
+  <tr><td>70–95 min</td><td>Com as mãos</td><td>Montam a água, a amônia e o metano com massinha e palitos e comparam com o 3D, de vários lados.</td></tr>
+  <tr><td>95–120 min</td><td>Em sala</td><td>Planejam uma aula de 50 minutos com RA para uma turma com poucos celulares.</td></tr>
+</tbody></table>
+<div class="pf-2">
+  <div class="pf-box"><b>🧭 Mediação</b><ul>
+    <li>Peça que olhem a água de cima e de lado: o formato angular só aparece de certos ângulos.</li>
+    <li>Compare o modelo de massinha com o 3D: o que a massinha não consegue mostrar?</li>
+    <li>Pergunte quantas vezes o modelo da mesa é maior que a molécula de verdade.</li></ul></div>
+  <div class="pf-box"><b>♿ Inclusão</b><ul>
+    <li>Quem não pode usar óculos usa a tela inteira, sem óculos.</li>
+    <li>O 🔊 Descrever lê a cena em voz alta para quem não enxerga.</li>
+    <li>Os rótulos mostram o símbolo de cada átomo; a cor não é a única pista.</li></ul></div>
+</div>
+<div class="pf-box"><b>📊 Como avaliar</b><p>Peça uma foto do modelo de massinha ao lado do mesmo modelo em RA, com uma frase sobre a geometria. Bom critério: o ângulo da massinha está perto do real, e a frase diz por que a molécula tem aquele formato?</p></div>
+<div class="pf-alerta"><b>Segurança primeiro.</b> Na RA, o estudante anda olhando o celular: afaste mochilas e cadeiras, e nada de escadas. Nos óculos, use sessões curtas, sentado, e pare ao primeiro sinal de tontura. Quem tem epilepsia fotossensível ou enjoa com facilidade não deve usar os óculos; ofereça a tela inteira. Higienize os óculos entre um estudante e outro.</div>
+
+<h3 id="e5-glossario">9. Glossário</h3>
+<dl class="pf-glos">
+  <dt>RA (Realidade Aumentada)</dt><dd>O modelo aparece sobre a imagem da câmera, no ambiente real.</dd>
+  <dt>RV (Realidade Virtual)</dt><dd>A pessoa fica "dentro" da cena, com óculos ou um visor.</dd>
+  <dt>WebXR</dt><dd>A parte do navegador que abre a RA e a RV de verdade, presas ao ambiente ou num visor.</dd>
+  <dt>ARCore</dt><dd>O serviço do Android que reconhece mesas e chão para a RA com rastreamento.</dd>
+  <dt>AR Quick Look</dt><dd>O visualizador de RA do iPhone e do iPad, que abre arquivos USDZ.</dd>
+  <dt>USDZ</dt><dd>O arquivo de modelo 3D que o AR Quick Look abre; o jogo gera um na hora.</dd>
+  <dt>Câmera sobreposta</dt><dd>O modelo animado sobre a imagem da câmera, sem ficar preso ao ambiente.</dd>
+  <dt>Tela dividida (estéreo)</dt><dd>Duas imagens, uma para cada olho, usadas nos óculos de celular.</dd>
+  <dt>CPK</dt><dd>O código de cores dos átomos usado na Química.</dd>
+  <dt>Ångström (Å)</dt><dd>Unidade de medida dos átomos: 1 Å = 0,1 nanômetro.</dd>
+</dl>
+<p style="color:var(--pf-mut);font-weight:700;margin-top:14px">Próxima etapa (em breve): <b>Etapa 6 · 🏟️ A Arena ao vivo</b>, com salas, equipes e o gabarito só depois de revelar.</p>
