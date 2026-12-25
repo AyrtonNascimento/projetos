@@ -1,0 +1,292 @@
+<!-- NÚCLEO LAB · Caderno do Professor · Etapa 7. Aberto pela aba "🎓 Professor" do editar.html (professor-aba.js). -->
+<h2>👩‍🏫 Etapa 7 · Painéis do estudante e do professor</h2>
+<p style="font-weight:700;color:var(--pf-mut)">No <b>painel do estudante</b> aparecem o XP, o nível, as trilhas, as 6 medalhas, os temas para revisar e as turmas. No <b>painel do professor</b> ficam as turmas (com código de convite), os estudantes de cada uma, os temas com mais erros e as planilhas. Todos os números saem do servidor: a página só desenha. Os ajustes de acessibilidade aparecem para o professor; <b>o tipo de deficiência, nunca</b>.</p>
+<nav class="pf-sum" aria-label="Partes desta etapa"></nav>
+
+<h3 id="e7-abertura">1. Para começar</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>🎯 Ao final você vai saber</b><ul>
+    <li>de onde vem cada ponto de <b>XP</b> e como se sobe de <b>nível</b>;</li>
+    <li>o que cada uma das <b>6 medalhas</b> pede;</li>
+    <li>criar uma <b>turma</b> e ler o painel dela;</li>
+    <li>usar os <b>ajustes de acessibilidade</b> e as <b>planilhas</b> com cuidado.</li></ul></div>
+  <div class="pf-box"><b>⏱️ Tempo</b><p>Uns <b>45 minutos</b> para estudar sozinho.</p><p>Na formação, use o roteiro de <b>2 horas</b> do item 8.</p></div>
+  <div class="pf-box"><b>🧰 Você vai precisar</b><ul>
+    <li>só do navegador: os exemplos rodam aqui mesmo;</li>
+    <li>o <a href="index.html#/painel" target="_blank" rel="noopener">painel do estudante</a> aberto numa outra aba;</li>
+    <li>para criar turmas: o perfil de professor, pedido no próprio painel e aprovado pelo administrador.</li></ul></div>
+</div>
+
+<h3 id="e7-ideia">2. A ideia central: o jogo premia o que é novo, e o painel mostra o que ajuda a ensinar</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>⭐ XP uma vez por conquista</b><p>Cada trilha dá de 50 a 70 XP, e cada questão de 20 a 50 XP, sempre <b>só na primeira vez</b>. As medalhas dão de 150 a 500 XP. Repetir o que já foi feito não sobe de nível.</p></div>
+  <div class="pf-box"><b>🏅 Medalhas que juntam teoria e prática</b><p>Cinco medalhas pedem uma trilha <b>e</b> o laboratório dela (por exemplo, a Trilha 4 e o simulador de fissão). A sexta, "Mestre da energia nuclear", pede as 8 trilhas e as outras 5 medalhas.</p></div>
+  <div class="pf-box"><b>🏫 Turmas sem ranking</b><p>O estudante entra numa turma com um código de 6 letras. O professor vê nível, trilhas, acerto e ajustes de cada um, e os temas com mais erros. Não existe ranking público entre os colegas.</p></div>
+</div>
+<figure class="pf-fig">
+  <svg viewBox="0 0 760 250" role="img" aria-label="A escada dos 8 níveis do NÚCLEO LAB: Partícula a partir de 0 XP, Próton 150, Núcleo 400, Isótopo 800, Reator 1300, Plasma 2000, Estrela 3000 e Mestre Nuclear 4500. Só com o conteúdo da equipe, o máximo é 2525 XP, no nível Plasma.">
+    <text x="20" y="24" font-size="14" font-weight="900" fill="#14213D">Os 8 níveis (XP mínimo)</text>
+    <g font-size="11" font-weight="800" text-anchor="middle">
+      <rect x="20"  y="200" width="82" height="30" rx="6" fill="#e6f7f2" stroke="#00b894"/><text x="61"  y="219" fill="#14213D">Partícula 0</text>
+      <rect x="112" y="180" width="82" height="50" rx="6" fill="#e6f7f2" stroke="#00b894"/><text x="153" y="209" fill="#14213D">Próton 150</text>
+      <rect x="204" y="160" width="82" height="70" rx="6" fill="#e6f7f2" stroke="#00b894"/><text x="245" y="199" fill="#14213D">Núcleo 400</text>
+      <rect x="296" y="140" width="82" height="90" rx="6" fill="#e6f7f2" stroke="#00b894"/><text x="337" y="189" fill="#14213D">Isótopo 800</text>
+      <rect x="388" y="120" width="82" height="110" rx="6" fill="#e6f7f2" stroke="#00b894"/><text x="429" y="179" fill="#14213D">Reator 1300</text>
+      <g class="sobe"><rect x="480" y="100" width="82" height="130" rx="6" fill="#fff8e6" stroke="#b7791f" stroke-width="2"/><text x="521" y="169" fill="#14213D">Plasma 2000</text></g>
+      <rect x="572" y="80"  width="82" height="150" rx="6" fill="#f1f3f5" stroke="#9aa5b1" stroke-dasharray="4 3"/><text x="613" y="159" fill="#5f6b7a">Estrela 3000</text>
+      <rect x="664" y="60"  width="82" height="170" rx="6" fill="#f1f3f5" stroke="#9aa5b1" stroke-dasharray="4 3"/><text x="705" y="140" fill="#5f6b7a">Mestre 4500</text>
+      <text x="521" y="92" fill="#b7791f">máximo só com o</text><text x="521" y="78" fill="#b7791f">conteúdo da equipe: 2525</text>
+    </g>
+  </svg>
+  <figcaption>Figura 1. Trilhas (475 XP) + medalhas (1.400 XP) + as 20 questões do banco (650 XP) = 2.525 XP. Estrela e Mestre Nuclear só se alcançam com questões escritas pelos professores.</figcaption>
+</figure>
+<table class="pf-tab"><thead><tr><th>Medalha</th><th>O que pede</th><th>XP</th></tr></thead><tbody>
+  <tr><td>⚛️ Desvende o átomo</td><td>Trilhas 1 e 2</td><td>150</td></tr>
+  <tr><td>☢️ Investigador da radioatividade</td><td>Trilha 3 + laboratório de meia-vida</td><td>150</td></tr>
+  <tr><td>💥 Cientista da fissão</td><td>Trilha 4 + simulador de fissão</td><td>200</td></tr>
+  <tr><td>☀️ Especialista em fusão</td><td>Trilha 5 + simulador de fusão D–T</td><td>200</td></tr>
+  <tr><td>🏭 Engenheiro da usina</td><td>Trilha 6 + usina virtual</td><td>200</td></tr>
+  <tr><td>🎓 Mestre da energia nuclear</td><td>As 8 trilhas + as outras 5 medalhas</td><td>500</td></tr>
+</tbody></table>
+<div class="pf-fala">Apresente as medalhas como um mapa da unidade, não como uma corrida. Cada uma diz "estudou a teoria e testou no laboratório"; é uma boa pergunta para a turma: o que você viu no simulador que a trilha não mostrava?</div>
+
+<h3 id="e7-mao">3. Mão na massa</h3>
+<p>Em cada passo: <b>leia</b> o código, toque em <b>▶ Rodar</b>, <b>mude algo</b> e rode de novo. As regras são as de <code>api/_nucleo.php</code>, <code>api/nucleo.php</code> e <code>js/professor.js</code>.</p>
+
+<div class="pf-passo">
+  <h4><span>1</span>XP, níveis e medalhas</h4>
+  <p>Marque as trilhas concluídas, os laboratórios usados e o XP das questões. O exemplo soma como o servidor e confere as medalhas em duas voltas, porque a "Mestre" depende das outras.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: XP, níveis e desafios, com as regras do servidor ---
+document.body.style.cssText = "margin:0;padding:6px 8px;font:600 12px/1.35 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+// === de api/_nucleo.php ===
+const TRILHAS_XP = { 1: 50, 2: 50, 3: 60, 4: 60, 5: 65, 6: 65, 7: 55, 8: 70 };
+const NIVEIS = [[0, "Partícula"], [150, "Próton"], [400, "Núcleo"], [800, "Isótopo"], [1300, "Reator"], [2000, "Plasma"], [3000, "Estrela"], [4500, "Mestre Nuclear"]];
+const DESAFIOS = [
+  { ic: "⚛️", nome: "Desvende o átomo", xp: 150, trilhas: [1, 2], sims: [] },
+  { ic: "☢️", nome: "Investigador da radioatividade", xp: 150, trilhas: [3], sims: ["radioatividade-meia-vida"] },
+  { ic: "💥", nome: "Cientista da fissão", xp: 200, trilhas: [4], sims: ["fissao-u235"] },
+  { ic: "☀️", nome: "Especialista em fusão", xp: 200, trilhas: [5], sims: ["fusao-dt"] },
+  { ic: "🏭", nome: "Engenheiro da usina", xp: 200, trilhas: [6], sims: ["usina-nuclear-pwr"] },
+  { ic: "🎓", nome: "Mestre da energia nuclear", xp: 500, trilhas: [1, 2, 3, 4, 5, 6, 7, 8], sims: [], todos: true }
+];
+const SIMS = { "radioatividade-meia-vida": "meia-vida", "fissao-u235": "fissão", "fusao-dt": "fusão", "usina-nuclear-pwr": "usina" };
+function nivel(xp) {                       // nlNivel
+  let n = 1; NIVEIS.forEach(([min], i) =&gt; { if (xp &gt;= min) n = i + 1; });
+  const prox = NIVEIS[n] || null;
+  return { n, nome: NIVEIS[n - 1][1], min: NIVEIS[n - 1][0], prox: prox &amp;&amp; prox[0], proxNome: prox &amp;&amp; prox[1] };
+}
+
+document.body.innerHTML = `&lt;div&gt;trilhas concluídas: ${[1, 2, 3, 4, 5, 6, 7, 8].map(n =&gt; `&lt;label&gt;&lt;input type="checkbox" data-t="${n}" ${n &lt;= 3 ? "checked" : ""}&gt;${n}&lt;/label&gt;`).join(" ")}&lt;/div&gt;
+  &lt;div&gt;laboratórios usados: ${Object.entries(SIMS).map(([k, t]) =&gt; `&lt;label&gt;&lt;input type="checkbox" data-s="${k}" ${k === "radioatividade-meia-vida" ? "checked" : ""}&gt;${t}&lt;/label&gt;`).join(" ")}&lt;/div&gt;
+  &lt;label&gt;XP das questões acertadas (1ª vez) &lt;select id="q"&gt;&lt;option&gt;0&lt;/option&gt;&lt;option selected&gt;200&lt;/option&gt;&lt;option&gt;650&lt;/option&gt;&lt;option&gt;1500&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
+  &lt;div id="res" aria-live="polite" style="margin-top:4px;background:#fff;border-radius:8px;padding:4px 6px"&gt;&lt;/div&gt;`;
+const $ = s =&gt; document.querySelector(s);
+
+function calcular() {
+  const tr = [...document.querySelectorAll("[data-t]:checked")].map(c =&gt; +c.dataset.t);
+  const sims = [...document.querySelectorAll("[data-s]:checked")].map(c =&gt; c.dataset.s);
+  let xp = tr.reduce((a, t) =&gt; a + TRILHAS_XP[t], 0) + +$("#q").value;
+  // nlVerificarDesafios: duas voltas, porque o "Mestre" depende dos outros
+  const ganhos = new Set();
+  for (let volta = 0; volta &lt; 2; volta++) DESAFIOS.forEach((d, i) =&gt; {
+    if (ganhos.has(i)) return;
+    let req = d.trilhas.length + d.sims.length, feito = d.trilhas.filter(t =&gt; tr.includes(t)).length + d.sims.filter(s =&gt; sims.includes(s)).length;
+    if (d.todos) { req += DESAFIOS.length - 1; feito += [...ganhos].filter(j =&gt; j !== i).length; }
+    if (feito &gt;= req) { ganhos.add(i); xp += d.xp; }
+  });
+  const n = nivel(xp), pct = n.prox ? Math.round(100 * (xp - n.min) / (n.prox - n.min)) : 100;
+  $("#res").innerHTML = `&lt;b&gt;XP total: ${xp.toLocaleString("pt-BR")}&lt;/b&gt; · Nível ${n.n}: &lt;b&gt;${n.nome}&lt;/b&gt; ${n.prox ? `· faltam ${(n.prox - xp).toLocaleString("pt-BR")} XP para ${n.proxNome}` : "· nível máximo!"}
+    &lt;div style="height:8px;background:#dde3e8;border-radius:5px;margin:3px 0" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="Progresso no nível"&gt;&lt;i style="display:block;height:100%;width:${pct}%;background:#00b894;border-radius:5px"&gt;&lt;/i&gt;&lt;/div&gt;
+    🏅 medalhas: ${ganhos.size ? [...ganhos].map(i =&gt; `${DESAFIOS[i].ic} ${DESAFIOS[i].nome} (+${DESAFIOS[i].xp})`).join(" · ") : "nenhuma ainda"}`;
+}
+document.querySelectorAll("input,select").forEach(e =&gt; e.onchange = calcular);
+calcular();
+</pre></div>
+  <p><b>👀 O que observar:</b> com as Trilhas 1 a 3, o laboratório de meia-vida e 200 XP de questões, o total é <b>660 XP</b>, no nível Núcleo: as trilhas dão 160 e duas medalhas dão 300. Desmarque o laboratório de meia-vida: a medalha da radioatividade some, e o XP cai 150. Marque tudo, com 650 XP de questões: são <b>2.525 XP</b>, no nível Plasma, a 475 da Estrela.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Por que o servidor confere as medalhas em duas voltas?</li>
+      <li>Um estudante concluiu as 8 trilhas, mas não usou nenhum laboratório. Que medalhas ele tem?</li>
+      <li>Por que Estrela e Mestre Nuclear não são alcançados só com o conteúdo da equipe?</li>
+      <li>O XP mede aprendizagem?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Porque cada volta lê as medalhas que já estavam gravadas quando ela começou. Se a última das 5 medalhas sai nessa volta, a "Mestre" só a enxerga na volta seguinte. (2) Só a "Desvende o átomo", que não pede laboratório: 475 + 150 = 625 XP. (3) Porque o máximo com as 20 questões do banco é 2.525 XP; os níveis de cima dependem das questões que os professores escrevem para as turmas. (4) Mede participação e primeiros acertos. A aprendizagem se vê melhor nas respostas e nas justificativas: use o XP como incentivo, não como nota.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>2</span>O painel da turma</h4>
+  <p>Uma turma de exemplo com 5 estudantes. A tabela mostra o que o painel do professor mostra: nível e XP, trilhas, acerto nas questões objetivas e os ajustes de acessibilidade ligados. Embaixo, os "temas com mais erros", com a regra do servidor.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: o painel da turma, com as regras do servidor ---
+document.body.style.cssText = "margin:0;padding:6px 8px;font:600 12px/1.35 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+// uma turma de exemplo (nomes fictícios). "ajustes" são os que o próprio estudante ligou no botão ♿
+const ALUNOS = { A: { nome: "Ana", xp: 660, trilhas: 3, ajustes: ["tempo", "voz"] }, B: { nome: "Bruno", xp: 410, trilhas: 2, ajustes: [] },
+  C: { nome: "Carla", xp: 160, trilhas: 1, ajustes: [] }, D: { nome: "Davi", xp: 920, trilhas: 4, ajustes: ["contraste"] }, E: { nome: "Elis", xp: 60, trilhas: 0, ajustes: [] } };
+// respostas objetivas por tema: letra do aluno + 1 (certa) ou 0 (errada)
+const RESP = { "Meia-vida": "A1 A0 B1 B0 C1 C1 D0 D1 E0 E1", "Blindagem": "A1 B0 C0 D1 E0 C1", "Fusão D–T": "B0", "Isótopos": "A1 A1 B1 C1 D1 E1 E1 D0" };
+// de js/professor.js: o nome de cada ajuste no painel
+const AJUSTES = { tempo: "mais tempo (+50%)", voz: "leitura em voz alta", contraste: "alto contraste" };
+const NIVEIS = [[0, "Partícula"], [150, "Próton"], [400, "Núcleo"], [800, "Isótopo"]];
+const nivel = xp =&gt; NIVEIS.filter(([m]) =&gt; xp &gt;= m).pop()[1];
+
+const R = Object.entries(RESP).flatMap(([assunto, s]) =&gt; s.split(" ").map(x =&gt; ({ aluno: x[0], assunto, ok: +x[1] })));
+document.body.innerHTML = `&lt;label&gt;&lt;input type="checkbox" id="min3"&gt; só temas com 3 ou mais respostas (sugestão)&lt;/label&gt;&lt;div id="res" style="margin-top:4px;background:#fff;border-radius:8px;padding:4px 6px"&gt;&lt;/div&gt;`;
+const $ = s =&gt; document.querySelector(s);
+const td = "style='padding:1px 3px;border-bottom:1px solid #e3e8ec'";
+
+function desenhar() {
+  // === de api/nucleo.php, ação "turma": acerto de cada aluno ===
+  const linhas = Object.entries(ALUNOS).map(([k, a]) =&gt; {
+    const rs = R.filter(r =&gt; r.aluno === k), ac = rs.length ? Math.round(100 * rs.filter(r =&gt; r.ok).length / rs.length) : null;
+    return `&lt;tr&gt;&lt;td ${td}&gt;${a.nome}&lt;/td&gt;&lt;td ${td}&gt;${nivel(a.xp)} · ${a.xp}&lt;/td&gt;&lt;td ${td}&gt;${a.trilhas}/8&lt;/td&gt;&lt;td ${td}&gt;${ac === null ? "—" : ac + "%"}&lt;/td&gt;&lt;td ${td}&gt;${a.ajustes.map(x =&gt; AJUSTES[x]).join(", ") || "—"}&lt;/td&gt;&lt;/tr&gt;`;
+  });
+  // "temas com mais erros": GROUP BY assunto, HAVING n &gt;= 1, ORDER BY acerto ASC, n DESC
+  const min = $("#min3").checked ? 3 : 1;
+  const temas = Object.keys(RESP).map(assunto =&gt; {
+    const rs = R.filter(r =&gt; r.assunto === assunto), ac = rs.filter(r =&gt; r.ok).length / rs.length;
+    return { assunto, n: rs.length, ac, erro: Math.round(100 * (1 - ac)), alunos: new Set(rs.filter(r =&gt; !r.ok).map(r =&gt; r.aluno)).size };
+  }).filter(t =&gt; t.n &gt;= min).sort((a, b) =&gt; a.ac - b.ac || b.n - a.n);
+  $("#res").innerHTML = `&lt;table style="width:100%;border-collapse:collapse;font-size:11px"&gt;&lt;tr&gt;&lt;th align="left"&gt;aluno&lt;/th&gt;&lt;th align="left"&gt;nível · XP&lt;/th&gt;&lt;th align="left"&gt;trilhas&lt;/th&gt;&lt;th align="left"&gt;acerto&lt;/th&gt;&lt;th align="left"&gt;ajustes ♿&lt;/th&gt;&lt;/tr&gt;${linhas.join("")}&lt;/table&gt;
+    &lt;b&gt;Temas com mais erros&lt;/b&gt;${temas.map(t =&gt; `&lt;div&gt;${t.assunto}: &lt;b&gt;${t.erro}%&lt;/b&gt; de erro em ${t.n} resposta(s), ${t.alunos} aluno(s)&lt;/div&gt;`).join("")}
+    &lt;small&gt;🔒 o painel mostra os ajustes ligados, nunca o tipo de deficiência&lt;/small&gt;`;
+}
+$("#min3").onchange = desenhar;
+desenhar();
+</pre></div>
+  <p><b>👀 O que observar:</b> a Ana usa "mais tempo (+50%)" e "leitura em voz alta"; o painel não diz por quê. Nos temas, "Fusão D–T" aparece em primeiro, com <b>100% de erro</b>, mas é <b>uma resposta só</b>, de um aluno. "Meia-vida", com 40% de erro em 10 respostas de 4 alunos, é o tema que mais pede retomada. Marque "só temas com 3 ou mais respostas" para ver a lista sem esse ruído.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Por que o painel mostra os ajustes, e não a deficiência?</li>
+      <li>Qual tema você retomaria primeiro com esta turma? Por quê?</li>
+      <li>O Bruno tem 40% de acerto. O que o painel não diz sobre ele?</li>
+      <li>O XP do estudante é só desta turma?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Porque o professor precisa saber o que fazer (dar mais tempo, ler em voz alta), e o diagnóstico é um dado sensível pela LGPD (art. 11): fica só com o estudante e, com o consentimento dele, com o administrador. (2) Meia-vida: muitas respostas e vários alunos errando; a Blindagem vem logo depois. Um tema com uma resposta só não diz muito. (3) Não diz o porquê: se faltou tempo, se a questão era difícil ou se ele respondeu sem ler a trilha. O painel aponta onde olhar; a conversa com o estudante completa. (4) Não: o XP é da conta e soma tudo o que ele fez no NÚCLEO LAB, em qualquer turma.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>3</span>A planilha da turma, sem fórmulas escondidas</h4>
+  <p>O painel baixa duas planilhas (CSV): a da turma e a das notas de uma avaliação. A primeira coluna é o nome que o próprio estudante escreveu no cadastro. Uma planilha trata o texto que começa com <code>=</code>, <code>+</code>, <code>-</code> ou <code>@</code> como fórmula. Isso pode criar um link enganoso, ou pior, no computador do professor.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: a planilha da turma, sem fórmulas escondidas ---
+document.body.style.cssText = "margin:0;padding:6px 8px;font:600 12px/1.35 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+// o nome é escrito pelo próprio estudante no cadastro: pode ser qualquer texto
+const NOMES = ["Ana Souza", "=1+1", '=HIPERLINK("https://exemplo.invalido";"ver nota")', "+5582999990000", "@SOMA(A1:A9)", "-Lia"];
+
+// regra antiga: só põe aspas
+const celulaAntiga = v =&gt; `"${String(v ?? "").replace(/"/g, '""')}"`;
+// === de js/professor.js (nova): texto que começa com = + - @ ganha um apóstrofo ===
+const celula = v =&gt; { let s = String(v ?? ""); if (typeof v !== "number" &amp;&amp; /^[=+\-@\t\r]/.test(s)) s = "'" + s; return `"${s.replace(/"/g, '""')}"`; };
+
+document.body.innerHTML = `&lt;label&gt;nome do estudante &lt;select id="n"&gt;${NOMES.map((n, i) =&gt; `&lt;option value="${i}"&gt;${n.replace(/&lt;/g, "&amp;lt;")}&lt;/option&gt;`).join("")}&lt;/select&gt;&lt;/label&gt;&lt;br&gt;
+  &lt;label&gt;&lt;input type="checkbox" id="prot" checked&gt; proteção nova&lt;/label&gt;
+  &lt;div id="res" aria-live="polite" style="margin-top:4px;background:#fff;border-radius:8px;padding:4px 6px;overflow-wrap:anywhere"&gt;&lt;/div&gt;`;
+const $ = s =&gt; document.querySelector(s);
+
+function mostrar() {
+  const nome = NOMES[+$("#n").value], f = $("#prot").checked ? celula : celulaAntiga;
+  const linha = [nome, "Núcleo", 660, 3, 75].map(f).join(";");
+  // a planilha tira as aspas e olha o 1º caractere: = + - @ começam uma fórmula
+  const texto = linha.split(";")[0].slice(1, -1).replace(/""/g, '"');
+  const formula = /^[=+\-@]/.test(texto);
+  $("#res").innerHTML = `&lt;div&gt;linha do arquivo CSV:&lt;/div&gt;&lt;code&gt;${linha.replace(/&lt;/g, "&amp;lt;")}&lt;/code&gt;
+    &lt;div style="margin-top:3px"&gt;${formula ? "⚠️ o Excel ou o Calc leem a primeira célula como &lt;b&gt;fórmula&lt;/b&gt; e podem executá-la" : `✅ a primeira célula fica como &lt;b&gt;texto&lt;/b&gt;${texto.startsWith("'") ? ", com um apóstrofo na frente" : ""}`}&lt;/div&gt;`;
+}
+document.querySelectorAll("select,input").forEach(e =&gt; e.onchange = mostrar);
+mostrar();
+</pre></div>
+  <p><b>👀 O que observar:</b> com a "proteção nova" ligada, todos os nomes ficam como texto; os perigosos ganham um apóstrofo na frente. Desligue a proteção e escolha <code>=HIPERLINK(…)</code>: na regra antiga, a planilha mostraria um link "ver nota" para um endereço qualquer. O nome "-Lia" também ganha o apóstrofo, e isso é de propósito: é melhor um apóstrofo a mais do que uma fórmula escondida.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Por que as aspas sozinhas não bastavam?</li>
+      <li>O número de XP (660) também ganha apóstrofo? Por quê?</li>
+      <li>Um telefone "+55 82…" no nome ganha apóstrofo. Isso estraga a planilha?</li>
+      <li>Onde mais essa proteção é necessária?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Porque as aspas só separam as colunas; depois de tirá-las, a planilha olha o primeiro caractere e decide se é fórmula. (2) Não: a regra vale só para texto; os números da tabela continuam números, prontos para as contas. (3) Não: o texto continua legível e não vira fórmula. (4) Em qualquer planilha montada com texto digitado por outras pessoas: nomes, respostas, comentários. Os outros projetos do GEPTEC já usavam a mesma regra.</p>
+  </details>
+</div>
+<div class="pf-ideia"><b>💡 Uma correção que esta etapa trouxe para o próprio NÚCLEO LAB.</b> As duas planilhas do painel do professor (a da turma e a das notas) punham o nome do estudante entre aspas, mas não impediam que ele virasse fórmula. Um nome como <code>=HIPERLINK(…)</code> abria como link no Excel ou no Calc do professor. Agora todo texto que começa com <code>=</code>, <code>+</code>, <code>-</code> ou <code>@</code> ganha um apóstrofo na frente, como já faziam o OrganiLab, o SeparaLab e o GEPTEC Valida.</div>
+
+<h3 id="e7-plataforma">4. Onde isso está no NÚCLEO LAB</h3>
+<table class="pf-tab"><thead><tr><th>No código</th><th>Papel (comparação)</th><th>O que você viu aqui que está lá</th></tr></thead><tbody>
+  <tr><td><code>NL_NIVEIS</code>, <code>NL_DESAFIOS</code> e <code>NL_TRILHAS_XP</code>, em <code>api/_nucleo.php</code></td><td>O regulamento do jogo</td><td>Os 8 níveis, as 6 medalhas e o XP das trilhas (Passo 1).</td></tr>
+  <tr><td><code>nlVerificarDesafios</code> e <code>nlXpQuestao</code></td><td>O juiz</td><td>Medalha e XP uma vez só, gravados no banco de dados; as duas voltas da "Mestre" (Passo 1).</td></tr>
+  <tr><td>Ação <code>eu</code>, em <code>api/nucleo.php</code>, e <code>js/estudante.js</code></td><td>O boletim do estudante</td><td>XP, nível, trilhas, medalhas, acertos por trilha, temas para revisar, avaliações e turmas.</td></tr>
+  <tr><td>Ações <code>turma_salvar</code>, <code>turma_entrar</code> e <code>turma</code></td><td>A secretaria da turma</td><td>O código de 6 letras e números (sem 0, O, 1, I e L, que se confundem), a entrada com limite de tentativas e o painel da turma (Passo 2).</td></tr>
+  <tr><td><code>js/professor.js</code></td><td>A mesa do professor</td><td>Turmas, estudantes, temas com mais erros, trilhas concluídas, ajustes e as duas planilhas (Passos 2 e 3).</td></tr>
+  <tr><td><code>professor_solicitar</code> e <code>admin_professor_decidir</code></td><td>A portaria</td><td>O pedido de perfil de professor, com a instituição, e a decisão do administrador.</td></tr>
+</tbody></table>
+<p><b>Duas observações, sem mudança:</b> (1) os "temas com mais erros" entram na lista com uma resposta só, então um tema pouco respondido pode aparecer no topo; mostrar só os temas com 3 ou mais respostas, como no Passo 2, é uma mudança pequena. (2) Um estudante removido da turma pode voltar com o mesmo código; para impedir, desmarque "Turma ativa" em ✏️ Editar (ninguém mais entra pelo código) ou crie uma turma nova.</p>
+<p>Para comparar com o seu: <a href="index.html#/painel" target="_blank" rel="noopener">Meu painel ↗</a> · <a href="index.html#/professor" target="_blank" rel="noopener">Painel do professor ↗</a></p>
+
+<h3 id="e7-erros">5. Deu errado? Os tropeços mais comuns</h3>
+<table class="pf-tab"><thead><tr><th>O que aparece</th><th>Causa provável</th><th>Como resolver</th></tr></thead><tbody>
+  <tr><td>"Nenhuma turma com esse código"</td><td>Código digitado errado.</td><td>São 6 caracteres, sem 0, O, 1, I e L; use "📋 Copiar convite" no painel do professor.</td></tr>
+  <tr><td>"Esta turma está encerrada"</td><td>O professor marcou a turma como encerrada.</td><td>Marque "Turma ativa" de novo em ✏️ Editar.</td></tr>
+  <tr><td>"Muitas tentativas. Espere alguns minutos."</td><td>Mais de 15 códigos tentados em 10 minutos.</td><td>Espere e confira o código com o professor.</td></tr>
+  <tr><td>Não aparece o painel do professor</td><td>O perfil de professor ainda não foi aprovado.</td><td>Peça em "Meu painel"; o administrador decide.</td></tr>
+  <tr><td>A medalha não veio</td><td>Falta a trilha ou o laboratório que ela pede.</td><td>Veja a barra de progresso da medalha em "Meu painel".</td></tr>
+  <tr><td>O estudante não aparece na turma</td><td>Ele entrou com outra conta, ou saiu da turma.</td><td>Peça que entre com a conta certa e use o código de novo.</td></tr>
+</tbody></table>
+
+<h3 id="e7-teste">6. Teste rápido</h3>
+<div class="pf-quiz"><p class="pf-q">1. Um estudante refaz uma trilha que já tinha concluído. Quanto XP ele ganha?</p>
+  <ol class="pf-ops"><li>O XP da trilha de novo.</li><li data-certa>Nada: o XP da trilha vem uma vez só.</li><li>Metade do XP.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>O servidor responde "já concluída" e não soma de novo.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">2. O que a medalha "Cientista da fissão" pede?</p>
+  <ol class="pf-ops"><li>Acertar 10 questões de fissão.</li><li data-certa>Concluir a Trilha 4 e usar o simulador de fissão.</li><li>Concluir as 8 trilhas.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>Cinco medalhas juntam uma trilha e o laboratório dela.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">3. O que o professor vê sobre a acessibilidade de um estudante?</p>
+  <ol class="pf-ops"><li>O tipo de deficiência.</li><li data-certa>Os ajustes que o estudante ligou, como "mais tempo".</li><li>Nada.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>O diagnóstico é um dado sensível e não aparece no painel.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">4. Por que o nome "=1+1" ganha um apóstrofo na planilha?</p>
+  <ol class="pf-ops"><li>Para enfeitar.</li><li data-certa>Para a planilha ler como texto, e não como fórmula.</li><li>Porque o nome é inválido.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>Texto que começa com = + - @ viraria fórmula ao abrir no Excel ou no Calc.</p></details></div>
+
+<h3 id="e7-check">7. Eu consigo…</h3>
+<p>Marque o que você já domina. Fica salvo neste aparelho e aparece na barrinha do mapa.</p>
+<ul class="pf-check" data-id="nuc-e7">
+  <li>Explicar de onde vem o XP e por que ele vem uma vez só.</li>
+  <li>Dizer o que cada uma das 6 medalhas pede.</li>
+  <li>Criar uma turma e convidar os estudantes com o código.</li>
+  <li>Ler os temas com mais erros sem me enganar com poucas respostas.</li>
+  <li>Usar os ajustes de acessibilidade sem pedir diagnóstico.</li>
+  <li>Baixar e abrir as planilhas com segurança.</li>
+  <li>Conduzir com uma turma a oficina "Dados que cuidam" (item 8).</li>
+</ul>
+
+<h3 id="e7-formacao">8. Leve para a sua formação</h3>
+<p><b>Oficina "Dados que cuidam"</b>, para professores da educação básica e licenciandos. Não exige saber programar.</p>
+<table class="pf-tab"><thead><tr><th>Tempo</th><th>Momento</th><th>O que os cursistas fazem</th></tr></thead><tbody>
+  <tr><td>0–25 min</td><td>Uma turma de verdade</td><td>O formador cria uma turma, e os cursistas entram com o código, como estudantes. Cada um conclui uma trilha, usa um laboratório e responde 3 questões.</td></tr>
+  <tr><td>25–50 min</td><td>O que o jogo premia</td><td>Com o Passo 1, montam o caminho mais curto até o nível Isótopo. Discutem: esse caminho passa pela aprendizagem? O que mudariam nas medalhas?</td></tr>
+  <tr><td>50–80 min</td><td>Ler o painel</td><td>O formador projeta o painel da turma criada. Em grupos, escolhem um tema para retomar e escrevem uma intervenção de 15 minutos, usando o Passo 2 para não se enganar com poucas respostas.</td></tr>
+  <tr><td>80–105 min</td><td>Acessibilidade sem rótulo</td><td>Cada cursista liga um ajuste no botão ♿ e vê como ele aparece no painel. Discutem como planejar a aula a partir dos ajustes, sem pedir laudo.</td></tr>
+  <tr><td>105–120 min</td><td>Cuidar dos dados</td><td>Baixam a planilha da turma e combinam regras: onde guardar, quem vê, quando apagar. Usam o Passo 3 para entender por que abrir planilhas exige cuidado.</td></tr>
+</tbody></table>
+<div class="pf-2">
+  <div class="pf-box"><b>🧭 Mediação</b><ul>
+    <li>Mostre o XP como incentivo para explorar; a nota da avaliação é outra coisa.</li>
+    <li>Ao ler o painel, pergunte sempre "quantas respostas?" antes de "qual o percentual?".</li>
+    <li>Evite comparar estudantes em público: o NÚCLEO LAB não tem ranking por escolha.</li></ul></div>
+  <div class="pf-box"><b>♿ Inclusão</b><ul>
+    <li>Os ajustes são escolha do estudante e valem em todo o NÚCLEO LAB; nenhum pede laudo.</li>
+    <li>"Mais tempo" já dá 50% a mais em todas as avaliações com cronômetro.</li>
+    <li>Combine com a turma que qualquer um pode ligar um ajuste: isso tira o rótulo de quem precisa.</li></ul></div>
+</div>
+<div class="pf-box"><b>📊 Como avaliar</b><p>Peça a intervenção de 15 minutos (Momento 3) e as regras de cuidado com os dados (Momento 5). Bom critério: a intervenção parte de um tema com respostas suficientes, e as regras dizem onde a planilha fica e quando é apagada?</p></div>
+<div class="pf-alerta"><b>Dados pessoais.</b> O painel e as planilhas têm nomes, notas e ajustes de estudantes, muitos deles menores de idade. Use só para acompanhar a turma, guarde em lugar protegido, não envie por grupos de mensagem e apague quando o período acabar.</div>
+
+<h3 id="e7-glossario">9. Glossário</h3>
+<dl class="pf-glos">
+  <dt>XP</dt><dd>Pontos de experiência do jogo, ganhos uma vez por trilha, questão e medalha.</dd>
+  <dt>Nível</dt><dd>Faixa de XP com nome (de Partícula a Mestre Nuclear), que mostra o quanto o estudante já explorou.</dd>
+  <dt>Medalha (desafio)</dt><dd>Conquista que junta uma trilha e o laboratório dela, com bônus de XP.</dd>
+  <dt>Código da turma</dt><dd>Seis letras e números que o professor passa aos estudantes para entrarem na turma.</dd>
+  <dt>Ajuste de acessibilidade</dt><dd>Mudança que o próprio estudante liga no botão ♿, como texto maior, voz ou mais tempo.</dd>
+  <dt>Dado sensível</dt><dd>Pela LGPD, dados como saúde e deficiência, que exigem proteção maior e consentimento.</dd>
+  <dt>CSV</dt><dd>Arquivo de planilha em texto, com as colunas separadas por ponto e vírgula; abre no Excel e no Calc.</dd>
+  <dt>Injeção de fórmula</dt><dd>Texto digitado por alguém que a planilha executa como fórmula ao abrir; o apóstrofo na frente impede.</dd>
+</dl>
+<p style="color:var(--pf-mut);font-weight:700;margin-top:14px">Próxima etapa (em breve): <b>Etapa 8 · 🚀 Publicar e formar</b>, sobre os testes, a publicação e a formação de professores.</p>

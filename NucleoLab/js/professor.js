@@ -13,6 +13,8 @@ import { TRILHAS } from "./conteudo.js?v=20261225d";
 const AJUSTES = { fonte: "texto maior", contraste: "alto contraste", brilho: "menos brilho", cores: "cores com símbolos", movimento: "sem animações", leitura: "fonte de fácil leitura",
   voz: "leitura em voz alta", libras: "Libras (VLibras)", legendas: "legendas dos sons", alvos: "botões maiores", foco: "foco do teclado visível", tempo: "mais tempo (+50%)" };
 const ajusteTxt = a => AJUSTES[a] || a;
+/* célula de planilha: texto que começa com = + - @ ganha um apóstrofo e nunca vira fórmula no Excel ou no Calc */
+const celula = v => { let s = String(v ?? ""); if (typeof v !== "number" && /^[=+\-@\t\r]/.test(s)) s = "'" + s; return `"${s.replace(/"/g, '""')}"`; };
 
 export async function montar(el, ctx, args){
   el.innerHTML = `<section class="painel"><p class="muted">Carregando…</p></section>`;
@@ -154,7 +156,7 @@ async function turma(el, ctx, id){
   $("#tCsv", el).onclick = () => {
     const linhas = [["Nome", "Escolaridade", "Nível", "XP", "Trilhas concluídas", "Respostas", "Acerto (%)", "Ajustes de acessibilidade", "Entrou em"],
       ...r.alunos.map(a => [a.nome, a.escolaridade || "", a.nivel, a.xp, a.trilhas, a.respostas, a.acerto ?? "", a.ajustes.map(ajusteTxt).join(" / "), a.entrou_em])];
-    const csv = "﻿" + linhas.map(l => l.map(c => `"${String(c).replace(/"/g, '""')}"`).join(";")).join("\r\n");
+    const csv = "﻿" + linhas.map(l => l.map(celula).join(";")).join("\r\n");
     baixar(new Blob([csv], { type: "text/csv;charset=utf-8" }), `nucleolab-turma-${t.codigo}.csv`);
   };
   $$("[data-rem]", el).forEach(b => b.onclick = async () => {
@@ -444,7 +446,7 @@ async function resultados(el, ctx, id){
   $("#rCsv", el).onclick = () => {
     const linhas = [["Estudante", "Nota", "Máximo", "Percentual", "A corrigir", "Tempo (s)", "Fora do tempo", "Enviada em"],
       ...r.tentativas.map(t => [t.aluno, t.nota, t.maximo, t.maximo ? Math.round(100 * t.nota / t.maximo) : "", t.pendentes, t.tempo_s ?? "", t.fora_do_tempo ? "sim" : "não", t.enviada_em])];
-    const csv = "﻿" + linhas.map(l => l.map(c => `"${String(c ?? "").replace(/"/g, '""')}"`).join(";")).join("\r\n");
+    const csv = "﻿" + linhas.map(l => l.map(celula).join(";")).join("\r\n");
     baixar(new Blob([csv], { type: "text/csv;charset=utf-8" }), `nucleolab-${a.id}-notas.csv`);
   };
   return {};
