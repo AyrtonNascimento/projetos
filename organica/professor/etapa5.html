@@ -1,0 +1,379 @@
+<!-- OrganiLab 3D · Caderno do Professor · Etapa 5. Aberto pela aba "🎓 Professor" do editar.html (professor-aba.js). -->
+<h2>🏷️ Etapa 5 · Funções e nomes pelo código</h2>
+<p style="font-weight:700;color:var(--pf-mut)">Como o OrganiLab olha para as ligações de uma molécula, reconhece as funções orgânicas, escolhe a função principal e monta o nome IUPAC em português, explicando cada passo e recusando os casos que não domina.</p>
+<nav class="pf-sum" aria-label="Partes desta etapa"></nav>
+
+<h3 id="e5-abertura">1. Para começar</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>🎯 Ao final você vai saber</b><ul>
+    <li>explicar como o programa <b>reconhece uma função</b> fazendo perguntas às ligações;</li>
+    <li>dizer por que a <b>ordem das perguntas</b> importa (a carbonila antes do –OH);</li>
+    <li>explicar como a <b>prioridade</b> escolhe a terminação e transforma as outras funções em prefixos;</li>
+    <li>acompanhar a escolha da <b>cadeia principal</b> e da <b>numeração</b> até o nome final.</li></ul></div>
+  <div class="pf-box"><b>⏱️ Tempo</b><p>Uns <b>50 minutos</b> para estudar sozinho.</p><p>Na formação, use o roteiro de <b>2 horas</b> do item 8.</p></div>
+  <div class="pf-box"><b>🧰 Você vai precisar</b><ul>
+    <li>ter feito a <b>Etapa 4</b> (a molécula como lista de átomos e ligações);</li>
+    <li>saber as regras básicas de nomenclatura de alcanos e álcoois;</li>
+    <li>para a oficina: o <a href="index.html#/construtor" target="_blank" rel="noopener">Construtor</a> e cartões com nomes e fórmulas.</li></ul></div>
+</div>
+<div class="pf-alerta"><b>A regra de ouro do nome automático:</b> o OrganiLab <b>nunca chuta um nome</b>. Ele cobre cadeias abertas, um anel simples, ramos alquila e as funções da plataforma. Fora disso, ele diz por que não deu o nome: um heterociclo, anéis fundidos, um anidrido, ou um caso em que as edições da IUPAC de 1993 e de 2013 escolhem cadeias diferentes.</div>
+
+<h3 id="e5-ideia">2. A ideia central: perguntar às ligações</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>🔎 Função é um padrão de ligações</b><p>Uma C═O com dois carbonos vizinhos é cetona; com um H no carbono, é aldeído; com um –OH, é ácido. O programa faz essas perguntas a cada átomo, numa ordem fixa, e marca os átomos já usados para não contar a mesma parte duas vezes (o –OH do ácido não vira também álcool).</p></div>
+  <div class="pf-box"><b>🥇 A prioridade decide a terminação</b><p>Quando há mais de uma função, a de <b>menor número</b> na tabela de prioridade dá a terminação (ácido 1, aldeído 7, cetona 8, álcool 9, amina 11). As outras entram como prefixos: hidroxi-, oxo-, amino-. O éter nunca dá terminação: é sempre prefixo (metoxi-).</p></div>
+  <div class="pf-box"><b>📏 Cadeia e numeração</b><p>O programa testa todos os caminhos de carbono, fica com os que contêm a função principal, escolhe o mais longo e numera pelo lado que dá o menor número à função; depois, aos ramos. Cada escolha vira uma frase da explicação que o estudante lê.</p></div>
+</div>
+<figure class="pf-fig">
+  <svg viewBox="0 0 760 250" role="img" aria-label="Do desenho ao nome em quatro passos, usando a 4-hidroxibutan-2-ona: 1, reconhecer as funções cetona e álcool; 2, a cetona tem prioridade 8 e o álcool 9, então a cetona dá a terminação ona e o álcool vira o prefixo hidroxi; 3, a cadeia principal tem 4 carbonos, raiz but, numerada para a cetona ficar no carbono 2; 4, o nome 4-hidroxibutan-2-ona.">
+    <text x="20" y="24" font-size="14" font-weight="900" fill="#14213D">Do desenho ao nome, em quatro passos</text>
+    <g font-size="12" font-weight="800">
+      <rect x="20" y="44" width="170" height="120" rx="12" fill="#fff" stroke="#9aa6c2" stroke-width="2"/><text x="105" y="66" text-anchor="middle" fill="#0b6b4f">1 · Funções</text>
+      <text x="105" y="96" text-anchor="middle" fill="#14213D">C═O entre 2 C → cetona</text><text x="105" y="120" text-anchor="middle" fill="#14213D">–OH em C saturado</text><text x="105" y="138" text-anchor="middle" fill="#14213D">→ álcool</text>
+      <rect x="205" y="44" width="170" height="120" rx="12" fill="#fff" stroke="#9aa6c2" stroke-width="2"/><text x="290" y="66" text-anchor="middle" fill="#0b6b4f">2 · Prioridade</text>
+      <text x="290" y="96" text-anchor="middle" fill="#14213D">cetona (8) → “ona”</text><text x="290" y="120" text-anchor="middle" fill="#14213D">álcool (9) → “hidroxi-”</text>
+      <rect x="390" y="44" width="170" height="120" rx="12" fill="#fff" stroke="#9aa6c2" stroke-width="2"/><text x="475" y="66" text-anchor="middle" fill="#0b6b4f">3 · Cadeia</text>
+      <text x="475" y="96" text-anchor="middle" fill="#14213D">4 carbonos → “but”</text><text x="475" y="120" text-anchor="middle" fill="#14213D">cetona no C2</text><text x="475" y="138" text-anchor="middle" fill="#14213D">OH no C4</text>
+      <rect x="575" y="44" width="165" height="120" rx="12" fill="#fff3c4" stroke="#b7791f" stroke-width="2"/><text x="657" y="66" text-anchor="middle" fill="#b7791f">4 · Nome</text>
+      <text x="657" y="108" text-anchor="middle" font-size="14" fill="#14213D">4-hidroxi-</text><text x="657" y="130" text-anchor="middle" font-size="14" fill="#14213D">butan-2-ona</text>
+    </g>
+    <g stroke="#5f6b7a" stroke-width="2.5"><path d="M190 104 H203"/><path d="M375 104 H388"/><path d="M560 104 H573"/></g>
+    <g class="sobe"><text x="380" y="210" text-anchor="middle" font-size="13" font-weight="800" fill="#5f6b7a">prefixos (ordem alfabética) + raiz + “an” + locante + terminação</text></g>
+  </svg>
+  <figcaption>Figura 1. O nome é montado em pedaços, cada um vindo de uma decisão que o programa sabe explicar. O locante fica logo antes da parte que ele indica (butan-2-ona), como nas recomendações da IUPAC de 1993 e de 2013.</figcaption>
+</figure>
+<div class="pf-fala">Quando o programa mostra a explicação passo a passo, a nomenclatura deixa de ser uma lista de regras soltas e vira um raciocínio que o estudante pode refazer sozinho.</div>
+
+<h3 id="e5-mao">3. Mão na massa</h3>
+<p>Como nas etapas anteriores: <b>leia</b>, <b>▶ Rodar</b>, <b>mude algo</b> e rode de novo. Nos exemplos, os H ficam implícitos, como no construtor.</p>
+
+<div class="pf-passo">
+  <h4><span>1</span>Reconhecer as funções pelas ligações</h4>
+  <p>A função <code>funcoes</code> é uma versão curta da de <code>js/estrutura.js</code>. Primeiro, ela procura as <b>carbonilas</b>: para cada carbono com C═O, pergunta o que mais está ligado a ele (um O simples com H é ácido; um O simples ligado a carbono é éster; um N é amida; dois carbonos é cetona; senão, aldeído). Os oxigênios usados ficam marcados. Depois, olha os <b>oxigênios que sobraram</b>: –OH num carbono saturado é álcool (primário, secundário ou terciário, conforme quantos carbonos esse carbono tem); O entre dois carbonos é éter. Cada resposta vem com o “porquê”.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: escolher uma molécula e ver como o programa reconhece as funções ---
+document.body.style.cssText = "margin:0;padding:8px 10px;font:600 13px/1.45 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+const topo = document.createElement("div"), caixa = document.createElement("div"), saida = document.createElement("div");
+document.body.append(topo, caixa, saida);
+
+// === moléculas: átomos pesados [elemento, x, y] e ligações [a, b, ordem] (os H ficam implícitos) ===
+const MOLS = {
+  "Etanol": { at: [["C", 0, 0], ["C", 1, -0.6], ["O", 2, 0]], lig: [[0, 1, 1], [1, 2, 1]] },
+  "Propan-2-ol": { at: [["C", 0, 0], ["C", 1, -0.6], ["C", 2, 0], ["O", 1, -1.8]], lig: [[0, 1, 1], [1, 2, 1], [1, 3, 1]] },
+  "Metilpropan-2-ol": { at: [["C", 0, 0], ["C", 1, -0.6], ["C", 2, 0], ["O", 1, -1.8], ["C", 1, 0.6]], lig: [[0, 1, 1], [1, 2, 1], [1, 3, 1], [1, 4, 1]] },
+  "Propanal": { at: [["C", 0, 0], ["C", 1, -0.6], ["C", 2, 0], ["O", 3, -0.6]], lig: [[0, 1, 1], [1, 2, 1], [2, 3, 2]] },
+  "Butanona": { at: [["C", 0, 0], ["C", 1, -0.6], ["C", 2, 0], ["C", 3, -0.6], ["O", 1, -1.8]], lig: [[0, 1, 1], [1, 2, 1], [2, 3, 1], [1, 4, 2]] },
+  "Ácido acético": { at: [["C", 0, 0], ["C", 1, -0.6], ["O", 1, -1.8], ["O", 2, 0]], lig: [[0, 1, 1], [1, 2, 2], [1, 3, 1]] },
+  "Acetato de etila": { at: [["C", 0, 0], ["C", 1, -0.6], ["O", 1, -1.8], ["O", 2, 0], ["C", 3, -0.6], ["C", 4, 0]], lig: [[0, 1, 1], [1, 2, 2], [1, 3, 1], [3, 4, 1], [4, 5, 1]] },
+  "Acetamida": { at: [["C", 0, 0], ["C", 1, -0.6], ["O", 1, -1.8], ["N", 2, 0]], lig: [[0, 1, 1], [1, 2, 2], [1, 3, 1]] },
+  "Metoxietano": { at: [["C", 0, 0], ["O", 1, -0.6], ["C", 2, 0], ["C", 3, -0.6]], lig: [[0, 1, 1], [1, 2, 1], [2, 3, 1]] },
+};
+const VALENCIA = { C: 4, N: 3, O: 2 }, COR = { C: "#1b2126", N: "#2553c4", O: "#c2312b" };
+
+// === RECONHECER: a mesma ordem de perguntas de funcoes() em js/estrutura.js ===
+function funcoes(m) {
+  const viz = i =&gt; m.lig.filter(l =&gt; l[0] === i || l[1] === i).map(l =&gt; ({ j: l[0] === i ? l[1] : l[0], o: l[2] }));
+  const h = i =&gt; VALENCIA[m.at[i][0]] - viz(i).reduce((s, x) =&gt; s + x.o, 0);      // H implícitos
+  const el = i =&gt; m.at[i][0], out = [], usado = new Set();
+  // 1º as CARBONILAS (C=O): o que mais está ligado ao carbono decide a função
+  m.at.forEach((a, i) =&gt; {
+    if (el(i) !== "C") return;
+    const oDuplo = viz(i).find(x =&gt; el(x.j) === "O" &amp;&amp; x.o === 2); if (!oDuplo) return;
+    const oSimples = viz(i).filter(x =&gt; el(x.j) === "O" &amp;&amp; x.o === 1), n = viz(i).filter(x =&gt; el(x.j) === "N"), c = viz(i).filter(x =&gt; el(x.j) === "C");
+    const pergunta = [`C${i} tem C=O`];
+    let f;
+    if (oSimples.length) {
+      const o = oSimples[0].j, outro = viz(o).find(x =&gt; x.j !== i);
+      pergunta.push(`e um O simples`);
+      if (!outro) { f = "Ácido carboxílico"; pergunta.push("que tem H (–OH)"); } else { f = "Éster"; pergunta.push(`que se liga a outro carbono (C${outro.j})`); }
+      usado.add(o);
+    } else if (n.length) { f = "Amida"; pergunta.push("e um N"); usado.add(n[0].j); }
+    else if (c.length === 2) { f = "Cetona"; pergunta.push("e dois carbonos vizinhos"); }
+    else { f = "Aldeído"; pergunta.push(`e só ${c.length} carbono vizinho (tem H)`); }
+    usado.add(oDuplo.j); out.push({ f, centro: i, porque: pergunta.join(" ") });
+  });
+  // 2º os O que sobraram: –OH num carbono saturado é álcool; O entre dois carbonos é éter
+  m.at.forEach((a, i) =&gt; {
+    if (el(i) !== "O" || usado.has(i)) return;
+    const c = viz(i).filter(x =&gt; el(x.j) === "C");
+    if (c.length === 1 &amp;&amp; h(i) === 1) {
+      const k = c[0].j, nC = viz(k).filter(x =&gt; el(x.j) === "C").length;
+      out.push({ f: "Álcool " + ["primário", "secundário", "terciário"][Math.max(0, nC - 1)], centro: k, porque: `O${i} tem H e está no C${k}, que se liga a ${nC} carbono${nC &gt; 1 ? "s" : ""}` });
+    } else if (c.length === 2) out.push({ f: "Éter", centro: i, porque: `O${i} está entre dois carbonos e nenhum deles tem C=O` });
+  });
+  return out;
+}
+
+let atual = "Etanol";
+topo.innerHTML = Object.keys(MOLS).map(k =&gt; `&lt;button data-k="${k}" style="font:600 12px system-ui;margin:1px;padding:3px 7px;border-radius:999px;border:2px solid #0b6b4f;background:#fff;color:#0b6b4f"&gt;${k}&lt;/button&gt;`).join("");
+topo.onclick = e =&gt; { if (e.target.dataset.k) { atual = e.target.dataset.k; mostrar(); } };
+function mostrar() {
+  const m = MOLS[atual], fs = funcoes(m), centros = new Set(fs.map(f =&gt; f.centro)), U = 42;
+  const xs = m.at.map(a =&gt; a[1]), ys = m.at.map(a =&gt; a[2]);
+  let s = `&lt;svg viewBox="${(Math.min(...xs) - 0.6) * U} ${(Math.min(...ys) - 0.6) * U} ${(Math.max(...xs) - Math.min(...xs) + 1.2) * U} ${(Math.max(...ys) - Math.min(...ys) + 1.2) * U}" style="width:100%;max-height:120px"&gt;`;
+  m.lig.forEach(([a, b, o]) =&gt; { const A = m.at[a], B = m.at[b], dx = B[1] - A[1], dy = B[2] - A[2], L = Math.hypot(dx, dy), px = -dy / L * 3.5, py = dx / L * 3.5;
+    (o === 2 ? [-1, 1] : [0]).forEach(d =&gt; s += `&lt;line x1="${A[1] * U + px * d}" y1="${A[2] * U + py * d}" x2="${B[1] * U + px * d}" y2="${B[2] * U + py * d}" stroke="#1b2126" stroke-width="2.2"/&gt;`); });
+  m.at.forEach((a, i) =&gt; s += `&lt;circle cx="${a[1] * U}" cy="${a[2] * U}" r="13" fill="${centros.has(i) ? "#fff3c4" : "#fff"}" stroke="${centros.has(i) ? "#b7791f" : COR[a[0]]}" stroke-width="${centros.has(i) ? 3 : 1.5}"/&gt;&lt;text x="${a[1] * U}" y="${a[2] * U + 4}" text-anchor="middle" font-size="11" fill="${COR[a[0]]}"&gt;${a[0]}${i}&lt;/text&gt;`);
+  caixa.innerHTML = s + "&lt;/svg&gt;";
+  saida.innerHTML = fs.length ? fs.map(f =&gt; `&lt;p style="margin:4px 0"&gt;🔎 ${f.porque} → &lt;b&gt;${f.f}&lt;/b&gt;&lt;/p&gt;`).join("") : "&lt;p&gt;Nenhuma função oxigenada ou nitrogenada: é um hidrocarboneto.&lt;/p&gt;";
+}
+mostrar();
+</pre></div>
+  <p><b>👀 O que observar:</b> no ácido acético, o O de baixo tem H, mas não aparece como álcool: ele já foi usado pela carbonila. No acetato de etila, o O simples se liga a outro carbono, e a resposta é éster. Compare etanol, propan-2-ol e metilpropan-2-ol: o carbono do –OH tem 1, 2 e 3 carbonos vizinhos, e o álcool é primário, secundário e terciário.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Troque a ordem: rode primeiro o bloco dos oxigênios e depois o das carbonilas. O que acontece com o ácido acético?</li>
+      <li>Acrescente o metanal (H₂C═O), com átomos <code>[["C", 0, 0], ["O", 1, 0]]</code> e ligação <code>[0, 1, 2]</code>. Que função aparece? Está certo?</li>
+      <li>Por que a pergunta “o carbono do –OH é saturado?” importa? Pense no fenol.</li>
+      <li>Acrescente a metilamina (CH₃NH₂). A função aparece? O que falta no código?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) O O–H do ácido é visto primeiro como álcool, e o ácido aparece como “ácido + álcool”, o que está errado. A ordem das perguntas evita contar a mesma parte duas vezes. (2) Aldeído: o carbono da carbonila tem 0 carbono vizinho e tem H. Está certo: o metanal é o aldeído mais simples. (3) Porque –OH ligado a um anel aromático é fenol, e –OH num carbono de dupla C═C é enol; o OrganiLab separa os três. (4) Não aparece: o código só olha carbonilas e oxigênios. Falta um bloco para o nitrogênio fora das amidas (amina), como em <code>js/estrutura.js</code>, que também reconhece nitrila, nitro, imina e as funções com enxofre, num total de 22 funções.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>2</span>Mais de uma função: quem dá a terminação</h4>
+  <p>Aqui, a numeração de cada molécula já vem pronta (ela é o assunto do Passo 3). A função <code>nomear</code> ordena as funções pela <b>prioridade</b> da tabela <code>FUNCOES</code>: a primeira dá a terminação, e as outras viram prefixos em ordem alfabética, cada um com o número do seu carbono. Ácido e aldeído ficam sempre no carbono 1, por isso o número deles não é escrito. O éter não tem prioridade: entra só como prefixo.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: moléculas com mais de uma função; qual vira terminação e quais viram prefixo ---
+document.body.style.cssText = "margin:0;padding:8px 10px;font:600 13px/1.45 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+const topo = document.createElement("div"), saida = document.createElement("div");
+document.body.append(topo, saida);
+
+// === a tabela de prioridade (trecho de FUNCOES em js/estrutura.js): menor número = mais importante ===
+const FUNCOES = {
+  acido:   { nome: "Ácido carboxílico", prioridade: 1, sufixo: "oico", antes: "ácido ", prefixo: "carboxi" },
+  aldeido: { nome: "Aldeído", prioridade: 7, sufixo: "al", prefixo: "oxo" },
+  cetona:  { nome: "Cetona", prioridade: 8, sufixo: "ona", prefixo: "oxo" },
+  alcool:  { nome: "Álcool", prioridade: 9, sufixo: "ol", prefixo: "hidroxi" },
+  amina:   { nome: "Amina", prioridade: 11, sufixo: "amina", prefixo: "amino" },
+  eter:    { nome: "Éter", prioridade: null, sufixo: null, prefixo: "metoxi" },   // éter nunca dá terminação
+};
+// === as moléculas: raiz da cadeia principal e as funções com o carbono onde estão (a numeração do Passo 3) ===
+const MOLS = {
+  "Uma cetona com OH":       { raiz: "but", fs: [["cetona", 2], ["alcool", 4]] },
+  "Um ácido com OH":         { raiz: "but", fs: [["acido", 1], ["alcool", 4]] },
+  "Alanina (aminoácido)":    { raiz: "prop", fs: [["acido", 1], ["amina", 2]] },
+  "Um aldeído com C=O no meio": { raiz: "but", fs: [["aldeido", 1], ["cetona", 3]] },
+  "Um álcool com NH₂":       { raiz: "prop", fs: [["alcool", 1], ["amina", 2]] },
+  "Um éter":                 { raiz: "et", fs: [["eter", 1]] },
+};
+
+// === MONTAR O NOME: a função de maior prioridade dá a terminação; as outras entram como prefixos ===
+function nomear(mol) {
+  const comPrio = mol.fs.filter(([f]) =&gt; FUNCOES[f].prioridade !== null).sort((a, b) =&gt; FUNCOES[a[0]].prioridade - FUNCOES[b[0]].prioridade);
+  const principal = comPrio[0], resto = mol.fs.filter(x =&gt; x !== principal);
+  const passos = [];
+  // os prefixos vão em ordem alfabética, cada um com o número do seu carbono
+  const pre = resto.map(([f, c]) =&gt; (f === "eter" ? "" : c + "-") + FUNCOES[f].prefixo).sort((a, b) =&gt; a.replace(/^\d+-/, "").localeCompare(b.replace(/^\d+-/, ""))).join("-");
+  let nome;
+  if (!principal) { passos.push("Nenhuma função com terminação própria: o éter entra como prefixo (metoxi) e o nome termina em “o”."); nome = pre + mol.raiz + "ano"; }
+  else {
+    const F = FUNCOES[principal[0]], [f, c] = principal;
+    passos.push(`Função principal: &lt;b&gt;${F.nome.toLowerCase()}&lt;/b&gt; (prioridade ${F.prioridade})${resto.length ? `, mais importante que ${resto.map(([g]) =&gt; FUNCOES[g].nome.toLowerCase() + " (" + FUNCOES[g].prioridade + ")").join(" e ")}` : ""}. Ela dá a terminação “${F.sufixo}”.`);
+    // o ácido e o aldeído ficam sempre no carbono 1: o número não é escrito
+    const semNum = f === "acido" || f === "aldeido";
+    const corpo = mol.raiz + "an" + (semNum ? "" : "-" + c + "-") + F.sufixo;
+    nome = (F.antes || "") + pre + corpo;
+    if (resto.length) passos.push(`As outras viram prefixo, em ordem alfabética: ${resto.map(([g, k]) =&gt; `${FUNCOES[g].nome.toLowerCase()} → “${FUNCOES[g].prefixo}” no carbono ${k}`).join("; ")}.`);
+    if (semNum) passos.push(`${F.nome} fica sempre na ponta da cadeia (carbono 1), por isso o número não aparece.`);
+  }
+  return { nome, passos, principal };
+}
+
+let atual = Object.keys(MOLS)[0];
+topo.innerHTML = Object.keys(MOLS).map(k =&gt; `&lt;button data-k="${k}" style="font:600 12px system-ui;margin:1px;padding:3px 7px;border-radius:999px;border:2px solid #0b6b4f;background:#fff;color:#0b6b4f"&gt;${k}&lt;/button&gt;`).join("");
+topo.onclick = e =&gt; { if (e.target.dataset.k) { atual = e.target.dataset.k; mostrar(); } };
+function mostrar() {
+  const mol = MOLS[atual], r = nomear(mol), tem = new Set(mol.fs.map(x =&gt; x[0]));
+  const tab = Object.entries(FUNCOES).sort((a, b) =&gt; (a[1].prioridade ?? 99) - (b[1].prioridade ?? 99)).map(([k, F]) =&gt;
+    `&lt;tr style="${r.principal &amp;&amp; r.principal[0] === k ? "background:#fff3c4" : tem.has(k) ? "background:#e7efe9" : "color:#8a949c"}"&gt;&lt;td&gt;${F.prioridade ?? "—"}&lt;/td&gt;&lt;td&gt;${F.nome}&lt;/td&gt;&lt;td&gt;${F.sufixo ? "…" + F.sufixo : "—"}&lt;/td&gt;&lt;td&gt;${F.prefixo}-&lt;/td&gt;&lt;/tr&gt;`).join("");
+  saida.innerHTML = `&lt;p style="font-size:18px;margin:6px 0"&gt;🏷️ &lt;b&gt;${r.nome}&lt;/b&gt;&lt;/p&gt;${r.passos.map(p =&gt; `&lt;p style="margin:3px 0"&gt;• ${p}&lt;/p&gt;`).join("")}
+    &lt;table border="1" cellpadding="3" style="border-collapse:collapse;font-size:12px;margin-top:6px"&gt;&lt;tr style="background:#e7efe9"&gt;&lt;th&gt;prior.&lt;/th&gt;&lt;th&gt;função&lt;/th&gt;&lt;th&gt;terminação&lt;/th&gt;&lt;th&gt;prefixo&lt;/th&gt;&lt;/tr&gt;${tab}&lt;/table&gt;`;
+}
+mostrar();
+</pre></div>
+  <p><b>👀 O que observar:</b> na alanina, o ácido (prioridade 1) vence a amina (11): o nome é ácido 2-aminopropanoico. No “aldeído com C═O no meio”, há aldeído e cetona; o aldeído vence (7 contra 8), e a cetona vira “oxo”: 3-oxobutanal. A tabela embaixo pinta de amarelo a função principal e de verde as outras presentes.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Mude a prioridade do álcool para <code>5</code>. Que nome sai para “Uma cetona com OH”? Ele está certo?</li>
+      <li>Acrescente a molécula <code>{ raiz: "prop", fs: [["aldeido", 1], ["alcool", 3]] }</code>. Que nome sai?</li>
+      <li>Por que os prefixos são postos em ordem alfabética, e não na ordem dos números?</li>
+      <li>Por que o éter não tem prioridade?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Sai “2-oxobutan-4-ol”, um nome errado: a terminação mudou de função, mas a numeração continua a da cetona (com o álcool como principal, o OH teria de ficar no carbono 1). Prioridade e numeração andam juntas. (2) 3-hidroxipropanal, o mesmo nome que o OrganiLab dá. (3) É a regra da IUPAC: os prefixos vão em ordem alfabética, ignorando di-, tri- e os números. Assim, todos escrevem o mesmo nome para a mesma molécula. (4) Pelas regras da IUPAC, o éter não tem terminação própria no nome substitutivo: o grupo R–O– vira o prefixo “alcoxi” (metoxi, etoxi) ligado à cadeia principal.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>3</span>A cadeia principal e a numeração</h4>
+  <p>A função <code>nomear</code> deste passo cobre cadeias abertas com ligações simples, ramos metil e etil e, se houver, um –OH. Ela segue a mesma ordem de decisões de <code>js/nomenclatura.js</code>: (1) lista <b>todos os caminhos</b> de carbono a carbono; (2) fica com os que passam pelo carbono do –OH e, entre eles, com os <b>mais longos</b>; (3) para cada candidato, nos dois sentidos, calcula o número do –OH e dos ramos; (4) vence o menor número para o –OH e, depois, os menores números para os ramos; (5) escreve os ramos em ordem alfabética, com di- e tri-.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: escolher uma molécula, ver as cadeias candidatas e o nome ---
+document.body.style.cssText = "margin:0;padding:8px 10px;font:600 13px/1.45 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+const topo = document.createElement("div"), caixa = document.createElement("div"), saida = document.createElement("div");
+document.body.append(topo, caixa, saida);
+
+// === moléculas: átomos pesados [elemento, x, y] e ligações [a, b] (todas simples) ===
+const MOLS = {
+  "C₅H₁₂ ramificado": { at: [["C", 0, 0], ["C", 1, -0.6], ["C", 2, 0], ["C", 3, -0.6], ["C", 1, -1.8]], lig: [[0, 1], [1, 2], [2, 3], [1, 4]] },
+  "C₆H₁₄ com dois ramos": { at: [["C", 0, 0], ["C", 1, -0.6], ["C", 2, 0], ["C", 3, -0.6], ["C", 1, -1.8], ["C", 2, 1.2]], lig: [[0, 1], [1, 2], [2, 3], [1, 4], [2, 5]] },
+  "C₇H₁₆: qual é a cadeia?": { at: [["C", 0, 0], ["C", 1, -0.6], ["C", 2, 0], ["C", 3, -0.6], ["C", 2, 1.2], ["C", 3, 1.8], ["C", 4, 1.2]], lig: [[0, 1], [1, 2], [2, 3], [2, 4], [4, 5], [5, 6]] },
+  "Um álcool": { at: [["C", 0, 0], ["C", 1, -0.6], ["C", 2, 0], ["C", 3, -0.6], ["C", 2, 1.2], ["O", 1, -1.8]], lig: [[0, 1], [1, 2], [2, 3], [2, 4], [1, 5]] },
+  "Álcool com ramo": { at: [["C", 0, 0], ["C", 1, -0.6], ["C", 2, 0], ["C", 3, -0.6], ["C", 4, 0], ["C", 3, -1.8], ["O", 1, -1.8]], lig: [[0, 1], [1, 2], [2, 3], [3, 4], [3, 5], [1, 6]] },
+  "OH na ponta, ramo etil": { at: [["O", -1, -0.6], ["C", 0, 0], ["C", 1, -0.6], ["C", 2, 0], ["C", 3, -0.6], ["C", 1, -1.8], ["C", 2, -2.4]], lig: [[0, 1], [1, 2], [2, 3], [3, 4], [2, 5], [5, 6]] },
+};
+
+// === NOMEAR cadeias abertas com ligações simples, ramos metil/etil e, se houver, um grupo –OH ===
+const RAIZ = ["", "met", "et", "prop", "but", "pent", "hex", "hept", "oct"], MULT = ["", "", "di", "tri", "tetra"];
+function nomear(m) {
+  const viz = i =&gt; m.lig.filter(l =&gt; l[0] === i || l[1] === i).map(l =&gt; (l[0] === i ? l[1] : l[0]));
+  const C = i =&gt; m.at[i] === "C", passos = [];
+  const oh = m.at.findIndex(e =&gt; e === "O"), cOH = oh &gt;= 0 ? viz(oh)[0] : -1;
+  // 1) TODAS as cadeias possíveis: caminhos de carbono a carbono, sem repetir átomo
+  const caminhos = [];
+  m.at.forEach((e, a) =&gt; { if (!C(a)) return; const pilha = [[a]];
+    while (pilha.length) { const p = pilha.pop(); caminhos.push(p); viz(p.at(-1)).forEach(j =&gt; { if (C(j) &amp;&amp; !p.includes(j)) pilha.push([...p, j]); }); } });
+  // 2) a cadeia principal tem de conter o carbono do –OH; entre essas, fica a mais longa
+  let cand = caminhos.filter(p =&gt; cOH &lt; 0 || p.includes(cOH));
+  const maior = Math.max(...cand.map(p =&gt; p.length)); cand = cand.filter(p =&gt; p.length === maior);
+  passos.push(`${caminhos.length} caminhos de carbono testados; a cadeia principal${cOH &gt;= 0 ? " passa pelo carbono do –OH e" : ""} tem ${maior} carbonos → raiz “${RAIZ[maior]}”.`);
+  // 3) para cada candidata (e cada sentido), os locantes do –OH e dos ramos
+  const ramo = (i, de) =&gt; { let n = 1, p = de, a = i; for (;;) { const v = viz(a).filter(j =&gt; j !== p &amp;&amp; C(j)); if (!v.length) return n; if (v.length &gt; 1) return null; p = a; a = v[0]; n++; } };
+  const opcoes = cand.map(p =&gt; {
+    const pos = new Map(p.map((i, k) =&gt; [i, k + 1])), subs = [];
+    p.forEach(i =&gt; viz(i).forEach(j =&gt; { if (!pos.has(j) &amp;&amp; C(j)) { const n = ramo(j, i); subs.push({ loc: pos.get(i), nome: n === 1 ? "metil" : n === 2 ? "etil" : n ? RAIZ[n] + "il" : "?" }); } }));
+    return { p, lOH: cOH &gt;= 0 ? pos.get(cOH) : 0, subs, locs: subs.map(s =&gt; s.loc).sort((a, b) =&gt; a - b) };
+  });
+  // 4) a numeração vencedora: menor número para o –OH; depois, os menores números para os ramos
+  //    (comparando o primeiro número diferente); no empate, a que tiver mais ramos (cadeia mais ramificada)
+  const cmp = (a, b) =&gt; { for (let k = 0; k &lt; Math.max(a.length, b.length); k++) { const d = (a[k] ?? 99) - (b[k] ?? 99); if (d) return d; } return 0; };
+  opcoes.sort((a, b) =&gt; a.lOH - b.lOH || b.subs.length - a.subs.length || cmp(a.locs, b.locs));
+  const c = opcoes[0];
+  if (cOH &gt;= 0) passos.push(`Numeração pelo lado que dá o menor número ao –OH: carbono ${c.lOH}.`);
+  else if (c.subs.length) passos.push(`Numeração pelo lado que dá os menores números aos ramos: ${c.locs.join(", ")}.`);
+  // 5) a escrita: ramos em ordem alfabética, com di/tri; raiz + "an" + terminação
+  const grupos = {}; c.subs.forEach(s =&gt; (grupos[s.nome] = grupos[s.nome] || []).push(s.loc));
+  // sem números quando a cadeia tem 1 ou 2 carbonos (metanol, etanol): só há uma posição
+  const semLoc = maior &lt;= 2;
+  const pre = Object.keys(grupos).sort().map(g =&gt; (semLoc ? "" : grupos[g].sort((a, b) =&gt; a - b).join(",") + "-") + MULT[grupos[g].length] + g).join("-");
+  if (c.subs.length) passos.push(`Ramos: ${Object.entries(grupos).map(([g, l]) =&gt; `${g} (C${l.join(", C")})`).join("; ")}.`);
+  let base = RAIZ[maior] + "an";
+  const fim = cOH &gt;= 0 ? (semLoc ? base + "ol" : base + "-" + c.lOH + "-ol") : base + "o";
+  // ortografia: hífen antes de "h" (3-metil-hexano), como manda o Acordo Ortográfico
+  const nome = pre &amp;&amp; fim[0] === "h" ? pre + "-" + fim : pre + fim;
+  return { nome: nome.replace(/^-/, ""), passos, principal: c.p };
+}
+
+let atual = Object.keys(MOLS)[0];
+topo.innerHTML = Object.keys(MOLS).map(k =&gt; `&lt;button data-k="${k}" style="font:600 12px system-ui;margin:1px;padding:3px 7px;border-radius:999px;border:2px solid #0b6b4f;background:#fff;color:#0b6b4f"&gt;${k}&lt;/button&gt;`).join("");
+topo.onclick = e =&gt; { if (e.target.dataset.k) { atual = e.target.dataset.k; mostrar(); } };
+function mostrar() {
+  const m = { at: MOLS[atual].at.map(a =&gt; a[0]), lig: MOLS[atual].lig }, r = nomear(m), P = MOLS[atual].at, U = 40;
+  const num = new Map(r.principal.map((i, k) =&gt; [i, k + 1])), xs = P.map(a =&gt; a[1]), ys = P.map(a =&gt; a[2]);
+  let s = `&lt;svg viewBox="${(Math.min(...xs) - 0.7) * U} ${(Math.min(...ys) - 0.7) * U} ${(Math.max(...xs) - Math.min(...xs) + 1.4) * U} ${(Math.max(...ys) - Math.min(...ys) + 1.4) * U}" style="width:100%;max-height:130px"&gt;`;
+  m.lig.forEach(([a, b]) =&gt; { const na = num.has(a) &amp;&amp; num.has(b) &amp;&amp; Math.abs(num.get(a) - num.get(b)) === 1;
+    s += `&lt;line x1="${P[a][1] * U}" y1="${P[a][2] * U}" x2="${P[b][1] * U}" y2="${P[b][2] * U}" stroke="${na ? "#0b6b4f" : "#9aa6b2"}" stroke-width="${na ? 5 : 2.5}"/&gt;`; });
+  P.forEach((a, i) =&gt; s += `&lt;circle cx="${a[1] * U}" cy="${a[2] * U}" r="12" fill="#fff" stroke="${a[0] === "O" ? "#c2312b" : num.has(i) ? "#0b6b4f" : "#9aa6b2"}" stroke-width="2"/&gt;&lt;text x="${a[1] * U}" y="${a[2] * U + 4}" text-anchor="middle" font-size="12" fill="${a[0] === "O" ? "#c2312b" : "#1b2126"}"&gt;${a[0] === "O" ? "OH" : num.get(i) ?? "C"}&lt;/text&gt;`);
+  caixa.innerHTML = s + "&lt;/svg&gt;";
+  saida.innerHTML = `&lt;p style="font-size:18px;margin:4px 0"&gt;🏷️ &lt;b&gt;${r.nome}&lt;/b&gt;&lt;/p&gt;${r.passos.map(p =&gt; `&lt;p style="margin:2px 0"&gt;• ${p}&lt;/p&gt;`).join("")}&lt;p style="margin:4px 0;color:#5f6b7a"&gt;Em verde, a cadeia principal com a numeração vencedora; em cinza, os ramos.&lt;/p&gt;`;
+}
+mostrar();
+</pre></div>
+  <p><b>👀 O que observar:</b> no “C₇H₁₆: qual é a cadeia?”, o desenho sugere uma cadeia de 4 carbonos na horizontal, mas o programa acha uma de 6 que faz a curva para baixo, e o nome é 3-metil-hexano. No “Álcool com ramo”, a numeração começa pelo lado do –OH, mesmo que isso dê um número maior ao ramo: 4-metilpentan-2-ol. Repare no hífen de “metil-hexano”: em português, o prefixo se separa com hífen quando a palavra seguinte começa com h. Todos os nomes deste exemplo são iguais aos que o OrganiLab dá.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Na ordenação, tire o critério do –OH (<code>a.lOH - b.lOH ||</code>). Que nome sai para “Álcool com ramo”? Por que está errado?</li>
+      <li>Por que o programa testa todos os caminhos, e não só a linha mais comprida do desenho?</li>
+      <li>Acrescente o 2,2-dimetilpropano: átomos C nas posições (0,0), (1,0), (2,0), (1,−1), (1,1) e ligações [0,1], [1,2], [1,3], [1,4]. Que nome sai?</li>
+      <li>Em <code>semLoc</code>, por que o etanol não leva número, mas o propanol leva?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Sai “2-metilpentan-4-ol”: os ramos ganharam o menor número, mas a regra é dar o menor número à função principal primeiro. (2) Porque o desenho pode “esconder” a cadeia mais longa numa curva, como no 3-metil-hexano. O computador não vê o desenho, só as ligações, e testar todos os caminhos garante que nenhuma cadeia fique de fora. (3) 2,2-dimetilpropano: dois ramos metil no mesmo carbono, escritos “2,2-dimetil”. (4) No etanol, os dois carbonos são equivalentes: o –OH só pode ficar “no carbono 1”. No propanol, há dois lugares diferentes (propan-1-ol e propan-2-ol), e o número é necessário.</p>
+  </details>
+</div>
+<div class="pf-ideia"><b>💡 Um nome que se explica.</b> O nome automático só é útil para ensinar porque vem com os passos: função principal, cadeia, numeração e ramos. Peça ao estudante que confira cada frase no desenho, em vez de copiar o nome.</div>
+
+<h3 id="e5-plataforma">4. Onde isso está no OrganiLab</h3>
+<table class="pf-tab"><thead><tr><th>No código</th><th>Papel (comparação)</th><th>O que você viu aqui que está lá</th></tr></thead><tbody>
+  <tr><td><code>FUNCOES</code> e <code>CATEGORIAS</code> em <code>js/estrutura.js</code></td><td>O catálogo das funções</td><td>22 funções, cada uma com nome, grupo, definição, prioridade, terminação e prefixo, agrupadas em oxigenadas, nitrogenadas, sulfuradas e mistas (os filtros do acervo).</td></tr>
+  <tr><td><code>funcoes</code> em <code>js/estrutura.js</code></td><td>O detetive de funções</td><td>Enxofre oxidado, nitro, carbonilas e o resto, nesta ordem, com os átomos já usados marcados; separa álcool, fenol e enol e classifica álcoois, aminas e amidas em primários, secundários e terciários (o seu Passo 1).</td></tr>
+  <tr><td><code>funcaoPrincipal</code></td><td>A escolha da terminação</td><td>Ordena pela prioridade; o éter, o sulfeto e o nitro ficam só como prefixo (o seu Passo 2).</td></tr>
+  <tr><td><code>nomear</code> em <code>js/nomenclatura.js</code></td><td>O escritor de nomes</td><td>Cadeias candidatas (abertas e anéis), maior número de grupos principais, cadeia mais longa, insaturações, menores locantes, ordem alfabética, di/tri/bis, ortografia (hífen antes de h, ss e rr), N- nas aminas e amidas, nomes de ésteres (“oato de …ila”) e a explicação passo a passo (o seu Passo 3).</td></tr>
+  <tr><td><code>fora(…)</code></td><td>Saber dizer “não sei”</td><td>Recusa com motivo: heterociclos, anéis fundidos, anidridos, sulfonamidas, iminas, ramos complexos e os casos em que as edições da IUPAC divergem.</td></tr>
+  <tr><td><code>estereo</code></td><td>Os avisos de espaço</td><td>Quando há carbono quiral ou dupla com isomeria geométrica, o nome vem com um aviso: ele não indica R/S nem E/Z.</td></tr>
+  <tr><td>Construtor, atividades e desafios</td><td>Onde o nome aparece</td><td>O painel “Nome” do construtor, o nome da molécula montada nas atividades e o resumo do desafio concluído.</td></tr>
+</tbody></table>
+<p>Para comparar com o seu: <a href="index.html#/construtor" target="_blank" rel="noopener">Monte uma molécula e peça o nome ↗</a> · <a href="index.html#/moleculas" target="_blank" rel="noopener">Acervo com filtro por função ↗</a> · <a href="index.html#/molecula/acido-acetico" target="_blank" rel="noopener">Ácido acético ↗</a></p>
+
+<h3 id="e5-erros">5. Deu errado? Os tropeços mais comuns</h3>
+<table class="pf-tab"><thead><tr><th>O que aparece</th><th>Causa provável</th><th>Como resolver</th></tr></thead><tbody>
+  <tr><td>O ácido aparece também como álcool</td><td>O –OH foi examinado antes da carbonila, ou não foi marcado como usado.</td><td>Procure as carbonilas primeiro e marque os átomos usados.</td></tr>
+  <tr><td>Aldeído e cetona trocados</td><td>A pergunta não conta os carbonos vizinhos do carbono da carbonila.</td><td>Dois carbonos vizinhos: cetona; um ou nenhum (com H): aldeído.</td></tr>
+  <tr><td>A cadeia principal ficou curta</td><td>Só a linha reta do desenho foi considerada.</td><td>Teste todos os caminhos de carbono.</td></tr>
+  <tr><td>O número do –OH ficou maior que o do ramo</td><td>A numeração olhou os ramos antes da função principal.</td><td>Ordene primeiro pelo locante da função principal, depois pelos ramos.</td></tr>
+  <tr><td>“dimetil” fora da ordem alfabética</td><td>O di- entrou na comparação.</td><td>Compare só o nome do ramo (metil, etil), sem di-, tri- e números.</td></tr>
+  <tr><td>Um nome sai para um heterociclo, com cara de certo</td><td>O programa tentou nomear um caso que as regras do código não cobrem.</td><td>Recuse com uma frase clara, como faz o <code>fora(…)</code> do OrganiLab.</td></tr>
+</tbody></table>
+
+<h3 id="e5-teste">6. Teste rápido</h3>
+<div class="pf-quiz"><p class="pf-q">1. Como o programa decide que uma C═O é de cetona?</p>
+  <ol class="pf-ops"><li>Pela posição no desenho.</li><li data-certa>O carbono da carbonila tem dois carbonos vizinhos e nenhum O ou N simples.</li><li>Pelo nome da molécula.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>Com um O simples seria ácido ou éster; com N, amida; com um só carbono e H, aldeído.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">2. Numa molécula com cetona e álcool, qual função dá a terminação?</p>
+  <ol class="pf-ops"><li data-certa>A cetona (prioridade 8), e o álcool vira o prefixo “hidroxi”.</li><li>O álcool, porque aparece primeiro.</li><li>As duas: “…onol”.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>Exemplo: 4-hidroxibutan-2-ona.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">3. Por que o programa testa todos os caminhos de carbono?</p>
+  <ol class="pf-ops"><li>Para ficar mais lento.</li><li data-certa>Porque a cadeia mais longa pode estar “escondida” numa curva do desenho.</li><li>Porque a IUPAC exige desenhar em linha reta.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>O computador só vê as ligações; testar todos os caminhos garante a cadeia certa.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">4. O que o OrganiLab faz com uma molécula que as suas regras não cobrem, como um heterociclo?</p>
+  <ol class="pf-ops"><li>Dá o nome mais parecido.</li><li>Dá um nome qualquer.</li><li data-certa>Não dá nome e explica o motivo.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>Um nome errado com cara de certo ensinaria errado.</p></details></div>
+
+<h3 id="e5-check">7. Eu consigo…</h3>
+<p>Marque o que você já domina. Fica salvo neste aparelho e aparece na barrinha do mapa.</p>
+<ul class="pf-check" data-id="org-e5">
+  <li>Reconhecer ácido, éster, amida, aldeído, cetona, álcool e éter pelas ligações.</li>
+  <li>Explicar por que as carbonilas são examinadas antes dos –OH.</li>
+  <li>Classificar um álcool em primário, secundário ou terciário pelo código.</li>
+  <li>Usar a tabela de prioridade para escolher a terminação e os prefixos.</li>
+  <li>Explicar como o programa escolhe a cadeia principal e a numeração.</li>
+  <li>Explicar por que o programa recusa alguns nomes.</li>
+  <li>Conduzir com uma turma a oficina “O nome tem um porquê” (item 8).</li>
+</ul>
+
+<h3 id="e5-formacao">8. Leve para a sua formação</h3>
+<p><b>Oficina “O nome tem um porquê”</b>, para professores da educação básica e licenciandos. Não exige saber programar.</p>
+<table class="pf-tab"><thead><tr><th>Tempo</th><th>Momento</th><th>O que os cursistas fazem</th></tr></thead><tbody>
+  <tr><td>0–15 min</td><td>Provocação</td><td>Mostre o 3-metil-hexano desenhado com a cadeia “dobrada” (4 carbonos na horizontal) e peça o nome. Quantos acharam a cadeia de 6 carbonos?</td></tr>
+  <tr><td>15–40 min</td><td>O detetive de funções</td><td>Em duplas, recebem cartões com estruturas e escrevem as perguntas que fariam para achar a função. Conferem no Passo 1.</td></tr>
+  <tr><td>40–65 min</td><td>Prioridade</td><td>Ordenam cartões com as funções pela prioridade e montam nomes de moléculas com duas funções; conferem no Passo 2.</td></tr>
+  <tr><td>65–90 min</td><td>Construtor</td><td>No <a href="index.html#/construtor" target="_blank" rel="noopener">Construtor</a>, montam moléculas, leem a explicação do nome frase por frase e conferem no desenho.</td></tr>
+  <tr><td>90–110 min</td><td>Os limites</td><td>Montam um heterociclo e um anidrido e leem por que o nome foi recusado. Discutem: “É melhor um programa que diz ‘não sei’ ou um que chuta?”</td></tr>
+  <tr><td>110–120 min</td><td>Fechamento</td><td>Teste rápido e “Eu consigo…”, e a reflexão: <i>“Como usar a explicação passo a passo numa avaliação de nomenclatura?”</i></td></tr>
+</tbody></table>
+<div class="pf-2">
+  <div class="pf-box"><b>🧑‍🏫 Dicas de mediação</b><ul>
+    <li>Peça ao estudante que leia a explicação e aponte, no desenho, cada carbono citado.</li>
+    <li>Proponha o contrário: dar o nome e pedir para montar a molécula no construtor.</li>
+    <li>Discuta os casos recusados: eles mostram que as regras da IUPAC mudaram entre 1993 e 2013.</li>
+    <li>Use os nomes do cotidiano (ácido acético, acetona) ao lado dos nomes sistemáticos.</li></ul></div>
+  <div class="pf-box"><b>♿ Para incluir todo mundo</b><ul>
+    <li>A explicação do nome é texto: pode ser lida por leitores de tela e ampliada.</li>
+    <li>Cartões de funções com cores e com o nome escrito: a informação não depende só da cor.</li>
+    <li>Leia o nome em voz alta, separando as partes: “quatro-hidroxi / butan / dois / ona”.</li>
+    <li>Os modelos de bolinhas e palitos ajudam a achar a cadeia principal pelo tato.</li></ul></div>
+</div>
+<div class="pf-box" style="margin-top:10px"><b>📊 Como avaliar</b><p>Produto: os cursistas acertam o nome e a função principal de moléculas com duas funções? Processo: conseguem dizer, em cada passo da explicação, qual regra foi usada? Reflexão: cada um escreve uma atividade em que o estudante corrige um nome errado usando os passos.</p></div>
+<div class="pf-alerta"><b>Segurança:</b> a oficina usa só tela e cartões. Se mostrar frascos de produtos do cotidiano (vinagre, removedor de esmalte com acetona), mantenha-os fechados: acetona é inflamável e o vapor irrita os olhos.</div>
+<div class="pf-fala">Nomear é descrever a estrutura com palavras. Quando o estudante entende cada pedaço do nome, ele consegue ir e voltar entre o nome e a molécula.</div>
+
+<h3 id="e5-glossario">9. Glossário da etapa</h3>
+<dl class="pf-glos">
+  <dt>Função orgânica</dt><dd>Grupo de átomos com comportamento químico parecido, reconhecido por um padrão de ligações.</dd>
+  <dt>Carbonila</dt><dd>O grupo C═O, presente em aldeídos, cetonas, ácidos, ésteres e amidas.</dd>
+  <dt>Função principal</dt><dd>A função de maior prioridade da molécula; ela dá a terminação do nome.</dd>
+  <dt>Prioridade</dt><dd>Número que ordena as funções na escolha da terminação: menor número, mais importante.</dd>
+  <dt>Prefixo</dt><dd>Parte do nome antes da raiz que indica ramos ou funções secundárias (metil-, hidroxi-, oxo-, amino-).</dd>
+  <dt>Cadeia principal</dt><dd>A sequência de carbonos que dá a raiz do nome (met, et, prop, but…).</dd>
+  <dt>Locante</dt><dd>O número que indica em que carbono está um grupo ou uma ligação múltipla.</dd>
+  <dt>Álcool primário, secundário, terciário</dt><dd>Conforme o carbono do –OH esteja ligado a 1, 2 ou 3 outros carbonos.</dd>
+  <dt>IUPAC</dt><dd>União Internacional de Química Pura e Aplicada, que publica as regras de nomenclatura.</dd>
+</dl>
+<p style="color:var(--pf-mut);font-weight:700;margin-top:14px">Próxima etapa (em breve): <b>🗺️ Aprender jogando</b>. A Jornada do Carbono: as unidades de estudo, os blocos vivos, as atividades e a pontuação.</p>
