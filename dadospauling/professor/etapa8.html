@@ -1,0 +1,231 @@
+<!-- Dados Pauling · Caderno do Professor · Etapa 8. Aberto pela aba "🎓 Professor" do editar.html (professor-aba.js). -->
+<h2>🚀 Etapa 8 · Publicar e formar</h2>
+<p style="font-weight:700;color:var(--pf-mut)">A última etapa olha para duas coisas: como uma mudança no Dados Pauling chega aos estudantes sem quebrar nada, e como transformar este caderno num curso para outros professores. Publicar é um hábito: testar, registrar, trocar o carimbo de versão, enviar e conferir no ar. Formar também: estudar, experimentar numa oficina e aplicar com uma turma.</p>
+<nav class="pf-sum" aria-label="Partes desta etapa"></nav>
+
+<h3 id="e8-abertura">1. Para começar</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>🎯 Ao final você vai saber</b><ul>
+    <li>os <b>7 passos</b> de uma mudança até chegar aos estudantes;</li>
+    <li>rodar os <b>testes automáticos</b> e ler o resultado;</li>
+    <li>por que os arquivos têm um <b>carimbo de versão</b>;</li>
+    <li>montar um <b>curso de formação</b> com as etapas deste caderno.</li></ul></div>
+  <div class="pf-box"><b>⏱️ Tempo</b><p>Uns <b>45 minutos</b> para estudar sozinho.</p><p>Na formação, use o roteiro de <b>2 horas</b> do item 8.</p></div>
+  <div class="pf-box"><b>🧰 Você vai precisar</b><ul>
+    <li>só do navegador: os exemplos rodam aqui mesmo;</li>
+    <li>para rodar os testes: o Node.js instalado no computador;</li>
+    <li>para a oficina: o mapa das 8 etapas impresso e o calendário da escola.</li></ul></div>
+</div>
+
+<h3 id="e8-ideia">2. A ideia central: publicar e formar são hábitos</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>🧪 Testar antes</b><p>O comando <code>node dadospauling/testes/testar.mjs</code> faz uns <b>230 testes</b> em segundos, sem abrir o navegador: os 118 elementos, a ordem das setas, as faces dos seis dados, as exceções do cartão, a correção das 5 questões, a leitura das respostas, os carimbos de versão e as etapas deste caderno. Uma falha basta para não publicar.</p></div>
+  <div class="pf-box"><b>📝 Registrar junto</b><p>Toda mudança atualiza o GDD do Dados Pauling (o documento de projeto, que só o administrador vê) e o histórico de versões, no mesmo envio. Assim, quem vier depois sabe o que mudou, quando e por quê.</p></div>
+  <div class="pf-box"><b>🌐 Conferir no ar</b><p>O código vai para o GitHub, e o site do GEPTEC acompanha. As senhas ficam no <code>segredos.php</code>, fora do GitHub, enviado à mão. Depois, o Diagnóstico do painel admin testa o servidor, e alguém abre o jogo num celular.</p></div>
+</div>
+<figure class="pf-fig">
+  <svg viewBox="0 0 760 250" role="img" aria-label="Os 7 passos de uma mudança: 1, mudar; 2, rodar os testes; 3, atualizar o GDD e o histórico; 4, trocar o carimbo de versão; 5, enviar ao GitHub; 6, o site do GEPTEC acompanha, com o segredos.php enviado à mão quando muda; 7, conferir no ar, com o Diagnóstico e um celular.">
+    <text x="20" y="24" font-size="14" font-weight="900" fill="#14213D">Os 7 passos de uma mudança</text>
+    <g font-size="11" font-weight="800">
+      <g stroke-width="2">
+        <rect x="15" y="60" width="95" height="56" rx="10" fill="#e8f4ff" stroke="#0984e3"/><rect x="122" y="60" width="95" height="56" rx="10" fill="#fff6dd" stroke="#e0a800"/>
+        <rect x="229" y="60" width="95" height="56" rx="10" fill="#e8f4ff" stroke="#0984e3"/><rect x="336" y="60" width="95" height="56" rx="10" fill="#e8f4ff" stroke="#0984e3"/>
+        <rect x="443" y="60" width="95" height="56" rx="10" fill="#e8f4ff" stroke="#0984e3"/><rect x="550" y="60" width="95" height="56" rx="10" fill="#e8f4ff" stroke="#0984e3"/>
+        <rect x="657" y="60" width="95" height="56" rx="10" fill="#eafaf3" stroke="#00b894"/></g>
+      <g fill="#14213D" text-anchor="middle">
+        <text x="62" y="84">1. Mudar</text><text x="62" y="101" fill="#3d4a55" font-weight="700">o código</text>
+        <text x="169" y="84">2. Testar</text><text x="169" y="101" fill="#3d4a55" font-weight="700">testar.mjs</text>
+        <text x="276" y="84">3. GDD</text><text x="276" y="101" fill="#3d4a55" font-weight="700">e histórico</text>
+        <text x="383" y="84">4. Carimbo</text><text x="383" y="101" fill="#3d4a55" font-weight="700">?v= novo</text>
+        <text x="490" y="84">5. Enviar</text><text x="490" y="101" fill="#3d4a55" font-weight="700">GitHub</text>
+        <text x="597" y="84">6. No ar</text><text x="597" y="101" fill="#3d4a55" font-weight="700">site GEPTEC</text>
+        <text x="704" y="84">7. Conferir</text><text x="704" y="101" fill="#3d4a55" font-weight="700">Diagnóstico</text></g>
+      <g class="sobe">
+        <path d="M169 116 Q169 165 120 165 L62 165 L62 122" stroke="#c0392b" stroke-width="2" fill="none" stroke-dasharray="5 4"/><path d="M57 128 L62 120 L67 128" fill="#c0392b"/>
+        <text x="190" y="160" fill="#c0392b">falhou? volte ao passo 1</text>
+        <text x="597" y="140" text-anchor="middle" fill="#3d4a55">🔑 segredos.php</text><text x="597" y="156" text-anchor="middle" fill="#3d4a55">enviado à mão</text>
+        <text x="704" y="140" text-anchor="middle" fill="#3d4a55">📱 e um celular</text><text x="704" y="156" text-anchor="middle" fill="#3d4a55">a 390 px</text>
+        <text x="380" y="215" text-anchor="middle" fill="#14213D">Os passos 2, 3 e 4 vão juntos no mesmo envio (passo 5).</text>
+      </g>
+    </g>
+  </svg>
+  <figcaption>Figura 1. O teste do passo 2 é o portão: se uma conferência falha, a mudança volta para o passo 1.</figcaption>
+</figure>
+<div class="pf-fala">Diga à turma: "Um jogo educacional não termina quando fica pronto". Ele precisa ser cuidado: corrigido quando um professor acha um erro, testado a cada mudança e documentado para quem vier depois. Foi assim neste caderno: as Etapas 1, 2, 3, 6 e 7 trouxeram correções ao próprio jogo.</div>
+
+<h3 id="e8-mao">3. Mão na massa</h3>
+<p>Em cada passo: <b>leia</b> o código, toque em <b>▶ Rodar</b>, <b>mude algo</b> e rode de novo. O código é o de <code>dadospauling/testes/testar.mjs</code> e <code>dadospauling/editar.html</code>, simplificado.</p>
+
+<div class="pf-passo">
+  <h4><span>1</span>Os testes automáticos</h4>
+  <p>O teste lê o código do jogo e confere regras da Química: a ordem das setas segue n + l, a distribuição soma Z elétrons, o ferro termina em 3d⁶. No exemplo, o 4s e o 3d estão trocados de propósito, como na ordem das camadas.</p>
+  <div class="pf-play"><pre class="pf-cod">document.body.style.cssText = "margin:0;padding:6px 8px;font:600 12px/1.35 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+// Três conferências de dadospauling/testes/testar.mjs, feitas aqui.
+// O 4s e o 3d estão trocados de propósito: corrija e rode de novo.
+const ORDEM = ["1s", "2s", "2p", "3s", "3p", "3d", "4s", "4p", "5s"];
+const CAP = { s: 2, p: 6, d: 10, f: 14 }, L = { s: 0, p: 1, d: 2, f: 3 };
+const nl = k =&gt; Number(k[0]) + L[k[1]];
+let ok = 0; const falhas = [];
+const teste = (nome, cond) =&gt; cond ? ok++ : falhas.push(nome);
+// 1. a ordem das setas: n + l nunca diminui; no empate, o menor n vem antes
+ORDEM.forEach((k, i) =&gt; { if (i) teste(`${ORDEM[i - 1]} antes de ${k}`,
+  nl(k) &gt; nl(ORDEM[i - 1]) || (nl(k) === nl(ORDEM[i - 1]) &amp;&amp; k[0] &gt; ORDEM[i - 1][0])); });
+// 2. a distribuição pela regra soma Z elétrons
+function regra(z) { const t = []; for (const k of ORDEM) { if (z &lt;= 0) break;
+  const e = Math.min(z, CAP[k[1]]); t.push(k + e); z -= e; } return t; }
+for (const z of [11, 20, 26]) teste(`Z=${z} soma ${z}`, regra(z).reduce((s, t) =&gt; s + Number(t.slice(2)), 0) === z);
+// 3. o ferro (Z=26) termina em 3d6
+teste("ferro termina em 3d6", regra(26).at(-1) === "3d6");
+document.body.innerHTML = [...falhas.map(f =&gt; `✗ ${f}`),
+  `&lt;b&gt;${falhas.length ? "✗" : "✓"} ${ok} certas${falhas.length ? `, ${falhas.length} com falha: não publique` : ": pode seguir"}.&lt;/b&gt;`].join("&lt;br&gt;");
+</pre></div>
+  <p><b>👀 O que observar:</b> as somas continuam certas, mas duas conferências falham: o 3d vem antes do 4s, e o ferro passa a terminar em 3d⁸. Troque "3d" e "4s" de lugar na <code>ORDEM</code> e rode de novo: as 12 passam. O teste de verdade faz isso com os 19 subníveis e os 118 elementos.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Por que a soma de Z não basta para achar o erro?</li>
+      <li>O teste de verdade confere as faces dos dados. Por quê?</li>
+      <li>E por que ele confere se cada questão aceita o próprio gabarito?</li>
+      <li>O teste passou. Dá para publicar sem abrir o jogo?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Porque com a ordem errada os elétrons continuam os mesmos; só mudam de lugar. Por isso há testes de ordem e de casos conhecidos, como o ferro. (2) Porque um dado com uma face errada (um 11 no dado do d) sortearia termos impossíveis sem aviso. (3) Porque foi o que falhou na Etapa 6: uma correção que aceita o errado ou recusa o certo é pior que nenhuma. (4) Não: o teste confere o código e os dados, não a tela. Abra o jogo num celular depois (passo 7).</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>2</span>O carimbo de versão</h4>
+  <p>O navegador guarda arquivos para abrir mais rápido. Por isso, os arquivos que a página chama vão com um carimbo, como <code>geptec-kit.js?v=20261216q</code>, e o painel chama cada etapa como <code>professor/etapa7.html?v=1</code>. Se o arquivo muda e o carimbo não, o navegador pode continuar com o que guardou. Mude <code>TROCOU_O_CARIMBO</code>.</p>
+  <div class="pf-play"><pre class="pf-cod">document.body.style.cssText = "margin:0;padding:6px 8px;font:600 12px/1.35 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+// O painel chama cada etapa com um carimbo: "professor/etapa7.html?v=1".
+const TROCOU_O_CARIMBO = false;   // a etapa 7 foi corrigida; o carimbo passou para ?v=2?
+// o que o navegador do professor guardou da última visita
+const GUARDADO = { "professor/etapa7.html?v=1": "texto antigo", "geptec-kit.js?v=20261216q": "kit atual" };
+const pedidos = [`professor/etapa7.html?v=${TROCOU_O_CARIMBO ? 2 : 1}`, "geptec-kit.js?v=20261216q"];
+document.body.innerHTML = pedidos.map(p =&gt; p in GUARDADO
+    ? `📦 ${p}: usa o que guardou (&lt;b&gt;${GUARDADO[p]}&lt;/b&gt;)`
+    : `⬇️ ${p}: baixa do servidor (&lt;b&gt;versão nova&lt;/b&gt;)`).join("&lt;br&gt;") +
+  (TROCOU_O_CARIMBO ? "&lt;br&gt;✅ A correção chega a todos." : "&lt;br&gt;⚠️ A correção está no servidor, mas o navegador pode continuar com o texto antigo.");
+</pre></div>
+  <p><b>👀 O que observar:</b> sem trocar o carimbo, a etapa 7 vem do que o navegador guardou, mesmo com a correção já no servidor. Ponha <code>true</code>: <code>?v=2</code> é um nome que o navegador nunca viu, e ele baixa de novo. O kit, que não mudou, continua guardado, e é isso que se quer.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Por que não desligar a memória do navegador e baixar tudo sempre?</li>
+      <li>O teste automático confere o quê nos carimbos?</li>
+      <li>Por que o carimbo do kit é uma data?</li>
+      <li>Mudar só um arquivo PHP do servidor pede carimbo novo?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Porque muitos estudantes usam dados móveis: baixar tudo a cada visita gasta internet e deixa o jogo lento. (2) Que todo arquivo chamado pela página tem <code>?v=</code> e existe de verdade. (3) Porque é fácil de ler e sempre cresce: 20261216q vem depois de 20261216p. (4) Não: o PHP roda no servidor e não fica guardado no navegador.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>3</span>Um curso com este caderno</h4>
+  <p>Cada etapa deste caderno tem uns 45 minutos de estudo e uma oficina de 2 horas. O exemplo calcula a carga horária de um curso com as etapas que você escolher, mais uma aula aplicada com uma turma e o relato. Mude <code>ESCOLHIDAS</code>.</p>
+  <div class="pf-play"><pre class="pf-cod">document.body.style.cssText = "margin:0;padding:6px 8px;font:600 12px/1.35 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+// A carga horária de um curso com o caderno do Dados Pauling.
+const ETAPAS = ["1 Os seis dados", "2 O Diagrama de Pauling", "3 Do Z ao elemento", "4 Modo Professor",
+  "5 Modo Estudante", "6 As questões do capítulo", "7 Relatório e autoavaliação", "8 Publicar e formar"];
+const ESCOLHIDAS = [1, 2, 3, 4, 7];   // as etapas do seu curso (de 1 a 8)
+const ESTUDO_MIN = 45, OFICINA_H = 2; // cada etapa: uns 45 min de estudo e uma oficina de 2 horas
+const APLICACAO_H = 4;                // uma aula aplicada com a turma, e o relato
+const estudo = ESCOLHIDAS.length * ESTUDO_MIN / 60, oficinas = ESCOLHIDAS.length * OFICINA_H;
+const f = n =&gt; n.toLocaleString("pt-BR", { maximumFractionDigits: 2 });
+document.body.innerHTML = `&lt;b&gt;Curso com ${ESCOLHIDAS.length} etapas&lt;/b&gt;&lt;br&gt;` +
+  ESCOLHIDAS.map(n =&gt; `📘 ${ETAPAS[n - 1]}`).join("&lt;br&gt;") +
+  `&lt;br&gt;⏱️ estudo: ${f(estudo)} h · oficinas: ${oficinas} h · aplicação: ${APLICACAO_H} h` +
+  `&lt;br&gt;&lt;b&gt;Total: ${f(estudo + oficinas + APLICACAO_H)} horas&lt;/b&gt;` +
+  `&lt;br&gt;🔎 Com as 8 etapas: ${f(8 * ESTUDO_MIN / 60 + 8 * OFICINA_H + APLICACAO_H)} horas.`;
+</pre></div>
+  <p><b>👀 O que observar:</b> com 5 etapas, o curso tem umas 18 horas; com as 8, 26 horas. Para professores que vão usar o jogo em sala, as etapas 1, 2, 3, 4 e 7 bastam; a 5 entra se a turma tiver celulares ou computadores para jogar sozinha. Para quem vai cuidar do jogo, a 6 e a 8 entram.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Monte um curso de 12 horas. Quais etapas entram?</li>
+      <li>Por que incluir uma aula aplicada com uma turma?</li>
+      <li>Qual etapa escolher para uma escola sem internet boa?</li>
+      <li>Como certificar o curso?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Por exemplo, 1, 2 e 4: 2,25 h de estudo, 6 h de oficinas e 4 h de aplicação, umas 12 horas. (2) Porque é aplicando que o professor descobre o que precisa ajustar; o relato vira material de discussão. (3) A Etapa 1: a oficina "Dados de papel" funciona com os moldes do Capítulo 01, sem internet. (4) Pela instituição que oferece o curso, com a frequência nas oficinas e o relato da aula aplicada.</p>
+  </details>
+</div>
+<div class="pf-ideia"><b>💡 O Diagnóstico do servidor.</b> No painel do administrador, o Diagnóstico testa as APIs de todos os projetos do GEPTEC. Para o Dados Pauling, ele lê o progresso salvo do jogo. Rode depois de cada publicação que mexe no servidor, como no login ou na autoavaliação.</div>
+
+<h3 id="e8-plataforma">4. Onde isso está no Dados Pauling</h3>
+<table class="pf-tab"><thead><tr><th>No projeto</th><th>Papel (comparação)</th><th>O que você viu aqui que está lá</th></tr></thead><tbody>
+  <tr><td><code>dadospauling/testes/testar.mjs</code></td><td>O portão</td><td>Uns 230 testes, com as regras do Passo 1.</td></tr>
+  <tr><td><code>dadospauling/index.html</code></td><td>O jogo</td><td>O código que o teste lê: a tabela, as setas, os dados e as questões.</td></tr>
+  <tr><td>Os <code>?v=</code> dos <code>&lt;script&gt;</code> e das etapas</td><td>Os carimbos</td><td>O que o navegador baixa de novo (Passo 2).</td></tr>
+  <tr><td>O GDD (<code>api/_gdd_jogos.mjs</code>)</td><td>O registro</td><td>O documento de projeto e o histórico de versões, só para o administrador.</td></tr>
+  <tr><td><code>admin/diagnostico.html</code></td><td>A conferência no ar</td><td>O passo que lê o progresso do Dados Pauling.</td></tr>
+  <tr><td><code>dadospauling/professor/</code></td><td>Este caderno</td><td>As 8 etapas, cada uma com oficina de 2 horas (Passo 3).</td></tr>
+</tbody></table>
+<p>Para comparar com o seu: <a href="index.html" target="_blank" rel="noopener">Dados Pauling ↗</a> · <a href="Cap%C3%ADtulo%2001%20-%20Dados%20Pauling.pdf" target="_blank" rel="noopener">Capítulo 01 ↗</a></p>
+
+<h3 id="e8-erros">5. Deu errado? Os tropeços mais comuns</h3>
+<table class="pf-tab"><thead><tr><th>O que aparece</th><th>Causa provável</th><th>Como resolver</th></tr></thead><tbody>
+  <tr><td>"node não é reconhecido"</td><td>O Node.js não está instalado.</td><td>Instale o Node.js e abra o terminal de novo.</td></tr>
+  <tr><td>"marca não encontrada no index.html"</td><td>Um trecho que o teste procura mudou de nome.</td><td>Ajuste a marca no testar.mjs junto com a mudança.</td></tr>
+  <tr><td>Um ✗ no resultado</td><td>Uma regra quebrou: uma face, um gabarito, um carimbo.</td><td>Leia a linha do ✗, corrija e rode de novo.</td></tr>
+  <tr><td>No celular, a mudança não aparece</td><td>O carimbo não foi trocado.</td><td>Troque o <code>?v=</code> e envie de novo.</td></tr>
+  <tr><td>Login ou autoavaliação falham no ar</td><td>O servidor ou o <code>segredos.php</code>.</td><td>Rode o Diagnóstico e confira o <code>segredos.php</code> enviado à mão.</td></tr>
+  <tr><td>Ninguém sabe o que mudou</td><td>O GDD não foi atualizado.</td><td>Escreva a linha do histórico no mesmo envio.</td></tr>
+</tbody></table>
+
+<h3 id="e8-teste">6. Teste rápido</h3>
+<div class="pf-quiz"><p class="pf-q">1. O teste automático deu uma falha. O que fazer?</p>
+  <ol class="pf-ops"><li>Publicar e corrigir depois.</li><li data-certa>Corrigir e rodar de novo antes de publicar.</li><li>Apagar o teste que falhou.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>O teste é o portão: com uma falha, a mudança volta ao passo 1.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">2. Uma etapa foi corrigida, mas os professores ainda veem o texto antigo. A causa provável é…</p>
+  <ol class="pf-ops"><li>o servidor está fora do ar.</li><li data-certa>o carimbo <code>?v=</code> não foi trocado.</li><li>o GDD não foi atualizado.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>Sem carimbo novo, o navegador pode usar o que guardou.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">3. Com a ordem 3d antes de 4s, a soma de Z continua certa. Qual teste acha o erro?</p>
+  <ol class="pf-ops"><li>O da soma.</li><li data-certa>O da ordem n + l e o do ferro em 3d⁶.</li><li>O dos carimbos.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>Os elétrons são os mesmos; só a ordem e o último termo mudam.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">4. Para professores que só vão usar o jogo em sala, quais etapas bastam?</p>
+  <ol class="pf-ops"><li>Só a 8.</li><li data-certa>1, 2, 3, 4 e 7.</li><li>Todas, obrigatoriamente.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>A 6 e a 8 servem a quem vai cuidar do jogo.</p></details></div>
+
+<h3 id="e8-check">7. Eu consigo…</h3>
+<p>Marque o que você já domina. Fica salvo neste aparelho e aparece na barrinha do mapa.</p>
+<ul class="pf-check" data-id="dadospauling-e8">
+  <li>Dizer os 7 passos de uma mudança até o ar.</li>
+  <li>Rodar o <code>testar.mjs</code> e ler o resultado.</li>
+  <li>Explicar por que uma falha impede a publicação.</li>
+  <li>Explicar para que serve o carimbo <code>?v=</code>.</li>
+  <li>Registrar uma mudança no GDD e no histórico.</li>
+  <li>Montar um curso com as etapas deste caderno.</li>
+  <li>Conduzir com um grupo a oficina "Do caderno ao curso" (item 8).</li>
+</ul>
+
+<h3 id="e8-formacao">8. Leve para a sua formação</h3>
+<p><b>Oficina "Do caderno ao curso"</b>, para formadores, coordenadores e professores que vão multiplicar o Dados Pauling. Não exige saber programar.</p>
+<table class="pf-tab"><thead><tr><th>Tempo</th><th>Momento</th><th>O que os cursistas fazem</th></tr></thead><tbody>
+  <tr><td>0–20 min</td><td>Ver o portão</td><td>O formador roda o <code>testar.mjs</code>, estraga um dado de propósito e mostra o ✗ aparecer.</td></tr>
+  <tr><td>20–50 min</td><td>Achar um erro</td><td>Em grupos, jogam e procuram algo a corrigir no jogo ou no caderno: uma frase, uma regra, uma questão.</td></tr>
+  <tr><td>50–80 min</td><td>Registrar</td><td>Escrevem o pedido de mudança como uma linha do histórico do GDD: o quê, onde e por quê.</td></tr>
+  <tr><td>80–105 min</td><td>Planejar o curso</td><td>Com o mapa das 8 etapas e o calendário da escola, montam um curso e a carga horária.</td></tr>
+  <tr><td>105–120 min</td><td>Combinar</td><td>Cada grupo apresenta o curso e combina a aula aplicada e a data do relato.</td></tr>
+</tbody></table>
+<div class="pf-2">
+  <div class="pf-box"><b>🧭 Mediação</b><ul>
+    <li>Pergunte: quem, na escola, vai cuidar do jogo depois do curso?</li>
+    <li>Mostre que um erro achado por um professor é uma contribuição, não uma falha dele.</li>
+    <li>Use as correções deste caderno como exemplos de pedidos de mudança.</li></ul></div>
+  <div class="pf-box"><b>♿ Inclusão</b><ul>
+    <li>Planeje no curso a adaptação dos dados de papel: maiores, com relevo ou com cores fortes.</li>
+    <li>Inclua a leitura em voz alta das questões e do relatório.</li>
+    <li>Combine com a turma o uso do botão ♿ para o tamanho da letra.</li></ul></div>
+</div>
+<div class="pf-box"><b>📊 Como avaliar</b><p>Peça o plano de curso de cada grupo, com as etapas, a carga horária e um pedido de mudança escrito como linha de histórico. Bom critério: o curso cabe no calendário real da escola e o pedido diz o quê, onde e por quê?</p></div>
+
+<h3 id="e8-glossario">9. Glossário</h3>
+<dl class="pf-glos">
+  <dt>Publicar</dt><dd>Levar uma mudança do computador até o site que os estudantes usam.</dd>
+  <dt>Teste automático</dt><dd>Um programa que confere regras do jogo sozinho, em segundos.</dd>
+  <dt>Node.js</dt><dd>O programa que roda o <code>testar.mjs</code> no computador.</dd>
+  <dt>Carimbo de versão</dt><dd>O <code>?v=</code> no fim do nome de um arquivo; trocá-lo faz o navegador baixar de novo.</dd>
+  <dt>GDD</dt><dd>O documento de projeto do jogo, com o histórico de versões; só o administrador vê.</dd>
+  <dt>GitHub</dt><dd>Onde fica o código; o site do GEPTEC acompanha o que é enviado para lá.</dd>
+  <dt>segredos.php</dt><dd>O arquivo com as senhas do servidor, fora do GitHub e enviado à mão.</dd>
+  <dt>Diagnóstico</dt><dd>A página do administrador que testa o servidor de todos os projetos.</dd>
+  <dt>Carga horária</dt><dd>As horas de um curso: estudo, oficinas e aplicação.</dd>
+</dl>
+<p style="color:var(--pf-mut);font-weight:700;margin-top:14px">Fim do caderno. Volte ao mapa das 8 etapas para rever qualquer uma.</p>
