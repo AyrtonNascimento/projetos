@@ -178,6 +178,8 @@ const PROJ = [
     await P("Sala ao vivo: minhas salas", () => fs("minhas"));
     await P("Sala ao vivo: recusar código inexistente", () => fs("estado", null, "codigo=" + FALSO), "recusa");
     await P("Sala: recusar sem questões", () => fs("criar", { nome: nomeT("sala"), questoes: [] }), 422);
+    await P("Questões dos professores (banco)", () => fa("banco"), "ok", (j) => Array.isArray(j.questoes) ? `${j.questoes.length} questão(ões) de professores` : false);
+    await P("Atividade: recusar entrega fora das turmas", () => fa("tentativa", { modo: "atividade", atividade_id: 0, respostas: [{ q: "x", escolha: 0 }] }), "recusa");
   } },
   { id: "nucleo", nome: "NÚCLEO LAB", sub: "turmas e avaliações", fn: async (P, ctx) => {
     const nl = cham("nucleo");

@@ -1,0 +1,239 @@
+<!-- Farm Atômico · Caderno do Professor · Etapa 8. Aberto pela aba "🎓 Professor" do editar.html (professor-aba.js). -->
+<h2>🚀 Etapa 8 · Publicar e formar</h2>
+<p style="font-weight:700;color:var(--pf-mut)">A última etapa olha para duas coisas: como uma mudança no Farm Atômico chega aos estudantes sem quebrar nada, e como transformar este caderno num curso para outros professores. Publicar é um hábito: testar, registrar, trocar o carimbo de versão, enviar e conferir no ar. Formar também: estudar, experimentar numa oficina e aplicar com uma turma.</p>
+<nav class="pf-sum" aria-label="Partes desta etapa"></nav>
+
+<h3 id="e8-abertura">1. Para começar</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>🎯 Ao final você vai saber</b><ul>
+    <li>os <b>7 passos</b> de uma mudança até chegar aos estudantes;</li>
+    <li>rodar os <b>testes automáticos</b> e ler o resultado;</li>
+    <li>por que todo arquivo tem um <b>carimbo de versão</b>;</li>
+    <li>montar um <b>curso de formação</b> com as etapas deste caderno.</li></ul></div>
+  <div class="pf-box"><b>⏱️ Tempo</b><p>Uns <b>45 minutos</b> para estudar sozinho.</p><p>Na formação, use o roteiro de <b>2 horas</b> do item 8.</p></div>
+  <div class="pf-box"><b>🧰 Você vai precisar</b><ul>
+    <li>só do navegador: os exemplos rodam aqui mesmo;</li>
+    <li>para rodar os testes: o Node.js instalado no computador;</li>
+    <li>para a oficina: o mapa das 8 etapas impresso e o calendário da escola.</li></ul></div>
+</div>
+
+<h3 id="e8-ideia">2. A ideia central: publicar e formar são hábitos</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>🧪 Testar antes</b><p>O comando <code>node FarmAtomico/testes/testar.mjs</code> faz uns <b>400 testes</b> em segundos: o banco de questões, se o gerador o recria igual, as páginas do Laboratório, as 7 paradas da Jornada, as moléculas, as 8 etapas deste caderno e os carimbos de versão. Uma falha basta para não publicar.</p></div>
+  <div class="pf-box"><b>📝 Registrar junto</b><p>Toda mudança atualiza o GDD do Farm (o documento de projeto, que só o administrador vê) e o histórico de versões, no mesmo envio. Assim, quem vier depois sabe o que mudou, quando e por quê.</p></div>
+  <div class="pf-box"><b>🌐 Conferir no ar</b><p>O código vai para o GitHub, e o site do GEPTEC acompanha. As senhas ficam no <code>segredos.php</code>, fora do GitHub, enviado à mão. Depois, o Diagnóstico do painel admin testa o servidor, e alguém abre o jogo num celular.</p></div>
+</div>
+<figure class="pf-fig">
+  <svg viewBox="0 0 760 250" role="img" aria-label="Os 7 passos de uma mudança: 1, mudar; 2, rodar os testes; 3, atualizar o GDD e o histórico; 4, trocar o carimbo de versão; 5, enviar ao GitHub; 6, o site do GEPTEC acompanha, com o segredos.php enviado à mão quando muda; 7, conferir no ar, com o Diagnóstico e um celular.">
+    <text x="20" y="24" font-size="14" font-weight="900" fill="#14213D">Os 7 passos de uma mudança</text>
+    <g font-size="11" font-weight="800">
+      <g stroke-width="2">
+        <rect x="15" y="60" width="95" height="56" rx="10" fill="#e8f4ff" stroke="#0984e3"/><rect x="122" y="60" width="95" height="56" rx="10" fill="#fff6dd" stroke="#e0a800"/>
+        <rect x="229" y="60" width="95" height="56" rx="10" fill="#e8f4ff" stroke="#0984e3"/><rect x="336" y="60" width="95" height="56" rx="10" fill="#e8f4ff" stroke="#0984e3"/>
+        <rect x="443" y="60" width="95" height="56" rx="10" fill="#e8f4ff" stroke="#0984e3"/><rect x="550" y="60" width="95" height="56" rx="10" fill="#e8f4ff" stroke="#0984e3"/>
+        <rect x="657" y="60" width="95" height="56" rx="10" fill="#eafaf3" stroke="#00b894"/></g>
+      <g fill="#14213D" text-anchor="middle">
+        <text x="62" y="84">1. Mudar</text><text x="62" y="101" fill="#3d4a55" font-weight="700">o código</text>
+        <text x="169" y="84">2. Testar</text><text x="169" y="101" fill="#3d4a55" font-weight="700">testar.mjs</text>
+        <text x="276" y="84">3. GDD</text><text x="276" y="101" fill="#3d4a55" font-weight="700">e histórico</text>
+        <text x="383" y="84">4. Carimbo</text><text x="383" y="101" fill="#3d4a55" font-weight="700">?v= novo</text>
+        <text x="490" y="84">5. Enviar</text><text x="490" y="101" fill="#3d4a55" font-weight="700">GitHub</text>
+        <text x="597" y="84">6. No ar</text><text x="597" y="101" fill="#3d4a55" font-weight="700">site GEPTEC</text>
+        <text x="704" y="84">7. Conferir</text><text x="704" y="101" fill="#3d4a55" font-weight="700">Diagnóstico</text></g>
+      <g class="sobe">
+        <path d="M169 116 Q169 165 120 165 L62 165 L62 122" stroke="#c0392b" stroke-width="2" fill="none" stroke-dasharray="5 4"/><path d="M57 128 L62 120 L67 128" fill="#c0392b"/>
+        <text x="190" y="160" fill="#c0392b">falhou? volte ao passo 1</text>
+        <text x="597" y="140" text-anchor="middle" fill="#3d4a55">🔑 segredos.php</text><text x="597" y="156" text-anchor="middle" fill="#3d4a55">enviado à mão</text>
+        <text x="704" y="140" text-anchor="middle" fill="#3d4a55">📱 e um celular</text><text x="704" y="156" text-anchor="middle" fill="#3d4a55">a 390 px</text>
+        <text x="380" y="215" text-anchor="middle" fill="#14213D">Os passos 2, 3 e 4 vão juntos no mesmo envio (passo 5).</text>
+      </g>
+    </g>
+  </svg>
+  <figcaption>Figura 1. O teste do passo 2 é o portão: se uma conferência falha, a mudança volta para o passo 1.</figcaption>
+</figure>
+<div class="pf-fala">Diga à turma: "Um jogo educacional não termina quando fica pronto". Ele precisa ser cuidado: corrigido quando um professor acha um erro, testado a cada mudança e documentado para quem vier depois.</div>
+
+<h3 id="e8-mao">3. Mão na massa</h3>
+<p>Em cada passo: <b>leia</b> o código, toque em <b>▶ Rodar</b>, <b>mude algo</b> e rode de novo. O código é o de <code>testes/testar.mjs</code> e <code>js/app.js</code>.</p>
+
+<div class="pf-passo">
+  <h4><span>1</span>Os testes automáticos</h4>
+  <p>O teste lê cada questão do banco e confere regras simples: o eixo existe, a alternativa correta existe, há explicação e há um "porquê" para cada alternativa errada. O exemplo aplica essas regras a três questões; duas têm problemas de propósito.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: três conferências do testes/testar.mjs, feitas aqui ---
+document.body.style.cssText = "margin:0;padding:6px 8px;font:600 12px/1.35 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+const EIXOS = ["atomismo", "dalton", "thomson", "rutherford", "bohr"];
+const QUESTOES = [
+  { id: "q01", eixo: "dalton", alternativas: ["A", "B", "C", "D"], correta: 1, explicacao: "Dalton: esfera maciça.", porque: ["x", null, "y", "z"] },
+  { id: "q02", eixo: "bohr",   alternativas: ["A", "B", "C", "D"], correta: 3, explicacao: "Níveis de energia.",   porque: ["x", "", "y", null] },   // falta um porquê
+  { id: "q03", eixo: "bhor",   alternativas: ["A", "B", "C"],      correta: 4, explicacao: "",                      porque: ["x", "y", null] }      // quatro problemas
+];
+// === as regras de FarmAtomico/testes/testar.mjs ===
+let ok = 0; const falhas = [];
+const teste = (nome, cond) =&gt; cond ? ok++ : falhas.push(nome);
+for (const q of QUESTOES) {
+  const n = q.alternativas.length;
+  teste(`${q.id}: eixo válido`, EIXOS.includes(q.eixo));
+  teste(`${q.id}: a correta existe`, q.correta &gt;= 0 &amp;&amp; q.correta &lt; n);
+  teste(`${q.id}: tem explicação`, !!q.explicacao.trim());
+  teste(`${q.id}: explica cada alternativa errada`, q.porque.length === n &amp;&amp; q.porque.every((p, i) =&gt; i === q.correta || !!String(p || "").trim()));
+}
+document.body.innerHTML = falhas.map(f =&gt; `✗ ${f}`).join("&lt;br&gt;") +
+  `&lt;br&gt;&lt;b&gt;${falhas.length ? "✗" : "✓"} ${ok} conferências passaram${falhas.length ? `, ${falhas.length} falharam` : ""}.&lt;/b&gt;` +
+  `&lt;br&gt;🔎 Com uma falha, o teste termina com erro: não publique.`;
+</pre></div>
+  <p><b>👀 O que observar:</b> a q01 passa. A q02 falha numa regra: falta o "porquê" de uma alternativa errada. A q03 falha em quatro: eixo escrito errado ("bhor"), correta que não existe, explicação vazia e, por isso, o "porquê" também não fecha. Corrija a q03 e rode de novo até tudo passar. O teste de verdade faz isso com as 40 questões, e muito mais.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Por que um teste para "explica cada alternativa errada"?</li>
+      <li>Por que testar se o gerador recria o banco igual?</li>
+      <li>O teste do Laboratório confere se cada mídia existe nas questões. Por quê?</li>
+      <li>O teste passou. Dá para publicar sem abrir o jogo?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Porque é a regra do banco auditado (Etapa 2): o estudante que erra precisa saber por quê. (2) Para garantir que ninguém mexeu no banco à mão, fora do gerador; senão, a próxima geração apagaria a mudança. (3) Porque as imagens do Laboratório vêm das questões: um nome errado faz a imagem sumir da página sem nenhum aviso. (4) Não: o teste confere os dados, não a tela; o passo 7 continua.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>2</span>O carimbo de versão</h4>
+  <p>O celular guarda os arquivos do jogo para abrir mais rápido. Todo arquivo é pedido com um carimbo, como <code>arena.js?v=20261225c</code>. Se o arquivo muda e o carimbo não, o celular continua com o que guardou. Mude <code>TROCOU_O_CARIMBO</code>.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: por que todo arquivo tem um carimbo de versão (?v=) ---
+document.body.style.cssText = "margin:0;padding:6px 8px;font:600 12px/1.35 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+const TROCOU_O_CARIMBO = false;   // a arena.js mudou; o carimbo V do app.js foi trocado?
+// o que o celular do estudante guardou da última visita (cache)
+const CACHE = { "js/app.js?v=20261225b": "versão antiga", "js/arena.js?v=20261225b": "versão antiga" };
+// === em js/app.js: const V = "..."; e todo módulo é pedido como "./arena.js?v=" + V ===
+const V = TROCOU_O_CARIMBO ? "20261225c" : "20261225b";
+const pedidos = [`js/app.js?v=${V}`, `js/arena.js?v=${V}`];
+document.body.innerHTML = `&lt;b&gt;Carimbo: ${V}&lt;/b&gt;&lt;br&gt;` + pedidos.map(p =&gt; p in CACHE
+    ? `📦 ${p}: usa o que guardou (&lt;b&gt;${CACHE[p]}&lt;/b&gt;)`
+    : `⬇️ ${p}: baixa do servidor (&lt;b&gt;versão nova&lt;/b&gt;)`).join("&lt;br&gt;") +
+  (TROCOU_O_CARIMBO ? "&lt;br&gt;✅ A correção chega a todos." : "&lt;br&gt;⚠️ A correção está no servidor, mas o celular não sabe: continua com a antiga.");
+</pre></div>
+  <p><b>👀 O que observar:</b> sem trocar o carimbo, o celular usa as versões antigas, mesmo com a correção já no servidor. Ponha <code>true</code>: o carimbo novo é um nome que o celular nunca viu, e ele baixa tudo de novo. Foi assim na correção do modo Cooperativo (Etapa 6): o carimbo do Farm passou de <code>20261225b</code> para <code>20261225c</code>.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Por que não desligar o cache e baixar tudo sempre?</li>
+      <li>O que acontece se o app.js tiver um carimbo e o index.html chamar outro?</li>
+      <li>Por que o carimbo é a data?</li>
+      <li>Mudar só o servidor (um arquivo PHP) pede carimbo novo?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Porque muitos estudantes usam dados móveis: baixar tudo a cada visita gasta internet e deixa o jogo lento. (2) O celular pode misturar arquivo novo com antigo; o teste automático confere isso. (3) Porque é fácil de ler e sempre cresce: 20261225c é depois de 20261225b. (4) Não: o servidor não fica guardado no celular. Foi o caso das planilhas da Etapa 7.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>3</span>Um curso com este caderno</h4>
+  <p>Cada etapa deste caderno tem uns 45 minutos de estudo e uma oficina de 2 horas. O exemplo calcula a carga horária de um curso com as etapas que você escolher, mais uma aula aplicada com uma turma e o relato.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: a carga horária de um curso com o caderno do Farm Atômico ---
+document.body.style.cssText = "margin:0;padding:6px 8px;font:600 12px/1.35 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+const ETAPAS = [
+  "1 O motor do Farm", "2 O banco auditado", "3 O Laboratório da Aura", "4 A Jornada 3D",
+  "5 RA, RV e Moléculas 3D", "6 A Arena ao vivo", "7 Turmas, adaptações e painel", "8 Publicar e formar"
+];
+const ESCOLHIDAS = [1, 3, 4, 6, 7];   // as etapas do seu curso (de 1 a 8)
+const ESTUDO_MIN = 45, OFICINA_H = 2; // cada etapa: uns 45 min de estudo e uma oficina de 2 horas
+const APLICACAO_H = 4;                // uma aula aplicada com a turma, e o relato
+
+const estudo = ESCOLHIDAS.length * ESTUDO_MIN / 60, oficinas = ESCOLHIDAS.length * OFICINA_H;
+const total = estudo + oficinas + APLICACAO_H;
+const f = n =&gt; n.toLocaleString("pt-BR", { maximumFractionDigits: 2 });
+document.body.innerHTML = `&lt;b&gt;Curso com ${ESCOLHIDAS.length} etapas&lt;/b&gt;&lt;br&gt;` +
+  ESCOLHIDAS.map(n =&gt; `📘 ${ETAPAS[n - 1]}`).join("&lt;br&gt;") +
+  `&lt;br&gt;⏱️ estudo: ${f(estudo)} h · oficinas: ${oficinas} h · aplicação: ${APLICACAO_H} h&lt;br&gt;&lt;b&gt;Total: ${f(total)} horas&lt;/b&gt;` +
+  `&lt;br&gt;🔎 Com as 8 etapas: ${f(8 * ESTUDO_MIN / 60 + 8 * OFICINA_H + APLICACAO_H)} horas.`;
+</pre></div>
+  <p><b>👀 O que observar:</b> com 5 etapas, o curso tem umas 18 horas; com as 8, 26 horas. Para professores que vão usar o Farm em sala, sem mexer no código, as etapas 1, 3, 4, 6 e 7 bastam. Para quem vai cuidar do jogo, a 2 e a 8 entram. A 5 serve aos dois grupos, se a escola tiver celulares.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Monte um curso de 12 horas. Quais etapas entram?</li>
+      <li>Por que incluir uma aula aplicada com uma turma?</li>
+      <li>Qual etapa escolher para uma escola sem internet boa?</li>
+      <li>Como certificar o curso?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Por exemplo, 1, 3 e 6: 2,25 h de estudo, 6 h de oficinas e 4 h de aplicação, umas 12 horas. (2) Porque é aplicando que o professor descobre o que precisa ajustar; o relato vira material de discussão. (3) As oficinas das Etapas 1 e 4 funcionam com papel; o Laboratório e a Jornada carregam uma vez e seguem leves. (4) Pela instituição que oferece o curso, com a frequência nas oficinas e o relato da aula aplicada.</p>
+  </details>
+</div>
+<div class="pf-ideia"><b>💡 O Diagnóstico do servidor.</b> No painel do administrador, o Diagnóstico testa as APIs de todos os projetos do GEPTEC. Para o Farm, ele cria e apaga uma turma de teste, confere a Arena, lê o banco dos professores e confere que uma entrega fora das turmas é recusada. Rode depois de cada publicação que mexe no servidor.</div>
+
+<h3 id="e8-plataforma">4. Onde isso está no Farm Atômico</h3>
+<table class="pf-tab"><thead><tr><th>No código</th><th>Papel (comparação)</th><th>O que você viu aqui que está lá</th></tr></thead><tbody>
+  <tr><td><code>testes/testar.mjs</code></td><td>A vistoria</td><td>Os testes do banco, do Laboratório, da Jornada, das moléculas, do caderno e dos carimbos (Passo 1).</td></tr>
+  <tr><td><code>scripts/gerar-banco.mjs</code></td><td>A fábrica do banco</td><td>Recria <code>dados/questoes.json</code> a partir do jogo original e das correções (Etapa 2).</td></tr>
+  <tr><td><code>const V</code>, em <code>js/app.js</code>, e <code>index.html</code></td><td>O carimbo</td><td>O número de versão de todos os módulos (Passo 2).</td></tr>
+  <tr><td><code>api/_gdd_jogos.mjs</code></td><td>O diário de bordo</td><td>O GDD do Farm e o histórico de versões.</td></tr>
+  <tr><td><code>admin/diagnostico.html</code></td><td>O teste do servidor</td><td>Os passos do Farm no Diagnóstico.</td></tr>
+  <tr><td><code>editar.html</code> e <code>professor/</code></td><td>Este caderno</td><td>As 8 etapas, na aba 🎓 Professor (Passo 3).</td></tr>
+</tbody></table>
+<p>Para comparar com o seu: <a href="index.html" target="_blank" rel="noopener">Farm Atômico ↗</a> · <a href="index.html#/sobre" target="_blank" rel="noopener">Sobre o jogo ↗</a></p>
+
+<h3 id="e8-erros">5. Deu errado? Os tropeços mais comuns</h3>
+<table class="pf-tab"><thead><tr><th>O que aparece</th><th>Causa provável</th><th>Como resolver</th></tr></thead><tbody>
+  <tr><td>O teste termina com "✗ … falharam"</td><td>Algum dado quebrou uma regra.</td><td>Leia cada linha com ✗, corrija e rode de novo. Não publique antes.</td></tr>
+  <tr><td>"gerador: recria igual" falhou</td><td>Alguém mudou <code>dados/questoes.json</code> à mão.</td><td>Leve a mudança para o gerador (<code>banco-spec.mjs</code>) e gere de novo.</td></tr>
+  <tr><td>A mudança está no GitHub, mas o celular mostra a antiga</td><td>O carimbo não foi trocado, ou o site ainda não atualizou.</td><td>Troque o carimbo; espere uns minutos e recarregue.</td></tr>
+  <tr><td>Depois de publicar, o jogo pede login e não entra</td><td>O <code>segredos.php</code> do servidor está desatualizado.</td><td>Envie o <code>segredos.php</code> à mão para o servidor.</td></tr>
+  <tr><td>Um passo do Diagnóstico falha</td><td>Uma API mudou ou o banco de dados não tem uma tabela.</td><td>Leia a mensagem do passo; ela diz qual ação falhou.</td></tr>
+  <tr><td>Na oficina, a internet cai</td><td>Rede da escola sobrecarregada.</td><td>Use as partes com papel das oficinas e retome o jogo depois.</td></tr>
+</tbody></table>
+
+<h3 id="e8-teste">6. Teste rápido</h3>
+<div class="pf-quiz"><p class="pf-q">1. O teste automático falhou em uma conferência. O que fazer?</p>
+  <ol class="pf-ops"><li>Publicar e corrigir depois.</li><li data-certa>Corrigir e rodar de novo até tudo passar.</li><li>Apagar o teste.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>Uma falha basta para não publicar.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">2. Para que serve o carimbo de versão (?v=)?</p>
+  <ol class="pf-ops"><li>Para contar acessos.</li><li data-certa>Para o celular baixar de novo o arquivo que mudou.</li><li>Para proteger o gabarito.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>Carimbo novo é um nome que o celular nunca viu.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">3. Onde ficam as senhas do servidor?</p>
+  <ol class="pf-ops"><li>No GitHub, junto com o código.</li><li data-certa>No segredos.php, fora do GitHub, enviado à mão.</li><li>No navegador do administrador.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>O repositório é público; as senhas nunca entram nele.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">4. Quantas horas tem um curso com as 8 etapas e uma aula aplicada de 4 horas?</p>
+  <ol class="pf-ops"><li>16 horas.</li><li data-certa>26 horas: 6 de estudo, 16 de oficinas e 4 de aplicação.</li><li>45 horas.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>8 × 45 minutos são 6 horas; 8 oficinas de 2 horas são 16.</p></details></div>
+
+<h3 id="e8-check">7. Eu consigo…</h3>
+<p>Marque o que você já domina. Fica salvo neste aparelho e aparece na barrinha do mapa.</p>
+<ul class="pf-check" data-id="farm-e8">
+  <li>Dizer os 7 passos de uma mudança até os estudantes.</li>
+  <li>Rodar os testes automáticos e ler o resultado.</li>
+  <li>Explicar o que acontece sem trocar o carimbo de versão.</li>
+  <li>Explicar por que o segredos.php não vai para o GitHub.</li>
+  <li>Rodar o Diagnóstico depois de uma publicação.</li>
+  <li>Montar um curso com as etapas deste caderno.</li>
+  <li>Conduzir com uma turma a oficina "Do caderno à escola" (item 8).</li>
+</ul>
+
+<h3 id="e8-formacao">8. Leve para a sua formação</h3>
+<p><b>Oficina "Do caderno à escola"</b>, a última do curso, para professores da educação básica e licenciandos. Não exige saber programar.</p>
+<table class="pf-tab"><thead><tr><th>Tempo</th><th>Momento</th><th>O que os cursistas fazem</th></tr></thead><tbody>
+  <tr><td>0–20 min</td><td>Rever</td><td>Cada um marca, no mapa das 8 etapas, o que já usou com uma turma e o que falta.</td></tr>
+  <tr><td>20–50 min</td><td>Achar um erro</td><td>Em duplas, procuram no Farm uma questão ou um texto que pode melhorar e escrevem a sugestão, com a fonte.</td></tr>
+  <tr><td>50–80 min</td><td>A sequência</td><td>Montam uma sequência de 4 aulas sobre modelos atômicos usando Jornada, Laboratório, Farm e Arena.</td></tr>
+  <tr><td>80–105 min</td><td>Apresentar</td><td>Cada grupo apresenta a sequência; os colegas perguntam: como ela atende quem precisa de mais tempo?</td></tr>
+  <tr><td>105–120 min</td><td>Compromisso</td><td>Cada um marca a data da aula aplicada e o que vai registrar para o relato.</td></tr>
+</tbody></table>
+<div class="pf-2">
+  <div class="pf-box"><b>🧭 Mediação</b><ul>
+    <li>Mostre que as correções deste caderno vieram de leituras atentas, como a do Momento 2.</li>
+    <li>Pergunte o que a sequência faz sem o jogo, se a internet falhar.</li>
+    <li>Ligue cada aula da sequência a um gráfico do painel (Etapa 7).</li></ul></div>
+  <div class="pf-box"><b>♿ Inclusão</b><ul>
+    <li>Peça que cada sequência diga onde entram as adaptações.</li>
+    <li>Lembre o botão ♿ e o 🔊 Descrever das cenas 3D.</li>
+    <li>Garanta uma alternativa com papel para quem não tem celular.</li></ul></div>
+</div>
+<div class="pf-box"><b>📊 Como avaliar</b><p>Peça o relato da aula aplicada: o que foi planejado, o que aconteceu, o que o painel mostrou e o que mudaria. Bom critério: o relato traz dados do painel, e a mudança proposta sai deles?</p></div>
+<div class="pf-alerta"><b>Sugestões de erro vão para a coordenação.</b> Quem encontra um erro numa questão ou num texto do Farm deve enviá-lo à coordenação do GEPTEC, com a fonte. A correção passa pelo gerador e pelos testes, e entra no histórico do GDD.</div>
+
+<h3 id="e8-glossario">9. Glossário</h3>
+<dl class="pf-glos">
+  <dt>Teste automático</dt><dd>Um programa que confere regras do jogo e dos dados e avisa o que falhou.</dd>
+  <dt>Gerador do banco</dt><dd>O programa que monta o banco de questões a partir do jogo original e das correções.</dd>
+  <dt>Carimbo de versão (?v=)</dt><dd>O número no fim do endereço de um arquivo, que obriga o celular a baixar a versão nova.</dd>
+  <dt>Cache</dt><dd>A cópia dos arquivos que o navegador guarda para abrir mais rápido.</dd>
+  <dt>GDD</dt><dd>O documento de projeto do jogo, com o histórico de versões; só o administrador vê.</dd>
+  <dt>GitHub</dt><dd>Onde o código fica guardado; o site do GEPTEC acompanha o que é enviado para lá.</dd>
+  <dt>segredos.php</dt><dd>O arquivo com as senhas do servidor, que nunca vai para o GitHub.</dd>
+  <dt>Diagnóstico</dt><dd>A página do painel admin que testa as APIs de todos os projetos.</dd>
+  <dt>Aula aplicada</dt><dd>A aula com uma turma real, que fecha o curso, com relato.</dd>
+</dl>
+<p style="color:var(--pf-mut);font-weight:700;margin-top:14px">Fim do caderno do Farm Atômico. Volte ao <b>mapa das 8 etapas</b> para rever o que falta marcar em "Eu consigo…".</p>
