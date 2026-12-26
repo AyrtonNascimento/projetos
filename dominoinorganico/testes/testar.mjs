@@ -1,0 +1,183 @@
+/* Dominó Inorgânico · testes automáticos (rode antes de publicar):
+     node dominoinorganico/testes/testar.mjs
+   Confere as 28 peças, as classificações, os encaixes válidos e proibidos, partidas simuladas,
+   fechamentos, empates, os dois critérios de pontos e os carimbos ?v= das páginas. */
+import { readFileSync, readdirSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { dirname, join } from "node:path";
+
+const AQUI = dirname(fileURLToPath(import.meta.url)), RAIZ = join(AQUI, "..");
+const ler = (arq) => readFileSync(join(RAIZ, arq), "utf8");
+const V = (ler("js/app.js").match(/motor\.js\?v=(\w+)/) || [])[1];
+const D = await import(`../js/dados.js?v=${V}`);
+const M = await import(`../js/motor.js?v=${V}`);
+
+let n = 0, falhas = [];
+const ok = (cond, nome) => { n++; if (!cond) falhas.push(nome); };
+const igual = (a, b, nome) => ok(JSON.stringify(a) === JSON.stringify(b), `${nome}: esperado ${JSON.stringify(b)}, veio ${JSON.stringify(a)}`);
+
+/* ---------- 1. as 28 peças (tabela da spec / apêndices A, B e C) ---------- */
+const TABELA = [[1, "acido", "KOH"], [2, "base", "FeI3"], [3, "sal", "FeO"], [4, "oxido", "HF"], [5, "acido", "NaCl"], [6, "base", "MgO"], [7, "sal", "HCl"],
+  [8, "oxido", "NaOH"], [9, "acido", "CaO"], [10, "base", "HI"], [11, "sal", "Ba(OH)2"], [12, "oxido", "KCl"], [13, "acido", "HCN"], [14, "base", "Be(OH)2"],
+  [15, "sal", "CaCO3"], [16, "oxido", "SO3"], [17, "acido", "Al(OH)3"], [18, "base", "Na2CO3"], [19, "sal", "ZnO"], [20, "oxido", "H2SO4"], [21, "acido", "NaNO3"],
+  [22, "base", "Na2O"], [23, "sal", "H3PO4"], [24, "oxido", "NH4OH"], [25, "acido", "CO2"], [26, "base", "HNO3"], [27, "sal", "Pb(OH)4"], [28, "oxido", "MgSO4"]];
+igual(D.PECAS.length, 28, "28 peças");
+for (const [id, rotulo, formula] of TABELA) {
+  const p = D.PECAS.find(x => x.id === id);
+  ok(p && p.rotulo === rotulo && p.formula === formula, `peça ${id} = ${rotulo} | ${formula}`);
+}
+igual(new Set(D.PECAS.map(p => p.formula)).size, 28, "cada fórmula aparece numa peça só");
+
+/* ---------- 2. classificação (Arrhenius, Ensino Médio) ---------- */
+const CLASSE = { acido: ["HF", "HCl", "HI", "HCN", "H2SO4", "H3PO4", "HNO3"], base: ["KOH", "NaOH", "Ba(OH)2", "Be(OH)2", "Al(OH)3", "NH4OH", "Pb(OH)4"],
+  sal: ["FeI3", "NaCl", "KCl", "CaCO3", "Na2CO3", "NaNO3", "MgSO4"], oxido: ["FeO", "MgO", "CaO", "SO3", "ZnO", "Na2O", "CO2"] };
+for (const [f, lista] of Object.entries(CLASSE)) for (const fo of lista) igual(D.COMPOSTOS[fo] && D.COMPOSTOS[fo].funcao, f, `${fo} é ${f}`);
+igual(Object.keys(D.COMPOSTOS).length, 28, "28 compostos na biblioteca");
+for (const f of D.ORDEM_FUNCOES) {
+  igual(D.PECAS.filter(p => p.rotulo === f).length, 7, `7 rótulos "${f}"`);
+  igual(D.PECAS.filter(p => M.funcaoDe(p.formula) === f).length, 7, `7 fórmulas de ${f}`);
+  ok(D.FUNCOES[f].simbolo && D.FUNCOES[f].padrao && D.FUNCOES[f].nome, `${f} tem nome, símbolo e padrão (não só cor)`);
+}
+for (const [fo, c] of Object.entries(D.COMPOSTOS)) ok(c.nome && c.porque && c.cotidiano, `${fo} tem nome, porquê e cotidiano`);
+ok(D.AUDITORIA.some(a => /Na₂CO₃|Na2CO3/.test(JSON.stringify(a)) && /18/.test(JSON.stringify(a))), "auditoria registra a peça 18 (NaCO₃ → Na₂CO₃)");
+
+/* ---------- 3. elementos, fórmulas e pontos ---------- */
+const Z = { H: 1, Be: 4, C: 6, N: 7, O: 8, F: 9, Na: 11, Mg: 12, Al: 13, P: 15, S: 16, Cl: 17, K: 19, Ca: 20, Fe: 26, Zn: 30, I: 53, Ba: 56, Pb: 82 };
+for (const [el, z] of Object.entries(Z)) igual(D.ELEMENTOS[el] && D.ELEMENTOS[el].z, z, `Z do ${el}`);
+for (const fo of Object.keys(D.COMPOSTOS)) ok(Object.keys(M.atomos(fo)).every(el => D.ELEMENTOS[el]), `elementos de ${fo} cadastrados`);
+igual(M.atomos("Ba(OH)2"), { Ba: 1, O: 2, H: 2 }, "átomos de Ba(OH)₂");
+igual(M.atomos("NH4OH"), { N: 1, H: 5, O: 1 }, "átomos de NH₄OH");
+igual(M.atomos("Pb(OH)4"), { Pb: 1, O: 4, H: 4 }, "átomos de Pb(OH)₄");
+igual(M.pontosFormula("Ba(OH)2", "distintos"), 65, "Ba(OH)₂ distintos = 56+8+1");
+igual(M.pontosFormula("Ba(OH)2", "atomos"), 74, "Ba(OH)₂ átomos = 56+16+2");
+igual(M.pontosFormula("H2SO4", "distintos"), 25, "H₂SO₄ distintos");
+igual(M.pontosFormula("H2SO4", "atomos"), 50, "H₂SO₄ átomos");
+igual(M.pontosFormula("H3PO4", "distintos"), 24, "H₃PO₄ distintos");
+igual(M.pontosFormula("Al(OH)3", "distintos"), 22, "Al(OH)₃ distintos");
+igual(M.bonita("Na2CO3"), "Na₂CO₃", "índices em subscrito");
+ok(Math.abs(M.massaMolar("H2SO4") - 98.07) < 0.05, "massa molar do H₂SO₄ ≈ 98,07");
+
+/* ---------- 4. encaixes ---------- */
+const rodadaCom = (maos, vez = 0, cfg = {}) => ({ cfg: { ...M.CONFIG_PADRAO, jogadores: maos.length, ...cfg }, maos, dorme: [], mesa: [], vez, inicio: vez, passes: 0, jogadas: [], fim: null });
+{ // Figura 02 do capítulo: [CO₂|Ácido]—[HNO₃|Base]—[Pb(OH)₄|Sal]
+  const r = rodadaCom([[25, 26, 27, 1], [2, 3, 4, 5]]);
+  ok(M.jogar(r, 0, 25, "dir").ok, "abre com CO₂ | Ácido");
+  r.vez = 0; ok(M.jogar(r, 0, 26, "dir").ok, "Ácido recebe HNO₃");
+  r.vez = 0; ok(M.jogar(r, 0, 27, "dir").ok, "Base recebe Pb(OH)₄");
+  igual(r.mesa.map(m => m.lados.map(l => l.valor)), [["CO2", "acido"], ["HNO3", "base"], ["Pb(OH)4", "sal"]], "a corrente da Figura 02");
+  igual([M.pontaEsq(r).tipo, M.pontaDir(r).tipo], ["formula", "funcao"], "pontas: fórmula à esquerda, função à direita");
+  r.vez = 0; const antes = JSON.stringify(r), e = M.jogar(r, 0, 1, "dir");
+  ok(!e.ok && /KOH/.test(e.explicacao) && /base/.test(e.explicacao), "Sal recusa KOH e explica que é base");
+  igual(JSON.stringify(r), antes, "encaixe recusado não muda nada");
+  const e2 = M.jogar(r, 0, 1, "esq");
+  ok(!e2.ok && /CO₂/.test(e2.explicacao) && /óxido/.test(e2.explicacao), "ponta CO₂ recusa o lado Ácido e explica que CO₂ é óxido");
+  igual(M.jogar(r, 1, 4, "esq").ok, false, "fora da vez não joga");
+}
+{ // ponta de fórmula recebe a peça cujo rótulo é a função dela
+  const r = rodadaCom([[25, 4, 16], [2]]);
+  M.jogar(r, 0, 25, "dir"); r.vez = 0;
+  ok(M.jogar(r, 0, 4, "esq").ok, "CO₂ (óxido) recebe o lado Óxido da peça 4");
+  igual(r.mesa[0].lados.map(l => l.valor), ["HF", "oxido"], "a peça 4 entra virada: HF fica na nova ponta");
+}
+// todas as combinações peça × ponta
+for (const p of D.PECAS) for (const f of D.ORDEM_FUNCOES) {
+  igual(!!M.ladoQueEncaixa(p, { tipo: "funcao", valor: f }), M.funcaoDe(p.formula) === f, `peça ${p.id} na ponta ${f}`);
+}
+for (const p of D.PECAS) for (const q of D.PECAS) {
+  igual(!!M.ladoQueEncaixa(p, { tipo: "formula", valor: q.formula }), p.rotulo === M.funcaoDe(q.formula), `peça ${p.id} na ponta ${q.formula}`);
+}
+
+/* ---------- 5. passe, batida, fechamentos e empates ---------- */
+{
+  const r = rodadaCom([[25, 26], [1, 2]]);   // depois de CO₂|Ácido, o jogador 1 tem KOH e FeI₃: nada encaixa
+  M.jogar(r, 0, 25, "dir");
+  ok(M.passar(r, 1).ok, "passa quando nada encaixa");
+  ok(M.jogar(r, 0, 26, "dir").ok && r.fim && r.fim.como === "bateu" && r.fim.quem === 0, "bate com a última peça");
+  igual(M.resultado(r).vencedor, 0, "quem bate vence");
+  igual(M.resultado(r).levou, M.pontosMao([1, 2], "distintos"), "quem bate leva os pontos da mão dos outros");
+}
+// resultados montados à mão: empates e fechamento forçado
+const parIgual = (() => { for (const a of D.PECAS) for (const b of D.PECAS) if (a.id < b.id && M.pontosMao([a.id]) === M.pontosMao([b.id])) return [a.id, b.id]; })();
+ok(parIgual, "há duas peças com os mesmos pontos (para testar empate)");
+const fim = (maos, f, cfg = {}) => M.resultado({ ...rodadaCom(maos, 0, cfg), fim: f });
+igual(fim([[parIgual[0]], [parIgual[1]]], { como: "fechou", quem: 0, forcado: false }).vencedor, null, "empate no natural: ninguém vence (padrão)");
+igual(fim([[parIgual[0]], [parIgual[1], 2]], { como: "fechou", quem: 0, forcado: false }, { empate: "menos_pecas" }).vencedor !== undefined, true, "opção menos peças roda");
+{
+  const leve = D.PECAS.reduce((a, b) => (M.pontosMao([b.id]) < M.pontosMao([a.id]) ? b : a)).id;
+  const pesada = D.PECAS.reduce((a, b) => (M.pontosMao([b.id]) > M.pontosMao([a.id]) ? b : a)).id;
+  igual(fim([[leve], [pesada]], { como: "fechou", quem: 0, forcado: true }).vencedor, 0, "forçado: quem fechou com menos pontos vence");
+  igual(fim([[pesada], [leve]], { como: "fechou", quem: 0, forcado: true }).vencedor, 1, "forçado: quem fechou com mais pontos perde");
+  igual(fim([[parIgual[0]], [parIgual[1]]], { como: "fechou", quem: 0, forcado: true }).vencedor, 1, "forçado: empatar também perde");
+  igual(fim([[leve], [pesada]], { como: "fechou", quem: 0, forcado: false }, { criterio: "atomos" }).pontos, [M.pontosMao([leve], "atomos"), M.pontosMao([pesada], "atomos")], "critério átomos no fim da rodada");
+}
+
+/* ---------- 6. pedra, papel e tesoura ---------- */
+igual(M.pptRodada({ 0: "pedra", 1: "tesoura" }), [0], "pedra vence tesoura");
+igual(M.pptRodada({ 0: "papel", 1: "tesoura", 2: "papel" }), [1], "tesoura vence papel");
+igual(M.pptRodada({ 0: "pedra", 1: "papel", 2: "tesoura" }), [0, 1, 2], "os três: empate, todos seguem");
+
+/* ---------- 7. partidas simuladas com o computador ---------- */
+let rodadas = 0, invalidas = 0, quebras = 0, partidas = 0;
+const tipos = { bateu: 0, natural: 0, forcado: 0 };
+for (let s = 1; s <= 300; s++) {
+  const rng = M.rngSemente(s), jog = 2 + (s % 3), nivel = ["facil", "medio", "dificil"][s % 3];
+  const cfg = { jogadores: jog, meta: 3, criterio: s % 2 ? "distintos" : "atomos", empate: s % 4 ? "ninguem" : "menos_pecas" };
+  const p = M.novaPartida(cfg);
+  let guarda = 0;
+  while (p.vencedor === null && guarda++ < 40) {
+    const r = M.novaRodada(cfg, rng, p.proximo);
+    let passos = 0;
+    while (!r.fim && passos++ < 200) {
+      const m = M.escolherJogada(r, r.vez, nivel, rng);
+      if (m) {
+        const antes = M.clonar(r), quem = r.vez;
+        if (!M.jogar(r, quem, m.id, m.lado).ok) invalidas++;
+        else if (r.fim && r.fim.como === "fechou") { // confere à parte se o fechamento foi forçado: havia outra jogada que deixava o jogo aberto?
+          const abre = M.jogadasValidas(antes, quem).filter(o => !(o.id === m.id && o.lado === m.lado)).some(o => {
+            const t = M.clonar(antes); M.jogar(t, quem, o.id, o.lado); return !t.fim || t.fim.como === "bateu";
+          });
+          if (abre !== r.fim.forcado) quebras++;
+          if (M.resultado(r).pontos.some((v, j) => v !== M.pontosMao(r.maos[j], cfg.criterio))) quebras++;
+          if (!r.fim.forcado) { const res = M.resultado(r), min = Math.min(...res.pontos); if (res.vencedor !== null && res.pontos[res.vencedor] !== min) quebras++; }
+        }
+      }
+      else if (!M.passar(r, r.vez).ok) invalidas++;
+      if (!r.fim && r.passes >= jog) { quebras++; break; }  // todos passaram sem a rodada fechar: não pode acontecer
+    }
+    for (let k = 1; k < r.mesa.length; k++) {
+      const a = r.mesa[k - 1].lados[1], b = r.mesa[k].lados[0];
+      const certo = a.tipo !== b.tipo && (a.tipo === "funcao" ? M.funcaoDe(b.valor) === a.valor : M.funcaoDe(a.valor) === b.valor);
+      if (!certo) quebras++;
+    }
+    const total = r.mesa.length + r.maos.reduce((t, x) => t + x.length, 0) + r.dorme.length;
+    if (total !== 28) quebras++;
+    if (r.fim) { tipos[r.fim.como === "bateu" ? "bateu" : r.fim.forcado ? "forcado" : "natural"]++; M.registrarRodada(p, r); rodadas++; }
+  }
+  if (p.vencedor !== null) { partidas++; ok(p.placar[p.vencedor] === 3, `partida ${s}: campeão chega à meta`); }
+}
+igual(invalidas, 0, "o computador nunca tenta jogada inválida");
+igual(quebras, 0, "cadeias válidas, 28 peças sempre contadas e rodadas sempre terminam");
+ok(partidas >= 290, `partidas simuladas terminam (${partidas}/300)`);
+ok(tipos.bateu && tipos.natural && tipos.forcado, `aparecem os três finais (${JSON.stringify(tipos)})`);
+{ // depois de uma rodada sem vencedor, começa o próximo jogador
+  const p = M.novaPartida({ jogadores: 3 }), r = { ...rodadaCom([[parIgual[0]], [parIgual[1]], [D.PECAS.find(x => M.pontosMao([x.id]) > M.pontosMao([parIgual[0]])).id]], 1), fim: { como: "fechou", quem: 1, forcado: false } };
+  r.inicio = 1; const res = M.registrarRodada(p, r);
+  igual([res.vencedor, p.proximo], [null, 2], "rodada empatada: sai o próximo");
+}
+
+/* ---------- 8. questões do capítulo ---------- */
+igual(D.QUESTOES_CAPITULO.length, 5, "5 questões do capítulo");
+igual(D.QUESTOES_CAPITULO.map(q => q.correta), [2, 3, 2, 2, 0], "gabarito do capítulo (C, D, C, C, A)");
+for (const q of D.QUESTOES_CAPITULO) ok(q.fonte && q.alternativas.length === 5 && q.comentario, `questão ${q.fonte} completa`);
+
+/* ---------- 9. carimbos ?v= e páginas ---------- */
+const js = readdirSync(join(RAIZ, "js")).map(f => ler("js/" + f)).join("\n"), html = ler("index.html");
+const carimbos = new Set([...js.matchAll(/\.js\?v=(\w+)/g), ...html.matchAll(/(?:app\.js|domino\.css)\?v=(\w+)/g)].map(m => m[1]));
+igual([...carimbos], [V], "o mesmo ?v= em todos os módulos e na página");
+ok(/auth\.js\?v=19/.test(html) && /auth\.js\?v=19/.test(ler("editar.html")), "páginas novas usam auth.js?v=19");
+ok(["acessos.html", "contato.html"].every(f => /projeto-paginas\.js\?v=10/.test(ler(f))), "acessos e contato usam projeto-paginas.js?v=10");
+ok(/linhas: \[\[1, "Tecnologias Educacionais e Jogos"\], \[4, /.test(html), "faixa mostra as Linhas 1 e 4");
+ok(/10\.31692\/978-85-85074-05-0\.51-59/.test(html), "rodapé com o DOI do capítulo");
+
+console.log(falhas.length ? `❌ ${falhas.length} de ${n} testes falharam:\n - ` + falhas.join("\n - ") : `✅ ${n} testes passaram (${rodadas} rodadas simuladas: ${JSON.stringify(tipos)}).`);
+process.exit(falhas.length ? 1 : 0);

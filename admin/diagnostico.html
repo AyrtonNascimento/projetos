@@ -219,6 +219,10 @@ const PROJ = [
   { id: "pauling", nome: "Linus Pauling, Dados e Roleta", sub: "progresso salvo dos jogos", fn: async (P) => {
     for (const j of ["roleta", "dadospauling", "probabilidade"]) await P(`Progresso de "${j}" (leitura)`, () => chamar("progresso", "", null, "jogo=" + j), "ok", (r) => r.dados ? "tem progresso salvo" : "sem progresso (normal)");
   } },
+  { id: "domino", nome: "Dominó Inorgânico", sub: "progresso salvo e textos do projeto", fn: async (P) => {
+    await P(`Progresso de "domino" (leitura)`, () => chamar("progresso", "", null, "jogo=domino"), "ok", (r) => r.dados ? "tem progresso salvo" : "sem progresso (normal)");
+    await P("Textos do projeto (leitura)", () => chamar("projeto-conteudo", "", null, "p=domino"));
+  } },
 ];
 /* o ?p= que o chip do administrador manda (nome do GDD) → conjunto de testes */
 const APELIDO = { roleta: "pauling", dadospauling: "pauling", probabilidade: "pauling" };

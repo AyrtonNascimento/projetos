@@ -8,7 +8,7 @@
  */
 if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === '_valida.php') { http_response_code(404); exit; }
 
-const VALIDA_VERSAO = 7;
+const VALIDA_VERSAO = 8;
 const V_ETAPAS = ['0', '1', '2', '3', '4a', '4b', '5'];
 const V_ETAPAS_EXTERNAS = ['2', '3', '4a', '4b'];          // só abrem com parecer do CEP
 const V_PUBLICOS = ['membro' => 'M', 'juiz' => 'J', 'professor' => 'P', 'estudante' => 'E', 'pesquisador' => 'R'];
@@ -33,6 +33,7 @@ const V_PRODUTOS = [
     ['auraorganica', 'Aura Orgânica', 'auraorganica', 'B', 'Jogo digital', '1,4', 'Duelo de Funções Oxigenadas, em grupo ou individual.', '🧪'],
     ['geomol', 'GeoMol Quest', 'geometriamolecular', 'B', 'Realidade aumentada e virtual', '1,2,4', 'Geometria Molecular em 3D, RA e RV.', '🕶️'],
     ['dadospauling', 'Dados Pauling', 'dadospauling', 'B', 'Jogo digital', '1,4', 'Distribuição Eletrônica com dados.', '🎲'],
+    ['domino', 'Dominó Inorgânico', 'dominoinorganico', 'B', 'Jogo digital', '1,4', 'Funções inorgânicas (ácidos, bases, sais e óxidos) com as 28 peças do dominó do Capítulo 04.', '🧩'],
     ['farm', 'Farm Atômico', 'FarmAtomico', 'B', 'Plataforma educacional', '1,4', 'O Caminho da Aura.', '⚛️'],
     ['nucleo', 'NÚCLEO LAB', 'NucleoLab', 'B', 'Simulador', '1,3,4', 'Laboratório Virtual de Física e Química Nuclear.', '☢️'],
     ['probabilidade', 'Roleta da Probabilidade', 'roleta', 'B', 'Jogo digital', '1,4', 'Probabilidade e genética com roleta.', '🎰'],
@@ -116,6 +117,20 @@ const V_FICHAS = [
         'acessibilidade' => 'Prática guiada com dicas. Relatório em texto (copiar, imprimir, .txt). Botão de acessibilidade do portal.',
         'link' => 'https://institutoidv.org/geptec/dadospauling/',
         'expectativas' => ['aplicar o Diagrama de Linus Pauling na ordem correta das setas', 'relacionar níveis, camadas e subníveis', 'somar os elétrons distribuídos e identificar o elemento'],
+    ],
+    'domino' => [
+        'descricao' => 'Versão digital do Dominó Inorgânico (Capítulo 04 de Elaboração de Jogos Didáticos no Ensino de Química: Desafios e Perspectivas, de Ayrton Matheus da Silva Nascimento e Kilma da Silva Lima Viana). Cada uma das 28 peças traz o nome de uma função inorgânica numa ponta e uma fórmula na outra; só encaixa a fórmula que pertence à função da ponta. Partidas contra o computador, em treino com dicas ou na mesa compartilhada da sala, com pontos químicos pela soma dos números atômicos.',
+        'area' => 'Química',
+        'conteudos' => 'Funções inorgânicas pela abordagem de Arrhenius: ácidos, bases, sais e óxidos; fórmulas e nomenclatura; elementos e números atômicos (Z); composição química.',
+        'objetivos' => "Classificar fórmulas de ácidos, bases, sais e óxidos.\nRelacionar a fórmula ao nome e ao uso do composto no cotidiano.\nLer os elementos de uma fórmula e somar os números atômicos.\nPlanejar jogadas e aprender com o erro por meio da explicação de cada encaixe.",
+        'publico' => 'Ensino médio, técnico e superior',
+        'nivel' => 'Ensino médio (1º ano), técnico e superior',
+        'tempo' => 'Partidas de 3 a 6 pontos; uma aula de 50 min',
+        'jogadores' => '2 a 4 jogadores (contra o computador ou na mesa compartilhada)',
+        'recursos' => 'Celular, tablet ou computador com internet.',
+        'acessibilidade' => 'Funções com cor, símbolo, padrão e texto. Jogo por toque, arrastar ou teclado. Leitura da mesa em voz. Tema escuro. Botão de acessibilidade do portal.',
+        'link' => 'https://institutoidv.org/geptec/dominoinorganico/',
+        'expectativas' => ['classificar ácidos, bases, sais e óxidos pela fórmula', 'reconhecer os elementos e os números atômicos de uma fórmula', 'explicar por que um encaixe é válido ou não'],
     ],
     'farm' => [
         'descricao' => 'O Farm Atômico transforma o estudo dos modelos atômicos num caminho de perguntas com 3 vidas, 3 pulos e 1 ajuda dos universitários. Em volta dele: Desafio Diário, Revisão por eixo, Simulados, Arena ao vivo, Laboratório da Aura, Jornada 3D de Demócrito ao modelo quântico, Moléculas 3D, Fórum e painel do professor.',

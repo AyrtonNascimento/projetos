@@ -118,7 +118,7 @@ window.GEPTEC = {
     ["evento-site", "Site do evento", "Eventos"], ["evento-inscricao", "Inscrição", "Eventos"], ["evento-agenda", "Adicionar à agenda", "Eventos"],
     ["noticia-ler", "Ler notícia completa", "Notícias"], ["noticia-link", "Saiba mais (link externo)", "Notícias"],
     ["jogar-roleta", "Jogar – Roleta Pauling", "Jogos"], ["jogar-labquim", "Jogar – LABQUIM", "Jogos"], ["jogar-auraorganica", "Jogar – Aura Orgânica", "Jogos"],
-    ["jogar-geomol", "Jogar – GeoMol Quest", "Jogos"], ["jogar-dadospauling", "Jogar – Dados Pauling", "Jogos"], ["jogar-farm", "Jogar – Farm Atômico", "Jogos"],
+    ["jogar-geomol", "Jogar – GeoMol Quest", "Jogos"], ["jogar-dadospauling", "Jogar – Dados Pauling", "Jogos"], ["jogar-domino", "Jogar – Dominó Inorgânico", "Jogos"], ["jogar-farm", "Jogar – Farm Atômico", "Jogos"],
     ["jogar-nucleo", "Jogar – NÚCLEO LAB", "Jogos"], ["jogar-organica", "Jogar – OrganiLab 3D", "Jogos"], ["jogar-separalab", "Jogar – SeparaLab 360°", "Jogos"], ["compartilhar-jogo", "Compartilhar cada jogo", "Jogos"],
     ["citar-copiar", "Copiar citação", "Final da página"], ["chamada-formulario", "Ir para o formulário →", "Final da página"],
     ["rodape-contato", "Contato (rodapé)", "Final da página"], ["rodape-admin", "Área do administrador (rodapé)", "Final da página"]

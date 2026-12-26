@@ -20,10 +20,10 @@ const SCRIPT = document.currentScript;
 const BASE = new URL("./", SCRIPT ? SCRIPT.src : location.href);
 // GDD do jogo em que a pessoa está (o link do chip abre o GDD certo; fora de um jogo, o geral)
 const GDD_DO_JOGO = { diagramadelinuspauling: "roleta", vidrariasequipamentos: "labquim", auraorganica: "auraorganica", geometriamolecular: "geomol",
-  dadospauling: "dadospauling", FarmAtomico: "farm", NucleoLab: "nucleo", roleta: "probabilidade", organica: "organica", separalab: "separalab" };
+  dadospauling: "dadospauling", FarmAtomico: "farm", NucleoLab: "nucleo", roleta: "probabilidade", organica: "organica", separalab: "separalab", dominoinorganico: "domino" };
 // painel de edição de cada projeto (botão ✏️ Editar no chip do administrador)
 const EDITAR_DO_JOGO = { labquim: "vidrariasequipamentos/editar.html", geomol: "geometriamolecular/editar.html", farm: "FarmAtomico/editar.html",
-  nucleo: "NucleoLab/editar.html", auraorganica: "auraorganica/editar.html", dadospauling: "dadospauling/editar.html", roleta: "diagramadelinuspauling/editar.html", probabilidade: "roleta/editar.html", organica: "organica/editar.html", separalab: "separalab/editar.html" };
+  nucleo: "NucleoLab/editar.html", auraorganica: "auraorganica/editar.html", dadospauling: "dadospauling/editar.html", roleta: "diagramadelinuspauling/editar.html", probabilidade: "roleta/editar.html", organica: "organica/editar.html", separalab: "separalab/editar.html", domino: "dominoinorganico/editar.html" };
 const gddAqui = () => { const partes = location.pathname.split("/").filter(Boolean), pasta = (location.pathname.endsWith("/") ? partes.slice(-1) : partes.slice(-2, -1))[0] || ""; return GDD_DO_JOGO[pasta] || "geral"; };
 const API = nome => new URL("api/" + nome, BASE).href;
 /* o link "Acessos" (estatísticas do projeto) aparece só para o administrador */

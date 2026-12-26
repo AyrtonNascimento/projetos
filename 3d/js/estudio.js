@@ -9,7 +9,7 @@ import { paraExportar } from "../../vidrariasequipamentos/js/base3d.js?v=2026122
 import { qrSvg } from "../../vidrariasequipamentos/js/marcador.js?v=20261220a";
 import { criarObjeto, posicionar, lerMolecula, lerGlb, buscarCena, montarCena, molecula, substancia } from "./cena.js?v=20261220a";
 import { Palco, AMBIENTE, PISOS, baixar, carimbo } from "./palco.js?v=20261220a";
-import { PROJETOS, SUBSTANCIAS, FORMAS, MATERIAIS, COM_LIQUIDO, SO_COR, COM_VISOR } from "./dados.js?v=4";
+import { PROJETOS, SUBSTANCIAS, FORMAS, MATERIAIS, COM_LIQUIDO, SO_COR, COM_VISOR } from "./dados.js?v=5";
 
 const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));

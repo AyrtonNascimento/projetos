@@ -78,7 +78,7 @@ foreach (array_slice((array)($ind['itens'] ?? []), 0, 30) as $it) {
     if (is_array($it) && count($it) >= 2 && ($r = texto($it[0], 80)) !== '') $itens[] = [$r, max(0, min(100000, (int)$it[1]))];
 }
 
-const JOGOS_IDS = ['roleta', 'labquim', 'auraorganica', 'geomol', 'dadospauling', 'farm', 'nucleo', 'organica', 'separalab'];
+const JOGOS_IDS = ['roleta', 'labquim', 'auraorganica', 'geomol', 'dadospauling', 'farm', 'nucleo', 'organica', 'separalab', 'domino'];
 $jg = is_array($d['jogos'] ?? null) ? $d['jogos'] : [];
 $jogos = [];
 foreach (JOGOS_IDS as $id) $jogos[$id] = !array_key_exists($id, $jg) || (bool)$jg[$id];

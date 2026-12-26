@@ -8,7 +8,7 @@
  * substitui a original inteira. Fica em site_conteudo, chave "proj-<projeto>". As páginas escapam tudo ao exibir.
  */
 require __DIR__ . '/_base.php';
-const PROJETOS = ['labquim', 'geomol', 'roleta', 'dadospauling', 'auraorganica', 'farm', 'nucleo', 'probabilidade', 'organica', 'separalab'];
+const PROJETOS = ['labquim', 'geomol', 'roleta', 'dadospauling', 'auraorganica', 'farm', 'nucleo', 'probabilidade', 'organica', 'separalab', 'domino'];
 
 $p = (string)($_GET['p'] ?? '');
 if (!in_array($p, PROJETOS, true)) erro(404, 'Projeto desconhecido.');

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dominó Inorgânico · GEPTEC</title>
+<meta name="description" content="Dominó Inorgânico Digital: encaixe nomes de funções inorgânicas (ácido, base, sal, óxido) às fórmulas certas. Baseado no Capítulo 04 de Nascimento e Viana.">
+<meta name="theme-color" content="#0a2a4f">
+<link rel="icon" href="geptec-circulo.png">
+<link rel="stylesheet" href="css/domino.css?v=20261226a">
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<div class="topo-inst"><div id="gkBar"></div></div>
+
+<header class="topo">
+  <a class="marca" href="#/inicio" aria-label="Dominó Inorgânico: início">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="12" width="40" height="24" rx="5" fill="#fffdf7" stroke="#86efac" stroke-width="2.5"/><path d="M24 12v24" stroke="#0a2a4f" stroke-width="2.5"/><circle cx="24" cy="24" r="2.6" fill="#0a2a4f"/><text x="14" y="29" font-size="12" font-weight="900" text-anchor="middle" fill="#c62828">H⁺</text><text x="34.5" y="29" font-size="10" font-weight="900" text-anchor="middle" fill="#1d4ed8">OH</text></svg>
+    <span>Dominó <b>Inorgânico</b></span>
+  </a>
+  <a class="xp-chip" id="xpChip" href="#/desempenho" hidden></a>
+  <button type="button" class="bt mini" id="temaBt" aria-label="Alternar modo claro ou escuro">🌓</button>
+  <button type="button" class="menu-bt" id="menuBt" aria-expanded="false" aria-controls="abas">Menu</button>
+  <nav class="abas" id="abas" aria-label="Seções">
+    <a href="#/inicio" data-r="inicio">Início</a>
+    <a href="#/aprender" data-r="aprender">Aprender</a>
+    <a href="#/regras" data-r="regras">Como jogar</a>
+    <a href="#/jogar" data-r="jogar">🎲 Jogar</a>
+    <a href="#/biblioteca" data-r="biblioteca">Biblioteca</a>
+    <a href="#/questoes" data-r="questoes">Questões</a>
+    <a href="#/desempenho" data-r="desempenho">Meu desempenho</a>
+    <a href="#/sobre" data-r="sobre">Sobre</a>
+    <a href="validacao.html">Validação</a>
+    <a href="contato.html">Contato</a>
+    <a href="acessos.html">Acessos</a>
+  </nav>
+</header>
+
+<main id="conteudo" tabindex="-1"><p class="carregando">Embaralhando as peças…</p></main>
+<div id="anuncio" class="sr" aria-live="polite"></div>
+
+<footer class="rodape">
+  <p><b>Dominó Inorgânico</b> · produto original de Ayrton Matheus da Silva Nascimento e Kilma da Silva Lima Viana, Capítulo 04 de <i>Elaboração de Jogos Didáticos no Ensino de Química: Desafios e Perspectivas</i> (<a href="https://doi.org/10.31692/978-85-85074-05-0.51-59" target="_blank" rel="noopener">DOI 10.31692/978-85-85074-05-0.51-59</a>) · IIDV e PDVL · Versão digital: GEPTEC – IFAL Campus Batalha.</p>
+</footer>
+<noscript><p class="carregando">Este jogo precisa de JavaScript ativado.</p></noscript>
+
+<script src="../acessibilidade.js?v=2"></script>
+<script src="../contador.js?v=2" defer></script>
+<script src="../compartilhar.js?v=1" defer></script>
+<script src="../auth.js?v=19"></script>
+<script src="geptec-kit.js?v=1"></script>
+<script>
+GEPTEC.init({
+  jogo: "Dominó Inorgânico",
+  subtitulo: "Funções inorgânicas: ácidos, bases, sais e óxidos",
+  linhas: [[1, "Tecnologias Educacionais e Jogos"], [4, "Recursos Didáticos e Inovação Pedagógica"]],
+  cor: "#0a2a4f", corTexto: "#fff", corTitulo: "#0a2a4f", corSuave: "#e8f1fb",
+  fonte: "'Segoe UI',system-ui,sans-serif", fonteTitulo: "'Segoe UI',system-ui,sans-serif",
+  regras: {
+    titulo: "🧩 Regras do Dominó Inorgânico",
+    intro: "Cada peça tem o <b>nome de uma função inorgânica</b> numa ponta e uma <b>fórmula</b> na outra. Baseado no Capítulo 04 de Nascimento &amp; Viana.",
+    lembrar: "domino_regras_ok",
+    blocos: [
+      { t: "🔗 O encaixe", html: "<ul><li>Na ponta com nome de função (ex.: <b>Ácido</b>), encaixa uma fórmula dessa função (HNO₃).</li><li>Na ponta com fórmula (ex.: <b>CO₂</b>), encaixa o nome da função dela (Óxido).</li></ul>" },
+      { t: "🃏 Distribuição e vez", html: "<ul><li>De 2 a 4 jogadores, 6 peças cada. O resto fica no <b>dorme</b>, oculto até o fim da rodada.</li><li>Sem jogada possível, passe a vez.</li></ul>" },
+      { t: "🏁 Fim da rodada", html: "<ul><li>Quem fica sem peças <b>bate</b> e vence.</li><li>Se o jogo fecha, vence quem tem menos pontos (soma dos números atômicos) nas peças da mão. Quem fecha à força precisa ter menos pontos que todos.</li></ul>" },
+      { t: "🏆 Partida e acessibilidade", html: "<ul><li>Cada rodada vale 1 ponto; a meta é de 3 a 6.</li><li>Toque na peça e depois na ponta, arraste, ou use o teclado. Botão ♿: letra, contraste, leitura em voz alta.</li></ul>" }
+    ],
+    botao: "Vamos jogar! 🎲"
+  },
+  itens: [
+    "Reconheço um ácido pela fórmula (começa com H e libera H⁺ em água).",
+    "Reconheço uma base pela fórmula (metal ligado ao grupo OH).",
+    "Reconheço um sal pela fórmula (cátion de base e ânion de ácido).",
+    "Reconheço um óxido pela fórmula (binário com o oxigênio).",
+    "Sei calcular os pontos de uma peça somando os números atômicos.",
+    "O Dominó Inorgânico me ajudou a aprender as funções inorgânicas.",
+    "Joguei com atenção e respeitei os colegas e as regras."
+  ],
+  perguntaAprendi: "O que você aprendeu sobre as funções inorgânicas e o que quer revisar?",
+  stats: () => window.DOMINO_STATS ? window.DOMINO_STATS() : []
+});
+</script>
+<script type="module" src="js/app.js?v=20261226a"></script>
+</body>
+</html>

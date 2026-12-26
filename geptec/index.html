@@ -41,6 +41,7 @@
           <a href="../auraorganica/">Aura Orgânica</a>
           <a href="../geometriamolecular/">GeoMol Quest</a>
           <a href="../dadospauling/">Dados Pauling</a>
+          <a href="../dominoinorganico/">Dominó Inorgânico</a>
           <a href="../FarmAtomico/">Farm Atômico</a>
           <a href="../NucleoLab/">NÚCLEO LAB</a>
           <a href="../organica/">OrganiLab 3D</a>
@@ -215,6 +216,13 @@
         <p>Seis dados de seis faces sorteiam nível, subnível e elétrons: monte a distribuição eletrônica pelo diagrama de Linus Pauling e descubra o elemento. Em grupos com o professor ou sozinho, com questões do capítulo.</p>
         <div class="selos"><span class="selo" style="--c:var(--l1)"><i></i>Linha 1 – Tecnologias Educacionais e Jogos</span><span class="selo" style="--c:var(--l4)"><i></i>Linha 4 – Recursos Didáticos e Inovação Pedagógica</span></div>
         <a class="btn pri" href="../dadospauling/">Jogar →</a>
+      </article>
+      <article class="jogo" style="--c:var(--l1)">
+        <div class="ic" aria-hidden="true">🧩</div>
+        <h3>Dominó Inorgânico</h3>
+        <p>As 28 peças do Dominó Inorgânico do Capítulo 04: cada peça une o nome de uma função a uma fórmula, e só encaixa quem classifica certo ácidos, bases, sais e óxidos. Contra o computador, em treino com dicas ou na mesa compartilhada da sala, com pontos químicos pela soma dos números atômicos.</p>
+        <div class="selos"><span class="selo" style="--c:var(--l1)"><i></i>Linha 1 – Tecnologias Educacionais e Jogos</span><span class="selo" style="--c:var(--l4)"><i></i>Linha 4 – Recursos Didáticos e Inovação Pedagógica</span></div>
+        <a class="btn pri" href="../dominoinorganico/">Jogar →</a>
       </article>
       <article class="jogo" style="--c:var(--l1)">
         <div class="ic" aria-hidden="true">⚛️</div>
@@ -558,7 +566,7 @@ function desenharPubs() {
 $("#p-busca").addEventListener("input", desenharPubs);
 
 /* ---------- jogos: o painel do administrador escolhe quais aparecem ---------- */
-const PASTA_JOGO = { diagramadelinuspauling: "roleta", vidrariasequipamentos: "labquim", auraorganica: "auraorganica", geometriamolecular: "geomol", dadospauling: "dadospauling", farmatomico: "farm", nucleolab: "nucleo", organica: "organica", separalab: "separalab" };
+const PASTA_JOGO = { diagramadelinuspauling: "roleta", vidrariasequipamentos: "labquim", auraorganica: "auraorganica", geometriamolecular: "geomol", dadospauling: "dadospauling", farmatomico: "farm", nucleolab: "nucleo", organica: "organica", separalab: "separalab", dominoinorganico: "domino" };
 const idJogo = (href) => PASTA_JOGO[((String(href).match(/\.\.\/([^/]+)\//) || [])[1] || "").toLowerCase()];
 const visivel = (id) => !(G.jogos && G.jogos[id] === false);
 document.querySelectorAll(".submenu a").forEach((a) => { const id = idJogo(a.getAttribute("href")); if (id && !visivel(id)) a.hidden = true; });
@@ -733,7 +741,7 @@ $("#citacao").textContent = citacao;
 $("#bCitar").addEventListener("click", async () => { try { await navigator.clipboard.writeText($("#citacao").textContent); $("#bCitar").textContent = "Citação copiada ✓"; } catch (_) { $("#bCitar").textContent = "Selecione o texto acima e copie"; } });
 
 /* ---------- acessos (dados de ../contador.js) ---------- */
-const NOME_PAGINA = { farmatomico: "Farm Atômico", nucleolab: "NÚCLEO LAB", geometriamolecular: "GeoMol Quest", auraorganica: "Aura Orgânica", dadospauling: "Dados Pauling", diagramadelinuspauling: "Roleta Pauling", vidrariasequipamentos: "LABQUIM", organica: "OrganiLab 3D", separalab: "SeparaLab 360°" };
+const NOME_PAGINA = { farmatomico: "Farm Atômico", nucleolab: "NÚCLEO LAB", geometriamolecular: "GeoMol Quest", auraorganica: "Aura Orgânica", dadospauling: "Dados Pauling", diagramadelinuspauling: "Roleta Pauling", vidrariasequipamentos: "LABQUIM", organica: "OrganiLab 3D", separalab: "SeparaLab 360°", dominoinorganico: "Dominó Inorgânico" };
 const TEMA = window.GEPTEC_GRAF ? GEPTEC_GRAF.tema("coral") : null;
 const grAc = {};
 function desenharAcessos(d) {

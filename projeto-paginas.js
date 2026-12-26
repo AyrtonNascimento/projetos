@@ -18,6 +18,7 @@
     farmatomico: { p: "farm", nome: "Farm Atômico", sub: "O Caminho da Aura", emoji: "⚛️", cor: "#16a34a", cor2: "#0f4c81" },
     nucleolab: { p: "nucleo", nome: "NÚCLEO LAB", sub: "Laboratório Virtual de Física e Química Nuclear", emoji: "☢️", cor: "#7c3aed", cor2: "#0f766e" },
     auraorganica: { p: "auraorganica", nome: "Aura Orgânica", sub: "Duelo de Funções Oxigenadas", emoji: "🧪", cor: "#e09200", cor2: "#c2410c" },
+    dominoinorganico: { p: "domino", nome: "Dominó Inorgânico", sub: "Funções inorgânicas: ácidos, bases, sais e óxidos", emoji: "🧩", cor: "#0a2a4f", cor2: "#15803d" },
     dadospauling: { p: "dadospauling", nome: "Dados Pauling", sub: "Distribuição Eletrônica com dados", emoji: "🎲", cor: "#257de0", cor2: "#0891b2" },
     diagramadelinuspauling: { p: "roleta", nome: "Roleta Pauling", sub: "Diagrama de Linus Pauling", emoji: "🎡", cor: "#0ea5e9", cor2: "#4338ca" },
     roleta: { p: "probabilidade", nome: "Roleta da Probabilidade", sub: "Probabilidade e genética", emoji: "🎰", cor: "#e2557f", cor2: "#7c3aed" },

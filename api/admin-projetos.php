@@ -16,6 +16,7 @@ const PROJETOS = [
   'geomol'        => ['GeoMol Quest', ['GeoMol'], ['geomol']],
   'roleta'        => ['Roleta de Pauling', ['Roleta de Pauling'], ['pauling']],
   'dadospauling'  => ['Dados Pauling', ['Dados Pauling'], ['dadospauling']],
+  'domino'        => ['Dominó Inorgânico', ['Dominó Inorgânico'], ['dominoinorganico']],
   'probabilidade' => ['Roleta da Probabilidade', ['Roleta da Probabilidade'], ['roleta']],
   'auraorganica'  => ['Aura Orgânica', ['Aura Orgânica'], []],
   'farm'          => ['Farm Atômico', ['Farm Atômico'], []],
