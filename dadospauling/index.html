@@ -7,7 +7,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icone-192.png" />
+  <meta name="theme-color" content="#0F172A" />
+  <!-- Tailwind 3.4.17 guardado no projeto (antes vinha de cdn.tailwindcss.com): o visual não depende de outro site e funciona sem internet -->
+  <script src="lib/tailwindcss-3.4.17.js?v=1"></script>
   <script>
     tailwind.config = {
       theme: {
@@ -202,6 +206,8 @@
       <button type="button" onclick="hideStatusBanner()" class="text-xs font-bold underline opacity-80 hover:opacity-100 cursor-pointer">Fechar</button>
     </div>
   </div>
+
+  <p data-instalar class="no-print" hidden></p>
 
   <!-- Main Content Container -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
@@ -975,6 +981,7 @@
   <script src="../auth.js?v=20"></script>
 <script src="../3d/botao.js?v=1" data-p="dadospauling" defer></script>
   <script src="geptec-kit.js?v=20261216q"></script>
+  <script src="js/offline.js?v=20261226a" defer></script>
 
   <!-- ===================================================================== -->
   <!-- EMBEDDED APPLICATION JAVASCRIPT                                       -->

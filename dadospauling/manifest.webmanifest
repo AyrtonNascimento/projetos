@@ -1,0 +1,31 @@
+{
+  "name": "Dados Pauling · Distribuição Eletrônica · GEPTEC",
+  "short_name": "Dados Pauling",
+  "description": "Seis dados para montar a distribuição eletrônica pelo Diagrama de Linus Pauling e descobrir o elemento químico. Funciona sem internet depois da primeira visita.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#0F172A",
+  "icons": [
+    {
+      "src": "icone-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icone-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icone-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
