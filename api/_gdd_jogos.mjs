@@ -323,8 +323,9 @@ const DADOS = {
   lgpd: LGPD_COMUNS.concat(["O relatório da partida tem só os nomes dos grupos e dos líderes digitados pelo professor."]),
   testes: ["Regra de subnível inexistente conferida para todos os níveis.", "Layout testado em 390 px."],
   riscos: [["Tailwind por CDN sem internet", "A página fica sem estilo; proposta: gerar o CSS localmente."], ["Disputa sobre faces “Escolha”", "Regra clara: decide o líder."]],
-  historico: [["1.2", "16/12/2026", "Aba Validação dos Produtos Educacionais (GEPTEC Valida), só deste projeto: ficha técnica inicial tirada deste GDD, etapas 0 a 5, coletas com juízes, professores e estudantes (só com parecer do CEP), resultados, evidências, versões, relatórios e divulgação."]],
-  melhorias: ["Trocar o Tailwind por CDN por CSS local.", "Placar salvo por turma no servidor.", "Dados 3D imprimíveis (Linha 2)."],
+  historico: [["1.2", "16/12/2026", "Aba Validação dos Produtos Educacionais (GEPTEC Valida), só deste projeto: ficha técnica inicial tirada deste GDD, etapas 0 a 5, coletas com juízes, professores e estudantes (só com parecer do CEP), resultados, evidências, versões, relatórios e divulgação."],
+    ["1.3", "25/12/2026", "Aba 🎓 Professor no painel (<code>editar.html</code>): mapa das 8 etapas do caderno didático e a <b>Etapa 1 · Os seis dados: do sorteio ao termo</b> (<code>professor/etapa1.html</code>), com as faces de cada dado, a escolha do líder, a chance de jogar o Dado 02 de novo (19,4%) e a oficina \"Dados de papel\". No jogo, a mensagem do Dado 02 agora diferencia o subnível que não existe (1p, 2d, 3f) do que existe na teoria mas fica fora do diagrama (6f, 7d, 7f)."]],
+  melhorias: ["Aba 🎓 Professor: escrever as etapas 2 a 8, com o aval do coordenador.", "Trocar o Tailwind por CDN por CSS local.", "Placar salvo por turma no servidor.", "Dados 3D imprimíveis (Linha 2)."],
   refs: ["NASCIMENTO; VIANA. Capítulo 01 – Distribuição eletrônica (material de base do jogo).", "PERUZZO, F. M.; CANTO, E. L. <i>Química na abordagem do cotidiano</i>. São Paulo: Moderna, 2006.", "KISHIMOTO, T. M. <i>Jogo, brinquedo, brincadeira e a educação</i>. São Paulo: Cortez."].concat(REF_COMUNS)
 };
 

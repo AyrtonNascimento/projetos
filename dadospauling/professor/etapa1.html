@@ -1,0 +1,246 @@
+<!-- Dados Pauling · Caderno do Professor · Etapa 1. Aberto pela aba "🎓 Professor" do editar.html (professor-aba.js). -->
+<h2>🎲 Etapa 1 · Os seis dados: do sorteio ao termo</h2>
+<p style="font-weight:700;color:var(--pf-mut)">O Dados Pauling nasceu de um jogo de sala de aula com seis dados de papel, descrito no Capítulo 01 de Nascimento e Viana. A versão digital segue as mesmas faces: o <b>Dado 01</b> sorteia o nível (n), o <b>Dado 02</b> o subnível, e os <b>Dados 03 a 06</b> os elétrons. Juntos, eles formam um termo, como <b>3p⁴</b>. Esta etapa mostra como cada dado foi programado e por que algumas faces mandam o grupo decidir ou jogar de novo.</p>
+<nav class="pf-sum" aria-label="Partes desta etapa"></nav>
+
+<h3 id="e1-abertura">1. Para começar</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>🎯 Ao final você vai saber</b><ul>
+    <li>o que cada um dos <b>6 dados</b> sorteia;</li>
+    <li>por que a face <b>2|7</b> e as faces <b>Escolha</b> passam a decisão ao líder;</li>
+    <li>quando o grupo <b>joga o Dado 02 de novo</b>;</li>
+    <li>por que um dado de elétrons <b>nunca passa</b> da capacidade do subnível.</li></ul></div>
+  <div class="pf-box"><b>⏱️ Tempo</b><p>Uns <b>45 minutos</b> para estudar sozinho.</p><p>Na formação, use o roteiro de <b>2 horas</b> do item 8.</p></div>
+  <div class="pf-box"><b>🧰 Você vai precisar</b><ul>
+    <li>só do navegador: os exemplos rodam aqui mesmo;</li>
+    <li>o <a href="Cap%C3%ADtulo%2001%20-%20Dados%20Pauling.pdf" target="_blank" rel="noopener">Capítulo 01 ↗</a>, com os moldes dos dados;</li>
+    <li>para a oficina: papel-cartão, tesoura e cola.</li></ul></div>
+</div>
+
+<h3 id="e1-ideia">2. A ideia central: cada dado é uma regra da química</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>🎲 Dado 01 · o nível</b><p>Faces 1, <b>2|7</b>, 3, 4, 5 e 6. Os níveis 2 e 7 dividem uma face porque têm os mesmos subníveis no diagrama (s e p); o líder escolhe qual usar.</p></div>
+  <div class="pf-box"><b>🎨 Dado 02 · o subnível</b><p>Faces s, p, d, f e duas <b>Escolha</b>. Se sai um subnível que o nível não tem, como <b>1p</b> ou <b>3f</b>, o grupo joga o Dado 02 de novo.</p></div>
+  <div class="pf-box"><b>⚡ Dados 03 a 06 · os elétrons</b><p>Um dado por subnível: s até 2, p até 6, d até 10 e f até 14 elétrons. Nos dados d e f, algumas faces trazem uma faixa, como <b>4–5</b>, e o líder escolhe dentro dela.</p></div>
+</div>
+<figure class="pf-fig">
+  <svg viewBox="0 0 760 250" role="img" aria-label="Os seis dados do Dados Pauling. Dado 01, nível: 1, 2 ou 7, 3, 4, 5, 6. Dado 02, subnível: s, p, d, f, Escolha, Escolha. Dado 03, s: 1 ou 2. Dado 04, p: 1 a 6. Dado 05, d: 1, 2 a 3, 4 a 5, 6 a 7, 8 a 9, 10. Dado 06, f: faixas de 1 a 14 e Escolha. Juntos formam um termo como 3p⁴.">
+    <text x="20" y="24" font-size="14" font-weight="900" fill="#14213D">Seis dados, um termo</text>
+    <g font-size="11" font-weight="800" text-anchor="middle">
+      <g stroke-width="2.5">
+        <rect x="18" y="44" width="110" height="110" rx="16" fill="#fff" stroke="#14213D"/>
+        <rect x="142" y="44" width="110" height="110" rx="16" fill="#fff" stroke="#7c3aed"/>
+        <rect x="266" y="44" width="110" height="110" rx="16" fill="#eff6ff" stroke="#2563EB"/>
+        <rect x="390" y="44" width="110" height="110" rx="16" fill="#fef2f2" stroke="#DC2626"/>
+        <rect x="514" y="44" width="110" height="110" rx="16" fill="#f0fdf4" stroke="#16A34A"/>
+        <rect x="638" y="44" width="110" height="110" rx="16" fill="#fff7ed" stroke="#EA580C"/></g>
+      <g fill="#14213D">
+        <text x="73" y="66">Dado 01 · n</text><text x="73" y="92" font-size="13">1 · 2|7 · 3</text><text x="73" y="112" font-size="13">4 · 5 · 6</text><text x="73" y="140" fill="#3d4a55">nível</text>
+        <text x="197" y="66">Dado 02</text><text x="197" y="92" font-size="13">s · p · d · f</text><text x="197" y="112">Escolha ×2</text><text x="197" y="140" fill="#3d4a55">subnível</text>
+        <text x="321" y="66" fill="#2563EB">Dado 03 · s</text><text x="321" y="100" font-size="14">1 ou 2</text><text x="321" y="140" fill="#3d4a55">até 2 e⁻</text>
+        <text x="445" y="66" fill="#DC2626">Dado 04 · p</text><text x="445" y="100" font-size="14">1 a 6</text><text x="445" y="140" fill="#3d4a55">até 6 e⁻</text>
+        <text x="569" y="66" fill="#16A34A">Dado 05 · d</text><text x="569" y="92">1 · 2–3 · 4–5</text><text x="569" y="110">6–7 · 8–9 · 10</text><text x="569" y="140" fill="#3d4a55">até 10 e⁻</text>
+        <text x="693" y="66" fill="#EA580C">Dado 06 · f</text><text x="693" y="92">1–3 · 4–6 · 7–9</text><text x="693" y="110">10–12 · 13–14 · Esc.</text><text x="693" y="140" fill="#3d4a55">até 14 e⁻</text></g>
+      <g class="sobe">
+        <path d="M73 158 L73 182 L380 182" stroke="#14213D" stroke-width="2" fill="none"/><path d="M197 158 L197 182" stroke="#7c3aed" stroke-width="2"/>
+        <path d="M445 158 L445 182 L380 182" stroke="#DC2626" stroke-width="2" fill="none"/>
+        <rect x="320" y="192" width="120" height="40" rx="12" fill="#14213D"/><text x="380" y="218" font-size="17" fill="#fff">3p⁴</text>
+        <text x="560" y="210" fill="#3d4a55">n = 3 · subnível p · 4 elétrons</text>
+        <text x="160" y="210" fill="#c0392b">1p? 3f? → jogue o Dado 02 de novo</text>
+      </g>
+    </g>
+  </svg>
+  <figcaption>Figura 1. Só um dado de elétrons é lançado por rodada: o do subnível que saiu no Dado 02.</figcaption>
+</figure>
+<div class="pf-alerta"><b>"Não existe" ou "fora do diagrama"?</b> Num nível n, os subníveis vão de s até o de número n − 1: o nível 1 só tem s, o 2 tem s e p, o 3 tem s, p e d. Por isso <b>1p, 2d e 3f não existem</b>. Já <b>6f, 7d e 7f</b> existem na teoria, mas nenhum elemento conhecido chega a ocupá-los, e eles ficam fora do Diagrama de Pauling. No jogo, as duas situações levam à mesma regra: jogar o Dado 02 de novo. A mensagem do jogo agora diferencia os dois casos.</div>
+
+<h3 id="e1-mao">3. Mão na massa</h3>
+<p>Em cada passo: <b>leia</b> o código, toque em <b>▶ Rodar</b>, <b>mude algo</b> e rode de novo. O código é o de <code>dadospauling/index.html</code>, simplificado.</p>
+
+<div class="pf-passo">
+  <h4><span>1</span>Os Dados 01 e 02 formam o começo do termo</h4>
+  <p>O programa guarda as faces de cada dado numa lista e sorteia uma delas. A tabela <code>SUBNIVEIS</code> diz quais subníveis cada nível usa no diagrama; se o Dado 02 sai fora dela, o dado é lançado de novo.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: os Dados 01 e 02 formam o começo do termo (nível + subnível) ---
+document.body.style.cssText = "margin:0;padding:6px 8px;font:600 12px/1.35 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+const RODADAS = 6;   // quantas rodadas sortear
+// === como em dadospauling/index.html ===
+const SUBNIVEIS = { 1: ["s"], 2: ["s", "p"], 3: ["s", "p", "d"], 4: ["s", "p", "d", "f"],
+                    5: ["s", "p", "d", "f"], 6: ["s", "p", "d"], 7: ["s", "p"] };
+const DADO01 = [1, "2/7", 3, 4, 5, 6];                       // a face "2/7": o líder escolhe
+const DADO02 = ["s", "p", "d", "f", "escolha", "escolha"];   // "escolha": o líder escolhe
+const sorteia = faces =&gt; faces[Math.floor(Math.random() * faces.length)];
+const linhas = [];
+for (let r = 1; r &lt;= RODADAS; r++) {
+  let n = sorteia(DADO01), nota = "";
+  if (n === "2/7") { n = Math.random() &lt; 0.5 ? 2 : 7; nota = " (face 2|7: o líder escolheu)"; }
+  let sub = sorteia(DADO02), tentativas = 1;
+  while (sub !== "escolha" &amp;&amp; !SUBNIVEIS[n].includes(sub)) {   // não existe no nível: joga de novo
+    nota += ` · ${n}${sub} não existe`; sub = sorteia(DADO02); tentativas++;
+  }
+  if (sub === "escolha") { sub = sorteia(SUBNIVEIS[n]); nota += " · Escolha"; }
+  linhas.push(`🎲 Rodada ${r}: &lt;b&gt;${n}${sub}&lt;/b&gt;${nota}${tentativas &gt; 1 ? ` (${tentativas} lances do Dado 02)` : ""}`);
+}
+document.body.innerHTML = linhas.join("&lt;br&gt;") + "&lt;br&gt;🔎 Agora o dado de elétrons do subnível completa o termo.";
+</pre></div>
+  <p><b>👀 O que observar:</b> cada vez que você roda, saem rodadas novas. Às vezes aparece "1p não existe" ou "3f não existe" e o Dado 02 é lançado mais de uma vez. Na face <b>Escolha</b>, o programa sorteia por conta própria; no jogo, quem escolhe é o líder do grupo.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Mude <code>RODADAS</code> para 20. Qual nível mais manda jogar de novo?</li>
+      <li>Tire o <code>"d"</code> do nível 3 em <code>SUBNIVEIS</code>. O que muda?</li>
+      <li>Por que as faces 2 e 7 podem dividir o mesmo lado do dado?</li>
+      <li>Por que o Dado 02 tem duas faces Escolha, e não uma?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) O nível 1: só o s existe, então p, d e f mandam jogar de novo. (2) O 3d passa a "não existir", e um erro de química entra no jogo; por isso essa tabela é conferida com o capítulo. (3) Porque os dois usam só s e p no diagrama: para o Dado 02, tanto faz. (4) Para que o grupo decida com mais frequência e discuta qual subnível o nível tem.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>2</span>Com que frequência se joga de novo?</h4>
+  <p>Em vez de sortear, o exemplo conta as faces: para cada face do Dado 01, quantas das 6 faces do Dado 02 caem fora do nível. É a conta que o professor faz para saber se a regra vai atrapalhar o ritmo da aula.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: com que frequência o Dado 02 manda "jogar de novo"? ---
+document.body.style.cssText = "margin:0;padding:6px 8px;font:600 12px/1.35 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+// === como em dadospauling/index.html ===
+const SUBNIVEIS = { 1: ["s"], 2: ["s", "p"], 3: ["s", "p", "d"], 4: ["s", "p", "d", "f"],
+                    5: ["s", "p", "d", "f"], 6: ["s", "p", "d"], 7: ["s", "p"] };
+const DADO01 = [1, "2/7", 3, 4, 5, 6];
+const DADO02 = ["s", "p", "d", "f", "escolha", "escolha"];
+const pct = x =&gt; (100 * x).toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + "%";
+let soma = 0;
+const linhas = DADO01.map(face =&gt; {
+  const n = face === "2/7" ? 2 : face;          // 2 e 7 têm os mesmos subníveis (s, p)
+  const naoExiste = DADO02.filter(f =&gt; f !== "escolha" &amp;&amp; !SUBNIVEIS[n].includes(f));
+  const chance = naoExiste.length / DADO02.length;
+  soma += chance / DADO01.length;
+  return `Face ${face === "2/7" ? "2|7" : face}: ${pct(chance)}` + (naoExiste.length ? ` (${naoExiste.map(s =&gt; n + s).join(", ")} fora do nível)` : " (nunca)");
+});
+document.body.innerHTML = "&lt;b&gt;Chance de jogar o Dado 02 de novo&lt;/b&gt;&lt;br&gt;" + linhas.join("&lt;br&gt;") +
+  `&lt;br&gt;&lt;b&gt;Em média: ${pct(soma)} das rodadas&lt;/b&gt;, quase 1 em cada 5.`;
+</pre></div>
+  <p><b>👀 O que observar:</b> com o nível 1, metade dos lances do Dado 02 manda jogar de novo. Nos níveis 4 e 5, nunca. Em média, isso acontece em <b>19,4%</b> das rodadas, quase 1 em cada 5. As faces Escolha nunca mandam jogar de novo: o líder sempre escolhe um subnível que existe.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Troque uma face <code>"escolha"</code> do Dado 02 por <code>"f"</code>. A média sobe ou desce?</li>
+      <li>Por que 19,4% é a soma das chances dividida por 6?</li>
+      <li>Por que o nível 6 tem chance de 16,7%, e não 33,3%?</li>
+      <li>Essa regra é ruim para o jogo?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Sobe: mais uma face pode cair fora do nível. (2) Porque cada face do Dado 01 sai com a mesma chance, 1 em 6. (3) Porque, no diagrama, o nível 6 usa s, p e d; só o f fica de fora. (4) Não: errar o subnível é a hora de discutir por que ele não existe, e a regra transforma isso em aprendizado.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>3</span>Os Dados 03 a 06 nunca passam da capacidade</h4>
+  <p>Cada dado de elétrons foi desenhado para o seu subnível: nenhum dá mais elétrons do que cabem nele. O exemplo confere isso face por face e conta quantas faces podem <b>encher</b> o subnível.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: os Dados 03 a 06 nunca passam da capacidade do subnível ---
+document.body.style.cssText = "margin:0;padding:6px 8px;font:600 12px/1.35 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+// === como em dadospauling/index.html: cada face dá um valor ou uma faixa (o líder escolhe dentro dela) ===
+const CAPACIDADE = { s: 2, p: 6, d: 10, f: 14 };
+const DADOS = {
+  s: { nome: "Dado 03", faces: [[1], [2], [1], [2], [1], [2]] },
+  p: { nome: "Dado 04", faces: [[1], [2], [3], [4], [5], [6]] },
+  d: { nome: "Dado 05", faces: [[1], [2, 3], [4, 5], [6, 7], [8, 9], [10]] },
+  f: { nome: "Dado 06", faces: [[1, 2, 3], [4, 5, 6], [7, 8, 9], [10, 11, 12], [13, 14],
+                                [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]] }   // a última é "Esc."
+};
+const pct = x =&gt; Math.round(100 * x) + "%";
+const linhas = Object.entries(DADOS).map(([sub, d]) =&gt; {
+  const todos = d.faces.flat(), max = Math.max(...todos);
+  const ok = max &lt;= CAPACIDADE[sub] &amp;&amp; Math.min(...todos) &gt;= 1;
+  const cheio = d.faces.filter(f =&gt; f.includes(CAPACIDADE[sub])).length / d.faces.length;
+  return `${ok ? "✓" : "✗"} ${d.nome} (${sub}): de ${Math.min(...todos)} a ${max} e⁻, cabem ${CAPACIDADE[sub]} · pode encher o ${sub} em ${pct(cheio)} dos lances`;
+});
+document.body.innerHTML = linhas.join("&lt;br&gt;") + "&lt;br&gt;🔎 Um p⁶ no fim do termo fecha um gás nobre: 2p⁶ dá o neônio; 3p⁶, o argônio.";
+</pre></div>
+  <p><b>👀 O que observar:</b> os quatro dados passam na conferência (✓). O dado s enche o subnível em metade dos lances; o f, em um terço, porque a face 13–14 e a face Esc. deixam o líder escolher 14. Troque o <code>[10]</code> do Dado 05 por <code>[11]</code> e rode: a conferência acusa o erro (✗).</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Por que os Dados 05 e 06 usam faixas, e não números soltos?</li>
+      <li>Por que o Dado 03 repete 1 e 2 três vezes?</li>
+      <li>Qual termo sai com 2p⁶? E com 3p⁶?</li>
+      <li>Para que serve conferir os dados com um programa?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Porque um dado tem só 6 faces, e o d vai até 10 elétrons e o f até 14. (2) Para manter as 6 faces de um dado comum com só dois valores possíveis. (3) 2p⁶ fecha 10 elétrons, o neônio (Ne); 3p⁶ fecha 18, o argônio (Ar). (4) Para pegar um erro de digitação antes que ele chegue à turma; a Etapa 8 trata dos testes automáticos.</p>
+  </details>
+</div>
+<div class="pf-ideia"><b>💡 Um lance por vez.</b> O jogo não deixa pular etapas: o Dado 02 só é lançado depois do Dado 01, e só o dado de elétrons do subnível sorteado responde. Se o grupo tenta o dado errado, aparece um aviso dizendo qual dado lançar. Isso reproduz a ordem do jogo de papel.</div>
+
+<h3 id="e1-plataforma">4. Onde isso está no Dados Pauling</h3>
+<table class="pf-tab"><thead><tr><th>No código</th><th>Papel (comparação)</th><th>O que você viu aqui que está lá</th></tr></thead><tbody>
+  <tr><td><code>SHELL_INFO</code></td><td>A ficha de cada nível</td><td>A camada (K a Q), o máximo de elétrons e os subníveis de cada nível (Passos 1 e 2).</td></tr>
+  <tr><td><code>SUBLEVEL_META</code></td><td>As cores e os dados</td><td>s azul, p vermelho, d verde, f laranja e a capacidade de cada um (Passo 3).</td></tr>
+  <tr><td><code>rollDie1()</code> e <code>applyDie1()</code></td><td>O Dado 01</td><td>As faces e a escolha na face 2|7 (Passo 1).</td></tr>
+  <tr><td><code>rollDie2()</code> e <code>selectSublevelChoice()</code></td><td>O Dado 02</td><td>O subnível, a face Escolha e o "jogue de novo" (Passos 1 e 2).</td></tr>
+  <tr><td><code>rollElectronDie()</code> e <code>pickMultiElectron()</code></td><td>Os Dados 03 a 06</td><td>As faces de elétrons e a escolha dentro da faixa (Passo 3).</td></tr>
+</tbody></table>
+<p>Para comparar com o seu: <a href="index.html" target="_blank" rel="noopener">Dados Pauling ↗</a> · <a href="Cap%C3%ADtulo%2001%20-%20Dados%20Pauling.pdf" target="_blank" rel="noopener">Capítulo 01 ↗</a></p>
+
+<h3 id="e1-erros">5. Deu errado? Os tropeços mais comuns</h3>
+<table class="pf-tab"><thead><tr><th>O que aparece</th><th>Causa provável</th><th>Como resolver</th></tr></thead><tbody>
+  <tr><td>"Role primeiro o Dado 01"</td><td>O grupo tentou o Dado 02 antes do nível.</td><td>Lance o Dado 01; o jogo segue a ordem do jogo de papel.</td></tr>
+  <tr><td>O dado de elétrons não responde</td><td>É o dado de outro subnível.</td><td>Lance o dado da cor do subnível sorteado (o aviso diz qual).</td></tr>
+  <tr><td>Saiu 2|7 e nada acontece</td><td>O líder ainda não escolheu o nível.</td><td>Toque em "Usar n = 2" ou "Usar n = 7".</td></tr>
+  <tr><td>Saiu uma faixa no Dado 05 ou 06</td><td>A face traz mais de um valor.</td><td>O líder escolhe um dos números que aparecem embaixo do dado.</td></tr>
+  <tr><td>A turma pergunta por que 6f "não existe"</td><td>Na teoria, o nível 6 tem f.</td><td>Use o alerta do item 2: ele existe, mas nenhum elemento conhecido o ocupa.</td></tr>
+  <tr><td>O grupo quer "rolar até sair" um termo</td><td>Cada clique sorteia de novo.</td><td>Combine com a turma: um lance por dado, como no papel.</td></tr>
+</tbody></table>
+
+<h3 id="e1-teste">6. Teste rápido</h3>
+<div class="pf-quiz"><p class="pf-q">1. O Dado 01 deu 1 e o Dado 02 deu p. O que fazer?</p>
+  <ol class="pf-ops"><li>Usar 1p com até 6 elétrons.</li><li data-certa>Jogar o Dado 02 de novo: o nível 1 só tem s.</li><li>Jogar o Dado 01 de novo.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>No nível 1, só existe o subnível s; 1p não existe.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">2. Por que os níveis 2 e 7 dividem uma face do Dado 01?</p>
+  <ol class="pf-ops"><li>Porque têm o mesmo número de elétrons.</li><li data-certa>Porque os dois usam só s e p no diagrama.</li><li>Por sorteio, sem motivo.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>Para o Dado 02, os dois níveis se comportam igual; o líder escolhe qual usar.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">3. Em média, em quantas rodadas o Dado 02 é lançado de novo?</p>
+  <ol class="pf-ops"><li>Em metade delas.</li><li data-certa>Em quase 1 a cada 5 (19,4%).</li><li>Nunca.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>Metade é só no nível 1; nos níveis 4 e 5, nunca.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">4. Saiu 3p no Dado 02 e 4 no Dado 04. Qual é o termo?</p>
+  <ol class="pf-ops"><li>4p³.</li><li data-certa>3p⁴.</li><li>3p⁶.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>O nível e o subnível vêm primeiro; os elétrons vão no expoente.</p></details></div>
+
+<h3 id="e1-check">7. Eu consigo…</h3>
+<p>Marque o que você já domina. Fica salvo neste aparelho e aparece na barrinha do mapa.</p>
+<ul class="pf-check" data-id="dadospauling-e1">
+  <li>Dizer o que cada um dos 6 dados sorteia.</li>
+  <li>Explicar a face 2|7 e as faces Escolha.</li>
+  <li>Dizer quando o grupo joga o Dado 02 de novo.</li>
+  <li>Diferenciar "não existe" (1p, 3f) de "fora do diagrama" (6f).</li>
+  <li>Explicar por que um dado de elétrons nunca passa da capacidade.</li>
+  <li>Formar um termo, como 3p⁴, a partir dos dados.</li>
+  <li>Conduzir com uma turma a oficina "Dados de papel" (item 8).</li>
+</ul>
+
+<h3 id="e1-formacao">8. Leve para a sua formação</h3>
+<p><b>Oficina "Dados de papel"</b>, para professores da educação básica e licenciandos. Não exige saber programar.</p>
+<table class="pf-tab"><thead><tr><th>Tempo</th><th>Momento</th><th>O que os cursistas fazem</th></tr></thead><tbody>
+  <tr><td>0–30 min</td><td>Montar</td><td>Em grupos, recortam e colam os seis dados com os moldes do Capítulo 01.</td></tr>
+  <tr><td>30–60 min</td><td>Jogar no papel</td><td>Jogam 5 rodadas com os dados de papel, anotando cada termo e cada "jogue de novo".</td></tr>
+  <tr><td>60–80 min</td><td>Jogar no digital</td><td>Jogam as mesmas 5 rodadas no Dados Pauling e comparam com o papel.</td></tr>
+  <tr><td>80–105 min</td><td>Contar</td><td>Somam os "jogue de novo" da turma e comparam com os 19,4% do Passo 2.</td></tr>
+  <tr><td>105–120 min</td><td>Inventar</td><td>Cada grupo propõe mudar uma face de um dado e diz o que isso mudaria na aula.</td></tr>
+</tbody></table>
+<div class="pf-2">
+  <div class="pf-box"><b>🧭 Mediação</b><ul>
+    <li>Peça ao líder que explique em voz alta por que escolheu o subnível nas faces Escolha.</li>
+    <li>Quando sair "jogue de novo", pergunte ao grupo quais subníveis aquele nível tem.</li>
+    <li>Compare o sorteio de 5 rodadas com a conta do Passo 2: poucas rodadas variam muito.</li></ul></div>
+  <div class="pf-box"><b>♿ Inclusão</b><ul>
+    <li>As cores dos subníveis vêm sempre com a letra: ninguém depende só da cor.</li>
+    <li>O jogo não tem cronômetro: cada grupo joga no seu ritmo.</li>
+    <li>Dados de papel ampliados ajudam quem tem baixa visão; o botão ♿ ajusta a tela.</li></ul></div>
+</div>
+<div class="pf-box"><b>📊 Como avaliar</b><p>Peça a cada grupo a lista dos termos sorteados e, para cada "jogue de novo", a explicação de por que o subnível não existe naquele nível. Bom critério: a explicação usa a regra "do s até o subnível de número n − 1"?</p></div>
+
+<h3 id="e1-glossario">9. Glossário</h3>
+<dl class="pf-glos">
+  <dt>Nível (n)</dt><dd>O número quântico principal, de 1 a 7; cada nível corresponde a uma camada.</dd>
+  <dt>Camada</dt><dd>O nome do nível por letra: K (1), L (2), M (3), N (4), O (5), P (6) e Q (7).</dd>
+  <dt>Subnível</dt><dd>As partes de um nível: s, p, d e f, com 2, 6, 10 e 14 elétrons no máximo.</dd>
+  <dt>Termo</dt><dd>Nível, subnível e elétrons juntos, como 3p⁴.</dd>
+  <dt>Face Escolha</dt><dd>A face em que o líder decide o subnível, entre os que o nível tem.</dd>
+  <dt>Face 2|7</dt><dd>A face do Dado 01 em que o líder escolhe o nível 2 ou o 7.</dd>
+  <dt>Faixa</dt><dd>Uma face com mais de um valor, como 4–5; o líder escolhe um deles.</dd>
+  <dt>Capacidade</dt><dd>O máximo de elétrons que cabem num subnível.</dd>
+  <dt>Diagrama de Pauling</dt><dd>As setas diagonais que dão a ordem de preenchimento dos subníveis; é o tema da Etapa 2.</dd>
+</dl>
+<p style="color:var(--pf-mut);font-weight:700;margin-top:14px">Próxima etapa (em breve): <b>Etapa 2 · ⚛️ O Diagrama de Pauling e a distribuição</b>, sobre a ordem das setas, a distribuição até o termo e a correção da rodada.</p>

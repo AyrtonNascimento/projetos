@@ -1606,12 +1606,14 @@
           } else {
             // Sublevel does NOT exist for this principal quantum number n (e.g., f on level 3)
             state.round.die2InvalidForLevel = true;
-            document.getElementById('die2InfoTitle').textContent = `Subnível "${rolled}" não existe no nível n = ${n}!`;
+            // 1p, 2d, 3f não existem (o subnível só vai até l = n − 1); 6f, 7d e 7f existem na teoria, mas nenhum elemento conhecido os ocupa
+            const soNaTeoria = 'spdf'.indexOf(rolled) <= n - 1;
+            document.getElementById('die2InfoTitle').textContent = soNaTeoria ? `Subnível "${rolled}" fica fora do diagrama no nível n = ${n}!` : `Subnível "${rolled}" não existe no nível n = ${n}!`;
             document.getElementById('die2InfoDesc').textContent =
-              `O nível ${n} (camada ${SHELL_INFO[n].shell}, até ${SHELL_INFO[n].maxElectrons} e⁻) possui apenas os subníveis ${allowed.join(', ')}. Pela regra do jogo, o subnível ${n}${rolled} não existe: jogue o Dado 02 novamente!`;
+              `O nível ${n} (camada ${SHELL_INFO[n].shell}, até ${SHELL_INFO[n].maxElectrons} e⁻) ${soNaTeoria ? `usa no Diagrama de Pauling só os subníveis ${allowed.join(', ')}. O ${n}${rolled} existe na teoria, mas nenhum elemento conhecido chega a ocupá-lo` : `possui apenas os subníveis ${allowed.join(', ')}. O subnível ${n}${rolled} não existe`}. Pela regra do jogo, jogue o Dado 02 novamente!`;
 
             choiceBox.classList.remove('hidden');
-            choicePrompt.textContent = `${n}${rolled} não existe. Subníveis válidos do nível ${n}: ${allowed.map(s => n + s).join(', ')}. Role o Dado 02 de novo.`;
+            choicePrompt.textContent = `${n}${rolled} ${soNaTeoria ? 'fica fora do diagrama' : 'não existe'}. Subníveis válidos do nível ${n}: ${allowed.map(s => n + s).join(', ')}. Role o Dado 02 de novo.`;
             choiceButtons.innerHTML = '';
           }
         }
