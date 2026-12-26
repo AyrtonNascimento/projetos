@@ -2303,8 +2303,7 @@
         prompt: 'Realize a distribuição eletrônica no Diagrama de Linus Pauling para os átomos neutros de Carbono (⁶C), Flúor (⁹F), Potássio (¹⁹K) e Gálio (³¹Ga).',
         expectedDisplay: '⁶C: 1s² 2s² 2p² | ⁹F: 1s² 2s² 2p⁵ | ¹⁹K: 1s² 2s² 2p⁶ 3s² 3p⁶ 4s¹ | ³¹Ga: 1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d¹⁰ 4p¹',
         checkFn: (raw) => {
-          const norm = normalizeConfigString(raw);
-          return norm.includes('1s22s22p2') && norm.includes('1s22s22p5') && norm.includes('4s1') && norm.includes('3d104p1');
+          return ['1s2 2s2 2p2', '1s2 2s2 2p5', '1s2 2s2 2p6 3s2 3p6 4s1', '1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p1'].every(d => temDistribuicao(raw, d));
         },
         commentary:
           'Seguindo o Diagrama de Pauling: ⁶C = 1s² 2s² 2p² (2+2+2 = 6 e⁻); ⁹F = 1s² 2s² 2p⁵ (2+2+5 = 9 e⁻); ¹⁹K = 1s² 2s² 2p⁶ 3s² 3p⁶ 4s¹ (19 e⁻, preenchendo 4s antes de 3d); ³¹Ga = 1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d¹⁰ 4p¹ (31 e⁻).'
@@ -2315,8 +2314,7 @@
         prompt: 'Qual é a distribuição eletrônica do átomo de ferro (Z = 26, massa 56) segundo o Diagrama de Linus Pauling?',
         expectedDisplay: '1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d⁶',
         checkFn: (raw) => {
-          const norm = normalizeConfigString(raw);
-          return norm === '1s22s22p63s23p64s23d6';
+          return temDistribuicao(raw, '1s2 2s2 2p6 3s2 3p6 4s2 3d6');
         },
         commentary:
           'Para Z = 26 elétrons: 1s² (2) → 2s² (4) → 2p⁶ (10) → 3s² (12) → 3p⁶ (18) → 4s² (20, menor energia que 3d) → 3d⁶ (26). Total = 26 elétrons.'
@@ -2327,8 +2325,8 @@
         prompt: 'O bromo (³⁵Br⁸⁰), líquido nas condições ambientes, tem Z = 35. Escreva sua distribuição eletrônica e informe quantos níveis de energia (camadas) ele possui.',
         expectedDisplay: '1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d¹⁰ 4p⁵ — 4 níveis de energia (camadas K, L, M, N)',
         checkFn: (raw) => {
-          const norm = normalizeConfigString(raw);
-          return norm.includes('1s22s22p63s23p64s23d104p5') && (raw.includes('4') || raw.toLowerCase().includes('quatro'));
+          const resto = semDistribuicao(raw); // o "4" dos níveis não pode vir de dentro da distribuição (4s, 4p)
+          return temDistribuicao(raw, '1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p5') && (resto.includes('4') || resto.includes('quatro'));
         },
         commentary:
           'A distribuição do ³⁵Br é 1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d¹⁰ 4p⁵ (soma = 35 e⁻). O maior número quântico principal (n) presente na distribuição é 4, portanto o átomo possui 4 níveis de energia (camadas K, L, M e N). O elemento é o Bromo (Br). Obs.: no texto impresso do capítulo, a resposta desta questão aparece como "Potássio (K)" por engano; aqui ela está corrigida.'
@@ -2339,8 +2337,7 @@
         prompt: 'Faça a distribuição eletrônica até o subnível 4s¹, determine a quantidade total de elétrons e informe o nome e o símbolo do elemento químico.',
         expectedDisplay: '1s² 2s² 2p⁶ 3s² 3p⁶ 4s¹ — 19 elétrons (Z = 19) — Potássio (K)',
         checkFn: (raw) => {
-          const norm = normalizeConfigString(raw);
-          return norm.includes('1s22s22p63s23p64s1') && (raw.includes('19') || raw.toLowerCase().includes('potassio') || raw.toLowerCase().includes('potássio') || /\bk\b/i.test(raw));
+          return temDistribuicao(raw, '1s2 2s2 2p6 3s2 3p6 4s1') && (raw.includes('19') || raw.toLowerCase().includes('potassio') || raw.toLowerCase().includes('potássio') || /\bk\b/i.test(raw));
         },
         commentary:
           'Somando os elétrons até 4s¹: 2 + 2 + 6 + 2 + 6 + 1 = 19 elétrons (Z = 19). Na Tabela Periódica, Z = 19 corresponde ao Potássio, de símbolo K.'
@@ -2351,14 +2348,35 @@
         prompt: 'Quantos elétrons possui o subnível 3p⁵? Qual é a distribuição eletrônica completa até 3p⁵ e qual é o elemento químico neutro correspondente?',
         expectedDisplay: '5 elétrons no subnível 3p⁵ | Distribuição: 1s² 2s² 2p⁶ 3s² 3p⁵ | Z = 17 — Cloro (Cl)',
         checkFn: (raw) => {
-          const norm = normalizeConfigString(raw);
-          return norm.includes('1s22s22p63s23p5') && (raw.includes('17') || raw.toLowerCase().includes('cloro') || /\bcl\b/i.test(raw));
+          return temDistribuicao(raw, '1s2 2s2 2p6 3s2 3p5') && (raw.includes('17') || raw.toLowerCase().includes('cloro') || /\bcl\b/i.test(raw));
         },
         commentary:
           'O expoente indica os elétrons do subnível: 3p⁵ tem 5 elétrons. A distribuição completa até 3p⁵ é 1s² 2s² 2p⁶ 3s² 3p⁵, somando 2 + 2 + 6 + 2 + 5 = 17 elétrons. Como o átomo é neutro, Z = 17: Cloro (Cl).'
       }
     ];
 
+    // Lê os termos de uma resposta (com ou sem espaços e expoentes): "1s22s2 2p⁶" → ['1s2', '2s2', '2p6']
+    const RE_TERMO = /([1-7])([spdf])(\d+?)(?=[1-7][spdf]|[^0-9]|$)/g;
+    // Como normalizeConfigString, mas mantém os espaços: em "4p³ 4 camadas", o espaço separa o 3 do 4
+    function comEspacos(str) {
+      const sup = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+      return String(str || '').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, ch => String(sup.indexOf(ch))).replace(/\^/g, '').toLowerCase();
+    }
+    function termosDaResposta(str) {
+      return [...comEspacos(str).matchAll(RE_TERMO)].map(m => m[1] + m[2] + Number(m[3]));
+    }
+    // A distribuição esperada aparece inteira: começa no 1s e não continua com mais subníveis depois
+    function temDistribuicao(raw, esperado) {
+      const t = termosDaResposta(raw), e = termosDaResposta(esperado);
+      for (let i = 0; i + e.length <= t.length; i++) {
+        if (e.every((x, k) => t[i + k] === x) && (i + e.length === t.length || t[i + e.length].startsWith('1s'))) return true;
+      }
+      return false;
+    }
+    // A resposta sem os termos da distribuição (para conferir o resto: número de camadas, Z, nome)
+    function semDistribuicao(raw) {
+      return comEspacos(raw).replace(RE_TERMO, ' ');
+    }
     function normalizeConfigString(str) {
       const supMap = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '^': '' };
       return String(str || '')
@@ -2501,7 +2519,7 @@
             <input
               id="genQuestionInput"
               type="text"
-              placeholder="Ex.: ${escapeHtml(cfg.text)} • ${highestN} camadas"
+              placeholder="Ex.: 1s² 2s² … • 2 camadas"
               class="flex-1 rounded-xl border border-indigo-300 bg-white px-3.5 py-2 text-sm text-slate-900 focus:ring-2 focus:ring-indigo-500 outline-none"
             />
             <button
@@ -2523,9 +2541,10 @@
       const fbEl = document.getElementById('genQuestionFeedback');
       if (!q || !inputEl || !fbEl) return;
 
-      const userNorm = normalizeConfigString(inputEl.value);
-      const expectedNorm = normalizeConfigString(q.config);
-      const matched = userNorm.includes(expectedNorm);
+      // A distribuição inteira e certa (sem subníveis a mais) e o número de camadas, que a questão também pede
+      const distOk = temDistribuicao(inputEl.value, q.config);
+      const camadasOk = new RegExp('(^|[^0-9])' + q.shells + '([^0-9]|$)').test(semDistribuicao(inputEl.value));
+      const matched = distOk && camadasOk;
       if (!q.verificada) {
         q.verificada = true;
         state.generatedStats.tentativas += 1;
@@ -2536,10 +2555,11 @@
       fbEl.classList.remove('hidden');
       fbEl.innerHTML = `
         <div class="font-extrabold ${matched ? 'text-emerald-700' : 'text-indigo-900'}">
-          ${matched ? '✓ Excelente! Distribuição correta!' : 'Gabarito da questão gerada:'}
+          ${matched ? '✓ Excelente! Distribuição e camadas corretas!' : 'Gabarito da questão gerada:'}
         </div>
         <div class="mt-1"><strong>Distribuição (Z = ${q.z}, ${q.name} — ${q.sym}):</strong> <code>${escapeHtml(q.config)}</code></div>
         <div><strong>Níveis de energia (camadas):</strong> ${q.shells} camada(s).</div>
+        ${matched ? '' : `<div class="mt-1 font-bold">${distOk ? '✓' : '✗'} distribuição · ${camadasOk ? '✓' : '✗'} número de camadas</div>`}
       `;
     }
 
