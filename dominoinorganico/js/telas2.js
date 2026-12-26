@@ -3,17 +3,17 @@
    Aprender (módulos conceituais), Tabela periódica interativa, Quiz inorgânico e Desafios químicos.
    app.js chama iniciar(ctx) com as ferramentas comuns (progresso, XP, peças em HTML).
    ========================================================= */
-import { FUNCOES, ORDEM_FUNCOES, COMPOSTOS, PECAS, ELEMENTOS, XP } from "./dados.js?v=20261226h";
-import * as M from "./motor.js?v=20261226h";
-import { TABELA, POR_SIMBOLO, CATEGORIAS, ESTADOS, posicao, massaNum } from "./tabela.js?v=20261226h";
-import { NIVEIS, TEMAS, gerarBanco } from "./quiz.js?v=20261226h";
+import { FUNCOES, ORDEM_FUNCOES, COMPOSTOS, PECAS, ELEMENTOS, XP } from "./dados.js?v=20261226i";
+import * as M from "./motor.js?v=20261226i";
+import { TABELA, POR_SIMBOLO, CATEGORIAS, ESTADOS, posicao, massaNum } from "./tabela.js?v=20261226i";
+import { NIVEIS, TEMAS, gerarBanco } from "./quiz.js?v=20261226i";
 import { CATIONS, ANIONS, cargaTxt, bonitaIon, bonitaEq, conferirMontagem, formulaIonica, neutralizar, ACIDOS_NEUTRALIZACAO, BASES_NEUTRALIZACAO,
-  nox, noxTxt, PH, carater, INDICADORES, corIndicador } from "./quimica.js?v=20261226h";
+  nox, noxTxt, PH, carater, INDICADORES, corIndicador } from "./quimica.js?v=20261226i";
 
-import * as MOL from "./mol3d.js?v=20261226h";
-import { FORMULAS_3D } from "./moleculas.js?v=20261226h";
-import { cenasHTML, ligarCenas } from "./cotidiano.js?v=20261226h";
-import { painelAtomo, pararAtomo } from "./atomo.js?v=20261226h";
+import * as MOL from "./mol3d.js?v=20261226i";
+import { FORMULAS_3D } from "./moleculas.js?v=20261226i";
+import { cenasHTML, ligarCenas } from "./cotidiano.js?v=20261226i";
+import { painelAtomo, pararAtomo } from "./atomo.js?v=20261226i";
 
 let C = null;                       // contexto vindo do app.js
 export const pararMol = () => { MOL.parar(); pararAtomo(); };

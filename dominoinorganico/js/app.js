@@ -3,18 +3,18 @@
    Rotas: #/inicio #/aprender[/módulo] #/regras #/jogar #/biblioteca[/fórmula] #/tabela[/símbolo] #/quiz #/desafios[/tipo] #/questoes #/desempenho #/sobre
    As telas da 2.0 (aprender, tabela, quiz, desafios) ficam em telas2.js.
    ========================================================= */
-import { FUNCOES, ORDEM_FUNCOES, ELEMENTOS, COMPOSTOS, PECAS, AUDITORIA, QUESTOES_CAPITULO, XP, CREDITOS, BIBLIO } from "./dados.js?v=20261226h";
-import * as M from "./motor.js?v=20261226h";
-import * as T2 from "./telas2.js?v=20261226h";
-import * as O from "./online.js?v=20261226h";
-import * as PN from "./painel.js?v=20261226h";
-import * as MI from "./gamificacao.js?v=20261226h";
-import * as G from "./graficos.js?v=20261226h";
-import { NIVEIS } from "./quiz.js?v=20261226h";
-import * as MOLS from "./moleculas.js?v=20261226h";
-import * as MESA from "./mesa3d.js?v=20261226h";
-import * as T3 from "./telas3.js?v=20261226h";
-import * as T4 from "./telas4.js?v=20261226h";
+import { FUNCOES, ORDEM_FUNCOES, ELEMENTOS, COMPOSTOS, PECAS, AUDITORIA, QUESTOES_CAPITULO, XP, CREDITOS, BIBLIO } from "./dados.js?v=20261226i";
+import * as M from "./motor.js?v=20261226i";
+import * as T2 from "./telas2.js?v=20261226i";
+import * as O from "./online.js?v=20261226i";
+import * as PN from "./painel.js?v=20261226i";
+import * as MI from "./gamificacao.js?v=20261226i";
+import * as G from "./graficos.js?v=20261226i";
+import { NIVEIS } from "./quiz.js?v=20261226i";
+import * as MOLS from "./moleculas.js?v=20261226i";
+import * as MESA from "./mesa3d.js?v=20261226i";
+import * as T3 from "./telas3.js?v=20261226i";
+import * as T4 from "./telas4.js?v=20261226i";
 
 const V = "6.0.0";
 const $ = (s, el = document) => el.querySelector(s);

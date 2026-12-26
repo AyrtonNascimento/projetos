@@ -5,9 +5,9 @@
    As geradas saem dos dados das peças; as autorais foram escritas pelo GEPTEC para este jogo.
    Toda alternativa tem a sua justificativa (certa ou errada).
    ========================================================= */
-import { FUNCOES, ORDEM_FUNCOES, COMPOSTOS, PECAS, ELEMENTOS } from "./dados.js?v=20261226h";
-import * as M from "./motor.js?v=20261226h";
-import { nox, noxTxt, neutralizar, ACIDOS_NEUTRALIZACAO, BASES_NEUTRALIZACAO, formulaIonica, CATIONS, ANIONS, cargaTxt, bonitaIon, bonitaEq } from "./quimica.js?v=20261226h";
+import { FUNCOES, ORDEM_FUNCOES, COMPOSTOS, PECAS, ELEMENTOS } from "./dados.js?v=20261226i";
+import * as M from "./motor.js?v=20261226i";
+import { nox, noxTxt, neutralizar, ACIDOS_NEUTRALIZACAO, BASES_NEUTRALIZACAO, formulaIonica, CATIONS, ANIONS, cargaTxt, bonitaIon, bonitaEq } from "./quimica.js?v=20261226i";
 
 export const NIVEIS = {
   1: { nome: "Explorador Químico", desc: "Identificar as quatro funções, com dicas." },
