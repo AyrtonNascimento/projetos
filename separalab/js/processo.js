@@ -1,14 +1,14 @@
 /* SeparaLab 360° · um processo em 12 etapas, 100 pontos (pesos configuráveis pelo professor em P.pesosExp) */
-import { $, $$, esc, P, t, questao, ordenar, marcarTodos, embaralhar, pontuar, registrar, salvar, aviso, botaoOuvir } from "./util.js?v=20261225w";
-import { METODOS, PROPRIEDADES, nomeMetodo, filhos } from "./metodos.js?v=20261225w";
-import { FICHAS } from "./fichas.js?v=20261225w";
-import { painel3D, nomeLab, ACERVO } from "./lab3d.js?v=20261225w";
-import { classificar } from "./motor.js?v=20261225w";
-import { criarVisor } from "./desenho.js?v=20261225w";
-import { temCena } from "./cenasids.js?v=20261225w";
-const cena3D = async (...a) => (await import("./processo3d.js?v=20261225w")).cena3D(...a);   // o 3D vem depois da ficha
-import { DIA } from "./curiosidades.js?v=20261225w";
-import { pesosDaTurma, PESOS_EXP, ROT_EXP } from "./pesosturma.js?v=20261225w";
+import { $, $$, esc, P, t, questao, ordenar, marcarTodos, embaralhar, pontuar, registrar, salvar, aviso, botaoOuvir } from "./util.js?v=20261226r";
+import { METODOS, PROPRIEDADES, nomeMetodo, filhos } from "./metodos.js?v=20261226r";
+import { FICHAS } from "./fichas.js?v=20261226r";
+import { painel3D, nomeLab, ACERVO } from "./lab3d.js?v=20261226r";
+import { classificar } from "./motor.js?v=20261226r";
+import { criarVisor } from "./desenho.js?v=20261226r";
+import { temCena } from "./cenasids.js?v=20261226r";
+const cena3D = async (...a) => (await import("./processo3d.js?v=20261226r")).cena3D(...a);   // o 3D vem depois da ficha
+import { DIA } from "./curiosidades.js?v=20261226r";
+import { pesosDaTurma, PESOS_EXP, ROT_EXP } from "./pesosturma.js?v=20261226r";
 
 export { PESOS_EXP, ROT_EXP };
 const pesos = () => ({ ...PESOS_EXP, ...((pesosDaTurma() || {}).exp || P.pesosExp || {}) });   // turma > pessoal > padrão

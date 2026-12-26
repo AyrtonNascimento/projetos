@@ -2,9 +2,9 @@
    Percorre as APIs reais de turmas, tarefas, pesos e aula ao vivo, criando uma turma e uma aula de teste,
    e apaga as duas no fim, mesmo se algum passo falhar. O relatório mostra só o resultado de cada passo:
    nenhum nome, e-mail ou dado de estudante. */
-import { $, esc, hoje } from "./util.js?v=20261225w";
-import { api, turmas, sala, logado } from "./rede.js?v=20261225w";
-import { PESOS_PADRAO, PESOS_EXP } from "./pesosturma.js?v=20261225w";
+import { $, esc, hoje } from "./util.js?v=20261226r";
+import { api, turmas, sala, logado } from "./rede.js?v=20261226r";
+import { PESOS_PADRAO, PESOS_EXP } from "./pesosturma.js?v=20261226r";
 
 const tutor = (acao, corpo) => api("separalab-tutor", acao, corpo);
 

@@ -1,0 +1,20 @@
+/* node separalab/testes/offline.test.mjs — confere o modo sem internet (sw.js, manifesto e carimbo) */
+import { readFileSync, readdirSync, existsSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+import { spawnSync } from "node:child_process";
+const RAIZ = join(dirname(fileURLToPath(import.meta.url)), ".."), ler = f => readFileSync(join(RAIZ, f), "utf8");
+let falhas = 0;
+const ok = (cond, msg) => { if (!cond) { falhas++; console.log("✗", msg); } else console.log("✓", msg); };
+const sw = ler("sw.js"), mods = [...sw.match(/const MODULOS = \[([^\]]+)\]/)[1].matchAll(/"([\w-]+)"/g)].map(m => m[1]);
+const locais = readdirSync(join(RAIZ, "js")).filter(f => f.endsWith(".js")).map(f => f.slice(0, -3));
+const fora = locais.filter(m => !mods.includes(m));
+ok(!fora.length, "todo módulo de js/ está em MODULOS do sw.js" + (fora.length ? ": faltam " + fora.join(", ") : ""));
+const V = (ler("index.html").match(/js\/app\.js\?v=(\w+)/) || [])[1];
+ok(ler("js/offline.js").includes(`sw.js?v=${V}`), `o sw.js é registrado com o mesmo ?v= da página (${V})`);
+const man = JSON.parse(ler("manifest.webmanifest"));
+ok(man.icons.every(i => existsSync(join(RAIZ, i.src))), "os ícones do manifesto existem");
+ok(/rel="manifest"/.test(ler("index.html")) && /id="offAviso"/.test(ler("index.html")), "a página liga o manifesto e o aviso sem internet");
+const c = spawnSync(process.execPath, [join(RAIZ, "..", "ferramentas", "conferir-offline.mjs"), "separalab"], { encoding: "utf8" });
+ok(c.status === 0, "conferir-offline: tudo o que a página importa está guardado pelo sw.js\n" + c.stdout.trim());
+console.log(falhas ? `\n${falhas} falha(s)` : "\nTudo certo."); process.exit(falhas ? 1 : 0);

@@ -1,13 +1,13 @@
 /* SeparaLab 360° · SeparaFlow (seção 46) e Missões científicas integradas (seção 47) */
-import { $, $$, esc, embaralhar, fmt, P, salvar, pontuar, registrar, aviso, questao, reduzMov, ler } from "./util.js?v=20261225w";
-import { classificar } from "./motor.js?v=20261225w";
-import { SUBST } from "./materiais.js?v=20261225w";
-import { METODOS, PROPRIEDADES } from "./metodos.js?v=20261225w";
-import { FICHAS } from "./fichas.js?v=20261225w";
-import { EST } from "./comparador.js?v=20261225w";
-import { nomeLab } from "./lab3d.js?v=20261225w";
-import { criarVisor } from "./desenho.js?v=20261225w";
-import { REGRAS, fracaoDe, executar, melhorPureza, pureza, total, nome } from "./fluxo.js?v=20261225w";
+import { $, $$, esc, embaralhar, fmt, P, salvar, pontuar, registrar, aviso, questao, reduzMov, ler } from "./util.js?v=20261226r";
+import { classificar } from "./motor.js?v=20261226r";
+import { SUBST } from "./materiais.js?v=20261226r";
+import { METODOS, PROPRIEDADES } from "./metodos.js?v=20261226r";
+import { FICHAS } from "./fichas.js?v=20261226r";
+import { EST } from "./comparador.js?v=20261226r";
+import { nomeLab } from "./lab3d.js?v=20261226r";
+import { criarVisor } from "./desenho.js?v=20261226r";
+import { REGRAS, fracaoDe, executar, melhorPureza, pureza, total, nome } from "./fluxo.js?v=20261226r";
 
 const receita = s => s.split(",").map(p => { const [mat, q] = p.split(":"); return { mat, massa: +q }; });
 const GRUPOS = [

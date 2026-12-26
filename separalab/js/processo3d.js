@@ -2,9 +2,9 @@
    A cena (cenas3d.js) usa os modelos do LABQUIM; na RA e na RV ela entra como uma peça a mais do acervo,
    registrada só enquanto o estudante está na página. */
 import * as THREE from "three";
-import { esc, ler, reduzMov } from "./util.js?v=20261225w";
-import { carregarLab, gravador } from "./bequer3d.js?v=20261225w";
-import { kit, CENA_DE } from "./cenas3d.js?v=20261225w";
+import { esc, ler, reduzMov } from "./util.js?v=20261226r";
+import { carregarLab, gravador } from "./bequer3d.js?v=20261226r";
+import { kit, CENA_DE } from "./cenas3d.js?v=20261226r";
 
 const MOD = new URL("../../vidrariasequipamentos/", import.meta.url).href, V = "?v=20261220a";
 let rv = null; const carregarRV = () => rv || (rv = import(MOD + "js/rarv.js" + V));
@@ -170,7 +170,7 @@ function instanciar(L, id, X, EMB = {}){
 export async function cena3D(el, id, { altura = 420, aoPasso } = {}){
   if (!CENA_DE[id]) { el.innerHTML = ""; return null; }
   el.innerHTML = `<p class="dica">Carregando a simulação 3D…</p>`;
-  const [L, dest, mix] = await Promise.all([carregarLab(), id.startsWith("destilacao") ? import("./destilacao.js?v=20261225w") : Promise.resolve({}), import("./mix3d.js?v=20261225w").catch(() => ({}))]).catch(() => [null]);
+  const [L, dest, mix] = await Promise.all([carregarLab(), id.startsWith("destilacao") ? import("./destilacao.js?v=20261226r") : Promise.resolve({}), import("./mix3d.js?v=20261226r").catch(() => ({}))]).catch(() => [null]);
   if (!L || !L.suporta3D()) { el.innerHTML = `<p class="nota">Este aparelho não exibe 3D (WebGL). Os passos do processo aparecem em texto logo abaixo.</p>`; return null; }
   const X = { PLANO: dest.PLANO }, EMB = (mix && mix.EMBALAGENS) || {};
   let I = instanciar(L, id, X, EMB); const { cena } = I, N = cena.passos.length;

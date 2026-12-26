@@ -1,7 +1,8 @@
 /* SeparaLab 360° · início: Erlen dá as boas-vindas, nível de ensino, jornada com o progresso real e portais */
-import { $, $$, P, NIVEIS, esc, xpTotal, nivelXp, medalhas } from "./util.js?v=20261225w";
-import { mascote } from "./mascote.js?v=20261225w";
-import { calmo, comSom, definirCalmo, definirSom, confete } from "./festa.js?v=20261225w";
+import { $, $$, P, NIVEIS, esc, xpTotal, nivelXp, medalhas } from "./util.js?v=20261226r";
+import { mascote } from "./mascote.js?v=20261226r";
+import { calmo, comSom, definirCalmo, definirSom, confete } from "./festa.js?v=20261226r";
+import { preencher } from "./offline.js?v=20261226r";
 const trocarNivel = n => document.dispatchEvent(new CustomEvent("sl:trocarNivel", { detail: n }));
 
 /* progresso de cada estação, calculado das atividades feitas (P.ativ) */
@@ -54,6 +55,7 @@ export function montar(el){
     <div class="linha prefs"><button type="button" class="bt mini" id="inSom" aria-pressed="${comSom()}">${comSom() ? "🔊 Som ligado" : "🔇 Som desligado"}</button>
       <button type="button" class="bt mini" id="inCalmo" aria-pressed="${calmo()}">${calmo() ? "🧘 Modo calmo ligado" : "✨ Animações ligadas"}</button>
       <span class="dica">A linguagem e os desafios se adaptam ao nível. O modo calmo para as animações e o confete.</span></div>
+    <p class="linha" data-instalar hidden></p>
   </section>
   <h2>🗺️ Sua jornada</h2>
   <ol class="jornada">${JORNADA.map(([h, e, t, s], i) => `<li class="${prog[i] === 100 ? "feita" : ""} ${i === aqui ? "aqui" : ""}"><a href="${h}" style="--p:${prog[i]}%">
@@ -65,5 +67,6 @@ export function montar(el){
   $("#inSom", el).onclick = e => { definirSom(!comSom()); e.target.setAttribute("aria-pressed", String(comSom())); e.target.textContent = comSom() ? "🔊 Som ligado" : "🔇 Som desligado"; };
   $("#inCalmo", el).onclick = e => { definirCalmo(!calmo()); e.target.setAttribute("aria-pressed", String(calmo())); e.target.textContent = calmo() ? "🧘 Modo calmo ligado" : "✨ Animações ligadas"; if (!calmo()) confete(40); };
   const m = mascote($("#inErlen", el), x ? `Que bom te ver de novo! Você está no nível ${n.n}. Bora para a estação ${aqui + 1}: ${JORNADA[aqui][2]}?` : OLA[Math.floor(Math.random() * OLA.length)], { grande: true });
+  preencher(el.querySelector("[data-instalar]"));
   return { desmontar(){ m.desmontar(); } };
 }

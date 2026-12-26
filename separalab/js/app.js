@@ -1,10 +1,11 @@
 /* SeparaLab 360° · rotas, nível de ensino e progresso */
-import { $, $$, esc, P, aplicarProgresso, salvar, NIVEIS, NIVEL_CURTO, xpTotal, nivelXp, atualizarChip, medalhas } from "./util.js?v=20261225w";
-import { vestir } from "./mascote.js?v=20261225w";
-import { ligarFesta, zerar } from "./festa.js?v=20261225w";
-import { ligarTutor } from "./tutor.js?v=20261225w";
-import { atualizarPesosTurma } from "./pesosturma.js?v=20261225w";
-import { capturaAuto } from "./captura.js?v=20261225w";
+import { $, $$, esc, P, aplicarProgresso, salvar, NIVEIS, NIVEL_CURTO, xpTotal, nivelXp, atualizarChip, medalhas } from "./util.js?v=20261226r";
+import { vestir } from "./mascote.js?v=20261226r";
+import { ligarFesta, zerar } from "./festa.js?v=20261226r";
+import { ligarTutor } from "./tutor.js?v=20261226r";
+import { atualizarPesosTurma } from "./pesosturma.js?v=20261226r";
+import { capturaAuto } from "./captura.js?v=20261226r";
+import * as OFF from "./offline.js?v=20261226r";
 ligarTutor(); capturaAuto();
 atualizarPesosTurma();
 document.addEventListener("geptec:login", () => atualizarPesosTurma(true));
@@ -29,9 +30,10 @@ async function rota(){
   $("#abas").classList.remove("aberto"); $("#menuBt").setAttribute("aria-expanded", "false");
   $$("#abas a").forEach(a => a.dataset.r.split(" ").includes(r) ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
   document.title = `${ROTAS[r][1]} · SeparaLab 360°`;
+  if (OFF.barrar(el, r)) return;
   if (!PRONTOS.has(ROTAS[r][0])) { el.innerHTML = `<h1>${esc(ROTAS[r][1])}</h1><div class="feedback info" role="status">🚧 Esta área ainda está em preparação e será publicada nas próximas etapas do SeparaLab 360°. Nada aqui é simulado ou fictício: quando estiver pronta, ela aparece funcionando.</div><p><a class="bt" href="#/aprender">Ir para o que já está pronto</a></p>`; scrollTo(0, 0); return; }
   try {
-    const mod = await import(`./${ROTAS[r][0]}.js?v=20261225w`); if (n !== pedido) return;
+    const mod = await import(`./${ROTAS[r][0]}.js?v=20261226r`); if (n !== pedido) return;
     el.innerHTML = ""; scrollTo(0, 0);
     const t = await mod.montar(el, params, r);
     if (n !== pedido) { if (t && t.desmontar) t.desmontar(); return; }
@@ -56,4 +58,5 @@ window.SL_STATS = () => { const x = xpTotal(), n = nivelXp(x); const a = Object.
 try { const l = JSON.parse(localStorage.getItem("sl_local") || "null"); if (l) aplicarProgresso(l); else P.nivel = localStorage.getItem("sl_nivel") || "medio"; } catch (e) {}
 mostrarNivel(); atualizarChip(); zerar();
 if (window.GEPTEC_AUTH) GEPTEC_AUTH.progresso("separalab", { obter: () => P, aplicar: d => { if (d) { aplicarProgresso(d); zerar(); mostrarNivel(); atualizarChip(); if (["painel", "inicio", "processo", "separaflow", "missoes"].includes(aqui)) rota(); } } });
+OFF.iniciar($("#offAviso"));
 window.addEventListener("hashchange", rota); rota();

@@ -3,7 +3,7 @@
    ou, nos reagentes só virtuais, no frasco de laboratório com rótulo de perigo. Usa o mesmo motor de
    miniaturas da Central Matéria (um renderizador para todas as imagens). */
 import * as THREE from "three";
-import { malha, agua, gelo, vidroCopo, copo, fumaca, cuboGelo, std, fis, V } from "./materia3d.js?v=20261225w";
+import { malha, agua, gelo, vidroCopo, copo, fumaca, cuboGelo, std, fis, V } from "./materia3d.js?v=20261226r";
 
 const R2 = Math.PI * 2;
 function tex(w, h, desenha){ const c = document.createElement("canvas"); c.width = w; c.height = h; desenha(c.getContext("2d"), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; }

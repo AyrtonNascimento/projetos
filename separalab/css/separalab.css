@@ -535,3 +535,6 @@ html.calmo .fq-sp i,:root.a11y-movimento .fq-sp i{ animation:none !important }
 .c3d.c3d-cheia .c3d-ctl{ padding-left:3.9rem }   /* o botão redondo de acessibilidade fica no canto de baixo */
 @media (max-width:600px){ .c3d.c3d-cheia{ padding:.4rem .4rem calc(.4rem + env(safe-area-inset-bottom)) } .c3d.c3d-cheia .c3d-palco{ height:calc(100dvh - 11.5rem) !important } .c3d.c3d-cheia .c3d-ocorre{ font-size:.8rem } }
 html.c3d-trava, html.c3d-trava body{ overflow:hidden }
+/* aviso "Sem internet" (js/offline.js) */
+.off-aviso{ margin:.6rem auto 0; max-width:1180px; width:calc(100% - 2rem); box-sizing:border-box }
+.off-aviso[hidden], [data-instalar][hidden]{ display:none }

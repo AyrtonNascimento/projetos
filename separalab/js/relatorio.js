@@ -1,7 +1,7 @@
 /* SeparaLab 360° · relatórios em PDF e Word. O PDF monta uma página limpa (A4) e abre a impressão do navegador,
    onde a pessoa escolhe "Salvar como PDF". O Word (.docx) usa o gerador do GEPTEC Valida (valida/exportar.js).
    Tudo acontece no próprio navegador: nada é enviado a servidor. */
-import { esc, P, CATEGORIAS, NIVEIS, xpTotal, nivelXp, medalhas } from "./util.js?v=20261225w";
+import { esc, P, CATEGORIAS, NIVEIS, xpTotal, nivelXp, medalhas } from "./util.js?v=20261226r";
 
 const CREDITO = `Conteúdo de referência: <i>Tópico 5 – Processos de Separação de Misturas</i>, série Alquimia com o Prof. Ayrton (Prof. Dr. Ayrton Matheus da Silva Nascimento), revisado cientificamente.`;
 const agora = () => new Date().toLocaleString("pt-BR", { dateStyle: "long", timeStyle: "short" });

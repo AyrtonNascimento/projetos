@@ -15,7 +15,7 @@ const BASE = `http://site/${pasta}/`;
 const ler = u => { const p = join(RAIZ, decodeURIComponent(new URL(u).pathname.slice(1))); return existsSync(p) ? readFileSync(p, "utf8") : null; };
 
 // 1. a lista do sw.js (roda o arquivo num cercado e lê ARQUIVOS)
-const reg = readFileSync(join(RAIZ, pasta, "js", "offline.js"), "utf8").match(/sw\.js\?v=([\w]+)|const V = "(\w+)"/);
+const reg = readFileSync(join(RAIZ, pasta, "js", "offline.js"), "utf8").match(/sw\.js\?v=(\w+)|const V = "(\w+)"/);
 const V = reg[1] || reg[2];
 const ctx = { self: { location: { href: BASE + "sw.js?v=" + V }, addEventListener() {} }, URL, Response: class {}, console };
 const lista = vm.runInNewContext(readFileSync(join(RAIZ, pasta, "sw.js"), "utf8") + "\n;ARQUIVOS", ctx);
@@ -26,6 +26,8 @@ const precisa = new Map();   // url → quem pediu
 const fila = [];
 const pedir = (u, de) => { u = u.split("#")[0]; if (!u.startsWith("http://site/") || precisa.has(u)) return; precisa.set(u, de); fila.push(u); };
 for (const a of lista) if (/\.html$|\/$/.test(new URL(a, BASE).pathname)) pedir(new URL(a, BASE).href.replace(/\/$/, "/index.html"), "sw.js");
+// os módulos da lista também (o roteador abre alguns com import(`./${nome}.js`), que não dá para seguir)
+for (const a of lista) if (/\.js$/.test(new URL(a, BASE).pathname)) pedir(new URL(a, BASE).href, "sw.js");
 
 let mapa = {};
 while (fila.length) {

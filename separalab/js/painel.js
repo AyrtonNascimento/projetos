@@ -1,9 +1,9 @@
 /* SeparaLab 360° · Painel de aprendizagem conceitual (seção 50): só com os registros reais deste estudante */
-import { $, $$, esc, P, salvar, CATEGORIAS, xpTotal, nivelXp, medalhas, barra, aviso } from "./util.js?v=20261225w";
-import { editorPesos } from "./fasecheck.js?v=20261225w";
-import { PESOS_EXP, ROT_EXP } from "./pesosturma.js?v=20261225w";
-import { relatorioEstudante, emFormato } from "./relatorio.js?v=20261225w";
-import { avisoTurma } from "./pesosturma.js?v=20261225w";
+import { $, $$, esc, P, salvar, CATEGORIAS, xpTotal, nivelXp, medalhas, barra, aviso } from "./util.js?v=20261226r";
+import { editorPesos } from "./fasecheck.js?v=20261226r";
+import { PESOS_EXP, ROT_EXP } from "./pesosturma.js?v=20261226r";
+import { relatorioEstudante, emFormato } from "./relatorio.js?v=20261226r";
+import { avisoTurma } from "./pesosturma.js?v=20261226r";
 
 const REC = {
   substancias: [["#/substancias", "Substâncias e misturas (construtor de partículas)"]], misturas: [["#/mixbuilder", "MixBuilder"], ["#/fases", "Banco de 18 sistemas"]],
