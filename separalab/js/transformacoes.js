@@ -1,9 +1,9 @@
 /* SeparaLab 360° · Simulador de transformação das fases (seção 39): play, pausa, passo a passo, repetir.
    Cada quadro é recalculado pelo motor (classificar), nunca desenhado à mão. */
-import { $, $$, esc, fmt, P, registrar, pontuar, aviso, reduzMov, questao } from "./util.js?v=20261226r";
-import { classificar, tempo, nomeEstado } from "./motor.js?v=20261226r";
-import { MAT } from "./materiais.js?v=20261226r";
-import { criarVisor, descreverFase } from "./desenho.js?v=20261226r";
+import { $, $$, esc, fmt, P, registrar, pontuar, aviso, reduzMov, questao } from "./util.js?v=20261226s";
+import { classificar, tempo, nomeEstado } from "./motor.js?v=20261226s";
+import { MAT } from "./materiais.js?v=20261226s";
+import { criarVisor, descreverFase } from "./desenho.js?v=20261226s";
 
 /* var: T (°C) ou repouso (s). quadros: valores da variável. */
 const CENAS = [

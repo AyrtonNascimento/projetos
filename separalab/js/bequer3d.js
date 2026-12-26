@@ -4,8 +4,8 @@
    Tudo em metros. A posição de cada fase vem do mesmo cálculo do desenho 2D (desenho.js), então o 2D e o 3D
    mostram exatamente o que o motor classificou. */
 import * as THREE from "three";
-import { SUBST } from "./materiais.js?v=20261226r";
-import { molecula, infoMol } from "./moleculas3d.js?v=20261226r";
+import { SUBST } from "./materiais.js?v=20261226s";
+import { molecula, infoMol } from "./moleculas3d.js?v=20261226s";
 
 const MOD = new URL("../../vidrariasequipamentos/js/", import.meta.url).href, V = "?v=20261220a";
 let libs = null;
@@ -272,6 +272,8 @@ export async function bequer3D(el, { altura = 300, corFase, aoEscolher }){
 }
 
 /* ---------- foto e gravação de qualquer cena 3D (com legenda gravada na imagem) ---------- */
+/* foto e vídeo do 3D: só administrador (decisão de 26/12/2026) */
+export const ehAdmin = () => !!(window.GEPTEC_AUTH && window.GEPTEC_AUTH.usuario && window.GEPTEC_AUTH.usuario.admin);
 export function gravador(cv, legenda = () => "", nome = "separalab"){
   const comp = document.createElement("canvas"), g = comp.getContext("2d");
   const pintar = () => { comp.width = cv.width; comp.height = cv.height; g.drawImage(cv, 0, 0); const s = Math.max(14, cv.width / 42);

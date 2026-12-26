@@ -8,7 +8,7 @@
    ========================================================= */
 import { COMPOSTOS, FUNCOES } from "./dados.js?v=20261226n";
 import { CARTOES, marcadorDe, formulaDoMarcador } from "./lab.js?v=20261226n";
-import { barraCaptura } from "../../captura.js?v=5";
+import { barraCaptura } from "../../captura.js?v=6";
 
 const escH = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const B = f => f.replace(/\d/g, d => "₀₁₂₃₄₅₆₇₈₉"[d]);

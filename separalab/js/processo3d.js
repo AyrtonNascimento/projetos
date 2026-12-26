@@ -2,13 +2,13 @@
    A cena (cenas3d.js) usa os modelos do LABQUIM; na RA e na RV ela entra como uma peça a mais do acervo,
    registrada só enquanto o estudante está na página. */
 import * as THREE from "three";
-import { esc, ler, reduzMov } from "./util.js?v=20261226r";
-import { carregarLab, gravador } from "./bequer3d.js?v=20261226r";
-import { kit, CENA_DE } from "./cenas3d.js?v=20261226r";
+import { esc, ler, reduzMov } from "./util.js?v=20261226s";
+import { carregarLab, gravador, ehAdmin } from "./bequer3d.js?v=20261226s";
+import { kit, CENA_DE } from "./cenas3d.js?v=20261226s";
 
 const MOD = new URL("../../vidrariasequipamentos/", import.meta.url).href, V = "?v=20261220a";
-let rv = null; const carregarRV = () => rv || (rv = import(MOD + "js/rarv.js" + V));
-function cssRV(){ if (document.getElementById("cssRarv")) return; const l = document.createElement("link"); l.id = "cssRarv"; l.rel = "stylesheet"; l.href = "../vidrariasequipamentos/rarv.css" + V; document.head.appendChild(l); }
+let rv = null; const carregarRV = () => rv || (rv = import(MOD + "js/rarv.js?v=20261226b"));
+function cssRV(){ if (document.getElementById("cssRarv")) return; const l = document.createElement("link"); l.id = "cssRarv"; l.rel = "stylesheet"; l.href = "../vidrariasequipamentos/rarv.css?v=20261226c"; document.head.appendChild(l); }
 export const temCena = id => !!CENA_DE[id];
 /* o que há no recipiente quando a simulação começa (componentes e fases), mostrado na própria cena */
 const INICIO = {
@@ -170,7 +170,7 @@ function instanciar(L, id, X, EMB = {}){
 export async function cena3D(el, id, { altura = 420, aoPasso } = {}){
   if (!CENA_DE[id]) { el.innerHTML = ""; return null; }
   el.innerHTML = `<p class="dica">Carregando a simulação 3D…</p>`;
-  const [L, dest, mix] = await Promise.all([carregarLab(), id.startsWith("destilacao") ? import("./destilacao.js?v=20261226r") : Promise.resolve({}), import("./mix3d.js?v=20261226r").catch(() => ({}))]).catch(() => [null]);
+  const [L, dest, mix] = await Promise.all([carregarLab(), id.startsWith("destilacao") ? import("./destilacao.js?v=20261226s") : Promise.resolve({}), import("./mix3d.js?v=20261226s").catch(() => ({}))]).catch(() => [null]);
   if (!L || !L.suporta3D()) { el.innerHTML = `<p class="nota">Este aparelho não exibe 3D (WebGL). Os passos do processo aparecem em texto logo abaixo.</p>`; return null; }
   const X = { PLANO: dest.PLANO }, EMB = (mix && mix.EMBALAGENS) || {};
   let I = instanciar(L, id, X, EMB); const { cena } = I, N = cena.passos.length;
@@ -186,7 +186,7 @@ export async function cena3D(el, id, { altura = 420, aoPasso } = {}){
       <button type="button" class="bt mini" data-a="cheia" aria-pressed="false">⛶ Tela cheia</button>
       <button type="button" class="bt mini" data-a="voz" aria-pressed="false">🔊 Narrar</button>
       <button type="button" class="bt mini" data-a="info" aria-pressed="true">ℹ️ Explicação na cena</button>
-      <button type="button" class="bt mini" data-a="foto">📷 Foto</button>
+      <button type="button" class="bt mini" data-a="foto" hidden>📷 Foto</button>
       <button type="button" class="bt mini" data-a="grav" hidden>⏺ Gravar vídeo</button>
     </div>
     <div class="linha c3d-ctl">
@@ -235,7 +235,8 @@ export async function cena3D(el, id, { altura = 420, aoPasso } = {}){
   visor.renderer.setAnimationLoop(visor.quadro);
   const io = new IntersectionObserver(([en]) => visor.renderer.setAnimationLoop(en.isIntersecting ? visor.quadro : null)); io.observe(palco);
   const grav = gravador(visor.renderer.domElement, () => ({ titulo: `${cena.titulo} · passo ${s + 1}: ${cena.passos[s][0]}`, texto: info ? (s === 0 && ini ? `No início: ${ini}. ` : "") + cena.passos[s][1] : "" }), "separalab-" + id);
-  $q("[data-a=grav]").hidden = !grav.podeGravar();
+  const capAdm = () => { if (!el.isConnected) return; const a = ehAdmin(); $q("[data-a=foto]").hidden = !a; $q("[data-a=grav]").hidden = !a || !grav.podeGravar(); };
+  capAdm(); document.addEventListener("geptec:login", capAdm);
   el.addEventListener("click", e => {
     const p = e.target.closest("[data-p]"); if (p) { play = false; ir(+p.dataset.p); parar(); return; }
     const b = e.target.closest("[data-a]"); if (!b) return; const a = b.dataset.a;
@@ -245,6 +246,7 @@ export async function cena3D(el, id, { altura = 420, aoPasso } = {}){
     if (a === "re") { play = false; ir(0); parar(); }
     if (a === "voz") { voz = !voz; b.setAttribute("aria-pressed", String(voz)); if (voz) mostrar(); else if ("speechSynthesis" in window) speechSynthesis.cancel(); }
     if (a === "info") { info = !info; b.setAttribute("aria-pressed", String(info)); $q(".c3d-ocorre").hidden = !info; }
+    if ((a === "foto" || a === "grav") && !ehAdmin()) return;
     if (a === "foto") grav.foto();
     if (a === "grav") { const on = grav.gravar(); b.textContent = on ? "⏹ Parar e salvar o vídeo" : "⏺ Gravar vídeo"; b.classList.toggle("pri", on); if (on && !play) { ir(0); play = true; $q("[data-a=play]").textContent = "⏸ Pausar"; } }
     if (a === "cheia") alternarCheia();
@@ -275,7 +277,10 @@ export async function cena3D(el, id, { altura = 420, aoPasso } = {}){
   const registrar = () => {
     L.CONSTRUTORES[ID] = () => { const J = instanciar(L, id, X, EMB); J.aplicar(s, k); let tt = 0, ss = s, kk = k; clearInterval(anima);
       anima = setInterval(() => { tt += .033; if (kk < 1) { kk = Math.min(1, kk + .033 / cena.passos[ss][2]); } else if (ss < N - 1) { ss++; kk = 0; } else { ss = 0; kk = 0; } J.aplicar(ss, kk); J.tick(tt); }, 33);
-      return J.K.g; };
+      // a RV mede a peça com tudo dentro, até o que ainda está oculto (há efeitos de 2 m): ela mede só uma caixa invisível
+      // do tamanho da montagem medida aqui, e a cena entra logo depois, já centrada sobre a bancada
+      const g = new THREE.Group(), med = new THREE.Mesh(new THREE.BoxGeometry(t3.x, t3.y, t3.z)); med.visible = false; med.position.copy(cx); g.add(med);
+      queueMicrotask(() => g.add(J.K.g)); return g; };
     const A = window.LABQUIM_ACERVO; if (A && !A.some(m => m.id === ID)) A.push({ id: ID, nome: cena.titulo, categoria: "Processos de separação (SeparaLab)", modelo3d: "original" });
   };
   const desregistrar = () => { clearInterval(anima); delete L.CONSTRUTORES[ID]; const A = window.LABQUIM_ACERVO; if (A) { const i = A.findIndex(m => m.id === ID); if (i >= 0) A.splice(i, 1); } };

@@ -20,7 +20,7 @@ function toast(html, tipo = "info", ms = 4200){
   setTimeout(() => { t.classList.add("sai"); setTimeout(() => t.remove(), 400); }, ms);
 }
 const msgErro = e => toast("⚠️ " + esc(e && e.message ? e.message : String(e)), "erro", 6500);
-import { barraCaptura } from "../../captura.js?v=5";
+import { barraCaptura } from "../../captura.js?v=6";
 
 /* 📸 Foto e ⏺️ Gravar (horizontal ou vertical) no 3D, na RA e na RV: só administrador, arquivo salvo no aparelho */
 export const MARCA_CAP = "Dominó Inorgânico · GEPTEC/IFAL";

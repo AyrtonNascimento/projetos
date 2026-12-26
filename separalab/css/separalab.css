@@ -487,6 +487,7 @@ html.calmo .fq-sp i,:root.a11y-movimento .fq-sp i{ animation:none !important }
 
 /* captura (📷 foto e ⏺ vídeo) em qualquer tela 3D, animação, RA ou RV */
 .cap-bar{ position:absolute; top:8px; right:8px; z-index:5; display:flex; gap:6px; align-items:center; flex-direction:row-reverse; }
+.cap-bar[hidden]{ display:none !important; }
 .cap-bt{ width:38px; height:38px; border-radius:50%; border:1px solid rgba(255,255,255,.55); background:rgba(12,30,44,.72); color:#fff; font-size:1.05rem; cursor:pointer; display:grid; place-items:center; box-shadow:0 2px 8px rgba(0,0,0,.25); }
 .cap-bt:hover{ background:rgba(15,157,138,.9); } .cap-bt:focus-visible{ outline:3px solid #ffd24a; outline-offset:2px; }
 .cap-bt.gravando{ background:#d62828; animation:capPulsa 1.2s infinite; }

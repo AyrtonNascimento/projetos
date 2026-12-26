@@ -3,8 +3,8 @@
    cada cartão recebe só uma imagem 2D, atualizada enquanto o cartão está na tela. Clicar abre a cena
    grande, que gira com o dedo ou o mouse. Peças de laboratório vêm do LABQUIM; o resto é criado aqui. */
 import * as THREE from "three";
-import { carregarLab, reduz } from "./bequer3d.js?v=20261226r";
-import { esc } from "./util.js?v=20261226r";
+import { carregarLab, reduz } from "./bequer3d.js?v=20261226s";
+import { esc } from "./util.js?v=20261226s";
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const std = o => new THREE.MeshStandardMaterial(o), fis = o => new THREE.MeshPhysicalMaterial(o);
@@ -156,8 +156,8 @@ export async function miniaturas(cartoes, { mapa = CENAS, w = 280, h = 200, rotu
 
 /* ---------- cena grande, para girar e aproximar ---------- */
 const MOD = new URL("../../vidrariasequipamentos/", import.meta.url).href, VR = "?v=20261220a";
-let rv = null; const carregarRV = () => rv || (rv = import(MOD + "js/rarv.js" + VR));
-function cssRV(){ if (document.getElementById("cssRarv")) return; const l = document.createElement("link"); l.id = "cssRarv"; l.rel = "stylesheet"; l.href = "../vidrariasequipamentos/rarv.css" + VR; document.head.appendChild(l); }
+let rv = null; const carregarRV = () => rv || (rv = import(MOD + "js/rarv.js?v=20261226b"));
+function cssRV(){ if (document.getElementById("cssRarv")) return; const l = document.createElement("link"); l.id = "cssRarv"; l.rel = "stylesheet"; l.href = "../vidrariasequipamentos/rarv.css?v=20261226c"; document.head.appendChild(l); }
 const tamanho = g => { g.updateMatrixWorld(true); const b = new THREE.Box3(); g.traverse(o => { if (o.isMesh && !o.isInstancedMesh) b.expandByObject(o); }); if (b.isEmpty()) g.traverse(o => { if (o.isInstancedMesh) { o.computeBoundingBox?.(); b.expandByObject(o); } }); const t = b.getSize(V()); g.userData.tamanho = { x: t.x || .1, y: t.y || .1, z: t.z || .1 }; return g; };
 export async function abrirGrande(nome, titulo, texto, mapa = CENAS){
   if (!(await prep())) return;

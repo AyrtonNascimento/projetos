@@ -10,7 +10,7 @@ const M = "20261220a";
 const M2 = "20261226b", NOVOS = ["rarv", "ra-pagina"]; // módulos trocados depois (o resto do site importa os outros com M)
 const MODULOS = ["atualizar3d", "base3d", "captura", "editor", "epi3d", "equip3d", "marcador", "modelos3d", "ra-pagina", "rarv", "utensilios3d", "visor3d"];
 const ARQUIVOS = [
-  "./", "index.html", "ra.html", "cartoes.html", "manifest.webmanifest", `rarv.css?v=${M}`, `acervo.js?v=${M}`, "desafios-dados.js?v=20261216",
+  "./", "index.html", "ra.html", "cartoes.html", "manifest.webmanifest", "rarv.css?v=20261226c", `acervo.js?v=${M}`, "desafios-dados.js?v=20261216",
   "geptec-kit.js?v=20261216q", `js/offline.js?v=${V}`, ...MODULOS.map(m => `js/${m}.js?v=${NOVOS.includes(m) ? M2 : M}`),
   "geptec-circulo.png", "geptec-horizontal.png", "ifal-horizontal.png", "ifal-vertical.png", "avatar.png", "meunome.png", "sem-foto.svg",
   "icone-192.png", "icone-512.png",
@@ -20,7 +20,7 @@ const ARQUIVOS = [
   ...["agitador", "banho-maria", "barra-magnetica", "capela", "jaleco", "micropipeta", "microscopio", "phmetro", "termometro"].map(m => `modelos/${m}.png`),
   // do portal GEPTEC (login, acessibilidade, compartilhar, contador, conteúdo editável, foto e gravação, cenas 3D)
   "../auth.js?v=20", "../acessibilidade.js?v=2", "../compartilhar.js?v=1", "../contador.js?v=2", "../projeto-conteudo.js?v=2",
-  "../captura.js?v=5", "../mp4inteiro.js?v=1", "../zip.js?v=1", "../3d/botao.js?v=1", `../3d/js/cena.js?v=${M}`, `../3d/js/palco.js?v=${M}`
+  "../captura.js?v=6", "../mp4inteiro.js?v=1", "../zip.js?v=1", "../3d/botao.js?v=1", `../3d/js/cena.js?v=${M}`, `../3d/js/palco.js?v=${M}`
 ];
 
 self.addEventListener("install", e => {

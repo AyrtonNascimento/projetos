@@ -9,7 +9,7 @@
    ========================================================= */
 import { FUNCOES } from "./dados.js?v=20261226n";
 import { layoutMesa } from "./lab.js?v=20261226n";
-import { barraCaptura } from "../../captura.js?v=5";
+import { barraCaptura } from "../../captura.js?v=6";
 
 const B = f => f.replace(/\d/g, d => "₀₁₂₃₄₅₆₇₈₉"[d]);
 const CHAVE = "domino_mesa_zoom";

@@ -1,5 +1,5 @@
 /* SeparaLab 360° · Aprender (hub das centrais conceituais) */
-import { P, cartao } from "./util.js?v=20261226r";
+import { P, cartao } from "./util.js?v=20261226s";
 
 const AREAS = [
   ["#/materia", "🌍", "Matéria e suas transformações", "Matéria, corpo, objeto, estados físicos, propriedades e fenômenos físicos e químicos", "materia"],

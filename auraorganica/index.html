@@ -617,7 +617,7 @@ let cap3d = null;
 async function capturar3D(){
   const A = window.GEPTEC_AUTH; if (cap3d || !(A && A.usuario && A.usuario.admin)) return;
   try {
-    const { barraCaptura } = await import("../captura.js?v=5"), nome = () => m3.lista[m3.i].nome;
+    const { barraCaptura } = await import("../captura.js?v=6"), nome = () => m3.lista[m3.i].nome;
     cap3d = cap3d || barraCaptura($("molView"), () => ({ canvas: $("molView").querySelector("canvas"), fundo: "#ffffff" }),
       () => "aura-organica-" + nome().normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + "-3d",
       { marca: "Aura Orgânica · GEPTEC/IFAL", legenda: () => ({ titulo: nome() }) });

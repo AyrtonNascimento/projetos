@@ -111,7 +111,8 @@ function enquadramento({ canvas, renderer, camera, imersiva }, W, H){
     }
   };
 }
-const doisQuadros = () => new Promise(ok => requestAnimationFrame(() => requestAnimationFrame(ok)));
+// espera o navegador redesenhar com o novo enquadramento; se os quadros atrasarem (aparelho ocupado), segue em 200 ms
+const doisQuadros = () => new Promise(ok => { let foi = false; const fim = () => { if (!foi) { foi = true; ok(); } }; requestAnimationFrame(() => requestAnimationFrame(fim)); setTimeout(fim, 200); });
 
 /* Põe os botões 📸 Foto e ⏺️ Gravar em `onde`. fonte() devolve { canvas, video?, fundo?, renderer?, camera?, imersiva? };
    nome() devolve o começo do nome do arquivo (ex.: "labquim-bequer-3d"). Devolve { parar } para o
@@ -164,7 +165,7 @@ export function barraCaptura(onde, fonte, nome, { classe = "", marca = "LABQUIM 
     escolha(false); bGrav.focus(); if (rec || quadro) return;
     const f = fonte(); if (!f || !f.canvas) return;
     const [W, H] = FORMATOS[forma], cv = document.createElement("canvas"), c = cv.getContext("2d"), vez = ++preparo; cv.width = W; cv.height = H;
-    if (f.renderer && f.camera) { quadro = enquadramento(f, W, H); quadro.aplicar(); await doisQuadros(); if (vez !== preparo) return; }
+    if (f.renderer && f.camera) { quadro = enquadramento(f, W, H); quadro.aplicar(); await doisQuadros(); if (vez !== preparo) { soltar(); return; } }
     compor(c, f, marca, legenda());
     const arquivo = `${nome()}-${forma}-${carimbo()}`; // agora: ao parar, a tela pode já ter fechado
     tipo = formato(); pedacos = []; pedido = false;

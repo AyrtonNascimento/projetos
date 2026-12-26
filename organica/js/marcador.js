@@ -4,7 +4,7 @@
    dos dois projetos não se confundem. A imagem da câmera não sai do aparelho.
    ========================================================= */
 import { $, esc } from "../../geometriamolecular/js/util.js";
-import { barraCaptura } from "../../captura.js?v=5";
+import { barraCaptura } from "../../captura.js?v=6";
 import { FUNCOES } from "./estrutura.js";
 
 let promAruco = null;

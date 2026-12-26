@@ -3,7 +3,9 @@
    Telas que já têm seus próprios botões (cena dos processos, simulador) ficam de fora.
    Na RA com câmera, a foto e o vídeo juntam a imagem da câmera com o 3D por cima. */
 const MIN_L = 160, MIN_A = 110, feitos = new WeakSet();
-const temPropria = el => { let p = el.parentElement; for (let i = 0; i < 4 && p; i++, p = p.parentElement) if (p.querySelector('[data-a="foto"],[data-v="foto"]')) return true; return false; };
+/* foto e vídeo do 3D (canvas do three.js, marcado com data-engine) só para administrador; 2D e figuras seguem livres */
+const ehAdmin = () => !!(window.GEPTEC_AUTH && window.GEPTEC_AUTH.usuario && window.GEPTEC_AUTH.usuario.admin);
+const temPropria = el => { let p = el.parentElement; for (let i = 0; i < 4 && p; i++, p = p.parentElement) if (p.querySelector('[data-a="foto"],[data-v="foto"],.cap-barra')) return true; return false; };
 const nomeTela = el => { const s = el.closest("section, .cartao, .ov, main, body"), h = s && s.querySelector("h1, h2, h3, .titulo, summary"); return ((h && h.textContent) || document.title || "SeparaLab 360°").trim().replace(/\s+/g, " ").slice(0, 90); };
 const arquivo = (ext, t) => `separalab-${(t || "tela").normalize("NFD").replace(/[^\w]+/g, "-").replace(/^-|-$/g, "").toLowerCase().slice(0, 40)}-${new Date().toISOString().slice(0, 19).replace(/[:T]/g, "-")}.${ext}`;
 const baixar = (blob, nome) => { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = nome; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };
@@ -33,9 +35,10 @@ function barra(alvo, comVideo){
 
 function paraCanvas(cv){
   const bar = barra(cv, typeof MediaRecorder !== "undefined"), comp = document.createElement("canvas"); let rec = null, raf = 0, partes = [];
+  if (cv.hasAttribute("data-engine")) { const adm = () => { bar.hidden = !ehAdmin(); }; adm(); document.addEventListener("geptec:login", adm); }
   const titulo = () => nomeTela(cv);
   bar.addEventListener("click", e => {
-    const b = e.target.closest("[data-c]"); if (!b) return; e.stopPropagation();
+    const b = e.target.closest("[data-c]"); if (!b) return; e.stopPropagation(); if (bar.hidden) return;
     if (b.dataset.c === "foto") { pintar(comp, cv, titulo()); if (vazio(comp)) { aviso(bar, "Mexa a tela um pouco e tente de novo."); return; } comp.toBlob(bl => bl && baixar(bl, arquivo("png", titulo())), "image/png"); aviso(bar, "Foto salva"); return; }
     if (rec) { rec.stop(); return; }
     if (!comp.captureStream) { aviso(bar, "Este navegador não grava vídeo."); return; }

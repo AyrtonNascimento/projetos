@@ -1,8 +1,8 @@
 /* SeparaLab 360° · início: Erlen dá as boas-vindas, nível de ensino, jornada com o progresso real e portais */
-import { $, $$, P, NIVEIS, esc, xpTotal, nivelXp, medalhas } from "./util.js?v=20261226r";
-import { mascote } from "./mascote.js?v=20261226r";
-import { calmo, comSom, definirCalmo, definirSom, confete } from "./festa.js?v=20261226r";
-import { preencher } from "./offline.js?v=20261226r";
+import { $, $$, P, NIVEIS, esc, xpTotal, nivelXp, medalhas } from "./util.js?v=20261226s";
+import { mascote } from "./mascote.js?v=20261226s";
+import { calmo, comSom, definirCalmo, definirSom, confete } from "./festa.js?v=20261226s";
+import { preencher } from "./offline.js?v=20261226s";
 const trocarNivel = n => document.dispatchEvent(new CustomEvent("sl:trocarNivel", { detail: n }));
 
 /* progresso de cada estação, calculado das atividades feitas (P.ativ) */

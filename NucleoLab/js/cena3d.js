@@ -10,7 +10,7 @@ import * as THREE from "three";
 import { OrbitControls } from "../lib/three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "../lib/three/addons/environments/RoomEnvironment.js";
 import { $, esc, toast, msgErro, semMovimento } from "./util.js?v=20261220b";
-import { barraCaptura } from "../../captura.js?v=5";
+import { barraCaptura } from "../../captura.js?v=6";
 
 /* 📸 Foto e ⏺️ Gravar (horizontal ou vertical) no 3D, na RA e na RV: só administrador, arquivo salvo no aparelho */
 const MARCA_CAP = "NÚCLEO LAB · GEPTEC/IFAL";

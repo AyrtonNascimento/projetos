@@ -2,7 +2,7 @@
    Nada é copiado: os modelos (modelos3d.js), o visor (visor3d.js) e a RA/RV (rarv.js) são importados
    da pasta do LABQUIM, então qualquer melhoria feita lá aparece aqui. O "three" vem do importmap do index.html.
    Os módulos só carregam quando o estudante pede o 3D (economia de dados no celular). */
-import { esc } from "./util.js?v=20261226r";
+import { esc } from "./util.js?v=20261226s";
 
 const BASE = "../vidrariasequipamentos/";   // links e CSS (relativos ao index.html)
 const MOD = new URL("../../vidrariasequipamentos/", import.meta.url).href;   // import() é relativo a este arquivo
@@ -10,13 +10,13 @@ const V = "?v=20261220a";
 let mods = null;
 async function carregar(){
   if (!mods) mods = Promise.all([
-    import(MOD + "js/visor3d.js" + V), import(MOD + "js/rarv.js" + V), import(MOD + "js/modelos3d.js" + V)
+    import(MOD + "js/visor3d.js" + V), import(MOD + "js/rarv.js?v=20261226b"), import(MOD + "js/modelos3d.js" + V)
   ]).then(([v, r, m]) => ({ ...v, ...r, temModelo: m.temModelo, construir: m.construir }));
   return mods;
 }
 function cssRV(){   // estilos das telas de RA/RV do LABQUIM, só quando forem usadas
   if (document.getElementById("cssRarv")) return;
-  const l = document.createElement("link"); l.id = "cssRarv"; l.rel = "stylesheet"; l.href = BASE + "rarv.css" + V; document.head.appendChild(l);
+  const l = document.createElement("link"); l.id = "cssRarv"; l.rel = "stylesheet"; l.href = BASE + "rarv.css?v=20261226c"; document.head.appendChild(l);
 }
 export const ACERVO = () => window.LABQUIM_ACERVO || [];
 export const itemLab = id => ACERVO().find(m => m.id === id);

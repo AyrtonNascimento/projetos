@@ -1,7 +1,7 @@
 /* SeparaLab 360° · visor de sistemas: recipiente com fases (cor + textura + rótulo) e modo de partículas */
-import { SUBST } from "./materiais.js?v=20261226r";
-import { reduzMov, esc } from "./util.js?v=20261226r";
-import { infoMol, elementosDe, corHex, ELEM_NOME } from "./molecdados.js?v=20261226r";
+import { SUBST } from "./materiais.js?v=20261226s";
+import { reduzMov, esc } from "./util.js?v=20261226s";
+import { infoMol, elementosDe, corHex, ELEM_NOME } from "./molecdados.js?v=20261226s";
 const usar3D = () => { try { return localStorage.getItem("sl_vis") !== "2d"; } catch (e) { return true; } };
 
 const padroes = new Map();
@@ -37,7 +37,7 @@ export const descreverFase = (f, i) => `Fase ${i + 1}: ${f.nome}, estado ${({ s:
 export function criarVisor(el, { altura = 300, rotulos = true } = {}){
   el.classList.add("visor-sistema");
   el.innerHTML = `<div class="v3d"></div><canvas role="img" aria-label="Recipiente com o sistema"></canvas>
-    <div class="vis-bts linha"><button type="button" class="bt mini" data-v="dim" aria-pressed="false">🎨 Ver em 2D com padrões</button><button type="button" class="bt mini" data-v="foto">📷 Foto</button><button type="button" class="bt mini" data-v="grav" hidden>⏺ Gravar vídeo</button></div>
+    <div class="vis-bts linha"><button type="button" class="bt mini" data-v="dim" aria-pressed="false">🎨 Ver em 2D com padrões</button><button type="button" class="bt mini" data-v="foto" hidden>📷 Foto</button><button type="button" class="bt mini" data-v="grav" hidden>⏺ Gravar vídeo</button></div>
     <div class="mol-leg dica" aria-live="polite"></div><div class="legenda-fases" aria-live="polite"></div>`;
   const cv = el.querySelector("canvas"), leg = el.querySelector(".legenda-fases"), ctx = cv.getContext("2d"), caixa3 = el.querySelector(".v3d"), molLeg = el.querySelector(".mol-leg");
   let R = null, dest = null, part = false, raf = 0, regioes = [], t0 = performance.now(), aoClicar = null, b3 = null, ctxT = {}, Lc = null, grav = null, morto = false;
@@ -170,18 +170,20 @@ export function criarVisor(el, { altura = 300, rotulos = true } = {}){
     molLeg.innerHTML = `<b>Modelo de partículas</b> (ampliado cerca de 10 milhões de vezes; esquemático): ` + ids.map(id => `${esc(SUBST[id].nome)}: ${esc(infoMol(id).nome || "partícula")} ${elementosDe(id).map(e => `<span class="atomo" style="background:${corHex(e)}" title="${ELEM_NOME[e] || e}"></span>${ELEM_NOME[e] || e}`).join(" ")}`).join(" · "); };
   function ligar3D(){
     caixa3.hidden = false; cv.hidden = true;
-    import("./bequer3d.js?v=20261226r").then(m => m.bequer3D(caixa3, { altura, corFase, aoEscolher: i => { api.destacar(dest === i ? null : i); if (aoClicar) aoClicar(dest); } }).then(b => {
+    import("./bequer3d.js?v=20261226s").then(m => m.bequer3D(caixa3, { altura, corFase, aoEscolher: i => { api.destacar(dest === i ? null : i); if (aoClicar) aoClicar(dest); } }).then(b => {
       if (morto) { b && b.parar(); return; }
       if (!b) { desligar3D(); return; } b3 = b; if (part) b3.modo("mol"); sync3(); prepGrav();
     })).catch(() => desligar3D());
   }
   function desligar3D(){ if (b3) { b3.parar(); b3 = null; } caixa3.hidden = true; caixa3.innerHTML = ""; cv.hidden = false; desenhar(); prepGrav(); }
   function prepGrav(){
-    import("./bequer3d.js?v=20261226r").then(m => { grav = m.gravador(b3 ? b3.canvas : cv, () => `${ctxT.T != null ? (Math.round(ctxT.T * 10) / 10 + " °C · ").replace(".", ",") : ""}${R ? R.nome + " · " + R.nFases + " fase(s), " + R.nComp + " componente(s)" : ""}`, "separalab-sistema");
-      bts.querySelector("[data-v=grav]").hidden = !grav.podeGravar(); });
+    import("./bequer3d.js?v=20261226s").then(m => { grav = m.gravador(b3 ? b3.canvas : cv, () => `${ctxT.T != null ? (Math.round(ctxT.T * 10) / 10 + " °C · ").replace(".", ",") : ""}${R ? R.nome + " · " + R.nFases + " fase(s), " + R.nComp + " componente(s)" : ""}`, "separalab-sistema");
+      capAdm = () => { if (!el.isConnected || !grav) return; const pode = !b3 || m.ehAdmin(); bts.querySelector("[data-v=foto]").hidden = !pode; bts.querySelector("[data-v=grav]").hidden = !pode || !grav.podeGravar(); }; capAdm(); });
   }
+  let capAdm = () => {}; document.addEventListener("geptec:login", () => capAdm());
   bts.onclick = e => { const b = e.target.closest("[data-v]"); if (!b) return;
     if (b.dataset.v === "dim") { const para2 = !!b3 || !caixa3.hidden; try { localStorage.setItem("sl_vis", para2 ? "2d" : "3d"); } catch (x) {} b.textContent = para2 ? "🧊 Ver em 3D realista" : "🎨 Ver em 2D com padrões"; b.setAttribute("aria-pressed", String(para2)); para2 ? desligar3D() : ligar3D(); }
+    if ((b.dataset.v === "foto" || b.dataset.v === "grav") && bts.querySelector("[data-v=foto]").hidden) return;
     if (b.dataset.v === "foto" && grav) grav.foto();
     if (b.dataset.v === "grav" && grav) { const on = grav.gravar(); b.textContent = on ? "⏹ Parar e salvar o vídeo" : "⏺ Gravar vídeo"; b.classList.toggle("pri", on); } };
   if (usar3D()) ligar3D(); else { caixa3.hidden = true; bts.querySelector("[data-v=dim]").textContent = "🧊 Ver em 3D realista"; prepGrav(); }

@@ -1,12 +1,12 @@
 /* SeparaLab 360° · Fases e Componentes (seção 35) e Banco de sistemas (seção 38) */
-import { $, $$, esc, P, t, ehSuperior, questao, botaoOuvir, registrar, pontuar } from "./util.js?v=20261226r";
-import { miniaturas, abrirGrande } from "./materia3d.js?v=20261226r";
-import { CENAS_FASES } from "./conceitos3d.js?v=20261226r";
-import { SUBST, MAT } from "./materiais.js?v=20261226r";
-import { classificar } from "./motor.js?v=20261226r";
-import { SISTEMAS, cfgDe } from "./sistemas.js?v=20261226r";
-import { criarVisor } from "./desenho.js?v=20261226r";
-import { fasecheck } from "./fasecheck.js?v=20261226r";
+import { $, $$, esc, P, t, ehSuperior, questao, botaoOuvir, registrar, pontuar } from "./util.js?v=20261226s";
+import { miniaturas, abrirGrande } from "./materia3d.js?v=20261226s";
+import { CENAS_FASES } from "./conceitos3d.js?v=20261226s";
+import { SUBST, MAT } from "./materiais.js?v=20261226s";
+import { classificar } from "./motor.js?v=20261226s";
+import { SISTEMAS, cfgDe } from "./sistemas.js?v=20261226s";
+import { criarVisor } from "./desenho.js?v=20261226s";
+import { fasecheck } from "./fasecheck.js?v=20261226s";
 
 const CONCEITOS = [
   ["Sistema", { fund: "A parte do mundo que escolhemos estudar, como o conteúdo de um copo.", medio: "Porção do universo delimitada para estudo (ex.: o conteúdo de um béquer)." }],
