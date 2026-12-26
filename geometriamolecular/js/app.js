@@ -6,6 +6,7 @@
 import { $, $$, esc, api, msgErro, toast, NIVEIS, dialogo } from "./util.js";
 import { G, nivelDe, CAPITULOS } from "./gamificacao.js";
 import { TEXTOS_INICIO, CARTOES_INICIO } from "./textos-inicio.js?v=1";
+import * as OFF from "./offline.js";
 
 const VERSAO_DADOS = "20261210a";
 const main = $("#conteudo");
@@ -99,6 +100,7 @@ async function rotear(){
   if (atual && atual.desmontar) { try { atual.desmontar(); } catch (e) { console.error(e); } }
   atual = null;
   $$(".abas a").forEach(a => a.toggleAttribute("aria-current", a.dataset.r === (nome === "sala" ? "salas" : nome)));
+  if (OFF.barrar(main, nome)) { main.className = "rota-" + nome; document.title = "Sem internet · GeoMol Quest"; return; }
   main.innerHTML = `<div class="carregando"><span class="spin" aria-hidden="true"></span> Carregando…</div>`;
   try {
     const mod = await ROTAS[nome]();
@@ -137,6 +139,7 @@ function montarInicio(el){
         <p class="sobre-t">${nome ? `Olá, ${esc(nome)}!` : "Bem-vindo(a)!"} · ${esc(NIVEIS[S.nivel])}</p>
         <h1>GeoMol Quest <small class="h1-sub" data-tx="ini-sub">${TX["ini-sub"]}</small></h1>
         <p class="lead" data-tx="ini-lead">${TX["ini-lead"]}</p>
+        <p class="linha" data-instalar hidden></p>
       </div>
       <div class="heroi-cap">${capHtml}</div>
     </section>
@@ -161,6 +164,7 @@ function montarInicio(el){
     </div>
     ${ctx.ehProfessor() ? `<section class="painel prof-atalho"><h2>🧑‍🏫 Área do professor</h2><p>Crie turmas, atividades e salas ao vivo; acompanhe o desempenho e exporte relatórios.</p>
       <p><a class="btn pri" href="#/professor">Abrir painel</a> <a class="btn" href="#/salas">Criar sala ao vivo</a></p></section>` : ""}`;
+    OFF.preencher(el.querySelector("[data-instalar]"));
   };
   desenhar();
   const re = () => desenhar();
@@ -233,6 +237,7 @@ function aplicarEdicoes(){
     return;
   }
   G.iniciar({ moleculas: D.moleculas.length });
+  OFF.iniciar($("#offAviso"));
   window.addEventListener("hashchange", rotear);
   rotear();
   if (window.GEPTEC_AUTH) GEPTEC_AUTH.pronto(u => { S.usuario = u; ctx.recarregarEu(); });

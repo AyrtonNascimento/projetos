@@ -498,3 +498,6 @@ body.mk-aberto{overflow:hidden}
 .cap-barra.cap-mk{top:calc(104px + env(safe-area-inset-top))}
 .com-camera .cap-barra{top:46px}
 @media (prefers-reduced-motion:reduce){.cap-barra button.on{animation:none}}
+/* aviso "Sem internet" (js/offline.js) */
+.off-aviso{max-width:1240px;margin:12px auto 0;width:calc(100% - 32px);box-sizing:border-box;padding:12px 16px;border-radius:14px;border:2px solid #14213D;border-left:8px solid #E8A33D;background:#FFF6E0;color:#14213D;font-weight:600;line-height:1.45}
+.off-aviso[hidden],[data-instalar][hidden]{display:none}

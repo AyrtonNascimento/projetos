@@ -58,8 +58,11 @@ const varrer = d => readdirSync(join(RAIZ, pasta, d), { withFileTypes: true }).f
 for (const f of varrer("js")) if (!naLista.has(`/${pasta}/${f}`)) precisa.set(new URL(f, BASE).href, "pasta js/");
 
 // 3. resultado
-const faltam = [...precisa].filter(([u]) => !guardados.has(u) && !u.endsWith(".html"));
-const somem = [...guardados].filter(u => u.startsWith("http://site/") && !new URL(u).pathname.endsWith("/") && ler(u) == null);
+// o sw.js que procura a cópia pelo caminho (sem o ?v=) avisa com "conferir-offline: pelo caminho"
+const peloCaminho = /conferir-offline: pelo caminho/.test(readFileSync(join(RAIZ, pasta, "sw.js"), "utf8"));
+const tem = u => guardados.has(u) || (peloCaminho && naLista.has(new URL(u).pathname));
+const faltam = [...precisa].filter(([u]) => !tem(u) && !u.endsWith(".html"));
+const somem = [...guardados].filter(u => u.startsWith("http://site/") && !new URL(u).pathname.endsWith("/") && ler(u.split("?")[0]) == null);
 for (const [u, de] of faltam) console.log(`❌ fora da lista do sw.js: ${u.replace("http://site/", "")}   (pedido por ${de})`);
 for (const u of somem) console.log(`❌ na lista, mas o arquivo não existe: ${u.replace("http://site/", "")}`);
 console.log(faltam.length || somem.length ? `\n${faltam.length + somem.length} problema(s) em ${pasta}.` : `✅ ${pasta}: as ${precisa.size} dependências das páginas estão guardadas pelo sw.js (${guardados.size} arquivos na lista).`);
