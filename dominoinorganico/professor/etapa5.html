@@ -1,0 +1,513 @@
+<!-- Dominó Inorgânico · Caderno do Professor · Etapa 5. Aberto pela aba "🎓 Professor" do editar.html (professor-aba.js). -->
+<h2>🤖 Etapa 5 · Os adversários do computador</h2>
+<p style="font-weight:700;color:var(--pf-mut)">Na partida individual, o estudante joga contra 1 a 3 adversários do computador, no nível <b>Fácil</b>, <b>Médio</b> ou <b>Difícil</b>. Os três obedecem às mesmas regras: só escolhem entre as jogadas válidas, que o motor do jogo calcula. O que muda é <b>como escolhem</b>. Esta etapa abre essas três "cabeças", mede qual vence mais e mostra um limite do nível Difícil que o professor precisa conhecer.</p>
+<nav class="pf-sum" aria-label="Partes desta etapa"></nav>
+
+<h3 id="e5-abertura">1. Para começar</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>🎯 Ao final você vai saber</b><ul>
+    <li>como cada nível escolhe a jogada;</li>
+    <li>por que o Médio é, no fundo, uma estratégia <b>química</b>;</li>
+    <li>quanto cada nível vence, medido em centenas de rodadas;</li>
+    <li>qual nível indicar para cada turma, e o que o Difícil "enxerga".</li></ul></div>
+  <div class="pf-box"><b>⏱️ Tempo</b><p>Uns <b>45 minutos</b> para estudar sozinho.</p><p>Na formação, use o roteiro de <b>2 horas</b> do item 8.</p></div>
+  <div class="pf-box"><b>🧰 Você vai precisar</b><ul>
+    <li>só do navegador: os exemplos rodam aqui mesmo;</li>
+    <li>ter feito as Etapas 2 a 4 (encaixe, rodada e pontos);</li>
+    <li>para a oficina: um computador ou celular por dupla.</li></ul></div>
+</div>
+
+<h3 id="e5-ideia">2. A ideia central: mesmas regras, três jeitos de pensar</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>🟢 Fácil: ao acaso</b><p>Sorteia uma das jogadas válidas. Nunca erra a química, porque só joga encaixes corretos, mas não pensa em estratégia. É o nível usado sempre no modo <b>🧭 Treinamento</b>, mesmo que outro nível esteja marcado.</p></div>
+  <div class="pf-box"><b>🟡 Médio: a peça mais pesada</b><p>Joga primeiro a peça de <b>mais pontos</b>. Como, num fechamento, vence quem tem a mão mais leve (Etapa 4), livrar-se do Pb(OH)₄ (91) cedo é uma boa ideia. É a estratégia de quem consulta a tabela periódica.</p></div>
+  <div class="pf-box"><b>🔴 Difícil: dá nota a cada jogada</b><p>Simula cada jogada possível e soma pontos de critério (Figura 1): bater, fechar ganhando, travar o próximo e guardar opções. Joga a de maior nota.</p></div>
+</div>
+<figure class="pf-fig">
+  <svg viewBox="0 0 760 240" role="img" aria-label="Os três níveis do computador diante das mesmas jogadas válidas. Fácil: sorteia uma delas. Médio: joga a peça de mais pontos, para não ficar com a mão pesada. Difícil: dá uma nota a cada jogada, somando o peso da peça, mil se bater, mais ou menos quinhentos se fechar ganhando ou perdendo, quinze se travar o próximo jogador e dois por opção que guarda para depois; joga a de maior nota.">
+    <text x="20" y="24" font-size="14" font-weight="900" fill="#14213D">As mesmas jogadas válidas, três jeitos de escolher</text>
+    <g font-weight="800" font-size="12">
+      <rect x="20" y="44" width="230" height="170" rx="12" fill="#e5f6ea" stroke="#15803d" stroke-width="2.5"/>
+      <text x="135" y="72" text-anchor="middle" fill="#15803d" font-size="14">🟢 Fácil</text>
+      <text x="135" y="104" text-anchor="middle" fill="#3d4a55">sorteia uma das</text><text x="135" y="122" text-anchor="middle" fill="#3d4a55">jogadas válidas</text>
+      <text x="135" y="168" text-anchor="middle" fill="#3d4a55" font-size="11">bom para quem está</text><text x="135" y="184" text-anchor="middle" fill="#3d4a55" font-size="11">aprendendo a encaixar</text>
+      <rect x="265" y="44" width="230" height="170" rx="12" fill="#fef9c3" stroke="#a16207" stroke-width="2.5"/>
+      <text x="380" y="72" text-anchor="middle" fill="#a16207" font-size="14">🟡 Médio</text>
+      <text x="380" y="104" text-anchor="middle" fill="#3d4a55">joga a peça de</text><text x="380" y="122" text-anchor="middle" fill="#3d4a55">mais pontos</text>
+      <text x="380" y="168" text-anchor="middle" fill="#3d4a55" font-size="11">livra-se do Pb(OH)₄ e do</text><text x="380" y="184" text-anchor="middle" fill="#3d4a55" font-size="11">FeI₃ antes de o jogo fechar</text>
+      <rect x="510" y="44" width="230" height="170" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="2.5"/>
+      <text x="625" y="72" text-anchor="middle" fill="#b91c1c" font-size="14">🔴 Difícil</text>
+      <text x="625" y="100" text-anchor="middle" fill="#3d4a55">nota = peso da peça</text>
+      <text x="625" y="120" text-anchor="middle" fill="#3d4a55">+1000 se bate</text>
+      <text x="625" y="140" text-anchor="middle" fill="#3d4a55">±500 se fecha (ganha/perde)</text>
+      <text x="625" y="160" text-anchor="middle" fill="#3d4a55">+15 se trava o próximo</text>
+      <text x="625" y="180" text-anchor="middle" fill="#3d4a55">+2 por opção guardada</text>
+      <g class="sobe"><text x="625" y="203" text-anchor="middle" fill="#b91c1c" font-size="11">joga a de maior nota</text></g>
+    </g>
+  </svg>
+  <figcaption>Figura 1. Os três níveis, como em <code>escolherJogada()</code> no código.</figcaption>
+</figure>
+<div class="pf-alerta"><b>O Difícil olha cartas que não deveria ver.</b> Para saber se uma jogada "trava o próximo" ou se um fechamento será vitória, o código simula a rodada inteira, <b>com as mãos dos adversários e do estudante</b>. Uma pessoa não teria essa informação. O computador não usa isso para trapacear nas regras (só joga encaixes válidos), mas tem uma vantagem que um jogador humano não tem. Vale contar isso à turma e usar o Difícil como desafio, não como medida de "quem é melhor".</div>
+
+<h3 id="e5-mao">3. Mão na massa</h3>
+<p>Em cada passo: <b>leia</b> o código, toque em <b>▶ Rodar</b>, <b>mude algo</b> e rode de novo. O código é o de <code>dominoinorganico/js/motor.js</code>, simplificado.</p>
+
+<div class="pf-passo">
+  <h4><span>1</span>Os três níveis diante da mesma mão</h4>
+  <p>A rodada é sorteada com uma <b>semente</b> (Etapa 3), então sai sempre igual. Depois de 4 jogadas para montar a mesa, perguntamos a cada nível o que ele faria com a mesma mão.</p>
+  <div class="pf-play"><pre class="pf-cod">document.body.style.cssText = "margin:0;padding:6px 8px;font:600 12px/1.4 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+// --- a página: os três níveis diante da mesma mão ---
+const PECAS = [[1,"acido","KOH"],[2,"base","FeI3"],[3,"sal","FeO"],[4,"oxido","HF"],[5,"acido","NaCl"],[6,"base","MgO"],[7,"sal","HCl"],
+  [8,"oxido","NaOH"],[9,"acido","CaO"],[10,"base","HI"],[11,"sal","Ba(OH)2"],[12,"oxido","KCl"],[13,"acido","HCN"],[14,"base","Be(OH)2"],
+  [15,"sal","CaCO3"],[16,"oxido","SO3"],[17,"acido","Al(OH)3"],[18,"base","Na2CO3"],[19,"sal","ZnO"],[20,"oxido","H2SO4"],[21,"acido","NaNO3"],
+  [22,"base","Na2O"],[23,"sal","H3PO4"],[24,"oxido","NH4OH"],[25,"acido","CO2"],[26,"base","HNO3"],[27,"sal","Pb(OH)4"],[28,"oxido","MgSO4"]];
+const FUNCAO = { KOH:"base", FeI3:"sal", FeO:"oxido", HF:"acido", NaCl:"sal", MgO:"oxido", HCl:"acido", NaOH:"base", CaO:"oxido", HI:"acido",
+  "Ba(OH)2":"base", KCl:"sal", HCN:"acido", "Be(OH)2":"base", CaCO3:"sal", SO3:"oxido", "Al(OH)3":"base", Na2CO3:"sal", ZnO:"oxido",
+  H2SO4:"acido", NaNO3:"sal", Na2O:"oxido", H3PO4:"acido", NH4OH:"base", CO2:"oxido", HNO3:"acido", "Pb(OH)4":"base", MgSO4:"sal" };
+const PECA = Object.fromEntries(PECAS.map(([id, rotulo, formula]) =&gt; [id, { id, rotulo, formula }]));
+const Z = { H:1, Be:4, C:6, N:7, O:8, F:9, Na:11, Mg:12, Al:13, P:15, S:16, Cl:17, K:19, Ca:20, Fe:26, Zn:30, I:53, Ba:56, Pb:82 };
+function atomos(f) {   // "Ba(OH)2" → { Ba: 1, O: 2, H: 2 }
+  const pilha = [{}], re = /([A-Z][a-z]?)(\d*)|(\()|(\))(\d*)/g; let m;
+  while ((m = re.exec(f))) {
+    if (m[1]) { const t = pilha[pilha.length - 1]; t[m[1]] = (t[m[1]] || 0) + (Number(m[2]) || 1); }
+    else if (m[3]) pilha.push({});
+    else if (m[4]) { const d = pilha.pop(), k = Number(m[5]) || 1, t = pilha[pilha.length - 1]; for (const [e, n] of Object.entries(d)) t[e] = (t[e] || 0) + n * k; }
+  }
+  return pilha[0];
+}
+const pontos = (f, criterio) =&gt; Object.entries(atomos(f)).reduce((s, [e, n]) =&gt; s + Z[e] * (criterio === "atomos" ? n : 1), 0);
+// === como em dominoinorganico/js/motor.js ===
+function rngSemente(s) { s = (s &gt;&gt;&gt; 0) || 1; return () =&gt; { s ^= s &lt;&lt; 13; s &gt;&gt;&gt;= 0; s ^= s &gt;&gt;&gt; 17; s ^= s &lt;&lt; 5; s &gt;&gt;&gt;= 0; return s / 4294967296; }; }
+function embaralhar(lista, rng) { const a = lista.slice(); for (let i = a.length - 1; i &gt; 0; i--) { const j = Math.floor(rng() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function novaRodada(jogadores, porMao, rng, quemComeca = 0) {
+  const ids = embaralhar(PECAS.map(p =&gt; p[0]), rng);
+  const maos = Array.from({ length: jogadores }, (_, j) =&gt; ids.slice(j * porMao, (j + 1) * porMao));
+  return { maos, dorme: ids.slice(jogadores * porMao), mesa: [], vez: quemComeca, passes: 0, fim: null };
+}
+const pontas = r =&gt; r.mesa.length ? [r.mesa[0].lados[0], r.mesa[r.mesa.length - 1].lados[1]] : [null, null];
+function ladoQueEncaixa(p, ponta) {
+  if (!ponta) return "qualquer";
+  if (ponta.tipo === "funcao") return FUNCAO[p.formula] === ponta.valor ? "formula" : null;
+  return p.rotulo === FUNCAO[ponta.valor] ? "funcao" : null;
+}
+function jogadasValidas(r, j) {
+  const out = [], [e, d] = pontas(r);
+  for (const id of r.maos[j]) {
+    if (!r.mesa.length) { out.push({ id, lado: "dir" }); continue; }
+    if (ladoQueEncaixa(PECA[id], e)) out.push({ id, lado: "esq" });
+    if (ladoQueEncaixa(PECA[id], d)) out.push({ id, lado: "dir" });
+  }
+  return out;
+}
+function colocar(r, j, { id, lado }) {
+  const p = PECA[id], F = { tipo: "formula", valor: p.formula }, N = { tipo: "funcao", valor: p.rotulo };
+  const ponta = pontas(r)[lado === "esq" ? 0 : 1], toca = ladoQueEncaixa(p, ponta);
+  const lados = !r.mesa.length ? [F, N] : lado === "dir" ? (toca === "formula" ? [F, N] : [N, F]) : (toca === "formula" ? [N, F] : [F, N]);
+  if (lado === "esq") r.mesa.unshift({ id, lados }); else r.mesa.push({ id, lados });
+  r.maos[j].splice(r.maos[j].indexOf(id), 1); r.passes = 0;
+}
+const alguemJoga = r =&gt; r.maos.some((_, j) =&gt; jogadasValidas(r, j).length &gt; 0);
+function turno(r, escolher) {        // uma vez: joga se puder, senão passa; depois confere o fim
+  const j = r.vez, ops = jogadasValidas(r, j);
+  if (!ops.length) { r.passes++; r.vez = (j + 1) % r.maos.length; return { j, passou: true }; }
+  const m = escolher(ops); colocar(r, j, m);
+  if (!r.maos[j].length) r.fim = { como: "bateu", quem: j };
+  else if (!alguemJoga(r)) r.fim = { como: "fechou", quem: j };
+  else r.vez = (j + 1) % r.maos.length;
+  return { j, id: m.id, lado: m.lado };
+}
+const clonar = r =&gt; JSON.parse(JSON.stringify(r));
+const valor = id =&gt; pontos(PECA[id].formula);
+function jogarJ(r, j, m) {   // joga e marca o fim, com o fechamento natural ou forçado (como jogar() em motor.js)
+  const antes = clonar(r), outras = jogadasValidas(r, j).filter(o =&gt; !(o.id === m.id &amp;&amp; o.lado === m.lado));
+  colocar(r, j, m);
+  if (!r.maos[j].length) { r.fim = { como: "bateu", quem: j }; return; }
+  if (!alguemJoga(r)) { const forcado = outras.some(o =&gt; { const t = clonar(antes); colocar(t, j, o); return !t.maos[j].length || alguemJoga(t); });
+    r.fim = { como: "fechou", quem: j, forcado }; return; }
+  r.vez = (j + 1) % r.maos.length;
+}
+function vencedor(r) {   // como resultado() em motor.js, com empate = rodada sem vencedor
+  if (r.fim.como === "bateu") return r.fim.quem;
+  const P = r.maos.map(m =&gt; m.reduce((s, id) =&gt; s + valor(id), 0)), n = P.length, todos = [...Array(n).keys()];
+  const menor = l =&gt; { const min = Math.min(...l.map(j =&gt; P[j])), f = l.filter(j =&gt; P[j] === min); return f.length === 1 ? f[0] : null; };
+  if (!r.fim.forcado) return menor(todos);
+  const q = r.fim.quem, outros = todos.filter(j =&gt; j !== q);
+  return outros.every(j =&gt; P[q] &lt; P[j]) ? q : menor(outros);
+}
+// === os três níveis, como escolherJogada() em motor.js ===
+function escolher(r, j, nivel, rng) {
+  const ops = jogadasValidas(r, j);
+  if (!ops.length) return null;
+  if (nivel === "facil") return ops[Math.floor(rng() * ops.length)];                    // ao acaso
+  if (nivel === "medio") return ops.reduce((a, b) =&gt; valor(b.id) &gt; valor(a.id) ? b : a);  // a mais pesada
+  let melhor = null, nota = -Infinity;                                                  // difícil: dá nota a cada jogada
+  for (const m of ops) {
+    const t = clonar(r); jogarJ(t, j, m);
+    let s = valor(m.id);
+    if (t.fim &amp;&amp; t.fim.como === "bateu") s += 1000;
+    else if (t.fim) s += vencedor(t) === j ? 500 : -500;
+    else if (!jogadasValidas(t, (j + 1) % t.maos.length).length) s += 15;
+    s += jogadasValidas({ ...t, vez: j, fim: null }, j).length * 2;
+    if (s &gt; nota) { nota = s; melhor = m; }
+  }
+  return melhor;
+}
+const SEMENTE = 26;
+const r = novaRodada(2, 6, rngSemente(SEMENTE));
+for (let k = 0; k &lt; 4; k++) { const m = escolher(r, r.vez, "facil", rngSemente(k + 1)); if (m) jogarJ(r, r.vez, m); else { r.vez = (r.vez + 1) % 2; } }   // 4 vezes para montar a mesa
+const sub = f =&gt; f.replace(/\d/g, d =&gt; "₀₁₂₃₄₅₆₇₈₉"[d]), [e, d] = pontas(r), ver = l =&gt; l.tipo === "funcao" ? { acido: "Ácido", base: "Base", sal: "Sal", oxido: "Óxido" }[l.valor] || l.valor : sub(l.valor);
+let h = `Pontas: &lt;b&gt;${ver(e)}&lt;/b&gt; e &lt;b&gt;${ver(d)}&lt;/b&gt; · vez do Jogador ${r.vez + 1}, com ${r.maos[r.vez].map(id =&gt; sub(PECA[id].formula) + " (" + valor(id) + ")").join(", ")}&lt;br&gt;`;
+h += `Jogadas válidas: ${jogadasValidas(r, r.vez).map(m =&gt; sub(PECA[m.id].formula) + (m.lado === "esq" ? " ←" : " →")).join(" · ")}&lt;br&gt;&lt;br&gt;`;
+for (const nivel of ["facil", "medio", "dificil"]) {
+  const m = escolher(r, r.vez, nivel, rngSemente(99));
+  h += `${{ facil: "🟢 Fácil", medio: "🟡 Médio", dificil: "🔴 Difícil" }[nivel]}: ${m ? `joga ${sub(PECA[m.id].formula)} (${valor(m.id)} pontos) na ${m.lado === "esq" ? "esquerda" : "direita"}` : "passa"}&lt;br&gt;`;
+}
+document.body.innerHTML = h;
+</pre></div>
+  <p><b>👀 O que observar:</b> com as pontas ZnO e Sal, o Jogador 1 tem três jogadas válidas, e cada nível escolhe uma diferente. O Fácil sorteou o HF (10). O Médio jogou o NaCl (28), a peça mais pesada que encaixa; o Ba(OH)₂ (65) é mais pesado, mas não encaixa em nenhuma ponta. O Difícil preferiu o SO₃ (24), mais leve que o NaCl: o Passo 3 mostra por quê.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Troque <code>rngSemente(99)</code> por outro número. Qual nível muda de jogada? Por quê?</li>
+      <li>Troque <code>SEMENTE = 26</code> por 5. O Médio e o Difícil jogam a mesma peça? Na mesma ponta?</li>
+      <li>Em que situação os três níveis jogam, obrigatoriamente, a mesma coisa?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Só o Fácil, porque é o único que usa o sorteio; o Médio e o Difícil são determinísticos. (2) Os dois jogam o CaO (28), mas o Médio na esquerda e o Difícil na direita, a ponta que trava o adversário. (3) Quando só existe uma jogada válida.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>2</span>Torneio: qual nível vence mais?</h4>
+  <p>Agora dois níveis jogam rodadas inteiras um contra o outro, com 2 jogadores e o critério padrão (soma dos Z). Cada duelo tem <b>600 rodadas</b>, e quem começa se alterna. Leva menos de um segundo.</p>
+  <div class="pf-play"><pre class="pf-cod">document.body.style.cssText = "margin:0;padding:6px 8px;font:600 12px/1.4 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+// --- a página: torneio entre os níveis (2 jogadores, soma dos Z) ---
+const PECAS = [[1,"acido","KOH"],[2,"base","FeI3"],[3,"sal","FeO"],[4,"oxido","HF"],[5,"acido","NaCl"],[6,"base","MgO"],[7,"sal","HCl"],
+  [8,"oxido","NaOH"],[9,"acido","CaO"],[10,"base","HI"],[11,"sal","Ba(OH)2"],[12,"oxido","KCl"],[13,"acido","HCN"],[14,"base","Be(OH)2"],
+  [15,"sal","CaCO3"],[16,"oxido","SO3"],[17,"acido","Al(OH)3"],[18,"base","Na2CO3"],[19,"sal","ZnO"],[20,"oxido","H2SO4"],[21,"acido","NaNO3"],
+  [22,"base","Na2O"],[23,"sal","H3PO4"],[24,"oxido","NH4OH"],[25,"acido","CO2"],[26,"base","HNO3"],[27,"sal","Pb(OH)4"],[28,"oxido","MgSO4"]];
+const FUNCAO = { KOH:"base", FeI3:"sal", FeO:"oxido", HF:"acido", NaCl:"sal", MgO:"oxido", HCl:"acido", NaOH:"base", CaO:"oxido", HI:"acido",
+  "Ba(OH)2":"base", KCl:"sal", HCN:"acido", "Be(OH)2":"base", CaCO3:"sal", SO3:"oxido", "Al(OH)3":"base", Na2CO3:"sal", ZnO:"oxido",
+  H2SO4:"acido", NaNO3:"sal", Na2O:"oxido", H3PO4:"acido", NH4OH:"base", CO2:"oxido", HNO3:"acido", "Pb(OH)4":"base", MgSO4:"sal" };
+const PECA = Object.fromEntries(PECAS.map(([id, rotulo, formula]) =&gt; [id, { id, rotulo, formula }]));
+const Z = { H:1, Be:4, C:6, N:7, O:8, F:9, Na:11, Mg:12, Al:13, P:15, S:16, Cl:17, K:19, Ca:20, Fe:26, Zn:30, I:53, Ba:56, Pb:82 };
+function atomos(f) {   // "Ba(OH)2" → { Ba: 1, O: 2, H: 2 }
+  const pilha = [{}], re = /([A-Z][a-z]?)(\d*)|(\()|(\))(\d*)/g; let m;
+  while ((m = re.exec(f))) {
+    if (m[1]) { const t = pilha[pilha.length - 1]; t[m[1]] = (t[m[1]] || 0) + (Number(m[2]) || 1); }
+    else if (m[3]) pilha.push({});
+    else if (m[4]) { const d = pilha.pop(), k = Number(m[5]) || 1, t = pilha[pilha.length - 1]; for (const [e, n] of Object.entries(d)) t[e] = (t[e] || 0) + n * k; }
+  }
+  return pilha[0];
+}
+const pontos = (f, criterio) =&gt; Object.entries(atomos(f)).reduce((s, [e, n]) =&gt; s + Z[e] * (criterio === "atomos" ? n : 1), 0);
+// === como em dominoinorganico/js/motor.js ===
+function rngSemente(s) { s = (s &gt;&gt;&gt; 0) || 1; return () =&gt; { s ^= s &lt;&lt; 13; s &gt;&gt;&gt;= 0; s ^= s &gt;&gt;&gt; 17; s ^= s &lt;&lt; 5; s &gt;&gt;&gt;= 0; return s / 4294967296; }; }
+function embaralhar(lista, rng) { const a = lista.slice(); for (let i = a.length - 1; i &gt; 0; i--) { const j = Math.floor(rng() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function novaRodada(jogadores, porMao, rng, quemComeca = 0) {
+  const ids = embaralhar(PECAS.map(p =&gt; p[0]), rng);
+  const maos = Array.from({ length: jogadores }, (_, j) =&gt; ids.slice(j * porMao, (j + 1) * porMao));
+  return { maos, dorme: ids.slice(jogadores * porMao), mesa: [], vez: quemComeca, passes: 0, fim: null };
+}
+const pontas = r =&gt; r.mesa.length ? [r.mesa[0].lados[0], r.mesa[r.mesa.length - 1].lados[1]] : [null, null];
+function ladoQueEncaixa(p, ponta) {
+  if (!ponta) return "qualquer";
+  if (ponta.tipo === "funcao") return FUNCAO[p.formula] === ponta.valor ? "formula" : null;
+  return p.rotulo === FUNCAO[ponta.valor] ? "funcao" : null;
+}
+function jogadasValidas(r, j) {
+  const out = [], [e, d] = pontas(r);
+  for (const id of r.maos[j]) {
+    if (!r.mesa.length) { out.push({ id, lado: "dir" }); continue; }
+    if (ladoQueEncaixa(PECA[id], e)) out.push({ id, lado: "esq" });
+    if (ladoQueEncaixa(PECA[id], d)) out.push({ id, lado: "dir" });
+  }
+  return out;
+}
+function colocar(r, j, { id, lado }) {
+  const p = PECA[id], F = { tipo: "formula", valor: p.formula }, N = { tipo: "funcao", valor: p.rotulo };
+  const ponta = pontas(r)[lado === "esq" ? 0 : 1], toca = ladoQueEncaixa(p, ponta);
+  const lados = !r.mesa.length ? [F, N] : lado === "dir" ? (toca === "formula" ? [F, N] : [N, F]) : (toca === "formula" ? [N, F] : [F, N]);
+  if (lado === "esq") r.mesa.unshift({ id, lados }); else r.mesa.push({ id, lados });
+  r.maos[j].splice(r.maos[j].indexOf(id), 1); r.passes = 0;
+}
+const alguemJoga = r =&gt; r.maos.some((_, j) =&gt; jogadasValidas(r, j).length &gt; 0);
+function turno(r, escolher) {        // uma vez: joga se puder, senão passa; depois confere o fim
+  const j = r.vez, ops = jogadasValidas(r, j);
+  if (!ops.length) { r.passes++; r.vez = (j + 1) % r.maos.length; return { j, passou: true }; }
+  const m = escolher(ops); colocar(r, j, m);
+  if (!r.maos[j].length) r.fim = { como: "bateu", quem: j };
+  else if (!alguemJoga(r)) r.fim = { como: "fechou", quem: j };
+  else r.vez = (j + 1) % r.maos.length;
+  return { j, id: m.id, lado: m.lado };
+}
+const clonar = r =&gt; JSON.parse(JSON.stringify(r));
+const valor = id =&gt; pontos(PECA[id].formula);
+function jogarJ(r, j, m) {   // joga e marca o fim, com o fechamento natural ou forçado (como jogar() em motor.js)
+  const antes = clonar(r), outras = jogadasValidas(r, j).filter(o =&gt; !(o.id === m.id &amp;&amp; o.lado === m.lado));
+  colocar(r, j, m);
+  if (!r.maos[j].length) { r.fim = { como: "bateu", quem: j }; return; }
+  if (!alguemJoga(r)) { const forcado = outras.some(o =&gt; { const t = clonar(antes); colocar(t, j, o); return !t.maos[j].length || alguemJoga(t); });
+    r.fim = { como: "fechou", quem: j, forcado }; return; }
+  r.vez = (j + 1) % r.maos.length;
+}
+function vencedor(r) {   // como resultado() em motor.js, com empate = rodada sem vencedor
+  if (r.fim.como === "bateu") return r.fim.quem;
+  const P = r.maos.map(m =&gt; m.reduce((s, id) =&gt; s + valor(id), 0)), n = P.length, todos = [...Array(n).keys()];
+  const menor = l =&gt; { const min = Math.min(...l.map(j =&gt; P[j])), f = l.filter(j =&gt; P[j] === min); return f.length === 1 ? f[0] : null; };
+  if (!r.fim.forcado) return menor(todos);
+  const q = r.fim.quem, outros = todos.filter(j =&gt; j !== q);
+  return outros.every(j =&gt; P[q] &lt; P[j]) ? q : menor(outros);
+}
+// === os três níveis, como escolherJogada() em motor.js ===
+function escolher(r, j, nivel, rng) {
+  const ops = jogadasValidas(r, j);
+  if (!ops.length) return null;
+  if (nivel === "facil") return ops[Math.floor(rng() * ops.length)];                    // ao acaso
+  if (nivel === "medio") return ops.reduce((a, b) =&gt; valor(b.id) &gt; valor(a.id) ? b : a);  // a mais pesada
+  let melhor = null, nota = -Infinity;                                                  // difícil: dá nota a cada jogada
+  for (const m of ops) {
+    const t = clonar(r); jogarJ(t, j, m);
+    let s = valor(m.id);
+    if (t.fim &amp;&amp; t.fim.como === "bateu") s += 1000;
+    else if (t.fim) s += vencedor(t) === j ? 500 : -500;
+    else if (!jogadasValidas(t, (j + 1) % t.maos.length).length) s += 15;
+    s += jogadasValidas({ ...t, vez: j, fim: null }, j).length * 2;
+    if (s &gt; nota) { nota = s; melhor = m; }
+  }
+  return melhor;
+}
+const RODADAS = 600;
+const DUELOS = [["facil", "medio"], ["medio", "dificil"], ["facil", "dificil"]];
+let h = "";
+for (const [a, b] of DUELOS) {
+  const vit = [0, 0]; let sem = 0;
+  for (let k = 1; k &lt;= RODADAS; k++) {
+    const rng = rngSemente(k * 7 + 3), r = novaRodada(2, 6, rng, k % 2), nivel = [a, b];   // alterna quem começa
+    while (!r.fim) { const m = escolher(r, r.vez, nivel[r.vez], rng); if (m) jogarJ(r, r.vez, m); else r.vez = (r.vez + 1) % 2; }
+    const v = vencedor(r); if (v === null) sem++; else vit[v]++;
+  }
+  const p = x =&gt; (100 * x / RODADAS).toFixed(0) + "%";
+  const N = { facil: "🟢 Fácil", medio: "🟡 Médio", dificil: "🔴 Difícil" };
+  h += `&lt;b&gt;${N[a]} × ${N[b]}&lt;/b&gt;: ${N[a]} vence ${p(vit[0])} · ${N[b]} vence ${p(vit[1])} · sem vencedor ${p(sem)}&lt;br&gt;`;
+}
+document.body.innerHTML = h + "🔎 Nenhum nível ganha sempre: a distribuição das peças pesa muito.";
+</pre></div>
+  <p><b>👀 O que observar:</b> o Médio vence o Fácil em cerca de <b>57%</b> das rodadas, e o Difícil vence o Médio também em cerca de <b>57%</b>. Contra o Fácil, o Difícil chega a uns <b>64%</b>. Nenhum nível vence sempre: as peças que cada um recebe pesam muito. Mude <code>RODADAS</code> para 50 e veja os números oscilarem; com poucas rodadas, a sorte esconde a estratégia.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Ponha um duelo <code>["medio", "medio"]</code>. O que você espera? O que acontece?</li>
+      <li>Por que alternar quem começa (<code>k % 2</code>)?</li>
+      <li>Se o Difícil vê as mãos dos outros, por que não vence quase sempre?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Perto de 50% para cada lado, com pequenas diferenças da sorte. (2) Porque quem começa joga uma peça a mais e tem vantagem; alternar torna o duelo justo. (3) Porque ele só olha <b>uma jogada à frente</b> e não escolhe as peças que recebe; com 6 peças e poucas jogadas válidas, muitas vezes não há boa opção.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>3</span>A conta do Difícil, jogada por jogada</h4>
+  <p>Na mesma mesa do Passo 1, o exemplo mostra a nota que o Difícil dá a cada jogada válida, parte por parte, como na Figura 1.</p>
+  <div class="pf-play"><pre class="pf-cod">document.body.style.cssText = "margin:0;padding:6px 8px;font:600 12px/1.4 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+// --- a página: as notas que o Difícil dá a cada jogada ---
+const PECAS = [[1,"acido","KOH"],[2,"base","FeI3"],[3,"sal","FeO"],[4,"oxido","HF"],[5,"acido","NaCl"],[6,"base","MgO"],[7,"sal","HCl"],
+  [8,"oxido","NaOH"],[9,"acido","CaO"],[10,"base","HI"],[11,"sal","Ba(OH)2"],[12,"oxido","KCl"],[13,"acido","HCN"],[14,"base","Be(OH)2"],
+  [15,"sal","CaCO3"],[16,"oxido","SO3"],[17,"acido","Al(OH)3"],[18,"base","Na2CO3"],[19,"sal","ZnO"],[20,"oxido","H2SO4"],[21,"acido","NaNO3"],
+  [22,"base","Na2O"],[23,"sal","H3PO4"],[24,"oxido","NH4OH"],[25,"acido","CO2"],[26,"base","HNO3"],[27,"sal","Pb(OH)4"],[28,"oxido","MgSO4"]];
+const FUNCAO = { KOH:"base", FeI3:"sal", FeO:"oxido", HF:"acido", NaCl:"sal", MgO:"oxido", HCl:"acido", NaOH:"base", CaO:"oxido", HI:"acido",
+  "Ba(OH)2":"base", KCl:"sal", HCN:"acido", "Be(OH)2":"base", CaCO3:"sal", SO3:"oxido", "Al(OH)3":"base", Na2CO3:"sal", ZnO:"oxido",
+  H2SO4:"acido", NaNO3:"sal", Na2O:"oxido", H3PO4:"acido", NH4OH:"base", CO2:"oxido", HNO3:"acido", "Pb(OH)4":"base", MgSO4:"sal" };
+const PECA = Object.fromEntries(PECAS.map(([id, rotulo, formula]) =&gt; [id, { id, rotulo, formula }]));
+const Z = { H:1, Be:4, C:6, N:7, O:8, F:9, Na:11, Mg:12, Al:13, P:15, S:16, Cl:17, K:19, Ca:20, Fe:26, Zn:30, I:53, Ba:56, Pb:82 };
+function atomos(f) {   // "Ba(OH)2" → { Ba: 1, O: 2, H: 2 }
+  const pilha = [{}], re = /([A-Z][a-z]?)(\d*)|(\()|(\))(\d*)/g; let m;
+  while ((m = re.exec(f))) {
+    if (m[1]) { const t = pilha[pilha.length - 1]; t[m[1]] = (t[m[1]] || 0) + (Number(m[2]) || 1); }
+    else if (m[3]) pilha.push({});
+    else if (m[4]) { const d = pilha.pop(), k = Number(m[5]) || 1, t = pilha[pilha.length - 1]; for (const [e, n] of Object.entries(d)) t[e] = (t[e] || 0) + n * k; }
+  }
+  return pilha[0];
+}
+const pontos = (f, criterio) =&gt; Object.entries(atomos(f)).reduce((s, [e, n]) =&gt; s + Z[e] * (criterio === "atomos" ? n : 1), 0);
+// === como em dominoinorganico/js/motor.js ===
+function rngSemente(s) { s = (s &gt;&gt;&gt; 0) || 1; return () =&gt; { s ^= s &lt;&lt; 13; s &gt;&gt;&gt;= 0; s ^= s &gt;&gt;&gt; 17; s ^= s &lt;&lt; 5; s &gt;&gt;&gt;= 0; return s / 4294967296; }; }
+function embaralhar(lista, rng) { const a = lista.slice(); for (let i = a.length - 1; i &gt; 0; i--) { const j = Math.floor(rng() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function novaRodada(jogadores, porMao, rng, quemComeca = 0) {
+  const ids = embaralhar(PECAS.map(p =&gt; p[0]), rng);
+  const maos = Array.from({ length: jogadores }, (_, j) =&gt; ids.slice(j * porMao, (j + 1) * porMao));
+  return { maos, dorme: ids.slice(jogadores * porMao), mesa: [], vez: quemComeca, passes: 0, fim: null };
+}
+const pontas = r =&gt; r.mesa.length ? [r.mesa[0].lados[0], r.mesa[r.mesa.length - 1].lados[1]] : [null, null];
+function ladoQueEncaixa(p, ponta) {
+  if (!ponta) return "qualquer";
+  if (ponta.tipo === "funcao") return FUNCAO[p.formula] === ponta.valor ? "formula" : null;
+  return p.rotulo === FUNCAO[ponta.valor] ? "funcao" : null;
+}
+function jogadasValidas(r, j) {
+  const out = [], [e, d] = pontas(r);
+  for (const id of r.maos[j]) {
+    if (!r.mesa.length) { out.push({ id, lado: "dir" }); continue; }
+    if (ladoQueEncaixa(PECA[id], e)) out.push({ id, lado: "esq" });
+    if (ladoQueEncaixa(PECA[id], d)) out.push({ id, lado: "dir" });
+  }
+  return out;
+}
+function colocar(r, j, { id, lado }) {
+  const p = PECA[id], F = { tipo: "formula", valor: p.formula }, N = { tipo: "funcao", valor: p.rotulo };
+  const ponta = pontas(r)[lado === "esq" ? 0 : 1], toca = ladoQueEncaixa(p, ponta);
+  const lados = !r.mesa.length ? [F, N] : lado === "dir" ? (toca === "formula" ? [F, N] : [N, F]) : (toca === "formula" ? [N, F] : [F, N]);
+  if (lado === "esq") r.mesa.unshift({ id, lados }); else r.mesa.push({ id, lados });
+  r.maos[j].splice(r.maos[j].indexOf(id), 1); r.passes = 0;
+}
+const alguemJoga = r =&gt; r.maos.some((_, j) =&gt; jogadasValidas(r, j).length &gt; 0);
+function turno(r, escolher) {        // uma vez: joga se puder, senão passa; depois confere o fim
+  const j = r.vez, ops = jogadasValidas(r, j);
+  if (!ops.length) { r.passes++; r.vez = (j + 1) % r.maos.length; return { j, passou: true }; }
+  const m = escolher(ops); colocar(r, j, m);
+  if (!r.maos[j].length) r.fim = { como: "bateu", quem: j };
+  else if (!alguemJoga(r)) r.fim = { como: "fechou", quem: j };
+  else r.vez = (j + 1) % r.maos.length;
+  return { j, id: m.id, lado: m.lado };
+}
+const clonar = r =&gt; JSON.parse(JSON.stringify(r));
+const valor = id =&gt; pontos(PECA[id].formula);
+function jogarJ(r, j, m) {   // joga e marca o fim, com o fechamento natural ou forçado (como jogar() em motor.js)
+  const antes = clonar(r), outras = jogadasValidas(r, j).filter(o =&gt; !(o.id === m.id &amp;&amp; o.lado === m.lado));
+  colocar(r, j, m);
+  if (!r.maos[j].length) { r.fim = { como: "bateu", quem: j }; return; }
+  if (!alguemJoga(r)) { const forcado = outras.some(o =&gt; { const t = clonar(antes); colocar(t, j, o); return !t.maos[j].length || alguemJoga(t); });
+    r.fim = { como: "fechou", quem: j, forcado }; return; }
+  r.vez = (j + 1) % r.maos.length;
+}
+function vencedor(r) {   // como resultado() em motor.js, com empate = rodada sem vencedor
+  if (r.fim.como === "bateu") return r.fim.quem;
+  const P = r.maos.map(m =&gt; m.reduce((s, id) =&gt; s + valor(id), 0)), n = P.length, todos = [...Array(n).keys()];
+  const menor = l =&gt; { const min = Math.min(...l.map(j =&gt; P[j])), f = l.filter(j =&gt; P[j] === min); return f.length === 1 ? f[0] : null; };
+  if (!r.fim.forcado) return menor(todos);
+  const q = r.fim.quem, outros = todos.filter(j =&gt; j !== q);
+  return outros.every(j =&gt; P[q] &lt; P[j]) ? q : menor(outros);
+}
+// === os três níveis, como escolherJogada() em motor.js ===
+function escolher(r, j, nivel, rng) {
+  const ops = jogadasValidas(r, j);
+  if (!ops.length) return null;
+  if (nivel === "facil") return ops[Math.floor(rng() * ops.length)];                    // ao acaso
+  if (nivel === "medio") return ops.reduce((a, b) =&gt; valor(b.id) &gt; valor(a.id) ? b : a);  // a mais pesada
+  let melhor = null, nota = -Infinity;                                                  // difícil: dá nota a cada jogada
+  for (const m of ops) {
+    const t = clonar(r); jogarJ(t, j, m);
+    let s = valor(m.id);
+    if (t.fim &amp;&amp; t.fim.como === "bateu") s += 1000;
+    else if (t.fim) s += vencedor(t) === j ? 500 : -500;
+    else if (!jogadasValidas(t, (j + 1) % t.maos.length).length) s += 15;
+    s += jogadasValidas({ ...t, vez: j, fim: null }, j).length * 2;
+    if (s &gt; nota) { nota = s; melhor = m; }
+  }
+  return melhor;
+}
+const SEMENTE = 26;
+const r = novaRodada(2, 6, rngSemente(SEMENTE));
+for (let k = 0; k &lt; 4; k++) { const m = escolher(r, r.vez, "facil", rngSemente(k + 1)); if (m) jogarJ(r, r.vez, m); else { r.vez = (r.vez + 1) % 2; } }
+const j = r.vez, prox = (j + 1) % 2, sub = f =&gt; f.replace(/\d/g, d =&gt; "₀₁₂₃₄₅₆₇₈₉"[d]);
+let h = `&lt;b&gt;Vez do Jogador ${j + 1}.&lt;/b&gt; Para cada jogada, a nota soma:&lt;br&gt;`;
+for (const m of jogadasValidas(r, j)) {
+  const t = clonar(r); jogarJ(t, j, m);
+  const partes = [`peso ${valor(m.id)}`];
+  if (t.fim &amp;&amp; t.fim.como === "bateu") partes.push("bate +1000");
+  else if (t.fim) partes.push(vencedor(t) === j ? "fecha e vence +500" : "fecha e perde −500");
+  else if (!jogadasValidas(t, prox).length) partes.push("⚠️ olhou a mão do outro e viu que ele fica travado +15");
+  const depois = jogadasValidas({ ...t, vez: j, fim: null }, j).length; partes.push(`${depois} ${depois === 1 ? "opção" : "opções"} guardada${depois === 1 ? "" : "s"} ×2 = +${depois * 2}`);
+  const nota = partes.reduce((s, p) =&gt; s + (+(p.match(/[+−-]\d+$/) || ["0"])[0].replace("−", "-") || 0), 0) + valor(m.id);
+  h += `• ${sub(PECA[m.id].formula)} na ${m.lado === "esq" ? "esquerda" : "direita"}: ${partes.join(" · ")} → &lt;b&gt;${nota}&lt;/b&gt;&lt;br&gt;`;
+}
+document.body.innerHTML = h;
+</pre></div>
+  <p><b>👀 O que observar:</b> o NaCl vale mais pontos (28) e guarda 3 opções, mas o SO₃ <b>trava o adversário</b> (+15) e fica com a maior nota: 43 contra 34. Note o aviso ⚠️: o Difícil só sabe que o outro fica travado porque <b>olhou a mão dele</b>, o limite descrito no alerta do item 2.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Se o bônus por travar fosse 5 em vez de 15, que jogada o Difícil faria?</li>
+      <li>Como seria um Difícil "honesto", que não olha as mãos dos outros?</li>
+      <li>"Guardar opções" vale 2 por jogada possível depois. Por que isso ajuda?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) O NaCl: 24 + 5 + 4 = 33, menos que 34. (2) Ele estimaria as peças possíveis do adversário com base nas que já saíram e nas da própria mão, sem conhecer o dorme nem as outras mãos. (3) Quanto mais jogadas ele tiver na próxima vez, menor a chance de precisar passar.</p>
+  </details>
+</div>
+<div class="pf-ideia"><b>💡 Os níveis ensinam estratégia.</b> Depois de jogar contra o Médio, pergunte à turma: "por que ele sempre joga a peça mais pesada?". A resposta passa pela tabela periódica e pela regra do fechamento. Contra o Difícil, a conversa é sobre planejar: travar o adversário e guardar saídas.</div>
+
+<h3 id="e5-plataforma">4. Onde isso está no Dominó</h3>
+<table class="pf-tab"><thead><tr><th>No código</th><th>Papel (comparação)</th><th>O que você viu aqui que está lá</th></tr></thead><tbody>
+  <tr><td><code>escolherJogada()</code></td><td>As três cabeças</td><td>Fácil, Médio e Difícil, exatamente como na Figura 1 (Passos 1 e 3).</td></tr>
+  <tr><td><code>jogadasValidas()</code></td><td>O limite das regras</td><td>Todo nível só escolhe entre jogadas corretas (Etapa 2).</td></tr>
+  <tr><td>Configuração da partida</td><td>A escolha do estudante</td><td>"Adversários do computador": Fácil, Médio ou Difícil, de 1 a 3 adversários.</td></tr>
+  <tr><td>Modo Treinamento</td><td>Para aprender</td><td>Usa sempre o nível Fácil, com dicas, explicações na hora e o botão de desfazer.</td></tr>
+  <tr><td>Ritmo do computador</td><td>Dar tempo de acompanhar</td><td>Cada adversário espera 0,9 s antes de jogar (0,25 s com "reduzir movimento").</td></tr>
+  <tr><td><code>dmEscolherJogada()</code></td><td>O substituto online</td><td>Em <code>api/_domino.php</code>: quando alguém sai de uma mesa online, o servidor joga por ele como o Médio (a peça mais pesada).</td></tr>
+</tbody></table>
+<p>Para comparar: <a href="index.html#/jogar" target="_blank" rel="noopener">Jogar agora ↗</a></p>
+
+<h3 id="e5-erros">5. Deu errado? Os tropeços mais comuns</h3>
+<table class="pf-tab"><thead><tr><th>O que aparece</th><th>Causa provável</th><th>Como resolver</th></tr></thead><tbody>
+  <tr><td>"O computador está roubando"</td><td>O Difícil vê as mãos dos outros ao simular.</td><td>Explique o alerta do item 2; ele nunca faz encaixe errado, mas tem informação a mais.</td></tr>
+  <tr><td>O estudante perde sempre</td><td>Nível alto demais para o momento.</td><td>Comece no Fácil ou no Treinamento; suba quando ele já encaixa sem ajuda.</td></tr>
+  <tr><td>"O Fácil jogou uma peça boba"</td><td>O Fácil sorteia.</td><td>É de propósito: o foco é o encaixe, não a estratégia.</td></tr>
+  <tr><td>Escolhi Difícil e o Treinamento ficou fácil</td><td>O Treinamento usa sempre o Fácil.</td><td>Para enfrentar o Difícil, escolha o modo 🎲 Clássico.</td></tr>
+  <tr><td>"Ganhei do Difícil, então ele é ruim"</td><td>Poucas rodadas: a sorte pesa muito.</td><td>Mostre o torneio do Passo 2: só em muitas rodadas a diferença aparece.</td></tr>
+  <tr><td>O computador demora para jogar</td><td>A pausa de 0,9 s por adversário.</td><td>É para dar tempo de ver a jogada; "reduzir movimento" encurta a pausa.</td></tr>
+</tbody></table>
+
+<h3 id="e5-teste">6. Teste rápido</h3>
+<div class="pf-quiz"><p class="pf-q">1. Como o nível Médio escolhe a jogada?</p>
+  <ol class="pf-ops"><li>Ao acaso.</li><li data-certa>Joga a peça de mais pontos entre as que encaixam.</li><li>Joga a peça de menos pontos.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>Assim ele não fica com a mão pesada se o jogo fechar.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">2. Algum nível do computador pode fazer um encaixe quimicamente errado?</p>
+  <ol class="pf-ops"><li>Sim, o Fácil.</li><li>Sim, o Difícil, quando ganha com isso.</li><li data-certa>Não: todos escolhem só entre as jogadas válidas.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>A validação química vem antes da escolha; os níveis só mudam a estratégia.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">3. Que informação o Difícil usa que um jogador humano não teria?</p>
+  <ol class="pf-ops"><li>Os pontos das peças.</li><li data-certa>As peças nas mãos dos adversários.</li><li>As pontas da mesa.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>Ele simula a rodada com todas as mãos para saber se trava o próximo ou se vence o fechamento.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">4. No torneio de 600 rodadas, o Difícil vence o Médio em cerca de…</p>
+  <ol class="pf-ops"><li>100% das rodadas.</li><li data-certa>57% das rodadas.</li><li>30% das rodadas.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>A vantagem é real, mas a distribuição das peças pesa muito.</p></details></div>
+
+<h3 id="e5-check">7. Eu consigo…</h3>
+<p>Marque o que você já domina. Fica salvo neste aparelho e aparece na barrinha do mapa.</p>
+<ul class="pf-check" data-id="domino-e5">
+  <li>Explicar como os níveis Fácil, Médio e Difícil escolhem a jogada.</li>
+  <li>Relacionar a estratégia do Médio com os pontos químicos (Etapa 4).</li>
+  <li>Calcular a nota do Difícil para uma jogada.</li>
+  <li>Explicar por que o Difícil tem informação que um humano não tem.</li>
+  <li>Interpretar o torneio: por que poucas rodadas enganam.</li>
+  <li>Escolher o nível adequado para cada momento da turma.</li>
+  <li>Conduzir com uma turma a oficina "Pense como o computador" (item 8).</li>
+</ul>
+
+<h3 id="e5-formacao">8. Leve para a sua formação</h3>
+<p><b>Oficina "Pense como o computador"</b>, para professores da educação básica e licenciandos. Não exige saber programar.</p>
+<table class="pf-tab"><thead><tr><th>Tempo</th><th>Momento</th><th>O que os cursistas fazem</th></tr></thead><tbody>
+  <tr><td>0–20 min</td><td>Adivinhar a regra</td><td>Jogam 2 rodadas contra o Médio e tentam descobrir, sem ver o código, como ele escolhe.</td></tr>
+  <tr><td>20–40 min</td><td>Abrir a cabeça</td><td>Rodam os Passos 1 e 3 e conferem as hipóteses com a Figura 1.</td></tr>
+  <tr><td>40–75 min</td><td>Ser o computador</td><td>Em grupos de 3, com peças impressas: um joga, outro é o "Médio" e o terceiro é o "Difícil", calculando a nota no papel.</td></tr>
+  <tr><td>75–95 min</td><td>Medir</td><td>Rodam o torneio do Passo 2 com 50 e com 600 rodadas e discutem a diferença.</td></tr>
+  <tr><td>95–120 min</td><td>Planejar</td><td>Cada grupo decide que nível usar em cada aula de uma sequência e justifica; discutem o alerta do Difícil.</td></tr>
+</tbody></table>
+<div class="pf-2">
+  <div class="pf-box"><b>🧭 Mediação</b><ul>
+    <li>Pergunte o que o Médio "sabe" de química para jogar daquele jeito.</li>
+    <li>No papel de Difícil, peça que o grupo diga o que precisou espiar para dar a nota.</li>
+    <li>Discuta: é justo um adversário que vê as cartas? Que regra mudaria isso?</li></ul></div>
+  <div class="pf-box"><b>♿ Inclusão</b><ul>
+    <li>Comece no Fácil ou no Treinamento, para que todos tenham sucesso nas primeiras rodadas.</li>
+    <li>A jogada do computador é anunciada em texto e pode ser lida em voz alta; "reduzir movimento" ajusta o ritmo.</li>
+    <li>Na atividade em grupo, divida papéis: quem joga, quem calcula, quem registra.</li></ul></div>
+</div>
+<div class="pf-box"><b>📊 Como avaliar</b><p>Recolha a nota do Difícil calculada no papel para uma jogada e o plano de níveis da sequência. Bom critério: o grupo explica a escolha do Médio pelos pontos químicos e reconhece a informação extra do Difícil?</p></div>
+
+<h3 id="e5-glossario">9. Glossário</h3>
+<dl class="pf-glos">
+  <dt>Nível</dt><dd>O jeito como o adversário do computador escolhe entre as jogadas válidas: Fácil, Médio ou Difícil.</dd>
+  <dt>Jogada válida</dt><dd>Um encaixe quimicamente correto numa das pontas; o único tipo que o computador pode fazer.</dd>
+  <dt>Heurística</dt><dd>Uma regra prática para decidir rápido, como "jogue a peça mais pesada".</dd>
+  <dt>Nota da jogada</dt><dd>A soma de critérios que o Difícil usa para comparar as jogadas.</dd>
+  <dt>Travar o próximo</dt><dd>Jogar de modo que o jogador seguinte não tenha nenhuma jogada válida.</dd>
+  <dt>Informação oculta</dt><dd>O que um jogador não deveria ver: as mãos dos outros e o dorme.</dd>
+  <dt>Semente</dt><dd>O número que faz o sorteio sair sempre igual, para repetir um exemplo.</dd>
+  <dt>Torneio</dt><dd>Muitas rodadas entre dois níveis para medir qual vence mais, diminuindo o efeito da sorte.</dd>
+</dl>
+<p style="color:var(--pf-mut);font-weight:700;margin-top:14px">Próxima etapa: <b>Etapa 6 · 📚 Aprender, biblioteca e questões</b>, sobre os módulos, a biblioteca de compostos e as questões do capítulo.</p>
