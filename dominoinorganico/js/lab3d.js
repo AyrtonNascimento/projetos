@@ -6,9 +6,9 @@
    · escala de pH: 15 tubos de ensaio com indicador universal
    Precisa do palco3d.js já carregado (P3).
    ========================================================= */
-import { ELEM } from "./moleculas.js?v=20261226k";
-import { INDICADORES, corIndicador } from "./quimica.js?v=20261226k";
-import { ENSAIOS, phTxt } from "./lab.js?v=20261226k";
+import { ELEM } from "./moleculas.js?v=20261226m";
+import { INDICADORES, corIndicador } from "./quimica.js?v=20261226m";
+import { ENSAIOS, phTxt } from "./lab.js?v=20261226m";
 
 const escH = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 

@@ -3,21 +3,22 @@
    Rotas: #/inicio #/aprender[/módulo] #/regras #/jogar #/biblioteca[/fórmula] #/tabela[/símbolo] #/quiz #/desafios[/tipo] #/questoes #/desempenho #/sobre
    As telas da 2.0 (aprender, tabela, quiz, desafios) ficam em telas2.js.
    ========================================================= */
-import { FUNCOES, ORDEM_FUNCOES, ELEMENTOS, COMPOSTOS, PECAS, AUDITORIA, QUESTOES_CAPITULO, XP, CREDITOS, BIBLIO } from "./dados.js?v=20261226k";
-import * as M from "./motor.js?v=20261226k";
-import * as T2 from "./telas2.js?v=20261226k";
-import * as O from "./online.js?v=20261226k";
-import * as PN from "./painel.js?v=20261226k";
-import * as MI from "./gamificacao.js?v=20261226k";
-import * as G from "./graficos.js?v=20261226k";
-import { NIVEIS } from "./quiz.js?v=20261226k";
-import * as MOLS from "./moleculas.js?v=20261226k";
-import * as MESA from "./mesa3d.js?v=20261226k";
-import * as T3 from "./telas3.js?v=20261226k";
-import * as T4 from "./telas4.js?v=20261226k";
-import * as OFF from "./offline.js?v=20261226k";
+import { FUNCOES, ORDEM_FUNCOES, ELEMENTOS, COMPOSTOS, PECAS, AUDITORIA, QUESTOES_CAPITULO, XP, CREDITOS, BIBLIO } from "./dados.js?v=20261226m";
+import * as M from "./motor.js?v=20261226m";
+import * as T2 from "./telas2.js?v=20261226m";
+import * as O from "./online.js?v=20261226m";
+import * as PN from "./painel.js?v=20261226m";
+import * as MI from "./gamificacao.js?v=20261226m";
+import * as G from "./graficos.js?v=20261226m";
+import { NIVEIS } from "./quiz.js?v=20261226m";
+import * as MOLS from "./moleculas.js?v=20261226m";
+import * as MESA from "./mesa3d.js?v=20261226m";
+import * as T3 from "./telas3.js?v=20261226m";
+import * as T4 from "./telas4.js?v=20261226m";
+import * as OFF from "./offline.js?v=20261226m";
 
 const V = "6.0.0";
+const PDF_CAP = encodeURI("Capítulo 04 - Dominó Inorgânico.pdf");
 const $ = (s, el = document) => el.querySelector(s);
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const main = $("#conteudo");
@@ -148,7 +149,7 @@ function telaRegras() {
    <div class="cartao"><h3>🏆 A partida</h3><p>Cada rodada vencida vale <b>1 ponto</b>. Ganha a partida quem chegar primeiro à meta, de <b>3 a 6 pontos</b>. Não há "batida de carro" nem "batida cruzada".</p></div>
   </div>
   <h2>Adaptações do jogo digital</h2><ul>${AUDITORIA.filter(a => a.tipo === "Adaptação de regra").map(a => `<li>${esc(a.texto)}</li>`).join("")}</ul>
-  <p><a class="bt pri" href="#/jogar">🎲 Jogar agora</a> <a class="bt" href="https://doi.org/10.31692/978-85-85074-05-0.51-59" target="_blank" rel="noopener">📄 Capítulo 04 (DOI)</a></p>`;
+  <p><a class="bt pri" href="#/jogar">🎲 Jogar agora</a> <a class="bt" href="https://doi.org/10.31692/978-85-85074-05-0.51-59" target="_blank" rel="noopener">📄 Capítulo 04 (DOI)</a> <a class="bt" href="${PDF_CAP}" target="_blank" rel="noopener">📥 Capítulo 04 em PDF</a></p>`;
   $("#ouvirRegras").addEventListener("click", () => ler([...main.querySelectorAll("h1, h2, h3, p, li")].filter(e => !e.closest("button, .linha")).map(e => e.textContent.trim()).filter(Boolean).join(". ")));
 }
 
@@ -271,7 +272,7 @@ function telaDesempenho() {
 function telaSobre() {
   main.innerHTML = `<h1>Sobre o projeto</h1>
   <div class="cartao"><p><b>Produto original:</b> ${CREDITOS.produto}<br><b>Autores:</b> ${CREDITOS.autores}<br><b>Obra:</b> <i>${CREDITOS.obra}</i>, ${CREDITOS.capitulo}<br>
-  <b>DOI:</b> <a href="${CREDITOS.doi}" target="_blank" rel="noopener">${CREDITOS.doi}</a><br><b>Instituições do material original:</b> ${CREDITOS.instituicoes}<br>
+  <b>DOI:</b> <a href="${CREDITOS.doi}" target="_blank" rel="noopener">${CREDITOS.doi}</a><br><b>Capítulo em PDF:</b> <a href="${PDF_CAP}" target="_blank" rel="noopener">Capítulo 04 – Dominó Inorgânico (PDF, 2,2 MB)</a><br><b>Instituições do material original:</b> ${CREDITOS.instituicoes}<br>
   <b>Desenvolvimento digital:</b> ${CREDITOS.digital}<br><b>Linhas de Pesquisa:</b> Linha 1 – Tecnologias Educacionais e Jogos; Linha 4 – Recursos Didáticos e Inovação Pedagógica<br><b>Versão:</b> ${V}</p></div>
   <h2>Como citar</h2><p class="cartao">NASCIMENTO, A. M. S.; VIANA, K. S. L. Dominó Inorgânico. In: <i>${CREDITOS.obra}</i>. Capítulo 04, p. 51–59. DOI: 10.31692/978-85-85074-05-0.51-59. Versão digital: GEPTEC – IFAL Campus Batalha, 2026.</p>
   <h2>Auditoria científica das peças</h2><p>As correções e adaptações em relação ao jogo impresso:</p>

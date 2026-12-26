@@ -114,14 +114,14 @@ document.body.innerHTML = falhas.length
 
 <div class="pf-passo">
   <h4><span>2</span>O carimbo de versão</h4>
-  <p>Cada arquivo do Dominó importa os outros com um carimbo, como <code>motor.js?v=20261226k</code>. Trocar o carimbo obriga o celular a baixar a versão nova, em vez de usar uma cópia guardada. O teste confere se todos têm o <b>mesmo</b> carimbo.</p>
+  <p>Cada arquivo do Dominó importa os outros com um carimbo, como <code>motor.js?v=20261226m</code>. Trocar o carimbo obriga o celular a baixar a versão nova, em vez de usar uma cópia guardada. O teste confere se todos têm o <b>mesmo</b> carimbo.</p>
   <div class="pf-play"><pre class="pf-cod">document.body.style.cssText = "margin:0;padding:6px 8px;font:600 12px/1.4 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
 // --- a página: o teste do carimbo de versão (?v=) ---
 // cada arquivo importa os outros com ?v=…; se um ficar com o carimbo velho, o celular usa uma cópia antiga
 const ARQUIVOS = {
-  "index.html": '&lt;link href="css/domino.css?v=20261226k"&gt; &lt;script src="js/app.js?v=20261226k"&gt;',
-  "js/app.js":  'import * as M from "./motor.js?v=20261226k"; import * as T2 from "./telas2.js?v=20261226k";',
-  "js/telas2.js": 'import { gerarBanco } from "./quiz.js?v=20261226k";',
+  "index.html": '&lt;link href="css/domino.css?v=20261226m"&gt; &lt;script src="js/app.js?v=20261226m"&gt;',
+  "js/app.js":  'import * as M from "./motor.js?v=20261226m"; import * as T2 from "./telas2.js?v=20261226m";',
+  "js/telas2.js": 'import { gerarBanco } from "./quiz.js?v=20261226m";',
   "js/quiz.js": 'import { PECAS } from "./dados.js?v=20261226i";'      // ← esquecido na troca
 };
 const achados = [];

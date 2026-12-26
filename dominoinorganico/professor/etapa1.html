@@ -140,7 +140,7 @@ document.body.innerHTML = `&lt;b&gt;Peça ${id}: ${NOME[rotulo]} | ${sub(formula
 const CARGA = { Na: +1, K: +1, Mg: +2, Ca: +2, Ba: +2, Fe: +3, Al: +3, Pb: +4,
                 OH: -1, Cl: -1, I: -1, NO3: -1, CO3: -2, SO4: -2 };
 const TESTES = [   // [fórmula escrita, cátion, quantos, ânion, quantos]
-  ["NaCO3 (original)", "Na", 1, "CO3", 1], ["Na2CO3 (proposta)", "Na", 2, "CO3", 1],
+  ["NaCO3 (original)", "Na", 1, "CO3", 1], ["Na2CO3 (aprovada)", "Na", 2, "CO3", 1],
   ["FeI3", "Fe", 1, "I", 3], ["MgSO4", "Mg", 1, "SO4", 1], ["Pb(OH)4", "Pb", 1, "OH", 4],
   ["Ba(OH)2", "Ba", 1, "OH", 2], ["NaNO3", "Na", 1, "NO3", 1], ["Al(OH)3", "Al", 1, "OH", 3] ];
 document.body.innerHTML = TESTES.map(([f, c, nc, a, na]) =&gt; {
@@ -148,7 +148,7 @@ document.body.innerHTML = TESTES.map(([f, c, nc, a, na]) =&gt; {
   return `${soma === 0 ? "✅" : "❌"} &lt;b&gt;${f}&lt;/b&gt;: ${nc} × (${CARGA[c] &gt; 0 ? "+" : ""}${CARGA[c]}) + ${na} × (${CARGA[a]}) = ${soma}`;
 }).join("&lt;br&gt;") + "&lt;br&gt;🔎 Só o que soma zero é um composto neutro.";
 </pre></div>
-  <p><b>👀 O que observar:</b> <b>NaCO₃</b>, como está no material impresso, soma <b>−1</b>: falta um sódio. <b>Na₂CO₃</b> soma zero. Por isso o jogo usa Na₂CO₃ como <b>proposta de correção</b>, que ainda aguarda a aprovação dos autores. As outras fórmulas fecham em zero.</p>
+  <p><b>👀 O que observar:</b> <b>NaCO₃</b>, como está no material impresso, soma <b>−1</b>: falta um sódio. <b>Na₂CO₃</b> soma zero. Por isso o jogo usa Na₂CO₃: a <b>correção</b> foi aprovada pelo autor em 26/12/2026. As outras fórmulas fecham em zero.</p>
   <details><summary>🧪 Desafios (clique para ver)</summary>
     <ol>
       <li>Acrescente o CaCO₃ à lista. Quais cargas você precisa somar?</li>
@@ -162,7 +162,7 @@ document.body.innerHTML = TESTES.map(([f, c, nc, a, na]) =&gt; {
 
 <h3 id="e1-auditoria">4. O que a auditoria registrou</h3>
 <table class="pf-tab"><thead><tr><th>Peça</th><th>Tipo</th><th>O registro</th></tr></thead><tbody>
-  <tr><td>18</td><td>Correção (proposta)</td><td>NaCO₃ → <b>Na₂CO₃</b>. O carbonato tem carga 2− e o sódio 1+: são dois sódios. Aguarda a aprovação dos autores.</td></tr>
+  <tr><td>18</td><td>Correção (aprovada)</td><td>NaCO₃ → <b>Na₂CO₃</b>. O carbonato tem carga 2− e o sódio 1+: são dois sódios. Aprovada pelo autor em 26/12/2026.</td></tr>
   <tr><td>16</td><td>Correção de grafia</td><td>So₃ → <b>SO₃</b>: o símbolo do enxofre é S, maiúsculo.</td></tr>
   <tr><td>2</td><td>Nota científica</td><td>FeI₃ é pouco estável (o Fe³⁺ oxida o I⁻). A classificação como sal está correta; mantido.</td></tr>
   <tr><td>27</td><td>Nota científica</td><td>Pb(OH)₄ é pouco estável (na prática, PbO₂ hidratado). Vale como base de Arrhenius; mantido.</td></tr>

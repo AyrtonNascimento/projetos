@@ -8,9 +8,9 @@
    - Relatório científico: junta identificação, método, auditoria científica, dados agregados do
      servidor, resultados publicados e a última auditoria; exporta em Word e PDF.
    ========================================================= */
-import { FUNCOES, ORDEM_FUNCOES, AUDITORIA, CREDITOS } from "./dados.js?v=20261226k";
-import * as M from "./motor.js?v=20261226k";
-import * as G from "./graficos.js?v=20261226k";
+import { FUNCOES, ORDEM_FUNCOES, AUDITORIA, CREDITOS } from "./dados.js?v=20261226m";
+import * as M from "./motor.js?v=20261226m";
+import * as G from "./graficos.js?v=20261226m";
 
 let C = null;
 export function iniciar(ctx) { C = ctx; }

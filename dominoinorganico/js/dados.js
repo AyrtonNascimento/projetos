@@ -96,7 +96,7 @@ export const COMPOSTOS = {
   Na2CO3:   { nome: "Carbonato de sódio", usual: "barrilha", funcao: "sal", tipo: "Sal neutro (normal)",
               porque: "Cátion metálico (Na⁺) com o ânion carbonato (CO₃²⁻): é um sal.",
               cotidiano: "Fabricação de vidro e de sabões.", seguranca: "Irritante para os olhos.",
-              nota: "No material impresso aparece NaCO₃. Como o carbonato tem carga 2− e o sódio 1+, a fórmula correta é Na₂CO₃ (correção científica proposta)." },
+              nota: "No material impresso aparece NaCO₃. Como o carbonato tem carga 2− e o sódio 1+, a fórmula correta é Na₂CO₃ (correção científica aprovada pelo autor em 26/12/2026)." },
   ZnO:      { nome: "Óxido de zinco", funcao: "oxido", tipo: "Óxido anfótero",
               porque: "Binário: zinco e oxigênio, com o oxigênio mais eletronegativo: é um óxido.",
               cotidiano: "Pomadas, protetor solar e borracha.", seguranca: "Pó irritante." },
@@ -144,7 +144,7 @@ export const PECAS = [
 
 /* Registro das correções e adaptações em relação ao jogo analógico */
 export const AUDITORIA = [
-  { peca: 18, tipo: "Correção (proposta)", texto: "NaCO₃ → Na₂CO₃. O ânion carbonato tem carga 2− e o sódio 1+: são dois sódios para cada carbonato. Aguarda a aprovação dos autores." },
+  { peca: 18, tipo: "Correção (aprovada)", texto: "NaCO₃ → Na₂CO₃. O ânion carbonato tem carga 2− e o sódio 1+: são dois sódios para cada carbonato. Aprovada pelo autor Ayrton Matheus da Silva Nascimento em 26/12/2026." },
   { peca: 16, tipo: "Correção de grafia", texto: "So₃ → SO₃ (o símbolo do enxofre é S, maiúsculo)." },
   { peca: 2, tipo: "Nota científica", texto: "FeI₃ é pouco estável (o Fe³⁺ oxida o I⁻). A classificação como sal está correta; mantido." },
   { peca: 27, tipo: "Nota científica", texto: "Pb(OH)₄ é pouco estável (na prática, PbO₂ hidratado). Classificado como base, segundo Arrhenius; mantido." },
