@@ -4,10 +4,10 @@
    Também: a parte do servidor em "Meu desempenho" e as partidas do professor em "Jogar".
    Os números vêm só dos registros reais (servidor e progresso da conta); nada é estimado.
    ========================================================= */
-import { FUNCOES, ORDEM_FUNCOES, PECAS, XP, CREDITOS } from "./dados.js?v=20261226f";
-import * as M from "./motor.js?v=20261226f";
-import * as G from "./graficos.js?v=20261226f";
-import * as MI from "./gamificacao.js?v=20261226f";
+import { FUNCOES, ORDEM_FUNCOES, PECAS, XP, CREDITOS } from "./dados.js?v=20261226g";
+import * as M from "./motor.js?v=20261226g";
+import * as G from "./graficos.js?v=20261226g";
+import * as MI from "./gamificacao.js?v=20261226g";
 
 let C = null;
 export function iniciar(ctx) { C = ctx; }

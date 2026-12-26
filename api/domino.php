@@ -221,6 +221,19 @@ case 'modelo_excluir': {
     ok();
 }
 
+case 'relatorio_produto': {   // relatório científico do produto: só números agregados (sem nomes nem ids), só para o administrador
+    exigirAdmin();
+    $f = ['de' => preg_match('/^\d{4}-\d{2}-\d{2}$/', (string)($_GET['de'] ?? '')) ? $_GET['de'] : '', 'ate' => preg_match('/^\d{4}-\d{2}-\d{2}$/', (string)($_GET['ate'] ?? '')) ? $_GET['ate'] : '', 'modo' => ''];
+    $ids = array_map('intval', array_column(dmQ($pdo, 'SELECT DISTINCT usuario_id FROM domino_lances WHERE usuario_id IS NOT NULL UNION SELECT DISTINCT usuario_id FROM domino_resultados'), 'usuario_id'));
+    $agr = dmAgregar($pdo, $ids, $f);
+    $conta = fn(string $sql) => (int)dmV($pdo, $sql);
+    ok(['filtros' => $f, 'resumo' => $agr['resumo'], 'por_funcao' => $agr['por_funcao'], 'compostos' => $agr['compostos'], 'evolucao' => $agr['evolucao'],
+        'estrutura' => ['mesas_concluidas' => $conta("SELECT COUNT(*) FROM domino_mesas WHERE estado = 'fim'"), 'mesas_online' => $conta("SELECT COUNT(*) FROM domino_mesas WHERE estado = 'fim' AND sala_id IS NULL"),
+            'salas' => $conta('SELECT COUNT(*) FROM domino_salas'), 'turmas' => $conta('SELECT COUNT(*) FROM domino_turmas'),
+            'professores' => $conta("SELECT COUNT(*) FROM domino_professores WHERE status = 'aprovado'"), 'contas_com_progresso' => $conta("SELECT COUNT(*) FROM progresso WHERE jogo = 'domino'")],
+        'gerado_em' => date('Y-m-d H:i')]);
+}
+
 case 'painel': {   // painel pedagógico do professor, com filtros
     dmExigirProfessor($pdo, $u);
     $turmas = dmQ($pdo, 'SELECT id, nome, cfg FROM domino_turmas WHERE professor_id = ? ORDER BY id DESC', [$u['id']]);

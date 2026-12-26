@@ -10,6 +10,7 @@ const AQUI = dirname(fileURLToPath(import.meta.url)), RAIZ = join(AQUI, "..");
 const ler = (arq) => readFileSync(join(RAIZ, arq), "utf8");
 const V = (ler("js/app.js").match(/motor\.js\?v=(\w+)/) || [])[1];
 const D = await import(`../js/dados.js?v=${V}`);
+const html0 = ler("index.html");
 const M = await import(`../js/motor.js?v=${V}`);
 
 let n = 0, falhas = [];
@@ -412,6 +413,50 @@ igual(D.BIBLIO && Object.keys(D.COMPOSTOS).every(f => D.BIBLIO[f] && D.BIBLIO[f]
   ok(/ARUCO_MIP_36h12/.test(ler("lib/aruco/aruco.js")) && /ARUCO_MIP_36h12/.test(ler("js/cartoes.js")), "biblioteca ArUco no lib/ e no leitor");
   // captura (foto e vídeo) em toda cena imersiva nova
   ok(/barraCaptura/.test(ler("js/cartoes.js")) && /ligarBarra/.test(ler("js/telas3.js")) && /ligarBarra/.test(ler("js/mesa3d.js")) && /ligarBarra/.test(ler("js/atomo.js")), "foto e gravação no leitor e nas cenas 3D novas");
+}
+
+/* ---------- 8e. versão 6.0: validação, acessibilidade e relatório científico ---------- */
+{
+  await import("../../valida/instrumentos.js"); await import("../../valida/bancos.js");
+  const I = globalThis.GV_INST, p = { id: "domino", nome: "Dominó Inorgânico", categoria: "B", ficha: {} };
+  const qs = I.montar("preteste", p), sub = s => s.replace(/[₀-₉]/g, c => "0123456789"["₀₁₂₃₄₅₆₇₈₉".indexOf(c)]);
+  igual(qs.length, 12, "pré-teste do Dominó com 12 questões");
+  igual(I.montar("posteste", p).map(q => q.t + q.correta), qs.map(q => q.t + q.correta), "pós-teste igual ao pré-teste");
+  const Q = Object.fromEntries(qs.map(q => [q.c, q])), fn = f => (D.COMPOSTOS[sub(f)] || {}).funcao, certa = q => q.ops[q.correta];
+  ok(fn(certa(Q.T1)) === "acido" && Q.T1.ops.filter(o => fn(o) === "acido").length === 1, "T1: só uma alternativa é ácido");
+  ok(fn("CaCO₃") === "sal" && certa(Q.T3) === "sal", "T3: CaCO₃ é sal");
+  ok(fn(certa(Q.T4)) === "oxido" && Q.T4.ops.filter(o => fn(o) === "oxido").length === 1, "T4: só uma alternativa é óxido");
+  ok(fn("CaO") === "oxido" && /óxido/.test(certa(Q.T10)), "T10: CaO é óxido");
+  ok(fn(certa(Q.T12)) !== "sal" && Q.T12.ops.filter(o => fn(o) === "sal").length === 3, "T12: a resposta é a única que não é sal");
+  ok(Q.T9.ops.map(o => o.split(" — ")).filter(([f, x]) => D.FUNCOES[fn(x)] && D.FUNCOES[fn(x)].nome === f).length === 1 && Q.T9.correta === 0, "T9: só o par certo combina");
+  igual(String(new Set(sub("H₂SO₄").match(/[A-Z][a-z]?/g)).size), certa(Q.T7), "T7: elementos do H₂SO₄");
+  igual(String(D.ELEMENTOS.Na.z + D.ELEMENTOS.Cl.z), certa(Q.T8), "T8: soma dos Z do NaCl");
+  ok(qs.every(q => q.ops.length === 4 && new Set(q.ops).size === 4 && q.correta >= 0 && q.correta < 4), "questões com 4 alternativas diferentes");
+  ok(qs.map(q => q.correta).filter((v, i, a) => a.indexOf(v) === i).length >= 3, "gabarito não fica sempre na mesma letra");
+  const dif = I.montar("dificuldades", p)[0]; ok(dif.original && dif.justificativa && dif.linhas.length >= 10, "Antevisão com conteúdos do Dominó e adaptação registrada");
+  ok(I.montar("acessibilidade", p).some(i => i.tipo === "matriz" && i.linhas.some(l => /^2\.5\.8/.test(l))), "checklist WCAG 2.2 com o 2.5.8");
+
+  const T4 = await import(`../js/telas4.js?v=${V}`);
+  ok(Math.abs(T4.contraste([0, 0, 0], [255, 255, 255]) - 21) < 1e-9 && Math.abs(T4.contraste([118, 118, 118], [255, 255, 255]) - 4.54) < .01, "cálculo de contraste das WCAG");
+  const rotasApp = [...ler("js/app.js").matchAll(/^\s*(?:const ROTAS = \{)?\s*([a-z]+):/gm)].map(m => m[1]), rotasTxt = ler("js/app.js").slice(ler("js/app.js").indexOf("const ROTAS"), ler("js/app.js").indexOf("const semConsulta"));
+  ok(T4.ROTAS_AUDITORIA.every(r => new RegExp("\\b" + r.replace("*", "").split("/")[0] + ":").test(rotasTxt)), "a auditoria só visita rotas que existem");
+  ok(["validacao", "acessibilidade", "relatorio"].every(r => new RegExp(r + ":").test(rotasTxt)), "rotas da 6.0 registradas");
+  ok(/href="#\/validacao"/.test(html0) && /href="#\/acessibilidade"/.test(html0), "menu com Validação e Acessibilidade");
+  ok(T4.RECURSOS.length === 19 && T4.RECURSOS.every(([, s]) => ["sim", "parte", "nao", "na"].includes(s)), "os 19 recursos da spec com situação");
+  ok(Object.keys(T4.CRITERIOS).every(c => c === "rob" || /^\d\.\d\.\d+$/.test(c)), "critérios WCAG com número");
+  // relatório: todas as seções, sem "undefined" nem "NaN", com e sem dados
+  const srv = { resumo: { estudantes: 3, partidas: 4, certos: 30, erros: 10 }, estrutura: { mesas_concluidas: 2, mesas_online: 1, salas: 1, turmas: 1, professores: 1, contas_com_progresso: 5 },
+    por_funcao: D.ORDEM_FUNCOES.map((f, i) => ({ funcao: f, certos: 5 + i, erros: i })), compostos: [{ formula: "HCl", funcao: "acido", certos: 2, erros: 3 }], evolucao: [{ semana: "2026-12-21", certos: 30, erros: 10 }] };
+  const aud = { em: "2026-12-26T10:00:00Z", largura: 390, tema: "claro", completa: true, pagina: [], rotas: [{ r: "inicio", ach: [{ c: "2.5.8", t: "x" }] }] };
+  for (const [nome, cfg] of [["com dados", { srv, val: { publico: { versao: "6.0", em: "2026-12-26", indicadores: [{ nome: "SUS", txt: "80", n: 12 }] } }, aud }], ["sem dados", { srv: null, erroSrv: "sem conexão", val: { publico: null, etapas: {} }, aud: null }]]) {
+    const h = T4.relatorioHTML({ de: "", ate: "", versao: "6.0.0", ...cfg });
+    ok([1, 2, 3, 4, 5, 6, 7, 8, 9, 10].every(k => h.includes(`<h2>${k}.`)), `relatório ${nome}: 10 seções`);
+    ok(!/undefined|NaN|\[object/.test(h), `relatório ${nome}: sem undefined/NaN`);
+  }
+  ok(/menos de 5/.test(T4.relatorioHTML({ srv, val: null, aud: null, versao: "6.0.0" })), "relatório avisa amostra pequena");
+  ok(/Nenhum resultado foi publicado/.test(T4.publicadoHTML({ publico: null, etapas: {} })), "sem publicação, nenhum número");
+  ok(/case 'relatorio_produto'/.test(ler("../api/domino.php")) && /exigirAdmin\(\);\s*\$f = \['de'/.test(ler("../api/domino.php")), "relatório do produto só para o administrador");
+  ok(/"bancos"/.test(ler("../valida/carregar.js")), "o Valida carrega o banco dos produtos");
 }
 
 /* ---------- 9. carimbos ?v= e páginas ---------- */

@@ -254,6 +254,8 @@ const PROJ = [
       await P("Sala: recusar rodada sem 2 estudantes", () => ds("rodada", { codigo: s.codigo }), "recusa");
     }
     await P("Sala: recusar código inexistente", () => ds("estado", null, "codigo=" + FALSO), "recusa");
+    await P("Relatório científico do produto (admin, 6.0)", () => dg("relatorio_produto"), "ok", (j) => j.resumo && Array.isArray(j.por_funcao) ? `${j.resumo.estudantes} participante(s), ${j.resumo.certos + j.resumo.erros} encaixe(s)` : false);
+    await P("Validação: ficha pública no GEPTEC Valida (6.0)", () => chamar("valida", "produto", null, "p=domino", "a"), "ok", (j) => j.produto ? (j.produto.publico ? "resultados publicados" : "sem resultados publicados (normal antes da coleta)") : false);
   } },
 ];
 /* o ?p= que o chip do administrador manda (nome do GDD) → conjunto de testes */

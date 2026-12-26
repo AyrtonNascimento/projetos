@@ -4,10 +4,10 @@
    esta tela só mostra o que o servidor manda e envia a escolha do estudante.
    Tempo real: consulta a cada 1,5 s; o servidor só manda dados quando a versão muda.
    ========================================================= */
-import { FUNCOES, ORDEM_FUNCOES, COMPOSTOS, XP } from "./dados.js?v=20261226f";
-import * as M from "./motor.js?v=20261226f";
-import * as MESA from "./mesa3d.js?v=20261226f";
-import { gerarBanco, TEMAS, NIVEIS } from "./quiz.js?v=20261226f";
+import { FUNCOES, ORDEM_FUNCOES, COMPOSTOS, XP } from "./dados.js?v=20261226g";
+import * as M from "./motor.js?v=20261226g";
+import * as MESA from "./mesa3d.js?v=20261226g";
+import { gerarBanco, TEMAS, NIVEIS } from "./quiz.js?v=20261226g";
 
 let C;
 export function iniciar(ctx) { C = ctx; }

@@ -9,7 +9,7 @@
    · layoutMesa: posição das peças da mesa 3D (corrente em zigue-zague).
    · CARTOES: número do marcador de RA de cada substância (não reordenar: cartões já impressos usam estes números).
    ========================================================= */
-import { PECAS, COMPOSTOS } from "./dados.js?v=20261226f";
+import { PECAS, COMPOSTOS } from "./dados.js?v=20261226g";
 
 /* ---------- ensaios na bancada ----------
    sol: "solúvel" | "pouco solúvel" | "insolúvel" | "reage"   ph: pH aproximado   luz: condutividade 0 (apagada) a 3 (forte)

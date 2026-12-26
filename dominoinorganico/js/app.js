@@ -3,19 +3,20 @@
    Rotas: #/inicio #/aprender[/módulo] #/regras #/jogar #/biblioteca[/fórmula] #/tabela[/símbolo] #/quiz #/desafios[/tipo] #/questoes #/desempenho #/sobre
    As telas da 2.0 (aprender, tabela, quiz, desafios) ficam em telas2.js.
    ========================================================= */
-import { FUNCOES, ORDEM_FUNCOES, ELEMENTOS, COMPOSTOS, PECAS, AUDITORIA, QUESTOES_CAPITULO, XP, CREDITOS, BIBLIO } from "./dados.js?v=20261226f";
-import * as M from "./motor.js?v=20261226f";
-import * as T2 from "./telas2.js?v=20261226f";
-import * as O from "./online.js?v=20261226f";
-import * as PN from "./painel.js?v=20261226f";
-import * as MI from "./gamificacao.js?v=20261226f";
-import * as G from "./graficos.js?v=20261226f";
-import { NIVEIS } from "./quiz.js?v=20261226f";
-import * as MOLS from "./moleculas.js?v=20261226f";
-import * as MESA from "./mesa3d.js?v=20261226f";
-import * as T3 from "./telas3.js?v=20261226f";
+import { FUNCOES, ORDEM_FUNCOES, ELEMENTOS, COMPOSTOS, PECAS, AUDITORIA, QUESTOES_CAPITULO, XP, CREDITOS, BIBLIO } from "./dados.js?v=20261226g";
+import * as M from "./motor.js?v=20261226g";
+import * as T2 from "./telas2.js?v=20261226g";
+import * as O from "./online.js?v=20261226g";
+import * as PN from "./painel.js?v=20261226g";
+import * as MI from "./gamificacao.js?v=20261226g";
+import * as G from "./graficos.js?v=20261226g";
+import { NIVEIS } from "./quiz.js?v=20261226g";
+import * as MOLS from "./moleculas.js?v=20261226g";
+import * as MESA from "./mesa3d.js?v=20261226g";
+import * as T3 from "./telas3.js?v=20261226g";
+import * as T4 from "./telas4.js?v=20261226g";
 
-const V = "5.0.0";
+const V = "6.0.0";
 const $ = (s, el = document) => el.querySelector(s);
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const main = $("#conteudo");
@@ -69,6 +70,7 @@ const ROTAS = { inicio: telaInicio, aprender: r => T2.telaAprender(r), regras: t
   quiz: () => T2.telaQuiz(), desafios: r => T2.telaDesafios(r), questoes: telaQuestoes, desempenho: telaDesempenho, sobre: telaSobre,
   painel: r => PN.telaPainel(r), personalizar: r => PN.telaPersonalizar(r), modelos: r => PN.telaModelos(r), certificado: r => PN.telaCertificado(r), verificar: r => PN.telaVerificar(r),
   laboratorio: r => T3.telaLaboratorio(r), cartoes: r => T3.telaCartoes(r),
+  validacao: () => T4.telaValidacao(main), acessibilidade: r => T4.telaAcessibilidade(r), relatorio: () => T4.telaRelatorio(),
   online: () => O.telaOnline(), mesa: r => O.telaMesa(r), aovivo: () => O.telaAoVivo(), sala: r => O.telaSala(r), turmas: r => O.telaTurmas(r) };
 const semConsulta = () => location.hash.replace(/^#\/?/, "").split("?")[0];   // #/jogar?modelo=3 → jogar
 const partesRota = () => semConsulta().split("/").map(decodeURIComponent);
@@ -103,10 +105,10 @@ function telaInicio() {
     ${pecaHTML(ex[2], { lados: [{ tipo: "formula", valor: "Pb(OH)4" }, { tipo: "funcao", valor: "sal" }], classe: "fixa", attrs: "tabindex='-1'" })}
   </div><p class="mesa-vazia" style="padding:.2rem">"Ácido" encaixa no HNO₃ (um ácido); "Base" encaixa no Pb(OH)₄ (uma base).</p></div>
   <div class="linha" style="margin:1rem 0"><a class="bt pri" href="#/jogar">🎲 Jogar agora</a><a class="bt" href="#/online">🌐 Jogar online</a><a class="bt" href="#/aovivo">👩‍🏫 Sala ao vivo</a><a class="bt" href="#/aprender">📚 Aprender antes de jogar</a><a class="bt" href="#/regras">📜 Como jogar</a><a class="bt" href="#/quiz">❓ Quiz</a><a class="bt" href="#/desafios">🧩 Desafios</a><a class="bt" href="#/tabela">🔬 Tabela periódica</a></div>
-  <div class="grade">
+  <h2 class="sr">As quatro funções inorgânicas</h2><div class="grade">
     ${ORDEM_FUNCOES.map(f => `<div class="cartao"><h3>${selo(f)}</h3><p>${{ acido: "Liberam H⁺ em água. Ex.: HCl, H₂SO₄.", base: "Liberam OH⁻ em água. Ex.: NaOH, KOH.", sal: "Cátion de base com ânion de ácido. Ex.: NaCl, CaCO₃.", oxido: "Binários com oxigênio. Ex.: CO₂, CaO." }[f]}</p></div>`).join("")}
   </div>
-  <p class="aviso">Versão ${V}: o jogo completo com as 28 peças e as regras do capítulo, módulos para aprender, tabela periódica, quiz em cinco níveis, desafios químicos, partidas online, sala de aula ao vivo com campeonato e turmas, missões, ranking opcional, certificados, painel do professor, modelos de partida, moléculas em 3D, RA e RV no Aprender e, na versão 5.0, a mesa em 3D com tela cheia, o Laboratório 3D (com as vidrarias do LABQUIM), o átomo em camadas na tabela periódica e os cartões com QR Code e RA.</p>`;
+  <p class="aviso">Versão ${V}: o jogo completo com as 28 peças e as regras do capítulo, módulos para aprender, tabela periódica, quiz em cinco níveis, desafios químicos, partidas online, sala de aula ao vivo com campeonato e turmas, missões, ranking opcional, certificados, painel do professor, modelos de partida, moléculas em 3D, RA e RV no Aprender e, na versão 5.0, a mesa em 3D com tela cheia, o Laboratório 3D (com as vidrarias do LABQUIM), o átomo em camadas na tabela periódica e os cartões com QR Code e RA e, na versão 6.0, a validação no GEPTEC Valida, a auditoria de acessibilidade e o relatório científico.</p>`;
 }
 
 /* ================= APRENDER: os módulos ficam em telas2.js; aqui, o treino rápido "qual é a função?" ================= */
@@ -130,7 +132,8 @@ function novaPergunta() {
 function telaRegras() {
   main.innerHTML = `<h1>Como jogar</h1>
   <p class="lead">As regras do Capítulo 04, como o jogo digital as aplica.</p>
-  <div class="grade">
+  <p><button type="button" class="bt" id="ouvirRegras">🔊 Ouvir as regras</button></p>
+  <h2 class="sr">As regras</h2><div class="grade">
    <div class="cartao"><h3>🧩 As peças</h3><p>São <b>28 peças</b>. Cada uma tem duas pontas: numa, o <b>nome de uma função</b> (Ácido, Base, Sal ou Óxido); na outra, uma <b>fórmula</b>. A função escrita <b>não</b> é a da fórmula da mesma peça.</p></div>
    <div class="cartao"><h3>🔗 O encaixe</h3><p>Uma ponta com <b>nome de função</b> recebe uma <b>fórmula dessa função</b>. Uma ponta com <b>fórmula</b> recebe o <b>nome da função</b> dela. Ex.: na ponta "Ácido", encaixa o HNO₃; na ponta CO₂, encaixa "Óxido".</p></div>
    <div class="cartao"><h3>🃏 A distribuição</h3><p>De 2 a 4 jogadores, <b>6 peças</b> para cada um. As que sobram ficam no <b>dorme</b>, viradas para baixo, e só são mostradas no fim da rodada. Com 4 jogadores, sobram 4.</p></div>
@@ -142,6 +145,7 @@ function telaRegras() {
   </div>
   <h2>Adaptações do jogo digital</h2><ul>${AUDITORIA.filter(a => a.tipo === "Adaptação de regra").map(a => `<li>${esc(a.texto)}</li>`).join("")}</ul>
   <p><a class="bt pri" href="#/jogar">🎲 Jogar agora</a> <a class="bt" href="https://doi.org/10.31692/978-85-85074-05-0.51-59" target="_blank" rel="noopener">📄 Capítulo 04 (DOI)</a></p>`;
+  $("#ouvirRegras").addEventListener("click", () => ler([...main.querySelectorAll("h1, h2, h3, p, li")].filter(e => !e.closest("button, .linha")).map(e => e.textContent.trim()).filter(Boolean).join(". ")));
 }
 
 /* ================= BIBLIOTECA ================= */
@@ -152,7 +156,7 @@ function telaBiblioteca() {
   <p class="lead">Os 28 compostos das peças: função, elementos, número atômico, massa molar, propriedades, usos e impactos. Fontes: Peruzzo e Canto (2006), Fonseca (2012) e o CRC Handbook of Chemistry and Physics (dados físicos).</p>
   <div class="linha" style="margin-bottom:.8rem"><label class="campo" style="flex:1 1 220px">Buscar<input type="search" id="busca" placeholder="Nome ou fórmula, ex.: sulfato"></label>
   <label class="campo" style="flex:0 1 200px">Função<select id="filtro"><option value="">Todas</option>${ORDEM_FUNCOES.map(f => `<option value="${f}">${FUNCOES[f].plural}</option>`).join("")}</select></label></div>
-  <div class="grade" id="lista"></div>`;
+  <h2 class="sr">Compostos</h2><div class="grade" id="lista"></div>`;
   const mostrar = () => {
     const q = $("#busca").value.trim().toLowerCase(), f = $("#filtro").value;
     $("#lista").innerHTML = Object.entries(COMPOSTOS).filter(([k, c]) => (!f || c.funcao === f) && (!q || (k + " " + c.nome + " " + (c.usual || "")).toLowerCase().includes(q)))
@@ -233,7 +237,7 @@ function telaDesempenho() {
   const pior = Object.entries(P.errosFormula).sort((a, b) => b[1] - a[1]).slice(0, 6);
   main.innerHTML = `<h1>Meu desempenho</h1>
   <p class="lead">O seu progresso fica salvo na sua conta. Usar os recursos de acessibilidade ou jogar sem pressa nunca tira pontos.</p>
-  <div class="grade">
+  <h2 class="sr">Resumo</h2><div class="grade">
     <div class="cartao"><h3>⭐ ${P.xp} XP · nível ${lv.n}</h3><div class="barra" role="progressbar" aria-valuemin="0" aria-valuemax="${lv.falta}" aria-valuenow="${lv.resto}" aria-label="Progresso até o próximo nível"><i style="width:${Math.round(lv.resto / lv.falta * 100)}%"></i></div><p>${lv.falta - lv.resto} XP para o nível ${lv.n + 1}.</p></div>
     <div class="cartao"><h3>🎲 Partidas</h3><p>${P.partidas} partidas (${P.partidasVencidas} vencidas) · ${P.rodadas} rodadas (${P.rodadasVencidas} vencidas)</p><p>Encaixes certos: <b>${P.certos}</b> · recusados: <b>${P.erros}</b> · maior sequência: <b>${P.melhorSequencia}</b></p></div>
   </div>
@@ -285,11 +289,13 @@ function telaSobre() {
    <li>Painel do professor: filtros por turma, estudante, período e modalidade; acerto por função, compostos com mais recusas, evolução semanal, mapa de calor e estudo individual; relatórios em PDF, Excel e CSV.</li>
    <li>Moléculas e cristais das 28 substâncias em 3D, com realidade aumentada (câmera, WebXR ou AR Quick Look) e realidade virtual (óculos de celular, visor WebXR ou tela inteira), desenho 2D e descrição em texto; 11 situações do cotidiano ilustradas e animadas.</li>
    <li>Versão 5.0: mesa da partida em tela cheia, com tamanho das peças ajustável e mesa em 3D (RA e RV); Laboratório 3D com dissociação, ionização, neutralização e óxido + água em etapas (com versão 2D), bancada com as vidrarias 3D do LABQUIM (indicadores, papel de tornassol, pHmetro e condutividade) e escala de pH em tubos de ensaio; as 28 peças em 3D; átomo de cada um dos 118 elementos com as camadas eletrônicas e os elétrons em movimento (2D e 3D); 28 cartões para imprimir com QR Code e marcador de RA, e leitor pela câmera. Foto e gravação da cena (administrador) em todo 3D, RA e RV.</li>
-   <li>Personalização docente: valores de XP e ranking por turma, e modelos de partida (peças escolhidas, tamanho da mão, meta, regras e objetivo pedagógico) para sala, mesa online e jogo contra o computador.</li></ul>
+   <li>Personalização docente: valores de XP e ranking por turma, e modelos de partida (peças escolhidas, tamanho da mão, meta, regras e objetivo pedagógico) para sala, mesa online e jogo contra o computador.</li>
+   <li>Versão 6.0: validação no GEPTEC Valida (12 questões autorais para o pré e o pós-teste, lista de dificuldades em funções inorgânicas e checklist de acessibilidade WCAG 2.2 e DUA para especialistas e NAPNE), página de validação com os resultados publicados, auditoria automática de acessibilidade das telas e relatório científico em Word e PDF.</li></ul>
   <h2>Ainda não implementado (próximas versões)</h2><ul>
    <li>Perfis de pesquisador e de visitante; campeonatos entre turmas e instituições.</li>
    <li>Baralhos de peças dos níveis 4 e 5 (o quiz já cobre esses níveis), modo cooperativo e QuimiGuia (assistente).</li>
-   <li>Instrumentos de validação no GEPTEC Valida para este produto.</li></ul>`;
+   <li>Vídeos em Libras gravados e validados, versão completa em linguagem simples e modo próprio de baixa estimulação visual.</li>
+   <li>Teste com pessoas usuárias de leitor de tela e teste da RA e da RV em celulares reais.</li></ul>`;
 }
 
 /* ================= JOGAR ================= */
@@ -575,6 +581,7 @@ T2.iniciar({ main, P: () => P, salvar, ganharXP, selo, pecaHTML, ler, novaPergun
 O.iniciar({ main, P: () => P, salvar, ganharXP, selo, pecaHTML, falaLado, ler, anunciar, abrirConsulta: T2.abrirConsulta });
 PN.iniciar({ main });
 T3.iniciar({ main, ler, ganharXP, salvar });
+T4.iniciar({ main, versao: V });
 /* XP definido pelo professor na turma: aplicado ao entrar e a cada login */
 const xpTurma = () => PN.aplicarXPdaTurma().then(() => { if (rotaAtual() === "desempenho") desenhar(); });
 addEventListener("geptec:login", xpTurma); xpTurma();

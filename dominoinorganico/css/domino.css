@@ -270,7 +270,7 @@ html.a11y-movimento .atomo-svg .at-orb{ animation:none }
 .config{ font-family:Cambria,"Times New Roman",serif; font-size:1.05rem; word-break:break-word }
 /* ---------- v5.0: laboratório 3D ---------- */
 .lab-abas{ display:flex; flex-wrap:wrap; gap:.4rem; margin:.4rem 0 .8rem }
-.lab-abas [aria-selected=true]{ background:var(--azul); color:#fff; border-color:var(--azul) }
+.lab-abas [aria-current=page]{ background:var(--azul); color:#fff; border-color:var(--azul) } :root.escuro .lab-abas [aria-current=page]{ color:#06101c }
 .lab-grade{ display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); gap:.8rem; align-items:start }
 @media (max-width:820px){ .lab-grade{ grid-template-columns:1fr } }
 .lab-etapas{ display:flex; flex-wrap:wrap; gap:.35rem; margin:.4rem 0 }
@@ -296,3 +296,30 @@ html.a11y-movimento .atomo-svg .at-orb{ animation:none }
 .mk-bot button{ font:inherit; font-weight:800; padding:.6rem 1rem; border-radius:999px; border:0; background:#fff; color:#0b2545 } .mk-bot .sair{ background:#dc2626; color:#fff }
 .mk-ov .cap-barra{ position:absolute; bottom:5rem; left:50%; transform:translateX(-50%) }
 .bt.pri[aria-pressed=true]{ background:#15803d; border-color:#15803d; color:#fff } :root.escuro .bt.pri[aria-pressed=true]{ background:#4ade80; border-color:#4ade80; color:#06101c }
+
+/* ---------- 6.0: validação, acessibilidade e relatório científico ---------- */
+table caption{ caption-side:top; text-align:left; font-weight:700; color:var(--suave); font-size:.9rem; padding:.2rem 0 .4rem }
+.tab th[scope=row]{ font-weight:700 }
+.passos{ padding-left:1.2rem } .passos li{ margin:.35rem 0 }
+.nota{ color:var(--suave); font-size:.9rem; max-width:80ch }
+.sit{ display:inline-block; white-space:nowrap; font-weight:700; border-radius:999px; padding:.1rem .55rem; font-size:.85rem; border:1px solid currentColor }
+.sit-sim{ color:#166534 } .sit-parte{ color:#92400e } .sit-nao{ color:#b91c1c } .sit-na{ color:var(--suave) }
+html.escuro .sit-sim{ color:#86efac } html.escuro .sit-parte{ color:#fcd34d } html.escuro .sit-nao{ color:#fca5a5 }
+.aud-ov{ position:fixed; inset:auto 12px 12px auto; z-index:2147483300; max-width:min(92vw,360px); background:#0a2a4f; color:#fff; border-radius:14px; padding:.8rem 1rem; box-shadow:0 10px 30px rgba(0,0,0,.35) }
+.aud-ov p{ margin:.3rem 0 .6rem } .aud-ov .bt{ background:#fff; color:#0a2a4f }
+.relatorio{ background:var(--cartao); border:1px solid var(--borda); border-radius:12px; padding:1rem 1.1rem; overflow-x:auto }
+.relatorio table{ margin:.4rem 0 1rem } .relatorio h2{ margin-top:1.4rem }
+details.cartao summary{ cursor:pointer; font-weight:700; min-height:24px }
+/* alvos de pelo menos 24 × 24 px (WCAG 2.5.8), achados pela auditoria automática */
+input[type=checkbox],input[type=radio]{ width:24px; height:24px; min-width:24px; flex:none; margin:0 .35rem 0 0; vertical-align:middle; accent-color:var(--azul,#1d4ed8) }
+.cap-barra button{ min-height:32px }
+/* tabelas de texto viram cartões no celular (os papéis ARIA de tabela ficam no HTML) */
+@media (max-width:640px){
+  table.tab, table.tab tbody, table.tab tr, table.tab th, table.tab td{ display:block; width:auto }
+  table.tab thead{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0) }
+  table.tab tr{ border:1px solid var(--borda); border-radius:10px; padding:.45rem .7rem; margin:.5rem 0; background:var(--cartao) }
+  table.tab th, table.tab td{ border:0; padding:.12rem 0 }
+  table.tab td[data-rot]::before{ content:attr(data-rot) ": "; font-weight:700; color:var(--suave) }
+  table.tab caption{ display:block } table.tab td:first-child:not([data-rot]){ font-weight:700 }
+  .relatorio{ padding:.8rem .7rem }
+}

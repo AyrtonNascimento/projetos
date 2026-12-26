@@ -3,17 +3,17 @@
    Aprender (módulos conceituais), Tabela periódica interativa, Quiz inorgânico e Desafios químicos.
    app.js chama iniciar(ctx) com as ferramentas comuns (progresso, XP, peças em HTML).
    ========================================================= */
-import { FUNCOES, ORDEM_FUNCOES, COMPOSTOS, PECAS, ELEMENTOS, XP } from "./dados.js?v=20261226f";
-import * as M from "./motor.js?v=20261226f";
-import { TABELA, POR_SIMBOLO, CATEGORIAS, ESTADOS, posicao, massaNum } from "./tabela.js?v=20261226f";
-import { NIVEIS, TEMAS, gerarBanco } from "./quiz.js?v=20261226f";
+import { FUNCOES, ORDEM_FUNCOES, COMPOSTOS, PECAS, ELEMENTOS, XP } from "./dados.js?v=20261226g";
+import * as M from "./motor.js?v=20261226g";
+import { TABELA, POR_SIMBOLO, CATEGORIAS, ESTADOS, posicao, massaNum } from "./tabela.js?v=20261226g";
+import { NIVEIS, TEMAS, gerarBanco } from "./quiz.js?v=20261226g";
 import { CATIONS, ANIONS, cargaTxt, bonitaIon, bonitaEq, conferirMontagem, formulaIonica, neutralizar, ACIDOS_NEUTRALIZACAO, BASES_NEUTRALIZACAO,
-  nox, noxTxt, PH, carater, INDICADORES, corIndicador } from "./quimica.js?v=20261226f";
+  nox, noxTxt, PH, carater, INDICADORES, corIndicador } from "./quimica.js?v=20261226g";
 
-import * as MOL from "./mol3d.js?v=20261226f";
-import { FORMULAS_3D } from "./moleculas.js?v=20261226f";
-import { cenasHTML, ligarCenas } from "./cotidiano.js?v=20261226f";
-import { painelAtomo, pararAtomo } from "./atomo.js?v=20261226f";
+import * as MOL from "./mol3d.js?v=20261226g";
+import { FORMULAS_3D } from "./moleculas.js?v=20261226g";
+import { cenasHTML, ligarCenas } from "./cotidiano.js?v=20261226g";
+import { painelAtomo, pararAtomo } from "./atomo.js?v=20261226g";
 
 let C = null;                       // contexto vindo do app.js
 export const pararMol = () => { MOL.parar(); pararAtomo(); };
@@ -314,7 +314,7 @@ export function telaQuiz() {
   <form id="qzCfg" class="grade" style="grid-template-columns:repeat(auto-fill,minmax(280px,1fr))">
    <fieldset><legend>Nível</legend><div class="opcoes coluna">${Object.entries(NIVEIS).map(([n, v]) => `<label><input type="radio" name="nivel" value="${n}" ${String(ult.nivel || 1) === n ? "checked" : ""}> <b>${n}. ${v.nome}</b><br><small>${v.desc}${P.quiz.melhorNivel[n] != null ? ` · seu melhor: ${P.quiz.melhorNivel[n]}%` : ""}</small></label>`).join("")}
      <label><input type="radio" name="nivel" value="misto" ${ult.nivel === "misto" ? "checked" : ""}> <b>Misto</b><br><small>Todos os níveis juntos.</small></label></div></fieldset>
-   <fieldset><legend>Tema</legend><select name="tema" id="qzTema" class="campo-sel"></select>
+   <fieldset><legend>Tema</legend><select name="tema" id="qzTema" class="campo-sel" aria-label="Tema"></select>
      <legend style="margin-top:.8rem">Quantidade</legend><div class="opcoes">${[5, 10, 15].map(n => `<label><input type="radio" name="qtd" value="${n}" ${(ult.qtd || 10) === n ? "checked" : ""}> ${n}</label>`).join("")}</div>
      <p style="font-size:.9rem;color:var(--suave)" id="qzDisp"></p></fieldset>
   </form>
@@ -379,7 +379,7 @@ export function telaDesafios(rota) {
   const P = P2();
   C.main.innerHTML = `<h1>Desafios químicos</h1>
    <p class="lead">Problemas rápidos com as peças do dominó. Cada desafio resolvido vale ${XP.desafio} XP; não há tempo nem perda de pontos.</p>
-   <div class="grade">${Object.entries(TIPOS_DESAFIO).map(([k, v]) => `<a class="cartao modulo" href="#/desafios/${k}"><h3>${v.e} ${v.t}</h3><p>${v.d}</p><p class="ok-txt">${P.desafios.porTipo[k] ? `✔ ${P.desafios.porTipo[k]} resolvido(s)` : ""}</p></a>`).join("")}</div>`;
+   <h2 class="sr">Escolha um desafio</h2><div class="grade">${Object.entries(TIPOS_DESAFIO).map(([k, v]) => `<a class="cartao modulo" href="#/desafios/${k}"><h3>${v.e} ${v.t}</h3><p>${v.d}</p><p class="ok-txt">${P.desafios.porTipo[k] ? `✔ ${P.desafios.porTipo[k]} resolvido(s)` : ""}</p></a>`).join("")}</div>`;
 }
 function concluir(tipo, extraXP = 0) {
   const P = P2(); P.desafios.feitos++; P.desafios.porTipo[tipo] = (P.desafios.porTipo[tipo] || 0) + 1;

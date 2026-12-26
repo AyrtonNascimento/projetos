@@ -5,7 +5,7 @@
    e as cargas (no sólido não existe "molécula" de NaCl; o modelo diz isso na tela).
    Este módulo não usa 3D: dá os dados, a descrição em texto e o desenho 2D (SVG).
    ========================================================= */
-import { COMPOSTOS } from "./dados.js?v=20261226f";
+import { COMPOSTOS } from "./dados.js?v=20261226g";
 
 /* cores do padrão CPK/Jmol, usado em livros e softwares de Química; o símbolo sempre aparece junto */
 export const ELEM = {

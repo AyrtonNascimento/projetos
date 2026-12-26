@@ -42,3 +42,14 @@ test("E-GameFlow: inversão de MN8 e MN10, dez elementos e expectativas do jogo"
 });
 test("todo instrumento monta sem código repetido e sem marcador solto", () => { for (const id of Object.keys(I.INSTRUMENTOS)) for (const categoria of "ABCD") { const l = I.montar(id, { ...dig, categoria }); assert.equal(new Set(l.map(x => x.c)).size, l.length, id); assert.ok(l.every(x => /^[A-Za-z0-9_]{1,16}$/.test(x.c) && x.t && !x.t.includes("[jogo]")), id); } });
 test("pontuação do juiz", () => { assert.equal(I.pontosJuiz({ JP1: 0, JP2: [0, 1, 2, 3, 4] }), 11); assert.equal(I.pontosJuiz({ JP1: 1, JP2: [2] }), 4); assert.equal(I.pontosJuiz({}), 0); });
+
+test("banco do Dominó e checklist de acessibilidade", async () => {
+  await import("./bancos.js");
+  const p = { id: "domino", nome: "Dominó Inorgânico", categoria: "B", ficha: {} };
+  const pre = I.montar("preteste", p), pos = I.montar("posteste", p);
+  assert.equal(pre.length, 12); assert.deepEqual(pre.map(i => i.c), pos.map(i => i.c));
+  pre.forEach(i => { assert.equal(i.tipo, "questao"); assert.equal(i.ops.length, 4); assert.ok(i.correta >= 0 && i.correta < 4); assert.equal(new Set(i.ops).size, 4); });
+  const dif = I.montar("dificuldades", p); assert.ok(dif[0].original && dif[0].justificativa); assert.ok(dif[0].linhas.includes("Óxidos"));
+  assert.equal(I.montar("preteste", { id: "labquim", nome: "LABQUIM", categoria: "B", ficha: {} })[0].t, "[Enunciado da questão 1]");   // sem banco, fica o modelo
+  const ac = I.montar("acessibilidade", p); assert.ok(ac.filter(i => i.tipo === "matriz").length === 4); assert.ok(I.ETAPAS.find(e => e.id === "2").inst.includes("acessibilidade"));
+});

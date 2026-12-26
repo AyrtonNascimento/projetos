@@ -7,13 +7,13 @@
    #/cartoes                cartões impressos (QR Code + marcador)   #/cartoes/ler  leitor pela câmera
    Toda cena 3D tem a sua alternativa em 2D/texto, e RA, RV, foto e gravação pelo palco.
    ========================================================= */
-import { COMPOSTOS, FUNCOES, ORDEM_FUNCOES, PECAS } from "./dados.js?v=20261226f";
-import { ENSAIOS, FORMULAS_LAB, TESTES, LUZ_TXT, caraterPH, phTxt, conclusao, EXPERIMENTOS, experimento, CARTOES } from "./lab.js?v=20261226f";
-import { PH, INDICADORES, corIndicador } from "./quimica.js?v=20261226f";
-import * as L3 from "./lab3d.js?v=20261226f";
-import * as MESA from "./mesa3d.js?v=20261226f";
-import * as MOL from "./mol3d.js?v=20261226f";
-import * as CT from "./cartoes.js?v=20261226f";
+import { COMPOSTOS, FUNCOES, ORDEM_FUNCOES, PECAS } from "./dados.js?v=20261226g";
+import { ENSAIOS, FORMULAS_LAB, TESTES, LUZ_TXT, caraterPH, phTxt, conclusao, EXPERIMENTOS, experimento, CARTOES } from "./lab.js?v=20261226g";
+import { PH, INDICADORES, corIndicador } from "./quimica.js?v=20261226g";
+import * as L3 from "./lab3d.js?v=20261226g";
+import * as MESA from "./mesa3d.js?v=20261226g";
+import * as MOL from "./mol3d.js?v=20261226g";
+import * as CT from "./cartoes.js?v=20261226g";
 
 let C = null;
 export function iniciar(ctx) { C = ctx; }
@@ -34,7 +34,7 @@ const ABAS = [["", "⚗️ Experimentos"], ["bancada", "🧪 Bancada (LABQUIM)"]
 function topo(aba) {
   return `<h1>🔬 Laboratório 3D</h1>
   <p class="lead">Veja por dentro o que acontece com ácidos, bases, sais e óxidos na água. Toda cena gira com o dedo ou o mouse, abre em RA e RV e tem a versão em 2D e em texto.</p>
-  <nav class="lab-abas" aria-label="Partes do laboratório">${ABAS.map(([k, t]) => `<a class="bt mini" href="#/laboratorio${k ? "/" + k : ""}" aria-selected="${k === aba}">${t}</a>`).join("")}
+  <nav class="lab-abas" aria-label="Partes do laboratório">${ABAS.map(([k, t]) => `<a class="bt mini" href="#/laboratorio${k ? "/" + k : ""}" ${k === aba ? 'aria-current="page"' : ""}>${t}</a>`).join("")}
    <a class="bt mini" href="#/cartoes">🃏 Cartões com QR e RA</a></nav>`;
 }
 

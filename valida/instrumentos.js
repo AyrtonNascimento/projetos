@@ -32,7 +32,7 @@
   const ETAPAS = [
     { id: "0", nome: "Protótipo", icone: "✏️", quem: "Autor(es)", min: 0, objetivo: "Fechar a versão 1.0 e documentar objetivos, conteúdos, público e regras.", inst: [], criterio: "Ficha técnica completa" },
     { id: "1", nome: "Validação interna", icone: "🔎", quem: "5 a 10 membros do GEPTEC", min: 5, objetivo: "Corrigir falhas evidentes antes da exposição externa.", inst: ["pretesteInterno"], criterio: "Nenhum erro conceitual; ajustes registrados" },
-    { id: "2", nome: "Juízes especialistas", icone: "⚖️", quem: "6 a 10 juízes", min: 6, objetivo: "Validade de conteúdo e de aparência, em até 3 rodadas Delphi.", inst: ["juizes"], criterio: "IVC-I ≥ 0,78 em cada item; IVC-E ≥ 0,90; CVR igual ou acima do valor crítico" },
+    { id: "2", nome: "Juízes especialistas", icone: "⚖️", quem: "6 a 10 juízes", min: 6, objetivo: "Validade de conteúdo e de aparência, em até 3 rodadas Delphi.", inst: ["juizes", "acessibilidade"], criterio: "IVC-I ≥ 0,78 em cada item; IVC-E ≥ 0,90; CVR igual ou acima do valor crítico" },
     { id: "3", nome: "Professores", icone: "🧑‍🏫", quem: "10 a 20 professores de Química/Ciências", min: 10, objetivo: "Aplicabilidade e viabilidade em sala de aula.", inst: ["professores"], criterio: "≥ 80% de concordância por item; α ≥ 0,70" },
     { id: "4a", nome: "Estudantes: piloto", icone: "🧪", quem: "10 a 15 estudantes do público-alvo", min: 10, objetivo: "Validade semântica e usabilidade.", inst: ["semantica", "sus"], criterio: "≥ 80% de compreensão; SUS ≥ 68" },
     { id: "4b", nome: "Estudantes: aplicação", icone: "🏫", quem: "Uma ou mais turmas", min: 10, objetivo: "Engajamento e aprendizagem em situação real, pelas cinco etapas do CEALE.", inst: ["egameflow", "estudantes", "preteste", "posteste"], criterio: "≥ 80% de concordância; ganho no pós-teste" },
@@ -381,14 +381,31 @@
       itens: () => [lk("AU1", "Participei das atividades do começo ao fim.", "Autoavaliação"), lk("AU2", "Consegui explicar as minhas respostas.", "Autoavaliação"), lk("AU3", "Aprendi com os meus erros.", "Autoavaliação"), lk("AU4", "Ajudei e fui ajudado(a) pelos colegas.", "Autoavaliação"), txt("AU5", "O que foi mais difícil para você?"), txt("AU6", "O que mudou no que você pensava sobre o conteúdo?")] },
     sugestoes: { n: 15, nome: "Registro de sugestões", sec: "6.8 C", versao: FONTE, etapa: "4b", publico: "estudante", minutos: 5, intro: "Sua opinião ajuda a melhorar o produto.",
       itens: () => [txt("SG1", "O que você modificaria?"), txt("SG2", "O que você acrescentaria?"), txt("SG3", "O que você excluiria?")] },
+    acessibilidade: { n: 16, nome: "Checklist de acessibilidade (WCAG 2.2 e DUA)", sec: "WCAG 2.2 AA", versao: MODELO, etapa: "2", publico: "juiz", minutos: 40, intro: "Use o produto com teclado, leitor de tela, zoom de 200% e celular. Para cada critério, marque o que encontrou. Não é preciso ter deficiência para responder: o checklist é técnico.",
+      nota: "Checklist de conformidade montado pelo portal a partir das WCAG 2.2, nível AA (W3C, 2023), e do Desenho Universal para a Aprendizagem (CAST, 2018). Não é escala validada e não entra no IVC: serve à auditoria técnica de acessibilidade, por exemplo com o NAPNE ou com especialistas em acessibilidade.",
+      itens: () => {
+        const ops = ["Atende", "Atende em parte", "Não atende", "Não se aplica"], m = (c, t, linhas) => ({ c, tipo: "matriz", t, ops, linhas, dim: "D6", bloco: t });
+        return [
+          m("WP", "Perceptível", ["1.1.1 Imagens, ícones e gráficos têm descrição em texto", "1.3.1 Títulos, listas, tabelas e campos estão marcados como tal", "1.4.1 A cor não é a única forma de passar uma informação", "1.4.3 O texto tem contraste de pelo menos 4,5:1", "1.4.4 O texto pode ser ampliado a 200% sem perder conteúdo", "1.4.10 Não há rolagem lateral numa tela de 320 px", "1.4.11 Ícones, bordas e controles têm contraste de pelo menos 3:1"]),
+          m("WO", "Operável", ["2.1.1 Tudo funciona só com o teclado", "2.2.1 Há tempo ajustável, tempo extra ou atividade sem cronômetro", "2.3.1 Nada pisca mais de três vezes por segundo", "2.4.3 A ordem do foco segue a lógica da tela", "2.4.7 O foco do teclado fica sempre visível", "2.5.7 Quem não consegue arrastar tem outra forma de fazer a ação", "2.5.8 Botões e alvos de toque têm pelo menos 24 × 24 px"]),
+          m("WC", "Compreensível", ["3.1.1 O idioma da página está declarado", "3.2.3 A navegação fica no mesmo lugar em todas as telas", "3.3.1 Os erros são explicados em texto", "3.3.2 Os campos têm rótulo e instrução"]),
+          m("WR", "Robusto", ["4.1.2 O leitor de tela anuncia o nome e a função de cada controle", "4.1.3 Mensagens de acerto, erro e vez são anunciadas sem mudar o foco"]),
+          lk("DUA1", "O produto oferece mais de uma forma de representação do conteúdo (texto, imagem, som, 3D).", "D6", { bloco: "Desenho Universal para a Aprendizagem" }),
+          lk("DUA2", "O produto oferece mais de uma forma de ação e expressão (toque, teclado, voz, escolha de modo).", "D6", { bloco: "Desenho Universal para a Aprendizagem" }),
+          lk("DUA3", "O produto oferece mais de uma forma de engajamento (níveis, modos individuais e coletivos, metas).", "D6", { bloco: "Desenho Universal para a Aprendizagem" }),
+          op("AC_ferr", "Como você usou o produto nesta avaliação?", ["Só com teclado", "Com leitor de tela", "Com zoom ou lupa", "Com celular", "De várias formas"], { bloco: "Contexto" }),
+          txt("AC_bar", "Barreiras encontradas: diga a tela e o que aconteceu.", { bloco: "Contexto" }),
+          txt("AC_sug", "Sugestões para tornar o produto mais acessível.", { bloco: "Contexto" })
+        ];
+      } },
     livre: { n: 0, nome: "Formulário em branco", sec: "", versao: MODELO, etapa: "4b", publico: "estudante", minutos: 10, intro: "", itens: () => [lk("X1", "[Escreva o primeiro item]", "")] }
   };
 
   /* instrumentos sugeridos para a categoria do produto */
   function sugeridos(p) { return Object.entries(INSTRUMENTOS).filter(([k, i]) => k !== "livre" && k !== "egameflow_tese" && (!i.cats || tipos(p).some(c => i.cats.includes(c)))).map(([k]) => k); }
-  function montar(id, p) {
-    const i = INSTRUMENTOS[id];
-    return i.itens(p).map(x => ({ ...x, t: x.t.replace(/jogo \[jogo\]/g, "[jogo]").replace(/\[jogo\]/g, p.nome) }));
+  function montar(id, p) {   // um banco do produto (bancos.js) substitui o modelo, quando existir
+    const i = INSTRUMENTOS[id], q = ((raiz.GV_BANCOS || {})[p.id] || {})[id], l = q ? (typeof q === "function" ? q(p, i) : q) : i.itens(p);
+    return l.map(x => ({ ...x, t: x.t.replace(/jogo \[jogo\]/g, "[jogo]").replace(/\[jogo\]/g, p.nome) }));
   }
   /* pontuação do juiz (Protocolo 4.1, adaptado de Fehring): 5 ou mais para ser incluído */
   function pontosJuiz(r) { const m = r.JP2 || []; return ([4, 3, 0][r.JP1] ?? 0) + [2, 2, 1, 1, 1].reduce((s, v, i) => s + (m.includes(i) ? v : 0), 0); }
