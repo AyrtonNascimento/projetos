@@ -3,18 +3,18 @@
    Rotas: #/inicio #/aprender[/módulo] #/regras #/jogar #/biblioteca[/fórmula] #/tabela[/símbolo] #/quiz #/desafios[/tipo] #/questoes #/desempenho #/sobre
    As telas da 2.0 (aprender, tabela, quiz, desafios) ficam em telas2.js.
    ========================================================= */
-import { FUNCOES, ORDEM_FUNCOES, ELEMENTOS, COMPOSTOS, PECAS, AUDITORIA, QUESTOES_CAPITULO, XP, CREDITOS, BIBLIO } from "./dados.js?v=20261226i";
-import * as M from "./motor.js?v=20261226i";
-import * as T2 from "./telas2.js?v=20261226i";
-import * as O from "./online.js?v=20261226i";
-import * as PN from "./painel.js?v=20261226i";
-import * as MI from "./gamificacao.js?v=20261226i";
-import * as G from "./graficos.js?v=20261226i";
-import { NIVEIS } from "./quiz.js?v=20261226i";
-import * as MOLS from "./moleculas.js?v=20261226i";
-import * as MESA from "./mesa3d.js?v=20261226i";
-import * as T3 from "./telas3.js?v=20261226i";
-import * as T4 from "./telas4.js?v=20261226i";
+import { FUNCOES, ORDEM_FUNCOES, ELEMENTOS, COMPOSTOS, PECAS, AUDITORIA, QUESTOES_CAPITULO, XP, CREDITOS, BIBLIO } from "./dados.js?v=20261226j";
+import * as M from "./motor.js?v=20261226j";
+import * as T2 from "./telas2.js?v=20261226j";
+import * as O from "./online.js?v=20261226j";
+import * as PN from "./painel.js?v=20261226j";
+import * as MI from "./gamificacao.js?v=20261226j";
+import * as G from "./graficos.js?v=20261226j";
+import { NIVEIS } from "./quiz.js?v=20261226j";
+import * as MOLS from "./moleculas.js?v=20261226j";
+import * as MESA from "./mesa3d.js?v=20261226j";
+import * as T3 from "./telas3.js?v=20261226j";
+import * as T4 from "./telas4.js?v=20261226j";
 
 const V = "6.0.0";
 const $ = (s, el = document) => el.querySelector(s);
@@ -454,7 +454,10 @@ function desenharMesa() {
     <button type="button" class="bt" id="lerMesa">🔊 Ler a mesa</button>
     ${J.consulta ? `<button type="button" class="bt" id="consultaBt">🔎 Consultar Z</button>` : ""}
     <button type="button" class="bt" id="sair">🚪 Sair da partida</button></div>`;
-  MESA.ligarMesa(main, { mesa: r.mesa, nova: J.nova, redesenhar: desenharMesa });
+  MESA.ligarMesa(main, { mesa: r.mesa, nova: J.nova, redesenhar: desenharMesa, captura: () => J && J.rodada === r ? {
+    titulo: `Rodada ${p.rodadas.length + 1}`, placar: J.nomes.map((nm, j) => `${nm}: ${p.placar[j]}`).join(" · ") + ` · meta ${p.cfg.meta} · dorme: ${r.dorme.length}`,
+    mesa: r.mesa, pontas: [M.pontaEsq(r), M.pontaDir(r)], nova: ([...r.jogadas].reverse().find(a => a.tipo === "jogou") || {}).id ?? null,
+    msg: J.msg || "", rotuloMao: J.modo === "mesa" ? null : "Suas peças", mao: J.modo === "mesa" ? [] : r.maos[dono].map(id => M.PECA[id]) } : null });
   J.nova = null;
   // seleção e encaixe (toque/teclado)
   main.querySelectorAll("#mao [data-id]").forEach(b => {

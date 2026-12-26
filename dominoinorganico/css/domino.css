@@ -314,6 +314,7 @@ details.cartao summary{ cursor:pointer; font-weight:700; min-height:24px }
 input[type=checkbox],input[type=radio]{ width:24px; height:24px; min-width:24px; flex:none; margin:0 .35rem 0 0; vertical-align:middle; accent-color:var(--azul,#1d4ed8) }
 .cap-barra{ display:flex; flex-wrap:wrap; gap:6px } .cap-barra[hidden]{ display:none }
 .palco3d > .cap-barra, .atomo-2d .cap-barra{ position:absolute; top:8px; left:8px; z-index:3 }
+section.mesa > .cap-barra{ justify-content:flex-end; margin:0 0 .5rem }
 .imv > .cap-barra{ position:absolute; top:calc(max(14px,env(safe-area-inset-top)) + 40px); left:12px; z-index:4 }
 .cap-barra button{ min-height:32px; font:800 .8rem/1 inherit; border:2px solid #fff; border-radius:99px; background:rgba(4,16,32,.74); color:#fff; padding:.35rem .75rem; cursor:pointer }
 .cap-barra button:focus-visible{ outline:3px solid #ffd54a; outline-offset:2px } .cap-barra button.on{ background:#c81e3c }

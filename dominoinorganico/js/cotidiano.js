@@ -4,8 +4,8 @@
    "menos movimento"), texto, equação quando houver e a molécula de cada substância.
    Os fatos são de livros didáticos e rótulos (INS 338, soro a 0,9%); nada é inventado.
    ========================================================= */
-import { COMPOSTOS, FUNCOES } from "./dados.js?v=20261226i";
-import { svg2D, bonitaF } from "./moleculas.js?v=20261226i";
+import { COMPOSTOS, FUNCOES } from "./dados.js?v=20261226j";
+import { svg2D, bonitaF } from "./moleculas.js?v=20261226j";
 
 const escH = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const bolhas = (n, x0, x1, y0, cor = "#fff", cls = "an-sobe") => Array.from({ length: n }, (_, i) => `<circle class="${cls}" style="animation-delay:${(i * 0.37 % 2.6).toFixed(2)}s" cx="${x0 + ((i * 37) % (x1 - x0))}" cy="${y0 - (i * 13) % 30}" r="${2 + (i % 3)}" fill="${cor}" opacity=".85"/>`).join("");

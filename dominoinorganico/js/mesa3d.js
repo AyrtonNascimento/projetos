@@ -4,17 +4,80 @@
    · A− / A+: tamanho das peças da mesa (fica guardado no aparelho)
    · 🧊 Mesa em 3D: a mesma corrente, em 3D, com RA, RV, foto e gravação. As jogadas continuam pelos botões
      da mesa 2D (teclado, toque, leitor de tela); o 3D acompanha. A corrente segue em zigue-zague.
+   · 📸 Foto e ⏺️ Gravar da mesa 2D (só administrador): a mesa é desenhada num canvas a partir dos dados da rodada.
+     A barra é criada uma vez por partida e mudada de lugar a cada redesenho, para a gravação não parar.
    ========================================================= */
-import { FUNCOES } from "./dados.js?v=20261226i";
-import { layoutMesa } from "./lab.js?v=20261226i";
+import { FUNCOES } from "./dados.js?v=20261226j";
+import { layoutMesa } from "./lab.js?v=20261226j";
+import { barraCaptura } from "../../captura.js?v=5";
 
 const B = f => f.replace(/\d/g, d => "₀₁₂₃₄₅₆₇₈₉"[d]);
 const CHAVE = "domino_mesa_zoom";
 const COR = { acido: "#b71c1c", base: "#1d4ed8", sal: "#166534", oxido: "#c2410c" };
 let P3 = null, estado = null, cadeiaAtual = [], novaAtual = null;
-const carregar3D = () => P3 ? Promise.resolve(P3) : import("./palco3d.js?v=20261226i").then(m => (P3 = m));
+const carregar3D = () => P3 ? Promise.resolve(P3) : import("./palco3d.js?v=20261226j").then(m => (P3 = m));
 const temWebGL = () => { try { const c = document.createElement("canvas"); return !!(window.WebGLRenderingContext && (c.getContext("webgl2") || c.getContext("webgl"))); } catch (e) { return false; } };
 let em3D = false;
+let capBarra = null, capDados = null;
+const capCanvas = document.createElement("canvas");
+
+/* ---------- foto e gravação da mesa 2D ---------- */
+function fonteCaptura() {
+  // a partida saiu da tela (Sair, fim): a gravação para sozinha e o vídeo é salvo
+  if (!capBarra || !document.body.contains(capBarra.barra)) { if (capBarra) setTimeout(() => capBarra && !document.body.contains(capBarra.barra) && capBarra.parar(), 0); return null; }
+  const d = capDados && capDados(); if (!d) return null;
+  return { canvas: desenharMesaCanvas(capCanvas, d), fundo: "#0b3d2a" };
+}
+const ladoTxt = l => l.tipo === "formula" ? B(l.valor) : `${FUNCOES[l.valor].simbolo} ${FUNCOES[l.valor].nome}`;
+function caixa(x, c, px, py, w, h, raio, fundo, borda) {
+  x.beginPath(); x.roundRect(px, py, w, h, raio); x.fillStyle = fundo; x.fill(); if (borda) { x.lineWidth = 3; x.strokeStyle = borda; x.stroke(); }
+}
+function pecaCanvas(x, lados, px, py, w, h, destaque) {
+  caixa(x, null, px, py, w, h, 14, "#fffdf7", destaque ? "#ffd54a" : "#1f2937");
+  lados.forEach((l, i) => {
+    const lx = px + (i ? w / 2 : 0);
+    if (l.tipo === "funcao") { x.save(); x.beginPath(); x.roundRect(lx + 4, py + 4, w / 2 - 8, h - 8, 10); x.fillStyle = COR[l.valor] + "22"; x.fill(); x.restore(); }
+    x.fillStyle = l.tipo === "funcao" ? COR[l.valor] : "#111827";
+    x.font = `${l.tipo === "funcao" ? 800 : 700} ${l.tipo === "funcao" ? Math.round(h * 0.27) : Math.round(h * 0.34)}px ${l.tipo === "funcao" ? "system-ui,sans-serif" : "'Cambria Math',Cambria,'Segoe UI',serif"}`;
+    x.textAlign = "center"; x.textBaseline = "middle";
+    const txt = ladoTxt(l); let tam = parseInt(x.font.match(/(\d+)px/)[1]);
+    while (x.measureText(txt).width > w / 2 - 14 && tam > 10) { tam--; x.font = x.font.replace(/\d+px/, tam + "px"); }
+    x.fillText(txt, lx + w / 4, py + h / 2);
+  });
+  x.fillStyle = "#111827"; x.fillRect(px + w / 2 - 1.5, py + 8, 3, h - 16);
+}
+export function desenharMesaCanvas(cv, d) {
+  const W = 1600, M = 40, pw = 230, ph = 84, gap = 14, porLinha = Math.max(1, Math.floor((W - 2 * M + gap) / (pw + gap)));
+  const linhas = Math.max(1, Math.ceil(d.mesa.length / porLinha)), mao = d.mao || [], mw = 250, mh = 96, maoLinha = Math.max(1, Math.floor((W - 2 * M + gap) / (mw + gap)));
+  const maoLinhas = mao.length ? Math.ceil(mao.length / maoLinha) : 0;
+  const H = Math.round(130 + 96 + linhas * (ph + gap) + 40 + (mao.length ? 56 + maoLinhas * (mh + gap) : 0) + 70);
+  if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+  const x = cv.getContext("2d");
+  x.fillStyle = "#f4f7fb"; x.fillRect(0, 0, W, H);
+  x.fillStyle = "#14213d"; x.textAlign = "left"; x.textBaseline = "alphabetic"; x.font = "900 44px system-ui,sans-serif"; x.fillText(d.titulo || "Dominó Inorgânico", M, 70);
+  x.font = "700 24px system-ui,sans-serif"; x.fillStyle = "#334155"; x.fillText(d.placar || "", M, 108);
+  // a mesa verde
+  const my = 130, mhT = 96 + linhas * (ph + gap) + 20;
+  const g = x.createRadialGradient(W / 2, my + mhT / 2, 40, W / 2, my + mhT / 2, W * 0.6); g.addColorStop(0, "#1f7a4d"); g.addColorStop(1, "#0f4d31");
+  x.beginPath(); x.roundRect(M - 16, my, W - 2 * M + 32, mhT, 24); x.fillStyle = g; x.fill();
+  const [pe, pd] = d.pontas || [null, null];
+  x.font = "800 24px system-ui,sans-serif"; x.fillStyle = "#d1fae5"; x.textAlign = "center";
+  if (d.mesa.length) { x.fillText(`◀ ponta esquerda: ${pe ? ladoTxt(pe) : "—"}`, W * 0.27, my + 50); x.fillText(`ponta direita: ${pd ? ladoTxt(pd) : "—"} ▶`, W * 0.73, my + 50); }
+  else x.fillText("Mesa vazia", W / 2, my + 56);
+  const larg = n => n * pw + (n - 1) * gap;
+  for (let k = 0; k < d.mesa.length; k++) {
+    const lin = Math.floor(k / porLinha), col = k % porLinha, nl = Math.min(porLinha, d.mesa.length - lin * porLinha);
+    pecaCanvas(x, d.mesa[k].lados, (W - larg(nl)) / 2 + col * (pw + gap), my + 86 + lin * (ph + gap), pw, ph, d.nova != null && d.mesa[k].id === d.nova);
+  }
+  let y = my + mhT + 50;
+  if (d.msg) { x.textAlign = "left"; x.font = "600 24px system-ui,sans-serif"; x.fillStyle = "#1f2937"; x.fillText(d.msg.length > 110 ? d.msg.slice(0, 108) + "…" : d.msg, M, y); }
+  if (mao.length) {
+    y += 46; x.textAlign = "left"; x.font = "900 28px system-ui,sans-serif"; x.fillStyle = "#14213d"; x.fillText(d.rotuloMao || "Suas peças", M, y); y += 18;
+    mao.forEach((p, k) => { const lin = Math.floor(k / maoLinha), col = k % maoLinha, nl = Math.min(maoLinha, mao.length - lin * maoLinha);
+      pecaCanvas(x, [{ tipo: "funcao", valor: p.rotulo }, { tipo: "formula", valor: p.formula }], (W - (nl * mw + (nl - 1) * gap)) / 2 + col * (mw + gap), y + lin * (mh + gap), mw, mh, false); });
+  }
+  return cv;
+}
 
 export const zoomAtual = () => { const v = +(localStorage.getItem(CHAVE) || 1); return v >= 0.7 && v <= 1.8 ? v : 1; };
 function aplicarZoom() { document.documentElement.style.setProperty("--zp", zoomAtual()); }
@@ -32,8 +95,14 @@ export function barraMesaHTML() {
 }
 
 /* liga a barra depois de cada desenho da mesa. mesa = itens { id, lados }; nova = id da peça que acabou de entrar */
-export function ligarMesa(root, { mesa = [], nova = null, redesenhar } = {}) {
+export function ligarMesa(root, { mesa = [], nova = null, redesenhar, captura } = {}) {
   cadeiaAtual = mesa; novaAtual = nova;
+  const sec = root.querySelector("section.mesa");
+  if (captura && sec) {
+    capDados = captura;
+    if (!capBarra) capBarra = barraCaptura(sec, fonteCaptura, () => "domino-inorganico-mesa-2d", { classe: "cap-mesa", marca: "Dominó Inorgânico · GEPTEC/IFAL" });
+    sec.prepend(capBarra.barra);   // a mesma barra passa para a mesa nova: a gravação continua
+  }
   root.querySelectorAll("[data-mf]").forEach(b => b.addEventListener("click", () => {
     const k = b.dataset.mf;
     if (k === "cheia") alternarCheia();
@@ -64,7 +133,9 @@ function atualizarBotaoCheia() {
 document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement && document.body.classList.contains("jogo-cheio")) { document.body.classList.remove("jogo-cheio"); atualizarBotaoCheia(); } });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && document.body.classList.contains("jogo-cheio") && !document.fullscreenElement) { document.body.classList.remove("jogo-cheio"); atualizarBotaoCheia(); } });
 /* ao sair da partida (troca de tela) */
+export function pararCapturaMesa() { if (capBarra) { capBarra.remover(); capBarra = null; } capDados = null; }
 export function sairMesa() {
+  pararCapturaMesa();
   if (document.body.classList.contains("jogo-cheio")) { document.body.classList.remove("jogo-cheio"); if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {}); }
   pararMesa3D();
 }

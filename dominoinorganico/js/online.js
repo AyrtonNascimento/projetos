@@ -4,10 +4,10 @@
    esta tela só mostra o que o servidor manda e envia a escolha do estudante.
    Tempo real: consulta a cada 1,5 s; o servidor só manda dados quando a versão muda.
    ========================================================= */
-import { FUNCOES, ORDEM_FUNCOES, COMPOSTOS, XP } from "./dados.js?v=20261226i";
-import * as M from "./motor.js?v=20261226i";
-import * as MESA from "./mesa3d.js?v=20261226i";
-import { gerarBanco, TEMAS, NIVEIS } from "./quiz.js?v=20261226i";
+import { FUNCOES, ORDEM_FUNCOES, COMPOSTOS, XP } from "./dados.js?v=20261226j";
+import * as M from "./motor.js?v=20261226j";
+import * as MESA from "./mesa3d.js?v=20261226j";
+import { gerarBanco, TEMAS, NIVEIS } from "./quiz.js?v=20261226j";
 
 let C;
 export function iniciar(ctx) { C = ctx; }
@@ -211,7 +211,10 @@ function desenharMesaOnline() {
     ${st.cfg.consulta !== "bloqueada" ? `<button type="button" class="bt" id="onConsulta">🔎 Consultar Z</button>` : ""}
     <button type="button" class="bt" id="onSair">🚪 Sair da partida</button>${voltar}</div>` : `<p class="aviso">👁 Você está acompanhando esta mesa (as mãos de todos aparecem só para o professor).</p><p class="linha">${voltar}</p>`}
   <p id="onStatus" class="msg"></p>`;
-  MESA.ligarMesa(main, { mesa: st.mesa, redesenhar: desenharMesaOnline });
+  MESA.ligarMesa(main, { mesa: st.mesa, redesenhar: desenharMesaOnline, captura: () => ({
+    titulo: `Rodada ${st.rodadas ? st.rodadas.length + 1 : 1} · mesa ${cod}`, placar: (st.placar ? st.jogadores.map(j => `${j.nome}: ${st.placar[j.assento]}`).join(" · ") + ` · meta ${st.cfg.meta} · ` : "") + `dorme: ${st.dorme_n}`,
+    mesa: st.mesa, pontas: [pe, pd], nova: ((st.ultimas || []).filter(l => l.tipo !== "passou").pop() || {}).id ?? null,
+    msg: (minhaVez ? "Sua vez. " : `Vez de ${nome(vez)}. `) + ultimas, mao: meu != null ? st.mao.map(id => M.PECA[id]) : [] }) });
   main.querySelectorAll(".mao [data-id]").forEach(b => b.addEventListener("click", () => { T.sel = T.sel === +b.dataset.id ? null : +b.dataset.id; T.retorno = null; desenharMesaOnline(); const nb = main.querySelector(`.mao [data-id="${b.dataset.id}"]`); nb && nb.focus(); }));
   main.querySelectorAll("[data-lado]").forEach(b => b.addEventListener("click", () => jogarOnline(b.dataset.lado)));
   const bp = $("#onPassar"); bp && bp.addEventListener("click", async () => {
