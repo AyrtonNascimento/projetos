@@ -1,0 +1,267 @@
+<!-- Dominó Inorgânico · Caderno do Professor · Etapa 8. Aberto pela aba "🎓 Professor" do editar.html (professor-aba.js). -->
+<h2>🚀 Etapa 8 · Publicar e formar</h2>
+<p style="font-weight:700;color:var(--pf-mut)">A última etapa fecha o caderno com duas tarefas que nunca terminam: <b>publicar com segurança</b>, sem quebrar o que funciona, e <b>formar professores</b> para usar o Dominó com as suas turmas. Ela mostra os testes automáticos, o carimbo de versão, os 7 passos de uma mudança, o que ainda falta no jogo e como montar um curso com as 8 etapas.</p>
+<nav class="pf-sum" aria-label="Partes desta etapa"></nav>
+
+<h3 id="e8-abertura">1. Para começar</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>🎯 Ao final você vai saber</b><ul>
+    <li>o que os testes automáticos conferem e por que eles barram uma publicação;</li>
+    <li>para que serve o carimbo <code>?v=</code>;</li>
+    <li>os 7 passos de uma mudança, do código ao site;</li>
+    <li>como montar um curso de formação com este caderno.</li></ul></div>
+  <div class="pf-box"><b>⏱️ Tempo</b><p>Uns <b>45 minutos</b> para estudar sozinho.</p><p>Na formação, use o roteiro de <b>2 horas</b> do item 8.</p></div>
+  <div class="pf-box"><b>🧰 Você vai precisar</b><ul>
+    <li>só do navegador: os exemplos rodam aqui mesmo;</li>
+    <li>ter visto as Etapas 1 a 7, ou ao menos a 1 e a 2;</li>
+    <li>para a oficina: uma turma real ou simulada para a aula aplicada.</li></ul></div>
+</div>
+
+<h3 id="e8-ideia">2. A ideia central: publicar e formar são hábitos</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>🧪 Testar antes</b><p>O comando <code>node dominoinorganico/testes/testar.mjs</code> faz <b>mais de 3 000 testes</b> em segundos: as 28 peças, as classificações, os encaixes permitidos e proibidos, centenas de rodadas simuladas, os pontos, o banco do quiz, os carimbos de versão e se o motor do servidor (PHP) joga igual ao do navegador.</p></div>
+  <div class="pf-box"><b>📝 Registrar junto</b><p>Toda mudança atualiza o <b>GDD</b> do Dominó (o documento de projeto, que só o administrador vê) e o histórico de versões, no mesmo envio. A auditoria das peças fica registrada na tela Sobre, com cada correção em relação ao jogo impresso.</p></div>
+  <div class="pf-box"><b>🌐 Conferir no ar</b><p>O código vai para o GitHub, e o site do GEPTEC acompanha. As senhas ficam no <code>segredos.php</code>, fora do GitHub, enviado à mão. Depois, o <b>Diagnóstico</b> do painel admin testa as APIs do Dominó, e alguém abre o jogo num celular.</p></div>
+</div>
+<figure class="pf-fig">
+  <svg viewBox="0 0 760 210" role="img" aria-label="Os 7 passos de uma mudança no Dominó: 1, mudar o código e, se mudou dados.js, gerar o arquivo do servidor; 2, trocar o carimbo de versão em todos os arquivos; 3, rodar os testes automáticos; 4, abrir no celular a cerca de 390 pixels e jogar; 5, registrar no GDD e no histórico, no mesmo envio; 6, publicar com commit e push; 7, conferir no ar com o Diagnóstico e a auditoria de acessibilidade.">
+    <text x="20" y="28" font-size="14" font-weight="900" fill="#14213D">Os 7 passos de uma mudança</text>
+    <g font-weight="800" font-size="12" text-anchor="middle"><rect x="20" y="50" width="96" height="130" rx="12" fill="#fff" stroke="#14213D" stroke-width="2.5"/><text x="68" y="80" fill="#c2410c" font-size="20">1</text><text x="68" y="104" fill="#14213D">Mudar</text><text x="68" y="126" fill="#3d4a55" font-size="9.5" font-weight="700">o código; se</text><text x="68" y="139" fill="#3d4a55" font-size="9.5" font-weight="700">mudou</text><text x="68" y="152" fill="#3d4a55" font-size="9.5" font-weight="700">dados.js,</text><text x="68" y="165" fill="#3d4a55" font-size="9.5" font-weight="700">gerar o PHP</text><rect x="126" y="50" width="96" height="130" rx="12" fill="#fff" stroke="#14213D" stroke-width="2.5"/><text x="174" y="80" fill="#c2410c" font-size="20">2</text><text x="174" y="104" fill="#14213D">Carimbar</text><text x="174" y="126" fill="#3d4a55" font-size="9.5" font-weight="700">trocar o ?v=</text><text x="174" y="139" fill="#3d4a55" font-size="9.5" font-weight="700">em todos os</text><text x="174" y="152" fill="#3d4a55" font-size="9.5" font-weight="700">arquivos</text><rect x="232" y="50" width="96" height="130" rx="12" fill="#fff" stroke="#14213D" stroke-width="2.5"/><text x="280" y="80" fill="#c2410c" font-size="20">3</text><text x="280" y="104" fill="#14213D">Testar</text><text x="280" y="126" fill="#3d4a55" font-size="9.5" font-weight="700">node</text><text x="280" y="139" fill="#3d4a55" font-size="9.5" font-weight="700">testes/testar.mjs</text><rect x="338" y="50" width="96" height="130" rx="12" fill="#fff" stroke="#14213D" stroke-width="2.5"/><text x="386" y="80" fill="#c2410c" font-size="20">4</text><text x="386" y="104" fill="#14213D">Celular</text><text x="386" y="126" fill="#3d4a55" font-size="9.5" font-weight="700">abrir a ~390</text><text x="386" y="139" fill="#3d4a55" font-size="9.5" font-weight="700">px e jogar</text><rect x="444" y="50" width="96" height="130" rx="12" fill="#fff" stroke="#14213D" stroke-width="2.5"/><text x="492" y="80" fill="#c2410c" font-size="20">5</text><text x="492" y="104" fill="#14213D">Registrar</text><text x="492" y="126" fill="#3d4a55" font-size="9.5" font-weight="700">GDD e</text><text x="492" y="139" fill="#3d4a55" font-size="9.5" font-weight="700">histórico, no</text><text x="492" y="152" fill="#3d4a55" font-size="9.5" font-weight="700">mesmo envio</text><rect x="550" y="50" width="96" height="130" rx="12" fill="#fff" stroke="#14213D" stroke-width="2.5"/><text x="598" y="80" fill="#c2410c" font-size="20">6</text><text x="598" y="104" fill="#14213D">Publicar</text><text x="598" y="126" fill="#3d4a55" font-size="9.5" font-weight="700">commit e</text><text x="598" y="139" fill="#3d4a55" font-size="9.5" font-weight="700">push; o site</text><text x="598" y="152" fill="#3d4a55" font-size="9.5" font-weight="700">acompanha</text><rect x="656" y="50" width="96" height="130" rx="12" fill="#fff" stroke="#14213D" stroke-width="2.5"/><text x="704" y="80" fill="#c2410c" font-size="20">7</text><text x="704" y="104" fill="#14213D">Conferir</text><text x="704" y="126" fill="#3d4a55" font-size="9.5" font-weight="700">Diagnóstico e</text><text x="704" y="139" fill="#3d4a55" font-size="9.5" font-weight="700">auditoria no</text><text x="704" y="152" fill="#3d4a55" font-size="9.5" font-weight="700">ar</text></g>
+    <g class="sobe"><text x="380" y="196" font-size="12" font-weight="800" text-anchor="middle" fill="#c2410c">Uma falha no passo 3 basta para não publicar.</text></g>
+  </svg>
+  <figcaption>Figura 1. O caminho de uma mudança, do código ao site.</figcaption>
+</figure>
+<div class="pf-alerta"><b>Dois arquivos que precisam andar juntos.</b> O servidor confere as jogadas online com uma cópia dos dados das peças, em <code>api/_domino_dados.php</code>. Se você mudar <code>dados.js</code> (por exemplo, a fórmula de uma peça), rode <code>node dominoinorganico/ferramentas/gerar-php.mjs</code>. Se esquecer, o teste avisa: o navegador e o servidor discordariam sobre quais encaixes valem.</div>
+
+<h3 id="e8-mao">3. Mão na massa</h3>
+<p>Em cada passo: <b>leia</b> o código, toque em <b>▶ Rodar</b>, <b>mude algo</b> e rode de novo.</p>
+
+<div class="pf-passo">
+  <h4><span>1</span>Os testes automáticos</h4>
+  <p>Uma amostra de <code>testes/testar.mjs</code>: cada <code>ok()</code> é uma afirmação que precisa ser verdadeira. Se uma falhar, o nome dela aparece na lista e a publicação para.</p>
+  <div class="pf-play"><pre class="pf-cod">document.body.style.cssText = "margin:0;padding:6px 8px;font:600 12px/1.4 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+// --- a página: uma amostra dos testes automáticos (testes/testar.mjs) ---
+const PECAS = [[1,"acido","KOH"],[2,"base","FeI3"],[3,"sal","FeO"],[4,"oxido","HF"],[5,"acido","NaCl"],[6,"base","MgO"],[7,"sal","HCl"],
+  [8,"oxido","NaOH"],[9,"acido","CaO"],[10,"base","HI"],[11,"sal","Ba(OH)2"],[12,"oxido","KCl"],[13,"acido","HCN"],[14,"base","Be(OH)2"],
+  [15,"sal","CaCO3"],[16,"oxido","SO3"],[17,"acido","Al(OH)3"],[18,"base","Na2CO3"],[19,"sal","ZnO"],[20,"oxido","H2SO4"],[21,"acido","NaNO3"],
+  [22,"base","Na2O"],[23,"sal","H3PO4"],[24,"oxido","NH4OH"],[25,"acido","CO2"],[26,"base","HNO3"],[27,"sal","Pb(OH)4"],[28,"oxido","MgSO4"]];
+const FUNCAO = { KOH:"base", FeI3:"sal", FeO:"oxido", HF:"acido", NaCl:"sal", MgO:"oxido", HCl:"acido", NaOH:"base", CaO:"oxido", HI:"acido",
+  "Ba(OH)2":"base", KCl:"sal", HCN:"acido", "Be(OH)2":"base", CaCO3:"sal", SO3:"oxido", "Al(OH)3":"base", Na2CO3:"sal", ZnO:"oxido",
+  H2SO4:"acido", NaNO3:"sal", Na2O:"oxido", H3PO4:"acido", NH4OH:"base", CO2:"oxido", HNO3:"acido", "Pb(OH)4":"base", MgSO4:"sal" };
+const PECA = Object.fromEntries(PECAS.map(([id, rotulo, formula]) =&gt; [id, { id, rotulo, formula }]));
+const pontas = r =&gt; r.mesa.length ? [r.mesa[0].lados[0], r.mesa[r.mesa.length - 1].lados[1]] : [null, null];
+function ladoQueEncaixa(p, ponta) {
+  if (!ponta) return "qualquer";
+  if (ponta.tipo === "funcao") return FUNCAO[p.formula] === ponta.valor ? "formula" : null;
+  return p.rotulo === FUNCAO[ponta.valor] ? "funcao" : null;
+}
+function jogadasValidas(r, j) {
+  const out = [], [e, d] = pontas(r);
+  for (const id of r.maos[j]) {
+    if (!r.mesa.length) { out.push({ id, lado: "dir" }); continue; }
+    if (ladoQueEncaixa(PECA[id], e)) out.push({ id, lado: "esq" });
+    if (ladoQueEncaixa(PECA[id], d)) out.push({ id, lado: "dir" });
+  }
+  return out;
+}
+function colocar(r, j, { id, lado }) {
+  const p = PECA[id], F = { tipo: "formula", valor: p.formula }, N = { tipo: "funcao", valor: p.rotulo };
+  const ponta = pontas(r)[lado === "esq" ? 0 : 1], toca = ladoQueEncaixa(p, ponta);
+  const lados = !r.mesa.length ? [F, N] : lado === "dir" ? (toca === "formula" ? [F, N] : [N, F]) : (toca === "formula" ? [N, F] : [F, N]);
+  if (lado === "esq") r.mesa.unshift({ id, lados }); else r.mesa.push({ id, lados });
+  r.maos[j].splice(r.maos[j].indexOf(id), 1); r.passes = 0;
+}
+const alguemJoga = r =&gt; r.maos.some((_, j) =&gt; jogadasValidas(r, j).length &gt; 0);
+function turno(r, escolher) {        // uma vez: joga se puder, senão passa; depois confere o fim
+  const j = r.vez, ops = jogadasValidas(r, j);
+  if (!ops.length) { r.passes++; r.vez = (j + 1) % r.maos.length; return { j, passou: true }; }
+  const m = escolher(ops); colocar(r, j, m);
+  if (!r.maos[j].length) r.fim = { como: "bateu", quem: j };
+  else if (!alguemJoga(r)) r.fim = { como: "fechou", quem: j };
+  else r.vez = (j + 1) % r.maos.length;
+  return { j, id: m.id, lado: m.lado };
+}
+let n = 0; const falhas = [];
+const ok = (cond, nome) =&gt; { n++; if (!cond) falhas.push(nome); };
+// 1. as 28 peças: cada fórmula numa peça só, 7 rótulos e 7 fórmulas de cada função
+ok(PECAS.length === 28, "28 peças");
+ok(new Set(PECAS.map(p =&gt; p[2])).size === 28, "cada fórmula aparece numa peça só");
+for (const f of ["acido", "base", "sal", "oxido"]) {
+  ok(PECAS.filter(p =&gt; p[1] === f).length === 7, `7 rótulos "${f}"`);
+  ok(PECAS.filter(p =&gt; FUNCAO[p[2]] === f).length === 7, `7 fórmulas de ${f}`);
+}
+for (const p of PECAS) ok(FUNCAO[p[2]], `a fórmula ${p[2]} (peça ${p[0]}) tem classificação`);
+// 2. encaixes permitidos e proibidos, com o mesmo ladoQueEncaixa() da Etapa 2
+const F = v =&gt; ({ tipo: "formula", valor: v }), N = v =&gt; ({ tipo: "funcao", valor: v });
+ok(ladoQueEncaixa(PECA[26], N("base")) === null, "[Base | HNO3] não encaixa no nome Base: HNO3 é ácido");
+ok(ladoQueEncaixa(PECA[26], F("CO2")) === null, "[Base | HNO3] não encaixa na fórmula CO2 (óxido)");
+ok(ladoQueEncaixa(PECA[26], N("acido")) === "formula", "[Base | HNO3] encaixa no nome Ácido pela fórmula");
+ok(ladoQueEncaixa(PECA[18], F("NaOH")) === "funcao", "[Base | Na2CO3] encaixa na fórmula NaOH pelo nome");
+document.body.innerHTML = falhas.length
+  ? `❌ ${falhas.length} de ${n} testes falharam:&lt;br&gt;• ` + falhas.join("&lt;br&gt;• ")
+  : `✅ ${n} testes passaram. O testar.mjs de verdade faz mais de 3 000, com centenas de rodadas simuladas.`;
+</pre></div>
+  <p><b>👀 O que observar:</b> os 42 testes passam. Agora troque, na peça 18, <code>"Na2CO3"</code> por <code>"NaCO3"</code>, a grafia do material impresso: <b>2 testes falham</b>, porque o NaCO₃ não tem classificação e os sais ficam só 6. É assim que a auditoria da Etapa 1 fica protegida.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Escreva um teste: "[Ácido | KOH] encaixa no nome Base pela fórmula".</li>
+      <li>Por que testar também os encaixes <b>proibidos</b>?</li>
+      <li>Por que o testar.mjs de verdade simula centenas de rodadas?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) <code>ok(ladoQueEncaixa(PECA[1], N("base")) === "formula", "…")</code>. (2) Porque um erro que libera tudo também passaria nos testes dos permitidos; o jogo precisa recusar o que está errado. (3) Para achar casos raros, como fechamentos forçados e empates, que poucas partidas não mostram.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>2</span>O carimbo de versão</h4>
+  <p>Cada arquivo do Dominó importa os outros com um carimbo, como <code>motor.js?v=20261226j</code>. Trocar o carimbo obriga o celular a baixar a versão nova, em vez de usar uma cópia guardada. O teste confere se todos têm o <b>mesmo</b> carimbo.</p>
+  <div class="pf-play"><pre class="pf-cod">document.body.style.cssText = "margin:0;padding:6px 8px;font:600 12px/1.4 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+// --- a página: o teste do carimbo de versão (?v=) ---
+// cada arquivo importa os outros com ?v=…; se um ficar com o carimbo velho, o celular usa uma cópia antiga
+const ARQUIVOS = {
+  "index.html": '&lt;link href="css/domino.css?v=20261226j"&gt; &lt;script src="js/app.js?v=20261226j"&gt;',
+  "js/app.js":  'import * as M from "./motor.js?v=20261226j"; import * as T2 from "./telas2.js?v=20261226j";',
+  "js/telas2.js": 'import { gerarBanco } from "./quiz.js?v=20261226j";',
+  "js/quiz.js": 'import { PECAS } from "./dados.js?v=20261226i";'      // ← esquecido na troca
+};
+const achados = [];
+for (const [arq, txt] of Object.entries(ARQUIVOS))
+  for (const m of txt.matchAll(/(\w+\.(?:js|css))\?v=(\w+)/g)) achados.push({ arq, alvo: m[1], v: m[2] });
+const versoes = [...new Set(achados.map(a =&gt; a.v))];
+let h = achados.map(a =&gt; `${a.arq} → ${a.alvo}?v=&lt;b&gt;${a.v}&lt;/b&gt;`).join("&lt;br&gt;") + "&lt;br&gt;&lt;br&gt;";
+if (versoes.length === 1) h += `✅ Todos com o mesmo carimbo: ${versoes[0]}. Pode publicar.`;
+else { const maior = versoes.sort().at(-1);
+  h += `❌ Carimbos diferentes: ${versoes.join(", ")}.&lt;br&gt;Atrasados: ` + achados.filter(a =&gt; a.v !== maior).map(a =&gt; `${a.arq} (${a.alvo})`).join(", "); }
+document.body.innerHTML = h;
+</pre></div>
+  <p><b>👀 O que observar:</b> o <code>quiz.js</code> ficou com o carimbo velho (<code>i</code>). Num celular, ele poderia carregar o <code>dados.js</code> antigo junto com o resto novo, e o jogo misturaria duas versões. Corrija o <code>i</code> para <code>j</code> e rode de novo.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Por que não basta trocar o carimbo só do arquivo que mudou?</li>
+      <li>O que o estudante vê se o carimbo não for trocado?</li>
+      <li>Como trocar o carimbo em todos os arquivos de uma vez?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Porque o arquivo que importa o alterado também guarda o carimbo antigo, e o navegador seguiria a corrente de cópias velhas. (2) Às vezes nada; às vezes uma tela quebrada, até ele limpar o cache. (3) Com um comando de busca e troca em todos os <code>.js</code> e <code>.html</code>, e depois rodando o teste.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>3</span>Um curso com este caderno</h4>
+  <p>Cada etapa tem uns 45 minutos de estudo e uma oficina de 2 horas. Escolha as etapas do seu curso e veja a carga horária, com uma aula aplicada no fim.</p>
+  <div class="pf-play"><pre class="pf-cod">document.body.style.cssText = "margin:0;padding:6px 8px;font:600 12px/1.4 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+// --- a página: a carga horária de um curso com o caderno do Dominó Inorgânico ---
+const ETAPAS = [
+  ["As 28 peças e a auditoria", "Auditores do dominó"], ["O encaixe", "Juiz da mesa"], ["A rodada", "Diário da rodada"],
+  ["Fechamento e pontos químicos", "Conta ponto"], ["Os adversários do computador", "Pense como o computador"],
+  ["Aprender, biblioteca e questões", "Questão que ensina"], ["XP, conquistas e desempenho", "Jogo justo"], ["Publicar e formar", "Do caderno à sala"]
+];
+const ESCOLHIDAS = [1, 2, 4, 6, 8];   // as etapas do seu curso (de 1 a 8)
+const ESTUDO_MIN = 45, OFICINA_H = 2; // cada etapa: uns 45 min de estudo e uma oficina de 2 horas
+const APLICACAO_H = 4;                // uma aula aplicada com a turma, e o relato
+
+const estudo = ESCOLHIDAS.length * ESTUDO_MIN / 60, oficinas = ESCOLHIDAS.length * OFICINA_H;
+const f = x =&gt; x.toLocaleString("pt-BR", { maximumFractionDigits: 2 });
+document.body.innerHTML = `&lt;b&gt;Curso com ${ESCOLHIDAS.length} etapas&lt;/b&gt;&lt;br&gt;` +
+  ESCOLHIDAS.map(n =&gt; `📘 ${n}. ${ETAPAS[n - 1][0]} · oficina "${ETAPAS[n - 1][1]}"`).join("&lt;br&gt;") +
+  `&lt;br&gt;⏱️ estudo: ${f(estudo)} h · oficinas: ${oficinas} h · aplicação: ${APLICACAO_H} h&lt;br&gt;&lt;b&gt;Total: ${f(estudo + oficinas + APLICACAO_H)} horas&lt;/b&gt;` +
+  `&lt;br&gt;🔎 Com as 8 etapas: ${f(8 * ESTUDO_MIN / 60 + 8 * OFICINA_H + APLICACAO_H)} horas.`;
+</pre></div>
+  <p><b>👀 O que observar:</b> um curso com 5 etapas (as peças, o encaixe, os pontos, as questões e esta) fica em <b>17,75 horas</b>; com as 8, em <b>26 horas</b>. Para um curso de 20 horas, tire uma etapa da lista ou encurte o estudo individual.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Monte um curso de cerca de 12 horas para professores que nunca programaram.</li>
+      <li>Que etapas um curso sobre <b>avaliação</b> não pode deixar de fora?</li>
+      <li>Por que a aula aplicada vem no fim?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Por exemplo, as Etapas 1, 2 e 6, com a aplicação: 3 × 0,75 + 3 × 2 + 4 = 12,25 h. (2) A 6 (questões e justificativas) e a 7 (o que o aparelho calcula e o que o servidor registra). (3) Porque é nela que o professor junta tudo e traz o relato da turma para discutir.</p>
+  </details>
+</div>
+<div class="pf-ideia"><b>💡 O caderno também é um produto.</b> Ele pode ser impresso ou salvo em PDF pelo botão do topo, uma etapa de cada vez, e cada etapa tem a sua lista "Eu consigo", salva no aparelho. Para uma pesquisa, a validação do jogo é feita no <b>GEPTEC Valida</b>, com consentimento e os instrumentos da tela Validação.</div>
+
+<h3 id="e8-plataforma">4. Onde isso está no Dominó</h3>
+<table class="pf-tab"><thead><tr><th>No código</th><th>Papel (comparação)</th><th>O que você viu aqui que está lá</th></tr></thead><tbody>
+  <tr><td><code>testes/testar.mjs</code></td><td>O inspetor</td><td>Mais de 3 000 testes; compara o motor JS com o PHP quando acha o PHP (Passo 1).</td></tr>
+  <tr><td><code>testes/motor_php.php</code></td><td>O tira-teima</td><td>Repete no servidor as jogadas simuladas no navegador e devolve o resultado de cada uma.</td></tr>
+  <tr><td><code>ferramentas/gerar-php.mjs</code></td><td>O copista</td><td>Gera <code>api/_domino_dados.php</code> a partir de <code>dados.js</code>.</td></tr>
+  <tr><td><code>?v=</code> em todos os módulos</td><td>O carimbo</td><td>A versão que obriga o celular a baixar o novo (Passo 2).</td></tr>
+  <tr><td><code>api/_gdd_jogos.mjs</code></td><td>O diário do projeto</td><td>A ficha do Dominó e o histórico de versões no GDD.</td></tr>
+  <tr><td>Diagnóstico (<code>admin/diagnostico.html</code>)</td><td>O exame no ar</td><td>Mais de 20 passos com as APIs do Dominó: progresso, mesas, salas, turmas e validação.</td></tr>
+  <tr><td>Auditoria de acessibilidade (administrador)</td><td>A vistoria</td><td>Percorre 23 telas e confere critérios automáticos da WCAG; não substitui o teste com pessoas.</td></tr>
+</tbody></table>
+
+<h3 id="e8-falta">5. O que ainda falta, e os tropeços mais comuns</h3>
+<p>Ser honesto sobre o que falta faz parte de publicar. Hoje, o Dominó <b>ainda não tem</b>:</p>
+<ul>
+  <li>um modo instalável que funcione <b>sem internet</b> (PWA): o progresso fica no aparelho, mas o jogo precisa ser carregado;</li>
+  <li>o <b>QuimiGuia</b> (assistente), que depende da chave de IA no servidor;</li>
+  <li>vídeos em <b>Libras</b> gravados e validados e uma versão completa em linguagem simples;</li>
+  <li>o teste com pessoas que usam <b>leitor de tela</b> e o teste da RA e da RV em celulares reais;</li>
+  <li>campeonatos entre turmas e instituições, modo cooperativo e baralhos dos níveis 4 e 5.</li>
+</ul>
+<table class="pf-tab"><thead><tr><th>O que aparece</th><th>Causa provável</th><th>Como resolver</th></tr></thead><tbody>
+  <tr><td>Um teste falhou</td><td>Uma mudança quebrou uma regra.</td><td>Leia o nome do teste: ele diz o que esperava. Não publique antes de corrigir.</td></tr>
+  <tr><td>O jogo online recusa um encaixe que o local aceita</td><td>O PHP do servidor ficou com os dados velhos.</td><td>Rode <code>gerar-php.mjs</code> e o teste de novo.</td></tr>
+  <tr><td>No celular, a tela nova não aparece</td><td>Carimbo <code>?v=</code> não trocado.</td><td>Troque o carimbo em todos os arquivos.</td></tr>
+  <tr><td>No site, "erro no servidor"</td><td>Falta algo no <code>segredos.php</code> da hospedagem.</td><td>Ele é enviado à mão; rode o Diagnóstico do admin.</td></tr>
+  <tr><td>"Mudei e ninguém sabe o quê"</td><td>O GDD não foi atualizado.</td><td>Registre no mesmo envio, sempre.</td></tr>
+</tbody></table>
+
+<h3 id="e8-teste">6. Teste rápido</h3>
+<div class="pf-quiz"><p class="pf-q">1. Um teste automático falhou. O que fazer?</p>
+  <ol class="pf-ops"><li>Publicar e corrigir depois.</li><li data-certa>Corrigir antes de publicar.</li><li>Apagar o teste.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>Uma falha basta para não publicar: o teste protege regras que o jogo precisa cumprir.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">2. Para que serve o carimbo <code>?v=</code>?</p>
+  <ol class="pf-ops"><li>Para contar acessos.</li><li data-certa>Para obrigar o navegador a baixar a versão nova dos arquivos.</li><li>Para proteger as senhas.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>Sem ele, o celular pode misturar arquivos novos com cópias antigas.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">3. Você mudou a fórmula de uma peça em <code>dados.js</code>. O que mais precisa fazer?</p>
+  <ol class="pf-ops"><li>Nada.</li><li data-certa>Gerar o arquivo do servidor com <code>gerar-php.mjs</code> e rodar os testes.</li><li>Mudar a senha do banco.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>O servidor confere as jogadas online com a cópia dele dos dados.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">4. Onde ficam as senhas do servidor?</p>
+  <ol class="pf-ops"><li>No GitHub, junto com o código.</li><li data-certa>No <code>segredos.php</code>, fora do GitHub, enviado à mão.</li><li>No navegador do estudante.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>O GitHub do GEPTEC é público: nada secreto pode ir para lá.</p></details></div>
+
+<h3 id="e8-check">7. Eu consigo…</h3>
+<p>Marque o que você já domina. Fica salvo neste aparelho e aparece na barrinha do mapa.</p>
+<ul class="pf-check" data-id="domino-e8">
+  <li>Explicar o que os testes automáticos conferem.</li>
+  <li>Ler um teste que falhou e saber o que ele esperava.</li>
+  <li>Explicar para que serve o carimbo <code>?v=</code>.</li>
+  <li>Dizer quando é preciso gerar o arquivo do servidor.</li>
+  <li>Seguir os 7 passos de uma mudança.</li>
+  <li>Dizer o que ainda falta no Dominó.</li>
+  <li>Montar um curso de formação com as etapas deste caderno.</li>
+</ul>
+
+<h3 id="e8-formacao">8. Leve para a sua formação</h3>
+<p><b>Oficina "Do caderno à sala"</b>, a última do curso, para professores da educação básica e licenciandos. Não exige saber programar.</p>
+<table class="pf-tab"><thead><tr><th>Tempo</th><th>Momento</th><th>O que os cursistas fazem</th></tr></thead><tbody>
+  <tr><td>0–20 min</td><td>Inspecionar</td><td>Rodam o Passo 1, quebram uma peça de propósito e leem o teste que falhou.</td></tr>
+  <tr><td>20–40 min</td><td>Conhecer os limites</td><td>Leem o item 5 e discutem como cada limitação afeta a turma deles.</td></tr>
+  <tr><td>40–80 min</td><td>Planejar a aula</td><td>Em duplas, montam uma aula com o Dominó: módulo, partida, quiz e "Para revisar", com o nível e o critério de pontos escolhidos.</td></tr>
+  <tr><td>80–100 min</td><td>Planejar o curso</td><td>Com o Passo 3, montam a formação que dariam na escola deles.</td></tr>
+  <tr><td>100–120 min</td><td>Combinar o relato</td><td>Definem o que registrar na aula aplicada (lista "Para revisar", painel da turma) para trazer ao próximo encontro.</td></tr>
+</tbody></table>
+<div class="pf-2">
+  <div class="pf-box"><b>🧭 Mediação</b><ul>
+    <li>Pergunte o que pode dar errado na aula e qual é o plano B sem internet (as peças impressas).</li>
+    <li>Peça que cada dupla justifique o nível do computador e o critério de pontos.</li>
+    <li>Lembre que a aula aplicada é para aprender, não para provar que o jogo funciona.</li></ul></div>
+  <div class="pf-box"><b>♿ Inclusão</b><ul>
+    <li>Planeje os ajustes de acessibilidade antes da aula, junto com o NAPNE quando houver.</li>
+    <li>Tenha as peças impressas para quem não puder usar a tela.</li>
+    <li>Combine com a turma se o ranking será ligado.</li></ul></div>
+</div>
+<div class="pf-box"><b>📊 Como avaliar</b><p>Recolha o plano de aula e, depois, o relato da aula aplicada. Bom critério: o plano liga a química das funções às escolhas do jogo e prevê como acompanhar os erros da turma?</p></div>
+
+<h3 id="e8-glossario">9. Glossário</h3>
+<dl class="pf-glos">
+  <dt>Teste automático</dt><dd>Uma afirmação sobre o jogo que o computador confere sozinho, antes de publicar.</dd>
+  <dt>Carimbo de versão (?v=)</dt><dd>A marca no nome do arquivo que obriga o navegador a baixar o novo.</dd>
+  <dt>Cache</dt><dd>As cópias de arquivos que o navegador guarda para abrir mais rápido.</dd>
+  <dt>GDD</dt><dd>O documento de projeto do jogo, com a ficha e o histórico de versões.</dd>
+  <dt>segredos.php</dt><dd>O arquivo das senhas do servidor; fica fora do GitHub.</dd>
+  <dt>Diagnóstico</dt><dd>A página do administrador que testa as APIs de todos os projetos no ar.</dd>
+  <dt>PWA</dt><dd>Um site que pode ser instalado e funcionar sem internet; o Dominó ainda não é um.</dd>
+  <dt>Aula aplicada</dt><dd>A aula real com uma turma, planejada no curso, com relato para discutir.</dd>
+</dl>
+<p style="color:var(--pf-mut);font-weight:700;margin-top:14px">🎉 Fim do caderno. Com as 8 etapas, você viu o Dominó Inorgânico inteiro: das 28 peças à publicação. Bom trabalho com as suas turmas!</p>
