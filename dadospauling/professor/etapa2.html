@@ -1,0 +1,244 @@
+<!-- Dados Pauling · Caderno do Professor · Etapa 2. Aberto pela aba "🎓 Professor" do editar.html (professor-aba.js). -->
+<h2>⚛️ Etapa 2 · O Diagrama de Pauling e a distribuição</h2>
+<p style="font-weight:700;color:var(--pf-mut)">Depois dos dados, o grupo faz a distribuição eletrônica até o termo sorteado, seguindo as setas do Diagrama de Linus Pauling. No código, o diagrama é uma lista de 19 subníveis em ordem de energia. A distribuição enche todos os subníveis antes do termo e coloca no termo os elétrons sorteados. Na correção, o jogo confere a ordem, os elétrons de cada subnível e o elemento.</p>
+<nav class="pf-sum" aria-label="Partes desta etapa"></nav>
+
+<h3 id="e2-abertura">1. Para começar</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>🎯 Ao final você vai saber</b><ul>
+    <li>de onde vem a <b>ordem das setas</b> e por que o 4s vem antes do 3d;</li>
+    <li>como o jogo monta a <b>distribuição até o termo</b>;</li>
+    <li>a diferença entre a ordem <b>energética</b> e a ordem <b>por camadas</b>;</li>
+    <li>como a rodada vale <b>+10, +5 ou 0</b> pontos.</li></ul></div>
+  <div class="pf-box"><b>⏱️ Tempo</b><p>Uns <b>45 minutos</b> para estudar sozinho.</p><p>Na formação, use o roteiro de <b>2 horas</b> do item 8.</p></div>
+  <div class="pf-box"><b>🧰 Você vai precisar</b><ul>
+    <li>só do navegador: os exemplos rodam aqui mesmo;</li>
+    <li>a aba <b>2. Diagrama &amp; Tabela</b> do jogo aberta ao lado;</li>
+    <li>para a oficina: o diagrama impresso, régua e lápis de cor.</li></ul></div>
+</div>
+
+<h3 id="e2-ideia">2. A ideia central: o diagrama é uma lista em ordem de energia</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>↘️ As setas</b><p>As setas diagonais dão a ordem de preenchimento: 1s, 2s, 2p, 3s, 3p, <b>4s, 3d</b>, 4p… Por trás delas há uma regra: vem primeiro o subnível com menor soma <b>n + l</b> (s = 0, p = 1, d = 2, f = 3); no empate, o de menor n.</p></div>
+  <div class="pf-box"><b>🧮 Até o termo</b><p>Para o termo 3p⁴, o jogo enche 1s², 2s², 2p⁶ e 3s² e põe 4 elétrons no 3p. A soma dá Z = 16, o enxofre. Todos os subníveis antes do termo ficam cheios.</p></div>
+  <div class="pf-box"><b>✅ A correção</b><p>Distribuição na ordem das setas e com os elétrons certos, mais o elemento certo: <b>+10</b>. Só uma das duas coisas: <b>+5</b>. Nenhuma: 0, com o diagnóstico passo a passo.</p></div>
+</div>
+<figure class="pf-fig">
+  <svg viewBox="0 0 760 250" role="img" aria-label="O Diagrama de Linus Pauling: os subníveis em linhas por nível, de 1s a 7p, com as setas diagonais. A ordem é 1s, 2s, 2p, 3s, 3p, 4s, 3d, 4p, 5s, 4d, 5p, 6s, 4f, 5d, 6p, 7s, 5f, 6d, 7p. Ao lado, o exemplo 3p⁴: 1s² 2s² 2p⁶ 3s² 3p⁴, Z igual a 16, enxofre.">
+    <text x="20" y="24" font-size="14" font-weight="900" fill="#14213D">As setas e a distribuição até o termo</text>
+    <g font-size="12" font-weight="800" text-anchor="middle">
+      <g fill="#14213D">
+        <text x="50" y="52">1s</text>
+        <text x="50" y="80">2s</text><text x="95" y="80" fill="#DC2626">2p</text>
+        <text x="50" y="108">3s</text><text x="95" y="108" fill="#DC2626">3p</text><text x="140" y="108" fill="#16A34A">3d</text>
+        <text x="50" y="136">4s</text><text x="95" y="136" fill="#DC2626">4p</text><text x="140" y="136" fill="#16A34A">4d</text><text x="185" y="136" fill="#EA580C">4f</text>
+        <text x="50" y="164">5s</text><text x="95" y="164" fill="#DC2626">5p</text><text x="140" y="164" fill="#16A34A">5d</text><text x="185" y="164" fill="#EA580C">5f</text>
+        <text x="50" y="192">6s</text><text x="95" y="192" fill="#DC2626">6p</text><text x="140" y="192" fill="#16A34A">6d</text>
+        <text x="50" y="220">7s</text><text x="95" y="220" fill="#DC2626">7p</text></g>
+      <g class="sobe" stroke="#7c3aed" stroke-width="1.6" fill="none" opacity=".75">
+        <path d="M62 48 L40 60"/><path d="M62 76 L40 88"/><path d="M107 76 L40 116"/><path d="M107 104 L40 144"/>
+        <path d="M152 104 L40 172"/><path d="M152 132 L40 200"/><path d="M197 132 L40 228"/><path d="M197 160 L85 228"/></g>
+      <g class="sobe">
+        <rect x="250" y="52" width="490" height="168" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+        <text x="495" y="78" fill="#14213D">Ordem: 1s → 2s → 2p → 3s → 3p → 4s → 3d → 4p → 5s …</text>
+        <text x="495" y="104" fill="#3d4a55" font-weight="700">4s (4 + 0 = 4) vem antes de 3d (3 + 2 = 5)</text>
+        <text x="495" y="142" fill="#14213D" font-size="14">Termo 3p⁴ → 1s² 2s² 2p⁶ 3s² 3p⁴</text>
+        <text x="495" y="168" fill="#3d4a55" font-weight="700">camadas: K = 2 · L = 8 · M = 6</text>
+        <text x="495" y="198" fill="#16A34A" font-size="14">Z = 16 → enxofre (S)</text>
+      </g>
+    </g>
+  </svg>
+  <figcaption>Figura 1. Cada seta é lida de cima para a direita para baixo à esquerda; o jogo guarda o resultado na lista <code>PAULING_ORDER</code>.</figcaption>
+</figure>
+<div class="pf-alerta"><b>O diagrama é uma regra, com exceções.</b> Alguns elementos reais fogem da ordem das setas: o cromo (Z = 24) e o cobre (Z = 29), por exemplo, têm um elétron do 4s no 3d. O jogo usa a regra do diagrama, como o Capítulo 01 e o livro do Ensino Médio. Vale dizer à turma que as exceções existem e são estudadas mais adiante.</div>
+
+<h3 id="e2-mao">3. Mão na massa</h3>
+<p>Em cada passo: <b>leia</b> o código, toque em <b>▶ Rodar</b>, <b>mude algo</b> e rode de novo. O código é o de <code>dadospauling/index.html</code>, simplificado.</p>
+
+<div class="pf-passo">
+  <h4><span>1</span>As setas são uma regra: n + l</h4>
+  <p>O programa junta todos os subníveis do diagrama e os ordena pela soma n + l; no empate, pelo menor n. Depois compara o resultado com a lista <code>PAULING_ORDER</code> que o jogo usa.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: as setas do Diagrama de Pauling são uma regra (n + l) ---
+document.body.style.cssText = "margin:0;padding:6px 8px;font:600 12px/1.35 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+const L = { s: 0, p: 1, d: 2, f: 3 };            // número de cada subnível (l)
+const CAP = { s: 2, p: 6, d: 10, f: 14 };
+const NO_DIAGRAMA = { 1: "s", 2: "sp", 3: "spd", 4: "spdf", 5: "spdf", 6: "spd", 7: "sp" };
+// 1) junta todos os subníveis do diagrama
+const todos = [];
+for (const n in NO_DIAGRAMA) for (const sub of NO_DIAGRAMA[n]) todos.push({ n: +n, sub });
+// 2) a seta diagonal: menor n + l primeiro; empate, menor n primeiro
+todos.sort((a, b) =&gt; (a.n + L[a.sub]) - (b.n + L[b.sub]) || a.n - b.n);
+// === a lista PAULING_ORDER de dadospauling/index.html ===
+const JOGO = "1s 2s 2p 3s 3p 4s 3d 4p 5s 4d 5p 6s 4f 5d 6p 7s 5f 6d 7p".split(" ");
+const gerada = todos.map(t =&gt; t.n + t.sub);
+const iguais = gerada.every((k, i) =&gt; k === JOGO[i]) &amp;&amp; gerada.length === JOGO.length;
+const total = todos.reduce((s, t) =&gt; s + CAP[t.sub], 0);
+document.body.innerHTML = `&lt;b&gt;Ordem pela regra:&lt;/b&gt; ${gerada.join(" → ")}&lt;br&gt;` +
+  `${iguais ? "✓" : "✗"} igual à lista do jogo (${JOGO.length} subníveis)&lt;br&gt;` +
+  `✓ cabem ${total} elétrons: do hidrogênio (Z = 1) ao oganessônio (Z = 118)&lt;br&gt;` +
+  `🔎 4s (4 + 0 = 4) vem antes de 3d (3 + 2 = 5): é por isso que a seta "pula" o 3d.`;
+</pre></div>
+  <p><b>👀 O que observar:</b> a regra gera exatamente a lista do jogo, com 19 subníveis e lugar para 118 elétrons. Troque a regra do empate para <code>b.n - a.n</code> (maior n primeiro) e rode: a conferência acusa (✗), porque o 3s passa na frente do 2p.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Qual é a soma n + l do 4f? E do 6s? Quem vem primeiro?</li>
+      <li>Por que conferir a lista do jogo com uma regra?</li>
+      <li>Por que a lista para no 7p?</li>
+      <li>Onde a turma vê essa ordem no jogo?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) 4f: 4 + 3 = 7; 6s: 6 + 0 = 6. O 6s vem primeiro. (2) Porque a lista foi digitada à mão; a regra pega um subnível trocado de lugar. (3) Porque o 7p⁶ fecha 118 elétrons, o último elemento conhecido, o oganessônio. (4) Nos botões numerados da distribuição (1. 1s, 2. 2s…) e na aba Diagrama &amp; Tabela, com o número de ordem em cada subnível.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>2</span>A distribuição até o termo</h4>
+  <p>É o que faz o botão "⚡ Preencher até o Termo Alvo" e o que o jogo usa como gabarito. Mude o <code>TERMO</code> e veja a distribuição, as camadas e o elemento.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: a distribuição até o termo sorteado ---
+document.body.style.cssText = "margin:0;padding:6px 8px;font:600 12px/1.35 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+const TERMO = { n: 3, sub: "p", e: 4 };   // o que os dados deram: 3p⁴
+// === como em dadospauling/index.html ===
+const ORDEM = "1s 2s 2p 3s 3p 4s 3d 4p 5s 4d 5p 6s 4f 5d 6p 7s 5f 6d 7p".split(" ");
+const CAP = { s: 2, p: 6, d: 10, f: 14 };
+const ELEMENTOS = { 16: "Enxofre (S)", 26: "Ferro (Fe)", 20: "Cálcio (Ca)", 10: "Neônio (Ne)", 35: "Bromo (Br)" };
+const sobe = x =&gt; String(x).replace(/\d/g, d =&gt; "⁰¹²³⁴⁵⁶⁷⁸⁹"[d]);
+const alvo = TERMO.n + TERMO.sub, fim = ORDEM.indexOf(alvo);
+// getAccumulatedConfigUpToTerm: enche todos os anteriores e põe no alvo os elétrons sorteados
+const termos = ORDEM.slice(0, fim + 1).map(k =&gt; ({ k, e: k === alvo ? TERMO.e : CAP[k[1]] }));
+const Z = termos.reduce((s, t) =&gt; s + t.e, 0);
+// as camadas: soma por nível (K = 1, L = 2, …)
+const camadas = {};
+termos.forEach(t =&gt; camadas[t.k[0]] = (camadas[t.k[0]] || 0) + t.e);
+document.body.innerHTML = `&lt;b&gt;Termo alvo: ${alvo}${sobe(TERMO.e)}&lt;/b&gt;&lt;br&gt;` +
+  `Distribuição: ${termos.map(t =&gt; t.k + sobe(t.e)).join(" ")}&lt;br&gt;` +
+  `Por camada: ${Object.entries(camadas).map(([n, e]) =&gt; "KLMNOPQ"[n - 1] + " = " + e).join(" · ")}&lt;br&gt;` +
+  `Z = ${Z} → &lt;b&gt;${ELEMENTOS[Z] || "veja na tabela periódica"}&lt;/b&gt;`;
+</pre></div>
+  <p><b>👀 O que observar:</b> para 3p⁴, a distribuição tem 5 subníveis e Z = 16, o enxofre. Ponha <code>{ n: 3, sub: "d", e: 6 }</code>: a distribuição passa pelo 4s antes do 3d e dá Z = 26, o ferro. As camadas ficam K = 2, L = 8, M = 14 e N = 2: a camada M tem mais elétrons que a N, embora o 4s tenha sido preenchido antes.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Qual termo dá Z = 20? E Z = 10?</li>
+      <li>Qual é a última camada do ferro? Quantos elétrons ela tem?</li>
+      <li>Por que o subnível do termo pode não estar cheio?</li>
+      <li>Com o termo 4p⁵, qual elemento sai?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) 4s² dá o cálcio (Z = 20); 2p⁶ dá o neônio (Z = 10). (2) A camada N (n = 4), com 2 elétrons: é o que a Etapa 3 chama de camada de valência. (3) Porque os elétrons do termo vêm do dado de elétrons; só os subníveis anteriores ficam cheios. (4) Z = 35, o bromo.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>3</span>Como o jogo corrige a rodada</h4>
+  <p>A correção confere duas coisas separadas: a distribuição, subnível por subnível e na ordem das setas, e o elemento escolhido. Quatro grupos responderam ao termo 3d⁶.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: como o jogo corrige a rodada ---
+document.body.style.cssText = "margin:0;padding:6px 8px;font:600 12px/1.35 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+const GABARITO = "1s2 2s2 2p6 3s2 3p6 4s2 3d6";   // termo 3d⁶ → Z = 26, ferro
+const Z_CERTO = 26;
+const TENTATIVAS = [                               // [distribuição do grupo, Z escolhido]
+  ["1s2 2s2 2p6 3s2 3p6 4s2 3d6", 26],
+  ["1s2 2s2 2p6 3s2 3p6 3d6 4s2", 26],             // mesmos termos, na ordem das camadas
+  ["1s2 2s2 2p6 3s2 3p6 4s2 3d6", 25],             // distribuição certa, elemento errado
+  ["1s2 2s2 2p6 3s2 3p6 3d8", 24]
+];
+// === como validateGameRound(), em dadospauling/index.html ===
+const linhas = TENTATIVAS.map(([dist, z], i) =&gt; {
+  const ordemCerta = dist === GABARITO;            // mesma ordem e mesmos elétrons em cada subnível
+  const elementoCerto = z === Z_CERTO;
+  const pontos = ordemCerta &amp;&amp; elementoCerto ? 10 : (ordemCerta || elementoCerto ? 5 : 0);
+  return `Grupo ${i + 1}: ${ordemCerta ? "✓" : "✗"} distribuição · ${elementoCerto ? "✓" : "✗"} elemento → &lt;b&gt;+${pontos}&lt;/b&gt;`;
+});
+document.body.innerHTML = "&lt;b&gt;Termo 3d⁶ (ferro, Z = 26)&lt;/b&gt;&lt;br&gt;" + linhas.join("&lt;br&gt;") +
+  "&lt;br&gt;🔎 O Grupo 2 escreveu na ordem das camadas, que os livros também usam; o jogo pede a ordem das setas e explica isso na correção.";
+</pre></div>
+  <p><b>👀 O que observar:</b> o Grupo 1 acerta tudo (+10). O Grupo 2 tem os mesmos subníveis e elétrons, mas na ordem das camadas (3d antes do 4s): fica com +5 pelo elemento. O Grupo 3 erra só o elemento (+5). O Grupo 4 esquece o 4s e erra o elemento (0). Troque <code>Z_CERTO</code> e veja os pontos mudarem.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Por que a distribuição e o elemento são conferidos separados?</li>
+      <li>A distribuição do Grupo 2 está errada?</li>
+      <li>O que o Grupo 4 esqueceu?</li>
+      <li>Por que a correção mostra o gabarito mesmo quando o grupo acerta?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Para dar crédito parcial: quem distribui certo e erra só a busca na tabela aprendeu o principal. (2) Não está errada na química: é a ordem por camadas, que muitos livros usam. Mas o jogo treina a ordem das setas, e a correção agora explica isso ao grupo. (3) O 4s²: sem ele, faltam 2 elétrons (e o 3d⁸ não é o termo sorteado). (4) Para que todos os grupos comparem a própria resposta com a forma esperada.</p>
+  </details>
+</div>
+<div class="pf-ideia"><b>💡 Uma mensagem nova na correção.</b> Antes, o Grupo 2 lia só "Revise a ordem diagonal das setas". Agora, quando os subníveis e os elétrons estão certos mas em outra ordem, o jogo diz isso: os termos estão certos, a ordem é a das camadas, e ali se pede a ordem das setas. A pontuação não mudou.</div>
+
+<h3 id="e2-plataforma">4. Onde isso está no Dados Pauling</h3>
+<table class="pf-tab"><thead><tr><th>No código</th><th>Papel (comparação)</th><th>O que você viu aqui que está lá</th></tr></thead><tbody>
+  <tr><td><code>PAULING_ORDER</code></td><td>As setas, em lista</td><td>Os 19 subníveis em ordem de energia, com a capacidade de cada um (Passo 1).</td></tr>
+  <tr><td><code>getAccumulatedConfigUpToTerm()</code></td><td>O gabarito</td><td>A distribuição até o termo, o Z e o elemento (Passo 2).</td></tr>
+  <tr><td><code>autoFillUpToRolledTerm()</code></td><td>O botão ⚡</td><td>"Preencher até o Termo Alvo" usa o mesmo gabarito (Passo 2).</td></tr>
+  <tr><td><code>renderPaulingOrderPicker()</code> e <code>renderActiveDistributionBuilder()</code></td><td>A montagem</td><td>Os botões numerados dos subníveis e os elétrons de cada um, que o grupo pode mudar.</td></tr>
+  <tr><td><code>validateGameRound()</code></td><td>A correção</td><td>+10, +5 ou 0 e o diagnóstico passo a passo (Passo 3).</td></tr>
+  <tr><td><code>renderPaulingDiagram()</code> e <code>inspectPaulingSublevel()</code></td><td>A aba Diagrama</td><td>O diagrama clicável, com o número de ordem e o preenchimento acumulado.</td></tr>
+</tbody></table>
+<p>Para comparar com o seu: <a href="index.html" target="_blank" rel="noopener">Dados Pauling ↗</a> · <a href="Cap%C3%ADtulo%2001%20-%20Dados%20Pauling.pdf" target="_blank" rel="noopener">Capítulo 01 ↗</a></p>
+
+<h3 id="e2-erros">5. Deu errado? Os tropeços mais comuns</h3>
+<table class="pf-tab"><thead><tr><th>O que aparece</th><th>Causa provável</th><th>Como resolver</th></tr></thead><tbody>
+  <tr><td>"Monte a distribuição… antes de validar"</td><td>Nenhum subnível foi adicionado.</td><td>Toque nos subníveis na ordem das setas, ou use o botão ⚡.</td></tr>
+  <tr><td>A soma está certa, mas a distribuição sai ✗</td><td>A ordem não é a das setas (3d antes do 4s).</td><td>Siga os números dos botões: 6. 4s vem antes de 7. 3d.</td></tr>
+  <tr><td>Um subnível ficou com elétrons a menos</td><td>Cada botão entra cheio; alguém mudou o número.</td><td>Só o subnível do termo fica com os elétrons sorteados; os outros, cheios.</td></tr>
+  <tr><td>O subnível do termo ficou cheio</td><td>O grupo não trocou o número de elétrons dele.</td><td>Mude o número do último subnível para o valor do dado.</td></tr>
+  <tr><td>A turma usa o ⚡ e não pensa</td><td>O botão monta o gabarito inteiro.</td><td>Combine que ele serve para conferir, depois de montar à mão.</td></tr>
+  <tr><td>"E o cromo e o cobre?"</td><td>Exceções reais à regra.</td><td>Use o alerta do item 2: o jogo segue a regra do diagrama.</td></tr>
+</tbody></table>
+
+<h3 id="e2-teste">6. Teste rápido</h3>
+<div class="pf-quiz"><p class="pf-q">1. Por que o 4s é preenchido antes do 3d?</p>
+  <ol class="pf-ops"><li>Porque 4 é maior que 3.</li><li data-certa>Porque tem menor n + l: 4 contra 5.</li><li>Por sorteio dos dados.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>4s: 4 + 0 = 4; 3d: 3 + 2 = 5. Menor soma, menor energia.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">2. Qual é a distribuição até o termo 3p⁴?</p>
+  <ol class="pf-ops"><li>3p⁴ sozinho.</li><li data-certa>1s² 2s² 2p⁶ 3s² 3p⁴.</li><li>1s² 2s² 2p⁶ 3s² 3p⁶.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>Todos os anteriores cheios e 4 elétrons no 3p: Z = 16, o enxofre.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">3. O grupo distribuiu certo, mas escolheu o elemento errado. Quantos pontos?</p>
+  <ol class="pf-ops"><li>0.</li><li data-certa>+5.</li><li>+10.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>Só uma das duas partes certas vale +5.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">4. "1s² 2s² 2p⁶ 3s² 3p⁶ 3d⁶ 4s²" está na ordem…</p>
+  <ol class="pf-ops"><li>das setas (energética).</li><li data-certa>das camadas (geométrica).</li><li>errada na química.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>Os termos estão certos, mas agrupados por camada; o jogo pede a ordem das setas.</p></details></div>
+
+<h3 id="e2-check">7. Eu consigo…</h3>
+<p>Marque o que você já domina. Fica salvo neste aparelho e aparece na barrinha do mapa.</p>
+<ul class="pf-check" data-id="dadospauling-e2">
+  <li>Escrever a ordem das setas de 1s a 7p.</li>
+  <li>Explicar por que o 4s vem antes do 3d (n + l).</li>
+  <li>Fazer a distribuição até um termo sorteado.</li>
+  <li>Somar a distribuição por camadas (K, L, M…).</li>
+  <li>Diferenciar a ordem energética da ordem por camadas.</li>
+  <li>Explicar como a rodada vale +10, +5 ou 0.</li>
+  <li>Conduzir com uma turma a oficina "Setas no papel" (item 8).</li>
+</ul>
+
+<h3 id="e2-formacao">8. Leve para a sua formação</h3>
+<p><b>Oficina "Setas no papel"</b>, para professores da educação básica e licenciandos. Não exige saber programar.</p>
+<table class="pf-tab"><thead><tr><th>Tempo</th><th>Momento</th><th>O que os cursistas fazem</th></tr></thead><tbody>
+  <tr><td>0–25 min</td><td>Desenhar</td><td>Desenham o diagrama e as setas com régua; ao lado de cada subnível, escrevem n + l.</td></tr>
+  <tr><td>25–50 min</td><td>Descobrir a regra</td><td>Comparam a ordem das setas com a soma n + l e escrevem a regra com as próprias palavras.</td></tr>
+  <tr><td>50–85 min</td><td>Jogar</td><td>Jogam 5 rodadas no Dados Pauling, montando a distribuição à mão e usando o ⚡ só para conferir.</td></tr>
+  <tr><td>85–105 min</td><td>Corrigir</td><td>Trocam as distribuições entre grupos e corrigem como o jogo: distribuição e elemento, +10, +5 ou 0.</td></tr>
+  <tr><td>105–120 min</td><td>Discutir</td><td>Ordem das setas ou das camadas: qual cobrar na prova, e por quê?</td></tr>
+</tbody></table>
+<div class="pf-2">
+  <div class="pf-box"><b>🧭 Mediação</b><ul>
+    <li>Peça que o grupo leia a distribuição em voz alta, subnível por subnível.</li>
+    <li>Quando a soma estiver certa e a ordem não, pergunte o que as setas mandam.</li>
+    <li>Mostre a aba Diagrama &amp; Tabela: tocar num subnível mostra o preenchimento acumulado.</li></ul></div>
+  <div class="pf-box"><b>♿ Inclusão</b><ul>
+    <li>Os botões dos subníveis trazem número e letra, além da cor.</li>
+    <li>Um diagrama impresso grande, com as setas em relevo (barbante colado), ajuda quem tem baixa visão.</li>
+    <li>O jogo não tem cronômetro: cada grupo monta a distribuição no seu ritmo.</li></ul></div>
+</div>
+<div class="pf-box"><b>📊 Como avaliar</b><p>Dê três termos e peça a distribuição, as camadas e o elemento de cada um, com uma frase explicando por que o 4s vem antes do 3d. Bom critério: a frase usa a soma n + l ou as setas, e não "porque sim"?</p></div>
+
+<h3 id="e2-glossario">9. Glossário</h3>
+<dl class="pf-glos">
+  <dt>Diagrama de Linus Pauling</dt><dd>O quadro dos subníveis com setas diagonais que dão a ordem de preenchimento.</dd>
+  <dt>Ordem energética</dt><dd>A distribuição escrita na ordem das setas: 1s 2s 2p 3s 3p 4s 3d…</dd>
+  <dt>Ordem por camadas (geométrica)</dt><dd>A mesma distribuição agrupada por nível: 3d junto com o 3s e o 3p, antes do 4s.</dd>
+  <dt>n + l</dt><dd>A soma do nível com o número do subnível (s = 0, p = 1, d = 2, f = 3); menor soma, preenchido antes.</dd>
+  <dt>Distribuição até o termo</dt><dd>Todos os subníveis anteriores cheios e os elétrons sorteados no subnível do termo.</dd>
+  <dt>Número atômico (Z)</dt><dd>A soma dos elétrons do átomo neutro; diz qual é o elemento.</dd>
+  <dt>Gabarito</dt><dd>A distribuição esperada, que o jogo mostra na correção.</dd>
+  <dt>Crédito parcial</dt><dd>Os +5 de quem acerta só a distribuição ou só o elemento.</dd>
+  <dt>Exceção</dt><dd>Um elemento real que foge da regra do diagrama, como o cromo e o cobre.</dd>
+</dl>
+<p style="color:var(--pf-mut);font-weight:700;margin-top:14px">Próxima etapa (em breve): <b>Etapa 3 · 🔎 Do Z ao elemento</b>, sobre a soma dos elétrons, a tabela periódica e o cartão do elemento.</p>

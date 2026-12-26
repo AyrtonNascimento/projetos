@@ -2009,6 +2009,11 @@
           u.e === expectedTerms[i].e
         );
 
+      // Mesmos subníveis e elétrons, só em outra ordem (por exemplo, a das camadas: 3d antes de 4s): explica, sem mudar a pontuação
+      const chaveTermo = t => `${t.n}${t.sub}${t.e}`;
+      const mesmaListaOutraOrdem = !matchesOrderAndTerms && expectedAcc !== null && userSublevels.length === expectedTerms.length &&
+        userSublevels.map(chaveTermo).sort().join(' ') === expectedTerms.map(chaveTermo).sort().join(' ');
+
       const expectedElement = expectedAcc ? expectedAcc.element : null;
       const matchesElement = expectedElement && guessZ === expectedElement.z;
       const isFullyCorrect = matchesOrderAndTerms && matchesElement;
@@ -2064,7 +2069,7 @@
               <div class="text-amber-800">O termo ${die1}${chosenSublevel} não ocorre na sequência padrão de Pauling.</div>
             `}
             <div class="text-xs font-bold ${matchesOrderAndTerms ? 'text-emerald-700' : 'text-red-700'}">
-              ${matchesOrderAndTerms ? '✓ Sequência e quantidades de elétrons corretas.' : '✗ Revise a ordem diagonal das setas no Diagrama de Pauling e o número de elétrons em cada subnível.'}
+              ${matchesOrderAndTerms ? '✓ Sequência e quantidades de elétrons corretas.' : mesmaListaOutraOrdem ? '✗ Os subníveis e os elétrons estão certos, mas em outra ordem (por exemplo, a das camadas, que os livros também usam). Aqui o jogo pede a ordem energética: a das setas do Diagrama de Pauling.' : '✗ Revise a ordem diagonal das setas no Diagrama de Pauling e o número de elétrons em cada subnível.'}
             </div>
           </div>
 
