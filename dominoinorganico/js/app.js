@@ -3,11 +3,12 @@
    Rotas: #/inicio #/aprender[/módulo] #/regras #/jogar #/biblioteca[/fórmula] #/tabela[/símbolo] #/quiz #/desafios[/tipo] #/questoes #/desempenho #/sobre
    As telas da 2.0 (aprender, tabela, quiz, desafios) ficam em telas2.js.
    ========================================================= */
-import { FUNCOES, ORDEM_FUNCOES, ELEMENTOS, COMPOSTOS, PECAS, AUDITORIA, QUESTOES_CAPITULO, XP, CREDITOS, BIBLIO } from "./dados.js?v=20261226b";
-import * as M from "./motor.js?v=20261226b";
-import * as T2 from "./telas2.js?v=20261226b";
+import { FUNCOES, ORDEM_FUNCOES, ELEMENTOS, COMPOSTOS, PECAS, AUDITORIA, QUESTOES_CAPITULO, XP, CREDITOS, BIBLIO } from "./dados.js?v=20261226c";
+import * as M from "./motor.js?v=20261226c";
+import * as T2 from "./telas2.js?v=20261226c";
+import * as O from "./online.js?v=20261226c";
 
-const V = "2.0.0";
+const V = "3.0.0";
 const $ = (s, el = document) => el.querySelector(s);
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const main = $("#conteudo");
@@ -56,14 +57,15 @@ const selo = f => `<span class="selo fn fn-${f}"><span aria-hidden="true">${FUNC
 
 /* ---------- rotas ---------- */
 const ROTAS = { inicio: telaInicio, aprender: r => T2.telaAprender(r), regras: telaRegras, jogar: telaJogar, biblioteca: telaBiblioteca, tabela: r => T2.telaTabela(r),
-  quiz: () => T2.telaQuiz(), desafios: r => T2.telaDesafios(r), questoes: telaQuestoes, desempenho: telaDesempenho, sobre: telaSobre };
+  quiz: () => T2.telaQuiz(), desafios: r => T2.telaDesafios(r), questoes: telaQuestoes, desempenho: telaDesempenho, sobre: telaSobre,
+  online: () => O.telaOnline(), mesa: r => O.telaMesa(r), aovivo: () => O.telaAoVivo(), sala: r => O.telaSala(r), turmas: r => O.telaTurmas(r) };
 const partesRota = () => location.hash.replace(/^#\/?/, "").split("/").map(decodeURIComponent);
 const rotaAtual = () => (location.hash.replace(/^#\/?/, "").split("/")[0] || "inicio");
 function desenhar() {
   const r = ROTAS[rotaAtual()] ? rotaAtual() : "inicio";
   document.querySelectorAll("#abas a").forEach(a => { if (a.dataset.r === r) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
   $("#abas").classList.remove("aberto"); $("#menuBt").setAttribute("aria-expanded", "false");
-  pararBots();
+  pararBots(); O.parar();
   ROTAS[r](partesRota());
   main.focus({ preventScroll: true });
   window.scrollTo(0, 0);
@@ -87,11 +89,11 @@ function telaInicio() {
     ${pecaHTML(ex[1], { lados: [{ tipo: "formula", valor: "HNO3" }, { tipo: "funcao", valor: "base" }], classe: "fixa", attrs: "tabindex='-1'" })}
     ${pecaHTML(ex[2], { lados: [{ tipo: "formula", valor: "Pb(OH)4" }, { tipo: "funcao", valor: "sal" }], classe: "fixa", attrs: "tabindex='-1'" })}
   </div><p class="mesa-vazia" style="padding:.2rem">"Ácido" encaixa no HNO₃ (um ácido); "Base" encaixa no Pb(OH)₄ (uma base).</p></div>
-  <div class="linha" style="margin:1rem 0"><a class="bt pri" href="#/jogar">🎲 Jogar agora</a><a class="bt" href="#/aprender">📚 Aprender antes de jogar</a><a class="bt" href="#/regras">📜 Como jogar</a><a class="bt" href="#/quiz">❓ Quiz</a><a class="bt" href="#/desafios">🧩 Desafios</a><a class="bt" href="#/tabela">🔬 Tabela periódica</a></div>
+  <div class="linha" style="margin:1rem 0"><a class="bt pri" href="#/jogar">🎲 Jogar agora</a><a class="bt" href="#/online">🌐 Jogar online</a><a class="bt" href="#/aovivo">👩‍🏫 Sala ao vivo</a><a class="bt" href="#/aprender">📚 Aprender antes de jogar</a><a class="bt" href="#/regras">📜 Como jogar</a><a class="bt" href="#/quiz">❓ Quiz</a><a class="bt" href="#/desafios">🧩 Desafios</a><a class="bt" href="#/tabela">🔬 Tabela periódica</a></div>
   <div class="grade">
     ${ORDEM_FUNCOES.map(f => `<div class="cartao"><h3>${selo(f)}</h3><p>${{ acido: "Liberam H⁺ em água. Ex.: HCl, H₂SO₄.", base: "Liberam OH⁻ em água. Ex.: NaOH, KOH.", sal: "Cátion de base com ânion de ácido. Ex.: NaCl, CaCO₃.", oxido: "Binários com oxigênio. Ex.: CO₂, CaO." }[f]}</p></div>`).join("")}
   </div>
-  <p class="aviso">Versão ${V}: o jogo completo com as 28 peças e as regras do capítulo, módulos para aprender, tabela periódica, quiz em cinco níveis e desafios químicos. Partidas online, sala de aula ao vivo, 3D e realidade aumentada virão nas próximas versões (veja <a href="#/sobre">Sobre</a>).</p>`;
+  <p class="aviso">Versão ${V}: o jogo completo com as 28 peças e as regras do capítulo, módulos para aprender, tabela periódica, quiz em cinco níveis, desafios químicos, partidas online, sala de aula ao vivo com campeonato e turmas. Painel do professor, 3D e realidade aumentada virão nas próximas versões (veja <a href="#/sobre">Sobre</a>).</p>`;
 }
 
 /* ================= APRENDER: os módulos ficam em telas2.js; aqui, o treino rápido "qual é a função?" ================= */
@@ -256,12 +258,14 @@ function telaSobre() {
    <li>Biblioteca dos 28 compostos com propriedades, usos industriais, impactos ambientais e segurança.</li>
    <li>Tabela periódica interativa (118 elementos), calculadora de pontos químicos e consulta durante a partida (o professor pode bloquear no modo clássico).</li>
    <li>Quiz inorgânico com cinco níveis (Explorador Químico a Mestre da Química), nove temas, mais de 250 questões com justificativa de cada alternativa; desafios químicos (corrente incompleta, peça misteriosa, montagem de fórmulas, classificação com justificativa e conta dos pontos).</li>
-   <li>As questões do capítulo e a autoavaliação.</li></ul>
+   <li>As questões do capítulo e a autoavaliação.</li>
+   <li>Partidas online de 2 a 4 jogadores, cada um no seu aparelho: o servidor embaralha, guarda as mãos e confere cada jogada; quem cai volta pelo código e reencontra o lugar e as peças.</li>
+   <li>Sala de aula ao vivo: o professor distribui a turma em mesas simultâneas, acompanha as jogadas, pausa, manda orientações, faz perguntas relâmpago e exporta os resultados (CSV); campeonato com regulamento (rodadas, pontos por vitória, mesas por pontuação).</li>
+   <li>Turmas com código, perfil de professor aprovado pelo administrador e resumo das partidas de cada estudante.</li></ul>
   <h2>Ainda não implementado (próximas versões)</h2><ul>
-   <li>Partidas online, sala de aula ao vivo, turmas e campeonatos (validação das jogadas no servidor).</li>
    <li>Painel do professor com personalização das regras e dos compostos, e dashboards por turma.</li>
    <li>Mesa 3D, realidade aumentada e virtual, e cartões com QR Code.</li>
-   <li>Baralhos de peças dos níveis 4 e 5 (o quiz já cobre esses níveis), modos cooperativo e campeonato, missões diárias e QuimiGuia (assistente).</li>
+   <li>Baralhos de peças dos níveis 4 e 5 (o quiz já cobre esses níveis), modo cooperativo, campeonatos entre turmas e instituições, missões diárias e QuimiGuia (assistente).</li>
    <li>Instrumentos de validação no GEPTEC Valida para este produto.</li></ul>`;
 }
 
@@ -531,4 +535,5 @@ function terminarRodada() {
 }
 
 T2.iniciar({ main, P: () => P, salvar, ganharXP, selo, pecaHTML, ler, novaPergunta });
+O.iniciar({ main, P: () => P, salvar, ganharXP, selo, pecaHTML, falaLado, ler, anunciar, abrirConsulta: T2.abrirConsulta });
 desenhar(); chipXP();

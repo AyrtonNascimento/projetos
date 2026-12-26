@@ -166,3 +166,19 @@ dialog#consulta{ max-width:min(520px,94vw); max-height:88vh; overflow:auto; colo
 .cat-alcalino{ background:#fca5a5 } .cat-alcalino_terroso{ background:#fdba74 } .cat-transicao{ background:#fde68a } .cat-pos_transicao{ background:#cbd5e1 }
 .cat-semimetal{ background:#a7f3d0 } .cat-nao_metal{ background:#86efac } .cat-halogenio{ background:#67e8f9 } .cat-gas_nobre{ background:#c4b5fd }
 .cat-lantanideo{ background:#f9a8d4 } .cat-actinideo{ background:#f0abfc }
+
+/* ===== versão 3.0: partidas online, sala ao vivo e turmas ===== */
+.codigo-grande{ font-size:2.2rem; font-weight:800; letter-spacing:.18em; margin:.2rem 0; color:var(--azul-esc); font-family:ui-monospace,Consolas,monospace }
+:root.escuro .codigo-grande{ color:#fff }
+.qr{ width:min(190px,60vw); margin:.4rem auto; background:#fff; padding:6px; border-radius:10px } .qr svg{ display:block; width:100%; height:auto }
+.mesa-card.minha{ border:2px solid var(--verde) }
+.lista-curta{ margin:.3rem 0; padding-left:1.1rem } .lista-curta li{ margin:.15rem 0 }
+.mao-mini{ display:flex; flex-wrap:wrap; gap:3px; margin-top:.3rem }
+.peca.mini{ transform:none; font-size:.62rem; min-height:0 } .peca.mini .lado{ padding:.15rem .3rem; min-width:0 }
+.quiz-vivo{ border:2px solid var(--ambar) }
+.opcoes-quiz{ display:flex; flex-direction:column; gap:.45rem; margin:.6rem 0 }
+.opcoes-quiz .bt{ justify-content:flex-start; text-align:left; white-space:normal; width:100% }
+.opcoes-quiz .bt.certa{ border-color:var(--verde); background:rgba(34,197,94,.16) }
+.opcoes-quiz .bt.minha{ outline:3px solid var(--azul); outline-offset:1px }
+tr.eu td{ background:var(--realce); font-weight:600 }
+#slMsg .campo input{width:100%;min-height:2.6rem}

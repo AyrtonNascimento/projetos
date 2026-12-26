@@ -224,6 +224,56 @@ for (const x of BANCO.filter(x => x.formula && x.tema === "funcoes")) ok(x.alter
 igual(JSON.stringify(QZ.gerarBanco()) === JSON.stringify(BANCO), true, "o banco sai igual a cada carga (sorteio com semente)");
 igual(D.BIBLIO && Object.keys(D.COMPOSTOS).every(f => D.BIBLIO[f] && D.BIBLIO[f].prop && D.BIBLIO[f].industria && D.BIBLIO[f].ambiente), true, "biblioteca com ficha dos 28 compostos");
 
+/* ---------- 13. versão 3.0: o motor do servidor (PHP) joga igual ao do navegador ---------- */
+{
+  const { gerarPhp } = await import("../ferramentas/gerar-php.mjs");
+  igual(readFileSync(join(RAIZ, "..", "api", "_domino_dados.php"), "utf8") === gerarPhp(), true, "api/_domino_dados.php igual a js/dados.js (rode ferramentas/gerar-php.mjs)");
+  const { spawnSync } = await import("node:child_process");
+  const PHP = process.env.PHP || "php", tem = spawnSync(PHP, ["-v"]).status === 0;
+  if (!tem) console.log("ℹ️ PHP não encontrado: a comparação dos motores JS × PHP foi pulada (defina PHP=caminho do php.exe).");
+  else {
+    const casos = [], esperado = [], canon = v => Array.isArray(v) ? v.map(canon) : v && typeof v === "object" ? Object.fromEntries(Object.keys(v).sort().map(k => [k, canon(v[k])])) : v;
+    for (let s = 1; s <= 600; s++) {
+      const rng = M.rngSemente(7000 + s), jog = 2 + (s % 3);
+      const cfg = { ...M.CONFIG_PADRAO, jogadores: jog, criterio: s % 2 ? "atomos" : "distintos", empate: s % 4 < 2 ? "menos_pecas" : "ninguem" };
+      const ordem = M.embaralhar(D.PECAS.map(p => p.id), rng), inicio = s % jog;
+      const r = M.novaRodada(cfg, () => 0, inicio); // ordem substituída logo abaixo pela sorteada
+      r.maos = Array.from({ length: jog }, (_, j) => ordem.slice(j * 6, (j + 1) * 6)); r.dorme = ordem.slice(jog * 6);
+      const p = M.novaPartida(cfg, inicio), lances = [], passos = [];
+      for (let k = 0; k < 120 && !r.fim; k++) {
+        const val = M.jogadasValidas(r), j = r.vez;
+        let l;
+        const erradas = r.mesa.length ? r.maos[j].flatMap(id => ["esq", "dir"].map(lado => ({ id, lado }))).filter(m => !val.some(v => v.id === m.id && v.lado === m.lado)) : [];
+        if (rng() < 0.08) l = { tipo: "auto", j };
+        else if (erradas.length && rng() < 0.25) l = { tipo: "jogar", j, ...erradas[Math.floor(rng() * erradas.length)] };
+        else if (rng() < 0.03) l = { tipo: "jogar", j: (j + 1) % jog, id: r.maos[(j + 1) % jog][0], lado: "dir" }; // fora da vez
+        else if (val.length) l = { tipo: "jogar", j, ...val[Math.floor(rng() * val.length)] };
+        else l = { tipo: "passar", j };
+        lances.push(l);
+        let res;
+        if (l.tipo === "jogar") { res = M.jogar(r, l.j, l.id, l.lado); if (res.ok === false && res.ponta === undefined) delete res.ponta; }
+        else if (l.tipo === "passar") res = M.passar(r, l.j);
+        else { const m = M.escolherJogada(r, l.j, "medio"); res = { auto: m }; }
+        passos.push({ res, vez: r.vez, mesa: r.mesa.map(m => [m.id, m.lados[0].valor, m.lados[1].valor]), validas: r.fim ? [] : M.jogadasValidas(r), fim: r.fim });
+      }
+      casos.push({ cfg, ordem, inicio, lances });
+      esperado.push({ passos, resultado: M.resultado(r), partida: r.fim ? (M.registrarRodada(p, r), p) : null });
+    }
+    const out = spawnSync(PHP, [join(AQUI, "motor_php.php")], { input: JSON.stringify(casos), maxBuffer: 1 << 28, encoding: "utf8" });
+    let php = null; try { php = JSON.parse(out.stdout); } catch (e) { falhas.push("motor PHP não respondeu: " + (out.stderr || out.stdout).slice(0, 400)); }
+    if (php) {
+      let difs = 0, lancesN = 0, primeira = null;
+      esperado.forEach((e, i) => {
+        e.passos.forEach((ps, k) => { lancesN++; const a = JSON.stringify(canon(ps)), b = JSON.stringify(canon(php[i].passos[k]));
+          if (a !== b) { difs++; primeira ??= `caso ${i + 1}, lance ${k + 1}: JS ${a.slice(0, 300)} × PHP ${b.slice(0, 300)}`; } });
+        for (const ch of ["resultado", "partida"]) if (JSON.stringify(canon(e[ch])) !== JSON.stringify(canon(php[i][ch]))) { difs++; primeira ??= `caso ${i + 1}, ${ch}: JS ${JSON.stringify(canon(e[ch])).slice(0, 300)} × PHP ${JSON.stringify(canon(php[i][ch])).slice(0, 300)}`; }
+      });
+      ok(lancesN > 10000, `comparação com mais de 10 mil lances (${lancesN})`);
+      igual(difs, 0, "motor PHP = motor JS em todos os lances, erros, explicações e resultados" + (primeira ? " · " + primeira : ""));
+    }
+  }
+}
+
 /* ---------- 9. carimbos ?v= e páginas ---------- */
 const js = readdirSync(join(RAIZ, "js")).map(f => ler("js/" + f)).join("\n"), html = ler("index.html");
 const carimbos = new Set([...js.matchAll(/\.js\?v=(\w+)/g), ...html.matchAll(/(?:app\.js|domino\.css)\?v=(\w+)/g)].map(m => m[1]));

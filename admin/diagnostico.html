@@ -219,9 +219,34 @@ const PROJ = [
   { id: "pauling", nome: "Linus Pauling, Dados e Roleta", sub: "progresso salvo dos jogos", fn: async (P) => {
     for (const j of ["roleta", "dadospauling", "probabilidade"]) await P(`Progresso de "${j}" (leitura)`, () => chamar("progresso", "", null, "jogo=" + j), "ok", (r) => r.dados ? "tem progresso salvo" : "sem progresso (normal)");
   } },
-  { id: "domino", nome: "Dominó Inorgânico", sub: "progresso salvo e textos do projeto", fn: async (P) => {
+  { id: "domino", nome: "Dominó Inorgânico", sub: "progresso, mesas online, sala ao vivo e turmas", fn: async (P, ctx) => {
     await P(`Progresso de "domino" (leitura)`, () => chamar("progresso", "", null, "jogo=domino"), "ok", (r) => r.dados ? "tem progresso salvo" : "sem progresso (normal)");
     await P("Textos do projeto (leitura)", () => chamar("projeto-conteudo", "", null, "p=domino"));
+    const dg = cham("domino"), dm = cham("domino-mesa"), ds = cham("domino-sala");
+    await P("Quem sou eu (papel no Dominó)", () => dg("eu"), "ok", (j) => j.papel ? j.papel : false);
+    await P("Pedidos de professor (admin)", () => dg("admin_professores"));
+    await P("Meu histórico online", () => dg("historico"));
+    const m = await P("Criar mesa online de teste", () => dm("criar", { jogadores: 2, meta: 1 }), "ok", (j) => j.codigo ? `mesa ${j.codigo}` : false);
+    if (m) {
+      ctx.limpar("Limpeza: apagar a mesa de teste", () => dm("excluir", { codigo: m.codigo }));
+      await P("Estado da mesa: o servidor guarda as peças", () => dm("estado", null, "codigo=" + m.codigo), "ok", (j) => j.estado === "espera" && !j.maos ? "esperando jogadores, nenhuma mão exposta" : false);
+      await P("Mesa: recusar começar sozinho", () => dm("iniciar", { codigo: m.codigo }), "recusa");
+    }
+    await P("Mesa: recusar código inexistente", () => dm("estado", null, "codigo=" + FALSO), "recusa");
+    const t = await P("Criar turma de teste", () => dg("turma_criar", { nome: nomeT() }), "ok", (j) => j.id ? `código ${j.codigo}` : false);
+    if (t) {
+      ctx.limpar("Limpeza: a turma sumiu da lista", () => dg("turmas"), "ok", (j) => j.turmas.some((x) => x.id === t.id) ? false : "sumiu");
+      ctx.limpar("Limpeza: apagar a turma de teste", () => dg("turma_excluir", { id: t.id }));
+      await P("Turma aparece na lista do professor", () => dg("turmas"), "ok", (j) => j.turmas.some((x) => x.id === t.id) ? "sim" : false);
+      await P("Estudantes da turma", () => dg("turma_alunos", null, "id=" + t.id));
+    }
+    const s = await P("Abrir sala ao vivo de teste", () => ds("criar", { nome: nomeT("sala"), tipo: "aula", por_mesa: 2, meta: 1 }), "ok", (j) => j.codigo ? `sala ${j.codigo}` : false);
+    if (s) {
+      ctx.limpar("Limpeza: apagar a sala de teste", () => ds("excluir", { codigo: s.codigo }));
+      await P("Estado da sala (professor)", () => ds("estado", null, "codigo=" + s.codigo), "ok", (j) => j.sou_host ? `${j.n_participantes} estudante(s)` : false);
+      await P("Sala: recusar rodada sem 2 estudantes", () => ds("rodada", { codigo: s.codigo }), "recusa");
+    }
+    await P("Sala: recusar código inexistente", () => ds("estado", null, "codigo=" + FALSO), "recusa");
   } },
 ];
 /* o ?p= que o chip do administrador manda (nome do GDD) → conjunto de testes */
