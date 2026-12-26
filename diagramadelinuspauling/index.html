@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Roleta de Pauling - Alquimia com o Prof. Ayrton</title>
 <meta name="claude:search" content="Jogo educativo de química sobre distribuição eletrônica pelo Diagrama de Linus Pauling. Uma roleta sorteia um elemento da tabela periódica e o aluno distribui os elétrons clicando nos subníveis, escolhe a família e os quatro números quânticos do elétron de diferenciação. Tem dicas, cronômetro, placar e resolução animada passo a passo com a Regra de Hund, em visual azul-marinho com detalhes em amarelo.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icone-192.png">
+<meta name="theme-color" content="#0d3b66">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
@@ -504,6 +507,7 @@ footer .partners{display:block; margin-top:4px; color:#b9c8de}
       <div class="hint-box" id="hintBox" hidden></div>
     </section>
   </main>
+  <p data-instalar hidden></p>
 
   <section class="research" aria-labelledby="researchTitle">
     <h2 id="researchTitle">🔬 Linhas de Pesquisa do projeto</h2>
@@ -694,6 +698,7 @@ footer .partners{display:block; margin-top:4px; color:#b9c8de}
 <script src="../compartilhar.js?v=1" defer></script>
 <script src="../auth.js?v=20"></script>
 <script src="../3d/botao.js?v=1" data-p="roleta" defer></script>
+<script src="js/offline.js?v=20261226a" defer></script>
 <script>
 /* =========================================================
    DADOS
