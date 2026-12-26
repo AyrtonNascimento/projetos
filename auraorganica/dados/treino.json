@@ -1,0 +1,1187 @@
+{
+    "gerado": "scripts/gerar-treino.php",
+    "questoes": [
+        {
+            "id": 0,
+            "q": "Sobre a definição estrutural dos fenóis, assinale a afirmação verdadeira:",
+            "a": [
+                "Quando a hidroxila está ligada ao cicloexano, trata-se de um fenol.",
+                "No fenol, o grupo hidroxila está ligado diretamente ao carbono sp do anel aromático.",
+                "No fenol, o grupo hidroxila está ligado diretamente ao carbono sp² do anel aromático.",
+                "Os fenóis são classificados quimicamente como álcoois terciários alifáticos.",
+                "O grupo hidroxila nos fenóis está ligado a cadeias carbônicas saturadas abertas."
+            ],
+            "img": "",
+            "alt": "",
+            "tema": "Fenol",
+            "nivel": "Iniciante",
+            "pontos": 10,
+            "c": 2,
+            "res": "Nos fenóis, a hidroxila (–OH) está ligada diretamente a um carbono do anel aromático, e todos os carbonos do anel são <b>sp²</b>. Se a –OH estiver em carbono saturado (como no cicloexanol), é álcool.",
+            "mol": [],
+            "mol_todas": [
+                {
+                    "nome": "Fenol",
+                    "cid": 996
+                }
+            ]
+        },
+        {
+            "id": 1,
+            "q": "O xilitol é um adoçante natural de poder adoçante semelhante ao da sacarose, mas menos calórico, cuja fórmula molecular apresenta 5 carbonos. Qual é sua fórmula molecular e função orgânica?",
+            "a": [
+                "C<sub>5</sub>H<sub>10</sub>O<sub>5</sub> e álcool",
+                "C<sub>5</sub>H<sub>12</sub>O<sub>5</sub> e ácido carboxílico",
+                "C<sub>5</sub>H<sub>12</sub>O<sub>5</sub> e álcool",
+                "C<sub>5</sub>H<sub>12</sub>O<sub>5</sub> e éster",
+                "C<sub>7</sub>H<sub>5</sub>O<sub>5</sub> e álcool"
+            ],
+            "img": "p2.xilitol.png",
+            "alt": "Estrutura do Xilitol",
+            "tema": "Álcool",
+            "nivel": "Iniciante",
+            "pontos": 20,
+            "c": 2,
+            "res": "O xilitol tem 5 carbonos saturados, cada um com uma –OH: HOCH₂–(CHOH)₃–CH₂OH. Contando: <b>C₅H₁₂O₅</b>. Como todas as hidroxilas estão em carbono saturado, a função é <b>álcool</b> (um poliol).",
+            "mol": [
+                {
+                    "nome": "Xilitol",
+                    "cid": 6912
+                }
+            ],
+            "mol_todas": [
+                {
+                    "nome": "Xilitol",
+                    "cid": 6912
+                }
+            ]
+        },
+        {
+            "id": 2,
+            "q": "Resíduos de defensivos agrícolas depositados incorretamente no solo frequentemente apresentam o pentaclorofenol e o hexaclorobenzeno. Qual alternativa conceitua corretamente a função fenol presente nestes compostos?",
+            "a": [
+                "Presença de oxidrila (-OH) ligada a carbono saturado em cadeia ramificada.",
+                "Presença de hidroxila ligada diretamente a um anel aromático.",
+                "Presença de carboxila terminal em cadeia aromática polinuclear.",
+                "Presença de ponte de oxigênio entre dois radicais alquila.",
+                "Presença de grupo carbonila ligado a hidrogênio."
+            ],
+            "img": "P3.png",
+            "alt": "Estruturas químicas",
+            "tema": "Fenol",
+            "nivel": "Iniciante",
+            "pontos": 30,
+            "c": 1,
+            "res": "No pentaclorofenol, a –OH está ligada <b>diretamente ao anel benzênico</b>: é isso que define o fenol. O hexaclorobenzeno nem tem oxigênio (é um haleto aromático).",
+            "mol": [
+                {
+                    "nome": "Pentaclorofenol",
+                    "cid": 992
+                },
+                {
+                    "nome": "Hexaclorobenzeno",
+                    "cid": 8370
+                }
+            ],
+            "mol_todas": [
+                {
+                    "nome": "Pentaclorofenol",
+                    "cid": 992
+                },
+                {
+                    "nome": "Hexaclorobenzeno",
+                    "cid": 8370
+                }
+            ]
+        },
+        {
+            "id": 3,
+            "q": "Um composto orgânico possui 7 átomos de carbono, cadeia aberta, ramificada e insaturada, com duas ligações duplas conjugadas (4 carbonos sp², nenhum sp e os demais sp³) e uma única hidroxila, ligada a carbono primário. Segundo as regras da IUPAC, seu nome oficial é:",
+            "a": [
+                "2,2-dimetil-pent-3-in-1-ol",
+                "3-metil-hex-2-en-2-ol",
+                "2-metil-hex-3,4-dien-2-ol",
+                "3-metil-hex-2,4-dien-1-ol",
+                "3-metil-pent-1,4-dien-3-ol"
+            ],
+            "img": "",
+            "alt": "",
+            "tema": "Álcool",
+            "nivel": "Iniciante",
+            "pontos": 40,
+            "c": 3,
+            "res": "3-metil-hex-2,4-dien-1-ol: cadeia principal de 6 C + 1 metil = <b>7 C</b>; “dien” = duas duplas (C2 e C4); “1-ol” = –OH no carbono 1 (álcool primário). Os 4 carbonos das duplas (C2 a C5) são sp²; os outros 3 são sp³. As outras opções falham: a tripla da A tem carbonos sp, a B é um enol com uma dupla só, a C tem duplas acumuladas (carbono sp) e a E tem só 6 carbonos.",
+            "mol": [],
+            "mol_todas": []
+        },
+        {
+            "id": 4,
+            "q": "Nas estruturas de substâncias orgânicas complexas que atuam como princípios ativos naturais, a identificação rápida de grupamentos é vital. Se uma molécula apresenta o grupo funcional característico -OH ligado a carbono saturado alifático, temos a função:",
+            "a": [
+                "Fenol",
+                "Álcool",
+                "Éter",
+                "Cetona",
+                "Aldeído"
+            ],
+            "img": "",
+            "alt": "",
+            "tema": "Álcool",
+            "nivel": "Iniciante",
+            "pontos": 50,
+            "c": 1,
+            "res": "–OH ligada a <b>carbono saturado (sp³)</b> = álcool. No anel aromático seria fenol; em carbono de dupla, enol.",
+            "mol": [],
+            "mol_todas": [
+                {
+                    "nome": "Etanol (exemplo)",
+                    "cid": 702
+                }
+            ]
+        },
+        {
+            "id": 5,
+            "q": "O glicerol (propanotriol) está presente em animais e plantas, formando triglicerídeos. Analisando o glicerol, qual das seguintes afirmações está correta?",
+            "a": [
+                "É classificado como álcool e apresenta três hidroxilas em sua estrutura.",
+                "Possui 3 carbonos unidos estritamente por dupla ligação covalente.",
+                "Não possui nenhum átomo de hidrogênio em sua molécula.",
+                "Trata-se de um ácido carboxílico tricínico.",
+                "Apresenta uma função éter cíclico principal."
+            ],
+            "img": "P6.png",
+            "alt": "Estrutura do Glicerol",
+            "tema": "Álcool",
+            "nivel": "Iniciante",
+            "pontos": 60,
+            "c": 0,
+            "res": "Glicerol (propano-1,2,3-triol): 3 carbonos saturados, cada um com uma –OH. É um <b>triálcool</b>; ligado a ácidos graxos forma os triglicerídeos (ésteres).",
+            "mol": [
+                {
+                    "nome": "Glicerol",
+                    "cid": 753
+                }
+            ],
+            "mol_todas": [
+                {
+                    "nome": "Glicerol",
+                    "cid": 753
+                }
+            ]
+        },
+        {
+            "id": 6,
+            "q": "O cravo-da-índia possui como princípio ativo o eugenol. Sobre o eugenol, é correto afirmar que:",
+            "a": [
+                "Apresenta fórmula molecular C<sub>8</sub>H<sub>12</sub>O<sub>2</sub>.",
+                "Apresenta as funções éter e fenol em sua estrutura.",
+                "Possui exclusivamente ligações sigma sem nenhuma ligação pi.",
+                "Sua cadeia carbônica principal é fechada alicíclica saturada.",
+                "Apresenta 5 carbonos hibridizados em sp."
+            ],
+            "img": "P7.png",
+            "alt": "Estrutura do Eugenol",
+            "tema": "Funções mistas",
+            "nivel": "Iniciante",
+            "pontos": 70,
+            "c": 1,
+            "res": "No eugenol há –OH ligada ao anel (<b>fenol</b>) e –OCH₃ ligado ao anel (<b>éter</b>, metoxila). A fórmula é C₁₀H₁₂O₂ e há ligações pi no anel e na dupla da cadeia lateral.",
+            "mol": [
+                {
+                    "nome": "Eugenol",
+                    "cid": 3314
+                }
+            ],
+            "mol_todas": [
+                {
+                    "nome": "Eugenol",
+                    "cid": 3314
+                }
+            ]
+        },
+        {
+            "id": 7,
+            "q": "Em estudos termoquímicos de combustão completa de compostos orgânicos oxigenados e hidrocarbonetos, qual classe de substâncias tende a consumir menor quantidade de oxigênio proporcionalmente por mol devido ao seu grau de oxidação prévio?",
+            "a": [
+                "Alcanos",
+                "Alcenos",
+                "Ácidos carboxílicos / compostos altamente oxigenados",
+                "Alcinos de cadeia longa",
+                "Hidrocarbonetos aromáticos simples"
+            ],
+            "img": "P8.png",
+            "alt": "Modelos moleculares",
+            "tema": "Propriedades",
+            "nivel": "Iniciante",
+            "pontos": 80,
+            "c": 2,
+            "res": "Quanto mais oxigenada (oxidada) a molécula, menos O₂ ela precisa para virar CO₂ e H₂O, pois parte do oxigênio já está nela. Por isso <b>ácidos carboxílicos e compostos muito oxigenados</b> consomem menos O₂ do que hidrocarbonetos de tamanho parecido.",
+            "mol": [],
+            "mol_todas": []
+        },
+        {
+            "id": 8,
+            "q": "A sacarose (C<sub>12</sub>H<sub>22</sub>O<sub>11</sub>), açúcar de mesa, é formada por glicose e frutose. Com base em suas estruturas moleculares típicas de carboidratos, as funções orgânicas predominantes presentes na molécula de sacarose são:",
+            "a": [
+                "Álcool e fenol",
+                "Álcool e éter (óxido de anel/ligação glicosídica)",
+                "Álcool e cetona pura",
+                "Cetona e ácido carboxílico",
+                "Éter e aldeído livre"
+            ],
+            "img": "P9.png",
+            "alt": "Estrutura da Sacarose",
+            "tema": "Funções mistas",
+            "nivel": "Iniciante",
+            "pontos": 90,
+            "c": 1,
+            "res": "Glicose e frutose se unem pela ligação glicosídica (C–O–C) e os anéis têm oxigênio entre carbonos: <b>éter</b>. As várias –OH em carbono saturado são de <b>álcool</b>.",
+            "mol": [
+                {
+                    "nome": "Sacarose",
+                    "cid": 5988
+                }
+            ],
+            "mol_todas": [
+                {
+                    "nome": "Sacarose",
+                    "cid": 5988
+                }
+            ]
+        },
+        {
+            "id": 9,
+            "q": "Historicamente, substâncias como o fenol (ácido carbólico), o éter comum e o clorofórmio marcaram a evolução da medicina cirúrgica. Sobre o éter comum (etoxietano), é correto afirmar que:",
+            "a": [
+                "Apresenta forte caráter ácido em solução aquosa diluída.",
+                "Possui o oxigênio ligado entre dois radicais carbônicos (R-O-R').",
+                "Apresenta ligações de hidrogênio intermoleculares intensas entre suas próprias moléculas.",
+                "Deriva diretamente da desidratação intermolecular de ácidos carboxílicos.",
+                "Reage violentamente formando sais e água."
+            ],
+            "img": "P10.png",
+            "alt": "Estruturas de Fenol, Éter e Clorofórmio",
+            "tema": "Éter",
+            "nivel": "Iniciante",
+            "pontos": 100,
+            "c": 1,
+            "res": "No etoxietano (CH₃CH₂–O–CH₂CH₃) o oxigênio fica entre dois carbonos: <b>R–O–R’</b>. Sem H ligado ao oxigênio, éteres não fazem ligação de hidrogênio entre si e são praticamente neutros.",
+            "mol": [
+                {
+                    "nome": "Fenol",
+                    "cid": 996
+                },
+                {
+                    "nome": "Éter comum (etoxietano)",
+                    "cid": 3283
+                },
+                {
+                    "nome": "Clorofórmio",
+                    "cid": 6212
+                }
+            ],
+            "mol_todas": [
+                {
+                    "nome": "Fenol",
+                    "cid": 996
+                },
+                {
+                    "nome": "Éter comum (etoxietano)",
+                    "cid": 3283
+                },
+                {
+                    "nome": "Clorofórmio",
+                    "cid": 6212
+                }
+            ]
+        },
+        {
+            "id": 10,
+            "q": "Analisando a polimerização do poliéster Lactomer™ usado em suturas cirúrgicas absorvíveis, os compostos precursores possuem grupamentos funcionais bem definidos, destacando-se a presença conjunta de:",
+            "a": [
+                "Álcool e ácido carboxílico",
+                "Aldeído e cetona",
+                "Éter e amina secundária",
+                "Fenol e cloreto de acila",
+                "Somente ligações duplas isoladas"
+            ],
+            "img": "P11.png",
+            "alt": "Polimerização do Poliéster Lactomer",
+            "tema": "Ácido carboxílico",
+            "nivel": "Intermediário",
+            "pontos": 150,
+            "c": 0,
+            "res": "O poliéster vem de hidroxiácidos (ácido glicólico e ácido lático): cada monômero tem –OH (<b>álcool</b>) e –COOH (<b>ácido carboxílico</b>). A –OH de um reage com a –COOH do outro, formando ligações éster.",
+            "mol": [
+                {
+                    "nome": "Monômero 1",
+                    "cid": 612
+                },
+                {
+                    "nome": "Monômero 2",
+                    "cid": 757
+                }
+            ],
+            "mol_todas": [
+                {
+                    "nome": "Monômero 1",
+                    "cid": 612
+                },
+                {
+                    "nome": "Monômero 2",
+                    "cid": 757
+                }
+            ]
+        },
+        {
+            "id": 11,
+            "q": "Na síntese do óleo essencial de banana (acetato de isoamila) via esterificação de Fischer, os reagentes clássicos empregados pertencem a quais funções orgânicas?",
+            "a": [
+                "Álcool e ácido carboxílico",
+                "Éter e aldeído",
+                "Cetona e fenol",
+                "Hidrocarboneto e amida",
+                "Aldeído e álcool secundário"
+            ],
+            "img": "P12.png",
+            "alt": "Reação de Esterificação de Fischer",
+            "tema": "Éster",
+            "nivel": "Intermediário",
+            "pontos": 200,
+            "c": 0,
+            "res": "Esterificação de Fischer: <b>ácido carboxílico</b> (ácido acético) + <b>álcool</b> (álcool isoamílico) ⇌ acetato de isoamila + água, com catalisador ácido.",
+            "mol": [
+                {
+                    "nome": "Acetato de isoamila",
+                    "cid": 31276
+                }
+            ],
+            "mol_todas": [
+                {
+                    "nome": "Acetato de isoamila",
+                    "cid": 31276
+                },
+                {
+                    "nome": "Ácido acético",
+                    "cid": 176
+                },
+                {
+                    "nome": "Álcool isoamílico",
+                    "cid": 31260
+                }
+            ]
+        },
+        {
+            "id": 12,
+            "q": "A árvore da morte (Mancenilheira) contém forbol, uma substância perigosa. Identifique um dos grupamentos funcionais presentes na molécula de forbol:",
+            "a": [
+                "Função fenol e carbonila aromática",
+                "Função cetona e grupamento hidroxila (álcool)",
+                "Função aldeído livre e éter crown",
+                "Função ácido carboxílico e amina primária",
+                "Função nitrocomposto alifático"
+            ],
+            "img": "P13.png",
+            "alt": "Estrutura do Forbol",
+            "tema": "Cetona",
+            "nivel": "Intermediário",
+            "pontos": 250,
+            "c": 1,
+            "res": "O forbol tem carbonila entre carbonos no anel (<b>cetona</b>) e várias –OH em carbono saturado (<b>álcool</b>).",
+            "mol": [
+                {
+                    "nome": "Forbol",
+                    "cid": 442070
+                }
+            ],
+            "mol_todas": [
+                {
+                    "nome": "Forbol",
+                    "cid": 442070
+                }
+            ]
+        },
+        {
+            "id": 13,
+            "q": "A microcistina LR é uma cianotoxina perigosa presente em corpos d'água. As funções orgânicas principais identificadas em sua estrutura complexa incluem:",
+            "a": [
+                "Éter, amida terciária e ácido carboxílico",
+                "Álcool, amida primária e éter",
+                "Aldeído, cetona e éster",
+                "Fenol, amina e cloreto de acila",
+                "Éter, tiol e ácido sulfônico"
+            ],
+            "img": "P14.png",
+            "alt": "Estrutura da Microcistina LR",
+            "tema": "Funções mistas",
+            "nivel": "Intermediário",
+            "pontos": 300,
+            "c": 0,
+            "res": "A microcistina LR é um peptídeo cíclico: as ligações peptídicas são <b>amidas</b> (uma delas terciária, no nitrogênio metilado) e há grupos <b>–COOH</b> livres. No aminoácido Adda há um –OCH₃ (<b>éter</b>). A molécula não tem –OH de álcool.",
+            "mol": [
+                {
+                    "nome": "Microcistina LR",
+                    "cid": 445434
+                }
+            ],
+            "mol_todas": [
+                {
+                    "nome": "Microcistina LR",
+                    "cid": 445434
+                }
+            ]
+        },
+        {
+            "id": 14,
+            "q": "As especiarias como anis-estrelado, canela e cravo-da-índia contêm compostos aromáticos característicos. Analisando o anetol, o eugenol e o cinamaldeído, quais funções oxigenadas destacam-se globalmente nesses óleos essenciais?",
+            "a": [
+                "Aldeído, éter e fenol",
+                "Apenas ácidos carboxílicos e aminas",
+                "Somente hidrocarbonetos saturados",
+                "Cetonas alifáticas de cadeia curta",
+                "Ésteres inorgânicos e nitrilas"
+            ],
+            "img": "P15.png",
+            "alt": "Especiarias e estruturas",
+            "tema": "Funções mistas",
+            "nivel": "Intermediário",
+            "pontos": 350,
+            "c": 0,
+            "res": "Anetol: éter (–OCH₃ no anel). Eugenol: fenol e éter. Cinamaldeído: aldeído (–CHO). Juntando: <b>aldeído, éter e fenol</b>. Nenhuma das três tem álcool.",
+            "mol": [
+                {
+                    "nome": "Anetol",
+                    "cid": 637563
+                },
+                {
+                    "nome": "Eugenol",
+                    "cid": 3314
+                },
+                {
+                    "nome": "Cinamaldeído",
+                    "cid": 637511
+                }
+            ],
+            "mol_todas": [
+                {
+                    "nome": "Anetol",
+                    "cid": 637563
+                },
+                {
+                    "nome": "Eugenol",
+                    "cid": 3314
+                },
+                {
+                    "nome": "Cinamaldeído",
+                    "cid": 637511
+                }
+            ]
+        },
+        {
+            "id": 15,
+            "q": "Os feromônios das abelhas (composto de trilha e composto de alarme) diferem pelas suas estruturas e funções orgânicas. As funções que caracterizam respectivamente o feromônio de trilha (com álcool) e o de alarme (com éster) são:",
+            "a": [
+                "Álcool e éster",
+                "Aldeído e cetona",
+                "Éter e hidrocarboneto",
+                "Enol e ácido carboxílico",
+                "Ácido carboxílico e amida"
+            ],
+            "img": "P16.png",
+            "alt": "Feromônios das abelhas",
+            "tema": "Éster",
+            "nivel": "Intermediário",
+            "pontos": 400,
+            "c": 0,
+            "res": "Feromônio de trilha: –OH em carbono saturado (<b>álcool</b>). Feromônio de alarme: –COO– entre carbonos (<b>éster</b>, como o acetato de isoamila).",
+            "mol": [],
+            "mol_todas": []
+        },
+        {
+            "id": 16,
+            "q": "Nos seres humanos, substâncias como o androstenol e a copulina atuam como feromônios. As funções orgânicas oxigenadas presentes em ambas as estruturas são, respectivamente:",
+            "a": [
+                "Fenol e ácido carboxílico",
+                "Álcool e ácido carboxílico",
+                "Álcool e aldeído",
+                "Álcool e cetona",
+                "Fenol e éster"
+            ],
+            "img": "P18.png",
+            "alt": "Estruturas do Androstenol e Copulina",
+            "tema": "Ácido carboxílico",
+            "nivel": "Intermediário",
+            "pontos": 450,
+            "c": 1,
+            "res": "Androstenol: esteroide com –OH em carbono saturado (<b>álcool</b>). Copulinas: mistura de ácidos de cadeia curta, com –COOH (<b>ácido carboxílico</b>).",
+            "mol": [
+                {
+                    "nome": "Androstenol",
+                    "cid": 101989
+                }
+            ],
+            "mol_todas": [
+                {
+                    "nome": "Androstenol",
+                    "cid": 101989
+                }
+            ]
+        },
+        {
+            "id": 17,
+            "q": "O ácido butanoico possui um odor extremamente desagradável (manteiga rançosa, chulé), mas ao reagir com etanol forma um éster com agradável aroma de abacaxi. O nome oficial desse éster aromático formado é:",
+            "a": [
+                "Etanoato de butila",
+                "Butanoato de etila",
+                "Propanoato de metila",
+                "Metanoato de propila",
+                "Etanoato de metila"
+            ],
+            "img": "",
+            "alt": "",
+            "tema": "Éster",
+            "nivel": "Intermediário",
+            "pontos": 500,
+            "c": 1,
+            "res": "Ácido butanoico + etanol → éster + água. Nome do éster: parte do ácido com “-ato” (<b>butanoato</b>) + “de” + radical do álcool com “-ila” (<b>etila</b>).",
+            "mol": [
+                {
+                    "nome": "Ácido butanoico",
+                    "cid": 264
+                },
+                {
+                    "nome": "Etanol",
+                    "cid": 702
+                }
+            ],
+            "mol_todas": [
+                {
+                    "nome": "Ácido butanoico",
+                    "cid": 264
+                },
+                {
+                    "nome": "Etanol",
+                    "cid": 702
+                },
+                {
+                    "nome": "Butanoato de etila",
+                    "cid": 7762
+                }
+            ]
+        },
+        {
+            "id": 18,
+            "q": "A vanilina é o principal componente do aroma de baunilha. Em sua estrutura química, observam-se simultaneamente os grupos funcionais das seguintes funções químicas:",
+            "a": [
+                "Cetona, éster e fenol",
+                "Fenol, aldeído e éter",
+                "Álcool, cetona e éter",
+                "Ácido carboxílico, álcool e aldeído",
+                "Éter, cetona e amina"
+            ],
+            "img": "P20.png",
+            "alt": "Estrutura da Vanilina",
+            "tema": "Aldeído",
+            "nivel": "Intermediário",
+            "pontos": 600,
+            "c": 1,
+            "res": "Vanilina: –CHO no anel (<b>aldeído</b>), –OH no anel (<b>fenol</b>) e –OCH₃ (<b>éter</b>).",
+            "mol": [
+                {
+                    "nome": "Vanilina",
+                    "cid": 1183
+                }
+            ],
+            "mol_todas": [
+                {
+                    "nome": "Vanilina",
+                    "cid": 1183
+                }
+            ]
+        },
+        {
+            "id": 19,
+            "q": "Para extração de dentes, utilizam-se anestésicos locais como o eugenol e a benzocaína. Analisando a benzocaína, constata-se a presença de um grupo funcional amina conjugado com um grupamento típico de qual função oxigenada?",
+            "a": [
+                "Álcool terciário",
+                "Éster",
+                "Aldeído aromático",
+                "Ácido carboxílico livre",
+                "Éter cíclico"
+            ],
+            "img": "P21.png",
+            "alt": "Exemplos de anestésicos locais - Eugenol e Benzocaína",
+            "tema": "Éster",
+            "nivel": "Intermediário",
+            "pontos": 750,
+            "c": 1,
+            "res": "Benzocaína (4-aminobenzoato de etila): –NH₂ no anel (amina) e –COO–CH₂CH₃ (<b>éster</b>).",
+            "mol": [
+                {
+                    "nome": "Eugenol",
+                    "cid": 3314
+                },
+                {
+                    "nome": "Benzocaína",
+                    "cid": 2337
+                }
+            ],
+            "mol_todas": [
+                {
+                    "nome": "Eugenol",
+                    "cid": 3314
+                },
+                {
+                    "nome": "Benzocaína",
+                    "cid": 2337
+                }
+            ]
+        },
+        {
+            "id": 20,
+            "q": "A hemoglobina glicada é um parâmetro sanguíneo importante. Na reação de glicação, o grupamento funcional presente na molécula de glicose (cadeia aberta) que reage com a hemoglobina pertence à função:",
+            "a": [
+                "Amina",
+                "Álcool",
+                "Cetona",
+                "Aldeído",
+                "Ácido carboxílico"
+            ],
+            "img": "P22.png",
+            "alt": "Reação da Glicação e Hemoglobina Glicada",
+            "tema": "Aldeído",
+            "nivel": "Avançado",
+            "pontos": 1000,
+            "c": 3,
+            "res": "Na forma de cadeia aberta, a glicose tem –CHO no carbono 1 (<b>aldeído</b>). É esse grupo que reage com o –NH₂ da hemoglobina na glicação.",
+            "mol": [
+                {
+                    "nome": "Glicose (cadeia aberta)",
+                    "cid": 107526
+                }
+            ],
+            "mol_todas": [
+                {
+                    "nome": "Glicose (cadeia aberta)",
+                    "cid": 107526
+                }
+            ]
+        },
+        {
+            "id": 21,
+            "q": "Uma substância orgânica pura que apresenta fórmula molecular C<sub>2</sub>H<sub>4</sub>O<sub>2</sub> pode pertencer a quais funções orgânicas oxigenadas isoméricas entre si?",
+            "a": [
+                "Apenas éter e álcool",
+                "Ácido carboxílico ou éster (metanoato de metila / ácido etanoico)",
+                "Apenas aldeído e cetona",
+                "Fenol e álcool aromático",
+                "Dióis vicinais abertos"
+            ],
+            "img": "",
+            "alt": "",
+            "tema": "Ácido carboxílico",
+            "nivel": "Avançado",
+            "pontos": 1250,
+            "c": 1,
+            "res": "C₂H₄O₂ pode ser CH₃–COOH (<b>ácido etanoico</b>) ou H–COO–CH₃ (<b>metanoato de metila, éster</b>): mesma fórmula, funções diferentes (isomeria de função).",
+            "mol": [],
+            "mol_todas": [
+                {
+                    "nome": "Ácido etanoico",
+                    "cid": 176
+                },
+                {
+                    "nome": "Metanoato de metila",
+                    "cid": 7865
+                }
+            ]
+        },
+        {
+            "id": 22,
+            "q": "O propionato de drostanolona é um esteroide anabolizante (Masteron) muito discutido em exames antidoping no esporte. Sua molécula apresenta qual função oxigenada principal na cadeia esteroide?",
+            "a": [
+                "Função éster e função cetona",
+                "Função ácido carboxílico livre",
+                "Função álcool primário isolado",
+                "Função aldeído terminal",
+                "Função éter simétrico"
+            ],
+            "img": "P24.png",
+            "alt": "Estrutura do Propionato de Drostanolona - Masteron",
+            "tema": "Éster",
+            "nivel": "Avançado",
+            "pontos": 1500,
+            "c": 0,
+            "res": "O propionato de drostanolona tem carbonila no anel (<b>cetona</b>) e o grupo propionato ligado ao esteroide (<b>éster</b>).",
+            "mol": [
+                {
+                    "nome": "Propionato de drostanolona",
+                    "cid": 224004
+                }
+            ],
+            "mol_todas": [
+                {
+                    "nome": "Propionato de drostanolona",
+                    "cid": 224004
+                }
+            ]
+        },
+        {
+            "id": 23,
+            "q": "O acúmulo do ácido 3-metilbutanoico no organismo humano pode gerar transtornos metabólicos. Assinale a alternativa que descreve a estrutura correta desse ácido carboxílico ramificado:",
+            "a": [
+                "Uma cadeia pentanoica com insaturação na ponta",
+                "Um ácido carboxílico com 5 carbonos totais e uma ramificação metil na posição 3",
+                "Um aldeído com grupo carbonila na extremidade",
+                "Um álcool secundário com 4 carbonos",
+                "Uma cetona cíclica oxigenada"
+            ],
+            "img": "",
+            "alt": "",
+            "tema": "Ácido carboxílico",
+            "nivel": "Avançado",
+            "pontos": 1750,
+            "c": 1,
+            "res": "“Butanoico” = 4 C na cadeia principal, com –COOH no C1; “3-metil” = CH₃ no C3. Total de <b>5 carbonos</b>: (CH₃)₂CH–CH₂–COOH.",
+            "mol": [],
+            "mol_todas": [
+                {
+                    "nome": "Ácido 3-metilbutanoico",
+                    "cid": 10430
+                }
+            ]
+        },
+        {
+            "id": 24,
+            "q": "Na estrutura da fenolftaleína, indicador ácido-base clássico, além da função fenol, identifica-se outro grupo funcional oxigenado característico de anéis lactonas/ésteres cíclicos:",
+            "a": [
+                "Álcool livre",
+                "Éster (função éster / éster cíclico)",
+                "Aldeído alifático",
+                "Éter simples",
+                "Cetona alifática"
+            ],
+            "img": "P25.png",
+            "alt": "Estrutura da Fenolftaleína",
+            "tema": "Éster",
+            "nivel": "Avançado",
+            "pontos": 2000,
+            "c": 1,
+            "res": "Além dos fenóis, a fenolftaleína tem uma <b>lactona</b>: –COO– dentro de um anel, ou seja, um éster cíclico.",
+            "mol": [
+                {
+                    "nome": "Fenolftaleína",
+                    "cid": 4764
+                }
+            ],
+            "mol_todas": [
+                {
+                    "nome": "Fenolftaleína",
+                    "cid": 4764
+                }
+            ]
+        },
+        {
+            "id": 25,
+            "q": "O ácido jiadifenoico C é um potente antiviral de origem terpênica. A análise estrutural detalhada desse ácido revela a presença marcante de qual função oxigenada ácida principal?",
+            "a": [
+                "Função ácido carboxílico (-COOH)",
+                "Função éster cíclico",
+                "Função álcool terciário",
+                "Função cetona conjugada",
+                "Função aldeído alifático"
+            ],
+            "img": "P26.png",
+            "alt": "Estrutura do Ácido Jiadifenoico C",
+            "tema": "Ácido carboxílico",
+            "nivel": "Avançado",
+            "pontos": 2500,
+            "c": 0,
+            "res": "O grupo ácido é a carboxila <b>–COOH</b>: carbonila e hidroxila no mesmo carbono.",
+            "mol": [],
+            "mol_todas": []
+        },
+        {
+            "id": 26,
+            "q": "O Ácido Acetilsalicílico (AAS), princípio ativo da aspirina, possui fórmula molecular e grupos funcionais bem definidos. Quais são as funções oxigenadas presentes na molécula do AAS?",
+            "a": [
+                "Apenas álcool e aldeído",
+                "Função éster e função ácido carboxílico",
+                "Função éter e cetona",
+                "Função fenol e amida",
+                "Apenas ácido carboxílico livre"
+            ],
+            "img": "P27.png",
+            "alt": "Fórmula estrutural plana do Ácido Acetilsalicílico",
+            "tema": "Éster",
+            "nivel": "Avançado",
+            "pontos": 3000,
+            "c": 1,
+            "res": "No AAS há –COOH (<b>ácido carboxílico</b>) e –O–CO–CH₃ ligado ao anel (<b>éster</b>, o grupo acetila que dá nome ao ácido acetilsalicílico).",
+            "mol": [
+                {
+                    "nome": "Ácido acetilsalicílico (AAS)",
+                    "cid": 2244
+                }
+            ],
+            "mol_todas": [
+                {
+                    "nome": "Ácido acetilsalicílico (AAS)",
+                    "cid": 2244
+                }
+            ]
+        },
+        {
+            "id": 27,
+            "q": "A substância natural citronelal, extraída da planta de citronela, possui comprovada eficiência como repelente natural de insetos. Em sua estrutura, encontram-se quais grupamentos funcionais oxigenados?",
+            "a": [
+                "Aldeído e insaturação/dupla ligação",
+                "Ácido carboxílico e éster",
+                "Cetona e álcool terciário",
+                "Éter e fenol",
+                "Dióis vicinais"
+            ],
+            "img": "P28.png",
+            "alt": "Fórmula estrutural do citronelal e Planta de citronela",
+            "tema": "Aldeído",
+            "nivel": "Avançado",
+            "pontos": 3500,
+            "c": 0,
+            "res": "Citronelal: –CHO na ponta da cadeia (<b>aldeído</b>) e uma dupla C=C (<b>insaturação</b>). Fórmula C₁₀H₁₈O.",
+            "mol": [
+                {
+                    "nome": "Citronelal",
+                    "cid": 7794
+                }
+            ],
+            "mol_todas": [
+                {
+                    "nome": "Citronelal",
+                    "cid": 7794
+                }
+            ]
+        },
+        {
+            "id": 28,
+            "q": "Comparando óleos essenciais como o linalol e o citronelal, as propriedades físicas e estruturais demonstram que tais compostos orgânicos voláteis possuem características marcantes, tais como:",
+            "a": [
+                "Elevadas temperaturas de ebulição devido à volatilidade moderada e interações",
+                "Solubilidade estática infinita em qualquer proporção em água fria",
+                "Incapacidade total de sofrer oxidação a ácidos",
+                "Ausência absoluta de átomos de oxigênio em suas cadeias"
+            ],
+            "img": "P29.png",
+            "alt": "Estruturas de Linalol, Eugenol, Citronelal e Anetol",
+            "tema": "Propriedades",
+            "nivel": "Avançado",
+            "pontos": 4000,
+            "c": 0,
+            "res": "São voláteis (por isso sentimos o aroma), mas têm oxigênio e fazem interações mais fortes que as de hidrocarbonetos parecidos, o que eleva a temperatura de ebulição. As outras alternativas são falsas: eles têm oxigênio, podem oxidar e não se dissolvem em água em qualquer proporção.",
+            "mol": [
+                {
+                    "nome": "Linalol",
+                    "cid": 6549
+                },
+                {
+                    "nome": "Eugenol",
+                    "cid": 3314
+                },
+                {
+                    "nome": "Citronelal",
+                    "cid": 7794
+                },
+                {
+                    "nome": "Anetol",
+                    "cid": 637563
+                }
+            ],
+            "mol_todas": [
+                {
+                    "nome": "Linalol",
+                    "cid": 6549
+                },
+                {
+                    "nome": "Eugenol",
+                    "cid": 3314
+                },
+                {
+                    "nome": "Citronelal",
+                    "cid": 7794
+                },
+                {
+                    "nome": "Anetol",
+                    "cid": 637563
+                }
+            ]
+        },
+        {
+            "id": 29,
+            "q": "Dada a nomenclatura oficial IUPAC para compostos hidroxilados, o 2,3-dimetil-hexan-2-ol pertence à classe dos:",
+            "a": [
+                "Álcoois terciários",
+                "Álcoois secundários",
+                "Álcoois primários",
+                "Enóis conjugados",
+                "Fenóis substituídos"
+            ],
+            "img": "",
+            "alt": "",
+            "tema": "Álcool",
+            "nivel": "Avançado",
+            "pontos": 4500,
+            "c": 0,
+            "res": "No 2,3-dimetil-hexan-2-ol, a –OH está no C2, que também tem um metil: esse carbono se liga a 3 outros carbonos. Carbono <b>terciário</b> → álcool terciário.",
+            "mol": [],
+            "mol_todas": [
+                {
+                    "nome": "2,3-dimetil-hexan-2-ol",
+                    "cid": 137270
+                }
+            ]
+        },
+        {
+            "id": 30,
+            "q": "O composto 2,4-dimetil-fenol possui a hidroxila ligada diretamente a um anel aromático. Do ponto de vista de sua classificação, trata-se de um:",
+            "a": [
+                "Álcool aromático",
+                "Fenol",
+                "Éter misto",
+                "Ácido orgânico",
+                "Aldeído aromático"
+            ],
+            "img": "",
+            "alt": "",
+            "tema": "Fenol",
+            "nivel": "Mestre",
+            "pontos": 5000,
+            "c": 1,
+            "res": "–OH ligada diretamente ao anel aromático = <b>fenol</b>, mesmo com metilas no anel.",
+            "mol": [],
+            "mol_todas": [
+                {
+                    "nome": "2,4-dimetilfenol",
+                    "cid": 7771
+                }
+            ]
+        },
+        {
+            "id": 31,
+            "q": "Na nomenclatura de compostos oxigenados insaturados, o 3-metil-penten-2-ol-1 apresenta a hidroxila (-OH) primária alcoólica combinada com uma ligação dupla na posição:",
+            "a": [
+                "2",
+                "1",
+                "3",
+                "4",
+                "5"
+            ],
+            "img": "",
+            "alt": "",
+            "tema": "Álcool",
+            "nivel": "Mestre",
+            "pontos": 5500,
+            "c": 0,
+            "res": "Na nomenclatura “penten-2-ol-1”, o 2 indica a posição da dupla (entre C2 e C3) e o 1, a –OH no carbono 1. A dupla está na posição <b>2</b>.",
+            "mol": [],
+            "mol_todas": [
+                {
+                    "nome": "3-metilpent-2-en-1-ol",
+                    "cid": 151039
+                }
+            ]
+        },
+        {
+            "id": 32,
+            "q": "Os antioxidantes adicionados a óleos e gorduras impedem sua rancificação. Certos antioxidantes fenólicos impedem reações radicalares agindo como doadores de átomos de hidrogênio através de seus grupos:",
+            "a": [
+                "Hidroxila fenólica (-OH ligado ao anel benzênico)",
+                "Grupamentos éter alílico",
+                "Pontes de oxigênio epóxi",
+                "Radicais alquil livres",
+                "Funções cetônicas alifáticas"
+            ],
+            "img": "",
+            "alt": "",
+            "tema": "Fenol",
+            "nivel": "Mestre",
+            "pontos": 6000,
+            "c": 0,
+            "res": "Antioxidantes fenólicos (como o BHT e a vitamina E) doam o H da <b>–OH ligada ao anel</b>. O radical formado é estabilizado pelo anel e interrompe a reação em cadeia da rancificação.",
+            "mol": [],
+            "mol_todas": [
+                {
+                    "nome": "BHT (antioxidante fenólico)",
+                    "cid": 31404
+                }
+            ]
+        },
+        {
+            "id": 33,
+            "q": "Os radicais alcóxi derivam dos álcoois pela retirada do hidrogênio da hidroxila. A fórmula estrutural que representa corretamente o radical etóxi é:",
+            "a": [
+                "CH<sub>3</sub>-O-",
+                "CH<sub>3</sub>-CH<sub>2</sub>-O-",
+                "CH<sub>3</sub>-CH<sub>2</sub>-CH<sub>2</sub>-O-",
+                "H<sub>3</sub>C-CO-",
+                "HO-CH<sub>2</sub>-"
+            ],
+            "img": "",
+            "alt": "",
+            "tema": "Éter",
+            "nivel": "Mestre",
+            "pontos": 7000,
+            "c": 1,
+            "res": "Etóxi é o etanol (CH₃CH₂–OH) sem o H da hidroxila: <b>CH₃–CH₂–O–</b>.",
+            "mol": [],
+            "mol_todas": [
+                {
+                    "nome": "Etanol",
+                    "cid": 702
+                }
+            ]
+        },
+        {
+            "id": 34,
+            "q": "Na análise de cetonas alifáticas e cíclicas, a presença do grupo carbonila (>C=O) preso obrigatoriamente entre dois átomos de carbono caracteriza a função:",
+            "a": [
+                "Aldeído",
+                "Cetona",
+                "Álcool",
+                "Ácido carboxílico",
+                "Éter"
+            ],
+            "img": "",
+            "alt": "",
+            "tema": "Cetona",
+            "nivel": "Mestre",
+            "pontos": 7500,
+            "c": 1,
+            "res": "Carbonila (C=O) entre dois carbonos = <b>cetona</b>. Se estiver na ponta da cadeia, ligada a H, é aldeído.",
+            "mol": [],
+            "mol_todas": [
+                {
+                    "nome": "Propanona (acetona)",
+                    "cid": 180
+                }
+            ]
+        },
+        {
+            "id": 35,
+            "q": "O metanal (formol), solução aquosa de grande aplicação industrial e laboratorial, pertence à classe dos aldeídos por apresentar o grupamento carbonila situado:",
+            "a": [
+                "Entre dois carbonos internos",
+                "Na extremidade da cadeia carbônica (-CHO)",
+                "Ligado diretamente a três radicais metila",
+                "Em anel aromático fechado",
+                "Em ponte com oxigênio etéreo"
+            ],
+            "img": "",
+            "alt": "",
+            "tema": "Aldeído",
+            "nivel": "Mestre",
+            "pontos": 8000,
+            "c": 1,
+            "res": "Metanal (H–CHO): a carbonila fica na extremidade, ligada a hidrogênio. Esse grupo <b>–CHO</b> caracteriza os aldeídos.",
+            "mol": [],
+            "mol_todas": [
+                {
+                    "nome": "Metanal (formol)",
+                    "cid": 712
+                }
+            ]
+        },
+        {
+            "id": 36,
+            "q": "Os ácidos carboxílicos caracterizam-se pela presença do grupamento carboxila. O ácido etanoico (ácido acético), principal componente do vinagre comercial, possui fórmula molecular:",
+            "a": [
+                "C<sub>2</sub>H<sub>4</sub>O<sub>2</sub>",
+                "CH<sub>4</sub>O",
+                "C<sub>3</sub>H<sub>6</sub>O<sub>2</sub>",
+                "C<sub>2</sub>H<sub>6</sub>O",
+                "C<sub>4</sub>H<sub>8</sub>O<sub>2</sub>"
+            ],
+            "img": "",
+            "alt": "",
+            "tema": "Ácido carboxílico",
+            "nivel": "Mestre",
+            "pontos": 8500,
+            "c": 0,
+            "res": "Ácido etanoico: CH₃–COOH → 2 C, 4 H, 2 O = <b>C₂H₄O₂</b>.",
+            "mol": [],
+            "mol_todas": [
+                {
+                    "nome": "Ácido etanoico",
+                    "cid": 176
+                }
+            ]
+        },
+        {
+            "id": 37,
+            "q": "A reação de esterificação clássica entre um ácido carboxílico e um álcool, catalisada por meio ácido, produz como substâncias orgânicas principais:",
+            "a": [
+                "Um éster e água",
+                "Um éter e gás hidrogênio",
+                "Uma cetona e gás carbônico",
+                "Um aldeído e água oxigenada",
+                "Um sal orgânico e amônia"
+            ],
+            "img": "",
+            "alt": "",
+            "tema": "Éster",
+            "nivel": "Mestre",
+            "pontos": 9000,
+            "c": 0,
+            "res": "Ácido carboxílico + álcool → <b>éster + água</b> (esterificação), reação reversível catalisada por ácido.",
+            "mol": [],
+            "mol_todas": [
+                {
+                    "nome": "Etanoato de etila (exemplo)",
+                    "cid": 8857
+                }
+            ]
+        },
+        {
+            "id": 38,
+            "q": "Dentre as funções oxigenadas abaixo, qual é praticamente neutra em água por não ter hidrogênio ligado ao oxigênio que possa ser liberado como H⁺, ao contrário dos ácidos carboxílicos e dos fenóis?",
+            "a": [
+                "Álcool",
+                "Fenol",
+                "Éter",
+                "Enol instável",
+                "Hidroxiácido"
+            ],
+            "img": "",
+            "alt": "",
+            "tema": "Éter",
+            "nivel": "Mestre",
+            "pontos": 9500,
+            "c": 2,
+            "res": "Éteres (R–O–R’) não têm hidrogênio ligado ao oxigênio, então não liberam H⁺: são praticamente <b>neutros</b>, ao contrário de ácidos carboxílicos e fenóis.",
+            "mol": [],
+            "mol_todas": [
+                {
+                    "nome": "Éter comum (etoxietano)",
+                    "cid": 3283
+                }
+            ]
+        },
+        {
+            "id": 39,
+            "q": "Consolidando o estudo das funções oxigenadas para o ensino médio e cursos técnicos, a correta identificação dos grupos funcionais (hidroxila, carbonila, carboxila, alcóxi, etc.) permite ao profissional:",
+            "a": [
+                "Compreender propriedades físicas, reatividade química e aplicações tecnológicas em fármacos e agroindústria",
+                "Apenas memorizar nomes históricos sem aplicação prática",
+                "Eliminar qualquer necessidade de controle analítico laboratorial",
+                "Substituir reações orgânicas por processos físicos de medida mecânica"
+            ],
+            "img": "",
+            "alt": "",
+            "tema": "Funções mistas",
+            "nivel": "Mestre",
+            "pontos": 10000,
+            "c": 0,
+            "res": "Reconhecer os grupos funcionais permite prever propriedades (solubilidade, ponto de ebulição), reatividade e aplicações, por exemplo em <b>fármacos, alimentos e agroindústria</b>.",
+            "mol": [],
+            "mol_todas": []
+        }
+    ]
+}

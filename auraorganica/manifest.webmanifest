@@ -1,0 +1,31 @@
+{
+  "name": "Aura Orgânica · Funções Orgânicas · GEPTEC",
+  "short_name": "Aura Orgânica",
+  "description": "Funções orgânicas em salas ao vivo e treino, com moléculas em 3D. O treino e o 3D funcionam sem internet depois da primeira visita.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#0d3b66",
+  "icons": [
+    {
+      "src": "icone-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icone-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icone-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

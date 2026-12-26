@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aura Orgânica · Duelo de Funções Oxigenadas · GEPTEC</title>
 <meta name="description" content="Jogo em sala de aula sobre funções orgânicas oxigenadas: 4 grupos de cores, sala com código, individual ou em dupla. GEPTEC · IFAL Campus Batalha.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icone-192.png">
+<meta name="theme-color" content="#0d3b66">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
@@ -306,6 +309,7 @@ body.prova.protegido .cortina{display:grid}
   </header>
 
   <main id="app" aria-live="polite"><div class="card"><p class="nota">Carregando…</p></div></main>
+  <p data-instalar hidden></p>
   <span id="gkCredit"></span>
 </div>
 
@@ -374,6 +378,7 @@ body.prova.protegido .cortina{display:grid}
 <script src="../auth.js?v=20"></script>
 <script src="../3d/botao.js?v=1" data-p="auraorganica" defer></script>
 <script src="geptec-kit.js?v=20261216q"></script>
+<script src="js/offline.js?v=20261226a" defer></script>
 <script>
 (function(){
 "use strict";
@@ -536,14 +541,23 @@ function carregar3Dmol(){
   if (window.$3Dmol) return Promise.resolve();
   if (!lib3d) lib3d = new Promise((ok, falha) => {
     const s = document.createElement("script");
-    s.src = "https://cdn.jsdelivr.net/npm/3dmol@2.5.5/build/3Dmol-min.js";
+    s.src = "lib/3Dmol-2.5.5-min.js?v=1";   // cópia local (BSD-3, lib/LICENSE-3Dmol.txt): o 3D abre sem internet
     s.onload = ok; s.onerror = () => { lib3d = null; falha(new Error("3Dmol")); };
     document.head.appendChild(s);
   });
   return lib3d;
 }
+/* as estruturas das moléculas do banco ficam em mol/<cid>.sdf (baixadas do PubChem; mol/indice.json diz se é 3D ou 2D);
+   outra molécula qualquer ainda vem do PubChem */
+let indiceMol = null;
+const molLocal = () => indiceMol || (indiceMol = fetch("mol/indice.json?v=1").then(r => r.ok ? r.json() : {}).catch(() => ({})));
 async function sdf(cid){
   if (m3.cache[cid]) return m3.cache[cid];
+  const tipo = (await molLocal())[cid];
+  if (tipo === "3d" || tipo === "2d"){
+    const r = await fetch("mol/" + cid + ".sdf?v=1").catch(() => null);
+    if (r && r.ok) return (m3.cache[cid] = { t: await r.text(), d3: tipo === "3d" });
+  }
   const base = "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/" + cid + "/SDF?record_type=";
   let r = await fetch(base + "3d").catch(() => null), d3 = true;
   if (!r || !r.ok){ r = await fetch(base + "2d"); d3 = false; }
@@ -649,6 +663,8 @@ try { hist = JSON.parse(localStorage.getItem("aura_hist") || "[]"); } catch(e){}
 function guardarHist(p){ hist.unshift(p); hist = hist.slice(0, 30); try { localStorage.setItem("aura_hist", JSON.stringify(hist)); } catch(e){} }
 
 async function api(acao, corpo, extra){
+  if (/^solo_/.test(acao) && acao !== "solo_iniciar" && solo && solo.local) return treinoLocal(acao, corpo || {});
+  if (acao === "solo_iniciar" && semRede()) return treinoLocal(acao, corpo || {});
   try {
     const r = await fetch(API(acao, extra), {
       method: corpo ? "POST" : "GET", credentials: "same-origin",
@@ -657,7 +673,75 @@ async function api(acao, corpo, extra){
     const j = await r.json().catch(() => ({}));
     if (r.status === 401 && window.GEPTEC_AUTH) GEPTEC_AUTH.mostrarLogin();
     return { ok: r.ok && String(j.success) === "true", status: r.status, j, msg: j.message || ("Erro " + r.status) };
-  } catch(e){ return { ok:false, status:0, j:{}, msg:"Sem conexão com o servidor. Verifique a internet." }; }
+  } catch(e){
+    if (acao === "solo_iniciar") return treinoLocal(acao, corpo || {});   // servidor fora do ar: o treino roda no aparelho
+    return { ok:false, status:0, j:{}, msg:"Sem conexão com o servidor. Verifique a internet." };
+  }
+}
+
+/* ---------------- treino sem internet (decisão do coordenador, 26/12/2026) ----------------
+   Sem conexão, as ações solo_* rodam aqui, com dados/treino.json (questões COM gabarito e resolução,
+   geradas por scripts/gerar-treino.php a partir do banco do servidor) e respondem no mesmo formato de api/aura.php.
+   O treino offline é só individual, não sai deste aparelho, não entra no ranking e não vai para a análise da pesquisa.
+   O jogo nas salas continua corrigido só no servidor. */
+const semRede = () => navigator.onLine === false;
+let soloLocal = null, bancoLocal = null;
+function carregarBancoLocal(){
+  if (!bancoLocal) bancoLocal = fetch("dados/treino.json?v=1").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(j => j.questoes).catch(e => { bancoLocal = null; throw e; });
+  return bancoLocal;
+}
+const MOTIVO_ALERTA = { saiu: "saiu da tela do jogo", print: "tentou capturar a tela", atalho: "usou um atalho bloqueado" };
+function embaralharLocal(l){ for (let i = l.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } return l; }
+/* igual a auraSortear: n questões espalhadas pelos 4 níveis, em ordem crescente de dificuldade */
+function sortearLocal(n, total){
+  if (n >= total) return [...Array(total).keys()];
+  const por = Math.floor(n / 4), resto = n % 4; let out = [];
+  for (let nv = 0; nv < 4; nv++){
+    const faixa = []; for (let i = nv * 10; i < Math.min(total, nv * 10 + 10); i++) faixa.push(i);
+    out = out.concat(embaralharLocal(faixa).slice(0, por + (nv < resto ? 1 : 0)));
+  }
+  return out.sort((a, b) => a - b);
+}
+async function treinoLocal(acao, c){
+  const sim = j => ({ ok: true, status: 200, j, msg: "" }), nao = (m, st) => ({ ok: false, status: st || 409, j: {}, msg: m });
+  let Q;
+  try { Q = await carregarBancoLocal(); }
+  catch(e){ return nao("Sem conexão, e este aparelho ainda não guardou o treino. Abra o jogo uma vez com internet.", 0); }
+  if (acao === "solo_iniciar"){
+    const qtd = [10, 20, 40].includes(+c.qtd) ? +c.qtd : 20, ordem = sortearLocal(qtd, Q.length);
+    soloLocal = { ordem, pos: 0, pulos: 0, ajuda: null, alertas: 0 };
+    return sim({ local: true, parceiro: null, questoes: ordem.map(i => { const q = Q[i];
+      return { id: q.id, q: q.q, a: q.a, img: q.img, alt: q.alt, tema: q.tema, nivel: q.nivel, pontos: q.pontos, mol: q.mol }; }) });
+  }
+  const S = soloLocal;
+  if (!S) return nao("O treino expirou. Comece de novo.");
+  if (acao === "solo_infracao"){
+    if (S.pos >= S.ordem.length) return sim({ ignorado: true });
+    S.alertas++;
+    const v = Q[S.ordem[S.pos]].pontos, pen = n => n <= 1 ? 0 : n === 2 ? Math.round(v / 2) : v;
+    return sim({ alertas: S.alertas, perdeu: pen(S.alertas), proxima: pen(S.alertas + 1), motivo: MOTIVO_ALERTA[c.tipo] || MOTIVO_ALERTA.saiu });
+  }
+  if (+c.pos !== S.pos || S.pos >= S.ordem.length) return nao("Questão fora de ordem. Recarregue a página.");
+  const q = Q[S.ordem[S.pos]];
+  if (acao === "solo_ajuda"){
+    if (S.ajuda !== null) return nao("Você já usou a ajuda neste treino.");
+    S.ajuda = S.pos;
+    return sim({ eliminadas: embaralharLocal(q.a.map((_, i) => i).filter(i => i !== q.c)).slice(0, 2).sort((a, b) => a - b) });
+  }
+  if (acao === "solo_pular"){
+    if (S.pulos >= 3) return nao("Você já usou os 3 pulos.");
+    S.pulos++; if (S.ajuda === S.pos) S.ajuda = null; S.pos++;
+    return sim({ fim: S.pos >= S.ordem.length });
+  }
+  if (acao === "solo_responder"){
+    const ix = +c.escolha;
+    if (!(ix >= 0 && ix < q.a.length)) return nao("Alternativa inválida.", 422);
+    S.pos++;
+    const ok = ix === q.c;
+    return sim({ correta: q.c, acertou: ok, pontos: ok ? q.pontos : 0, fim: S.pos >= S.ordem.length, resolucao: q.res, mol_todas: q.mol_todas });
+  }
+  return nao("Esta ação precisa de internet.");
 }
 
 let toastT = null;
@@ -732,6 +816,7 @@ function telaTreino(){
     <div class="fld"><label>Quantidade de questões</label>${chipsHtml("sqtd", [10,20,40], cfgSolo.qtd)}</div>
     ${duplaHtml(cfgSolo, "s")}
     <p class="nota">1 ajuda (elimina 2 alternativas) e 3 pulos. A resposta certa aparece logo depois de cada questão.</p>
+    ${semRede() ? `<p class="nota off-nota">📴 <b>Sem internet:</b> o treino roda neste aparelho, só individual, com a correção e a resolução de cada questão. Ele não soma Aura na sua conta, não entra no ranking e não vai para a análise da pesquisa.</p>` : ""}
     <div class="row fim"><button class="btn pri grande" data-a="comecarSolo">Começar treino</button></div>
     <div class="msg" id="mSolo" hidden></div></div>`;
 }
@@ -929,7 +1014,7 @@ function consentHtml(enviado){
 
 /* ---------------- treino ---------------- */
 function telaSolo(){
-  hero(true, "Treino" + (solo.parceiro ? " em dupla" : " individual"));
+  hero(true, "Treino" + (solo.parceiro ? " em dupla" : " individual") + (solo.local ? " sem internet" : ""));
   const s = solo;
   if (s.fim) return fimSolo();
   const q = s.questoes[s.pos], resp = s.resp;
@@ -943,7 +1028,7 @@ function telaSolo(){
   const certo = resp && resp.escolha === resp.correta;
   const st = resp ? (certo ? `<div class="status ok">🎉 Acertou! +${fmt(q.pontos)} de Aura</div>` : `<div class="status bad">A certa era ${L(resp.correta)}.</div>`) : "";
   return `<div class="card">
-    <div class="row entre" style="margin-bottom:10px"><span class="nota">${s.parceiro ? "👥 Dupla com " + esc(s.parceiro) : "👤 Individual"}</span>
+    <div class="row entre" style="margin-bottom:10px"><span class="nota">${s.parceiro ? "👥 Dupla com " + esc(s.parceiro) : "👤 Individual"}${s.local ? " · 📴 sem internet (fica só neste aparelho)" : ""}</span>
       <span class="row">${s.seq >= 2 ? `<span class="fogo" style="background:#fff3e0">🔥 ${s.seq}</span>` : ""}${s.alertas ? `<span class="alerta-selo" style="background:var(--bad-bg,#fdecec)">⚠️ ${s.alertas}</span>` : ""}
       <span class="vale">Aura ${fmt(Math.max(0, s.pontos - s.pen))} · ${plural(s.acertos, "acerto", "acertos")}</span></span></div>
     ${trilhaHtml(q.nivel)}
@@ -963,7 +1048,7 @@ function fimSolo(){
     ${s.pulos ? `<p class="nota">${plural(s.pulos, "questão pulada", "questões puladas")} (não contam).</p>` : ""}
     ${s.alertas ? `<p class="nota" style="color:var(--bad)">⚠️ ${plural(s.alertas, "alerta", "alertas")} de tela${s.pen ? " · −" + fmt(s.pen) + " de Aura" : ""}</p>` : ""}
     ${conquistasHtml(s.det, s.alertas, false)}
-    ${consentHtml(s.enviado)}
+    ${s.local ? `<div class="consent"><p><b>📴 Treino sem internet</b></p><p class="nota">Este treino ficou só neste aparelho: não soma Aura na sua conta, não entra no ranking e não vai para a análise da pesquisa.</p></div>` : consentHtml(s.enviado)}
     <div class="row fim" style="margin-top:14px"><button class="btn" data-a="autoavaliacao">📝 Autoavaliação</button><button class="btn" data-a="irTreino">Treinar de novo</button><button class="btn" data-a="irInicio">Início</button></div></div>`;
 }
 
@@ -981,7 +1066,7 @@ function render(){
     }
     if (!S.meu.enviado && modalMostradoPara !== "sala:" + S.codigo){ modalMostradoPara = "sala:" + S.codigo; abrirEnvio({ tipo: "sala", codigo: S.codigo }); }
   }
-  if (tela === "solo" && solo && solo.fim && !solo.enviado && modalMostradoPara !== "solo:" + solo.id){
+  if (tela === "solo" && solo && solo.fim && !solo.enviado && !solo.local && modalMostradoPara !== "solo:" + solo.id){
     modalMostradoPara = "solo:" + solo.id; abrirEnvio({ tipo: "solo" });
   }
 }
@@ -1254,7 +1339,7 @@ const acoes = {
   },
   telaCheia(){ if (document.fullscreenElement) document.exitFullscreen(); else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen(); },
   zoom(b){ const z = $("zoom"), im = z.querySelector("img"); im.src = b.src; im.alt = b.alt; z.hidden = false; },
-  abrirEnvio(){ abrirEnvio(tela === "solo" ? { tipo: "solo" } : { tipo: "sala", codigo: S.codigo }); },
+  abrirEnvio(){ if (tela === "solo" && solo && solo.local) return toast("📴 O treino sem internet não é enviado para análise."); abrirEnvio(tela === "solo" ? { tipo: "solo" } : { tipo: "sala", codigo: S.codigo }); },
   ouvir(){ falar(falaAtual.q); },
   ouvirRes(){ falar("Resolução. " + falaAtual.res); },
   ver3d(){ abrir3D(molAtual); },
@@ -1267,7 +1352,9 @@ const acoes = {
     b.disabled = true; b.textContent = "Preparando…";
     const r = await api("solo_iniciar", { qtd: cfgSolo.qtd, modo: cfgSolo.modo, parceiro_email: cfgSolo.parceiro_email });
     if (!r.ok){ b.disabled = false; b.textContent = "Começar treino"; return msg("mSolo", "⚠️ " + esc(r.msg)); }
-    solo = { id: Date.now(), questoes: r.j.questoes, parceiro: r.j.parceiro, pos: 0, resp: null, elim: [], ajuda: false, pulos: 0,
+    if (!r.j.local) soloLocal = null;
+    else if (cfgSolo.modo === "dupla") toast("📴 Sem internet o treino é individual: a dupla precisa da conta do(a) colega no servidor.");
+    solo = { id: Date.now(), local: !!r.j.local, questoes: r.j.questoes, parceiro: r.j.parceiro, pos: 0, resp: null, elim: [], ajuda: false, pulos: 0,
              acertos: 0, pontos: 0, respondidas: 0, fim: false, enviado: false, log: [], det: [], seq: 0, alertas: 0, pen: 0, t0: Date.now() };
     ir("solo");
     splash(`Questão 1 de ${solo.questoes.length}`, solo.questoes[0], false);
@@ -1315,7 +1402,7 @@ function avancarSolo(){
   solo.pos++; solo.resp = null; solo.elim = []; solo.t0 = Date.now();
   if (solo.pos >= solo.questoes.length){
     solo.fim = true;
-    guardarHist({ tipo: "Treino " + (solo.parceiro ? "em dupla" : "individual"), acertos: solo.acertos, total: solo.respondidas, pontos: Math.max(0, solo.pontos - solo.pen), data: new Date().toLocaleString("pt-BR") });
+    guardarHist({ tipo: (solo.local ? "Treino sem internet " : "Treino ") + (solo.parceiro ? "em dupla" : "individual"), acertos: solo.acertos, total: solo.respondidas, pontos: Math.max(0, solo.pontos - solo.pen), data: new Date().toLocaleString("pt-BR") });
   }
   render(); window.scrollTo({ top: 0 });
   if (solo.fim){ som("vitoria"); confete(200); anunciar("Fim do treino! " + solo.acertos + " acertos."); }
