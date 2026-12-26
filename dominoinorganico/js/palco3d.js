@@ -312,7 +312,14 @@ function sessao(modo, construir, titulo){
 
   const conteudo = construir({});
   const r = conteudo.raio || 4;
-  const suporte = new THREE.Group(), pivo = new THREE.Group(); suporte.add(pivo); pivo.add(conteudo.grupo); cena.add(suporte);
+  const suporte = new THREE.Group(), pivo = new THREE.Group(); suporte.add(pivo); cena.add(suporte);
+  // fora do WebXR, a câmera fica à frente do modelo: inclina o modelo para mostrar o lado que ele pede (conteudo.cam/alvo).
+  // Sem isso, a mesa e a bancada apareciam de lado, como uma faixa na altura dos olhos.
+  const inclina = new THREE.Group(), centro = new THREE.Group(); pivo.add(inclina); inclina.add(centro); centro.add(conteudo.grupo);
+  if (!xrAR && !xrVR && conteudo.cam) {
+    const alvo = new THREE.Vector3(...(conteudo.alvo || [0, 0, 0])), dir = new THREE.Vector3(...conteudo.cam).sub(alvo);
+    if (dir.lengthSq() > 1e-6) { centro.position.copy(alvo).negate(); inclina.quaternion.setFromUnitVectors(dir.normalize(), new THREE.Vector3(0, 0, 1)); }
+  }
   let escala = 1;
   if (xrAR) { escala = 0.15 / r; suporte.visible = false; }
   else if (xrVR) { escala = 0.45 / r; suporte.position.set(0, 1.4, -1.3); }
@@ -355,7 +362,9 @@ function sessao(modo, construir, titulo){
     if (x === "mover") { posicionar = true; msg("Aponte para outro lugar e toque para colocar.", 0); }
   });
 
-  const redim = () => { const w = ov.clientWidth || innerWidth, h = ov.clientHeight || innerHeight; renderer.setSize(w, h, false); cam.aspect = estereo ? (w / 2) / h : w / h; cam.updateProjectionMatrix(); };
+  const redim = () => { const w = ov.clientWidth || innerWidth, h = ov.clientHeight || innerHeight; renderer.setSize(w, h, false); cam.aspect = estereo ? (w / 2) / h : w / h; cam.updateProjectionMatrix();
+    // celular em pé: afasta o modelo para ele caber na largura (antes só valia a altura)
+    if (!xrAR && !xrVR) { const meia = Math.min(Math.tan(cam.fov * Math.PI / 360), Math.tan(cam.fov * Math.PI / 360) * cam.aspect); suporte.position.z = -Math.max(r * 2.6, 1.2 * r / meia); } };
   window.addEventListener("resize", redim); redim();
 
   const relogio = new THREE.Clock(); let t = 0;

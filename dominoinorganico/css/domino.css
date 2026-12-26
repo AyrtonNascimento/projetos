@@ -221,12 +221,14 @@ tr.eu td{ background:var(--realce); font-weight:600 }
 .imv-caixa{ background:var(--cartao); color:var(--texto); border:1px solid var(--azul); border-radius:18px; padding:18px; max-width:520px; width:100%; max-height:92vh; overflow:auto }
 .modos{ display:grid; gap:8px } .modo{ display:flex; flex-direction:column; align-items:flex-start; gap:2px; text-align:left; padding:12px 14px; border-radius:14px; border:2px solid var(--azul); background:var(--realce); color:var(--texto); cursor:pointer; font:inherit }
 .modo small{ color:var(--suave) } .modo[disabled]{ opacity:.5; cursor:not-allowed; border-color:var(--borda) } .imv-caixa .dica{ color:var(--suave); font-size:.9rem }
-.imv{ position:fixed; inset:0; z-index:210; background:#000; touch-action:none } .imv.com-camera{ background:transparent }
+.imv{ position:fixed; inset:0; z-index:210; background:#000; touch-action:none }
+/* durante a RA, a RV e o leitor de cartões, a barra da conta (Sair, Painel…) some para não cobrir os botões; o ♿ continua */
+body:has(.imv) .ga-user, body:has(.mk-ov) .ga-user{ display:none !important } .imv.com-camera{ background:transparent }
 .imv-video{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover } .imv-canvas{ position:absolute; inset:0; width:100% !important; height:100% !important }
 .imv-sair{ position:absolute; top:max(10px,env(safe-area-inset-top)); right:10px; z-index:3; width:48px; height:48px; border-radius:50%; border:2px solid #fff; background:rgba(0,0,0,.6); color:#fff; font-size:1.4rem; cursor:pointer }
 .imv-selo{ position:absolute; top:max(14px,env(safe-area-inset-top)); left:12px; z-index:3; margin:0; padding:4px 10px; border-radius:999px; background:rgba(6,26,51,.85); color:#9cc4ff; font-size:.78rem; font-weight:800; max-width:calc(100% - 80px) }
-.imv-msg{ position:absolute; left:50%; bottom:90px; transform:translateX(-50%); z-index:3; margin:0; padding:8px 14px; border-radius:12px; background:rgba(0,0,0,.72); color:#fff; max-width:90%; text-align:center; opacity:0; transition:opacity .3s } .imv-msg.vis{ opacity:1 }
-.imv-bot{ position:absolute; left:0; right:0; bottom:max(14px,env(safe-area-inset-bottom)); z-index:3; display:flex; justify-content:center; gap:8px; flex-wrap:wrap; padding:0 10px }
+.imv-msg{ position:absolute; left:50%; bottom:calc(150px + env(safe-area-inset-bottom)); transform:translateX(-50%); z-index:3; margin:0; padding:8px 14px; border-radius:12px; background:rgba(0,0,0,.72); color:#fff; max-width:90%; text-align:center; opacity:0; transition:opacity .3s } .imv-msg.vis{ opacity:1 }
+.imv-bot{ position:absolute; left:0; right:0; bottom:calc(74px + env(safe-area-inset-bottom)); z-index:3; display:flex; justify-content:center; gap:8px; flex-wrap:wrap; padding:0 10px }
 .imv-bot button{ min-width:52px; min-height:52px; border-radius:14px; border:2px solid #fff; background:rgba(0,0,0,.6); color:#fff; font:800 1rem inherit; cursor:pointer }
 .imv-div{ position:absolute; top:0; bottom:0; left:50%; width:2px; background:#222; z-index:2 } .imv.estereo .imv-selo, .imv.estereo .imv-msg{ display:none }
 /* animações das cenas (param com "menos movimento") */
@@ -292,9 +294,9 @@ html.a11y-movimento .atomo-svg .at-orb{ animation:none }
 .mk-ov .mk-3d{ pointer-events:none }
 .mk-status{ position:absolute; top:.6rem; left:50%; transform:translateX(-50%); background:rgba(6,22,44,.85); color:#fff; padding:.35rem .8rem; border-radius:999px; font-weight:700; max-width:92vw; text-align:center; margin:0 }
 .mk-info{ position:absolute; top:3.2rem; left:50%; transform:translateX(-50%); display:flex; flex-direction:column; gap:.3rem; color:#fff; background:rgba(6,22,44,.8); padding:.4rem .7rem; border-radius:12px; max-width:92vw }
-.mk-bot{ position:absolute; bottom:max(1rem,env(safe-area-inset-bottom)); left:0; right:0; display:flex; gap:.5rem; justify-content:center; flex-wrap:wrap }
+.mk-bot{ position:absolute; bottom:calc(74px + env(safe-area-inset-bottom)); left:0; right:0; display:flex; gap:.5rem; justify-content:center; flex-wrap:wrap }
 .mk-bot button{ font:inherit; font-weight:800; padding:.6rem 1rem; border-radius:999px; border:0; background:#fff; color:#0b2545 } .mk-bot .sair{ background:#dc2626; color:#fff }
-.mk-ov .cap-barra{ position:absolute; bottom:5rem; left:50%; transform:translateX(-50%) }
+.mk-ov .cap-barra{ position:absolute; bottom:calc(132px + env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%) }
 .bt.pri[aria-pressed=true]{ background:#15803d; border-color:#15803d; color:#fff } :root.escuro .bt.pri[aria-pressed=true]{ background:#4ade80; border-color:#4ade80; color:#06101c }
 
 /* ---------- 6.0: validação, acessibilidade e relatório científico ---------- */
