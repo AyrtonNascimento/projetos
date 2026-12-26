@@ -7,6 +7,7 @@ import { CIENTISTAS } from "./conteudo/cientistas.js";
 import { retrato } from "./retrato.js";
 import { convidado } from "./mascote.js";
 import { no, nivelHTML } from "./mapa.js";
+import { preencher } from "./offline.js";
 
 /* molécula que representa cada função na lista */
 const EX = { alcool: "etanol", fenol: "fenol", eter: "eter-dietilico", aldeido: "acetaldeido", cetona: "acetona", acido: "acido-acetico", ester: "acetato-de-etila", enol: "etenol",
@@ -35,7 +36,8 @@ export function montar(el, ctx){
   <section class="jor-h"><div><h1>Uma molécula, várias funções.</h1>
       <p class="jor-s">Gire, monte e reconheça compostos orgânicos. São ${ctx.D.moleculas.length} moléculas em 3D e em realidade aumentada e virtual, e um construtor que confere cada ligação que você faz.</p>
       ${nivelHTML(P)}
-      <p class="linha"><a class="btn pri gr" href="#/aprender">Começar a estudar</a><a class="btn gr" href="#/construtor">Montar uma molécula</a></p></div>
+      <p class="linha"><a class="btn pri gr" href="#/aprender">Começar a estudar</a><a class="btn gr" href="#/construtor">Montar uma molécula</a></p>
+      <p class="linha" data-instalar hidden></p></div>
     <div class="jor-c"><div class="palco3" id="inP">${tem3D ? "" : `<div class="sem-c heroi">${svg2D(cis.d2, { destaque: fs, rotulo: "Estrutura da cisteína, com ácido carboxílico, amina e tiol", maxEsc: 3 })}</div>`}</div>
       <div class="linha jor-b" role="group" aria-label="Funções da cisteína">${fs.map(f => `<button type="button" class="fn cat-${FUNCOES[f.f].cat}" data-f="${f.f}" aria-pressed="false">${FUNCOES[f.f].nome}</button>`).join("")}</div>
       <p class="heroi-t" id="inTx" aria-live="polite">Esta é a cisteína, um aminoácido. Ela tem três funções: toque em cada uma para encontrá-la. <a href="#/molecula/cisteina">Abrir a ficha</a></p></div></section>
@@ -57,5 +59,6 @@ export function montar(el, ctx){
     const s = $("#inS"); s.hidden = false; solta = convidado(s, CIENTISTAS.find(c => c.id === b.dataset.q), "", ctx); s.scrollIntoView({ block: "nearest" });
   });
   if (tem3D) import("./palco3d.js").then(({ Palco }) => { if (!vivo) return; palco = new Palco($("#inP"), { rotulo: "Cena 3D: Tetra, o mascote, ao lado da cisteína. Arraste para girar." }); palco.mostrar(M); palco.reagir("acena"); }).catch(e => console.error(e));
+  preencher(el.querySelector("[data-instalar]"));
   return { desmontar(){ vivo = false; solta(); if (palco) palco.destruir(); } };
 }

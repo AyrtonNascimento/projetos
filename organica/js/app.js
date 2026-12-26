@@ -5,6 +5,7 @@ import { resumoUnidade } from "./conteudo/indice.js";
 import { xp, nivel, invFeita, temaFeito } from "./xp.js";
 import { conferir, zerar } from "./festa.js";
 import { vestir } from "./mascote.js";
+import * as OFF from "./offline.js";
 
 const ROTAS = { inicio: "inicio", aprender: "aprender", unidade: "unidade", investigar: "investigar", mundo: "mundo", moleculas: "biblioteca", molecula: "molecula", comparar: "comparar", construtor: "construtor", ra: "ra", rv: "rv", cartoes: "cartoes", turmas: "turmas", aovivo: "aovivo", sobre: "sobre" };
 const TITULOS = { inicio: "Início", aprender: "Aprender", unidade: "Unidade de estudo", investigar: "Investigar", mundo: "Química Orgânica no Mundo Real", moleculas: "Moléculas", molecula: "Molécula", comparar: "Comparar moléculas", construtor: "Construtor", ra: "Realidade Aumentada", rv: "Realidade Virtual", cartoes: "Cartões", turmas: "Turmas", aovivo: "Aula ao vivo", sobre: "Fontes e requisitos" };
@@ -35,6 +36,7 @@ async function rota(){
   $("#abas").classList.remove("aberto"); $("#menuBt").setAttribute("aria-expanded", "false");
   $$("#abas a").forEach(a => a.dataset.r.split(" ").includes(r) ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
   document.title = `${TITULOS[r]} · OrganiLab 3D`;
+  if (OFF.barrar(el, r)) return;
   try {
     const mod = await import(`./${ROTAS[r]}.js`); if (n !== pedido) return;
     el.innerHTML = ""; scrollTo(0, 0);
@@ -48,6 +50,7 @@ async function rota(){
 $("#menuBt").onclick = () => { const a = $("#abas").classList.toggle("aberto"); $("#menuBt").setAttribute("aria-expanded", String(a)); };
 window.QO_STATS = () => [["Nível", (n => `${n.n} (${n.nome})`)(nivel(xp(P).total))], ["XP", String(xp(P).total)], ["Unidades concluídas", String(Object.values(P.unidades).filter(u => resumoUnidade(u).feita).length)], ["Investigações concluídas", `${Object.values(P.investigacoes).filter(invFeita).length} de 5`], ["Temas do Mundo Real concluídos", `${Object.values(P.mundo).filter(temaFeito).length} de 13`], ["Desafios do construtor concluídos", `${P.desafios.filter(d => !d.startsWith("u-")).length} de 8`], ["Moléculas exploradas", `${P.vistas.length} de ${ctx.D ? ctx.D.moleculas.length : "—"}`]];
 zerar(P);
+OFF.iniciar($("#offAviso"));
 (async () => {
   try {
     const r = await fetch("dados/moleculas.json"); if (!r.ok) throw new Error("Os dados das moléculas não carregaram.");

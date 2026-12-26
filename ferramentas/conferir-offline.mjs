@@ -3,7 +3,7 @@
 //                            node ferramentas/conferir-offline.mjs vidrariasequipamentos
 // Segue, a partir das páginas .html da lista do sw.js, os <script src>, as folhas de estilo, o importmap,
 // os import ... from "..." e os import("...") com texto fixo, e aponta o que ficou fora da lista ou não existe.
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
@@ -51,6 +51,11 @@ function seguirJs(t, u, de) {
     if (alvo) pedir(alvo, de);
   }
 }
+
+// 3. todo arquivo .js da pasta js/ do jogo precisa estar na lista (o roteador abre alguns só pelo nome)
+const naLista = new Set([...guardados].map(u => new URL(u).pathname));
+const varrer = d => readdirSync(join(RAIZ, pasta, d), { withFileTypes: true }).flatMap(e => e.isDirectory() ? varrer(d + "/" + e.name) : e.name.endsWith(".js") ? [d + "/" + e.name] : []);
+for (const f of varrer("js")) if (!naLista.has(`/${pasta}/${f}`)) precisa.set(new URL(f, BASE).href, "pasta js/");
 
 // 3. resultado
 const faltam = [...precisa].filter(([u]) => !guardados.has(u) && !u.endsWith(".html"));

@@ -373,3 +373,6 @@ body.jogo .fn[data-c=""][aria-pressed=true]{background:#f6e05e;color:#2b2600}
 .ops.est .op{display:grid;grid-template-rows:120px auto}.ops.est svg{height:120px}.ops.est .op-l{position:absolute;left:8px;top:8px}
 .qo-calmo .surge{opacity:1;transform:none;transition:none}.qo-calmo .maq-f{transition:none}
 @media(max-width:640px){.maq-g{grid-template-columns:minmax(0,1fr)}.maq-r{grid-template-columns:repeat(auto-fit,minmax(110px,150px));justify-content:center}.maq-ano{font-size:1.9rem}.reac{grid-template-columns:minmax(0,1fr)}.reac-s i{transform:rotate(90deg);margin:10px 0}}
+/* aviso "Sem internet" (js/offline.js) */
+.off-aviso{max-width:1240px;margin:12px auto 0;width:calc(100% - 32px);box-sizing:border-box;padding:12px 16px;border-radius:14px;border:2px solid #e8a33d;background:#2b2410;color:#fff1cf;font-weight:600;line-height:1.45}
+.off-aviso[hidden],[data-instalar][hidden]{display:none}
