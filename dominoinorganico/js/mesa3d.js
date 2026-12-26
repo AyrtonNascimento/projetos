@@ -7,15 +7,15 @@
    · 📸 Foto e ⏺️ Gravar da mesa 2D (só administrador): a mesa é desenhada num canvas a partir dos dados da rodada.
      A barra é criada uma vez por partida e mudada de lugar a cada redesenho, para a gravação não parar.
    ========================================================= */
-import { FUNCOES } from "./dados.js?v=20261226j";
-import { layoutMesa } from "./lab.js?v=20261226j";
+import { FUNCOES } from "./dados.js?v=20261226k";
+import { layoutMesa } from "./lab.js?v=20261226k";
 import { barraCaptura } from "../../captura.js?v=5";
 
 const B = f => f.replace(/\d/g, d => "₀₁₂₃₄₅₆₇₈₉"[d]);
 const CHAVE = "domino_mesa_zoom";
 const COR = { acido: "#b71c1c", base: "#1d4ed8", sal: "#166534", oxido: "#c2410c" };
 let P3 = null, estado = null, cadeiaAtual = [], novaAtual = null;
-const carregar3D = () => P3 ? Promise.resolve(P3) : import("./palco3d.js?v=20261226j").then(m => (P3 = m));
+const carregar3D = () => P3 ? Promise.resolve(P3) : import("./palco3d.js?v=20261226k").then(m => (P3 = m));
 const temWebGL = () => { try { const c = document.createElement("canvas"); return !!(window.WebGLRenderingContext && (c.getContext("webgl2") || c.getContext("webgl"))); } catch (e) { return false; } };
 let em3D = false;
 let capBarra = null, capDados = null;

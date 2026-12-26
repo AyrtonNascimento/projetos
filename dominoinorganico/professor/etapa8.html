@@ -114,14 +114,14 @@ document.body.innerHTML = falhas.length
 
 <div class="pf-passo">
   <h4><span>2</span>O carimbo de versão</h4>
-  <p>Cada arquivo do Dominó importa os outros com um carimbo, como <code>motor.js?v=20261226j</code>. Trocar o carimbo obriga o celular a baixar a versão nova, em vez de usar uma cópia guardada. O teste confere se todos têm o <b>mesmo</b> carimbo.</p>
+  <p>Cada arquivo do Dominó importa os outros com um carimbo, como <code>motor.js?v=20261226k</code>. Trocar o carimbo obriga o celular a baixar a versão nova, em vez de usar uma cópia guardada. O teste confere se todos têm o <b>mesmo</b> carimbo.</p>
   <div class="pf-play"><pre class="pf-cod">document.body.style.cssText = "margin:0;padding:6px 8px;font:600 12px/1.4 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
 // --- a página: o teste do carimbo de versão (?v=) ---
 // cada arquivo importa os outros com ?v=…; se um ficar com o carimbo velho, o celular usa uma cópia antiga
 const ARQUIVOS = {
-  "index.html": '&lt;link href="css/domino.css?v=20261226j"&gt; &lt;script src="js/app.js?v=20261226j"&gt;',
-  "js/app.js":  'import * as M from "./motor.js?v=20261226j"; import * as T2 from "./telas2.js?v=20261226j";',
-  "js/telas2.js": 'import { gerarBanco } from "./quiz.js?v=20261226j";',
+  "index.html": '&lt;link href="css/domino.css?v=20261226k"&gt; &lt;script src="js/app.js?v=20261226k"&gt;',
+  "js/app.js":  'import * as M from "./motor.js?v=20261226k"; import * as T2 from "./telas2.js?v=20261226k";',
+  "js/telas2.js": 'import { gerarBanco } from "./quiz.js?v=20261226k";',
   "js/quiz.js": 'import { PECAS } from "./dados.js?v=20261226i";'      // ← esquecido na troca
 };
 const achados = [];
@@ -190,9 +190,8 @@ document.body.innerHTML = `&lt;b&gt;Curso com ${ESCOLHIDAS.length} etapas&lt;/b&
 </tbody></table>
 
 <h3 id="e8-falta">5. O que ainda falta, e os tropeços mais comuns</h3>
-<p>Ser honesto sobre o que falta faz parte de publicar. Hoje, o Dominó <b>ainda não tem</b>:</p>
+<p>Ser honesto sobre o que falta faz parte de publicar. Desde 26/12/2026 o Dominó funciona <b>sem internet</b>: na primeira visita, o <code>sw.js</code> guarda as telas no aparelho, e o jogo pode ser instalado como aplicativo (PWA). Partidas online, salas, turmas e validação continuam precisando de internet. Hoje, o Dominó <b>ainda não tem</b>:</p>
 <ul>
-  <li>um modo instalável que funcione <b>sem internet</b> (PWA): o progresso fica no aparelho, mas o jogo precisa ser carregado;</li>
   <li>o <b>QuimiGuia</b> (assistente), que depende da chave de IA no servidor;</li>
   <li>vídeos em <b>Libras</b> gravados e validados e uma versão completa em linguagem simples;</li>
   <li>o teste com pessoas que usam <b>leitor de tela</b> e o teste da RA e da RV em celulares reais;</li>
@@ -261,7 +260,7 @@ document.body.innerHTML = `&lt;b&gt;Curso com ${ESCOLHIDAS.length} etapas&lt;/b&
   <dt>GDD</dt><dd>O documento de projeto do jogo, com a ficha e o histórico de versões.</dd>
   <dt>segredos.php</dt><dd>O arquivo das senhas do servidor; fica fora do GitHub.</dd>
   <dt>Diagnóstico</dt><dd>A página do administrador que testa as APIs de todos os projetos no ar.</dd>
-  <dt>PWA</dt><dd>Um site que pode ser instalado e funcionar sem internet; o Dominó ainda não é um.</dd>
+  <dt>PWA</dt><dd>Um site que pode ser instalado e funcionar sem internet; o Dominó é um desde 26/12/2026 (arquivos <code>sw.js</code> e <code>manifest.webmanifest</code>).</dd>
   <dt>Aula aplicada</dt><dd>A aula real com uma turma, planejada no curso, com relato para discutir.</dd>
 </dl>
 <p style="color:var(--pf-mut);font-weight:700;margin-top:14px">🎉 Fim do caderno. Com as 8 etapas, você viu o Dominó Inorgânico inteiro: das 28 peças à publicação. Bom trabalho com as suas turmas!</p>

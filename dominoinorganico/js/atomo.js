@@ -5,7 +5,7 @@
    mas as camadas e o número de elétrons em cada uma são os da distribuição eletrônica real.
    Com “reduzir movimento”, tudo fica parado. O 3D usa o palco do Dominó (RA, RV, foto e gravação).
    ========================================================= */
-import { distribuicao, CAMADAS, POR_SIMBOLO, CATEGORIAS } from "./tabela.js?v=20261226j";
+import { distribuicao, CAMADAS, POR_SIMBOLO, CATEGORIAS } from "./tabela.js?v=20261226k";
 import { barraCaptura } from "../../captura.js?v=5";
 
 const escH = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -99,7 +99,7 @@ export function construtorAtomo(P3, e) {
 
 /* ---------- painel completo do elemento: 2D animado ou 3D, distribuição e camadas ---------- */
 let P3 = null, palcoAtomo = null;
-const carregar3D = () => P3 ? Promise.resolve(P3) : import("./palco3d.js?v=20261226j").then(m => (P3 = m));
+const carregar3D = () => P3 ? Promise.resolve(P3) : import("./palco3d.js?v=20261226k").then(m => (P3 = m));
 const temWebGL = () => { try { const c = document.createElement("canvas"); return !!(window.WebGLRenderingContext && (c.getContext("webgl2") || c.getContext("webgl"))); } catch (e) { return false; } };
 export function pararAtomo() { if (painelAtomo.cap2) { painelAtomo.cap2.remover(); painelAtomo.cap2 = null; } if (palcoAtomo) { palcoAtomo.destruir(); palcoAtomo = null; } }
 

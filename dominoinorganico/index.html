@@ -7,7 +7,9 @@
 <meta name="description" content="Dominó Inorgânico Digital: encaixe nomes de funções inorgânicas (ácido, base, sal, óxido) às fórmulas certas. Baseado no Capítulo 04 de Nascimento e Viana.">
 <meta name="theme-color" content="#0a2a4f">
 <link rel="icon" href="geptec-circulo.png">
-<link rel="stylesheet" href="css/domino.css?v=20261226j">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icone-192.png">
+<link rel="stylesheet" href="css/domino.css?v=20261226k">
 <script type="importmap">{ "imports": { "three": "./lib/three/three.module.min.js" } }</script>
 </head>
 <body>
@@ -47,6 +49,7 @@
   </nav>
 </header>
 
+<p class="aviso off-aviso" id="offAviso" role="status" hidden></p>
 <main id="conteudo" tabindex="-1"><p class="carregando">Embaralhando as peças…</p></main>
 <div id="anuncio" class="sr" aria-live="polite"></div>
 
@@ -92,6 +95,6 @@ GEPTEC.init({
   stats: () => window.DOMINO_STATS ? window.DOMINO_STATS() : []
 });
 </script>
-<script type="module" src="js/app.js?v=20261226j"></script>
+<script type="module" src="js/app.js?v=20261226k"></script>
 </body>
 </html>

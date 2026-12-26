@@ -468,5 +468,20 @@ ok(["acessos.html", "contato.html"].every(f => /projeto-paginas\.js\?v=10/.test(
 ok(/linhas: \[\[1, "Tecnologias Educacionais e Jogos"\], \[4, /.test(html), "faixa mostra as Linhas 1 e 4");
 ok(/10\.31692\/978-85-85074-05-0\.51-59/.test(html), "rodapé com o DOI do capítulo");
 
+/* ---------- 10. funcionar sem internet (PWA) ---------- */
+{
+  const sw = ler("sw.js"), mods = [...sw.match(/const MODULOS = \[([^\]]+)\]/)[1].matchAll(/"(\w+)"/g)].map(m => m[1]);
+  const locais = readdirSync(join(RAIZ, "js")).filter(f => f.endsWith(".js")).map(f => f.replace(/\.js$/, ""));
+  igual(locais.filter(m => !mods.includes(m)), [], "todo módulo de js/ está na lista do sw.js");
+  const arqs = [...sw.match(/const ARQUIVOS = \[([\s\S]*?)\];/)[1].matchAll(/["`]([^"`]+)["`]/g)].map(m => m[1].replace(/\?.*$/, "")).filter(a => a && a !== "./" && !a.includes("${") && a.includes("."));
+  arqs.push(...[...sw.match(/\.\.\.\[([^\]]+)\]\.map\(m => `([^$]+)\$\{m\}\.js/)].slice(1).reduce((l, g, i, v) => i ? l : [...g.matchAll(/"(\w+)"/g)].map(m => v[1] + m[1] + ".js"), []));
+  const faltam = arqs.filter(a => { try { readFileSync(join(RAIZ, a)); return false; } catch { return true; } });
+  igual(faltam, [], "todo arquivo guardado pelo sw.js existe");
+  const man = JSON.parse(ler("manifest.webmanifest"));
+  ok(man.icons.length >= 2 && man.icons.every(i => { try { readFileSync(join(RAIZ, i.src)); return true; } catch { return false; } }), "ícones do manifesto existem");
+  ok(new RegExp("sw\\.js\\?v=" + V).test(ler("js/offline.js")), "o sw.js é registrado com o mesmo ?v=");
+  ok(/rel="manifest"/.test(html) && /id="offAviso"/.test(html), "a página liga o manifesto e o aviso sem internet");
+}
+
 console.log(falhas.length ? `❌ ${falhas.length} de ${n} testes falharam:\n - ` + falhas.join("\n - ") : `✅ ${n} testes passaram (${rodadas} rodadas simuladas: ${JSON.stringify(tipos)}).`);
 process.exit(falhas.length ? 1 : 0);

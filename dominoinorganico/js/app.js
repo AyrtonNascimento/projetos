@@ -3,18 +3,19 @@
    Rotas: #/inicio #/aprender[/módulo] #/regras #/jogar #/biblioteca[/fórmula] #/tabela[/símbolo] #/quiz #/desafios[/tipo] #/questoes #/desempenho #/sobre
    As telas da 2.0 (aprender, tabela, quiz, desafios) ficam em telas2.js.
    ========================================================= */
-import { FUNCOES, ORDEM_FUNCOES, ELEMENTOS, COMPOSTOS, PECAS, AUDITORIA, QUESTOES_CAPITULO, XP, CREDITOS, BIBLIO } from "./dados.js?v=20261226j";
-import * as M from "./motor.js?v=20261226j";
-import * as T2 from "./telas2.js?v=20261226j";
-import * as O from "./online.js?v=20261226j";
-import * as PN from "./painel.js?v=20261226j";
-import * as MI from "./gamificacao.js?v=20261226j";
-import * as G from "./graficos.js?v=20261226j";
-import { NIVEIS } from "./quiz.js?v=20261226j";
-import * as MOLS from "./moleculas.js?v=20261226j";
-import * as MESA from "./mesa3d.js?v=20261226j";
-import * as T3 from "./telas3.js?v=20261226j";
-import * as T4 from "./telas4.js?v=20261226j";
+import { FUNCOES, ORDEM_FUNCOES, ELEMENTOS, COMPOSTOS, PECAS, AUDITORIA, QUESTOES_CAPITULO, XP, CREDITOS, BIBLIO } from "./dados.js?v=20261226k";
+import * as M from "./motor.js?v=20261226k";
+import * as T2 from "./telas2.js?v=20261226k";
+import * as O from "./online.js?v=20261226k";
+import * as PN from "./painel.js?v=20261226k";
+import * as MI from "./gamificacao.js?v=20261226k";
+import * as G from "./graficos.js?v=20261226k";
+import { NIVEIS } from "./quiz.js?v=20261226k";
+import * as MOLS from "./moleculas.js?v=20261226k";
+import * as MESA from "./mesa3d.js?v=20261226k";
+import * as T3 from "./telas3.js?v=20261226k";
+import * as T4 from "./telas4.js?v=20261226k";
+import * as OFF from "./offline.js?v=20261226k";
 
 const V = "6.0.0";
 const $ = (s, el = document) => el.querySelector(s);
@@ -81,11 +82,12 @@ function desenhar() {
   document.querySelectorAll("#abas a").forEach(a => { if (a.dataset.r === r) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
   $("#abas").classList.remove("aberto"); $("#menuBt").setAttribute("aria-expanded", "false");
   pararBots(); O.parar(); T2.pararMol(); MESA.sairMesa(); T3.parar();
-  ROTAS[r](partesRota());
+  if (!OFF.barrar(main, r)) ROTAS[r](partesRota());   // sem internet, as telas do servidor explicam em vez de falhar
   main.focus({ preventScroll: true });
   window.scrollTo(0, 0);
 }
 addEventListener("hashchange", desenhar);
+OFF.iniciar($("#offAviso"));   // guarda o jogo no aparelho (sw.js) e avisa quando a conexão cai
 $("#menuBt").addEventListener("click", () => { const a = $("#abas").classList.toggle("aberto"); $("#menuBt").setAttribute("aria-expanded", String(a)); });
 $("#temaBt").addEventListener("click", () => {
   const r = document.documentElement, escuro = !r.classList.contains("escuro");
@@ -105,10 +107,12 @@ function telaInicio() {
     ${pecaHTML(ex[2], { lados: [{ tipo: "formula", valor: "Pb(OH)4" }, { tipo: "funcao", valor: "sal" }], classe: "fixa", attrs: "tabindex='-1'" })}
   </div><p class="mesa-vazia" style="padding:.2rem">"Ácido" encaixa no HNO₃ (um ácido); "Base" encaixa no Pb(OH)₄ (uma base).</p></div>
   <div class="linha" style="margin:1rem 0"><a class="bt pri" href="#/jogar">🎲 Jogar agora</a><a class="bt" href="#/online">🌐 Jogar online</a><a class="bt" href="#/aovivo">👩‍🏫 Sala ao vivo</a><a class="bt" href="#/aprender">📚 Aprender antes de jogar</a><a class="bt" href="#/regras">📜 Como jogar</a><a class="bt" href="#/quiz">❓ Quiz</a><a class="bt" href="#/desafios">🧩 Desafios</a><a class="bt" href="#/tabela">🔬 Tabela periódica</a></div>
+  <p data-instalar></p>
   <h2 class="sr">As quatro funções inorgânicas</h2><div class="grade">
     ${ORDEM_FUNCOES.map(f => `<div class="cartao"><h3>${selo(f)}</h3><p>${{ acido: "Liberam H⁺ em água. Ex.: HCl, H₂SO₄.", base: "Liberam OH⁻ em água. Ex.: NaOH, KOH.", sal: "Cátion de base com ânion de ácido. Ex.: NaCl, CaCO₃.", oxido: "Binários com oxigênio. Ex.: CO₂, CaO." }[f]}</p></div>`).join("")}
   </div>
   <p class="aviso">Versão ${V}: o jogo completo com as 28 peças e as regras do capítulo, módulos para aprender, tabela periódica, quiz em cinco níveis, desafios químicos, partidas online, sala de aula ao vivo com campeonato e turmas, missões, ranking opcional, certificados, painel do professor, modelos de partida, moléculas em 3D, RA e RV no Aprender e, na versão 5.0, a mesa em 3D com tela cheia, o Laboratório 3D (com as vidrarias do LABQUIM), o átomo em camadas na tabela periódica e os cartões com QR Code e RA e, na versão 6.0, a validação no GEPTEC Valida, a auditoria de acessibilidade e o relatório científico.</p>`;
+  OFF.preencher(main.querySelector("[data-instalar]"));   // botão Instalar e o selo "funciona sem internet"
 }
 
 /* ================= APRENDER: os módulos ficam em telas2.js; aqui, o treino rápido "qual é a função?" ================= */

@@ -328,3 +328,6 @@ section.mesa > .cap-barra{ justify-content:flex-end; margin:0 0 .5rem }
   table.tab caption{ display:block } table.tab td:first-child:not([data-rot]){ font-weight:700 }
   .relatorio{ padding:.8rem .7rem }
 }
+/* sem internet (offline.js): o aviso fica logo acima do conteúdo */
+.off-aviso{ margin:.6rem auto 0; max-width:1180px; }
+.off-aviso[hidden]{ display:none }
