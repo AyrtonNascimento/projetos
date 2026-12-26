@@ -1,0 +1,247 @@
+<!-- Farm Atômico · Caderno do Professor · Etapa 6. Aberto pela aba "🎓 Professor" do editar.html (professor-aba.js). -->
+<h2>🏟️ Etapa 6 · A Arena ao vivo</h2>
+<p style="font-weight:700;color:var(--pf-mut)">Na Arena de Química, o professor abre uma sala e a turma entra com um código de 6 letras ou números, ou pelo QR Code. Todos respondem a mesma questão ao mesmo tempo, sozinhos, em equipes ou no modo Cooperativo. Nesta etapa você vê como o servidor conta os pontos, como ele respeita quem precisa de mais tempo e por que o gabarito só chega ao celular do estudante na hora certa.</p>
+<nav class="pf-sum" aria-label="Partes desta etapa"></nav>
+
+<h3 id="e6-abertura">1. Para começar</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>🎯 Ao final você vai saber</b><ul>
+    <li>criar uma sala e escolher o <b>modo</b>, o <b>tempo</b> e <b>quando o gabarito aparece</b>;</li>
+    <li>como o servidor dá os <b>pontos</b>, com bônus de velocidade e tempo extra;</li>
+    <li>como o placar das <b>equipes</b> é calculado nos dois modos;</li>
+    <li>como o ranking protege quem <b>não quer o nome</b> na tela.</li></ul></div>
+  <div class="pf-box"><b>⏱️ Tempo</b><p>Uns <b>45 minutos</b> para estudar sozinho.</p><p>Na formação, use o roteiro de <b>2 horas</b> do item 8.</p></div>
+  <div class="pf-box"><b>🧰 Você vai precisar</b><ul>
+    <li>só do navegador: os exemplos rodam aqui mesmo;</li>
+    <li>a <a href="index.html#/arena" target="_blank" rel="noopener">Arena</a> aberta com o perfil de professor, para criar uma sala de teste;</li>
+    <li>para a oficina: um projetor e um celular por cursista ou por dupla.</li></ul></div>
+</div>
+
+<h3 id="e6-ideia">2. A ideia central: o servidor é o juiz</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>⚖️ Quem decide é o servidor</b><p>O celular do estudante só envia a letra escolhida. Quem diz se acertou, quantos pontos valeu e se o tempo já tinha acabado é o servidor. Por isso, mexer na página não dá pontos a ninguém.</p></div>
+  <div class="pf-box"><b>🔒 Gabarito guardado</b><p>Durante a questão, o celular do estudante recebe só o enunciado e as alternativas. A resposta certa e a explicação chegam no momento que o professor escolheu: logo após responder, depois que todos respondem ou só no final.</p></div>
+  <div class="pf-box"><b>📡 Todos no mesmo passo</b><p>Cada tela pergunta ao servidor, a cada 1,5 segundo, se algo mudou; o servidor só manda os dados quando a sala muda de fato. A tela do professor fecha a questão sozinha quando todos respondem ou quando acaba o tempo, contando o tempo extra de quem tem.</p></div>
+</div>
+<figure class="pf-fig">
+  <svg viewBox="0 0 760 250" role="img" aria-label="O ciclo de uma questão na Arena: o professor inicia; a questão fica aberta e os estudantes respondem; o professor revela, ou a tela dele revela sozinha; aparecem a correção e o placar; o professor passa para a próxima. No fim, os resultados são gravados uma vez, viram Aura, e cada estudante faz a autoavaliação.">
+    <text x="20" y="24" font-size="14" font-weight="900" fill="#14213D">O ciclo de uma questão</text>
+    <g font-size="11" font-weight="800">
+      <rect x="20" y="95" width="110" height="56" rx="10" fill="#e8f4ff" stroke="#0984e3" stroke-width="2"/><text x="75" y="118" text-anchor="middle" fill="#14213D">🚪 Sala aberta</text><text x="75" y="136" text-anchor="middle" fill="#3d4a55" font-weight="700">turma entra</text>
+      <rect x="170" y="95" width="130" height="56" rx="10" fill="#fff6dd" stroke="#e0a800" stroke-width="2"/><text x="235" y="118" text-anchor="middle" fill="#14213D">❓ Questão aberta</text><text x="235" y="136" text-anchor="middle" fill="#3d4a55" font-weight="700">🔒 sem gabarito</text>
+      <rect x="340" y="95" width="130" height="56" rx="10" fill="#eafaf3" stroke="#00b894" stroke-width="2"/><text x="405" y="118" text-anchor="middle" fill="#14213D">✅ Revelada</text><text x="405" y="136" text-anchor="middle" fill="#3d4a55" font-weight="700">correção e placar</text>
+      <rect x="510" y="95" width="110" height="56" rx="10" fill="#f1edff" stroke="#6c5ce7" stroke-width="2"/><text x="565" y="118" text-anchor="middle" fill="#14213D">🏁 Fim</text><text x="565" y="136" text-anchor="middle" fill="#3d4a55" font-weight="700">grava 1 vez</text>
+      <g stroke="#14213D" stroke-width="2" fill="none"><path d="M130 123 L166 123"/><path d="M300 123 L336 123"/><path d="M470 123 L506 123"/></g>
+      <g fill="#14213D"><path d="M166 118 L172 123 L166 128Z"/><path d="M336 118 L342 123 L336 128Z"/><path d="M506 118 L512 123 L506 128Z"/></g>
+      <text x="148" y="113" text-anchor="middle" fill="#3d4a55" font-weight="700">iniciar</text><text x="318" y="113" text-anchor="middle" fill="#3d4a55" font-weight="700">revelar</text>
+      <g class="sobe">
+        <path d="M405 151 Q320 205 235 151" stroke="#c0392b" stroke-width="2" fill="none" stroke-dasharray="5 4"/><path d="M240 158 L235 151 L244 152" fill="#c0392b"/>
+        <text x="320" y="210" text-anchor="middle" fill="#c0392b">próxima questão</text>
+        <text x="640" y="113" fill="#14213D">⚡ vira Aura</text><text x="640" y="131" fill="#14213D">📝 autoavaliação</text><text x="640" y="149" fill="#14213D">📊 painel</text>
+        <text x="235" y="80" text-anchor="middle" fill="#3d4a55" font-weight="700">⏸ pausar não conta o tempo</text>
+      </g>
+    </g>
+  </svg>
+  <figcaption>Figura 1. Cada questão passa por "aberta" e "revelada". No fim, o servidor grava a participação de cada estudante uma única vez: os pontos viram Aura, e as respostas entram no histórico e no painel do professor.</figcaption>
+</figure>
+<div class="pf-fala">Diga à turma: "O ranking é opcional e o nome também: quem não quiser aparece como Participante 3". A competição fica leve, e ninguém é exposto sem querer.</div>
+
+<h3 id="e6-mao">3. Mão na massa</h3>
+<p>Em cada passo: <b>leia</b> o código, toque em <b>▶ Rodar</b>, <b>mude algo</b> e rode de novo. O código é o de <code>api/farm-sala.php</code>, o servidor das salas.</p>
+
+<div class="pf-passo">
+  <h4><span>1</span>Os pontos de cada resposta</h4>
+  <p>Na sala do exemplo, a questão vale 100 pontos e tem 30 segundos, com bônus de velocidade. Cinco estudantes respondem. Bia tem ⏳ mais tempo (×1,5), e Davi joga sem cronômetro; essas adaptações vêm da conta do estudante ou da turma.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: os pontos de cada resposta na Arena, com tempo extra ---
+document.body.style.cssText = "margin:0;padding:6px 8px;font:600 12px/1.35 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+const SALA = { tempo_q: 30, pontos_base: 100, bonus_vel: true };   // como o professor criou a sala
+const RESPOSTAS = [
+  { quem: "Ana",  fator: 1,    segundos: 6,  certa: true },
+  { quem: "Bia",  fator: 1.5,  segundos: 40, certa: true },   // ⏳ mais tempo (×1,5)
+  { quem: "Caio", fator: 1,    segundos: 34, certa: true },
+  { quem: "Davi", fator: null, segundos: 70, certa: true },   // sem cronômetro
+  { quem: "Edu",  fator: 1,    segundos: 12, certa: false }
+];
+
+// === de api/farm-sala.php, ação "responder" ===
+function responder(r) {
+  const tempo = r.segundos * 1000, f = r.fator;
+  if (SALA.tempo_q &gt; 0 &amp;&amp; f !== null &amp;&amp; tempo &gt; (SALA.tempo_q * f + 3) * 1000) return { erro: "O tempo desta questão acabou." };
+  const lim = SALA.tempo_q &gt; 0 ? SALA.tempo_q * (f ?? 1) * 1000 : 0;
+  const bonus = (r.certa &amp;&amp; SALA.bonus_vel &amp;&amp; lim &gt; 0) ? Math.round(SALA.pontos_base * 0.5 * Math.max(0, 1 - tempo / lim)) : 0;
+  return { pontos: r.certa ? SALA.pontos_base + bonus : 0, bonus };
+}
+document.body.innerHTML = `&lt;b&gt;Questão de ${SALA.tempo_q} s · ${SALA.pontos_base} pontos${SALA.bonus_vel ? " + bônus de velocidade" : ""}&lt;/b&gt;&lt;br&gt;` +
+  RESPOSTAS.map(r =&gt; { const x = responder(r);
+    const lim = r.fator === null ? "sem limite" : "limite " + (SALA.tempo_q * r.fator) + " s";
+    return `${r.quem} (${lim}) respondeu em ${r.segundos} s: ` + (x.erro ? `🚫 ${x.erro}` : `${r.certa ? "✅" : "❌"} &lt;b&gt;${x.pontos}&lt;/b&gt; pontos${x.bonus ? ` (bônus ${x.bonus})` : ""}`);
+  }).join("&lt;br&gt;");
+</pre></div>
+  <p><b>👀 O que observar:</b> Ana acertou em 6 s e leva <b>140</b>: 100 + 40 de bônus. Bia acertou em 40 s, dentro do limite dela, de 45 s. Caio respondeu em 34 s: o limite era 30 s, mais 3 s de folga para a internet, e a resposta foi recusada. Davi não tem limite e leva os 100, sem bônus. O bônus vai até a metade dos pontos e diminui até zero no fim do tempo de cada um.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Desligue o bônus (<code>bonus_vel: false</code>). Quem ganha mais agora?</li>
+      <li>Bia respondeu em 40 s e Ana em 6 s. Por que o bônus de Bia é calculado sobre 45 s?</li>
+      <li>Por que existe a folga de 3 segundos?</li>
+      <li>Ponha <code>tempo_q: 0</code>. O que muda?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Todos que acertaram empatam com 100. (2) Porque o tempo dela é maior: o bônus é medido dentro do tempo de cada um, e quem tem mais tempo não perde por isso. (3) Para a resposta que saiu no último segundo não ser recusada só pela demora da internet. (4) A sala fica sem cronômetro: ninguém é recusado e não há bônus.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>2</span>Quando o gabarito chega ao celular</h4>
+  <p>Ao criar a sala, o professor escolhe quando a correção aparece: <b>logo após cada resposta</b>, <b>depois que todos respondem</b> (é o padrão) ou <b>só no final</b>. O exemplo mostra o que cada tela recebe do servidor. Troque o gabarito e o estado.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: o que cada tela recebe do servidor durante uma questão ---
+document.body.style.cssText = "margin:0;padding:6px 8px;font:600 12px/1.35 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+const GABARITO = "apos_todos";   // "imediato", "apos_todos" ou "final"
+const ESTADO = "pergunta";       // "pergunta" (questão aberta) ou "revelada" (professor fechou)
+
+const ITEM = { enunciado: "Quem propôs o núcleo?", alternativas: ["Dalton", "Thomson", "Rutherford"], correta: 2, explicacao: "Em 1911, pela lâmina de ouro." };
+// === de api/farm-sala.php, ação "estado": o item que cada um recebe ===
+function recebe(quem, respondeu) {
+  const pub = { enunciado: ITEM.enunciado, alternativas: ITEM.alternativas };        // saPublico(): sem gabarito
+  const revela = ESTADO === "revelada" &amp;&amp; GABARITO !== "final";
+  const imediato = GABARITO === "imediato" &amp;&amp; respondeu;
+  if (quem === "professor" || revela || imediato) { pub.correta = ITEM.correta; pub.explicacao = ITEM.explicacao; }
+  return pub;
+}
+const linha = (rot, quem, resp) =&gt; { const p = recebe(quem, resp);
+  return `${rot}: ${"correta" in p ? `🔓 recebe o gabarito (${p.alternativas[p.correta]})` : "🔒 só o enunciado e as alternativas"}`; };
+document.body.innerHTML = `&lt;b&gt;Gabarito "${GABARITO}" · questão ${ESTADO}&lt;/b&gt;&lt;br&gt;` +
+  linha("👩‍🏫 Professor", "professor", false) + "&lt;br&gt;" +
+  linha("🙋 Estudante que já respondeu", "aluno", true) + "&lt;br&gt;" +
+  linha("🤔 Estudante que ainda não respondeu", "aluno", false) +
+  `&lt;br&gt;🔎 Com "final", o gabarito só aparece na tela de resultados, no fim.`;
+</pre></div>
+  <p><b>👀 O que observar:</b> com a questão aberta, só o professor recebe a resposta certa. Ponha <code>ESTADO = "revelada"</code>: todos recebem. Com <code>"imediato"</code>, quem já respondeu recebe na hora, e quem ainda não respondeu, não. Com <code>"final"</code>, ninguém recebe durante a atividade, nem depois de revelar. Como o gabarito não está no celular, não adianta procurar na página.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Qual modo usar numa revisão em que a turma discute cada questão?</li>
+      <li>E numa atividade que vale nota?</li>
+      <li>No "imediato", um estudante que já respondeu pode soprar a resposta. O que fazer?</li>
+      <li>Por que o professor sempre recebe o gabarito?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) "Depois que todos respondem": a turma vê junto a correção e a distribuição das respostas. (2) "Só no final": ninguém descobre a resposta no meio. (3) Usar o "imediato" em estudo individual, ou com tempo curto; ou usar o padrão. (4) Para conduzir a discussão; a tela do professor também mostra quantos marcaram cada letra.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>3</span>O placar das equipes</h4>
+  <p>Há dois modos com equipes. Em <b>Equipes</b>, cada membro responde, e a equipe ganha a <b>média</b> dos pontos dos membros. No <b>Cooperativo</b>, a equipe conversa e <b>uma pessoa envia</b> a resposta, que vale para todos. Mude o modo e os pontos.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: o placar das equipes numa questão ---
+document.body.style.cssText = "margin:0;padding:6px 8px;font:600 12px/1.35 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+const MODO = "equipes";   // "equipes" (média dos membros) ou "cooperativo" (uma resposta por equipe)
+const EQUIPES = [
+  { nome: "Prótons",  membros: 4, pontos: [150, 120, 0, 0] },   // equipes: pontos de cada membro (0 = errou ou não respondeu)
+  { nome: "Nêutrons", membros: 2, pontos: [130, 110] },
+  { nome: "Elétrons", membros: 3, pontos: [100, 100, 100] }
+];
+const COOP = { Prótons: 140, Nêutrons: 0, Elétrons: 120 };   // cooperativo: a única resposta enviada pela equipe
+
+// === de api/farm-sala.php, ação "revelar" ===
+const ganho = e =&gt; {
+  if (MODO === "cooperativo") return COOP[e.nome];
+  const soma = e.pontos.reduce((a, b) =&gt; a + b, 0);
+  return e.membros ? Math.round(soma / e.membros) : 0;             // quem não responde conta zero
+};
+document.body.innerHTML = `&lt;b&gt;Modo: ${MODO === "cooperativo" ? "cooperativo (uma resposta por equipe)" : "equipes (média dos membros)"}&lt;/b&gt;&lt;br&gt;` +
+  EQUIPES.map(e =&gt; ({ e, g: ganho(e) })).sort((a, b) =&gt; b.g - a.g)
+    .map(({ e, g }, i) =&gt; `${["🥇", "🥈", "🥉"][i]} ${e.nome} (${e.membros} membros): &lt;b&gt;+${g}&lt;/b&gt;` +
+      (MODO === "equipes" ? ` &lt;span style="color:#5b6770"&gt;= (${e.pontos.join(" + ")}) ÷ ${e.membros}&lt;/span&gt;` : "")).join("&lt;br&gt;") +
+  `&lt;br&gt;🔎 Na média, equipe grande não leva vantagem só por ter mais gente.`;
+</pre></div>
+  <p><b>👀 O que observar:</b> os Prótons têm 4 membros, mas dois não acertaram: a média cai para 68, e os Nêutrons, com 2 membros, ganham. Quem não responde conta como zero, para a equipe ajudar todo mundo a participar. No <code>"cooperativo"</code>, vale a resposta única de cada equipe, e uma segunda resposta da mesma equipe é recusada.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Por que usar a média, e não a soma?</li>
+      <li>No Cooperativo, quem envia a resposta?</li>
+      <li>Um membro sai da sala no meio. O que acontece com a equipe?</li>
+      <li>Como montar equipes equilibradas?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Com a soma, a equipe maior ganharia só por ter mais gente. (2) Qualquer membro; a primeira resposta enviada vale para toda a equipe. (3) Em Equipes, ele deixa de contar na média. No Cooperativo, a resposta que ele enviou continua valendo para a equipe. (4) O botão de distribuir equipes, antes de começar, sorteia os estudantes entre elas; o professor também pode montar à mão.</p>
+  </details>
+</div>
+<div class="pf-ideia"><b>💡 Sair é sempre possível.</b> Todo estudante tem o botão 🚪 Sair durante a atividade. Quem sai no meio deixa de contar na sala, mas o que já respondeu vai para o histórico no fim; enquanto a atividade não termina, dá para voltar com o mesmo código, na mesma equipe.</div>
+
+<h3 id="e6-plataforma">4. Onde isso está no Farm Atômico</h3>
+<table class="pf-tab"><thead><tr><th>No código</th><th>Papel (comparação)</th><th>O que você viu aqui que está lá</th></tr></thead><tbody>
+  <tr><td><code>api/farm-sala.php</code>, ação <code>criar</code></td><td>A ficha da partida</td><td>Nome, modo, de 2 a 12 equipes, de 1 a 40 questões, tempo de 10 a 180 s (ou sem), pontos, bônus, gabarito, ranking e o limite de participantes.</td></tr>
+  <tr><td>Ações <code>responder</code> e <code>revelar</code></td><td>O juiz e o placar</td><td>Os pontos, o tempo extra e a folga (Passo 1); a média das equipes e o Cooperativo (Passo 3).</td></tr>
+  <tr><td>Ação <code>estado</code></td><td>O telão</td><td>O que cada tela recebe (Passo 2), o ranking e os nomes protegidos.</td></tr>
+  <tr><td>Ações <code>iniciar</code>, <code>pausar</code>, <code>retomar</code>, <code>proxima</code>, <code>encerrar</code></td><td>O controle do professor</td><td>O ciclo da questão; o tempo pausado não conta.</td></tr>
+  <tr><td><code>js/arena.js</code></td><td>As telas</td><td>A entrada com código e QR Code, a tela do professor, a do estudante, o botão Sair e a autoavaliação no fim.</td></tr>
+</tbody></table>
+<p>Para comparar com o seu: <a href="index.html#/arena" target="_blank" rel="noopener">Arena de Química ↗</a> · <a href="index.html#/arena?modo=cooperativo" target="_blank" rel="noopener">Desafio Cooperativo ↗</a></p>
+
+<h3 id="e6-erros">5. Deu errado? Os tropeços mais comuns</h3>
+<table class="pf-tab"><thead><tr><th>O que aparece</th><th>Causa provável</th><th>Como resolver</th></tr></thead><tbody>
+  <tr><td>"Espere pelo menos um estudante entrar"</td><td>O professor tocou em iniciar com a sala vazia.</td><td>Mostre o código ou o QR Code e espere alguém entrar.</td></tr>
+  <tr><td>"O tempo desta questão acabou"</td><td>A resposta chegou depois do limite, mesmo com a folga de 3 s.</td><td>Para quem precisa, ligue ⏳ mais tempo na turma; ou aumente o tempo da sala.</td></tr>
+  <tr><td>"Sua equipe já enviou a resposta desta questão"</td><td>Modo Cooperativo: um colega já respondeu.</td><td>É assim mesmo: a resposta é da equipe.</td></tr>
+  <tr><td>A questão não fecha sozinha</td><td>A caixa "fechar sozinho" está desmarcada, alguém está sem cronômetro, ou ainda falta gente responder.</td><td>Toque em revelar quando a turma estiver pronta.</td></tr>
+  <tr><td>"Você é o host desta sala"</td><td>O professor tentou entrar como estudante na própria sala.</td><td>Conduza pela tela do professor; para testar, use outra conta.</td></tr>
+  <tr><td>O nome do estudante não aparece no ranking</td><td>O ranking está desligado, ou ele escolheu não mostrar o nome.</td><td>É de propósito: ele aparece como "Participante".</td></tr>
+</tbody></table>
+
+<h3 id="e6-teste">6. Teste rápido</h3>
+<div class="pf-quiz"><p class="pf-q">1. Quem decide se a resposta está certa e quantos pontos valeu?</p>
+  <ol class="pf-ops"><li>O celular do estudante.</li><li data-certa>O servidor.</li><li>A tela do professor.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>O celular só envia a letra; o servidor confere, conta o tempo e dá os pontos.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">2. Com o gabarito "só no final", quando o estudante vê a resposta certa?</p>
+  <ol class="pf-ops"><li>Logo depois de responder.</li><li>Quando o professor revela a questão.</li><li data-certa>Na tela de resultados, no fim da atividade.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>É o modo indicado para atividades que valem nota.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">3. Bia tem ⏳ mais tempo numa questão de 30 s. Qual é o limite dela?</p>
+  <ol class="pf-ops"><li>30 s.</li><li data-certa>45 s, e o bônus é medido dentro desses 45 s.</li><li>Ela não tem limite.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>O tempo extra multiplica por 1,5; sem cronômetro, aí sim não há limite.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">4. No modo Equipes, como a equipe pontua?</p>
+  <ol class="pf-ops"><li>Pela soma dos pontos dos membros.</li><li data-certa>Pela média dos membros, com zero para quem não responde.</li><li>Pelo melhor membro.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>Assim, equipe grande não ganha só por ter mais gente.</p></details></div>
+
+<h3 id="e6-check">7. Eu consigo…</h3>
+<p>Marque o que você já domina. Fica salvo neste aparelho e aparece na barrinha do mapa.</p>
+<ul class="pf-check" data-id="farm-e6">
+  <li>Criar uma sala e mostrar o código e o QR Code à turma.</li>
+  <li>Escolher quando o gabarito aparece, conforme o objetivo da aula.</li>
+  <li>Explicar como o servidor dá os pontos e o bônus de velocidade.</li>
+  <li>Explicar como o tempo extra vale na Arena.</li>
+  <li>Diferenciar o modo Equipes do Cooperativo.</li>
+  <li>Explicar como o ranking protege o nome dos estudantes.</li>
+  <li>Conduzir com uma turma a oficina "Arena em três rodadas" (item 8).</li>
+</ul>
+
+<h3 id="e6-formacao">8. Leve para a sua formação</h3>
+<p><b>Oficina "Arena em três rodadas"</b>, para professores da educação básica e licenciandos. Não exige saber programar.</p>
+<table class="pf-tab"><thead><tr><th>Tempo</th><th>Momento</th><th>O que os cursistas fazem</th></tr></thead><tbody>
+  <tr><td>0–25 min</td><td>Rodada 1: individual</td><td>Jogam uma sala de 5 questões, com gabarito depois que todos respondem, e discutem cada distribuição de respostas no projetor.</td></tr>
+  <tr><td>25–50 min</td><td>Rodada 2: equipes</td><td>Repetem em equipes de tamanhos diferentes e conferem no placar a média dos membros.</td></tr>
+  <tr><td>50–75 min</td><td>Rodada 3: cooperativo</td><td>Em duplas, conversam antes de enviar; comparam com a rodada individual.</td></tr>
+  <tr><td>75–100 min</td><td>Do outro lado</td><td>Cada cursista cria uma sala para os colegas, escolhendo modo, tempo e gabarito, e explica a escolha.</td></tr>
+  <tr><td>100–120 min</td><td>Em sala</td><td>Planejam uma aula de 50 minutos com a Arena, incluindo o que fazer com quem não tem celular.</td></tr>
+</tbody></table>
+<div class="pf-2">
+  <div class="pf-box"><b>🧭 Mediação</b><ul>
+    <li>Pare depois de cada questão revelada: por que tanta gente marcou a mesma letra errada?</li>
+    <li>Use as explicações de cada alternativa errada para conversar sobre o erro.</li>
+    <li>Compare a Rodada 1 com a 3: conversar ajudou a acertar?</li></ul></div>
+  <div class="pf-box"><b>♿ Inclusão</b><ul>
+    <li>Ligue ⏳ mais tempo ou sem cronômetro na turma para quem precisa; o professor vê só o ajuste, nunca o motivo.</li>
+    <li>Com o "feedback reservado", ligado nas adaptações da turma, o nome do estudante nunca aparece para a turma.</li>
+    <li>Sem celular? Use o Cooperativo: a dupla compartilha um aparelho.</li></ul></div>
+</div>
+<div class="pf-box"><b>📊 Como avaliar</b><p>Peça a sala criada no Momento 4 com uma justificativa curta das escolhas. Bom critério: o modo e o gabarito combinam com o objetivo, e a sala prevê quem precisa de mais tempo?</p></div>
+<div class="pf-alerta"><b>Competição com cuidado.</b> Ranking com nome pode expor quem está com dificuldade. Comece com o ranking desligado ou com equipes, e valorize a discussão das questões mais do que a posição no placar.</div>
+
+<h3 id="e6-glossario">9. Glossário</h3>
+<dl class="pf-glos">
+  <dt>Sala</dt><dd>A atividade ao vivo criada pelo professor, com um código de 6 letras ou números.</dd>
+  <dt>Host</dt><dd>O professor que criou a sala e a conduz.</dd>
+  <dt>Revelar</dt><dd>Fechar a questão: ninguém mais responde, e aparecem a correção e o placar.</dd>
+  <dt>Gabarito</dt><dd>A resposta certa; na Arena, fica no servidor até a hora escolhida.</dd>
+  <dt>Bônus de velocidade</dt><dd>Até a metade dos pontos a mais para quem acerta rápido, dentro do próprio tempo.</dd>
+  <dt>Folga</dt><dd>Os 3 segundos a mais aceitos depois do limite, por causa da internet.</dd>
+  <dt>Modo Equipes</dt><dd>Cada membro responde; a equipe ganha a média dos membros.</dd>
+  <dt>Modo Cooperativo</dt><dd>A equipe conversa e envia uma só resposta, que vale para todos.</dd>
+  <dt>Participante N</dt><dd>Como aparece no ranking quem não quis mostrar o nome.</dd>
+</dl>
+<p style="color:var(--pf-mut);font-weight:700;margin-top:14px">Próxima etapa (em breve): <b>Etapa 7 · 👩‍🏫 Turmas, adaptações e painel</b>, sobre as atividades, o tempo extra por estudante e os 7 gráficos.</p>

@@ -341,7 +341,7 @@ function salaAoVivo(el, ctx, codigo){
     });
     q("svCopiar") && (q("svCopiar").onclick = async () => { try { await navigator.clipboard.writeText(link); toast("Link copiado.", "ok", 1800); } catch (e) { toast(esc(link), "info", 8000); } });
     q("svTela") && (q("svTela").onclick = () => document.documentElement.requestFullscreen?.().catch(() => {}));
-    $$("[data-rem]", el).forEach(b => b.onclick = async () => { if (await confirmar("Remover participante?", "<p>As respostas dele(a) nesta sala serão apagadas.</p>", "Remover")) acao("remover", { usuario_id: +b.dataset.rem }); });
+    $$("[data-rem]", el).forEach(b => b.onclick = async () => { if (await confirmar("Remover participante?", st.modo === "cooperativo" ? "<p>Ele(a) sai da sala. As respostas que enviou pela equipe continuam valendo para a equipe.</p>" : "<p>As respostas dele(a) nesta sala serão apagadas.</p>", "Remover")) acao("remover", { usuario_id: +b.dataset.rem }); });
     if (q("svQr")) import("../lib/qrcode/qrcode.js").then(({ default: qrcode }) => { const x = qrcode(0, "M"); x.addData(link); x.make(); const b = q("svQr"); if (b) b.innerHTML = x.createSvgTag({ cellSize: 6, margin: 2, scalable: true }); });
     if (q("svAutoaval") && !q("svAutoaval").dataset.ok) {
       q("svAutoaval").dataset.ok = 1;

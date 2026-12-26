@@ -434,8 +434,12 @@ case 'revelar':
             $membros = array_fill(0, $nE, 0);
             foreach (faQ($pdo, 'SELECT equipe, COUNT(*) n FROM farm_sala_part WHERE sala_id = ? AND saiu_pos IS NULL GROUP BY equipe', [$s['id']]) as $r) if ((int)$r['equipe'] < $nE) $membros[(int)$r['equipe']] = (int)$r['n'];
             $soma = array_fill(0, $nE, 0);
-            foreach (faQ($pdo, 'SELECT r.equipe, SUM(r.pontos) p FROM farm_sala_resp r JOIN farm_sala_part p ON p.sala_id = r.sala_id AND p.usuario_id = r.usuario_id
-                                WHERE r.sala_id = ? AND r.pos = ?' . ($s['modo'] === 'cooperativo' ? '' : ' AND p.saiu_pos IS NULL') . ' GROUP BY r.equipe', [$s['id'], $s['pos']]) as $r)
+            // cooperativo: a resposta é da equipe e vale mesmo se quem enviou saiu ou foi removido
+            $sqlSoma = $s['modo'] === 'cooperativo'
+                ? 'SELECT r.equipe, SUM(r.pontos) p FROM farm_sala_resp r WHERE r.sala_id = ? AND r.pos = ? GROUP BY r.equipe'
+                : 'SELECT r.equipe, SUM(r.pontos) p FROM farm_sala_resp r JOIN farm_sala_part p ON p.sala_id = r.sala_id AND p.usuario_id = r.usuario_id
+                   WHERE r.sala_id = ? AND r.pos = ? AND p.saiu_pos IS NULL GROUP BY r.equipe';
+            foreach (faQ($pdo, $sqlSoma, [$s['id'], $s['pos']]) as $r)
                 if ((int)$r['equipe'] < $nE) $soma[(int)$r['equipe']] = (int)$r['p'];
             // equipes: média dos membros (quem não responde conta zero); cooperativo: a resposta única da equipe
             for ($e = 0; $e < $nE; $e++) { $pl['u'][$e] = $s['modo'] === 'cooperativo' ? $soma[$e] : ($membros[$e] ? (int)round($soma[$e] / $membros[$e]) : 0); $pl['t'][$e] += $pl['u'][$e]; }
@@ -470,7 +474,9 @@ case 'remover':
     saHost($pdo, $u, $in['codigo'] ?? '', function ($s) use ($pdo, $in) {
         $uid = (int)($in['usuario_id'] ?? 0);
         $pdo->prepare('DELETE FROM farm_sala_part WHERE sala_id = ? AND usuario_id = ?')->execute([$s['id'], $uid]);
-        $pdo->prepare('DELETE FROM farm_sala_resp WHERE sala_id = ? AND usuario_id = ?')->execute([$s['id'], $uid]);
+        // no cooperativo a resposta enviada é da equipe: apagá-la tiraria as questões de todos os colegas
+        if ($s['modo'] !== 'cooperativo')
+            $pdo->prepare('DELETE FROM farm_sala_resp WHERE sala_id = ? AND usuario_id = ?')->execute([$s['id'], $uid]);
         saSalvar($pdo, $s, []);
     });
 
