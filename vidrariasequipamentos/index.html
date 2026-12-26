@@ -11,6 +11,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <link rel="stylesheet" href="rarv.css?v=20261220a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icone-192.png">
+<meta name="theme-color" content="#14213D">
 <script type="importmap">{ "imports": { "three": "./lib/three/three.module.min.js" } }</script>
 <style>
 :root{
@@ -459,6 +462,7 @@ footer{border-top:2px solid var(--ink);background:#fff;padding:1.2rem;text-align
       <button class="btn btn-primary" onclick="irPara('explorar')" data-bt="hero-explorar" data-rot="Começar a explorar (início)"><i class="fa-solid fa-flask-vial"></i> <span data-tx="hero-bt-explorar" data-rot="Botão Começar a explorar">Começar a explorar</span></button>
       <button class="btn btn-sun" onclick="irPara('desafios')" data-bt="hero-desafios" data-rot="Ir para os desafios (início)"><i class="fa-solid fa-puzzle-piece"></i> <span data-tx="hero-bt-desafios" data-rot="Botão Ir para os desafios">Ir para os desafios</span></button>
     </div>
+    <div class="lq-painel" data-offline-painel hidden></div>
     <div class="hero-stats">
       <div><b id="statItens">0</b>materiais</div>
       <div><b id="statCenarios">0</b>bancadas para montar</div>
@@ -596,6 +600,7 @@ footer{border-top:2px solid var(--ink);background:#fff;padding:1.2rem;text-align
 
 <div class="toast-wrap" id="toasts"></div>
 
+<script src="js/offline.js?v=20261226a" defer></script>
 <script src="../acessibilidade.js?v=2"></script>
 <script src="../contador.js?v=2" defer></script>
 <script src="../compartilhar.js?v=1" defer></script>
@@ -834,6 +839,7 @@ async function deixarMaisReal(id){
   atualizarModelo(byId(id), () => { if (atual && atual.id === id && $("#v3dPalco")) abrir3D(id); });
 }
 function verVideo3d(){
+  if (!navigator.onLine) return toast("📴 Os vídeos precisam de internet. O modelo 3D e as fotos funcionam sem conexão.");
   fechar3D();
   $("#v3dPalco").innerHTML = `<video src="${src(atual.video)}" autoplay loop muted playsinline controls></video>`;
   $("#v3dMed").innerHTML = `<button class="btn btn-sm" onclick="abrir3D(atual.id)"><i class="fa-solid fa-cube"></i> Voltar ao 3D</button>`;

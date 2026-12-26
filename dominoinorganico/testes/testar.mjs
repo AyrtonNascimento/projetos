@@ -481,6 +481,9 @@ ok(/10\.31692\/978-85-85074-05-0\.51-59/.test(html), "rodapé com o DOI do capí
   ok(man.icons.length >= 2 && man.icons.every(i => { try { readFileSync(join(RAIZ, i.src)); return true; } catch { return false; } }), "ícones do manifesto existem");
   ok(new RegExp("sw\\.js\\?v=" + V).test(ler("js/offline.js")), "o sw.js é registrado com o mesmo ?v=");
   ok(/rel="manifest"/.test(html) && /id="offAviso"/.test(html), "a página liga o manifesto e o aviso sem internet");
+  const { spawnSync } = await import("node:child_process");
+  const conf = spawnSync(process.execPath, [join(RAIZ, "..", "ferramentas", "conferir-offline.mjs"), "dominoinorganico"], { encoding: "utf8" });
+  ok(conf.status === 0, "conferir-offline: tudo o que as páginas importam está no sw.js\n" + conf.stdout);
 }
 
 console.log(falhas.length ? `❌ ${falhas.length} de ${n} testes falharam:\n - ` + falhas.join("\n - ") : `✅ ${n} testes passaram (${rodadas} rodadas simuladas: ${JSON.stringify(tipos)}).`);
