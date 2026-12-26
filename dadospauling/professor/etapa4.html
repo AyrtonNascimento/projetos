@@ -1,0 +1,240 @@
+<!-- Dados Pauling · Caderno do Professor · Etapa 4. Aberto pela aba "🎓 Professor" do editar.html (professor-aba.js). -->
+<h2>👩‍🏫 Etapa 4 · Modo Professor: grupos, líderes e placar</h2>
+<p style="font-weight:700;color:var(--pf-mut)">No Modo Professor, a turma joga em grupos numa tela só, de preferência no projetor. O professor escolhe quantos grupos (de 2 a 10), sorteia a ordem dos líderes e passa a vez com "Próxima Equipe →". Cada grupo tem um cartão no placar com pontos, distribuições válidas e rodadas jogadas, comparadas com as rodadas mínimas. Esta etapa mostra como isso foi programado e faz uma conta que todo professor precisa fazer antes da aula: as rodadas cabem no tempo?</p>
+<nav class="pf-sum" aria-label="Partes desta etapa"></nav>
+
+<h3 id="e4-abertura">1. Para começar</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>🎯 Ao final você vai saber</b><ul>
+    <li>montar os <b>grupos</b> pelo tamanho da turma;</li>
+    <li>como o jogo <b>sorteia a ordem dos líderes</b>;</li>
+    <li>calcular se as <b>rodadas mínimas</b> cabem na aula;</li>
+    <li>ler o <b>placar</b> e fechar a volta para que todos joguem igual.</li></ul></div>
+  <div class="pf-box"><b>⏱️ Tempo</b><p>Uns <b>45 minutos</b> para estudar sozinho.</p><p>Na formação, use o roteiro de <b>2 horas</b> do item 8.</p></div>
+  <div class="pf-box"><b>🧰 Você vai precisar</b><ul>
+    <li>só do navegador: os exemplos rodam aqui mesmo;</li>
+    <li>o jogo aberto no <b>👩‍🏫 Modo Professor</b>;</li>
+    <li>para a oficina: projetor ou TV e um cronômetro.</li></ul></div>
+</div>
+
+<h3 id="e4-ideia">2. A ideia central: uma tela, vários grupos, uma vez de cada</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>👥 Os grupos</b><p>O professor escolhe 2, 4, 5, 6, 8 ou 10 grupos. Cada opção traz um exemplo do Capítulo 01, como "8 grupos: 40 alunos, 5 por grupo". Cada grupo tem um nome que pode ser trocado no próprio cartão do placar.</p></div>
+  <div class="pf-box"><b>🎲 Os líderes</b><p>"🎲 Sortear Ordem dos Líderes" embaralha a ordem dos grupos; quem fica com o 1º começa. "Numeração Sequencial" volta à ordem 1, 2, 3… O líder decide nas faces 2|7 e Escolha (Etapa 1).</p></div>
+  <div class="pf-box"><b>🏆 O placar</b><p>Cada cartão mostra pontos, distribuições válidas e rodadas (por exemplo, 3/5). As rodadas ficam azuis quando o grupo chega ao mínimo. "Próxima Equipe →" passa a vez seguindo a ordem sorteada e volta ao começo.</p></div>
+</div>
+<figure class="pf-fig">
+  <svg viewBox="0 0 760 250" role="img" aria-label="A volta dos grupos no Modo Professor. A ordem sorteada é Grupo 03, Grupo 01, Grupo 04 e Grupo 02. Cada grupo joga uma rodada e passa a vez com Próxima Equipe, até voltar ao primeiro. O placar mostra pontos e rodadas jogadas sobre as rodadas mínimas.">
+    <text x="20" y="24" font-size="14" font-weight="900" fill="#14213D">A volta dos grupos</text>
+    <g font-size="12" font-weight="800" text-anchor="middle">
+      <g stroke-width="2.5">
+        <rect x="40" y="60" width="130" height="64" rx="14" fill="#eef2ff" stroke="#4f46e5"/>
+        <rect x="230" y="60" width="130" height="64" rx="14" fill="#fff" stroke="#94a3b8"/>
+        <rect x="420" y="60" width="130" height="64" rx="14" fill="#fff" stroke="#94a3b8"/>
+        <rect x="610" y="60" width="130" height="64" rx="14" fill="#fff" stroke="#94a3b8"/></g>
+      <g fill="#14213D">
+        <text x="105" y="86">1º Grupo 03</text><text x="105" y="108" fill="#4f46e5">ativo · 🎲</text>
+        <text x="295" y="86">2º Grupo 01</text><text x="295" y="108" fill="#3d4a55">espera</text>
+        <text x="485" y="86">3º Grupo 04</text><text x="485" y="108" fill="#3d4a55">espera</text>
+        <text x="675" y="86">4º Grupo 02</text><text x="675" y="108" fill="#3d4a55">espera</text></g>
+      <g class="sobe" stroke="#4f46e5" stroke-width="2" fill="none">
+        <path d="M172 92 L226 92"/><path d="M362 92 L416 92"/><path d="M552 92 L606 92"/>
+        <path d="M675 126 Q675 160 390 160 Q105 160 105 128"/></g>
+      <g class="sobe">
+        <text x="390" y="152" fill="#4f46e5">Próxima Equipe → (e a volta recomeça)</text>
+        <rect x="120" y="182" width="520" height="50" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+        <text x="380" y="204" fill="#14213D">Placar: pontos · distribuições válidas · rodadas 3/5</text>
+        <text x="380" y="222" fill="#3d4a55" font-weight="700">+10 tudo certo · +5 só a distribuição ou só o elemento · 0</text>
+      </g>
+    </g>
+  </svg>
+  <figcaption>Figura 1. Só o grupo ativo joga na tela; os outros acompanham e conferem.</figcaption>
+</figure>
+<div class="pf-alerta"><b>As rodadas mínimas quase nunca cabem numa aula.</b> No Modo Professor, os grupos jogam um de cada vez. Com 4 grupos e 5 rodadas cada, são 20 rodadas; a uns 3 minutos por rodada, isso dá 60 minutos, mais do que uma aula de 50. O Passo 2 faz essa conta. Antes da aula, ajuste as "Rodadas Mínimas / Grupo", junte duas aulas ou use menos grupos.</div>
+
+<h3 id="e4-mao">3. Mão na massa</h3>
+<p>Em cada passo: <b>leia</b> o código, toque em <b>▶ Rodar</b>, <b>mude algo</b> e rode de novo. O código é o de <code>dadospauling/index.html</code>, simplificado.</p>
+
+<div class="pf-passo">
+  <h4><span>1</span>Os grupos e o sorteio dos líderes</h4>
+  <p>O jogo não pergunta o tamanho da turma: o professor escolhe o número de grupos. O exemplo faz a conta que o professor faz de cabeça (grupos de 5) e sorteia a ordem dos líderes como o botão 🎲.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: grupos pelo tamanho da turma e o sorteio dos líderes ---
+document.body.style.cssText = "margin:0;padding:6px 8px;font:600 12px/1.35 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+const TURMA = 32;          // estudantes presentes
+const POR_GRUPO = 5;       // o capítulo sugere grupos de 5
+// 1) quantos grupos (o jogo aceita de 2 a 10)
+const grupos = Math.min(10, Math.max(2, Math.round(TURMA / POR_GRUPO)));
+// 2) quantos estudantes em cada um (os que sobram vão para os primeiros)
+const base = Math.floor(TURMA / grupos), sobra = TURMA % grupos;
+const tamanhos = Array.from({ length: grupos }, (_, i) =&gt; base + (i &lt; sobra ? 1 : 0));
+// 3) === como drawLeaderOrder(), em dadospauling/index.html: embaralha a ordem (Fisher–Yates) ===
+const ordem = tamanhos.map((_, i) =&gt; i);
+for (let i = ordem.length - 1; i &gt; 0; i--) {
+  const j = Math.floor(Math.random() * (i + 1));
+  [ordem[i], ordem[j]] = [ordem[j], ordem[i]];
+}
+const nome = i =&gt; "Grupo " + String(i + 1).padStart(2, "0");
+document.body.innerHTML = `&lt;b&gt;${TURMA} estudantes → ${grupos} grupos&lt;/b&gt;&lt;br&gt;` +
+  tamanhos.map((t, i) =&gt; `${nome(i)}: ${t} estudantes`).join(" · ") + "&lt;br&gt;" +
+  `🎲 Ordem dos líderes: ${ordem.map((g, p) =&gt; `${p + 1}º ${nome(g)}`).join(" → ")}&lt;br&gt;` +
+  "🔎 Rode de novo: a ordem muda, os grupos não.";
+</pre></div>
+  <p><b>👀 O que observar:</b> 32 estudantes dão 6 grupos, dois com 6 e quatro com 5. Rode de novo: a ordem dos líderes muda, os grupos não. O sorteio usa o embaralhamento de Fisher–Yates, em que toda ordem tem a mesma chance de sair.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Quantos grupos para 40 estudantes? E para 12?</li>
+      <li>Mude <code>POR_GRUPO</code> para 3 com 40 estudantes. O que acontece?</li>
+      <li>Por que sortear a ordem, em vez de seguir 1, 2, 3?</li>
+      <li>Para que serve trocar o nome do grupo no placar?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) 8 grupos de 5; com 12, 2 grupos de 6. (2) A conta pede 13 grupos, mas o jogo aceita no máximo 10: ficam 10 grupos de 4. (3) Para ninguém reclamar de começar por último, e porque o próprio sorteio vira um momento do jogo. (4) Para a turma se reconhecer no placar e no relatório da partida (Etapa 7).</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>2</span>As rodadas mínimas cabem na aula?</h4>
+  <p>Grupos vezes rodadas mínimas dá o total de rodadas; vezes os minutos de cada rodada, o tempo de jogo. Mude a duração da aula, os minutos por rodada e as rodadas mínimas.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: as rodadas mínimas cabem na aula? ---
+document.body.style.cssText = "margin:0;padding:6px 8px;font:600 12px/1.35 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+const AULA_MIN = 50;          // duração da aula
+const ABERTURA_MIN = 10;      // explicar as regras e montar os grupos
+const MIN_POR_RODADA = 3;     // dados, distribuição, elemento e correção
+const RODADAS_MINIMAS = 5;    // "Rodadas Mínimas / Grupo" (o capítulo recomenda 5)
+const OPCOES = [2, 4, 5, 6, 8, 10];   // as opções de grupos do jogo
+const tempo = AULA_MIN - ABERTURA_MIN;
+const linhas = OPCOES.map(g =&gt; {
+  const rodadas = g * RODADAS_MINIMAS, precisa = rodadas * MIN_POR_RODADA;
+  const cabe = precisa &lt;= tempo;
+  return `${cabe ? "✓" : "✗"} ${g} grupos: ${rodadas} rodadas · ${precisa} min${cabe ? "" : ` (faltam ${precisa - tempo} min)`}`;
+});
+const cabeMax = Math.floor(tempo / MIN_POR_RODADA);
+document.body.innerHTML = `&lt;b&gt;${tempo} min para jogar&lt;/b&gt; · ${MIN_POR_RODADA} min por rodada&lt;br&gt;` + linhas.join("&lt;br&gt;") +
+  `&lt;br&gt;🔎 Cabem ${cabeMax} rodadas na aula: com ${RODADAS_MINIMAS} por grupo, até ${Math.floor(cabeMax / RODADAS_MINIMAS)} grupos.`;
+</pre></div>
+  <p><b>👀 O que observar:</b> numa aula de 50 minutos, com 10 de abertura e 3 minutos por rodada, só cabem 13 rodadas: com 5 por grupo, só 2 grupos. Ponha <code>AULA_MIN = 100</code> (aula dupla): com 5 rodadas cada, passam a caber até 6 grupos, em 90 minutos.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Com 8 grupos, quantas rodadas mínimas cabem numa aula dupla?</li>
+      <li>Como baixar os minutos por rodada sem atropelar a turma?</li>
+      <li>Por que não deixar os grupos jogarem ao mesmo tempo?</li>
+      <li>O que dizer à turma quando o tempo acaba?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) 90 minutos de jogo, 30 rodadas: 3 por grupo (24 rodadas). (2) Os grupos que esperam já preparam o diagrama; o líder lança os dados assim que recebe a vez. (3) Numa tela só, não dá; uma alternativa é cada grupo jogar no Modo Estudante, num celular, e o professor acompanhar. (4) Que o placar vale pelas rodadas jogadas, e que a volta fecha na próxima aula.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>3</span>A vez de cada grupo e o placar</h4>
+  <p>"Próxima Equipe →" segue a ordem sorteada e, depois do último, volta ao primeiro. O placar soma os pontos e conta as rodadas de cada grupo. Mude <code>RODADAS</code>.</p>
+  <div class="pf-play"><pre class="pf-cod">// --- a página: a vez de cada grupo e o placar ---
+document.body.style.cssText = "margin:0;padding:6px 8px;font:600 12px/1.35 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+const ORDEM = [2, 0, 3, 1];   // a ordem sorteada dos líderes (índices dos grupos)
+const MINIMO = 2;             // rodadas mínimas por grupo
+const RODADAS = 7;            // rodadas jogadas na aula, somando todos os grupos
+const grupos = ["Grupo 01", "Grupo 02", "Grupo 03", "Grupo 04"].map(nome =&gt; ({ nome, pontos: 0, rodadas: 0 }));
+const sorteia = () =&gt; [10, 5, 0][Math.floor(Math.random() * 3)];   // tudo certo, metade ou nada
+// === como advanceToNextGroup(): segue a ordem e volta ao começo ===
+let ativo = ORDEM[0];
+for (let r = 0; r &lt; RODADAS; r++) {
+  const g = grupos[ativo];
+  g.rodadas += 1; g.pontos += sorteia();
+  ativo = ORDEM[(ORDEM.indexOf(ativo) + 1) % ORDEM.length];
+}
+// === como renderGroupsScoreboard(): pontos e rodadas / mínimo ===
+document.body.innerHTML = grupos.map(g =&gt; `${g.rodadas &gt;= MINIMO ? "🔵" : "🟠"} ${g.nome}: &lt;b&gt;${g.pontos} pts&lt;/b&gt; · rodadas ${g.rodadas}/${MINIMO}`).join("&lt;br&gt;") +
+  `&lt;br&gt;🔎 ${RODADAS} rodadas: ${RODADAS % ORDEM.length === 0 ? "todos jogaram o mesmo número de vezes." : "a volta não fechou, e os primeiros da ordem jogaram uma vez a mais."}`;
+</pre></div>
+  <p><b>👀 O que observar:</b> com 7 rodadas e 4 grupos, a volta não fecha: os três primeiros da ordem jogam 2 vezes, e o último só 1 (🟠). Ponha <code>RODADAS = 8</code>: todos ficam com 2 (🔵). Os pontos são sorteados aqui; no jogo, vêm da correção da Etapa 2.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Por que fechar a volta antes de comparar os pontos?</li>
+      <li>Qual grupo começa a próxima volta?</li>
+      <li>O que o 🟠 avisa ao professor?</li>
+      <li>"Próxima Equipe" sem validar a rodada: o que acontece?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Porque quem jogou uma vez a mais teve mais chances de pontuar. (2) O primeiro da ordem sorteada, de novo. (3) Que aquele grupo ainda não chegou às rodadas mínimas. (4) A rodada é descartada e não conta para ninguém; o grupo perde a vez. Combine com a turma validar antes de passar.</p>
+  </details>
+</div>
+<div class="pf-ideia"><b>💡 O professor no controle.</b> Tocar no cartão de um grupo no placar faz dele o grupo ativo. Isso serve para corrigir uma vez passada por engano, mas também muda quem recebe os pontos da rodada em andamento. Por isso, troque o grupo ativo só entre rodadas.</div>
+
+<h3 id="e4-plataforma">4. Onde isso está no Dados Pauling</h3>
+<table class="pf-tab"><thead><tr><th>No código</th><th>Papel (comparação)</th><th>O que você viu aqui que está lá</th></tr></thead><tbody>
+  <tr><td><code>configureGroups()</code></td><td>Montar os grupos</td><td>De 2 a 10 grupos, com o exemplo do capítulo para cada opção (Passo 1).</td></tr>
+  <tr><td><code>drawLeaderOrder()</code> e <code>resetSequentialOrder()</code></td><td>O sorteio dos líderes</td><td>O embaralhamento de Fisher–Yates e a volta à ordem 1, 2, 3 (Passo 1).</td></tr>
+  <tr><td><code>updateMinRounds()</code></td><td>As rodadas mínimas</td><td>O mínimo por grupo, que muda a cor do contador (Passos 2 e 3).</td></tr>
+  <tr><td><code>advanceToNextGroup()</code></td><td>"Próxima Equipe →"</td><td>A vez segue a ordem sorteada e recomeça (Passo 3).</td></tr>
+  <tr><td><code>renderGroupsScoreboard()</code>, <code>selectActiveGroup()</code> e <code>renameGroup()</code></td><td>O placar</td><td>Pontos, válidas, rodadas, o grupo ativo e o nome de cada grupo (Passo 3).</td></tr>
+  <tr><td><code>validateGameRound()</code></td><td>Os pontos</td><td>+10, +5 ou 0 para o grupo ativo (Etapa 2).</td></tr>
+</tbody></table>
+<p>Para comparar com o seu: <a href="index.html" target="_blank" rel="noopener">Dados Pauling ↗</a> · <a href="Cap%C3%ADtulo%2001%20-%20Dados%20Pauling.pdf" target="_blank" rel="noopener">Capítulo 01 ↗</a></p>
+
+<h3 id="e4-erros">5. Deu errado? Os tropeços mais comuns</h3>
+<table class="pf-tab"><thead><tr><th>O que aparece</th><th>Causa provável</th><th>Como resolver</th></tr></thead><tbody>
+  <tr><td>Não aparece o placar dos grupos</td><td>O jogo está no Modo Estudante.</td><td>Toque em "👩‍🏫 Modo Professor" no topo do jogo.</td></tr>
+  <tr><td>Os pontos foram para o grupo errado</td><td>Alguém tocou no cartão de outro grupo no meio da rodada.</td><td>Troque o grupo ativo só entre rodadas.</td></tr>
+  <tr><td>A ordem sorteada sumiu</td><td>O número de grupos foi trocado depois do sorteio.</td><td>Escolha os grupos primeiro e sorteie depois.</td></tr>
+  <tr><td>Um grupo jogou menos que os outros</td><td>A aula acabou no meio da volta.</td><td>Feche a volta, ou compare os pontos pelas rodadas jogadas.</td></tr>
+  <tr><td>A rodada sumiu sem pontos</td><td>"Próxima Equipe" antes de validar.</td><td>Valide antes de passar a vez.</td></tr>
+  <tr><td>A aula acabou antes das 5 rodadas</td><td>Muitos grupos para o tempo.</td><td>Faça a conta do Passo 2 e ajuste as rodadas mínimas.</td></tr>
+</tbody></table>
+
+<h3 id="e4-teste">6. Teste rápido</h3>
+<div class="pf-quiz"><p class="pf-q">1. Quantos grupos o Modo Professor aceita?</p>
+  <ol class="pf-ops"><li>Qualquer número.</li><li data-certa>De 2 a 10.</li><li>Sempre 4.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>As opções são 2, 4, 5, 6, 8 e 10, cada uma com um exemplo do capítulo.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">2. Com 4 grupos, 5 rodadas mínimas e 3 minutos por rodada, quanto tempo de jogo?</p>
+  <ol class="pf-ops"><li>15 minutos.</li><li data-certa>60 minutos.</li><li>20 minutos.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>4 × 5 = 20 rodadas; 20 × 3 = 60 minutos.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">3. O que "Próxima Equipe →" faz depois do último grupo da ordem?</p>
+  <ol class="pf-ops"><li>Encerra a partida.</li><li data-certa>Volta ao primeiro da ordem sorteada.</li><li>Sorteia uma ordem nova.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>A ordem se repete até o professor encerrar.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">4. O contador "Rodadas 3/5" está laranja. O que isso quer dizer?</p>
+  <ol class="pf-ops"><li>O grupo perdeu pontos.</li><li data-certa>O grupo ainda não chegou às rodadas mínimas.</li><li>O grupo é o ativo.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>Fica azul quando o grupo chega ao mínimo.</p></details></div>
+
+<h3 id="e4-check">7. Eu consigo…</h3>
+<p>Marque o que você já domina. Fica salvo neste aparelho e aparece na barrinha do mapa.</p>
+<ul class="pf-check" data-id="dadospauling-e4">
+  <li>Escolher o número de grupos pelo tamanho da turma.</li>
+  <li>Sortear a ordem dos líderes e voltar à ordem sequencial.</li>
+  <li>Calcular se as rodadas mínimas cabem na aula.</li>
+  <li>Ajustar as rodadas mínimas antes de começar.</li>
+  <li>Passar a vez e fechar a volta para que todos joguem igual.</li>
+  <li>Ler o placar: pontos, válidas e rodadas.</li>
+  <li>Conduzir com uma turma a oficina "Aula cronometrada" (item 8).</li>
+</ul>
+
+<h3 id="e4-formacao">8. Leve para a sua formação</h3>
+<p><b>Oficina "Aula cronometrada"</b>, para professores da educação básica e licenciandos. Não exige saber programar.</p>
+<table class="pf-tab"><thead><tr><th>Tempo</th><th>Momento</th><th>O que os cursistas fazem</th></tr></thead><tbody>
+  <tr><td>0–15 min</td><td>Planejar</td><td>Com o tamanho de uma turma real, fazem a conta do Passo 2 e escolhem grupos e rodadas mínimas.</td></tr>
+  <tr><td>15–25 min</td><td>Abrir</td><td>Um cursista faz o papel de professor: monta os grupos e sorteia os líderes no projetor.</td></tr>
+  <tr><td>25–75 min</td><td>Jogar</td><td>Os grupos jogam no Modo Professor; outro cursista cronometra cada rodada.</td></tr>
+  <tr><td>75–95 min</td><td>Medir</td><td>Comparam o tempo real das rodadas com os 3 minutos da conta e refazem o plano.</td></tr>
+  <tr><td>95–120 min</td><td>Ajustar</td><td>Discutem como encurtar a rodada sem atropelar a turma e o que fazer quando a volta não fecha.</td></tr>
+</tbody></table>
+<div class="pf-2">
+  <div class="pf-box"><b>🧭 Mediação</b><ul>
+    <li>Dê aos grupos que esperam uma tarefa: conferir a distribuição do grupo ativo.</li>
+    <li>Peça que o líder explique cada escolha em voz alta, para a turma ouvir.</li>
+    <li>Troque de líder a cada volta, para todos decidirem uma vez.</li></ul></div>
+  <div class="pf-box"><b>♿ Inclusão</b><ul>
+    <li>O jogo não tem cronômetro: o tempo da conta é do planejamento, não uma pressão sobre o grupo.</li>
+    <li>Grupos menores ajudam quem precisa de mais tempo; o placar compara pelas rodadas jogadas.</li>
+    <li>No projetor, aumente o zoom do navegador para quem senta longe.</li></ul></div>
+</div>
+<div class="pf-box"><b>📊 Como avaliar</b><p>Peça a cada cursista um plano de aula com o tamanho da turma, o número de grupos, as rodadas mínimas e a conta do tempo. Bom critério: o plano fecha a volta para todos os grupos e cabe no tempo real da aula?</p></div>
+
+<h3 id="e4-glossario">9. Glossário</h3>
+<dl class="pf-glos">
+  <dt>Modo Professor</dt><dd>O modo de grupos numa tela só, com placar, líderes e vez de cada grupo.</dd>
+  <dt>Líder</dt><dd>Quem decide pelo grupo nas faces 2|7, Escolha e nas faixas dos dados.</dd>
+  <dt>Ordem dos líderes</dt><dd>A sequência em que os grupos jogam, sorteada ou sequencial.</dd>
+  <dt>Fisher–Yates</dt><dd>O jeito de embaralhar em que toda ordem tem a mesma chance de sair.</dd>
+  <dt>Grupo ativo</dt><dd>O grupo da vez, que recebe os pontos da rodada.</dd>
+  <dt>Rodadas mínimas</dt><dd>Quantas rodadas cada grupo deve jogar; o capítulo recomenda 5.</dd>
+  <dt>Volta</dt><dd>Uma rodada de cada grupo, na ordem sorteada.</dd>
+  <dt>Distribuições válidas</dt><dd>As rodadas em que o grupo acertou a distribuição.</dd>
+  <dt>Placar</dt><dd>Os cartões dos grupos com pontos, válidas e rodadas.</dd>
+</dl>
+<p style="color:var(--pf-mut);font-weight:700;margin-top:14px">Próxima etapa (em breve): <b>Etapa 5 · 🎓 Modo Estudante: prática guiada e livre</b>, sobre as dicas, o desafio direto e o placar solo.</p>
