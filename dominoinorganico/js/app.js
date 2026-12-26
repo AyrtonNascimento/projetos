@@ -3,12 +3,16 @@
    Rotas: #/inicio #/aprender[/módulo] #/regras #/jogar #/biblioteca[/fórmula] #/tabela[/símbolo] #/quiz #/desafios[/tipo] #/questoes #/desempenho #/sobre
    As telas da 2.0 (aprender, tabela, quiz, desafios) ficam em telas2.js.
    ========================================================= */
-import { FUNCOES, ORDEM_FUNCOES, ELEMENTOS, COMPOSTOS, PECAS, AUDITORIA, QUESTOES_CAPITULO, XP, CREDITOS, BIBLIO } from "./dados.js?v=20261226c";
-import * as M from "./motor.js?v=20261226c";
-import * as T2 from "./telas2.js?v=20261226c";
-import * as O from "./online.js?v=20261226c";
+import { FUNCOES, ORDEM_FUNCOES, ELEMENTOS, COMPOSTOS, PECAS, AUDITORIA, QUESTOES_CAPITULO, XP, CREDITOS, BIBLIO } from "./dados.js?v=20261226d";
+import * as M from "./motor.js?v=20261226d";
+import * as T2 from "./telas2.js?v=20261226d";
+import * as O from "./online.js?v=20261226d";
+import * as PN from "./painel.js?v=20261226d";
+import * as MI from "./gamificacao.js?v=20261226d";
+import * as G from "./graficos.js?v=20261226d";
+import { NIVEIS } from "./quiz.js?v=20261226d";
 
-const V = "3.0.0";
+const V = "4.0.0";
 const $ = (s, el = document) => el.querySelector(s);
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const main = $("#conteudo");
@@ -21,11 +25,13 @@ const semMovimento = () => matchMedia("(prefers-reduced-motion: reduce)").matche
 /* ---------- progresso do estudante (salvo na conta pelo GEPTEC_AUTH) ---------- */
 const novoProgresso = () => ({ xp: 0, partidas: 0, partidasVencidas: 0, rodadas: 0, rodadasVencidas: 0, batidas: 0,
   certos: 0, erros: 0, melhorSequencia: 0, porFuncao: Object.fromEntries(ORDEM_FUNCOES.map(f => [f, { certos: 0, erros: 0 }])),
-  errosFormula: {}, questoes: {}, classificador: { certos: 0, total: 0 }, historico: [], ...T2.novoProgresso2() });
+  errosFormula: {}, questoes: {}, classificador: { certos: 0, total: 0 }, historico: [], dicas: 0, missoes: { total: 0 }, ...T2.novoProgresso2() });
 let P = novoProgresso();
 try { const l = JSON.parse(localStorage.getItem("domino_prog") || "null"); if (l) P = { ...novoProgresso(), ...l }; } catch (e) {}
 function salvar() {
   try { localStorage.setItem("domino_prog", JSON.stringify(P)); } catch (e) {}
+  const novas = MI.verificar(P, ganharXP, XP.missao);   // missões do dia e da semana
+  if (novas.length) { try { localStorage.setItem("domino_prog", JSON.stringify(P)); } catch (e) {} anunciar(`🎯 Missão concluída: ${novas.map(m => m.texto).join("; ")}. +${XP.missao * novas.length} XP.`); }
   try { window.GEPTEC_AUTH && GEPTEC_AUTH.salvarProgresso && GEPTEC_AUTH.salvarProgresso("domino"); } catch (e) {}
   chipXP();
 }
@@ -58,9 +64,12 @@ const selo = f => `<span class="selo fn fn-${f}"><span aria-hidden="true">${FUNC
 /* ---------- rotas ---------- */
 const ROTAS = { inicio: telaInicio, aprender: r => T2.telaAprender(r), regras: telaRegras, jogar: telaJogar, biblioteca: telaBiblioteca, tabela: r => T2.telaTabela(r),
   quiz: () => T2.telaQuiz(), desafios: r => T2.telaDesafios(r), questoes: telaQuestoes, desempenho: telaDesempenho, sobre: telaSobre,
+  painel: r => PN.telaPainel(r), personalizar: r => PN.telaPersonalizar(r), modelos: r => PN.telaModelos(r), certificado: r => PN.telaCertificado(r), verificar: r => PN.telaVerificar(r),
   online: () => O.telaOnline(), mesa: r => O.telaMesa(r), aovivo: () => O.telaAoVivo(), sala: r => O.telaSala(r), turmas: r => O.telaTurmas(r) };
-const partesRota = () => location.hash.replace(/^#\/?/, "").split("/").map(decodeURIComponent);
-const rotaAtual = () => (location.hash.replace(/^#\/?/, "").split("/")[0] || "inicio");
+const semConsulta = () => location.hash.replace(/^#\/?/, "").split("?")[0];   // #/jogar?modelo=3 → jogar
+const partesRota = () => semConsulta().split("/").map(decodeURIComponent);
+const rotaAtual = () => (semConsulta().split("/")[0] || "inicio");
+const consultaRota = () => new URLSearchParams(location.hash.split("?")[1] || "");
 function desenhar() {
   const r = ROTAS[rotaAtual()] ? rotaAtual() : "inicio";
   document.querySelectorAll("#abas a").forEach(a => { if (a.dataset.r === r) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
@@ -93,7 +102,7 @@ function telaInicio() {
   <div class="grade">
     ${ORDEM_FUNCOES.map(f => `<div class="cartao"><h3>${selo(f)}</h3><p>${{ acido: "Liberam H⁺ em água. Ex.: HCl, H₂SO₄.", base: "Liberam OH⁻ em água. Ex.: NaOH, KOH.", sal: "Cátion de base com ânion de ácido. Ex.: NaCl, CaCO₃.", oxido: "Binários com oxigênio. Ex.: CO₂, CaO." }[f]}</p></div>`).join("")}
   </div>
-  <p class="aviso">Versão ${V}: o jogo completo com as 28 peças e as regras do capítulo, módulos para aprender, tabela periódica, quiz em cinco níveis, desafios químicos, partidas online, sala de aula ao vivo com campeonato e turmas. Painel do professor, 3D e realidade aumentada virão nas próximas versões (veja <a href="#/sobre">Sobre</a>).</p>`;
+  <p class="aviso">Versão ${V}: o jogo completo com as 28 peças e as regras do capítulo, módulos para aprender, tabela periódica, quiz em cinco níveis, desafios químicos, partidas online, sala de aula ao vivo com campeonato e turmas, missões, ranking opcional, certificados, painel do professor e modelos de partida. 3D e realidade aumentada virão nas próximas versões (veja <a href="#/sobre">Sobre</a>).</p>`;
 }
 
 /* ================= APRENDER: os módulos ficam em telas2.js; aqui, o treino rápido "qual é a função?" ================= */
@@ -231,6 +240,10 @@ function telaDesempenho() {
     <div class="cartao"><h3>🧩 Desafios</h3><p>${P.desafios.feitos} resolvido(s) · ${P.montagens} fórmula(s) montada(s) · ${P.justificativas} justificativa(s) certa(s)</p></div></div>
   ${Object.keys(P.quiz.porTema).length ? `<div class="tabela"><table><thead><tr><th>Tema do quiz</th><th>Certas</th><th>Acerto</th></tr></thead><tbody>${Object.entries(P.quiz.porTema).map(([t, v]) => `<tr><td>${esc(T2.nomeTema(t))}</td><td>${v.c} de ${v.t}</td><td>${Math.round(v.c / v.t * 100)}%</td></tr>`).join("")}</tbody></table></div>` : ""}
   ${pior.length ? `<h2>Para revisar</h2><p>${pior.map(([k, n]) => `<a href="#/biblioteca/${encodeURIComponent(k)}">${B(k)}</a> (${n})`).join(" · ")}</p>` : ""}
+  ${PN.missoesHTML(P)}
+  ${Object.keys(P.quiz.melhorNivel).length ? `<h2>Progresso por nível do quiz</h2>${G.barras(Object.entries(NIVEIS).map(([n, nv]) => ({ rotulo: `Nível ${n} · ${nv.nome}`, valor: P.quiz.melhorNivel[n] ?? null, detalhe: P.quiz.melhorNivel[n] != null ? "melhor resultado" : "ainda não feito", cor: G.COR.serie })), { titulo: "Melhor resultado em cada nível do quiz", vazio: "ainda não feito" })}` : ""}
+  ${PN.xpTurma ? `<p class="msg">🏫 Os valores de XP seguem a personalização da turma <b>${esc(PN.xpTurma)}</b>.</p>` : ""}
+  <section id="servidorDes"></section>
   <h2>Conquistas</h2><div class="grade">${CONQUISTAS.map(([e, t, f]) => `<div class="cartao medalha ${f() ? "tem" : ""}"><b aria-hidden="true">${e}</b><span>${t}${f() ? "" : " <small>(ainda não)</small>"}</span></div>`).join("")}</div>
   <h2>Relatório</h2><div class="linha"><button type="button" class="bt" id="copiar">📋 Copiar</button><button type="button" class="bt" id="baixar">⬇ Baixar .txt</button></div><p class="msg" aria-live="polite" id="relMsg"></p>`;
   $("#copiar").addEventListener("click", async () => { try { await navigator.clipboard.writeText(relatorioTexto()); $("#relMsg").textContent = "Relatório copiado."; } catch (e) { $("#relMsg").textContent = "O navegador não deixou copiar: use o Baixar."; } });
@@ -238,6 +251,7 @@ function telaDesempenho() {
     const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([relatorioTexto()], { type: "text/plain;charset=utf-8" }));
     a.download = "desempenho-domino-inorganico.txt"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); $("#relMsg").textContent = "Relatório baixado.";
   });
+  PN.secaoServidor($("#servidorDes"));
 }
 
 /* ================= SOBRE ================= */
@@ -261,11 +275,14 @@ function telaSobre() {
    <li>As questões do capítulo e a autoavaliação.</li>
    <li>Partidas online de 2 a 4 jogadores, cada um no seu aparelho: o servidor embaralha, guarda as mãos e confere cada jogada; quem cai volta pelo código e reencontra o lugar e as peças.</li>
    <li>Sala de aula ao vivo: o professor distribui a turma em mesas simultâneas, acompanha as jogadas, pausa, manda orientações, faz perguntas relâmpago e exporta os resultados (CSV); campeonato com regulamento (rodadas, pontos por vitória, mesas por pontuação).</li>
-   <li>Turmas com código, perfil de professor aprovado pelo administrador e resumo das partidas de cada estudante.</li></ul>
+   <li>Turmas com código, perfil de professor aprovado pelo administrador e resumo das partidas de cada estudante.</li>
+   <li>Missões diárias e semanais, troféus, progresso por nível do quiz, metas coletivas da turma, ranking opcional (o estudante escolhe se o nome aparece) e certificados de participação com código de verificação.</li>
+   <li>Painel do professor: filtros por turma, estudante, período e modalidade; acerto por função, compostos com mais recusas, evolução semanal, mapa de calor e estudo individual; relatórios em PDF, Excel e CSV.</li>
+   <li>Personalização docente: valores de XP e ranking por turma, e modelos de partida (peças escolhidas, tamanho da mão, meta, regras e objetivo pedagógico) para sala, mesa online e jogo contra o computador.</li></ul>
   <h2>Ainda não implementado (próximas versões)</h2><ul>
-   <li>Painel do professor com personalização das regras e dos compostos, e dashboards por turma.</li>
+   <li>Perfis de pesquisador e de visitante; campeonatos entre turmas e instituições.</li>
    <li>Mesa 3D, realidade aumentada e virtual, e cartões com QR Code.</li>
-   <li>Baralhos de peças dos níveis 4 e 5 (o quiz já cobre esses níveis), modo cooperativo, campeonatos entre turmas e instituições, missões diárias e QuimiGuia (assistente).</li>
+   <li>Baralhos de peças dos níveis 4 e 5 (o quiz já cobre esses níveis), modo cooperativo e QuimiGuia (assistente).</li>
    <li>Instrumentos de validação no GEPTEC Valida para este produto.</li></ul>`;
 }
 
@@ -297,7 +314,9 @@ function telaJogar() {
      <p style="font-size:.9rem;color:var(--suave)">No treinamento, a consulta fica sempre liberada.</p></fieldset>
    <fieldset><legend>Quem começa</legend><div class="opcoes">${r("inicio", "sorteio", "Sorteio", CFG.inicio)}${r("inicio", "ppt", "Pedra, papel e tesoura", CFG.inicio)}</div></fieldset>
   </form>
-  <p class="linha" style="margin-top:1rem"><button type="button" class="bt pri" id="comecar">▶ Começar a partida</button> <a class="bt" href="#/regras">📜 Regras</a></p>`;
+  <p class="linha" style="margin-top:1rem"><button type="button" class="bt pri" id="comecar">▶ Começar a partida</button> <a class="bt" href="#/regras">📜 Regras</a></p>
+  <div id="modelosJogo"></div>`;
+  PN.modelosParaJogar($("#modelosJogo"), jogarModelo, +consultaRota().get("modelo") || 0);
   const f = $("#cfg");
   const atualizar = () => {
     const d = Object.fromEntries(new FormData(f));
@@ -312,15 +331,25 @@ function telaJogar() {
     CFG = { ...CFG, modo: d.modo, jogadores: +d.jogadores, nivel: d.nivel, meta: +d.meta, criterio: d.criterio, empate: d.empate, explicacao: d.modo === "treino" ? "agora" : d.explicacao, inicio: d.inicio, consulta: d.consulta || "livre",
       nomes: [...f.querySelectorAll("[data-nome]")].map(i => i.value.trim()).concat(CFG.nomes.slice(4)).slice(0, 4) };
     try { localStorage.setItem("domino_cfg", JSON.stringify(CFG)); } catch (e) {}
-    iniciarPartida();
+    MODELO = null; iniciarPartida();
   });
 }
 
+/* partida preparada pelo professor (modelo): contra o computador, nível médio, com as peças e as regras do modelo */
+let MODELO = null;
+function jogarModelo(m) {
+  const c = m.cfg || {};
+  MODELO = m;
+  CFG = { ...CFG, modo: "classico", nivel: "medio", jogadores: c.jogadores || 2, meta: c.meta || 3, criterio: c.criterio || "distintos", empate: c.empate || "ninguem",
+    explicacao: c.explicacoes === "fim" ? "fim" : "agora", consulta: c.consulta === "bloqueada" ? "bloqueada" : "livre", inicio: "sorteio" };
+  iniciarPartida();
+}
 function iniciarPartida() {
   const n = CFG.jogadores, mesa = CFG.modo === "mesa";
+  const bar = MODELO ? M.baralho(MODELO.cfg.pecas, MODELO.cfg.porMao || 6, n) : { porMao: 6 };
   const humanos = Array.from({ length: n }, (_, j) => mesa || j === 0);
   const nomes = Array.from({ length: n }, (_, j) => mesa ? (CFG.nomes[j] || `Jogador ${j + 1}`) : j === 0 ? "Você" : `Computador ${j}`);
-  J = { cfg: { jogadores: n, porMao: 6, criterio: CFG.criterio, empate: CFG.empate, meta: CFG.meta }, modo: CFG.modo, nivel: CFG.nivel, humanos, nomes,
+  J = { cfg: { jogadores: n, criterio: CFG.criterio, empate: CFG.empate, meta: CFG.meta, ...bar }, modo: CFG.modo, modelo: MODELO, nivel: CFG.nivel, humanos, nomes,
         partida: null, rodada: null, sel: null, seq: 0, pendentes: [], desfazer: null, mostrarMao: !mesa, ultimoHumano: null, erroAgora: CFG.explicacao === "agora", fimRodada: null, contar: !mesa,
         consulta: CFG.modo === "treino" || CFG.consulta !== "bloqueada" };
   if (CFG.inicio === "ppt") return telaPPT();
@@ -425,7 +454,7 @@ function desenharMesa() {
     J.msg = `${J.nomes[vez]} passou a vez.`; J.sel = null; J.retorno = null; J.dica = null; anunciar(J.msg); seguir();
   });
   const bd = $("#dica"); bd && bd.addEventListener("click", () => {
-    J.dica = [...new Set(validas.map(m => m.id))];
+    J.dica = [...new Set(validas.map(m => m.id))]; P.dicas = (P.dicas || 0) + 1;
     J.retorno = { ok: true, html: J.dica.length ? `💡 ${J.dica.length} peça(s) suas encaixam: estão destacadas. Pense na função de cada fórmula da mesa e das suas peças.` : "💡 Nenhuma peça sua encaixa agora: passe a vez." };
     desenharMesa();
   });
@@ -530,10 +559,14 @@ function terminarRodada() {
      <a class="bt" href="#/desempenho">📊 Meu desempenho</a></p>`;
   ler(`${como} ${venceu}`);
   const bp = $("#prox"); bp && bp.addEventListener("click", () => novaRodadaJogo());
-  const bn = $("#nova"); bn && bn.addEventListener("click", () => { J = null; desenhar(); });
+  const bn = $("#nova"); bn && bn.addEventListener("click", () => { const m = J.modelo; J = null; if (m) jogarModelo(m); else desenhar(); });
   (bp || bn).focus();
 }
 
 T2.iniciar({ main, P: () => P, salvar, ganharXP, selo, pecaHTML, ler, novaPergunta });
 O.iniciar({ main, P: () => P, salvar, ganharXP, selo, pecaHTML, falaLado, ler, anunciar, abrirConsulta: T2.abrirConsulta });
+PN.iniciar({ main });
+/* XP definido pelo professor na turma: aplicado ao entrar e a cada login */
+const xpTurma = () => PN.aplicarXPdaTurma().then(() => { if (rotaAtual() === "desempenho") desenhar(); });
+addEventListener("geptec:login", xpTurma); xpTurma();
 desenhar(); chipXP();

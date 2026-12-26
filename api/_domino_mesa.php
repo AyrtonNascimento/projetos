@@ -31,9 +31,9 @@ function dmmAssento(PDO $pdo, int $mesaId, int $uid): ?int {
     $a = dmV($pdo, 'SELECT assento FROM domino_mesa_jog WHERE mesa_id = ? AND usuario_id = ?', [$mesaId, $uid]);
     return $a === false ? null : (int)$a;
 }
-function dmmLance(PDO $pdo, array $m, ?int $uid, int $assento, string $tipo, ?int $peca = null, string $funcao = ''): void {
-    $pdo->prepare('INSERT INTO domino_lances (mesa_id, usuario_id, assento, rodada_n, tipo, peca, funcao) VALUES (?,?,?,?,?,?,?)')
-        ->execute([$m['id'], $uid, $assento, $m['rodada_n'], $tipo, $peca, $funcao]);
+function dmmLance(PDO $pdo, array $m, ?int $uid, int $assento, string $tipo, ?int $peca = null, string $funcao = '', string $formula = ''): void {
+    $pdo->prepare('INSERT INTO domino_lances (mesa_id, usuario_id, assento, rodada_n, tipo, peca, funcao, formula) VALUES (?,?,?,?,?,?,?,?)')
+        ->execute([$m['id'], $uid, $assento, $m['rodada_n'], $tipo, $peca, $funcao, $formula]);
 }
 /* sala do professor pausada? então ninguém joga */
 function dmmPausada(PDO $pdo, array $m): bool {
@@ -41,7 +41,7 @@ function dmmPausada(PDO $pdo, array $m): bool {
 }
 /* começa a partida (ou a próxima rodada): o servidor embaralha */
 function dmmNovaRodada(array &$m, int $quem): void {
-    $m['rodada'] = dmNovaRodada($m['partida']['cfg'], dmEmbaralhadas(), $quem);
+    $m['rodada'] = dmNovaRodada($m['partida']['cfg'], dmEmbaralhadas($m['partida']['cfg']['pecas'] ?? null), $quem);
     $m['rodada']['erros'] = array_fill(0, $m['partida']['cfg']['jogadores'], []);  // explicações guardadas para o fim (modo "no fim da rodada")
     $m['rodada_n']++;
 }
@@ -97,6 +97,10 @@ function dmmAutoJogar(PDO $pdo, array &$m, int $assento, ?int $uid): void {
     dmmDepoisDoLance($pdo, $m);
 }
 /* função do composto que estava em jogo num encaixe (para as dificuldades por função) */
+/* o composto que o estudante precisou classificar no lance: a fórmula da peça (ponta de função ou mesa vazia) ou a da ponta */
+function dmmCompostoEmJogo(int $peca, ?array $ponta): string {
+    return $ponta && $ponta['tipo'] === 'formula' ? $ponta['valor'] : DM_PECAS[$peca][1];
+}
 function dmmFuncaoEmJogo(int $peca, ?array $ponta): string {
     if (!$ponta) return dmFuncaoDe(DM_PECAS[$peca][1]);
     return $ponta['tipo'] === 'funcao' ? $ponta['valor'] : dmFuncaoDe($ponta['valor']);

@@ -8,7 +8,7 @@
    Encaixe certo: uma ponta "função" (ex.: Ácido) recebe uma fórmula dessa função (HNO₃);
    uma ponta "fórmula" (ex.: CO₂, um óxido) recebe o nome dessa função (Óxido).
    ========================================================= */
-import { COMPOSTOS, ELEMENTOS, PECAS, FUNCOES } from "./dados.js?v=20261226c";
+import { COMPOSTOS, ELEMENTOS, PECAS, FUNCOES } from "./dados.js?v=20261226d";
 
 export const PECA = Object.fromEntries(PECAS.map(p => [p.id, p]));
 export const funcaoDe = formula => COMPOSTOS[formula].funcao;
@@ -68,10 +68,17 @@ export function pptRodada(escolhas) {
 /* ---------- rodada ---------- */
 export const CONFIG_PADRAO = { jogadores: 4, porMao: 6, criterio: "distintos", empate: "ninguem", meta: 3 };
 
+/* modo personalizado (igual ao dmBaralho do servidor): de 10 a 28 peças e mão de 3 a 7, reduzida até caber */
+export function baralho(pecas, porMao = 6, jogadores = 2) {
+  const ids = [...new Set((pecas || []).map(Number).filter(i => PECA[i]))].sort((a, b) => a - b);
+  const lista = ids.length >= Math.max(10, 3 * jogadores) && ids.length < PECAS.length ? ids : null, n = lista ? lista.length : PECAS.length;
+  const pm = Math.max(3, Math.min(Math.max(3, Math.min(7, porMao == null ? 6 : Math.trunc(+porMao) || 0)), Math.floor(n / jogadores)));   // igual ao dmBaralho do PHP
+  return lista ? { porMao: pm, pecas: lista } : { porMao: pm };
+}
 export function novaRodada(cfg = {}, rng = Math.random, quemComeca = 0) {
   const c = { ...CONFIG_PADRAO, ...cfg };
   if (c.jogadores < 2 || c.jogadores > 4) throw new Error("De 2 a 4 jogadores.");
-  const ids = embaralhar(PECAS.map(p => p.id), rng);
+  const ids = embaralhar(c.pecas && c.pecas.length ? [...c.pecas] : PECAS.map(p => p.id), rng);   // modo personalizado: só as peças escolhidas
   const maos = Array.from({ length: c.jogadores }, (_, j) => ids.slice(j * c.porMao, (j + 1) * c.porMao));
   return {
     cfg: c, maos, dorme: ids.slice(c.jogadores * c.porMao),

@@ -9,7 +9,7 @@
  */
 require_once __DIR__ . '/_domino_dados.php';
 
-const DM_SCHEMA = 1;
+const DM_SCHEMA = 2;
 
 function dmEstrutura(PDO $pdo): void {
     $s = segredos();
@@ -147,7 +147,26 @@ function dmEstrutura(PDO $pdo): void {
         INDEX idx_sala (sala_id),
         {$U('fk_dmr_u', 'usuario_id')},
         CONSTRAINT fk_dmr_m FOREIGN KEY (mesa_id) REFERENCES domino_mesas(id) ON DELETE CASCADE) $T");
+    // versão 4.0: modelos de partida do professor, personalização da turma e o composto de cada lance
+    $pdo->exec("CREATE TABLE IF NOT EXISTS domino_modelos (
+        id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+        professor_id INT UNSIGNED NOT NULL,
+        turma_id INT UNSIGNED NULL,
+        nome VARCHAR(80) NOT NULL,
+        objetivo VARCHAR(400) NOT NULL DEFAULT '',
+        cfg TEXT NOT NULL,
+        criado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        INDEX idx_prof (professor_id), INDEX idx_turma (turma_id),
+        {$U('fk_dmmod_p', 'professor_id')}) $T");
+    dmColuna($pdo, 'domino_lances', 'formula', "VARCHAR(16) NOT NULL DEFAULT ''");
+    dmColuna($pdo, 'domino_turmas', 'cfg', 'TEXT NULL');
+    dmColuna($pdo, 'domino_turma_alunos', 'mostrar_nome', 'TINYINT UNSIGNED NOT NULL DEFAULT 0');
     @file_put_contents($marca, date('c'));
+}
+/* acrescenta uma coluna só se ela ainda não existe (vale no MySQL e no MariaDB) */
+function dmColuna(PDO $pdo, string $tab, string $col, string $def): void {
+    $tem = (int)dmV($pdo, 'SELECT COUNT(*) FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND COLUMN_NAME = ?', [$tab, $col]);
+    if (!$tem) $pdo->exec("ALTER TABLE $tab ADD COLUMN $col $def");
 }
 
 function dmDb(): PDO { $pdo = db(); dmEstrutura($pdo); return $pdo; }
@@ -227,8 +246,8 @@ function dmNovaRodada(array $cfg, array $ordem, int $quemComeca = 0): array {
     return ['cfg' => $c, 'maos' => $maos, 'dorme' => array_slice($ordem, $c['jogadores'] * $c['porMao']),
             'mesa' => [], 'vez' => $quemComeca, 'inicio' => $quemComeca, 'passes' => 0, 'jogadas' => [], 'fim' => null];
 }
-function dmEmbaralhadas(): array {
-    $a = array_keys(DM_PECAS);
+function dmEmbaralhadas(?array $pecas = null): array {
+    $a = $pecas ?: array_keys(DM_PECAS);
     for ($i = count($a) - 1; $i > 0; $i--) { $j = random_int(0, $i); [$a[$i], $a[$j]] = [$a[$j], $a[$i]]; }
     return $a;
 }
@@ -368,11 +387,144 @@ function dmRegistrarRodada(array &$p, array $r): array {
 /* configuração de uma mesa/sala vinda do navegador, sempre dentro dos limites */
 function dmCfg(array $in, int $jogadores): array {
     return [
-        'jogadores' => max(2, min(4, $jogadores)), 'porMao' => 6,
+        'jogadores' => max(2, min(4, $jogadores)),
         'criterio' => ($in['criterio'] ?? '') === 'atomos' ? 'atomos' : 'distintos',
         'empate' => ($in['empate'] ?? '') === 'menos_pecas' ? 'menos_pecas' : 'ninguem',
         'meta' => max(1, min(6, (int)($in['meta'] ?? 3))),
         'explicacoes' => ($in['explicacoes'] ?? '') === 'fim' ? 'fim' : 'agora',
         'consulta' => ($in['consulta'] ?? '') === 'bloqueada' ? 'bloqueada' : 'livre',
-    ];
+    ] + dmBaralho($in, max(2, min(4, $jogadores)));
+}
+/* classificação de uma sala: pontos por vitória; desempate por rodadas vencidas, pontos químicos e menos recusas */
+function dmClassificacao(PDO $pdo, array $s): array {
+    $pv = (int)($s['cfg']['pts_vitoria'] ?? 3);
+    $l = dmQ($pdo, 'SELECT r.usuario_id, COUNT(*) partidas, SUM(r.venceu) vitorias, SUM(r.rodadas_vencidas) rodadas, SUM(r.pontos_quimicos) quimicos,
+                           SUM(r.jogadas) jogadas, SUM(r.erros) erros
+                    FROM domino_resultados r WHERE r.sala_id = ? GROUP BY r.usuario_id', [$s['id']]);
+    foreach ($l as &$x) { foreach (['usuario_id', 'partidas', 'vitorias', 'rodadas', 'quimicos', 'jogadas', 'erros'] as $k) $x[$k] = (int)$x[$k]; $x['pontos'] = $x['vitorias'] * $pv; }
+    unset($x);
+    usort($l, fn($a, $b) => [$b['pontos'], $b['rodadas'], $b['quimicos'], $a['erros']] <=> [$a['pontos'], $a['rodadas'], $a['quimicos'], $b['erros']]);
+    return $l;
+}
+/* ---------- versão 4.0: painéis, metas, ranking e certificados ---------- */
+const DM_XP_CHAVES = ['encaixe', 'sequencia3', 'rodada', 'partida', 'questao', 'questoesTodas', 'identificacao', 'nomenclatura', 'justificativa', 'desafio', 'quiz', 'missao'];
+const DM_ORDEM = ['acido', 'base', 'sal', 'oxido'];
+function dmVazio(): array { return ['partidas' => 0, 'vitorias' => 0, 'certos' => 0, 'erros' => 0, 'por_funcao' => (object)[]]; }
+/* soma os lances (encaixes certos e recusados do próprio estudante) e as partidas, com filtros de período e de modalidade */
+function dmAgregar(PDO $pdo, array $ids, array $f): array {
+    $out = ['resumo' => ['partidas' => 0, 'vitorias' => 0, 'certos' => 0, 'erros' => 0, 'estudantes' => 0], 'por_funcao' => [], 'compostos' => [], 'evolucao' => [], 'alunos' => []];
+    if (!$ids) { foreach (DM_ORDEM as $fn) $out['por_funcao'][] = ['funcao' => $fn, 'certos' => 0, 'erros' => 0]; return $out; }
+    $ph = implode(',', array_fill(0, count($ids), '?'));
+    $wl = ["l.usuario_id IN ($ph)", "l.tipo IN ('jogou', 'erro')"]; $pl = $ids;
+    $wr = ["r.usuario_id IN ($ph)"]; $pr = $ids;
+    if ($f['de'] ?? '') { $wl[] = 'l.criado_em >= ?'; $pl[] = $f['de'] . ' 00:00:00'; $wr[] = 'r.criado_em >= ?'; $pr[] = $f['de'] . ' 00:00:00'; }
+    if ($f['ate'] ?? '') { $d = date('Y-m-d', strtotime($f['ate'] . ' +1 day')) . ' 00:00:00'; $wl[] = 'l.criado_em < ?'; $pl[] = $d; $wr[] = 'r.criado_em < ?'; $pr[] = $d; }
+    if (($f['modo'] ?? '') === 'online') { $wl[] = 'm.sala_id IS NULL'; $wr[] = 'r.sala_id IS NULL'; }
+    if (($f['modo'] ?? '') === 'sala') { $wl[] = 'm.sala_id IS NOT NULL'; $wr[] = 'r.sala_id IS NOT NULL'; }
+    $WL = implode(' AND ', $wl);
+    $al = []; $pf = array_fill_keys(DM_ORDEM, ['certos' => 0, 'erros' => 0]); $cp = [];
+    foreach (dmQ($pdo, "SELECT l.usuario_id, l.funcao, l.formula, l.tipo, COUNT(*) n FROM domino_lances l JOIN domino_mesas m ON m.id = l.mesa_id
+                        WHERE $WL GROUP BY l.usuario_id, l.funcao, l.formula, l.tipo", $pl) as $x) {
+        $id = (int)$x['usuario_id']; $k = $x['tipo'] === 'jogou' ? 'certos' : 'erros'; $n = (int)$x['n']; $fn = $x['funcao'];
+        $al[$id] = $al[$id] ?? ['partidas' => 0, 'vitorias' => 0, 'certos' => 0, 'erros' => 0, 'por_funcao' => []];
+        $al[$id][$k] += $n; $out['resumo'][$k] += $n;
+        if (isset($pf[$fn])) { $pf[$fn][$k] += $n; $al[$id]['por_funcao'][$fn][$k] = ($al[$id]['por_funcao'][$fn][$k] ?? 0) + $n; }
+        if ($x['formula'] !== '' && isset(DM_COMPOSTOS[$x['formula']])) { $cp[$x['formula']] = $cp[$x['formula']] ?? ['certos' => 0, 'erros' => 0]; $cp[$x['formula']][$k] += $n; }
+    }
+    foreach (dmQ($pdo, 'SELECT r.usuario_id, COUNT(*) partidas, SUM(r.venceu) vitorias FROM domino_resultados r WHERE ' . implode(' AND ', $wr) . ' GROUP BY r.usuario_id', $pr) as $x) {
+        $id = (int)$x['usuario_id'];
+        $al[$id] = $al[$id] ?? ['partidas' => 0, 'vitorias' => 0, 'certos' => 0, 'erros' => 0, 'por_funcao' => []];
+        $al[$id]['partidas'] = (int)$x['partidas']; $al[$id]['vitorias'] = (int)$x['vitorias'];
+        $out['resumo']['partidas'] += (int)$x['partidas']; $out['resumo']['vitorias'] += (int)$x['vitorias'];
+    }
+    foreach ($al as &$a) { $a['por_funcao'] = (object)$a['por_funcao']; } unset($a);
+    $out['resumo']['estudantes'] = count($al);
+    foreach (DM_ORDEM as $fn) $out['por_funcao'][] = ['funcao' => $fn] + $pf[$fn];
+    foreach ($cp as $fo => $v) $out['compostos'][] = ['formula' => $fo, 'funcao' => DM_COMPOSTOS[$fo][0]] + $v;
+    usort($out['compostos'], fn($a, $b) => [$b['erros'], $a['certos']] <=> [$a['erros'], $b['certos']]);
+    foreach (dmQ($pdo, "SELECT DATE_FORMAT(DATE_SUB(DATE(l.criado_em), INTERVAL WEEKDAY(l.criado_em) DAY), '%Y-%m-%d') semana, l.tipo, COUNT(*) n
+                        FROM domino_lances l JOIN domino_mesas m ON m.id = l.mesa_id WHERE $WL GROUP BY semana, l.tipo ORDER BY semana", $pl) as $x) {
+        $s = $x['semana'];
+        if (!$out['evolucao'] || end($out['evolucao'])['semana'] !== $s) $out['evolucao'][] = ['semana' => $s, 'certos' => 0, 'erros' => 0];
+        $out['evolucao'][count($out['evolucao']) - 1][$x['tipo'] === 'jogou' ? 'certos' : 'erros'] += (int)$x['n'];
+    }
+    $out['alunos'] = $al;
+    return $out;
+}
+/* o que o estudante fez sozinho (salvo na conta pelo progresso do jogo) */
+function dmResumoEstudo(array $d): array {
+    $q = $d['quiz'] ?? [];
+    return ['xp' => (int)($d['xp'] ?? 0), 'certos' => (int)($d['certos'] ?? 0), 'erros' => (int)($d['erros'] ?? 0),
+            'quiz' => ['sessoes' => (int)($q['sessoes'] ?? 0), 'certos' => (int)($q['certos'] ?? 0), 'total' => (int)($q['total'] ?? 0), 'melhor_nivel' => (object)array_map('intval', is_array($q['melhorNivel'] ?? null) ? $q['melhorNivel'] : [])],
+            'desafios' => (int)($d['desafios']['feitos'] ?? 0), 'dicas' => (int)($d['dicas'] ?? 0), 'modulos' => count(array_filter(is_array($d['modulos'] ?? null) ? $d['modulos'] : [])),
+            'missoes' => (int)($d['missoes']['total'] ?? 0), 'partidas' => (int)($d['partidas'] ?? 0)];
+}
+/* metas coletivas da turma (todos juntos, sem ranking) */
+function dmColetiva(PDO $pdo, array $ids): array {
+    $certos = 0; $partidas = 0; $pf = array_fill_keys(DM_ORDEM, ['c' => 0, 'e' => 0]);
+    if ($ids) {
+        $ph = implode(',', array_fill(0, count($ids), '?'));
+        foreach (dmQ($pdo, "SELECT funcao, tipo, COUNT(*) n FROM domino_lances WHERE usuario_id IN ($ph) AND tipo IN ('jogou', 'erro') GROUP BY funcao, tipo", $ids) as $x) {
+            if ($x['tipo'] === 'jogou') $certos += (int)$x['n'];
+            if (isset($pf[$x['funcao']])) $pf[$x['funcao']][$x['tipo'] === 'jogou' ? 'c' : 'e'] += (int)$x['n'];
+        }
+        $partidas = (int)dmV($pdo, "SELECT COUNT(DISTINCT mesa_id) FROM domino_resultados WHERE usuario_id IN ($ph)", $ids);
+    }
+    $boas = count(array_filter($pf, fn($v) => $v['c'] + $v['e'] >= 20 && $v['c'] / ($v['c'] + $v['e']) >= 0.8));
+    $m = [['🔗', '100 encaixes certos juntos', $certos, 100], ['⛓️', '500 encaixes certos juntos', $certos, 500], ['🎲', '30 partidas jogadas pela turma', $partidas, 30],
+          ['🧪', 'As 4 funções com 80% de acerto (pelo menos 20 lances em cada)', $boas, 4]];
+    return array_map(fn($x) => ['emoji' => $x[0], 'nome' => $x[1], 'valor' => min($x[2], $x[3]), 'meta' => $x[3], 'feito' => $x[2] >= $x[3]], $m);
+}
+/* ranking opcional da turma: 3 pontos por partida vencida + 1 por rodada vencida (só quem já jogou) */
+function dmRanking(PDO $pdo, array $ids): array {
+    if (!$ids) return [];
+    $ph = implode(',', array_fill(0, count($ids), '?'));
+    $l = dmQ($pdo, "SELECT usuario_id, SUM(venceu) vitorias, SUM(rodadas_vencidas) rodadas, SUM(jogadas) certos FROM domino_resultados WHERE usuario_id IN ($ph) GROUP BY usuario_id", $ids);
+    foreach ($l as &$x) { $x = ['usuario_id' => (int)$x['usuario_id'], 'vitorias' => (int)$x['vitorias'], 'certos' => (int)$x['certos'], 'pontos' => 3 * (int)$x['vitorias'] + (int)$x['rodadas']]; } unset($x);
+    usort($l, fn($a, $b) => [$b['pontos'], $b['certos']] <=> [$a['pontos'], $a['certos']]);
+    return $l;
+}
+/* código de verificação do certificado: não dá para inventar sem a chave do servidor */
+function dmCodigoCert(int $salaId, string $cod, int $uid): string {
+    $s = segredos();
+    return $cod . '-' . strtoupper(substr(hash_hmac('sha256', "$salaId:$uid", ($s['DB_PASS'] ?? '') . '|domino-certificado'), 0, 10));
+}
+/* modelo de partida do professor (modo personalizado): vale para quem o criou e para os estudantes da turma dele */
+function dmModelo(PDO $pdo, array $u, int $id): array {
+    $m = dmQ($pdo, 'SELECT id, professor_id, turma_id, nome, objetivo, cfg FROM domino_modelos WHERE id = ?', [$id])[0] ?? null;
+    if (!$m) erro(404, 'Modelo de partida não encontrado.');
+    $ok = (int)$m['professor_id'] === $u['id'] || $u['admin']
+       || ($m['turma_id'] && (int)dmV($pdo, 'SELECT COUNT(*) FROM domino_turma_alunos WHERE turma_id = ? AND usuario_id = ?', [(int)$m['turma_id'], $u['id']]));
+    if (!$ok) erro(403, 'Este modelo é de outra turma.');
+    $m['cfg'] = json_decode($m['cfg'], true) ?: [];
+    return $m;
+}
+function dmComModelo(PDO $pdo, array $u, array $in): array {
+    if (empty($in['modelo_id'])) return $in;
+    $m = dmModelo($pdo, $u, (int)$in['modelo_id']);
+    return array_merge($in, $m['cfg'], ['modelo' => $m['nome'], 'objetivo' => $m['objetivo']]);
+}
+/* configuração de um modelo, sempre dentro dos limites */
+function dmModeloCfg(array $c): array {
+    $j = max(2, min(4, (int)($c['jogadores'] ?? 2)));
+    $b = dmCfg($c, $j);
+    $out = ['jogadores' => $j, 'porMao' => max(3, min(7, (int)($c['porMao'] ?? 6))), 'criterio' => $b['criterio'], 'empate' => $b['empate'], 'meta' => $b['meta'],
+            'explicacoes' => $b['explicacoes'], 'consulta' => $b['consulta'], 'duracao' => max(0, min(180, (int)($c['duracao'] ?? 0)))];
+    if (!empty($b['pecas'])) $out['pecas'] = $b['pecas'];
+    return $out;
+}
+/* modo personalizado: o professor escolhe as peças (de 10 a 28) e quantas vão para cada mão (3 a 7).
+   Se não couber, a mão diminui até caber: jogadores × mão nunca passa do baralho. */
+function dmBaralho(array $in, int $jogadores): array {
+    $ids = array_values(array_unique(array_filter(array_map('intval', is_array($in['pecas'] ?? null) ? $in['pecas'] : []), fn($i) => isset(DM_PECAS[$i]))));
+    sort($ids);
+    $pecas = count($ids) >= max(10, 3 * $jogadores) && count($ids) < count(DM_PECAS) ? $ids : null;   // cada mão precisa de pelo menos 3 peças
+    $n = $pecas ? count($pecas) : count(DM_PECAS);
+    $porMao = max(3, min(7, (int)($in['porMao'] ?? 6)));
+    $porMao = max(3, min($porMao, intdiv($n, $jogadores)));
+    $out = ['porMao' => $porMao];
+    if ($pecas) $out['pecas'] = $pecas;
+    $obj = dmTexto($in['objetivo'] ?? '', 300); if ($obj !== '') $out['objetivo'] = $obj;
+    $mod = dmTexto($in['modelo'] ?? '', 80); if ($mod !== '') $out['modelo'] = $mod;
+    return $out;
 }

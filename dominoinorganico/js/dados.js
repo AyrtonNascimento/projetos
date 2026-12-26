@@ -177,7 +177,7 @@ export const QUESTOES_CAPITULO = [
 
 /* XP pedagógico (independente da pontuação da partida). Não há perda de XP. */
 export const XP = { encaixe: 10, sequencia3: 20, rodada: 30, partida: 50, questao: 10, questoesTodas: 40,
-  identificacao: 5, nomenclatura: 10, justificativa: 15, desafio: 25, quiz: 40 };
+  identificacao: 5, nomenclatura: 10, justificativa: 15, desafio: 25, quiz: 40, missao: 100 };
 
 /* Biblioteca (versão 2.0): estado e propriedades a 25 °C e 1 atm, usos industriais e impactos ambientais.
    Fontes: PERUZZO e CANTO (2006), FONSECA (2012) e HAYNES, CRC Handbook of Chemistry and Physics (dados físicos). */

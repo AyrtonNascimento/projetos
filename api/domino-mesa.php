@@ -32,6 +32,7 @@ switch ($acao) {
 case 'criar': {
     $exigePost();
     if (limiteEstourado('dm_mesa_' . $u['id'], 40, 60)) erro(429, 'Muitas mesas criadas na última hora.');
+    $in = dmComModelo($pdo, $u, $in);
     $cfg = dmCfg($in, (int)($in['jogadores'] ?? 2));
     $cod = dmNovoCodigo($pdo, 'domino_mesas');
     $pdo->prepare('INSERT INTO domino_mesas (codigo, host_id, nome, cfg) VALUES (?,?,?,?)')
@@ -134,12 +135,12 @@ case 'passar': {
             if (!$x['ok']) {
                 if (empty($x['explicacao'])) return ['valido' => false, 'erro' => $x['erro']];
                 // encaixe errado: nada muda na mesa; conta como dificuldade daquela função
-                dmmLance($pdo, $m, $u['id'], $a, 'erro', $id, dmmFuncaoEmJogo($id, $ponta));
+                dmmLance($pdo, $m, $u['id'], $a, 'erro', $id, dmmFuncaoEmJogo($id, $ponta), dmmCompostoEmJogo($id, $ponta));
                 $agora = ($m['cfg']['explicacoes'] ?? 'agora') === 'agora';
                 if (!$agora) { $rod['erros'][$a][] = $x['explicacao']; dmmSalvar($pdo, $m, ['rodada' => $rod]); }
                 return ['valido' => false, 'encaixe' => false, 'explicacao' => $agora ? $x['explicacao'] : null];
             }
-            dmmLance($pdo, $m, $u['id'], $a, 'jogou', $id, dmmFuncaoEmJogo($id, $ponta));
+            dmmLance($pdo, $m, $u['id'], $a, 'jogou', $id, dmmFuncaoEmJogo($id, $ponta), dmmCompostoEmJogo($id, $ponta));
         }
         unset($rod);
         dmmDepoisDoLance($pdo, $m);

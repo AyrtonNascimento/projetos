@@ -3,12 +3,12 @@
    Aprender (módulos conceituais), Tabela periódica interativa, Quiz inorgânico e Desafios químicos.
    app.js chama iniciar(ctx) com as ferramentas comuns (progresso, XP, peças em HTML).
    ========================================================= */
-import { FUNCOES, ORDEM_FUNCOES, COMPOSTOS, PECAS, ELEMENTOS, XP } from "./dados.js?v=20261226c";
-import * as M from "./motor.js?v=20261226c";
-import { TABELA, POR_SIMBOLO, CATEGORIAS, ESTADOS, posicao, massaNum } from "./tabela.js?v=20261226c";
-import { NIVEIS, TEMAS, gerarBanco } from "./quiz.js?v=20261226c";
+import { FUNCOES, ORDEM_FUNCOES, COMPOSTOS, PECAS, ELEMENTOS, XP } from "./dados.js?v=20261226d";
+import * as M from "./motor.js?v=20261226d";
+import { TABELA, POR_SIMBOLO, CATEGORIAS, ESTADOS, posicao, massaNum } from "./tabela.js?v=20261226d";
+import { NIVEIS, TEMAS, gerarBanco } from "./quiz.js?v=20261226d";
 import { CATIONS, ANIONS, cargaTxt, bonitaIon, bonitaEq, conferirMontagem, formulaIonica, neutralizar, ACIDOS_NEUTRALIZACAO, BASES_NEUTRALIZACAO,
-  nox, noxTxt, PH, carater, INDICADORES, corIndicador } from "./quimica.js?v=20261226c";
+  nox, noxTxt, PH, carater, INDICADORES, corIndicador } from "./quimica.js?v=20261226d";
 
 let C = null;                       // contexto vindo do app.js
 export const nomeTema = t => TEMAS[t] || t;

@@ -4,9 +4,9 @@
    esta tela só mostra o que o servidor manda e envia a escolha do estudante.
    Tempo real: consulta a cada 1,5 s; o servidor só manda dados quando a versão muda.
    ========================================================= */
-import { FUNCOES, ORDEM_FUNCOES, COMPOSTOS, XP } from "./dados.js?v=20261226c";
-import * as M from "./motor.js?v=20261226c";
-import { gerarBanco, TEMAS, NIVEIS } from "./quiz.js?v=20261226c";
+import { FUNCOES, ORDEM_FUNCOES, COMPOSTOS, XP } from "./dados.js?v=20261226d";
+import * as M from "./motor.js?v=20261226d";
+import { gerarBanco, TEMAS, NIVEIS } from "./quiz.js?v=20261226d";
 
 let C;
 export function iniciar(ctx) { C = ctx; }
@@ -65,6 +65,19 @@ const regrasHTML = c => `<fieldset><legend>Meta da partida</legend><div class="o
   <fieldset><legend>Empate no fechamento</legend><div class="opcoes">${radio("empate", "ninguem", "Rodada sem vencedor", c.empate || "ninguem")}${radio("empate", "menos_pecas", "Vence quem tem menos peças", c.empate)}</div></fieldset>
   <fieldset><legend>Explicação dos erros</legend><div class="opcoes">${radio("explicacoes", "agora", "Na hora", c.explicacoes || "agora")}${radio("explicacoes", "fim", "Só no fim da rodada (sem vantagem na partida)", c.explicacoes)}</div></fieldset>`;
 
+/* modelos de partida do professor (versão 4.0): a escolha substitui as regras do formulário */
+const modeloHTML = id => `<label class="campo">Modelo de partida (opcional)<select name="modelo_id" id="${id}"><option value="">Nenhum: usar as regras abaixo</option></select></label>
+  <p class="msg" id="${id}Info">Com um modelo, valem as peças, a mão, a meta e as regras que o professor escolheu.</p>`;
+function carregarModelos(sel, pre) {
+  geral("modelos").then(r => {
+    if (!r.modelos.length) { sel.closest("label").hidden = true; $("#" + sel.id + "Info").hidden = true; return; }
+    sel.insertAdjacentHTML("beforeend", r.modelos.map(m => `<option value="${m.id}" ${m.id === pre ? "selected" : ""}>${esc(m.nome)}${m.turma ? ` · ${esc(m.turma)}` : ""}</option>`).join(""));
+    const info = () => { const m = r.modelos.find(x => x.id === +sel.value); $("#" + sel.id + "Info").textContent = m ? `${m.objetivo ? "🎯 " + m.objetivo + " · " : ""}${m.cfg.pecas ? m.cfg.pecas.length : 28} peças, até ${m.cfg.porMao || 6} por mão, meta ${m.cfg.meta || 3}. As regras abaixo são ignoradas.` : "Com um modelo, valem as peças, a mão, a meta e as regras que o professor escolheu."; };
+    sel.addEventListener("change", info); info();
+  }).catch(() => { sel.closest("label").hidden = true; });
+}
+const modeloTxt = c => c && c.modelo ? `<p class="msg">🧩 Modelo do professor: <b>${esc(c.modelo)}</b>${c.objetivo ? ` · 🎯 ${esc(c.objetivo)}` : ""}${c.pecas ? ` · ${c.pecas.length} peças` : ""}${c.porMao ? ` · ${c.porMao} por mão` : ""}</p>` : "";
+
 /* ================= PARTIDAS ONLINE ================= */
 export function telaOnline() {
   const main = C.main;
@@ -77,6 +90,7 @@ export function telaOnline() {
     <label class="campo">Código da mesa (6 letras ou números)<input id="onCod" maxlength="6" autocomplete="off" autocapitalize="characters" placeholder="EX.: K7MPQ2" required></label>
     <p><button class="bt pri" type="submit">Entrar</button></p><div id="onEntrarMsg"></div></form>
    <form class="cartao" id="onCriar"><h2>Criar uma mesa</h2>
+    ${modeloHTML("onModelo")}
     <fieldset><legend>Jogadores</legend><div class="opcoes">${[2, 3, 4].map(n => radio("jogadores", n, n, 2)).join("")}</div></fieldset>
     ${regrasHTML({ meta: 3 })}
     <p><button class="bt pri" type="submit">➕ Criar e chamar os colegas</button></p><div id="onCriarMsg"></div></form>
@@ -84,11 +98,12 @@ export function telaOnline() {
   <h2>Minhas mesas abertas</h2><div id="onMinhas"><p class="carregando">Carregando…</p></div>
   <h2>Meu histórico online</h2><div id="onHist"><p class="carregando">Carregando…</p></div>
   <p class="linha"><a class="bt" href="#/aovivo">👩‍🏫 Sala de aula ao vivo</a><a class="bt" href="#/turmas">🏫 Turmas</a></p>`;
+  carregarModelos($("#onModelo"), 0);
   $("#onEntrar").addEventListener("submit", e => { e.preventDefault(); const c = $("#onCod").value.trim().toUpperCase(); if (c.length === 6) location.hash = "#/mesa/" + c; else aviso($("#onEntrarMsg"), "O código tem 6 caracteres."); });
   $("#onCriar").addEventListener("submit", async e => {
     e.preventDefault();
     const d = Object.fromEntries(new FormData(e.target));
-    try { const r = await mesa("criar", { jogadores: +d.jogadores, meta: +d.meta, criterio: d.criterio, empate: d.empate, explicacoes: d.explicacoes }); location.hash = "#/mesa/" + r.codigo; }
+    try { const r = await mesa("criar", { jogadores: +d.jogadores, meta: +d.meta, criterio: d.criterio, empate: d.empate, explicacoes: d.explicacoes, modelo_id: +d.modelo_id || undefined }); location.hash = "#/mesa/" + r.codigo; }
     catch (x) { aviso($("#onCriarMsg"), esc(x.message)); }
   });
   mesa("minhas").then(r => {
@@ -152,7 +167,7 @@ function desenharMesaOnline() {
       <div class="cartao" style="text-align:center"><p>Chame os colegas com o código</p><p class="codigo-grande">${esc(cod)}</p><div id="onQr" class="qr" aria-label="QR Code da mesa"></div>
         <p><button type="button" class="bt" id="onCopiar">📋 Copiar o link</button></p></div>
       <div class="cartao"><h2>Na mesa (${st.jogadores.length} de ${st.cfg.jogadores})</h2><ul>${st.jogadores.map(j => `<li>${esc(j.nome)}${j.eu ? " (você)" : ""}</li>`).join("")}</ul>
-        <p>Meta: ${st.cfg.meta} ponto(s) · ${st.cfg.criterio === "atomos" ? "Z × átomos" : "soma dos Z"} · explicações ${st.cfg.explicacoes === "fim" ? "no fim da rodada" : "na hora"}</p>
+        ${modeloTxt(st.cfg)}<p>Meta: ${st.cfg.meta} ponto(s) · ${st.cfg.criterio === "atomos" ? "Z × átomos" : "soma dos Z"} · explicações ${st.cfg.explicacoes === "fim" ? "no fim da rodada" : "na hora"}</p>
         ${st.sou_host ? `<p><button type="button" class="bt pri" id="onComecar" ${st.jogadores.length < 2 ? "disabled" : ""}>▶ Começar com ${st.jogadores.length} jogador(es)</button></p>
           <p class="msg">${cheia ? "Mesa completa." : "Dá para começar com quem já entrou (mínimo 2)."}</p>` : `<p class="msg">Esperando quem criou a mesa começar a partida…</p>`}
       </div></div>
@@ -273,6 +288,7 @@ export async function telaAoVivo() {
     <p><button class="bt pri" type="submit">Entrar</button></p><div id="avMsg"></div></form>
    ${prof ? `<form class="cartao" id="avCriar"><h2>Abrir uma sala (professor)</h2>
     <label class="campo">Nome da atividade<input name="nome" maxlength="120" required placeholder="Ex.: Campeonato do 1º A"></label>
+    ${modeloHTML("avModelo")}
     <label class="campo">Turma (opcional: só os estudantes dela entram)<select name="turma_id" id="avTurma"><option value="">Qualquer estudante com o código</option></select></label>
     <fieldset><legend>Tipo</legend><div class="opcoes">${radio("tipo", "aula", "Aula (rodadas livres)", "aula")}${radio("tipo", "campeonato", "🏆 Campeonato", "aula")}</div></fieldset>
     <fieldset id="avCamp" hidden><legend>Regulamento do campeonato</legend>
@@ -297,13 +313,14 @@ export async function telaAoVivo() {
   if (!prof) return;
   const f = $("#avCriar");
   f.addEventListener("change", () => { $("#avCamp").hidden = new FormData(f).get("tipo") !== "campeonato"; });
+  carregarModelos($("#avModelo"), +q.get("modelo") || 0);
   geral("turmas").then(r => { $("#avTurma").insertAdjacentHTML("beforeend", r.turmas.map(t => `<option value="${t.id}">${esc(t.nome)} (${t.alunos})</option>`).join("")); }).catch(() => {});
   f.addEventListener("submit", async e => {
     e.preventDefault();
     const d = Object.fromEntries(new FormData(f));
     try {
       const r = await sala("criar", { nome: d.nome, turma_id: d.turma_id ? +d.turma_id : null, tipo: d.tipo, rodadas: +d.rodadas, pts_vitoria: +d.pts_vitoria, por_mesa: +d.por_mesa,
-        meta: +d.meta, criterio: d.criterio, empate: d.empate, explicacoes: d.explicacoes, consulta: d.consulta, ranking_publico: !!d.ranking_publico });
+        meta: +d.meta, criterio: d.criterio, empate: d.empate, explicacoes: d.explicacoes, consulta: d.consulta, ranking_publico: !!d.ranking_publico, modelo_id: +d.modelo_id || undefined });
       location.hash = "#/sala/" + r.codigo;
     } catch (x) { aviso($("#avCriarMsg"), esc(x.message)); }
   });
@@ -337,6 +354,7 @@ function desenharSala() {
   const situacao = { lobby: "esperando a turma", jogando: `rodada ${st.rodada} em andamento`, intervalo: `intervalo depois da rodada ${st.rodada}`, fim: "encerrada" }[st.estado];
   const cab = `<h1>${st.tipo === "campeonato" ? "🏆" : "👩‍🏫"} ${esc(st.nome)}</h1>
     <p>Sala <b>${esc(cod)}</b> · ${situacao}${st.tipo === "campeonato" ? ` · rodada ${st.rodada} de ${st.rodadas_total}` : ""} · ${st.n_participantes} estudante(s)${st.pausada ? " · <b>⏸ pausada</b>" : ""}</p>
+    ${modeloTxt(st.cfg)}${st.estado === "fim" && !host ? `<p><a class="bt" href="#/certificado/${esc(cod)}">📜 Meu certificado de participação</a></p>` : ""}
     ${st.mensagem ? `<div class="aviso">📣 ${esc(st.mensagem)}</div>` : ""}`;
   const quiz = st.quiz ? quizHTML(st.quiz, host) : "";
   const mesas = (st.mesas || []).length ? `<h2>Mesas da rodada ${st.rodada}</h2><div class="grade" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr))">${st.mesas.map(m => `<div class="cartao mesa-card ${m.minha ? "minha" : ""}">
@@ -486,7 +504,7 @@ async function telaTurma(id) {
   let r; try { r = await geral("turma_alunos", null, `&id=${id}`); } catch (x) { main.innerHTML = `<div class="aviso erro">${esc(x.message)}</div><p><a class="bt" href="#/turmas">← Turmas</a></p>`; return; }
   const t = r.turma;
   main.innerHTML = `<h1>🏫 ${esc(t.nome)}</h1><p>Código para os estudantes entrarem: <b class="codigo-grande" style="font-size:1.4rem">${t.codigo}</b></p>
-   <p class="linha"><a class="bt pri" href="#/aovivo">👩‍🏫 Abrir uma sala ao vivo para esta turma</a><a class="bt" href="#/turmas">← Turmas</a></p>
+   <p class="linha"><a class="bt pri" href="#/aovivo">👩‍🏫 Abrir uma sala ao vivo para esta turma</a><a class="bt" href="#/painel/${t.id}">📊 Painel da turma</a><a class="bt" href="#/personalizar/${t.id}">⚙️ Personalizar</a><a class="bt" href="#/modelos">🧩 Modelos</a><a class="bt" href="#/turmas">← Turmas</a></p>
    <h2>Estudantes (${r.alunos.length})</h2>
    ${r.alunos.length ? `<div class="tabela"><table><thead><tr><th>Estudante</th><th>Partidas online</th><th>Vitórias</th><th>Encaixes certos / recusados</th><th>Recusas por função</th><th>Ajustes</th><th></th></tr></thead><tbody>
     ${r.alunos.map(a => { const s = a.resumo || {}; const pf = s.por_funcao || {}; return `<tr><td>${esc(a.nome)}</td><td>${s.partidas || 0}</td><td>${s.vitorias || 0}</td><td>${s.certos || 0} / ${s.erros || 0}</td>

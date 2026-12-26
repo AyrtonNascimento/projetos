@@ -60,16 +60,7 @@ function dsMesas(PDO $pdo, array $s, ?int $rodada = null): array {
     return array_map(fn($r) => dmmMesa($pdo, $r['codigo']), dmQ($pdo, 'SELECT codigo FROM domino_mesas WHERE sala_id = ? AND sala_rodada = ? ORDER BY id', [$s['id'], $rodada ?? $s['rodada']]));
 }
 /* classificação: pontos de vitória; desempate por rodadas vencidas, pontos químicos e menos encaixes errados */
-function dsClassificacao(PDO $pdo, array $s): array {
-    $pv = (int)($s['cfg']['pts_vitoria'] ?? 3);
-    $l = dmQ($pdo, 'SELECT r.usuario_id, COUNT(*) partidas, SUM(r.venceu) vitorias, SUM(r.rodadas_vencidas) rodadas, SUM(r.pontos_quimicos) quimicos,
-                           SUM(r.jogadas) jogadas, SUM(r.erros) erros
-                    FROM domino_resultados r WHERE r.sala_id = ? GROUP BY r.usuario_id', [$s['id']]);
-    foreach ($l as &$x) { foreach (['usuario_id', 'partidas', 'vitorias', 'rodadas', 'quimicos', 'jogadas', 'erros'] as $k) $x[$k] = (int)$x[$k]; $x['pontos'] = $x['vitorias'] * $pv; }
-    unset($x);
-    usort($l, fn($a, $b) => [$b['pontos'], $b['rodadas'], $b['quimicos'], $a['erros']] <=> [$a['pontos'], $a['rodadas'], $a['quimicos'], $b['erros']]);
-    return $l;
-}
+function dsClassificacao(PDO $pdo, array $s): array { return dmClassificacao($pdo, $s); }
 /* distribui os presentes em mesas de 2 a 4, o mais equilibradas possível */
 function dsGrupos(array $ids, int $porMesa): array {
     $n = count($ids);
@@ -124,9 +115,11 @@ case 'criar': {
     $nome = dmTexto($in['nome'] ?? '', 120);
     if (mb_strlen($nome) < 3) erro(422, 'Dê um nome à atividade.');
     $tipo = ($in['tipo'] ?? '') === 'campeonato' ? 'campeonato' : 'aula';
+    $in = dmComModelo($pdo, $u, $in);
     $cfg = dmCfg($in, 4) + ['por_mesa' => max(2, min(4, (int)($in['por_mesa'] ?? 4))), 'pts_vitoria' => max(1, min(5, (int)($in['pts_vitoria'] ?? 3))),
                             'ranking_publico' => !empty($in['ranking_publico'])];
-    unset($cfg['jogadores'], $cfg['porMao']);
+    unset($cfg['jogadores']);
+    $cfg['porMao'] = max(3, min(7, (int)($in['porMao'] ?? 6)));   // cada mesa ajusta ao seu número de jogadores
     $turma = !empty($in['turma_id']) ? (int)$in['turma_id'] : null;
     if ($turma && (int)dmV($pdo, 'SELECT professor_id FROM domino_turmas WHERE id = ?', [$turma]) !== $u['id']) $turma = null;
     if (limiteEstourado('dm_sala_' . $u['id'], 30, 60)) erro(429, 'Muitas salas criadas na última hora.');

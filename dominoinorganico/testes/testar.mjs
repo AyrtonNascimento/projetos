@@ -271,12 +271,63 @@ igual(D.BIBLIO && Object.keys(D.COMPOSTOS).every(f => D.BIBLIO[f] && D.BIBLIO[f]
       ok(lancesN > 10000, `comparação com mais de 10 mil lances (${lancesN})`);
       igual(difs, 0, "motor PHP = motor JS em todos os lances, erros, explicações e resultados" + (primeira ? " · " + primeira : ""));
     }
+    const cb = [[[], 6, 2], [null, 6, 4], [[1, 2, 3], 6, 2], [D.PECAS.map(p => p.id), 6, 4], [[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], 6, 4], [[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], 5, 2],
+      [[5, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 99], 7, 2], [[1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 9, 3], [[1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 0, 2], [[28, 27, 26, 25, 24, 23, 22, 21, 20, 19, 18], 3, 4]];
+    const cod = `if (!function_exists("texto")) { function texto($v, int $m): string { return mb_substr(trim(preg_replace("/\\s+/u", " ", (string)$v) ?? ""), 0, $m); } } require ${JSON.stringify(join(RAIZ, "../api/_domino.php").replace(/\\/g, "/"))}; echo json_encode(array_map(fn($c) => dmBaralho(['pecas' => $c[0], 'porMao' => $c[1]], $c[2]), json_decode(stream_get_contents(STDIN), true)));`;
+    const ob = spawnSync(PHP, ["-r", cod], { input: JSON.stringify(cb), encoding: "utf8" });
+    let pb = null; try { pb = JSON.parse(ob.stdout); } catch (e) { falhas.push("dmBaralho não respondeu: " + (ob.stderr || ob.stdout).slice(0, 300)); }
+    if (pb) cb.forEach((c, i) => igual(pb[i], M.baralho(...c), `baralho do modelo igual no PHP e no JS (caso ${i + 1})`));
   }
+}
+
+/* ---------- 8b. versão 4.0: baralhos dos modelos, missões e gráficos ---------- */
+{
+  const casosB = [[[], 6, 2], [null, 6, 4], [[1, 2, 3], 6, 2], [D.PECAS.map(p => p.id), 6, 4], [[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], 6, 4], [[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], 5, 2],
+    [[5, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 99], 7, 2], [[1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 9, 3], [[1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 0, 2], [[28, 27, 26, 25, 24, 23, 22, 21, 20, 19, 18], 3, 4]];
+  for (const [pecas, pm, j] of casosB) {
+    const b = M.baralho(pecas, pm, j), n = b.pecas ? b.pecas.length : 28;
+    ok(b.porMao >= 3 && b.porMao <= 7 && b.porMao * j <= n, `baralho ${JSON.stringify(pecas)?.slice(0, 40)} mão ${pm} × ${j}: mão ${b.porMao} cabe em ${n} peças`);
+    const r = M.novaRodada({ jogadores: j, ...b }, M.rngSemente(7));
+    const todas = [...r.maos.flat(), ...r.dorme];
+    igual(todas.length, n, `rodada com o baralho do modelo usa ${n} peças`);
+    if (b.pecas) ok(todas.every(id => b.pecas.includes(id)), "só saem peças do modelo");
+    ok(r.maos.every(m => m.length === b.porMao), "cada mão com o tamanho calculado");
+  }
+  globalThis.__casosB = casosB;
+  const MI = await import(`../js/gamificacao.js?v=${V}`), G = await import(`../js/graficos.js?v=${V}`);
+  const P0 = () => ({ certos: 0, partidas: 0, rodadasVencidas: 0, quiz: { sessoes: 0 }, desafios: { feitos: 0 }, justificativas: 0, classificador: { certos: 0 }, modulos: {} });
+  for (let d = 1; d <= 60; d++) {
+    const dia = new Date(2026, 11, d), k = MI.chaves(dia), a = MI.sorteio(k.dia), b = MI.sorteio(k.semana, a);
+    ok(a[0] !== a[1] && b[0] !== b[1] && !b.some(x => a.includes(x)), `missões de ${k.dia}: duas por período, sem repetir as do dia na semana`);
+    igual(MI.sorteio(k.dia), a, "o sorteio da missão é o mesmo em qualquer aparelho");
+  }
+  const P = P0(), dia = new Date(2026, 11, 26);
+  const e0 = MI.estado(P, dia);
+  igual(e0.length, 4, "quatro missões (2 do dia, 2 da semana)");
+  ok(e0.every(m => m.prog === 0 && !m.feito), "missões começam do zero no dia");
+  for (const m of e0) { const t = MI.TIPOS[m.tipo]; if (m.tipo === "encaixes") P.certos += 50; if (m.tipo === "partidas") P.partidas += 5; if (m.tipo === "rodadas") P.rodadasVencidas += 5;
+    if (m.tipo === "quiz") P.quiz.sessoes += 5; if (m.tipo === "desafios") P.desafios.feitos += 9; if (m.tipo === "justificativas") P.justificativas += 9; if (m.tipo === "classificar") P.classificador.certos += 20;
+    if (m.tipo === "modulos") P.modulos = { a: 1, b: 1, c: 1, d: 1 }; ok(!!t, "tipo de missão conhecido"); }
+  let xp = 0; const RealDate = Date;
+  globalThis.Date = class extends RealDate { constructor(...a) { super(...(a.length ? a : [2026, 11, 26, 10])); } };
+  const novas = MI.verificar(P, v => (xp += v), 100), denovo = MI.verificar(P, v => (xp += v), 100);
+  globalThis.Date = RealDate;
+  igual(novas.length, 4, "as quatro missões cumpridas são concluídas");
+  igual(denovo.length, 0, "missão concluída não dá XP duas vezes");
+  igual(xp, 400, "cada missão dá o XP configurado");
+  igual(P.missoes.total, 4, "o total de missões concluídas é guardado");
+  const svg = G.barras([{ rotulo: "▲ Ácido", valor: 75, detalhe: "3 de 4", cor: G.COR.acido }, { rotulo: "● Base", valor: null }], { titulo: "Teste" });
+  ok(/<title>▲ Ácido: 75% · 3 de 4<\/title>/.test(svg) && /sem dados/.test(svg) && /aria-label="Teste"/.test(svg), "gráfico de barras com dica, rótulo e valor vazio");
+  const ln = G.linha([{ x: "01/12", y: 40, n: 10 }, { x: "08/12", y: 70, n: 12 }], { titulo: "Evolução" });
+  ok((ln.match(/<circle/g) || []).length >= 2 && /70%/.test(ln), "gráfico de linha com pontos e último valor");
+  const cal = G.calor([{ rotulo: "Ana" }], [{ rotulo: "Ácido" }, { rotulo: "Base" }], (l, c) => c.rotulo === "Ácido" ? { taxa: 50, n: 4 } : null, { titulo: "Estudante" });
+  ok(/50%/.test(cal) && /calor-vazio/.test(cal), "mapa de calor com célula cheia e vazia");
+  igual(G.pct(1, 3), 33, "porcentagem arredondada"); igual(G.pct(0, 0), null, "porcentagem sem dados é vazia");
 }
 
 /* ---------- 9. carimbos ?v= e páginas ---------- */
 const js = readdirSync(join(RAIZ, "js")).map(f => ler("js/" + f)).join("\n"), html = ler("index.html");
-const carimbos = new Set([...js.matchAll(/\.js\?v=(\w+)/g), ...html.matchAll(/(?:app\.js|domino\.css)\?v=(\w+)/g)].map(m => m[1]));
+const carimbos = new Set([...js.matchAll(/"\.\/\w+\.js\?v=(\w+)/g), ...html.matchAll(/(?:app\.js|domino\.css)\?v=(\w+)/g)].map(m => m[1]));
 igual([...carimbos], [V], "o mesmo ?v= em todos os módulos e na página");
 ok(/auth\.js\?v=19/.test(html) && /auth\.js\?v=19/.test(ler("editar.html")), "páginas novas usam auth.js?v=19");
 ok(["acessos.html", "contato.html"].every(f => /projeto-paginas\.js\?v=10/.test(ler(f))), "acessos e contato usam projeto-paginas.js?v=10");

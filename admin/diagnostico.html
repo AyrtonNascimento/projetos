@@ -239,7 +239,14 @@ const PROJ = [
       ctx.limpar("Limpeza: apagar a turma de teste", () => dg("turma_excluir", { id: t.id }));
       await P("Turma aparece na lista do professor", () => dg("turmas"), "ok", (j) => j.turmas.some((x) => x.id === t.id) ? "sim" : false);
       await P("Estudantes da turma", () => dg("turma_alunos", null, "id=" + t.id));
+      await P("Painel do professor da turma (4.0)", () => dg("painel", null, "turma=" + t.id), "ok", (j) => j.resumo ? `${j.resumo.partidas} partida(s), ${j.alunos.length} estudante(s)` : false);
+      await P("Personalizar a turma: ranking e XP (4.0)", () => dg("turma_cfg", { id: t.id, ranking: false, xp: { encaixe: 10 } }));
     }
+    await P("Meu painel: troféus, certificados e ranking (4.0)", () => dg("meu_painel"), "ok", (j) => Array.isArray(j.trofeus) ? `${j.trofeus.length} troféus, ${j.certificados.length} certificado(s)` : false);
+    await P("Modelos de partida (leitura, 4.0)", () => dg("modelos"), "ok", (j) => Array.isArray(j.modelos) ? `${j.modelos.length} modelo(s)` : false);
+    const mo = await P("Criar modelo de partida de teste (4.0)", () => dg("modelo_salvar", { nome: nomeT("modelo"), cfg: { pecas: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], porMao: 5 } }), "ok", (j) => j.id && j.cfg.pecas.length === 12 ? `modelo ${j.id} com 12 peças` : false);
+    if (mo) ctx.limpar("Limpeza: apagar o modelo de teste", () => dg("modelo_excluir", { id: mo.id }));
+    await P("Certificado: código falso não é válido (4.0)", () => dg("certificado_verificar", null, "c=AAAAAA-0000000000"), "ok", (j) => j.valido === false ? "recusado, como esperado" : false);
     const s = await P("Abrir sala ao vivo de teste", () => ds("criar", { nome: nomeT("sala"), tipo: "aula", por_mesa: 2, meta: 1 }), "ok", (j) => j.codigo ? `sala ${j.codigo}` : false);
     if (s) {
       ctx.limpar("Limpeza: apagar a sala de teste", () => ds("excluir", { codigo: s.codigo }));
