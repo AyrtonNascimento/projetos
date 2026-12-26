@@ -92,7 +92,7 @@ document.body.innerHTML = `&lt;b&gt;Ordem pela regra:&lt;/b&gt; ${gerada.join(" 
 
 <div class="pf-passo">
   <h4><span>2</span>A distribuição até o termo</h4>
-  <p>É o que faz o botão "⚡ Preencher até o Termo Alvo" e o que o jogo usa como gabarito. Mude o <code>TERMO</code> e veja a distribuição, as camadas e o elemento.</p>
+  <p>É o que o jogo usa como gabarito ao validar a rodada. (O antigo botão "⚡ Preencher até o Termo Alvo", que montava esse gabarito na tela, foi retirado em 26/12/2026: ele entregava a resposta.) Mude o <code>TERMO</code> e veja a distribuição, as camadas e o elemento.</p>
   <div class="pf-play"><pre class="pf-cod">// --- a página: a distribuição até o termo sorteado ---
 document.body.style.cssText = "margin:0;padding:6px 8px;font:600 12px/1.35 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
 const TERMO = { n: 3, sub: "p", e: 4 };   // o que os dados deram: 3p⁴
@@ -165,7 +165,6 @@ document.body.innerHTML = "&lt;b&gt;Termo 3d⁶ (ferro, Z = 26)&lt;/b&gt;&lt;br&
 <table class="pf-tab"><thead><tr><th>No código</th><th>Papel (comparação)</th><th>O que você viu aqui que está lá</th></tr></thead><tbody>
   <tr><td><code>PAULING_ORDER</code></td><td>As setas, em lista</td><td>Os 19 subníveis em ordem de energia, com a capacidade de cada um (Passo 1).</td></tr>
   <tr><td><code>getAccumulatedConfigUpToTerm()</code></td><td>O gabarito</td><td>A distribuição até o termo, o Z e o elemento (Passo 2).</td></tr>
-  <tr><td><code>autoFillUpToRolledTerm()</code></td><td>O botão ⚡</td><td>"Preencher até o Termo Alvo" usa o mesmo gabarito (Passo 2).</td></tr>
   <tr><td><code>renderPaulingOrderPicker()</code> e <code>renderActiveDistributionBuilder()</code></td><td>A montagem</td><td>Os botões numerados dos subníveis e os elétrons de cada um, que o grupo pode mudar.</td></tr>
   <tr><td><code>validateGameRound()</code></td><td>A correção</td><td>+10, +5 ou 0 e o diagnóstico passo a passo (Passo 3).</td></tr>
   <tr><td><code>renderPaulingDiagram()</code> e <code>inspectPaulingSublevel()</code></td><td>A aba Diagrama</td><td>O diagrama clicável, com o número de ordem e o preenchimento acumulado.</td></tr>
@@ -174,11 +173,10 @@ document.body.innerHTML = "&lt;b&gt;Termo 3d⁶ (ferro, Z = 26)&lt;/b&gt;&lt;br&
 
 <h3 id="e2-erros">5. Deu errado? Os tropeços mais comuns</h3>
 <table class="pf-tab"><thead><tr><th>O que aparece</th><th>Causa provável</th><th>Como resolver</th></tr></thead><tbody>
-  <tr><td>"Monte a distribuição… antes de validar"</td><td>Nenhum subnível foi adicionado.</td><td>Toque nos subníveis na ordem das setas, ou use o botão ⚡.</td></tr>
+  <tr><td>"Monte a distribuição… antes de validar"</td><td>Nenhum subnível foi adicionado.</td><td>Toque nos subníveis na ordem das setas.</td></tr>
   <tr><td>A soma está certa, mas a distribuição sai ✗</td><td>A ordem não é a das setas (3d antes do 4s).</td><td>Siga os números dos botões: 6. 4s vem antes de 7. 3d.</td></tr>
   <tr><td>Um subnível ficou com elétrons a menos</td><td>Cada botão entra cheio; alguém mudou o número.</td><td>Só o subnível do termo fica com os elétrons sorteados; os outros, cheios.</td></tr>
   <tr><td>O subnível do termo ficou cheio</td><td>O grupo não trocou o número de elétrons dele.</td><td>Mude o número do último subnível para o valor do dado.</td></tr>
-  <tr><td>A turma usa o ⚡ e não pensa</td><td>O botão monta o gabarito inteiro.</td><td>Combine que ele serve para conferir, depois de montar à mão.</td></tr>
   <tr><td>"E o cromo e o cobre?"</td><td>Exceções reais à regra.</td><td>Use o alerta do item 2: o jogo segue a regra do diagrama.</td></tr>
 </tbody></table>
 
@@ -213,7 +211,7 @@ document.body.innerHTML = "&lt;b&gt;Termo 3d⁶ (ferro, Z = 26)&lt;/b&gt;&lt;br&
 <table class="pf-tab"><thead><tr><th>Tempo</th><th>Momento</th><th>O que os cursistas fazem</th></tr></thead><tbody>
   <tr><td>0–25 min</td><td>Desenhar</td><td>Desenham o diagrama e as setas com régua; ao lado de cada subnível, escrevem n + l.</td></tr>
   <tr><td>25–50 min</td><td>Descobrir a regra</td><td>Comparam a ordem das setas com a soma n + l e escrevem a regra com as próprias palavras.</td></tr>
-  <tr><td>50–85 min</td><td>Jogar</td><td>Jogam 5 rodadas no Dados Pauling, montando a distribuição à mão e usando o ⚡ só para conferir.</td></tr>
+  <tr><td>50–85 min</td><td>Jogar</td><td>Jogam 5 rodadas no Dados Pauling, montando a distribuição à mão; o elemento só aparece depois de validar.</td></tr>
   <tr><td>85–105 min</td><td>Corrigir</td><td>Trocam as distribuições entre grupos e corrigem como o jogo: distribuição e elemento, +10, +5 ou 0.</td></tr>
   <tr><td>105–120 min</td><td>Discutir</td><td>Ordem das setas ou das camadas: qual cobrar na prova, e por quê?</td></tr>
 </tbody></table>

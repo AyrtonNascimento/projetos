@@ -1,9 +1,9 @@
 /* Dados Pauling · funcionar sem internet (lado da página)
    Registra o sw.js (que guarda o jogo no aparelho), mostra o aviso "Sem internet" acima do conteúdo
    e, onde houver [data-instalar], o botão de instalar e o selo "Já funciona sem internet".
-   Uso: <script src="js/offline.js?v=20261226a" defer></script> no index.html. */
+   Uso: <script src="js/offline.js?v=20261226b" defer></script> no index.html. */
 (function () {
-  const V = "20261226a";
+  const V = "20261226b";
   const BASE = new URL("../", document.currentScript.src).href;
   let pedido = null, pronto = false;
 
