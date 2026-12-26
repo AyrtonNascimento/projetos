@@ -7,13 +7,13 @@
    #/cartoes                cartões impressos (QR Code + marcador)   #/cartoes/ler  leitor pela câmera
    Toda cena 3D tem a sua alternativa em 2D/texto, e RA, RV, foto e gravação pelo palco.
    ========================================================= */
-import { COMPOSTOS, FUNCOES, ORDEM_FUNCOES, PECAS } from "./dados.js?v=20261226g";
-import { ENSAIOS, FORMULAS_LAB, TESTES, LUZ_TXT, caraterPH, phTxt, conclusao, EXPERIMENTOS, experimento, CARTOES } from "./lab.js?v=20261226g";
-import { PH, INDICADORES, corIndicador } from "./quimica.js?v=20261226g";
-import * as L3 from "./lab3d.js?v=20261226g";
-import * as MESA from "./mesa3d.js?v=20261226g";
-import * as MOL from "./mol3d.js?v=20261226g";
-import * as CT from "./cartoes.js?v=20261226g";
+import { COMPOSTOS, FUNCOES, ORDEM_FUNCOES, PECAS } from "./dados.js?v=20261226h";
+import { ENSAIOS, FORMULAS_LAB, TESTES, LUZ_TXT, caraterPH, phTxt, conclusao, EXPERIMENTOS, experimento, CARTOES } from "./lab.js?v=20261226h";
+import { PH, INDICADORES, corIndicador } from "./quimica.js?v=20261226h";
+import * as L3 from "./lab3d.js?v=20261226h";
+import * as MESA from "./mesa3d.js?v=20261226h";
+import * as MOL from "./mol3d.js?v=20261226h";
+import * as CT from "./cartoes.js?v=20261226h";
 
 let C = null;
 export function iniciar(ctx) { C = ctx; }

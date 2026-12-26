@@ -6,8 +6,8 @@
    O leitor usa só a câmera do aparelho, no navegador (HTTPS); nada é gravado nem enviado.
    A foto e a gravação do leitor (só administrador) usam o captura.js do GEPTEC.
    ========================================================= */
-import { COMPOSTOS, FUNCOES } from "./dados.js?v=20261226g";
-import { CARTOES, marcadorDe, formulaDoMarcador } from "./lab.js?v=20261226g";
+import { COMPOSTOS, FUNCOES } from "./dados.js?v=20261226h";
+import { CARTOES, marcadorDe, formulaDoMarcador } from "./lab.js?v=20261226h";
 import { barraCaptura } from "../../captura.js?v=5";
 
 const escH = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));

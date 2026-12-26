@@ -3,7 +3,7 @@
    Íons, montagem de fórmulas pela neutralidade das cargas, neutralização balanceada,
    número de oxidação (NOX), escala de pH e indicadores. Puro: roda no navegador e no Node.
    ========================================================= */
-import { atomos } from "./motor.js?v=20261226g";
+import { atomos } from "./motor.js?v=20261226h";
 
 const mdc = (a, b) => (b ? mdc(b, a % b) : a);
 const SUB = "₀₁₂₃₄₅₆₇₈₉";

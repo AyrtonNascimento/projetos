@@ -5,7 +5,8 @@
    mas as camadas e o número de elétrons em cada uma são os da distribuição eletrônica real.
    Com “reduzir movimento”, tudo fica parado. O 3D usa o palco do Dominó (RA, RV, foto e gravação).
    ========================================================= */
-import { distribuicao, CAMADAS, POR_SIMBOLO, CATEGORIAS } from "./tabela.js?v=20261226g";
+import { distribuicao, CAMADAS, POR_SIMBOLO, CATEGORIAS } from "./tabela.js?v=20261226h";
+import { barraCaptura } from "../../captura.js?v=5";
 
 const escH = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const parado = () => matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("a11y-movimento");
@@ -38,6 +39,28 @@ export function atomoSVG(e, { largura = 340 } = {}) {
     <text x="${c}" y="${c - 2}" text-anchor="middle" font-size="18" font-weight="900" fill="#fff">${escH(e.simbolo)}</text>
     <text x="${c}" y="${c + 14}" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">${e.z} p⁺</text>
   </svg>`;
+}
+
+/* ---------- 2D em canvas, para a foto e a gravação (só administrador): copia o SVG na posição atual de cada camada ---------- */
+const angulo = g => { const m = getComputedStyle(g).transform; if (!m || m === "none") return 0; const v = m.match(/matrix\(([^)]+)\)/); if (!v) return 0; const [a, b] = v[1].split(",").map(Number); return Math.atan2(b, a); };
+export function desenharAtomo(cv, e, svg) {
+  const d = distribuicao(e.z), n = d.camadas.length, R0 = 34, passo = (150 - R0) / Math.max(1, n), c = 160, k = cv.width / 320, x = cv.getContext("2d");
+  const escuro = document.documentElement.classList.contains("escuro"), fundo = escuro ? "#16283d" : "#eef4fb", contorno = escuro ? "#16283d" : "#fff";
+  const orbs = svg ? [...svg.querySelectorAll(".at-orb")] : [];
+  x.setTransform(k, 0, 0, k, 0, 0); x.clearRect(0, 0, 320, 320);
+  x.fillStyle = fundo; x.beginPath(); x.arc(c, c, 158, 0, 2 * Math.PI); x.fill();
+  d.camadas.forEach((q, i) => {
+    const r = R0 + passo * (i + 0.85), cor = CORES_CAMADA[i], rot = orbs[i] ? angulo(orbs[i]) : 0, tam = q > 18 ? 3.2 : q > 8 ? 4 : 5;
+    x.save(); x.globalAlpha = 0.55; x.strokeStyle = cor; x.lineWidth = 1.6; x.setLineDash(i % 2 ? [4, 3] : []); x.beginPath(); x.arc(c, c, r, 0, 2 * Math.PI); x.stroke(); x.restore();
+    for (let j = 0; j < q; j++) { const a = 2 * Math.PI * j / q - Math.PI / 2 + rot; x.beginPath(); x.arc(c + r * Math.cos(a), c + r * Math.sin(a), tam, 0, 2 * Math.PI); x.fillStyle = cor; x.fill(); x.lineWidth = 1; x.strokeStyle = "#fff"; x.stroke(); }
+    x.font = "800 12px system-ui,sans-serif"; x.textAlign = "left"; x.lineWidth = 3; x.strokeStyle = contorno; x.lineJoin = "round";
+    const tx = c + r * 0.72, ty = c - r * 0.72, rotulo = `${CAMADAS[i]} ${q}`; x.strokeText(rotulo, tx, ty); x.fillStyle = cor; x.fillText(rotulo, tx, ty);
+  });
+  const g = x.createRadialGradient(c - 6, c - 8, 2, c, c, R0 - 6); g.addColorStop(0, "#fca5a5"); g.addColorStop(1, "#b91c1c");
+  x.beginPath(); x.arc(c, c, R0 - 6, 0, 2 * Math.PI); x.fillStyle = g; x.fill(); x.lineWidth = 1.5; x.strokeStyle = "#7f1d1d"; x.stroke();
+  x.fillStyle = "#fff"; x.textAlign = "center"; x.font = "900 18px system-ui,sans-serif"; x.fillText(e.simbolo, c, c - 2); x.font = "700 10px system-ui,sans-serif"; x.fillText(`${e.z} p⁺`, c, c + 14);
+  x.setTransform(1, 0, 0, 1, 0, 0);
+  return cv;
 }
 
 /* ---------- 3D: núcleo + órbitas inclinadas + elétrons girando ---------- */
@@ -76,9 +99,9 @@ export function construtorAtomo(P3, e) {
 
 /* ---------- painel completo do elemento: 2D animado ou 3D, distribuição e camadas ---------- */
 let P3 = null, palcoAtomo = null;
-const carregar3D = () => P3 ? Promise.resolve(P3) : import("./palco3d.js?v=20261226g").then(m => (P3 = m));
+const carregar3D = () => P3 ? Promise.resolve(P3) : import("./palco3d.js?v=20261226h").then(m => (P3 = m));
 const temWebGL = () => { try { const c = document.createElement("canvas"); return !!(window.WebGLRenderingContext && (c.getContext("webgl2") || c.getContext("webgl"))); } catch (e) { return false; } };
-export function pararAtomo() { if (palcoAtomo) { palcoAtomo.destruir(); palcoAtomo = null; } }
+export function pararAtomo() { if (painelAtomo.cap2) { painelAtomo.cap2.remover(); painelAtomo.cap2 = null; } if (palcoAtomo) { palcoAtomo.destruir(); palcoAtomo = null; } }
 
 export function painelAtomo(el, simbolo, { ler } = {}) {
   pararAtomo();
@@ -98,6 +121,10 @@ export function painelAtomo(el, simbolo, { ler } = {}) {
       ${d.prevista ? "ℹ️ Elemento sintético superpesado: a distribuição é <b>prevista</b>, não medida." : ""}</p>
     <p class="dica">Modelo de camadas (Rutherford-Bohr): ajuda a contar os elétrons. Na física atual, os elétrons ocupam orbitais, regiões onde é provável encontrá-los, e não órbitas fixas.</p>`;
   const svg = el.querySelector(".atomo-svg"), area3 = el.querySelector(".atomo-3d"), barra = el.querySelector(".atomo-barra");
+  const cv2 = document.createElement("canvas"); cv2.width = cv2.height = 1080;
+  const cap2 = barraCaptura(el.querySelector(".atomo-2d"), () => ({ canvas: desenharAtomo(cv2, e, svg), fundo: document.documentElement.classList.contains("escuro") ? "#0b1726" : "#ffffff" }),
+    () => `domino-inorganico-atomo-${e.simbolo.toLowerCase()}-2d`, { classe: "cap-2d", marca: "Dominó Inorgânico · GEPTEC/IFAL", legenda: () => ({ titulo: `Átomo de ${e.nome} (${e.simbolo})`, sub: `Camadas: ${d.camadas.map((q, i) => CAMADAS[i] + " " + q).join(" · ")}` }) });
+  painelAtomo.cap2 = cap2;
   el.querySelector('[data-at="ouvir"]').addEventListener("click", () => ler && ler(descreverAtomo(e)));
   const bp = el.querySelector('[data-at="pausa"]');
   bp.addEventListener("click", () => { const p = bp.getAttribute("aria-pressed") !== "true"; bp.setAttribute("aria-pressed", String(p)); bp.textContent = p ? "▶ Animar" : "⏸ Parar os elétrons";

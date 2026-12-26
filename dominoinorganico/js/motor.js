@@ -8,7 +8,7 @@
    Encaixe certo: uma ponta "função" (ex.: Ácido) recebe uma fórmula dessa função (HNO₃);
    uma ponta "fórmula" (ex.: CO₂, um óxido) recebe o nome dessa função (Óxido).
    ========================================================= */
-import { COMPOSTOS, ELEMENTOS, PECAS, FUNCOES } from "./dados.js?v=20261226g";
+import { COMPOSTOS, ELEMENTOS, PECAS, FUNCOES } from "./dados.js?v=20261226h";
 
 export const PECA = Object.fromEntries(PECAS.map(p => [p.id, p]));
 export const funcaoDe = formula => COMPOSTOS[formula].funcao;

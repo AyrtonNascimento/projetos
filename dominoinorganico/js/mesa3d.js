@@ -5,14 +5,14 @@
    · 🧊 Mesa em 3D: a mesma corrente, em 3D, com RA, RV, foto e gravação. As jogadas continuam pelos botões
      da mesa 2D (teclado, toque, leitor de tela); o 3D acompanha. A corrente segue em zigue-zague.
    ========================================================= */
-import { FUNCOES } from "./dados.js?v=20261226g";
-import { layoutMesa } from "./lab.js?v=20261226g";
+import { FUNCOES } from "./dados.js?v=20261226h";
+import { layoutMesa } from "./lab.js?v=20261226h";
 
 const B = f => f.replace(/\d/g, d => "₀₁₂₃₄₅₆₇₈₉"[d]);
 const CHAVE = "domino_mesa_zoom";
 const COR = { acido: "#b71c1c", base: "#1d4ed8", sal: "#166534", oxido: "#c2410c" };
 let P3 = null, estado = null, cadeiaAtual = [], novaAtual = null;
-const carregar3D = () => P3 ? Promise.resolve(P3) : import("./palco3d.js?v=20261226g").then(m => (P3 = m));
+const carregar3D = () => P3 ? Promise.resolve(P3) : import("./palco3d.js?v=20261226h").then(m => (P3 = m));
 const temWebGL = () => { try { const c = document.createElement("canvas"); return !!(window.WebGLRenderingContext && (c.getContext("webgl2") || c.getContext("webgl"))); } catch (e) { return false; } };
 let em3D = false;
 

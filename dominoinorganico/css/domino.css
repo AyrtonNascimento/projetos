@@ -259,7 +259,7 @@ body.jogo-cheio .mesa3d .palco3d{ height:min(70vh,640px) }
 /* ---------- v5.0: átomo em camadas ---------- */
 .atomo-painel{ margin-top:1rem; border-top:1px solid var(--borda); padding-top:.6rem }
 .atomo-area{ display:flex; justify-content:center }
-.atomo-2d{ width:100%; display:flex; justify-content:center } .atomo-svg{ max-width:100%; height:auto; overflow:visible } .atomo-svg .at-fundo{ fill:#eef4fb }
+.atomo-2d{ position:relative; width:100%; display:flex; justify-content:center } .atomo-2d .cap-barra{ position:absolute; top:6px; left:6px; z-index:2 } .atomo-svg{ max-width:100%; height:auto; overflow:visible } .atomo-svg .at-fundo{ fill:#eef4fb }
 :root.escuro .atomo-svg .at-fundo{ fill:#16283d } :root.escuro .atomo-svg text[paint-order]{ stroke:#16283d }
 .atomo-3d{ width:100% }
 .atomo-svg .at-orb{ transform-origin:160px 160px; animation-name:at-gira; animation-timing-function:linear; animation-iteration-count:infinite }
