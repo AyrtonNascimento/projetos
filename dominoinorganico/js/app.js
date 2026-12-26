@@ -1,11 +1,13 @@
 /* =========================================================
-   Dominó Inorgânico Digital · telas (versão 1.0: núcleo jogável)
-   Rotas: #/inicio #/aprender #/regras #/jogar #/biblioteca #/questoes #/desempenho #/sobre
+   Dominó Inorgânico Digital · telas (1.0: núcleo jogável · 2.0: ambiente pedagógico)
+   Rotas: #/inicio #/aprender[/módulo] #/regras #/jogar #/biblioteca[/fórmula] #/tabela[/símbolo] #/quiz #/desafios[/tipo] #/questoes #/desempenho #/sobre
+   As telas da 2.0 (aprender, tabela, quiz, desafios) ficam em telas2.js.
    ========================================================= */
-import { FUNCOES, ORDEM_FUNCOES, ELEMENTOS, COMPOSTOS, PECAS, AUDITORIA, QUESTOES_CAPITULO, XP, CREDITOS } from "./dados.js?v=20261226a";
-import * as M from "./motor.js?v=20261226a";
+import { FUNCOES, ORDEM_FUNCOES, ELEMENTOS, COMPOSTOS, PECAS, AUDITORIA, QUESTOES_CAPITULO, XP, CREDITOS, BIBLIO } from "./dados.js?v=20261226b";
+import * as M from "./motor.js?v=20261226b";
+import * as T2 from "./telas2.js?v=20261226b";
 
-const V = "1.0.0";
+const V = "2.0.0";
 const $ = (s, el = document) => el.querySelector(s);
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const main = $("#conteudo");
@@ -18,7 +20,7 @@ const semMovimento = () => matchMedia("(prefers-reduced-motion: reduce)").matche
 /* ---------- progresso do estudante (salvo na conta pelo GEPTEC_AUTH) ---------- */
 const novoProgresso = () => ({ xp: 0, partidas: 0, partidasVencidas: 0, rodadas: 0, rodadasVencidas: 0, batidas: 0,
   certos: 0, erros: 0, melhorSequencia: 0, porFuncao: Object.fromEntries(ORDEM_FUNCOES.map(f => [f, { certos: 0, erros: 0 }])),
-  errosFormula: {}, questoes: {}, classificador: { certos: 0, total: 0 }, historico: [] });
+  errosFormula: {}, questoes: {}, classificador: { certos: 0, total: 0 }, historico: [], ...T2.novoProgresso2() });
 let P = novoProgresso();
 try { const l = JSON.parse(localStorage.getItem("domino_prog") || "null"); if (l) P = { ...novoProgresso(), ...l }; } catch (e) {}
 function salvar() {
@@ -37,7 +39,8 @@ window.DOMINO_STATS = () => [
   ["XP", P.xp], ["Partidas (vencidas)", `${P.partidas} (${P.partidasVencidas})`], ["Rodadas (vencidas)", `${P.rodadas} (${P.rodadasVencidas})`],
   ["Encaixes certos", P.certos], ["Tentativas de encaixe recusadas", P.erros],
   ...ORDEM_FUNCOES.map(f => [`${fnNome(f)} (certos/recusados)`, `${P.porFuncao[f].certos}/${P.porFuncao[f].erros}`]),
-  ["Questões do capítulo certas", `${Object.values(P.questoes).filter(Boolean).length} de ${QUESTOES_CAPITULO.length}`]
+  ["Questões do capítulo certas", `${Object.values(P.questoes).filter(Boolean).length} de ${QUESTOES_CAPITULO.length}`],
+  ["Quiz feitos (questões certas)", `${P.quiz.sessoes} (${P.quiz.certos} de ${P.quiz.total})`], ["Desafios resolvidos", P.desafios.feitos]
 ];
 
 /* ---------- peças em HTML ---------- */
@@ -52,14 +55,16 @@ function pecaHTML(p, { lados, attrs = "", classe = "", grande = false } = {}) {
 const selo = f => `<span class="selo fn fn-${f}"><span aria-hidden="true">${FUNCOES[f].simbolo}</span>${fnNome(f)}</span>`;
 
 /* ---------- rotas ---------- */
-const ROTAS = { inicio: telaInicio, aprender: telaAprender, regras: telaRegras, jogar: telaJogar, biblioteca: telaBiblioteca, questoes: telaQuestoes, desempenho: telaDesempenho, sobre: telaSobre };
+const ROTAS = { inicio: telaInicio, aprender: r => T2.telaAprender(r), regras: telaRegras, jogar: telaJogar, biblioteca: telaBiblioteca, tabela: r => T2.telaTabela(r),
+  quiz: () => T2.telaQuiz(), desafios: r => T2.telaDesafios(r), questoes: telaQuestoes, desempenho: telaDesempenho, sobre: telaSobre };
+const partesRota = () => location.hash.replace(/^#\/?/, "").split("/").map(decodeURIComponent);
 const rotaAtual = () => (location.hash.replace(/^#\/?/, "").split("/")[0] || "inicio");
 function desenhar() {
   const r = ROTAS[rotaAtual()] ? rotaAtual() : "inicio";
   document.querySelectorAll("#abas a").forEach(a => { if (a.dataset.r === r) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
   $("#abas").classList.remove("aberto"); $("#menuBt").setAttribute("aria-expanded", "false");
   pararBots();
-  ROTAS[r]();
+  ROTAS[r](partesRota());
   main.focus({ preventScroll: true });
   window.scrollTo(0, 0);
 }
@@ -82,46 +87,14 @@ function telaInicio() {
     ${pecaHTML(ex[1], { lados: [{ tipo: "formula", valor: "HNO3" }, { tipo: "funcao", valor: "base" }], classe: "fixa", attrs: "tabindex='-1'" })}
     ${pecaHTML(ex[2], { lados: [{ tipo: "formula", valor: "Pb(OH)4" }, { tipo: "funcao", valor: "sal" }], classe: "fixa", attrs: "tabindex='-1'" })}
   </div><p class="mesa-vazia" style="padding:.2rem">"Ácido" encaixa no HNO₃ (um ácido); "Base" encaixa no Pb(OH)₄ (uma base).</p></div>
-  <div class="linha" style="margin:1rem 0"><a class="bt pri" href="#/jogar">🎲 Jogar agora</a><a class="bt" href="#/aprender">📚 Aprender antes de jogar</a><a class="bt" href="#/regras">📜 Como jogar</a></div>
+  <div class="linha" style="margin:1rem 0"><a class="bt pri" href="#/jogar">🎲 Jogar agora</a><a class="bt" href="#/aprender">📚 Aprender antes de jogar</a><a class="bt" href="#/regras">📜 Como jogar</a><a class="bt" href="#/quiz">❓ Quiz</a><a class="bt" href="#/desafios">🧩 Desafios</a><a class="bt" href="#/tabela">🔬 Tabela periódica</a></div>
   <div class="grade">
     ${ORDEM_FUNCOES.map(f => `<div class="cartao"><h3>${selo(f)}</h3><p>${{ acido: "Liberam H⁺ em água. Ex.: HCl, H₂SO₄.", base: "Liberam OH⁻ em água. Ex.: NaOH, KOH.", sal: "Cátion de base com ânion de ácido. Ex.: NaCl, CaCO₃.", oxido: "Binários com oxigênio. Ex.: CO₂, CaO." }[f]}</p></div>`).join("")}
   </div>
-  <p class="aviso">Versão ${V}: o jogo completo com as 28 peças e as regras do capítulo, contra o computador ou na mesma tela com colegas. Partidas online, sala de aula ao vivo, 3D e realidade aumentada virão nas próximas versões (veja <a href="#/sobre">Sobre</a>).</p>`;
+  <p class="aviso">Versão ${V}: o jogo completo com as 28 peças e as regras do capítulo, módulos para aprender, tabela periódica, quiz em cinco níveis e desafios químicos. Partidas online, sala de aula ao vivo, 3D e realidade aumentada virão nas próximas versões (veja <a href="#/sobre">Sobre</a>).</p>`;
 }
 
-/* ================= APRENDER ================= */
-const APRENDER = {
-  acido: { def: "Segundo Arrhenius, ácido é a substância que, em água, sofre <b>ionização</b> e libera o <b>H⁺</b> (H₃O⁺) como único cátion.",
-    reconhecer: "A fórmula <b>começa com H</b>, seguido de um ametal ou de um grupo (HCl, HNO₃, H₂SO₄). Sem oxigênio: <b>hidrácido</b> (nome em -ídrico). Com oxigênio: <b>oxiácido</b> (nome em -ico ou -oso).",
-    cuidado: "Nem todo H no começo é de ácido de Arrhenius no dia a dia: a água (H₂O) não é. No jogo, todas as fórmulas que começam com H são ácidos." },
-  base: { def: "Segundo Arrhenius, base é a substância que, em água, sofre <b>dissociação</b> e libera o <b>OH⁻</b> (hidroxila) como único ânion.",
-    reconhecer: "Um <b>metal (ou o NH₄⁺) ligado ao grupo OH</b>: NaOH, Ca(OH)₂, Al(OH)₃, NH₄OH. O nome é <b>hidróxido de</b> + o metal.",
-    cuidado: "Al(OH)₃ e Be(OH)₂ são anfóteros (reagem com ácidos e com bases fortes), mas na abordagem de Arrhenius continuam bases." },
-  sal: { def: "Sal é o composto iônico com <b>pelo menos um cátion diferente de H⁺</b> e <b>um ânion diferente de OH⁻</b>. Forma-se na <b>neutralização</b> de um ácido por uma base.",
-    reconhecer: "Um <b>metal seguido de um ânion</b> de ácido: Cl⁻ (cloreto), CO₃²⁻ (carbonato), SO₄²⁻ (sulfato), NO₃⁻ (nitrato). O nome é <b>ânion de cátion</b>: cloreto de sódio.",
-    cuidado: "NaOH tem metal, mas o ânion é OH⁻: é base, não sal. CaO tem metal, mas é binário com oxigênio: é óxido." },
-  oxido: { def: "Óxido é o composto <b>binário</b> (dois elementos) em que o <b>oxigênio é o elemento mais eletronegativo</b>.",
-    reconhecer: "<b>Só dois elementos, um deles o O</b>: CO₂, CaO, SO₃, Na₂O. Óxidos de metal tendem a ser <b>básicos</b> (CaO + água → base); de ametal, <b>ácidos</b> (SO₃ + água → H₂SO₄). ZnO é anfótero.",
-    cuidado: "H₂SO₄ tem oxigênio, mas tem três elementos e começa com H: é ácido. MgSO₄ tem oxigênio, mas é sal." }
-};
-function telaAprender() {
-  main.innerHTML = `<h1>Aprenda antes de jogar</h1>
-  <p class="lead">As quatro funções inorgânicas de Arrhenius, como reconhecê-las pela fórmula e os compostos de cada uma no dominó.</p>
-  <div class="grade">${ORDEM_FUNCOES.map(f => {
-    const A = APRENDER[f], lista = Object.keys(COMPOSTOS).filter(k => COMPOSTOS[k].funcao === f);
-    return `<article class="cartao"><h2 style="margin-top:0">${selo(f)} <span class="sr">${FUNCOES[f].plural}</span></h2>
-      <p>${A.def}</p><h3>Como reconhecer</h3><p>${A.reconhecer}</p><p class="aviso">⚠️ ${A.cuidado}</p>
-      <h3>No dominó</h3><p>${lista.map(k => `<a href="#/biblioteca/${encodeURIComponent(k)}">${B(k)}</a>`).join(" · ")}</p>
-      <button type="button" class="bt mini" data-ler="${f}">🔊 Ouvir</button></article>`;
-  }).join("")}</div>
-  <h2>Treine: qual é a função?</h2>
-  <div class="cartao" id="treino"></div>`;
-  main.querySelectorAll("[data-ler]").forEach(b => b.addEventListener("click", () => {
-    const A = APRENDER[b.dataset.ler], t = d => d.replace(/<[^>]+>/g, "");
-    ler(`${fnNome(b.dataset.ler)}. ${t(A.def)} Como reconhecer: ${t(A.reconhecer)}`);
-  }));
-  novaPergunta();
-}
+/* ================= APRENDER: os módulos ficam em telas2.js; aqui, o treino rápido "qual é a função?" ================= */
 let ultimaPergunta = null;
 function novaPergunta() {
   const caixa = $("#treino"); if (!caixa) return;
@@ -161,7 +134,7 @@ const metal = el => !["H", "C", "N", "O", "F", "P", "S", "Cl", "I"].includes(el)
 function telaBiblioteca() {
   const alvo = decodeURIComponent(location.hash.split("/")[2] || "");
   main.innerHTML = `<h1>Biblioteca de compostos</h1>
-  <p class="lead">Os 28 compostos das peças: função, elementos, número atômico, massa molar e onde aparecem no dia a dia.</p>
+  <p class="lead">Os 28 compostos das peças: função, elementos, número atômico, massa molar, propriedades, usos e impactos. Fontes: Peruzzo e Canto (2006), Fonseca (2012) e o CRC Handbook of Chemistry and Physics (dados físicos).</p>
   <div class="linha" style="margin-bottom:.8rem"><label class="campo" style="flex:1 1 220px">Buscar<input type="search" id="busca" placeholder="Nome ou fórmula, ex.: sulfato"></label>
   <label class="campo" style="flex:0 1 200px">Função<select id="filtro"><option value="">Todas</option>${ORDEM_FUNCOES.map(f => `<option value="${f}">${FUNCOES[f].plural}</option>`).join("")}</select></label></div>
   <div class="grade" id="lista"></div>`;
@@ -175,9 +148,12 @@ function telaBiblioteca() {
         return `<article class="cartao" id="c-${encodeURIComponent(k)}"><h3><span style="font-family:Cambria,serif;font-size:1.4rem">${B(k)}</span> · ${esc(c.nome)}</h3>
           <p>${selo(c.funcao)} ${esc(c.tipo)}${c.usual ? ` · <i>${esc(c.usual)}</i>` : ""}</p>
           <p>${esc(c.porque)}</p>
-          <div class="tabela"><table><thead><tr><th>Elemento</th><th>Z</th><th>Átomos</th></tr></thead><tbody>${Object.entries(at).map(([el, n]) => `<tr><td>${el} (${ELEMENTOS[el].nome})</td><td>${ELEMENTOS[el].z}</td><td>${n}</td></tr>`).join("")}</tbody></table></div>
+          <div class="tabela"><table><thead><tr><th>Elemento</th><th>Z</th><th>Átomos</th></tr></thead><tbody>${Object.entries(at).map(([el, n]) => `<tr><td><a href="#/tabela/${el}">${el}</a> (${ELEMENTOS[el].nome})</td><td>${ELEMENTOS[el].z}</td><td>${n}</td></tr>`).join("")}</tbody></table></div>
           <p>Pontos da peça: <b>${M.pontosFormula(k)}</b> (elementos distintos) ou <b>${M.pontosFormula(k, "atomos")}</b> (com os índices). Massa molar: <b>${M.massaMolar(k).toFixed(2).replace(".", ",")} g/mol</b>.</p>
-          <p>🏠 ${esc(c.cotidiano)}</p><p>⚠️ ${esc(c.seguranca)}</p><p style="color:var(--suave)">${ionico}</p>
+          <dl class="ficha"><dt>Estado (25 °C)</dt><dd>${esc(BIBLIO[k].estado)}</dd><dt>Propriedades</dt><dd>${esc(BIBLIO[k].prop)}</dd>
+           <dt>🏠 Cotidiano</dt><dd>${esc(c.cotidiano)}</dd><dt>🏭 Indústria</dt><dd>${esc(BIBLIO[k].industria)}</dd>
+           <dt>🌎 Ambiente</dt><dd>${esc(BIBLIO[k].ambiente)}</dd><dt>⚠️ Segurança</dt><dd>${esc(c.seguranca)}</dd>
+           <dt>Representação</dt><dd>${ionico}</dd></dl>
           ${c.nota ? `<p class="aviso">📝 ${esc(c.nota)}</p>` : ""}
           <p style="color:var(--suave);font-size:.9rem">Está na peça ${peca.id}, junto com o nome "${fnNome(peca.rotulo)}".</p></article>`;
       }).join("") || `<p>Nenhum composto encontrado.</p>`;
@@ -212,7 +188,10 @@ const CONQUISTAS = [
   ["🏆", "Primeira partida vencida", () => P.partidasVencidas >= 1],
   ["🧪", "As quatro funções: 10 encaixes certos em cada", () => ORDEM_FUNCOES.every(f => P.porFuncao[f].certos >= 10)],
   ["📝", "As 5 questões do capítulo certas", () => QUESTOES_CAPITULO.every((_, i) => P.questoes[i])],
-  ["🎯", "20 classificações certas no treino", () => P.classificador.certos >= 20]
+  ["🎯", "20 classificações certas no treino", () => P.classificador.certos >= 20],
+  ["❓", "Primeiro quiz concluído", () => P.quiz.sessoes >= 1], ["🎓", "80% ou mais num quiz do nível 5 (Mestre da Química)", () => (P.quiz.melhorNivel[5] || 0) >= 80],
+  ["🧩", "10 desafios químicos resolvidos", () => P.desafios.feitos >= 10], ["⚗️", "10 fórmulas montadas", () => P.montagens >= 10],
+  ["🧠", "10 justificativas científicas certas", () => P.justificativas >= 10], ["📚", "Exercícios de todos os módulos do Aprender", () => ["acido", "base", "sal", "oxido", "elementos", "ligacoes", "nox", "ph", "neutralizacao"].every(k => P.modulos[k])]
 ];
 function relatorioTexto() {
   const lv = nivelXP(P.xp);
@@ -224,7 +203,11 @@ function relatorioTexto() {
     "POR FUNÇÃO (encaixes certos / recusados)", ...ORDEM_FUNCOES.map(f => `  - ${fnNome(f)}: ${P.porFuncao[f].certos} / ${P.porFuncao[f].erros}`), "",
     "FÓRMULAS COM MAIS TENTATIVAS RECUSADAS", ...(Object.entries(P.errosFormula).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([k, n]) => `  - ${B(k)}: ${n}`)), "",
     `Questões do capítulo certas (1ª resposta): ${Object.values(P.questoes).filter(Boolean).length} de ${QUESTOES_CAPITULO.length}`,
-    `Treino de classificação: ${P.classificador.certos} de ${P.classificador.total}`, "",
+    `Treino de classificação: ${P.classificador.certos} de ${P.classificador.total}`,
+    `Quiz: ${P.quiz.sessoes} concluído(s) · ${P.quiz.certos} de ${P.quiz.total} questões certas`,
+    ...Object.entries(P.quiz.porTema).map(([t, v]) => `  - ${t}: ${v.c} de ${v.t}`),
+    ...Object.entries(P.quiz.melhorNivel).map(([n, v]) => `  - melhor resultado no nível ${n}: ${v}%`),
+    `Desafios resolvidos: ${P.desafios.feitos} · fórmulas montadas: ${P.montagens} · justificativas certas: ${P.justificativas}`, "",
     "ÚLTIMAS PARTIDAS", ...(P.historico.slice(0, 15).map(h => `  - ${h.data} · ${h.modo} · ${h.jogadores} jogadores · ${h.venceu ? "venceu" : "não venceu"} · placar ${h.placar}`))
   ];
   return linhas.join("\n");
@@ -241,6 +224,10 @@ function telaDesempenho() {
   <h2>Por função</h2><div class="tabela"><table><thead><tr><th>Função</th><th>Encaixes certos</th><th>Recusados</th><th>Acerto</th></tr></thead><tbody>
    ${ORDEM_FUNCOES.map(f => { const x = P.porFuncao[f], t = x.certos + x.erros; return `<tr><td>${selo(f)}</td><td>${x.certos}</td><td>${x.erros}</td><td>${t ? Math.round(x.certos / t * 100) + "%" : "—"}</td></tr>`; }).join("")}</tbody></table></div>
   <p style="color:var(--suave);font-size:.9rem">"Recusados" são as tentativas de encaixe que o jogo não aceitou. A rapidez das jogadas não entra nestes números.</p>
+  <h2>Quiz e desafios</h2><div class="grade">
+    <div class="cartao"><h3>❓ Quiz</h3><p>${P.quiz.sessoes} concluído(s) · ${P.quiz.certos} de ${P.quiz.total} questões certas</p>${Object.keys(P.quiz.melhorNivel).length ? `<p>Melhor por nível: ${Object.entries(P.quiz.melhorNivel).map(([n, v]) => `${n}: ${v}%`).join(" · ")}</p>` : ""}</div>
+    <div class="cartao"><h3>🧩 Desafios</h3><p>${P.desafios.feitos} resolvido(s) · ${P.montagens} fórmula(s) montada(s) · ${P.justificativas} justificativa(s) certa(s)</p></div></div>
+  ${Object.keys(P.quiz.porTema).length ? `<div class="tabela"><table><thead><tr><th>Tema do quiz</th><th>Certas</th><th>Acerto</th></tr></thead><tbody>${Object.entries(P.quiz.porTema).map(([t, v]) => `<tr><td>${esc(T2.nomeTema(t))}</td><td>${v.c} de ${v.t}</td><td>${Math.round(v.c / v.t * 100)}%</td></tr>`).join("")}</tbody></table></div>` : ""}
   ${pior.length ? `<h2>Para revisar</h2><p>${pior.map(([k, n]) => `<a href="#/biblioteca/${encodeURIComponent(k)}">${B(k)}</a> (${n})`).join(" · ")}</p>` : ""}
   <h2>Conquistas</h2><div class="grade">${CONQUISTAS.map(([e, t, f]) => `<div class="cartao medalha ${f() ? "tem" : ""}"><b aria-hidden="true">${e}</b><span>${t}${f() ? "" : " <small>(ainda não)</small>"}</span></div>`).join("")}</div>
   <h2>Relatório</h2><div class="linha"><button type="button" class="bt" id="copiar">📋 Copiar</button><button type="button" class="bt" id="baixar">⬇ Baixar .txt</button></div><p class="msg" aria-live="polite" id="relMsg"></p>`;
@@ -265,12 +252,16 @@ function telaSobre() {
    <li>Partidas de 2 a 4 jogadores contra o computador (3 níveis) ou na mesma tela com colegas, com dorme, passe, batida, fechamento natural e forçado e meta de 3 a 6 pontos.</li>
    <li>Pontuação química pelos números atômicos, com os dois critérios, e o cálculo mostrado no fim de cada rodada.</li>
    <li>Modo treinamento (dicas, explicações na hora e desfazer), XP, conquistas e relatório de desempenho.</li>
-   <li>Aprender antes de jogar, biblioteca dos 28 compostos, questões do capítulo e autoavaliação.</li></ul>
+   <li>Aprender antes de jogar: módulos de ácidos, bases, sais e óxidos e de elementos, ligações, número de oxidação, pH e indicadores e neutralização, com mapa mental, narração e exercícios comentados.</li>
+   <li>Biblioteca dos 28 compostos com propriedades, usos industriais, impactos ambientais e segurança.</li>
+   <li>Tabela periódica interativa (118 elementos), calculadora de pontos químicos e consulta durante a partida (o professor pode bloquear no modo clássico).</li>
+   <li>Quiz inorgânico com cinco níveis (Explorador Químico a Mestre da Química), nove temas, mais de 250 questões com justificativa de cada alternativa; desafios químicos (corrente incompleta, peça misteriosa, montagem de fórmulas, classificação com justificativa e conta dos pontos).</li>
+   <li>As questões do capítulo e a autoavaliação.</li></ul>
   <h2>Ainda não implementado (próximas versões)</h2><ul>
    <li>Partidas online, sala de aula ao vivo, turmas e campeonatos (validação das jogadas no servidor).</li>
    <li>Painel do professor com personalização das regras e dos compostos, e dashboards por turma.</li>
    <li>Mesa 3D, realidade aumentada e virtual, e cartões com QR Code.</li>
-   <li>Baralhos dos níveis 4 e 5 (reações, número de oxidação), tabela periódica completa e QuimiGuia (assistente).</li>
+   <li>Baralhos de peças dos níveis 4 e 5 (o quiz já cobre esses níveis), modos cooperativo e campeonato, missões diárias e QuimiGuia (assistente).</li>
    <li>Instrumentos de validação no GEPTEC Valida para este produto.</li></ul>`;
 }
 
@@ -279,7 +270,7 @@ let J = null;          // { cfg, partida, rodada, humanos, nomes, modo, ... }
 let timerBot = null;
 const pararBots = () => { clearTimeout(timerBot); timerBot = null; };
 const NIVEL = { facil: "Fácil", medio: "Médio", dificil: "Difícil" };
-let CFG = { modo: "classico", jogadores: 4, nivel: "medio", meta: 3, criterio: "distintos", empate: "ninguem", explicacao: "agora", inicio: "sorteio", nomes: ["", "", "", ""] };
+let CFG = { modo: "classico", jogadores: 4, nivel: "medio", meta: 3, criterio: "distintos", empate: "ninguem", explicacao: "agora", inicio: "sorteio", consulta: "livre", nomes: ["", "", "", ""] };
 try { const c = JSON.parse(localStorage.getItem("domino_cfg") || "null"); if (c) CFG = { ...CFG, ...c }; } catch (e) {}
 
 function telaJogar() {
@@ -298,6 +289,8 @@ function telaJogar() {
      <p style="font-size:.9rem;color:var(--suave)">Ex.: H₂SO₄ vale 25 no primeiro critério e 50 no segundo.</p></fieldset>
    <fieldset><legend>Empate no fechamento</legend><div class="opcoes">${r("empate", "ninguem", "Rodada sem vencedor", CFG.empate)}${r("empate", "menos_pecas", "Vence quem tem menos peças", CFG.empate)}</div></fieldset>
    <fieldset id="fsExp"><legend>Explicação dos erros</legend><div class="opcoes">${r("explicacao", "agora", "Na hora", CFG.explicacao)}${r("explicacao", "fim", "Só no fim da rodada", CFG.explicacao)}</div></fieldset>
+   <fieldset id="fsCons"><legend>Consulta à tabela periódica na partida</legend><div class="opcoes">${r("consulta", "livre", "Liberada", CFG.consulta)}${r("consulta", "bloqueada", "Bloqueada (partida avaliativa)", CFG.consulta)}</div>
+     <p style="font-size:.9rem;color:var(--suave)">No treinamento, a consulta fica sempre liberada.</p></fieldset>
    <fieldset><legend>Quem começa</legend><div class="opcoes">${r("inicio", "sorteio", "Sorteio", CFG.inicio)}${r("inicio", "ppt", "Pedra, papel e tesoura", CFG.inicio)}</div></fieldset>
   </form>
   <p class="linha" style="margin-top:1rem"><button type="button" class="bt pri" id="comecar">▶ Começar a partida</button> <a class="bt" href="#/regras">📜 Regras</a></p>`;
@@ -306,13 +299,13 @@ function telaJogar() {
     const d = Object.fromEntries(new FormData(f));
     const modo = d.modo, n = +d.jogadores;
     $("#modoTxt").textContent = { classico: "Você contra o computador, como no capítulo.", treino: "Contra o computador, com dicas, explicações na hora e desfazer. Sem pressa.", mesa: "Todos jogam no mesmo aparelho, um de cada vez. As peças de cada um ficam escondidas até a sua vez." }[modo];
-    $("#fsNivel").hidden = modo === "mesa"; $("#fsExp").hidden = modo === "treino";
+    $("#fsNivel").hidden = modo === "mesa"; $("#fsExp").hidden = modo === "treino"; $("#fsCons").hidden = modo === "treino";
     $("#nomes").innerHTML = modo === "mesa" ? Array.from({ length: n }, (_, j) => `<label class="campo" style="flex:1 1 120px">Jogador ${j + 1}<input type="text" maxlength="20" data-nome="${j}" value="${esc(CFG.nomes[j] || "")}" placeholder="Jogador ${j + 1}"></label>`).join("") : "";
   };
   f.addEventListener("change", atualizar); atualizar();
   $("#comecar").addEventListener("click", () => {
     const d = Object.fromEntries(new FormData(f));
-    CFG = { ...CFG, modo: d.modo, jogadores: +d.jogadores, nivel: d.nivel, meta: +d.meta, criterio: d.criterio, empate: d.empate, explicacao: d.modo === "treino" ? "agora" : d.explicacao, inicio: d.inicio,
+    CFG = { ...CFG, modo: d.modo, jogadores: +d.jogadores, nivel: d.nivel, meta: +d.meta, criterio: d.criterio, empate: d.empate, explicacao: d.modo === "treino" ? "agora" : d.explicacao, inicio: d.inicio, consulta: d.consulta || "livre",
       nomes: [...f.querySelectorAll("[data-nome]")].map(i => i.value.trim()).concat(CFG.nomes.slice(4)).slice(0, 4) };
     try { localStorage.setItem("domino_cfg", JSON.stringify(CFG)); } catch (e) {}
     iniciarPartida();
@@ -324,7 +317,8 @@ function iniciarPartida() {
   const humanos = Array.from({ length: n }, (_, j) => mesa || j === 0);
   const nomes = Array.from({ length: n }, (_, j) => mesa ? (CFG.nomes[j] || `Jogador ${j + 1}`) : j === 0 ? "Você" : `Computador ${j}`);
   J = { cfg: { jogadores: n, porMao: 6, criterio: CFG.criterio, empate: CFG.empate, meta: CFG.meta }, modo: CFG.modo, nivel: CFG.nivel, humanos, nomes,
-        partida: null, rodada: null, sel: null, seq: 0, pendentes: [], desfazer: null, mostrarMao: !mesa, ultimoHumano: null, erroAgora: CFG.explicacao === "agora", fimRodada: null, contar: !mesa };
+        partida: null, rodada: null, sel: null, seq: 0, pendentes: [], desfazer: null, mostrarMao: !mesa, ultimoHumano: null, erroAgora: CFG.explicacao === "agora", fimRodada: null, contar: !mesa,
+        consulta: CFG.modo === "treino" || CFG.consulta !== "bloqueada" };
   if (CFG.inicio === "ppt") return telaPPT();
   const comeca = Math.floor(Math.random() * n);
   comecarRodadas(comeca, `Sorteio: começa ${nomes[comeca]}.`);
@@ -412,6 +406,7 @@ function desenharMesa() {
     <button type="button" class="bt" id="passar" ${eu ? "" : "disabled"}>⏭ Passar a vez</button>
     ${J.modo === "treino" ? `<button type="button" class="bt" id="dica" ${eu ? "" : "disabled"}>💡 Dica</button><button type="button" class="bt" id="desfazerBt" ${J.ultimaJogadaHumana ? "" : "disabled"}>↩ Desfazer minha última jogada</button>` : ""}
     <button type="button" class="bt" id="lerMesa">🔊 Ler a mesa</button>
+    ${J.consulta ? `<button type="button" class="bt" id="consultaBt">🔎 Consultar Z</button>` : ""}
     <button type="button" class="bt" id="sair">🚪 Sair da partida</button></div>`;
   J.nova = null;
   // seleção e encaixe (toque/teclado)
@@ -440,6 +435,7 @@ function desenharMesa() {
     const mao = r.maos[dono].map(id => { const pc = M.PECA[id]; return `${fnNome(pc.rotulo)} e ${M.bonita(pc.formula)}`; }).join("; ");
     ler(`${t} Suas peças: ${mao}.`); anunciar(t);
   });
+  const bc = $("#consultaBt"); bc && bc.addEventListener("click", () => T2.abrirConsulta([...r.mesa.map(m => M.PECA[m.id].formula), ...r.maos[dono].map(id => M.PECA[id].formula)]));
   $("#sair").addEventListener("click", () => { if (confirm("Sair da partida? Ela não será contada.")) { pararBots(); J = null; desenhar(); } });
 }
 
@@ -534,4 +530,5 @@ function terminarRodada() {
   (bp || bn).focus();
 }
 
+T2.iniciar({ main, P: () => P, salvar, ganharXP, selo, pecaHTML, ler, novaPergunta });
 desenhar(); chipXP();

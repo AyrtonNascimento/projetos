@@ -176,7 +176,41 @@ export const QUESTOES_CAPITULO = [
 ];
 
 /* XP pedagógico (independente da pontuação da partida). Não há perda de XP. */
-export const XP = { encaixe: 10, sequencia3: 20, rodada: 30, partida: 50, questao: 10, questoesTodas: 40 };
+export const XP = { encaixe: 10, sequencia3: 20, rodada: 30, partida: 50, questao: 10, questoesTodas: 40,
+  identificacao: 5, nomenclatura: 10, justificativa: 15, desafio: 25, quiz: 40 };
+
+/* Biblioteca (versão 2.0): estado e propriedades a 25 °C e 1 atm, usos industriais e impactos ambientais.
+   Fontes: PERUZZO e CANTO (2006), FONSECA (2012) e HAYNES, CRC Handbook of Chemistry and Physics (dados físicos). */
+export const BIBLIO = {
+  KOH:       { estado: "Sólido branco, higroscópico, muito solúvel em água", prop: "Base forte: em água, dissocia-se totalmente; reage com ácidos e com o CO₂ do ar.", industria: "Sabões moles e líquidos, eletrólito de pilhas alcalinas e catalisador na produção de biodiesel.", ambiente: "Corrosivo; os efluentes precisam ser neutralizados antes do descarte." },
+  FeI3:      { estado: "Não é isolado em condições comuns", prop: "O Fe³⁺ oxida o I⁻ a I₂; a forma estável é o FeI₂.", industria: "Sem uso industrial relevante; aparece aqui pelo valor didático da nomenclatura.", ambiente: "Sem dados relevantes, por não ser produzido." },
+  FeO:       { estado: "Sólido preto", prop: "Óxido básico; ao ar, oxida-se a Fe₃O₄ e Fe₂O₃.", industria: "Presente em minérios e escórias da siderurgia; pigmentos.", ambiente: "Baixa toxicidade." },
+  HF:        { estado: "Gás incolor (ferve a 19,5 °C); em água, forma o ácido fluorídrico", prop: "Ácido fraco, mas muito perigoso: corrói o vidro (reage com o SiO₂).", industria: "Gravação de vidro, produção de fluorocarbonetos, da criolita (alumínio) e do UF₆ (urânio).", ambiente: "Muito tóxico; as emissões são controladas por lei." },
+  NaCl:      { estado: "Sólido cristalino branco, funde a 801 °C, solúvel em água", prop: "Sal neutro; conduz corrente elétrica fundido ou em solução.", industria: "Eletrólise na indústria cloro-soda (Cl₂ e NaOH) e conservação de alimentos.", ambiente: "Em excesso, saliniza solos e águas doces." },
+  MgO:       { estado: "Sólido branco, funde a cerca de 2 800 °C", prop: "Óxido básico; com água, forma lentamente o Mg(OH)₂.", industria: "Revestimento refratário de fornos, cimentos especiais e suplementos de magnésio.", ambiente: "Baixo impacto." },
+  HCl:       { estado: "Gás incolor; em água, forma o ácido clorídrico (ácido muriático)", prop: "Ácido forte: em água, ioniza-se totalmente.", industria: "Decapagem (limpeza) de metais, produção de cloretos e de PVC, ajuste de pH.", ambiente: "Vapores corrosivos; quando emitido, contribui para a acidez da chuva." },
+  NaOH:      { estado: "Sólido branco, higroscópico, funde a 318 °C", prop: "Base forte; a dissolução em água libera muito calor.", industria: "Papel e celulose, sabões, produção de alumínio (processo Bayer) e desentupidores.", ambiente: "Altera o pH de rios quando descartado sem neutralizar." },
+  CaO:       { estado: "Sólido branco (cal viva), funde a cerca de 2 600 °C", prop: "Óxido básico; com água forma Ca(OH)₂ (cal apagada) e libera calor.", industria: "Construção civil, cimento, correção da acidez do solo, tratamento de água e metalurgia.", ambiente: "É obtido pela calcinação do CaCO₃, que libera CO₂." },
+  HI:        { estado: "Gás incolor; em água, forma o ácido iodídrico", prop: "Ácido forte, o mais forte dos hidrácidos dos halogênios.", industria: "Agente redutor em sínteses e produção de iodetos.", ambiente: "Corrosivo." },
+  "Ba(OH)2": { estado: "Sólido branco (cristaliza com 8 H₂O), moderadamente solúvel", prop: "Base forte; reage com o CO₂ formando BaCO₃ insolúvel.", industria: "Análises químicas (titulação), produção de outros compostos de bário.", ambiente: "Compostos solúveis de bário são tóxicos." },
+  KCl:       { estado: "Sólido branco, funde a 770 °C, solúvel em água", prop: "Sal neutro.", industria: "Principal fertilizante potássico, sal com menos sódio e produção de KOH.", ambiente: "Em excesso, saliniza o solo." },
+  HCN:       { estado: "Líquido muito volátil (ferve a 26 °C)", prop: "Ácido fraco e extremamente tóxico.", industria: "Produção de nylon e de acrílicos; cianetos usados na extração de ouro.", ambiente: "O cianeto dos rejeitos de mineração contamina rios gravemente." },
+  "Be(OH)2": { estado: "Sólido branco, pouco solúvel", prop: "Hidróxido anfótero: reage com ácidos e com bases fortes.", industria: "Intermediário na obtenção do berílio metálico e do BeO.", ambiente: "Compostos de berílio são tóxicos e cancerígenos quando inalados." },
+  CaCO3:     { estado: "Sólido branco, muito pouco solúvel em água", prop: "Reage com ácidos liberando CO₂; a cerca de 825 °C, decompõe-se em CaO e CO₂.", industria: "Cimento e cal, giz, carga de papel e plásticos, calcário para corrigir o solo e antiácido.", ambiente: "A chuva ácida desgasta monumentos de mármore e calcário." },
+  SO3:       { estado: "Sólido ou líquido incolor, muito volátil (ferve a 45 °C)", prop: "Óxido ácido; reage violentamente com a água formando H₂SO₄.", industria: "Etapa da produção do ácido sulfúrico (processo de contato).", ambiente: "Forma chuva ácida." },
+  "Al(OH)3": { estado: "Sólido branco, insolúvel em água", prop: "Hidróxido anfótero.", industria: "Antiácido, retardante de chama, floculação no tratamento de água e obtenção da alumina.", ambiente: "Baixo impacto." },
+  Na2CO3:    { estado: "Sólido branco (barrilha), solúvel em água", prop: "Sal de caráter básico: a solução tem pH acima de 7.", industria: "Fabricação de vidro, detergentes e tratamento de água.", ambiente: "Baixo impacto." },
+  ZnO:       { estado: "Sólido branco, funde a cerca de 1 975 °C, insolúvel", prop: "Óxido anfótero.", industria: "Vulcanização da borracha, protetor solar, pomadas e pigmento branco.", ambiente: "Em excesso, é tóxico para organismos aquáticos." },
+  H2SO4:     { estado: "Líquido oleoso incolor e denso (1,84 g/cm³)", prop: "Ácido forte e desidratante: carboniza o açúcar.", industria: "Fertilizantes, baterias de chumbo e refino de petróleo; é o produto químico mais produzido no mundo.", ambiente: "Formado na atmosfera a partir do SO₂ e do SO₃: chuva ácida." },
+  NaNO3:     { estado: "Sólido branco (salitre do Chile), muito solúvel", prop: "Sal neutro e oxidante.", industria: "Fertilizante nitrogenado e conservante de carnes curadas.", ambiente: "Nitratos levados pela chuva causam a eutrofização de rios e lagos." },
+  Na2O:      { estado: "Sólido branco", prop: "Óxido básico; com água forma NaOH.", industria: "Componente dos vidros comuns (vem da barrilha).", ambiente: "Corrosivo." },
+  H3PO4:     { estado: "Sólido incolor; vendido como solução xaroposa a 85%", prop: "Ácido moderado, com três hidrogênios ionizáveis.", industria: "Fertilizantes fosfatados, acidulante de refrigerantes de cola e tratamento antiferrugem.", ambiente: "Fosfatos em excesso causam a eutrofização das águas." },
+  NH4OH:     { estado: "Solução aquosa de amônia, de cheiro forte", prop: "Base fraca: a amônia reage pouco com a água.", industria: "Produtos de limpeza, fertilizantes e produção de nitratos.", ambiente: "A amônia é tóxica para os peixes." },
+  CO2:       { estado: "Gás incolor; sólido a −78,5 °C (gelo-seco)", prop: "Óxido ácido: em água forma o H₂CO₃.", industria: "Refrigerantes, extintores de incêndio e gelo-seco.", ambiente: "Principal gás de efeito estufa emitido pelas atividades humanas; acidifica os oceanos." },
+  HNO3:      { estado: "Líquido incolor, que amarela com a luz", prop: "Ácido forte e oxidante.", industria: "Fertilizantes (NH₄NO₃), explosivos e nylon.", ambiente: "Formado a partir dos óxidos de nitrogênio: chuva ácida." },
+  "Pb(OH)4": { estado: "Não é isolado como composto definido", prop: "O chumbo(IV) aparece como PbO₂ hidratado.", industria: "O PbO₂ é usado nas placas das baterias de chumbo.", ambiente: "O chumbo é tóxico e acumula no organismo." },
+  MgSO4:     { estado: "Sólido branco (sal amargo, com 7 H₂O), solúvel", prop: "Sal neutro.", industria: "Fertilizante de magnésio, sais de banho, uso médico e secante de laboratório.", ambiente: "Baixo impacto." }
+};
 
 export const CREDITOS = {
   produto: "Dominó Inorgânico",

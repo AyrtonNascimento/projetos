@@ -170,6 +170,60 @@ igual(D.QUESTOES_CAPITULO.length, 5, "5 questões do capítulo");
 igual(D.QUESTOES_CAPITULO.map(q => q.correta), [2, 3, 2, 2, 0], "gabarito do capítulo (C, D, C, C, A)");
 for (const q of D.QUESTOES_CAPITULO) ok(q.fonte && q.alternativas.length === 5 && q.comentario, `questão ${q.fonte} completa`);
 
+/* ---------- 10. versão 2.0: tabela periódica ---------- */
+const TP = await import(`../js/tabela.js?v=${V}`), Q = await import(`../js/quimica.js?v=${V}`), QZ = await import(`../js/quiz.js?v=${V}`);
+igual(TP.TABELA.length, 118, "tabela com 118 elementos");
+igual(TP.TABELA.map(e => e.z), Array.from({ length: 118 }, (_, i) => i + 1), "Z de 1 a 118, em ordem e sem repetir");
+igual(new Set(TP.TABELA.map(e => e.simbolo)).size, 118, "118 símbolos diferentes");
+{ const casas = new Set(); let ruins = 0;
+  for (const e of TP.TABELA) { const c = TP.posicao(e); if (!(c.linha >= 1 && c.linha <= 10 && c.coluna >= 1 && c.coluna <= 18)) ruins++; casas.add(c.linha + ":" + c.coluna);
+    if (!(TP.massaNum(e) > 0) || !TP.CATEGORIAS[e.categoria] || !TP.ESTADOS[e.estado]) ruins++; }
+  igual(ruins, 0, "posição, massa, categoria e estado válidos em todos"); igual(casas.size, 118, "cada elemento numa casa própria da tabela"); }
+for (const [s, el] of Object.entries(D.ELEMENTOS)) { const t = TP.POR_SIMBOLO[s];
+  ok(t && t.z === el.z && Math.abs(TP.massaNum(t) - el.massa) < 0.01, `${s}: Z e massa da tabela iguais aos das peças`); }
+igual([TP.POR_SIMBOLO.Br.estado, TP.POR_SIMBOLO.Hg.estado, TP.POR_SIMBOLO.Ne.estado, TP.POR_SIMBOLO.Fe.estado], ["l", "l", "g", "s"], "estados a 25 °C (Br, Hg, Ne, Fe)");
+
+/* ---------- 11. versão 2.0: química (íons, neutralização, NOX, pH) ---------- */
+igual(Q.formulaIonica("Al", "SO4").formula, "Al2(SO4)3", "Al³⁺ + SO₄²⁻ → Al2(SO4)3");
+igual(Q.formulaIonica("Fe3", "O").formula, "Fe2O3", "Fe³⁺ + O²⁻ → Fe2O3");
+igual(Q.formulaIonica("NH4", "SO4").formula, "(NH4)2SO4", "NH₄⁺ + SO₄²⁻ → (NH4)2SO4");
+igual(Q.formulaIonica("Ca", "PO4").formula, "Ca3(PO4)2", "Ca²⁺ + PO₄³⁻ → Ca3(PO4)2");
+igual([Q.formulaIonica("Na", "OH").funcao, Q.formulaIonica("Na", "O").funcao, Q.formulaIonica("Na", "Cl").funcao], ["base", "oxido", "sal"], "função da fórmula montada");
+{ let ruins = 0;
+  for (const c of Object.keys(Q.CATIONS)) for (const a of Object.keys(Q.ANIONS)) { const f = Q.formulaIonica(c, a);
+    if (!Q.conferirMontagem(c, a, f.nC, f.nA).ok || Q.conferirMontagem(c, a, f.nC * 2, f.nA * 2).ok || Q.conferirMontagem(c, a, f.nC + 1, f.nA).ok) ruins++; }
+  igual(ruins, 0, "montagem: aceita a menor proporção e recusa cargas que não se anulam ou índices dobrados"); }
+{ const r = Q.neutralizar("H3PO4", "Ca(OH)2"); igual([r.cA, r.cB, r.sal, r.cAgua], [2, 3, "Ca3(PO4)2", 6], "2 H3PO4 + 3 Ca(OH)2 → Ca3(PO4)2 + 6 H2O"); }
+{ let ruins = 0; const at = f => M.atomos(f);
+  for (const a of Q.ACIDOS_NEUTRALIZACAO) for (const b of Object.keys(Q.BASES_NEUTRALIZACAO)) { const r = Q.neutralizar(a, b), soma = {};
+    const add = (f, c, s) => { for (const [e, n] of Object.entries(at(f))) soma[e] = (soma[e] || 0) + s * c * n; };
+    add(a, r.cA, 1); add(b, r.cB, 1); add(r.sal, 1, -1); add("H2O", r.cAgua, -1);
+    if (Object.values(soma).some(v => v !== 0)) ruins++; }
+  igual(ruins, 0, "as 49 neutralizações ficam balanceadas (átomos dos dois lados)"); }
+igual(Q.bonitaEq("2 H3PO4 + 3 Ca(OH)2 → Ca3(PO4)2 + 6 H2O"), "2 H₃PO₄ + 3 Ca(OH)₂ → Ca₃(PO₄)₂ + 6 H₂O", "coeficientes fora do subscrito");
+for (const [f, el, v] of [["H2SO4", "S", 6], ["HNO3", "N", 5], ["NH4OH", "N", -3], ["FeI3", "Fe", 3], ["Pb(OH)4", "Pb", 4], ["H3PO4", "P", 5], ["CaCO3", "C", 4], ["SO3", "S", 6], ["FeO", "Fe", 2], ["HCN", "C", 2], ["NaNO3", "N", 5], ["MgSO4", "S", 6]])
+  igual((Q.nox(f) || {})[el], v, `NOX do ${el} em ${f}`);
+for (const f of Object.keys(D.COMPOSTOS)) { const r = Q.nox(f); if (!r) continue; const at = M.atomos(f);
+  igual(Object.entries(r).reduce((t, [e, v]) => t + v * at[e], 0), 0, `soma dos NOX de ${f} é zero`); }
+ok(Q.PH.every(s => s.ph >= 0 && s.ph <= 14) && Q.INDICADORES.every(i => [0, 3, 7, 10, 14].every(ph => Q.corIndicador(i, ph))), "pH entre 0 e 14 e cada indicador tem cor em toda a escala");
+igual([Q.carater(3), Q.carater(7), Q.carater(12)], ["ácido", "neutro", "básico"], "caráter pelo pH");
+
+/* ---------- 12. versão 2.0: banco do quiz ---------- */
+const BANCO = QZ.gerarBanco();
+ok(BANCO.length >= 250, `banco com ao menos 250 questões (${BANCO.length})`);
+igual(new Set(BANCO.map(x => x.id)).size, BANCO.length, "ids de questão sem repetir");
+{ const ruins = BANCO.filter(x => !x.enunciado || !QZ.TEMAS[x.tema] || !QZ.NIVEIS[x.nivel] || !x.fonte ||
+    (x.tipo === "associacao" ? !(x.pares && x.pares.length >= 3) : !(x.alternativas && x.alternativas.length >= 2 && x.correta >= 0 && x.correta < x.alternativas.length
+      && new Set(x.alternativas.map(a => a.t)).size === x.alternativas.length && x.alternativas.every(a => a.porque))));
+  igual(ruins.map(x => x.id), [], "toda questão tem tema, nível, fonte, gabarito válido, alternativas diferentes e justificativa em cada uma"); }
+for (const nv of [1, 2, 3, 4, 5]) ok(BANCO.some(x => x.nivel === nv), `nível ${nv} tem questões`);
+for (const t of Object.keys(QZ.TEMAS)) ok(BANCO.some(x => x.tema === t), `tema ${t} tem questões`);
+ok(!BANCO.some(x => /enem|vestibular/i.test(x.fonte)), "nenhuma questão autoral se diz ENEM ou vestibular");
+ok(BANCO.filter(x => /autoral/i.test(x.fonte)).length >= 30, "30 questões autorais (GEPTEC)");
+for (const x of BANCO.filter(x => x.formula && x.tema === "funcoes")) ok(x.alternativas[x.correta].t === D.FUNCOES[D.COMPOSTOS[x.formula].funcao].nome, `gabarito da função de ${x.formula}`);
+igual(JSON.stringify(QZ.gerarBanco()) === JSON.stringify(BANCO), true, "o banco sai igual a cada carga (sorteio com semente)");
+igual(D.BIBLIO && Object.keys(D.COMPOSTOS).every(f => D.BIBLIO[f] && D.BIBLIO[f].prop && D.BIBLIO[f].industria && D.BIBLIO[f].ambiente), true, "biblioteca com ficha dos 28 compostos");
+
 /* ---------- 9. carimbos ?v= e páginas ---------- */
 const js = readdirSync(join(RAIZ, "js")).map(f => ler("js/" + f)).join("\n"), html = ler("index.html");
 const carimbos = new Set([...js.matchAll(/\.js\?v=(\w+)/g), ...html.matchAll(/(?:app\.js|domino\.css)\?v=(\w+)/g)].map(m => m[1]));
