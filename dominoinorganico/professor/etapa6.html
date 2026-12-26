@@ -1,0 +1,318 @@
+<!-- Dominó Inorgânico · Caderno do Professor · Etapa 6. Aberto pela aba "🎓 Professor" do editar.html (professor-aba.js). -->
+<h2>📚 Etapa 6 · Aprender, biblioteca e questões</h2>
+<p style="font-weight:700;color:var(--pf-mut)">Antes e depois de jogar, o estudante tem quatro lugares para estudar: os <b>módulos</b> do Aprender, a <b>Biblioteca de compostos</b>, o <b>Quiz inorgânico</b> e os <b>Desafios químicos</b>, além das cinco questões do capítulo. Quase tudo nasce dos mesmos dados das 28 peças. Esta etapa mostra como as questões são geradas, como cada alternativa errada ganha uma justificativa e como funciona um desafio.</p>
+<nav class="pf-sum" aria-label="Partes desta etapa"></nav>
+
+<h3 id="e6-abertura">1. Para começar</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>🎯 Ao final você vai saber</b><ul>
+    <li>o que há em cada módulo do Aprender e na Biblioteca;</li>
+    <li>como o jogo <b>gera</b> questões a partir das peças;</li>
+    <li>por que as alternativas erradas não são sorteadas ao acaso;</li>
+    <li>como montar um quiz para a turma e ler o resultado.</li></ul></div>
+  <div class="pf-box"><b>⏱️ Tempo</b><p>Uns <b>45 minutos</b> para estudar sozinho.</p><p>Na formação, use o roteiro de <b>2 horas</b> do item 8.</p></div>
+  <div class="pf-box"><b>🧰 Você vai precisar</b><ul>
+    <li>só do navegador: os exemplos rodam aqui mesmo;</li>
+    <li>o <a href="index.html#/aprender" target="_blank" rel="noopener">Aprender ↗</a>, a <a href="index.html#/biblioteca" target="_blank" rel="noopener">Biblioteca ↗</a> e o <a href="index.html#/quiz" target="_blank" rel="noopener">Quiz ↗</a> abertos em outra aba;</li>
+    <li>para a oficina: um aparelho por dupla.</li></ul></div>
+</div>
+
+<h3 id="e6-ideia">2. A ideia central: escrever uma vez, usar em todo lugar</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>📖 Aprender</b><p><b>9 módulos</b>: as quatro funções (conceito, classificação, nomenclatura, propriedades e aplicações) e cinco complementares: elementos, ligações, NOX, pH e neutralização. Cada um pode ser <b>ouvido</b>, tem uma parte interativa e <b>2 exercícios</b> do banco.</p></div>
+  <div class="pf-box"><b>🧪 Biblioteca</b><p>Uma ficha para cada um dos <b>28 compostos</b>: função e justificativa, elementos com o Z, pontos pelos dois critérios, massa molar, estado, propriedades, cotidiano, indústria, ambiente, segurança, a molécula em 2D e o link para 3D, RA e RV.</p></div>
+  <div class="pf-box"><b>❓ Quiz e desafios</b><p>O Quiz usa <b>274 questões</b> em 5 níveis e 9 temas, sem cronômetro. Os Desafios têm 5 tipos: completar a corrente, peça misteriosa, montar a fórmula, classificar e justificar, e contar os pontos.</p></div>
+</div>
+<figure class="pf-fig">
+  <svg viewBox="0 0 760 250" role="img" aria-label="Os dados das 28 peças alimentam a função gerarBanco, que produz 274 questões: 219 geradas a partir das peças, 10 de montagem de fórmulas, 15 de neutralização e 30 autorais do GEPTEC. Essas questões são usadas no Quiz inorgânico, com cinco níveis e nove temas, e nos exercícios dos módulos do Aprender. Os mesmos dados alimentam a Biblioteca de compostos e os Desafios químicos. As cinco questões do capítulo ficam à parte, em Questões.">
+    <text x="20" y="24" font-size="14" font-weight="900" fill="#14213D">Um só conjunto de dados, quatro lugares para aprender</text>
+    <g font-weight="800" font-size="12" text-anchor="middle">
+      <rect x="20" y="90" width="150" height="70" rx="12" fill="#fff" stroke="#14213D" stroke-width="2.5"/>
+      <text x="95" y="118" fill="#14213D">28 peças</text><text x="95" y="138" fill="#3d4a55" font-size="11">dados.js</text>
+      <rect x="230" y="40" width="200" height="74" rx="12" fill="#e8f0fe" stroke="#1d4ed8" stroke-width="2.5"/>
+      <text x="330" y="64" fill="#1d4ed8">gerarBanco() → 274 questões</text>
+      <text x="330" y="84" fill="#3d4a55" font-size="11">219 das peças · 10 montagem</text><text x="330" y="100" fill="#3d4a55" font-size="11">15 neutralização · 30 autorais</text>
+      <rect x="230" y="140" width="200" height="74" rx="12" fill="#e5f6ea" stroke="#15803d" stroke-width="2.5"/>
+      <text x="330" y="168" fill="#15803d">Biblioteca e Desafios</text><text x="330" y="188" fill="#3d4a55" font-size="11">fichas dos 28 compostos</text><text x="330" y="204" fill="#3d4a55" font-size="11">5 tipos de desafio</text>
+      <path d="M170 115 L228 80" stroke="#14213D" stroke-width="2.5"/><path d="M170 135 L228 175" stroke="#14213D" stroke-width="2.5"/>
+      <rect x="500" y="40" width="240" height="74" rx="12" fill="#fff7ed" stroke="#c2410c" stroke-width="2.5"/>
+      <text x="620" y="64" fill="#c2410c">Quiz inorgânico</text><text x="620" y="84" fill="#3d4a55" font-size="11">5 níveis · 9 temas · 5, 10 ou 15</text><text x="620" y="100" fill="#3d4a55" font-size="11">e 2 exercícios em cada módulo</text>
+      <path d="M430 77 L498 77" stroke="#14213D" stroke-width="2.5"/>
+      <rect x="500" y="140" width="240" height="74" rx="12" fill="#f3f4f6" stroke="#4b5563" stroke-width="2.5"/>
+      <text x="620" y="168" fill="#4b5563">Questões do capítulo</text><text x="620" y="188" fill="#3d4a55" font-size="11">os 5 exercícios do Capítulo 04,</text><text x="620" y="204" fill="#3d4a55" font-size="11">à parte, com a fonte de cada um</text>
+      <g class="sobe"><text x="380" y="240" fill="#14213D">Toda alternativa, certa ou errada, tem a sua justificativa.</text></g>
+    </g>
+  </svg>
+  <figcaption>Figura 1. De onde vêm as questões e os conteúdos do Dominó.</figcaption>
+</figure>
+<div class="pf-alerta"><b>Gerada não quer dizer sem revisão.</b> As 219 questões geradas usam só o que já foi auditado na Etapa 1: a função, o nome e a justificativa de cada composto. Se um dado das peças mudar, todas as questões que o usam mudam juntas. As 30 questões autorais foram escritas pelo GEPTEC, e as cinco do capítulo trazem a fonte original (UPM-SP, Cefet-PR, Cesgranrio-RJ e UCS-RS).</div>
+
+<h3 id="e6-mao">3. Mão na massa</h3>
+<p>Em cada passo: <b>leia</b> o código, toque em <b>▶ Rodar</b>, <b>mude algo</b> e rode de novo. O código é o de <code>dominoinorganico/js/quiz.js</code> e <code>telas2.js</code>, simplificado.</p>
+
+<div class="pf-passo">
+  <h4><span>1</span>Uma questão gerada a partir de uma peça</h4>
+  <p>Para cada fórmula, o jogo escreve a pergunta "qual é a função?", com as quatro funções como alternativas. A certa recebe a justificativa do composto; cada errada recebe a <b>regra da função escolhida</b>, mais a justificativa do composto. As alternativas são embaralhadas com uma semente fixa, então o banco sai igual em todo aparelho.</p>
+  <div class="pf-play"><pre class="pf-cod">document.body.style.cssText = "margin:0;padding:6px 8px;font:600 12px/1.4 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+// --- a página: uma questão gerada a partir de uma fórmula ---
+const PECAS = [[1,"acido","KOH"],[2,"base","FeI3"],[3,"sal","FeO"],[4,"oxido","HF"],[5,"acido","NaCl"],[6,"base","MgO"],[7,"sal","HCl"],
+  [8,"oxido","NaOH"],[9,"acido","CaO"],[10,"base","HI"],[11,"sal","Ba(OH)2"],[12,"oxido","KCl"],[13,"acido","HCN"],[14,"base","Be(OH)2"],
+  [15,"sal","CaCO3"],[16,"oxido","SO3"],[17,"acido","Al(OH)3"],[18,"base","Na2CO3"],[19,"sal","ZnO"],[20,"oxido","H2SO4"],[21,"acido","NaNO3"],
+  [22,"base","Na2O"],[23,"sal","H3PO4"],[24,"oxido","NH4OH"],[25,"acido","CO2"],[26,"base","HNO3"],[27,"sal","Pb(OH)4"],[28,"oxido","MgSO4"]];
+const FUNCAO = { KOH:"base", FeI3:"sal", FeO:"oxido", HF:"acido", NaCl:"sal", MgO:"oxido", HCl:"acido", NaOH:"base", CaO:"oxido", HI:"acido",
+  "Ba(OH)2":"base", KCl:"sal", HCN:"acido", "Be(OH)2":"base", CaCO3:"sal", SO3:"oxido", "Al(OH)3":"base", Na2CO3:"sal", ZnO:"oxido",
+  H2SO4:"acido", NaNO3:"sal", Na2O:"oxido", H3PO4:"acido", NH4OH:"base", CO2:"oxido", HNO3:"acido", "Pb(OH)4":"base", MgSO4:"sal" };
+const PECA = Object.fromEntries(PECAS.map(([id, rotulo, formula]) =&gt; [id, { id, rotulo, formula }]));
+// === como em dominoinorganico/js/motor.js ===
+function rngSemente(s) { s = (s &gt;&gt;&gt; 0) || 1; return () =&gt; { s ^= s &lt;&lt; 13; s &gt;&gt;&gt;= 0; s ^= s &gt;&gt;&gt; 17; s ^= s &lt;&lt; 5; s &gt;&gt;&gt;= 0; return s / 4294967296; }; }
+function embaralhar(lista, rng) { const a = lista.slice(); for (let i = a.length - 1; i &gt; 0; i--) { const j = Math.floor(rng() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function novaRodada(jogadores, porMao, rng, quemComeca = 0) {
+  const ids = embaralhar(PECAS.map(p =&gt; p[0]), rng);
+  const maos = Array.from({ length: jogadores }, (_, j) =&gt; ids.slice(j * porMao, (j + 1) * porMao));
+  return { maos, dorme: ids.slice(jogadores * porMao), mesa: [], vez: quemComeca, passes: 0, fim: null };
+}
+const NOME = { acido: "Ácido", base: "Base", sal: "Sal", oxido: "Óxido" };
+const PRECISA = {   // a regra de cada função, como em dominoinorganico/js/quiz.js
+  acido: "um ácido de Arrhenius começa com H ligado a um ametal ou a um ânion e libera H⁺ em água",
+  base: "uma base de Arrhenius tem o grupo OH ligado a um metal (ou ao NH₄⁺) e libera OH⁻ em água",
+  sal: "um sal tem um cátion diferente de H⁺ e um ânion diferente de OH⁻ e de O²⁻",
+  oxido: "um óxido é binário (dois elementos), com o oxigênio como o mais eletronegativo" };
+const PORQUE = {    // a justificativa revisada de cada composto (em dados.js há uma para cada um dos 28)
+  HCl: "Começa com H e, em água, ioniza liberando H⁺ (H₃O⁺) e Cl⁻. Sem oxigênio: hidrácido.",
+  NaOH: "Metal (Na) ligado ao grupo OH: em água, dissocia liberando OH⁻.",
+  NaCl: "Cátion metálico (Na⁺) com ânion de um ácido (Cl⁻, do HCl): é um sal.",
+  CO2: "Binário: carbono e oxigênio. Com água, forma o ácido carbônico: óxido ácido.",
+  NH4OH: "O cátion amônio (NH₄⁺) faz o papel do metal, ligado ao OH: em água há liberação de OH⁻." };
+const sub = f =&gt; f.replace(/\d/g, d =&gt; "₀₁₂₃₄₅₆₇₈₉"[d]);
+const FORMULA = "NH4OH", SEMENTE = 20261226;
+function gerar(k, rng) {
+  const f = FUNCAO[k];
+  const certa = { t: NOME[f], porque: "Certo: " + PORQUE[k], ok: true };
+  const erradas = Object.keys(NOME).filter(x =&gt; x !== f)
+    .map(x =&gt; ({ t: NOME[x], porque: `Não: ${PRECISA[x]}, e ${sub(k)} não segue esse padrão. ${PORQUE[k]}` }));
+  const alts = embaralhar([certa, ...erradas], rng);
+  return { enunciado: `Qual é a função inorgânica de &lt;b&gt;${sub(k)}&lt;/b&gt;?`, alts, correta: alts.findIndex(a =&gt; a.ok) };
+}
+const q = gerar(FORMULA, rngSemente(SEMENTE));
+document.body.innerHTML = `${q.enunciado}&lt;ol type="a"&gt;` +
+  q.alts.map((a, i) =&gt; `&lt;li&gt;${i === q.correta ? "✅ " : ""}&lt;b&gt;${a.t}&lt;/b&gt;&lt;br&gt;&lt;small&gt;${a.porque}&lt;/small&gt;&lt;/li&gt;`).join("") + "&lt;/ol&gt;";
+</pre></div>
+  <p><b>👀 O que observar:</b> quem marca "Ácido" para o NH₄OH lê a regra do ácido e entende por que o NH₄OH não cabe nela. Troque <code>FORMULA</code> por <code>"CO2"</code> ou <code>"NaCl"</code>. Troque a <code>SEMENTE</code>: a ordem das alternativas muda, as justificativas não.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Por que a justificativa da errada repete a do composto, e não só diz "errado"?</li>
+      <li>O que aconteceria se cada aparelho embaralhasse com <code>Math.random()</code>?</li>
+      <li>Por que o nível 1 mostra uma dica com a regra e o nível 2 não?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Porque o erro vira aprendizagem: o estudante vê a regra que aplicou e a regra certa. (2) Cada estudante veria a questão "nº 12" com outra ordem; o professor não conseguiria comentar "a alternativa c" com a turma. (3) No nível 1 o estudante ainda está conhecendo as regras; no 2 ele já precisa lembrá-las.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>2</span>As alternativas erradas de uma questão de pontos</h4>
+  <p>Na questão "quantos pontos vale a fórmula?", as erradas não são números quaisquer. A primeira é o valor do <b>outro critério</b>, com os índices, o erro mais comum. As outras são erros de conta próximos do valor certo. Valores repetidos são descartados.</p>
+  <div class="pf-play"><pre class="pf-cod">document.body.style.cssText = "margin:0;padding:6px 8px;font:600 12px/1.4 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+// --- a página: a questão de pontos e as suas alternativas erradas ---
+const Z = { H:1, Be:4, C:6, N:7, O:8, F:9, Na:11, Mg:12, Al:13, P:15, S:16, Cl:17, K:19, Ca:20, Fe:26, Zn:30, I:53, Ba:56, Pb:82 };
+function atomos(f) {   // "Ba(OH)2" → { Ba: 1, O: 2, H: 2 }
+  const pilha = [{}], re = /([A-Z][a-z]?)(\d*)|(\()|(\))(\d*)/g; let m;
+  while ((m = re.exec(f))) {
+    if (m[1]) { const t = pilha[pilha.length - 1]; t[m[1]] = (t[m[1]] || 0) + (Number(m[2]) || 1); }
+    else if (m[3]) pilha.push({});
+    else if (m[4]) { const d = pilha.pop(), k = Number(m[5]) || 1, t = pilha[pilha.length - 1]; for (const [e, n] of Object.entries(d)) t[e] = (t[e] || 0) + n * k; }
+  }
+  return pilha[0];
+}
+const pontos = (f, criterio) =&gt; Object.entries(atomos(f)).reduce((s, [e, n]) =&gt; s + Z[e] * (criterio === "atomos" ? n : 1), 0);
+const FORMULAS = ["KOH", "Ba(OH)2", "Na2CO3"];
+const sub = f =&gt; f.replace(/\d/g, d =&gt; "₀₁₂₃₄₅₆₇₈₉"[d]);
+let h = "";
+for (const k of FORMULAS) {
+  const certo = pontos(k), comAt = pontos(k, "atomos"), conta = Object.keys(atomos(k)).map(e =&gt; e + " " + Z[e]).join(" + ");
+  // como em quiz.js: o erro "usei os índices" primeiro; depois erros de conta próximos do certo
+  const candidatos = [comAt, certo + 8, certo - 1, certo + 1, certo + 16];
+  const errados = [...new Set(candidatos.filter(v =&gt; v !== certo &amp;&amp; v &gt; 0))].slice(0, 3);
+  h += `&lt;b&gt;${sub(k)}&lt;/b&gt;: certo = ${conta} = &lt;b&gt;${certo}&lt;/b&gt;&lt;br&gt;`;
+  h += errados.map(v =&gt; `&amp;nbsp;&amp;nbsp;✗ ${v}: ${v === comAt ? "somou com os índices (o outro critério)" : "erro de conta"}`).join("&lt;br&gt;") + "&lt;br&gt;&lt;br&gt;";
+}
+document.body.innerHTML = h;
+</pre></div>
+  <p><b>👀 O que observar:</b> no Ba(OH)₂ e no Na₂CO₃, o 74 e o 52 aparecem como alternativas: quem marca um deles somou os índices, e a justificativa diz isso. No KOH não há índices, os dois critérios dão 28, e o jogo descarta essa alternativa, que seria igual à certa.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Acrescente <code>"Pb(OH)4"</code>. Qual é a alternativa "com os índices"?</li>
+      <li>Por que <code>certo + 8</code> é um bom erro de conta para estas fórmulas?</li>
+      <li>Invente um distrator para quem soma a <b>massa</b> em vez do Z.</li>
+    </ol>
+    <p><b>Respostas:</b> (1) 118 (82 + 4 × 8 + 4 × 1); o certo é 91. (2) Porque 8 é o Z do oxigênio: é o erro de contar o O duas vezes. (3) Por exemplo, para o HCl: 36,5, a massa molar, no lugar de 18.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>3</span>O desafio "Complete a corrente"</h4>
+  <p>O jogo monta uma corrente válida de 5 peças com o próprio motor das Etapas 2 e 3 e esconde uma peça do meio. O estudante precisa achar a peça que encaixa <b>nos dois vizinhos ao mesmo tempo</b>. O exemplo lista todas as peças que serviriam.</p>
+  <div class="pf-play"><pre class="pf-cod">document.body.style.cssText = "margin:0;padding:6px 8px;font:600 12px/1.4 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+// --- a página: o desafio "Complete a corrente" ---
+const PECAS = [[1,"acido","KOH"],[2,"base","FeI3"],[3,"sal","FeO"],[4,"oxido","HF"],[5,"acido","NaCl"],[6,"base","MgO"],[7,"sal","HCl"],
+  [8,"oxido","NaOH"],[9,"acido","CaO"],[10,"base","HI"],[11,"sal","Ba(OH)2"],[12,"oxido","KCl"],[13,"acido","HCN"],[14,"base","Be(OH)2"],
+  [15,"sal","CaCO3"],[16,"oxido","SO3"],[17,"acido","Al(OH)3"],[18,"base","Na2CO3"],[19,"sal","ZnO"],[20,"oxido","H2SO4"],[21,"acido","NaNO3"],
+  [22,"base","Na2O"],[23,"sal","H3PO4"],[24,"oxido","NH4OH"],[25,"acido","CO2"],[26,"base","HNO3"],[27,"sal","Pb(OH)4"],[28,"oxido","MgSO4"]];
+const FUNCAO = { KOH:"base", FeI3:"sal", FeO:"oxido", HF:"acido", NaCl:"sal", MgO:"oxido", HCl:"acido", NaOH:"base", CaO:"oxido", HI:"acido",
+  "Ba(OH)2":"base", KCl:"sal", HCN:"acido", "Be(OH)2":"base", CaCO3:"sal", SO3:"oxido", "Al(OH)3":"base", Na2CO3:"sal", ZnO:"oxido",
+  H2SO4:"acido", NaNO3:"sal", Na2O:"oxido", H3PO4:"acido", NH4OH:"base", CO2:"oxido", HNO3:"acido", "Pb(OH)4":"base", MgSO4:"sal" };
+const PECA = Object.fromEntries(PECAS.map(([id, rotulo, formula]) =&gt; [id, { id, rotulo, formula }]));
+// === como em dominoinorganico/js/motor.js ===
+function rngSemente(s) { s = (s &gt;&gt;&gt; 0) || 1; return () =&gt; { s ^= s &lt;&lt; 13; s &gt;&gt;&gt;= 0; s ^= s &gt;&gt;&gt; 17; s ^= s &lt;&lt; 5; s &gt;&gt;&gt;= 0; return s / 4294967296; }; }
+function embaralhar(lista, rng) { const a = lista.slice(); for (let i = a.length - 1; i &gt; 0; i--) { const j = Math.floor(rng() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function novaRodada(jogadores, porMao, rng, quemComeca = 0) {
+  const ids = embaralhar(PECAS.map(p =&gt; p[0]), rng);
+  const maos = Array.from({ length: jogadores }, (_, j) =&gt; ids.slice(j * porMao, (j + 1) * porMao));
+  return { maos, dorme: ids.slice(jogadores * porMao), mesa: [], vez: quemComeca, passes: 0, fim: null };
+}
+const pontas = r =&gt; r.mesa.length ? [r.mesa[0].lados[0], r.mesa[r.mesa.length - 1].lados[1]] : [null, null];
+function ladoQueEncaixa(p, ponta) {
+  if (!ponta) return "qualquer";
+  if (ponta.tipo === "funcao") return FUNCAO[p.formula] === ponta.valor ? "formula" : null;
+  return p.rotulo === FUNCAO[ponta.valor] ? "funcao" : null;
+}
+function jogadasValidas(r, j) {
+  const out = [], [e, d] = pontas(r);
+  for (const id of r.maos[j]) {
+    if (!r.mesa.length) { out.push({ id, lado: "dir" }); continue; }
+    if (ladoQueEncaixa(PECA[id], e)) out.push({ id, lado: "esq" });
+    if (ladoQueEncaixa(PECA[id], d)) out.push({ id, lado: "dir" });
+  }
+  return out;
+}
+function colocar(r, j, { id, lado }) {
+  const p = PECA[id], F = { tipo: "formula", valor: p.formula }, N = { tipo: "funcao", valor: p.rotulo };
+  const ponta = pontas(r)[lado === "esq" ? 0 : 1], toca = ladoQueEncaixa(p, ponta);
+  const lados = !r.mesa.length ? [F, N] : lado === "dir" ? (toca === "formula" ? [F, N] : [N, F]) : (toca === "formula" ? [N, F] : [F, N]);
+  if (lado === "esq") r.mesa.unshift({ id, lados }); else r.mesa.push({ id, lados });
+  r.maos[j].splice(r.maos[j].indexOf(id), 1); r.passes = 0;
+}
+const alguemJoga = r =&gt; r.maos.some((_, j) =&gt; jogadasValidas(r, j).length &gt; 0);
+function turno(r, escolher) {        // uma vez: joga se puder, senão passa; depois confere o fim
+  const j = r.vez, ops = jogadasValidas(r, j);
+  if (!ops.length) { r.passes++; r.vez = (j + 1) % r.maos.length; return { j, passou: true }; }
+  const m = escolher(ops); colocar(r, j, m);
+  if (!r.maos[j].length) r.fim = { como: "bateu", quem: j };
+  else if (!alguemJoga(r)) r.fim = { como: "fechou", quem: j };
+  else r.vez = (j + 1) % r.maos.length;
+  return { j, id: m.id, lado: m.lado };
+}
+const SEMENTE = 3;
+const rng = rngSemente(SEMENTE), sub = f =&gt; f.replace(/\d/g, d =&gt; "₀₁₂₃₄₅₆₇₈₉"[d]);
+// 1. monta uma corrente válida de 5 peças, sempre à direita, com o próprio motor
+let r;
+do {
+  r = { maos: [embaralhar(PECAS.map(p =&gt; p[0]), rng)], mesa: [], vez: 0, passes: 0, fim: null };
+  colocar(r, 0, { id: r.maos[0][0], lado: "dir" });
+  while (r.mesa.length &lt; 5) { const ops = jogadasValidas(r, 0).filter(m =&gt; m.lado === "dir"); if (!ops.length) break; colocar(r, 0, ops[Math.floor(rng() * ops.length)]); }
+} while (r.mesa.length &lt; 5);
+// 2. esconde uma peça do meio e procura quem encaixa nos dois vizinhos
+const k = 1 + Math.floor(rng() * 3), E = r.mesa[k - 1].lados[1], D = r.mesa[k + 1].lados[0];
+const serve = p =&gt; E.tipo === "funcao" ? FUNCAO[p.formula] === E.valor &amp;&amp; p.rotulo === FUNCAO[D.valor]
+                                       : p.rotulo === FUNCAO[E.valor] &amp;&amp; FUNCAO[p.formula] === D.valor;
+const ver = l =&gt; l.tipo === "funcao" ? ({ acido: "Ácido", base: "Base", sal: "Sal", oxido: "Óxido" })[l.valor] : sub(l.valor);
+let h = "Corrente: " + r.mesa.map((m, i) =&gt; i === k ? "&lt;b&gt;[ ? ]&lt;/b&gt;" : `[${ver(m.lados[0])} | ${ver(m.lados[1])}]`).join(" ") + "&lt;br&gt;";
+h += `À esquerda do ? está &lt;b&gt;${ver(E)}&lt;/b&gt;; à direita, &lt;b&gt;${ver(D)}&lt;/b&gt;.&lt;br&gt;&lt;br&gt;Peças que encaixam nos dois lados:&lt;br&gt;`;
+const usadas = new Set(r.mesa.map(m =&gt; m.id));
+h += PECAS.map(([id]) =&gt; PECA[id]).filter(p =&gt; serve(p) &amp;&amp; (!usadas.has(p.id) || p.id === r.mesa[k].id))
+  .map(p =&gt; { const F = sub(p.formula), N = ver({ tipo: "funcao", valor: p.rotulo });        // vira a peça como ela ficaria no buraco
+    return `• [${E.tipo === "funcao" ? F + " | " + N : N + " | " + F}]${p.id === r.mesa[k].id ? " ← a que foi escondida" : ""}`; }).join("&lt;br&gt;");
+document.body.innerHTML = h;
+</pre></div>
+  <p><b>👀 O que observar:</b> à esquerda do buraco está o nome <b>Sal</b> e, à direita, a fórmula <b>Na₂O</b>. A peça precisa ter a fórmula de um sal e o nome "Óxido". Servem <b>duas</b>: a escondida (MgSO₄) e o KCl. O jogo aceita qualquer peça que encaixe e sorteia as alternativas erradas só entre as que não servem, por isso na tela aparece uma única resposta certa. Troque a <code>SEMENTE</code> por 1, 2 ou 4.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Por que, nas sementes testadas, quase sempre servem duas peças?</li>
+      <li>Por que o desafio esconde uma peça do <b>meio</b>, e não da ponta?</li>
+      <li>Que pergunta você faria à turma depois de mostrar as duas respostas certas?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Porque, para cada par "fórmula de uma função" e "nome de outra função", costuma haver mais de uma peça entre as 28. (2) Na ponta, qualquer peça que encaixe de um lado serviria; no meio, ela precisa satisfazer duas condições. (3) "O que as duas peças têm em comum?" A resposta é a função da fórmula e o nome escrito na peça.</p>
+  </details>
+</div>
+<div class="pf-ideia"><b>💡 O erro também ensina.</b> No Quiz, toda alternativa errada explica a regra que o estudante aplicou. No fim, a tela "Para revisar" reúne as questões erradas com a resposta comentada. Use essa lista na aula seguinte: ela mostra o que a turma ainda confunde.</div>
+
+<h3 id="e6-plataforma">4. Onde isso está no Dominó</h3>
+<table class="pf-tab"><thead><tr><th>No código</th><th>Papel (comparação)</th><th>O que você viu aqui que está lá</th></tr></thead><tbody>
+  <tr><td><code>gerarBanco()</code> em <code>quiz.js</code></td><td>A fábrica de questões</td><td>As questões de função, nome, elementos, pontos, sequências e NOX geradas das peças (Passos 1 e 2).</td></tr>
+  <tr><td><code>AUTORAIS</code> em <code>quiz.js</code></td><td>As questões escritas à mão</td><td>Cotidiano, verdadeiro ou falso e situações-problema do GEPTEC.</td></tr>
+  <tr><td><code>telaQuiz()</code></td><td>Montar a sessão</td><td>Filtra por nível e tema, embaralha e pega 5, 10 ou 15; com 80% ou mais, sugere o nível seguinte; abaixo de 60%, sugere os módulos.</td></tr>
+  <tr><td><code>MOD</code> e <code>moduloTela()</code> em <code>telas2.js</code></td><td>Os 9 módulos do Aprender</td><td>Textos, narração, parte interativa e 2 exercícios do banco.</td></tr>
+  <tr><td><code>telaBiblioteca()</code> em <code>app.js</code></td><td>As 28 fichas</td><td>Busca por nome ou fórmula e filtro por função.</td></tr>
+  <tr><td><code>desafio()</code> em <code>telas2.js</code></td><td>Os 5 desafios</td><td>"Complete a corrente" (Passo 3) e os outros quatro.</td></tr>
+  <tr><td><code>telaQuestoes()</code> e <code>QUESTOES_CAPITULO</code></td><td>As 5 questões do capítulo</td><td>Só a primeira resposta conta no desempenho.</td></tr>
+</tbody></table>
+<p>Para comparar: <a href="index.html#/quiz" target="_blank" rel="noopener">Quiz ↗</a> · <a href="index.html#/desafios" target="_blank" rel="noopener">Desafios ↗</a> · <a href="index.html#/questoes" target="_blank" rel="noopener">Questões do capítulo ↗</a></p>
+
+<h3 id="e6-erros">5. Deu errado? Os tropeços mais comuns</h3>
+<table class="pf-tab"><thead><tr><th>O que aparece</th><th>Causa provável</th><th>Como resolver</th></tr></thead><tbody>
+  <tr><td>"Só tem 4 questões neste tema"</td><td>O filtro de nível e tema é estreito; pH tem 4 questões no total.</td><td>Escolha "Todos os temas" ou o nível "Misto"; a tela mostra quantas há em cada filtro.</td></tr>
+  <tr><td>"Errei e não vi a resposta"</td><td>A justificativa aparece abaixo das alternativas.</td><td>Abra "Ver a justificativa de todas as alternativas".</td></tr>
+  <tr><td>Nas Questões do capítulo, a segunda resposta não contou</td><td>Só a primeira resposta conta no desempenho.</td><td>É de propósito: o estudante pode tentar de novo para aprender, sem inflar a nota.</td></tr>
+  <tr><td>"Marquei KCl na corrente e deu certo, mas a escondida era outra"</td><td>Duas peças servem.</td><td>Está certo: o jogo aceita qualquer peça que encaixe nos dois lados.</td></tr>
+  <tr><td>"O Al(OH)₃ não é anfótero?"</td><td>No jogo, vale como base (Arrhenius).</td><td>A ficha da Biblioteca traz a nota; aproveite para discutir os limites do modelo.</td></tr>
+  <tr><td>O módulo não marcou "✔ exercícios feitos"</td><td>Falta responder um dos 2 exercícios.</td><td>O ✔ aparece depois dos dois, certos ou não.</td></tr>
+</tbody></table>
+
+<h3 id="e6-teste">6. Teste rápido</h3>
+<div class="pf-quiz"><p class="pf-q">1. De onde vem a maior parte das questões do Quiz?</p>
+  <ol class="pf-ops"><li>De uma inteligência artificial, na hora.</li><li data-certa>São geradas a partir dos dados revisados das 28 peças.</li><li>Da internet.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>São 219 de 274. As outras são de montagem de fórmulas, neutralização e 30 autorais do GEPTEC.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">2. Numa questão de pontos sobre o Ba(OH)₂ (certo: 65), por que o 74 aparece como alternativa?</p>
+  <ol class="pf-ops"><li>Ao acaso.</li><li data-certa>É o valor somando os índices, o erro mais comum.</li><li>É a massa molar.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>56 + 2 × 8 + 2 × 1 = 74. A justificativa avisa que esse é o outro critério.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">3. Um estudante fez 9 de 10 no quiz do nível 2. O que a tela sugere?</p>
+  <ol class="pf-ops"><li>Repetir o nível 2.</li><li data-certa>Tentar o nível 3.</li><li>Voltar aos módulos.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>Com 80% ou mais, a tela sugere o nível seguinte; abaixo de 60%, sugere os módulos do Aprender.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">4. No desafio "Complete a corrente", duas peças servem no buraco. O que o jogo faz?</p>
+  <ol class="pf-ops"><li>Só aceita a peça escondida.</li><li data-certa>Aceita qualquer peça que encaixe nos dois vizinhos.</li><li>Sorteia qual das duas vale.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>A correção confere o encaixe dos dois lados, não a identidade da peça.</p></details></div>
+
+<h3 id="e6-check">7. Eu consigo…</h3>
+<p>Marque o que você já domina. Fica salvo neste aparelho e aparece na barrinha do mapa.</p>
+<ul class="pf-check" data-id="domino-e6">
+  <li>Dizer o que há nos módulos do Aprender e na Biblioteca.</li>
+  <li>Explicar como uma questão é gerada a partir de uma peça.</li>
+  <li>Explicar por que cada alternativa errada tem uma justificativa.</li>
+  <li>Reconhecer os distratores planejados de uma questão de pontos.</li>
+  <li>Montar um quiz por nível e tema para a turma.</li>
+  <li>Usar a lista "Para revisar" para planejar a aula seguinte.</li>
+  <li>Conduzir com uma turma a oficina "Questão que ensina" (item 8).</li>
+</ul>
+
+<h3 id="e6-formacao">8. Leve para a sua formação</h3>
+<p><b>Oficina "Questão que ensina"</b>, para professores da educação básica e licenciandos. Não exige saber programar.</p>
+<table class="pf-tab"><thead><tr><th>Tempo</th><th>Momento</th><th>O que os cursistas fazem</th></tr></thead><tbody>
+  <tr><td>0–20 min</td><td>Explorar</td><td>Em duplas, percorrem um módulo do Aprender e duas fichas da Biblioteca; anotam o que usariam em aula.</td></tr>
+  <tr><td>20–45 min</td><td>Errar de propósito</td><td>Fazem um quiz de 10 questões escolhendo alternativas erradas e leem as justificativas.</td></tr>
+  <tr><td>45–80 min</td><td>Escrever</td><td>Cada dupla escreve uma questão de múltipla escolha sobre uma peça, com uma justificativa para cada alternativa.</td></tr>
+  <tr><td>80–100 min</td><td>Trocar</td><td>As duplas respondem às questões umas das outras e avaliam se cada justificativa ajuda quem errou.</td></tr>
+  <tr><td>100–120 min</td><td>Planejar</td><td>Montam uma sequência: módulo → quiz de nível 1 → partida → "Para revisar".</td></tr>
+</tbody></table>
+<div class="pf-2">
+  <div class="pf-box"><b>🧭 Mediação</b><ul>
+    <li>Pergunte: "que erro do estudante esta alternativa errada representa?"</li>
+    <li>Peça que cada justificativa traga a regra, não só "está errado".</li>
+    <li>Discuta as questões geradas: o que elas fazem bem e o que só uma questão autoral consegue.</li></ul></div>
+  <div class="pf-box"><b>♿ Inclusão</b><ul>
+    <li>Os módulos podem ser ouvidos (🔊) e o Quiz não tem cronômetro.</li>
+    <li>O nível 1 traz a regra como dica; comece por ele.</li>
+    <li>As funções são identificadas por nome e símbolo, não só pela cor.</li></ul></div>
+</div>
+<div class="pf-box"><b>📊 Como avaliar</b><p>Recolha a questão escrita por cada dupla. Bom critério: cada alternativa errada representa um erro plausível e a justificativa dela ensina a regra?</p></div>
+
+<h3 id="e6-glossario">9. Glossário</h3>
+<dl class="pf-glos">
+  <dt>Banco de questões</dt><dd>O conjunto das 274 questões que o Quiz e os módulos usam.</dd>
+  <dt>Questão gerada</dt><dd>Escrita pelo código a partir dos dados revisados de uma peça.</dd>
+  <dt>Questão autoral</dt><dd>Escrita à mão pelo GEPTEC, com situações do cotidiano e problemas.</dd>
+  <dt>Distrator</dt><dd>Uma alternativa errada pensada para representar um erro comum.</dd>
+  <dt>Justificativa</dt><dd>A explicação de por que uma alternativa está certa ou errada.</dd>
+  <dt>Nível</dt><dd>Do 1 (Explorador Químico) ao 5 (Mestre da Química): a dificuldade da questão.</dd>
+  <dt>Módulo</dt><dd>Um texto curto do Aprender, com narração, parte interativa e exercícios.</dd>
+  <dt>Ficha</dt><dd>O cartão de um composto na Biblioteca, com dados químicos e do cotidiano.</dd>
+</dl>
+<p style="color:var(--pf-mut);font-weight:700;margin-top:14px">Próxima etapa: <b>Etapa 7 · 📊 XP, conquistas e desempenho</b>, sobre o que conta ponto, o relatório e o progresso na conta.</p>
