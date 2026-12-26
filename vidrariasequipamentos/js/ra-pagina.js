@@ -1,6 +1,6 @@
 /* LABQUIM · página de RA e RV (ra.html?m=<id>) — é o endereço que o QR Code dos cartões abre. */
 import { Visor, suporta3D } from "./visor3d.js?v=20261220a";
-import { suportaXR, iniciarWebXR, iniciarRV } from "./rarv.js?v=20261220a";
+import { suportaXR, iniciarWebXR, iniciarRV } from "./rarv.js?v=20261226b";
 import { qrSvg, enderecoMaterial } from "./marcador.js?v=20261220a";
 import { barraCaptura } from "./captura.js?v=20261220a";
 import { atualizarModelo, ehAdmin } from "./atualizar3d.js?v=20261220a";

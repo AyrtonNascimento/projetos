@@ -3,7 +3,7 @@
    Uso: <script src="js/offline.js?v=20261226a" defer></script> em index.html, ra.html e cartoes.html.
    Onde houver um elemento [data-offline-painel], ele recebe os botões; sem ele, só o aviso aparece. */
 (function () {
-  const V = "20261226a";
+  const V = "20261226b";
   const BASE = new URL("../", document.currentScript.src).href, SW = BASE + "sw.js?v=" + V;
   const CHAVE_FOTOS = "labquim_fotos_guardadas";
   let pedido = null, pronto = false;

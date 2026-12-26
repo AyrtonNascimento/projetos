@@ -366,6 +366,9 @@ export function iniciarRV(lista, idInicial, modo, aoSair){
     const w = ov.clientWidth || innerWidth, h = ov.clientHeight || innerHeight;
     renderer.setSize(w, h, false);
     camera.aspect = estereo ? (w / 2) / h : w / h; camera.updateProjectionMatrix();
+    // celular em pé (tela inteira, sem óculos): abre o ângulo para 85° e recua a câmera até o menu (≈ 0,6 m de largura, a 0,3 m) caber na largura.
+    // Deitado ou nos óculos, fica como antes (0).
+    if (!estereo && !xr) { camera.fov = camera.aspect < 1 ? 85 : 65; camera.updateProjectionMatrix(); const meiaH = Math.tan(camera.fov * Math.PI / 360) * camera.aspect; camera.position.z = Math.max(0, 0.31 / meiaH - 0.30); }
   };
   window.addEventListener("resize", redim); redim();
 

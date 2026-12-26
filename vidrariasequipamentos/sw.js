@@ -7,10 +7,11 @@
 const V = new URL(self.location.href).searchParams.get("v") || "0";
 const CACHE = "labquim-" + V, EXTERNO = "labquim-externo";
 const M = "20261220a";
+const M2 = "20261226b", NOVOS = ["rarv", "ra-pagina"]; // módulos trocados depois (o resto do site importa os outros com M)
 const MODULOS = ["atualizar3d", "base3d", "captura", "editor", "epi3d", "equip3d", "marcador", "modelos3d", "ra-pagina", "rarv", "utensilios3d", "visor3d"];
 const ARQUIVOS = [
   "./", "index.html", "ra.html", "cartoes.html", "manifest.webmanifest", `rarv.css?v=${M}`, `acervo.js?v=${M}`, "desafios-dados.js?v=20261216",
-  "geptec-kit.js?v=20261216q", `js/offline.js?v=${V}`, ...MODULOS.map(m => `js/${m}.js?v=${M}`),
+  "geptec-kit.js?v=20261216q", `js/offline.js?v=${V}`, ...MODULOS.map(m => `js/${m}.js?v=${NOVOS.includes(m) ? M2 : M}`),
   "geptec-circulo.png", "geptec-horizontal.png", "ifal-horizontal.png", "ifal-vertical.png", "avatar.png", "meunome.png", "sem-foto.svg",
   "icone-192.png", "icone-512.png",
   "lib/three/three.module.min.js", "lib/three/addons/controls/OrbitControls.js", "lib/three/addons/environments/RoomEnvironment.js",
