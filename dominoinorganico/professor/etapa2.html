@@ -1,0 +1,276 @@
+<!-- Dominó Inorgânico · Caderno do Professor · Etapa 2. Aberto pela aba "🎓 Professor" do editar.html (professor-aba.js). -->
+<h2>🧩 Etapa 2 · O encaixe: função com fórmula</h2>
+<p style="font-weight:700;color:var(--pf-mut)">Toda jogada do Dominó responde a uma pergunta só: <b>esta peça encaixa nesta ponta?</b> A resposta não vem da inteligência artificial nem de um palpite: vem de uma regra de três linhas e da classificação conferida na Etapa 1. Esta etapa mostra essa regra, como o jogo lista as jogadas possíveis, como a peça vira ao entrar na mesa e como nasce a explicação de um encaixe recusado.</p>
+<nav class="pf-sum" aria-label="Partes desta etapa"></nav>
+
+<h3 id="e2-abertura">1. Para começar</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>🎯 Ao final você vai saber</b><ul>
+    <li>os <b>dois tipos de ponta</b> e o que cada um pede;</li>
+    <li>como o jogo acha as <b>jogadas válidas</b> e quando o jogador <b>passa</b>;</li>
+    <li>por que a peça <b>vira</b> ao entrar na mesa;</li>
+    <li>como é escrita a <b>explicação</b> de um encaixe recusado, e quando ela aparece.</li></ul></div>
+  <div class="pf-box"><b>⏱️ Tempo</b><p>Uns <b>45 minutos</b> para estudar sozinho.</p><p>Na formação, use o roteiro de <b>2 horas</b> do item 8.</p></div>
+  <div class="pf-box"><b>🧰 Você vai precisar</b><ul>
+    <li>só do navegador: os exemplos rodam aqui mesmo;</li>
+    <li>o <a href="index.html#/jogar" target="_blank" rel="noopener">Dominó, Jogar agora ↗</a>, no modo Treinamento;</li>
+    <li>para a oficina: as peças impressas e cartões "Válido" e "Não vale".</li></ul></div>
+</div>
+
+<h3 id="e2-ideia">2. A ideia central: a ponta diz o que pede</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>🔤 Ponta de nome</b><p>Se a ponta livre é um <b>nome</b>, como "Sal", ela pede uma peça cuja <b>fórmula</b> seja daquela função: NaCl, MgSO₄, CaCO₃… É a fórmula da peça nova que encosta.</p></div>
+  <div class="pf-box"><b>🧪 Ponta de fórmula</b><p>Se a ponta livre é uma <b>fórmula</b>, como CO₂, o jogo olha a função dela (óxido) e pede uma peça com esse <b>nome</b> escrito. É o nome da peça nova que encosta.</p></div>
+  <div class="pf-box"><b>🛡️ Quem decide</b><p>A regra é a mesma no aparelho e no servidor. Na partida online e na sala de aula, quem confere é o servidor: uma jogada errada enviada por fora é recusada do mesmo jeito.</p></div>
+</div>
+<figure class="pf-fig">
+  <svg viewBox="0 0 760 250" role="img" aria-label="A mesa com duas pontas livres. À esquerda, a ponta CO₂, uma fórmula, que pede uma peça com o nome Óxido. À direita, a ponta Sal, um nome de função, que pede a fórmula de um sal. A peça 28, com Óxido e MgSO₄, encaixa nas duas pontas: na esquerda ela entra virada com o lado Óxido tocando o CO₂; na direita entra com o lado MgSO₄ tocando o Sal.">
+    <text x="20" y="24" font-size="14" font-weight="900" fill="#14213D">Dois tipos de ponta, uma regra</text>
+    <g font-weight="900" text-anchor="middle">
+      <rect x="220" y="48" width="320" height="64" rx="12" fill="#fff" stroke="#14213D" stroke-width="2.5"/>
+      <text x="380" y="78" font-size="13" fill="#14213D">[CO₂ | Ácido]—[HNO₃ | Base]—[Pb(OH)₄ | Sal]</text>
+      <text x="380" y="100" font-size="10" fill="#3d4a55" font-weight="700">a mesa (a corrente da Etapa 1)</text>
+      <rect x="40" y="54" width="130" height="52" rx="10" fill="#fff7ed" stroke="#c2410c" stroke-width="2.5"/><text x="105" y="78" font-size="13" fill="#c2410c">ponta CO₂</text><text x="105" y="96" font-size="10" fill="#3d4a55">fórmula: pede ■ Óxido</text>
+      <rect x="590" y="54" width="130" height="52" rx="10" fill="#e5f6ea" stroke="#15803d" stroke-width="2.5"/><text x="655" y="78" font-size="13" fill="#15803d">ponta Sal</text><text x="655" y="96" font-size="10" fill="#3d4a55">nome: pede ◆ um sal</text>
+      <path d="M170 80 L220 80" stroke="#c2410c" stroke-width="2"/><path d="M540 80 L590 80" stroke="#15803d" stroke-width="2"/>
+      <g class="sobe">
+        <rect x="20" y="150" width="200" height="58" rx="10" fill="#fff" stroke="#14213D" stroke-width="2.5"/><line x1="120" y1="156" x2="120" y2="202" stroke="#14213D" stroke-width="2"/>
+        <text x="70" y="185" font-size="14" fill="#14213D">MgSO₄</text><text x="170" y="185" font-size="14" fill="#c2410c">■ Óxido</text>
+        <text x="120" y="230" font-size="11" fill="#3d4a55">na esquerda: o lado Óxido toca o CO₂</text>
+        <rect x="540" y="150" width="200" height="58" rx="10" fill="#fff" stroke="#14213D" stroke-width="2.5"/><line x1="640" y1="156" x2="640" y2="202" stroke="#14213D" stroke-width="2"/>
+        <text x="590" y="185" font-size="14" fill="#14213D">MgSO₄</text><text x="690" y="185" font-size="14" fill="#c2410c">■ Óxido</text>
+        <text x="640" y="230" font-size="11" fill="#3d4a55">na direita: o lado MgSO₄ (sal) toca o Sal</text>
+        <text x="380" y="185" font-size="13" fill="#14213D">peça 28 · Óxido | MgSO₄</text>
+        <text x="380" y="205" font-size="11" fill="#3d4a55" font-weight="700">serve nas duas pontas, cada vez virada de um jeito</text>
+      </g>
+    </g>
+  </svg>
+  <figcaption>Figura 1. Ponta de fórmula pede um nome; ponta de nome pede uma fórmula. O jogo vira a peça sozinho para o lado certo tocar a ponta.</figcaption>
+</figure>
+<div class="pf-alerta"><b>Nunca nome com nome nem fórmula com fórmula.</b> Duas pontas "Ácido" não se encaixam, mesmo sendo iguais, e HCl não encosta em HNO₃, mesmo os dois sendo ácidos. O dominó de bolinhas junta números iguais; este junta <b>uma pergunta com a sua resposta</b>. Vale dizer isso à turma antes da primeira partida.</div>
+
+<h3 id="e2-mao">3. Mão na massa</h3>
+<p>Em cada passo: <b>leia</b> o código, toque em <b>▶ Rodar</b>, <b>mude algo</b> e rode de novo. O código é o de <code>dominoinorganico/js/motor.js</code>, simplificado, com 10 das 28 peças.</p>
+
+<div class="pf-passo">
+  <h4><span>1</span>A regra de três linhas</h4>
+  <p>A função <code>ladoQueEncaixa</code> recebe uma peça e uma ponta. Se a ponta é um nome, compara a <b>função da fórmula</b> da peça com esse nome. Se a ponta é uma fórmula, compara o <b>nome</b> da peça com a função dessa fórmula. Devolve o lado da peça que vai tocar a ponta, ou nada.</p>
+  <div class="pf-play"><pre class="pf-cod">document.body.style.cssText = "margin:0;padding:6px 8px;font:600 12px/1.4 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+// --- a página: a peça encaixa nesta ponta? ---
+const PECAS = { 1:["acido","KOH"], 5:["acido","NaCl"], 7:["sal","HCl"], 8:["oxido","NaOH"], 9:["acido","CaO"],
+  20:["oxido","H2SO4"], 25:["acido","CO2"], 26:["base","HNO3"], 27:["sal","Pb(OH)4"], 28:["oxido","MgSO4"] };   // algumas das 28
+const FUNCAO = { KOH:"base", NaCl:"sal", HCl:"acido", NaOH:"base", CaO:"oxido", H2SO4:"acido", CO2:"oxido", HNO3:"acido", "Pb(OH)4":"base", MgSO4:"sal" };
+const NOME = { acido:"Ácido", base:"Base", sal:"Sal", oxido:"Óxido" };
+const sub = f =&gt; f.replace(/\d/g, d =&gt; "₀₁₂₃₄₅₆₇₈₉"[d]);
+const peca = id =&gt; ({ id, rotulo: PECAS[id][0], formula: PECAS[id][1] });
+// === como em dominoinorganico/js/motor.js ===
+function ladoQueEncaixa(p, ponta) {
+  if (!ponta) return "qualquer";                                  // mesa vazia: qualquer peça abre
+  if (ponta.tipo === "funcao") return FUNCAO[p.formula] === ponta.valor ? "formula" : null;
+  return p.rotulo === FUNCAO[ponta.valor] ? "funcao" : null;
+}
+const PONTAS = [ { tipo: "funcao", valor: "acido" }, { tipo: "formula", valor: "CO2" }, { tipo: "funcao", valor: "base" } ];
+const MAO = [1, 8, 26, 28];   // troque as peças (use os números de PECAS)
+const ver = p =&gt; p.tipo === "funcao" ? `ponta "${NOME[p.valor]}"` : `ponta ${sub(p.valor)}`;
+let h = "";
+for (const pt of PONTAS) {
+  h += `&lt;b&gt;Na ${ver(pt)}:&lt;/b&gt;&lt;br&gt;`;
+  for (const id of MAO) {
+    const p = peca(id), toca = ladoQueEncaixa(p, pt);
+    h += `&amp;nbsp; ${toca ? "✅" : "❌"} peça ${id} (${NOME[p.rotulo]} | ${sub(p.formula)})` + (toca ? ` → encosta o lado ${toca === "formula" ? sub(p.formula) : NOME[p.rotulo]}` : "") + "&lt;br&gt;";
+  }
+}
+document.body.innerHTML = h;
+</pre></div>
+  <p><b>👀 O que observar:</b> na ponta "Ácido", só entra a peça 26, porque HNO₃ é ácido. Na ponta CO₂ (um óxido), entram as peças 8 e 28, que têm "Óxido" escrito. A peça 1 não entra em lugar nenhum dessas três pontas: KOH é base e o nome dela é "Ácido".</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Ponha a peça 9 na <code>MAO</code>. Em qual ponta ela entra e por quê?</li>
+      <li>Acrescente a ponta <code>{ tipo: "formula", valor: "NaCl" }</code>. Quem encaixa?</li>
+      <li>O que a função devolve quando a mesa está vazia?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Em nenhuma das três: o nome dela é "Ácido" (o CO₂ pede "Óxido") e a fórmula CaO é um óxido (as pontas pedem ácido e base). Já a fórmula dela, CaO, encaixaria numa ponta "Óxido". (2) As peças com "Sal" escrito: na mão de exemplo, nenhuma. A peça 27 encaixaria. (3) "qualquer": a primeira peça abre a mesa sem conferência.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>2</span>Montar a corrente e achar as jogadas</h4>
+  <p>Ao colocar uma peça, o jogo a <b>vira</b> para que o lado que encaixa fique encostado na ponta. O lado de fora vira a nova ponta livre. Depois, para cada peça da mão e cada ponta, aplica a regra do Passo 1: é a lista das jogadas válidas. Lista vazia é a única situação em que se pode passar a vez.</p>
+  <div class="pf-play"><pre class="pf-cod">document.body.style.cssText = "margin:0;padding:6px 8px;font:600 12px/1.4 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+// --- a página: as jogadas válidas e a peça que vira ao entrar na mesa ---
+const PECAS = { 1:["acido","KOH"], 5:["acido","NaCl"], 7:["sal","HCl"], 8:["oxido","NaOH"], 9:["acido","CaO"],
+  20:["oxido","H2SO4"], 25:["acido","CO2"], 26:["base","HNO3"], 27:["sal","Pb(OH)4"], 28:["oxido","MgSO4"] };   // algumas das 28
+const FUNCAO = { KOH:"base", NaCl:"sal", HCl:"acido", NaOH:"base", CaO:"oxido", H2SO4:"acido", CO2:"oxido", HNO3:"acido", "Pb(OH)4":"base", MgSO4:"sal" };
+const NOME = { acido:"Ácido", base:"Base", sal:"Sal", oxido:"Óxido" };
+const sub = f =&gt; f.replace(/\d/g, d =&gt; "₀₁₂₃₄₅₆₇₈₉"[d]);
+const peca = id =&gt; ({ id, rotulo: PECAS[id][0], formula: PECAS[id][1] });
+// === como em dominoinorganico/js/motor.js ===
+function ladoQueEncaixa(p, ponta) {
+  if (!ponta) return "qualquer";                                  // mesa vazia: qualquer peça abre
+  if (ponta.tipo === "funcao") return FUNCAO[p.formula] === ponta.valor ? "formula" : null;
+  return p.rotulo === FUNCAO[ponta.valor] ? "funcao" : null;
+}
+function colocar(mesa, id, lado) {      // devolve a mesa nova, com a peça já virada
+  const p = peca(id), F = { tipo: "formula", valor: p.formula }, N = { tipo: "funcao", valor: p.rotulo };
+  if (!mesa.length) return [{ id, lados: [F, N] }];   // a primeira: fórmula à esquerda
+  const ponta = lado === "esq" ? mesa[0].lados[0] : mesa[mesa.length - 1].lados[1], toca = ladoQueEncaixa(p, ponta);
+  if (!toca) return null;
+  const lados = lado === "dir" ? (toca === "formula" ? [F, N] : [N, F]) : (toca === "formula" ? [N, F] : [F, N]);
+  return lado === "esq" ? [{ id, lados }, ...mesa] : [...mesa, { id, lados }];
+}
+const txt = l =&gt; l.tipo === "funcao" ? NOME[l.valor] : sub(l.valor);
+const mostrar = mesa =&gt; mesa.map(m =&gt; `[${txt(m.lados[0])} | ${txt(m.lados[1])}]`).join("—");
+const JOGADAS = [[25, "dir"], [26, "dir"], [27, "dir"], [9, "esq"], [5, "dir"]];   // [peça, lado]: mude a ordem
+let mesa = [], h = "";
+for (const [id, lado] of JOGADAS) {
+  const nova = colocar(mesa, id, lado);
+  if (!nova) { h += `❌ Peça ${id} na ponta ${lado === "esq" ? "esquerda" : "direita"}: não encaixa; a mesa fica igual.&lt;br&gt;`; continue; }
+  mesa = nova; h += `✅ Peça ${id} (${lado === "esq" ? "esquerda" : "direita"}): ${mostrar(mesa)}&lt;br&gt;`;
+}
+const pontas = [mesa[0].lados[0], mesa[mesa.length - 1].lados[1]];
+const mao = [1, 7, 20, 28], validas = [];
+for (const id of mao) ["esq", "dir"].forEach((l, i) =&gt; { if (ladoQueEncaixa(peca(id), pontas[i])) validas.push(`${id} na ${l === "esq" ? "esquerda" : "direita"}`); });
+h += `&lt;br&gt;Pontas livres: &lt;b&gt;${txt(pontas[0])}&lt;/b&gt; e &lt;b&gt;${txt(pontas[1])}&lt;/b&gt;. Com a mão ${mao.join(", ")}, valem: ${validas.join(", ") || "nenhuma (passa a vez)"}.`;
+document.body.innerHTML = h;
+</pre></div>
+  <p><b>👀 O que observar:</b> as três primeiras jogadas formam a corrente da Etapa 1. A peça 9 é <b>recusada</b> na esquerda: a ponta é CO₂ (um óxido) e a peça 9 diz "Ácido". A peça 5 <b>entra</b> na direita, virada: a ponta é "Sal", o NaCl (um sal) encosta, e o nome "Ácido" fica de fora como nova ponta. Com a mão 1, 7, 20 e 28 há quatro jogadas, e a peça 20 serve nas duas pontas.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Troque <code>[9, "esq"]</code> por <code>[28, "esq"]</code>. Como a peça 28 aparece na mesa?</li>
+      <li>Depois disso, quais são as pontas livres?</li>
+      <li>Monte uma mão sem nenhuma jogada válida. O que o texto final diz?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Como [MgSO₄ | Óxido], com o lado Óxido encostado no CO₂ e o MgSO₄ virado para fora. (2) MgSO₄ na esquerda e "Ácido" na direita, o nome da peça 5. (3) "nenhuma (passa a vez)": é o único caso em que o jogo deixa passar.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>3</span>A explicação do encaixe recusado</h4>
+  <p>Quando o encaixe não vale, o jogo não diz só "errado". A função <code>explicarErro</code> escreve o que a ponta pedia, qual é a função verdadeira da fórmula e <b>por quê</b>, usando o texto conferido de cada substância (<code>COMPOSTOS</code>). O erro não tira XP; só zera a sequência de acertos seguidos.</p>
+  <div class="pf-play"><pre class="pf-cod">document.body.style.cssText = "margin:0;padding:6px 8px;font:600 12px/1.4 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+// --- a página: a explicação de um encaixe recusado ---
+const PECAS = { 1:["acido","KOH"], 5:["acido","NaCl"], 7:["sal","HCl"], 8:["oxido","NaOH"], 9:["acido","CaO"],
+  20:["oxido","H2SO4"], 25:["acido","CO2"], 26:["base","HNO3"], 27:["sal","Pb(OH)4"], 28:["oxido","MgSO4"] };   // algumas das 28
+const FUNCAO = { KOH:"base", NaCl:"sal", HCl:"acido", NaOH:"base", CaO:"oxido", H2SO4:"acido", CO2:"oxido", HNO3:"acido", "Pb(OH)4":"base", MgSO4:"sal" };
+const NOME = { acido:"Ácido", base:"Base", sal:"Sal", oxido:"Óxido" };
+const sub = f =&gt; f.replace(/\d/g, d =&gt; "₀₁₂₃₄₅₆₇₈₉"[d]);
+const peca = id =&gt; ({ id, rotulo: PECAS[id][0], formula: PECAS[id][1] });
+// === como em dominoinorganico/js/motor.js ===
+function ladoQueEncaixa(p, ponta) {
+  if (!ponta) return "qualquer";                                  // mesa vazia: qualquer peça abre
+  if (ponta.tipo === "funcao") return FUNCAO[p.formula] === ponta.valor ? "formula" : null;
+  return p.rotulo === FUNCAO[ponta.valor] ? "funcao" : null;
+}
+const COMPOSTO = {   // nome e "porquê" de cada fórmula (como em COMPOSTOS, js/dados.js)
+  KOH: ["Hidróxido de potássio", "Tem o grupo OH ligado a um metal (K): em água, libera OH⁻ como único ânion."],
+  CO2: ["Dióxido de carbono", "Binário: carbono e oxigênio. Com água, forma o ácido carbônico: óxido ácido."],
+  NaCl: ["Cloreto de sódio", "Cátion metálico (Na⁺) com ânion de um ácido (Cl⁻, do HCl): é um sal."],
+  HNO3: ["Ácido nítrico", "Começa com H e libera H⁺ em água; tem oxigênio: é um oxiácido."] };
+const art = f =&gt; f === "base" ? "uma" : "um";
+function explicarErro(p, ponta) {
+  if (ponta.tipo === "funcao") {
+    const real = FUNCAO[p.formula], [nome, porque] = COMPOSTO[p.formula];
+    return `A ponta "${NOME[ponta.valor]}" pede a fórmula de ${art(ponta.valor)} ${NOME[ponta.valor].toLowerCase()}. `
+      + `${sub(p.formula)} (${nome.toLowerCase()}) é ${art(real)} ${NOME[real].toLowerCase()}: ${porque}`;
+  }
+  const real = FUNCAO[ponta.valor], [nome, porque] = COMPOSTO[ponta.valor];
+  return `Na ponta está ${sub(ponta.valor)} (${nome.toLowerCase()}), que é ${art(real)} ${NOME[real].toLowerCase()}: ${porque} `
+    + `Aqui encaixa o lado "${NOME[real]}" de uma peça; o lado desta peça diz "${NOME[p.rotulo]}".`;
+}
+const TENTATIVAS = [ [1, { tipo: "funcao", valor: "acido" }], [5, { tipo: "formula", valor: "CO2" }], [26, { tipo: "formula", valor: "KOH" }] ];
+document.body.innerHTML = TENTATIVAS.map(([id, pt]) =&gt; {
+  const p = peca(id);
+  return ladoQueEncaixa(p, pt) ? `✅ Peça ${id}: encaixe certo.` : `🧪 &lt;b&gt;Peça ${id} (${NOME[p.rotulo]} | ${sub(p.formula)}):&lt;/b&gt; ${explicarErro(p, pt)}`;
+}).join("&lt;br&gt;&lt;br&gt;");
+</pre></div>
+  <p><b>👀 O que observar:</b> a primeira mensagem explica que o KOH é uma base, pelo grupo OH ligado a um metal. A segunda mostra o outro caso: a ponta é a fórmula CO₂, então precisa encostar o nome "Óxido", e a peça 5 diz "Ácido". A terceira tentativa vale: a ponta KOH é uma base e a peça 26 diz "Base". São as mesmas mensagens que o estudante vê.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Reescreva uma mensagem num tom que você usaria com a sua turma.</li>
+      <li>Por que a explicação cita o "porquê" da substância, e não só a função?</li>
+      <li>Num campeonato, mostrar a explicação na hora ajuda quem errou. Isso é justo?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Livre: mantenha o que a ponta pedia e a razão química. (2) Porque a razão (H⁺, OH⁻, cátion e ânion, binário com oxigênio) é o que o estudante leva para a próxima peça. (3) Por isso há a opção "Só no fim da rodada" (item 4): no modo competitivo, o professor escolhe.</p>
+  </details>
+</div>
+<div class="pf-ideia"><b>💡 Na hora ou no fim da rodada.</b> Ao criar a partida, a mesa online ou a sala de aula, há o campo <b>Explicação dos erros</b>: "Na hora" mostra a explicação logo após a tentativa; "Só no fim da rodada" mostra "Esse encaixe não vale. Tente outra peça ou a outra ponta" e guarda as explicações para o final, sem dar vantagem durante a disputa. No modo Treinamento, ela é sempre na hora.</div>
+
+<h3 id="e2-plataforma">4. Onde isso está no Dominó</h3>
+<table class="pf-tab"><thead><tr><th>No código</th><th>Papel (comparação)</th><th>O que você viu aqui que está lá</th></tr></thead><tbody>
+  <tr><td><code>ladoQueEncaixa()</code></td><td>O juiz da mesa</td><td>A regra do Passo 1, em <code>js/motor.js</code>.</td></tr>
+  <tr><td><code>dmLadoQueEncaixa()</code></td><td>O juiz do servidor</td><td>A mesma regra em <code>api/_domino.php</code>, que confere as partidas online e as salas.</td></tr>
+  <tr><td><code>jogadasValidas()</code> e <code>passar()</code></td><td>"Posso jogar?"</td><td>A lista do Passo 2; o passe só vale com a lista vazia.</td></tr>
+  <tr><td><code>colocar()</code></td><td>Virar a peça</td><td>A orientação da peça na corrente (Passo 2).</td></tr>
+  <tr><td><code>explicarErro()</code></td><td>O retorno formativo</td><td>A mensagem do Passo 3.</td></tr>
+  <tr><td><code>explicacoes</code> ("agora" ou "fim")</td><td>A escolha do professor</td><td>Quando a explicação aparece (item 3).</td></tr>
+</tbody></table>
+<p>Para comparar: <a href="index.html#/jogar" target="_blank" rel="noopener">Jogar agora ↗</a> · <a href="index.html#/regras" target="_blank" rel="noopener">Como jogar ↗</a></p>
+
+<h3 id="e2-erros">5. Deu errado? Os tropeços mais comuns</h3>
+<table class="pf-tab"><thead><tr><th>O que aparece</th><th>Causa provável</th><th>Como resolver</th></tr></thead><tbody>
+  <tr><td>"Ácido com Ácido não encaixa?"</td><td>A turma pensa no dominó de bolinhas.</td><td>Mostre o alerta do item 2: nome pede fórmula, fórmula pede nome.</td></tr>
+  <tr><td>A peça entrou "de cabeça para baixo"</td><td>O jogo virou a peça para o lado certo.</td><td>É de propósito: o lado que encaixa encosta na ponta (Figura 1).</td></tr>
+  <tr><td>O botão Passar não funciona</td><td>Ainda há jogada válida na mão.</td><td>Peça ao estudante para testar cada peça nas duas pontas.</td></tr>
+  <tr><td>A explicação não apareceu</td><td>A partida foi criada com "Só no fim da rodada".</td><td>As explicações aparecem no fim da rodada; no Treinamento, sempre na hora.</td></tr>
+  <tr><td>"O site deixou meu colega jogar errado"</td><td>Ele colocou a peça na outra ponta, onde valia.</td><td>Confira as duas pontas: a mesma peça pode valer de um lado e não do outro.</td></tr>
+  <tr><td>A turma discute se Al(OH)₃ é ácido</td><td>Anfótero (Etapa 1).</td><td>No jogo vale Arrhenius: base. A discussão é ótima para depois da partida.</td></tr>
+</tbody></table>
+
+<h3 id="e2-teste">6. Teste rápido</h3>
+<div class="pf-quiz"><p class="pf-q">1. A ponta livre é "Base". Qual peça encaixa?</p>
+  <ol class="pf-ops"><li>Uma peça com "Base" escrito.</li><li data-certa>Uma peça cuja fórmula seja uma base, como KOH, NaOH ou Pb(OH)₄.</li><li>Qualquer peça com OH no nome.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>Ponta de nome pede a fórmula daquela função. O nome escrito na peça nova não importa nesse encaixe.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">2. A ponta livre é CO₂. Qual lado da peça nova encosta?</p>
+  <ol class="pf-ops"><li>A fórmula, se for um óxido.</li><li data-certa>O nome, que precisa ser "Óxido".</li><li>Qualquer lado.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>Ponta de fórmula pede o nome da função dela: CO₂ é óxido.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">3. Quando o jogador pode passar a vez?</p>
+  <ol class="pf-ops"><li>Quando quiser.</li><li>Quando a jogada for difícil.</li><li data-certa>Só quando nenhuma peça da mão encaixa em nenhuma das duas pontas.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>O jogo confere a lista de jogadas válidas; com ela cheia, o botão recusa o passe.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">4. Para que serve a opção "Só no fim da rodada"?</p>
+  <ol class="pf-ops"><li>Para esconder os erros do professor.</li><li data-certa>Para não dar vantagem durante a disputa, guardando as explicações para o final.</li><li>Para o jogo ficar mais rápido.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>No modo competitivo, a explicação na hora diria ao jogador qual peça serve; no fim, ela ensina sem decidir a partida.</p></details></div>
+
+<h3 id="e2-check">7. Eu consigo…</h3>
+<p>Marque o que você já domina. Fica salvo neste aparelho e aparece na barrinha do mapa.</p>
+<ul class="pf-check" data-id="domino-e2">
+  <li>Dizer o que pede uma ponta de nome e uma ponta de fórmula.</li>
+  <li>Explicar por que nome com nome e fórmula com fórmula não encaixam.</li>
+  <li>Achar todas as jogadas válidas de uma mão.</li>
+  <li>Explicar por que a peça vira ao entrar na mesa.</li>
+  <li>Dizer quando o jogador pode passar a vez.</li>
+  <li>Escolher entre explicação "Na hora" e "Só no fim da rodada" para a minha turma.</li>
+  <li>Conduzir com uma turma a oficina "Juiz da mesa" (item 8).</li>
+</ul>
+
+<h3 id="e2-formacao">8. Leve para a sua formação</h3>
+<p><b>Oficina "Juiz da mesa"</b>, para professores da educação básica e licenciandos. Não exige saber programar.</p>
+<table class="pf-tab"><thead><tr><th>Tempo</th><th>Momento</th><th>O que os cursistas fazem</th></tr></thead><tbody>
+  <tr><td>0–20 min</td><td>A regra</td><td>Com as peças impressas, dizem o que cada tipo de ponta pede (Figura 1).</td></tr>
+  <tr><td>20–50 min</td><td>Ser o juiz</td><td>Em trios: dois jogam no papel e o terceiro decide cada jogada com os cartões "Válido" e "Não vale".</td></tr>
+  <tr><td>50–80 min</td><td>Escrever o retorno</td><td>Para cada "Não vale", o juiz escreve uma explicação curta, sem constranger, e compara com a do jogo (Passo 3).</td></tr>
+  <tr><td>80–105 min</td><td>Jogar no digital</td><td>Jogam no Treinamento e depois numa mesa com "Só no fim da rodada".</td></tr>
+  <tr><td>105–120 min</td><td>Decidir</td><td>Cada grupo decide quando mostrar as explicações na sua turma e justifica.</td></tr>
+</tbody></table>
+<div class="pf-2">
+  <div class="pf-box"><b>🧭 Mediação</b><ul>
+    <li>Peça ao jogador que diga, antes de colocar, o que a ponta pede.</li>
+    <li>Quando o juiz disser "Não vale", peça a razão química, não só a função.</li>
+    <li>Compare as explicações dos cursistas com a do jogo: o que cada uma ensina?</li></ul></div>
+  <div class="pf-box"><b>♿ Inclusão</b><ul>
+    <li>A peça pode ser jogada por toque, arraste ou teclado; a mesa é lida em voz alta.</li>
+    <li>A explicação aparece em texto, e o leitor de tela anuncia "Encaixe não aceito".</li>
+    <li>Não há cronômetro nem penalidade pelo erro: cada um tenta no seu tempo.</li></ul></div>
+</div>
+<div class="pf-box"><b>📊 Como avaliar</b><p>Recolha as explicações escritas pelos juízes. Bom critério: a explicação diz o que a ponta pedia, qual é a função da fórmula e a razão química (H⁺, OH⁻, cátion e ânion, binário com oxigênio), num tom que convida a tentar de novo?</p></div>
+
+<h3 id="e2-glossario">9. Glossário</h3>
+<dl class="pf-glos">
+  <dt>Ponta livre</dt><dd>Cada extremidade da corrente na mesa: é onde entra a próxima peça.</dd>
+  <dt>Ponta de nome</dt><dd>Ponta que mostra uma função (Ácido, Base, Sal, Óxido); pede a fórmula dessa função.</dd>
+  <dt>Ponta de fórmula</dt><dd>Ponta que mostra uma fórmula; pede uma peça com o nome da função dela.</dd>
+  <dt>Jogada válida</dt><dd>Uma peça da mão que encaixa numa das pontas livres.</dd>
+  <dt>Passar a vez</dt><dd>Não jogar; só vale quando não há nenhuma jogada válida.</dd>
+  <dt>Retorno formativo</dt><dd>A explicação que ensina por que o encaixe não vale, sem punir.</dd>
+  <dt>Validação no servidor</dt><dd>A conferência das jogadas online feita fora do aparelho do jogador.</dd>
+</dl>
+<p style="color:var(--pf-mut);font-weight:700;margin-top:14px">Próxima etapa: <b>Etapa 3 · 🔄 A rodada: mãos, dorme, passe e batida</b>, sobre a distribuição das peças, o dorme oculto, a vez de cada um e o fim da rodada.</p>
