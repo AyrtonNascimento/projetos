@@ -1,0 +1,296 @@
+<!-- Dominó Inorgânico · Caderno do Professor · Etapa 4. Aberto pela aba "🎓 Professor" do editar.html (professor-aba.js). -->
+<h2>🔒 Etapa 4 · Fechamento e pontos químicos</h2>
+<p style="font-weight:700;color:var(--pf-mut)">Quando ninguém consegue jogar, o jogo <b>fecha</b>, e a rodada é decidida pela química: cada peça da mão vale a <b>soma dos números atômicos</b> dos elementos da sua fórmula, e vence quem tem menos. O Capítulo 04 chama isso de "conta ponto". Esta etapa mostra como o jogo conta os pontos, as duas formas de contar, o fechamento natural e o forçado, e os empates.</p>
+<nav class="pf-sum" aria-label="Partes desta etapa"></nav>
+
+<h3 id="e4-abertura">1. Para começar</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>🎯 Ao final você vai saber</b><ul>
+    <li>como o jogo lê uma fórmula e conta os <b>átomos</b>;</li>
+    <li>os dois critérios de pontos: <b>soma dos Z</b> e <b>Z × átomos</b>;</li>
+    <li>a diferença entre fechamento <b>natural</b> e <b>forçado</b>;</li>
+    <li>o que acontece num <b>empate</b> e o que são os pontos químicos do placar.</li></ul></div>
+  <div class="pf-box"><b>⏱️ Tempo</b><p>Uns <b>45 minutos</b> para estudar sozinho.</p><p>Na formação, use o roteiro de <b>2 horas</b> do item 8.</p></div>
+  <div class="pf-box"><b>🧰 Você vai precisar</b><ul>
+    <li>só do navegador: os exemplos rodam aqui mesmo;</li>
+    <li>a <a href="index.html#/tabela" target="_blank" rel="noopener">Tabela periódica do Dominó ↗</a>, com o número atômico de cada elemento;</li>
+    <li>para a oficina: as peças impressas, uma tabela periódica e calculadora.</li></ul></div>
+</div>
+
+<h3 id="e4-ideia">2. A ideia central: a mão que sobra é pesada ou leve?</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>⚛️ Soma dos Z</b><p>O critério padrão soma o número atômico de cada <b>elemento diferente</b> da fórmula: Ba(OH)₂ = 56 + 8 + 1 = <b>65</b>. É o "conta ponto" do capítulo e exige só ler a tabela periódica.</p></div>
+  <div class="pf-box"><b>✖️ Z × átomos</b><p>O segundo critério multiplica cada Z pelo <b>número de átomos</b>: Ba(OH)₂ = 56 + 2 × 8 + 2 × 1 = <b>74</b>. Ele obriga a ler os índices e os parênteses; serve para turmas que já dominam a fórmula.</p></div>
+  <div class="pf-box"><b>⚖️ A peça mais leve e a mais pesada</b><p>Pelo critério padrão, a mais leve é <b>HF (10)</b> e a mais pesada é <b>Pb(OH)₄ (91)</b>. Com índices, o FeI₃ salta de 79 para <b>185</b>. Guardar uma peça pesada até o fim é arriscado.</p></div>
+</div>
+<figure class="pf-fig">
+  <svg viewBox="0 0 760 250" role="img" aria-label="Quando o jogo fecha, há duas perguntas. Primeira: quem fechou tinha outra jogada que manteria o jogo aberto? Se não tinha, é um fechamento natural, e vence quem tem menos pontos na mão. Se tinha, é um fechamento forçado: quem fechou só vence se tiver menos pontos que todos os outros; empatar também perde. Os pontos de uma peça são a soma dos números atômicos dos elementos da fórmula; por exemplo, HCl vale 1 mais 17, igual a 18.">
+    <text x="20" y="24" font-size="14" font-weight="900" fill="#14213D">O jogo fechou: quem vence?</text>
+    <g font-weight="800" text-anchor="middle" font-size="12">
+      <rect x="250" y="40" width="260" height="56" rx="12" fill="#fff" stroke="#14213D" stroke-width="2.5"/>
+      <text x="380" y="63" fill="#14213D">Quem fechou tinha outra jogada</text><text x="380" y="82" fill="#14213D">que deixaria o jogo aberto?</text>
+      <path d="M300 96 L180 140" stroke="#15803d" stroke-width="2.5"/><path d="M460 96 L580 140" stroke="#c2410c" stroke-width="2.5"/>
+      <text x="220" y="118" fill="#15803d">não</text><text x="540" y="118" fill="#c2410c">sim</text>
+      <rect x="40" y="140" width="290" height="70" rx="12" fill="#e5f6ea" stroke="#15803d" stroke-width="2.5"/>
+      <text x="185" y="166" fill="#15803d">Fechamento natural</text><text x="185" y="186" fill="#3d4a55" font-size="11">vence quem tem menos pontos na mão;</text><text x="185" y="201" fill="#3d4a55" font-size="11">empate: a opção escolhida antes</text>
+      <rect x="430" y="140" width="290" height="70" rx="12" fill="#fff7ed" stroke="#c2410c" stroke-width="2.5"/>
+      <text x="575" y="166" fill="#c2410c">Fechamento forçado</text><text x="575" y="186" fill="#3d4a55" font-size="11">quem fechou só vence com menos</text><text x="575" y="201" fill="#3d4a55" font-size="11">pontos que todos (empatar perde)</text>
+      <g class="sobe"><text x="380" y="238" fill="#14213D">Pontos da peça = soma dos números atômicos: HCl = 1 + 17 = 18</text></g>
+    </g>
+  </svg>
+  <figcaption>Figura 1. A árvore de decisão do fechamento, a mesma de <code>resultado()</code> no código.</figcaption>
+</figure>
+<div class="pf-alerta"><b>Pontos não são massa.</b> Os pontos somam números atômicos (prótons), não massas atômicas. O HCl vale 18 pontos (1 + 17), mas a sua massa molar é 36,5 g/mol. A Biblioteca mostra as duas coisas lado a lado; vale comparar com a turma para não confundir.</div>
+
+<h3 id="e4-mao">3. Mão na massa</h3>
+<p>Em cada passo: <b>leia</b> o código, toque em <b>▶ Rodar</b>, <b>mude algo</b> e rode de novo. O código é o de <code>dominoinorganico/js/motor.js</code>, simplificado.</p>
+
+<div class="pf-passo">
+  <h4><span>1</span>Ler a fórmula e contar os pontos</h4>
+  <p>A função <code>atomos</code> lê a fórmula da esquerda para a direita: cada símbolo com seu índice e, nos parênteses, multiplica tudo pelo índice de fora. Depois, <code>pontos</code> soma os números atômicos pelos dois critérios.</p>
+  <div class="pf-play"><pre class="pf-cod">document.body.style.cssText = "margin:0;padding:6px 8px;font:600 12px/1.4 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+// --- a página: os pontos químicos de uma fórmula ---
+// === como em dominoinorganico/js/motor.js (atomos e pontosFormula) ===
+const Z = { H:1, Be:4, C:6, N:7, O:8, F:9, Na:11, Mg:12, Al:13, P:15, S:16, Cl:17, K:19, Ca:20, Fe:26, Zn:30, I:53, Ba:56, Pb:82 };
+function atomos(f) {   // "Ba(OH)2" → { Ba: 1, O: 2, H: 2 }
+  const pilha = [{}], re = /([A-Z][a-z]?)(\d*)|(\()|(\))(\d*)/g; let m;
+  while ((m = re.exec(f))) {
+    if (m[1]) { const t = pilha[pilha.length - 1]; t[m[1]] = (t[m[1]] || 0) + (Number(m[2]) || 1); }
+    else if (m[3]) pilha.push({});
+    else if (m[4]) { const d = pilha.pop(), k = Number(m[5]) || 1, t = pilha[pilha.length - 1]; for (const [e, n] of Object.entries(d)) t[e] = (t[e] || 0) + n * k; }
+  }
+  return pilha[0];
+}
+const pontos = (f, criterio) =&gt; Object.entries(atomos(f)).reduce((s, [e, n]) =&gt; s + Z[e] * (criterio === "atomos" ? n : 1), 0);
+const FORMULAS = ["Ba(OH)2", "HF", "Pb(OH)4", "Na2CO3", "FeI3"];   // troque ou acrescente
+const sub = f =&gt; f.replace(/\d/g, d =&gt; "₀₁₂₃₄₅₆₇₈₉"[d]);
+document.body.innerHTML = FORMULAS.map(f =&gt; {
+  const a = atomos(f), partes = Object.entries(a);
+  return `&lt;b&gt;${sub(f)}&lt;/b&gt;: ${partes.map(([e, n]) =&gt; `${n} ${e}`).join(", ")}&lt;br&gt;`
+    + `&amp;nbsp; soma dos Z: ${partes.map(([e]) =&gt; Z[e]).join(" + ")} = &lt;b&gt;${pontos(f)}&lt;/b&gt;&lt;br&gt;`
+    + `&amp;nbsp; Z × átomos: ${partes.map(([e, n]) =&gt; n &gt; 1 ? `${n}×${Z[e]}` : Z[e]).join(" + ")} = &lt;b&gt;${pontos(f, "atomos")}&lt;/b&gt;`;
+}).join("&lt;br&gt;");
+</pre></div>
+  <p><b>👀 O que observar:</b> no HF os dois critérios dão <b>10</b>, porque não há índices. No Pb(OH)₄, os parênteses contam 4 O e 4 H: <b>91</b> pela soma dos Z e <b>118</b> com os átomos. O Na₂CO₃ mais que dobra (de 25 para 52).</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Acrescente <code>"Al(OH)3"</code> e <code>"H3PO4"</code>. Qual dos dois sobe mais com o critério de átomos?</li>
+      <li>Por que, no critério padrão, o H₂SO₄ vale o mesmo que o Na₂CO₃ (25)?</li>
+      <li>Quais peças valem o mesmo nos dois critérios?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Al(OH)₃ vai de 22 para 40; H₃PO₄ de 24 para 50: sobe mais. (2) Coincidência: H + S + O = 1 + 16 + 8 = 25 e Na + C + O = 11 + 6 + 8 = 25. (3) As que não têm índice: KOH, FeO, HF, NaCl, MgO, HCl, NaOH, CaO, HI, KCl, HCN e ZnO.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>2</span>Quem vence quando o jogo fecha</h4>
+  <p>Com as mãos que sobraram, o jogo soma os pontos de cada jogador e aplica a árvore da Figura 1. Quem vence leva, como <b>pontos químicos</b>, a soma das mãos dos outros; eles aparecem no placar, ao lado das rodadas vencidas.</p>
+  <div class="pf-play"><pre class="pf-cod">document.body.style.cssText = "margin:0;padding:6px 8px;font:600 12px/1.4 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+// --- a página: quem vence quando o jogo fecha ---
+const Z = { H:1, Be:4, C:6, N:7, O:8, F:9, Na:11, Mg:12, Al:13, P:15, S:16, Cl:17, K:19, Ca:20, Fe:26, Zn:30, I:53, Ba:56, Pb:82 };
+function atomos(f) {   // "Ba(OH)2" → { Ba: 1, O: 2, H: 2 }
+  const pilha = [{}], re = /([A-Z][a-z]?)(\d*)|(\()|(\))(\d*)/g; let m;
+  while ((m = re.exec(f))) {
+    if (m[1]) { const t = pilha[pilha.length - 1]; t[m[1]] = (t[m[1]] || 0) + (Number(m[2]) || 1); }
+    else if (m[3]) pilha.push({});
+    else if (m[4]) { const d = pilha.pop(), k = Number(m[5]) || 1, t = pilha[pilha.length - 1]; for (const [e, n] of Object.entries(d)) t[e] = (t[e] || 0) + n * k; }
+  }
+  return pilha[0];
+}
+const pontos = (f, criterio) =&gt; Object.entries(atomos(f)).reduce((s, [e, n]) =&gt; s + Z[e] * (criterio === "atomos" ? n : 1), 0);
+// as fórmulas que sobraram na mão de cada jogador quando o jogo fechou (mude à vontade)
+const MAOS = [["HF", "CO2"], ["HCl", "NaOH"], ["Pb(OH)4"], ["MgO", "HCN"]];
+const QUEM_FECHOU = 0, FORCADO = true, CRITERIO = "distintos", EMPATE = "ninguem";   // EMPATE: "ninguem" ou "menos_pecas"
+// === como em resultado(), js/motor.js ===
+const P = MAOS.map(m =&gt; m.reduce((s, f) =&gt; s + pontos(f, CRITERIO), 0)), n = MAOS.length, todos = [...Array(n).keys()];
+const menores = lista =&gt; { const min = Math.min(...lista.map(j =&gt; P[j])); return lista.filter(j =&gt; P[j] === min); };
+const desempata = e =&gt; { if (e.length === 1) return e[0];
+  if (EMPATE === "menos_pecas") { const min = Math.min(...e.map(j =&gt; MAOS[j].length)), f = e.filter(j =&gt; MAOS[j].length === min); if (f.length === 1) return f[0]; }
+  return null; };
+let vencedor, motivo;
+if (!FORCADO) { vencedor = desempata(menores(todos)); motivo = "fechamento natural: vence quem tem menos pontos"; }
+else {
+  const outros = todos.filter(j =&gt; j !== QUEM_FECHOU);
+  if (outros.every(j =&gt; P[QUEM_FECHOU] &lt; P[j])) { vencedor = QUEM_FECHOU; motivo = "fechamento forçado: quem fechou tinha menos pontos que todos"; }
+  else { vencedor = desempata(menores(outros)); motivo = "fechamento forçado: quem fechou não tinha menos pontos (empatar também perde)"; }
+}
+const levou = vencedor === null ? 0 : P.reduce((s, p, j) =&gt; j === vencedor ? s : s + p, 0);
+document.body.innerHTML = MAOS.map((m, j) =&gt; `Jogador ${j + 1}: ${m.join(" + ")} = &lt;b&gt;${P[j]}&lt;/b&gt;${j === QUEM_FECHOU ? " (fechou)" : ""}`).join("&lt;br&gt;")
+  + `&lt;br&gt;&lt;br&gt;${vencedor === null ? "🤝 &lt;b&gt;Rodada sem vencedor&lt;/b&gt;" : `🏆 &lt;b&gt;Vence o Jogador ${vencedor + 1}&lt;/b&gt;`}: ${motivo}.`
+  + (vencedor === null ? "" : `&lt;br&gt;Pontos químicos levados (a soma das mãos dos outros): &lt;b&gt;${levou}&lt;/b&gt;.`);
+</pre></div>
+  <p><b>👀 O que observar:</b> o Jogador 1 fechou à força, mas tinha só 24 pontos, menos que todos: <b>vence</b> e leva 163 pontos químicos. Mude o HF dele para HI (54): agora ele tem 68 e <b>perde</b>; vence quem tem menos entre os outros, o Jogador 4 (34).</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Ponha <code>FORCADO = false</code> e dê 34 pontos a dois jogadores, os menores. O que acontece com <code>EMPATE = "ninguem"</code>? E com <code>"menos_pecas"</code>?</li>
+      <li>No fechamento forçado, por que empatar com outro jogador também perde?</li>
+      <li>Por que os pontos químicos são a soma das mãos dos <b>outros</b>?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Com "ninguem", a rodada fica sem vencedor; com "menos_pecas", vence o empatado com menos peças, se só um tiver menos. (2) Porque o capítulo pede que quem fecha de propósito tenha <b>menos</b> pontos que todos: é o risco de fechar quando poderia continuar. (3) É a herança do dominó tradicional: quem vence "leva" os pontos que ficaram com os adversários.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>3</span>Natural ou forçado?</h4>
+  <p>O capítulo diz que quem fecha "à força" precisa ter menos pontos. O jogo decide isso sozinho: na jogada que fechou, ele confere se o jogador tinha <b>outra jogada</b> (outra peça, ou a mesma peça na outra ponta) que deixaria o jogo aberto ou o faria bater. Se tinha, o fechamento foi forçado. O exemplo procura, em rodadas simuladas, um caso de cada tipo.</p>
+  <div class="pf-play"><pre class="pf-cod">document.body.style.cssText = "margin:0;padding:6px 8px;font:600 12px/1.4 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+// --- a página: este fechamento foi natural ou forçado? ---
+const PECAS = [[1,"acido","KOH"],[2,"base","FeI3"],[3,"sal","FeO"],[4,"oxido","HF"],[5,"acido","NaCl"],[6,"base","MgO"],[7,"sal","HCl"],
+  [8,"oxido","NaOH"],[9,"acido","CaO"],[10,"base","HI"],[11,"sal","Ba(OH)2"],[12,"oxido","KCl"],[13,"acido","HCN"],[14,"base","Be(OH)2"],
+  [15,"sal","CaCO3"],[16,"oxido","SO3"],[17,"acido","Al(OH)3"],[18,"base","Na2CO3"],[19,"sal","ZnO"],[20,"oxido","H2SO4"],[21,"acido","NaNO3"],
+  [22,"base","Na2O"],[23,"sal","H3PO4"],[24,"oxido","NH4OH"],[25,"acido","CO2"],[26,"base","HNO3"],[27,"sal","Pb(OH)4"],[28,"oxido","MgSO4"]];
+const FUNCAO = { KOH:"base", FeI3:"sal", FeO:"oxido", HF:"acido", NaCl:"sal", MgO:"oxido", HCl:"acido", NaOH:"base", CaO:"oxido", HI:"acido",
+  "Ba(OH)2":"base", KCl:"sal", HCN:"acido", "Be(OH)2":"base", CaCO3:"sal", SO3:"oxido", "Al(OH)3":"base", Na2CO3:"sal", ZnO:"oxido",
+  H2SO4:"acido", NaNO3:"sal", Na2O:"oxido", H3PO4:"acido", NH4OH:"base", CO2:"oxido", HNO3:"acido", "Pb(OH)4":"base", MgSO4:"sal" };
+const PECA = Object.fromEntries(PECAS.map(([id, rotulo, formula]) =&gt; [id, { id, rotulo, formula }]));
+// === como em dominoinorganico/js/motor.js ===
+function rngSemente(s) { s = (s &gt;&gt;&gt; 0) || 1; return () =&gt; { s ^= s &lt;&lt; 13; s &gt;&gt;&gt;= 0; s ^= s &gt;&gt;&gt; 17; s ^= s &lt;&lt; 5; s &gt;&gt;&gt;= 0; return s / 4294967296; }; }
+function embaralhar(lista, rng) { const a = lista.slice(); for (let i = a.length - 1; i &gt; 0; i--) { const j = Math.floor(rng() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function novaRodada(jogadores, porMao, rng, quemComeca = 0) {
+  const ids = embaralhar(PECAS.map(p =&gt; p[0]), rng);
+  const maos = Array.from({ length: jogadores }, (_, j) =&gt; ids.slice(j * porMao, (j + 1) * porMao));
+  return { maos, dorme: ids.slice(jogadores * porMao), mesa: [], vez: quemComeca, passes: 0, fim: null };
+}
+const pontas = r =&gt; r.mesa.length ? [r.mesa[0].lados[0], r.mesa[r.mesa.length - 1].lados[1]] : [null, null];
+function ladoQueEncaixa(p, ponta) {
+  if (!ponta) return "qualquer";
+  if (ponta.tipo === "funcao") return FUNCAO[p.formula] === ponta.valor ? "formula" : null;
+  return p.rotulo === FUNCAO[ponta.valor] ? "funcao" : null;
+}
+function jogadasValidas(r, j) {
+  const out = [], [e, d] = pontas(r);
+  for (const id of r.maos[j]) {
+    if (!r.mesa.length) { out.push({ id, lado: "dir" }); continue; }
+    if (ladoQueEncaixa(PECA[id], e)) out.push({ id, lado: "esq" });
+    if (ladoQueEncaixa(PECA[id], d)) out.push({ id, lado: "dir" });
+  }
+  return out;
+}
+function colocar(r, j, { id, lado }) {
+  const p = PECA[id], F = { tipo: "formula", valor: p.formula }, N = { tipo: "funcao", valor: p.rotulo };
+  const ponta = pontas(r)[lado === "esq" ? 0 : 1], toca = ladoQueEncaixa(p, ponta);
+  const lados = !r.mesa.length ? [F, N] : lado === "dir" ? (toca === "formula" ? [F, N] : [N, F]) : (toca === "formula" ? [N, F] : [F, N]);
+  if (lado === "esq") r.mesa.unshift({ id, lados }); else r.mesa.push({ id, lados });
+  r.maos[j].splice(r.maos[j].indexOf(id), 1); r.passes = 0;
+}
+const alguemJoga = r =&gt; r.maos.some((_, j) =&gt; jogadasValidas(r, j).length &gt; 0);
+function turno(r, escolher) {        // uma vez: joga se puder, senão passa; depois confere o fim
+  const j = r.vez, ops = jogadasValidas(r, j);
+  if (!ops.length) { r.passes++; r.vez = (j + 1) % r.maos.length; return { j, passou: true }; }
+  const m = escolher(ops); colocar(r, j, m);
+  if (!r.maos[j].length) r.fim = { como: "bateu", quem: j };
+  else if (!alguemJoga(r)) r.fim = { como: "fechou", quem: j };
+  else r.vez = (j + 1) % r.maos.length;
+  return { j, id: m.id, lado: m.lado };
+}
+const clonar = r =&gt; JSON.parse(JSON.stringify(r));
+// procura, entre muitas rodadas, o primeiro fechamento FORÇADO (cada um joga a primeira jogada válida)
+const PROCURAR = "forçado";   // troque por "natural"
+for (let s = 1; s &lt;= 500; s++) {
+  const r = novaRodada(2, 6, rngSemente(s));
+  while (!r.fim) {
+    const antes = clonar(r), j = r.vez, ops = jogadasValidas(r, j), a = turno(r, ops =&gt; ops[0]);
+    if (!r.fim || r.fim.como !== "fechou") continue;
+    // quem fechou tinha outra jogada que deixaria o jogo aberto (ou o faria bater)?
+    const outra = ops.filter(m =&gt; !(m.id === a.id &amp;&amp; m.lado === a.lado)).find(m =&gt; {
+      const t = clonar(antes); colocar(t, j, m); return !t.maos[j].length || alguemJoga(t); });
+    if ((outra ? "forçado" : "natural") !== PROCURAR) break;
+    document.body.innerHTML = `Semente ${s}, 2 jogadores. O Jogador ${j + 1} jogou a peça ${a.id} (${PECA[a.id].formula}) e ninguém mais encaixa.&lt;br&gt;`
+      + (outra ? `Mas ele tinha ${outra.id === a.id ? "a mesma peça na outra ponta" : `a peça ${outra.id} (${PECA[outra.id].formula})`} (${outra.lado === "esq" ? "esquerda" : "direita"}), que mantinha o jogo aberto: &lt;b&gt;fechamento forçado&lt;/b&gt;. Para vencer, ele precisa ter menos pontos que todos.`
+               : `Nenhuma outra jogada dele mantinha o jogo aberto: &lt;b&gt;fechamento natural&lt;/b&gt;. Vence quem tem menos pontos.`);
+    s = 1e9; break;
+  }
+}
+</pre></div>
+  <p><b>👀 O que observar:</b> na semente 7, o Jogador 1 fechou com o ZnO numa ponta, quando a <b>mesma peça na outra ponta</b> mantinha o jogo aberto: forçado. Troque <code>PROCURAR</code> para "natural": na semente 2, o Be(OH)₂ era a única saída do jogador, e o fechamento foi natural.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Um jogador com poucos pontos pode querer fechar de propósito? Por quê?</li>
+      <li>Por que o jogo não pergunta ao jogador se o fechamento foi de propósito?</li>
+      <li>Como explicar à turma, sem código, o que é um fechamento forçado?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Sim: se ele tem a mão mais leve, fechar garante a vitória; é estratégia legítima, e o risco é ter errado a conta. (2) Porque a regra precisa valer igual para todos, sem depender de intenção; o jogo só olha se havia outra jogada. (3) "Você tinha outra saída e escolheu travar a mesa: agora precisa provar que sua mão é a mais leve."</p>
+  </details>
+</div>
+<div class="pf-ideia"><b>💡 A estratégia é química.</b> Para não ficar com a mão pesada, o estudante precisa saber que o Pb(OH)₄ e o FeI₃ valem muito e o HF vale pouco, ou seja, precisa olhar a tabela periódica. O adversário do computador no nível Médio faz exatamente isso: joga primeiro a peça de mais pontos (Etapa 5).</div>
+
+<h3 id="e4-plataforma">4. Onde isso está no Dominó</h3>
+<table class="pf-tab"><thead><tr><th>No código</th><th>Papel (comparação)</th><th>O que você viu aqui que está lá</th></tr></thead><tbody>
+  <tr><td><code>atomos()</code></td><td>Ler a fórmula</td><td>Os índices e os parênteses (Passo 1); também usado na massa molar da Biblioteca.</td></tr>
+  <tr><td><code>pontosFormula()</code> e <code>detalhePontos()</code></td><td>O "conta ponto"</td><td>Os dois critérios e a conta mostrada ao fim da rodada (Passo 1).</td></tr>
+  <tr><td><code>jogar()</code></td><td>Detectar o fechamento</td><td>Natural ou forçado, conferido na hora da jogada (Passo 3).</td></tr>
+  <tr><td><code>resultado()</code></td><td>O juiz do fim da rodada</td><td>A árvore da Figura 1, o desempate e os pontos levados (Passo 2).</td></tr>
+  <tr><td><code>criterio</code> e <code>empate</code></td><td>As escolhas do professor</td><td>"Soma dos Z" ou "Z × átomos"; "rodada sem vencedor" ou "menos peças".</td></tr>
+  <tr><td><code>dmResultado()</code></td><td>O mesmo, no servidor</td><td>Em <code>api/_domino.php</code>, para as partidas online e as salas.</td></tr>
+</tbody></table>
+<p>Para comparar: <a href="index.html#/jogar" target="_blank" rel="noopener">Jogar agora ↗</a> · <a href="index.html#/biblioteca" target="_blank" rel="noopener">Biblioteca (pontos e massa molar) ↗</a></p>
+
+<h3 id="e4-erros">5. Deu errado? Os tropeços mais comuns</h3>
+<table class="pf-tab"><thead><tr><th>O que aparece</th><th>Causa provável</th><th>Como resolver</th></tr></thead><tbody>
+  <tr><td>A turma soma as massas atômicas</td><td>Confusão entre Z e massa.</td><td>Use o alerta do item 2: os pontos são números atômicos.</td></tr>
+  <tr><td>"Na₂CO₃ deu 52, não 25"</td><td>A partida usa o critério Z × átomos.</td><td>Confira o critério escolhido; o fim da rodada mostra a conta.</td></tr>
+  <tr><td>"Fechei e perdi com menos pontos que dois colegas"</td><td>Fechamento forçado, e um colega tinha menos.</td><td>No forçado, é preciso ter menos que <b>todos</b>.</td></tr>
+  <tr><td>A rodada acabou sem vencedor</td><td>Empate no fechamento, com "rodada sem vencedor".</td><td>Escolha "vence quem tem menos peças" antes da partida, se preferir.</td></tr>
+  <tr><td>"Fechar é trapaça?"</td><td>Parece travar o jogo de propósito.</td><td>Não: é estratégia prevista no capítulo, com o risco do forçado.</td></tr>
+  <tr><td>Os pontos químicos não decidem a partida</td><td>Só as rodadas vencidas contam para a meta.</td><td>Os pontos químicos são um placar extra; use-os como desafio ou desempate da turma.</td></tr>
+</tbody></table>
+
+<h3 id="e4-teste">6. Teste rápido</h3>
+<div class="pf-quiz"><p class="pf-q">1. Quanto vale o HCl pela soma dos Z?</p>
+  <ol class="pf-ops"><li>36,5.</li><li data-certa>18.</li><li>17.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>H (1) + Cl (17) = 18. 36,5 é a massa molar, não os pontos.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">2. Quanto vale o Ba(OH)₂ pelo critério Z × átomos?</p>
+  <ol class="pf-ops"><li>65.</li><li data-certa>74.</li><li>57.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>56 + 2 × 8 + 2 × 1 = 74; pela soma dos Z seria 65.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">3. O jogo fechou de forma natural. Quem vence?</p>
+  <ol class="pf-ops"><li>Quem fechou.</li><li data-certa>Quem tem menos pontos nas peças da mão.</li><li>Quem tem menos peças.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>Menos peças só entra como desempate, se o professor escolheu essa opção.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">4. Quando um fechamento é forçado?</p>
+  <ol class="pf-ops"><li>Quando o jogador demora para jogar.</li><li data-certa>Quando quem fechou tinha outra jogada que manteria o jogo aberto.</li><li>Quando sobram muitas peças no dorme.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>Inclui a mesma peça na outra ponta. O jogo confere isso na hora da jogada.</p></details></div>
+
+<h3 id="e4-check">7. Eu consigo…</h3>
+<p>Marque o que você já domina. Fica salvo neste aparelho e aparece na barrinha do mapa.</p>
+<ul class="pf-check" data-id="domino-e4">
+  <li>Calcular os pontos de uma peça pelos dois critérios.</li>
+  <li>Ler índices e parênteses de uma fórmula.</li>
+  <li>Diferenciar pontos (números atômicos) de massa molar.</li>
+  <li>Decidir se um fechamento foi natural ou forçado.</li>
+  <li>Dizer quem vence num fechamento, com e sem empate.</li>
+  <li>Explicar o que são os pontos químicos do placar.</li>
+  <li>Conduzir com uma turma a oficina "Conta ponto" (item 8).</li>
+</ul>
+
+<h3 id="e4-formacao">8. Leve para a sua formação</h3>
+<p><b>Oficina "Conta ponto"</b>, para professores da educação básica e licenciandos. Não exige saber programar.</p>
+<table class="pf-tab"><thead><tr><th>Tempo</th><th>Momento</th><th>O que os cursistas fazem</th></tr></thead><tbody>
+  <tr><td>0–25 min</td><td>Pesar as peças</td><td>Com a tabela periódica, calculam os pontos das 28 peças pelos dois critérios e montam o "ranking do peso".</td></tr>
+  <tr><td>25–40 min</td><td>Conferir</td><td>Comparam com a Biblioteca do Dominó e com o Passo 1.</td></tr>
+  <tr><td>40–80 min</td><td>Jogar para fechar</td><td>Jogam com 2 jogadores (Etapa 3: fecha mais) e anotam cada fechamento e o vencedor.</td></tr>
+  <tr><td>80–100 min</td><td>Julgar</td><td>Para cada fechamento, decidem se foi natural ou forçado e conferem com o jogo.</td></tr>
+  <tr><td>100–120 min</td><td>Escolher o critério</td><td>Cada grupo escolhe o critério e a regra de empate para uma turma e justifica.</td></tr>
+</tbody></table>
+<div class="pf-2">
+  <div class="pf-box"><b>🧭 Mediação</b><ul>
+    <li>Antes de jogar, pergunte qual é a peça mais perigosa de guardar e por quê.</li>
+    <li>No fechamento, peça que cada um some a própria mão em voz alta.</li>
+    <li>Quando sair um forçado, pergunte qual era a outra saída.</li></ul></div>
+  <div class="pf-box"><b>♿ Inclusão</b><ul>
+    <li>O fim da rodada mostra a conta de cada peça, elemento por elemento.</li>
+    <li>A tabela periódica do jogo pode ser ouvida e ampliada; ninguém precisa decorar os Z.</li>
+    <li>Com "Z × átomos", ofereça calculadora: o objetivo é ler a fórmula, não fazer conta de cabeça.</li></ul></div>
+</div>
+<div class="pf-box"><b>📊 Como avaliar</b><p>Recolha o "ranking do peso" e um fechamento julgado. Bom critério: o grupo lê corretamente índices e parênteses e justifica natural ou forçado pela existência de outra jogada?</p></div>
+
+<h3 id="e4-glossario">9. Glossário</h3>
+<dl class="pf-glos">
+  <dt>Número atômico (Z)</dt><dd>O número de prótons do núcleo; identifica o elemento.</dd>
+  <dt>Pontos da peça</dt><dd>A soma dos números atômicos da fórmula, por um dos dois critérios.</dd>
+  <dt>Índice</dt><dd>O número pequeno depois do símbolo, que diz quantos átomos há.</dd>
+  <dt>Fechamento natural</dt><dd>O jogo fechou e quem fechou não tinha outra jogada que o mantivesse aberto.</dd>
+  <dt>Fechamento forçado</dt><dd>Quem fechou tinha outra jogada; só vence com menos pontos que todos.</dd>
+  <dt>Desempate</dt><dd>A regra escolhida antes da partida: rodada sem vencedor ou vence quem tem menos peças.</dd>
+  <dt>Pontos químicos</dt><dd>A soma das mãos dos adversários levada por quem vence a rodada; placar extra.</dd>
+  <dt>Massa molar</dt><dd>A massa de um mol da substância, em g/mol; não é o mesmo que os pontos.</dd>
+</dl>
+<p style="color:var(--pf-mut);font-weight:700;margin-top:14px">Próxima etapa: <b>Etapa 5 · 🤖 Os adversários do computador</b>, sobre como os níveis Fácil, Médio e Difícil escolhem a jogada.</p>
