@@ -3,8 +3,9 @@
    ========================================================= */
 import { $, $$, esc, rico, api, msgErro, toast, pref, salvarPref, semMovimento, avatar, num, dialogo, ler, fatorA11y } from "./util.js";
 import { TEXTOS_INICIO, BOTOES_HEROI, CARTOES_INICIO } from "./textos-inicio.js?v=1";
+import { iniciar as iniciarOffline, preencher as preencherInstalar, barrar } from "./offline.js?v=20261226a";
 
-const V = "20261225c";
+const V = "20261226a";
 const main = $("#conteudo");
 const D = { eixos: [], questoes: [], porId: {}, extras: [], dificuldades: [], degraus: [], auditoria: null };
 const S = { pronto: false, perfil: null, nivel: null, papel: "estudante", turmas: [], atividades: [], missoes: null, sequencia: null, adaptacoes: {}, fator_tempo: 1,
@@ -25,6 +26,8 @@ export const ctx = {
   async recarregar(){
     try {
       const r = await api("eu");
+      guardarPerfil(r);
+      const vinhaSemPerfil = S.semPerfil; S.semPerfil = false; S.semInternet = false;
       Object.assign(S, { perfil: r.perfil, nivel: r.nivel, papel: r.papel, pedidoProfessor: r.pedido_professor, turmas: r.turmas, atividades: r.atividades,
         missoes: r.missoes, sequencia: r.sequencia, adaptacoes: r.adaptacoes, fator_tempo: r.fator_tempo, medalhas: r.medalhas, visitas: r.visitas,
         dominio: r.dominio, supremo: r.supremo, avatares: r.avatares, cores: r.cores, pronto: true });
@@ -33,9 +36,32 @@ export const ctx = {
       atualizarTopo();
       resolverPronto();
       document.dispatchEvent(new CustomEvent("fa:sessao"));
-    } catch (e) { if (e.status !== 401) msgErro(e); }
+      if (vinhaSemPerfil) rotear();
+    } catch (e) {
+      if (e.status === 0 && usarPerfilGuardado()) return;
+      if (e.status === 0) { S.semPerfil = true; addEventListener("online", () => ctx.recarregar(), { once: true }); rotear(); return; }
+      if (e.status !== 401) msgErro(e);
+    }
   }
 };
+/* sem internet: o último perfil que veio do servidor (Aura, nível, eixos estudados, medalhas) fica neste aparelho,
+   para o Módulo 01, o Laboratório e a Jornada abrirem offline. Quando a conexão volta, o perfil é recarregado do servidor. */
+const CAMPOS = ["perfil", "nivel", "papel", "turmas", "atividades", "missoes", "sequencia", "adaptacoes", "fator_tempo", "medalhas", "visitas", "dominio", "supremo", "avatares", "cores"];
+const chavePerfil = () => "farm_perfil_" + ((window.GEPTEC_AUTH && GEPTEC_AUTH.usuario && GEPTEC_AUTH.usuario.id) || 0);
+function guardarPerfil(r){
+  const o = {}; CAMPOS.forEach(k => { o[k] = r[k]; });
+  if (o.missoes) o.missoes = Object.assign({}, o.missoes, { novas: [] });
+  try { localStorage.setItem(chavePerfil(), JSON.stringify(o)); } catch (e) {}
+}
+function usarPerfilGuardado(){
+  let o = null; try { o = JSON.parse(localStorage.getItem(chavePerfil()) || "null"); } catch (e) {}
+  if (!o || !o.perfil) return false;
+  Object.assign(S, o, { pronto: true, semInternet: true, semPerfil: false });
+  atualizarTopo(); resolverPronto();
+  document.dispatchEvent(new CustomEvent("fa:sessao"));
+  addEventListener("online", () => ctx.recarregar(), { once: true });
+  return true;
+}
 window.FA_CTX = ctx;
 document.addEventListener("fa:atualizar", () => ctx.recarregar());
 
@@ -92,6 +118,7 @@ async function rotear(){
   fecharMenu();
   main.innerHTML = `<div class="carregando"><span class="spin" aria-hidden="true"></span> Carregando…</div>`;
   try {
+    if (barrar(main, nome, S.semPerfil)) { main.className = "rota-" + nome; return; }
     const mod = await ROTAS[nome]();
     if (minha !== seq) return;
     main.innerHTML = ""; main.className = "rota-" + nome;
@@ -123,6 +150,7 @@ function montarInicio(el){
         <p class="slogan" data-tx="ini-slogan">${TX["ini-slogan"]}</p>
         <p>${nome ? `Olá, <b>${esc(nome)}</b>! ` : ""}<span data-tx="ini-texto">${TX["ini-texto"]}</span></p>
         <p class="btns">${BOTOES_HEROI.map(b => `<a class="${b.cls}" href="${b.href}" data-bt="heroi-${b.k}"><span data-tx="heroi-${b.k}-txt">${esc(b.txt)}</span></a>`).join(" ")}</p>
+        <p data-instalar hidden></p>
       </div>
       <section class="painel brilho" aria-label="Sua Aura">
         ${p ? `<div class="perfil-cab">${avatar(p.avatar, p.cor, 64)}<div><b style="font-size:1.1rem">${esc(p.apelido || p.nome)}</b><br>
@@ -158,6 +186,7 @@ function montarInicio(el){
     </div>
     ${ctx.ehProfessor() ? `<section class="painel"><h2>🧑‍🏫 Área do professor</h2><p>Crie turmas, atividades e salas ao vivo; acompanhe respostas, autoavaliações e relatórios.</p>
       <p class="btns"><a class="btn pri" href="#/professor">Abrir painel do professor</a> <a class="btn" href="#/arena">Criar sala na Arena</a></p></section>` : ""}`;
+    preencherInstalar(el.querySelector("[data-instalar]"));
   };
   desenhar();
   document.addEventListener("fa:sessao", desenhar);
@@ -349,6 +378,7 @@ document.addEventListener("geptec:a11y", particulas);
     return;
   }
   particulas();
+  iniciarOffline(document.getElementById("offAviso"));
   window.addEventListener("hashchange", rotear);
   // link para a própria rota (ex.: "Novo simulado" estando no simulado) também recarrega a tela
   document.addEventListener("click", e => {

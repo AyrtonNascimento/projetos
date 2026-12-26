@@ -463,7 +463,7 @@ igual(D.BIBLIO && Object.keys(D.COMPOSTOS).every(f => D.BIBLIO[f] && D.BIBLIO[f]
 const js = readdirSync(join(RAIZ, "js")).map(f => ler("js/" + f)).join("\n"), html = ler("index.html");
 const carimbos = new Set([...js.matchAll(/"\.\/\w+\.js\?v=(\w+)/g), ...html.matchAll(/(?:app\.js|domino\.css)\?v=(\w+)/g)].map(m => m[1]));
 igual([...carimbos], [V], "o mesmo ?v= em todos os módulos e na página");
-ok(/auth\.js\?v=19/.test(html) && /auth\.js\?v=19/.test(ler("editar.html")), "páginas novas usam auth.js?v=19");
+ok(/auth\.js\?v=20/.test(html) && /auth\.js\?v=20/.test(ler("editar.html")), "páginas novas usam auth.js?v=20");
 ok(["acessos.html", "contato.html"].every(f => /projeto-paginas\.js\?v=10/.test(ler(f))), "acessos e contato usam projeto-paginas.js?v=10");
 ok(/linhas: \[\[1, "Tecnologias Educacionais e Jogos"\], \[4, /.test(html), "faixa mostra as Linhas 1 e 4");
 ok(/10\.31692\/978-85-85074-05-0\.51-59/.test(html), "rodapé com o DOI do capítulo");

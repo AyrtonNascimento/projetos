@@ -18,7 +18,7 @@ const ARQUIVOS = [
   ...["util", "visor3d", "quimica", "vsepr"].map(m => `../geometriamolecular/js/${m}.js`), "../geometriamolecular/vendor/aruco/aruco.js?v=1",
   ...["controls/OrbitControls", "exporters/GLTFExporter", "exporters/USDZExporter", "libs/fflate.module"].map(m => `../geometriamolecular/vendor/three/addons/${m}.js`),
   // do portal GEPTEC (login, acessibilidade, compartilhar, contador, foto e gravação, cenas 3D)
-  "../auth.js?v=18", "../acessibilidade.js?v=2", "../compartilhar.js?v=1", "../contador.js?v=2", "../captura.js?v=5", "../mp4inteiro.js?v=1", "../zip.js?v=1", "../3d/botao.js?v=1"
+  "../auth.js?v=20", "../acessibilidade.js?v=2", "../compartilhar.js?v=1", "../contador.js?v=2", "../captura.js?v=5", "../mp4inteiro.js?v=1", "../zip.js?v=1", "../3d/botao.js?v=1"
 ];
 
 self.addEventListener("install", e => {

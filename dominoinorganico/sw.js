@@ -18,7 +18,7 @@ const ARQUIVOS = [
   "lib/three/three.module.min.js", "lib/three/addons/controls/OrbitControls.js", "lib/three/addons/environments/RoomEnvironment.js",
   "lib/three/addons/exporters/USDZExporter.js", "lib/three/addons/libs/fflate.module.js", "lib/qrcode/qrcode.js", "lib/aruco/aruco.js?v=1",
   // do portal GEPTEC (login, acessibilidade, compartilhar, contador, foto e gravação)
-  "../auth.js?v=19", "../acessibilidade.js?v=2", "../compartilhar.js?v=1", "../contador.js?v=2", "../captura.js?v=5", "../mp4inteiro.js?v=1",
+  "../auth.js?v=20", "../acessibilidade.js?v=2", "../compartilhar.js?v=1", "../contador.js?v=2", "../captura.js?v=5", "../mp4inteiro.js?v=1",
   // o painel do professor importa o exportador do GEPTEC Valida; as cenas do Estúdio 3D (com volta para as peças prontas)
   "../valida/exportar.js?v=1", "../3d/js/cena.js?v=20261220a", "../vidrariasequipamentos/lib/three/addons/geometries/RoundedBoxGeometry.js",
   // as vidrarias 3D do LABQUIM, usadas no Laboratório

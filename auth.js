@@ -333,6 +333,7 @@ function mostrarLogin(){
 
 function entrou(u){
   usuario = u; window.GEPTEC_AUTH.usuario = u;
+  if (!u.semInternet) guardarSessao(u);
   document.documentElement.classList.toggle("ga-admin", !!u.admin);
   if (window.GEPTEC_A11Y) GEPTEC_A11Y.doUsuario(u); // adaptações salvas na conta valem em qualquer aparelho
   if (ov){ ov.hidden = true; document.documentElement.style.overflow = ""; }
@@ -342,7 +343,7 @@ function entrou(u){
     document.body.appendChild(chip);
   }
   chip.hidden = false; document.body.classList.add("ga-com-barra");
-  chip.innerHTML = `<span>👤 ${esc(u.nome.split(" ")[0])}</span>${u.admin ? `<a href="${new URL(gddAqui() === "geral" ? "admin/" : "admin/projetos.html?p=" + gddAqui(), BASE).href}" title="Painel de resultados deste projeto (só administrador)">📊 Painel</a><a href="${new URL("admin/gdd.html?p=" + gddAqui(), BASE).href}" title="GDD deste jogo – Documento de Design de Jogo (só administrador)">📘 GDD</a><a href="${new URL("admin/diagnostico.html?p=" + gddAqui(), BASE).href}" title="Diagnóstico do servidor: testa as APIs deste projeto (só administrador)">🩺 Teste</a>${EDITAR_DO_JOGO[gddAqui()] ? `<a href="${new URL(EDITAR_DO_JOGO[gddAqui()], BASE).href}" title="Editar textos, botões e conteúdo deste projeto (só administrador)">✏️ Editar</a>` : ""}` : ""}<button type="button" id="gaSair">Sair</button>`;
+  chip.innerHTML = `<span>👤 ${esc(u.nome.split(" ")[0])}${u.semInternet ? " 📴" : ""}</span>${u.admin ? `<a href="${new URL(gddAqui() === "geral" ? "admin/" : "admin/projetos.html?p=" + gddAqui(), BASE).href}" title="Painel de resultados deste projeto (só administrador)">📊 Painel</a><a href="${new URL("admin/gdd.html?p=" + gddAqui(), BASE).href}" title="GDD deste jogo – Documento de Design de Jogo (só administrador)">📘 GDD</a><a href="${new URL("admin/diagnostico.html?p=" + gddAqui(), BASE).href}" title="Diagnóstico do servidor: testa as APIs deste projeto (só administrador)">🩺 Teste</a>${EDITAR_DO_JOGO[gddAqui()] ? `<a href="${new URL(EDITAR_DO_JOGO[gddAqui()], BASE).href}" title="Editar textos, botões e conteúdo deste projeto (só administrador)">✏️ Editar</a>` : ""}` : ""}<button type="button" id="gaSair">Sair</button>`;
   document.getElementById("gaSair").onclick = sair;
   const fila = espera; espera = [];
   fila.forEach(fn => { try { fn(u); } catch(e){ console.error(e); } });
@@ -352,7 +353,7 @@ function entrou(u){
 async function sair(){
   for (const j of Object.keys(jogos)){ clearTimeout(jogos[j].timer); await enviarProgresso(j, false); }
   try { await chamar("logout.php", {}); } catch(e){}
-  usuario = null; window.GEPTEC_AUTH.usuario = null;
+  usuario = null; window.GEPTEC_AUTH.usuario = null; esquecerSessao();
   if (window.GEPTEC_A11Y) GEPTEC_A11Y.definir([], []); // computador compartilhado: o próximo aluno não herda as adaptações
   location.reload();
 }
@@ -424,11 +425,39 @@ window.GEPTEC_AUTH = {
   enviarAutoavaliacao, sair, mostrarLogin
 };
 
-async function iniciar(){
+/* sem internet: quem já entrou neste aparelho continua usando o jogo (o progresso fica guardado aqui e
+   segue para o servidor quando a conexão volta). Quem nunca entrou aqui vê o login com o aviso. Sair apaga. */
+const CHAVE_SESSAO = "geptec_sessao_aparelho", VALIDADE = 30 * 864e5;
+function guardarSessao(u){ try { localStorage.setItem(CHAVE_SESSAO, JSON.stringify({ u, t: Date.now() })); } catch(e){} }
+function esquecerSessao(){ try { localStorage.removeItem(CHAVE_SESSAO); } catch(e){} }
+function sessaoGuardada(){
+  try { const s = JSON.parse(localStorage.getItem(CHAVE_SESSAO) || "null"); if (s && s.u && s.u.id && Date.now() - s.t < VALIDADE) return s.u; } catch(e){}
+  return null;
+}
+const foraDoAr = r => !r || r.status === 0 || r.status >= 502;   // servidor inalcançável (não é "sessão expirada")
+async function conferirAoVoltar(){
+  removeEventListener("online", conferirAoVoltar);
   try {
     const r = await chamar("me.php");
-    if (r.ok && r.j.usuario) return entrou(r.j.usuario);
-  } catch(e){}
+    if (foraDoAr(r)) { addEventListener("online", conferirAoVoltar, { once: true }); return; }
+    if (r.ok && r.j.usuario){ usuario = Object.assign(usuario || {}, r.j.usuario); delete usuario.semInternet; window.GEPTEC_AUTH.usuario = usuario; guardarSessao(r.j.usuario); salvarProgresso(); }
+    else { esquecerSessao(); mostrarLogin(); }   // a sessão do servidor acabou: entra de novo e o progresso guardado aqui sobe
+  } catch(e){ addEventListener("online", conferirAoVoltar, { once: true }); }
+}
+async function iniciar(){
+  let r = null;
+  try { r = await chamar("me.php"); } catch(e){}
+  if (r && r.ok && r.j.usuario) return entrou(r.j.usuario);
+  if (foraDoAr(r)){
+    const u = sessaoGuardada();
+    if (u){ entrou(Object.assign({}, u, { semInternet: true })); addEventListener("online", conferirAoVoltar); return; }
+    mostrarLogin();
+    const m = document.getElementById("gaMsg");
+    if (m){ m.hidden = false; m.className = "ga-msg"; m.innerHTML = "📴 <b>Sem internet.</b> Para usar este jogo sem conexão, entre uma vez com internet neste aparelho. Depois ele abre mesmo offline."; }
+    addEventListener("online", () => location.reload(), { once: true });
+    return;
+  }
+  esquecerSessao();
   mostrarLogin();
 }
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", iniciar); else iniciar();

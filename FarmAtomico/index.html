@@ -7,10 +7,12 @@
 <meta name="description" content="Plataforma gamificada e acessível para aprender Modelos Atômicos: Farm de Aura, Laboratório com animações, Arena ao vivo, simulados, revisão e autoavaliação.">
 <meta name="theme-color" content="#03130e">
 <link rel="icon" href="img/logoquimica.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icone-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;0,900;1,900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/farm.css?v=20261220a">
+<link rel="stylesheet" href="css/farm.css?v=20261226a">
 <script type="importmap">{ "imports": { "three": "./lib/three/three.module.min.js" } }</script>
 </head>
 <body>
@@ -57,6 +59,7 @@
   </nav>
 </header>
 
+<p class="off-aviso" id="offAviso" role="status" hidden></p>
 <main id="conteudo" tabindex="-1">
   <div class="carregando"><span class="spin" aria-hidden="true"></span> Carregando o Farm Atômico…</div>
 </main>
@@ -72,7 +75,7 @@
 <script src="../contador.js?v=2" defer></script>
 <script src="../compartilhar.js?v=1" defer></script>
 <script src="../graficos.js?v=2"></script>
-<script src="../auth.js?v=18"></script>
+<script src="../auth.js?v=20"></script>
 <script src="../3d/botao.js?v=1" data-p="farm" defer></script>
 <script src="../projeto-conteudo.js?v=2" data-p="farm"></script>
 <script src="geptec-kit.js?v=20261216q"></script>
@@ -114,6 +117,6 @@ GEPTEC.init({
   detalhe: () => ""
 });
 </script>
-<script type="module" src="js/app.js?v=20261225c"></script>
+<script type="module" src="js/app.js?v=20261226a"></script>
 </body>
 </html>
