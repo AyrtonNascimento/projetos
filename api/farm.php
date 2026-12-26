@@ -819,7 +819,8 @@ case 'relatorio_csv': {
     $tipo = (string)($_GET['tipo'] ?? 'tentativas');
     $alunos = faAlunosDoProfessor($pdo, $u, $turma);
     $fd = $dias ? ' AND t.criado_em >= NOW() - INTERVAL ' . $dias . ' DAY' : '';
-    $cel = fn($v) => '"' . str_replace('"', '""', (string)$v) . '"';
+    // texto escrito pelo estudante (nome, reflexão) não pode virar fórmula no Excel/Calc: = + - @ ganham um apóstrofo na frente
+    $cel = function ($v) { $v = (string)$v; if (!is_numeric($v) && preg_match('/^[=+\-@\t\r]/', $v)) $v = "'" . $v; return '"' . str_replace('"', '""', $v) . '"'; };
     $csv = [];
     $banco = faBanco($pdo, true);
     $nomesEixo = array_column(faBancoJson()['eixos'], 'nome', 'id');
