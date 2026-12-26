@@ -111,3 +111,17 @@ export function linhaSvg(pontos, { alto = 160, rotulo = "Aproveitamento (%)" } =
     ${pontos.map((p, i) => `<circle cx="${m + i * dx}" cy="${y(p.valor)}" r="4"><title>${esc(p.rotulo)}: ${p.valor}%</title></circle>`).join("")}
   </svg>`;
 }
+
+/* fórmula química no canvas: índices (₂) e cargas (²⁻) desenhados à mão, menores e
+   abaixo/acima da linha; os caracteres Unicode saíam na altura das letras em algumas fontes */
+const SUB = "₀₁₂₃₄₅₆₇₈₉", SUP = "⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻";
+export function formulaNoCanvas(c, txt, x, y, px, peso, fonte){
+  const pedacos = [...String(txt)].map(ch => { const i = SUB.indexOf(ch), j = SUP.indexOf(ch);
+    return i >= 0 ? { t: String(i), k: "sub" } : j >= 0 ? { t: j < 10 ? String(j) : j === 10 ? "+" : "−", k: "sup" } : { t: ch, k: "" }; });
+  const fonteDe = p => `${peso} ${p.k ? px * 0.62 : px}px ${fonte}`;
+  c.save(); c.textAlign = "left";
+  const larg = pedacos.map(p => { c.font = fonteDe(p); return c.measureText(p.t).width; }), total = larg.reduce((a, b) => a + b, 0);
+  let cx = x - total / 2;
+  pedacos.forEach((p, i) => { c.font = fonteDe(p); c.fillText(p.t, cx, y + (p.k === "sub" ? px * 0.14 : p.k === "sup" ? -px * 0.42 : 0)); cx += larg[i]; });
+  c.restore();
+}

@@ -4,7 +4,7 @@
    QR Codes que abrem a molécula em RA (#/ra/<id>) e/ou em RV (#/rv/<id>) no celular do estudante.
    Imprimir (4 por folha A4, com linhas de corte) ou baixar: um a um em PNG ou todos num ZIP.
    ========================================================= */
-import { $, $$, esc, toast } from "./util.js";
+import { $, $$, esc, toast, formulaNoCanvas } from "./util.js";
 import { Visor } from "./visor3d.js";
 import { suporta3D } from "./lab.js";
 import { montarZip, baixar } from "../../zip.js?v=1";
@@ -118,7 +118,7 @@ function desenharCartao(m, { foto, logo, dest, base, qrcode }){
 
   // fórmula e nome
   c.fillStyle = COR.tinta; c.textAlign = "center";
-  c.font = `800 12px ${FT}`; c.fillText(m.formula, LARG / 2, y0 + 31);
+  formulaNoCanvas(c, m.formula, LARG / 2, y0 + 31, 12, 800, FT);
   c.font = `700 4px ${FC}`; linhas(c, m.nome, w - 10).slice(0, 2).forEach((l, i) => c.fillText(l, LARG / 2, y0 + 37 + i * 4.6));
 
   // foto do modelo 3D sobre "tela" escura

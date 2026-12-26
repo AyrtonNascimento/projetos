@@ -5,7 +5,7 @@
    acompanhando o cartão quando ele é girado ou inclinado. Funciona no navegador do celular
    (Android e iPhone), sem aplicativo: só precisa de câmera e HTTPS.
    ========================================================= */
-import { $, esc, msgErro, dialogo, toast } from "./util.js";
+import { $, esc, msgErro, dialogo, toast, formulaNoCanvas } from "./util.js";
 import { barraCaptura } from "../../captura.js?v=6";
 
 /* Número do marcador de cada molécula. NÃO reordenar: os cartões já impressos usam estes números.
@@ -58,7 +58,7 @@ export async function desenharCartaoRA(m, { logo, qrcode } = {}){
 
   // fórmula e nome
   c.fillStyle = COR.tinta; c.textAlign = "center";
-  c.font = `800 10px ${FT}`; c.fillText(m.formula, LARG / 2, y0 + 26.5);
+  formulaNoCanvas(c, m.formula, LARG / 2, y0 + 26.5, 10, 800, FT);
   c.font = `700 3.8px ${FC}`; c.fillText(cortar(c, m.nome, w - 10), LARG / 2, y0 + 32);
 
   // marcador: área branca (zona de silêncio) + borda preta + 6×6 bits

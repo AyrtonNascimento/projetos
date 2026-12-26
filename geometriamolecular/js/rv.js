@@ -383,7 +383,10 @@ function iniciarRV(lista, molInicial, modo, aoSair){
   const redim = () => {
     const w = ov.clientWidth || innerWidth, h = ov.clientHeight || innerHeight;
     renderer.setSize(w, h, false);
-    camera.aspect = estereo ? (w / 2) / h : w / h; camera.updateProjectionMatrix();
+    camera.aspect = estereo ? (w / 2) / h : w / h;
+    // sem óculos, com o celular em pé: abre o campo de visão para o menu inteiro caber na largura (≈54° na horizontal)
+    if (!estereo) camera.fov = Math.min(100, Math.max(65, 2 * Math.atan(Math.tan(27 * Math.PI / 180) / camera.aspect) * 180 / Math.PI));
+    camera.updateProjectionMatrix();
   };
   window.addEventListener("resize", redim); redim();
 
