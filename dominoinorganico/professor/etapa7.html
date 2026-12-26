@@ -1,0 +1,236 @@
+<!-- Dominó Inorgânico · Caderno do Professor · Etapa 7. Aberto pela aba "🎓 Professor" do editar.html (professor-aba.js). -->
+<h2>📊 Etapa 7 · XP, conquistas e desempenho</h2>
+<p style="font-weight:700;color:var(--pf-mut)">O Dominó recompensa o estudo com <b>XP</b>, níveis, conquistas e missões, e mostra o progresso em <b>Meu desempenho</b>. Nas partidas online e nas salas, o servidor registra troféus, um ranking opcional e metas da turma. Esta etapa mostra o que conta ponto, como se sobe de nível, como as missões são sorteadas e por que só o que o servidor registra serve para avaliar.</p>
+<nav class="pf-sum" aria-label="Partes desta etapa"></nav>
+
+<h3 id="e7-abertura">1. Para começar</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>🎯 Ao final você vai saber</b><ul>
+    <li>quanto XP vale cada ação e como se sobe de nível;</li>
+    <li>como as missões do dia e da semana são sorteadas;</li>
+    <li>como o ranking da turma é calculado e quem aparece nele;</li>
+    <li>a diferença entre o que o aparelho calcula e o que o servidor registra.</li></ul></div>
+  <div class="pf-box"><b>⏱️ Tempo</b><p>Uns <b>45 minutos</b> para estudar sozinho.</p><p>Na formação, use o roteiro de <b>2 horas</b> do item 8.</p></div>
+  <div class="pf-box"><b>🧰 Você vai precisar</b><ul>
+    <li>só do navegador: os exemplos rodam aqui mesmo;</li>
+    <li><a href="index.html#/desempenho" target="_blank" rel="noopener">Meu desempenho ↗</a> aberto em outra aba;</li>
+    <li>para a oficina: uma turma criada no Dominó, se quiser testar o ranking.</li></ul></div>
+</div>
+
+<h3 id="e7-ideia">2. A ideia central: recompensar o estudo, sem punir o ritmo</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>⭐ XP e níveis</b><p>Encaixe certo vale 10, rodada vencida 30, partida vencida 50, quiz concluído 40, desafio 25 e missão 100. O nível 2 pede 150 XP, e cada nível seguinte pede <b>35% a mais</b>. O professor pode mudar os valores para a turma, de 0 a 200.</p></div>
+  <div class="pf-box"><b>🏅 Conquistas e missões</b><p><b>14 conquistas</b>, como "três encaixes certos seguidos" ou "as 5 questões do capítulo certas". A cada dia e a cada semana, <b>2 missões</b> novas, sem cronômetro: contam o que o estudante fizer a partir daquele dia.</p></div>
+  <div class="pf-box"><b>⏳ O que nunca tira pontos</b><p>Usar os recursos de acessibilidade, pedir dica ou jogar devagar. A <b>rapidez</b> das jogadas não entra em nenhum número, e uma tentativa recusada não tira XP: apenas não soma e recomeça a contagem dos 3 encaixes seguidos.</p></div>
+</div>
+<figure class="pf-fig">
+  <svg viewBox="0 0 760 250" role="img" aria-label="Dois registros. À esquerda, o que o aparelho do estudante calcula e salva na conta: XP e nível, conquistas, missões e o relatório em texto; vale para tudo, inclusive as partidas contra o computador, mas pode ser alterado por quem mexe no navegador. À direita, o que o servidor registra nas partidas online e nas salas ao vivo: troféus, ranking da turma, metas coletivas e certificados; o estudante não consegue alterar. O painel do professor mostra os dois, separados.">
+    <text x="20" y="24" font-size="14" font-weight="900" fill="#14213D">Dois registros, dois níveis de confiança</text>
+    <g font-weight="800" font-size="12" text-anchor="middle">
+      <rect x="20" y="40" width="330" height="150" rx="12" fill="#e8f0fe" stroke="#1d4ed8" stroke-width="2.5"/>
+      <text x="185" y="64" fill="#1d4ed8" font-size="13">📱 No aparelho, salvo na conta</text>
+      <text x="185" y="90" fill="#3d4a55">XP e nível · 14 conquistas</text><text x="185" y="110" fill="#3d4a55">missões do dia e da semana</text><text x="185" y="130" fill="#3d4a55">relatório (copiar ou baixar)</text>
+      <text x="185" y="160" fill="#1d4ed8" font-size="11">conta tudo, até o jogo contra o computador;</text><text x="185" y="176" fill="#1d4ed8" font-size="11">serve para motivar, não para nota</text>
+      <rect x="410" y="40" width="330" height="150" rx="12" fill="#e5f6ea" stroke="#15803d" stroke-width="2.5"/>
+      <text x="575" y="64" fill="#15803d" font-size="13">🖥️ No servidor</text>
+      <text x="575" y="90" fill="#3d4a55">6 troféus · ranking (opcional)</text><text x="575" y="110" fill="#3d4a55">metas coletivas · certificados</text><text x="575" y="130" fill="#3d4a55">cada lance validado pelo servidor</text>
+      <text x="575" y="160" fill="#15803d" font-size="11">só partidas online e salas ao vivo;</text><text x="575" y="176" fill="#15803d" font-size="11">o estudante não consegue alterar</text>
+      <rect x="230" y="204" width="300" height="34" rx="10" fill="#fff7ed" stroke="#c2410c" stroke-width="2.5"/>
+      <g class="sobe"><text x="380" y="226" fill="#c2410c">📊 Painel do professor: os dois, separados</text></g>
+    </g>
+  </svg>
+  <figcaption>Figura 1. O que é calculado no aparelho e o que é registrado no servidor.</figcaption>
+</figure>
+<div class="pf-alerta"><b>XP não é nota.</b> O XP, as conquistas e as missões são calculados no navegador e salvos na conta do estudante. Valem para tudo, até o jogo contra o computador, mas alguém que mexa nas ferramentas do navegador consegue alterá-los. Para avaliar, use o que o <b>servidor</b> registrou nas partidas online e nas salas ao vivo: lá, cada lance é conferido pelo servidor (Etapa 3), e o estudante não muda o resultado.</div>
+
+<h3 id="e7-mao">3. Mão na massa</h3>
+<p>Em cada passo: <b>leia</b> o código, toque em <b>▶ Rodar</b>, <b>mude algo</b> e rode de novo. O código é o de <code>dominoinorganico/js/app.js</code>, <code>gamificacao.js</code> e <code>api/_domino.php</code>, simplificado.</p>
+
+<div class="pf-passo">
+  <h4><span>1</span>Quanto XP rende uma tarde de estudo</h4>
+  <p>O objeto <code>FEZ</code> diz quantas vezes o estudante fez cada coisa. O código multiplica pelos valores de XP, soma e calcula o nível com a mesma regra do jogo.</p>
+  <div class="pf-play"><pre class="pf-cod">document.body.style.cssText = "margin:0;padding:6px 8px;font:600 12px/1.4 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+// --- a página: quanto XP uma tarde de estudo rende, e em que nível o estudante fica ---
+// valores padrão de XP, como em dominoinorganico/js/dados.js (o professor pode mudar na turma)
+const XP = { encaixe: 10, sequencia3: 20, rodada: 30, partida: 50, questao: 10, questoesTodas: 40,
+  identificacao: 5, nomenclatura: 10, justificativa: 15, desafio: 25, quiz: 40, missao: 100 };
+// o que o estudante fez (mude à vontade)
+const FEZ = { encaixe: 14, sequencia3: 3, rodada: 2, partida: 1, quiz: 1, identificacao: 6, nomenclatura: 2, desafio: 2, missao: 1 };
+function nivelXP(xp) {   // como em app.js: o nível 2 pede 150 XP; cada nível seguinte pede 35% a mais
+  let n = 1, falta = 150, resto = xp;
+  while (resto &gt;= falta) { resto -= falta; n++; falta = Math.round(falta * 1.35); }
+  return { n, resto, falta };
+}
+let total = 0, h = "";
+for (const [acao, vezes] of Object.entries(FEZ)) { const v = vezes * XP[acao]; total += v; h += `${acao}: ${vezes} × ${XP[acao]} = ${v}&lt;br&gt;`; }
+const lv = nivelXP(total);
+h += `&lt;b&gt;Total: ${total} XP → nível ${lv.n}&lt;/b&gt; (${lv.resto} de ${lv.falta} para o nível ${lv.n + 1})&lt;br&gt;&lt;br&gt;XP para chegar a cada nível: `;
+let acum = 0, f = 150; const marcos = [];
+for (let n = 2; n &lt;= 8; n++) { acum += f; marcos.push(`${n}: ${acum}`); f = Math.round(f * 1.35); }
+document.body.innerHTML = h + marcos.join(" · ");
+</pre></div>
+  <p><b>👀 O que observar:</b> 14 encaixes, 2 rodadas, 1 partida, 1 quiz, 2 desafios e 1 missão somam <b>550 XP</b>: nível 3. A sequência de níveis cresce cada vez mais: o nível 5 pede 997 XP e o 8 pede 3083. Mude <code>XP.encaixe</code> para 20, como um professor poderia fazer na turma, e veja o nível subir.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Quantos encaixes certos, sozinhos, levam ao nível 2?</li>
+      <li>Por que cada nível pede mais XP que o anterior?</li>
+      <li>Se você quisesse valorizar o estudo teórico, que valor mudaria na turma?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) 15 encaixes (150 XP); com as sequências de 3, bastam menos: 12 encaixes seguidos dão 120 + 80 = 200. (2) Para que os primeiros níveis cheguem logo, motivando quem começa, e os seguintes peçam constância. (3) O do quiz, o do desafio ou o da justificativa, por exemplo.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>2</span>As missões, sorteadas pela data</h4>
+  <p>As duas missões do dia saem de um sorteio que usa a <b>data</b> como semente: todos os aparelhos veem as mesmas no mesmo dia. As da semana são sorteadas no primeiro dia em que o estudante abre o jogo naquela semana, sem repetir as daquele dia.</p>
+  <div class="pf-play"><pre class="pf-cod">document.body.style.cssText = "margin:0;padding:6px 8px;font:600 12px/1.4 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+// --- a página: as missões do dia, sorteadas pela data ---
+const TIPOS = {   // como em dominoinorganico/js/gamificacao.js: o texto e as metas [do dia, da semana]
+  encaixes: [n =&gt; `${n} encaixes certos`, 10, 40], partidas: [n =&gt; `${n} partida${n &gt; 1 ? "s" : ""} até o fim`, 1, 3],
+  rodadas: [n =&gt; `vencer ${n} rodada${n &gt; 1 ? "s" : ""}`, 1, 4], quiz: [n =&gt; `${n} quiz`, 1, 3],
+  desafios: [n =&gt; `${n} desafios`, 2, 6], justificativas: [n =&gt; `${n} justificativas certas`, 2, 5],
+  classificar: [n =&gt; `classificar ${n} compostos`, 5, 15], modulos: [n =&gt; `${n} módulo${n &gt; 1 ? "s" : ""} do Aprender`, 1, 3] };
+const NOMES = Object.keys(TIPOS);
+const hash = s =&gt; { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h &gt;&gt;&gt; 0; };
+function sorteio(chave, evitar = []) {   // duas missões diferentes, sempre as mesmas para a mesma data
+  const l = NOMES.filter(n =&gt; !evitar.includes(n)), h = hash(chave);
+  const a = l[h % l.length], b = l.filter(n =&gt; n !== a)[(h &gt;&gt;&gt; 8) % (l.length - 1)];
+  return [a, b];
+}
+const ymd = d =&gt; `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+const INICIO = new Date(2026, 11, 21);   // uma segunda-feira
+const seg = "s" + ymd(INICIO), txt = (t, i) =&gt; TIPOS[t][0](TIPOS[t][i]);
+let h = "&lt;b&gt;Missões de cada dia&lt;/b&gt; (iguais em todos os aparelhos):&lt;br&gt;";
+for (let i = 0; i &lt; 7; i++) {
+  const d = new Date(INICIO); d.setDate(INICIO.getDate() + i);
+  h += `${d.toLocaleDateString("pt-BR", { weekday: "short", day: "2-digit", month: "2-digit" })}: ${sorteio(ymd(d)).map(t =&gt; txt(t, 1)).join(" + ")}&lt;br&gt;`;
+}
+// as da semana são sorteadas no 1º dia em que o estudante abre o jogo, sem repetir as daquele dia
+h += "&lt;br&gt;&lt;b&gt;Missões da semana&lt;/b&gt;, conforme o dia em que o estudante entrou pela primeira vez:&lt;br&gt;";
+for (const i of [0, 2, 4]) {
+  const d = new Date(INICIO); d.setDate(INICIO.getDate() + i);
+  h += `entrou ${d.toLocaleDateString("pt-BR", { weekday: "short" })}: ${sorteio(seg, sorteio(ymd(d))).map(t =&gt; txt(t, 2)).join(" + ")}&lt;br&gt;`;
+}
+document.body.innerHTML = h;
+</pre></div>
+  <p><b>👀 O que observar:</b> cada dia tem duas missões diferentes entre si. Nas missões da semana, quem entrou na segunda recebeu "5 justificativas + 6 desafios", e quem entrou na sexta recebeu "6 desafios + 3 quiz". Por isso, colegas podem ter missões da semana diferentes. Troque <code>INICIO</code> por outra segunda-feira.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Por que usar a data, e não <code>Math.random()</code>, para sortear?</li>
+      <li>Um estudante faz 10 encaixes às 23h e a missão do dia pede 10. O que acontece à 0h10?</li>
+      <li>Como usar as missões numa semana de aula?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Para que a turma toda tenha a mesma missão no mesmo dia e possa conversar sobre ela. (2) A missão é conferida a cada ação: ela foi concluída às 23h, no 10º encaixe, e o XP já foi dado. À 0h10 começa outro dia, com outras missões. (3) Por exemplo, comentando a missão do dia no início da aula ou pedindo que cada um mostre a sua missão da semana.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>3</span>O ranking da turma, com nomes protegidos</h4>
+  <p>O ranking é <b>opcional</b>: começa desligado, e o professor liga em "Personalizar a turma". Ele usa só o que o servidor registrou: 3 pontos por partida vencida e 1 por rodada vencida; no empate, vence quem tem mais encaixes certos. Cada estudante vê os 10 primeiros e a própria posição. Os dados do exemplo são <b>inventados</b>.</p>
+  <div class="pf-play"><pre class="pf-cod">document.body.style.cssText = "margin:0;padding:6px 8px;font:600 12px/1.4 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+// --- a página: o ranking da turma (dados INVENTADOS, só para o exemplo) ---
+// cada linha: [estudante, partidas vencidas, rodadas vencidas, encaixes certos, autorizou mostrar o nome?]
+const TURMA = [["Ana", 4, 11, 80, true], ["Bruno", 2, 9, 95, false], ["Caio", 5, 12, 60, true], ["Duda", 0, 3, 40, true],
+  ["Enzo", 3, 8, 70, false], ["Fê", 1, 6, 55, true], ["Gabi", 2, 7, 66, true], ["Hugo", 0, 1, 20, false],
+  ["Iara", 4, 9, 88, true], ["João", 1, 2, 30, true], ["Kaio", 3, 10, 52, true], ["Lia", 0, 0, 12, true]];
+const EU = "Lia";
+// como dmRanking() em api/_domino.php: 3 pontos por partida vencida + 1 por rodada; empate: mais encaixes certos
+const l = TURMA.map(([nome, v, r, c, mostra]) =&gt; ({ nome, pontos: 3 * v + r, c, mostra }))
+  .sort((a, b) =&gt; b.pontos - a.pontos || b.c - a.c);
+l.forEach((x, i) =&gt; (x.pos = i + 1));
+const visiveis = l.filter(x =&gt; x.pos &lt;= 10 || x.nome === EU);   // os 10 primeiros e você; nunca a lista dos últimos
+document.body.innerHTML = `&lt;b&gt;O que ${EU} vê:&lt;/b&gt;&lt;br&gt;` + visiveis.map(x =&gt;
+  `${x.pos}º ${x.nome === EU ? x.nome + " (você)" : x.mostra ? x.nome : "Participante"} · ${x.pontos} pontos · ${x.c} encaixes`).join("&lt;br&gt;");
+</pre></div>
+  <p><b>👀 O que observar:</b> a Lia está em 12º e vê a própria linha, mas não vê o 11º, porque o ranking nunca mostra a lista dos últimos. O Bruno e o Enzo não autorizaram o nome e aparecem como "Participante". O Bruno tem mais encaixes certos que todos, mas está em 6º: o ranking premia vitórias. Mude <code>EU</code> para "Hugo".</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Por que o ranking não mostra os últimos colocados?</li>
+      <li>Por que as partidas contra o computador não entram no ranking?</li>
+      <li>Como seria um ranking que premiasse o acerto, e não só as vitórias?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Para não expor quem está com dificuldade; a comparação pública só ajuda quem está perto do topo. (2) Porque são calculadas no aparelho do estudante e poderiam ser alteradas; o ranking só usa lances conferidos pelo servidor. (3) Por exemplo, ordenando pela taxa de acerto, com um número mínimo de lances.</p>
+  </details>
+</div>
+<div class="pf-ideia"><b>💡 Prefira as metas coletivas.</b> Além do ranking, cada turma tem <b>metas coletivas</b>, sempre ligadas: 100 e 500 encaixes certos juntos, 30 partidas e as 4 funções com 80% de acerto. Todos contribuem e ninguém fica para trás. Para muitas turmas, elas motivam mais que o ranking.</div>
+
+<h3 id="e7-plataforma">4. Onde isso está no Dominó</h3>
+<table class="pf-tab"><thead><tr><th>No código</th><th>Papel (comparação)</th><th>O que você viu aqui que está lá</th></tr></thead><tbody>
+  <tr><td><code>XP</code> em <code>dados.js</code> e <code>nivelXP()</code> em <code>app.js</code></td><td>A tabela de recompensas</td><td>Os valores e a regra dos níveis (Passo 1).</td></tr>
+  <tr><td><code>CONQUISTAS</code> em <code>app.js</code></td><td>As 14 medalhas</td><td>Encaixes, rodadas, quiz, desafios, módulos e questões do capítulo.</td></tr>
+  <tr><td><code>gamificacao.js</code></td><td>As missões</td><td>O sorteio pela data e as metas do dia e da semana (Passo 2).</td></tr>
+  <tr><td><code>telaDesempenho()</code></td><td>Meu desempenho</td><td>XP, por função, quiz, desafios, "Para revisar", missões, conquistas e o relatório para copiar ou baixar em .txt.</td></tr>
+  <tr><td><code>dmRanking()</code> e <code>dmColetiva()</code> em <code>api/_domino.php</code></td><td>Ranking e metas da turma</td><td>Calculados no servidor, só com partidas online e salas (Passo 3).</td></tr>
+  <tr><td>Painel do professor</td><td>A visão da turma</td><td>Filtros por estudante e data, acerto por função, evolução, mapa de calor de recusas, o estudo individual (XP, quiz, módulos) e os ajustes de acessibilidade, nunca o diagnóstico; relatórios em PDF, Excel e CSV.</td></tr>
+</tbody></table>
+<p>Para comparar: <a href="index.html#/desempenho" target="_blank" rel="noopener">Meu desempenho ↗</a> · <a href="index.html#/painel" target="_blank" rel="noopener">Painel do professor ↗</a></p>
+
+<h3 id="e7-erros">5. Deu errado? Os tropeços mais comuns</h3>
+<table class="pf-tab"><thead><tr><th>O que aparece</th><th>Causa provável</th><th>Como resolver</th></tr></thead><tbody>
+  <tr><td>"Ganhei 10 partidas e não estou no ranking"</td><td>Eram partidas contra o computador.</td><td>O ranking conta só partidas online e salas ao vivo.</td></tr>
+  <tr><td>"O ranking sumiu"</td><td>O professor não ligou, ou desligou.</td><td>Em "Personalizar a turma", marque "Mostrar o ranking".</td></tr>
+  <tr><td>"Meu colega tem outra missão da semana"</td><td>Ele abriu o jogo pela primeira vez num dia diferente.</td><td>É esperado; as missões do dia são iguais para todos.</td></tr>
+  <tr><td>O XP mudou de valor</td><td>O professor personalizou o XP da turma.</td><td>Meu desempenho avisa quando os valores seguem a turma.</td></tr>
+  <tr><td>O XP de um estudante parece alto demais</td><td>O XP é calculado no aparelho.</td><td>Para avaliar, use os dados do servidor no painel.</td></tr>
+  <tr><td>"Errei e perdi XP"</td><td>Não perdeu: tentativas recusadas não tiram XP.</td><td>Mostre que "recusados" é só uma contagem, para estudar.</td></tr>
+</tbody></table>
+
+<h3 id="e7-teste">6. Teste rápido</h3>
+<div class="pf-quiz"><p class="pf-q">1. Quanto XP é preciso para chegar ao nível 2?</p>
+  <ol class="pf-ops"><li>100.</li><li data-certa>150.</li><li>203.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>150 para o nível 2; depois, 35% a mais a cada nível (203 do 2 para o 3).</p></details></div>
+<div class="pf-quiz"><p class="pf-q">2. O que entra no ranking da turma?</p>
+  <ol class="pf-ops"><li>O XP do estudante.</li><li data-certa>Partidas e rodadas vencidas online e nas salas, registradas no servidor.</li><li>Todas as partidas, inclusive contra o computador.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>3 pontos por partida vencida e 1 por rodada vencida, só com dados do servidor.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">3. Um estudante não autorizou mostrar o nome. Como os colegas o veem no ranking?</p>
+  <ol class="pf-ops"><li>Pelo nome, mesmo assim.</li><li>Ele some do ranking.</li><li data-certa>Como "Participante".</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>Ele continua na posição dele, sem o nome. Ele mesmo sempre vê "(você)".</p></details></div>
+<div class="pf-quiz"><p class="pf-q">4. Por que o XP não deve ser usado como nota?</p>
+  <ol class="pf-ops"><li>Porque é sempre baixo.</li><li data-certa>Porque é calculado no aparelho e pode ser alterado.</li><li>Porque o professor não consegue ver.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>O professor vê o XP no painel, mas só os dados do servidor são à prova de alteração.</p></details></div>
+
+<h3 id="e7-check">7. Eu consigo…</h3>
+<p>Marque o que você já domina. Fica salvo neste aparelho e aparece na barrinha do mapa.</p>
+<ul class="pf-check" data-id="domino-e7">
+  <li>Calcular o XP de uma sessão e o nível que ela dá.</li>
+  <li>Explicar como as missões do dia e da semana são sorteadas.</li>
+  <li>Calcular a posição de um estudante no ranking.</li>
+  <li>Explicar quem aparece no ranking e como os nomes são protegidos.</li>
+  <li>Diferenciar o que o aparelho calcula do que o servidor registra.</li>
+  <li>Personalizar o XP e o ranking de uma turma.</li>
+  <li>Conduzir com uma turma a oficina "Jogo justo" (item 8).</li>
+</ul>
+
+<h3 id="e7-formacao">8. Leve para a sua formação</h3>
+<p><b>Oficina "Jogo justo"</b>, para professores da educação básica e licenciandos. Não exige saber programar.</p>
+<table class="pf-tab"><thead><tr><th>Tempo</th><th>Momento</th><th>O que os cursistas fazem</th></tr></thead><tbody>
+  <tr><td>0–20 min</td><td>Jogar e olhar</td><td>Jogam uma partida e um quiz e abrem Meu desempenho: o que mudou?</td></tr>
+  <tr><td>20–45 min</td><td>Calcular</td><td>Rodam o Passo 1 com a própria sessão e conferem o XP com a tela.</td></tr>
+  <tr><td>45–75 min</td><td>Debater o ranking</td><td>Rodam o Passo 3, mudando quem é "você", e discutem quem ganha e quem perde com um ranking.</td></tr>
+  <tr><td>75–100 min</td><td>Personalizar</td><td>Em grupos, decidem os valores de XP de uma turma, se ligam o ranking e por quê.</td></tr>
+  <tr><td>100–120 min</td><td>Avaliar</td><td>Escolhem que dados do painel usariam numa avaliação e justificam pela diferença entre aparelho e servidor.</td></tr>
+</tbody></table>
+<div class="pf-2">
+  <div class="pf-box"><b>🧭 Mediação</b><ul>
+    <li>Pergunte: "o que este número mede: estudo, acerto ou sorte?"</li>
+    <li>Discuta o efeito do ranking em quem está no fim da lista.</li>
+    <li>Peça um uso das metas coletivas numa aula.</li></ul></div>
+  <div class="pf-box"><b>♿ Inclusão</b><ul>
+    <li>Ninguém perde pontos por usar acessibilidade, pedir dica ou jogar devagar.</li>
+    <li>O professor vê os ajustes de acessibilidade, nunca o diagnóstico.</li>
+    <li>O estudante decide se o nome dele aparece no ranking.</li></ul></div>
+</div>
+<div class="pf-box"><b>📊 Como avaliar</b><p>Recolha a configuração de XP e ranking proposta por cada grupo. Bom critério: a escolha valoriza a aprendizagem química e protege quem tem mais dificuldade?</p></div>
+
+<h3 id="e7-glossario">9. Glossário</h3>
+<dl class="pf-glos">
+  <dt>XP</dt><dd>Pontos de experiência dados por estudar e jogar; independentes dos pontos da partida.</dd>
+  <dt>Nível</dt><dd>A faixa de XP do estudante; o nível 2 pede 150, e cada um seguinte pede 35% a mais.</dd>
+  <dt>Conquista</dt><dd>Uma medalha por um marco, como a primeira partida vencida.</dd>
+  <dt>Missão</dt><dd>Uma tarefa do dia ou da semana que vale 100 XP.</dd>
+  <dt>Troféu</dt><dd>Uma medalha registrada pelo servidor, das partidas online e das salas.</dd>
+  <dt>Ranking</dt><dd>A classificação opcional da turma: 3 pontos por partida vencida e 1 por rodada.</dd>
+  <dt>Meta coletiva</dt><dd>Um objetivo da turma inteira, como 500 encaixes certos juntos.</dd>
+  <dt>Dado do servidor</dt><dd>O que foi registrado e conferido pelo servidor; o estudante não consegue alterar.</dd>
+</dl>
+<p style="color:var(--pf-mut);font-weight:700;margin-top:14px">Próxima etapa: <b>Etapa 8 · 🚀 Publicar e formar</b>, a última, sobre os testes, a publicação e a formação de professores.</p>
