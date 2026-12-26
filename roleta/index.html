@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Roleta</title>
 <meta name="claude:search" content="Jogo de roleta europeia com roda animada e mesa de apostas em feltro verde. O jogador escolhe fichas, aposta em números, cores, par ou ímpar, dúzias e colunas, e gira a roda para ver se ganha. Parecido com a roleta de cassino, com saldo de fichas fictícias e histórico de resultados.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icone-192.png">
+<meta name="theme-color" content="#0a4a2b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Limelight&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -89,6 +92,7 @@ h1{font:400 clamp(32px,5vw,48px)/1.05 Limelight,serif;margin:0;color:var(--gold)
       <button class="b spin" id="spin">Girar</button>
     </div>
   </div>
+  <p data-instalar hidden></p>
   <p class="note">Roleta europeia (um zero). Pagamentos: número 35:1 · dúzia e coluna 2:1 · cor, par/ímpar, metades 1:1. Fichas fictícias, sem dinheiro real. <button class="b" id="reset" style="min-height:32px;font-size:13px;padding:0 10px;margin-left:6px">Recomeçar com 1000</button><span id="gkCredit"></span></p>
 </div>
 
@@ -98,6 +102,7 @@ h1{font:400 clamp(32px,5vw,48px)/1.05 Limelight,serif;margin:0;color:var(--gold)
 <script src="../auth.js?v=20"></script>
 <script src="../3d/botao.js?v=1" data-p="probabilidade" defer></script>
 <script src="geptec-kit.js?v=20261216q"></script>
+<script src="js/offline.js?v=20261226a" defer></script>
 <script>
 {
 const ORDER=[0,32,15,19,4,21,2,25,17,34,6,27,13,36,11,30,8,23,10,5,24,16,33,1,20,14,31,9,22,18,29,7,28,12,35,3,26];
