@@ -1,0 +1,256 @@
+<!-- Dominó Inorgânico · Caderno do Professor · Etapa 1. Aberto pela aba "🎓 Professor" do editar.html (professor-aba.js). -->
+<h2>🎴 Etapa 1 · As 28 peças e a auditoria</h2>
+<p style="font-weight:700;color:var(--pf-mut)">O Dominó Inorgânico nasceu de um jogo de mesa com 28 peças de papel, descrito no Capítulo 04 de Nascimento e Viana (<a href="https://doi.org/10.31692/978-85-85074-05-0.51-59" target="_blank" rel="noopener">DOI ↗</a>). Cada peça tem o <b>nome de uma função inorgânica</b> numa ponta e uma <b>fórmula</b> na outra. A versão digital usa as mesmas 28 peças dos apêndices A, B e C, conferidas uma a uma antes de ir para o site. Esta etapa mostra como as peças viraram dados e o que a conferência encontrou.</p>
+<nav class="pf-sum" aria-label="Partes desta etapa"></nav>
+
+<h3 id="e1-abertura">1. Para começar</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>🎯 Ao final você vai saber</b><ul>
+    <li>como as <b>28 peças</b> estão montadas e por que as duas pontas não combinam;</li>
+    <li>por que o baralho é <b>equilibrado</b>: 7 peças de cada função;</li>
+    <li>quantos <b>encaixes</b> cada peça permite;</li>
+    <li>o que a <b>auditoria científica</b> corrigiu ou anotou, e por quê.</li></ul></div>
+  <div class="pf-box"><b>⏱️ Tempo</b><p>Uns <b>45 minutos</b> para estudar sozinho.</p><p>Na formação, use o roteiro de <b>2 horas</b> do item 8.</p></div>
+  <div class="pf-box"><b>🧰 Você vai precisar</b><ul>
+    <li>só do navegador: os exemplos rodam aqui mesmo;</li>
+    <li>o <a href="index.html#/biblioteca" target="_blank" rel="noopener">Dominó, aba Biblioteca ↗</a>, com a ficha de cada substância;</li>
+    <li>para a oficina: as peças impressas (ou papel-cartão) e uma tabela periódica.</li></ul></div>
+</div>
+
+<h3 id="e1-ideia">2. A ideia central: duas pontas que não combinam</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>🎴 Uma peça, duas perguntas</b><p>A peça 1 traz <b>Ácido</b> numa ponta e <b>KOH</b> na outra. Mas KOH é uma base. As pontas foram embaralhadas de propósito: o estudante precisa classificar cada fórmula para saber onde ela encaixa, e a peça não entrega a resposta.</p></div>
+  <div class="pf-box"><b>⚖️ 7 de cada função</b><p>São 7 pontas com o nome de cada função (Ácido, Base, Sal, Óxido) e 7 fórmulas de cada função. Ninguém fica sem jogada por falta de um tipo, e nenhuma função vale mais que as outras.</p></div>
+  <div class="pf-box"><b>♿ Não depende só da cor</b><p>Cada função tem cor, símbolo e padrão: <b>▲ Ácido</b> (vermelho, listras), <b>● Base</b> (azul, bolinhas), <b>◆ Sal</b> (verde, xadrez) e <b>■ Óxido</b> (laranja, ondas). Quem não distingue cores reconhece a função pelo símbolo ou pelo padrão.</p></div>
+</div>
+<figure class="pf-fig">
+  <svg viewBox="0 0 760 230" role="img" aria-label="Uma corrente de três peças. Peça 25: CO₂ numa ponta e Ácido na outra. Peça 26: HNO₃ e Base. Peça 27: Pb(OH)₄ e Sal. A ponta Ácido da peça 25 toca HNO₃, que é um ácido. A ponta Base da peça 26 toca Pb(OH)₄, que é uma base. Cada função tem cor, símbolo e padrão: Ácido vermelho com triângulo e listras, Base azul com círculo e bolinhas, Sal verde com losango e xadrez, Óxido laranja com quadrado e ondas.">
+    <defs>
+      <pattern id="d1l" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#fde8e8"/><rect width="3" height="8" fill="#f5b5b5"/></pattern>
+      <pattern id="d1b" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#e6efff"/><circle cx="5" cy="5" r="2" fill="#a9c3f5"/></pattern>
+      <pattern id="d1x" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#e5f6ea"/><rect width="6" height="6" fill="#b6e2c3"/><rect x="6" y="6" width="6" height="6" fill="#b6e2c3"/></pattern>
+    </defs>
+    <text x="20" y="24" font-size="14" font-weight="900" fill="#14213D">Uma corrente válida: o nome encosta numa fórmula da mesma função</text>
+    <g font-weight="900" text-anchor="middle">
+      <rect x="20" y="50" width="220" height="80" rx="12" fill="#fff" stroke="#14213D" stroke-width="2.5"/><line x1="130" y1="58" x2="130" y2="122" stroke="#14213D" stroke-width="2"/>
+      <text x="75" y="97" font-size="22" fill="#14213D">CO₂</text>
+      <rect x="134" y="54" width="102" height="72" rx="9" fill="url(#d1l)"/><text x="185" y="88" font-size="15" fill="#c62828">▲ Ácido</text><text x="185" y="108" font-size="10" fill="#3d4a55">peça 25</text>
+      <rect x="262" y="50" width="220" height="80" rx="12" fill="#fff" stroke="#14213D" stroke-width="2.5"/><line x1="372" y1="58" x2="372" y2="122" stroke="#14213D" stroke-width="2"/>
+      <text x="317" y="97" font-size="22" fill="#14213D">HNO₃</text>
+      <rect x="376" y="54" width="102" height="72" rx="9" fill="url(#d1b)"/><text x="427" y="88" font-size="15" fill="#1d4ed8">● Base</text><text x="427" y="108" font-size="10" fill="#3d4a55">peça 26</text>
+      <rect x="504" y="50" width="236" height="80" rx="12" fill="#fff" stroke="#14213D" stroke-width="2.5"/><line x1="622" y1="58" x2="622" y2="122" stroke="#14213D" stroke-width="2"/>
+      <text x="563" y="97" font-size="20" fill="#14213D">Pb(OH)₄</text>
+      <rect x="626" y="54" width="110" height="72" rx="9" fill="url(#d1x)"/><text x="681" y="88" font-size="15" fill="#15803d">◆ Sal</text><text x="681" y="108" font-size="10" fill="#3d4a55">peça 27</text>
+      <g class="sobe" font-size="12">
+        <path d="M236 150 L236 170 L285 170 L285 150" stroke="#c62828" stroke-width="2.5" fill="none"/><text x="260" y="190" fill="#c62828">Ácido ↔ HNO₃ (ácido) ✓</text>
+        <path d="M478 150 L478 170 L527 170 L527 150" stroke="#1d4ed8" stroke-width="2.5" fill="none"/><text x="502" y="190" fill="#1d4ed8">Base ↔ Pb(OH)₄ (base) ✓</text>
+      </g>
+      <text x="380" y="218" font-size="11" fill="#3d4a55" font-weight="700">A ponta CO₂ (óxido) ainda está livre: só encaixa uma peça com ■ Óxido escrito.</text>
+    </g>
+  </svg>
+  <figcaption>Figura 1. A sequência de exemplo do projeto. A função escrita numa peça não diz nada sobre a fórmula da mesma peça.</figcaption>
+</figure>
+<div class="pf-alerta"><b>A peça não se classifica sozinha.</b> Na peça 25, "Ácido" não é a função do CO₂. É só a ponta que pede um ácido. O CO₂ é um óxido e espera uma peça com "Óxido" escrito. Esse é o ponto que mais confunde no começo: vale mostrar a Figura 1 antes da primeira partida.</div>
+
+<h3 id="e1-mao">3. Mão na massa</h3>
+<p>Em cada passo: <b>leia</b> o código, toque em <b>▶ Rodar</b>, <b>mude algo</b> e rode de novo. O código é o de <code>dominoinorganico/js/dados.js</code>, simplificado.</p>
+
+<div class="pf-passo">
+  <h4><span>1</span>As 28 peças viram uma lista</h4>
+  <p>Cada peça é guardada como três dados: o número, o nome na ponta e a fórmula na outra ponta. A classificação de cada fórmula fica numa tabela à parte (<code>COMPOSTOS</code>), escrita e conferida uma vez. O programa conta as pontas de cada função.</p>
+  <div class="pf-play"><pre class="pf-cod">document.body.style.cssText = "margin:0;padding:6px 8px;font:600 12px/1.4 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+// --- a página: as 28 peças e o equilíbrio do baralho ---
+// === como em dominoinorganico/js/dados.js (PECAS, COMPOSTOS e FUNCOES) ===
+const PECAS = [   // [id, nome na ponta, fórmula na outra ponta]
+  [1,"acido","KOH"],[2,"base","FeI3"],[3,"sal","FeO"],[4,"oxido","HF"],[5,"acido","NaCl"],[6,"base","MgO"],[7,"sal","HCl"],
+  [8,"oxido","NaOH"],[9,"acido","CaO"],[10,"base","HI"],[11,"sal","Ba(OH)2"],[12,"oxido","KCl"],[13,"acido","HCN"],[14,"base","Be(OH)2"],
+  [15,"sal","CaCO3"],[16,"oxido","SO3"],[17,"acido","Al(OH)3"],[18,"base","Na2CO3"],[19,"sal","ZnO"],[20,"oxido","H2SO4"],[21,"acido","NaNO3"],
+  [22,"base","Na2O"],[23,"sal","H3PO4"],[24,"oxido","NH4OH"],[25,"acido","CO2"],[26,"base","HNO3"],[27,"sal","Pb(OH)4"],[28,"oxido","MgSO4"]];
+const FUNCAO = {   // a classificação de cada fórmula (como em COMPOSTOS)
+  KOH:"base", FeI3:"sal", FeO:"oxido", HF:"acido", NaCl:"sal", MgO:"oxido", HCl:"acido", NaOH:"base", CaO:"oxido", HI:"acido",
+  "Ba(OH)2":"base", KCl:"sal", HCN:"acido", "Be(OH)2":"base", CaCO3:"sal", SO3:"oxido", "Al(OH)3":"base", Na2CO3:"sal", ZnO:"oxido",
+  H2SO4:"acido", NaNO3:"sal", Na2O:"oxido", H3PO4:"acido", NH4OH:"base", CO2:"oxido", HNO3:"acido", "Pb(OH)4":"base", MgSO4:"sal" };
+const NOME = { acido:"▲ Ácido", base:"● Base", sal:"◆ Sal", oxido:"■ Óxido" };
+const sub = f =&gt; f.replace(/\d/g, d =&gt; "₀₁₂₃₄₅₆₇₈₉"[d]);
+const nomes = {}, formulas = {};
+for (const [id, rotulo, formula] of PECAS) {
+  nomes[rotulo] = (nomes[rotulo] || 0) + 1;
+  formulas[FUNCAO[formula]] = (formulas[FUNCAO[formula]] || 0) + 1;
+}
+let h = "&lt;b&gt;Quantas pontas de cada função?&lt;/b&gt;&lt;br&gt;";
+for (const f of ["acido", "base", "sal", "oxido"])
+  h += `${NOME[f]}: ${nomes[f]} pontas com o nome · ${formulas[f]} fórmulas dessa função&lt;br&gt;`;
+const espelho = PECAS.filter(([, r, fo]) =&gt; FUNCAO[fo] === r).map(([id, r, fo]) =&gt; `${id} (${NOME[r]} | ${sub(fo)})`);
+h += `&lt;br&gt;🔁 Peças com a mesma função nas duas pontas: ${espelho.join(", ")}`;
+document.body.innerHTML = h;
+</pre></div>
+  <p><b>👀 O que observar:</b> cada função aparece <b>7 vezes</b> com o nome e <b>7 vezes</b> como fórmula. Quatro peças (13 a 16) têm a mesma função nas duas pontas, como <b>▲ Ácido | HCN</b>. Isso não é um erro. Elas só encaixam em outras peças, nunca nelas mesmas.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Troque a classificação do <code>NH4OH</code> para <code>"oxido"</code>. O que muda na contagem?</li>
+      <li>Por que a fórmula de cada peça não fica junto do nome na lista <code>PECAS</code>?</li>
+      <li>Quantas peças têm a ponta "Sal"? E quantos sais há entre as fórmulas?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) As bases caem para 6 e os óxidos sobem para 8: o baralho fica desequilibrado, e o teste automático do jogo acusa. (2) Porque a mesma fórmula aparece em telas diferentes (Biblioteca, Quiz, Laboratório); com a classificação num só lugar, uma correção vale para todas. (3) São 7 e 7.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>2</span>Com quem cada peça encaixa?</h4>
+  <p>A ponta com o <b>nome</b> recebe uma fórmula daquela função; a ponta com a <b>fórmula</b> recebe o nome da função dela. O exemplo lista os encaixes possíveis de uma peça. Troque o número em <code>PECA</code>.</p>
+  <div class="pf-play"><pre class="pf-cod">document.body.style.cssText = "margin:0;padding:6px 8px;font:600 12px/1.4 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+// --- a página: com quantas peças cada peça pode encaixar? ---
+const PECAS = [   // [id, nome na ponta, fórmula na outra ponta]
+  [1,"acido","KOH"],[2,"base","FeI3"],[3,"sal","FeO"],[4,"oxido","HF"],[5,"acido","NaCl"],[6,"base","MgO"],[7,"sal","HCl"],
+  [8,"oxido","NaOH"],[9,"acido","CaO"],[10,"base","HI"],[11,"sal","Ba(OH)2"],[12,"oxido","KCl"],[13,"acido","HCN"],[14,"base","Be(OH)2"],
+  [15,"sal","CaCO3"],[16,"oxido","SO3"],[17,"acido","Al(OH)3"],[18,"base","Na2CO3"],[19,"sal","ZnO"],[20,"oxido","H2SO4"],[21,"acido","NaNO3"],
+  [22,"base","Na2O"],[23,"sal","H3PO4"],[24,"oxido","NH4OH"],[25,"acido","CO2"],[26,"base","HNO3"],[27,"sal","Pb(OH)4"],[28,"oxido","MgSO4"]];
+const FUNCAO = {   // a classificação de cada fórmula (como em COMPOSTOS)
+  KOH:"base", FeI3:"sal", FeO:"oxido", HF:"acido", NaCl:"sal", MgO:"oxido", HCl:"acido", NaOH:"base", CaO:"oxido", HI:"acido",
+  "Ba(OH)2":"base", KCl:"sal", HCN:"acido", "Be(OH)2":"base", CaCO3:"sal", SO3:"oxido", "Al(OH)3":"base", Na2CO3:"sal", ZnO:"oxido",
+  H2SO4:"acido", NaNO3:"sal", Na2O:"oxido", H3PO4:"acido", NH4OH:"base", CO2:"oxido", HNO3:"acido", "Pb(OH)4":"base", MgSO4:"sal" };
+const NOME = { acido:"▲ Ácido", base:"● Base", sal:"◆ Sal", oxido:"■ Óxido" };
+const sub = f =&gt; f.replace(/\d/g, d =&gt; "₀₁₂₃₄₅₆₇₈₉"[d]);
+const PECA = 18;   // troque o número da peça (1 a 28)
+const [id, rotulo, formula] = PECAS.find(p =&gt; p[0] === PECA);
+// a ponta com o NOME recebe uma fórmula dessa função; a ponta com a FÓRMULA recebe o nome da função dela
+const pelaPontaNome = PECAS.filter(p =&gt; p[0] !== id &amp;&amp; FUNCAO[p[2]] === rotulo).map(p =&gt; `${p[0]} (${sub(p[2])})`);
+const pelaPontaFormula = PECAS.filter(p =&gt; p[0] !== id &amp;&amp; p[1] === FUNCAO[formula]).map(p =&gt; `${p[0]} (${NOME[p[1]]})`);
+document.body.innerHTML = `&lt;b&gt;Peça ${id}: ${NOME[rotulo]} | ${sub(formula)}&lt;/b&gt; (${sub(formula)} é ${NOME[FUNCAO[formula]]})&lt;br&gt;`
+  + `Na ponta ${NOME[rotulo]} encaixa a fórmula de: ${pelaPontaNome.join(", ")}&lt;br&gt;`
+  + `Na ponta ${sub(formula)} encaixa o nome de: ${pelaPontaFormula.join(", ")}&lt;br&gt;`
+  + `&lt;br&gt;Ao todo, ${pelaPontaNome.length + pelaPontaFormula.length} encaixes possíveis.`;
+</pre></div>
+  <p><b>👀 O que observar:</b> a peça 18 (<b>● Base | Na₂CO₃</b>) tem 7 bases para a ponta "Base" e 7 pontas "Sal" para o Na₂CO₃: <b>14 encaixes</b>. As peças 13 a 16 têm só <b>12</b>, porque não encaixam nelas mesmas. Esse número é o que o motor do jogo consulta em cada jogada (tema da Etapa 2).</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Rode com a peça 13. Por que ela tem menos encaixes?</li>
+      <li>Rode com a peça 25. Quais peças podem encostar no CO₂?</li>
+      <li>Se o Pb(OH)₄ fosse classificado como sal, quem perderia encaixes?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Porque HCN é ácido e ela mesma tem "Ácido" escrito: o par com ela mesma não conta. (2) As peças com "Óxido" escrito: 4, 8, 12, 16, 20, 24 e 28. (3) A ponta "Base" de todas as peças com "Base" escrito: o jogo inteiro muda, por isso cada classificação é conferida antes de publicar.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>3</span>A auditoria: a soma das cargas</h4>
+  <p>Antes de publicar, cada fórmula foi conferida. Uma das provas mais simples: num composto iônico neutro, a soma das cargas dos íons é <b>zero</b>. O exemplo faz essa conta para a peça 18 do original e para outras fórmulas do jogo.</p>
+  <div class="pf-play"><pre class="pf-cod">document.body.style.cssText = "margin:0;padding:6px 8px;font:600 12px/1.4 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+// --- a página: a auditoria das cargas (a soma tem de dar zero) ---
+const CARGA = { Na: +1, K: +1, Mg: +2, Ca: +2, Ba: +2, Fe: +3, Al: +3, Pb: +4,
+                OH: -1, Cl: -1, I: -1, NO3: -1, CO3: -2, SO4: -2 };
+const TESTES = [   // [fórmula escrita, cátion, quantos, ânion, quantos]
+  ["NaCO3 (original)", "Na", 1, "CO3", 1], ["Na2CO3 (proposta)", "Na", 2, "CO3", 1],
+  ["FeI3", "Fe", 1, "I", 3], ["MgSO4", "Mg", 1, "SO4", 1], ["Pb(OH)4", "Pb", 1, "OH", 4],
+  ["Ba(OH)2", "Ba", 1, "OH", 2], ["NaNO3", "Na", 1, "NO3", 1], ["Al(OH)3", "Al", 1, "OH", 3] ];
+document.body.innerHTML = TESTES.map(([f, c, nc, a, na]) =&gt; {
+  const soma = CARGA[c] * nc + CARGA[a] * na;
+  return `${soma === 0 ? "✅" : "❌"} &lt;b&gt;${f}&lt;/b&gt;: ${nc} × (${CARGA[c] &gt; 0 ? "+" : ""}${CARGA[c]}) + ${na} × (${CARGA[a]}) = ${soma}`;
+}).join("&lt;br&gt;") + "&lt;br&gt;🔎 Só o que soma zero é um composto neutro.";
+</pre></div>
+  <p><b>👀 O que observar:</b> <b>NaCO₃</b>, como está no material impresso, soma <b>−1</b>: falta um sódio. <b>Na₂CO₃</b> soma zero. Por isso o jogo usa Na₂CO₃ como <b>proposta de correção</b>, que ainda aguarda a aprovação dos autores. As outras fórmulas fecham em zero.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Acrescente o CaCO₃ à lista. Quais cargas você precisa somar?</li>
+      <li>O FeI₃ soma zero. Por que, mesmo assim, ele ganhou uma nota na auditoria?</li>
+      <li>A soma das cargas serve para conferir HCl ou CO₂?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Ca²⁺ e CO₃²⁻: 1 × (+2) + 1 × (−2) = 0. (2) A fórmula é neutra, mas o composto é pouco estável: o Fe³⁺ oxida o I⁻, e a forma estável é o FeI₂. A classificação como sal está correta, por isso a peça foi mantida. (3) Não do mesmo jeito: são compostos moleculares, conferidos pela valência dos elementos e pela nomenclatura.</p>
+  </details>
+</div>
+<div class="pf-ideia"><b>💡 Correção é diferente de nota.</b> A auditoria separa três tipos de registro: <b>correção</b> (a fórmula muda, como Na₂CO₃ e SO₃), <b>nota científica</b> (a peça fica como está e o jogo explica a particularidade, como no NH₄OH) e <b>adaptação de regra</b> (o que o capítulo não detalha, como as peças que sobram com 2 ou 3 jogadores). Os 10 registros aparecem para todos em <b>ℹ️ Sobre</b>.</div>
+
+<h3 id="e1-auditoria">4. O que a auditoria registrou</h3>
+<table class="pf-tab"><thead><tr><th>Peça</th><th>Tipo</th><th>O registro</th></tr></thead><tbody>
+  <tr><td>18</td><td>Correção (proposta)</td><td>NaCO₃ → <b>Na₂CO₃</b>. O carbonato tem carga 2− e o sódio 1+: são dois sódios. Aguarda a aprovação dos autores.</td></tr>
+  <tr><td>16</td><td>Correção de grafia</td><td>So₃ → <b>SO₃</b>: o símbolo do enxofre é S, maiúsculo.</td></tr>
+  <tr><td>2</td><td>Nota científica</td><td>FeI₃ é pouco estável (o Fe³⁺ oxida o I⁻). A classificação como sal está correta; mantido.</td></tr>
+  <tr><td>27</td><td>Nota científica</td><td>Pb(OH)₄ é pouco estável (na prática, PbO₂ hidratado). Vale como base de Arrhenius; mantido.</td></tr>
+  <tr><td>24</td><td>Nota científica</td><td>NH₄OH representa a solução aquosa de amônia; não é isolado. Vale como base fraca, como no Ensino Médio.</td></tr>
+  <tr><td>14 e 17</td><td>Nota científica</td><td>Be(OH)₂ e Al(OH)₃ são anfóteros; no jogo valem como bases de Arrhenius.</td></tr>
+  <tr><td>19</td><td>Nota científica</td><td>ZnO é um óxido anfótero; no jogo vale como óxido.</td></tr>
+  <tr><td>—</td><td>Adaptação de regra</td><td>Com 2 ou 3 jogadores, as peças que sobram também ficam no dorme, ocultas até o fim da rodada.</td></tr>
+  <tr><td>—</td><td>Adaptação de regra</td><td>Fechamento forçado: quem fecha o jogo tendo outra jogada que o manteria aberto.</td></tr>
+  <tr><td>—</td><td>Adaptação de regra</td><td>Empates no fechamento natural seguem a opção escolhida antes da partida.</td></tr>
+</tbody></table>
+
+<h3 id="e1-plataforma">5. Onde isso está no Dominó</h3>
+<table class="pf-tab"><thead><tr><th>No código</th><th>Papel (comparação)</th><th>O que você viu aqui que está lá</th></tr></thead><tbody>
+  <tr><td><code>PECAS</code></td><td>A caixa com as 28 peças</td><td>Número, nome na ponta e fórmula de cada peça (Passo 1).</td></tr>
+  <tr><td><code>COMPOSTOS</code></td><td>A ficha de cada substância</td><td>Nome, função, tipo, por que é dessa função, cotidiano, segurança e notas (Passos 1 e 3).</td></tr>
+  <tr><td><code>FUNCOES</code></td><td>A legenda das cores</td><td>Cor, símbolo, padrão e íon característico de cada função (item 2).</td></tr>
+  <tr><td><code>AUDITORIA</code></td><td>O caderno de correções</td><td>Os 10 registros do item 4, mostrados em ℹ️ Sobre.</td></tr>
+  <tr><td><code>testes/testar.mjs</code></td><td>O revisor</td><td>Confere as 28 peças, o equilíbrio de 7 por função e cada classificação a cada mudança.</td></tr>
+</tbody></table>
+<p>Para comparar: <a href="index.html" target="_blank" rel="noopener">Dominó Inorgânico ↗</a> · <a href="index.html#/biblioteca" target="_blank" rel="noopener">Biblioteca de compostos ↗</a></p>
+
+<h3 id="e1-erros">6. Deu errado? Os tropeços mais comuns</h3>
+<table class="pf-tab"><thead><tr><th>O que aparece</th><th>Causa provável</th><th>Como resolver</th></tr></thead><tbody>
+  <tr><td>"A peça diz Ácido, mas KOH é base!"</td><td>A turma lê a peça como um par certo.</td><td>Mostre a Figura 1: as pontas são independentes de propósito.</td></tr>
+  <tr><td>A turma estranha Na₂CO₃ na peça 18</td><td>As peças impressas trazem NaCO₃.</td><td>Faça a conta do Passo 3 com a turma; é uma boa aula de cargas.</td></tr>
+  <tr><td>"Pb(OH)₄ e FeI₃ existem?"</td><td>São compostos pouco estáveis.</td><td>Abra a ficha na Biblioteca: a nota explica a forma estável.</td></tr>
+  <tr><td>"NH₄OH não é base, é amônia na água"</td><td>Pergunta correta de quem já viu mais química.</td><td>Confirme e explique a convenção do Ensino Médio (registro da peça 24).</td></tr>
+  <tr><td>Al(OH)₃ classificado como ácido por um estudante</td><td>Ele ouviu falar em anfóteros.</td><td>No jogo vale Arrhenius: hidróxido metálico é base. Use para discutir os limites do modelo.</td></tr>
+  <tr><td>Peças impressas com fórmulas diferentes das do site</td><td>Material antigo, sem as correções.</td><td>Use a tabela do item 4 como errata da turma.</td></tr>
+</tbody></table>
+
+<h3 id="e1-teste">7. Teste rápido</h3>
+<div class="pf-quiz"><p class="pf-q">1. A peça 1 traz Ácido numa ponta e KOH na outra. O que isso quer dizer?</p>
+  <ol class="pf-ops"><li>Que KOH é um ácido.</li><li data-certa>Nada sobre o KOH: a ponta Ácido pede um ácido, e o KOH (base) espera uma ponta Base.</li><li>Que a peça está errada.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>As duas pontas são independentes; é isso que obriga a classificar cada fórmula.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">2. Quantas fórmulas de cada função há nas 28 peças?</p>
+  <ol class="pf-ops"><li>Depende da função.</li><li data-certa>7 de cada.</li><li>4 de cada.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>São 7 nomes e 7 fórmulas de cada função: o baralho é equilibrado.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">3. Por que NaCO₃ foi trocado por Na₂CO₃?</p>
+  <ol class="pf-ops"><li>Para ficar mais fácil.</li><li>Porque o carbonato tem carga 1−.</li><li data-certa>Porque o carbonato tem carga 2− e cada sódio 1+: só Na₂CO₃ soma zero.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>1 × (+1) + (−2) = −1; com dois sódios, 2 × (+1) + (−2) = 0. É uma proposta que aguarda a aprovação dos autores.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">4. A peça 13 (Ácido | HCN) encaixa em quantas peças?</p>
+  <ol class="pf-ops"><li>14.</li><li data-certa>12: ela não encaixa nela mesma.</li><li>7.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>Seriam 7 + 7, mas o par com ela mesma conta nas duas pontas e sai das duas listas.</p></details></div>
+
+<h3 id="e1-check">8. Eu consigo…</h3>
+<p>Marque o que você já domina. Fica salvo neste aparelho e aparece na barrinha do mapa.</p>
+<ul class="pf-check" data-id="domino-e1">
+  <li>Explicar por que as duas pontas de uma peça não combinam.</li>
+  <li>Dizer quantas peças de cada função há, nos nomes e nas fórmulas.</li>
+  <li>Reconhecer cada função pela cor, pelo símbolo e pelo padrão.</li>
+  <li>Contar os encaixes possíveis de uma peça.</li>
+  <li>Conferir uma fórmula iônica pela soma das cargas.</li>
+  <li>Diferenciar correção, nota científica e adaptação de regra.</li>
+  <li>Conduzir com uma turma a oficina "Auditores do dominó" (item 9).</li>
+</ul>
+
+<h3 id="e1-formacao">9. Leve para a sua formação</h3>
+<p><b>Oficina "Auditores do dominó"</b>, para professores da educação básica e licenciandos. Não exige saber programar.</p>
+<table class="pf-tab"><thead><tr><th>Tempo</th><th>Momento</th><th>O que os cursistas fazem</th></tr></thead><tbody>
+  <tr><td>0–20 min</td><td>Conhecer</td><td>Recebem as 28 peças impressas e separam as fórmulas por função, em grupos.</td></tr>
+  <tr><td>20–50 min</td><td>Auditar</td><td>Conferem as fórmulas iônicas pela soma das cargas e acham o erro da peça 18.</td></tr>
+  <tr><td>50–70 min</td><td>Pesquisar</td><td>Cada grupo investiga uma nota científica (FeI₃, Pb(OH)₄, NH₄OH, anfóteros) na Biblioteca.</td></tr>
+  <tr><td>70–100 min</td><td>Jogar</td><td>Jogam uma partida no digital e anotam cada encaixe recusado e a explicação que o jogo deu.</td></tr>
+  <tr><td>100–120 min</td><td>Propor</td><td>Cada grupo propõe trocar uma fórmula por outra do cotidiano, mantendo 7 por função.</td></tr>
+</tbody></table>
+<div class="pf-2">
+  <div class="pf-box"><b>🧭 Mediação</b><ul>
+    <li>Antes da partida, peça que leiam em voz alta uma peça e digam o que cada ponta pede.</li>
+    <li>Quando um grupo achar um "erro" na peça, pergunte: é erro, nota ou convenção?</li>
+    <li>Na troca de fórmulas, cobre que o baralho continue com 7 de cada função.</li></ul></div>
+  <div class="pf-box"><b>♿ Inclusão</b><ul>
+    <li>Cada função tem símbolo e padrão, além da cor: ninguém depende só da cor.</li>
+    <li>O jogo lê a mesa em voz alta e não tem cronômetro.</li>
+    <li>Peças impressas ampliadas ajudam quem tem baixa visão; o botão ♿ ajusta a tela.</li></ul></div>
+</div>
+<div class="pf-box"><b>📊 Como avaliar</b><p>Peça a cada grupo o registro de uma fórmula conferida (a conta das cargas ou a nota científica) e a proposta de troca com a justificativa. Bom critério: o grupo justifica a classificação pela composição (H⁺, OH⁻, cátion e ânion, oxigênio ligado a outro elemento), e não pela memória?</p></div>
+
+<h3 id="e1-glossario">10. Glossário</h3>
+<dl class="pf-glos">
+  <dt>Ponta</dt><dd>Cada metade de uma peça: uma traz o nome de uma função, a outra uma fórmula.</dd>
+  <dt>Encaixe</dt><dd>Duas pontas que se tocam: o nome de uma função e uma fórmula dessa função.</dd>
+  <dt>Função inorgânica</dt><dd>Grupo de substâncias com comportamento parecido: ácidos, bases, sais e óxidos.</dd>
+  <dt>Arrhenius</dt><dd>O modelo usado no jogo: ácido libera H⁺ em água, base libera OH⁻.</dd>
+  <dt>Anfótero</dt><dd>Substância que reage como ácido ou como base, conforme o meio, como Al(OH)₃ e ZnO.</dd>
+  <dt>Auditoria científica</dt><dd>A conferência de cada fórmula, nome e classificação antes de publicar.</dd>
+  <dt>Correção</dt><dd>Registro em que a fórmula muda em relação ao material impresso.</dd>
+  <dt>Nota científica</dt><dd>Registro em que a peça fica como está e o jogo explica a particularidade.</dd>
+  <dt>Dorme</dt><dd>As peças que sobram depois de distribuir as mãos; ficam ocultas até o fim da rodada (Etapa 3).</dd>
+</dl>
+<p style="color:var(--pf-mut);font-weight:700;margin-top:14px">Próxima etapa: <b>Etapa 2 · 🧩 O encaixe: função com fórmula</b>, sobre como o motor confere cada jogada, as pontas livres e a explicação que aparece quando o encaixe é recusado.</p>

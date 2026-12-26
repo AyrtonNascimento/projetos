@@ -15,13 +15,13 @@
 <script src="../professor-aba.js?v=4"></script>
 <script>
 /* Dominó Inorgânico · painel de edição (só administrador): a aba 🎓 Professor e a página de contato própria do projeto.
-   Aba "🎓 Professor": o caderno de como o Dominó foi construído, uma etapa por vez (professor/etapaN.html, ainda por escrever). */
+   Aba "🎓 Professor": o caderno de como o Dominó foi construído, uma etapa por vez (professor/etapaN.html; a Etapa 1 no ar). */
 const abaProfessor = window.ProfessorAba.criar({
   projeto: "domino", nome: "Dominó Inorgânico", linhas: [1, 4],
   apresentacao: `<p>O Dominó Inorgânico ensina <b>funções inorgânicas</b> (ácidos, bases, sais e óxidos) com as 28 peças do Capítulo 04: cada peça traz o nome de uma função numa ponta e uma fórmula na outra, e só encaixa quem classifica a fórmula certo.</p>
-  <p>Este caderno vai mostrar, etapa por etapa, <b>como cada parte foi feita</b>, com exemplos para rodar, testes rápidos e um roteiro para a formação de professores. As etapas serão escritas uma de cada vez.</p>`,
+  <p>Este caderno vai mostrar, etapa por etapa, <b>como cada parte foi feita</b>, com exemplos para rodar, testes rápidos e um roteiro para a formação de professores. A Etapa 1 já está no ar; as outras serão escritas uma de cada vez.</p>`,
   etapas: [
-    { n: 1, emoji: "🎴", titulo: "As 28 peças e a auditoria", resumo: "Os apêndices do capítulo, o equilíbrio do baralho e as correções." },
+    { n: 1, emoji: "🎴", titulo: "As 28 peças e a auditoria", resumo: "Os apêndices do capítulo, o equilíbrio do baralho e as correções.", arquivo: "professor/etapa1.html?v=1" },
     { n: 2, emoji: "🧩", titulo: "O encaixe: função com fórmula", resumo: "Como o jogo decide se uma peça encaixa e explica o erro." },
     { n: 3, emoji: "🔄", titulo: "A rodada: mãos, dorme, passe e batida", resumo: "Distribuir, jogar, passar e bater." },
     { n: 4, emoji: "🔒", titulo: "Fechamento e pontos químicos", resumo: "Fechamento natural e forçado, soma dos Z e empate." },
