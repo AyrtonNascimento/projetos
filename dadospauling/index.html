@@ -2250,9 +2250,15 @@
         <div class="text-xs text-slate-700 bg-white p-3 rounded-xl border border-slate-200 space-y-1.5">
           <div><strong class="text-slate-900">Distribuição Eletrônica (Pauling):</strong><br/><span class="font-mono text-xs text-blue-900 font-semibold">${escapeHtml(cfg.text)}</span></div>
           <div><strong class="text-slate-900">Distribuição por Camadas:</strong> ${escapeHtml(shellsSummary)}</div>
+          ${EXCECOES_REAIS[el.z] ? `<div class="text-amber-900"><strong>Exceção à regra:</strong> no átomo real, um elétron do subnível s passa para o d: ${escapeHtml(EXCECOES_REAIS[el.z])}. O jogo usa a regra do Diagrama de Pauling.</div>` : ''}
         </div>
       `;
     }
+
+    // Exceções mais citadas no Ensino Médio (o jogo segue a regra do diagrama; o cartão avisa)
+    const EXCECOES_REAIS = {
+      24: '[Ar] 4s¹ 3d⁵', 29: '[Ar] 4s¹ 3d¹⁰', 42: '[Kr] 5s¹ 4d⁵', 47: '[Kr] 5s¹ 4d¹⁰', 79: '[Xe] 6s¹ 4f¹⁴ 5d¹⁰'
+    };
 
     function filterPeriodicElements() {
       const q = (document.getElementById('elementSearchInput')?.value || '').trim().toLowerCase();
