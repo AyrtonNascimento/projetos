@@ -4,9 +4,10 @@
    esta tela só mostra o que o servidor manda e envia a escolha do estudante.
    Tempo real: consulta a cada 1,5 s; o servidor só manda dados quando a versão muda.
    ========================================================= */
-import { FUNCOES, ORDEM_FUNCOES, COMPOSTOS, XP } from "./dados.js?v=20261226e";
-import * as M from "./motor.js?v=20261226e";
-import { gerarBanco, TEMAS, NIVEIS } from "./quiz.js?v=20261226e";
+import { FUNCOES, ORDEM_FUNCOES, COMPOSTOS, XP } from "./dados.js?v=20261226f";
+import * as M from "./motor.js?v=20261226f";
+import * as MESA from "./mesa3d.js?v=20261226f";
+import { gerarBanco, TEMAS, NIVEIS } from "./quiz.js?v=20261226f";
 
 let C;
 export function iniciar(ctx) { C = ctx; }
@@ -194,6 +195,7 @@ function desenharMesaOnline() {
   main.innerHTML = `${banner}
   <div class="linha" style="justify-content:space-between"><h1 style="margin:0">Rodada ${st.rodadas ? st.rodadas.length + 1 : 1} · mesa ${esc(cod)}</h1>${placar}</div>
   ${adv}
+  ${MESA.barraMesaHTML()}
   <section class="mesa" aria-label="Mesa">
     ${st.mesa.length ? `<div class="pontas">${pontaBt("esq", pe)}${pontaBt("dir", pd)}</div>` : ""}
     <div class="corrente">${st.mesa.length ? st.mesa.map(m => C.pecaHTML(M.PECA[m.id], { lados: m.lados, classe: "fixa", attrs: "tabindex='-1'" })).join("") : `<p class="mesa-vazia">${minhaVez ? "Você sai: toque numa peça e depois em “Colocar na mesa”." : `Mesa vazia: ${esc(nome(vez))} começa.`}</p>`}</div>
@@ -209,6 +211,7 @@ function desenharMesaOnline() {
     ${st.cfg.consulta !== "bloqueada" ? `<button type="button" class="bt" id="onConsulta">🔎 Consultar Z</button>` : ""}
     <button type="button" class="bt" id="onSair">🚪 Sair da partida</button>${voltar}</div>` : `<p class="aviso">👁 Você está acompanhando esta mesa (as mãos de todos aparecem só para o professor).</p><p class="linha">${voltar}</p>`}
   <p id="onStatus" class="msg"></p>`;
+  MESA.ligarMesa(main, { mesa: st.mesa, redesenhar: desenharMesaOnline });
   main.querySelectorAll(".mao [data-id]").forEach(b => b.addEventListener("click", () => { T.sel = T.sel === +b.dataset.id ? null : +b.dataset.id; T.retorno = null; desenharMesaOnline(); const nb = main.querySelector(`.mao [data-id="${b.dataset.id}"]`); nb && nb.focus(); }));
   main.querySelectorAll("[data-lado]").forEach(b => b.addEventListener("click", () => jogarOnline(b.dataset.lado)));
   const bp = $("#onPassar"); bp && bp.addEventListener("click", async () => {

@@ -3,13 +3,13 @@
    O Three.js só é carregado quando o visor aparece na tela. Sem WebGL, fica o desenho 2D.
    Cada átomo tem cor (padrão CPK) + símbolo escrito; a descrição em texto acompanha o modelo.
    ========================================================= */
-import { COMPOSTOS, FUNCOES } from "./dados.js?v=20261226e";
-import { ELEM, estrutura, descrever, svg2D, tipoTexto, bonitaF, cargaSob } from "./moleculas.js?v=20261226e";
+import { COMPOSTOS, FUNCOES } from "./dados.js?v=20261226f";
+import { ELEM, estrutura, descrever, svg2D, tipoTexto, bonitaF, cargaSob } from "./moleculas.js?v=20261226f";
 
 const $ = (s, el = document) => el.querySelector(s);
 const escH = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 let P3 = null;   // módulo palco3d.js (Three.js), carregado sob demanda
-const carregar3D = () => P3 ? Promise.resolve(P3) : import("./palco3d.js?v=20261226e").then(m => (P3 = m));
+const carregar3D = () => P3 ? Promise.resolve(P3) : import("./palco3d.js?v=20261226f").then(m => (P3 = m));
 const temWebGL = () => { try { const c = document.createElement("canvas"); return !!(window.WebGLRenderingContext && (c.getContext("webgl2") || c.getContext("webgl"))); } catch (e) { return false; } };
 
 /* monta o modelo 3D; construir({ estatico }) também serve à RA e à RV */
@@ -96,3 +96,4 @@ export function visor(el, lista, { inicial, ler, titulo = "Moléculas em 3D, RA 
   ATIVOS.add(api);
   return api;
 }
+export const carregar = carregar3D;

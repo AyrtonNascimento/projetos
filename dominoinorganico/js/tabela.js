@@ -136,3 +136,25 @@ export function posicao(e) {
   return { linha: e.periodo, coluna: e.grupo };
 }
 export const massaNum = e => typeof e.massa === "number" ? e.massa : Number(String(e.massa).replace(/[\[\]]/g, ""));
+
+/* ---------- distribuição eletrônica (estado fundamental) ----------
+   Ordem de preenchimento do diagrama de Linus Pauling (regra de Madelung) e as exceções medidas (NIST):
+   Cr, Cu, Nb, Mo, Ru, Rh, Pd, Ag, La, Ce, Gd, Pt, Au, Ac, Th, Pa, U, Np, Cm, Lr.
+   De Z = 104 em diante, a configuração não foi medida: é a prevista pelo diagrama. */
+export const SUBNIVEIS = ["1s", "2s", "2p", "3s", "3p", "4s", "3d", "4p", "5s", "4d", "5p", "6s", "4f", "5d", "6p", "7s", "5f", "6d", "7p"];
+const CAP = { s: 2, p: 6, d: 10, f: 14 };
+const EXCECOES = { 24: "3d5 4s1", 29: "3d10 4s1", 41: "4d4 5s1", 42: "4d5 5s1", 44: "4d7 5s1", 45: "4d8 5s1", 46: "4d10 5s0", 47: "4d10 5s1",
+  57: "4f0 5d1", 58: "4f1 5d1", 64: "4f7 5d1", 78: "5d9 6s1", 79: "5d10 6s1", 89: "5f0 6d1", 90: "5f0 6d2", 91: "5f2 6d1", 92: "5f3 6d1",
+  93: "5f4 6d1", 96: "5f7 6d1", 103: "6d0 7p1" };
+export const CAMADAS = ["K", "L", "M", "N", "O", "P", "Q"];
+export function distribuicao(z) {
+  const occ = {}; let resta = z;
+  for (const s of SUBNIVEIS) { const n = Math.min(CAP[s[1]], resta); occ[s] = n; resta -= n; if (!resta) break; }
+  if (EXCECOES[z]) EXCECOES[z].split(" ").forEach(t => { occ[t.slice(0, 2)] = +t.slice(2); });
+  const ordem = SUBNIVEIS.filter(s => occ[s] > 0);
+  const camadas = []; ordem.forEach(s => { const n = +s[0]; camadas[n - 1] = (camadas[n - 1] || 0) + occ[s]; });
+  for (let i = 0; i < camadas.length; i++) camadas[i] = camadas[i] || 0;
+  const SOB = "⁰¹²³⁴⁵⁶⁷⁸⁹", sob = n => String(n).split("").map(d => SOB[d]).join("");
+  return { z, subniveis: ordem.map(s => [s, occ[s]]), texto: ordem.map(s => s + sob(occ[s])).join(" "), camadas,
+    valencia: camadas[camadas.length - 1], excecao: !!EXCECOES[z], prevista: z >= 104 };
+}

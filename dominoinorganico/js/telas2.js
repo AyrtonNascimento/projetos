@@ -3,19 +3,20 @@
    Aprender (módulos conceituais), Tabela periódica interativa, Quiz inorgânico e Desafios químicos.
    app.js chama iniciar(ctx) com as ferramentas comuns (progresso, XP, peças em HTML).
    ========================================================= */
-import { FUNCOES, ORDEM_FUNCOES, COMPOSTOS, PECAS, ELEMENTOS, XP } from "./dados.js?v=20261226e";
-import * as M from "./motor.js?v=20261226e";
-import { TABELA, POR_SIMBOLO, CATEGORIAS, ESTADOS, posicao, massaNum } from "./tabela.js?v=20261226e";
-import { NIVEIS, TEMAS, gerarBanco } from "./quiz.js?v=20261226e";
+import { FUNCOES, ORDEM_FUNCOES, COMPOSTOS, PECAS, ELEMENTOS, XP } from "./dados.js?v=20261226f";
+import * as M from "./motor.js?v=20261226f";
+import { TABELA, POR_SIMBOLO, CATEGORIAS, ESTADOS, posicao, massaNum } from "./tabela.js?v=20261226f";
+import { NIVEIS, TEMAS, gerarBanco } from "./quiz.js?v=20261226f";
 import { CATIONS, ANIONS, cargaTxt, bonitaIon, bonitaEq, conferirMontagem, formulaIonica, neutralizar, ACIDOS_NEUTRALIZACAO, BASES_NEUTRALIZACAO,
-  nox, noxTxt, PH, carater, INDICADORES, corIndicador } from "./quimica.js?v=20261226e";
+  nox, noxTxt, PH, carater, INDICADORES, corIndicador } from "./quimica.js?v=20261226f";
 
-import * as MOL from "./mol3d.js?v=20261226e";
-import { FORMULAS_3D } from "./moleculas.js?v=20261226e";
-import { cenasHTML, ligarCenas } from "./cotidiano.js?v=20261226e";
+import * as MOL from "./mol3d.js?v=20261226f";
+import { FORMULAS_3D } from "./moleculas.js?v=20261226f";
+import { cenasHTML, ligarCenas } from "./cotidiano.js?v=20261226f";
+import { painelAtomo, pararAtomo } from "./atomo.js?v=20261226f";
 
 let C = null;                       // contexto vindo do app.js
-export const pararMol = () => MOL.parar();
+export const pararMol = () => { MOL.parar(); pararAtomo(); };
 /* moléculas em 3D + Química no cotidiano (filtro = função ou nada) */
 function blocoMoleculas(el, filtro, inicial) {
   const lista = filtro ? FORMULAS_3D.filter(f => COMPOSTOS[f].funcao === filtro) : FORMULAS_3D;
@@ -154,7 +155,7 @@ export function telaAprender(rota) {
     <div class="mapa-centro">Funções inorgânicas<br><small>Arrhenius</small></div>
     ${ORDEM_FUNCOES.map(f => `<a class="mapa-ramo fn-${f}" href="#/aprender/${f}"><b>${FUNCOES[f].simbolo} ${FUNCOES[f].plural}</b>${MAPA[f].map(t => `<span>${t}</span>`).join("")}</a>`).join("")}
   </div>
-  <p class="linha"><a class="bt pri" href="#/aprender/moleculas">🧊 Moléculas em 3D, RA e RV</a><button type="button" class="bt" id="irCotidiano">🌍 Química no cotidiano</button></p>
+  <p class="linha"><a class="bt pri" href="#/aprender/moleculas">🧊 Moléculas em 3D, RA e RV</a><a class="bt" href="#/laboratorio">🔬 Laboratório 3D</a><a class="bt" href="#/cartoes">🃏 Cartões com QR e RA</a><button type="button" class="bt" id="irCotidiano">🌍 Química no cotidiano</button></p>
   <h2>As quatro funções</h2>
   <div class="grade">${ORDEM_FUNCOES.map(f => `<a class="cartao modulo fn-borda-${f}" href="#/aprender/${f}"><h3>${C.selo(f)}</h3><p>${MOD[f].secoes[0][1]}</p>${feito(f)}</a>`).join("")}</div>
   <h2>Conteúdos complementares</h2>
@@ -265,7 +266,9 @@ export function telaTabela(rota) {
       <p><b>Número atômico (Z)</b><br>${e.z} prótons</p><p><b>Massa atômica</b><br>${String(e.massa).replace(".", ",")} u${typeof e.massa === "string" ? "<br><small>isótopo mais estável</small>" : ""}</p>
       <p><b>Período</b><br>${e.periodo}º (${e.periodo} camadas)</p><p><b>Grupo</b><br>${e.grupo ? e.grupo : e.categoria === "lantanideo" ? "lantanídeos (3)" : "actinídeos (3)"}</p>
       <p><b>Categoria</b><br>${CATEGORIAS[e.categoria]}</p><p><b>Estado a 25 °C</b><br>${ESTADOS[e.estado]}</p><p><b>Eletronegatividade</b><br>${e.eletroneg ?? "—"}</p></div>
-     ${comps.length ? `<p><b>No dominó:</b> ${comps.map(k => `<a href="#/biblioteca/${encodeURIComponent(k)}">${B(k)}</a>`).join(" · ")}. Cada vez que ele aparece numa fórmula, soma <b>${e.z}</b> pontos (ou ${e.z} × o número de átomos).</p>` : `<p style="color:var(--suave)">Este elemento não aparece nas peças do dominó.</p>`}`;
+     ${comps.length ? `<p><b>No dominó:</b> ${comps.map(k => `<a href="#/biblioteca/${encodeURIComponent(k)}">${B(k)}</a>`).join(" · ")}. Cada vez que ele aparece numa fórmula, soma <b>${e.z}</b> pontos (ou ${e.z} × o número de átomos).</p>` : `<p style="color:var(--suave)">Este elemento não aparece nas peças do dominó.</p>`}`
+     + `<div class="atomo-painel" id="tpAtomo"></div>`;
+    painelAtomo($("#tpAtomo"), sim, { ler: C.ler });
     main.querySelectorAll(".tp-el").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.el === sim)));
   };
   main.querySelectorAll(".tp-el").forEach(b => b.addEventListener("click", () => { det(b.dataset.el); }));

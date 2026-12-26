@@ -245,3 +245,54 @@ tr.eu td{ background:var(--realce); font-weight:600 }
 @keyframes gira{ to{ transform:rotate(360deg) } } .an-gira{ transform-box:fill-box; transform-origin:center; animation:gira 12s linear infinite }
 @media (prefers-reduced-motion: reduce){ .cena-svg *{ animation:none !important } }
 :root.a11y-movimento .cena-svg *{ animation:none !important }
+/* ---------- v5.0: ferramentas da mesa, tela cheia, tamanho das peças ---------- */
+.mesa-ferr{ display:flex; flex-wrap:wrap; gap:.4rem; justify-content:flex-end; margin:.2rem 0 .45rem }
+.corrente{ zoom:var(--zp,1) }
+.mesa{ min-height:180px }
+body.jogo-cheio{ overflow:hidden }
+body.jogo-cheio main{ position:fixed; inset:0; z-index:45; max-width:none; margin:0; overflow:auto; background:var(--fundo); padding:.7rem clamp(.6rem,2vw,1.4rem) 2rem }
+body.jogo-cheio .mesa{ min-height:46vh; display:flex; flex-direction:column; justify-content:center }
+body.jogo-cheio .corrente{ zoom:calc(var(--zp,1) * 1.2) }
+body.jogo-cheio .mesa3d .palco3d{ height:min(70vh,640px) }
+.mesa3d{ margin:.2rem 0 .7rem } .mesa3d .palco3d{ height:min(58vh,460px); background:radial-gradient(circle at 50% 30%,#1d5c3f,#08241a) }
+.mesa3d-barra{ margin-top:.4rem }
+/* ---------- v5.0: átomo em camadas ---------- */
+.atomo-painel{ margin-top:1rem; border-top:1px solid var(--borda); padding-top:.6rem }
+.atomo-area{ display:flex; justify-content:center }
+.atomo-2d{ width:100%; display:flex; justify-content:center } .atomo-svg{ max-width:100%; height:auto; overflow:visible } .atomo-svg .at-fundo{ fill:#eef4fb }
+:root.escuro .atomo-svg .at-fundo{ fill:#16283d } :root.escuro .atomo-svg text[paint-order]{ stroke:#16283d }
+.atomo-3d{ width:100% }
+.atomo-svg .at-orb{ transform-origin:160px 160px; animation-name:at-gira; animation-timing-function:linear; animation-iteration-count:infinite }
+.atomo-svg.parado .at-orb{ animation-play-state:paused }
+@keyframes at-gira{ to{ transform:rotate(360deg) } }
+@media (prefers-reduced-motion:reduce){ .atomo-svg .at-orb{ animation:none } }
+html.a11y-movimento .atomo-svg .at-orb{ animation:none }
+.config{ font-family:Cambria,"Times New Roman",serif; font-size:1.05rem; word-break:break-word }
+/* ---------- v5.0: laboratório 3D ---------- */
+.lab-abas{ display:flex; flex-wrap:wrap; gap:.4rem; margin:.4rem 0 .8rem }
+.lab-abas [aria-selected=true]{ background:var(--azul); color:#fff; border-color:var(--azul) }
+.lab-grade{ display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); gap:.8rem; align-items:start }
+@media (max-width:820px){ .lab-grade{ grid-template-columns:1fr } }
+.lab-etapas{ display:flex; flex-wrap:wrap; gap:.35rem; margin:.4rem 0 }
+.lab-etapas [aria-current=step]{ background:var(--verde); color:#fff; border-color:var(--verde) }
+.lab-texto{ min-height:5.5em }
+.lab-2d{ display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:.6rem }
+.lab-2d figure{ margin:0; background:var(--cartao); border:1px solid var(--borda); border-radius:12px; padding:.4rem }
+.lab-2d figcaption{ font-size:.85rem; font-weight:700; text-align:center }
+.lab-2d svg{ width:100%; height:auto; display:block }
+.testes{ display:flex; flex-wrap:wrap; gap:.4rem }
+.resultado-lab{ border-left:5px solid var(--azul); padding:.5rem .7rem; background:var(--realce); border-radius:0 10px 10px 0; margin:.5rem 0 }
+.cor-amostra{ display:inline-block; width:1.1em; height:1.1em; border-radius:4px; border:1px solid #0004; vertical-align:-.2em; margin-right:.25rem }
+.ph-faixa{ display:grid; grid-template-columns:repeat(15,1fr); gap:2px; margin:.4rem 0 } .ph-faixa i{ display:block; height:26px; border-radius:4px; font-style:normal; font-size:.72rem; color:#fff; text-align:center; line-height:26px; font-weight:800; text-shadow:0 1px 2px #0008 }
+.ph-faixa i.atual{ outline:3px solid var(--texto); outline-offset:1px }
+/* ---------- v5.0: cartões e leitor de RA ---------- */
+.cartoes-grade{ display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:.6rem }
+.cartoes-grade figure{ margin:0; text-align:center } .cartoes-grade img{ width:100%; border:1px solid var(--borda); border-radius:8px; background:#fff }
+.mk-ov{ position:fixed; inset:0; z-index:90; background:#000 } .mk-ov video,.mk-ov .mk-3d{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover }
+.mk-ov .mk-3d{ pointer-events:none }
+.mk-status{ position:absolute; top:.6rem; left:50%; transform:translateX(-50%); background:rgba(6,22,44,.85); color:#fff; padding:.35rem .8rem; border-radius:999px; font-weight:700; max-width:92vw; text-align:center; margin:0 }
+.mk-info{ position:absolute; top:3.2rem; left:50%; transform:translateX(-50%); display:flex; flex-direction:column; gap:.3rem; color:#fff; background:rgba(6,22,44,.8); padding:.4rem .7rem; border-radius:12px; max-width:92vw }
+.mk-bot{ position:absolute; bottom:max(1rem,env(safe-area-inset-bottom)); left:0; right:0; display:flex; gap:.5rem; justify-content:center; flex-wrap:wrap }
+.mk-bot button{ font:inherit; font-weight:800; padding:.6rem 1rem; border-radius:999px; border:0; background:#fff; color:#0b2545 } .mk-bot .sair{ background:#dc2626; color:#fff }
+.mk-ov .cap-barra{ position:absolute; bottom:5rem; left:50%; transform:translateX(-50%) }
+.bt.pri[aria-pressed=true]{ background:#15803d; border-color:#15803d; color:#fff } :root.escuro .bt.pri[aria-pressed=true]{ background:#4ade80; border-color:#4ade80; color:#06101c }

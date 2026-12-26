@@ -3,17 +3,19 @@
    Rotas: #/inicio #/aprender[/módulo] #/regras #/jogar #/biblioteca[/fórmula] #/tabela[/símbolo] #/quiz #/desafios[/tipo] #/questoes #/desempenho #/sobre
    As telas da 2.0 (aprender, tabela, quiz, desafios) ficam em telas2.js.
    ========================================================= */
-import { FUNCOES, ORDEM_FUNCOES, ELEMENTOS, COMPOSTOS, PECAS, AUDITORIA, QUESTOES_CAPITULO, XP, CREDITOS, BIBLIO } from "./dados.js?v=20261226e";
-import * as M from "./motor.js?v=20261226e";
-import * as T2 from "./telas2.js?v=20261226e";
-import * as O from "./online.js?v=20261226e";
-import * as PN from "./painel.js?v=20261226e";
-import * as MI from "./gamificacao.js?v=20261226e";
-import * as G from "./graficos.js?v=20261226e";
-import { NIVEIS } from "./quiz.js?v=20261226e";
-import * as MOLS from "./moleculas.js?v=20261226e";
+import { FUNCOES, ORDEM_FUNCOES, ELEMENTOS, COMPOSTOS, PECAS, AUDITORIA, QUESTOES_CAPITULO, XP, CREDITOS, BIBLIO } from "./dados.js?v=20261226f";
+import * as M from "./motor.js?v=20261226f";
+import * as T2 from "./telas2.js?v=20261226f";
+import * as O from "./online.js?v=20261226f";
+import * as PN from "./painel.js?v=20261226f";
+import * as MI from "./gamificacao.js?v=20261226f";
+import * as G from "./graficos.js?v=20261226f";
+import { NIVEIS } from "./quiz.js?v=20261226f";
+import * as MOLS from "./moleculas.js?v=20261226f";
+import * as MESA from "./mesa3d.js?v=20261226f";
+import * as T3 from "./telas3.js?v=20261226f";
 
-const V = "4.0.0";
+const V = "5.0.0";
 const $ = (s, el = document) => el.querySelector(s);
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const main = $("#conteudo");
@@ -66,6 +68,7 @@ const selo = f => `<span class="selo fn fn-${f}"><span aria-hidden="true">${FUNC
 const ROTAS = { inicio: telaInicio, aprender: r => T2.telaAprender(r), regras: telaRegras, jogar: telaJogar, biblioteca: telaBiblioteca, tabela: r => T2.telaTabela(r),
   quiz: () => T2.telaQuiz(), desafios: r => T2.telaDesafios(r), questoes: telaQuestoes, desempenho: telaDesempenho, sobre: telaSobre,
   painel: r => PN.telaPainel(r), personalizar: r => PN.telaPersonalizar(r), modelos: r => PN.telaModelos(r), certificado: r => PN.telaCertificado(r), verificar: r => PN.telaVerificar(r),
+  laboratorio: r => T3.telaLaboratorio(r), cartoes: r => T3.telaCartoes(r),
   online: () => O.telaOnline(), mesa: r => O.telaMesa(r), aovivo: () => O.telaAoVivo(), sala: r => O.telaSala(r), turmas: r => O.telaTurmas(r) };
 const semConsulta = () => location.hash.replace(/^#\/?/, "").split("?")[0];   // #/jogar?modelo=3 → jogar
 const partesRota = () => semConsulta().split("/").map(decodeURIComponent);
@@ -75,7 +78,7 @@ function desenhar() {
   const r = ROTAS[rotaAtual()] ? rotaAtual() : "inicio";
   document.querySelectorAll("#abas a").forEach(a => { if (a.dataset.r === r) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
   $("#abas").classList.remove("aberto"); $("#menuBt").setAttribute("aria-expanded", "false");
-  pararBots(); O.parar(); T2.pararMol();
+  pararBots(); O.parar(); T2.pararMol(); MESA.sairMesa(); T3.parar();
   ROTAS[r](partesRota());
   main.focus({ preventScroll: true });
   window.scrollTo(0, 0);
@@ -103,7 +106,7 @@ function telaInicio() {
   <div class="grade">
     ${ORDEM_FUNCOES.map(f => `<div class="cartao"><h3>${selo(f)}</h3><p>${{ acido: "Liberam H⁺ em água. Ex.: HCl, H₂SO₄.", base: "Liberam OH⁻ em água. Ex.: NaOH, KOH.", sal: "Cátion de base com ânion de ácido. Ex.: NaCl, CaCO₃.", oxido: "Binários com oxigênio. Ex.: CO₂, CaO." }[f]}</p></div>`).join("")}
   </div>
-  <p class="aviso">Versão ${V}: o jogo completo com as 28 peças e as regras do capítulo, módulos para aprender, tabela periódica, quiz em cinco níveis, desafios químicos, partidas online, sala de aula ao vivo com campeonato e turmas, missões, ranking opcional, certificados, painel do professor, modelos de partida e moléculas em 3D, RA e RV no Aprender. A mesa de jogo em 3D virá numa próxima versão (veja <a href="#/sobre">Sobre</a>).</p>`;
+  <p class="aviso">Versão ${V}: o jogo completo com as 28 peças e as regras do capítulo, módulos para aprender, tabela periódica, quiz em cinco níveis, desafios químicos, partidas online, sala de aula ao vivo com campeonato e turmas, missões, ranking opcional, certificados, painel do professor, modelos de partida, moléculas em 3D, RA e RV no Aprender e, na versão 5.0, a mesa em 3D com tela cheia, o Laboratório 3D (com as vidrarias do LABQUIM), o átomo em camadas na tabela periódica e os cartões com QR Code e RA.</p>`;
 }
 
 /* ================= APRENDER: os módulos ficam em telas2.js; aqui, o treino rápido "qual é a função?" ================= */
@@ -281,10 +284,10 @@ function telaSobre() {
    <li>Missões diárias e semanais, troféus, progresso por nível do quiz, metas coletivas da turma, ranking opcional (o estudante escolhe se o nome aparece) e certificados de participação com código de verificação.</li>
    <li>Painel do professor: filtros por turma, estudante, período e modalidade; acerto por função, compostos com mais recusas, evolução semanal, mapa de calor e estudo individual; relatórios em PDF, Excel e CSV.</li>
    <li>Moléculas e cristais das 28 substâncias em 3D, com realidade aumentada (câmera, WebXR ou AR Quick Look) e realidade virtual (óculos de celular, visor WebXR ou tela inteira), desenho 2D e descrição em texto; 11 situações do cotidiano ilustradas e animadas.</li>
+   <li>Versão 5.0: mesa da partida em tela cheia, com tamanho das peças ajustável e mesa em 3D (RA e RV); Laboratório 3D com dissociação, ionização, neutralização e óxido + água em etapas (com versão 2D), bancada com as vidrarias 3D do LABQUIM (indicadores, papel de tornassol, pHmetro e condutividade) e escala de pH em tubos de ensaio; as 28 peças em 3D; átomo de cada um dos 118 elementos com as camadas eletrônicas e os elétrons em movimento (2D e 3D); 28 cartões para imprimir com QR Code e marcador de RA, e leitor pela câmera. Foto e gravação da cena (administrador) em todo 3D, RA e RV.</li>
    <li>Personalização docente: valores de XP e ranking por turma, e modelos de partida (peças escolhidas, tamanho da mão, meta, regras e objetivo pedagógico) para sala, mesa online e jogo contra o computador.</li></ul>
   <h2>Ainda não implementado (próximas versões)</h2><ul>
    <li>Perfis de pesquisador e de visitante; campeonatos entre turmas e instituições.</li>
-   <li>Mesa de jogo em 3D, integração com o LABQUIM e cartões com QR Code.</li>
    <li>Baralhos de peças dos níveis 4 e 5 (o quiz já cobre esses níveis), modo cooperativo e QuimiGuia (assistente).</li>
    <li>Instrumentos de validação no GEPTEC Valida para este produto.</li></ul>`;
 }
@@ -428,6 +431,7 @@ function desenharMesa() {
     <div class="placar" aria-label="Placar">${J.nomes.map((nm, j) => `<span>${esc(nm)}: <b>${p.placar[j]}</b></span>`).join("")}<span>meta ${p.cfg.meta}</span></div></div>
   <div class="adversarios">${J.nomes.map((nm, j) => j === dono && J.modo !== "mesa" ? "" : `<div class="adv ${j === vez && !r.fim ? "davez" : ""}"><b>${esc(nm)}</b> ${j === vez && !r.fim ? "· joga agora" : ""}<br>${'<span class="costas" aria-hidden="true"></span>'.repeat(r.maos[j].length)}<span class="sr">${r.maos[j].length} peças</span> ${r.maos[j].length} peça(s)</div>`).join("")}
     <div class="adv">🛏️ Dorme: ${r.dorme.length} peça(s) ocultas</div></div>
+  ${MESA.barraMesaHTML()}
   <section class="mesa" aria-label="Mesa">
     ${r.mesa.length ? `<div class="pontas">${pontaBt("esq", esq)}${pontaBt("dir", dir)}</div>` : ""}
     <div class="corrente" id="corrente">${r.mesa.length ? r.mesa.map(m => pecaHTML(M.PECA[m.id], { lados: m.lados, classe: "fixa" + (m.id === J.nova ? " nova" : ""), attrs: "tabindex='-1'" })).join("") :
@@ -444,6 +448,7 @@ function desenharMesa() {
     <button type="button" class="bt" id="lerMesa">🔊 Ler a mesa</button>
     ${J.consulta ? `<button type="button" class="bt" id="consultaBt">🔎 Consultar Z</button>` : ""}
     <button type="button" class="bt" id="sair">🚪 Sair da partida</button></div>`;
+  MESA.ligarMesa(main, { mesa: r.mesa, nova: J.nova, redesenhar: desenharMesa });
   J.nova = null;
   // seleção e encaixe (toque/teclado)
   main.querySelectorAll("#mao [data-id]").forEach(b => {
@@ -569,6 +574,7 @@ function terminarRodada() {
 T2.iniciar({ main, P: () => P, salvar, ganharXP, selo, pecaHTML, ler, novaPergunta });
 O.iniciar({ main, P: () => P, salvar, ganharXP, selo, pecaHTML, falaLado, ler, anunciar, abrirConsulta: T2.abrirConsulta });
 PN.iniciar({ main });
+T3.iniciar({ main, ler, ganharXP, salvar });
 /* XP definido pelo professor na turma: aplicado ao entrar e a cada login */
 const xpTurma = () => PN.aplicarXPdaTurma().then(() => { if (rotaAtual() === "desempenho") desenhar(); });
 addEventListener("geptec:login", xpTurma); xpTurma();

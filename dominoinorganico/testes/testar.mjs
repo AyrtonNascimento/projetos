@@ -353,6 +353,67 @@ igual(D.BIBLIO && Object.keys(D.COMPOSTOS).every(f => D.BIBLIO[f] && D.BIBLIO[f]
   ok(D.ORDEM_FUNCOES.every(f => CO.CENAS.some(c => c.f === f)), "há cenas do cotidiano das quatro funções");
 }
 
+/* ---------- 8d. versão 5.0: camadas eletrônicas, laboratório, mesa 3D e cartões ---------- */
+{
+  const LB = await import(`../js/lab.js?v=${V}`), ML_ELEM = (await import(`../js/moleculas.js?v=${V}`)).ELEM;
+  // distribuição eletrônica dos 118 elementos
+  for (const e of TP.TABELA) {
+    const d = TP.distribuicao(e.z), soma = d.camadas.reduce((a, b) => a + b, 0);
+    ok(soma === e.z, `${e.simbolo}: elétrons somam Z`);
+    ok(d.camadas.every((q, i) => q <= 2 * (i + 1) ** 2 && q >= 0), `${e.simbolo}: nenhuma camada passa de 2n²`);
+    ok(d.camadas[d.camadas.length - 1] <= 8 || e.z === 46, `${e.simbolo}: a última camada tem no máximo 8 elétrons`);
+    ok(d.camadas.length === e.periodo || e.z === 46, `${e.simbolo}: número de camadas = período (o Pd, 4d¹⁰ 5s⁰, é a exceção)`);
+    ok(d.subniveis.every(([s, q]) => q <= { s: 2, p: 6, d: 10, f: 14 }[s[1]]), `${e.simbolo}: subníveis dentro da capacidade`);
+  }
+  const cam = s => TP.distribuicao(TP.POR_SIMBOLO[s].z).camadas.join("-");
+  igual(["H", "Na", "Cl", "Fe", "Cr", "Cu", "Pd", "Ag", "Au", "Pt", "La", "Gd", "U", "Lr", "Og"].map(cam),
+    ["1", "2-8-1", "2-8-7", "2-8-14-2", "2-8-13-1", "2-8-18-1", "2-8-18-18", "2-8-18-18-1", "2-8-18-32-18-1", "2-8-18-32-17-1", "2-8-18-18-9-2", "2-8-18-25-9-2", "2-8-18-32-21-9-2", "2-8-18-32-32-8-3", "2-8-18-32-32-18-8"], "camadas de elementos conferidos (NIST)");
+  igual(TP.distribuicao(26).texto, "1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d⁶", "Fe pelo diagrama de Pauling");
+  ok(TP.distribuicao(110).prevista && !TP.distribuicao(103).prevista, "a partir do Z 104 a distribuição é marcada como prevista");
+  // ensaios da bancada: as 28 substâncias, valores coerentes com a função
+  igual(LB.FORMULAS_LAB.slice().sort(), D.PECAS.map(p => p.formula).sort(), "a bancada tem as 28 substâncias das peças");
+  for (const f of LB.FORMULAS_LAB) {
+    const e = LB.ENSAIOS[f], fn = D.COMPOSTOS[f].funcao;
+    ok(e.ph >= 0 && e.ph <= 14 && [0, 1, 2, 3].includes(e.luz) && ["solúvel", "pouco solúvel", "insolúvel", "reage"].includes(e.sol) && e.obs && e.ions, `${f}: ensaio completo`);
+    if (fn === "acido") ok(e.ph < 7 && e.luz > 0, `${f}: ácido deixa o meio ácido e conduz`);
+    if (fn === "base" && e.sol === "solúvel") ok(e.ph > 7 && e.luz > 0, `${f}: base solúvel deixa o meio básico`);
+    if (fn === "base" && e.sol === "insolúvel") ok(e.ph === 7 && e.luz === 0, `${f}: base insolúvel não muda o indicador`);
+    if (e.sol === "insolúvel") ok(e.luz === 0, `${f}: o que não dissolve não acende a lâmpada`);
+    ok(LB.conclusao(f).length > 80, `${f}: conclusão explicada`);
+  }
+  ok(LB.ENSAIOS.CO2.ph < 7 && D.COMPOSTOS.CO2.funcao === "oxido" && /produto da reação/.test(LB.conclusao("CO2")), "CO₂: meio ácido, mas é óxido (explicação diz por quê)");
+  ok(LB.ENSAIOS.Na2CO3.ph > 7 && /hidrólise/.test(LB.conclusao("Na2CO3")), "Na₂CO₃: sal com solução básica (hidrólise)");
+  // experimentos: os mesmos átomos em todas as etapas, cargas somam zero, ligações válidas, sem átomos encavalados
+  ok(LB.EXPERIMENTOS.length >= 5 && new Set(LB.EXPERIMENTOS.map(e => e.id)).size === LB.EXPERIMENTOS.length, "5 experimentos com id único");
+  for (const ex of LB.EXPERIMENTOS) {
+    ok(ex.atomos.every(a => a.el in ML_ELEM), `${ex.id}: elementos com cor e raio`);
+    ex.etapas.forEach((et, k) => {
+      ok(et.pos.length === ex.atomos.length && et.pos.every(p => p.length === 3 && p.every(Number.isFinite)), `${ex.id} etapa ${k + 1}: uma posição por átomo`);
+      ok(Object.values(et.q).reduce((a, b) => a + b, 0) === 0, `${ex.id} etapa ${k + 1}: cargas somam zero`);
+      ok(et.lig.every(([i, j, o]) => i !== j && i < ex.atomos.length && j < ex.atomos.length && [0, 1, 2, 3].includes(o)), `${ex.id} etapa ${k + 1}: ligações válidas`);
+      ok(et.rot.every(r => r.i < ex.atomos.length && r.txt), `${ex.id} etapa ${k + 1}: rótulos válidos`);
+      let menor = 99; for (let i = 0; i < et.pos.length; i++) for (let j = i + 1; j < et.pos.length; j++) menor = Math.min(menor, Math.hypot(...et.pos[i].map((v, c) => v - et.pos[j][c])));
+      ok(menor >= 0.55, `${ex.id} etapa ${k + 1}: átomos não se encavalam (${menor.toFixed(2)})`);
+      ok(et.titulo && et.texto.length > 40, `${ex.id} etapa ${k + 1}: texto da etapa`);
+    });
+    // covalências (ordem ≥ 1) de cada H: no máximo uma
+    ex.etapas.forEach((et, k) => ex.atomos.forEach((a, i) => { if (a.el === "H") ok(et.lig.filter(([x, y, o]) => o > 0 && (x === i || y === i)).length <= 1, `${ex.id} etapa ${k + 1}: H com uma ligação só`); }));
+  }
+  const nt = LB.experimento("neutra"); ok(nt.etapas[2].rot.some(r => r.txt === "Na⁺") && Object.keys(nt.etapas[2].q).length === 2, "neutralização: sobram só Na⁺ e Cl⁻ com carga");
+  // mesa 3D
+  for (const n of [1, 6, 7, 8, 15, 28]) for (const pl of [4, 7]) {
+    const L = LB.layoutMesa(n, pl); ok(L.length === n, `mesa ${n}/${pl}: uma posição por peça`);
+    let menor = 99; for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) menor = Math.min(menor, Math.hypot(L[i].x - L[j].x, L[i].z - L[j].z));
+    ok(n === 1 || menor >= 1.45, `mesa ${n}/${pl}: peças sem sobreposição`);
+    for (let i = 1; i < n; i++) ok(Math.hypot(L[i].x - L[i - 1].x, L[i].z - L[i - 1].z) <= 2.2, `mesa ${n}/${pl}: peça ${i + 1} encosta na anterior`);
+  }
+  // cartões: 28 marcadores únicos, na ordem das peças
+  ok(LB.CARTOES.length === 28 && new Set(LB.CARTOES).size === 28 && LB.CARTOES.every((f, i) => LB.marcadorDe(f) === i && LB.formulaDoMarcador(i) === f), "28 cartões com marcadores únicos");
+  ok(/ARUCO_MIP_36h12/.test(ler("lib/aruco/aruco.js")) && /ARUCO_MIP_36h12/.test(ler("js/cartoes.js")), "biblioteca ArUco no lib/ e no leitor");
+  // captura (foto e vídeo) em toda cena imersiva nova
+  ok(/barraCaptura/.test(ler("js/cartoes.js")) && /ligarBarra/.test(ler("js/telas3.js")) && /ligarBarra/.test(ler("js/mesa3d.js")) && /ligarBarra/.test(ler("js/atomo.js")), "foto e gravação no leitor e nas cenas 3D novas");
+}
+
 /* ---------- 9. carimbos ?v= e páginas ---------- */
 const js = readdirSync(join(RAIZ, "js")).map(f => ler("js/" + f)).join("\n"), html = ler("index.html");
 const carimbos = new Set([...js.matchAll(/"\.\/\w+\.js\?v=(\w+)/g), ...html.matchAll(/(?:app\.js|domino\.css)\?v=(\w+)/g)].map(m => m[1]));

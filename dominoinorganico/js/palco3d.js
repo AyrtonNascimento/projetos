@@ -23,8 +23,8 @@ const msgErro = e => toast("⚠️ " + esc(e && e.message ? e.message : String(e
 import { barraCaptura } from "../../captura.js?v=5";
 
 /* 📸 Foto e ⏺️ Gravar (horizontal ou vertical) no 3D, na RA e na RV: só administrador, arquivo salvo no aparelho */
-const MARCA_CAP = "Dominó Inorgânico · GEPTEC/IFAL";
-const arquivoCap = (titulo, modo) => `domino-inorganico-${titulo.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}-${modo}`;
+export const MARCA_CAP = "Dominó Inorgânico · GEPTEC/IFAL";
+export const arquivoCap = (titulo, modo) => `domino-inorganico-${titulo.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}-${modo}`;
 
 export { THREE };
 export const suporta3D = () => { try { const c = document.createElement("canvas"); return !!(window.WebGLRenderingContext && (c.getContext("webgl2") || c.getContext("webgl"))); } catch (e) { return false; } };
