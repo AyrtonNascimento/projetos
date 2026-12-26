@@ -3,14 +3,40 @@
    Aprender (módulos conceituais), Tabela periódica interativa, Quiz inorgânico e Desafios químicos.
    app.js chama iniciar(ctx) com as ferramentas comuns (progresso, XP, peças em HTML).
    ========================================================= */
-import { FUNCOES, ORDEM_FUNCOES, COMPOSTOS, PECAS, ELEMENTOS, XP } from "./dados.js?v=20261226d";
-import * as M from "./motor.js?v=20261226d";
-import { TABELA, POR_SIMBOLO, CATEGORIAS, ESTADOS, posicao, massaNum } from "./tabela.js?v=20261226d";
-import { NIVEIS, TEMAS, gerarBanco } from "./quiz.js?v=20261226d";
+import { FUNCOES, ORDEM_FUNCOES, COMPOSTOS, PECAS, ELEMENTOS, XP } from "./dados.js?v=20261226e";
+import * as M from "./motor.js?v=20261226e";
+import { TABELA, POR_SIMBOLO, CATEGORIAS, ESTADOS, posicao, massaNum } from "./tabela.js?v=20261226e";
+import { NIVEIS, TEMAS, gerarBanco } from "./quiz.js?v=20261226e";
 import { CATIONS, ANIONS, cargaTxt, bonitaIon, bonitaEq, conferirMontagem, formulaIonica, neutralizar, ACIDOS_NEUTRALIZACAO, BASES_NEUTRALIZACAO,
-  nox, noxTxt, PH, carater, INDICADORES, corIndicador } from "./quimica.js?v=20261226d";
+  nox, noxTxt, PH, carater, INDICADORES, corIndicador } from "./quimica.js?v=20261226e";
+
+import * as MOL from "./mol3d.js?v=20261226e";
+import { FORMULAS_3D } from "./moleculas.js?v=20261226e";
+import { cenasHTML, ligarCenas } from "./cotidiano.js?v=20261226e";
 
 let C = null;                       // contexto vindo do app.js
+export const pararMol = () => MOL.parar();
+/* moléculas em 3D + Química no cotidiano (filtro = função ou nada) */
+function blocoMoleculas(el, filtro, inicial) {
+  const lista = filtro ? FORMULAS_3D.filter(f => COMPOSTOS[f].funcao === filtro) : FORMULAS_3D;
+  el.innerHTML = `<div class="mol-host"></div>
+    <h2>🌍 Química no cotidiano</h2><p class="lead">Situações reais com as substâncias do dominó. Toque em 🧊 3D para girar a molécula, ver em realidade aumentada ou virtual.</p>
+    ${filtro ? "" : `<div class="linha cena-filtro" role="group" aria-label="Filtrar as situações por função"><button type="button" class="bt mini" data-cf="" aria-pressed="true">Todas</button>${ORDEM_FUNCOES.map(f => `<button type="button" class="bt mini" data-cf="${f}" aria-pressed="false">${FUNCOES[f].simbolo} ${FUNCOES[f].plural}</button>`).join("")}</div>`}
+    <div class="cenas-host">${cenasHTML(filtro)}</div>`;
+  const v = MOL.visor(el.querySelector(".mol-host"), lista, { inicial, ler: C.ler, titulo: filtro ? `${FUNCOES[filtro].plural} em 3D, RA e RV` : "Moléculas em 3D, RA e RV" });
+  ligarCenas(el.querySelector(".cenas-host"), { ler: C.ler, abrir3D: f => { if (lista.includes(f)) v.escolher(f); else location.hash = "#/aprender/moleculas/" + encodeURIComponent(f); } });
+  el.querySelectorAll("[data-cf]").forEach(b => b.addEventListener("click", () => {
+    el.querySelectorAll("[data-cf]").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    el.querySelector(".cenas-host").innerHTML = cenasHTML(b.dataset.cf || null);
+  }));
+}
+function telaMoleculas(f) {
+  const main = C.main;
+  main.innerHTML = `<p><a href="#/aprender">← Aprender</a></p><h1>Moléculas e cristais em 3D</h1>
+   <p class="lead">Modelos de bolas e varetas das 28 substâncias do dominó. Gire com o dedo ou o mouse (setas do teclado também), aproxime, veja em tela cheia, em realidade aumentada (RA) ou virtual (RV).
+   Cada átomo tem a cor do padrão usado nos livros <b>e</b> o símbolo escrito; a descrição em texto vem junto.</p><div id="molBloco"></div>`;
+  blocoMoleculas($("#molBloco"), null, f);
+}
 export const nomeTema = t => TEMAS[t] || t;
 export function iniciar(ctx) { C = ctx; }
 const $ = (s, el = document) => el.querySelector(s);
@@ -118,6 +144,7 @@ const MAPA = { acido: ["H⁺ em água", "hidrácidos × oxiácidos", "-ídrico, 
 
 export function telaAprender(rota) {
   const id = rota[1];
+  if (id === "moleculas") return telaMoleculas(rota[2] ? decodeURIComponent(rota[2]) : null);
   if (id && MOD[id]) return moduloTela(id);
   const main = C.main;
   main.innerHTML = `<h1>Aprenda antes de jogar</h1>
@@ -127,12 +154,16 @@ export function telaAprender(rota) {
     <div class="mapa-centro">Funções inorgânicas<br><small>Arrhenius</small></div>
     ${ORDEM_FUNCOES.map(f => `<a class="mapa-ramo fn-${f}" href="#/aprender/${f}"><b>${FUNCOES[f].simbolo} ${FUNCOES[f].plural}</b>${MAPA[f].map(t => `<span>${t}</span>`).join("")}</a>`).join("")}
   </div>
+  <p class="linha"><a class="bt pri" href="#/aprender/moleculas">🧊 Moléculas em 3D, RA e RV</a><button type="button" class="bt" id="irCotidiano">🌍 Química no cotidiano</button></p>
   <h2>As quatro funções</h2>
   <div class="grade">${ORDEM_FUNCOES.map(f => `<a class="cartao modulo fn-borda-${f}" href="#/aprender/${f}"><h3>${C.selo(f)}</h3><p>${MOD[f].secoes[0][1]}</p>${feito(f)}</a>`).join("")}</div>
   <h2>Conteúdos complementares</h2>
   <div class="grade">${["elementos", "ligacoes", "nox", "ph", "neutralizacao"].map(k => `<a class="cartao modulo" href="#/aprender/${k}"><h3>${MOD[k].titulo}</h3><p>${semTags(MOD[k].secoes[0][1]).slice(0, 130)}…</p>${feito(k)}</a>`).join("")}</div>
-  <h2>Treine: qual é a função?</h2><div class="cartao" id="treino"></div>`;
+  <h2>Treine: qual é a função?</h2><div class="cartao" id="treino"></div>
+  <div id="cotidianoAp"></div>`;
   C.novaPergunta();
+  blocoMoleculas($("#cotidianoAp"), null);
+  $("#irCotidiano").addEventListener("click", () => { const h = $("#cotidianoAp h2"); h.tabIndex = -1; h.scrollIntoView({ behavior: "smooth" }); h.focus({ preventScroll: true }); });
 }
 const feito = k => (P2().modulos[k] ? `<p class="ok-txt">✔ exercícios feitos</p>` : "");
 
@@ -142,10 +173,12 @@ function moduloTela(id) {
    <p><button type="button" class="bt" id="ouvir">🔊 Ouvir o módulo</button></p>
    ${m.secoes.map(([t, x]) => `<section class="cartao secao"><h2>${t}</h2><p>${x}</p></section>`).join("")}
    <div id="extra"></div>
+   ${m.f ? `<div id="molModulo"></div>` : ""}
    ${m.f ? `<h2>No dominó</h2><p>${Object.keys(COMPOSTOS).filter(k => COMPOSTOS[k].funcao === m.f).map(k => `<a href="#/biblioteca/${encodeURIComponent(k)}">${B(k)}</a>`).join(" · ")}</p>` : ""}
    <h2>Exercícios</h2><div id="exs"></div>`;
   $("#ouvir").addEventListener("click", () => C.ler(`${m.titulo}. ` + m.secoes.map(([t, x]) => `${t}. ${semTags(x.replace(/<br>/g, ". "))}`).join(" ")));
   const extra = $("#extra");
+  if (m.f) blocoMoleculas($("#molModulo"), m.f);
   if (id === "ligacoes") {
     extra.innerHTML = `<div class="cartao"><label class="campo">Digite uma fórmula<input id="fx" value="Ba(OH)2" autocomplete="off" spellcheck="false"></label><div id="fxR" aria-live="polite"></div></div>`;
     const f = () => { $("#fxR").innerHTML = composicaoHTML($("#fx").value.trim()); };

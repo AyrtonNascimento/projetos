@@ -325,6 +325,34 @@ igual(D.BIBLIO && Object.keys(D.COMPOSTOS).every(f => D.BIBLIO[f] && D.BIBLIO[f]
   igual(G.pct(1, 3), 33, "porcentagem arredondada"); igual(G.pct(0, 0), null, "porcentagem sem dados é vazia");
 }
 
+/* ---------- 8c. moléculas em 3D e cenas do cotidiano ---------- */
+{
+  const ML = await import(`../js/moleculas.js?v=${V}`), CO = await import(`../js/cotidiano.js?v=${V}`);
+  for (const k of Object.keys(D.COMPOSTOS)) {
+    const e = ML.estrutura(k);
+    ok(!!e, `${k}: tem modelo 3D`); if (!e) continue;
+    const els = new Set(e.atomos.map(a => a.el)), f = M.atomos(k);
+    igual([...els].sort(), Object.keys(f).sort(), `${k}: o modelo tem os mesmos elementos da fórmula`);
+    if (e.tipo !== "cristal") for (const [el, n] of Object.entries(f)) igual(e.atomos.filter(a => a.el === el).length, n, `${k}: ${n} átomo(s) de ${el} no modelo`);
+    let menor = 9; e.atomos.forEach((a, i) => e.atomos.forEach((b, j) => { if (j > i) menor = Math.min(menor, Math.hypot(...a.p.map((x, q) => x - b.p[q]))); }));
+    ok(menor >= 0.9, `${k}: nenhum átomo sobreposto (menor distância ${menor.toFixed(2)} Å)`);
+    ok(e.ligacoes.every(([i, j, o]) => e.atomos[i] && e.atomos[j] && [0, 1, 2, 3].includes(o)), `${k}: ligações válidas`);
+    ok(ML.descrever(k).includes(D.COMPOSTOS[k].nome), `${k}: descrição em texto com o nome`);
+    ok(/<svg[\s\S]+<circle/.test(ML.svg2D(k)), `${k}: desenho 2D`);
+    ok(["molecular", "ionico", "cristal"].includes(e.tipo), `${k}: tipo de substância`);
+  }
+  ok(["NaCl", "KCl", "MgO", "CaO", "FeO", "Na2O", "ZnO"].every(k => ML.estrutura(k).tipo === "cristal"), "óxidos e sais binários iônicos aparecem como cristal, não como molécula");
+  ok(["HCl", "H2SO4", "CO2", "SO3", "HNO3", "H3PO4", "HCN", "HF", "HI"].every(k => ML.estrutura(k).tipo === "molecular"), "ácidos e óxidos moleculares aparecem como molécula");
+  igual(ML.estrutura("CO2").ligacoes.map(l => l[2]), [2, 2], "CO₂ com duas ligações duplas");
+  igual(ML.estrutura("HCN").ligacoes.map(l => l[2]).sort(), [1, 3], "HCN com ligação tripla C≡N");
+  for (const c of CO.CENAS) {
+    ok(c.subs.length && c.subs.every(f => D.COMPOSTOS[f]), `cena ${c.id}: substâncias do dominó`);
+    ok(c.alt && c.texto.length > 80 && D.FUNCOES[c.f], `cena ${c.id}: texto, descrição da imagem e função`);
+    ok(/<svg[\s\S]+data-mol3d/.test(CO.cenaHTML(c)), `cena ${c.id}: ilustração e botão do 3D`);
+  }
+  ok(D.ORDEM_FUNCOES.every(f => CO.CENAS.some(c => c.f === f)), "há cenas do cotidiano das quatro funções");
+}
+
 /* ---------- 9. carimbos ?v= e páginas ---------- */
 const js = readdirSync(join(RAIZ, "js")).map(f => ler("js/" + f)).join("\n"), html = ler("index.html");
 const carimbos = new Set([...js.matchAll(/"\.\/\w+\.js\?v=(\w+)/g), ...html.matchAll(/(?:app\.js|domino\.css)\?v=(\w+)/g)].map(m => m[1]));

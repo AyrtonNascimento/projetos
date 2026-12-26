@@ -3,14 +3,15 @@
    Rotas: #/inicio #/aprender[/módulo] #/regras #/jogar #/biblioteca[/fórmula] #/tabela[/símbolo] #/quiz #/desafios[/tipo] #/questoes #/desempenho #/sobre
    As telas da 2.0 (aprender, tabela, quiz, desafios) ficam em telas2.js.
    ========================================================= */
-import { FUNCOES, ORDEM_FUNCOES, ELEMENTOS, COMPOSTOS, PECAS, AUDITORIA, QUESTOES_CAPITULO, XP, CREDITOS, BIBLIO } from "./dados.js?v=20261226d";
-import * as M from "./motor.js?v=20261226d";
-import * as T2 from "./telas2.js?v=20261226d";
-import * as O from "./online.js?v=20261226d";
-import * as PN from "./painel.js?v=20261226d";
-import * as MI from "./gamificacao.js?v=20261226d";
-import * as G from "./graficos.js?v=20261226d";
-import { NIVEIS } from "./quiz.js?v=20261226d";
+import { FUNCOES, ORDEM_FUNCOES, ELEMENTOS, COMPOSTOS, PECAS, AUDITORIA, QUESTOES_CAPITULO, XP, CREDITOS, BIBLIO } from "./dados.js?v=20261226e";
+import * as M from "./motor.js?v=20261226e";
+import * as T2 from "./telas2.js?v=20261226e";
+import * as O from "./online.js?v=20261226e";
+import * as PN from "./painel.js?v=20261226e";
+import * as MI from "./gamificacao.js?v=20261226e";
+import * as G from "./graficos.js?v=20261226e";
+import { NIVEIS } from "./quiz.js?v=20261226e";
+import * as MOLS from "./moleculas.js?v=20261226e";
 
 const V = "4.0.0";
 const $ = (s, el = document) => el.querySelector(s);
@@ -74,7 +75,7 @@ function desenhar() {
   const r = ROTAS[rotaAtual()] ? rotaAtual() : "inicio";
   document.querySelectorAll("#abas a").forEach(a => { if (a.dataset.r === r) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
   $("#abas").classList.remove("aberto"); $("#menuBt").setAttribute("aria-expanded", "false");
-  pararBots(); O.parar();
+  pararBots(); O.parar(); T2.pararMol();
   ROTAS[r](partesRota());
   main.focus({ preventScroll: true });
   window.scrollTo(0, 0);
@@ -102,7 +103,7 @@ function telaInicio() {
   <div class="grade">
     ${ORDEM_FUNCOES.map(f => `<div class="cartao"><h3>${selo(f)}</h3><p>${{ acido: "Liberam H⁺ em água. Ex.: HCl, H₂SO₄.", base: "Liberam OH⁻ em água. Ex.: NaOH, KOH.", sal: "Cátion de base com ânion de ácido. Ex.: NaCl, CaCO₃.", oxido: "Binários com oxigênio. Ex.: CO₂, CaO." }[f]}</p></div>`).join("")}
   </div>
-  <p class="aviso">Versão ${V}: o jogo completo com as 28 peças e as regras do capítulo, módulos para aprender, tabela periódica, quiz em cinco níveis, desafios químicos, partidas online, sala de aula ao vivo com campeonato e turmas, missões, ranking opcional, certificados, painel do professor e modelos de partida. 3D e realidade aumentada virão nas próximas versões (veja <a href="#/sobre">Sobre</a>).</p>`;
+  <p class="aviso">Versão ${V}: o jogo completo com as 28 peças e as regras do capítulo, módulos para aprender, tabela periódica, quiz em cinco níveis, desafios químicos, partidas online, sala de aula ao vivo com campeonato e turmas, missões, ranking opcional, certificados, painel do professor, modelos de partida e moléculas em 3D, RA e RV no Aprender. A mesa de jogo em 3D virá numa próxima versão (veja <a href="#/sobre">Sobre</a>).</p>`;
 }
 
 /* ================= APRENDER: os módulos ficam em telas2.js; aqui, o treino rápido "qual é a função?" ================= */
@@ -159,6 +160,7 @@ function telaBiblioteca() {
         return `<article class="cartao" id="c-${encodeURIComponent(k)}"><h3><span style="font-family:Cambria,serif;font-size:1.4rem">${B(k)}</span> · ${esc(c.nome)}</h3>
           <p>${selo(c.funcao)} ${esc(c.tipo)}${c.usual ? ` · <i>${esc(c.usual)}</i>` : ""}</p>
           <p>${esc(c.porque)}</p>
+          <div class="linha" style="align-items:center">${MOLS.svg2D(k, { largura: 120 })}<a class="bt" href="#/aprender/moleculas/${encodeURIComponent(k)}">🧊 Ver em 3D, RA e RV</a></div>
           <div class="tabela"><table><thead><tr><th>Elemento</th><th>Z</th><th>Átomos</th></tr></thead><tbody>${Object.entries(at).map(([el, n]) => `<tr><td><a href="#/tabela/${el}">${el}</a> (${ELEMENTOS[el].nome})</td><td>${ELEMENTOS[el].z}</td><td>${n}</td></tr>`).join("")}</tbody></table></div>
           <p>Pontos da peça: <b>${M.pontosFormula(k)}</b> (elementos distintos) ou <b>${M.pontosFormula(k, "atomos")}</b> (com os índices). Massa molar: <b>${M.massaMolar(k).toFixed(2).replace(".", ",")} g/mol</b>.</p>
           <dl class="ficha"><dt>Estado (25 °C)</dt><dd>${esc(BIBLIO[k].estado)}</dd><dt>Propriedades</dt><dd>${esc(BIBLIO[k].prop)}</dd>
@@ -278,10 +280,11 @@ function telaSobre() {
    <li>Turmas com código, perfil de professor aprovado pelo administrador e resumo das partidas de cada estudante.</li>
    <li>Missões diárias e semanais, troféus, progresso por nível do quiz, metas coletivas da turma, ranking opcional (o estudante escolhe se o nome aparece) e certificados de participação com código de verificação.</li>
    <li>Painel do professor: filtros por turma, estudante, período e modalidade; acerto por função, compostos com mais recusas, evolução semanal, mapa de calor e estudo individual; relatórios em PDF, Excel e CSV.</li>
+   <li>Moléculas e cristais das 28 substâncias em 3D, com realidade aumentada (câmera, WebXR ou AR Quick Look) e realidade virtual (óculos de celular, visor WebXR ou tela inteira), desenho 2D e descrição em texto; 11 situações do cotidiano ilustradas e animadas.</li>
    <li>Personalização docente: valores de XP e ranking por turma, e modelos de partida (peças escolhidas, tamanho da mão, meta, regras e objetivo pedagógico) para sala, mesa online e jogo contra o computador.</li></ul>
   <h2>Ainda não implementado (próximas versões)</h2><ul>
    <li>Perfis de pesquisador e de visitante; campeonatos entre turmas e instituições.</li>
-   <li>Mesa 3D, realidade aumentada e virtual, e cartões com QR Code.</li>
+   <li>Mesa de jogo em 3D, integração com o LABQUIM e cartões com QR Code.</li>
    <li>Baralhos de peças dos níveis 4 e 5 (o quiz já cobre esses níveis), modo cooperativo e QuimiGuia (assistente).</li>
    <li>Instrumentos de validação no GEPTEC Valida para este produto.</li></ul>`;
 }

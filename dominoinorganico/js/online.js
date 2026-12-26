@@ -4,9 +4,9 @@
    esta tela só mostra o que o servidor manda e envia a escolha do estudante.
    Tempo real: consulta a cada 1,5 s; o servidor só manda dados quando a versão muda.
    ========================================================= */
-import { FUNCOES, ORDEM_FUNCOES, COMPOSTOS, XP } from "./dados.js?v=20261226d";
-import * as M from "./motor.js?v=20261226d";
-import { gerarBanco, TEMAS, NIVEIS } from "./quiz.js?v=20261226d";
+import { FUNCOES, ORDEM_FUNCOES, COMPOSTOS, XP } from "./dados.js?v=20261226e";
+import * as M from "./motor.js?v=20261226e";
+import { gerarBanco, TEMAS, NIVEIS } from "./quiz.js?v=20261226e";
 
 let C;
 export function iniciar(ctx) { C = ctx; }
