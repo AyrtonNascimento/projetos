@@ -2095,6 +2095,8 @@
         userConfig: userConfigStr,
         expectedConfig: expectedAcc ? expectedAcc.text : '—',
         elementLabel: expectedElement ? `${expectedElement.sym} (Z=${expectedElement.z}, ${expectedElement.name})` : '—',
+        chosenLabel: guessedElObj ? `${guessedElObj.sym} (Z=${guessedElObj.z})` : '—', // o que o grupo escolheu (o elementLabel é o esperado)
+        points: isFullyCorrect ? 10 : (matchesOrderAndTerms || matchesElement) ? 5 : 0,
         passed: isFullyCorrect
       });
       renderHistoryLog();
@@ -2117,11 +2119,11 @@
           <div>
             <span class="font-extrabold text-slate-900">[Rodada #${h.roundNum} • ${escapeHtml(h.actor)}]</span>
             <span class="ml-1.5 font-bold text-blue-700">Termo: ${escapeHtml(h.term)}</span>
-            <span class="ml-1.5 text-slate-700">→ Elemento: <strong>${escapeHtml(h.elementLabel)}</strong></span>
+            <span class="ml-1.5 text-slate-700">→ Elemento esperado: <strong>${escapeHtml(h.elementLabel)}</strong>${h.chosenLabel ? ` · escolhido: <strong>${escapeHtml(h.chosenLabel)}</strong>` : ''}</span>
             <div class="text-xs text-slate-600 mt-0.5 font-mono">Dist.: ${escapeHtml(h.userConfig)}</div>
           </div>
           <span class="text-xs font-extrabold px-2.5 py-1 rounded-full self-start sm:self-center ${h.passed ? 'bg-emerald-600 text-white' : 'bg-amber-200 text-amber-950'}">
-            ${h.passed ? 'Correto' : 'Revisar'}
+            ${h.passed ? 'Correto' : 'Revisar'}${h.points !== undefined ? ` (+${h.points})` : ''}
           </span>
         </div>
       `).join('');
@@ -2579,7 +2581,7 @@
       const doneEx = Object.values(state.completedExercises).filter(Boolean).length;
       const modeLabel = state.executionMode === 'professor' ? 'Modo Professor (Grupos)' : 'Modo Estudante Solo';
       const hist = state.history.length
-        ? state.history.slice().reverse().map(h => `  - Rodada #${h.roundNum} • ${h.actor} • termo ${h.term} • ${h.userConfig} • ${h.elementLabel} • ${h.passed ? 'correto' : 'revisar'}`).join('\n')
+        ? state.history.slice().reverse().map(h => `  - Rodada #${h.roundNum} • ${h.actor} • termo ${h.term} • ${h.userConfig} • esperado ${h.elementLabel}${h.chosenLabel ? ` • escolhido ${h.chosenLabel}` : ''} • ${h.passed ? 'correto' : 'revisar'}${h.points !== undefined ? ` (+${h.points})` : ''}`).join('\n')
         : '  - Nenhuma rodada validada.';
       return [
         '============================================================',
@@ -2629,7 +2631,7 @@
       tempArea.select();
       try {
         document.execCommand('copy');
-        showStatusBanner('Resumo de autoavaliação copiado para a área de transferência!', 'success');
+        showStatusBanner('Relatório da partida copiado para a área de transferência!', 'success');
       } catch (e) {
         showStatusBanner('Não foi possível copiar automaticamente. Selecione o texto do resumo e copie.', 'info');
       }
@@ -2642,12 +2644,12 @@
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
       link.href = url;
-      link.download = 'autoavaliacao-dados-pauling.txt';
+      link.download = 'relatorio-partida-dados-pauling.txt';
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
       URL.revokeObjectURL(url);
-      showStatusBanner('Relatório de autoavaliação baixado como autoavaliacao-dados-pauling.txt.', 'success');
+      showStatusBanner('Relatório da partida baixado como relatorio-partida-dados-pauling.txt.', 'success');
     }
 
     // =====================================================================
@@ -2751,7 +2753,7 @@
         return base;
       },
       detalhe: () => state.history.length
-        ? state.history.slice(0, 20).map(h => `#${h.roundNum} ${h.term} → ${h.elementLabel} (${h.passed ? 'ok' : 'revisar'})`).join('; ')
+        ? state.history.slice(0, 20).map(h => `#${h.roundNum} ${h.term} → esperado ${h.elementLabel}${h.chosenLabel ? `, escolhido ${h.chosenLabel}` : ''} (${h.passed ? 'ok' : 'revisar'})`).join('; ')
         : 'nenhuma rodada validada',
       respostas: () => state.respostas
     });

@@ -1,0 +1,246 @@
+<!-- Dados Pauling · Caderno do Professor · Etapa 7. Aberto pela aba "🎓 Professor" do editar.html (professor-aba.js). -->
+<h2>📊 Etapa 7 · Relatório, progresso e autoavaliação</h2>
+<p style="font-weight:700;color:var(--pf-mut)">A aba <b>4. Autoavaliação</b> junta três coisas: o <b>relatório da partida</b>, que o professor copia ou baixa; o <b>progresso</b> que fica salvo na conta do estudante; e a <b>autoavaliação</b> de 7 itens, que o estudante envia ao professor. Esta etapa mostra o que cada uma registra e como usar as três juntas para planejar a próxima aula.</p>
+<nav class="pf-sum" aria-label="Partes desta etapa"></nav>
+
+<h3 id="e7-abertura">1. Para começar</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>🎯 Ao final você vai saber</b><ul>
+    <li>ler o <b>relatório da partida</b>, rodada por rodada;</li>
+    <li>o que fica <b>salvo na conta</b> e o que se perde ao recarregar;</li>
+    <li>o que a <b>autoavaliação</b> envia ao professor;</li>
+    <li>comparar o que o estudante <b>sente</b> com o que ele <b>fez</b>.</li></ul></div>
+  <div class="pf-box"><b>⏱️ Tempo</b><p>Uns <b>45 minutos</b> para estudar sozinho.</p><p>Na formação, use o roteiro de <b>2 horas</b> do item 8.</p></div>
+  <div class="pf-box"><b>🧰 Você vai precisar</b><ul>
+    <li>só do navegador: os exemplos rodam aqui mesmo;</li>
+    <li>a aba <b>4. Autoavaliação</b> do jogo aberta ao lado, depois de jogar algumas rodadas;</li>
+    <li>para a oficina: relatórios de uma partida de verdade.</li></ul></div>
+</div>
+
+<h3 id="e7-ideia">2. A ideia central: três registros, três perguntas</h3>
+<div class="pf-3">
+  <div class="pf-box"><b>📄 O relatório da partida</b><p>Responde "<b>o que aconteceu hoje?</b>". Traz o desempenho (por grupo, no Modo Professor), as questões e o histórico das rodadas. O botão 📋 copia o texto; o ⬇ baixa um arquivo <code>relatorio-partida-dados-pauling.txt</code>.</p></div>
+  <div class="pf-box"><b>💾 O progresso na conta</b><p>Responde "<b>como o estudante vem indo?</b>". O jogo exige login e guarda na conta o placar solo, as questões feitas, as últimas 100 rodadas e as últimas 200 respostas. Ao voltar, o estudante continua de onde parou.</p></div>
+  <div class="pf-box"><b>📝 A autoavaliação</b><p>Responde "<b>como o estudante se vê?</b>". São 7 afirmações com notas de 1 a 5, como se sentiu, o que achou difícil e o que aprendeu. Ela vai ao professor junto com os números do jogo.</p></div>
+</div>
+<figure class="pf-fig">
+  <svg viewBox="0 0 760 250" role="img" aria-label="Os três registros da aba Autoavaliação. O relatório da partida, copiado ou baixado pelo professor, responde o que aconteceu hoje. O progresso na conta, salvo no servidor, responde como o estudante vem indo. A autoavaliação, enviada ao professor, responde como o estudante se vê. Juntos, os três apoiam o plano da próxima aula.">
+    <text x="20" y="24" font-size="14" font-weight="900" fill="#14213D">Três registros, uma decisão</text>
+    <g font-size="12" font-weight="800">
+      <g class="sobe">
+        <rect x="18" y="42" width="226" height="96" rx="12" fill="#eef2ff" stroke="#6366f1" stroke-width="2"/>
+        <text x="32" y="64" fill="#14213D">📄 Relatório da partida</text>
+        <text x="32" y="86" fill="#3d4a55" font-weight="700">o que aconteceu hoje?</text>
+        <text x="32" y="106" fill="#3d4a55" font-weight="700">rodadas, pontos, questões</text>
+        <text x="32" y="126" fill="#4f46e5">📋 copiar · ⬇ baixar</text>
+      </g>
+      <g class="sobe">
+        <rect x="266" y="42" width="226" height="96" rx="12" fill="#ecfdf5" stroke="#16A34A" stroke-width="2"/>
+        <text x="280" y="64" fill="#14213D">💾 Progresso na conta</text>
+        <text x="280" y="86" fill="#3d4a55" font-weight="700">como vem indo?</text>
+        <text x="280" y="106" fill="#3d4a55" font-weight="700">100 rodadas · 200 respostas</text>
+        <text x="280" y="126" fill="#16A34A">salvo no servidor</text>
+      </g>
+      <g class="sobe">
+        <rect x="514" y="42" width="228" height="96" rx="12" fill="#fff7ed" stroke="#EA580C" stroke-width="2"/>
+        <text x="528" y="64" fill="#14213D">📝 Autoavaliação</text>
+        <text x="528" y="86" fill="#3d4a55" font-weight="700">como se vê?</text>
+        <text x="528" y="106" fill="#3d4a55" font-weight="700">7 itens de 1 a 5</text>
+        <text x="528" y="126" fill="#EA580C">enviada ao professor</text>
+      </g>
+      <path d="M131 142 L131 170 L380 170 M380 142 L380 196 M628 142 L628 170 L380 170" stroke="#94a3b8" stroke-width="2.5" fill="none"/>
+      <path d="M374 190 L380 200 L386 190" fill="#94a3b8"/>
+      <g class="sobe">
+        <rect x="230" y="204" width="300" height="34" rx="10" fill="#fff" stroke="#14213D" stroke-width="2"/>
+        <text x="380" y="226" fill="#14213D" text-anchor="middle">🧭 o plano da próxima aula</text>
+      </g>
+    </g>
+  </svg>
+  <figcaption>Figura 1. Cada registro responde uma pergunta; o professor junta os três.</figcaption>
+</figure>
+<div class="pf-alerta"><b>Uma melhoria no relatório e no histórico.</b> Antes, o histórico mostrava só o elemento <b>esperado</b>, e uma rodada de +5 aparecia apenas como "Revisar", igual a uma de zero ponto. Agora cada rodada mostra o elemento esperado, o <b>escolhido</b> pelo grupo e os pontos, como "revisar (+5)". As mensagens dos botões também passaram a dizer "Relatório da partida", o que ele é, e não "autoavaliação". As rodadas salvas antes da mudança continuam aparecendo, só sem o escolhido e os pontos.</div>
+
+<h3 id="e7-mao">3. Mão na massa</h3>
+<p>Em cada passo: <b>leia</b> o código, toque em <b>▶ Rodar</b>, <b>mude algo</b> e rode de novo. O código é o de <code>dadospauling/index.html</code>, simplificado.</p>
+
+<div class="pf-passo">
+  <h4><span>1</span>O relatório da partida</h4>
+  <p>O jogo guarda a rodada mais nova no começo do histórico. Para o relatório, ele inverte a lista e escreve uma linha por rodada. Mude o <code>escolhido</code> ou os <code>pontos</code> de uma rodada.</p>
+  <div class="pf-play"><pre class="pf-cod">document.body.style.cssText = "margin:0;padding:6px 8px;font:600 12px/1.35 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+// O histórico guarda a rodada mais nova primeiro; o relatório inverte.
+const HISTORICO = [
+  { n: 3, termo: "3d⁶", esperado: "Fe (Z=26)", escolhido: "Fe (Z=26)", pontos: 10 },
+  { n: 2, termo: "3p⁵", esperado: "Cl (Z=17)", escolhido: "Ar (Z=18)", pontos: 5 },
+  { n: 1, termo: "2s²", esperado: "Be (Z=4)",  escolhido: "Be (Z=4)",  pontos: 10 }
+];
+const linhas = HISTORICO.slice().reverse().map(h =&gt;
+  `#${h.n} • termo ${h.termo} • esperado ${h.esperado} • escolhido ${h.escolhido} • ` +
+  `${h.pontos === 10 ? "correto" : "revisar"} (+${h.pontos})`);
+const acertos = HISTORICO.filter(h =&gt; h.pontos === 10).length;
+const pontos = HISTORICO.reduce((s, h) =&gt; s + h.pontos, 0);
+document.body.innerHTML = ["&lt;b&gt;[1] DESEMPENHO&lt;/b&gt;",
+  `Rodadas: ${HISTORICO.length} | Acertos completos: ${acertos} | Pontos: ${pontos}`,
+  "&lt;b&gt;[3] HISTÓRICO&lt;/b&gt;", ...linhas].join("&lt;br&gt;");
+</pre></div>
+  <p><b>👀 O que observar:</b> a rodada #2 mostra que o grupo acertou a distribuição, mas escolheu o argônio no lugar do cloro: somou um elétron a mais. Antes da melhoria, ela aparecia só como "revisar", sem dizer o que deu certo. Troque os pontos da #3 para 0 e veja o desempenho mudar.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Por que o relatório inverte a lista?</li>
+      <li>O que um "revisar (+5)" com o escolhido certo diz?</li>
+      <li>No Modo Professor, o que muda na parte [1]?</li>
+      <li>Por que dar ao professor um arquivo .txt?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Para ler a aula na ordem em que aconteceu, da rodada #1 em diante. (2) Que o elemento estava certo e a distribuição não: a ordem das setas ou um subnível. (3) Aparece uma linha por grupo, com pontos e rodadas jogadas. (4) Porque abre em qualquer aparelho, cola num e-mail ou no diário de classe e não depende de internet.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>2</span>O que fica na conta</h4>
+  <p>A função <code>obter()</code> do jogo diz o que vai para o servidor, uns 5 segundos depois de cada mudança. O histórico é cortado nas 100 rodadas mais novas, e as respostas nas 200 mais novas. Mude <code>RODADAS_JOGADAS</code> e <code>RESPOSTAS_DADAS</code>.</p>
+  <div class="pf-play"><pre class="pf-cod">document.body.style.cssText = "margin:0;padding:6px 8px;font:600 12px/1.35 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+// O que o jogo guarda na conta do estudante (GEPTEC_AUTH.progresso).
+const RODADAS_JOGADAS = 130, RESPOSTAS_DADAS = 230;
+const estado = {
+  soloStats: { rounds: RODADAS_JOGADAS, correct: 84, points: 1050 },
+  history: Array.from({ length: RODADAS_JOGADAS }, (_, i) =&gt; ({ n: RODADAS_JOGADAS - i })),
+  respostas: Array.from({ length: RESPOSTAS_DADAS }, (_, i) =&gt; i + 1),
+  grupos: [{ nome: "Grupo 1", pontos: 40 }]
+};
+function obter() { // o que vai para o servidor
+  return { soloStats: estado.soloStats,
+           history: estado.history.slice(0, 100),   // as 100 rodadas mais novas
+           respostas: estado.respostas.slice(-200) }; // as 200 respostas mais novas
+}
+const salvo = obter();
+document.body.innerHTML = [
+  `Placar solo salvo: ${salvo.soloStats.rounds} rodadas, ${salvo.soloStats.correct} acertos, ${salvo.soloStats.points} pts`,
+  `Histórico: ${estado.history.length} na tela → ${salvo.history.length} salvas (da #${salvo.history.at(-1).n} à #${salvo.history[0].n})`,
+  `Respostas: ${estado.respostas.length} dadas → ${salvo.respostas.length} salvas`,
+  `Placar dos grupos salvo? ${"grupos" in salvo ? "sim" : "não: some ao recarregar"}`].join("&lt;br&gt;");
+</pre></div>
+  <p><b>👀 O que observar:</b> o placar solo vai inteiro, mas das 130 rodadas só as 100 mais novas ficam (da #31 à #130). O placar dos grupos do Modo Professor não está em <code>obter()</code>: ao recarregar a página, ele volta a zero. Ponha <code>RODADAS_JOGADAS = 40</code> e veja todas ficarem.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Por que não guardar todas as rodadas?</li>
+      <li>E se a internet cair no meio da aula?</li>
+      <li>Como não perder o placar dos grupos numa aula?</li>
+      <li>As respostas salvas trazem o quê?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Para o registro não crescer sem fim; 100 rodadas cobrem várias aulas. (2) O jogo guarda uma cópia no próprio aparelho e tenta enviar de novo, em intervalos cada vez maiores, até 10 minutos. (3) Não recarregar a página e, no fim, copiar ou baixar o relatório da partida. (4) Cada resposta verificada: a rodada ou a questão, o que foi escrito, o elemento escolhido e se estava certa.</p>
+  </details>
+</div>
+
+<div class="pf-passo">
+  <h4><span>3</span>O que o estudante sente e o que ele fez</h4>
+  <p>A autoavaliação traz notas de 1 a 5 em 7 itens, como "Sei somar os elétrons distribuídos e identificar o elemento". O exemplo compara a média das notas com o que o jogo registrou. Mude as <code>NOTAS</code> e o <code>JOGO</code>.</p>
+  <div class="pf-play"><pre class="pf-cod">document.body.style.cssText = "margin:0;padding:6px 8px;font:600 12px/1.35 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
+// Notas de 1 a 5 nos 7 itens da autoavaliação, e o que o jogo registrou.
+const NOTAS = [5, 5, 4, 5, 3, 5, 5];
+const JOGO = { rodadas: 10, completos: 4, questoesCapitulo: 2 };
+const media = NOTAS.reduce((s, n) =&gt; s + n, 0) / NOTAS.length;
+const taxa = Math.round(JOGO.completos / JOGO.rodadas * 100);
+const percebe = media &gt;= 4 ? "alta" : media &gt;= 3 ? "média" : "baixa";
+const mostra = taxa &gt;= 70 ? "alto" : taxa &gt;= 40 ? "médio" : "baixo";
+document.body.innerHTML = [
+  `Média da autoavaliação: ${media.toFixed(1)} de 5 (percepção ${percebe})`,
+  `No jogo: ${JOGO.completos} de ${JOGO.rodadas} rodadas completas (${taxa}%, desempenho ${mostra}); capítulo ${JOGO.questoesCapitulo} de 5`,
+  (percebe === "alta" &amp;&amp; mostra !== "alto")
+    ? "→ Percebe-se melhor do que o jogo mostra: converse sobre o que errou."
+    : (percebe !== "alta" &amp;&amp; mostra === "alto")
+    ? "→ Acerta mais do que pensa: valorize o que já sabe."
+    : "→ Percepção e desempenho combinam."].join("&lt;br&gt;");
+</pre></div>
+  <p><b>👀 O que observar:</b> o estudante se dá 4,6 de 5, mas completou só 4 de 10 rodadas. Essa distância é a melhor pista para a conversa. Ponha <code>NOTAS</code> todas em 3 e <code>completos: 8</code>: é o estudante que acerta mais do que pensa.</p>
+  <details><summary>🧪 Desafios (clique para ver)</summary>
+    <ol>
+      <li>Por que não usar só a média das notas?</li>
+      <li>E por que não usar só os acertos do jogo?</li>
+      <li>Os limites 70% e 40% vêm do jogo?</li>
+      <li>O que o professor vê da autoavaliação?</li>
+    </ol>
+    <p><b>Respostas:</b> (1) Porque é o que o estudante acha, não o que ele fez. (2) Porque não mostram dúvida, segurança nem o que ele quer revisar. (3) Não: são uma escolha deste exemplo; combine os seus com a coordenação. (4) Nome, turma, as notas dos 7 itens, a média, como se sentiu, o que achou difícil, o que aprendeu, os números do jogo e as últimas rodadas.</p>
+  </details>
+</div>
+<div class="pf-ideia"><b>💡 Antes de pedir a autoavaliação.</b> O jogo avisa quando o estudante ainda não validou nenhuma rodada nem respondeu questões. Peça a autoavaliação no fim da aula, depois de jogar, e leia as respostas abertas ("o que achou difícil") antes das notas: elas dizem o que revisar.</div>
+
+<h3 id="e7-plataforma">4. Onde isso está no Dados Pauling</h3>
+<table class="pf-tab"><thead><tr><th>No código</th><th>Papel (comparação)</th><th>O que você viu aqui que está lá</th></tr></thead><tbody>
+  <tr><td><code>buildSelfEvaluationReportString()</code></td><td>O relatório</td><td>As partes [1] desempenho, [2] questões e [3] histórico (Passo 1).</td></tr>
+  <tr><td><code>copySelfEvalSummary()</code> e <code>downloadSelfEvalReport()</code></td><td>Os botões</td><td>📋 copiar e ⬇ baixar o relatório da partida.</td></tr>
+  <tr><td><code>renderHistoryLog()</code></td><td>O histórico na tela</td><td>Cada rodada com o esperado, o escolhido e o resultado.</td></tr>
+  <tr><td><code>GEPTEC_AUTH.progresso()</code></td><td>A conta</td><td>O <code>obter()</code> e o <code>aplicar()</code> do progresso salvo (Passo 2).</td></tr>
+  <tr><td><code>registrarResposta()</code></td><td>O registro</td><td>Cada resposta verificada, no máximo as 200 mais novas.</td></tr>
+  <tr><td><code>GEPTEC.init({ itens, stats })</code></td><td>A autoavaliação</td><td>Os 7 itens e os números do jogo que vão ao professor (Passo 3).</td></tr>
+</tbody></table>
+<p>Para comparar com o seu: <a href="index.html" target="_blank" rel="noopener">Dados Pauling ↗</a> · <a href="Cap%C3%ADtulo%2001%20-%20Dados%20Pauling.pdf" target="_blank" rel="noopener">Capítulo 01 ↗</a></p>
+
+<h3 id="e7-erros">5. Deu errado? Os tropeços mais comuns</h3>
+<table class="pf-tab"><thead><tr><th>O que aparece</th><th>Causa provável</th><th>Como resolver</th></tr></thead><tbody>
+  <tr><td>O placar dos grupos zerou</td><td>A página foi recarregada; esse placar não é salvo.</td><td>Baixe o relatório antes de fechar ou recarregar.</td></tr>
+  <tr><td>O progresso do estudante sumiu</td><td>Ele entrou com outra conta, ou fechou a página logo depois de jogar, sem internet.</td><td>Confira a conta; com a internet de volta, abra o jogo de novo no mesmo aparelho.</td></tr>
+  <tr><td>"Nenhuma rodada validada" no relatório</td><td>As rodadas não foram validadas, só jogadas.</td><td>Toque em validar ao fim de cada rodada.</td></tr>
+  <tr><td>A autoavaliação não envia</td><td>Falta o nome, a turma ou a nota de algum item.</td><td>Preencha todos os campos e as 7 notas.</td></tr>
+  <tr><td>O botão copiar não funciona</td><td>Alguns navegadores bloqueiam a cópia.</td><td>Use o ⬇ baixar e abra o arquivo.</td></tr>
+  <tr><td>Rodadas antigas sem o "escolhido"</td><td>Foram salvas antes da melhoria.</td><td>Normal: as novas já trazem o escolhido e os pontos.</td></tr>
+</tbody></table>
+
+<h3 id="e7-teste">6. Teste rápido</h3>
+<div class="pf-quiz"><p class="pf-q">1. No relatório, "esperado Cl · escolhido Ar · revisar (+5)" quer dizer…</p>
+  <ol class="pf-ops"><li>que o grupo errou tudo.</li><li data-certa>que a distribuição estava certa e o elemento não.</li><li>que o elemento estava certo.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>Só uma das duas partes certas dá +5; o escolhido mostra qual errou.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">2. O que se perde ao recarregar a página no Modo Professor?</p>
+  <ol class="pf-ops"><li>As questões do capítulo.</li><li data-certa>O placar dos grupos.</li><li>Nada.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>O placar dos grupos não vai para a conta; baixe o relatório antes.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">3. Quantas rodadas ficam salvas na conta?</p>
+  <ol class="pf-ops"><li>Todas.</li><li>As 20 últimas.</li><li data-certa>As 100 mais novas.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>O histórico é cortado em 100; as respostas, em 200.</p></details></div>
+<div class="pf-quiz"><p class="pf-q">4. Média 4,6 na autoavaliação e 4 de 10 rodadas completas sugerem…</p>
+  <ol class="pf-ops"><li>que o jogo está errado.</li><li data-certa>que o estudante se percebe melhor do que fez.</li><li>que ele acerta mais do que pensa.</li></ol>
+  <details class="pf-resp"><summary>Resposta comentada</summary><p>A distância entre sentir e fazer é a pista para a conversa.</p></details></div>
+
+<h3 id="e7-check">7. Eu consigo…</h3>
+<p>Marque o que você já domina. Fica salvo neste aparelho e aparece na barrinha do mapa.</p>
+<ul class="pf-check" data-id="dadospauling-e7">
+  <li>Ler o relatório da partida, rodada por rodada.</li>
+  <li>Copiar ou baixar o relatório no fim da aula.</li>
+  <li>Dizer o que fica salvo na conta e o que se perde.</li>
+  <li>Explicar o que a autoavaliação envia ao professor.</li>
+  <li>Comparar a autoavaliação com o desempenho no jogo.</li>
+  <li>Usar as respostas abertas para decidir o que revisar.</li>
+  <li>Conduzir com uma turma a oficina "Do relatório à próxima aula" (item 8).</li>
+</ul>
+
+<h3 id="e7-formacao">8. Leve para a sua formação</h3>
+<p><b>Oficina "Do relatório à próxima aula"</b>, para professores da educação básica e licenciandos. Não exige saber programar.</p>
+<table class="pf-tab"><thead><tr><th>Tempo</th><th>Momento</th><th>O que os cursistas fazem</th></tr></thead><tbody>
+  <tr><td>0–30 min</td><td>Jogar</td><td>Jogam em grupos no Modo Professor, umas 8 rodadas, e baixam o relatório da partida.</td></tr>
+  <tr><td>30–45 min</td><td>Autoavaliar</td><td>Cada um preenche a autoavaliação, sem olhar o relatório.</td></tr>
+  <tr><td>45–75 min</td><td>Ler o relatório</td><td>Em duplas, marcam no relatório as rodadas de +5 e de 0 e o tipo de erro: ordem, subnível ou soma.</td></tr>
+  <tr><td>75–95 min</td><td>Comparar</td><td>Comparam a própria autoavaliação com o relatório: onde o que sentiram e o que fizeram se afastam?</td></tr>
+  <tr><td>95–120 min</td><td>Planejar</td><td>Cada dupla escreve um plano de 15 minutos de revisão, com o erro mais comum e uma atividade para ele.</td></tr>
+</tbody></table>
+<div class="pf-2">
+  <div class="pf-box"><b>🧭 Mediação</b><ul>
+    <li>Pergunte: o que o relatório mostra que a nota não mostra?</li>
+    <li>Discuta a autoavaliação como conversa, não como prova: ela não vale nota.</li>
+    <li>Leve um relatório real (sem nomes) para a turma discutir.</li></ul></div>
+  <div class="pf-box"><b>♿ Inclusão</b><ul>
+    <li>O relatório em .txt pode ser lido por leitores de tela e ampliado à vontade.</li>
+    <li>A autoavaliação pode ser lida em voz alta e respondida com ajuda.</li>
+    <li>O botão ♿ ajusta o tamanho da letra.</li></ul></div>
+</div>
+<div class="pf-box"><b>📊 Como avaliar</b><p>Peça o plano de revisão de cada dupla, com a rodada do relatório que o justifica. Bom critério: o plano parte de um erro que aparece de verdade no relatório e leva em conta o que a autoavaliação disse?</p></div>
+
+<h3 id="e7-glossario">9. Glossário</h3>
+<dl class="pf-glos">
+  <dt>Relatório da partida</dt><dd>O texto com o desempenho, as questões e as rodadas de uma partida.</dd>
+  <dt>Histórico</dt><dd>A lista das rodadas validadas, da mais nova para a mais antiga.</dd>
+  <dt>Elemento esperado</dt><dd>O elemento que a distribuição do termo sorteado dá.</dd>
+  <dt>Elemento escolhido</dt><dd>O elemento que o grupo marcou na rodada.</dd>
+  <dt>Progresso</dt><dd>O que fica salvo na conta do estudante, para continuar depois.</dd>
+  <dt>Login</dt><dd>Entrar na conta; os jogos do GEPTEC exigem login.</dd>
+  <dt>Autoavaliação</dt><dd>As notas de 1 a 5 que o estudante dá a si mesmo em 7 itens, com respostas abertas.</dd>
+  <dt>Escala de 1 a 5</dt><dd>A nota de cada item: quanto maior, mais o estudante concorda com a frase.</dd>
+  <dt>Percepção</dt><dd>Como o estudante acha que foi, comparada ao que ele fez.</dd>
+</dl>
+<p style="color:var(--pf-mut);font-weight:700;margin-top:14px">Próxima etapa (em breve): <b>Etapa 8 · 🚀 Publicar e formar</b>, sobre o caminho de uma mudança até o ar e a formação de professores com o jogo.</p>
