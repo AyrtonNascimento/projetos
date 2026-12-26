@@ -3,6 +3,7 @@
    ========================================================= */
 import { $, $$, esc, api, msgErro, num, pref, salvarPref, simples, semMovimento } from "./util.js?v=20261220b";
 import { TRILHAS } from "./conteudo.js?v=20261225d";
+import * as OFF from "./offline.js";
 
 const V = "20261225e";
 const main = $("#conteudo");
@@ -83,6 +84,7 @@ async function rotear(){
   try { speechSynthesis.cancel(); } catch (e) {}
   $$(".abas a").forEach(a => a.toggleAttribute("aria-current", a.dataset.r === (ABA[nome] || nome)));
   fecharMenu();
+  if (OFF.barrar(main, nome)) { main.className = "rota-" + nome; document.title = "Sem internet · NÚCLEO LAB"; return; }
   main.innerHTML = `<div class="carregando"><span class="spin" aria-hidden="true"></span> Carregando…</div>`;
   try {
     const mod = await ROTAS[nome]();
@@ -120,6 +122,7 @@ function montarInicio(el){
         <p>${nome ? `Olá, <b>${esc(nome)}</b>! ` : ""}${feitas ? `Você já concluiu <b>${feitas} de 8</b> trilhas. Continue pela trilha ${prox.n}: <b>${esc(prox.titulo)}</b>.` : "Comece pela trilha 1 e avance no seu ritmo. Cada trilha concluída vale XP."}</p>
         <p class="btns"><a class="btn pri grande" href="#/trilhas/${prox.n}">🧭 ${feitas ? "Continuar a trilha" : "Começar a trilha 1"}</a>
           <a class="btn grande" href="#/laboratorios">🔬 Laboratórios</a> <a class="btn grande" href="#/xr">🧊 3D · RA · RV</a></p>
+        <p class="btns" data-instalar hidden></p>
       </div>
       <div>${svgAtomo()}</div>
     </section>
@@ -147,6 +150,7 @@ function montarInicio(el){
       ${ctx.ehProfessor() ? `<p class="btns"><a class="btn lar" href="#/professor">🧑‍🏫 Painel do professor: turmas, questões e avaliações</a></p>` :
         `<p class="dica">É professor(a)? Em <a href="#/painel">Meu painel</a> você pede o perfil de professor para criar turmas, questões e avaliações.</p>`}
     </section>`;
+    OFF.preencher(el.querySelector("[data-instalar]"));
   };
   desenhar();
   const f = () => desenhar();
@@ -238,6 +242,7 @@ function fecharMenu(){ const t = $(".app-topo"), b = $("#menuBtn"); if (t) t.cla
 
 /* ---------- partida ---------- */
 fundo();
+OFF.iniciar($("#offAviso"));
 window.addEventListener("hashchange", rotear);
 document.addEventListener("click", e => {
   const a = e.target.closest('a[href^="#/"]');
