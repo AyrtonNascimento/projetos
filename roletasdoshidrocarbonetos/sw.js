@@ -1,6 +1,6 @@
 /* =========================================================
    Roletas dos Hidrocarbonetos · funcionamento sem internet (service worker)
-   Na primeira visita com internet, guarda no aparelho tudo o que o jogo precisa (menos de 1 MB).
+   Na primeira visita com internet, guarda no aparelho tudo o que o jogo precisa (cerca de 1,1 MB, com o 3D).
    Depois, tudo funciona sem conexão: roletas, treino guiado, modo clássico, Aprender e questões.
    O que depende do servidor (login e progresso na conta) vai sempre à rede.
    A versão vem do ?v= com que o offline.js registra este arquivo: trocar o carimbo troca o cache.
@@ -8,10 +8,15 @@
    ========================================================= */
 const V = new URL(self.location.href).searchParams.get("v") || "0";
 const CACHE = "roletashc-" + V, EXTERNO = "roletashc-externo";
-const MODULOS = ["app", "carbonito", "classico", "conteudo", "desenho", "offline", "quimica", "roleta", "rodada"];
+const MODULOS = ["app", "cap2d", "carbonito", "classico", "conteudo", "desenho", "geom3d", "mol3d", "offline", "palco3d", "quimica", "roleta", "rodada"];
 const ARQUIVOS = [
   "./", "index.html", "manifest.webmanifest", `css/roletas.css?v=${V}`, ...MODULOS.map(m => `js/${m}.js?v=${V}`), "geptec-kit.js?v=1",
   "geptec-circulo.png", "geptec-horizontal.png", "ifal-horizontal.png", "ifal-vertical.png", "icone-192.png", "icone-512.png",
+  // Three.js r170 (licença MIT) para as moléculas em 3D, RA e RV
+  "lib/three/three.module.min.js", "lib/three/addons/controls/OrbitControls.js", "lib/three/addons/environments/RoomEnvironment.js",
+  "lib/three/addons/exporters/USDZExporter.js", "lib/three/addons/libs/fflate.module.js",
+  // foto e gravação (só administrador), do portal GEPTEC
+  "../captura.js?v=6", "../mp4inteiro.js?v=1",
   // o motor de nomenclatura do OrganiLab 3D (corrige os nomes)
   "../organica/js/estrutura.js", "../organica/js/nomenclatura.js",
   // do portal GEPTEC (login, acessibilidade, compartilhar, contador)

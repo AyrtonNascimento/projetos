@@ -4,6 +4,10 @@
    Valores numéricos (ebulição e densidade) a 1 atm: NIST Chemistry WebBook e CRC Handbook of
    Chemistry and Physics. Nada de habilidade da BNCC aqui antes da conferência com o documento oficial.
    ========================================================= */
+import { botao3D } from "./mol3d.js?v=20261227b";
+/* linha de botões "ver em 3D" (cada um abre o visor com RA e RV) */
+const ver3D = (...itens) => `<p class="linha ver3d">${itens.map(([cad, t]) => botao3D(cad, t, `🧊 ${t} em 3D`)).join("")}</p>`;
+const BUTANO = { n: 4, lig: "an" };
 
 /* figura: carbono tetraédrico */
 const TETRA = `<svg viewBox="0 0 220 150" class="fig" role="img" aria-label="Carbono no centro com quatro ligações simples para hidrogênios, formando um tetraedro com ângulos de 109,5 graus"><title>Carbono tetraédrico (metano)</title>
@@ -22,6 +26,7 @@ H — C — C — C — C — H
     H   H   H   H</pre></figure>
 <figure><figcaption>Condensada</figcaption><p class="grande">H₃C–CH₂–CH₂–CH₃</p></figure>
 <figure><figcaption>Em bastão</figcaption><svg viewBox="0 0 150 60" class="bastao" role="img" aria-label="Fórmula em bastão do butano: uma linha em zigue-zague com três segmentos"><title>Butano em bastão</title><polyline points="10,45 50,15 90,45 130,15" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></svg></figure>
+<figure class="r3d"><figcaption>3D, RA e RV</figcaption><p>O modelo de esferas e varetas mostra o zigue-zague real: cada carbono é tetraédrico (109,5°).</p>${botao3D(BUTANO, "Butano", "🧊 Abrir o butano em 3D")}</figure>
 </div>`;
 
 export const UNIDADES = [
@@ -29,12 +34,13 @@ export const UNIDADES = [
     id: "fundamentos", n: "01", emoji: "⚛️", titulo: "Fundamentos da Química Orgânica",
     resumo: "O carbono, a tetravalência, as ligações sigma e pi, a hibridização e as formas de representar uma molécula.",
     secoes: [
-      { t: "O átomo de carbono", html: `<p>O carbono (Z = 6) tem <b>4 elétrons na camada de valência</b>. Para ficar estável, ele compartilha esses elétrons em <b>quatro ligações covalentes</b>: é a <b>tetravalência</b>, a base de toda a Química Orgânica.</p><p>O carbono também se liga a <b>outros carbonos</b>, formando cadeias longas, ramificadas e anéis. Por isso existem milhões de compostos orgânicos.</p>${TETRA}` },
+      { t: "O átomo de carbono", html: `<p>O carbono (Z = 6) tem <b>4 elétrons na camada de valência</b>. Para ficar estável, ele compartilha esses elétrons em <b>quatro ligações covalentes</b>: é a <b>tetravalência</b>, a base de toda a Química Orgânica.</p><p>O carbono também se liga a <b>outros carbonos</b>, formando cadeias longas, ramificadas e anéis. Por isso existem milhões de compostos orgânicos.</p>${TETRA}${ver3D([{ n: 1, lig: "an" }, "Metano"])}` },
       { t: "Ligações simples, duplas e triplas", html: `<table><caption>Ligação entre dois carbonos</caption><thead><tr><th scope="col">Ligação</th><th scope="col">Símbolo</th><th scope="col">Sigma (σ)</th><th scope="col">Pi (π)</th></tr></thead><tbody>
         <tr><th scope="row">Simples</th><td>C–C</td><td>1</td><td>0</td></tr><tr><th scope="row">Dupla</th><td>C=C</td><td>1</td><td>1</td></tr><tr><th scope="row">Tripla</th><td>C≡C</td><td>1</td><td>2</td></tr></tbody></table>
         <p>A ligação <b>sigma</b> é a primeira entre dois átomos (orbitais frente a frente). As ligações <b>pi</b> só aparecem nas duplas e triplas (orbitais lado a lado) e são mais fáceis de romper: por isso alcenos e alcinos reagem mais que os alcanos.</p>` },
       { t: "Hibridização e geometria", html: `<table><caption>O carbono conforme as suas ligações</caption><thead><tr><th scope="col">Ligações do carbono</th><th scope="col">Hibridização</th><th scope="col">Geometria</th><th scope="col">Ângulo</th></tr></thead><tbody>
-        <tr><td>4 simples</td><td>sp³</td><td>tetraédrica</td><td>109,5°</td></tr><tr><td>1 dupla + 2 simples</td><td>sp²</td><td>trigonal plana</td><td>120°</td></tr><tr><td>1 tripla + 1 simples, ou 2 duplas</td><td>sp</td><td>linear</td><td>180°</td></tr></tbody></table>` },
+        <tr><td>4 simples</td><td>sp³</td><td>tetraédrica</td><td>109,5°</td></tr><tr><td>1 dupla + 2 simples</td><td>sp²</td><td>trigonal plana</td><td>120°</td></tr><tr><td>1 tripla + 1 simples, ou 2 duplas</td><td>sp</td><td>linear</td><td>180°</td></tr></tbody></table>
+        <p>Gire os modelos e compare os ângulos:</p>${ver3D([{ n: 1, lig: "an" }, "Metano (sp³)"], [{ n: 2, lig: "an" }, "Etano (sp³)"], [{ n: 2, lig: "en", pos: 1 }, "Eteno (sp²)"], [{ n: 2, lig: "in", pos: 1 }, "Etino (sp)"])}` },
       { t: "Representações das estruturas", html: `<p>A mesma molécula pode ser escrita de vários jeitos. Veja o <b>butano</b>, um dos gases do botijão de cozinha:</p>${REPRES}<p>Na fórmula em bastão, cada ponta e cada vértice é um carbono, e os hidrogênios ficam subentendidos.</p>` }
     ],
     quiz: [
@@ -48,7 +54,7 @@ export const UNIDADES = [
     resumo: "Aberta ou fechada, normal ou ramificada, saturada ou insaturada, homogênea, aromática, alicíclica, mista e a classificação dos carbonos.",
     secoes: [
       { t: "Aberta ou fechada", html: `<p><b>Aberta (acíclica)</b>: as pontas da cadeia não se encontram, como no butano. <b>Fechada (cíclica)</b>: os carbonos formam um anel, como no ciclo-hexano. <b>Mista</b>: tem uma parte aberta e uma fechada, como no metilciclo-hexano.</p>` },
-      { t: "Normal ou ramificada", html: `<p><b>Normal</b>: só duas pontas (extremidades). <b>Ramificada</b>: três ou mais pontas, isto é, há ramos saindo da cadeia principal, como no metilpropano.</p>` },
+      { t: "Normal ou ramificada", html: `<p><b>Normal</b>: só duas pontas (extremidades). <b>Ramificada</b>: três ou mais pontas, isto é, há ramos saindo da cadeia principal, como no metilpropano.</p>${ver3D([BUTANO, "Butano (normal)"], [{ n: 3, lig: "an", ramos: [{ pos: 2, tam: 1 }] }, "Metilpropano (ramificada)"])}` },
       { t: "Saturada ou insaturada", html: `<p><b>Saturada</b>: só ligações simples entre carbonos. <b>Insaturada</b>: tem pelo menos uma ligação dupla ou tripla entre carbonos.</p>` },
       { t: "Homogênea ou heterogênea", html: `<p><b>Heterogênea</b> é a cadeia com um <b>heteroátomo</b> (O, N, S…) entre dois carbonos. Os <b>hidrocarbonetos</b> só têm carbono e hidrogênio, então as cadeias deles são sempre <b>homogêneas</b>.</p>` },
       { t: "Alifática, aromática e alicíclica", html: `<p><b>Aromática</b>: tem anel benzênico (seis carbonos com ligações que se alternam, como no benzeno). <b>Alifática</b>: não tem anel aromático. A cadeia fechada que não é aromática chama-se <b>alicíclica</b>, como a do ciclo-hexano.</p>` },
@@ -72,7 +78,8 @@ export const UNIDADES = [
         <tr><th scope="row">Cicloalcano</th><td>fechada, só simples</td><td>CₙH₂ₙ</td><td>ciclo-hexano, C₆H₁₂</td></tr>
         <tr><th scope="row">Cicloalceno</th><td>fechada, uma dupla</td><td>CₙH₂ₙ₋₂</td><td>ciclo-hexeno, C₆H₁₀</td></tr>
         <tr><th scope="row">Aromático</th><td>anel benzênico</td><td>—</td><td>benzeno, C₆H₆; tolueno (metilbenzeno), C₇H₈</td></tr></tbody></table></div>
-        <p>Repare: alcinos e alcadienos com o mesmo número de carbonos têm a <b>mesma fórmula geral</b> (são isômeros), assim como alcenos e cicloalcanos.</p>` },
+        <p>Repare: alcinos e alcadienos com o mesmo número de carbonos têm a <b>mesma fórmula geral</b> (são isômeros), assim como alcenos e cicloalcanos.</p>
+        <p>As cadeias abertas da tabela em 3D (as fechadas e o benzeno ficam para quando o jogo tiver anéis):</p>${ver3D([{ n: 3, lig: "an" }, "Propano"], [{ n: 2, lig: "en", pos: 1 }, "Eteno"], [{ n: 2, lig: "in", pos: 1 }, "Etino"])}` },
       { t: "Mais de uma insaturação", html: `<p>Há hidrocarbonetos com várias ligações duplas, como o <b>isopreno</b> (2-metilbuta-1,3-dieno, C₅H₈), unidade da borracha natural, e o <b>β-caroteno</b> da cenoura, com 11 duplas conjugadas. Cada ligação dupla a mais tira 2 hidrogênios da fórmula; cada tripla tira 4; cada anel tira 2.</p>` }
     ],
     quiz: [
@@ -119,7 +126,8 @@ export const UNIDADES = [
         <div class="tabela"><table><caption>Temperatura de ebulição a 1 atm (°C)</caption><thead><tr><th scope="col">Alcano normal</th><th scope="col">TE</th><th scope="col">Isômeros C₅H₁₂</th><th scope="col">TE</th></tr></thead><tbody>
         <tr><td>metano</td><td>−161,5</td><td>pentano</td><td>36,1</td></tr><tr><td>etano</td><td>−88,6</td><td>2-metilbutano</td><td>27,8</td></tr><tr><td>propano</td><td>−42,1</td><td>2,2-dimetilpropano</td><td>9,5</td></tr>
         <tr><td>butano</td><td>−0,5</td><td></td><td></td></tr><tr><td>hexano</td><td>68,7</td><td></td><td></td></tr><tr><td>octano</td><td>125,7</td><td></td><td></td></tr></tbody></table></div>
-        <p>Até 4 carbonos, os alcanos são gases à temperatura ambiente (GLP: propano e butano); de 5 a cerca de 17, líquidos (gasolina, querosene, diesel); acima disso, sólidos (parafina). Moléculas pequenas evaporam fácil: são mais <b>voláteis</b>.</p>` },
+        <p>Até 4 carbonos, os alcanos são gases à temperatura ambiente (GLP: propano e butano); de 5 a cerca de 17, líquidos (gasolina, querosene, diesel); acima disso, sólidos (parafina). Moléculas pequenas evaporam fácil: são mais <b>voláteis</b>.</p>
+        <p>Compare a forma dos isômeros C₅H₁₂: o pentano é comprido; o 2,2-dimetilpropano é quase uma bola.</p>${ver3D([{ n: 5, lig: "an" }, "Pentano"], [{ n: 4, lig: "an", ramos: [{ pos: 2, tam: 1 }] }, "2-metilbutano"], [{ n: 3, lig: "an", ramos: [{ pos: 2, tam: 1 }, { pos: 2, tam: 1 }] }, "2,2-dimetilpropano"])}` },
       { t: "Combustão", html: `<p><b>Completa</b> (oxigênio suficiente): forma CO₂ e água. CH₄ + 2 O₂ → CO₂ + 2 H₂O. &nbsp; C₃H₈ + 5 O₂ → 3 CO₂ + 4 H₂O.</p><p><b>Incompleta</b> (pouco oxigênio): forma monóxido de carbono (CO, tóxico) e fuligem (C). A chama amarela do fogão desregulado é sinal disso.</p>` },
       { t: "Impactos ambientais", html: `<p>Queimar combustíveis fósseis lança CO₂, que intensifica o <b>efeito estufa</b>. A queima incompleta libera CO e material particulado, que fazem mal à saúde. Vazamentos de petróleo formam manchas que boiam (menos densas que a água) e matam a vida marinha. O metano também é um gás de efeito estufa, liberado por aterros, pela pecuária e por vazamentos de gás natural.</p>` }
     ],
@@ -133,6 +141,7 @@ export const UNIDADES = [
 
 /* Exemplo animado da Unidade 04: o próprio exemplo da 2ª etapa do capítulo.
    Hexano + metil no C2 + propil no C4 → a cadeia mais longa muda → 4-etil-2-metil-heptano. */
+export { ver3D };
 export const EXEMPLO_CAP = { n: 6, lig: "an", ramos: [{ pos: 2, tam: 1 }, { pos: 4, tam: 3 }] };
 export const PASSOS_EXEMPLO = [
   "1) As roletas deram hexano (6 carbonos, ligação simples). Na roleta 03 saíram 2 ramos: um metil (1C), preso no carbono 2, e um propil (3C), preso no carbono 4.",
@@ -145,16 +154,16 @@ export const PASSOS_EXEMPLO = [
 /* As cinco questões complementares do capítulo, com as observações da revisão científica */
 export const QUESTOES_CAP = [
   { id: "q1", fonte: "UFSC", p: "Com relação ao composto CH₃–CH₂–CH₂–CH(CH₂–CH₃)–C(CH₃)₃, os nomes dos grupos ligados ao carbono terciário são:",
-    op: ["etil, n-propil e t-butil", "etil, n-propil e s-butil", "metil, etil e n-propil", "metil e 3-hexil", "etil, n-propil e isobutil"], c: 0,
+    op: ["etil, n-propil e t-butil", "etil, n-propil e s-butil", "metil, etil e n-propil", "metil e 3-hexil", "etil, n-propil e isobutil"], c: 0, m3d: [[{ n: 6, lig: "an", ramos: [{ pos: 2, tam: 1 }, { pos: 2, tam: 1 }, { pos: 3, tam: 2 }] }, "O composto da questão"]],
     ex: "O carbono terciário (CH) está ligado a um n-propil (CH₂CH₂CH₃), a um etil (CH₂CH₃) e a um terc-butil (C(CH₃)₃). Nome sistemático do terc-butil: 2-metilpropan-2-il." },
   { id: "q2", fonte: "UFF-RJ", p: "O limoneno, hidrocarboneto cíclico insaturado do aroma da laranja e do limão, é denominado:",
     op: ["1-metil-4-(isopropenil)cicloexeno", "1-metil-2-(4-propenil)cicloexeno", "1-(isopropenil)-4-metil-cicloexeno", "1-metil-4-(1-propenil)cicloexeno", "1-(isopropenil)-4-metil-3-cicloexeno"], c: 0,
     ex: "A alternativa a está certa na nomenclatura usual dos livros. Na escrita atual da IUPAC, o nome é 1-metil-4-(prop-1-en-2-il)ciclo-hex-1-eno." },
-  { id: "q3", fonte: "Capítulo 10", p: "O composto 2-metilpent-2-eno tem fórmula molecular:", op: ["C₆H₁₀", "C₅H₁₂", "C₆H₁₂", "C₅H₁₀", "C₅H₈"], c: 2,
+  { id: "q3", fonte: "Capítulo 10", p: "O composto 2-metilpent-2-eno tem fórmula molecular:", op: ["C₆H₁₀", "C₅H₁₂", "C₆H₁₂", "C₅H₁₀", "C₅H₈"], c: 2, m3d: [[{ n: 5, lig: "en", pos: 2, ramos: [{ pos: 2, tam: 1 }] }, "2-metilpent-2-eno"]],
     ex: "Cadeia de 5 carbonos + 1 do metil = 6 carbonos, com uma dupla: CₙH₂ₙ = C₆H₁₂." },
-  { id: "q4", fonte: "Capítulo 10", p: "Qual é o nome dos compostos C(CH₃)₄ e H₃C–CH₂–CH₂–CH₂–CH₃?", op: ["2,2-dimetilpropano e pentano", "tetrametilmetano e pentano", "neopentano e butano", "2-metilbutano e pentano"], c: 0,
+  { id: "q4", fonte: "Capítulo 10", p: "Qual é o nome dos compostos C(CH₃)₄ e H₃C–CH₂–CH₂–CH₂–CH₃?", op: ["2,2-dimetilpropano e pentano", "tetrametilmetano e pentano", "neopentano e butano", "2-metilbutano e pentano"], c: 0, m3d: [[{ n: 3, lig: "an", ramos: [{ pos: 2, tam: 1 }, { pos: 2, tam: 1 }] }, "2,2-dimetilpropano"], [{ n: 5, lig: "an" }, "Pentano"]],
     ex: "C(CH₃)₄: cadeia principal de 3 carbonos com dois metil no carbono 2, o 2,2-dimetilpropano. O segundo é o pentano. Os dois são isômeros, C₅H₁₂." },
-  { id: "q5", fonte: "Capítulo 10", p: "Forme a estrutura do 2-metilpent-2-eno. Qual é a fórmula condensada correta?", op: ["H₃C–C(CH₃)=CH–CH₂–CH₃", "H₃C–CH(CH₃)–CH=CH–CH₃", "H₂C=C(CH₃)–CH₂–CH₂–CH₃", "H₃C–C(CH₃)=C=CH–CH₃"], c: 0,
+  { id: "q5", fonte: "Capítulo 10", m3d: [[{ n: 5, lig: "en", pos: 2, ramos: [{ pos: 2, tam: 1 }] }, "2-metilpent-2-eno"]], p: "Forme a estrutura do 2-metilpent-2-eno. Qual é a fórmula condensada correta?", op: ["H₃C–C(CH₃)=CH–CH₂–CH₃", "H₃C–CH(CH₃)–CH=CH–CH₃", "H₂C=C(CH₃)–CH₂–CH₂–CH₃", "H₃C–C(CH₃)=C=CH–CH₃"], c: 0,
     ex: "Cadeia de 5 carbonos com a dupla entre C2 e C3 e o metil no C2: H₃C–C(CH₃)=CH–CH₂–CH₃, como na resposta do capítulo." }
 ];
 

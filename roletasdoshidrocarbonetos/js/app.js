@@ -1,18 +1,20 @@
 /* =========================================================
-   Roletas dos Hidrocarbonetos Digital (Carbon Spin 3D) · V1.0, núcleo pedagógico
-   Rotas: #/inicio #/aprender[/unidade] #/roletas #/treino #/classico #/questoes #/regras #/desempenho #/sobre
+   Roletas dos Hidrocarbonetos Digital (Carbon Spin 3D) · V1.1: núcleo pedagógico + moléculas em 3D, RA e RV
+   Rotas: #/inicio #/aprender[/unidade] #/roletas #/treino #/classico #/questoes #/moleculas #/regras #/desempenho #/sobre
    Base: Capítulo 10 de Elaboração de Jogos Didáticos no Ensino de Química (Nascimento, Medeiros e Viana).
    ========================================================= */
-import { ROLETAS, criarRoleta, som } from "./roleta.js?v=20261227a";
-import * as Q from "./quimica.js?v=20261227a";
-import { criarCarbonito, FALAS } from "./carbonito.js?v=20261227a";
-import { UNIDADES, EXEMPLO_CAP, PASSOS_EXEMPLO, QUESTOES_CAP, REVISAO } from "./conteudo.js?v=20261227a";
-import { estruturaSVG } from "./desenho.js?v=20261227a";
-import * as R from "./rodada.js?v=20261227a";
-import * as C from "./classico.js?v=20261227a";
-import * as OFF from "./offline.js?v=20261227a";
+import { ROLETAS, criarRoleta, som } from "./roleta.js?v=20261227b";
+import * as Q from "./quimica.js?v=20261227b";
+import { criarCarbonito, FALAS } from "./carbonito.js?v=20261227b";
+import { UNIDADES, EXEMPLO_CAP, PASSOS_EXEMPLO, QUESTOES_CAP, REVISAO, ver3D } from "./conteudo.js?v=20261227b";
+import * as M3 from "./mol3d.js?v=20261227b";
+import * as CAP from "./cap2d.js?v=20261227b";
+import { estruturaSVG } from "./desenho.js?v=20261227b";
+import * as R from "./rodada.js?v=20261227b";
+import * as C from "./classico.js?v=20261227b";
+import * as OFF from "./offline.js?v=20261227b";
 
-const V = "1.0.0";
+const V = "1.1.0";
 const PDF_CAP = encodeURI("Capítulo 10 - Roletas dos Hidrocarbonetos.pdf");
 const PDF_PUBLICADO = false;   // o PDF do capítulo só vai ao ar com o aval do autor (como no Dominó)
 const botaoPDF = (t = "📄 Abrir o PDF do Capítulo 10") => PDF_PUBLICADO ? `<p><a class="bt" href="${PDF_CAP}" target="_blank" rel="noopener">${t}</a></p>` : "";
@@ -60,7 +62,7 @@ const ctxBase = () => ({ anunciar, ler, registrar, salvar, P: () => P });
 
 /* ---------- rotas ---------- */
 const ROTAS = { inicio: telaInicio, aprender: telaAprender, roletas: telaRoletas, treino: telaTreino, classico: () => C.telaClassico(main, ctxComCarbonito()),
-  questoes: telaQuestoes, regras: telaRegras, desempenho: telaDesempenho, sobre: telaSobre };
+  questoes: telaQuestoes, moleculas: telaMoleculas, regras: telaRegras, desempenho: telaDesempenho, sobre: telaSobre };
 const semConsulta = () => location.hash.replace(/^#\/?/, "").split("?")[0];
 const partesRota = () => semConsulta().split("/").map(decodeURIComponent);
 const rotaAtual = () => semConsulta().split("/")[0] || "inicio";
@@ -68,12 +70,13 @@ function desenhar() {
   const r = ROTAS[rotaAtual()] ? rotaAtual() : "inicio";
   document.querySelectorAll("#abas a").forEach(a => { if (a.dataset.r === r) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
   $("#abas").classList.remove("aberto"); $("#menuBt").setAttribute("aria-expanded", "false");
-  C.parar();
+  C.parar(); M3.fechar(); CAP.rota(r);
   if (!OFF.barrar(main, r)) ROTAS[r](partesRota());
   main.focus({ preventScroll: true }); window.scrollTo(0, 0);
 }
 addEventListener("hashchange", desenhar);
 OFF.iniciar($("#offAviso"));
+M3.ligar3D(); M3.configurar({ falar: t => ler(t) });
 $("#menuBt").addEventListener("click", () => { const a = $("#abas").classList.toggle("aberto"); $("#menuBt").setAttribute("aria-expanded", String(a)); });
 $("#temaBt").addEventListener("click", () => {
   const r = document.documentElement, escuro = !r.classList.contains("escuro");
@@ -149,7 +152,7 @@ function exemploAnimado(el) {
   let k = 0;
   const pintar = () => {
     const mostra = k >= 2;
-    el.innerHTML = `<div class="exemplo"><figure class="previa">${estruturaSVG(EXEMPLO_CAP, { principal: mostra ? nc.principal : null, numerar: k >= 3, titulo: "Exemplo do capítulo" })}</figure>
+    el.innerHTML = `<div class="exemplo"><figure class="previa">${estruturaSVG(EXEMPLO_CAP, { principal: mostra ? nc.principal : null, numerar: k >= 3, titulo: "Exemplo do capítulo" })}</figure>${k === PASSOS_EXEMPLO.length - 1 ? ver3D([EXEMPLO_CAP, "4-etil-2-metil-heptano"]) : ""}
       <p class="passo-ex" aria-live="polite">${PASSOS_EXEMPLO[k]}</p>
       <div class="linha"><button type="button" class="bt" id="exAnt" ${k ? "" : "disabled"}>← Passo anterior</button><button type="button" class="bt pri" id="exProx" ${k < PASSOS_EXEMPLO.length - 1 ? "" : "disabled"}>Próximo passo →</button><span class="suave">Passo ${k + 1} de ${PASSOS_EXEMPLO.length}</span></div></div>`;
     $("#exAnt", el).addEventListener("click", () => { k--; pintar(); $("#exAnt", el).focus(); });
@@ -235,10 +238,19 @@ function telaQuestoes() {
       const j = +b.dataset.j, ok = j === q.c;
       f.querySelectorAll("button").forEach(x => { x.disabled = true; if (+x.dataset.j === q.c) x.classList.add("certa"); }); if (!ok) b.classList.add("errada");
       f.querySelector(".retorno").innerHTML = (ok ? "✅ Certo! " : `❌ A resposta é a letra ${String.fromCharCode(97 + q.c)}. `) + q.ex;
+      if (q.m3d) f.querySelector(".retorno").insertAdjacentHTML("beforeend", ver3D(...q.m3d));
       if (P.questoes[q.id] === undefined) { P.questoes[q.id] = ok; salvar(); }
       cb.dizer(ok ? "Acertou! " + q.ex : "Veja o porquê: " + q.ex, ok ? "feliz" : "pensando");
     }));
   });
+}
+
+/* ================= MOLÉCULAS 3D (cotidiano) ================= */
+function telaMoleculas() {
+  main.innerHTML = `<h1>🧊 Moléculas em 3D</h1><p class="lead">Hidrocarbonetos do dia a dia em modelo de esferas e varetas, com a geometria real (109,5°, 120° e 180°). Toque em uma molécula para girar, aproximar, ver em <b>Realidade Aumentada</b> (na sua mesa, pela câmera) ou em <b>Realidade Virtual</b> (com óculos de papelão ou em tela cheia).</p>
+    <p class="suave">Cinza-escuro = carbono · branco = hidrogênio · dourado = cadeia principal · azul = número do carbono. Cada modelo tem descrição em texto e em voz.</p>
+    ${M3.galeriaHTML()}<p class="suave">Toda cadeia que você montar no Treino e no Modo clássico também abre em 3D, no botão 🧊 do resultado.</p>`;
+  mediador("Escolha uma molécula e gire com o dedo. Repare como o carbono com só ligações simples fica em forma de tetraedro!");
 }
 
 /* ================= COMO JOGAR ================= */
@@ -287,11 +299,12 @@ function telaSobre() {
     <section class="secao"><h2>Revisão científica do capítulo</h2><p>Pontos do texto original que a versão digital corrige ou atualiza:</p>
       <div class="tabela"><table><caption>Correções e atualizações</caption><thead><tr><th scope="col">Onde</th><th scope="col">No capítulo</th><th scope="col">Na versão digital</th><th scope="col">Por quê</th></tr></thead><tbody>${REVISAO.map(r => `<tr><td>${r.onde}</td><td>${r.original}</td><td>${r.digital}</td><td>${r.porque}</td></tr>`).join("")}</tbody></table></div></section>
     <section class="secao"><h2>Versões</h2><ol class="versoes">
-      <li class="feito"><b>V1.0 · Núcleo pedagógico</b> (esta): identidade visual, Carbonito, as cinco unidades, as três roletas originais, treino guiado, modo clássico e as questões do capítulo.</li>
-      <li><b>V1.1</b> · construtor molecular livre e validação química completa.</li><li><b>V1.2</b> · gamificação: níveis, conquistas e missões.</li>
-      <li><b>V1.3</b> · biblioteca de moléculas 3D.</li><li><b>V1.4</b> · realidade aumentada e virtual.</li><li><b>V1.5</b> · cotidiano e laboratório virtual.</li>
-      <li><b>V1.6</b> · sala de aula ao vivo.</li><li><b>V1.7</b> · painéis, avaliações e relatórios.</li><li><b>V1.8</b> · cartões moleculares com QR Code.</li>
-      <li><b>V1.9</b> · validação no GEPTEC Valida.</li><li><b>V2.0</b> · auditoria e consolidação.</li></ol></section>
+      <li class="feito"><b>V1.0 · Núcleo pedagógico</b>: identidade visual, Carbonito, as cinco unidades, as três roletas originais, treino guiado, modo clássico e as questões do capítulo.</li>
+      <li class="feito"><b>V1.1 · Moléculas em 3D, RA e RV</b> (esta): toda estrutura do jogo abre em 3D, com Realidade Aumentada e Virtual, a galeria de moléculas do cotidiano e foto/gravação para o administrador. Estava prevista para as versões 1.3 a 1.5 e foi antecipada.</li>
+      <li><b>V1.2</b> · construtor molecular livre e validação química completa.</li><li><b>V1.3</b> · gamificação: níveis, conquistas e missões.</li>
+      <li><b>V1.4</b> · laboratório virtual (combustão, densidade e ebulição).</li><li><b>V1.5</b> · sala de aula ao vivo.</li>
+      <li><b>V1.6</b> · painéis, avaliações e relatórios.</li><li><b>V1.7</b> · cartões moleculares com QR Code.</li>
+      <li><b>V1.8</b> · cadeias fechadas e aromáticos.</li><li><b>V1.9</b> · validação no GEPTEC Valida.</li><li><b>V2.0</b> · auditoria e consolidação.</li></ol></section>
     <p class="suave">Versão ${V}.</p>`;
   mediador("Este jogo nasceu no papel, com MDF e cartolina. A versão digital mantém as regras e a autoria, e marca o que é novo.");
 }

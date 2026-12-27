@@ -5,10 +5,10 @@
 import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
-import * as Q from "../js/quimica.js?v=20261227a";
-import { ROLETAS, sortear } from "../js/roleta.js?v=20261227a";
-import * as R from "../js/rodada.js?v=20261227a";
-import { UNIDADES, EXEMPLO_CAP, QUESTOES_CAP, REVISAO } from "../js/conteudo.js?v=20261227a";
+import * as Q from "../js/quimica.js?v=20261227b";
+import { ROLETAS, sortear } from "../js/roleta.js?v=20261227b";
+import * as R from "../js/rodada.js?v=20261227b";
+import { UNIDADES, EXEMPLO_CAP, QUESTOES_CAP, REVISAO } from "../js/conteudo.js?v=20261227b";
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), "..");
 let ok = 0, falhas = 0;
@@ -112,6 +112,37 @@ t("sw registrado com o mesmo carimbo", [...carimbos].every(c => ler("js/offline.
 t("página carrega a acessibilidade", html.includes("../acessibilidade.js"));
 t("Linhas 1 e 4 na página", /\[1,\s*"Tecnologias Educacionais e Jogos"\]/.test(html) && /\[4,\s*"Recursos Didáticos/.test(html));
 t("motor do OrganiLab existe", existsSync(join(RAIZ, "../organica/js/nomenclatura.js")) && existsSync(join(RAIZ, "../organica/js/estrutura.js")));
+
+/* 9. moléculas em 3D: geometria real, botões do conteúdo e galeria */
+const G = await import("../js/geom3d.js?v=20261227b"), M3 = await import("../js/mol3d.js?v=20261227b");
+const D = (g, i, j) => Math.hypot(...g.atomos[i].p.map((v, k) => v - g.atomos[j].p[k]));
+const COMP = { "CC1": 1.54, "CC2": 1.34, "CC3": 1.2, "CH1": 1.09 };
+function geomOk(cad, rot) {
+  const c = Q.nomeCerto(cad); if (!c.ok) return t(`3D ${rot}: tem nome`, false);
+  const g = G.geometria(c.m), f = Q.formulaDe(c.m);
+  let erroL = 0, erroA = 0;
+  g.ligacoes.forEach(l => { const k = (g.atomos[l.a].el + g.atomos[l.b].el).replace("HC", "CH") + l.ordem; erroL = Math.max(erroL, Math.abs(D(g, l.a, l.b) - COMP[k])); });
+  g.atomos.forEach((a, i) => { if (a.el !== "C") return; const v = g.ligacoes.filter(l => l.a === i || l.b === i).map(l => l.a === i ? l.b : l.a);
+    for (let x = 0; x < v.length; x++) for (let y = x + 1; y < v.length; y++) erroA = Math.max(erroA, Math.abs(G.anguloEm(g, v[x], i, v[y]) - G.ANGULO[a.hib])); });
+  t(`3D ${rot}: ${f.c} C e ${f.h} H`, g.atomos.filter(a => a.el === "C").length === f.c && g.atomos.filter(a => a.el === "H").length === f.h);
+  t(`3D ${rot}: comprimentos`, erroL < 1e-6, erroL);
+  t(`3D ${rot}: ângulos`, erroA < 0.05, erroA);
+  t(`3D ${rot}: átomos sem se encostar`, G.menorContato(g) > 1.7, G.menorContato(g));
+}
+M3.COTIDIANO.forEach(x => geomOk(x.cad, x.titulo));
+const amostra = []; for (let n = 1; n <= 10; n++) for (const lig of ["an", "en", "in"]) for (const p of lig === "an" ? [0] : Q.posicoesLigacao(n, lig)) amostra.push({ n, lig, pos: p });
+amostra.forEach(c => geomOk(c, `${c.n}${c.lig}${c.pos || ""}`));
+geomOk(EXEMPLO_CAP, "exemplo do capítulo");
+const botoes = [...ler("js/conteudo.js").matchAll(/\[\{ n: (\d+), lig: "(an|en|in)"(?:, pos: (\d))?(?:, ramos: (\[[^\]]*\]))?\s*\}, "([^"]+)"\]/g)];
+t("conteúdo tem botões 3D", botoes.length >= 14, botoes.length);
+botoes.forEach(b => { const ramos = b[4] ? JSON.parse(b[4].replace(/(pos|tam):/g, '"$1":')) : []; geomOk({ n: +b[1], lig: b[2], pos: +(b[3] || 0), ramos }, `botão ${b[5]}`); });
+t("questões com modelo 3D depois de responder", QUESTOES_CAP.filter(q => q.m3d).length === 4);
+t("resultado da rodada tem botão 3D", ler("js/rodada.js").includes("botao3D(av.cad"));
+t("importmap do Three.js", html.includes('"three": "./lib/three/three.module.min.js"'));
+for (const f of (sw.match(/"(lib\/three\/[^"]+)"/g) || []).map(s => s.slice(1, -1))) t(`existe ${f}`, existsSync(join(RAIZ, f)));
+t("sw guarda o Three.js", sw.includes("lib/three/three.module.min.js") && sw.includes("../captura.js?v=6"));
+t("captura só para administrador (captura.js)", /barra\.hidden = !ehAdmin\(\)/.test(ler("../captura.js")));
+t("cap2d não carrega o Three.js", !/palco3d/.test(ler("js/cap2d.js").split("\n").filter(l => l.startsWith("import")).join("\n")));
 
 console.log(`\n${ok} passaram · ${falhas} falharam`);
 process.exit(falhas ? 1 : 0);

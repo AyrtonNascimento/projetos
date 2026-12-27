@@ -5,10 +5,11 @@
    construcao(): o jogador decide onde ficam a ligação e os ramos, completa as valências (1ª etapa),
               escreve a fórmula molecular e o nome. avaliar() confere tudo com o motor do OrganiLab.
    ========================================================= */
-import { ROLETAS, criarRoleta, sortear } from "./roleta.js?v=20261227a";
-import * as Q from "./quimica.js?v=20261227a";
-import { estruturaSVG, descrever } from "./desenho.js?v=20261227a";
-import { FALAS } from "./carbonito.js?v=20261227a";
+import { ROLETAS, criarRoleta, sortear } from "./roleta.js?v=20261227b";
+import * as Q from "./quimica.js?v=20261227b";
+import { estruturaSVG, descrever } from "./desenho.js?v=20261227b";
+import { botao3D } from "./mol3d.js?v=20261227b";
+import { FALAS } from "./carbonito.js?v=20261227b";
 
 const $ = (s, el = document) => el.querySelector(s);
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -244,6 +245,7 @@ export function resultadoHTML(av, etapa) {
     <p class="res-tit">${av.correta ? "✅ Cadeia correta!" : "🔁 Ainda não está completa."} <b>${av.pontos}</b> de 100 pontos.</p>
     <ul class="criterios">${av.crit.map(k => `<li class="${k.ok ? "sim" : "nao"}"><span aria-hidden="true">${k.ok ? "✅" : k.pts ? "🟡" : "❌"}</span> <b>${k.nome}</b> (${k.pts}/${k.max}): ${esc(k.txt)}</li>`).join("")}</ul>
     <figure class="previa">${estruturaSVG(av.cad, { principal: c.principal, numerar: true, titulo: `Estrutura de ${c.nome}` })}<figcaption>Cadeia principal destacada e numerada como a IUPAC numera.</figcaption></figure>
+    <p class="linha">${botao3D(av.cad, c.nome, "🧊 Ver esta molécula em 3D, RA e RV")}</p>
     <p><b>Nome:</b> ${esc(c.nome)}${c.aceitos.length > 1 ? ` <small>(também aceito: ${c.aceitos.slice(1).map(esc).join(", ")})</small>` : ""} · <b>Fórmula:</b> ${av.formula.texto}${etapa === 1 ? ` · <b>Condensada:</b> ${Q.condensada(av.cad)}` : ""}</p>
     <details><summary>Como se chega ao nome (passo a passo)</summary><ol>${c.passos.map(p => `<li>${esc(p)}</li>`).join("")}</ol></details>
   </div>`;

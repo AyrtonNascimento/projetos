@@ -173,3 +173,58 @@ textarea{ font:inherit; padding:.5rem .6rem; border:1px solid var(--borda); bord
 @media (forced-colors:active){ .lig.escolhida, .disco path.sorteado{ outline:3px solid Highlight } }
 @media print{ .topo, .rodape, .carbonito .cb-ouvir{ display:none } }
 @media (max-width:480px){ .carb{ min-width:44px; padding:.25rem .3rem } .lig, .lig-fixa{ min-width:34px } }
+
+/* ===== 3D, RA e RV (palco do Dominó Inorgânico) e captura só do administrador ===== */
+.palco3d{ position:relative; width:100%; height:min(62vh,420px); border-radius:14px; overflow:hidden; background:radial-gradient(circle at 50% 40%,#16365f,#061a33); touch-action:none }
+.palco3d canvas{ width:100% !important; height:100% !important; display:block; outline:none } .palco3d canvas:focus-visible{ box-shadow:inset 0 0 0 3px #ffd54a }
+.palco-barra{ display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 4px }
+.mol-2d{ display:flex; justify-content:center; background:var(--realce); border-radius:14px; padding:.6rem }
+.mol-legenda{ list-style:none; padding:0; display:flex; flex-wrap:wrap; gap:.4rem .9rem; margin:.4rem 0 }
+.mol-legenda li{ display:flex; align-items:center; gap:.3rem } .mol-legenda i{ width:16px; height:16px; border-radius:50%; border:1px solid #1b2636; display:inline-block }
+.cenas{ grid-template-columns:repeat(auto-fill,minmax(280px,1fr)) }
+.cena-svg{ width:100%; height:auto; max-height:190px; background:linear-gradient(#eaf4ff,#f8fbff); border-radius:12px; color:#132032 }
+:root.escuro .cena-svg{ background:linear-gradient(#1a2f4a,#132133); color:#e8eef6 }
+.cena-eq{ font-family:Cambria,serif; font-size:1.05rem; background:var(--realce); padding:.35rem .6rem; border-radius:8px; overflow-wrap:anywhere }
+.cena-mols{ display:flex; flex-wrap:wrap; gap:.5rem } .cena-mol{ margin:0; display:flex; flex-direction:column; align-items:center; gap:.2rem; padding:.3rem; border:1px solid var(--borda); border-radius:10px; width:136px }
+.cena-mol figcaption{ display:flex; flex-wrap:wrap; justify-content:center; gap:.25rem; align-items:center; font-size:.85rem }
+.toasts{ position:fixed; left:50%; transform:translateX(-50%); bottom:80px; z-index:200; display:flex; flex-direction:column; gap:8px; width:min(520px,92vw) }
+.toast{ background:var(--cartao); border:1px solid var(--azul); color:var(--texto); border-radius:12px; padding:10px 14px; font-weight:700 } .toast.erro{ border-color:#c62828 } .toast.sai{ opacity:0; transition:.35s }
+.imv-escolha{ position:fixed; inset:0; z-index:200; background:rgba(0,0,0,.72); display:grid; place-items:center; padding:14px }
+.imv-caixa{ background:var(--cartao); color:var(--texto); border:1px solid var(--azul); border-radius:18px; padding:18px; max-width:520px; width:100%; max-height:92vh; overflow:auto }
+.modos{ display:grid; gap:8px } .modo{ display:flex; flex-direction:column; align-items:flex-start; gap:2px; text-align:left; padding:12px 14px; border-radius:14px; border:2px solid var(--azul); background:var(--realce); color:var(--texto); cursor:pointer; font:inherit }
+.modo small{ color:var(--suave) } .modo[disabled]{ opacity:.5; cursor:not-allowed; border-color:var(--borda) } .imv-caixa .dica{ color:var(--suave); font-size:.9rem }
+.imv{ position:fixed; inset:0; z-index:210; background:#000; touch-action:none }
+/* durante a RA, a RV e o leitor de cartões, a barra da conta (Sair, Painel…) some para não cobrir os botões; o ♿ continua */
+body:has(.imv) .ga-user, body:has(.mk-ov) .ga-user{ display:none !important } .imv.com-camera{ background:transparent }
+.imv-video{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover } .imv-canvas{ position:absolute; inset:0; width:100% !important; height:100% !important }
+.imv-sair{ position:absolute; top:max(10px,env(safe-area-inset-top)); right:10px; z-index:3; width:48px; height:48px; border-radius:50%; border:2px solid #fff; background:rgba(0,0,0,.6); color:#fff; font-size:1.4rem; cursor:pointer }
+.imv-selo{ position:absolute; top:max(14px,env(safe-area-inset-top)); left:12px; z-index:3; margin:0; padding:4px 10px; border-radius:999px; background:rgba(6,26,51,.85); color:#9cc4ff; font-size:.78rem; font-weight:800; max-width:calc(100% - 80px) }
+.imv-msg{ position:absolute; left:50%; bottom:calc(150px + env(safe-area-inset-bottom)); transform:translateX(-50%); z-index:3; margin:0; padding:8px 14px; border-radius:12px; background:rgba(0,0,0,.72); color:#fff; max-width:90%; text-align:center; opacity:0; transition:opacity .3s } .imv-msg.vis{ opacity:1 }
+.imv-bot{ position:absolute; left:0; right:0; bottom:calc(74px + env(safe-area-inset-bottom)); z-index:3; display:flex; justify-content:center; gap:8px; flex-wrap:wrap; padding:0 10px }
+.imv-bot button{ min-width:52px; min-height:52px; border-radius:14px; border:2px solid #fff; background:rgba(0,0,0,.6); color:#fff; font:800 1rem inherit; cursor:pointer }
+.imv-div{ position:absolute; top:0; bottom:0; left:50%; width:2px; background:#222; z-index:2 } .imv.estereo .imv-selo, .imv.estereo .imv-msg{ display:none }
+.cap-barra{ display:flex; flex-wrap:wrap; gap:6px } .cap-barra[hidden]{ display:none }
+.palco3d > .cap-barra, .atomo-2d .cap-barra{ position:absolute; top:8px; left:8px; z-index:3 }
+section.mesa > .cap-barra{ justify-content:flex-end; margin:0 0 .5rem }
+.imv > .cap-barra{ position:absolute; top:calc(max(14px,env(safe-area-inset-top)) + 40px); left:12px; z-index:4 }
+.cap-barra button{ min-height:32px; font:800 .8rem/1 inherit; border:2px solid #fff; border-radius:99px; background:rgba(4,16,32,.74); color:#fff; padding:.35rem .75rem; cursor:pointer }
+.cap-barra button:focus-visible{ outline:3px solid #ffd54a; outline-offset:2px } .cap-barra button.on{ background:#c81e3c }
+/* visor de moléculas (mol3d.js) */
+body.m3d-aberto{ overflow:hidden }
+body.m3d-aberto .ga-user{ display:none !important }
+.m3d-ov{ position:fixed; inset:0; z-index:150; background:rgba(2,10,22,.78); display:flex; align-items:flex-start; justify-content:center; overflow:auto; padding:max(10px,env(safe-area-inset-top)) 10px 20px }
+.m3d-caixa{ background:var(--cartao); color:var(--texto); border:1px solid var(--borda); border-radius:16px; width:min(920px,100%); padding:12px 14px 16px; box-shadow:0 10px 40px rgba(0,0,0,.45) }
+.m3d-topo{ display:flex; gap:10px; align-items:center; justify-content:space-between; position:sticky; top:-12px; background:var(--cartao); padding:4px 0; z-index:3 }
+.m3d-topo h2{ margin:0; font-size:1.15rem } .m3d-topo h2 small{ font-weight:600; color:var(--suave) }
+.m3d-sair{ flex:0 0 auto }
+.m3d-palco .palco3d{ height:min(58vh,460px); background:radial-gradient(circle at 50% 40%,#16365f,#06101f) }
+.m3d-2d{ margin:.4rem 0 } .m3d-op{ margin:.5rem 0 } .m3d-op label{ display:inline-flex; gap:6px; align-items:center; margin-right:12px; min-height:40px }
+.m3d-info p{ margin:.35rem 0 }
+.m3d-legenda{ list-style:none; padding:0; margin:.4rem 0; display:flex; flex-wrap:wrap; gap:6px 14px; font-size:.9rem }
+.m3d-legenda i{ display:inline-block; width:14px; height:14px; border-radius:50%; border:1px solid #64748b; vertical-align:-2px; margin-right:4px }
+.ver3d{ gap:6px } .m3d-bt{ white-space:normal; text-align:left }
+.repres figure.r3d{ display:flex; flex-direction:column; gap:6px; justify-content:space-between } .repres figure.r3d p{ margin:0; font-size:.9rem }
+.repres > *{ min-width:0 }
+.repres pre.plana{ overflow-x:auto; max-width:100%; font-size:clamp(.7rem,2.6vw,.9rem) }
+.galeria3d .g3d .previa svg{ max-height:120px } .galeria3d .g3d p{ margin:.3rem 0 }
+.cap-jogo{ display:flex; justify-content:flex-end; margin:.4rem 0 0 } .cap-jogo[hidden]{ display:none }
