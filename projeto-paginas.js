@@ -19,6 +19,7 @@
     nucleolab: { p: "nucleo", nome: "NÚCLEO LAB", sub: "Laboratório Virtual de Física e Química Nuclear", emoji: "☢️", cor: "#7c3aed", cor2: "#0f766e" },
     auraorganica: { p: "auraorganica", nome: "Aura Orgânica", sub: "Duelo de Funções Oxigenadas", emoji: "🧪", cor: "#e09200", cor2: "#c2410c" },
     dominoinorganico: { p: "domino", nome: "Dominó Inorgânico", sub: "Funções inorgânicas: ácidos, bases, sais e óxidos", emoji: "🧩", cor: "#0a2a4f", cor2: "#15803d" },
+    roletasnitrogenadas: { p: "nitrogenadas_roletas", nome: "RoletasLab 3D", sub: "Funções nitrogenadas com quatro roletas", emoji: "🧪", cor: "#0b1b44", cor2: "#7aa2ff" },
     roletasdoshidrocarbonetos: { p: "hidrocarbonetos", nome: "Roletas dos Hidrocarbonetos", sub: "Nomenclatura de hidrocarbonetos com três roletas", emoji: "🌀", cor: "#0b2447", cor2: "#f5b301" },
     dadospauling: { p: "dadospauling", nome: "Dados Pauling", sub: "Distribuição Eletrônica com dados", emoji: "🎲", cor: "#257de0", cor2: "#0891b2" },
     diagramadelinuspauling: { p: "roleta", nome: "Roleta Pauling", sub: "Diagrama de Linus Pauling", emoji: "🎡", cor: "#0ea5e9", cor2: "#4338ca" },
