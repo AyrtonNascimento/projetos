@@ -6,8 +6,8 @@
    O leitor usa só a câmera do aparelho, no navegador (HTTPS); nada é gravado nem enviado.
    A foto e a gravação do leitor (só administrador) usam o captura.js do GEPTEC.
    ========================================================= */
-import { COMPOSTOS, FUNCOES } from "./dados.js?v=20261226n";
-import { CARTOES, marcadorDe, formulaDoMarcador } from "./lab.js?v=20261226n";
+import { COMPOSTOS, FUNCOES } from "./dados.js?v=20261227a";
+import { CARTOES, marcadorDe, formulaDoMarcador } from "./lab.js?v=20261227a";
 import { barraCaptura } from "../../captura.js?v=6";
 
 const escH = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -93,7 +93,7 @@ export async function abrirLeitor({ construtor, P3, aoVer } = {}) {
   const ov = document.createElement("div");
   ov.className = "mk-ov"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-label", "Leitor de cartões de Realidade Aumentada");
   ov.innerHTML = `<video playsinline muted autoplay></video><canvas class="mk-3d"></canvas>
-    <p class="mk-status" role="status">Abrindo a câmera…</p><div class="mk-info" hidden aria-live="polite"></div>
+    <div class="mk-topo"><p class="mk-status" role="status">Abrindo a câmera…</p><div class="mk-info" hidden aria-live="polite"></div></div>
     <div class="mk-bot"><button type="button" data-x="girar" aria-pressed="true">⟳ Girar</button><button type="button" data-x="sair" class="sair">✕ Sair</button></div>`;
   document.body.appendChild(ov);
   const status = t => { ov.querySelector(".mk-status").textContent = t; };
