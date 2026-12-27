@@ -4,8 +4,8 @@
    Valores numéricos (ebulição e densidade) a 1 atm: NIST Chemistry WebBook e CRC Handbook of
    Chemistry and Physics. Nada de habilidade da BNCC aqui antes da conferência com o documento oficial.
    ========================================================= */
-import * as PR from "./propriedades.js?v=20261227f";
-import { botao3D, exemplos3D, exemplo3D, MOL, LEGENDA_TIPOS } from "./mol3d.js?v=20261227f";
+import * as PR from "./propriedades.js?v=20261227g";
+import { botao3D, exemplos3D, exemplo3D, MOL, LEGENDA_TIPOS } from "./mol3d.js?v=20261227g";
 /* linha de botões "ver em 3D" (cada um abre o visor com RA e RV) */
 const ver3D = (...itens) => `<p class="linha ver3d">${itens.map(([cad, t]) => botao3D(cad, t, `🧊 ${t} em 3D`)).join("")}</p>`;
 const BUTANO = { n: 4, lig: "an" }, METANO = { n: 1, lig: "an" }, ETANO = { n: 2, lig: "an" }, ETENO = { n: 2, lig: "en", pos: 1 }, ETINO = { n: 2, lig: "in", pos: 1 };
@@ -167,7 +167,7 @@ export const QUESTOES_CAP = [
     ex: "Cadeia de 5 carbonos com a dupla entre C2 e C3 e o metil no C2: H₃C–C(CH₃)=CH–CH₂–CH₃, como na resposta do capítulo." }
 ];
 
-/* Revisão científica do capítulo: o que o jogo digital corrige ou atualiza (precisa do aval do autor) */
+/* Revisão científica do capítulo: o que o jogo digital corrige ou atualiza (aprovado pelo autor em 27/12/2026) */
 export const REVISAO = [
   { onde: "1ª etapa, item 1.2 e Figura 06", original: "“2-propeno ou prop-2-eno”", digital: "<b>propeno</b> (ou prop-1-eno)",
     porque: "A figura mostra CH₃–CH=CH₂. Numerando pela ponta mais próxima da dupla, ela começa no carbono 1. No propeno o número nem é preciso, porque só existe uma posição possível para a dupla." },

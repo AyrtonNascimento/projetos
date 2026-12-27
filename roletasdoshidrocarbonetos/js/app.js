@@ -3,20 +3,20 @@
    Rotas: #/inicio #/aprender[/unidade] #/roletas #/treino #/classico #/questoes #/moleculas #/regras #/desempenho #/sobre
    Base: Capítulo 10 de Elaboração de Jogos Didáticos no Ensino de Química (Nascimento, Medeiros e Viana).
    ========================================================= */
-import { ROLETAS, criarRoleta, som } from "./roleta.js?v=20261227f";
-import * as Q from "./quimica.js?v=20261227f";
-import { criarCarbonito, FALAS } from "./carbonito.js?v=20261227f";
-import { UNIDADES, EXEMPLO_CAP, PASSOS_EXEMPLO, QUESTOES_CAP, REVISAO, ver3D } from "./conteudo.js?v=20261227f";
-import * as M3 from "./mol3d.js?v=20261227f";
-import * as CAP from "./cap2d.js?v=20261227f";
-import { estruturaSVG } from "./desenho.js?v=20261227f";
-import * as R from "./rodada.js?v=20261227f";
-import * as C from "./classico.js?v=20261227f";
-import * as OFF from "./offline.js?v=20261227f";
+import { ROLETAS, criarRoleta, som } from "./roleta.js?v=20261227g";
+import * as Q from "./quimica.js?v=20261227g";
+import { criarCarbonito, FALAS } from "./carbonito.js?v=20261227g";
+import { UNIDADES, EXEMPLO_CAP, PASSOS_EXEMPLO, QUESTOES_CAP, REVISAO, ver3D } from "./conteudo.js?v=20261227g";
+import * as M3 from "./mol3d.js?v=20261227g";
+import * as CAP from "./cap2d.js?v=20261227g";
+import { estruturaSVG } from "./desenho.js?v=20261227g";
+import * as R from "./rodada.js?v=20261227g";
+import * as C from "./classico.js?v=20261227g";
+import * as OFF from "./offline.js?v=20261227g";
 
-const V = "1.1.4";
+const V = "1.1.5";
 const PDF_CAP = encodeURI("Capítulo 10 - Roletas dos Hidrocarbonetos.pdf");
-const PDF_PUBLICADO = false;   // o PDF do capítulo só vai ao ar com o aval do autor (como no Dominó)
+const PDF_PUBLICADO = true;    // publicado com o aval do autor em 27/12/2026 (como no Dominó)
 const botaoPDF = (t = "📄 Abrir o PDF do Capítulo 10") => PDF_PUBLICADO ? `<p><a class="bt" href="${PDF_CAP}" target="_blank" rel="noopener">${t}</a></p>` : "";
 /* limoneno em bastão (2ª questão do capítulo) */
 const LIMONENO = `<svg class="limoneno" viewBox="0 0 250 100" role="img" aria-label="Fórmula em bastão do limoneno: anel de seis carbonos com uma ligação dupla; à esquerda, um metil; à direita, um grupo isopropenil com uma dupla terminal"><title>Limoneno</title>
@@ -296,8 +296,8 @@ function telaSobre() {
       <p>Versão digital: GEPTEC – IFAL Campus Batalha. A correção dos nomes usa o motor de nomenclatura do <a href="../organica/">OrganiLab 3D</a>, do mesmo ecossistema.</p>
       ${botaoPDF("📄 PDF do Capítulo 10")}</section>
     <section class="secao"><h2>Linhas de Pesquisa</h2><p><b>Linha 1 – Tecnologias Educacionais e Jogos</b>: jogo digital gamificado, com acessibilidade. <b>Linha 4 – Recursos Didáticos e Inovação Pedagógica</b>: recurso didático derivado de um jogo publicado, com material de estudo e avaliação.</p></section>
-    <section class="secao"><h2>Revisão científica do capítulo</h2><p>Pontos do texto original que a versão digital corrige ou atualiza:</p>
-      <div class="tabela"><table><caption>Correções e atualizações</caption><thead><tr><th scope="col">Onde</th><th scope="col">No capítulo</th><th scope="col">Na versão digital</th><th scope="col">Por quê</th></tr></thead><tbody>${REVISAO.map(r => `<tr><td>${r.onde}</td><td>${r.original}</td><td>${r.digital}</td><td>${r.porque}</td></tr>`).join("")}</tbody></table></div></section>
+    <section class="secao"><h2>Revisão científica do capítulo</h2><p>Pontos do texto original que a versão digital corrige ou atualiza. As correções foram <b>aprovadas pelo autor</b> em 27/12/2026.</p>
+      <div class="tabela"><table><caption>Correções e atualizações aprovadas pelo autor</caption><thead><tr><th scope="col">Onde</th><th scope="col">No capítulo</th><th scope="col">Na versão digital</th><th scope="col">Por quê</th></tr></thead><tbody>${REVISAO.map(r => `<tr><td>${r.onde}</td><td>${r.original}</td><td>${r.digital}</td><td>${r.porque}</td></tr>`).join("")}</tbody></table></div></section>
     <section class="secao"><h2>Versões</h2><ol class="versoes">
       <li class="feito"><b>V1.0 · Núcleo pedagógico</b>: identidade visual, Carbonito, as cinco unidades, as três roletas originais, treino guiado, modo clássico e as questões do capítulo.</li>
       <li class="feito"><b>V1.1 · Moléculas em 3D, RA e RV</b> (esta): toda estrutura do jogo abre em 3D, com Realidade Aumentada e Virtual, a galeria de moléculas do cotidiano e foto/gravação para o administrador. Estava prevista para as versões 1.3 a 1.5 e foi antecipada.</li>
