@@ -1,5 +1,5 @@
 /* RoletasLab 3D · cientistas. fala: texto escrito para a plataforma, com base na história; não é citação.
-   Retratos só com licença livre conferida no Wikimedia Commons (27/12/2026). Sem retrato livre (os três brasileiros),
+   Retratos só com licença livre conferida no Wikimedia Commons (27/12/2026). Sem retrato livre (Rocha e Silva e Ferreira; a foto de Ferreira na Wikipédia é da Folha de S.Paulo, de uso restrito),
    o cartão mostra as iniciais (semFoto). Liebig e Werner entram com a linha do tempo da Etapa 3. */
 const PD = "Domínio público, via Wikimedia Commons.";
 export const CIENTISTAS = [
@@ -24,9 +24,9 @@ export const CIENTISTAS = [
   { id: "franklin", nome: "Rosalind Franklin", vida: "1920–1958 · Reino Unido", u: ["mista"], tom: [1.05, 0.95],
     fala: "Fotografei o DNA com raios X. A minha Foto 51, de 1952, mostrou que ele tem a forma de uma hélice. Dentro do DNA ficam as bases nitrogenadas, anéis com vários nitrogênios. A adenina e a guanina são parentes próximas da cafeína: a mesma família de anéis, a das purinas. Compare a cafeína entre as moléculas.",
     f: ["Minha Foto 51, de raios X, mostrou a hélice do DNA."], cr: "Fotografia de Henry Grant, 1955, da coleção de Jenifer Glynn. CC BY-SA 4.0, via Wikimedia Commons." },
-  { id: "dobereiner", nome: "Johanna Döbereiner", vida: "1924–2000 · nasceu na Tchecoslováquia e se naturalizou brasileira", u: ["amina"], tom: [1.05, 0.95], semFoto: true,
+  { id: "dobereiner", nome: "Johanna Döbereiner", vida: "1924–2000 · nasceu na Tchecoslováquia e se naturalizou brasileira", u: ["amina"], tom: [1.05, 0.95],
     fala: "Na Embrapa, estudei bactérias que vivem nas raízes das plantas e transformam o gás nitrogênio do ar em amônia. É a fixação biológica do nitrogênio. Graças a ela, a soja brasileira cresce quase sem adubo nitrogenado. Da amônia, NH₃, saem as aminas: troque um hidrogênio por um grupo de carbonos e você terá uma.",
-    f: ["Estudei bactérias que transformam o nitrogênio do ar em amônia para as plantas."], cr: "Sem retrato com licença livre confirmada: cartão com as iniciais." },
+    f: ["Estudei bactérias que transformam o nitrogênio do ar em amônia para as plantas."], cr: "Fotografia da Pontifícia Academia das Ciências. CC BY-SA 4.0, via Wikimedia Commons." },
   { id: "rochaesilva", nome: "Maurício Rocha e Silva", vida: "1910–1983 · Brasil", u: ["amida"], tom: [0.85, 0.95], semFoto: true,
     fala: "Em 1949, com Wilson Beraldo e Gastão Rosenfeld, misturei o veneno da jararaca ao sangue e descobri uma substância que relaxa os vasos e baixa a pressão: a bradicinina. Ela é um peptídeo, uma cadeia de nove aminoácidos presos uns aos outros por ligações amida, as ligações peptídicas.",
     f: ["Descobri a bradicinina, um peptídeo, com o veneno da jararaca."], cr: "Sem retrato com licença livre confirmada: cartão com as iniciais." },
