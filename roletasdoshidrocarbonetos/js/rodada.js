@@ -5,11 +5,11 @@
    construcao(): o jogador decide onde ficam a ligação e os ramos, completa as valências (1ª etapa),
               escreve a fórmula molecular e o nome. avaliar() confere tudo com o motor do OrganiLab.
    ========================================================= */
-import { ROLETAS, criarRoleta, sortear } from "./roleta.js?v=20261227h";
-import * as Q from "./quimica.js?v=20261227h";
-import { estruturaSVG, descrever } from "./desenho.js?v=20261227h";
-import { botao3D } from "./mol3d.js?v=20261227h";
-import { FALAS } from "./carbonito.js?v=20261227h";
+import { ROLETAS, criarRoleta, sortear } from "./roleta.js?v=20261227i";
+import * as Q from "./quimica.js?v=20261227i";
+import { estruturaSVG, descrever } from "./desenho.js?v=20261227i";
+import { botao3D } from "./mol3d.js?v=20261227i";
+import { FALAS } from "./carbonito.js?v=20261227i";
 
 const $ = (s, el = document) => el.querySelector(s);
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -46,6 +46,8 @@ export function sorteio(el, { etapa = 1, ctx, aoFim }) {
   };
   const fim = r => new Promise(res => r.el.addEventListener("roleta:fim", e => res(e.detail), { once: true }));
   const limparRodas = () => { rodas.innerHTML = ""; };
+  /* girar de novo: mantém na tela as roletas que valem (manter = quantas), apaga as perguntas antigas e volta a perguntar o que mudou */
+  const refazer = (manter, ...zerar) => { while (rodas.children.length > manter) rodas.lastChild.remove(); pergs.innerHTML = ""; zerar.forEach(k => { comb.acertos[k] = k === "ramos" ? [] : null; }); };
 
   async function prefixo() {
     limparRodas();
@@ -111,21 +113,22 @@ export function sorteio(el, { etapa = 1, ctx, aoFim }) {
       const imp = Q.impossivel({ n: comb.n, lig: comb.lig, pos: 1, ramos: etapa === 2 ? [{ pos: 2, tam: 1 }] : [] });
       if (imp && (comb.lig !== "an" && comb.n < 2 || etapa === 2 && comb.n < 3)) {
         const v = await impasse(imp, comb.lig !== "an" && comb.n < 2 ? [["r2", "🎯 Girar de novo a roleta 02"], ["r1", "🎯 Girar as duas de novo"]] : [["r1", "🎯 Girar de novo a roleta 01"]]);
-        if (v === "r1") { comb.n = 0; comb.lig = ""; } else comb.lig = "";
-        limparRodas(); continue;
+        if (v === "r1") { comb.n = 0; comb.lig = ""; refazer(0, "prefixo", "infixo"); } else { comb.lig = ""; refazer(1, "infixo"); }
+        continue;
       }
       // propino: o carbono do meio já faz a tripla e não tem hidrogênio. Só a roleta 02 gira de novo.
       if (etapa === 2 && comb.n === 3 && comb.lig === "in") {
         await impasse({ motivo: "No propino (HC≡C–CH₃), o carbono do meio já faz quatro ligações (três da tripla e uma simples): não sobra lugar para ramo.", dica: "Gire de novo só a roleta 02." }, [["r2", "🎯 Girar de novo a roleta 02"]]);
-        comb.lig = ""; limparRodas(); continue;
+        comb.lig = ""; refazer(1, "infixo"); continue;
       }
       if (etapa === 2) {
         await ramos();
         if (!Q.montagens(comb, 1).length) {
           const sm = Q.semMontagem(comb);
           const v = await impasse(sm, [["ramo", "🎯 Girar de novo os ramos"], ["r2", "🎯 Girar de novo a roleta 02"], ["r1", "🎯 Girar tudo de novo"]]);
-          if (v === "r1") { comb.n = 0; comb.lig = ""; } else if (v === "r2") comb.lig = ""; comb.tams = [];
-          limparRodas(); continue;
+          comb.tams = [];
+          if (v === "r1") { comb.n = 0; comb.lig = ""; refazer(0, "prefixo", "infixo", "ramos"); } else if (v === "r2") { comb.lig = ""; refazer(1, "infixo", "ramos"); } else refazer(2, "ramos");
+          continue;
         }
       }
       break;

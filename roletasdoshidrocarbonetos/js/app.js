@@ -3,18 +3,18 @@
    Rotas: #/inicio #/aprender[/unidade] #/roletas #/treino #/classico #/questoes #/moleculas #/regras #/desempenho #/sobre
    Base: Capítulo 10 de Elaboração de Jogos Didáticos no Ensino de Química (Nascimento, Medeiros e Viana).
    ========================================================= */
-import { ROLETAS, criarRoleta, som } from "./roleta.js?v=20261227h";
-import * as Q from "./quimica.js?v=20261227h";
-import { criarCarbonito, FALAS } from "./carbonito.js?v=20261227h";
-import { UNIDADES, EXEMPLO_CAP, PASSOS_EXEMPLO, QUESTOES_CAP, REVISAO, ver3D } from "./conteudo.js?v=20261227h";
-import * as M3 from "./mol3d.js?v=20261227h";
-import * as CAP from "./cap2d.js?v=20261227h";
-import { estruturaSVG } from "./desenho.js?v=20261227h";
-import * as R from "./rodada.js?v=20261227h";
-import * as C from "./classico.js?v=20261227h";
-import * as OFF from "./offline.js?v=20261227h";
+import { ROLETAS, criarRoleta, som } from "./roleta.js?v=20261227i";
+import * as Q from "./quimica.js?v=20261227i";
+import { criarCarbonito, FALAS } from "./carbonito.js?v=20261227i";
+import { UNIDADES, EXEMPLO_CAP, PASSOS_EXEMPLO, QUESTOES_CAP, REVISAO, ver3D } from "./conteudo.js?v=20261227i";
+import * as M3 from "./mol3d.js?v=20261227i";
+import * as CAP from "./cap2d.js?v=20261227i";
+import { estruturaSVG } from "./desenho.js?v=20261227i";
+import * as R from "./rodada.js?v=20261227i";
+import * as C from "./classico.js?v=20261227i";
+import * as OFF from "./offline.js?v=20261227i";
 
-const V = "1.1.6";
+const V = "1.1.7";
 const PDF_CAP = encodeURI("Capítulo 10 - Roletas dos Hidrocarbonetos.pdf");
 const PDF_PUBLICADO = true;    // publicado com o aval do autor em 27/12/2026 (como no Dominó)
 const botaoPDF = (t = "📄 Abrir o PDF do Capítulo 10") => PDF_PUBLICADO ? `<p><a class="bt" href="${PDF_CAP}" target="_blank" rel="noopener">${t}</a></p>` : "";

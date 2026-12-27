@@ -77,6 +77,8 @@ export function sorteio(el, { etapa = 1, cb, anunciar = () => {}, aoFim }) {
   };
   const fim = r => new Promise(res => r.el.addEventListener("roleta:fim", e => res(e.detail), { once: true }));
   const limparRodas = () => { rodas.innerHTML = ""; };
+  /* girar de novo: mantém na tela as roletas que valem (manter = quantas), apaga as perguntas antigas e volta a perguntar o que mudou */
+  const refazer = (manter, ...zerar) => { while (rodas.children.length > manter) rodas.lastChild.remove(); pergs.innerHTML = ""; zerar.forEach(k => { comb.acertos[k] = k === "ramos" ? [] : null; }); };
 
   async function prefixo() {
     limparRodas();
@@ -137,19 +139,20 @@ export function sorteio(el, { etapa = 1, cb, anunciar = () => {}, aoFim }) {
       if (comb.lig !== "an" && comb.n < 2) {
         const imp = Q.impossivel({ n: comb.n, lig: comb.lig, pos: 1, ramos: [] });
         const v = await impasse(pergs, cb, imp, [["r2", "🎯 Girar de novo a roleta 02"], ["r1", "🎯 Girar as duas de novo"]]);
-        if (v === "r1") { comb.n = 0; comb.lig = ""; } else comb.lig = "";
-        limparRodas(); continue;
+        if (v === "r1") { comb.n = 0; comb.lig = ""; refazer(0, "prefixo", "infixo"); } else { comb.lig = ""; refazer(1, "infixo"); }
+        continue;
       }
       if (etapa === 2 && comb.n === 3 && comb.lig === "in") {
         await impasse(pergs, cb, { motivo: "No propino (HC≡C–CH₃), o carbono do meio já faz quatro ligações (três da tripla e uma simples): não sobra lugar para radical.", dica: "Gire de novo só a roleta 02." }, [["r2", "🎯 Girar de novo a roleta 02"]]);
-        comb.lig = ""; limparRodas(); continue;
+        comb.lig = ""; refazer(1, "infixo"); continue;
       }
       if (etapa === 2) {
         await ramos();
         if (!Q.montagens(comb, 1).length) {
           const v = await impasse(pergs, cb, Q.semMontagem(comb), [["ramo", "🎯 Girar de novo os radicais"], ["r2", "🎯 Girar de novo a roleta 02"], ["r1", "🎯 Girar tudo de novo"]]);
-          if (v === "r1") { comb.n = 0; comb.lig = ""; } else if (v === "r2") comb.lig = ""; comb.tams = [];
-          limparRodas(); continue;
+          comb.tams = [];
+          if (v === "r1") { comb.n = 0; comb.lig = ""; refazer(0, "prefixo", "infixo", "ramos"); } else if (v === "r2") { comb.lig = ""; refazer(1, "infixo", "ramos"); } else refazer(2, "ramos");
+          continue;
         }
       }
       if (etapa === 3) {
@@ -158,8 +161,9 @@ export function sorteio(el, { etapa = 1, cb, anunciar = () => {}, aoFim }) {
         if (imp || !Q.montagens(comb, 1).length) {
           const v = await impasse(pergs, cb, imp || { motivo: "Nenhuma montagem dessa combinação tem um nome que o jogo saiba dar com segurança.", dica: "Gire de novo uma das roletas." },
             [["r4", "🎯 Girar de novo a roleta 04"], ["r2", "🎯 Girar de novo a roleta 02"], ["r1", "🎯 Girar tudo de novo"]]);
-          if (v === "r1") { comb.n = 0; comb.lig = ""; } else if (v === "r2") comb.lig = "";
-          comb.fn = null; limparRodas(); continue;
+          comb.fn = null;
+          if (v === "r1") { comb.n = 0; comb.lig = ""; refazer(0, "prefixo", "infixo", "funcao"); } else if (v === "r2") { comb.lig = ""; refazer(1, "infixo", "funcao"); } else refazer(2, "funcao");
+          continue;
         }
       }
       break;
