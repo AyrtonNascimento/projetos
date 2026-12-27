@@ -458,3 +458,6 @@ body.roleta-cheia{overflow:hidden}body.roleta-cheia .ga-user{display:none!import
 @media (prefers-reduced-motion:reduce){.roleta-ov,.roleta-ov.parou .roleta-ov-res{animation:none}}
 @media (forced-colors:active){.lig.escolhida,.disco path.sorteado{outline:3px solid Highlight}}
 @media (max-width:480px){.carb{min-width:44px;padding:.25rem .3rem}.lig,.lig-fixa{min-width:34px}.rl-abas a{padding:8px 10px;font-size:.86rem}}
+
+/* foto e gravação das roletas (cap2d.js, só administrador) */
+.cap-jogo{display:flex;justify-content:flex-end;margin:.4rem auto 0;max-width:1100px;padding:0 1rem}.cap-jogo[hidden]{display:none}

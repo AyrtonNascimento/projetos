@@ -44,7 +44,9 @@ async function compor() {
   const main = document.getElementById("conteudo"); if (!main || ocupado) return; ocupado = true;
   try {
     const escuro = document.documentElement.classList.contains("escuro");
-    const rodas = [...document.querySelectorAll(".roleta-ov .roleta-roda svg, #conteudo .roleta-roda svg")]   // a que gira em tela cheia vem primeiro, estr = [...main.querySelectorAll(".previa svg")].filter(s => s.getBoundingClientRect().width > 0);
+    // a roleta que gira em tela cheia vem primeiro
+    const rodas = [...document.querySelectorAll(".roleta-ov .roleta-roda svg, #conteudo .roleta-roda svg")];
+    const estr = [...main.querySelectorAll(".previa svg")].filter(s => s.getBoundingClientRect().width > 0);
     const [imR, imE] = await Promise.all([Promise.all(rodas.map(s => imagem(copiaSVG(s).url))), Promise.all(estr.map(s => imagem(copiaSVG(s).url)))]);
     const res = [...main.querySelectorAll(".roleta-res")].map(e => e.textContent.trim());
     const avatar = main.querySelector(".cb-avatar svg"), imA = avatar ? await imagem(copiaSVG(avatar).url) : null;

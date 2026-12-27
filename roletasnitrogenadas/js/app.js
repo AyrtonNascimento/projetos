@@ -1,4 +1,4 @@
-/* RoletasLab 3D · rotas, dados e progresso. Etapa 1: Início, Moléculas, Comparar, RA, RV, Cartões e Sobre. Etapa 2: Roletas (jogo, desafios, roleta livre e rodas para imprimir). */
+/* RoletasLab 3D · rotas, dados e progresso. Etapa 1: Início, Moléculas, Comparar, RA, RV, Cartões e Sobre. Etapa 2: Roletas (jogo, desafios, roleta livre e rodas para imprimir), com foto e gravação da tela (cap2d.js, só administrador). */
 import { $, $$, esc } from "../../geometriamolecular/js/util.js";
 import { funcoes } from "../../organica/js/estrutura.js";
 import { resumoUnidade } from "./conteudo/indice.js";
@@ -6,6 +6,7 @@ import { xp, nivel, invFeita, temaFeito } from "./xp.js";
 import { conferir, zerar } from "./festa.js";
 import { vestir } from "./mascote.js";
 import * as OFF from "./offline.js";
+import * as CAP from "./cap2d.js";
 
 export const ID = "nitrogenadas_roletas", NOME = "RoletasLab 3D";
 const ROTAS = { inicio: "inicio", roletas: "roletas", moleculas: "biblioteca", molecula: "molecula", comparar: "comparar", ra: "ra", rv: "rv", cartoes: "cartoes", sobre: "sobre" };
@@ -28,7 +29,7 @@ async function rota(){
   const [nome, ...params] = location.hash.replace(/^#\/?/, "").split("/").map(s => { try { return decodeURIComponent(s) || undefined; } catch (e) { return undefined; } });
   const r = aqui = ROTAS[nome] ? nome : "inicio", n = ++pedido, el = $("#conteudo");
   if (atual && atual.desmontar) atual.desmontar();
-  atual = null; despir(); despir = () => {};
+  atual = null; despir(); despir = () => {}; CAP.rota(r);
   $("#abas").classList.remove("aberto"); $("#menuBt").setAttribute("aria-expanded", "false");
   $$("#abas a").forEach(a => a.dataset.r.split(" ").includes(r) ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
   document.title = `${TITULOS[r]} · ${NOME}`;

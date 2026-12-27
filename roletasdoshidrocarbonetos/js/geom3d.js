@@ -10,7 +10,7 @@
    passo a passo até cada ligação ter o comprimento certo e cada ângulo o da hibridização: o
    ciclo-hexano sai em cadeira e o benzeno, plano. Não usa bibliotecas: roda no navegador e no Node.
    ========================================================= */
-import { hidrogenios } from "./quimica.js?v=20261227i";
+import { hidrogenios } from "./quimica.js?v=20261227j";
 
 export const COMPRIMENTO = { CC1: 1.54, CC2: 1.34, CC3: 1.2, CH: 1.09, AROM: 1.40 };
 export const ANGULO = { sp3: 109.47, sp2: 120, sp: 180 };
