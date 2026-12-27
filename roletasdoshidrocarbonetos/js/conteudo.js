@@ -4,7 +4,7 @@
    Valores numéricos (ebulição e densidade) a 1 atm: NIST Chemistry WebBook e CRC Handbook of
    Chemistry and Physics. Nada de habilidade da BNCC aqui antes da conferência com o documento oficial.
    ========================================================= */
-import { botao3D, exemplos3D, exemplo3D, MOL, LEGENDA_TIPOS } from "./mol3d.js?v=20261227d";
+import { botao3D, exemplos3D, exemplo3D, MOL, LEGENDA_TIPOS } from "./mol3d.js?v=20261227e";
 /* linha de botões "ver em 3D" (cada um abre o visor com RA e RV) */
 const ver3D = (...itens) => `<p class="linha ver3d">${itens.map(([cad, t]) => botao3D(cad, t, `🧊 ${t} em 3D`)).join("")}</p>`;
 const BUTANO = { n: 4, lig: "an" }, METANO = { n: 1, lig: "an" }, ETANO = { n: 2, lig: "an" }, ETENO = { n: 2, lig: "en", pos: 1 }, ETINO = { n: 2, lig: "in", pos: 1 };
@@ -95,7 +95,7 @@ export const UNIDADES = [
         <li><b>Infixo</b>: o tipo de ligação: <b>an</b> (só simples), <b>en</b> (dupla), <b>in</b> (tripla); <b>dien</b> para duas duplas.</li>
         <li><b>Sufixo</b>: a função. Para os hidrocarbonetos, é <b>o</b>.</li></ul><p>prop + an + o = <b>propano</b>; et + en + o = <b>eteno</b>; et + in + o = <b>etino</b>.</p>` },
       { t: "Passo a passo", html: `<ol class="passos">
-        <li><b>Cadeia principal</b>: a sequência mais longa de carbonos. Nos livros do Ensino Médio, quando há ligação dupla ou tripla, ela precisa passar por essa ligação (regra de 1993). <small>A IUPAC de 2013 manda escolher sempre a mais longa; nos poucos casos em que as duas regras dão cadeias diferentes, o jogo avisa e não cobra um nome único.</small></li>
+        <li><b>Cadeia principal</b>: a sequência <b>mais longa</b> de carbonos (regra da IUPAC de 2013, a que o jogo segue). Se houver duas do mesmo tamanho, vale a que tem mais ligações duplas ou triplas. <small>Muitos livros ainda usam a regra de 1993, em que a cadeia precisa passar pela ligação dupla ou tripla. Quase sempre as duas dão o mesmo nome. Quando não dão, a ligação fica num ramo: <b>metilideno</b> (=CH₂), <b>etilideno</b> (=CH–CH₃), <b>etenil</b> (–CH=CH₂) ou <b>etinil</b> (–C≡CH). Exemplo: CH₂=C(CH₂CH₂CH₃)₂ é o <b>4-metilideno-heptano</b> pela regra de 2013 e o 2-propilpent-1-eno pela de 1993.</small></li>
         <li><b>Numeração</b>: comece pela ponta que dá o <b>menor número à ligação dupla ou tripla</b>; se não houver, ao <b>primeiro ramo</b>.</li>
         <li><b>Localização da insaturação</b>: o número do primeiro carbono da ligação vem antes do infixo: but-<b>2</b>-eno.</li>
         <li><b>Ramos (substituintes alquila)</b>: metil, etil, propil, butil… Cada um com o número do carbono onde está: <b>2</b>-metil.</li>

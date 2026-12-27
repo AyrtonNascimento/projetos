@@ -3,6 +3,9 @@
    Nomeia só o que as regras abaixo cobrem com segurança: cadeias abertas e um anel simples, com ramos alquila
    simples e as funções da plataforma. Fora disso devolve { ok:false, motivo }: nunca chuta um nome.
    Locantes logo antes da parte que indicam (recomendações de 1993 e 2013): butan-2-ol, pent-1-eno.
+   Opção { iupac: 2013 }: a cadeia principal é sempre a mais longa (e o anel vence a cadeia aberta);
+   a ligação dupla ou tripla que ficar fora dela vira ramo: metilideno, etilideno, etenil, etinil, prop-2-en-1-il…
+   Sem a opção, esses casos (em que as edições divergem) não recebem nome.
    ========================================================= */
 import { preparar, verificar, funcoes, aneis, aromaticos, FUNCOES, estereo, funcaoPrincipal } from "./estrutura.js";
 
@@ -24,16 +27,16 @@ const complexo = n => /^\d|\(|-/.test(n) || /^(metil|etil|propil|butil|fenil)(am
 const chaveAlfa = n => n.replace(/^[\d,\-()NS]+/, "").replace(/^terc-/, "").replace(/[()]/g, "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 const cmpLista = (a, b) => { for (let i = 0; i < Math.max(a.length, b.length); i++) { const d = (a[i] ?? 0) - (b[i] ?? 0); if (d) return d; } return 0; };
 
-export function nomear(m){
+export function nomear(m, op = {}){
   const er = verificar(m).filter(e => e.nivel === "erro");
   if (er.length) return { ok: false, motivo: "Corrija a estrutura primeiro: " + er[0].texto };
   if (!m.atomos.length) return { ok: false, motivo: "Desenhe uma estrutura para receber o nome." };
-  try { return { ok: true, ...montarNome(m) }; }
+  try { return { ok: true, ...montarNome(m, op) }; }
   catch (e) { if (e instanceof Fora) return { ok: false, motivo: e.message }; throw e; }
 }
 
-function montarNome(m){
-  const G = preparar(m), { el, pes: P, h } = G, C = i => el[i] === "C";
+function montarNome(m, op = {}){
+  const G = preparar(m), { el, pes: P, h } = G, C = i => el[i] === "C", v13 = op.iupac === 2013;
   if (!el.includes("C")) fora("A estrutura não tem carbono: não é um composto orgânico.");
   const fs = funcoes(m, G), an = aneis(G), ar = aromaticos(G, an), noAnel = new Set(an.flat()), arom = new Set(ar.flat());
   const ruim = fs.find(x => !x.f); if (ruim) fora(`A estrutura tem um ${ruim.texto}. O nome automático não cobre esse caso.`);
@@ -54,6 +57,7 @@ function montarNome(m){
       return "ciclo" + (a.length === 6 ? "ex" : RAIZ[a.length]) + "il";
     }
     const f = P[i].filter(x => x.j !== de);
+    if (v13) { const al = alquenila(i, de); if (al) return al; }
     if (f.some(x => x.ordem > 1 || !C(x.j))) fora("Há um ramo com ligação múltipla ou com outra função. O nome automático não cobre esse caso.");
     const reta = (a, p) => { let n = 1; for (;;) { const v = P[a].filter(x => x.j !== p); if (!v.length) return n; if (v.length > 1 || v[0].ordem > 1 || !C(v[0].j) || noAnel.has(v[0].j)) return null; p = a; a = v[0].j; n++; } };
     if (f.length === 1 && arom.has(f[0].j)) { alquila(f[0].j, i); return "benzil"; }
@@ -68,12 +72,40 @@ function montarNome(m){
       if (g.length === 1 && g[0].ordem === 1 && C(g[0].j) && !noAnel.has(g[0].j)) { const t = P[g[0].j].filter(x => x.j !== f[0].j); if (t.length === 2 && t.every(ponta)) return "3-metilbutil"; } }
     fora("Há um ramo muito ramificado. O nome automático só usa ramos simples (metil, etil, propil, propan-2-il, terc-butil, fenil…).");
   }
+  // (2013) ramo reto com uma ligação dupla ou tripla, preso pela ponta: etenil, etinil, prop-2-en-1-il…
+  function alquenila(i, de){
+    let a = i, p = de, n = 1; const ord = [];
+    for (;;) {
+      const v = P[a].filter(x => x.j !== p);
+      if (!v.length) break;
+      if (v.length > 1 || !C(v[0].j) || noAnel.has(v[0].j)) return null;
+      ord.push(v[0].ordem); p = a; a = v[0].j; n++;
+    }
+    const mult = ord.map((o, k) => [o, k + 1]).filter(([o]) => o > 1);
+    if (mult.length !== 1) return null;
+    const [o, k] = mult[0], s = o === 2 ? "en" : "in";
+    if (!RAIZ[n]) fora("O ramo é comprido demais.");
+    return n === 2 ? "et" + s + "il" : `${RAIZ[n]}-${k}-${s}-1-il`;
+  }
+  // (2013) carbono do ramo preso à cadeia por ligação dupla: metilideno, etilideno, propilideno…
+  function ilideno(k, i){
+    let a = k, p = i, n = 1;
+    for (;;) {
+      const v = P[a].filter(x => x.j !== p);
+      if (!v.length) break;
+      if (v.length > 1 || v[0].ordem > 1 || !C(v[0].j) || noAnel.has(v[0].j)) fora("Há um ramo preso por ligação dupla que o nome automático não cobre.");
+      p = a; a = v[0].j; n++;
+    }
+    if (!RAIZ[n]) fora("O ramo é comprido demais.");
+    return RAIZ[n] + "ilideno";
+  }
   const oxi = r => ({ metil: "metoxi", etil: "etoxi", propil: "propoxi", butil: "butoxi", fenil: "fenoxi", "terc-butil": "terc-butoxi" }[r] || r + "oxi");
   // prefixo de um vizinho k ligado ao átomo i da cadeia principal
   function prefixo(k, i, ordem){
     const e = el[k], viz = P[k].filter(x => x.j !== i);
     if (e === "C") {
       if (viz.length === 1 && viz[0].ordem === 3 && el[viz[0].j] === "N") return "ciano";
+      if (ordem === 2 && v13 && !noAnel.has(k)) return ilideno(k, i);
       return ordem === 1 ? alquila(k, i) : fora("Há uma ligação dupla entre a cadeia principal e um ramo. O nome automático não cobre esse caso.");
     }
     if (e === "O") return ordem === 2 ? "oxo" : !viz.length ? "hidroxi" : C(viz[0].j) ? oxi(alquila(viz[0].j, k)) : fora("Há um oxigênio em um arranjo que o nome automático não cobre.");
@@ -159,14 +191,14 @@ function montarNome(m){
   if (L.some(c => c.anel)) {
     const maiorAberta = Math.max(0, ...L.filter(c => !c.anel).map(c => c.n));
     const anelN = Math.max(...L.filter(c => c.anel).map(c => c.n));
-    if (maiorAberta > anelN) fora("A cadeia aberta é maior que o anel, e as edições da IUPAC divergem sobre qual dos dois é o principal.");
+    if (maiorAberta > anelN && !v13) fora("A cadeia aberta é maior que o anel, e as edições da IUPAC divergem sobre qual dos dois é o principal.");
     L = L.filter(c => c.anel);
     if (an.length > 1 && L.some(c => c.benz) && L.some(c => !c.benz)) fora("Há dois anéis diferentes disputando a posição principal. O nome automático não cobre esse caso.");
   }
   const maxN = Math.max(...L.map(c => c.n)), ins = c => c.din.length + c.tri.length, maxI = Math.max(...L.map(ins));
   L = L.filter(c => c.n === maxN);
-  if (Math.max(...L.map(ins)) < maxI) fora("A cadeia mais longa não contém todas as ligações múltiplas. As edições da IUPAC (1979/1993 e 2013) escolhem cadeias diferentes nesse caso, então o nome não é dado.");
-  L = L.filter(c => ins(c) === maxI);
+  if (Math.max(...L.map(ins)) < maxI && !v13) fora("A cadeia mais longa não contém todas as ligações múltiplas. As edições da IUPAC (1979/1993 e 2013) escolhem cadeias diferentes nesse caso, então o nome não é dado.");
+  const maxIL = Math.max(...L.map(ins)); L = L.filter(c => ins(c) === maxIL);
   const maxD = Math.max(...L.map(c => c.din.length)); L = L.filter(c => c.din.length === maxD);
 
   // ramos de cada candidata
@@ -191,6 +223,8 @@ function montarNome(m){
   L.sort(ordena);
   const c = L[0];
 
+  // (2013) a ligação dupla ou tripla ficou num ramo da cadeia escolhida
+  const foraDaCadeia = c.subs.some(s => /ilideno$|^et(en|in)il$|-(en|in)-1-il$/.test(s.nome));
   /* ---------- escrita ---------- */
   const itens = [...c.subs, ...c.ns], porNome = new Map();
   itens.forEach(s => porNome.set(s.nome, [...(porNome.get(s.nome) || []), s.loc]));
@@ -249,10 +283,11 @@ function montarNome(m){
   passos.push(c.anel ? `Parte principal: o anel de ${c.n} carbonos${c.benz ? " (benzênico)" : ""}.` : `Cadeia principal: ${c.n} carbono${c.n > 1 ? "s" : ""} → raiz “${RAIZ[c.n]}”.`);
   if (c.li.length) passos.push(`Ligações múltiplas entre carbonos: ${c.din.length ? `dupla no carbono ${c.din.join(" e ")} (“en”)` : ""}${c.din.length && c.tri.length ? "; " : ""}${c.tri.length ? `tripla no carbono ${c.tri.join(" e ")} (“in”)` : ""}.`);
   if (!semLoc && posicionais) passos.push(`Numeração: começa pelo lado que dá os menores números ${nP ? "à função principal" : c.li.length ? "às ligações múltiplas" : "aos ramos"}${nP && !terminal ? ` (carbono ${c.lp.join(" e ")})` : ""}.`);
+  if (foraDaCadeia) passos.push("IUPAC 2013: a cadeia principal é a mais longa, mesmo quando a ligação dupla ou tripla fica de fora. Essa ligação passa a fazer parte de um ramo (por exemplo, metilideno =CH₂ ou etenil –CH=CH₂).");
   if (itens.length) passos.push(`Ramos e grupos, em ordem alfabética: ${[...porNome.entries()].map(([n, l]) => `${n} (${l.map(x => x === "N" ? "no nitrogênio" : "C" + x).join(", ")})`).join("; ")}.`);
   if (tipo === "ester") passos.push("No éster, a parte que veio do ácido termina em “oato” e a parte ligada ao oxigênio termina em “ila”.");
   const st = estereo(m), avisos = [];
   if (st.quirais.length) avisos.push(`Há ${st.quirais.length === 1 ? "um carbono quiral" : st.quirais.length + " carbonos quirais"}: o nome não indica a configuração (R ou S), que depende do arranjo no espaço.`);
   if (st.duplas.length) avisos.push("Há ligação dupla com isomeria geométrica: o nome não indica a configuração (E ou Z).");
-  return { nome, passos, principal: c.p, locantes: Object.fromEntries(c.p.map((i, k) => [i, k + 1])), avisos };
+  return { nome, passos, principal: c.p, locantes: Object.fromEntries(c.p.map((i, k) => [i, k + 1])), avisos, foraDaCadeia };
 }

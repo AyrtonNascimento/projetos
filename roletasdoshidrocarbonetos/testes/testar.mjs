@@ -5,13 +5,14 @@
 import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
-import * as Q from "../js/quimica.js?v=20261227d";
-import { ROLETAS, sortear } from "../js/roleta.js?v=20261227d";
-import * as R from "../js/rodada.js?v=20261227d";
-import { UNIDADES, EXEMPLO_CAP, QUESTOES_CAP, REVISAO } from "../js/conteudo.js?v=20261227d";
+import * as Q from "../js/quimica.js?v=20261227e";
+import { ROLETAS, sortear } from "../js/roleta.js?v=20261227e";
+import * as R from "../js/rodada.js?v=20261227e";
+import { UNIDADES, EXEMPLO_CAP, QUESTOES_CAP, REVISAO } from "../js/conteudo.js?v=20261227e";
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), "..");
 let ok = 0, falhas = 0;
+import { nomear } from "../../organica/js/nomenclatura.js";
 const t = (nome, cond, extra = "") => { if (cond) ok++; else { falhas++; console.log("❌", nome, extra); } };
 const ler = f => readFileSync(join(RAIZ, f), "utf8");
 
@@ -114,7 +115,7 @@ t("Linhas 1 e 4 na página", /\[1,\s*"Tecnologias Educacionais e Jogos"\]/.test(
 t("motor do OrganiLab existe", existsSync(join(RAIZ, "../organica/js/nomenclatura.js")) && existsSync(join(RAIZ, "../organica/js/estrutura.js")));
 
 /* 9. moléculas em 3D: geometria real, botões do conteúdo e galeria */
-const G = await import("../js/geom3d.js?v=20261227d"), M3 = await import("../js/mol3d.js?v=20261227d");
+const G = await import("../js/geom3d.js?v=20261227e"), M3 = await import("../js/mol3d.js?v=20261227e");
 const D = (g, i, j) => Math.hypot(...g.atomos[i].p.map((v, k) => v - g.atomos[j].p[k]));
 const COMP = { "CC1": 1.54, "CC2": 1.34, "CC3": 1.2, "CH1": 1.09 };
 function geomOk(cad, rot) {
@@ -165,5 +166,29 @@ t("sw guarda o Three.js", sw.includes("lib/three/three.module.min.js") && sw.inc
 t("captura só para administrador (captura.js)", /barra\.hidden = !ehAdmin\(\)/.test(ler("../captura.js")));
 t("cap2d não carrega o Three.js", !/palco3d/.test(ler("js/cap2d.js").split("\n").filter(l => l.startsWith("import")).join("\n")));
 
+/* 10. cadeia principal pela IUPAC 2013 (decisão de 27/12/2026): sempre a mais longa */
+{
+  const c13 = [
+    [{ n: 5, lig: "en", pos: 1, ramos: [{ pos: 2, tam: 3 }] }, "4-metilideno-heptano"],
+    [{ n: 4, lig: "en", pos: 1, ramos: [{ pos: 2, tam: 2 }] }, "3-metilidenopentano"],
+    [{ n: 6, lig: "en", pos: 2, ramos: [{ pos: 3, tam: 4 }] }, "4-etilideno-octano"],
+    [{ n: 6, lig: "en", pos: 1, ramos: [{ pos: 3, tam: 4 }] }, "4-eteniloctano"],
+    [{ n: 6, lig: "in", pos: 1, ramos: [{ pos: 3, tam: 4 }] }, "4-etiniloctano"],
+    [{ n: 8, lig: "en", pos: 1, ramos: [{ pos: 4, tam: 5 }] }, "5-(prop-2-en-1-il)decano"],
+    [{ n: 6, lig: "en", pos: 1, ramos: [{ pos: 2, tam: 3 }, { pos: 4, tam: 1 }] }, "3-metil-5-metilideno-octano"],
+  ];
+  for (const [cad, esperado] of c13) { const r = nome(cad); t(`2013: ${esperado}`, r.ok && r.nome === esperado && r.foraDaCadeia, r.ok ? r.nome : r.motivo); }
+  // quando as duas regras concordam, nada muda e não há aviso
+  for (const [cad, esperado] of [[{ n: 5, lig: "en", pos: 1, ramos: [{ pos: 3, tam: 3 }] }, "3-etil-hex-1-eno"], [{ n: 6, lig: "en", pos: 2, ramos: [{ pos: 4, tam: 4 }] }, "4-etiloct-2-eno"], [{ n: 5, lig: "en", pos: 2, ramos: [{ pos: 2, tam: 1 }] }, "2-metilpent-2-eno"]]) {
+    const r = nome(cad); t(`2013 igual a 1993: ${esperado}`, r.ok && r.nome === esperado && !r.foraDaCadeia, r.nome);
+  }
+  const r = nome(c13[0][0]);
+  t("2013: cadeia principal com 7 carbonos", r.nPrincipal === 7);
+  t("2013: o passo a passo explica a regra", r.passos.some(p => /IUPAC 2013/.test(p)));
+  t("2013: nome certo é aceito na conferência", Q.conferirNome("4-metilideno-heptano", r).certo && Q.conferirNome("4metilidenoheptano", r).certo);
+  t("2013: nome da regra de 1993 não vale, com dica da regra", !Q.conferirNome("2-propilpent-1-eno", r).certo && /2013/.test(Q.conferirNome("2-propilpent-1-eno", r).dica));
+  t("2013: o OrganiLab sem a opção continua sem dar nome", !nomear(Q.montar(c13[0][0])).ok);
+  t("conteúdo explica a regra de 2013", /IUPAC de 2013, a que o jogo segue/.test(ler("js/conteudo.js")));
+}
 console.log(`\n${ok} passaram · ${falhas} falharam`);
 process.exit(falhas ? 1 : 0);

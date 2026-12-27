@@ -74,11 +74,12 @@ export function posicoesRamo(cad, ramosJa = []) {
 
 /* ---------- o nome certo ---------- */
 export function nomeCerto(cad) {
-  const m = montar(cad), r = nomear(m);
+  // regra da cadeia principal: IUPAC 2013 (decisão da coordenação, 27/12/2026): sempre a mais longa
+  const m = montar(cad), r = nomear(m, { iupac: 2013 });
   if (!r.ok) return { ok: false, motivo: r.motivo, divergencia: /edições da IUPAC/.test(r.motivo) };
   const principal = r.principal || [];
   const nPrincipal = principal.length;
-  return { ok: true, nome: r.nome, passos: r.passos || [], principal, locantes: r.locantes || {}, nPrincipal, m, aceitos: variantes(r.nome, nPrincipal) };
+  return { ok: true, nome: r.nome, passos: r.passos || [], principal, locantes: r.locantes || {}, nPrincipal, m, aceitos: variantes(r.nome, nPrincipal), foraDaCadeia: !!r.foraDaCadeia };
 }
 
 /* Formas aceitas para o mesmo composto:
@@ -115,7 +116,7 @@ export function conferirNome(resposta, certo) {
   if (igual) return { certo: true, exato, numeracao: true, dica: exato ? "" : `Está certo. Na escrita, use os hifens assim: ${certo.nome}.` };
   const mesmasLetras = aceitos.some(a => letras(a) === letras(r));
   if (mesmasLetras) return { certo: false, exato: false, numeracao: false, dica: "As partes do nome estão certas, mas os números (a numeração) não. Comece a numerar pela ponta mais perto da ligação múltipla ou, se não houver, do primeiro ramo." };
-  return { certo: false, exato: false, numeracao: digitos(r) === digitos(certo.nome), dica: "Confira a cadeia principal (a mais longa e, quando há ligação dupla ou tripla, a que a contém), o nome e a ordem alfabética dos ramos e o sufixo da ligação: an, en ou in + o." };
+  return { certo: false, exato: false, numeracao: digitos(r) === digitos(certo.nome), dica: certo.foraDaCadeia ? "Confira a cadeia principal: pela IUPAC 2013 ela é a mais longa, mesmo sem a ligação dupla ou tripla. Essa ligação fica num ramo (metilideno =CH₂, etilideno =CH–CH₃, etenil –CH=CH₂, etinil –C≡CH). Depois confira a numeração e a ordem alfabética dos ramos." : "Confira a cadeia principal (a mais longa; se houver empate, a que tem mais ligações duplas ou triplas), o nome e a ordem alfabética dos ramos e o sufixo da ligação: an, en ou in + o." };
 }
 /* Confere a fórmula molecular dada como números de C e H */
 export const conferirFormula = (c, h, certa) => Number(c) === certa.c && Number(h) === certa.h;
@@ -166,8 +167,8 @@ export function semMontagem(comb) {
   const ps = posicoesRamo(base), r = ps.length ? nomeCerto({ ...base, ramos: comb.tams.map(t => ({ pos: ps[0], tam: t })) }) : null;
   if (r && /mais de 12|comprido/.test(r.motivo || "")) return { motivo: "Com ramos desse tamanho, a cadeia principal passaria de 12 carbonos, além do que o nome automático cobre com segurança.",
     dica: "Gire de novo a roleta 01 para sortear um ramo menor." };
-  return { motivo: "Com esse tamanho de ramo, toda montagem leva a um caso em que a cadeia mais longa não passa pela ligação dupla ou tripla.",
-    dica: "Nesses casos, a IUPAC de 1993 e a de 2013 escolhem cadeias principais diferentes, e o nome não é único. Gire de novo a roleta do tamanho do ramo." };
+  return { motivo: "Com esse tamanho de ramo, nenhuma montagem tem um nome que o jogo saiba dar com segurança.",
+    dica: "Gire de novo a roleta do tamanho do ramo." };
 }
 /* critérios do nome: separa a parte dos ramos (antes da raiz) para conferir as ramificações */
 export function parteRamos(nome) {

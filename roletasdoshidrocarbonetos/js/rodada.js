@@ -5,11 +5,11 @@
    construcao(): o jogador decide onde ficam a ligação e os ramos, completa as valências (1ª etapa),
               escreve a fórmula molecular e o nome. avaliar() confere tudo com o motor do OrganiLab.
    ========================================================= */
-import { ROLETAS, criarRoleta, sortear } from "./roleta.js?v=20261227d";
-import * as Q from "./quimica.js?v=20261227d";
-import { estruturaSVG, descrever } from "./desenho.js?v=20261227d";
-import { botao3D } from "./mol3d.js?v=20261227d";
-import { FALAS } from "./carbonito.js?v=20261227d";
+import { ROLETAS, criarRoleta, sortear } from "./roleta.js?v=20261227e";
+import * as Q from "./quimica.js?v=20261227e";
+import { estruturaSVG, descrever } from "./desenho.js?v=20261227e";
+import { botao3D } from "./mol3d.js?v=20261227e";
+import { FALAS } from "./carbonito.js?v=20261227e";
 
 const $ = (s, el = document) => el.querySelector(s);
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -171,7 +171,8 @@ export function construcao(el, comb, { etapa = 1, ctx, resp = novaResp(comb), ao
     if (etapa === 2 && cad) {
       const nc = Q.nomeCerto(cad);
       previa = `<figure class="previa">${estruturaSVG(cad, { titulo: "A estrutura que você montou" })}<figcaption class="sr">${descrever(cad)}</figcaption></figure>`;
-      if (!nc.ok) previa += `<p class="aviso erro">🔎 ${esc(nc.divergencia ? "Nessa montagem, a cadeia mais longa não passa pela ligação dupla ou tripla. As regras da IUPAC de 1993 e de 2013 escolhem cadeias diferentes, então não há um nome único: mude um ramo de lugar." : nc.motivo)}</p>`;
+      if (!nc.ok) previa += `<p class="aviso erro">🔎 ${esc(nc.motivo)}</p>`;
+      else if (nc.foraDaCadeia) previa += `<p class="aviso">📏 Atenção: nessa montagem, a cadeia mais longa <b>não passa</b> pela ligação ${esc(I.ligacao)}. Pela IUPAC 2013, a cadeia principal é sempre a mais longa, e a ligação ${esc(I.ligacao)} fica num ramo.</p>`;
     }
     el.innerHTML = `
       ${comb.lig !== "an" ? `<p class="passo">1. Toque no espaço entre dois carbonos para pôr a ligação <b>${I.ligacao} (${I.simbolo})</b>. Os carbonos estão numerados da esquerda; a numeração do nome você decide depois.</p>` : `<p class="passo">1. A cadeia tem só ligações simples (an).</p>`}
@@ -207,7 +208,7 @@ export function avaliar(comb, resp, etapa) {
   const cad = cadDe(comb, resp);
   if (!cad) return { pronta: false, falta: comb.lig !== "an" && !resp.pos ? "Escolha onde fica a ligação dupla ou tripla." : "Prenda todos os ramos." };
   const certo = Q.nomeCerto(cad);
-  if (!certo.ok) return { pronta: false, falta: certo.divergencia ? "Nessa montagem não há um nome único (a cadeia mais longa não passa pela insaturação). Mude um ramo de lugar." : certo.motivo };
+  if (!certo.ok) return { pronta: false, falta: certo.motivo };
   const P = { ...PESOS[etapa] }, crit = [], fm = Q.formulaDe(certo.m);
   if (comb.lig === "an") { P.nome += P.numeracao; P.numeracao = 0; }
   const add = (id, nome, ok, txt, parcial) => { const pts = parcial != null ? Math.round(P[id] * parcial) : ok ? P[id] : 0; if (P[id]) crit.push({ id, nome, ok, pts, max: P[id], txt }); };
@@ -219,7 +220,7 @@ export function avaliar(comb, resp, etapa) {
     add("construcao", "Construção da cadeia (valências)", !erradosH.length, erradosH.length ? `Confira o${erradosH.length > 1 ? "s" : ""} carbono${erradosH.length > 1 ? "s" : ""} ${erradosH.join(", ")}: cada carbono faz 4 ligações (uma dupla conta 2, uma tripla conta 3).` : "Todas as valências completas: cada carbono com 4 ligações.");
   } else {
     const okP = Number(resp.nPrincipal) === certo.nPrincipal;
-    add("principal", "Cadeia principal", okP, okP ? `Isso: ${certo.nPrincipal} carbonos.` : `A cadeia principal tem ${certo.nPrincipal} carbonos (destacados no desenho). Ela é a mais longa${comb.lig !== "an" ? " que passa pela ligação " + Q.INFIXOS[comb.lig].ligacao : ""}.`);
+    add("principal", "Cadeia principal", okP, okP ? `Isso: ${certo.nPrincipal} carbonos.` : `A cadeia principal tem ${certo.nPrincipal} carbonos (destacados no desenho). Ela é a mais longa${certo.foraDaCadeia ? `, mesmo sem passar pela ligação ${Q.INFIXOS[comb.lig].ligacao} (IUPAC 2013): a ligação ficou num ramo` : comb.lig !== "an" ? "; no empate, a que tem a ligação " + Q.INFIXOS[comb.lig].ligacao : ""}.`);
     const okSorteio = comb.acertos.ramos.filter(Boolean).length, rNome = Q.parteRamos(resp.nome), rCerto = certo.aceitos.map(Q.parteRamos);
     const okNomeRamos = rNome != null && rCerto.includes(rNome);
     const parcial = ((okSorteio / Math.max(1, comb.tams.length)) + (okNomeRamos ? 1 : 0)) / 2;
@@ -227,7 +228,7 @@ export function avaliar(comb, resp, etapa) {
   }
   const conf = Q.conferirNome(resp.nome, certo);
   const temLoc = /\d/.test(certo.nome);
-  if (P.numeracao) add("numeracao", "Numeração", conf.certo || conf.numeracao && temLoc, conf.certo ? "Numeração certa." : "Numere pela ponta que dá o menor número à ligação múltipla; depois, aos ramos.");
+  if (P.numeracao) add("numeracao", "Numeração", conf.certo || conf.numeracao && temLoc, conf.certo ? "Numeração certa." : certo.foraDaCadeia ? "A ligação múltipla está num ramo: numere pela ponta que dá os menores números ao conjunto dos ramos (o metilideno ou o etenil também são ramos)." : "Numere pela ponta que dá o menor número à ligação múltipla; depois, aos ramos.");
   add("nome", "Nomenclatura IUPAC", conf.certo, conf.certo ? (conf.dica || "Nome certo.") : conf.dica);
   const okF = Q.conferirFormula(resp.c, resp.hh, fm);
   add("formula", "Fórmula molecular", okF, okF ? `${fm.texto}.` : `A fórmula é ${fm.texto}. Conte os carbonos de todos os ramos e os hidrogênios de cada carbono.`);
