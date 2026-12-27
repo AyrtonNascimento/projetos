@@ -303,6 +303,8 @@ html.a11y-movimento .fluxo{animation:none}
 .modo small{color:var(--txt2)} .modo:hover:not([disabled]){background:#123563}
 .modo[disabled]{opacity:.5;cursor:not-allowed;border-color:var(--borda2)}
 .imv{position:fixed;inset:0;z-index:210;background:#000;touch-action:none}
+/* na RA e na RV, a barra da conta não cobre os botões de baixo da cena */
+body:has(.imv) .ga-user{display:none!important}
 .imv.com-camera{background:transparent}
 .imv-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .imv-canvas{position:absolute;inset:0;width:100%!important;height:100%!important}
@@ -310,7 +312,8 @@ html.a11y-movimento .fluxo{animation:none}
 .imv-selo{position:absolute;top:max(14px,env(safe-area-inset-top));left:12px;z-index:3;margin:0;padding:4px 10px;border-radius:999px;background:rgba(3,10,22,.8);color:var(--cian2);font-size:.78rem;font-weight:800;max-width:calc(100% - 80px)}
 .imv-msg{position:absolute;left:50%;bottom:90px;transform:translateX(-50%);z-index:3;margin:0;padding:8px 14px;border-radius:12px;background:rgba(0,0,0,.72);color:#fff;max-width:90%;text-align:center;opacity:0;transition:opacity .3s}
 .imv-msg.vis{opacity:1}
-.imv-bot{position:absolute;left:0;right:0;bottom:max(14px,env(safe-area-inset-bottom));z-index:3;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:0 10px}
+@media (orientation:portrait){.imv:has(.imv-bot) .imv-msg{bottom:calc(150px + env(safe-area-inset-bottom))}} /* em pé, os botões ocupam duas linhas: o aviso sobe acima deles */
+.imv-bot{position:absolute;left:0;right:0;bottom:max(14px,env(safe-area-inset-bottom));z-index:3;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:0 10px 0 78px} /* à esquerda fica o botão ♿, que não pode sumir */
 .imv-bot button{min-width:52px;min-height:52px;border-radius:14px;border:2px solid #fff;background:rgba(0,0,0,.6);color:#fff;font:800 1rem var(--fonte);cursor:pointer}
 .imv-div{position:absolute;top:0;bottom:0;left:50%;width:2px;background:#222;z-index:2}
 .imv.estereo .imv-selo,.imv.estereo .imv-msg{display:none}

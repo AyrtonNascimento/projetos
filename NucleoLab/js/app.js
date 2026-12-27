@@ -5,7 +5,7 @@ import { $, $$, esc, api, msgErro, num, pref, salvarPref, simples, semMovimento 
 import { TRILHAS } from "./conteudo.js?v=20261225d";
 import * as OFF from "./offline.js";
 
-const V = "20261225e";
+const V = "20261226b";
 const main = $("#conteudo");
 const S = { pronto: false, perfil: null, nivel: null, papel: "estudante", pedidoProfessor: null, trilhas: [], simUsados: [], simuladores: {},
             desafios: [], turmas: [], avaliacoes: [], respostas: { total: 0, certas: 0 }, niveis: [] };

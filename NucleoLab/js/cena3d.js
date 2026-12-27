@@ -364,7 +364,10 @@ function sessao(modo, construir, titulo){
     if (x === "mover") { posicionar = true; msg("Aponte para outro lugar e toque para colocar.", 0); }
   });
 
-  const redim = () => { const w = ov.clientWidth || innerWidth, h = ov.clientHeight || innerHeight; renderer.setSize(w, h, false); cam.aspect = estereo ? (w / 2) / h : w / h; cam.updateProjectionMatrix(); };
+  const redim = () => { const w = ov.clientWidth || innerWidth, h = ov.clientHeight || innerHeight; renderer.setSize(w, h, false); cam.aspect = estereo ? (w / 2) / h : w / h;
+    // sem óculos, com o celular em pé: abre o campo de visão para a cena caber na largura (≈58° na horizontal)
+    if (!estereo && !xrAR && !xrVR) cam.fov = Math.min(104, Math.max(62, 2 * Math.atan(Math.tan(29 * Math.PI / 180) / cam.aspect) * 180 / Math.PI));
+    cam.updateProjectionMatrix(); };
   window.addEventListener("resize", redim); redim();
 
   const relogio = new THREE.Clock(); let t = 0;
