@@ -228,3 +228,14 @@ body.m3d-aberto .ga-user{ display:none !important }
 .repres pre.plana{ overflow-x:auto; max-width:100%; font-size:clamp(.7rem,2.6vw,.9rem) }
 .galeria3d .g3d .previa svg{ max-height:120px } .galeria3d .g3d p{ margin:.3rem 0 }
 .cap-jogo{ display:flex; justify-content:flex-end; margin:.4rem 0 0 } .cap-jogo[hidden]{ display:none }
+/* giro em tela cheia (roleta.js) */
+body.roleta-cheia{ overflow:hidden } body.roleta-cheia .ga-user{ display:none !important }
+.roleta-ov{ position:fixed; inset:0; z-index:180; background:radial-gradient(circle at 50% 45%,#16365f,#020a16 75%); color:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; padding:max(14px,env(safe-area-inset-top)) 14px max(18px,env(safe-area-inset-bottom)); animation:rlEntra .25s ease-out }
+.roleta-ov-tit{ margin:0; text-align:center; display:flex; flex-direction:column; gap:2px; font-size:clamp(1.1rem,4.5vw,1.6rem) } .roleta-ov-tit small{ font-size:.75em; opacity:.85; font-weight:600 }
+.roleta-ov .roleta-roda{ width:min(92vw,68vh) }
+.roleta-ov .roleta-seta{ border-left-width:20px; border-right-width:20px; border-top-width:36px; top:-10px }
+.roleta-ov-res{ margin:0; font-size:clamp(1.3rem,6vw,2.2rem); font-weight:800; min-height:1.4em; text-align:center }
+.roleta-ov.parou .roleta-ov-res{ color:#fde047; animation:rlPulso .6s ease-out }
+.roleta-ov-sair{ background:#fff; color:#0b2447; border-color:#fff }
+@keyframes rlEntra{ from{ opacity:0 } to{ opacity:1 } } @keyframes rlPulso{ 0%{ transform:scale(.85) } 60%{ transform:scale(1.12) } 100%{ transform:scale(1) } }
+@media (prefers-reduced-motion:reduce){ .roleta-ov, .roleta-ov.parou .roleta-ov-res{ animation:none } }

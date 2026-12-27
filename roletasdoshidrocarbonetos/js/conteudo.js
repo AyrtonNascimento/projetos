@@ -4,7 +4,7 @@
    Valores numéricos (ebulição e densidade) a 1 atm: NIST Chemistry WebBook e CRC Handbook of
    Chemistry and Physics. Nada de habilidade da BNCC aqui antes da conferência com o documento oficial.
    ========================================================= */
-import { botao3D } from "./mol3d.js?v=20261227b";
+import { botao3D } from "./mol3d.js?v=20261227c";
 /* linha de botões "ver em 3D" (cada um abre o visor com RA e RV) */
 const ver3D = (...itens) => `<p class="linha ver3d">${itens.map(([cad, t]) => botao3D(cad, t, `🧊 ${t} em 3D`)).join("")}</p>`;
 const BUTANO = { n: 4, lig: "an" };

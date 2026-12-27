@@ -8,7 +8,7 @@
    As cadeias são árvores (sem anéis): cada átomo é posto a partir do vizinho já colocado, com a
    conformação anti (zigue-zague), como nos livros. Não usa bibliotecas: roda no navegador e no Node.
    ========================================================= */
-import { hidrogenios } from "./quimica.js?v=20261227b";
+import { hidrogenios } from "./quimica.js?v=20261227c";
 
 export const COMPRIMENTO = { CC1: 1.54, CC2: 1.34, CC3: 1.2, CH: 1.09 };
 export const ANGULO = { sp3: 109.47, sp2: 120, sp: 180 };

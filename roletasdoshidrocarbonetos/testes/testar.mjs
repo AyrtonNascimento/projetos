@@ -5,10 +5,10 @@
 import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
-import * as Q from "../js/quimica.js?v=20261227b";
-import { ROLETAS, sortear } from "../js/roleta.js?v=20261227b";
-import * as R from "../js/rodada.js?v=20261227b";
-import { UNIDADES, EXEMPLO_CAP, QUESTOES_CAP, REVISAO } from "../js/conteudo.js?v=20261227b";
+import * as Q from "../js/quimica.js?v=20261227c";
+import { ROLETAS, sortear } from "../js/roleta.js?v=20261227c";
+import * as R from "../js/rodada.js?v=20261227c";
+import { UNIDADES, EXEMPLO_CAP, QUESTOES_CAP, REVISAO } from "../js/conteudo.js?v=20261227c";
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), "..");
 let ok = 0, falhas = 0;
@@ -114,7 +114,7 @@ t("Linhas 1 e 4 na página", /\[1,\s*"Tecnologias Educacionais e Jogos"\]/.test(
 t("motor do OrganiLab existe", existsSync(join(RAIZ, "../organica/js/nomenclatura.js")) && existsSync(join(RAIZ, "../organica/js/estrutura.js")));
 
 /* 9. moléculas em 3D: geometria real, botões do conteúdo e galeria */
-const G = await import("../js/geom3d.js?v=20261227b"), M3 = await import("../js/mol3d.js?v=20261227b");
+const G = await import("../js/geom3d.js?v=20261227c"), M3 = await import("../js/mol3d.js?v=20261227c");
 const D = (g, i, j) => Math.hypot(...g.atomos[i].p.map((v, k) => v - g.atomos[j].p[k]));
 const COMP = { "CC1": 1.54, "CC2": 1.34, "CC3": 1.2, "CH1": 1.09 };
 function geomOk(cad, rot) {

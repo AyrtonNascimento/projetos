@@ -5,13 +5,13 @@
    palco 3D do Dominó Inorgânico (palco3d.js), que veio do Farm Atômico.
    Uso: botao3D(cad, titulo) devolve o HTML de um botão; ligar3D(raiz) faz os botões abrirem o visor.
    ========================================================= */
-import { geometria, raio as raioDe, ANGULO } from "./geom3d.js?v=20261227b";
-import * as Q from "./quimica.js?v=20261227b";
-import { estruturaSVG, descrever as descrever2D } from "./desenho.js?v=20261227b";
+import { geometria, raio as raioDe, ANGULO } from "./geom3d.js?v=20261227c";
+import * as Q from "./quimica.js?v=20261227c";
+import { estruturaSVG, descrever as descrever2D } from "./desenho.js?v=20261227c";
 
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 let P3 = null;
-const carregar = () => P3 ? Promise.resolve(P3) : import("./palco3d.js?v=20261227b").then(m => (P3 = m));
+const carregar = () => P3 ? Promise.resolve(P3) : import("./palco3d.js?v=20261227c").then(m => (P3 = m));
 const temWebGL = () => { try { const c = document.createElement("canvas"); return !!(window.WebGLRenderingContext && (c.getContext("webgl2") || c.getContext("webgl"))); } catch (e) { return false; } };
 export const COR = { C: 0x3c444b, H: 0xe9edf0 };
 const RAIO = { C: 0.36, H: 0.24 };

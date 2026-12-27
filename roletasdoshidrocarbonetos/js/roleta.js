@@ -53,19 +53,24 @@ export const ROLETAS = {
 
 const semMovimento = () => matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("a11y-movimento");
 const NS = "http://www.w3.org/2000/svg";
-let somLigado = false;
-try { somLigado = localStorage.getItem("rh_som") === "1"; } catch (e) {}
+let somLigado = true;   // ligado por padrão; o botão 🔊 do topo desliga (e o jogo lembra)
+try { somLigado = localStorage.getItem("rh_som") !== "0"; } catch (e) {}
 export const som = { get ligado() { return somLigado; }, alternar() { somLigado = !somLigado; try { localStorage.setItem("rh_som", somLigado ? "1" : "0"); } catch (e) {} return somLigado; } };
 let ctxAudio = null;
-function tique(freq = 660, dur = 0.06) {
+function tique(freq = 660, dur = 0.06, vol = 0.08, forma = "sine") {
   if (!somLigado) return;
   try {
     ctxAudio = ctxAudio || new (window.AudioContext || window.webkitAudioContext)();
-    const o = ctxAudio.createOscillator(), g = ctxAudio.createGain();
-    o.frequency.value = freq; g.gain.value = 0.08; o.connect(g); g.connect(ctxAudio.destination);
-    o.start(); g.gain.exponentialRampToValueAtTime(0.0001, ctxAudio.currentTime + dur); o.stop(ctxAudio.currentTime + dur);
+    if (ctxAudio.state === "suspended") ctxAudio.resume();
+    const o = ctxAudio.createOscillator(), g = ctxAudio.createGain(), t0 = ctxAudio.currentTime;
+    o.type = forma; o.frequency.value = freq; g.gain.setValueAtTime(vol, t0); o.connect(g); g.connect(ctxAudio.destination);
+    o.start(t0); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur); o.stop(t0 + dur + 0.02);
   } catch (e) {}
 }
+/* catraca: um clique cada vez que uma divisa entre fatias passa pela seta (desacelera junto com a roleta) */
+const clique = () => tique(1500 + Math.random() * 300, 0.03, 0.14, "triangle");
+const final = () => { tique(660, 0.16, 0.12); setTimeout(() => tique(990, 0.32, 0.12), 140); };
+const anguloDe = el => { const m = getComputedStyle(el).transform; if (!m || m === "none") return 0; const v = m.match(/matrix\(([^)]+)\)/)[1].split(",").map(Number); return Math.atan2(v[1], v[0]) * 180 / Math.PI; };
 
 /* desenha o disco da roleta (SVG) com textos ao longo do raio, como no jogo impresso */
 export function discoSVG(R, tam = 280) {
@@ -106,17 +111,41 @@ export function criarRoleta(el, R, { aoSortear = () => {}, anunciar = () => {}, 
     const voltas = semMovimento() ? 0 : 4 + sortear(3);
     angulo += voltas * 360 + ((alvo - atual + 360) % 360);
     const dur = semMovimento() ? 0 : 3200;
+    const tela = dur ? telaCheia() : null;                                     // a roleta vem para a tela inteira enquanto gira
     disco.style.transition = dur ? `transform ${dur}ms cubic-bezier(.12,.72,.18,1)` : "none";
     disco.style.transform = `rotate(${angulo}deg)`;
-    if (dur) { let t = 0; const id = setInterval(() => { tique(520 + (t++ % 3) * 60, 0.03); }, 160); await new Promise(r => setTimeout(r, dur)); clearInterval(id); }
+    if (dur) {
+      let ultimo = null, vivo = true;
+      const passo = () => { if (!vivo) return; const f = Math.floor((((anguloDe(disco) % 360) + 360) % 360) / a); if (ultimo !== null && f !== ultimo) clique(); ultimo = f; requestAnimationFrame(passo); };
+      requestAnimationFrame(passo);
+      await new Promise(r => setTimeout(r, dur)); vivo = false;
+    }
     const setor = R.setores[k];
-    tique(880, 0.15);
+    final();
     res.innerHTML = `Resultado: <b>${setor.rotulo}</b>`;
+    if (tela) await tela.mostrar(setor);
     el.querySelectorAll(".disco path").forEach((p, i) => p.classList.toggle("sorteado", i === k));
     anunciar(`${R.titulo}: ${setor.fala}.`); ler(`${setor.fala}`);
     girando = false; bt.disabled = false;
     aoSortear(setor, k);
     return setor;
+  }
+  /* tela cheia do giro: leva o disco para uma camada por cima de tudo e o devolve depois do resultado */
+  function telaCheia() {
+    const roda = el.querySelector(".roleta-roda"), marca = document.createComment("roleta");
+    const ov = document.createElement("div"); ov.className = "roleta-ov"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.setAttribute("aria-label", `${R.titulo} girando`);
+    ov.innerHTML = `<p class="roleta-ov-tit"><b>${R.titulo}</b><small>${R.pergunta}</small></p><div class="roleta-ov-lugar"></div><p class="roleta-ov-res" aria-live="polite">Girando…</p><button type="button" class="bt roleta-ov-sair">✕ Fechar</button>`;
+    roda.replaceWith(marca); ov.querySelector(".roleta-ov-lugar").appendChild(roda); document.body.appendChild(ov); roda.getBoundingClientRect(); document.body.classList.add("roleta-cheia");
+    let fechado = false, soltar = null;
+    const fechar = () => { if (fechado) return; fechado = true; marca.replaceWith(roda); ov.remove(); document.body.classList.remove("roleta-cheia"); document.removeEventListener("keydown", tecla); if (soltar) soltar(); if (!bt.hidden) bt.focus(); };
+    const tecla = e => { if (e.key === "Escape") fechar(); };
+    document.addEventListener("keydown", tecla);
+    const sair = ov.querySelector(".roleta-ov-sair"); sair.addEventListener("click", fechar); sair.focus();
+    return { mostrar(setor) {
+      if (fechado) return Promise.resolve();
+      ov.querySelector(".roleta-ov-res").innerHTML = `Resultado: <b>${setor.rotulo}</b>`; ov.classList.add("parou"); sair.textContent = "Continuar ▶";
+      return new Promise(r => { soltar = r; setTimeout(fechar, 1800); });   // 1,8 s para ler o resultado, ou toque em Continuar
+    } };
   }
   bt.addEventListener("click", girar);
   return { girar, el, desabilitar(v) { bt.disabled = !!v || girando; bt.hidden = !!v; }, rotulo(t) { bt.textContent = t; } };
