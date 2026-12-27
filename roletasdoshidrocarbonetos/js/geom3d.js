@@ -5,12 +5,14 @@
      sp³ (só simples)  → tetraédrico, 109,5°      · C–C 1,54 Å · C–H 1,09 Å
      sp² (uma dupla)   → trigonal plano, 120°     · C=C 1,34 Å
      sp  (uma tripla)  → linear, 180°             · C≡C 1,20 Å
-   As cadeias são árvores (sem anéis): cada átomo é posto a partir do vizinho já colocado, com a
-   conformação anti (zigue-zague), como nos livros. Não usa bibliotecas: roda no navegador e no Node.
+   Cadeias abertas: cada átomo é posto a partir do vizinho já colocado, com a conformação anti
+   (zigue-zague), como nos livros. Com anel (ciclo-hexano, benzeno…), essa forma inicial é ajustada
+   passo a passo até cada ligação ter o comprimento certo e cada ângulo o da hibridização: o
+   ciclo-hexano sai em cadeira e o benzeno, plano. Não usa bibliotecas: roda no navegador e no Node.
    ========================================================= */
-import { hidrogenios } from "./quimica.js?v=20261227c";
+import { hidrogenios } from "./quimica.js?v=20261227d";
 
-export const COMPRIMENTO = { CC1: 1.54, CC2: 1.34, CC3: 1.2, CH: 1.09 };
+export const COMPRIMENTO = { CC1: 1.54, CC2: 1.34, CC3: 1.2, CH: 1.09, AROM: 1.40 };
 export const ANGULO = { sp3: 109.47, sp2: 120, sp: 180 };
 
 const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
@@ -37,6 +39,7 @@ export function geometria(m) {
   // carbonos antes dos hidrogênios: o primeiro filho fica anti ao avô e a cadeia sai em zigue-zague
   viz.forEach(v => v.sort((x, y) => (atomos[x.j].el === "H") - (atomos[y.j].el === "H") || x.j - y.j));
   atomos.forEach((a, i) => { const maior = Math.max(1, ...viz[i].map(v => v.o)); a.hib = maior === 3 ? "sp" : maior === 2 ? "sp2" : "sp3"; });
+  const comp0 = l => atomos[l.a].el === "H" || atomos[l.b].el === "H" ? COMPRIMENTO.CH : l.ordem === 3 ? COMPRIMENTO.CC3 : l.ordem === 2 ? COMPRIMENTO.CC2 : COMPRIMENTO.CC1;
   const comp = (i, v) => atomos[v.j].el === "H" || atomos[i].el === "H" ? COMPRIMENTO.CH : v.o === 3 ? COMPRIMENTO.CC3 : v.o === 2 ? COMPRIMENTO.CC2 : COMPRIMENTO.CC1;
 
   const pai = new Array(atomos.length).fill(-1), feito = new Array(atomos.length).fill(false);
@@ -44,6 +47,10 @@ export function geometria(m) {
   const raiz = 0; atomos[raiz].p = [0, 0, 0]; feito[raiz] = true;
   const ref = new Array(atomos.length).fill(null);   // direção de referência para fixar o diedro (anti)
   const fila = [raiz];
+  const temAnel = m.ligacoes.length >= nC;
+  // com anel, a árvore de partida ignora as ligações que fecham o anel (ficam para o ajuste)
+  if (temAnel) { const visto = new Set([0]), arv = new Set(), f = [0]; while (f.length) { const i = f.shift(); viz[i].forEach(v => { if (!visto.has(v.j)) { visto.add(v.j); arv.add(i < v.j ? i + "-" + v.j : v.j + "-" + i); f.push(v.j); } }); }
+    viz.forEach((v, i) => { const filtrado = v.filter(x => arv.has(i < x.j ? i + "-" + x.j : x.j + "-" + i)); v.fechos = v.filter(x => !filtrado.includes(x)); v.length = 0; v.push(...filtrado); }); }
   while (fila.length) {
     const i = fila.shift(), pi = atomos[i].p, filhos = viz[i].filter(v => !feito[v.j]);
     if (!filhos.length) continue;
@@ -61,7 +68,7 @@ export function geometria(m) {
       ref[v.j] = outro != null ? sub(atomos[outro].p, pi) : [0, 1, 0];
     });
   }
-  relaxar(atomos, ligacoes);
+  if (temAnel) ajustarAnel(atomos, ligacoes, comp0); else relaxar(atomos, ligacoes);
   // centraliza
   const c = mult(atomos.reduce((s, a) => soma(s, a.p), [0, 0, 0]), 1 / atomos.length);
   atomos.forEach(a => { a.p = sub(a.p, c); });
@@ -92,6 +99,49 @@ function relaxar(atomos, ligacoes) {
       if (melhor.ang) { girar(menor.idx, o, eixo, melhor.ang); atual = melhor.c; }
     }
   }
+}
+
+/* Ajuste com anel: alvos de distância para cada ligação (1-2) e para cada par de vizinhos de um
+   mesmo átomo (1-3, pela lei dos cossenos com o ângulo da hibridização), mais afastamento dos
+   demais pares. Começa da árvore com um pequeno desvio fixo (sempre a mesma forma). */
+function ajustarAnel(atomos, ligacoes, comp0) {
+  const N = atomos.length, viz = atomos.map(() => []), alvos = [], dl = new Map(), arom = aromaticas(atomos, ligacoes);
+  ligacoes.forEach(l => { const d = arom.has(l) ? COMPRIMENTO.AROM : comp0(l); viz[l.a].push(l.b); viz[l.b].push(l.a); dl.set(l.a + "-" + l.b, d); dl.set(l.b + "-" + l.a, d); alvos.push([l.a, l.b, d, 1]); });
+  atomos.forEach((a, j) => { const th = ANGULO[a.hib] * Math.PI / 180;
+    for (let x = 0; x < viz[j].length; x++) for (let y = x + 1; y < viz[j].length; y++) { const i = viz[j][x], k = viz[j][y], p = dl.get(i + "-" + j), q = dl.get(k + "-" + j);
+      if (dl.has(i + "-" + k)) continue;   // anel de 3: os dois vizinhos já estão ligados entre si
+      alvos.push([i, k, Math.sqrt(p * p + q * q - 2 * p * q * Math.cos(th)), 0.6]); } });
+  const ligado = new Set(alvos.map(([i, k]) => i < k ? i + "-" + k : k + "-" + i));
+  let s = 7; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647 - 0.5;
+  atomos.forEach(a => { a.p = a.p.map(v => v + rnd() * 0.6); });
+  const mover = (i, k, alvo, w) => { const v = sub(atomos[k].p, atomos[i].p), d = Math.hypot(...v) || 1e-6, c = mult(v, (d - alvo) / d * 0.5 * w); atomos[i].p = soma(atomos[i].p, c); atomos[k].p = sub(atomos[k].p, c); };
+  // dois carbonos sp² ligados (C=C, e no benzeno também as simples entre duplas): eles e os vizinhos ficam num plano
+  const planos = ligacoes.filter(l => atomos[l.a].hib === "sp2" && atomos[l.b].hib === "sp2").map(l => {
+    const ref = viz[l.a].find(x => x !== l.b), resto = [...viz[l.a].filter(x => x !== l.b && x !== ref), ...viz[l.b].filter(x => x !== l.a)];
+    return ref == null ? null : [l.a, l.b, ref, resto]; }).filter(Boolean);
+  const aplanar = ([j, k, r, resto]) => { const n = norma(cruz(sub(atomos[k].p, atomos[j].p), sub(atomos[r].p, atomos[j].p)));
+    resto.forEach(x => { const d = ponto(sub(atomos[x].p, atomos[j].p), n); atomos[x].p = sub(atomos[x].p, mult(n, d * 0.15)); }); };
+  for (let it = 0; it < 4000; it++) {
+    for (const [i, k, d, w] of alvos) mover(i, k, d, w);
+    if (it > 1500) planos.forEach(aplanar);   // 2ª fase: depois que comprimentos e ângulos acertaram
+    if (it % 4 === 0) for (let i = 0; i < N; i++) for (let k = i + 1; k < N; k++) {
+      if (ligado.has(i + "-" + k)) continue;
+      const m = atomos[i].el === "H" && atomos[k].el === "H" ? 2.1 : atomos[i].el === "H" || atomos[k].el === "H" ? 2.4 : 2.45;
+      const d = Math.hypot(...sub(atomos[k].p, atomos[i].p)); if (d < m) mover(i, k, m, 0.3);
+    }
+  }
+}
+
+/* ligações de um anel de seis carbonos com simples e duplas alternadas (anel benzênico) */
+export function aromaticas(atomos, ligacoes) {
+  const viz = atomos.map(() => []); ligacoes.forEach(l => { if (atomos[l.a].el === "C" && atomos[l.b].el === "C") { viz[l.a].push(l); viz[l.b].push(l); } });
+  const out = new Set();
+  const busca = (ini, at, cam, usadas) => {
+    if (cam.length === 6) { const f = viz[at].find(l => (l.a === ini || l.b === ini) && !usadas.includes(l)); if (f) { const ls = [...usadas, f]; if (ls.every((l, i) => l.ordem !== ls[(i + 1) % 6].ordem && l.ordem <= 2)) ls.forEach(l => out.add(l)); } return; }
+    for (const l of viz[at]) { const o = l.a === at ? l.b : l.a; if (cam.includes(o) || usadas.includes(l)) continue; busca(ini, o, [...cam, o], [...usadas, l]); }
+  };
+  atomos.forEach((a, i) => { if (a.el === "C") busca(i, i, [i], []); });
+  return out;
 }
 
 /* conferências para os testes e para a descrição falada */

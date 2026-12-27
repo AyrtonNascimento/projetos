@@ -89,7 +89,7 @@ textarea{ font:inherit; padding:.5rem .6rem; border:1px solid var(--borda); bord
 .resumo{ font-size:1.02rem; background:var(--realce); border-radius:10px; padding:.5rem .8rem }
 .fig{ margin:.6rem 0; text-align:center } .fig svg{ max-width:100%; height:auto }
 .fig figcaption{ font-size:.88rem; color:var(--suave) }
-.repres{ display:grid; gap:.6rem; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)) }
+.repres{ display:grid; gap:.6rem; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)) }
 .repres > *{ background:var(--cartao); border:1px solid var(--borda); border-radius:12px; padding:.6rem; text-align:center }
 .barra{ height:10px; background:var(--borda); border-radius:99px; overflow:hidden } .barra > span{ display:block; height:100%; background:var(--verde); border-radius:99px }
 .numeros .cartao{ text-align:center } .numeros .num{ font-size:2rem; font-weight:800; color:var(--azul); display:block; line-height:1.1 }
@@ -225,7 +225,10 @@ body.m3d-aberto .ga-user{ display:none !important }
 .ver3d{ gap:6px } .m3d-bt{ white-space:normal; text-align:left }
 .repres figure.r3d{ display:flex; flex-direction:column; gap:6px; justify-content:space-between } .repres figure.r3d p{ margin:0; font-size:.9rem }
 .repres > *{ min-width:0 }
-.repres pre.plana{ overflow-x:auto; max-width:100%; font-size:clamp(.7rem,2.6vw,.9rem) }
+.repres > figure{ margin:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.4rem }
+.repres > figure > figcaption{ font-weight:700 }
+.repres svg.plana{ width:100%; max-width:240px; height:auto }
+.repres svg.bastao{ width:100%; max-width:160px; height:auto }
 .galeria3d .g3d .previa svg{ max-height:120px } .galeria3d .g3d p{ margin:.3rem 0 }
 .cap-jogo{ display:flex; justify-content:flex-end; margin:.4rem 0 0 } .cap-jogo[hidden]{ display:none }
 /* giro em tela cheia (roleta.js) */
@@ -239,3 +242,13 @@ body.roleta-cheia{ overflow:hidden } body.roleta-cheia .ga-user{ display:none !i
 .roleta-ov-sair{ background:#fff; color:#0b2447; border-color:#fff }
 @keyframes rlEntra{ from{ opacity:0 } to{ opacity:1 } } @keyframes rlPulso{ 0%{ transform:scale(.85) } 60%{ transform:scale(1.12) } 100%{ transform:scale(1) } }
 @media (prefers-reduced-motion:reduce){ .roleta-ov, .roleta-ov.parou .roleta-ov-res{ animation:none } }
+/* exemplos vivos nas unidades (mol3d.js exemplo3D) */
+.ex3d-grade{ display:grid; gap:.7rem; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); margin:.6rem 0 1rem }
+.ex3d{ margin:0; background:var(--cartao); border:1px solid var(--borda); border-radius:14px; padding:.5rem; display:flex; flex-direction:column; gap:.4rem; min-width:0 }
+.ex3d-palco{ position:relative; height:230px; border-radius:10px; overflow:hidden; background:radial-gradient(circle at 50% 40%,#16365f,#06101f); color:#e6eefb; display:flex; align-items:center; justify-content:center }
+.ex3d .palco3d{ height:230px; border-radius:10px }
+.ex3d-2d{ width:100%; padding:.4rem; opacity:.85 } .ex3d-2d svg{ width:100%; height:auto; max-height:200px } .ex3d-txt{ font-size:1.4rem; font-weight:800 }
+.ex3d figcaption{ font-size:.95rem; line-height:1.35 } .ex3d figcaption small{ color:var(--suave) }
+.ex3d-bts{ display:flex; flex-wrap:wrap; gap:6px }
+.repres figure.r3d .ex3d{ border:0; padding:0; background:none } .repres figure.r3d .ex3d-palco, .repres figure.r3d .palco3d{ height:170px }
+.repres figure.r3d .ex3d figcaption b{ display:none }

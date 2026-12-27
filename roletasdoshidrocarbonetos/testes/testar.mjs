@@ -5,10 +5,10 @@
 import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
-import * as Q from "../js/quimica.js?v=20261227c";
-import { ROLETAS, sortear } from "../js/roleta.js?v=20261227c";
-import * as R from "../js/rodada.js?v=20261227c";
-import { UNIDADES, EXEMPLO_CAP, QUESTOES_CAP, REVISAO } from "../js/conteudo.js?v=20261227c";
+import * as Q from "../js/quimica.js?v=20261227d";
+import { ROLETAS, sortear } from "../js/roleta.js?v=20261227d";
+import * as R from "../js/rodada.js?v=20261227d";
+import { UNIDADES, EXEMPLO_CAP, QUESTOES_CAP, REVISAO } from "../js/conteudo.js?v=20261227d";
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), "..");
 let ok = 0, falhas = 0;
@@ -114,7 +114,7 @@ t("Linhas 1 e 4 na página", /\[1,\s*"Tecnologias Educacionais e Jogos"\]/.test(
 t("motor do OrganiLab existe", existsSync(join(RAIZ, "../organica/js/nomenclatura.js")) && existsSync(join(RAIZ, "../organica/js/estrutura.js")));
 
 /* 9. moléculas em 3D: geometria real, botões do conteúdo e galeria */
-const G = await import("../js/geom3d.js?v=20261227c"), M3 = await import("../js/mol3d.js?v=20261227c");
+const G = await import("../js/geom3d.js?v=20261227d"), M3 = await import("../js/mol3d.js?v=20261227d");
 const D = (g, i, j) => Math.hypot(...g.atomos[i].p.map((v, k) => v - g.atomos[j].p[k]));
 const COMP = { "CC1": 1.54, "CC2": 1.34, "CC3": 1.2, "CH1": 1.09 };
 function geomOk(cad, rot) {
@@ -133,9 +133,30 @@ M3.COTIDIANO.forEach(x => geomOk(x.cad, x.titulo));
 const amostra = []; for (let n = 1; n <= 10; n++) for (const lig of ["an", "en", "in"]) for (const p of lig === "an" ? [0] : Q.posicoesLigacao(n, lig)) amostra.push({ n, lig, pos: p });
 amostra.forEach(c => geomOk(c, `${c.n}${c.lig}${c.pos || ""}`));
 geomOk(EXEMPLO_CAP, "exemplo do capítulo");
-const botoes = [...ler("js/conteudo.js").matchAll(/\[\{ n: (\d+), lig: "(an|en|in)"(?:, pos: (\d))?(?:, ramos: (\[[^\]]*\]))?\s*\}, "([^"]+)"\]/g)];
-t("conteúdo tem botões 3D", botoes.length >= 14, botoes.length);
-botoes.forEach(b => { const ramos = b[4] ? JSON.parse(b[4].replace(/(pos|tam):/g, '"$1":')) : []; geomOk({ n: +b[1], lig: b[2], pos: +(b[3] || 0), ramos }, `botão ${b[5]}`); });
+const N = await import("../../organica/js/nomenclatura.js");
+const sem = s => s.replace(/ciclo-he/g, "cicloe").replace(/-/g, "");   // o motor usa a grafia antiga (cicloexano); o jogo, a atual (ciclo-hexano)
+for (const [k, s] of Object.entries(M3.MOL)) { const r = N.nomear(s.m); t(`nome de ${s.nome} confere com o motor`, r.ok && sem(r.nome) === sem(s.nome), r.nome || r.motivo); }
+function geomAnel(s, rot, tolA = 2.5, tolL = 0.03) {
+  const c = M3.molDe(s), g = G.geometria(c.m), ar = G.aromaticas(g.atomos, g.ligacoes); let eL = 0, eA = 0;
+  g.ligacoes.forEach(l => { const k = (g.atomos[l.a].el + g.atomos[l.b].el).replace("HC", "CH") + l.ordem; eL = Math.max(eL, Math.abs(D(g, l.a, l.b) - (ar.has(l) ? 1.4 : COMP[k]))); });
+  g.atomos.forEach((a, i) => { if (a.el !== "C") return; const v = g.ligacoes.filter(l => l.a === i || l.b === i).map(l => l.a === i ? l.b : l.a);
+    for (let x = 0; x < v.length; x++) for (let y = x + 1; y < v.length; y++) eA = Math.max(eA, Math.abs(G.anguloEm(g, v[x], i, v[y]) - G.ANGULO[a.hib])); });
+  t(`3D ${rot}: comprimentos (anel)`, eL < tolL, eL); t(`3D ${rot}: ângulos (anel)`, eA < tolA, eA); t(`3D ${rot}: átomos sem se encostar`, G.menorContato(g) > 1.9, G.menorContato(g));
+  return g;
+}
+const gCh = geomAnel(M3.MOL.cicloexano, "ciclo-hexano"), gBz = geomAnel(M3.MOL.benzeno, "benzeno"); geomAnel(M3.MOL.metilcicloexano, "metilciclo-hexano"); geomAnel(M3.MOL.tolueno, "tolueno"); geomAnel(M3.MOL.butadieno, "buta-1,3-dieno"); geomAnel(M3.MOL.isopreno, "isopreno");
+geomAnel(M3.MOL.cicloexeno, "ciclo-hexeno", 8, 0.09);   // meia-cadeira: o anel força um pouco ângulos e ligações
+{ const p = i => gCh.atomos[i].p, s = (a, b) => a.map((v, k) => v - b[k]), cr = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], d = (a, b) => a.reduce((q, v, k) => q + v * b[k], 0);
+  const die = (a, b, c, e) => { const b1 = s(p(b), p(a)), b2 = s(p(c), p(b)), b3 = s(p(e), p(c)), n1 = cr(b1, b2), n2 = cr(b2, b3), m = cr(n1, b2.map(v => v / Math.hypot(...b2))); return Math.atan2(d(m, n2), d(n1, n2)) * 180 / Math.PI; };
+  const ds = [0, 1, 2, 3, 4, 5].map(i => die(i, (i + 1) % 6, (i + 2) % 6, (i + 3) % 6)); t("ciclo-hexano em cadeira (diedros ±55° a ±60° alternados)", ds.every((x, i) => Math.abs(Math.abs(x) - 58) < 6 && Math.sign(x) !== Math.sign(ds[(i + 1) % 6])), ds.map(Math.round).join(" "));
+  const q = i => gBz.atomos[i].p, nn = cr(s(q(1), q(0)), s(q(2), q(0))), L = Math.hypot(...nn);
+  t("benzeno plano", gBz.atomos.every(a => Math.abs(d(s(a.p, q(0)), nn) / L) < 0.02)); }
+const htmlU = UNIDADES.map(u => u.secoes.map(s => s.html).join("")).join("");
+const vivos = [...htmlU.matchAll(/data-ex3d='([^']+)'/g)].map(m => JSON.parse(m[1].replace(/&quot;/g, '"').replace(/&amp;/g, "&")));
+t("unidades com exemplos vivos em 3D", vivos.length >= 35, vivos.length);
+vivos.forEach((s, k) => { const c = M3.molDe(s); t(`exemplo vivo ${k + 1} tem nome`, c.ok, JSON.stringify(s)); if (c.ok && !s.m) geomOk(s, `exemplo ${c.nome}`); });
+UNIDADES.forEach(u => t(`unidade ${u.n} tem moléculas vivas`, u.secoes.some(s => s.html.includes("data-ex3d"))));
+t("exemplos dos carbonos P, S, T e Q", /"tipos":true/.test(htmlU.replace(/&quot;/g, '"')));
 t("questões com modelo 3D depois de responder", QUESTOES_CAP.filter(q => q.m3d).length === 4);
 t("resultado da rodada tem botão 3D", ler("js/rodada.js").includes("botao3D(av.cad"));
 t("importmap do Three.js", html.includes('"three": "./lib/three/three.module.min.js"'));
