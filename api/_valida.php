@@ -8,7 +8,7 @@
  */
 if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === '_valida.php') { http_response_code(404); exit; }
 
-const VALIDA_VERSAO = 8;
+const VALIDA_VERSAO = 9;
 const V_ETAPAS = ['0', '1', '2', '3', '4a', '4b', '5'];
 const V_ETAPAS_EXTERNAS = ['2', '3', '4a', '4b'];          // só abrem com parecer do CEP
 const V_PUBLICOS = ['membro' => 'M', 'juiz' => 'J', 'professor' => 'P', 'estudante' => 'E', 'pesquisador' => 'R'];
@@ -34,6 +34,7 @@ const V_PRODUTOS = [
     ['geomol', 'GeoMol Quest', 'geometriamolecular', 'B', 'Realidade aumentada e virtual', '1,2,4', 'Geometria Molecular em 3D, RA e RV.', '🕶️'],
     ['dadospauling', 'Dados Pauling', 'dadospauling', 'B', 'Jogo digital', '1,4', 'Distribuição Eletrônica com dados.', '🎲'],
     ['domino', 'Dominó Inorgânico', 'dominoinorganico', 'B', 'Jogo digital', '1,4', 'Funções inorgânicas (ácidos, bases, sais e óxidos) com as 28 peças do dominó do Capítulo 04.', '🧩'],
+    ['hidrocarbonetos', 'Roletas dos Hidrocarbonetos', 'roletasdoshidrocarbonetos', 'B', 'Jogo digital', '1,4', 'Nomenclatura e estrutura de hidrocarbonetos com as três roletas do Capítulo 10 e o mediador Carbonito.', '🌀'],
     ['farm', 'Farm Atômico', 'FarmAtomico', 'B', 'Plataforma educacional', '1,4', 'O Caminho da Aura.', '⚛️'],
     ['nucleo', 'NÚCLEO LAB', 'NucleoLab', 'B', 'Simulador', '1,3,4', 'Laboratório Virtual de Física e Química Nuclear.', '☢️'],
     ['probabilidade', 'Roleta da Probabilidade', 'roleta', 'B', 'Jogo digital', '1,4', 'Probabilidade e genética com roleta.', '🎰'],
@@ -131,6 +132,20 @@ const V_FICHAS = [
         'acessibilidade' => 'Funções com cor, símbolo, padrão e texto. Jogo por toque, arrastar ou teclado. Leitura da mesa em voz. Tema escuro. Botão de acessibilidade do portal.',
         'link' => 'https://institutoidv.org/geptec/dominoinorganico/',
         'expectativas' => ['classificar ácidos, bases, sais e óxidos pela fórmula', 'reconhecer os elementos e os números atômicos de uma fórmula', 'explicar por que um encaixe é válido ou não'],
+    ],
+    'hidrocarbonetos' => [
+        'descricao' => 'Versão digital das Roletas dos Hidrocarbonetos (Capítulo 10 de Elaboração de Jogos Didáticos no Ensino de Química: Desafios e Perspectivas, de Ayrton Matheus da Silva Nascimento, Gabriela Rejane Silva de Medeiros e Kilma da Silva Lima Viana), com a marca visual Carbon Spin 3D. Três roletas sorteiam o número de carbonos (prefixo), o tipo de ligação (infixo) e as ramificações; o estudante constrói a cadeia, completa as valências, escreve a fórmula molecular e dá o nome IUPAC. O mediador Carbonito explica cada passo.',
+        'area' => 'Química',
+        'conteudos' => 'Hidrocarbonetos (alcanos, alcenos, alcinos); tetravalência do carbono; prefixos e infixos; ramificações; cadeia principal, numeração e nomenclatura IUPAC; fórmula molecular e fórmulas gerais.',
+        'objetivos' => "Relacionar prefixo e número de carbonos, infixo e tipo de ligação.\nCompletar as valências do carbono e escrever a fórmula molecular.\nEncontrar a cadeia principal, numerar e nomear cadeias normais e ramificadas.",
+        'publico' => 'Ensino médio, técnico e superior',
+        'nivel' => 'Ensino médio (3º ano), técnico e superior',
+        'tempo' => '4 rodadas por etapa; 5 min (1ª etapa) e 10 min (2ª etapa) por entrega; uma aula de 50 min',
+        'jogadores' => 'Individual (treino guiado) ou 2 a 10 grupos com o professor (modo clássico)',
+        'recursos' => 'Celular, tablet ou computador; funciona sem internet depois da primeira visita.',
+        'acessibilidade' => 'Mediador com fala em texto e voz. Teclado e leitor de tela. Movimento reduzido para a roleta. Mais tempo ou sem cronômetro. Tema escuro. Botão de acessibilidade do portal.',
+        'link' => 'https://institutoidv.org/geptec/roletasdoshidrocarbonetos/',
+        'expectativas' => ['relacionar prefixos e infixos à estrutura da cadeia', 'completar as valências e escrever a fórmula molecular', 'encontrar a cadeia principal e dar o nome IUPAC'],
     ],
     'farm' => [
         'descricao' => 'O Farm Atômico transforma o estudo dos modelos atômicos num caminho de perguntas com 3 vidas, 3 pulos e 1 ajuda dos universitários. Em volta dele: Desafio Diário, Revisão por eixo, Simulados, Arena ao vivo, Laboratório da Aura, Jornada 3D de Demócrito ao modelo quântico, Moléculas 3D, Fórum e painel do professor.',

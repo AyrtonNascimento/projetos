@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Roletas dos Hidrocarbonetos Digital · GEPTEC</title>
+<meta name="description" content="Roletas dos Hidrocarbonetos Digital (Carbon Spin 3D): gire as roletas de prefixos, infixos e ramificações, construa a cadeia e dê o nome IUPAC. Baseado no Capítulo 10 de Nascimento, Medeiros e Viana.">
+<meta name="theme-color" content="#0b2447">
+<link rel="icon" href="geptec-circulo.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icone-192.png">
+<link rel="stylesheet" href="css/roletas.css?v=20261227a">
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<div class="topo-inst"><div id="gkBar"></div></div>
+
+<header class="topo">
+  <a class="marca" href="#/inicio" aria-label="Roletas dos Hidrocarbonetos Digital: início">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#f5b301" stroke="#fff" stroke-width="2"/><path d="M24 24 24 3A21 21 0 0 1 42.2 13.5Z" fill="#1d6fd6"/><path d="M24 24 42.2 13.5A21 21 0 0 1 42.2 34.5Z" fill="#15803d"/><path d="M24 24 42.2 34.5A21 21 0 0 1 24 45Z" fill="#f08a24"/><path d="M24 24 24 45A21 21 0 0 1 5.8 34.5Z" fill="#e3302f"/><path d="M24 24 5.8 34.5A21 21 0 0 1 5.8 13.5Z" fill="#874b7d"/><circle cx="24" cy="24" r="8" fill="#0b2447"/><text x="24" y="28" text-anchor="middle" font-size="10" font-weight="900" fill="#fff" font-family="Segoe UI,sans-serif">C</text><path d="M24 0 20 6h8z" fill="#fff"/></svg>
+    <span>Roletas dos <b>Hidrocarbonetos</b></span>
+  </a>
+  <span class="pt-chip" id="ptChip" hidden></span>
+  <button type="button" class="bt mini" id="somBt" aria-pressed="false">🔇</button>
+  <button type="button" class="bt mini" id="temaBt" aria-label="Alternar modo claro ou escuro">🌓</button>
+  <button type="button" class="menu-bt" id="menuBt" aria-expanded="false" aria-controls="abas">Menu</button>
+  <nav class="abas" id="abas" aria-label="Seções">
+    <a href="#/inicio" data-r="inicio">Início</a>
+    <a href="#/aprender" data-r="aprender">📚 Aprenda Hidrocarbonetos</a>
+    <a href="#/roletas" data-r="roletas">🎡 Roletas</a>
+    <a href="#/treino" data-r="treino">🎯 Treino guiado</a>
+    <a href="#/classico" data-r="classico">👥 Modo clássico</a>
+    <a href="#/questoes" data-r="questoes">📝 Questões</a>
+    <a href="#/regras" data-r="regras">Como jogar</a>
+    <a href="#/desempenho" data-r="desempenho">Meu desempenho</a>
+    <a href="#/sobre" data-r="sobre">Sobre</a>
+    <a href="validacao.html">Validação</a>
+    <a href="contato.html">Contato</a>
+    <a href="acessos.html">Acessos</a>
+  </nav>
+</header>
+
+<p class="aviso off-aviso" id="offAviso" role="status" hidden></p>
+<main id="conteudo" tabindex="-1"><p class="carregando">Preparando as roletas…</p></main>
+<div id="anuncio" class="sr" aria-live="polite"></div>
+
+<footer class="rodape">
+  <p><b>Roletas dos Hidrocarbonetos</b> · produto original de Ayrton Matheus da Silva Nascimento, Gabriela Rejane Silva de Medeiros e Kilma da Silva Lima Viana, Capítulo 10 de <i>Elaboração de Jogos Didáticos no Ensino de Química: Desafios e Perspectivas</i> (<a href="https://doi.org/10.31692/978-85-85074-05-0.135-147">DOI</a>). Versão digital: GEPTEC – IFAL Campus Batalha.</p>
+</footer>
+<noscript><p class="carregando">Este jogo precisa de JavaScript ativado.</p></noscript>
+
+<script src="../acessibilidade.js?v=2"></script>
+<script src="../contador.js?v=2" defer></script>
+<script src="../compartilhar.js?v=1" defer></script>
+<script src="../auth.js?v=20"></script>
+<script src="geptec-kit.js?v=1"></script>
+<script>
+GEPTEC.init({
+  jogo: "Roletas dos Hidrocarbonetos",
+  subtitulo: "Nomenclatura e estrutura dos hidrocarbonetos com três roletas",
+  linhas: [[1, "Tecnologias Educacionais e Jogos"], [4, "Recursos Didáticos e Inovação Pedagógica"]],
+  cor: "#0b2447", corTexto: "#fff", corTitulo: "#0b2447", corSuave: "#e8f1fb",
+  fonte: "'Segoe UI',system-ui,sans-serif", fonteTitulo: "'Segoe UI',system-ui,sans-serif",
+  regras: {
+    titulo: "🎡 Regras das Roletas dos Hidrocarbonetos",
+    intro: "Três roletas sorteiam a cadeia; você monta a estrutura e dá o nome IUPAC. Baseado no Capítulo 10 de Nascimento, Medeiros &amp; Viana.",
+    lembrar: "rh_regras_ok",
+    blocos: [
+      { t: "🎡 As roletas", html: "<ul><li><b>01 · Prefixos</b>: quantos carbonos (met a oct).</li><li><b>02 · Infixos</b>: an (simples), en (dupla), in (tripla) ou gire novamente.</li><li><b>03 · Ramificações</b>: 1 ou 2 ramos; o tamanho de cada um sai da roleta 01.</li></ul>" },
+      { t: "🧱 A construção", html: "<ul><li>Você decide onde fica a ligação e onde entram os ramos.</li><li>Complete as valências (cada carbono faz 4 ligações), escreva a fórmula molecular e o nome.</li></ul>" },
+      { t: "⏱️ Etapas", html: "<ul><li><b>1ª etapa</b>: cadeias normais, 4 rodadas, 5 minutos para entregar.</li><li><b>2ª etapa</b>: cadeias ramificadas, 4 rodadas, 10 minutos. A cadeia principal é sempre a mais longa!</li></ul>" },
+      { t: "♿ Para todos", html: "<ul><li>Teclado, leitor de tela, leitura em voz alta, modo escuro e sons opcionais.</li><li>No treino não há cronômetro; no clássico, o tempo pode ser ampliado ou desligado.</li></ul>" }
+    ],
+    botao: "Vamos girar! 🎡"
+  },
+  itens: [
+    "Sei relacionar o prefixo ao número de carbonos (met, et, prop, but…).",
+    "Sei o que os infixos an, en e in indicam.",
+    "Consigo completar as valências do carbono (4 ligações).",
+    "Escrevo a fórmula molecular de um hidrocarboneto.",
+    "Encontro a cadeia principal e numero a cadeia corretamente.",
+    "Dou o nome IUPAC de cadeias normais e ramificadas.",
+    "As Roletas dos Hidrocarbonetos me ajudaram a aprender nomenclatura."
+  ],
+  perguntaAprendi: "O que você aprendeu sobre os hidrocarbonetos e o que quer revisar?",
+  stats: () => window.RH_STATS ? window.RH_STATS() : []
+});
+</script>
+<script type="module" src="js/app.js?v=20261227a"></script>
+</body>
+</html>

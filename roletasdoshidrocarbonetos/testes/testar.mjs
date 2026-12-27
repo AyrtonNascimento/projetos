@@ -1,0 +1,117 @@
+/* Roletas dos Hidrocarbonetos · testes sem navegador
+   Rodar na pasta do projeto:  node testes/testar.mjs
+   Confere a química (nomes e fórmulas de todas as cadeias da 1ª etapa e de amostras da 2ª), as roletas dos
+   apêndices, o sorteio justo, a correção da rodada e se os arquivos do modo sem internet estão completos. */
+import { readFileSync, existsSync, readdirSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { dirname, join } from "node:path";
+import * as Q from "../js/quimica.js?v=20261227a";
+import { ROLETAS, sortear } from "../js/roleta.js?v=20261227a";
+import * as R from "../js/rodada.js?v=20261227a";
+import { UNIDADES, EXEMPLO_CAP, QUESTOES_CAP, REVISAO } from "../js/conteudo.js?v=20261227a";
+
+const RAIZ = join(dirname(fileURLToPath(import.meta.url)), "..");
+let ok = 0, falhas = 0;
+const t = (nome, cond, extra = "") => { if (cond) ok++; else { falhas++; console.log("❌", nome, extra); } };
+const ler = f => readFileSync(join(RAIZ, f), "utf8");
+
+/* 1. nomes que o capítulo e os livros trazem */
+const nome = cad => Q.nomeCerto(cad);
+t("metano", nome({ n: 1, lig: "an", ramos: [] }).nome === "metano");
+t("etino", nome({ n: 2, lig: "in", pos: 1, ramos: [] }).nome === "etino");
+t("propeno (o capítulo escreve prop-2-eno)", /^prop(-1-)?eno$/.test(nome({ n: 3, lig: "en", pos: 2, ramos: [] }).nome), nome({ n: 3, lig: "en", pos: 2, ramos: [] }).nome);
+t("but-2-eno", nome({ n: 4, lig: "en", pos: 2, ramos: [] }).nome === "but-2-eno");
+const ex = nome(EXEMPLO_CAP);
+t("exemplo do capítulo → 4-etil-2-metil-heptano", ex.ok && ex.nome.replace(/-/g, "") === "4etil2metilheptano", ex.nome);
+t("2,2-dimetilpropano", nome({ n: 3, lig: "an", ramos: [{ pos: 2, tam: 1 }, { pos: 2, tam: 1 }] }).nome.replace(/-/g, "") === "2,2dimetilpropano");
+t("2-metilpent-2-eno", nome({ n: 5, lig: "en", pos: 2, ramos: [{ pos: 2, tam: 1 }] }).nome === "2-metilpent-2-eno", nome({ n: 5, lig: "en", pos: 2, ramos: [{ pos: 2, tam: 1 }] }).nome);
+const q3 = Q.formulaDe(nome({ n: 5, lig: "en", pos: 2, ramos: [{ pos: 2, tam: 1 }] }).m);
+t("Questão 3: C6H12", q3.c === 6 && q3.h === 12);
+
+/* 2. todas as cadeias da 1ª etapa: o nome existe, a fórmula segue a fórmula geral, a resposta certa vale 100 */
+let combos1 = 0;
+for (let n = 1; n <= 8; n++) for (const lig of ["an", "en", "in"]) {
+  if (lig !== "an" && n < 2) continue;
+  for (const pos of lig === "an" ? [0] : Q.posicoesLigacao(n, lig)) {
+    const cad = { n, lig, pos, ramos: [] }, c = nome(cad);
+    if (!c.ok) { t(`nome de ${n}${lig}${pos}`, false, c.motivo); continue; }
+    combos1++;
+    const f = Q.formulaDe(c.m), hEsp = lig === "an" ? 2 * n + 2 : lig === "en" ? 2 * n : 2 * n - 2;
+    t(`fórmula geral ${c.nome}`, f.c === n && f.h === hEsp, `${f.c} ${f.h}`);
+    t(`prefixo no nome ${c.nome}`, c.nome.includes(Q.PREFIXOS[n]));
+    const comb = { n, lig, tams: [], acertos: { prefixo: true, infixo: true, ramos: [] } };
+    const resp = { ...R.novaResp(comb), pos, h: Q.hidrogenios(c.m).slice(0, n).map(String), c: String(f.c), hh: String(f.h), nome: c.nome, just: "Escolhi pela menor numeração da ligação." };
+    const av = R.avaliar(comb, resp, 1);
+    t(`100 pontos para ${c.nome}`, av.pronta && av.pontos === 100 && av.correta, JSON.stringify(av.crit?.filter(k => !k.ok)));
+    const av0 = R.avaliar(comb, { ...resp, nome: "xyz", c: "0" }, 1);
+    t(`resposta errada não é correta (${c.nome})`, !av0.correta && av0.pontos < 100);
+  }
+}
+t("há cadeias de 1ª etapa suficientes", combos1 >= 30, combos1);
+t("1C com dupla é impossível", !!Q.impossivel({ n: 1, lig: "en", ramos: [] }));
+
+/* 3. 2ª etapa: montagens válidas existem e a resposta certa vale 100 */
+let combos2 = 0, comMont = 0;
+for (let n = 1; n <= 8; n++) for (const lig of ["an", "en", "in"]) for (const tams of [[1], [2], [1, 1], [1, 2], [3, 1]]) {
+  const comb = { n, lig, tams, acertos: { prefixo: true, infixo: true, ramos: tams.map(() => true) } };
+  combos2++;
+  const ms = Q.montagens(comb, 3);
+  if (!ms.length) { t(`sem montagem explicada (${n}${lig}${tams})`, typeof Q.semMontagem(comb) === "string" || !!Q.semMontagem(comb)); continue; }
+  comMont++;
+  for (const m of ms) {
+    const resp = { ...R.novaResp(comb), pos: m.pos, ramos: m.ramos.map(r => r.pos ?? r) };
+    const cad = R.cadDe(comb, resp), c = nome(cad);
+    if (!c.ok) { t(`montagem nomeável ${n}${lig}${tams}`, false, c.motivo); continue; }
+    const f = Q.formulaDe(c.m);
+    Object.assign(resp, { nPrincipal: String(c.nPrincipal), c: String(f.c), hh: String(f.h), nome: c.nome, just: "A cadeia principal é a mais longa." });
+    const av = R.avaliar(comb, resp, 2);
+    t(`100 pontos 2ª etapa ${c.nome}`, av.pronta && av.pontos === 100 && av.correta, JSON.stringify(av.crit?.filter(k => !k.ok)));
+  }
+}
+t("a maioria dos sorteios da 2ª etapa tem montagem", comMont / combos2 > .5, `${comMont}/${combos2}`);
+
+/* 4. conferência do nome: variantes aceitas, numeração errada reconhecida */
+const p1 = nome({ n: 3, lig: "en", pos: 1, ramos: [] });
+t("aceita propeno", Q.conferirNome("propeno", p1).certo);
+t("aceita 1-propeno (forma antiga)", Q.conferirNome("1-propeno", p1).certo);
+const b2 = nome({ n: 4, lig: "en", pos: 2, ramos: [] });
+t("but-1-eno não serve para but-2-eno", !Q.conferirNome("but-1-eno", b2).certo);
+t("dica de numeração", !Q.conferirNome("but-1-eno", b2).numeracao && /numera/.test(Q.conferirNome("but-1-eno", b2).dica));
+t("maiúsculas e espaços", Q.conferirNome(" But-2-Eno ", b2).certo);
+
+/* 5. as roletas são as dos apêndices */
+t("Roleta 01 tem 1C a 8C", JSON.stringify(ROLETAS.prefixos.setores.map(s => s.v).sort()) === JSON.stringify([1, 2, 3, 4, 5, 6, 7, 8]));
+const conta = v => ROLETAS.infixos.setores.filter(s => s.v === v).length;
+t("Roleta 02: 2 de cada (an, en, in, gire)", ["an", "en", "in", "gire"].every(v => conta(v) === 2));
+t("Roleta 03: 4 de 1 ramo e 4 de 2", ROLETAS.ramos.setores.filter(s => s.v === 1).length === 4 && ROLETAS.ramos.setores.length === 8);
+t("toda fatia tem texto falado", Object.values(ROLETAS).every(r => r.setores.every(s => s.fala)));
+
+/* 6. sorteio justo: 80 000 sorteios em 8 fatias ficam perto de 10 000 cada */
+const cont = Array(8).fill(0);
+for (let i = 0; i < 80000; i++) cont[sortear(8)]++;
+t("sorteio uniforme", cont.every(c => Math.abs(c - 10000) < 450), cont.join(" "));
+t("sorteio dentro do intervalo", Array.from({ length: 2000 }, () => sortear(3)).every(k => k >= 0 && k < 3));
+
+/* 7. conteúdo */
+t("5 unidades", UNIDADES.length === 5);
+t("cada unidade tem 3 questões com resposta válida", UNIDADES.every(u => u.quiz?.length === 3 && u.quiz.every(q => q.op[q.c] !== undefined)), "");
+t("5 questões do capítulo", QUESTOES_CAP.length === 5);
+t("revisão científica listada", REVISAO.length >= 4);
+
+/* 8. arquivos e carimbos */
+const sw = ler("sw.js"), js = readdirSync(join(RAIZ, "js")).filter(f => f.endsWith(".js")).map(f => f.replace(".js", ""));
+const mods = (sw.match(/MODULOS\s*=\s*\[([^\]]+)\]/) || [, ""])[1];
+t("sw.js guarda todos os módulos", js.every(m => mods.includes(`"${m}"`)), js.filter(m => !mods.includes(`"${m}"`)).join(","));
+const html = ler("index.html");
+for (const f of ["css/roletas.css", "js/app.js", "geptec-kit.js", "manifest.webmanifest", "geptec-circulo.png", "icone-192.png", "icone-512.png", "validacao.html", "contato.html", "acessos.html", "editar.html"])
+  t(`existe ${f}`, existsSync(join(RAIZ, f)));
+const carimbos = new Set();
+for (const f of ["index.html", ...js.map(m => `js/${m}.js`)]) for (const m of ler(f).matchAll(/\.(?:js|css)\?v=(\d{8}[a-z])/g)) carimbos.add(m[1]);
+t("um carimbo só nos módulos", carimbos.size === 1, [...carimbos].join(","));
+t("sw registrado com o mesmo carimbo", [...carimbos].every(c => ler("js/offline.js").includes(`sw.js?v=${c}`)));
+t("página carrega a acessibilidade", html.includes("../acessibilidade.js"));
+t("Linhas 1 e 4 na página", /\[1,\s*"Tecnologias Educacionais e Jogos"\]/.test(html) && /\[4,\s*"Recursos Didáticos/.test(html));
+t("motor do OrganiLab existe", existsSync(join(RAIZ, "../organica/js/nomenclatura.js")) && existsSync(join(RAIZ, "../organica/js/estrutura.js")));
+
+console.log(`\n${ok} passaram · ${falhas} falharam`);
+process.exit(falhas ? 1 : 0);

@@ -17,6 +17,7 @@ const PROJETOS = [
   'roleta'        => ['Roleta de Pauling', ['Roleta de Pauling'], ['pauling']],
   'dadospauling'  => ['Dados Pauling', ['Dados Pauling'], ['dadospauling']],
   'domino'        => ['Dominó Inorgânico', ['Dominó Inorgânico'], ['dominoinorganico']],
+  'hidrocarbonetos' => ['Roletas dos Hidrocarbonetos', ['Roletas dos Hidrocarbonetos'], ['roletasdoshidrocarbonetos']],
   'probabilidade' => ['Roleta da Probabilidade', ['Roleta da Probabilidade'], ['roleta']],
   'auraorganica'  => ['Aura Orgânica', ['Aura Orgânica'], []],
   'farm'          => ['Farm Atômico', ['Farm Atômico'], []],

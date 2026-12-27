@@ -1,0 +1,123 @@
+/* =========================================================
+   Roletas dos Hidrocarbonetos · a roleta
+   O sorteio vem primeiro (crypto.getRandomValues, sem viés) e só depois a animação leva o setor
+   sorteado até a seta: girar mais rápido, mais devagar ou sem movimento não muda o resultado.
+   As três roletas reproduzem os Apêndices B, C e D do Capítulo 10 (cores, ordem e textos).
+   ========================================================= */
+
+/* número inteiro sem viés entre 0 e n-1 (rejeita o resto da divisão) */
+export function sortear(n) {
+  const c = globalThis.crypto;
+  if (!c || !c.getRandomValues) return Math.floor(Math.random() * n);
+  const lim = Math.floor(0x100000000 / n) * n, b = new Uint32Array(1);
+  do c.getRandomValues(b); while (b[0] >= lim);
+  return b[0] % n;
+}
+
+/* Setores no sentido horário, a partir do topo (12 horas), como nos apêndices do capítulo.
+   "escuro" diz se o texto vai branco (fundo escuro) ou quase preto (fundo claro): contraste AA. */
+export const ROLETAS = {
+  prefixos: {
+    id: "prefixos", n: 1, titulo: "Roleta 01 · Prefixos", pergunta: "Quantos carbonos tem a cadeia?",
+    setores: [
+      { v: 8, rotulo: "8C", fala: "8 carbonos, prefixo oct", cor: "#0b84c6", escuro: true },
+      { v: 1, rotulo: "1C", fala: "1 carbono, prefixo met", cor: "#ffe600", escuro: false },
+      { v: 2, rotulo: "2C", fala: "2 carbonos, prefixo et", cor: "#00913f", escuro: true },
+      { v: 3, rotulo: "3C", fala: "3 carbonos, prefixo prop", cor: "#ec5a6e", escuro: false },
+      { v: 4, rotulo: "4C", fala: "4 carbonos, prefixo but", cor: "#f08a24", escuro: false },
+      { v: 5, rotulo: "5C", fala: "5 carbonos, prefixo pent", cor: "#3d2b7c", escuro: true },
+      { v: 6, rotulo: "6C", fala: "6 carbonos, prefixo hex", cor: "#e3302f", escuro: true },
+      { v: 7, rotulo: "7C", fala: "7 carbonos, prefixo hept", cor: "#874b7d", escuro: true }
+    ]
+  },
+  infixos: {
+    id: "infixos", n: 2, titulo: "Roleta 02 · Infixos", pergunta: "Que ligação há entre os carbonos?",
+    setores: [
+      { v: "in", rotulo: "in", fala: "in, ligação tripla", cor: "#5f9ea0", escuro: false },
+      { v: "gire", rotulo: "GIRE NOVAMENTE", fala: "gire novamente", cor: "#1a1a1a", escuro: true },
+      { v: "an", rotulo: "an", fala: "an, ligação simples", cor: "#f08378", escuro: false },
+      { v: "en", rotulo: "en", fala: "en, ligação dupla", cor: "#a4c639", escuro: false },
+      { v: "in", rotulo: "in", fala: "in, ligação tripla", cor: "#9b2a7f", escuro: true },
+      { v: "gire", rotulo: "GIRE NOVAMENTE", fala: "gire novamente", cor: "#1a1a1a", escuro: true },
+      { v: "an", rotulo: "an", fala: "an, ligação simples", cor: "#ffea00", escuro: false },
+      { v: "en", rotulo: "en", fala: "en, ligação dupla", cor: "#9fd0ea", escuro: false }
+    ]
+  },
+  ramos: {
+    id: "ramos", n: 3, titulo: "Roleta 03 · Ramificações", pergunta: "Quantos ramos (radicais) entram na cadeia?",
+    setores: Array.from({ length: 8 }, (_, i) => i % 2 === 0
+      ? { v: 1, rotulo: "01 Radical", fala: "uma ramificação", cor: "#f0802d", escuro: false }
+      : { v: 2, rotulo: "02 Radicais", fala: "duas ramificações", cor: "#3d2a75", escuro: true })
+  }
+};
+
+const semMovimento = () => matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("a11y-movimento");
+const NS = "http://www.w3.org/2000/svg";
+let somLigado = false;
+try { somLigado = localStorage.getItem("rh_som") === "1"; } catch (e) {}
+export const som = { get ligado() { return somLigado; }, alternar() { somLigado = !somLigado; try { localStorage.setItem("rh_som", somLigado ? "1" : "0"); } catch (e) {} return somLigado; } };
+let ctxAudio = null;
+function tique(freq = 660, dur = 0.06) {
+  if (!somLigado) return;
+  try {
+    ctxAudio = ctxAudio || new (window.AudioContext || window.webkitAudioContext)();
+    const o = ctxAudio.createOscillator(), g = ctxAudio.createGain();
+    o.frequency.value = freq; g.gain.value = 0.08; o.connect(g); g.connect(ctxAudio.destination);
+    o.start(); g.gain.exponentialRampToValueAtTime(0.0001, ctxAudio.currentTime + dur); o.stop(ctxAudio.currentTime + dur);
+  } catch (e) {}
+}
+
+/* desenha o disco da roleta (SVG) com textos ao longo do raio, como no jogo impresso */
+export function discoSVG(R, tam = 280) {
+  const N = R.setores.length, a = 360 / N, r = 100;
+  const ponto = (ang, raio) => { const t = (ang - 90) * Math.PI / 180; return [raio * Math.cos(t), raio * Math.sin(t)]; };
+  let s = "";
+  R.setores.forEach((x, i) => {
+    const [x1, y1] = ponto(i * a, r), [x2, y2] = ponto((i + 1) * a, r);
+    s += `<path d="M0 0L${x1.toFixed(2)} ${y1.toFixed(2)}A${r} ${r} 0 0 1 ${x2.toFixed(2)} ${y2.toFixed(2)}Z" fill="${x.cor}" stroke="#111" stroke-width="1.6"/>`;
+    const meio = (i + 0.5) * a, longo = x.rotulo.length > 4, fs = longo ? (x.rotulo.length > 10 ? 7.4 : 9.5) : 24;
+    const [tx, ty] = ponto(meio, longo ? 62 : 66);
+    const rot = meio > 180 ? meio + 90 : meio - 90;   // o texto fica de pé na metade de baixo
+    const partes = x.rotulo === "GIRE NOVAMENTE" ? ["GIRE", "NOVAMENTE"] : [x.rotulo];
+    s += `<text x="${tx.toFixed(2)}" y="${ty.toFixed(2)}" transform="rotate(${rot.toFixed(1)} ${tx.toFixed(2)} ${ty.toFixed(2)})" text-anchor="middle" dominant-baseline="central" font-size="${fs}" font-weight="900" font-family="Segoe UI,system-ui,sans-serif" fill="${x.escuro ? "#fff" : "#111"}">${partes.map((p, k) => `<tspan x="${tx.toFixed(2)}" dy="${k ? fs * 1.05 : partes.length > 1 ? -fs * 0.5 : 0}">${p}</tspan>`).join("")}</text>`;
+  });
+  // o átomo do centro, como no desenho original
+  s += `<g fill="none" stroke="#fff" stroke-width="1.4" opacity=".9"><ellipse rx="38" ry="12"/><ellipse rx="38" ry="12" transform="rotate(60)"/><ellipse rx="38" ry="12" transform="rotate(120)"/></g><circle r="9" fill="#fff"/>`;
+  return `<svg viewBox="-104 -104 208 208" width="${tam}" height="${tam}" aria-hidden="true" focusable="false"><g class="disco">${s}</g></svg>`;
+}
+
+/* Cria a roleta dentro de "el". aoSortear(setor, índice) roda depois que ela para.
+   Devolve { girar, desabilitar, el } — girar() devolve uma Promise com o setor sorteado. */
+export function criarRoleta(el, R, { aoSortear = () => {}, anunciar = () => {}, ler = () => {}, rotuloBotao = "🎯 Girar", tam = 260 } = {}) {
+  el.classList.add("roleta");
+  el.innerHTML = `<div class="roleta-titulo"><b>${R.titulo}</b><small>${R.pergunta}</small></div>
+    <div class="roleta-roda" style="--tam:${tam}px"><div class="roleta-seta" aria-hidden="true"></div>${discoSVG(R, tam)}</div>
+    <button type="button" class="bt pri roleta-bt">${rotuloBotao}</button>
+    <p class="roleta-res" aria-live="polite"></p>`;
+  const disco = el.querySelector(".disco"), bt = el.querySelector(".roleta-bt"), res = el.querySelector(".roleta-res");
+  let angulo = 0, girando = false;
+  disco.style.transformOrigin = "0 0";
+  async function girar() {
+    if (girando) return null;
+    girando = true; bt.disabled = true; res.textContent = "Girando…";
+    const N = R.setores.length, a = 360 / N, k = sortear(N);                 // 1) sorteio
+    const folga = (sortear(1000) / 1000 - 0.5) * a * 0.6;                     // 2) a seta para em algum ponto do setor
+    const alvo = (360 - (k + 0.5) * a + folga + 360) % 360, atual = ((angulo % 360) + 360) % 360;
+    const voltas = semMovimento() ? 0 : 4 + sortear(3);
+    angulo += voltas * 360 + ((alvo - atual + 360) % 360);
+    const dur = semMovimento() ? 0 : 3200;
+    disco.style.transition = dur ? `transform ${dur}ms cubic-bezier(.12,.72,.18,1)` : "none";
+    disco.style.transform = `rotate(${angulo}deg)`;
+    if (dur) { let t = 0; const id = setInterval(() => { tique(520 + (t++ % 3) * 60, 0.03); }, 160); await new Promise(r => setTimeout(r, dur)); clearInterval(id); }
+    const setor = R.setores[k];
+    tique(880, 0.15);
+    res.innerHTML = `Resultado: <b>${setor.rotulo}</b>`;
+    el.querySelectorAll(".disco path").forEach((p, i) => p.classList.toggle("sorteado", i === k));
+    anunciar(`${R.titulo}: ${setor.fala}.`); ler(`${setor.fala}`);
+    girando = false; bt.disabled = false;
+    aoSortear(setor, k);
+    return setor;
+  }
+  bt.addEventListener("click", girar);
+  return { girar, el, desabilitar(v) { bt.disabled = !!v || girando; bt.hidden = !!v; }, rotulo(t) { bt.textContent = t; } };
+}

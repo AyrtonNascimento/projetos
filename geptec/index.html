@@ -42,6 +42,7 @@
           <a href="../geometriamolecular/">GeoMol Quest</a>
           <a href="../dadospauling/">Dados Pauling</a>
           <a href="../dominoinorganico/">Dominó Inorgânico</a>
+          <a href="../roletasdoshidrocarbonetos/">Roletas dos Hidrocarbonetos</a>
           <a href="../FarmAtomico/">Farm Atômico</a>
           <a href="../NucleoLab/">NÚCLEO LAB</a>
           <a href="../organica/">OrganiLab 3D</a>
@@ -223,6 +224,13 @@
         <p>As 28 peças do Dominó Inorgânico do Capítulo 04: cada peça une o nome de uma função a uma fórmula, e só encaixa quem classifica certo ácidos, bases, sais e óxidos. Contra o computador, em treino com dicas ou na mesa compartilhada da sala, com pontos químicos pela soma dos números atômicos.</p>
         <div class="selos"><span class="selo" style="--c:var(--l1)"><i></i>Linha 1 – Tecnologias Educacionais e Jogos</span><span class="selo" style="--c:var(--l4)"><i></i>Linha 4 – Recursos Didáticos e Inovação Pedagógica</span></div>
         <a class="btn pri" href="../dominoinorganico/">Jogar →</a>
+      </article>
+      <article class="jogo" style="--c:var(--l1)">
+        <div class="ic" aria-hidden="true">🌀</div>
+        <h3>Roletas dos Hidrocarbonetos</h3>
+        <p>Carbon Spin 3D: as três roletas do Capítulo 10 sorteiam o número de carbonos, o tipo de ligação e as ramificações; você monta a cadeia, escreve a fórmula e dá o nome IUPAC, com o Carbonito como mediador. Treino guiado sozinho ou modo clássico em grupos com o professor.</p>
+        <div class="selos"><span class="selo" style="--c:var(--l1)"><i></i>Linha 1 – Tecnologias Educacionais e Jogos</span><span class="selo" style="--c:var(--l4)"><i></i>Linha 4 – Recursos Didáticos e Inovação Pedagógica</span></div>
+        <a class="btn pri" href="../roletasdoshidrocarbonetos/">Jogar →</a>
       </article>
       <article class="jogo" style="--c:var(--l1)">
         <div class="ic" aria-hidden="true">⚛️</div>
@@ -566,7 +574,7 @@ function desenharPubs() {
 $("#p-busca").addEventListener("input", desenharPubs);
 
 /* ---------- jogos: o painel do administrador escolhe quais aparecem ---------- */
-const PASTA_JOGO = { diagramadelinuspauling: "roleta", vidrariasequipamentos: "labquim", auraorganica: "auraorganica", geometriamolecular: "geomol", dadospauling: "dadospauling", farmatomico: "farm", nucleolab: "nucleo", organica: "organica", separalab: "separalab", dominoinorganico: "domino" };
+const PASTA_JOGO = { diagramadelinuspauling: "roleta", vidrariasequipamentos: "labquim", auraorganica: "auraorganica", geometriamolecular: "geomol", dadospauling: "dadospauling", farmatomico: "farm", nucleolab: "nucleo", organica: "organica", separalab: "separalab", dominoinorganico: "domino", roletasdoshidrocarbonetos: "hidrocarbonetos" };
 const idJogo = (href) => PASTA_JOGO[((String(href).match(/\.\.\/([^/]+)\//) || [])[1] || "").toLowerCase()];
 const visivel = (id) => !(G.jogos && G.jogos[id] === false);
 document.querySelectorAll(".submenu a").forEach((a) => { const id = idJogo(a.getAttribute("href")); if (id && !visivel(id)) a.hidden = true; });
@@ -741,7 +749,7 @@ $("#citacao").textContent = citacao;
 $("#bCitar").addEventListener("click", async () => { try { await navigator.clipboard.writeText($("#citacao").textContent); $("#bCitar").textContent = "Citação copiada ✓"; } catch (_) { $("#bCitar").textContent = "Selecione o texto acima e copie"; } });
 
 /* ---------- acessos (dados de ../contador.js) ---------- */
-const NOME_PAGINA = { farmatomico: "Farm Atômico", nucleolab: "NÚCLEO LAB", geometriamolecular: "GeoMol Quest", auraorganica: "Aura Orgânica", dadospauling: "Dados Pauling", diagramadelinuspauling: "Roleta Pauling", vidrariasequipamentos: "LABQUIM", organica: "OrganiLab 3D", separalab: "SeparaLab 360°", dominoinorganico: "Dominó Inorgânico" };
+const NOME_PAGINA = { farmatomico: "Farm Atômico", nucleolab: "NÚCLEO LAB", geometriamolecular: "GeoMol Quest", auraorganica: "Aura Orgânica", dadospauling: "Dados Pauling", diagramadelinuspauling: "Roleta Pauling", vidrariasequipamentos: "LABQUIM", organica: "OrganiLab 3D", separalab: "SeparaLab 360°", dominoinorganico: "Dominó Inorgânico", roletasdoshidrocarbonetos: "Roletas dos Hidrocarbonetos" };
 const TEMA = window.GEPTEC_GRAF ? GEPTEC_GRAF.tema("coral") : null;
 const grAc = {};
 function desenharAcessos(d) {
