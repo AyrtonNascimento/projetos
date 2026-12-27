@@ -7,7 +7,7 @@
    Módulo novo em js/ entra em MODULOS (confira com: node ../ferramentas/conferir-offline.mjs roletasnitrogenadas). */
 const V = new URL(self.location.href).searchParams.get("v") || "0";
 const CACHE = "roletaslab-" + V, EXTERNO = "roletaslab-externo";
-const MODULOS = ["app","biblioteca","cartoes","comparar","conteudo/cientistas","conteudo/indice","conteudo/util","festa","inicio","mapa","marcador","mascote","molecula","offline","palco3d","ra","retrato","rv","sobre","visor","xp"];
+const MODULOS = ["app","biblioteca","cartoes","comparar","conteudo/cientistas","conteudo/indice","conteudo/util","festa","inicio","mapa","marcador","mascote","molecula","offline","palco3d","ra","retrato","roletas","roletas/desenho","roletas/quimica","roletas/roleta","roletas/rodada","rv","sobre","visor","xp"];
 const ARQUIVOS = [
   "./", "index.html", "manifest.webmanifest", "css/roletaslab.css?v=1", ...MODULOS.map(m => `js/${m}.js`), "js/app.js?v=1", "geptec-kit.js?v=1",
   "dados/moleculas.json",

@@ -27,6 +27,7 @@ export function convidado(el, c, tit, ctx){
 const feitas = (o, f) => Object.values(o).filter(f).length;
 const AREAS = {
   moleculas: { fala: "Abra uma, gire e toque nos átomos. Conte os carbonos da cadeia: o do –C≡N e o do –CONH₂ também valem!", xp: (P, D) => [`Cada molécula explorada vale ${PONTOS.vista} XP`, P.vistas.length, D.moleculas.length, "exploradas"], quem: "hofmann", tit: "Quem separou as aminas em três tipos" },
+  roletas: { fala: "Gire a roleta 01 para começar. Na 3ª etapa entra a roleta 04, com o grupo nitrogenado: o carbono do –C≡N e do –CONH₂ conta na cadeia!", xp: P => ["Cada rodada certa vale 10 XP", Math.min(30, +(P.rodadas || {}).c || 0), 30, "rodadas certas"], quem: "hofmann", tit: "Quem classificou as aminas" },
   molecula: { fala: "Toque em um átomo ou em uma ligação: eu conto o que é. Procure o nitrogênio azul." },
   comparar: { fala: "Antes de ler a tabela, aposte: qual delas ferve primeiro?", quem: "pasteur", tit: "Quem comparou cristais quase iguais" },
   ra: { fala: "Ponha a molécula na mesa e ande em volta dela.", quem: "wohler", tit: "Quem fez ureia no laboratório" },
@@ -43,7 +44,7 @@ export function vestir(el, r, ctx, fundo){
   if (txt.parentElement !== cab) { txt.append(...cab.childNodes); cab.append(txt); } cab.classList.add("cab-j");
   let barra = () => {};
   if (A.xp) { const x = document.createElement("div"); x.className = "cab-x"; txt.append(x); barra = () => { x.innerHTML = faixa(...A.xp(P, ctx.D)); }; barra(); }
-  const m = mascote(cab, A.fala, barra); fim.push(m.desmontar);
+  const m = mascote(cab, A.fala, barra); fim.push(m.desmontar); ctx.mediador = m; fim.push(() => { if (ctx.mediador === m) ctx.mediador = null; }); // a rodada das roletas fala por ele
   if (A.quem && !fundo) { const d = document.createElement("section"); d.className = "visita"; d.setAttribute("aria-label", "Cientista convidado"); fim.push(convidado(d, CIENTISTAS.find(c => c.id === A.quem), A.tit, ctx)); if (A.logo) cab.after(d); else el.append(d); }
   return () => fim.forEach(f => f());
 }

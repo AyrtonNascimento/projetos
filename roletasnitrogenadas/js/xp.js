@@ -3,8 +3,8 @@ import { UNIDADES, MODULOS, TRILHAS, resumoUnidade } from "./conteudo/indice.js"
 
 /* a escada carbônica e nitrogenada: cada nível acrescenta um carbono à cadeia do estudante */
 export const NIVEIS = [["Metil-Base", 0], ["Et-Cadeia", 100], ["Prop-Rota", 250], ["But-Eixo", 500], ["Pent-Liga", 900], ["Hex-Anel", 1400], ["Hept-Nitrila", 2000], ["Oct-Amida", 2800], ["Azoto-Ativo", 3800], ["Mestre IUPAC", 5000]];
-export const PONTOS = { passo: 5, hip: 5, certa: 10, ativ: 10, refl: 15, desafio: 20, inv: 60, tema: 40, vista: 2, quem: 5, sab: 5, aula: 5, aulaCerta: 10 };
-export const ROTULO = { passo: "passo da unidade", hip: "hipótese registrada", certa: "resposta certa", ativ: "atividade concluída", refl: "reflexão escrita", desafio: "desafio do construtor", inv: "investigação concluída", tema: "tema do Mundo Real", vista: "molécula explorada", quem: "jogo Quem fez isso?", sab: "cientista ouvido", aula: "aula ao vivo" };
+export const PONTOS = { passo: 5, hip: 5, certa: 10, ativ: 10, refl: 15, desafio: 20, rodada: 10, inv: 60, tema: 40, vista: 2, quem: 5, sab: 5, aula: 5, aulaCerta: 10 };
+export const ROTULO = { passo: "passo da unidade", hip: "hipótese registrada", certa: "resposta certa", ativ: "atividade concluída", refl: "reflexão escrita", desafio: "desafio do construtor", rodada: "rodada certa nas roletas", inv: "investigação concluída", tema: "tema do Mundo Real", vista: "molécula explorada", quem: "jogo Quem fez isso?", sab: "cientista ouvido", aula: "aula ao vivo" };
 
 const escrito = r => !!(r && (r.t || "").trim().length >= 20), vals = o => Object.values(o || {}).filter(x => x && typeof x === "object");
 export const invFeita = r => !!(r && r.h !== undefined && r.e && escrito(r)), temaFeito = r => !!(r && r.c !== undefined && escrito(r));
@@ -19,7 +19,7 @@ const soma = o => Object.values(o).reduce((a, b) => a + b, 0);
 export const totalUnidade = r => soma(xpUnidade(r));
 export function xp(P){
   const s = {}; vals(P.unidades).forEach(r => Object.entries(xpUnidade(r)).forEach(([k, v]) => { s[k] = (s[k] || 0) + v; }));
-  s.desafio = (P.desafios || []).length * PONTOS.desafio; s.inv = vals(P.investigacoes).filter(invFeita).length * PONTOS.inv; s.tema = vals(P.mundo).filter(temaFeito).length * PONTOS.tema;
+  s.desafio = (P.desafios || []).length * PONTOS.desafio; s.rodada = Math.min(30, +(P.rodadas || {}).c || 0) * PONTOS.rodada; // até 30 rodadas certas s.inv = vals(P.investigacoes).filter(invFeita).length * PONTOS.inv; s.tema = vals(P.mundo).filter(temaFeito).length * PONTOS.tema;
   s.vista = (P.vistas || []).length * PONTOS.vista; s.quem = Math.min(8, +P.quem || 0) * PONTOS.quem; s.sab = (P.sab || []).length * PONTOS.sab;
   s.aula = vals(P.salas).reduce((t, r) => t + Math.min(20, +r.r || 0) * PONTOS.aula + Math.min(20, +r.c || 0) * PONTOS.aulaCerta, 0); // até 20 atividades por aula
   return { total: soma(s), partes: s };
