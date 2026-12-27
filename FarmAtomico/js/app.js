@@ -5,7 +5,7 @@ import { $, $$, esc, rico, api, msgErro, toast, pref, salvarPref, semMovimento, 
 import { TEXTOS_INICIO, BOTOES_HEROI, CARTOES_INICIO } from "./textos-inicio.js?v=1";
 import { iniciar as iniciarOffline, preencher as preencherInstalar, barrar } from "./offline.js?v=20261226a";
 
-const V = "20261226a";
+const V = "20261226b";
 const main = $("#conteudo");
 const D = { eixos: [], questoes: [], porId: {}, extras: [], dificuldades: [], degraus: [], auditoria: null };
 const S = { pronto: false, perfil: null, nivel: null, papel: "estudante", turmas: [], atividades: [], missoes: null, sequencia: null, adaptacoes: {}, fator_tempo: 1,

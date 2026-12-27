@@ -137,11 +137,11 @@ async function montarIndice(el, ctx, modelos){
     <p>Leia a frase e descubra qual cientista diria isso. São 8 rodadas.</p><div id="jQuemArea"><p class="btns"><button type="button" class="btn pri" id="jQuemIni">Jogar</button></p></div></section>`;
 
   const pararRetratos = animarRetratos(el);
-  const { suporta3D } = await import("./cena3d.js?v=20261220a");
+  const { suporta3D } = await import("./cena3d.js?v=20261226b");
   let palco = null;
   if (suporta3D()) {
-    const { Palco, barraPalco, ligarBarra } = await import("./cena3d.js?v=20261220a");
-    const { MODELOS } = await import("./cenas.js?v=20261220a");
+    const { Palco, barraPalco, ligarBarra } = await import("./cena3d.js?v=20261226b");
+    const { MODELOS } = await import("./cenas.js?v=20261226b");
     palco = new Palco($("#jPalco", el), { rotuloAria: "Evolução dos modelos atômicos em 3D" });
     let i = 0;
     const construir = o => MODELOS[modelos[i].id](o);
@@ -289,9 +289,9 @@ async function montarModelo(el, ctx, modelos, m){
   });
 
   /* 3D */
-  const C3 = await import("./cena3d.js?v=20261220a");
+  const C3 = await import("./cena3d.js?v=20261226b");
   if (!C3.suporta3D()) { $("#mPalco", el).innerHTML = semWebGL(); $("#ePalco", el).innerHTML = semWebGL(); return { desmontar(){ pararRetratos(); if (pararFala) pararFala(); } }; }
-  const S = await import("./cenas.js?v=20261220a");
+  const S = await import("./cenas.js?v=20261226b");
   const palco = new C3.Palco($("#mPalco", el), { rotuloAria: "Modelo 3D: " + m.nome });
   const optsModelo = {};
   const construirModelo = o => S.MODELOS[m.id]({ ...optsModelo, ...o });
@@ -453,7 +453,7 @@ function controlesExperimento(tipo, c, box, leitura, S){
    MOLÉCULAS 3D
    ========================================================= */
 async function montarMoleculas(el, ctx, args){
-  const S = await import("./cenas.js?v=20261220a"), C3 = await import("./cena3d.js?v=20261220a");
+  const S = await import("./cenas.js?v=20261226b"), C3 = await import("./cena3d.js?v=20261226b");
   let mol = S.MOLECULAS.find(x => x.id === args[0]) || S.MOLECULAS[0];
   const opts = { estilo: "bolas", rotulos: true };
   const NOMES = { H: "Hidrogênio", C: "Carbono", N: "Nitrogênio", O: "Oxigênio", Na: "Sódio", Cl: "Cloro" };
