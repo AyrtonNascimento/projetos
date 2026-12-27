@@ -252,3 +252,71 @@ body.roleta-cheia{ overflow:hidden } body.roleta-cheia .ga-user{ display:none !i
 .ex3d-bts{ display:flex; flex-wrap:wrap; gap:6px }
 .repres figure.r3d .ex3d{ border:0; padding:0; background:none } .repres figure.r3d .ex3d-palco, .repres figure.r3d .palco3d{ height:170px }
 .repres figure.r3d .ex3d figcaption b{ display:none }
+
+/* ---------- Unidade 05: infográficos das propriedades (propriedades.js) ---------- */
+.pr-info{ display:grid; gap:1rem; margin:1rem 0 }
+.pr-bloco{ background:var(--cartao); border:1px solid var(--borda); border-radius:var(--raio); padding:1rem; box-shadow:var(--sombra) }
+.pr-h{ margin:.1rem 0 .6rem; font-size:1.08rem }
+.pr-nota{ color:var(--suave); font-size:.85rem; margin:.4rem 0 0 }
+.pr-regra{ background:var(--realce); border-left:4px solid var(--ambar); border-radius:8px; padding:.55rem .8rem; margin:.8rem 0 0 }
+.pr-res{ font-weight:600 }
+.pr-eixo{ font-size:11px; fill:var(--suave) } .pr-val{ font-size:11px; font-weight:700; fill:var(--texto) }
+@media (min-width:860px){ .pr-info{ grid-template-columns:1fr 1fr } .pr-termo, .pr-info:has(.pr-london), .pr-info:has([data-comb]){ grid-template-columns:1fr } }
+/* eletronegatividade */
+.pr-en{ display:grid; grid-template-columns:3.2rem 1fr auto; gap:.2rem .6rem; align-items:center; margin:.5rem 0 }
+.pr-en-rot{ font-weight:800 } .pr-en-val{ font-weight:700; font-variant-numeric:tabular-nums }
+.pr-en-trilho{ height:14px; background:var(--realce); border-radius:99px; overflow:hidden } .pr-en-trilho i{ display:block; height:100%; border-radius:99px }
+.pr-en small{ grid-column:2 / -1; color:var(--suave) }
+/* tubos */
+.pr-tubos{ display:flex; gap:1rem; justify-content:center; flex-wrap:wrap }
+.pr-tubo{ margin:0; width:150px; text-align:center; color:var(--texto) } .pr-tubo svg{ width:110px; height:auto }
+.pr-tubo figcaption{ display:flex; flex-direction:column; font-size:.88rem } .pr-tubo figcaption span{ color:var(--suave) }
+.pr-gotas{ opacity:0; transition:opacity .3s }
+.pr-tubo.agitado svg{ animation:pr-agita .25s 6 ease-in-out; transform-origin:50% 90% }
+.pr-tubo.separa.agitado .pr-gotas{ opacity:1 } .pr-tubo.separa.agitado .pr-c-cima, .pr-tubo.separa.agitado .pr-c-baixo{ opacity:.55 }
+@keyframes pr-agita{ 0%,100%{ transform:rotate(0) } 25%{ transform:rotate(-12deg) } 75%{ transform:rotate(12deg) } }
+/* densidade */
+.pr-proveta-bloco{ display:grid; grid-template-columns:120px 1fr; gap:1rem; align-items:center }
+.pr-proveta{ margin:0; text-align:center; color:var(--texto); font-size:.85rem } .pr-proveta svg{ width:110px; height:auto }
+.pr-graf{ margin:0 } .pr-graf svg{ width:100%; max-width:460px; height:auto; display:block; margin:auto } .pr-graf figcaption{ font-size:.88rem; color:var(--suave) }
+.pr-tab{ margin-top:.6rem } .pr-tab summary{ cursor:pointer; color:var(--azul); font-weight:600 } .pr-tab table{ border-collapse:collapse; margin-top:.4rem } .pr-tab td, .pr-tab th{ padding:.25rem .7rem; border-bottom:1px solid var(--borda); text-align:left }
+/* termômetro */
+.pr-slider{ display:flex; flex-wrap:wrap; align-items:center; gap:.4rem .8rem; font-weight:700 } .pr-slider input{ flex:1 1 220px; accent-color:#4f8ef7; min-height:32px }
+.pr-slider output{ font-size:1.3rem; color:var(--azul); min-width:5.5ch; font-variant-numeric:tabular-nums }
+.pr-pre{ display:flex; flex-wrap:wrap; gap:.35rem; margin:.5rem 0 }
+.pr-ests{ list-style:none; padding:0; margin:.6rem 0; display:grid; grid-template-columns:repeat(auto-fill,minmax(98px,1fr)); gap:.45rem }
+.pr-est{ border:2px solid var(--borda); border-radius:12px; padding:.45rem .3rem; text-align:center; display:flex; flex-direction:column; align-items:center; gap:.05rem; transition:background .3s }
+.pr-est-ic{ font-size:1.6rem; line-height:1.1 } .pr-est small{ color:var(--suave) } .pr-est-tx{ font-weight:700; font-size:.85rem }
+.pr-est.g{ background:#e8f1fb; border-color:#9cc3ff } .pr-est.l{ background:#e6f6ee; border-color:#8fd3ae } .pr-est.s{ background:#eef0f4; border-color:#b8c1cd }
+:root.escuro .pr-est.g{ background:#15304d } :root.escuro .pr-est.l{ background:#123726 } :root.escuro .pr-est.s{ background:#24303e }
+.pr-eixo-te{ width:100%; max-width:560px; height:auto; display:block; margin:.3rem auto }
+/* faixas do petróleo */
+.pr-faixas{ margin:1rem 0 } .pr-faixas figcaption{ font-size:.88rem; color:var(--suave); margin-top:.4rem }
+.pr-faixa{ list-style:none; padding:0; margin:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(108px,1fr)); gap:.4rem; counter-reset:f }
+.pr-faixa li{ border-radius:12px; padding:.5rem; display:flex; flex-direction:column; gap:.05rem; border:2px solid var(--borda); position:relative }
+.pr-faixa li:not(:last-child)::after{ content:"→"; position:absolute; right:-.55rem; top:40%; color:var(--suave); font-weight:700 }
+.pr-faixa li.g{ background:#e8f1fb } .pr-faixa li.l{ background:#e6f6ee } .pr-faixa li.s{ background:#eef0f4 }
+:root.escuro .pr-faixa li.g{ background:#15304d } :root.escuro .pr-faixa li.l{ background:#123726 } :root.escuro .pr-faixa li.s{ background:#24303e }
+.pr-faixa small{ color:var(--suave) } .pr-faixa em{ font-style:normal; font-weight:700; font-size:.82rem }
+/* London */
+.pr-london{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:1rem }
+.pr-london figure{ margin:0; text-align:center } .pr-london svg{ width:100%; max-width:240px; height:auto } .pr-london figcaption{ font-size:.9rem } .pr-london .pr-regra{ grid-column:1 / -1 }
+/* combustão */
+.pr-comb{ display:grid; grid-template-columns:130px 1fr; gap:1rem; align-items:start }
+.pr-chama{ width:120px; height:auto } .pr-fogo, .pr-fogo2{ transform-origin:50% 85%; animation:pr-chama 1.2s ease-in-out infinite alternate } .pr-fogo2{ animation-duration:.9s }
+@keyframes pr-chama{ from{ transform:scale(1,1) } to{ transform:scale(.94,1.06) } }
+.pr-fumaca{ animation:pr-fuma 2.4s linear infinite } @keyframes pr-fuma{ from{ transform:translateY(8px); opacity:.2 } to{ transform:translateY(-8px); opacity:.9 } }
+.pr-eq{ font-size:1.15rem; font-weight:800; background:var(--realce); border-radius:10px; padding:.4rem .7rem; margin:0 0 .5rem }
+.pr-atomos{ border-collapse:collapse; font-size:.9rem } .pr-atomos caption{ text-align:left; font-weight:700; padding-bottom:.2rem } .pr-atomos td, .pr-atomos th{ padding:.2rem .7rem; border-bottom:1px solid var(--borda); text-align:center }
+.pr-pre .bt[aria-pressed="true"]{ outline:3px solid var(--ambar); font-weight:800 }
+/* ambiente e resumo */
+.pr-amb, .pr-resumo{ list-style:none; padding:0; margin:1rem 0; display:grid; gap:.7rem }
+.pr-amb{ grid-template-columns:repeat(auto-fit,minmax(220px,1fr)) }
+.pr-amb li{ background:var(--cartao); border:1px solid var(--borda); border-radius:var(--raio); padding:.9rem; box-shadow:var(--sombra) }
+.pr-amb-ic{ font-size:2.2rem; display:block } .pr-amb p{ margin:.3rem 0 } .pr-amb small{ display:block; color:var(--suave); border-top:1px dashed var(--borda); padding-top:.35rem }
+.pr-resumo{ grid-template-columns:repeat(auto-fit,minmax(140px,1fr)) }
+.pr-resumo li{ background:var(--realce); border-radius:var(--raio); padding:.7rem; text-align:center; display:flex; flex-direction:column; gap:.1rem }
+.pr-resumo span{ font-size:1.8rem } .pr-resumo small{ color:var(--suave) }
+@media (max-width:520px){ .pr-proveta-bloco, .pr-comb{ grid-template-columns:1fr; justify-items:center } .pr-faixa li::after{ display:none } }
+@media (prefers-reduced-motion:reduce){ .pr-fogo, .pr-fogo2, .pr-fumaca, .pr-tubo.agitado svg{ animation:none } }
+:root.a11y-movimento .pr-fogo, :root.a11y-movimento .pr-fogo2, :root.a11y-movimento .pr-fumaca, :root.a11y-movimento .pr-tubo.agitado svg{ animation:none }

@@ -5,10 +5,10 @@
 import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
-import * as Q from "../js/quimica.js?v=20261227e";
-import { ROLETAS, sortear } from "../js/roleta.js?v=20261227e";
-import * as R from "../js/rodada.js?v=20261227e";
-import { UNIDADES, EXEMPLO_CAP, QUESTOES_CAP, REVISAO } from "../js/conteudo.js?v=20261227e";
+import * as Q from "../js/quimica.js?v=20261227f";
+import { ROLETAS, sortear } from "../js/roleta.js?v=20261227f";
+import * as R from "../js/rodada.js?v=20261227f";
+import { UNIDADES, EXEMPLO_CAP, QUESTOES_CAP, REVISAO } from "../js/conteudo.js?v=20261227f";
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), "..");
 let ok = 0, falhas = 0;
@@ -115,7 +115,7 @@ t("Linhas 1 e 4 na página", /\[1,\s*"Tecnologias Educacionais e Jogos"\]/.test(
 t("motor do OrganiLab existe", existsSync(join(RAIZ, "../organica/js/nomenclatura.js")) && existsSync(join(RAIZ, "../organica/js/estrutura.js")));
 
 /* 9. moléculas em 3D: geometria real, botões do conteúdo e galeria */
-const G = await import("../js/geom3d.js?v=20261227e"), M3 = await import("../js/mol3d.js?v=20261227e");
+const G = await import("../js/geom3d.js?v=20261227f"), M3 = await import("../js/mol3d.js?v=20261227f");
 const D = (g, i, j) => Math.hypot(...g.atomos[i].p.map((v, k) => v - g.atomos[j].p[k]));
 const COMP = { "CC1": 1.54, "CC2": 1.34, "CC3": 1.2, "CH1": 1.09 };
 function geomOk(cad, rot) {
@@ -189,6 +189,23 @@ t("cap2d não carrega o Three.js", !/palco3d/.test(ler("js/cap2d.js").split("\n"
   t("2013: nome da regra de 1993 não vale, com dica da regra", !Q.conferirNome("2-propilpent-1-eno", r).certo && /2013/.test(Q.conferirNome("2-propilpent-1-eno", r).dica));
   t("2013: o OrganiLab sem a opção continua sem dar nome", !nomear(Q.montar(c13[0][0])).ok);
   t("conteúdo explica a regra de 2013", /IUPAC de 2013, a que o jogo segue/.test(ler("js/conteudo.js")));
+}
+/* 11. Unidade 05 em infográficos: dados conferidos */
+{
+  const PR = await import("../js/propriedades.js");
+  const est = t0 => PR.ALC.map(([n, , tf, te]) => PR.estadoEm(t0, tf, te)).join("");
+  t("25 °C: metano a butano gases, pentano a octano líquidos", est(25) === "gggglll" + "l");
+  t("−190 °C: todos sólidos", est(-190) === "ssssssss");
+  t("100 °C: só o octano ainda líquido", est(100) === "gggggggl", est(100));
+  t("TE cresce com a cadeia", PR.ALC.every((a, k) => !k || a[3] > PR.ALC[k - 1][3]));
+  const SUBN = s => s.replace(/[₀-₉]/g, d => "0123456789"["₀₁₂₃₄₅₆₇₈₉".indexOf(d)]);
+  const conta = lado => { const c = {}; for (const [n, f] of lado) for (const [, el, q] of SUBN(f).matchAll(/([A-Z][a-z]?)(\d*)/g)) c[el] = (c[el] || 0) + n * (Number(q) || 1); return c; };
+  for (const [k, c] of Object.entries(PR.COMB)) { const r = conta(c.reac), p = conta(c.prod);
+    t(`combustão ${k}: equação balanceada`, ["C", "H", "O"].every(e => (r[e] || 0) === (p[e] || 0) && (r[e] || 0) === c.at[e]), JSON.stringify([r, p])); }
+  const u5 = UNIDADES.find(u => u.id === "propriedades"), h5 = u5.secoes.map(s => s.html).join("");
+  for (const [rot, re] of [["tubo de ensaio", /data-pr="agitar"/], ["termômetro", /data-pr="temp"/], ["combustão", /data-pr="comb"/], ["gráfico de densidade com texto", /pr-graf[\s\S]*aria-label="Densidade/], ["faixas do petróleo", /pr-faixa/], ["London", /pr-london/], ["ambiente", /pr-amb/], ["resumo", /pr-resumo/], ["isômeros em 3D", /data-ex3d/]])
+    t(`unidade 05 tem ${rot}`, re.test(h5));
+  t("todo SVG da unidade 05 tem descrição", (h5.match(/<svg/g) || []).length === (h5.match(/<svg[^>]*(aria-label|aria-hidden)/g) || []).length);
 }
 console.log(`\n${ok} passaram · ${falhas} falharam`);
 process.exit(falhas ? 1 : 0);

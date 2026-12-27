@@ -5,11 +5,11 @@
    construcao(): o jogador decide onde ficam a ligação e os ramos, completa as valências (1ª etapa),
               escreve a fórmula molecular e o nome. avaliar() confere tudo com o motor do OrganiLab.
    ========================================================= */
-import { ROLETAS, criarRoleta, sortear } from "./roleta.js?v=20261227e";
-import * as Q from "./quimica.js?v=20261227e";
-import { estruturaSVG, descrever } from "./desenho.js?v=20261227e";
-import { botao3D } from "./mol3d.js?v=20261227e";
-import { FALAS } from "./carbonito.js?v=20261227e";
+import { ROLETAS, criarRoleta, sortear } from "./roleta.js?v=20261227f";
+import * as Q from "./quimica.js?v=20261227f";
+import { estruturaSVG, descrever } from "./desenho.js?v=20261227f";
+import { botao3D } from "./mol3d.js?v=20261227f";
+import { FALAS } from "./carbonito.js?v=20261227f";
 
 const $ = (s, el = document) => el.querySelector(s);
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));

@@ -4,7 +4,8 @@
    Valores numéricos (ebulição e densidade) a 1 atm: NIST Chemistry WebBook e CRC Handbook of
    Chemistry and Physics. Nada de habilidade da BNCC aqui antes da conferência com o documento oficial.
    ========================================================= */
-import { botao3D, exemplos3D, exemplo3D, MOL, LEGENDA_TIPOS } from "./mol3d.js?v=20261227e";
+import * as PR from "./propriedades.js?v=20261227f";
+import { botao3D, exemplos3D, exemplo3D, MOL, LEGENDA_TIPOS } from "./mol3d.js?v=20261227f";
 /* linha de botões "ver em 3D" (cada um abre o visor com RA e RV) */
 const ver3D = (...itens) => `<p class="linha ver3d">${itens.map(([cad, t]) => botao3D(cad, t, `🧊 ${t} em 3D`)).join("")}</p>`;
 const BUTANO = { n: 4, lig: "an" }, METANO = { n: 1, lig: "an" }, ETANO = { n: 2, lig: "an" }, ETENO = { n: 2, lig: "en", pos: 1 }, ETINO = { n: 2, lig: "in", pos: 1 };
@@ -118,16 +119,17 @@ export const UNIDADES = [
     id: "propriedades", n: "05", emoji: "🔥", titulo: "Propriedades dos hidrocarbonetos",
     resumo: "Polaridade, solubilidade, densidade, volatilidade, pontos de fusão e de ebulição, forças intermoleculares, combustão e ambiente.",
     secoes: [
-      { t: "Polaridade e solubilidade", html: `<p>C e H têm eletronegatividades parecidas, então os hidrocarbonetos são <b>praticamente apolares</b>. Por isso <b>não se misturam com a água</b> (polar) e se dissolvem em outros solventes apolares. "Semelhante dissolve semelhante".</p>` },
-      { t: "Densidade", html: `<p>Os hidrocarbonetos líquidos são <b>menos densos que a água</b> e boiam sobre ela, como a gasolina e o óleo derramado no mar.</p><div class="tabela"><table><caption>Densidade a 20 °C (g/mL)</caption><thead><tr><th scope="col">Substância</th><th scope="col">Densidade</th></tr></thead><tbody><tr><td>pentano</td><td>0,626</td></tr><tr><td>hexano</td><td>0,659</td></tr><tr><td>octano</td><td>0,703</td></tr><tr><td>benzeno</td><td>0,877</td></tr><tr><td>água</td><td>0,998</td></tr></tbody></table></div>` },
-      { t: "Forças intermoleculares e ebulição", html: `<p>Entre moléculas apolares atuam as <b>forças de dispersão de London</b>. Quanto <b>maior a molécula</b> (mais superfície), mais fortes elas são e <b>maior a temperatura de ebulição</b>. Quanto <b>mais ramificada</b>, mais "esférica" e menor o contato: <b>menor a ebulição</b>.</p>
-        <div class="tabela"><table><caption>Temperatura de ebulição a 1 atm (°C)</caption><thead><tr><th scope="col">Alcano normal</th><th scope="col">TE</th><th scope="col">Isômeros C₅H₁₂</th><th scope="col">TE</th></tr></thead><tbody>
+      { t: "Polaridade e solubilidade", html: `<p>C e H têm eletronegatividades parecidas, então os hidrocarbonetos são <b>praticamente apolares</b>. Por isso <b>não se misturam com a água</b> (polar) e se dissolvem em outros solventes apolares.</p>${PR.solubilidade()}` },
+      { t: "Densidade", html: PR.densidade() },
+      { t: "Estado físico e temperatura de ebulição", html: `<p>Cada substância ferve numa temperatura própria, a <b>temperatura de ebulição (TE)</b>. Acima dela, vira gás. Moléculas pequenas fervem fácil: são mais <b>voláteis</b>.</p>${PR.estadoFisico()}${PR.faixasPetroleo()}` },
+      { t: "Forças intermoleculares: tamanho e ramificação", html: `<p>Entre moléculas apolares atuam as <b>forças de dispersão de London</b>, atrações fracas que dependem do <b>contato</b> entre as moléculas. Quanto <b>maior a molécula</b>, mais contato e <b>maior a TE</b>. Quanto <b>mais ramificada</b>, mais "esférica" e menor o contato: <b>menor a TE</b>.</p>${PR.london()}
+        <p>Gire e compare os três isômeros C₅H₁₂ em 3D:</p>${ex([{ n: 5, lig: "an" }, "Pentano", "Comprido: ferve a 36,1 °C."], [METILBUTANO, "2-metilbutano", "Um ramo: 27,8 °C."], [DIMETILPROPANO, "2,2-dimetilpropano", "Quase uma bola: 9,5 °C."])}
+        <details class="pr-tab"><summary>Tabela de temperaturas de ebulição</summary><div class="tabela"><table><caption>Temperatura de ebulição a 1 atm (°C)</caption><thead><tr><th scope="col">Alcano normal</th><th scope="col">TE</th><th scope="col">Isômeros C₅H₁₂</th><th scope="col">TE</th></tr></thead><tbody>
         <tr><td>metano</td><td>−161,5</td><td>pentano</td><td>36,1</td></tr><tr><td>etano</td><td>−88,6</td><td>2-metilbutano</td><td>27,8</td></tr><tr><td>propano</td><td>−42,1</td><td>2,2-dimetilpropano</td><td>9,5</td></tr>
-        <tr><td>butano</td><td>−0,5</td><td></td><td></td></tr><tr><td>hexano</td><td>68,7</td><td></td><td></td></tr><tr><td>octano</td><td>125,7</td><td></td><td></td></tr></tbody></table></div>
-        <p>Até 4 carbonos, os alcanos são gases à temperatura ambiente (GLP: propano e butano); de 5 a cerca de 17, líquidos (gasolina, querosene, diesel); acima disso, sólidos (parafina). Moléculas pequenas evaporam fácil: são mais <b>voláteis</b>.</p>
-        <p>Compare a forma dos isômeros C₅H₁₂: o pentano é comprido; o 2,2-dimetilpropano é quase uma bola.</p>${ex([{ n: 5, lig: "an" }, "Pentano", "Comprido: ferve a 36,1 °C."], [METILBUTANO, "2-metilbutano", "Um ramo: 27,8 °C."], [DIMETILPROPANO, "2,2-dimetilpropano", "Quase uma bola: 9,5 °C."])}` },
-      { t: "Combustão", html: `<p><b>Completa</b> (oxigênio suficiente): forma CO₂ e água. CH₄ + 2 O₂ → CO₂ + 2 H₂O. &nbsp; C₃H₈ + 5 O₂ → 3 CO₂ + 4 H₂O.</p><p><b>Incompleta</b> (pouco oxigênio): forma monóxido de carbono (CO, tóxico) e fuligem (C). A chama amarela do fogão desregulado é sinal disso.</p>${ex([METANO, "Metano", "CH₄ + 2 O₂ → CO₂ + 2 H₂O (gás natural)."], [{ n: 3, lig: "an" }, "Propano", "C₃H₈ + 5 O₂ → 3 CO₂ + 4 H₂O (botijão)."])}` },
-      { t: "Impactos ambientais", html: `<p>Queimar combustíveis fósseis lança CO₂, que intensifica o <b>efeito estufa</b>. A queima incompleta libera CO e material particulado, que fazem mal à saúde. Vazamentos de petróleo formam manchas que boiam (menos densas que a água) e matam a vida marinha. O metano também é um gás de efeito estufa, liberado por aterros, pela pecuária e por vazamentos de gás natural.</p>` }
+        <tr><td>butano</td><td>−0,5</td><td></td><td></td></tr><tr><td>hexano</td><td>68,7</td><td></td><td></td></tr><tr><td>octano</td><td>125,7</td><td></td><td></td></tr></tbody></table></div></details>` },
+      { t: "Combustão", html: `<p>Os hidrocarbonetos queimam com o oxigênio do ar e liberam muita energia: por isso são combustíveis. O que sai da queima depende de <b>quanto oxigênio</b> há.</p>${PR.combustao()}${ex([METANO, "Metano", "CH₄ + 2 O₂ → CO₂ + 2 H₂O (gás natural)."], [{ n: 3, lig: "an" }, "Propano", "C₃H₈ + 5 O₂ → 3 CO₂ + 4 H₂O (botijão)."])}` },
+      { t: "Impactos ambientais", html: PR.ambiente() },
+      { t: "Resumo visual", html: PR.resumo() }
     ],
     quiz: [
       { p: "Por que a gasolina não se mistura com a água?", op: ["Porque é mais densa", "Porque é apolar e a água é polar", "Porque é um gás", "Porque tem oxigênio"], c: 1, ex: "Hidrocarbonetos são apolares; a água é polar. Semelhante dissolve semelhante." },

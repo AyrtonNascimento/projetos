@@ -8,7 +8,7 @@
    ========================================================= */
 const V = new URL(self.location.href).searchParams.get("v") || "0";
 const CACHE = "roletashc-" + V, EXTERNO = "roletashc-externo";
-const MODULOS = ["app", "cap2d", "carbonito", "classico", "conteudo", "desenho", "geom3d", "mol3d", "offline", "palco3d", "quimica", "roleta", "rodada"];
+const MODULOS = ["app", "cap2d", "carbonito", "classico", "conteudo", "desenho", "geom3d", "mol3d", "offline", "palco3d", "propriedades", "quimica", "roleta", "rodada"];
 const ARQUIVOS = [
   "./", "index.html", "manifest.webmanifest", `css/roletas.css?v=${V}`, ...MODULOS.map(m => `js/${m}.js?v=${V}`), "geptec-kit.js?v=1",
   "geptec-circulo.png", "geptec-horizontal.png", "ifal-horizontal.png", "ifal-vertical.png", "icone-192.png", "icone-512.png",
