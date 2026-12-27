@@ -1,6 +1,6 @@
 /* RoletasLab 3D · fontes, erratas do capítulo, privacidade, requisitos e o que ainda não existe */
 import { CIENTISTAS, OUTROS_RETRATOS } from "./conteudo/cientistas.js";
-/* problemas encontrados no Capítulo 13 (PDF). Todos foram corrigidos na plataforma e aguardam o aval dos autores. */
+/* problemas encontrados no Capítulo 13 (PDF). Todos foram corrigidos na plataforma; correções aprovadas pelo autor em 27/12/2026. */
 export const ERRATAS = [
   ["Questão 5, resposta", "“4-metilnutropentano”", "4-metil-1-nitropentano: corrige a digitação e acrescenta o locante do nitro. Os prefixos vêm em ordem alfabética (metil antes de nitro)."],
   ["Questão 4 (DMT)", "pede a “fórmula mínima” e dá como certa C₁₂H₁₆N₂", "C₁₂H₁₆N₂ é a fórmula molecular. A fórmula mínima seria C₆H₈N, que é a alternativa c. Na plataforma, o enunciado pede a fórmula molecular."],
@@ -20,12 +20,19 @@ export function montar(el, ctx){
     <li>Fusão, ebulição e solubilidade: valores de referência arredondados, a 1 atm, das bases PubChem (National Library of Medicine, EUA) e das fichas de segurança dos fabricantes. Quando o valor não é confiável ou não se aplica, a ficha diz “não informada”.</li>
     <li>Alertas de segurança: classificações da IARC (Agência Internacional de Pesquisa em Câncer) e fichas de segurança. São avisos para estudo, não substituem a ficha oficial do produto.</li>
     <li>Formas 3D: calculadas com a biblioteca aberta OpenChemLib e o campo de força MMFF94, pelo mesmo motor químico do OrganiLab 3D. Cada modelo mostra um arranjo de baixa energia; moléculas reais vibram e giram em torno das ligações simples.</li></ul>
-  <h2>O que corrigimos no capítulo</h2><p>Encontramos estes pontos no PDF. A plataforma já usa a forma corrigida, e as correções aguardam o aval dos autores.</p>
+  <h2>O que corrigimos no capítulo</h2><p>Encontramos estes pontos no PDF. A plataforma já usa a forma corrigida. As correções foram aprovadas pelo autor em 27/12/2026.</p>
+  <p><a class="bt" href="${encodeURI("Capítulo 13 - Roletas das Funções Nitrogenadas.pdf")}" target="_blank" rel="noopener">📄 Abrir o PDF do Capítulo 13</a></p>
   <div class="tab-x" tabindex="0" role="region" aria-label="Correções do capítulo"><table class="tab-er"><thead><tr><th scope="col">Onde</th><th scope="col">No livro</th><th scope="col">Na plataforma</th></tr></thead><tbody>${ERRATAS.map(([a, b, c]) => `<tr><th scope="row">${a}</th><td>${b}</td><td>${c}</td></tr>`).join("")}</tbody></table></div>
   <h2>O que já existe e o que ainda vem</h2><ul>
     <li><b>Já existe (Etapa 1):</b> ${ctx.D.moleculas.length} moléculas nitrogenadas com ficha, modelo 3D, realidade aumentada e virtual, comparação lado a lado e cartões para imprimir. Funciona sem internet depois da primeira visita.</li>
     <li><b>Ainda não existe:</b> o simulador das quatro roletas com o construtor e os oito desafios (Etapa 2); a Jornada com os seis mundos, as unidades e a linha do tempo dos cientistas (Etapa 3); Investigar e Mundo Real (Etapa 4); turmas e aula ao vivo (Etapa 5); o banco de questões (Etapa 6); a aba Professor (Etapa 7). Nenhum botão leva a algo que ainda não existe.</li></ul>
-  <h2>Cientistas</h2><p>As falas foram escritas para a plataforma, com base na história, e não são citações. Os retratos só se movem como a câmera de um documentário: nenhum rosto foi alterado.</p><ul>${[...CIENTISTAS, ...OUTROS_RETRATOS].map(c => `<li><b>${c.nome}</b> (${c.vida}). ${c.cr}</li>`).join("")}</ul>
+  <h2>Cientistas</h2><p>As falas foram escritas para a plataforma, com base na história, e não são citações. Os retratos (só de licença livre) só se movem como a câmera de um documentário: nenhum rosto foi alterado.</p><ul>${[...CIENTISTAS, ...OUTROS_RETRATOS].map(c => `<li><b>${c.nome}</b> (${c.vida}). ${c.cr}</li>`).join("")}</ul>
+  <h2>BNCC</h2><p>Habilidades do Ensino Médio (Ciências da Natureza e suas Tecnologias) trabalhadas, conferidas no texto da BNCC em 27/12/2026:</p><ul>
+    <li><b>EM13CNT104</b>: avaliar benefícios e riscos à saúde e ao ambiente, considerando a composição, a toxicidade e a reatividade de materiais e produtos (o quadro de cuidados de cada ficha).</li>
+    <li><b>EM13CNT301</b>: construir questões, elaborar hipóteses e representar e interpretar modelos explicativos (modelos 3D, 2D e a contagem da cadeia principal).</li>
+    <li><b>EM13CNT306</b>: avaliar os riscos de atividades cotidianas e justificar comportamentos de segurança (manuseio de aminas, nitrilas e nitrocompostos).</li>
+    <li><b>EM13CNT307</b>: analisar as propriedades dos materiais para avaliar seu uso em diferentes aplicações (temperaturas de ebulição, solubilidade e usos no Comparar e nas fichas).</li></ul>
+  <p>Os códigos EM13CNT101 e EM13CNT201, sugeridos no planejamento, foram retirados: a 101 trata de transformações e conservação de matéria e energia, e a 201 trata de modelos sobre a origem da vida, da Terra e do Universo.</p>
   <h2>Como ler os nomes</h2><ul>
     <li>O <b>nome sistemático</b> segue as regras da IUPAC. O <b>nome usual</b> é o consagrado pelo uso (acetonitrila). O <b>nome comercial</b> é de marca ou produto, e aparece identificado.</li>
     <li>Nas nitrilas e nas amidas, o carbono do grupo (–C≡N ou –CONH₂) faz parte da cadeia principal: a propanonitrila tem três carbonos, e não dois. A ficha mostra essa contagem.</li>

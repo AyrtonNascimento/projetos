@@ -390,3 +390,4 @@ body.jogo .fn[data-c=""][aria-pressed=true]{background:#f6e05e;color:#2b2600}
 .tab-er-w{overflow-x:auto}
 .cat-amina{--c:#2553c4;--c2:#e7edfb}.cat-amida{--c:#c2312b;--c2:#fbe9e7}.cat-nitrila{--c:#8a6100;--c2:#fbf1d2}.cat-nitro{--c:#0b6b4f;--c2:#e4f2ed}.cat-mista{--c:#6a3d9a;--c2:#f0e8f8}
 body.jogo .cat-amina{--c:#93b2ff}body.jogo .cat-amida{--c:#ff9a92}body.jogo .cat-nitrila{--c:#f2c84b}body.jogo .cat-nitro{--c:#62e0b4}body.jogo .cat-mista{--c:#cda6f5}
+.rv-ini{display:flex;align-items:center;justify-content:center;width:100%;height:100%;aspect-ratio:480/539;background:radial-gradient(circle at 50% 35%,#2b55c9,#0b1b44);color:#fff;font:800 clamp(1.4rem,6vw,3rem) var(--f);letter-spacing:.04em}

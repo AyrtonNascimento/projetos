@@ -3,7 +3,7 @@ import { $, $$, esc, embaralhar } from "../../geometriamolecular/js/util.js";
 import { CIENTISTAS } from "./conteudo/cientistas.js";
 import { calmo } from "./festa.js";
 
-export const retrato = (c, tam = "") => `<figure class="rv ${tam}"><div class="rv-q"><img src="img/cientistas/${c.id}.jpg" alt="Retrato de ${esc(c.nome)}" loading="lazy" decoding="async"><i class="rv-l" aria-hidden="true"></i><span class="rv-o" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div></figure>`;
+export const retrato = (c, tam = "") => `<figure class="rv ${tam}"><div class="rv-q">${c.semFoto ? `<span class="rv-ini" role="img" aria-label="${esc(c.nome)} (sem retrato com licença livre)">${esc(((w) => w[0][0] + w[w.length - 1][0])(c.nome.split(" ").filter(x => /^[A-ZÀ-Ý]/.test(x))))}</span>` : `<img src="img/cientistas/${c.id}.jpg" alt="Retrato de ${esc(c.nome)}" loading="lazy" decoding="async">`}<i class="rv-l" aria-hidden="true"></i><span class="rv-o" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div></figure>`;
 
 /* o quadro se inclina com o mouse, o dedo ou a inclinação do celular */
 export function inclinar(el){

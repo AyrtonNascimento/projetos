@@ -13,7 +13,7 @@ const ARQUIVOS = [
   "dados/moleculas.json",
   // motor químico do OrganiLab (compartilhado)
   ...["estrutura","nomenclatura","desenho2d","propriedades","quim3d"].map(m => `../organica/js/${m}.js`), "../organica/lib/openchemlib.js", "../organica/lib/openchemlib-dados.json",
-  ...["hofmann.jpg", "pasteur.jpg", "wohler.jpg"].map(f => `img/cientistas/${f}`),
+  ...["franklin.jpg", "hodgkin.jpg", "hofmann.jpg", "pasteur.jpg", "pauling.jpg", "staudinger.jpg", "wohler.jpg"].map(f => `img/cientistas/${f}`),
   "geptec-circulo.png", "geptec-horizontal.png", "ifal-horizontal.png", "ifal-vertical.png", "icone-192.png", "icone-512.png",
   // do GeoMol: three.js, QR Code, utilitários e o visor 3D
   "../geometriamolecular/vendor/three/three.module.min.js", "../geometriamolecular/vendor/qrcode/qrcode.js",
