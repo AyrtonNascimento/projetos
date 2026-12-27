@@ -3,18 +3,18 @@
    Rotas: #/inicio #/aprender[/unidade] #/roletas #/treino #/classico #/questoes #/moleculas #/regras #/desempenho #/sobre
    Base: Capítulo 10 de Elaboração de Jogos Didáticos no Ensino de Química (Nascimento, Medeiros e Viana).
    ========================================================= */
-import { ROLETAS, criarRoleta, som } from "./roleta.js?v=20261227g";
-import * as Q from "./quimica.js?v=20261227g";
-import { criarCarbonito, FALAS } from "./carbonito.js?v=20261227g";
-import { UNIDADES, EXEMPLO_CAP, PASSOS_EXEMPLO, QUESTOES_CAP, REVISAO, ver3D } from "./conteudo.js?v=20261227g";
-import * as M3 from "./mol3d.js?v=20261227g";
-import * as CAP from "./cap2d.js?v=20261227g";
-import { estruturaSVG } from "./desenho.js?v=20261227g";
-import * as R from "./rodada.js?v=20261227g";
-import * as C from "./classico.js?v=20261227g";
-import * as OFF from "./offline.js?v=20261227g";
+import { ROLETAS, criarRoleta, som } from "./roleta.js?v=20261227h";
+import * as Q from "./quimica.js?v=20261227h";
+import { criarCarbonito, FALAS } from "./carbonito.js?v=20261227h";
+import { UNIDADES, EXEMPLO_CAP, PASSOS_EXEMPLO, QUESTOES_CAP, REVISAO, ver3D } from "./conteudo.js?v=20261227h";
+import * as M3 from "./mol3d.js?v=20261227h";
+import * as CAP from "./cap2d.js?v=20261227h";
+import { estruturaSVG } from "./desenho.js?v=20261227h";
+import * as R from "./rodada.js?v=20261227h";
+import * as C from "./classico.js?v=20261227h";
+import * as OFF from "./offline.js?v=20261227h";
 
-const V = "1.1.5";
+const V = "1.1.6";
 const PDF_CAP = encodeURI("Capítulo 10 - Roletas dos Hidrocarbonetos.pdf");
 const PDF_PUBLICADO = true;    // publicado com o aval do autor em 27/12/2026 (como no Dominó)
 const botaoPDF = (t = "📄 Abrir o PDF do Capítulo 10") => PDF_PUBLICADO ? `<p><a class="bt" href="${PDF_CAP}" target="_blank" rel="noopener">${t}</a></p>` : "";
@@ -261,7 +261,7 @@ function telaRegras() {
     <div class="tabela"><table><caption>Grupos sugeridos no capítulo</caption><thead><tr><th scope="col">Alunos</th><th scope="col">Grupos</th><th scope="col">Alunos por grupo</th></tr></thead><tbody>
       <tr><td>40</td><td>8 ou 10</td><td>5 ou 4</td></tr><tr><td>30</td><td>6 ou 10</td><td>5 ou 3</td></tr><tr><td>20</td><td>4 ou 10</td><td>5 ou 2</td></tr><tr><td>10</td><td>2 ou 5</td><td>5 ou 2</td></tr></tbody></table></div>
     <h3>1ª etapa · cadeias normais</h3><ol><li>Gire a roleta 01 (prefixo: número de carbonos).</li><li>Gire a roleta 02 (infixo: an, en ou in). Em “gire novamente”, gire de novo.</li><li>O jogador decide a posição da ligação, monta a estrutura e dá o nome.</li><li>Cada grupo faz isso <b>4 vezes</b> e tem <b>5 minutos</b> para entregar as estruturas ao professor.</li></ol>
-    <h3>2ª etapa · cadeias ramificadas</h3><ol><li>Repita as roletas 01 e 02 (cadeia principal).</li><li>Gire a roleta 03: 1 ou 2 ramos. Para cada ramo, gire a roleta 01 de novo: ela diz o tamanho do ramo.</li><li>O jogador decide onde cada ramo entra. Cuidado: a cadeia principal é sempre a mais longa!</li><li>4 rodadas e <b>10 minutos</b> para entregar estruturas e nomes.</li></ol>
+    <h3>2ª etapa · cadeias ramificadas</h3><ol><li>Repita as roletas 01 e 02 (cadeia principal). No digital, a roleta 01 da cadeia principal vai de 3C a 8C nesta etapa, porque com 1 ou 2 carbonos não há onde prender um ramo.</li><li>Gire a roleta 03: 1 ou 2 ramos. Para cada ramo, gire a roleta 01 de novo: ela diz o tamanho do ramo.</li><li>O jogador decide onde cada ramo entra. Cuidado: a cadeia principal é sempre a mais longa!</li><li>4 rodadas e <b>10 minutos</b> para entregar estruturas e nomes.</li></ol>
     <p>Vence o grupo que formar mais cadeias carbônicas corretas, mas, como diz o capítulo, <b>o intuito não é vencer, e sim aprender</b>.</p></section>
     <section class="secao"><h2>O que a versão digital acrescenta</h2><ul>
       <li><b>Sorteio justo</b>, feito antes da animação; com movimento reduzido, a roleta para na hora.</li>

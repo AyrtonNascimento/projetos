@@ -30,6 +30,12 @@ export const ROLETAS = {
       { v: 7, rotulo: "7C", fala: "7 carbonos, prefixo hept", cor: "#874b7d", escuro: true }
     ]
   },
+  // 2ª etapa: a cadeia principal precisa de pelo menos 3 carbonos para ter onde prender um ramo
+  cadeia2: {
+    id: "prefixos", n: 1, titulo: "Roleta 01 · Cadeia principal (2ª etapa)", pergunta: "Quantos carbonos tem a cadeia principal?",
+    setores: [3, 4, 5, 6, 7, 8].map(v => ({ v, rotulo: v + "C", fala: `${v} carbonos, prefixo ${["", "met", "et", "prop", "but", "pent", "hex", "hept", "oct"][v]}`,
+      cor: { 3: "#ec5a6e", 4: "#f08a24", 5: "#3d2b7c", 6: "#e3302f", 7: "#874b7d", 8: "#0b84c6" }[v], escuro: v >= 5 }))
+  },
   infixos: {
     id: "infixos", n: 2, titulo: "Roleta 02 · Infixos", pergunta: "Que ligação há entre os carbonos?",
     setores: [

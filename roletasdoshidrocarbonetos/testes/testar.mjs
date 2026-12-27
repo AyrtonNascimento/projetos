@@ -5,10 +5,10 @@
 import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
-import * as Q from "../js/quimica.js?v=20261227g";
-import { ROLETAS, sortear } from "../js/roleta.js?v=20261227g";
-import * as R from "../js/rodada.js?v=20261227g";
-import { UNIDADES, EXEMPLO_CAP, QUESTOES_CAP, REVISAO } from "../js/conteudo.js?v=20261227g";
+import * as Q from "../js/quimica.js?v=20261227h";
+import { ROLETAS, sortear } from "../js/roleta.js?v=20261227h";
+import * as R from "../js/rodada.js?v=20261227h";
+import { UNIDADES, EXEMPLO_CAP, QUESTOES_CAP, REVISAO } from "../js/conteudo.js?v=20261227h";
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), "..");
 let ok = 0, falhas = 0;
@@ -115,7 +115,7 @@ t("Linhas 1 e 4 na página", /\[1,\s*"Tecnologias Educacionais e Jogos"\]/.test(
 t("motor do OrganiLab existe", existsSync(join(RAIZ, "../organica/js/nomenclatura.js")) && existsSync(join(RAIZ, "../organica/js/estrutura.js")));
 
 /* 9. moléculas em 3D: geometria real, botões do conteúdo e galeria */
-const G = await import("../js/geom3d.js?v=20261227g"), M3 = await import("../js/mol3d.js?v=20261227g");
+const G = await import("../js/geom3d.js?v=20261227h"), M3 = await import("../js/mol3d.js?v=20261227h");
 const D = (g, i, j) => Math.hypot(...g.atomos[i].p.map((v, k) => v - g.atomos[j].p[k]));
 const COMP = { "CC1": 1.54, "CC2": 1.34, "CC3": 1.2, "CH1": 1.09 };
 function geomOk(cad, rot) {
@@ -211,5 +211,23 @@ t("cap2d não carrega o Three.js", !/palco3d/.test(ler("js/cap2d.js").split("\n"
 t("PDF do capítulo publicado", /const PDF_PUBLICADO = true/.test(ler("js/app.js")));
 t("o arquivo do PDF está na pasta", existsSync(join(RAIZ, "Capítulo 10 - Roletas dos Hidrocarbonetos.pdf")));
 t("Sobre diz que as correções foram aprovadas", /aprovadas pelo autor/.test(ler("js/app.js")));
+/* 13. menos giros repetidos na 2ª etapa */
+{
+  const { ROLETAS } = await import("../js/roleta.js");
+  t("2ª etapa: roleta da cadeia principal vai de 3C a 8C", ROLETAS.cadeia2.setores.map(s => s.v).join() === "3,4,5,6,7,8");
+  let travam = [];
+  for (let n = 3; n <= 8; n++) for (const lig of ["an", "en", "in"]) for (const k of [1, 2]) {
+    if (n === 3 && lig === "in" || n === 3 && lig === "en" && k === 2) continue; // tratados logo na roleta que causou
+    const L = k === 1 ? [...Array(8)].map((_, a) => [a + 1]) : [...Array(64)].map((_, i) => [(i >> 3) + 1, (i & 7) + 1]);
+    for (const tams of L) if (!Q.montagens({ n, lig, tams }, 1).length) travam.push(`${n}${lig}[${tams}]`);
+  }
+  t("2ª etapa: nenhum sorteio fica sem montagem", !travam.length, travam.slice(0, 5).join(" "));
+  const longo = nome({ n: 8, lig: "an", ramos: [{ pos: 2, tam: 8 }, { pos: 7, tam: 8 }] });
+  t("cadeia de 22 carbonos tem nome: 9,14-dimetildocosano", longo.ok && longo.nome === "9,14-dimetildocosano" && longo.nPrincipal === 22, longo.nome || longo.motivo);
+  t("nome longo aceito na conferência", Q.conferirNome("9,14-dimetildocosano", longo).certo);
+  const r = ler("js/rodada.js");
+  t("propino: só a roleta 02 gira de novo", /comb\.n === 3 && comb\.lig === "in"/.test(r) && /Girar de novo a roleta 02/.test(r));
+  t("propeno com dois ramos: só a roleta 03 gira de novo", /comb\.lig === "en" && s\.v === 2/.test(r));
+}
 console.log(`\n${ok} passaram · ${falhas} falharam`);
 process.exit(falhas ? 1 : 0);

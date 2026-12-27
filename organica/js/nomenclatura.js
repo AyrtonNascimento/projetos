@@ -9,7 +9,8 @@
    ========================================================= */
 import { preparar, verificar, funcoes, aneis, aromaticos, FUNCOES, estereo, funcaoPrincipal } from "./estrutura.js";
 
-const RAIZ = ["", "met", "et", "prop", "but", "pent", "hex", "hept", "oct", "non", "dec", "undec", "dodec"];
+const RAIZ = ["", "met", "et", "prop", "but", "pent", "hex", "hept", "oct", "non", "dec", "undec", "dodec",
+  "tridec", "tetradec", "pentadec", "hexadec", "heptadec", "octadec", "nonadec", "icos", "henicos", "docos"]; // até 22 carbonos
 const MULT = ["", "", "di", "tri", "tetra", "penta", "hexa"], MULTC = ["", "", "bis", "tris", "tetraquis"];
 class Fora extends Error {}
 const fora = t => { throw new Fora(t); };
@@ -250,7 +251,7 @@ function montarNome(m, op = {}){
     if (c.tri.length) t += (c.tri.length > 1 && !c.din.length ? "a" : "") + loc(c.tri) + (MULT[c.tri.length] || "") + "in";
     return t;
   };
-  const raiz = c.anel ? "ciclo" + (c.n === 6 ? "ex" : RAIZ[c.n]) : RAIZ[c.n] || fora("A cadeia principal tem mais de 12 carbonos.");
+  const raiz = c.anel ? "ciclo" + (c.n === 6 ? "ex" : RAIZ[c.n]) : RAIZ[c.n] || fora("A cadeia principal tem mais de 22 carbonos.");
   const uneSuf = (base, l, s) => { // base sem o "o" final
     const b = vogal(s) ? base : base + "o";
     return l ? b + l + s : unir(b, s);

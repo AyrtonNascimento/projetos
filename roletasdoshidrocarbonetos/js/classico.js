@@ -6,8 +6,8 @@
    Com "mais tempo" ligado no botão ♿, o cronômetro ganha 50%.
    A partida fica guardada no aparelho: recarregar a página não perde nada.
    ========================================================= */
-import * as R from "./rodada.js?v=20261227g";
-import { sortear } from "./roleta.js?v=20261227g";
+import * as R from "./rodada.js?v=20261227h";
+import { sortear } from "./roleta.js?v=20261227h";
 
 const $ = (s, el = document) => el.querySelector(s);
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));

@@ -4,7 +4,7 @@
    desce (ou sobe) do carbono onde foi preso. Opcionalmente destaca a cadeia principal e numera os carbonos
    como a IUPAC numera (isso vem do motor do OrganiLab, não de uma regra própria).
    ========================================================= */
-import { montar, hidrogenios, sub, INFIXOS } from "./quimica.js?v=20261227g";
+import { montar, hidrogenios, sub, INFIXOS } from "./quimica.js?v=20261227h";
 
 const W = 62, V = 58;
 const grupo = (h, esquerda) => h === 0 ? "C" : esquerda ? `H${h > 1 ? sub(h) : ""}C` : `CH${h > 1 ? sub(h) : ""}`;

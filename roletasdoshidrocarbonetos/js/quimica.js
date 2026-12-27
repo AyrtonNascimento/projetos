@@ -8,7 +8,7 @@
 import { verificar, formula, contagem, preparar } from "../../organica/js/estrutura.js";
 import { nomear } from "../../organica/js/nomenclatura.js";
 
-export const PREFIXOS = ["", "met", "et", "prop", "but", "pent", "hex", "hept", "oct", "non", "dec"];
+export const PREFIXOS = ["", "met", "et", "prop", "but", "pent", "hex", "hept", "oct", "non", "dec", "undec", "dodec", "tridec", "tetradec", "pentadec", "hexadec", "heptadec", "octadec", "nonadec", "icos", "henicos", "docos"];
 export const INFIXOS = {
   an: { nome: "an", ligacao: "simples", ordem: 1, simbolo: "—", classe: "alcano", sufixo: "ano" },
   en: { nome: "en", ligacao: "dupla", ordem: 2, simbolo: "=", classe: "alceno", sufixo: "eno" },
@@ -88,7 +88,7 @@ export function nomeCerto(cad) {
    - sem o locante quando ele é desnecessário: propeno, propino, metilpropano, dimetilpropano. */
 export function variantes(nome, nPrincipal) {
   const v = new Set([nome]);
-  const t = nome.match(/^(.*?)(met|et|prop|but|pent|hex|hept|oct|non|dec|undec|dodec)-(\d+(?:,\d+)*)-(di|tri)?(eno|ino)$/);
+  const t = nome.match(/^(.*?)(met|et|prop|but|pent|hex|hept|oct|non|dec|undec|dodec|tridec|tetradec|pentadec|hexadec|heptadec|octadec|nonadec|icos|henicos|docos)-(\d+(?:,\d+)*)-(di|tri)?(eno|ino)$/);
   if (t) {
     const [, pre, raiz, loc, mult = "", suf] = t, base = raiz + (mult ? "a" + mult : "") + suf;
     v.add(`${pre}${pre ? "-" : ""}${loc}-${base}`.replace(/--/g, "-"));
@@ -165,13 +165,13 @@ export function semMontagem(comb) {
   // o motor recusou todas as montagens: usa o motivo da primeira tentativa
   const pos = comb.lig === "an" ? 0 : 1, base = { n: comb.n, lig: comb.lig, pos, ramos: [] };
   const ps = posicoesRamo(base), r = ps.length ? nomeCerto({ ...base, ramos: comb.tams.map(t => ({ pos: ps[0], tam: t })) }) : null;
-  if (r && /mais de 12|comprido/.test(r.motivo || "")) return { motivo: "Com ramos desse tamanho, a cadeia principal passaria de 12 carbonos, além do que o nome automático cobre com segurança.",
+  if (r && /mais de 22|comprido/.test(r.motivo || "")) return { motivo: "Com ramos desse tamanho, a cadeia principal passaria de 22 carbonos, além do que o nome automático cobre com segurança.",
     dica: "Gire de novo a roleta 01 para sortear um ramo menor." };
   return { motivo: "Com esse tamanho de ramo, nenhuma montagem tem um nome que o jogo saiba dar com segurança.",
     dica: "Gire de novo a roleta do tamanho do ramo." };
 }
 /* critérios do nome: separa a parte dos ramos (antes da raiz) para conferir as ramificações */
 export function parteRamos(nome) {
-  const m = String(nome).toLowerCase().match(/^(.*?)(met|et|prop|but|pent|hex|hept|oct|non|dec|undec|dodec)(-\d+(?:,\d+)*-)?(an|en|in|dien)?o$/);
+  const m = String(nome).toLowerCase().match(/^(.*?)(met|et|prop|but|pent|hex|hept|oct|non|dec|undec|dodec|tridec|tetradec|pentadec|hexadec|heptadec|octadec|nonadec|icos|henicos|docos)(-\d+(?:,\d+)*-)?(an|en|in|dien)?o$/);
   return m ? m[1].replace(/[\d,\-\s]/g, "") : null;
 }

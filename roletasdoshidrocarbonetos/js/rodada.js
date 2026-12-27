@@ -5,11 +5,11 @@
    construcao(): o jogador decide onde ficam a ligação e os ramos, completa as valências (1ª etapa),
               escreve a fórmula molecular e o nome. avaliar() confere tudo com o motor do OrganiLab.
    ========================================================= */
-import { ROLETAS, criarRoleta, sortear } from "./roleta.js?v=20261227g";
-import * as Q from "./quimica.js?v=20261227g";
-import { estruturaSVG, descrever } from "./desenho.js?v=20261227g";
-import { botao3D } from "./mol3d.js?v=20261227g";
-import { FALAS } from "./carbonito.js?v=20261227g";
+import { ROLETAS, criarRoleta, sortear } from "./roleta.js?v=20261227h";
+import * as Q from "./quimica.js?v=20261227h";
+import { estruturaSVG, descrever } from "./desenho.js?v=20261227h";
+import { botao3D } from "./mol3d.js?v=20261227h";
+import { FALAS } from "./carbonito.js?v=20261227h";
 
 const $ = (s, el = document) => el.querySelector(s);
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -49,7 +49,8 @@ export function sorteio(el, { etapa = 1, ctx, aoFim }) {
 
   async function prefixo() {
     limparRodas();
-    const r1 = roda(ROLETAS.prefixos, "🎯 Girar a roleta 01"); cb.dizer("Gire a <b>Roleta 01</b>: ela diz quantos carbonos a cadeia principal vai ter.", "neutro");
+    const r1 = roda(etapa === 2 ? ROLETAS.cadeia2 : ROLETAS.prefixos, "🎯 Girar a roleta 01");
+    cb.dizer(etapa === 2 ? "Gire a <b>Roleta 01</b>: ela diz quantos carbonos a cadeia principal vai ter. Na 2ª etapa ela vai de 3 a 8, porque com 1 ou 2 carbonos não há onde prender um ramo." : "Gire a <b>Roleta 01</b>: ela diz quantos carbonos a cadeia principal vai ter.", "neutro");
     const s = await fim(r1); comb.n = s.v; comb.giros.push(`Roleta 01: ${s.rotulo}`); r1.desabilitar(true);
     if (comb.acertos.prefixo === null) {
       cb.dizer(FALAS.prefixo(comb.n), "pensando");
@@ -84,7 +85,13 @@ export function sorteio(el, { etapa = 1, ctx, aoFim }) {
   }
   async function ramos() {
     const r3 = roda(ROLETAS.ramos, "🎯 Girar a roleta 03"); cb.dizer(FALAS.ramos, "neutro");
-    const s = await fim(r3); comb.giros.push(`Roleta 03: ${s.rotulo}`); r3.desabilitar(true);
+    let s = await fim(r3); comb.giros.push(`Roleta 03: ${s.rotulo}`);
+    // propeno: o carbono do meio tem um só hidrogênio, então cabe um ramo, não dois. Só a roleta 03 gira de novo.
+    while (comb.n === 3 && comb.lig === "en" && s.v === 2) {
+      await impasse({ motivo: "No propeno (H₂C=CH–CH₃), o carbono do meio já usa três ligações e tem um só hidrogênio: cabe <b>um</b> ramo, não dois.", dica: "Gire de novo só a roleta 03." }, [["r3", "🎯 Girar de novo a roleta 03"]]);
+      r3.rotulo("🎯 Girar de novo a roleta 03"); s = await fim(r3); comb.giros.push(`Roleta 03 de novo: ${s.rotulo}`);
+    }
+    r3.desabilitar(true);
     comb.tams = [];
     for (let k = 0; k < s.v; k++) {
       const r = roda(ROLETAS.prefixos, `🎯 Girar a roleta 01 (ramo ${k + 1})`);
@@ -106,6 +113,11 @@ export function sorteio(el, { etapa = 1, ctx, aoFim }) {
         const v = await impasse(imp, comb.lig !== "an" && comb.n < 2 ? [["r2", "🎯 Girar de novo a roleta 02"], ["r1", "🎯 Girar as duas de novo"]] : [["r1", "🎯 Girar de novo a roleta 01"]]);
         if (v === "r1") { comb.n = 0; comb.lig = ""; } else comb.lig = "";
         limparRodas(); continue;
+      }
+      // propino: o carbono do meio já faz a tripla e não tem hidrogênio. Só a roleta 02 gira de novo.
+      if (etapa === 2 && comb.n === 3 && comb.lig === "in") {
+        await impasse({ motivo: "No propino (HC≡C–CH₃), o carbono do meio já faz quatro ligações (três da tripla e uma simples): não sobra lugar para ramo.", dica: "Gire de novo só a roleta 02." }, [["r2", "🎯 Girar de novo a roleta 02"]]);
+        comb.lig = ""; limparRodas(); continue;
       }
       if (etapa === 2) {
         await ramos();
