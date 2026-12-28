@@ -12,7 +12,7 @@ exigirMetodo('POST');
 
 const PROJETOS_CONTATO = [
     'labquim' => 'LABQUIM – Laboratório Virtual', 'geomol' => 'GeoMol Quest', 'farm' => 'Farm Atômico',
-    'nucleo' => 'NÚCLEO LAB', 'auraorganica' => 'Aura Orgânica', 'dadospauling' => 'Dados Pauling', 'domino' => 'Dominó Inorgânico', 'hidrocarbonetos' => 'Roletas dos Hidrocarbonetos', 'nitrogenadas_roletas' => 'RoletasLab 3D', 'dados_oxigenadas' => 'OxigenoDados 3D',
+    'nucleo' => 'NÚCLEO LAB', 'auraorganica' => 'Aura Orgânica', 'dadospauling' => 'Dados Pauling', 'domino' => 'Dominó Inorgânico', 'hidrocarbonetos' => 'Roletas dos Hidrocarbonetos', 'nitrogenadas_roletas' => 'RoletasLab 3D', 'dados_oxigenadas' => 'OxigenoDados 3D', 'placas_oxigenadas' => 'PlacasLab 3D',
     'roleta' => 'Roleta Pauling', 'probabilidade' => 'Roleta da Probabilidade', 'organica' => 'OrganiLab 3D',
     'separalab' => 'SeparaLab 360°',
 ];

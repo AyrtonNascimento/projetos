@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PlacasLab 3D · GEPTEC</title>
+<meta name="description" content="Jogo de Placas das Funções Oxigenadas: conheça e imprima as placas de carbonos, prefixos, infixos, funções e terminações, e veja as estruturas em 3D, realidade aumentada e virtual.">
+<meta name="theme-color" content="#2b1030">
+<link rel="icon" href="geptec-circulo.png">
+<link rel="manifest" href="manifest.webmanifest?v=1">
+<link rel="apple-touch-icon" href="icone-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/placaslab.css?v=1">
+<script type="importmap">
+{ "imports": { "three": "../geometriamolecular/vendor/three/three.module.min.js",
+  "../organica/js/festa.js": "./js/festa.js", "../organica/js/molecula.js": "./js/molecula.js", "../organica/js/visor.js": "./js/visor.js" } }
+</script>
+</head>
+<body class="jogo">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<div class="topo-inst"><div id="gkBar"></div></div>
+
+<header class="topo">
+  <a class="marca" href="#/inicio" aria-label="PlacasLab 3D: início">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2.5 35.2 11.25v17.5L20 37.5 4.8 28.75v-17.5Z" fill="#8e3a7b" stroke="currentColor" stroke-width="2.6"/><g fill="none" stroke="#fff" stroke-width="1.5"><ellipse cx="20" cy="20" rx="11" ry="3.6"/><ellipse cx="20" cy="20" rx="11" ry="3.6" transform="rotate(60 20 20)"/><ellipse cx="20" cy="20" rx="11" ry="3.6" transform="rotate(-60 20 20)"/></g><circle cx="20" cy="20" r="2.6" fill="#fff"/></svg>
+    <span>PlacasLab <b>3D</b></span>
+  </a>
+  <a class="xp-chip" id="xpChip" href="#/moleculas" hidden></a>
+  <button type="button" class="menu-bt" id="menuBt" aria-expanded="false" aria-controls="abas">Menu</button>
+  <nav class="abas" id="abas" aria-label="Ambientes">
+    <a href="#/inicio" data-r="inicio">Início</a>
+    <a href="#/placas" data-r="placas">Placas</a>
+    <a href="#/moleculas" data-r="moleculas molecula">Moléculas</a>
+    <a href="#/comparar" data-r="comparar">Comparar</a>
+    <a href="#/ra" data-r="ra" aria-label="RA: Realidade Aumentada" title="Realidade Aumentada">RA</a>
+    <a href="#/rv" data-r="rv" aria-label="RV: Realidade Virtual" title="Realidade Virtual">RV</a>
+    <a href="#/cartoes" data-r="cartoes">Cartões</a>
+    <a href="#/sobre" data-r="sobre">Sobre</a>
+  </nav>
+</header>
+
+<p class="off-aviso" id="offAviso" role="status" hidden></p>
+<main id="conteudo" tabindex="-1"><p class="carregando">Carregando as placas e as moléculas…</p></main>
+
+<footer class="rodape">
+  <p><b>PlacasLab 3D</b> · Junte as placas e dê nome à molécula · GEPTEC – IFAL Campus Batalha. <a href="#/sobre">Fontes, pontos a confirmar e privacidade</a></p>
+</footer>
+<noscript><p class="carregando">Esta plataforma precisa de JavaScript ativado.</p></noscript>
+
+<script src="../acessibilidade.js?v=2"></script>
+<script src="../contador.js?v=2" defer></script>
+<script src="../compartilhar.js?v=1" defer></script>
+<script src="../auth.js?v=22"></script>
+<script src="../3d/botao.js?v=1" data-p="placas_oxigenadas" defer></script>
+<script src="geptec-kit.js?v=1"></script>
+<script>
+GEPTEC.init({
+  jogo: "PlacasLab 3D",
+  subtitulo: "Junte as placas e dê nome à molécula",
+  linhas: [[1, "Tecnologias Educacionais e Jogos"], [4, "Recursos Didáticos e Inovação Pedagógica"]],
+  cor: "#2b1030", corTexto: "#fff", corTitulo: "#8e3a7b", corSuave: "#f8ebf5",
+  fonte: "Archivo,'Segoe UI',system-ui,sans-serif", fonteTitulo: "Archivo,'Segoe UI',system-ui,sans-serif",
+  regras: {
+    titulo: "Como usar o PlacasLab 3D",
+    intro: "Uma plataforma para <b>conhecer, imprimir e usar</b> o Jogo de Placas das Funções Oxigenadas, com as estruturas em 3D. Use na ordem que quiser.",
+    lembrar: "placas_oxigenadas_regras_ok",
+    blocos: [
+      { t: "Placas", html: "<ul><li>São 45 placas: nove funções, dez de carbonos (1C a 10C), doze prefixos, cinco infixos e nove terminações. Toque em uma para ler o que ela diz e com qual ela combina.</li><li>Em Kit completo, Pôster, Estruturas, Grupos e Tabela você baixa ou imprime o jogo.</li></ul>" },
+      { t: "Moléculas", html: "<ul><li>São 30 fichas: as 18 estruturas do jogo e 12 exemplos do Aprender do OrganiLab 3D.</li><li>Na ficha de cada uma, gire o modelo 3D e toque em um átomo ou em uma ligação para ler a explicação.</li><li>Toda ficha traz um alerta de segurança.</li></ul>" },
+      { t: "Comparar", html: "<ul><li>Coloque de duas a quatro moléculas lado a lado, com a mesma escala.</li><li>Experimente etanol, etanal e ácido acético e veja quem ferve mais alto.</li></ul>" },
+      { t: "Realidade Aumentada e Virtual", html: "<ul><li>Cada molécula tem um cartão com marcador. Aponte a câmera e o modelo aparece sobre o papel.</li><li>Sem câmera ou sem óculos, o 3D na tela mostra o mesmo conteúdo.</li></ul>" },
+      { t: "A Hexa", html: "<ul><li>É a mediadora da plataforma: uma placa hexagonal com o símbolo do átomo. Ela comenta cada área.</li></ul>" },
+      { t: "O que ainda vem", html: "<ul><li>A partida na tela, com conferência do nome, é a próxima etapa. Depois vêm Aprender, Investigar, turmas e aula ao vivo.</li></ul>" },
+      { t: "Acessibilidade", html: "<ul><li>Botão ♿: tamanho da letra, contraste, leitura em voz alta, Libras e menos movimento.</li><li>Todo modelo 3D tem fórmula 2D e descrição em texto, e aceita o teclado.</li></ul>" }
+    ],
+    botao: "Começar"
+  },
+  itens: [
+    "Eu consigo reconhecer as nove funções das placas pela estrutura.",
+    "Eu consigo contar os carbonos da cadeia principal e escolher o prefixo.",
+    "Eu consigo escolher entre AN, EN e IN pela ligação entre os carbonos.",
+    "Eu consigo escolher a terminação certa para cada função.",
+    "Eu consigo diferenciar álcool, fenol e enol.",
+    "Eu consigo dar nome aos dois lados de um éster e de um éter.",
+    "Eu consigo explicar onde errei em um nome."
+  ],
+  perguntaAprendi: "O que você aprendeu sobre as funções oxigenadas?",
+  stats: () => window.QO_STATS ? window.QO_STATS() : []
+});
+</script>
+<script type="module" src="js/app.js?v=1"></script>
+</body>
+</html>

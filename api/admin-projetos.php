@@ -20,6 +20,7 @@ const PROJETOS = [
   'hidrocarbonetos' => ['Roletas dos Hidrocarbonetos', ['Roletas dos Hidrocarbonetos'], ['roletasdoshidrocarbonetos']],
   'nitrogenadas_roletas' => ['RoletasLab 3D', ['RoletasLab 3D', 'Roletas das Funções Nitrogenadas'], ['roletasnitrogenadas']],
   'dados_oxigenadas' => ['OxigenoDados 3D', ['OxigenoDados 3D', 'Dados das Funções Oxigenadas'], ['dadosoxigenados']],
+  'placas_oxigenadas' => ['PlacasLab 3D', ['PlacasLab 3D', 'Jogo de Placas: Funções Oxigenadas'], ['placasoxigenadas']],
   'probabilidade' => ['Roleta da Probabilidade', ['Roleta da Probabilidade'], ['roleta']],
   'auraorganica'  => ['Aura Orgânica', ['Aura Orgânica'], []],
   'farm'          => ['Farm Atômico', ['Farm Atômico'], []],
