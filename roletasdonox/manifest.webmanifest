@@ -1,0 +1,31 @@
+{
+  "name": "Roletas do NOX · GEPTEC",
+  "short_name": "Roletas NOX",
+  "description": "Gire a roleta, descubra o número de oxidação e guarde elétrons no baú. Funciona sem internet depois da primeira visita.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0a1a44",
+  "theme_color": "#0a1a44",
+  "icons": [
+    {
+      "src": "icone-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icone-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icone-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

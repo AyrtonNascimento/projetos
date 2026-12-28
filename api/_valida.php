@@ -8,7 +8,7 @@
  */
 if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === '_valida.php') { http_response_code(404); exit; }
 
-const VALIDA_VERSAO = 10;
+const VALIDA_VERSAO = 11;
 const V_ETAPAS = ['0', '1', '2', '3', '4a', '4b', '5'];
 const V_ETAPAS_EXTERNAS = ['2', '3', '4a', '4b'];          // só abrem com parecer do CEP
 const V_PUBLICOS = ['membro' => 'M', 'juiz' => 'J', 'professor' => 'P', 'estudante' => 'E', 'pesquisador' => 'R'];
@@ -38,6 +38,7 @@ const V_PRODUTOS = [
     ['nitrogenadas_roletas', 'RoletasLab 3D', 'roletasnitrogenadas', 'B', 'Jogo digital', '1,4', 'Funções nitrogenadas em 3D, RA e RV a partir das quatro roletas do Capítulo 13, com o mediador Nitrogeninho.', '🧪'],
     ['dados_oxigenadas', 'OxigenoDados 3D', 'dadosoxigenados', 'B', 'Jogo digital', '1,4', 'Funções oxigenadas em 3D, RA e RV a partir dos sete dados do Capítulo 11, com o mediador Ox.', '🎲'],
     ['placas_oxigenadas', 'PlacasLab 3D', 'placasoxigenadas', 'B', 'Jogo digital', '1,4', 'Funções oxigenadas em 3D, RA e RV a partir do Jogo de Placas, com a mediadora Hexa.', '🔶'],
+    ['roletas_nox', 'Roletas do NOX', 'roletasdonox', 'B', 'Jogo digital', '1,4', 'Número de oxidação com quatro roletas em 3D, cartas com resolução e o mago Reducery.', '⚡'],
     ['farm', 'Farm Atômico', 'FarmAtomico', 'B', 'Plataforma educacional', '1,4', 'O Caminho da Aura.', '⚛️'],
     ['nucleo', 'NÚCLEO LAB', 'NucleoLab', 'B', 'Simulador', '1,3,4', 'Laboratório Virtual de Física e Química Nuclear.', '☢️'],
     ['probabilidade', 'Roleta da Probabilidade', 'roleta', 'B', 'Jogo digital', '1,4', 'Probabilidade e genética com roleta.', '🎰'],
@@ -191,6 +192,20 @@ const V_FICHAS = [
         'acessibilidade' => 'Todo modelo 3D tem fórmula 2D e descrição em texto. Teclado e leitor de tela. Movimento reduzido. Tema escuro. Botão de acessibilidade do portal.',
         'link' => 'https://institutoidv.org/geptec/placasoxigenadas/',
         'expectativas' => ['reconhecer os grupos funcionais oxigenados', 'relacionar carbonos, ligação e função às partes do nome', 'dar nome a uma estrutura oxigenada'],
+    ],
+    'roletas_nox' => [
+        'descricao' => 'Jogo digital Roletas do NOX, versão 2.0, feito a partir dos documentos do jogo original. Traz quatro roletas em 3D, 84 cartas com resolução, partida individual, em dupla ou em grupos, dicas do mago Reducery, cinco unidades de estudo com 15 questões, calculadora e tabela do número de oxidação.',
+        'area' => 'Química',
+        'conteudos' => 'Átomos e íons; eletronegatividade; número de oxidação em substâncias simples, íons e compostos; oxidação e redução; agentes oxidante e redutor; noções de pilha, corrosão e eletrólise.',
+        'objetivos' => "Determinar o número de oxidação em substâncias simples, íons e compostos.\nExplicar o que o número de oxidação representa.\nReconhecer oxidação e redução pela mudança do NOX.\nReconhecer a oxirredução em pilhas, na corrosão e na eletrólise.",
+        'publico' => 'Ensino médio, técnico integrado e EJA; licenciatura em Química',
+        'nivel' => 'Ensino médio, técnico integrado e superior',
+        'tempo' => 'Uma aula de 50 min',
+        'jogadores' => 'Individual, dupla ou de 2 a 10 grupos',
+        'recursos' => 'Celular, tablet ou computador; funciona sem internet depois da primeira visita.',
+        'acessibilidade' => 'Teclado e leitor de tela. Fórmulas com descrição em texto. Movimento reduzido: o resultado aparece sem a roda girar. Sons desligados no início. Sem cronômetro. Botão de acessibilidade do portal.',
+        'link' => 'https://institutoidv.org/geptec/roletasdonox/',
+        'expectativas' => ['determinar o NOX de um elemento em uma substância', 'explicar o que o NOX representa', 'reconhecer oxidação e redução'],
     ],
     'farm' => [
         'descricao' => 'O Farm Atômico transforma o estudo dos modelos atômicos num caminho de perguntas com 3 vidas, 3 pulos e 1 ajuda dos universitários. Em volta dele: Desafio Diário, Revisão por eixo, Simulados, Arena ao vivo, Laboratório da Aura, Jornada 3D de Demócrito ao modelo quântico, Moléculas 3D, Fórum e painel do professor.',

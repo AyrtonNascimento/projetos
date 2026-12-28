@@ -1,0 +1,40 @@
+/* Roletas do NOX · rotas e progresso. Etapa 1: Início, Aprender, Jogar, Cartas, Calcular, Tabela e Sobre. */
+import { $, $$, esc } from "../../geometriamolecular/js/util.js";
+import { conferir, zerar, conquistas, DISTINTAS } from "./festa.js";
+import { vestir } from "./mascote.js";
+import * as OFF from "./offline.js";
+
+export const ID = "roletas_nox", NOME = "Roletas do NOX";
+const TITULOS = { inicio: "Início", aprender: "Aprender", jogar: "Jogar", cartas: "Cartas", calcular: "Calcular NOX", tabela: "Tabela do NOX", sobre: "Sobre e fontes" };
+let aqui = "", atual = null, despir = () => {}, pedido = 0, jaAbriu = false;
+
+/* progresso do estudante, salvo na conta: perguntas diferentes já acertadas, partidas, roletas terminadas e o maior baú */
+const P = { cartas: [], partidas: { j: 0, c: 0, e: 0 }, niveis: [], melhor: 0, unidades: {} };
+const lista = x => Array.isArray(x) ? x : [], inteiro = x => Math.max(0, Math.floor(+x) || 0);
+const ctx = { mago: null, progresso: { dados: P, salvar(){ conferir(P); if (window.GEPTEC_AUTH) GEPTEC_AUTH.salvarProgresso(ID); } } };
+
+async function rota(){
+  const [nome, ...params] = location.hash.replace(/^#\/?/, "").split("/").map(s => { try { return decodeURIComponent(s) || undefined; } catch (e) { return undefined; } });
+  const r = aqui = TITULOS[nome] ? nome : "inicio", n = ++pedido, el = $("#conteudo");
+  if (atual && atual.desmontar) atual.desmontar();
+  atual = null; despir(); despir = () => {};
+  $("#abas").classList.remove("aberto"); $("#menuBt").setAttribute("aria-expanded", "false");
+  $$("#abas a").forEach(a => a.dataset.r === r ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  document.title = `${TITULOS[r]} · ${NOME}`;
+  try {
+    const mod = await import(`./${r}.js`); if (n !== pedido) return;
+    el.innerHTML = ""; scrollTo(0, 0);
+    atual = mod.montar(el, ctx, params) || null; despir = vestir(el, r, ctx);
+    if (jaAbriu) el.focus({ preventScroll: true }); jaAbriu = true;
+  } catch (e) { console.error(e); if (n === pedido) el.innerHTML = `<p class="vazio">Não foi possível abrir esta página: ${esc(e.message)} <br><a href="#/inicio">Voltar ao início</a></p>`; }
+}
+
+$("#menuBt").onclick = () => { const a = $("#abas").classList.toggle("aberto"); $("#menuBt").setAttribute("aria-expanded", String(a)); };
+window.NOX_STATS = () => [["Perguntas diferentes acertadas", `${P.cartas.length} de ${DISTINTAS.length}`], ["Partidas terminadas", String(P.partidas.j)], ["Respostas certas", String(P.partidas.c)], ["Respostas erradas", String(P.partidas.e)], ["Maior baú de elétrons", String(P.melhor)], ["Conquistas", `${conquistas(P).filter(m => m.ok).length} de ${conquistas(P).length}`]];
+zerar(P); OFF.iniciar($("#offAviso"));
+if (window.GEPTEC_AUTH) GEPTEC_AUTH.progresso(ID, { obter: () => P, aplicar: d => {
+  d = d && typeof d === "object" ? d : {}; const q = d.partidas && typeof d.partidas === "object" ? d.partidas : {};
+  P.cartas = lista(d.cartas).filter(k => DISTINTAS.includes(k)); P.partidas = { j: inteiro(q.j), c: inteiro(q.c), e: inteiro(q.e) }; P.niveis = lista(d.niveis).filter(x => [1, 2, 3, 4].includes(x)); P.melhor = inteiro(d.melhor); P.unidades = {}; [1, 2, 3, 4, 5].forEach(k => { const v = Math.min(3, inteiro((d.unidades || {})[k])); if (v) P.unidades[k] = v; }); zerar(P);
+  if (aqui === "inicio") rota(); // a conta chegou depois da página: desenha de novo com o progresso certo
+} });
+window.addEventListener("hashchange", rota); rota();

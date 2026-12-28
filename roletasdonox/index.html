@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Roletas do NOX · GEPTEC</title>
+<meta name="description" content="Jogo digital para aprender número de oxidação: gire a roleta, descubra o NOX, guarde elétrons no baú e estude com o mago Reducery.">
+<meta name="theme-color" content="#0a1a44">
+<link rel="icon" href="geptec-circulo.png">
+<link rel="manifest" href="manifest.webmanifest?v=1">
+<link rel="apple-touch-icon" href="icone-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=Titillium+Web:wght@600;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/roletasdonox.css?v=1">
+<script type="importmap">
+{ "imports": { "three": "../geometriamolecular/vendor/three/three.module.min.js" } }
+</script>
+</head>
+<body class="jogo">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<div class="topo-inst"><div id="gkBar"></div></div>
+
+<header class="topo">
+  <a class="marca" href="#/inicio" aria-label="Roletas do NOX: início">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#ffd21c"/><path d="M20 20V4a16 16 0 0 1 13.9 8Z" fill="#aede00"/><path d="M20 20 33.9 12a16 16 0 0 1 0 16Z" fill="#0062b8"/><path d="M20 20 33.9 28A16 16 0 0 1 20 36Z" fill="#ff8cff"/><path d="M20 20V36A16 16 0 0 1 6.1 28Z" fill="#5f00a5"/><path d="M20 20 6.1 28a16 16 0 0 1 0-16Z" fill="#ff6a00"/><path d="M20 20 6.1 12A16 16 0 0 1 20 4Z" fill="#e8130c"/><circle cx="20" cy="20" r="7.5" fill="#fff" stroke="#0a1a44" stroke-width="1.6"/><text x="20" y="23.8" text-anchor="middle" font-size="10" font-weight="900" fill="#0a1a44" font-family="Arial,sans-serif">e⁻</text></svg>
+    <span>Roletas do <b>NOX</b></span>
+  </a>
+  <a class="xp-chip" id="xpChip" href="#/inicio" hidden></a>
+  <button type="button" class="menu-bt" id="menuBt" aria-expanded="false" aria-controls="abas">Menu</button>
+  <nav class="abas" id="abas" aria-label="Ambientes">
+    <a href="#/inicio" data-r="inicio">Início</a>
+    <a href="#/aprender" data-r="aprender">Aprender</a>
+    <a href="#/jogar" data-r="jogar">Jogar</a>
+    <a href="#/cartas" data-r="cartas">Cartas</a>
+    <a href="#/calcular" data-r="calcular">Calcular</a>
+    <a href="#/tabela" data-r="tabela">Tabela</a>
+    <a href="#/sobre" data-r="sobre">Sobre</a>
+  </nav>
+</header>
+
+<p class="off-aviso" id="offAviso" role="status" hidden></p>
+<main id="conteudo" tabindex="-1"><p class="carregando">Preparando a roleta…</p></main>
+
+<footer class="rodape">
+  <p><b>Roletas do NOX</b> · Gire, descubra, aprenda e transforme! · GEPTEC – IFAL Campus Batalha. <a href="#/sobre">Fontes, pontos a confirmar e privacidade</a></p>
+</footer>
+<noscript><p class="carregando">Este jogo precisa de JavaScript ativado.</p></noscript>
+
+<script src="../acessibilidade.js?v=2"></script>
+<script src="../contador.js?v=2" defer></script>
+<script src="../compartilhar.js?v=1" defer></script>
+<script src="../auth.js?v=23"></script>
+<script src="../3d/botao.js?v=1" data-p="roletas_nox" defer></script>
+<script src="geptec-kit.js?v=1"></script>
+<script>
+GEPTEC.init({
+  jogo: "Roletas do NOX",
+  subtitulo: "Gire, descubra, aprenda e transforme!",
+  linhas: [[1, "Tecnologias Educacionais e Jogos"], [4, "Recursos Didáticos e Inovação Pedagógica"]],
+  cor: "#0a1a44", corTexto: "#fff", corTitulo: "#1257c9", corSuave: "#e8f1ff",
+  fonte: "Archivo,'Segoe UI',system-ui,sans-serif", fonteTitulo: "Archivo,'Segoe UI',system-ui,sans-serif",
+  regras: {
+    titulo: "Como usar o Roletas do NOX",
+    intro: "Um jogo para <b>descobrir o número de oxidação</b> das substâncias. Use as áreas na ordem que quiser.",
+    lembrar: "roletas_nox_regras_ok",
+    blocos: [
+      { t: "Jogar", html: "<ul><li>Escolha a roleta e diga se vão jogar individual, em dupla ou em grupos.</li><li>Gire. Se cair em uma pergunta, escolha o sinal e o número do NOX e toque em Concluir.</li><li>Cada acerto guarda 10 elétrons no baú; 20 na pergunta 2x; 30 na 3x. Errar tira 5.</li><li>Em Passa a vez e BOOM, a vez acaba. Em Gire novamente, há mais um giro.</li></ul>" },
+      { t: "Aprender", html: "<ul><li>Cinco unidades curtas: átomos e íons, o que é o NOX, como determinar, oxidação e redução, e eletroquímica.</li></ul>" },
+      { t: "Cartas, Calcular e Tabela", html: "<ul><li>As 84 cartas do jogo, com a resolução.</li><li>Uma calculadora que mostra a conta passo a passo.</li><li>As regras e a tabela periódica com os NOX mais comuns.</li></ul>" },
+      { t: "Reducery", html: "<ul><li>É o mago da química. Na partida, ele dá até três dicas por pergunta, sem tirar elétrons.</li></ul>" },
+      { t: "Acessibilidade", html: "<ul><li>Botão ♿: tamanho da letra, contraste, leitura em voz alta, Libras e menos movimento. Com menos movimento, a roda não gira: o resultado aparece direto.</li><li>Tudo funciona pelo teclado. Os sons começam desligados.</li></ul>" }
+    ],
+    botao: "Começar"
+  },
+  itens: [
+    "Eu consigo explicar o que é o número de oxidação.",
+    "Eu consigo dizer o NOX de uma substância simples e de um íon.",
+    "Eu consigo usar as regras do hidrogênio, do oxigênio e dos metais.",
+    "Eu consigo montar a conta para achar o NOX que falta.",
+    "Eu consigo diferenciar oxidação e redução.",
+    "Eu consigo explicar onde errei em uma conta."
+  ],
+  perguntaAprendi: "O que você aprendeu sobre o NOX?",
+  stats: () => window.NOX_STATS ? window.NOX_STATS() : []
+});
+</script>
+<script type="module" src="js/app.js?v=1"></script>
+</body>
+</html>
