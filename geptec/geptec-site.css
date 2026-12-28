@@ -173,6 +173,7 @@ footer.rod a{color:#fff}
 .jogo{position:relative;background:var(--surface-1);border-radius:var(--radius);padding:18px 20px 18px 24px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px;overflow:hidden}
 .jogo::before{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;background:var(--c)}
 .jogo .ic{font-size:1.6rem;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:var(--surface-0)}
+.jogo .ic.app{width:56px;height:56px;background:none;border-radius:14px;overflow:hidden;box-shadow:0 2px 6px rgba(15,23,42,.18)}.jogo .ic.app img{display:block;width:56px;height:56px}
 .jogo h3{margin:0;font-size:1.15rem;color:var(--navy)}
 .jogo p{margin:0;font-size:.92rem;color:#38424e}
 .jogo .btn{margin-top:auto;align-self:flex-start}
