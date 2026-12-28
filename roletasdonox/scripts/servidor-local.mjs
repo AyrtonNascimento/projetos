@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 import { exec } from "node:child_process";
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../.."), PORTA = +process.env.PORTA || 8123;
-const TIPO = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".mjs": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".json": "application/json; charset=utf-8", ".png": "image/png", ".jpg": "image/jpeg", ".svg": "image/svg+xml", ".webp": "image/webp", ".glb": "model/gltf-binary", ".woff2": "font/woff2", ".webmanifest": "application/manifest+json" };
+const TIPO = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".mjs": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".json": "application/json; charset=utf-8", ".png": "image/png", ".jpg": "image/jpeg", ".svg": "image/svg+xml", ".webp": "image/webp", ".glb": "model/gltf-binary", ".woff2": "font/woff2", ".mp3": "audio/mpeg", ".webmanifest": "application/manifest+json" };
 const USUARIO = { id: 0, nome: "Visitante de Teste", email: "teste@local", admin: false, pcd: [], ajustes: [] }, progresso = {};
 const json = (r, o, c = 200) => { r.writeHead(c, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" }); r.end(JSON.stringify(o)); };
 

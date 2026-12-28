@@ -1,6 +1,7 @@
 /* Roletas do NOX · início: Reducery ao lado da roda em 3D, as quatro roletas, as áreas, um exemplo resolvido e as conquistas */
 import { $ } from "../../geometriamolecular/js/util.js";
-import { ROLETAS, roletaSVG } from "./nox/roletas.js";
+import { ROLETAS, NIVEIS, TEMATICAS, roletaSVG } from "./nox/roletas.js";
+import { capturarCena } from "./cap.js";
 import { suporta3D, conquistas, CARTAS, DISTINTAS } from "./festa.js";
 import { DESENHO } from "./mascote.js";
 import { resolver, formulaHTML } from "./nox/quimica.js";
@@ -15,21 +16,22 @@ const AREAS = [
   ["tabela", "Tabela do NOX", "As regras e a tabela periódica com os NOX mais comuns de cada elemento.", "#cda6f5", "M3 5h18v14H3ZM3 10h18M3 15h18M9 5v14M15 5v14"]
 ];
 export function montar(el, ctx){
-  const P = ctx.progresso.dados, tem3D = suporta3D(), M = conquistas(P), S = resolver("H2SO4"); let cena = null, vivo = true;
+  const P = ctx.progresso.dados, tem3D = suporta3D(), M = conquistas(P), S = resolver("H2SO4"); let cena = null, cap = null, vivo = true;
   el.innerHTML = `<div class="jor">
   <section class="jor-h"><div><h1>Gire, descubra, aprenda e transforme!</h1>
       <p class="jor-s">Caiu em uma pergunta? Descubra o número de oxidação e guarde elétrons no baú. Cuidado com o BOOM! O mago Reducery ajuda com dicas e mostra a conta inteira.</p>
       <p class="linha"><a class="btn pri gr" href="#/jogar">Jogar</a><a class="btn gr" href="#/aprender">Aprender o NOX</a></p>
       <p class="linha" data-instalar hidden></p></div>
     <div class="palco3" id="inP">${tem3D ? "" : `<div class="sem-c">${roletaSVG(ROLETAS[3])}${DESENHO}</div>`}</div></section>
-  <section class="mundo" aria-labelledby="inR"><header><h2 id="inR">Escolha a sua roleta</h2><p>Três níveis e a roleta completa. Toque em uma para jogar.</p></header>
-    <ul class="rodas">${Object.values(ROLETAS).map(R => `<li><a href="#/jogar/${R.id}">${roletaSVG(R)}<b>${R.nome}</b><small>${R.sub}, ${R.setores.length} divisões. ${R.quem}</small>${P.niveis.includes(R.id) ? "<em>✓ Terminada</em>" : ""}</a></li>`).join("")}</ul></section>
+  <section class="mundo" aria-labelledby="inR"><header><h2 id="inR">Escolha a sua roleta</h2><p>As quatro do jogo original, dois níveis avançados e seis temas do dia a dia. Toque em uma para jogar.</p></header>
+    <ul class="rodas">${Object.values(ROLETAS).map(R => `<li><a href="#/jogar/${R.id}">${roletaSVG(R)}<b>${R.nome}</b><small>${R.sub}, ${R.setores.length} divisões. ${R.quem}</small>${P.niveis.includes(R.id) ? "<em>✓ Terminada</em>" : ""}</a></li>`).join("")}</ul>
+    <ul class="temas">${[...NIVEIS, ...TEMATICAS].map(R => `<li style="--c:${R.cor}"><a href="#/jogar/${R.id}"><b>${R.nome}</b><small>${R.sub}. ${R.quem}</small>${P.niveis.includes(R.id) ? "<em>✓ Terminada</em>" : ""}</a></li>`).join("")}</ul></section>
   <section class="jor-p" aria-labelledby="inA"><h2 id="inA">Por onde entrar</h2><ul class="portais">${AREAS.map(([r, t, d, c, p]) => `<li style="--c:${c}"><a href="#/${r}"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="${p}"/></svg></i><span><b>${t}</b><small>${d}</small></span></a></li>`).join("")}</ul></section>
   <section class="mundo" aria-labelledby="inE"><header><h2 id="inE">Como se descobre um NOX</h2><p>O enxofre do ácido sulfúrico, passo a passo.</p></header>
     <div class="painel ex1"><p class="fg">${formulaHTML(S.partes, 0, 1)}</p><div><ol class="passos">${S.passos.map(p => `<li>${p}</li>`).join("")}</ol><p class="linha"><a class="btn" href="#/calcular">Testar outra fórmula</a></p></div></div></section>
   <section class="mundo" aria-labelledby="inC" id="conquistas"><header><h2 id="inC">Suas conquistas</h2><p>Você já acertou ${P.cartas.length} das ${DISTINTAS.length} perguntas diferentes${P.melhor ? `, e o seu maior baú teve ${P.melhor} elétrons` : ""}. Não há prêmio por velocidade.</p></header>
     <ul class="medalhas">${M.map(m => `<li class="${m.ok ? "ok" : ""}"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19"/>${m.ok ? '<path class="v" d="m13 23 6 6 12-14"/>' : `<text x="22" y="27" text-anchor="middle">e⁻</text>`}</svg><div><b>${m.t}</b><small>${m.d}. ${m.ok ? "Conquistada!" : `${m.v} de ${m.n}`}</small></div></li>`).join("")}</ul></section></div>`;
-  if (tem3D) import("./cena3d.js").then(({ Cena }) => { if (!vivo) return; cena = new Cena($("#inP"), { quem: "tudo", R: ROLETAS[3], rotulo: "Cena 3D: o mago Reducery, de túnica azul e chapéu roxo, ao lado da Roleta 3, com oito divisões coloridas, que gira devagar." }); cena.reagir("acena"); }).catch(e => { console.error(e); if (vivo) $("#inP").innerHTML = `<div class="sem-c">${roletaSVG(ROLETAS[3])}${DESENHO}</div>`; });
+  if (tem3D) import("./cena3d.js").then(({ Cena }) => { if (!vivo) return; cena = new Cena($("#inP"), { quem: "tudo", R: ROLETAS[3], rotulo: "Cena 3D: o mago Reducery, de túnica azul e chapéu roxo, ao lado da Roleta 3, com oito divisões coloridas, que gira devagar." }); cena.reagir("acena"); cap = capturarCena($("#inP"), cena, () => "roletas-do-nox"); }).catch(e => { console.error(e); if (vivo) $("#inP").innerHTML = `<div class="sem-c">${roletaSVG(ROLETAS[3])}${DESENHO}</div>`; });
   preencher(el.querySelector("[data-instalar]"));
-  return { desmontar(){ vivo = false; if (cena) cena.destruir(); } };
+  return { desmontar(){ vivo = false; if (cap) cap.remover(); if (cena) cena.destruir(); } };
 }

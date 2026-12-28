@@ -4,9 +4,9 @@
    Módulo novo em js/ entra em MODULOS (confira com: node ../ferramentas/conferir-offline.mjs roletasdonox). */
 const V = new URL(self.location.href).searchParams.get("v") || "0";
 const CACHE = "roletasdonox-" + V, EXTERNO = "roletasdonox-externo";
-const MODULOS = ["app","aprender","calcular","cartas","cena3d","conteudo","festa","inicio","jogar","mascote","nox/cartas","nox/partida","nox/quimica","nox/roletas","offline","sobre","tabela"];
+const MODULOS = ["app","aprender","calcular","cap","cartas","cena3d","conteudo","festa","inicio","jogar","mascote","nox/cartas","nox/extras","nox/partida","nox/quimica","nox/roletas","offline","sobre","tabela"];
 const ARQUIVOS = [
-  "./", "index.html", "manifest.webmanifest?v=1", "css/roletasdonox.css?v=1", ...MODULOS.map(m => `js/${m}.js`), "js/app.js?v=1", "geptec-kit.js?v=1",
+  "./", "index.html", "manifest.webmanifest?v=1", "css/roletasdonox.css?v=2", ...MODULOS.map(m => `js/${m}.js`), "js/app.js?v=2", "geptec-kit.js?v=1",
   "geptec-circulo.png", "geptec-horizontal.png", "ifal-horizontal.png", "ifal-vertical.png", "icone-192.png", "icone-512.png",
   "../geometriamolecular/vendor/three/three.module.min.js", "../geometriamolecular/js/util.js",
   // do portal GEPTEC (login, acessibilidade, compartilhar, contador, foto e gravação, cenas 3D)
@@ -46,6 +46,7 @@ self.addEventListener("fetch", e => {
   if (req.method !== "GET") return;                                   // envios (progresso, salas) vão sempre à rede
   const url = new URL(req.url), mesmo = url.origin === self.location.origin;
   if (mesmo && (url.pathname.includes("/api/") || url.pathname.endsWith(".php"))) return;   // servidor: nunca do cache
+  if (url.pathname.endsWith(".mp3")) return;                           // músicas: grandes demais para guardar
   if (req.mode === "navigate") {
     const chave = new URL(url.pathname.endsWith("/") ? url.pathname + "index.html" : url.pathname, url.origin).href;
     if (/\/roletasdonox\/(index\.html)?$/.test(url.pathname)) return e.respondWith(redePrimeiro(e, req, CACHE, chave));

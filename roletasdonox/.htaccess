@@ -9,7 +9,7 @@ Options -Indexes
     Header unset Expires
   </FilesMatch>
   # bibliotecas de terceiros e imagens mudam pouco: cache longo
-  <FilesMatch "\.(png|jpe?g|svg|webp|woff2?|ttf|pdf)$">
+  <FilesMatch "\.(png|jpe?g|svg|webp|woff2?|ttf|pdf|mp3)$">
     Header set Cache-Control "public, max-age=2592000"
   </FilesMatch>
   Header always set X-Content-Type-Options "nosniff"

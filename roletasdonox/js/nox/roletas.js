@@ -10,7 +10,13 @@ export const ROLETAS = {
 };
 /* a lista do documento "Ajustes" descreve a Roleta 3 com dois 3x e um BOOM; a figura traz um 3x e dois BOOM */
 export const ROLETA3_LISTA = { ...ROLETAS[3], setores: [s("verde"), s("vermelho"), s("azul"), s("roxo"), s("passa"), s("roxo"), s("gire"), s("boom")] };
-export const roletaDe = (n, variante) => n === 3 && variante === "lista" ? ROLETA3_LISTA : ROLETAS[n];
+
+/* criadas para a versão 2.0: os níveis 4 e 5 e as temáticas. A cor diz quanto a pergunta vale; o baralho é "id:valor" (extras.js) */
+const nova = (id, nome, sub, quem, cor) => ({ id, nome, sub, quem, cor, setores: [["verde", 1], ["gire"], ["azul", 2], ["passa"], ["vermelho", 1], ["roxo", 3], ["boom"], ["azul", 2]].map(([t, v]) => v ? { ...s(t), baralho: `${id}:${v}` } : s(t)) });
+export const NIVEIS = [nova("redox", "Guardião da Oxirredução", "Nível 4", "Quem se oxida, quem se reduz, agentes e elétrons.", "#ff9d4d"), nova("pilha", "Cientista Eletroquímico", "Nível 5", "Pilhas, ddp, corrosão e eletrólise.", "#5cc8ff")];
+export const TEMATICAS = [nova("agua", "Água e ar", "Roleta temática", "Do ozônio à água do mar.", "#7ad7f0"), nova("metais", "Metais e ferrugem", "Roleta temática", "Minérios, latas e pregos.", "#c9d3df"), nova("saude", "Saúde e corpo", "Roleta temática", "Íons do corpo e remédios.", "#ffb3c7"), nova("casa", "Cozinha e limpeza", "Roleta temática", "Sal, fermento e água sanitária.", "#ffe100"), nova("solo", "Solo e agricultura", "Roleta temática", "Calcário e fertilizantes.", "#aede00"), nova("energia", "Pilhas e energia", "Roleta temática", "Baterias e combustíveis.", "#cda6f5")];
+export const TODAS_ROLETAS = { ...ROLETAS, ...Object.fromEntries([...NIVEIS, ...TEMATICAS].map(R => [R.id, R])) };
+export const roletaDe = (n, variante) => n === 3 && variante === "lista" ? ROLETA3_LISTA : TODAS_ROLETAS[n];
 
 /* inteiro sem viés entre 0 e n − 1 */
 export function sortear(n){ const v = new Uint32Array(1), lim = Math.floor(4294967296 / n) * n; do globalThis.crypto.getRandomValues(v); while (v[0] >= lim); return v[0] % n; }

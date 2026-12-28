@@ -20,7 +20,7 @@ const partir = f => [...f.matchAll(/([A-Z][a-z]?)(\d*)/g)].map(m => [m[1], +m[2]
 const criar = (cor, [f, alvo, carga, impressa, fImpressa], i) => {
   const partes = partir(f), el = partes[alvo][0], C = calcular(partes, carga, [], f), certa = C.nox.get(el);
   // a mesma espécie com o mesmo elemento perguntado conta uma vez só no progresso
-  return { id: `${cor}-${i + 1}`, cor, n: i + 1, chave: `${f}|${carga}|${el}`, partes, alvo, carga, el, certa, impressa, fImpressa, corrigida: certa !== impressa ? "resposta" : fImpressa ? "formula" : "", mult: BARALHOS[cor].mult, conta: C };
+  return { id: `${cor}-${i + 1}`, cor, n: i + 1, chave: `${f}|${carga}|${el}`, partes, alvo, carga, el, certa, impressa, fImpressa, corrigida: certa !== impressa ? "resposta" : fImpressa ? "formula" : "", mult: BARALHOS[cor].mult, conta: partes.length > 1 && C.incognita !== el ? { ...C, passos: [...C.passos, `A pergunta é sobre o ${nomeDe(el)}: o NOX dele é ${sinal(certa)}.`] } : C };
 };
 export const CARTAS = Object.entries(BARALHOS).flatMap(([cor, b]) => b.L.map((x, i) => criar(cor, x, i)));
 export const porId = new Map(CARTAS.map(c => [c.id, c]));

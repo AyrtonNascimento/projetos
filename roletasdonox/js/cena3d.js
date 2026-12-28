@@ -47,7 +47,7 @@ export class Cena {
   /* quem: "mago", "roda" ou "tudo" (página inicial: mago ao lado da roda, que gira devagar) */
   constructor(el, { quem = "mago", R = null, rotulo = "" } = {}){
     Object.assign(this, { el, quem, t: 0, acao: null, vivo: true, visivel: true, ang: 0, giro: null, bate: 0 });
-    const r = this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); r.setPixelRatio(Math.min(2, devicePixelRatio)); r.outputColorSpace = THREE.SRGBColorSpace; el.appendChild(r.domElement); r.domElement.setAttribute("role", "img"); r.domElement.setAttribute("aria-label", rotulo);
+    const r = this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }); r.setPixelRatio(Math.min(2, devicePixelRatio)); r.outputColorSpace = THREE.SRGBColorSpace; el.appendChild(r.domElement); r.domElement.setAttribute("role", "img"); r.domElement.setAttribute("aria-label", rotulo);
     this.cena = new THREE.Scene(); this.camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
     const a = new THREE.HemisphereLight(0xffffff, 0x24408a, 2.1), k = new THREE.DirectionalLight(0xffffff, 2.1), b = new THREE.DirectionalLight(0x5cc8ff, 1.8); k.position.set(3, 5, 9); b.position.set(-6, 3, -4); this.cena.add(a, k, b);
     if (quem !== "roda") { this.mago = criarReducery(); this.cena.add(this.mago.g); if (quem === "tudo") { this.mago.g.position.set(-2.55, -0.9, 0.9); this.mago.g.rotation.y = 0.3; } }

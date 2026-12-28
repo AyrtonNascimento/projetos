@@ -4,6 +4,8 @@ import { CARTAS, DISTINTAS, dicas, correcao } from "../js/nox/cartas.js";
 import { resolver, sinal } from "../js/nox/quimica.js";
 import { ROLETAS, ROLETA3_LISTA, sortear } from "../js/nox/roletas.js";
 import * as P from "../js/nox/partida.js";
+import { EXTRAS, TODAS, REACOES, analisar, reacaoTxt, PARES, E0, monte, dicasDe, perguntaDe, textoDe } from "../js/nox/extras.js";
+import { NIVEIS, TEMATICAS } from "../js/nox/roletas.js";
 
 assert.equal(CARTAS.length, 84); assert.equal(DISTINTAS.length, 51);
 assert.deepEqual(CARTAS.filter(c => c.corrigida === "resposta").map(c => c.id).sort(), ["azul-9", "roxo-10", "roxo-14", "roxo-15", "roxo-16", "roxo-2", "roxo-9"]);
@@ -30,5 +32,14 @@ P.girar(J, 3); assert.equal(P.responder(J, J.carta.certa).delta, 20); P.proxima(
 J = P.nova({ ...cfg, tentativas: 3, pontos: "narrativa", quem: 1, fim: "meta", total: 90 }); P.girar(J, 5); assert.equal(P.responder(J, 9).acabou, false); assert.equal(P.responder(J, 9).restam, 1); assert.equal(P.responder(J, J.carta.certa).delta, 90); P.proxima(J); assert.ok(J.fim);
 // monte sem repetição
 J = P.nova({ ...cfg, quem: 1, total: 99 }); const vistas = new Set(); for (let i = 0; i < 12; i++) { P.girar(J, 3); vistas.add(J.carta.id); P.responder(J, 0); P.proxima(J); } assert.equal(vistas.size, 12);
+
+// perguntas novas: ids únicos, resposta entre as alternativas, três dicas, montes cheios e reações balanceadas (analisar lança erro se não fechar)
+assert.equal(TODAS.size, 84 + EXTRAS.length); for (const c of EXTRAS) { assert.equal(dicasDe(c).length, 3); assert.ok(perguntaDe(c) && textoDe(c) && c.conta.passos.length, c.id); if (c.A) { assert.ok(c.certa >= 0 && c.certa < c.A.length, c.id); assert.equal(new Set(c.A).size, c.A.length, c.id); } else { assert.ok(Number.isInteger(c.certa) && Math.abs(c.certa) <= 7, c.id); assert.equal(c.partes.reduce((s, [e, n]) => s + n * c.conta.nox.get(e), 0), c.carga, c.id); } }
+for (const R of [...NIVEIS, ...TEMATICAS]) for (const v of [1, 2, 3]) assert.ok(monte(`${R.id}:${v}`).length >= 3, R.id + v);
+const RX = REACOES.map(analisar), rx = ["Zn Cu 2", "Mg O 4", "Fe Cu 2", "Cu Ag 2", "Zn H 2", "C Fe 6", "C O 8", "Na Cl 2", "H O 4", "Al O 12", "I Cl 2", "Al Fe 6", "H N 6", "O H 4", "", "", ""]; RX.forEach((x, i) => assert.equal(x.oxida ? `${x.oxida.e} ${x.reduz.e} ${x.oxida.n}` : "", rx[i], reacaoTxt(REACOES[i])));
+for (const [a, b] of PARES) assert.ok(E0[a][0] < E0[b][0], "ânodo primeiro: " + a + b); assert.equal(EXTRAS.find(c => c.monte === "pilha:3" && /cobre e zinco/.test(c.texto)).A.join(), "−1,10 V,+0,42 V,+1,10 V");
+const vN = { "HClO": 1, "SO2": 4, "NO2": 4, "SO4": 6, "KIO3": 5, "PbO2": 4, "PbSO4": 2, "MnO2": 4, "CH4": -4, "N2O": 1, "TiO2": 4, "NaHCO3": 4, "PO4": 5, "NH3": -3 }; for (const [f, v] of Object.entries(vN)) assert.ok(EXTRAS.some(c => !c.A && c.certa === v && c.partes.map(([e, n]) => e + (n > 1 ? n : "")).join("") === f), f);
+J = P.nova({ ...cfg, nivel: "redox", quem: 1, tentativas: 3 }); P.girar(J, 0); { const c = J.carta, erra = (c.certa + 1) % c.A.length; assert.equal(P.responder(J, erra).acabou, c.A.length === 2); }
+console.log(EXTRAS.length, "perguntas novas:", ...[...NIVEIS, ...TEMATICAS].map(R => `${R.id} ${[1, 2, 3].map(v => monte(`${R.id}:${v}`).length).join("+")}`));
 console.log("Tudo certo: 84 cartas (51 perguntas diferentes), 7 respostas e 8 fórmulas corrigidas,", Object.keys(V).length + I.length, "fórmulas de referência, 5 roletas e as regras.");
 for (const c of CARTAS.filter(c => c.corrigida && c.cor !== "vermelho")) console.log(c.id, correcao(c).replace(/<[^>]+>/g, ""), "→", sinal(c.certa));
