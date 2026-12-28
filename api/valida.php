@@ -15,7 +15,7 @@ require __DIR__ . '/_valida.php';
 $a = (string)($_GET['a'] ?? '');
 $post = ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST';
 $pid = (string)($_GET['p'] ?? '');
-if ($pid !== '' && !preg_match('/^[a-z0-9-]{1,40}$/', $pid)) erro(404, 'Produto desconhecido.');
+if ($pid !== '' && !preg_match('/^[a-z0-9_-]{1,40}$/', $pid)) erro(404, 'Produto desconhecido.');
 const SO_LEITURA = ['catalogo', 'produto', 'form', 'arquivo', 'eu', 'minhas', 'acompanhar', 'painel', 'respostas', 'central'];
 if (in_array($a, SO_LEITURA, true) === $post) erro(405, 'Método não permitido.');
 

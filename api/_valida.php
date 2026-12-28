@@ -8,7 +8,7 @@
  */
 if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === '_valida.php') { http_response_code(404); exit; }
 
-const VALIDA_VERSAO = 9;
+const VALIDA_VERSAO = 10;
 const V_ETAPAS = ['0', '1', '2', '3', '4a', '4b', '5'];
 const V_ETAPAS_EXTERNAS = ['2', '3', '4a', '4b'];          // só abrem com parecer do CEP
 const V_PUBLICOS = ['membro' => 'M', 'juiz' => 'J', 'professor' => 'P', 'estudante' => 'E', 'pesquisador' => 'R'];
@@ -577,7 +577,7 @@ function livre($v, int $nivel = 0) {   // estrutura livre, só com textos, núme
 }
 function idsProdutos($v): string {   // '*' ou "geomol,labquim"
     if ($v === '*') return '*';
-    return implode(',', array_filter(array_map(fn($x) => is_scalar($x) ? (string)$x : '', (array)$v), fn($x) => (bool)preg_match('/^[a-z0-9-]{1,40}$/', $x)));
+    return implode(',', array_filter(array_map(fn($x) => is_scalar($x) ? (string)$x : '', (array)$v), fn($x) => (bool)preg_match('/^[a-z0-9_-]{1,40}$/', $x)));
 }
 function linhasOk($v): string {
     $l = array_values(array_unique(array_filter(array_map('intval', (array)$v), fn($n) => $n >= 1 && $n <= 5)));
