@@ -11,6 +11,7 @@
   <link rel="apple-touch-icon" href="icone-192.png?v=ic2" />
   <meta name="theme-color" content="#0F172A" />
   <!-- Tailwind 3.4.17 guardado no projeto (antes vinha de cdn.tailwindcss.com): o visual não depende de outro site e funciona sem internet -->
+  <script type="importmap">{ "imports": { "three": "../geometriamolecular/vendor/three/three.module.min.js" } }</script>
   <script src="lib/tailwindcss-3.4.17.js?v=1"></script>
   <script>
     tailwind.config = {
@@ -80,6 +81,17 @@
       transform: translateY(-2px);
       box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
     }
+
+    /* Dados em 3D (../dados3d.js): o quadradinho antigo vira a etiqueta do resultado, embaixo do dado */
+    .d3-faces { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+    .d3-faces i { font-style: normal; font-weight: 800; font-size: .78rem; line-height: 1; padding: 5px 7px; border-radius: 7px; color: #fff; }
+    .tem-dados-3d .dice-card { --d3: 128px; }
+    .tem-dados-3d .dice-card [id$="FaceBox"] { width: auto !important; height: auto !important; min-width: 56px; padding: 5px 12px !important; border-width: 0 !important; border-radius: 10px; flex-direction: row !important; gap: 7px; box-shadow: none; }
+    .tem-dados-3d .dice-card [id$="Value"] { font-size: 1.15rem; line-height: 1.2; margin: 0; }
+    .tem-dados-3d #die2ColorLabel { display: none; }
+    @media (max-width: 639px) { .tem-dados-3d .d3-faces { justify-content: center; } .tem-dados-3d #cardDie3 .d3-faces, .tem-dados-3d #cardDie4 .d3-faces, .tem-dados-3d #cardDie5 .d3-faces, .tem-dados-3d #cardDie6 .d3-faces { justify-content: flex-start; } }
+    @media (min-width: 1280px) { .tem-dados-3d :is(#cardDie3, #cardDie4, #cardDie5, #cardDie6) { --d3: 104px; } }
+    body.modo-jogo :is(.gk-wrap, body > header, body > footer, [data-instalar]) { display: none !important; }
 
     /* Custom scrollbar for periodic table on small screens */
     .table-scroll::-webkit-scrollbar {
@@ -427,6 +439,9 @@
         </div>
       </div>
 
+      <!-- tela cheia, som, animação, foto e gravação dos dados em 3D (preenchida por js/dados3d.js) -->
+      <div id="d3Barra" class="no-print"></div>
+
       <!-- =================================================================== -->
       <!-- 6 SIX-SIDED DICE ARENA                                              -->
       <!-- =================================================================== -->
@@ -455,7 +470,7 @@
                 <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-slate-100 text-slate-800">
                   Dado 01 • Nível de Energia (n)
                 </span>
-                <span class="text-xs font-semibold text-slate-500">Faces: 1, 2|7, 3, 4, 5, 6</span>
+                <span class="text-xs font-semibold text-slate-500">Número Quântico Principal</span>
               </div>
 
               <div class="flex flex-col sm:flex-row items-center gap-4">
@@ -474,6 +489,7 @@
                   <p id="die1InfoDesc" class="text-xs text-slate-600 leading-relaxed">
                     Cada nível (n) comporta um limite máximo de elétrons na camada (K=2, L=8, M=18, N=32, O=32, P=18, Q=8) e possui subníveis específicos.
                   </p>
+                  <div data-faces="1" class="d3-faces"></div>
                   <div id="die1AllowedSubshells" class="flex flex-wrap justify-center sm:justify-start gap-1.5 pt-1"></div>
                 </div>
               </div>
@@ -515,6 +531,7 @@
                   <p id="die2InfoDesc" class="text-xs text-slate-600 leading-relaxed">
                     Contém faces <strong>s</strong> (azul), <strong>p</strong> (vermelho), <strong>d</strong> (verde), <strong>f</strong> (laranja) e faces <strong>Escolha</strong>.
                   </p>
+                  <div data-faces="2" class="d3-faces"></div>
 
                   <!-- Interactive Choice Box when "Escolha" is rolled or invalid sublevel needs adjustment -->
                   <div id="sublevelChoiceBox" class="hidden bg-amber-50 border border-amber-300 rounded-xl p-3 space-y-2">
@@ -553,7 +570,7 @@
                 </div>
                 <div class="text-xs text-slate-600">
                   <div class="font-bold text-slate-900">Elétrons em s</div>
-                  <div>Faces do capítulo: 1, 2, 1, 2, 1, 2.</div>
+                  <div>Três faces de cada.</div><div data-faces="3" class="d3-faces"></div>
                 </div>
               </div>
             </div>
@@ -582,7 +599,7 @@
                 </div>
                 <div class="text-xs text-slate-600">
                   <div class="font-bold text-slate-900">Elétrons em p</div>
-                  <div>Faces do capítulo: 1 a 6 e⁻.</div>
+                  <div>Uma face para cada valor.</div><div data-faces="4" class="d3-faces"></div>
                 </div>
               </div>
             </div>
@@ -611,7 +628,7 @@
                 </div>
                 <div class="text-xs text-slate-600">
                   <div class="font-bold text-slate-900">Elétrons em d</div>
-                  <div>Faces: 1, 2–3, 4–5, 6–7, 8–9 e 10 (nas faces duplas, o jogador escolhe 1 valor).</div>
+                  <div>Nas faces duplas, o jogador escolhe 1 valor.</div><div data-faces="5" class="d3-faces"></div>
                 </div>
               </div>
               <div id="die5MultiPicker" class="hidden mt-1.5 p-2 rounded-lg bg-green-50 border border-green-200">
@@ -644,7 +661,7 @@
                 </div>
                 <div class="text-xs text-slate-600">
                   <div class="font-bold text-slate-900">Elétrons em f</div>
-                  <div>Faces múltiplas (1–3, 4–6, 7–9, 10–12, 13–14) e "Escolha".</div>
+                  <div>O jogador escolhe 1 valor da face.</div><div data-faces="6" class="d3-faces"></div>
                 </div>
               </div>
               <div id="die6MultiPicker" class="hidden mt-1.5 p-2 rounded-lg bg-orange-50 border border-orange-200">
@@ -974,7 +991,8 @@
   <script src="../auth.js?v=20"></script>
 <script src="../3d/botao.js?v=1" data-p="dadospauling" defer></script>
   <script src="geptec-kit.js?v=20261216q"></script>
-  <script src="js/offline.js?v=20261226b" defer></script>
+  <script src="js/offline.js?v=20261228a" defer></script>
+  <script type="module" src="js/dados3d.js?v=20261228a"></script>
 
   <!-- ===================================================================== -->
   <!-- EMBEDDED APPLICATION JAVASCRIPT                                       -->
@@ -1174,6 +1192,7 @@
     // =====================================================================
     window.addEventListener('DOMContentLoaded', () => {
       try {
+        renderFaces();
         populateElementDropdown();
         renderPaulingOrderPicker();
         renderPaulingDiagram();
@@ -1445,6 +1464,52 @@
     // =====================================================================
     // 5. SIX-SIDED DICE MECHANICS & ROUND FLOW
     // =====================================================================
+    // Faces dos seis dados (Figura 01 e apêndices do capítulo). É a única lista: vale para o sorteio, os cartões e o 3D
+    const DADOS_FACES = {
+      1: [1, '2/7', 3, 4, 5, 6], // "2 e 7" na mesma face
+      2: ['s', 'p', 'd', 'f', 'escolha', 'escolha'],
+      3: [1, 2, 1, 2, 1, 2],
+      4: [1, 2, 3, 4, 5, 6],
+      5: [{ label: '1', opts: [1] }, { label: '2–3', opts: [2, 3] }, { label: '4–5', opts: [4, 5] }, { label: '6–7', opts: [6, 7] }, { label: '8–9', opts: [8, 9] }, { label: '10', opts: [10] }],
+      6: [{ label: '1–3', opts: [1, 2, 3] }, { label: '4–6', opts: [4, 5, 6] }, { label: '7–9', opts: [7, 8, 9] }, { label: '10–12', opts: [10, 11, 12] }, { label: '13–14', opts: [13, 14] }, { label: 'Escolha', opts: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14] }]
+    };
+    function rotuloFace(f) { return f.label || (f === '2/7' ? '2|7' : f === 'escolha' ? 'Escolha' : String(f)); }
+
+    // As faces de cada dado, sem repetição, embaixo da descrição
+    function renderFaces() {
+      const cor = { 1: '#3b4a63', 3: SUBLEVEL_META.s.colorHex, 4: SUBLEVEL_META.p.colorHex, 5: SUBLEVEL_META.d.colorHex, 6: SUBLEVEL_META.f.colorHex };
+      document.querySelectorAll('[data-faces]').forEach(el => {
+        const n = el.dataset.faces;
+        el.innerHTML = '<span class="sr-only">Faces: </span>' + [...new Set(DADOS_FACES[n].map(rotuloFace))].map(r =>
+          `<i style="background:${r === 'Escolha' ? '#1b1b1b' : cor[n] || SUBLEVEL_META[r].colorHex}">${r}</i>`).join(' ');
+      });
+    }
+
+    // Sorteio sem viés de uma das 6 faces: vem antes da animação, que só mostra o resultado
+    function sortearFace() {
+      const b = new Uint8Array(1);
+      do crypto.getRandomValues(b); while (b[0] >= 252);
+      return b[0] % 6;
+    }
+
+    // Mostra o dado rolando até a face k. Devolve o valor escolhido na tela cheia, ou null (a escolha fica no cartão)
+    let dadoRolando = false;
+    async function girarDado(num, k, extra) {
+      dadoRolando = true;
+      try {
+        if (window.DADOS3D) return await window.DADOS3D.rolar(num, k, extra);
+        const faceBox = document.getElementById(`die${num}FaceBox`);
+        faceBox.classList.add('dice-rolling');
+        await new Promise(r => setTimeout(r, 450));
+        faceBox.classList.remove('dice-rolling');
+      } catch (e) {
+        console.error('Dado em 3D:', e);
+      } finally {
+        dadoRolando = false;
+      }
+      return null;
+    }
+
     function startNewRound(keepRoundNumber = false) {
       state.round.number += 1;
       state.round.die1 = null;
@@ -1483,13 +1548,12 @@
       updateRoundUI();
     }
 
-    function rollDie1() {
+    async function rollDie1() {
+      if (dadoRolando) return;
       // Depois de validar, rolar de novo já abre a próxima rodada (não repontua a mesma)
       if (state.round.validated) startNewRound();
       const btn = document.getElementById('btnRollDie1');
-      const faceBox = document.getElementById('die1FaceBox');
       btn.disabled = true;
-      faceBox.classList.add('dice-rolling');
 
       // Reset downstream rolls when Die 01 is rolled fresh
       state.round.die2Raw = null;
@@ -1502,13 +1566,9 @@
       document.getElementById('sublevelChoiceBox').classList.add('hidden');
 
       state.round.die1 = null;
-      setTimeout(() => {
-        // Dado 01 (Figura 01 do capítulo): 6 faces = 1, "2 e 7" (mesma face), 3, 4, 5, 6
-        const faces = [1, '2/7', 3, 4, 5, 6];
-        const rolled = faces[Math.floor(Math.random() * faces.length)];
-
-        faceBox.classList.remove('dice-rolling');
-        btn.disabled = false;
+      const k = sortearFace(), rolled = DADOS_FACES[1][k];
+      const escolha = await girarDado(1, k, { opcoes: rolled === '2/7' ? [2, 7].map(v => ({ v, r: `n = ${v} (${SHELL_INFO[v].shell})` })) : null });
+      btn.disabled = false;
 
         if (rolled === '2/7') {
           document.getElementById('die1Value').textContent = '2 | 7';
@@ -1520,10 +1580,10 @@
             `<button type="button" onclick="applyDie1(${v})" class="px-3 py-1.5 rounded-lg text-xs font-extrabold bg-slate-900 hover:bg-slate-700 text-white cursor-pointer">Usar n = ${v} (${SHELL_INFO[v].shell})</button>`
           ).join('');
           updateRoundUI();
+          if (escolha !== null) applyDie1(escolha);
           return;
         }
         applyDie1(rolled);
-      }, 450);
     }
 
     function applyDie1(rolledN) {
@@ -1543,7 +1603,8 @@
         updateRoundUI();
     }
 
-    function rollDie2() {
+    async function rollDie2() {
+      if (dadoRolando) return;
       if (!state.round.die1) {
         showStatusBanner('Role primeiro o Dado 01 para definir o nível de energia (n)!', 'info');
         return;
@@ -1552,7 +1613,6 @@
       const btn = document.getElementById('btnRollDie2');
       const faceBox = document.getElementById('die2FaceBox');
       btn.disabled = true;
-      faceBox.classList.add('dice-rolling');
 
       // Reset electron roll when Die 02 changes
       state.round.electrons = null;
@@ -1561,19 +1621,20 @@
       document.getElementById('die5MultiPicker').classList.add('hidden');
       document.getElementById('die6MultiPicker').classList.add('hidden');
 
-      setTimeout(() => {
-        // Die 02 faces from chapter appendix (s, p, d, f, Escolha, Escolha)
-        const faces = ['s', 'p', 'd', 'f', 'escolha', 'escolha'];
-        const rolled = faces[Math.floor(Math.random() * faces.length)];
+        const n = state.round.die1;
+        const allowed = SHELL_INFO[n].sublevels;
+        const k = sortearFace(), rolled = DADOS_FACES[2][k];
+        // 1p, 2d, 3f não existem (o subnível só vai até l = n − 1); 6f, 7d e 7f existem na teoria, mas nenhum elemento conhecido os ocupa
+        const soNaTeoria = 'spdf'.indexOf(rolled) <= n - 1;
+        const escolha = await girarDado(2, k, rolled === 'escolha'
+          ? { opcoes: allowed.map(s => ({ v: s, r: `${n}${s}` })) }
+          : { nota: allowed.includes(rolled) ? '' : `${n}${rolled} ${soNaTeoria ? 'fica fora do diagrama' : 'não existe'}. O nível ${n} tem: ${allowed.map(s => n + s).join(', ')}. Jogue o Dado 02 de novo!` });
         state.round.die2Raw = rolled;
         state.round.chosenSublevel = null;
         state.round.die2InvalidForLevel = false;
 
-        faceBox.classList.remove('dice-rolling');
         btn.disabled = false;
 
-        const n = state.round.die1;
-        const allowed = SHELL_INFO[n].sublevels;
         const choiceBox = document.getElementById('sublevelChoiceBox');
         const choicePrompt = document.getElementById('sublevelChoicePrompt');
         const choiceButtons = document.getElementById('sublevelChoiceButtons');
@@ -1606,8 +1667,6 @@
           } else {
             // Sublevel does NOT exist for this principal quantum number n (e.g., f on level 3)
             state.round.die2InvalidForLevel = true;
-            // 1p, 2d, 3f não existem (o subnível só vai até l = n − 1); 6f, 7d e 7f existem na teoria, mas nenhum elemento conhecido os ocupa
-            const soNaTeoria = 'spdf'.indexOf(rolled) <= n - 1;
             document.getElementById('die2InfoTitle').textContent = soNaTeoria ? `Subnível "${rolled}" fica fora do diagrama no nível n = ${n}!` : `Subnível "${rolled}" não existe no nível n = ${n}!`;
             document.getElementById('die2InfoDesc').textContent =
               `O nível ${n} (camada ${SHELL_INFO[n].shell}, até ${SHELL_INFO[n].maxElectrons} e⁻) ${soNaTeoria ? `usa no Diagrama de Pauling só os subníveis ${allowed.join(', ')}. O ${n}${rolled} existe na teoria, mas nenhum elemento conhecido chega a ocupá-lo` : `possui apenas os subníveis ${allowed.join(', ')}. O subnível ${n}${rolled} não existe`}. Pela regra do jogo, jogue o Dado 02 novamente!`;
@@ -1619,7 +1678,7 @@
         }
 
         updateRoundUI();
-      }, 450);
+        if (escolha !== null) selectSublevelChoice(escolha);
     }
 
     function selectSublevelChoice(sub) {
@@ -1638,7 +1697,8 @@
       updateRoundUI();
     }
 
-    function rollElectronDie(subType) {
+    async function rollElectronDie(subType) {
+      if (dadoRolando) return;
       if (!state.round.die1 || !state.round.chosenSublevel) {
         showStatusBanner('Complete o Dado 01 (nível) e o Dado 02 (subnível válido) antes de rolar o dado de elétrons.', 'info');
         return;
@@ -1650,38 +1710,25 @@
 
       const dieMap = { s: 3, p: 4, d: 5, f: 6 };
       const dieNum = dieMap[subType];
-      const faceBox = document.getElementById(`die${dieNum}FaceBox`);
       const valueEl = document.getElementById(`die${dieNum}Value`);
-      faceBox.classList.add('dice-rolling');
-
-      setTimeout(() => {
-        faceBox.classList.remove('dice-rolling');
+      const k = sortearFace(), picked = DADOS_FACES[dieNum][k];
+      const escolha = await girarDado(dieNum, k, { opcoes: picked.opts && picked.opts.length > 1 ? picked.opts.map(v => ({ v, r: `${v} e⁻` })) : null });
         state.round.activeElectronDie = subType;
 
         if (subType === 's') {
           // Dado 03: up to 2 e- (Apêndice A3: 1, 2, 1, 2, 1, 2)
-          const facesS = [1, 2, 1, 2, 1, 2];
-          const val = facesS[Math.floor(Math.random() * facesS.length)];
+          const val = picked;
           state.round.electrons = val;
           state.round.multiOptions = null;
           valueEl.textContent = String(val);
         } else if (subType === 'p') {
           // Dado 04: up to 6 e- (Apêndice A4: 1..6)
-          const val = Math.floor(Math.random() * 6) + 1;
+          const val = picked;
           state.round.electrons = val;
           state.round.multiOptions = null;
           valueEl.textContent = String(val);
         } else if (subType === 'd') {
           // Dado 05: up to 10 e- with multi-value faces (Apêndice A5)
-          const facesD = [
-            { label: '1', opts: [1] },
-            { label: '2–3', opts: [2, 3] },
-            { label: '4–5', opts: [4, 5] },
-            { label: '6–7', opts: [6, 7] },
-            { label: '8–9', opts: [8, 9] },
-            { label: '10', opts: [10] },
-          ];
-          const picked = facesD[Math.floor(Math.random() * facesD.length)];
           valueEl.textContent = picked.label;
           if (picked.opts.length > 1) {
             state.round.electrons = null;
@@ -1699,15 +1746,6 @@
           }
         } else if (subType === 'f') {
           // Dado 06: up to 14 e- with multi-value faces + Escolha (Apêndice A6)
-          const facesF = [
-            { label: '1–3', opts: [1, 2, 3] },
-            { label: '4–6', opts: [4, 5, 6] },
-            { label: '7–9', opts: [7, 8, 9] },
-            { label: '10–12', opts: [10, 11, 12] },
-            { label: '13–14', opts: [13, 14] },
-            { label: 'Esc.', opts: [1,2,3,4,5,6,7,8,9,10,11,12,13,14] },
-          ];
-          const picked = facesF[Math.floor(Math.random() * facesF.length)];
           valueEl.textContent = picked.label;
           state.round.electrons = null;
           state.round.multiOptions = picked.opts;
@@ -1720,7 +1758,7 @@
         }
 
         updateRoundUI();
-      }, 450);
+        if (escolha !== null) pickMultiElectron(escolha, `die${dieNum}`);
     }
 
     function pickMultiElectron(val, diePrefix) {

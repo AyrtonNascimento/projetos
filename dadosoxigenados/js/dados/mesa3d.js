@@ -22,13 +22,15 @@ function caixaRedonda(seg = 24) {
   }
   return g;
 }
-function pinturaFace(face, cor) {
+function pinturaFace(face, D) {   // cada face pode ter cor própria (Dado 02 do Dados Pauling); D.tinta e D.fonte mudam a letra
+  const cor = face.cor || D.cor, fam = D.fonte || "Archivo";
   const T = 512, c = document.createElement("canvas"); c.width = c.height = T; const x = c.getContext("2d"), esc = !!face.escolha;
   x.fillStyle = esc ? "#1b1b1b" : cor; x.fillRect(0, 0, T, T);
   x.strokeStyle = esc ? "rgba(255,255,255,.75)" : "rgba(255,255,255,.6)"; x.lineWidth = 9; x.beginPath(); x.roundRect(62, 62, T - 124, T - 124, 52); x.stroke();
-  let t = face.r.length > 3 ? 120 : 230; const fonte = () => { x.font = `800 ${t}px Archivo, system-ui, sans-serif`; }; fonte();
+  let t = face.r.length > 3 ? 120 : 230; const fonte = () => { x.font = `800 ${t}px ${fam}, system-ui, sans-serif`; }; fonte();
   while (x.measureText(face.r).width > T - 168 && t > 40) { t -= 4; fonte(); }
-  x.textAlign = "center"; x.textBaseline = "middle"; x.fillStyle = esc ? "#fff" : "#111"; x.fillText(face.r, T / 2, T / 2 + t * 0.05);
+  x.textAlign = "center"; x.textBaseline = "middle"; x.fillStyle = esc ? "#fff" : D.tinta || "#111"; x.fillText(face.r, T / 2, T / 2 + t * 0.05);
+  if (/^[pd69]$/.test(face.r)) x.fillRect(T / 2 - 62, T / 2 + t * 0.62, 124, 16);   // de cabeça para baixo, p vira d e 6 vira 9: o traço mostra o lado de baixo
   const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8; return tx;
 }
 /* orientação que mostra a face k de frente para a câmera (olhando para −z), com o texto em pé */
@@ -102,7 +104,7 @@ class Mesa {
     const m = new THREE.Mesh(new THREE.PlaneGeometry(34, 34), new THREE.MeshStandardMaterial({ map: tx, roughness: 0.95, envMapIntensity: 0.25 })); m.rotation.x = -Math.PI / 2; m.receiveShadow = true; return m;
   }
   vestir(D) {
-    if (!this.mats.has(D.id)) { const l = []; D.faces.forEach((f, i) => { l[MATERIAL[i]] = new THREE.MeshPhysicalMaterial({ map: pinturaFace(f, D.cor), roughness: 0.34, clearcoat: 1, clearcoatRoughness: 0.12 }); }); this.mats.set(D.id, l); }
+    if (!this.mats.has(D.id)) { const l = []; D.faces.forEach((f, i) => { l[MATERIAL[i]] = new THREE.MeshPhysicalMaterial({ map: pinturaFace(f, D), roughness: 0.34, clearcoat: 1, clearcoatRoughness: 0.12 }); }); this.mats.set(D.id, l); }
     this.dado.material = this.mats.get(D.id);
   }
   /* foto do dado parado, para o cartão: a face k de frente, inclinada para mostrar três lados */

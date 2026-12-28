@@ -27,10 +27,7 @@ function trecho(inicio, fim) {
   if (a < 0 || b < 0) throw new Error(`marca não encontrada no index.html: "${a < 0 ? inicio : fim}"`);
   return JOGO.slice(a, b);
 }
-function lista(nome) { // um "const nome = [ ... ];" de dentro de uma função (as faces dos dados)
-  const t = trecho(`const ${nome} = [`, "];") + "]";
-  return new Function(`return ${t.slice(t.indexOf("["))}`)();
-}
+const FACES = new Function(`${trecho("const DADOS_FACES = {", "function rotuloFace")} return DADOS_FACES;`)();
 const codigo = [
   trecho("const SHELL_INFO", "// 2. APPLICATION STATE"),
   trecho("const EXCECOES_REAIS", "function filterPeriodicElements"),
@@ -64,16 +61,21 @@ const fe = J.getAccumulatedConfigUpToTerm(3, "d", 6);
 teste("até 3d⁶ dá 26 elétrons, o ferro", fe && fe.totalE === 26 && fe.element && fe.element.sym === "Fe");
 
 /* ---------- os seis dados ---------- */
-const d1 = lista("faces"), d2 = JOGO.match(/const faces = \['s'[^\]]*\]/);
+const d1 = FACES[1], d2 = FACES[2], dP = FACES[4];
 teste("Dado 01: 6 faces, com a face dupla 2/7", d1.length === 6 && d1.includes("2/7"));
-teste("Dado 02: 6 faces (s, p, d, f e duas de escolha)", !!d2 && (d2[0].match(/'/g) || []).length === 12);
-const dS = lista("facesS"), dD = lista("facesD"), dF = lista("facesF");
+teste("Dado 02: 6 faces (s, p, d, f e duas de escolha)", d2.length === 6 && ["s", "p", "d", "f"].every(s => d2.filter(x => x === s).length === 1) && d2.filter(x => x === "escolha").length === 2);
+const dS = FACES[3], dD = FACES[5], dF = FACES[6];
 teste("Dado 03 (s): 6 faces, de 1 a 2 elétrons", dS.length === 6 && dS.every(v => v >= 1 && v <= 2));
 teste("Dado 05 (d): 6 faces, cobrem de 1 a 10", dD.length === 6 &&
   [...new Set(dD.flatMap(f => f.opts))].sort((a, b) => a - b).join() === "1,2,3,4,5,6,7,8,9,10");
 teste("Dado 06 (f): 6 faces, cobrem de 1 a 14", dF.length === 6 &&
   dF.every(f => f.opts.every(v => v >= 1 && v <= 14)) && new Set(dF.flatMap(f => f.opts)).size === 14);
-teste("Dado 04 (p): sorteia de 1 a 6", /Math\.floor\(Math\.random\(\) \* 6\) \+ 1/.test(trecho("subType === 'p'", "subType === 'd'")));
+teste("Dado 04 (p): 6 faces, de 1 a 6", dP.join() === "1,2,3,4,5,6");
+{ // o sorteio: todas as faces saem, perto de 1/6 cada
+  const sortear = new Function("crypto", `${trecho("function sortearFace", "// Mostra o dado rolando")} return sortearFace;`)(globalThis.crypto), c = [0, 0, 0, 0, 0, 0];
+  for (let i = 0; i < 60000; i++) c[sortear()]++;
+  teste("sorteio: as 6 faces com a mesma chance", c.every(x => Math.abs(x - 10000) < 600), c.join());
+}
 
 /* ---------- as exceções do cartão do elemento ---------- */
 const NUCLEO = { "[Ar]": 18, "[Kr]": 36, "[Xe]": 54 };

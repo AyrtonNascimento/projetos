@@ -190,7 +190,7 @@ export function vitrine(itens, aoFalhar = () => {}) {
       if (t < vez || semMovimento()) return; const ini = performance.now();
       itens.forEach(([c, D], i) => { if (!naTela.has(c)) return;
         const x = Math.max(0, ini - t0 - i * 260), k = Math.floor(x / CICLO), f = Math.max(0, (x % CICLO - PARADA) / VIRADA); M.foto(D, k % 6, c, Math.sin(x / 900) * 0.16, (k + 1) % 6, f * f * (3 - 2 * f)); });
-      vez = t + Math.max(30, (performance.now() - ini) * 3);
+      vez = t + Math.min(400, Math.max(30, (performance.now() - ini) * 3));
     };
     raf = requestAnimationFrame(passo);
   })();
