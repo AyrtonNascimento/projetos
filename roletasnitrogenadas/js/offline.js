@@ -8,7 +8,7 @@ const semRede = () => navigator.onLine === false;
 
 export function iniciar(aviso) {
   if ("serviceWorker" in navigator && location.protocol !== "file:") {
-    navigator.serviceWorker.register("./sw.js?v=20261227f", { scope: "./" })
+    navigator.serviceWorker.register("./sw.js?v=20261228a", { scope: "./" })
       .then(() => navigator.serviceWorker.ready).then(() => { pronto = true; atualizarSlots(); })
       .catch(() => { /* navegador sem suporte ou bloqueado: o laboratório segue funcionando com internet */ });
   }
@@ -47,7 +47,7 @@ export function barrar(main, rota) {
   if (!semRede() || !PRECISA_INTERNET.has(rota)) return false;
   main.innerHTML = `<h1>📴 Esta parte precisa de internet</h1>
    <p class="lead">Turmas e aula ao vivo conversam com o servidor do GEPTEC.</p>
-   <div class="painel">Sem conexão, você ainda pode <a href="#/aprender">📚 estudar as unidades</a>, ver as <a href="#/moleculas">🧬 moléculas em 3D</a>, <a href="#/construtor">🧩 montar no construtor</a>, fazer as <a href="#/investigar">🔎 investigações</a> e usar a <a href="#/ra">📱 RA</a>. O que fizer fica guardado e vai para a sua conta quando a conexão voltar.</div>
+   <div class="painel">Sem conexão, você ainda pode <a href="#/aprender">📚 estudar na Jornada</a>, <a href="#/roletas">🎡 girar as roletas</a>, ver as <a href="#/moleculas">🧬 moléculas em 3D</a>, <a href="#/comparar">⚖️ comparar</a> e usar a <a href="#/ra">📱 RA</a>. O que fizer fica guardado e vai para a sua conta quando a conexão voltar.</div>
    <p><button type="button" class="btn pri" id="offDeNovo">🔄 Tentar de novo</button></p>`;
   main.querySelector("#offDeNovo").addEventListener("click", () => dispatchEvent(new HashChangeEvent("hashchange")));
   return true;

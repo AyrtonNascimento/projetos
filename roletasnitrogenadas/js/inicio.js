@@ -18,6 +18,7 @@ const FAM = {
 };
 /* endereço, nome, texto, cor e ícone (24 × 24, só traço). Só o que já existe. */
 const AREAS = [
+  ["aprender", "Jornada do Nitrogênio", "Seis mundos e 15 unidades em oito passos: da cadeia de carbonos às aminas, amidas, nitrilas, nitrocompostos e funções mistas.", "fund", "M4 19V6l8-3 8 3v13l-8 3ZM12 3v18M4 6l8 3 8-3"],
   ["roletas", "Roletas", "Gire as quatro roletas do capítulo, monte a molécula e dê o nome: o jogo confere tudo e mostra em 3D.", "n", "M12 3a9 9 0 1 0 .01 0ZM12 3v9l6.4 6.4M12 12H3"],
   ["moleculas", "Moléculas", "Filtre por grupo, função, fórmula, nível ou aplicação, e abra o modelo 3D com a ficha e os cuidados.", "mix", "M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9ZM12 7l4.3 2.5"],
   ["comparar", "Comparar", "De duas a quatro moléculas lado a lado: amina, amida, nitrila e nitro com o mesmo número de carbonos.", "fund", "M4 20V10M10 20V4M16 20v-8M21 20H2"],
@@ -51,7 +52,7 @@ export function montar(el, ctx){
   <section class="mundo roletas4" aria-labelledby="inR"><header><h2 id="inR">As quatro roletas do jogo</h2><p>No jogo do livro, cada grupo gira as roletas e monta a estrutura em três etapas: cadeia, cadeia com radicais e, por fim, o grupo funcional. No simulador, o jogo confere cada montagem e mostra a molécula em 3D.</p><p class="linha"><a class="btn pri gr" href="#/roletas">🎯 Jogar as roletas</a><a class="btn gr" href="#/roletas/desafios">🏅 Os 8 desafios</a><a class="btn gr" href="#/roletas/imprimir">🖨️ Rodas para imprimir</a></p></header>
     <ul class="r4">${ROLETAS.map(([n, t, d, c]) => `<li>${disco(c)}<b>Roleta ${n} · ${t}</b><small>${d}</small></li>`).join("")}</ul></section>
   ${Object.keys(FAM).map(fam).join("")}
-  <section class="mundo quem" aria-labelledby="inC"><h2 id="inC">Quem abriu o caminho</h2><p>Toque em um retrato para ouvir ou ler. A linha do tempo completa chega com a Jornada.</p><div class="turma" role="group" aria-label="Cientistas">${CIENTISTAS.map(c => `<button type="button" data-q="${c.id}" aria-pressed="false">${retrato(c, "peq")}<b>${esc(c.nome)}</b></button>`).join("")}</div><div id="inS" class="visita" hidden></div></section></div>`;
+  <section class="mundo quem" aria-labelledby="inC"><h2 id="inC">Quem abriu o caminho</h2><p>Toque em um retrato para ouvir ou ler. A linha do tempo completa está na <a href="#/aprender">Jornada</a>.</p><div class="turma" role="group" aria-label="Cientistas">${CIENTISTAS.map(c => `<button type="button" data-q="${c.id}" aria-pressed="false">${retrato(c, "peq")}<b>${esc(c.nome)}</b></button>`).join("")}</div><div id="inS" class="visita" hidden></div></section></div>`;
 
   const original = $("#inTx").innerHTML, M = ctx.modelo(par);
   $$(".jor-b .fn", el).forEach(b => b.onclick = () => {

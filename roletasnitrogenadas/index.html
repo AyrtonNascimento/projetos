@@ -12,9 +12,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/roletaslab.css?v=1">
+<link rel="stylesheet" href="css/roletaslab.css?v=2">
 <script type="importmap">
-{ "imports": { "three": "../geometriamolecular/vendor/three/three.module.min.js" } }
+{ "imports": { "three": "../geometriamolecular/vendor/three/three.module.min.js",
+  "../organica/js/festa.js": "./js/festa.js", "../organica/js/molecula.js": "./js/molecula.js", "../organica/js/visor.js": "./js/visor.js" } }
 </script>
 </head>
 <body class="jogo">
@@ -30,6 +31,7 @@
   <button type="button" class="menu-bt" id="menuBt" aria-expanded="false" aria-controls="abas">Menu</button>
   <nav class="abas" id="abas" aria-label="Ambientes">
     <a href="#/inicio" data-r="inicio">Início</a>
+    <a href="#/aprender" data-r="aprender unidade">Aprender</a>
     <a href="#/roletas" data-r="roletas">Roletas</a>
     <a href="#/moleculas" data-r="moleculas molecula">Moléculas</a>
     <a href="#/comparar" data-r="comparar">Comparar</a>
@@ -70,7 +72,8 @@ GEPTEC.init({
       { t: "Comparar", html: "<ul><li>Coloque de duas a quatro moléculas lado a lado, com a mesma escala.</li><li>Experimente as quatro funções com três carbonos e veja quem ferve mais alto.</li></ul>" },
       { t: "Realidade Aumentada e Virtual", html: "<ul><li>Cada molécula tem um cartão com marcador. Aponte a câmera e o modelo aparece sobre o papel.</li><li>Sem câmera ou sem óculos, o 3D na tela mostra o mesmo conteúdo.</li></ul>" },
       { t: "O Nitrogeninho", html: "<ul><li>É o mediador da plataforma: um nitrogênio de jaleco e óculos de proteção. Ele comenta cada área e aponta quando a contagem de carbonos sai errada, sem tirar pontos.</li></ul>" },
-      { t: "O que ainda vem", html: "<ul><li>O simulador das quatro roletas com o construtor, a Jornada com seis mundos, Investigar, Mundo Real, turmas e aula ao vivo chegam nas próximas etapas.</li></ul>" },
+      { t: "Aprender", html: "<ul><li>A Jornada tem seis mundos, na ordem do Capítulo 13. Cada unidade tem oito passos: Despertar, Explorar, Visualizar, Investigar, Experimentar, Aplicar, Avaliar e Refletir.</li><li>Cada passo rende XP. Errar não tira pontos, e refazer mantém o seu melhor resultado.</li><li>Escolha a trilha: Ensino Médio e Técnico Integrado, ou Revisão para vestibulares.</li></ul>" },
+      { t: "O que ainda vem", html: "<ul><li>Investigar, Mundo Real, turmas e aula ao vivo chegam nas próximas etapas.</li></ul>" },
       { t: "Acessibilidade", html: "<ul><li>Botão ♿: tamanho da letra, contraste, leitura em voz alta, Libras e menos movimento.</li><li>Todo modelo 3D tem fórmula 2D e descrição em texto, e aceita o teclado.</li></ul>" }
     ],
     botao: "Começar"
