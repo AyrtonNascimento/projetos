@@ -29,14 +29,14 @@ for (const a of lista) if (/\.html$|\/$/.test(new URL(a, BASE).pathname)) pedir(
 // os módulos da lista também (o roteador abre alguns com import(`./${nome}.js`), que não dá para seguir)
 for (const a of lista) if (/\.js$/.test(new URL(a, BASE).pathname)) pedir(new URL(a, BASE).href, "sw.js");
 
-let mapa = {};
+let mapa = {}, mapaUrl = {};
 while (fila.length) {
   const u = fila.shift(), t = ler(u);
   if (t == null) continue;
   const caminho = new URL(u).pathname;
   if (caminho.endsWith(".html")) {
     const im = t.match(/<script type="importmap">([\s\S]*?)<\/script>/);
-    if (im) for (const [k, v] of Object.entries(JSON.parse(im[1]).imports || {})) mapa[k] = new URL(v, u).href;
+    if (im) for (const [k, v] of Object.entries(JSON.parse(im[1]).imports || {})) { mapa[k] = new URL(v, u).href; if (/^[./]/.test(k)) mapaUrl[new URL(k, u).href] = new URL(v, u).href; } // chave em forma de endereço vale para o endereço já resolvido, como no navegador
     for (const m of t.matchAll(/<script[^>]*\ssrc="([^"$]+)"/g)) pedir(new URL(m[1], u).href, caminho);
     for (const m of t.matchAll(/<link[^>]*rel="(?:stylesheet|manifest)"[^>]*href="([^"$]+)"|<link[^>]*href="([^"$]+)"[^>]*rel="stylesheet"/g)) pedir(new URL(m[1] || m[2], u).href, caminho);
     for (const m of t.matchAll(/<script type="module">([\s\S]*?)<\/script>/g)) seguirJs(m[1], u, caminho);
@@ -47,7 +47,7 @@ function seguirJs(t, u, de) {
     ...t.matchAll(/new URL\(\s*["']([^"'$]+\.js[^"']*)["']\s*,\s*import\.meta\.url\s*\)/g)].map(m => m[1]);
   for (const a of alvos) {
     if (/^https?:/.test(a)) continue;
-    const alvo = mapa[a] || (/^[./]/.test(a) ? new URL(a, u).href : null);
+    const r = /^[./]/.test(a) ? new URL(a, u).href : null, alvo = mapa[a] || (r && (mapaUrl[r] || r));
     if (alvo) pedir(alvo, de);
   }
 }

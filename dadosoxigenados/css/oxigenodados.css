@@ -478,3 +478,10 @@ body.dado-cheio{overflow:hidden}body.dado-cheio .ga-user{display:none!important}
 /* planificações dos dados */
 .dados-folha .rl-disco svg{width:100%;max-width:460px;height:auto}
 @media print{.dados-folha .rl-roda{break-after:page;page-break-after:always}.dados-folha .rl-disco svg{width:196mm!important;height:auto!important;max-width:none!important}}
+
+/* Etapa 3 · linha do tempo dos cientistas na Jornada */
+.ltc{list-style:none;margin:10px 0 0;padding:0 0 0 14px;border-left:3px solid var(--borda,#d6dde5);display:grid;gap:12px}
+.ltc li{display:flex;gap:12px;align-items:flex-start;position:relative}
+.ltc li::before{content:"";position:absolute;left:-22px;top:18px;width:13px;height:13px;border-radius:50%;background:#0f766e;border:3px solid #fff}
+.ltc .rv{width:64px;flex:none;margin:0}
+.ltc b{display:block}.ltc small{display:block;opacity:.8}.ltc p{margin:4px 0 0}

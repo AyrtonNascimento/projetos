@@ -13,8 +13,8 @@ const CACHE = "domino-" + V, EXTERNO = "domino-externo";
 const MODULOS = ["app", "atomo", "cartoes", "cotidiano", "dados", "gamificacao", "graficos", "lab", "lab3d", "mesa3d", "mol3d", "moleculas",
   "motor", "offline", "online", "painel", "palco3d", "quimica", "quiz", "tabela", "telas2", "telas3", "telas4"];
 const ARQUIVOS = [
-  "./", "index.html", "manifest.webmanifest", `css/domino.css?v=${V}`, ...MODULOS.map(m => `js/${m}.js?v=${V}`), "geptec-kit.js?v=1",
-  "geptec-circulo.png", "geptec-horizontal.png", "ifal-horizontal.png", "ifal-vertical.png", "icone-192.png", "icone-512.png",
+  "./", "index.html", "manifest.webmanifest?v=ic2", `css/domino.css?v=${V}`, ...MODULOS.map(m => `js/${m}.js?v=${V}`), "geptec-kit.js?v=1",
+  "geptec-circulo.png", "geptec-horizontal.png", "ifal-horizontal.png", "ifal-vertical.png", "icone-192.png?v=ic2", "icone-512.png?v=ic2",
   "lib/three/three.module.min.js", "lib/three/addons/controls/OrbitControls.js", "lib/three/addons/environments/RoomEnvironment.js",
   "lib/three/addons/exporters/USDZExporter.js", "lib/three/addons/libs/fflate.module.js", "lib/qrcode/qrcode.js", "lib/aruco/aruco.js?v=1",
   // do portal GEPTEC (login, acessibilidade, compartilhar, contador, foto e gravação)

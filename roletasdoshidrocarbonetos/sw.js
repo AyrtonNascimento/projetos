@@ -10,8 +10,8 @@ const V = new URL(self.location.href).searchParams.get("v") || "0";
 const CACHE = "roletashc-" + V, EXTERNO = "roletashc-externo";
 const MODULOS = ["app", "cap2d", "carbonito", "classico", "conteudo", "desenho", "geom3d", "mol3d", "offline", "palco3d", "propriedades", "quimica", "roleta", "rodada"];
 const ARQUIVOS = [
-  "./", "index.html", "manifest.webmanifest", `css/roletas.css?v=${V}`, ...MODULOS.map(m => `js/${m}.js?v=${V}`), "geptec-kit.js?v=1",
-  "geptec-circulo.png", "geptec-horizontal.png", "ifal-horizontal.png", "ifal-vertical.png", "icone-192.png", "icone-512.png",
+  "./", "index.html", "manifest.webmanifest?v=ic2", `css/roletas.css?v=${V}`, ...MODULOS.map(m => `js/${m}.js?v=${V}`), "geptec-kit.js?v=1",
+  "geptec-circulo.png", "geptec-horizontal.png", "ifal-horizontal.png", "ifal-vertical.png", "icone-192.png?v=ic2", "icone-512.png?v=ic2",
   // Three.js r170 (licença MIT) para as moléculas em 3D, RA e RV
   "lib/three/three.module.min.js", "lib/three/addons/controls/OrbitControls.js", "lib/three/addons/environments/RoomEnvironment.js",
   "lib/three/addons/exporters/USDZExporter.js", "lib/three/addons/libs/fflate.module.js",

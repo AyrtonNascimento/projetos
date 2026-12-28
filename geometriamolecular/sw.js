@@ -10,11 +10,11 @@ const V = new URL(self.location.href).searchParams.get("v") || "0";
 const CACHE = "geomol-" + V, EXTERNO = "geomol-externo";
 const MODULOS = ["app","arena","biblioteca","captura-gm","cartoes","cartoesra","construtor","estudante","gamificacao","graficos","lab","lewis","marcador","professor","quimica","ra","rv","salas","textos-inicio","util","visor3d","vsepr","offline"];
 const ARQUIVOS = [
-  "./", "index.html", "manifest.webmanifest", "css/gm.css", ...MODULOS.map(m => `js/${m}.js`), "geptec-kit.js",
+  "./", "index.html", "manifest.webmanifest?v=ic2", "css/gm.css", ...MODULOS.map(m => `js/${m}.js`), "geptec-kit.js",
   ...["moleculas", "geometrias", "elementos", "questoes"].map(d => `dados/${d}.json`),
   "vendor/three/three.module.min.js", "vendor/qrcode/qrcode.js", "vendor/aruco/aruco.js", "vendor/chartjs/chart.umd.min.js",
   ...["controls/OrbitControls", "exporters/GLTFExporter", "exporters/USDZExporter", "libs/fflate.module"].map(m => `vendor/three/addons/${m}.js`),
-  "geptec-circulo.png", "geptec-horizontal.png", "ifal-horizontal.png", "ifal-vertical.png", "icone-192.png", "icone-512.png",
+  "geptec-circulo.png", "geptec-horizontal.png", "ifal-horizontal.png", "ifal-vertical.png", "icone-192.png?v=ic2", "icone-512.png?v=ic2",
   // do portal GEPTEC (login, acessibilidade, compartilhar, contador, gráficos, conteúdo editável, foto e gravação, cenas 3D)
   "../auth.js", "../acessibilidade.js", "../compartilhar.js", "../contador.js", "../graficos.js", "../projeto-conteudo.js",
   "../captura.js", "../mp4inteiro.js", "../zip.js", "../3d/botao.js"

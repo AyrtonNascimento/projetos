@@ -20,6 +20,7 @@ const FAM = {
 };
 /* endereço, nome, texto, cor e ícone (24 × 24, só traço). Só o que já existe. */
 const AREAS = [
+  ["aprender", "Jornada do Oxigênio", "Seis mundos e 16 unidades em oito passos: da cadeia de carbonos aos álcoois, carbonilas, ácidos, ésteres e funções mistas.", "fund", "M4 19V6l8-3 8 3v13l-8 3ZM12 3v18M4 6l8 3 8-3"],
   ["dados", "Jogar os dados", "Os sete dados do capítulo rolando em 3D: monte a molécula, dê o nome e veja em 3D, RA e RV. Com 8 desafios.", "ox", "M5 5h14v14H5ZM9 9h.01M15 9h.01M12 12h.01M9 15h.01M15 15h.01"],
   ["moleculas", "Moléculas", "Filtre por grupo, função, fórmula, nível ou aplicação, e abra o modelo 3D com a ficha e os cuidados.", "mix", "M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9ZM12 7l4.3 2.5"],
   ["comparar", "Comparar", "De duas a quatro moléculas lado a lado: álcool, éter, aldeído e ácido com dois carbonos, e quem ferve primeiro.", "fund", "M4 20V10M10 20V4M16 20v-8M21 20H2"],
@@ -57,7 +58,7 @@ export function montar(el, ctx){
     <ul class="r4">${DADOS.map(([n, t, d, f, c]) => `<li>${dado(f, c)}<b>Dado ${n} · ${t}</b><small>${d}</small></li>`).join("")}</ul>
     <p class="dica">O texto do capítulo fala em 8 dados e divide as funções entre os dados 06 e 07 de outro jeito; as planificações mostram 7. <a href="#/sobre">Veja as correções do capítulo</a>.</p></section>
   ${Object.keys(FAM).map(fam).join("")}
-  <section class="mundo quem" aria-labelledby="inC"><h2 id="inC">Quem abriu o caminho</h2><p>Toque em um retrato para ouvir ou ler. A linha do tempo completa chega com a Jornada.</p><div class="turma" role="group" aria-label="Cientistas">${CIENTISTAS.map(c => `<button type="button" data-q="${c.id}" aria-pressed="false">${retrato(c, "peq")}<b>${esc(c.nome)}</b></button>`).join("")}</div><div id="inS" class="visita" hidden></div></section></div>`;
+  <section class="mundo quem" aria-labelledby="inC"><h2 id="inC">Quem abriu o caminho</h2><p>Toque em um retrato para ouvir ou ler. A linha do tempo completa está na <a href="#/aprender">Jornada</a>.</p><div class="turma" role="group" aria-label="Cientistas">${CIENTISTAS.map(c => `<button type="button" data-q="${c.id}" aria-pressed="false">${retrato(c, "peq")}<b>${esc(c.nome)}</b></button>`).join("")}</div><div id="inS" class="visita" hidden></div></section></div>`;
 
   const original = $("#inTx").innerHTML, M = ctx.modelo(par);
   $$(".jor-b .fn", el).forEach(b => b.onclick = () => {

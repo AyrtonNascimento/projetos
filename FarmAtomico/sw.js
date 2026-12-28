@@ -12,10 +12,10 @@ const CIENTISTAS = ["bohr","chadwick","dalton","debroglie","democrito","heisenbe
 const MIDIA = ["balas-perdidas.jpg","cores-pirotecnia.jpg","eugenia-e-lolita.jpg","fogos-de-artificio.jpg","folha-de-ouro.png","lamina-de-ouro.jpg",
   "potassio-39.jpg","pudim-de-passas.jpg","raios-catodicos.jpg","sequencia-modelos.svg","teste-de-chama.jpg"];
 const ARQUIVOS = [
-  "./", "index.html", "manifest.webmanifest", "css/farm.css", ...MODULOS.map(m => `js/${m}.js`), "geptec-kit.js",
+  "./", "index.html", "manifest.webmanifest?v=ic2", "css/farm.css", ...MODULOS.map(m => `js/${m}.js`), "geptec-kit.js",
   "dados/questoes.json", "dados/laboratorio.json", "dados/jornada.json",
   ...["alquimiacomayrton.jpg", "geptec-circulo.png", "geptec-horizontal.png", "ifal-horizontal.png", "ifal-vertical.png", "logoquimica.png", "minhalogo.png"].map(f => `img/${f}`),
-  ...CIENTISTAS.map(c => `img/cientistas/${c}.jpg`), ...MIDIA.map(m => `midia/${m}`), "icone-192.png", "icone-512.png",
+  ...CIENTISTAS.map(c => `img/cientistas/${c}.jpg`), ...MIDIA.map(m => `midia/${m}`), "icone-192.png?v=ic2", "icone-512.png?v=ic2",
   "lib/three/three.module.min.js", ...["controls/OrbitControls", "environments/RoomEnvironment", "exporters/USDZExporter", "libs/fflate.module"].map(m => `lib/three/addons/${m}.js`),
   "lib/chartjs/chart.umd.min.js", "lib/qrcode/qrcode.js",
   // do portal GEPTEC (login, acessibilidade, compartilhar, contador, gráficos, conteúdo do projeto, cenas 3D, foto e gravação)

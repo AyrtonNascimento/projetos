@@ -7,9 +7,9 @@
 const V = new URL(self.location.href).searchParams.get("v") || "0";
 const CACHE = "diagrama-" + V, EXTERNO = "diagrama-externo";
 const ARQUIVOS = [
-  "./", "index.html", "manifest.webmanifest", "js/offline.js",
+  "./", "index.html", "manifest.webmanifest?v=ic2", "js/offline.js",
   ...["geptec-circulo", "geptec-horizontal", "ifal-horizontal", "ifal-vertical", "seu-avatar"].map(f => `${f}.png`), "logoquimica.jpg",
-  "icone-192.png", "icone-512.png",
+  "icone-192.png?v=ic2", "icone-512.png?v=ic2",
   // do portal GEPTEC (login, acessibilidade, compartilhar, contador, botão das cenas 3D)
   "../auth.js", "../acessibilidade.js", "../compartilhar.js", "../contador.js", "../3d/botao.js"
 ];

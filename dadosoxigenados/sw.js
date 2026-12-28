@@ -7,14 +7,16 @@
    Módulo novo em js/ entra em MODULOS (confira com: node ../ferramentas/conferir-offline.mjs dadosoxigenados). */
 const V = new URL(self.location.href).searchParams.get("v") || "0";
 const CACHE = "oxigenodados-" + V, EXTERNO = "oxigenodados-externo";
-const MODULOS = ["app","biblioteca","cap2d","cartoes","comparar","dados","dados/dado","dados/desenho","dados/quimica","dados/rodada","conteudo/cientistas","conteudo/indice","conteudo/util","festa","funcoes","inicio","mapa","marcador","mascote","molecula","offline","palco3d","ra","retrato","rv","sobre","visor","xp"];
+const MODULOS = ["app","aprender","blocos","unidade","biblioteca","cap2d","cartoes","comparar","dados","dados/dado","dados/desenho","dados/quimica","dados/rodada","conteudo/cientistas","conteudo/indice","conteudo/util","festa","funcoes","inicio","mapa","marcador","mascote","molecula","offline","palco3d","ra","retrato","rv","sobre","visor","xp"];
 const ARQUIVOS = [
-  "./", "index.html", "manifest.webmanifest", "css/oxigenodados.css?v=2", ...MODULOS.map(m => `js/${m}.js`), "js/app.js?v=1", "geptec-kit.js?v=1",
+  "./", "index.html", "manifest.webmanifest?v=ic2", "css/oxigenodados.css?v=2", ...MODULOS.map(m => `js/${m}.js`), "js/app.js?v=1", "geptec-kit.js?v=1",
   "dados/moleculas.json",
   // motor químico do OrganiLab (compartilhado)
-  ...["estrutura","nomenclatura","desenho2d","propriedades","quim3d"].map(m => `../organica/js/${m}.js`), "../organica/lib/openchemlib.js", "../organica/lib/openchemlib-dados.json",
+  ...["estrutura","nomenclatura","desenho2d","propriedades","quim3d","atividades","mecanismo","grafico","ensaios","vivo","conteudo/util","conteudo/fundamentos","conteudo/oxigenadas","conteudo/mistas"].map(m => `../organica/js/${m}.js`),
+  // estruturas das unidades da Jornada (Etapa 3)
+  "../organica/dados/estruturas.json", "../organica/dados/moleculas.json", "../organica/lib/openchemlib.js", "../organica/lib/openchemlib-dados.json",
   ...["butlerov.jpg", "chevreul.jpg", "dumas.jpg", "hofmann.jpg", "liebig.jpg", "lister.jpg", "pasteur.jpg", "williamson.jpg", "wohler.jpg", "wurtz.jpg"].map(f => `img/cientistas/${f}`),
-  "geptec-circulo.png", "geptec-horizontal.png", "ifal-horizontal.png", "ifal-vertical.png", "icone-192.png", "icone-512.png",
+  "geptec-circulo.png", "geptec-horizontal.png", "ifal-horizontal.png", "ifal-vertical.png", "icone-192.png?v=ic2", "icone-512.png?v=ic2",
   // do GeoMol: three.js, QR Code, utilitários e o visor 3D
   "../geometriamolecular/vendor/three/three.module.min.js", "../geometriamolecular/vendor/qrcode/qrcode.js",
   ...["util", "visor3d", "quimica", "vsepr"].map(m => `../geometriamolecular/js/${m}.js`), "../geometriamolecular/vendor/aruco/aruco.js?v=1",

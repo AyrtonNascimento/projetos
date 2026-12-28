@@ -7,8 +7,8 @@
 const V = new URL(self.location.href).searchParams.get("v") || "0";
 const CACHE = "roleta-" + V, EXTERNO = "roleta-externo";
 const ARQUIVOS = [
-  "./", "index.html", "manifest.webmanifest", "js/offline.js", "geptec-kit.js",
-  ...["geptec-circulo", "geptec-horizontal", "ifal-horizontal", "ifal-vertical"].map(f => `${f}.png`), "icone-192.png", "icone-512.png",
+  "./", "index.html", "manifest.webmanifest?v=ic2", "js/offline.js", "geptec-kit.js",
+  ...["geptec-circulo", "geptec-horizontal", "ifal-horizontal", "ifal-vertical"].map(f => `${f}.png`), "icone-192.png?v=ic2", "icone-512.png?v=ic2",
   // do portal GEPTEC (login, acessibilidade, compartilhar, contador, botão das cenas 3D)
   "../auth.js", "../acessibilidade.js", "../compartilhar.js", "../contador.js", "../3d/botao.js"
 ];

@@ -39,8 +39,8 @@ export function medalhas(P){
   const us = vals(P.unidades), est3 = us.filter(r => estrelas(r).every(Boolean)).length, hip = us.filter(r => r.h !== undefined).length + vals(P.investigacoes).filter(r => r.h !== undefined).length;
   const M = (id, t, d, v, n) => ({ id, t, d, v: Math.min(v, n), n, ok: v >= n });
   return [M("primeira", "Primeira ligação", "Concluir uma unidade", us.filter(r => resumoUnidade(r).feita).length, 1), M("hipoteses", "Mente curiosa", "Registrar 10 hipóteses", hip, 10), M("estrelas", "Constelação", "Ganhar 3 estrelas em 5 unidades", est3, 5),
-    M("arquiteto", "Arquitetura molecular", "Concluir 5 desafios no construtor", (P.desafios || []).length, 5), M("investiga", "Investigação completa", "Concluir as 5 investigações", vals(P.investigacoes).filter(invFeita).length, 5), M("mundo", "Olhar no mundo", "Concluir 5 temas do Mundo Real", vals(P.mundo).filter(temaFeito).length, 5),
-    M("escuta", "Boa companhia", "Ouvir ou ler todos os cientistas", (P.sab || []).length, 10), M("colecao", "Coleção", "Explorar 20 moléculas", (P.vistas || []).length, 20), M("equipe", "Boa equipe", "Participar de 3 aulas ao vivo", vals(P.salas).filter(r => r.r).length, 3)];
+    M("arquiteto", "Arquitetura molecular", "Concluir 5 desafios dos dados", (P.desafios || []).length, 5), M("dados", "Mão boa nos dados", "Acertar 10 rodadas dos dados", +(P.rodadas && P.rodadas.c) || 0, 10), M("mundo", "Jornada completa", "Carimbar os seis mundos", mundos(P).filter(m => m.feitas === m.us.length).length, 6),
+    M("escuta", "Boa companhia", "Ouvir ou ler todos os cientistas", (P.sab || []).length, 10), M("colecao", "Coleção", "Explorar 20 moléculas", (P.vistas || []).length, 20)];
 }
 /* carimbo do mundo: todas as unidades da trilha concluídas */
 export const mundos = P => MODULOS.map(m => { const us = UNIDADES.filter(u => u.mod === m.id && (P.trilha === "vestibular" || u.n !== "vestibular")); return { ...m, us, feitas: us.filter(u => feita(P, u.id)).length }; }).filter(m => m.us.length);

@@ -10,10 +10,10 @@ const M = "20261220a";
 const M2 = "20261226b", NOVOS = ["rarv", "ra-pagina"]; // módulos trocados depois (o resto do site importa os outros com M)
 const MODULOS = ["atualizar3d", "base3d", "captura", "editor", "epi3d", "equip3d", "marcador", "modelos3d", "ra-pagina", "rarv", "utensilios3d", "visor3d"];
 const ARQUIVOS = [
-  "./", "index.html", "ra.html", "cartoes.html", "manifest.webmanifest", "rarv.css?v=20261226c", `acervo.js?v=${M}`, "desafios-dados.js?v=20261216",
+  "./", "index.html", "ra.html", "cartoes.html", "manifest.webmanifest?v=ic2", "rarv.css?v=20261226c", `acervo.js?v=${M}`, "desafios-dados.js?v=20261216",
   "geptec-kit.js?v=20261216q", `js/offline.js?v=${V}`, ...MODULOS.map(m => `js/${m}.js?v=${NOVOS.includes(m) ? M2 : M}`),
   "geptec-circulo.png", "geptec-horizontal.png", "ifal-horizontal.png", "ifal-vertical.png", "avatar.png", "meunome.png", "sem-foto.svg",
-  "icone-192.png", "icone-512.png",
+  "icone-192.png?v=ic2", "icone-512.png?v=ic2",
   "lib/three/three.module.min.js", "lib/three/addons/controls/OrbitControls.js", "lib/three/addons/environments/RoomEnvironment.js",
   "lib/three/addons/exporters/USDZExporter.js", "lib/three/addons/libs/fflate.module.js", "lib/three/addons/geometries/RoundedBoxGeometry.js",
   "lib/qrcode/qrcode.js", "lib/aruco/aruco.js?v=1",

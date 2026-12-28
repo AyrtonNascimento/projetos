@@ -8,8 +8,8 @@ const V = new URL(self.location.href).searchParams.get("v") || "0";
 const CACHE = "separalab-" + V, EXTERNO = "separalab-externo";
 const MODULOS = ["aovivo","app","aprender","bequer3d","captura","cartoes","cenas3d","cenasids","comparador","conceitos3d","curiosidades","curvas","desenho","destilacao","diagnostico","erlen-desenho","erlen","fasecheck","fases","fenomenos3d","festa","fichas","fluxo","inicio","lab3d","laboratorios","mascote","materia","materia3d","materiais","metodos","mix3d","mixbuilder","molecdados","moleculas3d","motor","painel","pesosturma","processo","processo3d","processos","propriedades","quiz","rede","relatorio","separaflow","simular","sistemas","sobre","substancias","transformacoes","turmas","tutor","util","vidrarias","offline"];
 const ARQUIVOS = [
-  "./", "index.html", "manifest.webmanifest", `css/separalab.css?v=${V}`, ...MODULOS.map(m => `js/${m}.js?v=${V}`), "geptec-kit.js?v=1",
-  "geptec-circulo.png", "geptec-horizontal.png", "ifal-horizontal.png", "ifal-vertical.png", "icone-192.png", "icone-512.png",
+  "./", "index.html", "manifest.webmanifest?v=ic2", `css/separalab.css?v=${V}`, ...MODULOS.map(m => `js/${m}.js?v=${V}`), "geptec-kit.js?v=1",
+  "geptec-circulo.png", "geptec-horizontal.png", "ifal-horizontal.png", "ifal-vertical.png", "icone-192.png?v=ic2", "icone-512.png?v=ic2",
   // do LABQUIM: three.js, QR Code e o acervo de vidrarias
   "../vidrariasequipamentos/lib/three/three.module.min.js", "../vidrariasequipamentos/lib/qrcode/qrcode.js", "../vidrariasequipamentos/acervo.js?v=20261220a",
   // do portal GEPTEC (login, acessibilidade, compartilhar, contador, botão das cenas 3D)
