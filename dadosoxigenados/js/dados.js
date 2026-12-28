@@ -8,7 +8,7 @@
    Veio das Roletas do RoletasLab 3D: o que mudou foram os dados e as funções oxigenadas.
    ========================================================= */
 import { $, $$, esc } from "../../geometriamolecular/js/util.js";
-import { DADOS, ORDEM, criarDado, planificacaoSVG, som } from "./dados/dado.js";
+import { DADOS, ORDEM, criarDado, planificacaoSVG, som, animacao } from "./dados/dado.js";
 import * as R from "./dados/rodada.js";
 import * as Q from "./dados/quimica.js";
 import { prontoDesenho } from "./dados/desenho.js";
@@ -36,6 +36,18 @@ export const DESAFIOS = [
   { id: "d7", t: "O carbono do sal conta", d: "2 carbonos, “an” e sal. Monte o sal e responda: quantos carbonos tem a cadeia principal?", etapa: 3, comb: { n: 2, lig: "an", fn: "sal" }, ok: av => av.correta },
   { id: "d8", t: "Éster: de que lado está o ácido?", d: "3 carbonos e éster. Monte o <b>etanoato de metila</b>: a parte do ácido tem 2 carbonos e o C=O.", etapa: 3, comb: { n: 3, lig: "an", fn: "ester" }, ok: av => av.correta && /^etanoato de metila$/.test(av.certo.nome), nao: "Esse é o metanoato de etila. Troque o lado do C=O: ele fica na parte de 2 carbonos." }
 ];
+
+/* tela cheia: some tudo o que não é jogo. No iPhone, que não libera a tela cheia do navegador, o jogo ocupa a janela */
+let recusou = false;   // quem saiu da tela cheia não volta a ela sem pedir
+const cheia = { get ligada() { return document.body.classList.contains("modo-jogo"); },
+  entrar() { document.body.classList.add("modo-jogo"); recusou = false; const h = document.documentElement, f = h.requestFullscreen || h.webkitRequestFullscreen; if (f && !document.fullscreenElement) Promise.resolve(f.call(h)).catch(() => {}); pintarBarra(); scrollTo(0, 0); },
+  sair() { document.body.classList.remove("modo-jogo"); if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {}); pintarBarra(); } };
+function pintarBarra() {
+  const b = $("#dxBarra"); if (!b) return; const t = $("[data-cheia]", b), s = $("[data-som]", b), a = $("[data-anim]", b);
+  t.textContent = cheia.ligada ? "✕ Sair" : "⛶ Tela cheia"; t.setAttribute("aria-pressed", String(cheia.ligada)); t.setAttribute("aria-label", cheia.ligada ? "Sair da tela cheia" : "Tela cheia");
+  s.textContent = som.ligado ? "🔊 Som ligado" : "🔇 Som desligado"; s.setAttribute("aria-pressed", String(som.ligado));
+  a.textContent = animacao.ligada ? "🎬 Animação ligada" : "🎬 Animação desligada"; a.setAttribute("aria-pressed", String(animacao.ligada)); a.disabled = animacao.presa; a.title = animacao.presa ? "O botão ♿ está com menos movimento" : "";
+}
 
 const tirarTags = t => String(t).replace(/<[^>]+>/g, "").replace(/&nbsp;/g, " ");
 
@@ -65,9 +77,16 @@ export async function montar(el, ctx, params){
 
   el.innerHTML = `<div class="cab"><h1>Dados</h1><p>Os sete dados do Capítulo 11: jogue, monte a molécula e dê o nome. O jogo confere tudo pela IUPAC 2013 e mostra a molécula em 3D.</p></div>
     <nav class="seg rl-abas" aria-label="Partes do jogo">${[["jogar", "🎲 Jogar", ""], ["desafios", "🏅 Desafios", "/desafios"], ["livre", "🎲 Dados soltos", "/livre"], ["imprimir", "🖨️ Planificações", "/imprimir"]].map(([id, t, h]) => `<a href="#/dados${h}"${aba === id ? ' aria-current="page"' : ""}>${t}</a>`).join("")}</nav>
+    ${aba === "imprimir" ? "" : `<div class="linha dx-barra" id="dxBarra"><button type="button" class="btn" data-cheia></button><button type="button" class="btn" data-som></button><button type="button" class="btn" data-anim></button></div>`}
     <p class="sr" id="rlAnuncio" aria-live="polite"></p>
     <div class="rlj" id="rlCorpo"><p class="dica">Preparando os desenhos…</p></div>`;
   const corpo = $("#rlCorpo");
+  if (aba !== "imprimir") {
+    $("[data-cheia]", el).onclick = () => { if (cheia.ligada) { recusou = true; cheia.sair(); } else cheia.entrar(); };
+    $("[data-som]", el).onclick = () => { som.alternar(); pintarBarra(); }; $("[data-anim]", el).onclick = () => { animacao.alternar(); pintarBarra(); }; pintarBarra();
+  }
+  const aoJogar = () => { if (!recusou && !cheia.ligada) cheia.entrar(); }, aoMudarTela = () => { if (!document.fullscreenElement && cheia.ligada) { recusou = true; cheia.sair(); } };
+  corpo.addEventListener("dado:jogar", aoJogar); document.addEventListener("fullscreenchange", aoMudarTela);
   if (aba === "jogar" || aba === "desafios") await prontoDesenho();
 
   /* mostra a molécula montada em 3D, com RA e RV */
@@ -109,10 +128,8 @@ export async function montar(el, ctx, params){
     limpar3D(); P.rodadas.e = etapa;
     corpo.innerHTML = `<div class="seg rl-etapas" role="group" aria-label="Etapa do jogo">${[1, 2, 3].map(k => `<button type="button" data-et="${k}" aria-pressed="${k === etapa}">${ETAPAS[k].t}</button>`).join("")}</div>
       <p class="dica">${ETAPAS[etapa].d} <span class="rl-placar">Rodadas: <b>${P.rodadas.j}</b> · certas: <b>${P.rodadas.c}</b>${P.rodadas.m[etapa] ? ` · melhor nota nesta etapa: <b>${P.rodadas.m[etapa]}</b>` : ""}</span></p>
-      <div class="linha"><button type="button" class="btn" data-som aria-pressed="${som.ligado}">${som.ligado ? "🔊 Som ligado" : "🔇 Som desligado"}</button></div>
       <section class="painel rl-sorteio"><h2>Lance dos dados</h2><div class="rl-s"></div></section><div class="rl-ct"></div>`;
     $$("[data-et]", corpo).forEach(b => b.onclick = () => jogar(+b.dataset.et));
-    $("[data-som]", corpo).onclick = e => { som.alternar(); e.currentTarget.setAttribute("aria-pressed", String(som.ligado)); e.currentTarget.textContent = som.ligado ? "🔊 Som ligado" : "🔇 Som desligado"; };
     R.sorteio($(".rl-s", corpo), { etapa, cb, anunciar, aoFim: comb => {
       let contada = false;
       painelConstrucao($(".rl-ct", corpo), comb, etapa, (av, res) => {
@@ -156,9 +173,7 @@ export async function montar(el, ctx, params){
   /* ---------- DADOS SOLTOS ---------- */
   function livre(){
     corpo.innerHTML = `<p class="dica">Os sete dados soltos, para jogar com a turma no projetor. Eles não conferem nada: use-os junto com os dados de papel (veja as planificações).</p>
-      <div class="linha"><button type="button" class="btn" data-som aria-pressed="${som.ligado}">${som.ligado ? "🔊 Som ligado" : "🔇 Som desligado"}</button></div>
       <div class="rodas dados-mesa rl-livre"></div>`;
-    $("[data-som]", corpo).onclick = e => { som.alternar(); e.currentTarget.setAttribute("aria-pressed", String(som.ligado)); e.currentTarget.textContent = som.ligado ? "🔊 Som ligado" : "🔇 Som desligado"; };
     const lugar = $(".rl-livre", corpo);
     ORDEM.forEach(k => { const d = document.createElement("div"); lugar.appendChild(d); criarDado(d, DADOS[k], { anunciar }); });
     cb.dizer("Comece pelo dado 01: ele diz se o próximo é o 02 ou o 03. Na 3ª etapa, ele diz se a função vem do 06 ou do 07.");
@@ -175,5 +190,5 @@ export async function montar(el, ctx, params){
   }
 
   ({ jogar: () => jogar(P.rodadas.e), desafios: () => desafios(params[1]), livre, imprimir })[aba]();
-  return { desmontar(){ limpar3D(); document.querySelectorAll(".dado-ov").forEach(o => o.remove()); document.body.classList.remove("dado-cheio"); } };
+  return { desmontar(){ limpar3D(); document.removeEventListener("fullscreenchange", aoMudarTela); document.querySelectorAll(".dado-ov").forEach(o => { if (o.fechar) o.fechar(); o.remove(); }); const ficou = /^#\/dados(\/|$)/.test(location.hash) && !/imprimir/.test(location.hash); if (cheia.ligada && !ficou) cheia.sair(); document.body.classList.remove("dado-cheio"); } };
 }

@@ -46,6 +46,14 @@ async function compor() {
     const escuro = document.documentElement.classList.contains("escuro");
     // os dados: o que rola em tela cheia vem primeiro; de cada um vai a face da frente
     const ov = document.querySelector(".dado-ov");
+    // a mesa em 3D vai inteira para o quadro, com o nome do dado e o resultado
+    const m3 = ov && ov.querySelector("canvas.dado-ov-3d");
+    if (m3 && m3.width) {
+      if (cv.height !== 720) cv.height = 720; const x = cv.getContext("2d"), e = Math.max(LARG / m3.width, 720 / m3.height), w = m3.width * e, h = m3.height * e, tx = s => ((ov.querySelector(s) || {}).textContent || "").trim();
+      x.fillStyle = "#041f1c"; x.fillRect(0, 0, LARG, 720); x.drawImage(m3, (LARG - w) / 2, (720 - h) / 2, w, h);
+      x.textAlign = "center"; x.textBaseline = "top"; x.fillStyle = "#fff"; x.font = "800 34px system-ui, sans-serif"; x.fillText(tx(".dado-ov-tit b"), LARG / 2, 30, LARG - 80);
+      x.fillStyle = "#fde047"; x.font = "800 44px system-ui, sans-serif"; x.fillText(tx(".dado-ov-res"), LARG / 2, 630, LARG - 80); x.textAlign = "left"; ocupado = false; return;
+    }
     const dados = [...(ov ? [{ el: ov, tit: (ov.querySelector(".dado-ov-tit b") || {}).textContent || "", cor: getComputedStyle(ov).getPropertyValue("--cor").trim() }] : []),
       ...[...main.querySelectorAll(".dado")].filter(d => d.getBoundingClientRect().width > 0).map(d => ({ el: d, tit: (d.querySelector(".dado-titulo b") || {}).textContent || "", cor: (d.querySelector(".dado-cubo") || d).style.getPropertyValue("--cor") }))];
     const rodas = dados.slice(0, 6);

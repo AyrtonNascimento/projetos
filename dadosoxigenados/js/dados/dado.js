@@ -1,11 +1,13 @@
 /* =========================================================
    OxigenoDados 3D · os sete dados do Capítulo 11
-   Cada dado é um cubo 3D feito em CSS (seis faces de verdade). O sorteio vem primeiro
-   (crypto.getRandomValues, sem viés) e só depois a animação leva a face sorteada para a frente:
+   O sorteio vem primeiro (crypto.getRandomValues, sem viés) e só depois a animação mostra a face sorteada:
    rolar mais rápido, mais devagar ou sem movimento não muda o resultado.
-   Enquanto rola, o dado vem para a tela inteira e faz o som de dado chacoalhando.
+   O dado rola na tela inteira, numa mesa em 3D com física e som de cada quique (mesa3d.js).
+   Sem WebGL, vale o cubo de CSS com seis faces, que também guarda a face sorteada para a foto (cap2d.js).
    As faces e as cores seguem as planificações do capítulo (dados 01 a 07); a face Escolha é preta.
    ========================================================= */
+
+import { suporta3D } from "../molecula.js";
 
 /* número inteiro sem viés entre 0 e n-1 (rejeita o resto da divisão) */
 export function sortear(n) {
@@ -30,7 +32,14 @@ export const DADOS = {
 };
 export const ORDEM = ["d01", "d02", "d03", "d04", "d05", "d06", "d07"];
 
-const semMovimento = () => matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("a11y-movimento");
+/* animação do dado: a escolha feita no botão vale mais que a do sistema; o botão ♿ (menos movimento) vale sempre */
+let querAnim = null;
+try { querAnim = localStorage.getItem("dados_oxigenadas_anim"); } catch (e) {}
+const semMovimento = () => document.documentElement.classList.contains("a11y-movimento") || (querAnim === null ? matchMedia("(prefers-reduced-motion: reduce)").matches : querAnim === "0");
+export const animacao = { get ligada() { return !semMovimento(); }, get presa() { return document.documentElement.classList.contains("a11y-movimento"); }, alternar() { querAnim = semMovimento() ? "1" : "0"; try { localStorage.setItem("dados_oxigenadas_anim", querAnim); } catch (e) {} return !semMovimento(); } };
+/* a mesa 3D (Three.js) só é baixada quando aparece o primeiro dado */
+let pedida = null;
+const pegarMesa = () => { if (!suporta3D()) return Promise.resolve(null); return (pedida || (pedida = import("./mesa3d.js"))).then(m => m.mesa()).catch(e => { console.error(e); pedida = null; return null; }); };
 let somLigado = true;
 try { somLigado = localStorage.getItem("dados_oxigenadas_som") !== "0"; } catch (e) {}
 export const som = { get ligado() { return somLigado; }, alternar() { somLigado = !somLigado; try { localStorage.setItem("dados_oxigenadas_som", somLigado ? "1" : "0"); } catch (e) {} return somLigado; } };
@@ -69,7 +78,7 @@ const cuboHTML = D => `<div class="dado-cena" aria-hidden="true"><div class="dad
 export function criarDado(el, D, { aoSortear = () => {}, anunciar = () => {}, rotuloBotao = "🎲 Jogar o dado", forcar = null } = {}) {
   el.classList.add("dado");
   el.innerHTML = `<div class="dado-titulo"><b>${D.titulo}</b><small>${D.pergunta}</small></div>
-    <div class="dado-lugar">${cuboHTML(D)}</div>
+    <div class="dado-lugar">${cuboHTML(D)}<canvas class="dado-foto" aria-hidden="true" hidden></canvas></div>
     <button type="button" class="btn pri dado-bt">${rotuloBotao}</button>
     <p class="dado-res" aria-live="polite"></p><div class="dado-esc"></div>`;
   const cubo = () => el.querySelector(".dado-cubo"), bt = el.querySelector(".dado-bt"), res = el.querySelector(".dado-res"), escBox = el.querySelector(".dado-esc");
@@ -77,60 +86,75 @@ export function criarDado(el, D, { aoSortear = () => {}, anunciar = () => {}, ro
   const INCL = "rotateX(-20deg) rotateY(26deg)", pose = () => `${INCL} rotateX(${rx}deg) rotateY(${ry}deg)`;
   let rx = 0, ry = 0, rolando = false;
   cubo().style.transform = pose();
+  let face3d = 0;
+  const foto = () => pegarMesa().then(async M => { if (!M || !el.isConnected) return; if (document.fonts && document.fonts.load) await document.fonts.load("800 40px Archivo").catch(() => {}); const c = el.querySelector(".dado-foto"); c.hidden = false; if (M.foto(D, face3d, c)) el.classList.add("tem-3d"); else if (!el.classList.contains("tem-3d")) c.hidden = true; });
+  foto();
   async function rolar() {
     if (rolando) return null;
     rolando = true; bt.disabled = true; res.textContent = "Rolando…"; escBox.innerHTML = "";
+    el.dispatchEvent(new CustomEvent("dado:jogar", { bubbles: true }));   // ainda dentro do clique: o navegador só aceita a tela cheia assim
     const k = forcar != null ? forcar : sortear(6);                    // 1) sorteio
     const [fx, fy] = FRENTE[k], mov = !semMovimento();
     const giroX = mov ? 2 + sortear(2) : 0, giroY = mov ? 2 + sortear(2) : 0;
     const alvo = (atual, base, voltas) => { const r = ((base - atual) % 360 + 360) % 360; return atual + voltas * 360 + r; };
     rx = alvo(rx, fx, giroX); ry = alvo(ry, fy, giroY);
-    const c = cubo(), dur = mov ? 1900 : 0, tela = dur ? telaCheia() : null;   // pega o cubo antes: a tela cheia o leva para outra camada
+    const M = await pegarMesa(), c = cubo(), dur = mov && !M ? 1900 : 0, tela = M || dur ? telaCheia(M) : null;   // pega o cubo antes: sem WebGL, a tela cheia o leva para outra camada
+    if (M) { if (mov) await tela.rolar(k); else tela.parado(k); face3d = k; }
     c.style.transition = dur ? `transform ${dur}ms cubic-bezier(.15,.75,.2,1)` : "none";
     c.style.transform = pose();
     if (dur) { const parar = chacoalhar(dur); await new Promise(r => setTimeout(r, dur)); parar(); }
     const face = D.faces[k];
     final();
     res.innerHTML = `Caiu: <b>${escH(face.r)}</b>`;
-    if (tela) await tela.mostrar(face);
-    el.querySelectorAll(".dado-face").forEach((x, i) => x.classList.toggle("sorteada", i === k));
+    const naTela = tela ? await tela.mostrar(face) : null;
+    foto(); el.querySelectorAll(".dado-face").forEach((x, i) => x.classList.toggle("sorteada", i === k));
     anunciar(`${D.titulo}: ${face.fala}.`);
     let saida = face;
-    if (face.escolha) saida = await escolher();
+    if (face.escolha) saida = naTela ? escolhida(naTela) : await escolher();
     rolando = false; bt.disabled = false;
     aoSortear(saida, k);
     return saida;
   }
-  /* face "Escolha": o jogador decide o valor entre as faces de verdade desse dado */
+  /* face "Escolha": o jogador decide o valor entre as faces de verdade desse dado (na tela cheia ou, se ela foi fechada, no cartão) */
+  const opcoesHTML = () => `<div class="opcoes">${D.opcoes.map((o, i) => `<button type="button" class="btn" data-o="${i}">${escH(o.r)}</button>`).join("")}</div>`;
+  function escolhida(o) {
+    escBox.innerHTML = `<p>Você escolheu: <b>${escH(o.r)}</b></p>`;
+    res.innerHTML = `Escolha → <b>${escH(o.r)}</b>`; anunciar(`Você escolheu ${o.fala}.`);
+    return { ...o, escolhida: true };
+  }
   function escolher() {
     return new Promise(r => {
-      escBox.innerHTML = `<p><b>Caiu ESCOLHA:</b> você decide.</p><div class="opcoes">${D.opcoes.map((o, i) => `<button type="button" class="btn" data-o="${i}">${escH(o.r)}</button>`).join("")}</div>`;
-      escBox.querySelectorAll("[data-o]").forEach(b => b.addEventListener("click", () => {
-        const o = D.opcoes[+b.dataset.o]; escBox.innerHTML = `<p>Você escolheu: <b>${escH(o.r)}</b></p>`;
-        res.innerHTML = `Escolha → <b>${escH(o.r)}</b>`; anunciar(`Você escolheu ${o.fala}.`);
-        r({ ...o, escolhida: true });
-      }));
+      escBox.innerHTML = `<p><b>Caiu ESCOLHA:</b> você decide.</p>${opcoesHTML()}`;
+      escBox.querySelectorAll("[data-o]").forEach(b => b.addEventListener("click", () => r(escolhida(D.opcoes[+b.dataset.o]))));
       escBox.querySelector("button").focus();
     });
   }
-  /* tela cheia: leva o dado para uma camada por cima de tudo e o devolve depois do resultado */
-  function telaCheia() {
+  /* tela cheia: a mesa 3D numa camada por cima de tudo (sem WebGL, leva o cubo de CSS e o devolve depois do resultado) */
+  function telaCheia(M) {
     const lugar = el.querySelector(".dado-cena"), marca = document.createComment("dado");
-    const ov = document.createElement("div"); ov.className = "dado-ov"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.setAttribute("aria-label", `${D.titulo} rolando`);
+    const ov = document.createElement("div"); ov.className = "dado-ov" + (M ? " com-3d" : ""); ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.setAttribute("aria-label", `${D.titulo} rolando`);
     ov.style.setProperty("--cor", D.cor);
     ov.innerHTML = `<p class="dado-ov-tit"><b>${D.titulo} · ${escH(D.nome)}</b><small>${escH(D.pergunta)}</small></p><div class="dado-ov-lugar"></div><p class="dado-ov-res" aria-live="polite">Rolando…</p><button type="button" class="btn dado-ov-sair">✕ Fechar</button>`;
-    lugar.replaceWith(marca); ov.querySelector(".dado-ov-lugar").appendChild(lugar); document.body.appendChild(ov); lugar.getBoundingClientRect(); document.body.classList.add("dado-cheio");
+    if (!M) { lugar.replaceWith(marca); ov.querySelector(".dado-ov-lugar").appendChild(lugar); }
+    document.body.appendChild(ov); lugar.getBoundingClientRect(); document.body.classList.add("dado-cheio");
+    if (M) M.abrir(ov, D);
     ov.classList.add("rolando");
     let fechado = false, soltar = null;
-    const fechar = () => { if (fechado) return; fechado = true; marca.replaceWith(lugar); ov.remove(); document.body.classList.remove("dado-cheio"); document.removeEventListener("keydown", tecla); if (soltar) soltar(); if (!bt.hidden) bt.focus(); };
+    const fechar = () => { if (fechado) return; fechado = true; if (M) M.fechar(); else marca.replaceWith(lugar); ov.remove(); document.body.classList.remove("dado-cheio"); document.removeEventListener("keydown", tecla); if (soltar) soltar(); if (!bt.hidden) bt.focus(); };
     const tecla = e => { if (e.key === "Escape") fechar(); };
     document.addEventListener("keydown", tecla);
     const sair = ov.querySelector(".dado-ov-sair"); sair.addEventListener("click", fechar); sair.focus();
-    return { mostrar(face) {
-      if (fechado) return Promise.resolve();
+    ov.fechar = fechar;   // a troca de página fecha a mesa por aqui
+    return { rolar: k => M.rolar(k, f => batida(0.08 + 0.3 * f)), parado: k => { if (!fechado) M.mostrarParado(k); }, mostrar(face) {
+      if (fechado) return Promise.resolve(null);
       ov.classList.remove("rolando");
       ov.querySelector(".dado-ov-res").innerHTML = `Caiu: <b>${escH(face.r)}</b>`; ov.classList.add("parou"); sair.textContent = "Continuar ▶";
-      return new Promise(r => { soltar = r; setTimeout(fechar, 1800); });   // 1,8 s para ler, ou toque em Continuar
+      return new Promise(r => {
+        let o = null; soltar = () => r(o);
+        if (!face.escolha) { setTimeout(fechar, M ? 2200 : 1800); return; }   // tempo para ler, ou toque em Continuar
+        const cx = document.createElement("div"); cx.className = "dado-ov-esc"; cx.innerHTML = `<p>Você decide:</p>${opcoesHTML()}`; sair.before(cx); sair.hidden = true;
+        cx.querySelectorAll("[data-o]").forEach(b => b.addEventListener("click", () => { o = D.opcoes[+b.dataset.o]; fechar(); })); cx.querySelector("button").focus();
+      });
     } };
   }
   bt.addEventListener("click", rolar);
