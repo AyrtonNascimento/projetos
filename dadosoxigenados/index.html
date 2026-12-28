@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OxigenoDados 3D · GEPTEC</title>
+<meta name="description" content="Funções oxigenadas (álcoois, fenóis, éteres, aldeídos, cetonas, ácidos carboxílicos, ésteres e sais) em 3D, realidade aumentada e virtual, com fichas, cuidados de segurança e cartões para imprimir. Baseado no jogo Dados das Funções Oxigenadas.">
+<meta name="theme-color" content="#062a27">
+<link rel="icon" href="geptec-circulo.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icone-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/oxigenodados.css?v=1">
+<script type="importmap">
+{ "imports": { "three": "../geometriamolecular/vendor/three/three.module.min.js" } }
+</script>
+</head>
+<body class="jogo">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<div class="topo-inst"><div id="gkBar"></div></div>
+
+<header class="topo">
+  <a class="marca" href="#/inicio" aria-label="OxigenoDados 3D: início">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="4" width="32" height="32" rx="8" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="12.5" cy="12.5" r="2.6" fill="currentColor" opacity=".6"/><circle cx="27.5" cy="27.5" r="2.6" fill="currentColor" opacity=".6"/><circle cx="20" cy="20" r="8" fill="#0f766e" stroke="#fff" stroke-width="2"/><text x="20" y="23.8" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff" font-family="Archivo,sans-serif">O</text></svg>
+    <span>OxigenoDados <b>3D</b></span>
+  </a>
+  <a class="xp-chip" id="xpChip" href="#/moleculas" hidden></a>
+  <button type="button" class="menu-bt" id="menuBt" aria-expanded="false" aria-controls="abas">Menu</button>
+  <nav class="abas" id="abas" aria-label="Ambientes">
+    <a href="#/inicio" data-r="inicio">Início</a>
+    <a href="#/moleculas" data-r="moleculas molecula">Moléculas</a>
+    <a href="#/comparar" data-r="comparar">Comparar</a>
+    <a href="#/ra" data-r="ra" aria-label="RA: Realidade Aumentada" title="Realidade Aumentada">RA</a>
+    <a href="#/rv" data-r="rv" aria-label="RV: Realidade Virtual" title="Realidade Virtual">RV</a>
+    <a href="#/cartoes" data-r="cartoes">Cartões</a>
+    <a href="#/sobre" data-r="sobre">Sobre</a>
+  </nav>
+</header>
+
+<p class="off-aviso" id="offAviso" role="status" hidden></p>
+<main id="conteudo" tabindex="-1"><p class="carregando">Carregando as moléculas oxigenadas…</p></main>
+
+<footer class="rodape">
+  <p><b>OxigenoDados 3D</b> · Grupo funcional, estrutura e nomenclatura em jogo · GEPTEC – IFAL Campus Batalha. <a href="#/sobre">Fontes, correções do capítulo e privacidade</a></p>
+</footer>
+<noscript><p class="carregando">Esta plataforma precisa de JavaScript ativado.</p></noscript>
+
+<script src="../acessibilidade.js?v=2"></script>
+<script src="../contador.js?v=2" defer></script>
+<script src="../compartilhar.js?v=1" defer></script>
+<script src="../auth.js?v=21"></script>
+<script src="../3d/botao.js?v=1" data-p="dados_oxigenadas" defer></script>
+<script src="geptec-kit.js?v=1"></script>
+<script>
+GEPTEC.init({
+  jogo: "OxigenoDados 3D",
+  subtitulo: "Grupo funcional, estrutura e nomenclatura em jogo",
+  linhas: [[1, "Tecnologias Educacionais e Jogos"], [4, "Recursos Didáticos e Inovação Pedagógica"]],
+  cor: "#062a27", corTexto: "#fff", corTitulo: "#0f766e", corSuave: "#e6f4f1",
+  fonte: "Archivo,'Segoe UI',system-ui,sans-serif", fonteTitulo: "Archivo,'Segoe UI',system-ui,sans-serif",
+  regras: {
+    titulo: "Como usar o OxigenoDados 3D",
+    intro: "Uma plataforma para <b>ver, comparar e reconhecer</b> as funções oxigenadas, feita a partir do jogo <b>Dados das Funções Oxigenadas</b> (Capítulo 11). Use na ordem que quiser.",
+    lembrar: "dados_oxigenadas_regras_ok",
+    blocos: [
+      { t: "Moléculas", html: "<ul><li>São 55 fichas: álcoois, fenóis, éteres, aldeídos, cetonas, ácidos carboxílicos, ésteres, sais de ácido carboxílico, moléculas com mais de uma função e quatro hidrocarbonetos de referência do capítulo.</li><li>Na ficha de cada uma, gire o modelo 3D e toque em um átomo ou em uma ligação para ler a explicação.</li><li>A ficha mostra quantos carbonos tem a cadeia principal e liga a molécula às questões do capítulo.</li><li>Toda ficha traz um alerta de segurança.</li></ul>" },
+      { t: "Comparar", html: "<ul><li>Coloque de duas a quatro moléculas lado a lado, com a mesma escala.</li><li>Experimente etanol, metoximetano, etanal e ácido etanoico e veja quem ferve mais alto: as ligações de hidrogênio explicam.</li></ul>" },
+      { t: "Realidade Aumentada e Virtual", html: "<ul><li>Cada molécula tem um cartão com marcador. Aponte a câmera e o modelo aparece sobre o papel.</li><li>Sem câmera ou sem óculos, o 3D na tela mostra o mesmo conteúdo.</li></ul>" },
+      { t: "O Ox", html: "<ul><li>É o mediador da plataforma: um dado de seis faces com o O do oxigênio no meio. Ele comenta cada área e confere com você a valência do carbono e a numeração IUPAC, sem tirar pontos.</li></ul>" },
+      { t: "O que ainda vem", html: "<ul><li>O simulador dos dados com o construtor, a Jornada com seis mundos, Investigar, Mundo Real, turmas e aula ao vivo chegam nas próximas etapas.</li></ul>" },
+      { t: "Acessibilidade", html: "<ul><li>Botão ♿: tamanho da letra, contraste, leitura em voz alta, Libras e menos movimento.</li><li>Todo modelo 3D tem fórmula 2D e descrição em texto, e aceita o teclado.</li></ul>" }
+    ],
+    botao: "Começar"
+  },
+  itens: [
+    "Eu consigo identificar o grupo funcional a partir da estrutura.",
+    "Eu consigo escolher a cadeia principal mais longa antes de nomear.",
+    "Eu consigo aplicar an, en e in corretamente.",
+    "Eu consigo diferenciar aldeído, cetona, álcool e éster.",
+    "Eu consigo usar a ordem alfabética em ramificações.",
+    "Eu consigo relacionar interações intermoleculares ao cotidiano.",
+    "Eu consigo explicar onde errei em uma estrutura."
+  ],
+  perguntaAprendi: "O que você aprendeu sobre as funções oxigenadas?",
+  stats: () => window.QO_STATS ? window.QO_STATS() : []
+});
+</script>
+<script type="module" src="js/app.js?v=1"></script>
+</body>
+</html>
