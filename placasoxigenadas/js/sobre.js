@@ -3,7 +3,6 @@ import { CIENTISTAS } from "./conteudo/cientistas.js";
 /* pontos do material do jogo que pedem a decisão da coordenação */
 export const CONFIRMAR = [
   ["Regras do jogo", "a pasta tem as placas, as estruturas, os grupos e a tabela, mas não tem um texto com as regras", "Nada foi inventado: a partida na tela só será feita depois que as regras forem confirmadas."],
-  ["Autoria", "os arquivos não trazem autores, ano nem publicação", "Falta informar quem criou o jogo e como citar."],
   ["Placa do sal, estrutura", "o grupo aparece como “OMe”", "Redesenhada com O⁻ e M⁺ (metal). “OMe” costuma ser lido como metoxi (–OCH₃), o que faria do sal um éster."],
   ["Placa do sal, nome", "PREFIXO + INFIXO + OATO DE + PREFIXO + METAL", "A placa foi mantida. O nome usa só o metal no fim, sem prefixo: 3-metilbutanoato de potássio."],
   ["Placa do ácido", "RADICAL + ÁCIDO + PREFIXO + INFIXO + ÓICO", "A placa foi mantida. No nome, a palavra “ácido” vem primeiro (ácido 3,4-dimetilpentanoico) e, desde o Acordo Ortográfico, “oico” não leva acento."],
@@ -16,11 +15,12 @@ export function montar(el, ctx){
   const M = ctx.D.moleculas, kit = M.filter(m => m.est).length;
   el.innerHTML = `<div class="cab"><h1>Fontes, privacidade e requisitos</h1></div><div class="painel" style="max-width:80ch">
   <h2>De onde vem o jogo</h2><ul>
-    <li><b>Jogo de Placas: Funções Oxigenadas.</b> Material do GEPTEC: oito folhas de placas, 18 estruturas, dez placas de grupo e a tabela de respostas. As placas foram redesenhadas em vetor a partir dessas folhas. As figuras de fundo dos arquivos de estruturas e de grupos não foram usadas, porque a origem delas não está informada.</li>
+    <li><b>Jogo de Placas: Funções Oxigenadas</b>, de Ayrton Matheus da Silva Nascimento (2018): oito folhas de placas, 18 estruturas, dez placas de grupo e a tabela de respostas. As placas foram redesenhadas em vetor a partir dessas folhas. As figuras de fundo dos arquivos de estruturas e de grupos não foram usadas, porque a origem delas não está informada.</li>
     <li>As outras ${M.length - kit} moléculas são os exemplos das unidades de funções oxigenadas do <b>Aprender</b> do <a href="../organica/#/aprender">OrganiLab 3D</a>.</li>
     <li>Nomes sistemáticos: FAVRE, H. A.; POWELL, W. H. <i>Nomenclature of Organic Chemistry: IUPAC Recommendations and Preferred Names 2013</i>. Royal Society of Chemistry, 2014. Os nomes estão em português, com os números logo antes da parte que indicam (propan-2-ol).</li>
     <li>Fusão, ebulição e solubilidade: valores de referência arredondados, a 1 atm. Quando não há um valor confiável, a ficha diz “não informada”.</li>
     <li>Formas 3D: calculadas com a biblioteca aberta OpenChemLib e o campo de força MMFF94, pelo mesmo motor químico do OrganiLab 3D. Cada modelo mostra um arranjo de baixa energia; moléculas reais vibram e giram em torno das ligações simples.</li></ul>
+  <h2>Como citar</h2><ul style="overflow-wrap:anywhere"><li>O jogo: NASCIMENTO, Ayrton Matheus da Silva. <b>Jogo de placas</b>: funções oxigenadas. Vitória de Santo Antão, PE: IDV, 2018. 1 jogo didático.</li><li>A plataforma: GRUPO DE ESTUDOS E PESQUISAS EM TECNOLOGIA, EDUCAÇÃO E CIÊNCIA. <b>PlacasLab 3D</b>: junte as placas e dê nome à molécula. Versão 1.0. Batalha, AL: GEPTEC, IFAL Campus Batalha, 2026. Disponível em: https://institutoidv.org/geptec/placasoxigenadas/. Acesso em: (dia, mês e ano da sua visita).</li></ul>
   <h2>O que falta confirmar</h2><p>Encontramos estes pontos no material. Eles aguardam a decisão da coordenação.</p>
     <div class="tab-x" tabindex="0" role="region" aria-label="Pontos a confirmar"><table class="tab-er"><thead><tr><th scope="col">Onde</th><th scope="col">No material</th><th scope="col">Na plataforma</th></tr></thead><tbody>${CONFIRMAR.map(([a, b, c]) => `<tr><th scope="row">${a}</th><td>${b}</td><td>${c}</td></tr>`).join("")}</tbody></table></div>
   <h2>O que já existe e o que ainda vem</h2><ul>
