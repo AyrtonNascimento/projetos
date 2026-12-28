@@ -13,6 +13,7 @@ import { PLACAS, TIPOS, placaPorId, placaSVG } from "./placas/desenho.js";
 
 /* endereço, nome, texto, cor e ícone (24 × 24, só traço). Só o que já existe. */
 const AREAS = [
+  ["jogar", "Jogar com as placas", "Uma estrutura é sorteada e você escolhe as placas do nome. Sozinho, com a turma toda ou em até dez grupos.", "acido", "M12 2.5l8.2 4.75v9.5L12 21.5l-8.2-4.75v-9.5ZM10 8.5l5.5 3.5L10 15.5Z"],
   ["placas", "As placas do jogo", "Toque em cada placa para saber o que ela diz, com qual ela combina e em que moléculas aparece.", "eter", "M12 2.5l8.2 4.75v9.5L12 21.5l-8.2-4.75v-9.5ZM8 9h8M8 13h5"],
   ["placas/kit", "Imprimir o jogo", "Kit de 48 placas em oito folhas A4, pôster, as 18 estruturas, placas dos grupos e tabela de respostas.", "cetona", "M7 8V3h10v5M7 17H4V9h16v8h-3M7 14h10v7H7Z"],
   ["moleculas", "Moléculas", "As 18 estruturas do jogo e 12 exemplos do Aprender do OrganiLab, com modelo 3D, ficha e cuidados.", "aldeido", "M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9ZM12 7l4.3 2.5"],
@@ -33,7 +34,7 @@ export function montar(el, ctx){
   <section class="jor-h"><div><h1>Junte as placas e dê nome à molécula.</h1>
       <p class="jor-s">Carbonos, prefixos, infixos e terminações: cada placa é um pedaço do nome. Conheça as ${PLACAS.filter(p => p.tipo !== "vazia").length} placas do Jogo de Placas das Funções Oxigenadas, imprima o jogo para a turma e gire as ${ctx.D.moleculas.length} moléculas em 3D, em realidade aumentada e virtual.</p>
       ${nivelHTML(P)}
-      <p class="linha"><a class="btn pri gr" href="#/placas">Conhecer as placas</a><a class="btn gr" href="#/placas/kit">Imprimir o jogo</a></p>
+      <p class="linha"><a class="btn pri gr" href="#/jogar">Jogar</a><a class="btn gr" href="#/placas">Conhecer as placas</a><a class="btn gr" href="#/placas/kit">Imprimir o jogo</a></p>
       <p class="linha" data-instalar hidden></p></div>
     <div class="jor-c"><div class="palco3" id="inP">${tem3D ? "" : `<div class="sem-c heroi">${svg2D(par.d2, { destaque: fs, rotulo: "Estrutura do etanoato de etila, um éster", maxEsc: 3 })}</div>`}</div>
       <div class="linha jor-b" role="group" aria-label="Função do etanoato de etila">${fs.map(f => `<button type="button" class="fn cat-${f.f}" data-f="${f.f}" aria-pressed="false">Onde está o ${FUNCOES[f.f].nome.toLowerCase()}?</button>`).join("")}</div>
@@ -43,7 +44,7 @@ export function montar(el, ctx){
   <section class="jor-p" aria-labelledby="inA"><h2 id="inA">Escolha por onde entrar</h2><ul class="portais">${AREAS.map(([r, t, d, c, p]) => `<li class="cat-${c}"><a href="#/${r}"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="${p}"/></svg></i><span><b>${t}</b><small>${d}</small></span></a></li>`).join("")}</ul></section>
   <section class="mundo" aria-labelledby="inR"><header><h2 id="inR">Os cinco tipos de placa</h2><p>Toque em uma placa para ver o que ela diz.</p></header>
     ${Object.entries(TIPOS).map(([k, [t, d]]) => `<div class="pl-tipo"><p><b>${t}</b><small>${d}</small></p><ul class="pl-g">${VITRINE[k].map(id => `<li><a href="#/placas/${id}">${placaSVG(placaPorId(id))}</a></li>`).join("")}</ul></div>`).join("")}
-    <p class="jor-nota">O jogo tem ${kit} estruturas para nomear. A partida na tela, com conferência do nome, é a próxima etapa: por enquanto, jogue com as placas impressas.</p></section>
+    <p class="jor-nota">O jogo tem ${kit} estruturas para nomear. <a href="#/jogar">Jogue na tela</a> ou com as <a href="#/placas/kit">placas impressas</a>.</p></section>
   ${Object.keys(GRUPOS).map(fam).join("")}
   <section class="mundo quem" aria-labelledby="inC"><h2 id="inC">Quem abriu o caminho</h2><p>Toque em um retrato para ouvir ou ler.</p><div class="turma" role="group" aria-label="Cientistas">${CIENTISTAS.map(c => `<button type="button" data-q="${c.id}" aria-pressed="false">${retrato(c, "peq")}<b>${esc(c.nome)}</b></button>`).join("")}</div><div id="inS" class="visita" hidden></div></section></div>`;
 

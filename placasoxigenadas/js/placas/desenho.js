@@ -52,13 +52,13 @@ const ESTR = {
   alcool: at("R", -46, -8, 38) + at("OH", 36, -8, 38) + lig(-26, -8, 0, -8) + nome("ÁLCOOL"),
   eter: at("O", 0, -28, 26) + `<circle cy="-28" r="22" fill="none" stroke="${TINTA}" stroke-width="3.4"/>` + at("R", -50, 10, 28) + at("R'", 54, 10, 28) + lig(-19, -15, -37, 0) + lig(19, -15, 38, 0) + nome("ÉTER"),
   sal: at("C", -8, -20) + at("O", -8, -66) + at("R", -54, 0) + at("O", 26, 1) + at("M", 54, 2, 21) + O_MENOS + M_MAIS + lig(-8, -51, -8, -35, 2) + lig(-20, -14, -41, -5) + lig(4, -14, 15, -7) + nome("SAL DO ÁCIDO", "CARBOXÍLICO"),
-  enol: at("R", -62, -8, 30) + at("C", -14, -8, 30) + at("OH", 48, -8, 30) + lig(-48, -8, -28, -8, 2) + lig(0, -8, 18, -8) + nome("ENOL")
+  enol: at("C", -62, -8, 30) + at("C", -14, -8, 30) + at("OH", 48, -8, 30) + lig(-48, -8, -28, -8, 2) + lig(0, -8, 18, -8) + nome("ENOL")
 };
 const grande = t => { const h = t.length > 3 ? 62 : 72; return T(t, -h / 2, h, { larg: 146, peso: 0.2, min: 0.5 }); };
 const FIM = {
   ol: T("PREFIXO + INFIXO", -48, 15) + T("OL", -20, 62, { peso: 0.2 }), "ol-en": T("PREFIXO + EN", -48, 15) + T("OL", -20, 62, { peso: 0.2 }),
   hidroxi: T("RADICAL", -44, 17) + T("HIDROXI-", -13, 27) + T("BENZENO", 26, 27),
-  oico: T("RADICAL + ÁCIDO +", -44, 13) + T("PREFIXO + INFIXO", -20, 13) + T("ÓICO", 18, 42, { peso: 0.2 }),
+  oico: T("RADICAL + ÁCIDO +", -44, 13) + T("PREFIXO + INFIXO", -20, 13) + T("OICO", 18, 42, { peso: 0.2 }),
   al: T("PREFIXO + INFIXO", -48, 15) + T("AL", -20, 62, { peso: 0.2 }), ona: T("PREFIXO + INFIXO", -48, 15) + T("ONA", -20, 58, { peso: 0.2 }),
   oxi: T("PREFIXO +", -52, 15) + T("OXI", -24, 46, { peso: 0.2 }) + T("PREFIXO + INFIXO + O", 36, 14),
   oato: T("PREFIXO + INFIXO", -52, 14) + T("OATO", -28, 34, { peso: 0.19 }) + T("DE + PREFIXO +", 18, 14) + T("ILA", 42, 28, { peso: 0.19 }),
@@ -76,7 +76,7 @@ export const PLACAS = [
   c(1), fn("enol", "Enol", "O –OH está num carbono que faz ligação dupla com outro carbono (C=C–OH)."), c(2), c(3), c(4), c(5), c(6), c(7), c(8), c(9), c(10),
   inf("AN", "Só ligações simples entre os carbonos."), inf("EN", "Uma ligação dupla entre carbonos."), inf("IN", "Uma ligação tripla entre carbonos."), inf("DIEN", "Duas ligações duplas entre carbonos."), inf("DIIN", "Duas ligações triplas entre carbonos."),
   fim("ol", "alcool", "…OL", "Terminação do álcool. Exemplo: ET + AN + OL = etanol."), fim("ol-en", "enol", "…EN + OL", "Terminação do enol: o infixo é sempre EN. Exemplo: ET + EN + OL = etenol."),
-  fim("hidroxi", "fenol", "HIDROXI-BENZENO", "Nome do fenol pela placa: o radical, se houver, e hidroxibenzeno. A IUPAC aceita “fenol” como nome principal."), fim("oico", "acido", "…ÓICO", "Terminação do ácido. A palavra “ácido” vem na frente do nome. Exemplo: ácido BUT + AN + OICO = ácido butanoico (hoje, sem acento)."),
+  fim("hidroxi", "fenol", "HIDROXI-BENZENO", "Nome do fenol pela placa: o radical, se houver, e hidroxibenzeno. A IUPAC aceita “fenol” como nome principal."), fim("oico", "acido", "…OICO", "Terminação do ácido. A palavra “ácido” vem na frente do nome. Exemplo: ácido BUT + AN + OICO = ácido butanoico."),
   fim("al", "aldeido", "…AL", "Terminação do aldeído. Exemplo: ET + AN + AL = etanal."), fim("oxi", "eter", "OXI", "No éter, o lado menor ganha OXI e o maior termina em O. Exemplo: ET + OXI + ET + AN + O = etoxietano."),
   fim("oato", "ester", "…OATO DE …ILA", "No éster, o lado do C=O ganha OATO, e o lado do oxigênio, ILA. Exemplo: ET + AN + OATO DE ET + ILA = etanoato de etila."), fim("ona", "cetona", "…ONA", "Terminação da cetona. Exemplo: BUT + AN + ONA = butanona."),
   fim("metal", "sal", "…OATO DE METAL", "No sal, o ácido vira OATO e o nome termina com o metal. Exemplo: 3-metil + BUT + AN + OATO de potássio."), vaz(1), vaz(2), vaz(3),

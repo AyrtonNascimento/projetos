@@ -2,7 +2,7 @@
 import { $, $$, esc } from "../../geometriamolecular/js/util.js";
 import { FUNCOES } from "./funcoes.js";
 import { svg2D } from "../../organica/js/desenho2d.js";
-import { props } from "../../organica/js/propriedades.js";
+import { props } from "./funcoes.js";
 import { suporta3D, controles, ligarControles, linhasFicha } from "./molecula.js";
 
 const MAX = 4, PADRAO = ["etanol", "metoximetano", "etanal", "acido-etanoico", "propanona"]; // quatro funções com dois carbonos: as ligações de hidrogênio explicam a ordem de ebulição

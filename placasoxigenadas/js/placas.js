@@ -1,5 +1,5 @@
 /* PlacasLab 3D · página Placas. #/placas (conhecer), #/placas/<id da placa>, #/placas/kit, poster, estruturas, grupos e tabela (imprimir).
-   A partida (montar o nome com as placas) é a Etapa 2: aqui ainda não há jogo, e a página diz isso. */
+   A partida (montar o nome com as placas) está em jogar.js. */
 import { $, $$, esc, toast, msgErro } from "../../geometriamolecular/js/util.js";
 import { baixar } from "../../zip.js?v=1";
 import { PLACAS, TIPOS, placaPorId, placaSVG, rotulo } from "./placas/desenho.js";
@@ -37,7 +37,7 @@ export function montar(el, ctx, [qual = "conhecer"]){
   if (aba === "conhecer") {
     C.innerHTML = `<div class="painel" id="plV" role="region" aria-live="polite" aria-label="Placa escolhida" tabindex="-1">${explica(placa || placaPorId("f-alcool"), D)}</div>
     ${Object.entries(TIPOS).map(([k, [t, d]]) => `<section class="pl-sec" aria-labelledby="pt-${k}"><h2 id="pt-${k}">${t}</h2><p>${d}</p><ul class="pl-g">${PLACAS.filter(p => p.tipo === k).map(p => `<li><button type="button" data-pl="${p.id}" aria-label="${esc(rotulo(p))}. Ver explicação">${placaSVG(p)}</button></li>`).join("")}</ul></section>`).join("")}
-    <p class="jor-nota">Aqui você conhece e imprime as placas. A partida na tela, com conferência do nome, ainda não existe: é a próxima etapa.</p>`;
+    <p class="jor-nota">Aqui você conhece e imprime as placas. Para dar nome às estruturas, vá para <a href="#/jogar">Jogar</a>.</p>`;
     const marca = id => $$(".pl-g [data-pl]", el).forEach(b => b.setAttribute("aria-pressed", String(b.dataset.pl === id))); marca((placa || placaPorId("f-alcool")).id);
     el.addEventListener("click", clique);
     function clique(e){ const b = e.target.closest("[data-pl]"); if (!b) return; const v = $("#plV"); v.innerHTML = explica(placaPorId(b.dataset.pl), D); marca(b.dataset.pl); if (!b.closest("#plV")) { v.focus({ preventScroll: true }); v.scrollIntoView({ block: "center", behavior: document.documentElement.classList.contains("qo-calmo") ? "auto" : "smooth" }); } else v.focus({ preventScroll: true }); }

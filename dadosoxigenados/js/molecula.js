@@ -3,7 +3,7 @@ import { $, $$, esc, num, ler } from "../../geometriamolecular/js/util.js";
 import { sobreAtomo, plural } from "../../organica/js/estrutura.js";
 import { FUNCOES, funcoes } from "./funcoes.js";
 import { svg2D } from "../../organica/js/desenho2d.js";
-import { props } from "../../organica/js/propriedades.js";
+import { props } from "./funcoes.js";
 import { NIVEL, DIF, GRUPOS } from "./biblioteca.js";
 
 let tem = null; // pergunta uma vez só e devolve a placa: contextos 3D são poucos, sobretudo no celular

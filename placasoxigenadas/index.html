@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/placaslab.css?v=1">
+<link rel="stylesheet" href="css/placaslab.css?v=2">
 <script type="importmap">
 { "imports": { "three": "../geometriamolecular/vendor/three/three.module.min.js",
   "../organica/js/festa.js": "./js/festa.js", "../organica/js/molecula.js": "./js/molecula.js", "../organica/js/visor.js": "./js/visor.js" } }
@@ -31,6 +31,7 @@
   <button type="button" class="menu-bt" id="menuBt" aria-expanded="false" aria-controls="abas">Menu</button>
   <nav class="abas" id="abas" aria-label="Ambientes">
     <a href="#/inicio" data-r="inicio">Início</a>
+    <a href="#/jogar" data-r="jogar">Jogar</a>
     <a href="#/placas" data-r="placas">Placas</a>
     <a href="#/moleculas" data-r="moleculas molecula">Moléculas</a>
     <a href="#/comparar" data-r="comparar">Comparar</a>
@@ -64,15 +65,16 @@ GEPTEC.init({
   fonte: "Archivo,'Segoe UI',system-ui,sans-serif", fonteTitulo: "Archivo,'Segoe UI',system-ui,sans-serif",
   regras: {
     titulo: "Como usar o PlacasLab 3D",
-    intro: "Uma plataforma para <b>conhecer, imprimir e usar</b> o Jogo de Placas das Funções Oxigenadas, com as estruturas em 3D. Use na ordem que quiser.",
+    intro: "Uma plataforma para <b>jogar, conhecer e imprimir</b> o Jogo de Placas das Funções Oxigenadas, com as estruturas em 3D. Use na ordem que quiser.",
     lembrar: "placas_oxigenadas_regras_ok",
     blocos: [
+      { t: "Jogar", html: "<ul><li>Uma das 18 estruturas do jogo é sorteada.</li><li>Conte os carbonos da cadeia principal e escolha o prefixo. Depois escolha o infixo, o grupo funcional, a terminação e os radicais ligados na cadeia.</li><li>Confira o nome. Se errar, leia a dica e troque a placa. Depois da primeira tentativa, dá para ver a resposta.</li><li>Em grupos, joga um de cada vez, e cada nome certo vale um ponto.</li></ul>" },
       { t: "Placas", html: "<ul><li>São 45 placas: nove funções, dez de carbonos (1C a 10C), doze prefixos, cinco infixos e nove terminações. Toque em uma para ler o que ela diz e com qual ela combina.</li><li>Em Kit completo, Pôster, Estruturas, Grupos e Tabela você baixa ou imprime o jogo.</li></ul>" },
       { t: "Moléculas", html: "<ul><li>São 30 fichas: as 18 estruturas do jogo e 12 exemplos do Aprender do OrganiLab 3D.</li><li>Na ficha de cada uma, gire o modelo 3D e toque em um átomo ou em uma ligação para ler a explicação.</li><li>Toda ficha traz um alerta de segurança.</li></ul>" },
       { t: "Comparar", html: "<ul><li>Coloque de duas a quatro moléculas lado a lado, com a mesma escala.</li><li>Experimente etanol, etanal e ácido acético e veja quem ferve mais alto.</li></ul>" },
       { t: "Realidade Aumentada e Virtual", html: "<ul><li>Cada molécula tem um cartão com marcador. Aponte a câmera e o modelo aparece sobre o papel.</li><li>Sem câmera ou sem óculos, o 3D na tela mostra o mesmo conteúdo.</li></ul>" },
       { t: "A Hexa", html: "<ul><li>É a mediadora da plataforma: uma placa hexagonal com o símbolo do átomo. Ela comenta cada área.</li></ul>" },
-      { t: "O que ainda vem", html: "<ul><li>A partida na tela, com conferência do nome, é a próxima etapa. Depois vêm Aprender, Investigar, turmas e aula ao vivo.</li></ul>" },
+      { t: "O que ainda vem", html: "<ul><li>Aprender, Investigar, turmas, aula ao vivo, banco de questões e aba Professor.</li></ul>" },
       { t: "Acessibilidade", html: "<ul><li>Botão ♿: tamanho da letra, contraste, leitura em voz alta, Libras e menos movimento.</li><li>Todo modelo 3D tem fórmula 2D e descrição em texto, e aceita o teclado.</li></ul>" }
     ],
     botao: "Começar"
@@ -90,6 +92,6 @@ GEPTEC.init({
   stats: () => window.QO_STATS ? window.QO_STATS() : []
 });
 </script>
-<script type="module" src="js/app.js?v=1"></script>
+<script type="module" src="js/app.js?v=2"></script>
 </body>
 </html>

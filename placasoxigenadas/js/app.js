@@ -1,4 +1,4 @@
-/* PlacasLab 3D · rotas, dados e progresso. Etapa 1 (Base): Início, Placas, Moléculas, Comparar, RA, RV, Cartões e Sobre. */
+/* PlacasLab 3D · rotas, dados e progresso. Etapas 1 e 2: Início, Jogar, Placas, Moléculas, Comparar, RA, RV, Cartões e Sobre. */
 import { $, $$, esc } from "../../geometriamolecular/js/util.js";
 import { funcoes } from "./funcoes.js";
 import { xp, nivel } from "./xp.js";
@@ -7,8 +7,8 @@ import { vestir } from "./mascote.js";
 import * as OFF from "./offline.js";
 
 export const ID = "placas_oxigenadas", NOME = "PlacasLab 3D";
-const ROTAS = { inicio: "inicio", placas: "placas", moleculas: "biblioteca", molecula: "molecula", comparar: "comparar", ra: "ra", rv: "rv", cartoes: "cartoes", sobre: "sobre" };
-const TITULOS = { inicio: "Início", placas: "Placas", moleculas: "Moléculas", molecula: "Molécula", comparar: "Comparar moléculas", ra: "Realidade Aumentada", rv: "Realidade Virtual", cartoes: "Cartões", sobre: "Fontes e requisitos" };
+const ROTAS = { inicio: "inicio", jogar: "jogar", placas: "placas", moleculas: "biblioteca", molecula: "molecula", comparar: "comparar", ra: "ra", rv: "rv", cartoes: "cartoes", sobre: "sobre" };
+const TITULOS = { inicio: "Início", jogar: "Jogar", placas: "Placas", moleculas: "Moléculas", molecula: "Molécula", comparar: "Comparar moléculas", ra: "Realidade Aumentada", rv: "Realidade Virtual", cartoes: "Cartões", sobre: "Fontes e requisitos" };
 let aqui = "", atual = null, despir = () => {}, pedido = 0, jaAbriu = false;
 
 /* progresso do estudante, salvo na conta como nos outros projetos */
@@ -49,7 +49,7 @@ async function rota(){
 }
 
 $("#menuBt").onclick = () => { const a = $("#abas").classList.toggle("aberto"); $("#menuBt").setAttribute("aria-expanded", String(a)); };
-window.QO_STATS = () => [["Nível", (n => `${n.n} (${n.nome})`)(nivel(xp(P).total))], ["XP", String(xp(P).total)], ["Moléculas exploradas", `${P.vistas.length} de ${ctx.D ? ctx.D.moleculas.length : "—"}`], ["Cientistas ouvidos ou lidos", String(P.sab.length)]];
+window.QO_STATS = () => [["Nível", (n => `${n.n} (${n.nome})`)(nivel(xp(P).total))], ["XP", String(xp(P).total)], ["Estruturas nomeadas", String(P.desafios.length) + " de 18"], ["Moléculas exploradas", `${P.vistas.length} de ${ctx.D ? ctx.D.moleculas.length : "—"}`], ["Cientistas ouvidos ou lidos", String(P.sab.length)]];
 zerar(P);
 OFF.iniciar($("#offAviso"));
 (async () => {

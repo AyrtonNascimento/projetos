@@ -26,6 +26,7 @@ export function convidado(el, c, tit, ctx){
 
 const feitas = (o, f) => Object.values(o).filter(f).length;
 const AREAS = {
+  jogar: { fala: "Eu sorteio a estrutura e você escolhe as placas. Errou? A dica mostra para onde olhar." },
   placas: { fala: "Eu também sou uma placa! Toque em uma delas para saber o que ela diz e com qual ela combina.", quem: "chevreul", tit: "Quem deu nome à glicerina" },
   moleculas: { fala: "Abra uma, gire e toque nos átomos. Procure o oxigênio vermelho e conte as ligações de cada carbono: são sempre quatro. As que têm número são as estruturas do jogo.", xp: (P, D) => [`Cada molécula explorada vale ${PONTOS.vista} XP`, P.vistas.length, D.moleculas.length, "exploradas"], quem: "hofmann", tit: "Quem levou modelos coloridos para a aula" },
   molecula: { fala: "Toque em um átomo ou em uma ligação: eu conto o que é. Onde está o oxigênio? Ele decide a função." },

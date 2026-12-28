@@ -5,7 +5,7 @@ import { CIENTISTAS } from "./conteudo/cientistas.js";
 /* os 10 níveis: as dez primeiras placas de prefixo, de um a dez carbonos */
 export const NIVEIS = [["Placa MET", 0], ["Placa ET", 100], ["Placa PROP", 250], ["Placa BUT", 500], ["Placa PENT", 900], ["Placa HEX", 1400], ["Placa HEPT", 2000], ["Placa OCT", 2800], ["Placa NON", 3800], ["Placa DEC", 5000]];
 export const PONTOS = { passo: 5, hip: 5, certa: 10, ativ: 10, refl: 15, desafio: 20, inv: 60, tema: 40, vista: 2, quem: 5, sab: 5, aula: 5, aulaCerta: 10 };
-export const ROTULO = { passo: "passo da unidade", hip: "hipótese registrada", certa: "resposta certa", ativ: "atividade concluída", refl: "reflexão escrita", desafio: "desafio das placas", inv: "investigação concluída", tema: "tema do Mundo Real", vista: "molécula explorada", quem: "jogo Quem fez isso?", sab: "cientista ouvido", aula: "aula ao vivo" };
+export const ROTULO = { passo: "passo da unidade", hip: "hipótese registrada", certa: "resposta certa", ativ: "atividade concluída", refl: "reflexão escrita", desafio: "estrutura nomeada", inv: "investigação concluída", tema: "tema do Mundo Real", vista: "molécula explorada", quem: "jogo Quem fez isso?", sab: "cientista ouvido", aula: "aula ao vivo" };
 
 const escrito = r => !!(r && (r.t || "").trim().length >= 20), vals = o => Object.values(o || {}).filter(x => x && typeof x === "object");
 export const invFeita = r => !!(r && r.h !== undefined && r.e && escrito(r)), temaFeito = r => !!(r && r.c !== undefined && escrito(r));
@@ -40,7 +40,7 @@ export function medalhas(P){
   const us = vals(P.unidades), est3 = us.filter(r => estrelas(r).every(Boolean)).length, hip = us.filter(r => r.h !== undefined).length + vals(P.investigacoes).filter(r => r.h !== undefined).length;
   const M = (id, t, d, v, n) => ({ id, t, d, v: Math.min(v, n), n, ok: v >= n });
   return [M("primeira", "Primeira ligação", "Concluir uma unidade", us.filter(r => resumoUnidade(r).feita).length, 1), M("hipoteses", "Mente curiosa", "Registrar 10 hipóteses", hip, 10), M("estrelas", "Constelação", "Ganhar 3 estrelas em 5 unidades", est3, 5),
-    M("arquiteto", "Arquitetura molecular", "Concluir 5 desafios das placas", (P.desafios || []).length, 5), M("placas", "Nome na ponta da língua", "Acertar 10 rodadas das placas", +(P.rodadas && P.rodadas.c) || 0, 10), M("mundo", "Jornada completa", "Carimbar todos os mundos", mundos(P).filter(m => m.feitas === m.us.length).length, Math.max(1, MODULOS.length)),
+    M("arquiteto", "Arquitetura molecular", "Dar nome a 5 estruturas diferentes", (P.desafios || []).length, 5), M("placas", "Nome na ponta da língua", "Acertar 10 rodadas das placas", +(P.rodadas && P.rodadas.c) || 0, 10), M("mundo", "Jornada completa", "Carimbar todos os mundos", mundos(P).filter(m => m.feitas === m.us.length).length, Math.max(1, MODULOS.length)),
     M("escuta", "Boa companhia", "Ouvir ou ler todos os cientistas", (P.sab || []).length, CIENTISTAS.length), M("colecao", "Coleção", "Explorar 20 moléculas", (P.vistas || []).length, 20)];
 }
 /* carimbo do mundo: todas as unidades da trilha concluídas */
