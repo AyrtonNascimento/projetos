@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Logos dos aplicativos · Ecossistema GEPTEC</title>
+<link rel="icon" href="../geptec/geptec-circulo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--s0:#f3f5f9;--line:#e3e8ef;--tx:#191919;--tx2:#5f6b7a;--navy:#0d3b66;--green:#1f8a3b;--red:#dc3c3d;--amb:#8a5300}
+*{box-sizing:border-box}
+body{margin:0;background:var(--s0);color:var(--tx);font-family:'Nunito','Segoe UI',system-ui,sans-serif;line-height:1.5}
+[hidden]{display:none!important}
+.barra{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 16px}
+.barra b{font-size:1rem}.barra .sp{flex:1}
+.btn{border:2px solid var(--line);background:#fff;color:var(--navy);border-radius:10px;padding:8px 13px;font-weight:800;font-size:.9rem;cursor:pointer;text-decoration:none;display:inline-block;font-family:inherit;min-height:40px}
+.btn:hover{border-color:var(--navy)}.btn.pri{background:var(--navy);color:#fff;border-color:var(--navy)}.btn:disabled{opacity:.55;cursor:wait}
+.barra .btn{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+main{max-width:1100px;margin:0 auto;padding:16px}
+section{background:#fff;border-radius:16px;padding:18px 20px;margin-bottom:14px;box-shadow:0 2px 8px rgba(13,59,102,.06)}
+@media(max-width:600px){main{padding:10px}section{padding:14px 12px}}
+h1{color:var(--navy);font-size:clamp(1.3rem,3vw,1.8rem);margin:0 0 6px}
+h2{color:var(--navy);font-size:1.1rem;margin:0}
+.nota{color:var(--tx2);font-size:.9rem;font-weight:700;margin:0}
+.cab{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.cab .sub{color:var(--tx2);font-weight:700;font-size:.85rem}
+.selo{font-size:.75rem;font-weight:900;border-radius:999px;padding:2px 10px;background:#eef6f0;color:#14532d}
+.selo.espera{background:#fff4e0;color:var(--amb)}.selo.falta{background:#fdecec;color:#8a1c1c}
+.mods{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+@media(max-width:700px){.mods{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.mod{border:3px solid var(--line);border-radius:14px;background:#fff;padding:8px 6px;cursor:pointer;font:inherit;color:var(--tx);display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;position:relative}
+.mod:hover{border-color:#9fb3c8}
+.mod[aria-pressed="true"]{border-color:var(--navy);background:#f2f7fd;box-shadow:0 0 0 2px var(--navy) inset}
+.mod svg{width:min(100%,88px);height:auto;aspect-ratio:1;display:block}
+.mod b{font-size:.8rem;color:var(--navy)}
+.mod small{font-size:.72rem;color:var(--tx2);font-weight:700;line-height:1.25}
+.mod .noar{position:absolute;top:4px;right:4px;font-size:.65rem;font-weight:900;background:#eef6f0;color:#14532d;border-radius:6px;padding:0 5px}
+.fixa{position:sticky;bottom:0;background:#fff;border-top:2px solid var(--line);padding:10px 16px 10px 84px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;z-index:15}
+.fixa .sp{flex:1}
+#estado{font-weight:800;color:var(--navy)}
+@media(max-width:600px){.fixa{gap:6px}.fixa #estado{flex-basis:100%;font-size:.85rem;line-height:1.3}.fixa .sp{display:none}.fixa .btn{padding:6px 10px;font-size:.82rem}}
+.login{max-width:380px;margin:40px auto}
+.login input{width:100%;padding:10px;border:2px solid var(--line);border-radius:10px;font:inherit;margin:4px 0 10px}
+.erro{color:var(--red);font-weight:800}
+.btn:focus-visible,.mod:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="barra"><b>🎨 Logos dos aplicativos</b><span class="sp"></span><a class="btn" href="index.html">📊 Painel</a><button class="btn" id="bSair" type="button">Sair</button></div>
+
+<main>
+  <section class="login" id="telaLogin" hidden>
+    <h1>Entrar</h1>
+    <p class="nota">Só administrador do GEPTEC.</p>
+    <form id="formLogin"><label>E-mail<input id="lEmail" type="email" autocomplete="username" required></label>
+      <label>Senha<input id="lSenha" type="password" autocomplete="current-password" required></label>
+      <p class="erro" id="lErr" hidden></p><button class="btn pri" type="submit">Entrar</button></form>
+  </section>
+
+  <div id="tela" hidden>
+    <section>
+      <h1>Escolha a logo de cada aplicativo</h1>
+      <p class="nota">Toque no modelo que você quer e depois em <b>Salvar escolhas</b>. O selo <b>no ar</b> marca a logo que o aplicativo usa hoje. Quando a escolha for diferente da que está no ar, o aplicativo fica como <b>aguardando troca</b>: avise na conversa que eu gero os ícones e troco nos aplicativos.</p>
+    </section>
+    <div id="lista"><p class="nota">Carregando os modelos…</p></div>
+  </div>
+</main>
+<div class="fixa" id="barraFixa" hidden><span id="estado" role="status" aria-live="polite"></span><span class="sp"></span><button class="btn" id="bCopiar" type="button">📋 Copiar resumo</button><button class="btn pri" id="bSalvar" type="button" disabled>💾 Salvar escolhas</button></div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const API = (n) => new URL("../api/" + n, location.href).href;
+let CAT = null, SALVO = {}, ESC = {};
+
+function situacao(a) {
+  const m = ESC[a.pasta] || 0;
+  if (!m) return ["falta", "Falta escolher"];
+  if (m !== a.atual) return ["espera", `Modelo ${m} · aguardando troca`];
+  return ["", `Modelo ${m} · no ar`];
+}
+function desenhar() {
+  const L = $("lista"); L.innerHTML = "";
+  for (const a of CAT.apps) {
+    const s = document.createElement("section");
+    const [cls, txt] = situacao(a);
+    s.innerHTML = `<div class="cab"><h2>${a.nome}</h2><span class="sub">${a.sub}</span><span class="selo ${cls}">${txt}</span></div><div class="mods" role="group" aria-label="Modelos de ${a.nome}"></div>`;
+    const g = s.querySelector(".mods");
+    a.modelos.forEach((md, k) => {
+      const n = k + 1, b = document.createElement("button");
+      b.type = "button"; b.className = "mod"; b.setAttribute("aria-pressed", String(ESC[a.pasta] === n));
+      b.setAttribute("aria-label", `${a.nome}, modelo ${n}: ${md.legenda}${a.atual === n ? " (no ar)" : ""}`);
+      b.innerHTML = `${a.atual === n ? '<span class="noar">no ar</span>' : ""}<svg viewBox="0 0 100 100" aria-hidden="true">${md.svg}</svg><b>Modelo ${n}</b><small>${md.legenda}</small>`;
+      b.onclick = () => { ESC[a.pasta] = n; desenhar(); contar(); };
+      g.append(b);
+    });
+    L.append(s);
+  }
+}
+function mudadas() { return Object.keys(ESC).filter((p) => ESC[p] !== (SALVO[p] && SALVO[p].modelo)); }
+function contar() {
+  const n = mudadas().length;
+  $("bSalvar").disabled = !n;
+  const espera = CAT.apps.filter((a) => ESC[a.pasta] && ESC[a.pasta] !== a.atual).length;
+  $("estado").textContent = n ? `${n} escolha(s) ainda não salva(s).` : espera ? `Tudo salvo. ${espera} aplicativo(s) aguardando troca.` : "Tudo salvo.";
+}
+function resumo() {
+  return "Logos escolhidas no painel GEPTEC:\n" + CAT.apps.map((a) => {
+    const m = ESC[a.pasta]; return `${a.nome}: ${m ? "Modelo " + m : "sem escolha"}${m && m !== a.atual ? " (trocar)" : ""}`;
+  }).join("\n");
+}
+async function simples(nome, corpo) {
+  const r = await fetch(API(nome), { method: corpo ? "POST" : "GET", credentials: "same-origin", cache: "no-store", headers: corpo ? { "Content-Type": "application/json" } : {}, body: corpo ? JSON.stringify(corpo) : undefined });
+  const j = await r.json().catch(() => ({})); return { ok: r.ok && String(j.success) === "true", j };
+}
+async function abrir() {
+  $("telaLogin").hidden = true; $("tela").hidden = false; $("barraFixa").hidden = false;
+  try {
+    const [c, e] = await Promise.all([fetch("logos/modelos.json?v=" + Date.now()).then((r) => r.json()), simples("logos.php")]);
+    CAT = c; SALVO = (e.ok && e.j.escolhas) || {};
+    for (const a of CAT.apps) ESC[a.pasta] = (SALVO[a.pasta] && SALVO[a.pasta].modelo) || a.atual || 0;
+    desenhar(); contar();
+  } catch (x) { $("lista").innerHTML = '<p class="erro">Não consegui carregar os modelos. Atualize a página.</p>'; }
+}
+$("bSalvar").onclick = async () => {
+  const ps = mudadas(); if (!ps.length) return;
+  $("bSalvar").disabled = true; $("estado").textContent = "Salvando…";
+  const corpo = { escolhas: Object.fromEntries(ps.map((p) => [p, ESC[p]])) };
+  const r = await simples("logos.php", corpo).catch(() => null);
+  if (!r || !r.ok) { $("estado").textContent = "Não salvou: " + ((r && r.j.message) || "sem conexão") + "."; $("bSalvar").disabled = false; return; }
+  SALVO = r.j.escolhas || SALVO; contar();
+  $("estado").textContent += " Avise na conversa: “escolhi as logos no painel”.";
+};
+$("bCopiar").onclick = async () => {
+  const t = resumo();
+  try { await navigator.clipboard.writeText(t); }
+  catch (e) { const a = document.createElement("textarea"); a.value = t; document.body.append(a); a.select(); document.execCommand("copy"); a.remove(); }
+  $("estado").textContent = "Resumo copiado.";
+};
+
+/* ---------- login (só administrador) ---------- */
+function telaLogin(msg) { $("tela").hidden = true; $("barraFixa").hidden = true; $("telaLogin").hidden = false; $("lErr").hidden = !msg; $("lErr").textContent = msg || ""; setTimeout(() => $("lEmail").focus(), 30); }
+$("formLogin").onsubmit = async (e) => {
+  e.preventDefault();
+  const r = await simples("login.php", { email: $("lEmail").value, senha: $("lSenha").value }).catch(() => null);
+  if (!r) return telaLogin("Sem conexão com o servidor.");
+  if (!r.ok) return telaLogin(r.j.message || "Não foi possível entrar.");
+  if (!r.j.usuario || !r.j.usuario.admin) return telaLogin("Esta conta não é de administrador.");
+  abrir();
+};
+$("bSair").onclick = async () => { await simples("logout.php", {}).catch(() => {}); location.reload(); };
+(async () => {
+  const r = await simples("me.php").catch(() => null);
+  if (r && r.ok && r.j.usuario && r.j.usuario.admin) abrir();
+  else telaLogin(r && r.j.usuario ? "Esta conta não é de administrador." : "");
+})();
+</script>
+<script src="../acessibilidade.js?v=2" defer></script>
+</body>
+</html>
