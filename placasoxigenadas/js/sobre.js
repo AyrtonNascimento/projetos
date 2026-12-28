@@ -28,8 +28,8 @@ export function montar(el, ctx){
     <div class="tab-x" tabindex="0" role="region" aria-label="Pontos a confirmar"><table class="tab-er"><thead><tr><th scope="col">Onde</th><th scope="col">No material</th><th scope="col">Na plataforma</th></tr></thead><tbody>${CONFIRMAR.map(([a, b, c]) => `<tr><th scope="row">${a}</th><td>${b}</td><td>${c}</td></tr>`).join("")}</tbody></table></div>
   <h2>O que foi corrigido</h2><p>Mudanças em relação às placas originais, aprovadas pelo autor em 28/12/2026.</p>
     <div class="tab-x" tabindex="0" role="region" aria-label="Correções aprovadas"><table class="tab-er"><thead><tr><th scope="col">Onde</th><th scope="col">No material</th><th scope="col">Na plataforma</th></tr></thead><tbody>${DECIDIDO.map(([a, b, c]) => `<tr><th scope="row">${a}</th><td>${b}</td><td>${c}</td></tr>`).join("")}</tbody></table></div>
-  <h2>Regras da partida</h2><ul><li><b>Do autor:</b> uma estrutura é sorteada, e os estudantes escolhem as placas: prefixo (número de carbonos), infixo, grupo funcional, terminação e os radicais ligados na cadeia principal.</li>
-    <li><b>Sugeridas pela plataforma:</b> de um a dez grupos, um de cada vez; um ponto por nome certo; novas tentativas com dica, sem perder pontos; resposta disponível depois da primeira tentativa.</li>
+  <h2>Regras da partida</h2><ul><li><b>Do autor:</b> uma estrutura é sorteada, e os estudantes escolhem as placas: prefixo (número de carbonos), infixo, grupo funcional, terminação e os radicais ligados na cadeia principal. O jogo pode ser individual, em dupla ou em grupos.</li>
+    <li><b>Sugeridas pela plataforma:</b> na dupla e nos grupos (até dez), um joga de cada vez; um ponto por nome certo; novas tentativas com dica, sem perder pontos; resposta disponível depois da primeira tentativa.</li>
     <li>O kit não tem placas de radicais nem de metal: elas foram criadas só para a tela. Para os anéis, vale a opção “sem placa” no prefixo e no infixo, porque “benzeno” já vem pronto no nome.</li>
     <li>O nome montado não leva o número do grupo funcional nem o da ligação dupla. O nome completo aparece no fim da rodada.</li></ul>
   <h2>O que já existe e o que ainda vem</h2><ul>

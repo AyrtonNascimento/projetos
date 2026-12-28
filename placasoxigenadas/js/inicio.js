@@ -13,7 +13,7 @@ import { PLACAS, TIPOS, placaPorId, placaSVG } from "./placas/desenho.js";
 
 /* endereço, nome, texto, cor e ícone (24 × 24, só traço). Só o que já existe. */
 const AREAS = [
-  ["jogar", "Jogar com as placas", "Uma estrutura é sorteada e você escolhe as placas do nome. Sozinho, com a turma toda ou em até dez grupos.", "acido", "M12 2.5l8.2 4.75v9.5L12 21.5l-8.2-4.75v-9.5ZM10 8.5l5.5 3.5L10 15.5Z"],
+  ["jogar", "Jogar com as placas", "Uma estrutura é sorteada e você escolhe as placas do nome. Individual, em dupla ou em grupos.", "acido", "M12 2.5l8.2 4.75v9.5L12 21.5l-8.2-4.75v-9.5ZM10 8.5l5.5 3.5L10 15.5Z"],
   ["placas", "As placas do jogo", "Toque em cada placa para saber o que ela diz, com qual ela combina e em que moléculas aparece.", "eter", "M12 2.5l8.2 4.75v9.5L12 21.5l-8.2-4.75v-9.5ZM8 9h8M8 13h5"],
   ["placas/kit", "Imprimir o jogo", "Kit de 48 placas em oito folhas A4, pôster, as 18 estruturas, placas dos grupos e tabela de respostas.", "cetona", "M7 8V3h10v5M7 17H4V9h16v8h-3M7 14h10v7H7Z"],
   ["moleculas", "Moléculas", "As 18 estruturas do jogo e 12 exemplos do Aprender do OrganiLab, com modelo 3D, ficha e cuidados.", "aldeido", "M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9ZM12 7l4.3 2.5"],

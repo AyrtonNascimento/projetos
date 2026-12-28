@@ -9,7 +9,7 @@ const V = new URL(self.location.href).searchParams.get("v") || "0";
 const CACHE = "placaslab-" + V, EXTERNO = "placaslab-externo";
 const MODULOS = ["app","biblioteca","cartoes","comparar","conteudo/cientistas","conteudo/indice","festa","funcoes","inicio","jogar","mapa","marcador","mascote","molecula","offline","palco3d","placas","placas/desenho","placas/folhas","placas/partida","ra","retrato","rv","sobre","visor","xp"];
 const ARQUIVOS = [
-  "./", "index.html", "manifest.webmanifest?v=1", "css/placaslab.css?v=2", ...MODULOS.map(m => `js/${m}.js`), "js/app.js?v=2", "geptec-kit.js?v=1",
+  "./", "index.html", "manifest.webmanifest?v=1", "css/placaslab.css?v=3", ...MODULOS.map(m => `js/${m}.js`), "js/app.js?v=2", "geptec-kit.js?v=1",
   "dados/moleculas.json",
   // motor químico do OrganiLab (compartilhado)
   ...["estrutura","desenho2d","propriedades"].map(m => `../organica/js/${m}.js`),
