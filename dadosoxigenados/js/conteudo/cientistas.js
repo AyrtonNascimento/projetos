@@ -1,6 +1,6 @@
 /* OxigenoDados 3D · cientistas. fala: texto escrito para a plataforma, com base na história; não é citação.
    O Capítulo 11 não cita cientistas: os 10 nomes abaixo são marcos da química das funções oxigenadas, escolhidos para a
-   plataforma e ainda a confirmar com a coordenação. Retratos só com licença livre conferida no Wikimedia Commons (27/12/2026).
+   plataforma e confirmados pela coordenação em 27/12/2026. Retratos só com licença livre conferida no Wikimedia Commons (27/12/2026).
    u: unidades da Jornada (Etapa 3) em que o cientista aparece. */
 const PD = "Domínio público, via Wikimedia Commons.";
 export const CIENTISTAS = [
