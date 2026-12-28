@@ -20,6 +20,7 @@ const FAM = {
 };
 /* endereço, nome, texto, cor e ícone (24 × 24, só traço). Só o que já existe. */
 const AREAS = [
+  ["dados", "Jogar os dados", "Os sete dados do capítulo rolando em 3D: monte a molécula, dê o nome e veja em 3D, RA e RV. Com 8 desafios.", "ox", "M5 5h14v14H5ZM9 9h.01M15 9h.01M12 12h.01M9 15h.01M15 15h.01"],
   ["moleculas", "Moléculas", "Filtre por grupo, função, fórmula, nível ou aplicação, e abra o modelo 3D com a ficha e os cuidados.", "mix", "M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9ZM12 7l4.3 2.5"],
   ["comparar", "Comparar", "De duas a quatro moléculas lado a lado: álcool, éter, aldeído e ácido com dois carbonos, e quem ferve primeiro.", "fund", "M4 20V10M10 20V4M16 20v-8M21 20H2"],
   ["ra", "Realidade Aumentada", "A molécula sobre a mesa, com cartão impresso, rastreamento ou câmera de fundo.", "ox", "M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M12 8l3.5 2v4L12 16l-3.5-2v-4Z"],
@@ -52,7 +53,7 @@ export function montar(el, ctx){
       <div class="linha jor-b" role="group" aria-label="Funções do ácido lático">${fs.map(f => `<button type="button" class="fn cat-${FUNCOES[f.f].cat}" data-f="${f.f}" aria-pressed="false">${FUNCOES[f.f].nome}</button>`).join("")}</div>
       <p class="heroi-t" id="inTx" aria-live="polite">O Ox apresenta o ácido lático, do iogurte e dos músculos cansados. Ele tem duas funções: toque em cada uma para encontrá-la. <a href="#/molecula/acido-latico">Abrir a ficha</a></p></div></section>
   <section class="jor-p" aria-labelledby="inA"><h2 id="inA">Escolha por onde entrar</h2><ul class="portais">${AREAS.map(([r, t, d, c, p]) => `<li class="cat-${c}"><a href="#/${r}"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="${p}"/></svg></i><span><b>${t}</b><small>${d}</small></span></a></li>`).join("")}</ul></section>
-  <section class="mundo roletas4" aria-labelledby="inR"><header><h2 id="inR">Os sete dados do jogo</h2><p>No jogo do livro, cada grupo joga os dados e monta a estrutura em três etapas: cadeia, cadeia com radicais e, por fim, o grupo funcional. As faces abaixo são as das planificações do capítulo. O simulador dos dados, que confere cada montagem e mostra a molécula em 3D, chega na próxima etapa.</p></header>
+  <section class="mundo roletas4" aria-labelledby="inR"><header><h2 id="inR">Os sete dados do jogo</h2><p>No jogo do livro, cada grupo joga os dados e monta a estrutura em três etapas: cadeia, cadeia com radicais e, por fim, o grupo funcional. As faces abaixo são as das planificações do capítulo. No simulador, os dados rolam em 3D, o jogo confere cada montagem e mostra a molécula em 3D, RA e RV.</p><p><a class="btn pri" href="#/dados">🎲 Jogar os dados</a> <a class="btn" href="#/dados/imprimir">🖨️ Imprimir as planificações</a></p></header>
     <ul class="r4">${DADOS.map(([n, t, d, f, c]) => `<li>${dado(f, c)}<b>Dado ${n} · ${t}</b><small>${d}</small></li>`).join("")}</ul>
     <p class="dica">O texto do capítulo fala em 8 dados e divide as funções entre os dados 06 e 07 de outro jeito; as planificações mostram 7. <a href="#/sobre">Veja as correções do capítulo</a>.</p></section>
   ${Object.keys(FAM).map(fam).join("")}

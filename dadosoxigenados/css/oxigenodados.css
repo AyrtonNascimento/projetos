@@ -379,9 +379,9 @@ body.jogo .fn[data-c=""][aria-pressed=true]{background:#f6e05e;color:#2b2600}
 .off-aviso[hidden],[data-instalar][hidden]{display:none}
 
 /* OxigenoDados 3D · peças novas */
-.roletas4{margin:28px 0}.r4{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
-.r4 li{background:var(--vidro);border:1px solid var(--risco);border-radius:16px;padding:14px;display:grid;grid-template-columns:72px 1fr;gap:12px;align-items:center}
-.r4 svg{width:72px;height:72px}.r4 b{display:block;font-size:1.02rem}.r4 p{margin:4px 0 0;font-size:.9rem;line-height:1.35;color:var(--claro2)}
+.roletas4{margin:28px 0}.r4{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}
+.r4 li{background:var(--vidro);border:1px solid var(--risco);border-radius:16px;padding:14px;display:grid;grid-template-columns:84px 1fr;gap:12px;align-items:center}
+.r4 svg{width:84px;height:56px}.r4 b{display:block;font-size:1.02rem}.r4 small{display:block;margin-top:4px;font-size:.9rem;line-height:1.35;color:var(--claro2)}.r4 p{margin:4px 0 0;font-size:.9rem;line-height:1.35;color:var(--claro2)}
 .seg{border-left:5px solid #a34a00}.seg h2::before{content:"⚠️ "}
 .fn.cap-l{background:#fff6bd;color:#2b2600;border-color:#e3b015}
 .nome-m{font-size:.86rem;color:var(--tinta2);margin:4px 0 0}
@@ -391,3 +391,90 @@ body.jogo .fn[data-c=""][aria-pressed=true]{background:#f6e05e;color:#2b2600}
 .cat-alcool{--c:#1d4ed8;--c2:#e7edfb}.cat-fenol{--c:#6d28d9;--c2:#efe8fb}.cat-eter{--c:#0e7490;--c2:#e0f3f6}.cat-aldeido{--c:#a14a00;--c2:#fbefdc}.cat-cetona{--c:#c2410c;--c2:#fdece3}.cat-acido{--c:#b91c1c;--c2:#fbe7e7}.cat-ester{--c:#be185d;--c2:#fbe6f0}.cat-sal{--c:#4d7c0f;--c2:#eef6e0}.cat-mista{--c:#6a3d9a;--c2:#f0e8f8}.cat-ref{--c:#3c444b;--c2:#e9edf0}
 body.jogo .cat-alcool{--c:#93b2ff}body.jogo .cat-fenol{--c:#c4b5fd}body.jogo .cat-eter{--c:#67e8f9}body.jogo .cat-aldeido{--c:#fcd34d}body.jogo .cat-cetona{--c:#fdba74}body.jogo .cat-acido{--c:#fca5a5}body.jogo .cat-ester{--c:#f9a8d4}body.jogo .cat-sal{--c:#bef264}body.jogo .cat-mista{--c:#cda6f5}body.jogo .cat-ref{--c:#c6d3da}
 .rv-ini{display:flex;align-items:center;justify-content:center;width:100%;height:100%;aspect-ratio:480/539;background:radial-gradient(circle at 50% 35%,#14a394,#062a27);color:#fff;font:800 clamp(1.4rem,6vw,3rem) var(--f);letter-spacing:.04em}
+
+/* ===== Etapa 2 · Dados (js/dados.js e js/dados/*) — vem das Roletas do RoletasLab 3D; as regras de antes ficaram iguaisrocarbonetos, na paleta azul ===== */
+.rl-abas{margin:4px 0 16px}.rl-abas a{display:inline-flex;align-items:center;padding:8px 13px;min-height:42px;font-weight:580;font-size:.92rem;color:var(--tinta);text-decoration:none}.rl-abas a+a{border-left:1px solid var(--linha)}.rl-abas a[aria-current=page]{background:var(--tinta);color:#fff}.rl-abas a:focus-visible{outline-offset:-4px}
+.rlj{--verde:var(--ok);--azul:var(--n);--acido:var(--erro);--ambar:var(--s);--realce:var(--s2);--cartao:var(--papel);--texto:var(--tinta);--suave:var(--tinta2)}
+.rlj .painel{margin:14px 0}.rlj .painel>h2{margin:0 0 10px}.rl-etapas{margin:0 0 10px}.rl-placar{display:block;margin-top:4px}.rl-comb{font-weight:650;color:var(--n)}
+.rlj .aviso{border-left:5px solid var(--s);background:var(--s2);padding:.6rem .8rem;border-radius:8px;margin:.6rem 0;color:#3d2c00}
+.rlj .aviso.ok,.rlj .resultado.ok{border-left-color:var(--ok);background:#e4f2ed;color:#0b3b2b}.rlj .aviso.erro,.rlj .resultado.erro{border-left-color:var(--erro);background:#fbe9e7;color:#5c1310}
+.rlj .aviso.valid{border-left-color:var(--mix);background:var(--mix2);color:#3b1f5c}.rlj .aviso.grp{border-left-color:var(--n);background:var(--n2);color:#13348a}
+.rlj .passo{margin:.8rem 0 .3rem;font-weight:620}.rlj .passo small{font-weight:400;color:var(--tinta2)}
+.rlj .campo{margin:.6rem 0}.rlj .campo.curto input{width:7rem}.rlj textarea{width:100%;min-height:64px;border:1.5px solid var(--borda);border-radius:8px;padding:8px 10px;font:inherit}
+.rlj .opcoes{display:flex;flex-wrap:wrap;gap:.4rem}.rlj fieldset{border:1px solid var(--linha);border-radius:10px;padding:.5rem .8rem .7rem;margin:.6rem 0}.rlj legend{font-weight:650;padding:0 .3rem}
+.rlj .retorno{min-height:1.4em;margin:.4rem 0 0}.pergunta .btn.certa{background:#e4f2ed;border-color:var(--ok);color:#0b3b2b}.pergunta .btn.errada{background:#fbe9e7;border-color:var(--erro);color:#5c1310}
+/* roletas */
+.disco path.sorteado{stroke:#fde047;stroke-width:5}
+.rodas{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));align-items:start}.perguntas{margin-top:.6rem}
+/* cadeia em construção */
+.cadeia{display:flex;flex-wrap:nowrap;align-items:center;gap:.2rem;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:.5rem .2rem;margin:.4rem 0}
+.carb{position:relative;flex:0 0 auto;display:inline-flex;flex-direction:column;align-items:center;gap:.15rem;min-width:52px;padding:.35rem .4rem;border-radius:12px;background:#2b333a;color:#fff}
+.carb.cg{background:var(--n)}.carb b{font-size:1.25rem;line-height:1}.carb small{font-size:.72rem;opacity:.85}
+.hsel select{min-height:36px;padding:.1rem .2rem;font-size:.9rem;border-radius:6px}
+.grp-p{flex:0 0 auto;font-weight:800;color:var(--n);font-size:1.05rem;padding:0 .2rem;font-family:Cambria,"Times New Roman",serif}
+.lig,.lig-fixa{flex:0 0 auto;font:inherit;font-weight:800;font-size:1.2rem;min-width:40px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+.lig{border:2px dashed var(--borda);background:#fff;color:var(--tinta);border-radius:10px;cursor:pointer}
+.lig.escolhida{border-style:solid;border-color:var(--ok);background:#e4f2ed;color:#0b3b2b}.lig:disabled{opacity:.45;cursor:not-allowed}
+.rlj .ramo .btn[aria-pressed=true]{background:var(--n);color:#fff;border-color:var(--n)}
+.formula-in{gap:.35rem .8rem;margin:.6rem 0}.formula-in .passo{flex-basis:100%;margin-bottom:0}
+.formula-in label{display:inline-flex;align-items:center;gap:.35rem;font-weight:800;font-family:Cambria,"Times New Roman",serif;font-size:1.15rem}
+.formula-in input{width:5rem;min-height:44px;border:1.5px solid var(--borda);border-radius:8px;padding:4px 8px;font:inherit;font-family:var(--f);font-size:1rem}
+.previa{margin:.6rem 0;text-align:center;overflow-x:auto}.previa figcaption{font-size:.88rem;color:var(--tinta2)}
+.estrutura{max-width:100%;height:auto;min-height:90px;color:var(--tinta)}
+.estrutura .lg{stroke:currentColor;stroke-width:2.2}.estrutura .lg.mult{stroke-width:2}
+.estrutura .gr{fill:currentColor;font:700 17px Cambria,"Times New Roman",serif;text-anchor:middle;dominant-baseline:central}
+.estrutura .princ{fill:rgba(250,204,21,.28);stroke:#ca8a04;stroke-width:1.5}
+.estrutura .loc{fill:var(--n)}.estrutura .loc-t{fill:#fff;font:800 11px "Segoe UI",sans-serif;text-anchor:middle;dominant-baseline:central}
+.resultado .res-tit{font-size:1.1rem;margin:0 0 .4rem}.criterios{list-style:none;padding:0;margin:.3rem 0}.criterios li{margin:.3rem 0}
+.resultado details{margin-top:.5rem}.resultado summary{cursor:pointer;font-weight:650;min-height:32px}
+.rl-3d{margin-top:12px}.rl-palco .visor{height:min(52vh,440px);min-height:280px}
+/* desafios */
+.rl-des{list-style:none;padding:0;margin:10px 0;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.rl-d{width:100%;display:flex;gap:12px;align-items:center;text-align:left;border:1.5px solid var(--borda);border-radius:var(--r);background:#fff;padding:10px 12px;min-height:64px;cursor:pointer;font:inherit;color:var(--tinta)}
+.rl-d:hover{border-color:var(--tinta)}.rl-d[aria-expanded=true]{border-color:var(--n);box-shadow:0 0 0 2px var(--n2)}
+.rl-d>span:last-child{display:flex;flex-direction:column}.rl-d small{color:var(--tinta2)}
+.rl-dn{flex:0 0 36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--n2);color:var(--n);font-weight:800}.rl-d.feito .rl-dn{background:var(--ok);color:#fff}
+/* folha para imprimir: 15 cm por roda */
+.rl-folha{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}.rl-roda{margin:0;text-align:center}.rl-roda figcaption{margin-bottom:6px;font-size:.92rem}
+.rl-disco svg{width:min(100%,300px);height:auto}
+@media print{
+  body *{visibility:hidden}.rl-folha,.rl-folha *{visibility:visible}.rl-folha{position:absolute;left:0;top:0;display:block}
+  .rl-roda{break-inside:avoid;page-break-inside:avoid;margin:0 0 1cm}.rl-disco svg{width:15cm!important;height:15cm!important;max-width:none!important;filter:none}
+}
+@keyframes rlEntra{from{opacity:0}to{opacity:1}}@keyframes rlPulso{0%{transform:scale(.85)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+@media (forced-colors:active){.lig.escolhida,.disco path.sorteado{outline:3px solid Highlight}}
+@media (max-width:480px){.carb{min-width:44px;padding:.25rem .3rem}.lig,.lig-fixa{min-width:34px}.rl-abas a{padding:8px 10px;font-size:.86rem}}
+
+/* foto e gravação dos dados (cap2d.js, só administrador) */
+.cap-jogo{display:flex;justify-content:flex-end;margin:.4rem auto 0;max-width:1100px;padding:0 1rem}.cap-jogo[hidden]{display:none}
+
+/* os dados em 3D (js/dados/dado.js): um cubo de CSS com seis faces */
+.dados-mesa{grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:10px}
+@media (max-width:480px){.dado{padding:10px 6px}.dado-lugar{width:118px;height:118px}.dado-cena{--l:76px}.dado-titulo small{font-size:.78rem}}
+.dado{display:flex;flex-direction:column;align-items:center;gap:.45rem;text-align:center;background:var(--papel);color:var(--tinta);border:1.5px solid var(--linha);border-radius:16px;padding:12px 10px}
+.dado-titulo{display:flex;flex-direction:column}.dado-titulo small{color:var(--tinta2);font-size:.84rem}
+.dado-lugar{width:150px;height:150px;display:grid;place-items:center}
+.dado-cena{--l:92px;width:var(--l);height:var(--l);perspective:calc(var(--l) * 7)}
+.dado-cubo{width:100%;height:100%;position:relative;transform-style:preserve-3d}
+.dado-face{position:absolute;inset:0;display:grid;place-items:center;background:var(--cor);color:#111;border-radius:16%;border:2px solid rgba(0,0,0,.32);box-shadow:inset 0 0 0 3px rgba(255,255,255,.38),inset 0 -8px 14px rgba(0,0,0,.16);font:800 calc(var(--l) * .36)/1 Archivo,system-ui,sans-serif;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.dado-face span{padding:0 7%;text-align:center;overflow-wrap:anywhere}
+.dado-face.longa{font-size:calc(var(--l) * .19)}.dado-face.esc{background:#1b1b1b;color:#fff;font-size:calc(var(--l) * .18)}
+.dado-face.sorteada{box-shadow:inset 0 0 0 4px #fff,0 0 0 3px #111}
+.dado-res{min-height:1.5em;font-weight:700;margin:0}
+.dado-esc p{margin:0 0 6px}.dado-esc .opcoes{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+body.dado-cheio{overflow:hidden}body.dado-cheio .ga-user{display:none!important}
+.dado-ov{position:fixed;inset:0;z-index:180;background:radial-gradient(circle at 50% 45%,#7a1f1b,#14060a 75%);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,3vh,26px);padding:16px}
+.dado-ov .dado-cena{--l:min(40vw,27vh)}
+.dado-ov-lugar{display:grid;place-items:center;width:min(92vw,60vh);height:min(70vw,48vh)}
+.dado-ov.rolando .dado-cena{animation:dadoPula 1.9s cubic-bezier(.3,.6,.4,1)}
+@keyframes dadoPula{0%{transform:translateY(-34vh) scale(.55)}24%{transform:translateY(0) scale(1)}38%{transform:translateY(-9vh)}52%{transform:translateY(0)}64%{transform:translateY(-3vh)}76%,100%{transform:translateY(0)}}
+.dado-ov-tit{margin:0;text-align:center;display:flex;flex-direction:column;gap:2px;font-size:clamp(1.1rem,4.5vw,1.6rem)}.dado-ov-tit small{font-size:.75em;opacity:.85;font-weight:600}
+.dado-ov-res{margin:0;font-size:clamp(1.3rem,6vw,2.2rem);font-weight:800;min-height:1.4em;text-align:center}
+.dado-ov.parou .dado-ov-res{color:#fde047;animation:dxPulso .6s ease-out}.dado-ov-sair{background:#fff;color:#14060a;border-color:#fff}
+@keyframes dxPulso{0%{transform:scale(.7);opacity:0}60%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){.dado-ov.rolando .dado-cena,.dado-ov.parou .dado-ov-res{animation:none}}
+.a11y-movimento .dado-ov.rolando .dado-cena{animation:none}
+.sem-des{font-style:italic;color:var(--tinta2)}
+/* planificações dos dados */
+.dados-folha .rl-disco svg{width:100%;max-width:460px;height:auto}
+@media print{.dados-folha .rl-roda{break-after:page;page-break-after:always}.dados-folha .rl-disco svg{width:196mm!important;height:auto!important;max-width:none!important}}

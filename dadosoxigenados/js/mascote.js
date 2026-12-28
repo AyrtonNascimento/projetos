@@ -26,6 +26,7 @@ export function convidado(el, c, tit, ctx){
 
 const feitas = (o, f) => Object.values(o).filter(f).length;
 const AREAS = {
+  dados: { fala: "Jogue um dado por vez. Quando o 01 cair 1, o próximo é o 02; quando cair 2, o 03. E conte o carbono do grupo: no aldeído, no ácido e no sal ele é o C1!", quem: "chevreul", tit: "Quem desvendou as gorduras e os sabões" },
   moleculas: { fala: "Abra uma, gire e toque nos átomos. Procure o oxigênio vermelho e conte as ligações de cada carbono: são sempre quatro.", xp: (P, D) => [`Cada molécula explorada vale ${PONTOS.vista} XP`, P.vistas.length, D.moleculas.length, "exploradas"], quem: "hofmann", tit: "Quem levou modelos coloridos para a aula" },
   molecula: { fala: "Toque em um átomo ou em uma ligação: eu conto o que é. Onde está o oxigênio? Ele decide a função." },
   comparar: { fala: "Antes de ler a tabela, aposte: qual delas ferve primeiro? Pense nas ligações de hidrogênio.", quem: "butlerov", tit: "Quem mostrou que a estrutura decide" },
