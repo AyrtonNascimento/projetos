@@ -32,11 +32,12 @@ export const DADOS = {
 };
 export const ORDEM = ["d01", "d02", "d03", "d04", "d05", "d06", "d07"];
 
-/* animação do dado: a escolha feita no botão vale mais que a do sistema; o botão ♿ (menos movimento) vale sempre */
+/* animação do dado: ligada para todos, porque rolar é o jogo (decisão da coordenação, 28/12/2026). Muitos computadores vêm com as
+   animações do sistema desligadas, e o dado aparecia parado. Quem precisa de menos movimento usa o botão 🎬 ou o ♿ */
 let querAnim = null;
-try { querAnim = localStorage.getItem("dados_oxigenadas_anim"); } catch (e) {}
-const semMovimento = () => document.documentElement.classList.contains("a11y-movimento") || (querAnim === null ? matchMedia("(prefers-reduced-motion: reduce)").matches : querAnim === "0");
-export const animacao = { get ligada() { return !semMovimento(); }, get presa() { return document.documentElement.classList.contains("a11y-movimento"); }, alternar() { querAnim = semMovimento() ? "1" : "0"; try { localStorage.setItem("dados_oxigenadas_anim", querAnim); } catch (e) {} return !semMovimento(); } };
+try { querAnim = localStorage.getItem("dados_oxigenadas_rolar"); } catch (e) {}
+const semMovimento = () => document.documentElement.classList.contains("a11y-movimento") || querAnim === "0";
+export const animacao = { get ligada() { return !semMovimento(); }, get presa() { return document.documentElement.classList.contains("a11y-movimento"); }, alternar() { querAnim = semMovimento() ? "1" : "0"; try { localStorage.setItem("dados_oxigenadas_rolar", querAnim); } catch (e) {} return !semMovimento(); } };
 /* a mesa 3D (Three.js) só é baixada quando aparece o primeiro dado */
 let pedida = null;
 const pegarMesa = () => { if (!suporta3D()) return Promise.resolve(null); return (pedida || (pedida = import("./mesa3d.js"))).then(m => m.mesa()).catch(e => { console.error(e); pedida = null; return null; }); };
@@ -75,7 +76,7 @@ const escH = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<":
 const cuboHTML = D => `<div class="dado-cena" aria-hidden="true"><div class="dado-cubo" style="--cor:${D.cor}">${D.faces.map((x, i) => `<div class="dado-face${x.escolha ? " esc" : ""}${x.r.length > 3 ? " longa" : ""}" style="transform:${POSE[i]} translateZ(calc(var(--l) / 2))"><span>${escH(x.r)}</span></div>`).join("")}</div></div>`;
 
 /* cria um dado na tela. Devolve { rolar, el, desabilitar, rotulo }. aoSortear recebe { r, v, fala, escolhida? } */
-export function criarDado(el, D, { aoSortear = () => {}, anunciar = () => {}, rotuloBotao = "🎲 Jogar o dado", forcar = null } = {}) {
+export function criarDado(el, D, { aoSortear = () => {}, anunciar = () => {}, rotuloBotao = "🎲 Jogar o dado", forcar = null, girar = false } = {}) {
   el.classList.add("dado");
   el.innerHTML = `<div class="dado-titulo"><b>${D.titulo}</b><small>${D.pergunta}</small></div>
     <div class="dado-lugar">${cuboHTML(D)}<canvas class="dado-foto" aria-hidden="true" hidden></canvas></div>
@@ -88,7 +89,17 @@ export function criarDado(el, D, { aoSortear = () => {}, anunciar = () => {}, ro
   cubo().style.transform = pose();
   let face3d = 0;
   const foto = () => pegarMesa().then(async M => { if (!M || !el.isConnected) return; if (document.fonts && document.fonts.load) await document.fonts.load("800 40px Archivo").catch(() => {}); const c = el.querySelector(".dado-foto"); c.hidden = false; if (M.foto(D, face3d, c)) el.classList.add("tem-3d"); else if (!el.classList.contains("tem-3d")) c.hidden = true; });
-  foto();
+  foto().then(() => { if (girar) esperar(); });
+  /* enquanto espera ser jogado, o dado gira devagar no cartão */
+  async function esperar() {
+    const M = await pegarMesa(), c = el.querySelector(".dado-foto"); let antes = 0, ang = 0;
+    const passo = t => {
+      if (!M || M.perdido || !el.isConnected || rolando || bt.hidden) return;
+      if (t - antes > 30) { const dt = Math.min(60, t - antes); antes = t; if (!semMovimento()) M.foto(D, face3d, c, ang += dt * 0.0011); }
+      requestAnimationFrame(passo);
+    };
+    requestAnimationFrame(passo);
+  }
   async function rolar() {
     if (rolando) return null;
     rolando = true; bt.disabled = true; res.textContent = "Rolando…"; escBox.innerHTML = "";

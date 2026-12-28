@@ -74,7 +74,7 @@ export function sorteio(el, { etapa = 1, cb, anunciar = () => {}, aoFim }) {
   const rodas = $(".rodas", el), pergs = $(".perguntas", el);
   const dado = (D, rot) => {
     const d = document.createElement("div"); rodas.appendChild(d);
-    const o = criarDado(d, D, { anunciar, rotuloBotao: rot, aoSortear: s => d.dispatchEvent(new CustomEvent("dado:fim", { detail: s })) });
+    const o = criarDado(d, D, { anunciar, rotuloBotao: rot, girar: true, aoSortear: s => d.dispatchEvent(new CustomEvent("dado:fim", { detail: s })) });
     d.scrollIntoView?.({ behavior: "auto", block: "nearest" });
     return o;
   };

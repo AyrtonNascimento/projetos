@@ -39,6 +39,7 @@ function deFrente(k) {
 const inclinar = (x, y) => new THREE.Quaternion().setFromEuler(new THREE.Euler(x, y, 0, "XYZ"));
 
 /* ---------- física: um cubo com oito cantos em forma de esfera ---------- */
+const RITMO = 0.8;   // a rolagem passa um pouco mais devagar que a conta, para a turma acompanhar
 const PASSO = 1 / 240, G = 34, INERCIA = 4 / 6;           // massa 1, aresta 2: m·a²/6, igual em todos os eixos
 function lancar(lx, lz) {
   const al = (a, b) => a + Math.random() * (b - a), lado = Math.random() < 0.5 ? -1 : 1;
@@ -105,12 +106,12 @@ class Mesa {
     this.dado.material = this.mats.get(D.id);
   }
   /* foto do dado parado, para o cartão: a face k de frente, inclinada para mostrar três lados */
-  foto(D, k, tela) {
+  foto(D, k, tela, giro = 0) {
     if (this.perdido || this.aberta) return false;
-    const L = Math.round((tela.clientWidth || 150) * Math.min(2, devicePixelRatio || 1)); tela.width = tela.height = L;
-    this.vestir(D); this.mesa.visible = false; this.r.setPixelRatio(1); this.r.setSize(L, L, false); this.cam.aspect = 1; this.cam.position.set(0, 0, 6.7); this.cam.rotation.set(0, 0, 0); this.cam.updateProjectionMatrix();
-    this.dado.position.set(0, 0, 0); this.dado.scale.setScalar(1); this.dado.quaternion.copy(inclinar(0.38, -0.5)).multiply(deFrente(k));
-    this.frente.intensity = 2.2; this.sol.intensity = 0.9; this.r.render(this.cena, this.cam); this.frente.intensity = 0; this.sol.intensity = 2; tela.getContext("2d").drawImage(this.r.domElement, 0, 0); return true;
+    const L = Math.round((tela.clientWidth || 150) * Math.min(2, devicePixelRatio || 1)); if (tela.width !== L) tela.width = tela.height = L;
+    this.vestir(D); this.mesa.visible = false; if (this.r.domElement.width !== L || this.r.domElement.height !== L) { this.r.setPixelRatio(1); this.r.setSize(L, L, false); } this.cam.aspect = 1; this.cam.position.set(0, 0, 6.7); this.cam.rotation.set(0, 0, 0); this.cam.updateProjectionMatrix();
+    this.dado.position.set(0, 0, 0); this.dado.scale.setScalar(1); this.dado.quaternion.copy(inclinar(0.38, -0.5 + giro)).multiply(deFrente(k));
+    this.frente.intensity = 2.2; this.sol.intensity = 0.9; this.r.render(this.cena, this.cam); this.frente.intensity = 0; this.sol.intensity = 2; const x = tela.getContext("2d"); x.clearRect(0, 0, L, L); x.drawImage(this.r.domElement, 0, 0); return true;
   }
   abrir(caixa, D) {
     this.aberta = true; this.vestir(D); this.mesa.visible = true; this.caixa = caixa; const c = this.r.domElement; c.removeAttribute("style"); c.className = "dado-ov-3d"; c.setAttribute("aria-hidden", "true"); caixa.prepend(c);
@@ -130,16 +131,17 @@ class Mesa {
   mostrarParado(k) { this.dado.visible = true; this.fim = () => { const d = this.destaque(k); this.dado.position.copy(d.p); this.dado.quaternion.copy(d.q); }; this.fim(); this.r.render(this.cena, this.cam); }
   /* rola até a face k. Devolve uma promessa; cancelar() acaba na hora */
   rolar(k, aoBater = () => {}) {
-    let s; for (let i = 0; i < 60; i++) { s = lancar(this.lx, this.lz); if (s.ok && s.dur > 1100 && s.dur < 2700) break; }
-    if (!s.ok) { this.mostrarParado(k); return Promise.resolve(); }   // quase nunca: sem lance limpo, mostra o resultado
+    // de vários lances possíveis, fica o que rola por mais tempo
+    let s = null; for (let i = 0, bons = 0; i < 60 && bons < 7; i++) { const l = lancar(this.lx, this.lz); if (!l.ok || l.dur > 3200) continue; bons++; if (!s || l.dur > s.dur) s = l; }
+    if (!s) { this.mostrarParado(k); return Promise.resolve(); }   // quase nunca: sem lance limpo, mostra o resultado
     const troca = new THREE.Quaternion().setFromUnitVectors(NORMAL[k], NORMAL[s.j]), Q = s.quadros, som = [...s.batidas], qf = s.reto.clone().multiply(troca), qa = new THREE.Quaternion();
     const SUBIR = 750, PAUSA = 380; this.dado.visible = true; this.fim = null;
     return new Promise(res => {
       const t0 = performance.now(); let raf = 0, vivo = true;
       const acabar = () => { if (!vivo) return; vivo = false; cancelAnimationFrame(raf); clearTimeout(guarda); this.cancelar = null; if (this.aberta) this.mostrarParado(k); res(); };
-      const guarda = setTimeout(acabar, s.dur + PAUSA + SUBIR + 1500);   // aba escondida: não fica preso
+      const guarda = setTimeout(acabar, s.dur / RITMO + PAUSA + SUBIR + 1500);   // aba escondida: não fica preso
       const passo = () => {
-        if (!vivo) return; const t = performance.now() - t0, d = this.dado;
+        if (!vivo) return; const real = performance.now() - t0, t = Math.min(s.dur, real * RITMO) + Math.max(0, real - s.dur / RITMO), d = this.dado;
         while (som.length && som[0][0] <= t) aoBater(som.shift()[1]);
         if (t < s.dur) { const x = Math.min(Q.length - 1.001, t / (4 * PASSO * 1000)), i = Math.max(0, Math.floor(x)), f = x - i, B = Q[Math.min(i + 1, Q.length - 1)]; d.position.lerpVectors(Q[i][0], B[0], f); d.quaternion.copy(qa.slerpQuaternions(Q[i][1], B[1], f)).multiply(troca); }
         else { const u = Math.max(0, Math.min(1, (t - s.dur - PAUSA) / SUBIR)), e = u * u * (3 - 2 * u), D = this.destaque(k), ass = Math.min(1, (t - s.dur) / 120), base = qa.copy(Q[Q.length - 1][1]).multiply(troca).slerp(qf, ass);
