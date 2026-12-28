@@ -9,6 +9,7 @@ import { retrato } from "./retrato.js";
 import { convidado } from "./mascote.js";
 import { no, nivelHTML } from "./mapa.js";
 import { preencher } from "./offline.js";
+import { DADOS as D7, vitrine } from "./dados/dado.js";
 
 /* moléculas que representam cada família */
 const FAM = {
@@ -28,7 +29,8 @@ const AREAS = [
   ["rv", "Realidade Virtual", "Entre na molécula com óculos de celular, visor com navegador ou tela inteira.", "mix", "M3 7h18v10h-6l-3-3-3 3H3ZM7.5 11.5h.01M16.5 11.5h.01"],
   ["cartoes", "Cartões", "QR Code e marcador de RA em PDF, PNG ou folha A4, com o nome da turma.", "s", "M4 4h6v6H4ZM14 4h6v6h-6ZM4 14h6v6H4ZM14 14h2v2h-2ZM18 18h2v2h-2Z"]
 ];
-/* os sete dados do Capítulo 11, com as faces das planificações (Apêndices A a G). "↔" = face Escolha. */
+/* os sete dados do Capítulo 11, com as faces das planificações (Apêndices A a G). "↔" = face Escolha.
+   Na tela eles aparecem em 3D (vitrine); as faces desta lista desenham a planificação quando não há WebGL. */
 const DADOS = [
   ["01", "Indicador", "1 manda jogar o dado 02; 2, o dado 03. Na 3ª etapa: 1 → dado 06, 2 → dado 07.", ["1", "1", "1", "2", "2", "2"], "#5fb7b8"],
   ["02", "Prefixo de 1C a 4C", "met, et, prop e but. A face Escolha deixa o grupo decidir.", ["1C", "2C", "3C", "4C", "↔", "↔"], "#9bc54f"],
@@ -54,8 +56,8 @@ export function montar(el, ctx){
       <div class="linha jor-b" role="group" aria-label="Funções do ácido lático">${fs.map(f => `<button type="button" class="fn cat-${FUNCOES[f.f].cat}" data-f="${f.f}" aria-pressed="false">${FUNCOES[f.f].nome}</button>`).join("")}</div>
       <p class="heroi-t" id="inTx" aria-live="polite">O Ox apresenta o ácido lático, do iogurte e dos músculos cansados. Ele tem duas funções: toque em cada uma para encontrá-la. <a href="#/molecula/acido-latico">Abrir a ficha</a></p></div></section>
   <section class="jor-p" aria-labelledby="inA"><h2 id="inA">Escolha por onde entrar</h2><ul class="portais">${AREAS.map(([r, t, d, c, p]) => `<li class="cat-${c}"><a href="#/${r}"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="${p}"/></svg></i><span><b>${t}</b><small>${d}</small></span></a></li>`).join("")}</ul></section>
-  <section class="mundo roletas4" aria-labelledby="inR"><header><h2 id="inR">Os sete dados do jogo</h2><p>No jogo do livro, cada grupo joga os dados e monta a estrutura em três etapas: cadeia, cadeia com radicais e, por fim, o grupo funcional. As faces abaixo são as das planificações do capítulo. No simulador, os dados rolam em 3D, o jogo confere cada montagem e mostra a molécula em 3D, RA e RV.</p><p><a class="btn pri" href="#/dados">🎲 Jogar os dados</a> <a class="btn" href="#/dados/imprimir">🖨️ Imprimir as planificações</a></p></header>
-    <ul class="r4">${DADOS.map(([n, t, d, f, c]) => `<li>${dado(f, c)}<b>Dado ${n} · ${t}</b><small>${d}</small></li>`).join("")}</ul>
+  <section class="mundo roletas4" aria-labelledby="inR"><header><h2 id="inR">Os sete dados do jogo</h2><p>No jogo do livro, cada grupo joga os dados e monta a estrutura em três etapas: cadeia, cadeia com radicais e, por fim, o grupo funcional. Os dados abaixo giram para mostrar as faces, que são as das planificações do capítulo. No simulador, eles rolam na mesa, o jogo confere cada montagem e mostra a molécula em 3D, RA e RV.</p><p><a class="btn pri" href="#/dados">🎲 Jogar os dados</a> <a class="btn" href="#/dados/imprimir">🖨️ Imprimir as planificações</a></p></header>
+    <ul class="r4">${DADOS.map(([n, t, d, f, c]) => `<li><div class="r4-d">${tem3D ? `<canvas data-dado="d${n}" aria-hidden="true"></canvas>` : dado(f, c)}</div><div class="r4-t"><b>Dado ${n} · ${t}</b><small>${d}</small><span class="r4-f" style="--cor:${c}"><span class="sr">Faces: </span>${[...new Map(D7["d" + n].faces.map(x => [x.r, x])).values()].map(x => `<i${x.escolha ? ' class="esc"' : ""}>${esc(x.r)}</i>`).join(" ")}</span></div></li>`).join("")}</ul>
     <p class="dica">O texto do capítulo fala em 8 dados e divide as funções entre os dados 06 e 07 de outro jeito; as planificações mostram 7. <a href="#/sobre">Veja as correções do capítulo</a>.</p></section>
   ${Object.keys(FAM).map(fam).join("")}
   <section class="mundo quem" aria-labelledby="inC"><h2 id="inC">Quem abriu o caminho</h2><p>Toque em um retrato para ouvir ou ler. A linha do tempo completa está na <a href="#/aprender">Jornada</a>.</p><div class="turma" role="group" aria-label="Cientistas">${CIENTISTAS.map(c => `<button type="button" data-q="${c.id}" aria-pressed="false">${retrato(c, "peq")}<b>${esc(c.nome)}</b></button>`).join("")}</div><div id="inS" class="visita" hidden></div></section></div>`;
@@ -74,5 +76,6 @@ export function montar(el, ctx){
   });
   if (tem3D) import("./palco3d.js").then(({ Palco }) => { if (!vivo) return; palco = new Palco($("#inP"), { rotulo: "Cena 3D: o Ox, um dado verde-azulado de óculos de proteção, ao lado do ácido lático. Arraste para girar." }); palco.mostrar(M); palco.reagir("acena"); }).catch(e => console.error(e));
   preencher(el.querySelector("[data-instalar]"));
-  return { desmontar(){ vivo = false; solta(); if (palco) palco.destruir(); } };
+  const parar = tem3D ? vitrine($$("[data-dado]", el).map(c => [c, D7[c.dataset.dado]]), () => $$("[data-dado]", el).forEach(c => { const x = DADOS.find(d => "d" + d[0] === c.dataset.dado); c.outerHTML = dado(x[3], x[4]); })) : () => {};
+  return { desmontar(){ vivo = false; solta(); parar(); if (palco) palco.destruir(); } };
 }

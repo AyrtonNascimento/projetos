@@ -106,11 +106,11 @@ class Mesa {
     this.dado.material = this.mats.get(D.id);
   }
   /* foto do dado parado, para o cartão: a face k de frente, inclinada para mostrar três lados */
-  foto(D, k, tela, giro = 0) {
+  foto(D, k, tela, giro = 0, k2 = k, u = 0) {   // com k2 e u (0 a 1): a meio caminho entre duas faces
     if (this.perdido || this.aberta) return false;
     const L = Math.round((tela.clientWidth || 150) * Math.min(2, devicePixelRatio || 1)); if (tela.width !== L) tela.width = tela.height = L;
     this.vestir(D); this.mesa.visible = false; if (this.r.domElement.width !== L || this.r.domElement.height !== L) { this.r.setPixelRatio(1); this.r.setSize(L, L, false); } this.cam.aspect = 1; this.cam.position.set(0, 0, 6.7); this.cam.rotation.set(0, 0, 0); this.cam.updateProjectionMatrix();
-    this.dado.position.set(0, 0, 0); this.dado.scale.setScalar(1); this.dado.quaternion.copy(inclinar(0.38, -0.5 + giro)).multiply(deFrente(k));
+    this.dado.position.set(0, 0, 0); this.dado.scale.setScalar(1); this.dado.quaternion.copy(inclinar(0.38, -0.5 + giro)).multiply(u ? deFrente(k).slerp(deFrente(k2), u) : deFrente(k));
     this.frente.intensity = 2.2; this.sol.intensity = 0.9; this.r.render(this.cena, this.cam); this.frente.intensity = 0; this.sol.intensity = 2; const x = tela.getContext("2d"); x.clearRect(0, 0, L, L); x.drawImage(this.r.domElement, 0, 0); return true;
   }
   abrir(caixa, D) {

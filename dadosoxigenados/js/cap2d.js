@@ -39,6 +39,24 @@ function linhas(ctx, texto, x, y, larg, alt) {
   return n * alt;
 }
 
+/* a mesa em 3D (dado rolando na tela inteira), com o nome do dado e o resultado. É desenhada na hora de cada quadro do vídeo,
+   para o dado sair rolando sem trancos, e já no formato escolhido: deitado ou em pé */
+const cvM = document.createElement("canvas"); let forma = "";
+const mesaAberta = () => { const m = document.querySelector(".dado-ov canvas.dado-ov-3d"); return m && m.width && m.height ? m : null; };
+function comporMesa(m) {
+  const ov = m.closest(".dado-ov"), gravando = cap.barra.querySelector('[data-c="gravar"]').classList.contains("on"), pe = gravando && forma ? forma === "vertical" : m.height > m.width;
+  const W = pe ? 1080 : 1920, H = pe ? 1920 : 1080; if (cvM.width !== W || cvM.height !== H) { cvM.width = W; cvM.height = H; }
+  // em pé com a tela deitada: o meio da mesa ocupa a largura toda, e o nome e o resultado ficam acima e abaixo
+  const x = cvM.getContext("2d"), e = pe ? W / Math.min(m.width, m.height * 1.1) : Math.max(W / m.width, H / m.height), w = m.width * e, h = m.height * e, tx = s => ((ov.querySelector(s) || {}).textContent || "").trim();
+  x.fillStyle = "#041f1c"; x.fillRect(0, 0, W, H); x.drawImage(m, (W - w) / 2, (H - h) / 2, w, h);
+  const escreve = (t, y, tam, cor) => { x.font = `800 ${tam}px Archivo, system-ui, sans-serif`; x.lineJoin = "round"; x.lineWidth = tam / 6; x.strokeStyle = "rgba(0,0,0,.6)"; x.fillStyle = cor; x.strokeText(t, W / 2, y, W - 80); x.fillText(t, W / 2, y, W - 80); };
+  x.textAlign = "center"; x.textBaseline = "middle";
+  escreve(tx(".dado-ov-tit b"), pe ? 230 : 70, pe ? 56 : 54, "#fff"); escreve(tx(".dado-ov-tit small"), pe ? 300 : 130, 36, "#e6f4f1"); escreve(tx(".dado-ov-res"), H - (pe ? 270 : 120), pe ? 90 : 76, "#fde047");
+  return cvM;
+}
+/* os botões acompanham o jogo: vão para dentro da tela cheia do dado e voltam depois, sem parar a gravação */
+function acompanhar() { const onde = document.querySelector(".dado-ov") || caixa; if (cap.barra.parentNode !== onde) onde.appendChild(cap.barra); }
+
 /* redesenha o quadro com o que está visível agora */
 async function compor() {
   const main = document.getElementById("conteudo"); if (!main || ocupado) return; ocupado = true;
@@ -46,14 +64,7 @@ async function compor() {
     const escuro = document.documentElement.classList.contains("escuro");
     // os dados: o que rola em tela cheia vem primeiro; de cada um vai a face da frente
     const ov = document.querySelector(".dado-ov");
-    // a mesa em 3D vai inteira para o quadro, com o nome do dado e o resultado
-    const m3 = ov && ov.querySelector("canvas.dado-ov-3d");
-    if (m3 && m3.width) {
-      if (cv.height !== 720) cv.height = 720; const x = cv.getContext("2d"), e = Math.max(LARG / m3.width, 720 / m3.height), w = m3.width * e, h = m3.height * e, tx = s => ((ov.querySelector(s) || {}).textContent || "").trim();
-      x.fillStyle = "#041f1c"; x.fillRect(0, 0, LARG, 720); x.drawImage(m3, (LARG - w) / 2, (720 - h) / 2, w, h);
-      x.textAlign = "center"; x.textBaseline = "top"; x.fillStyle = "#fff"; x.font = "800 34px system-ui, sans-serif"; x.fillText(tx(".dado-ov-tit b"), LARG / 2, 30, LARG - 80);
-      x.fillStyle = "#fde047"; x.font = "800 44px system-ui, sans-serif"; x.fillText(tx(".dado-ov-res"), LARG / 2, 630, LARG - 80); x.textAlign = "left"; ocupado = false; return;
-    }
+    if (mesaAberta()) { ocupado = false; return; }   // a mesa em 3D tem o próprio quadro (comporMesa)
     const dados = [...(ov ? [{ el: ov, tit: (ov.querySelector(".dado-ov-tit b") || {}).textContent || "", cor: getComputedStyle(ov).getPropertyValue("--cor").trim() }] : []),
       ...[...main.querySelectorAll(".dado")].filter(d => d.getBoundingClientRect().width > 0).map(d => ({ el: d, tit: (d.querySelector(".dado-titulo b") || {}).textContent || "", cor: (d.querySelector(".dado-cubo") || d).style.getPropertyValue("--cor") }))];
     const rodas = dados.slice(0, 6);
@@ -79,11 +90,13 @@ async function compor() {
     if (ladoR) {
       rodas.forEach((d, i) => {
         const x = MARG + i * (ladoR + 30), rolando = /Rolando/.test(res[i]), txt = rolando ? "…" : face(d), r = ladoR * 0.16;
+        const f3 = d.el.classList.contains("tem-3d") && d.el.querySelector("canvas.dado-foto");
+        if (f3 && f3.width) ctx.drawImage(f3, x, y, ladoR, ladoR); else {
         ctx.save(); ctx.translate(x + ladoR / 2, y + ladoR / 2); if (rolando) ctx.rotate(((Date.now() / 90) % 12) * Math.PI / 12);
         ctx.fillStyle = txt === "Escolha" ? "#1b1b1b" : (d.cor || "#9bc54f"); ctx.strokeStyle = "rgba(0,0,0,.4)"; ctx.lineWidth = 4;
         ctx.beginPath(); ctx.roundRect(-ladoR / 2, -ladoR / 2, ladoR, ladoR, r); ctx.fill(); ctx.stroke();
         ctx.fillStyle = txt === "Escolha" ? "#fff" : "#111"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-        ctx.font = `800 ${Math.round(ladoR * (txt.length > 3 ? 0.18 : 0.38))}px system-ui, sans-serif`; ctx.fillText(txt, 0, 4, ladoR * 0.9); ctx.restore();
+        ctx.font = `800 ${Math.round(ladoR * (txt.length > 3 ? 0.18 : 0.38))}px system-ui, sans-serif`; ctx.fillText(txt, 0, 4, ladoR * 0.9); ctx.restore(); }
         ctx.fillStyle = escuro ? "#dbe6f5" : "#1f2a3a"; ctx.font = "700 20px system-ui, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "top";
         ctx.fillText(d.tit, x + ladoR / 2, y + ladoR + 8, ladoR); ctx.font = "600 18px system-ui, sans-serif"; ctx.fillText(res[i] || "", x + ladoR / 2, y + ladoR + 34, ladoR); ctx.textAlign = "left";
       });
@@ -100,10 +113,12 @@ export function rota(r) {
   if (!caixa) {
     caixa = document.createElement("div"); caixa.className = "cap-jogo"; caixa.hidden = true;
     const main = document.getElementById("conteudo"); main.parentNode.insertBefore(caixa, main);
-    cap = barraCaptura(caixa, () => caixa.hidden ? null : { canvas: cv, fundo: ["#7a1f1b", "#14060a"] }, () => arquivoCap(titulo || "jogo", "jogo"), { marca: MARCA_CAP });
+    cap = barraCaptura(caixa, () => { if (caixa.hidden) return null; const m = mesaAberta(); return { canvas: m ? comporMesa(m) : cv, fundo: ["#0f5c52", "#041f1c"] }; }, () => arquivoCap(titulo || "jogo", "jogo"), { marca: MARCA_CAP });
+    cap.barra.addEventListener("click", e => { const b = e.target.closest("[data-c]"); if (b && /^(horizontal|vertical)$/.test(b.dataset.c)) forma = b.dataset.c; }, true);
+    new MutationObserver(() => { if (!caixa.hidden) acompanhar(); }).observe(document.body, { childList: true });
   }
   const jogo = ROTAS_JOGO[r];
-  if (!jogo) { if (!caixa.hidden) cap.parar(); caixa.hidden = true; clearInterval(laco); laco = 0; return; }
+  if (!jogo) { if (!caixa.hidden) cap.parar(); caixa.hidden = true; if (cap.barra.parentNode !== caixa) caixa.appendChild(cap.barra); clearInterval(laco); laco = 0; return; }
   titulo = jogo; caixa.hidden = false;
   if (!laco) laco = setInterval(() => { if (!cap.barra.hidden) compor(); }, 100);
 }

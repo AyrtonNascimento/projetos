@@ -162,7 +162,10 @@ export function criarDado(el, D, { aoSortear = () => {}, anunciar = () => {}, ro
       ov.querySelector(".dado-ov-res").innerHTML = `Caiu: <b>${escH(face.r)}</b>`; ov.classList.add("parou"); sair.textContent = "Continuar ▶";
       return new Promise(r => {
         let o = null; soltar = () => r(o);
-        if (!face.escolha) { setTimeout(fechar, M ? 2200 : 1800); return; }   // tempo para ler, ou toque em Continuar
+        if (!face.escolha) {   // tempo para ler, ou toque em Continuar. Com os botões de foto e gravação à vista, espera mais; se forem usados, só fecha no Continuar
+          const cap = ov.querySelector(".cap-barra:not([hidden])"), gravando = cap && cap.querySelector('[data-c="gravar"].on'), id = setTimeout(fechar, cap && !gravando ? 6000 : M ? 2200 : 1800);
+          if (cap && !gravando) ["pointerenter", "focusin", "click"].forEach(n => cap.addEventListener(n, () => clearTimeout(id), { once: true })); return;
+        }
         const cx = document.createElement("div"); cx.className = "dado-ov-esc"; cx.innerHTML = `<p>Você decide:</p>${opcoesHTML()}`; sair.before(cx); sair.hidden = true;
         cx.querySelectorAll("[data-o]").forEach(b => b.addEventListener("click", () => { o = D.opcoes[+b.dataset.o]; fechar(); })); cx.querySelector("button").focus();
       });
@@ -170,6 +173,28 @@ export function criarDado(el, D, { aoSortear = () => {}, anunciar = () => {}, ro
   }
   bt.addEventListener("click", rolar);
   return { rolar, el, desabilitar(v) { bt.disabled = !!v || rolando; bt.hidden = !!v; }, rotulo(t) { bt.textContent = t; } };
+}
+
+/* dados em 3D só para mostrar (página inicial): cada um vira de face em face, com o texto em pé. itens: [[canvas, dado]].
+   Só desenha os que estão na tela e, em aparelho lento, espaça os quadros. Devolve a função que desliga */
+export function vitrine(itens, aoFalhar = () => {}) {
+  let vivo = true, raf = 0; const naTela = new Set(), io = new IntersectionObserver(l => l.forEach(e => e.isIntersecting ? naTela.add(e.target) : naTela.delete(e.target)), { rootMargin: "80px" });
+  const PARADA = 1700, VIRADA = 900, CICLO = PARADA + VIRADA;
+  (async () => {
+    const M = await pegarMesa(); if (!vivo) return; if (!M) { aoFalhar(); return; }
+    if (document.fonts && document.fonts.load) await document.fonts.load("800 40px Archivo").catch(() => {}); if (!vivo) return;
+    itens.forEach(([c, D]) => { M.foto(D, 0, c); io.observe(c); });
+    let vez = 0; const t0 = performance.now();
+    const passo = t => {
+      if (!vivo || M.perdido) return; raf = requestAnimationFrame(passo);
+      if (t < vez || semMovimento()) return; const ini = performance.now();
+      itens.forEach(([c, D], i) => { if (!naTela.has(c)) return;
+        const x = Math.max(0, ini - t0 - i * 260), k = Math.floor(x / CICLO), f = Math.max(0, (x % CICLO - PARADA) / VIRADA); M.foto(D, k % 6, c, Math.sin(x / 900) * 0.16, (k + 1) % 6, f * f * (3 - 2 * f)); });
+      vez = t + Math.max(30, (performance.now() - ini) * 3);
+    };
+    raf = requestAnimationFrame(passo);
+  })();
+  return () => { vivo = false; cancelAnimationFrame(raf); io.disconnect(); };
 }
 
 /* planificação para imprimir (cruz com abas de cola), em milímetros */
