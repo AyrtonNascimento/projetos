@@ -2,6 +2,8 @@
 import { $ } from "../../geometriamolecular/js/util.js";
 import { CARTAS, DISTINTAS, chavesDe } from "./nox/cartas.js";
 import { TEMATICAS } from "./nox/roletas.js";
+import { LAB } from "./nox/bancada.js";
+import { COISAS } from "./nox/mundo.js";
 
 const ler = k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, gravar = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* sem armazenamento: vale só agora */ } };
 let som = ler("roletas_nox_som") === "1";
@@ -52,7 +54,8 @@ export function conquistas(P){
   const tem = new Set(P.cartas), q = L => L.filter(k => tem.has(k)).length, M = (id, t, d, v, n) => ({ id, t, d, v: Math.min(v, n), n, ok: v >= n });
   return [M("primeiro", "Primeiro Elétron", "Acertar a primeira pergunta", tem.size, 1), M("aprendiz", "Aprendiz do NOX", "Acertar 10 perguntas diferentes de substâncias simples e íons", q(SIMPLES), 10), M("cacador", "Caçador de Elétrons", "Guardar 100 elétrons em uma partida", P.melhor, 100),
     M("ions", "Mestre dos Íons", `Acertar os ${IONS.length} íons das cartas`, q(IONS), IONS.length), M("roletas", "Mestre das Roletas", "Terminar uma partida em cada uma das quatro roletas do jogo original", P.niveis.filter(n => n <= 4).length, 4), M("cientista", "Cientista dos Compostos", `Acertar as ${COMPOSTOS.length} perguntas com compostos`, q(COMPOSTOS), COMPOSTOS.length),
-    M("oxidacao", "Guardião da Oxidação", "Acertar todas as questões das cinco unidades do Aprender", Object.values(P.unidades).filter(v => v >= 3).length, 5), M("temas", "Explorador dos Temas", "Terminar uma partida em cada uma das seis roletas temáticas", TEMATICAS.filter(R => P.niveis.includes(R.id)).length, TEMATICAS.length), M("redox", "Guardião da Oxirredução", "Acertar 15 perguntas diferentes do nível 4", P.extras.filter(k => k.startsWith("redox-")).length, 15), M("pilha", "Cientista Eletroquímico", "Acertar 15 perguntas diferentes do nível 5", P.extras.filter(k => k.startsWith("pilha-")).length, 15), M("guardiao", "Guardião da Química", `Acertar as ${DISTINTAS.length} perguntas diferentes do jogo original`, tem.size, DISTINTAS.length)];
+    M("oxidacao", "Guardião da Oxidação", "Acertar todas as questões das cinco unidades do Aprender", Object.values(P.unidades).filter(v => v >= 3).length, 5), M("temas", "Explorador dos Temas", "Terminar uma partida em cada uma das seis roletas temáticas", TEMATICAS.filter(R => P.niveis.includes(R.id)).length, TEMATICAS.length), M("redox", "Guardião da Oxirredução", "Acertar 15 perguntas diferentes do nível 4", P.extras.filter(k => k.startsWith("redox-")).length, 15), M("pilha", "Cientista Eletroquímico", "Acertar 15 perguntas diferentes do nível 5", P.extras.filter(k => k.startsWith("pilha-")).length, 15), M("bancada", "Mestre da Bancada", `Cumprir os ${LAB.length} desafios do laboratório`, P.lab.length, LAB.length), M("detetive", "Detetive do NOX", `Descobrir as ${COISAS.length} situações do dia a dia`, P.achados.length, COISAS.length),
+    M("guardiao", "Guardião da Química", `Acertar as ${DISTINTAS.length} perguntas diferentes do jogo original`, tem.size, DISTINTAS.length)];
 }
 let antes = null; const foto = P => new Set(conquistas(P).filter(m => m.ok).map(m => m.id));
 export function pintarChip(P){ const e = $("#xpChip"); if (!e) return; e.hidden = false; e.innerHTML = `<b>Perguntas</b><span>${P.cartas.length}/${DISTINTAS.length}</span>`; e.setAttribute("aria-label", `Você já acertou ${P.cartas.length} de ${DISTINTAS.length} perguntas diferentes. Ver as conquistas`); }

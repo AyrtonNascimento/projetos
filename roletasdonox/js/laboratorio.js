@@ -1,0 +1,75 @@
+/* Roletas do NOX · Laboratório de Eletroquímica: a pilha (#/laboratorio), a eletrólise da água (/eletrolise) e os seis pregos (/ferrugem) */
+import { $, $$ } from "../../geometriamolecular/js/util.js";
+import { METAIS, montarPilha, ion, o_, volts, gases, PREGOS, DESAFIOS, OUTROS } from "./nox/bancada.js";
+import { E0 } from "./nox/extras.js";
+import { nomeDe } from "./nox/quimica.js";
+import { suporta3D, calmo, tocar, confete } from "./festa.js";
+import { capturarCena } from "./cap.js";
+
+const M_ = t => t[0].toUpperCase() + t.slice(1), ABAS = [["pilha", "Montar uma pilha"], ["eletrolise", "Eletrólise da água"], ["ferrugem", "Os seis pregos"]];
+/* sem WebGL: o mesmo desenho, em duas dimensões */
+const PL = { Mg: "#c3c9d4", Al: "#dfe5ee", Zn: "#9fb0c4", Fe: "#74777f", Pb: "#545c69", Cu: "#d0763a", Ag: "#f4f7fb" }, SOL = { Cu: "#8fc4ff", Fe: "#c4e8bd" };
+const pilhaSVG = (e, d, v, P, on, ponte) => `<svg viewBox="0 0 360 240" aria-hidden="true"><g stroke="#10161a" stroke-width="2"><path d="M30 120h110v92H30Z" fill="${SOL[e] || "#e3f1ff"}"/><path d="M220 120h110v92H220Z" fill="${SOL[d] || "#e3f1ff"}"/><rect x="55" y="70" width="24" height="122" fill="${PL[e]}"/><rect x="281" y="70" width="24" height="122" fill="${PL[d]}"/>${ponte ? '<path d="M112 180V104q0-16 16-16h104q16 0 16 16v76h-18v-70h-100v70Z" fill="#fff3a8"/>' : ""}<path d="M67 70V30h${on ? "226" : "90"}M${on ? "" : "210 30h83M"}293 30v40" fill="none" stroke-width="3"/><circle cx="180" cy="30" r="14" fill="${on && P && ponte ? "#ffe100" : "#dfe6ee"}"/></g><g font-weight="800" text-anchor="middle" font-size="15" fill="#10161a"><text x="42" y="62">${e}</text><text x="320" y="62">${d}</text><text x="180" y="66">${v}</text>${on && P ? `<text x="85" y="232">${P.anodo === e ? "ânodo" : "cátodo"}</text><text x="275" y="232">${P.anodo === d ? "ânodo" : "cátodo"}</text>${ponte ? `<text x="${P.anodo === e ? 118 : 242}" y="22">${P.anodo === e ? "e⁻ →" : "← e⁻"}</text>` : ""}` : ""}</g></svg>`;
+const aguaSVG = (h, o) => `<svg viewBox="0 0 360 240" aria-hidden="true"><path d="M50 130h260v90H50Z" fill="#bfe4ff" stroke="#10161a" stroke-width="2"/>${[[120, h, "H₂"], [210, o, "O₂"]].map(([x, v, t]) => `<path d="M${x} 200V34h34v166" fill="#e8f5ff" stroke="#10161a" stroke-width="2"/><rect x="${x + 1}" y="${35 + v * 5}" width="32" height="${165 - v * 5}" fill="#8fd0ff"/><text x="${x + 17}" y="24" font-weight="800" font-size="16" text-anchor="middle">${t}</text>`).join("")}</svg>`;
+
+export function montar(el, ctx, [aba]){
+  const A = ABAS.some(a => a[0] === aba) ? aba : "pilha", P = ctx.progresso.dados, tem3D = suporta3D(); let cena = null, cap = null, vivo = true, relogio = 0;
+  const cumprir = (id, t) => { if (P.lab.includes(id)) return ""; P.lab.push(id); ctx.progresso.salvar(); lista(); tocar("fim"); confete(35); return `<p class="lab-ok">✓ Desafio cumprido: ${t}</p>`; };
+  const lista = () => { const L = A === "pilha" ? DESAFIOS : OUTROS.filter(o => o[0] === (A === "ferrugem" ? "pregos" : "agua")); $("#lbD").innerHTML = L.map(([id, t]) => `<li class="${P.lab.includes(id) ? "ok" : ""}"><span aria-hidden="true">${P.lab.includes(id) ? "✓" : ""}</span>${t}${P.lab.includes(id) ? '<b class="sr"> Cumprido.</b>' : ""}</li>`).join(""); };
+  el.innerHTML = `<div class="cab"><h1>Laboratório de Eletroquímica</h1><p>Monte, dê um palpite e veja os elétrons em movimento.</p></div>
+    <nav class="cats lab-abas" aria-label="Experimentos">${ABAS.map(([id, t]) => `<a class="btn" href="#/laboratorio/${id}" ${id === A ? 'aria-current="page"' : ""}>${t}</a>`).join("")}</nav><div id="lbX"></div>
+    <section class="lab-des" aria-labelledby="lbDt"><h2 id="lbDt">${A === "pilha" ? "Desafios" : "Desafio"}</h2><ul id="lbD"></ul></section>`;
+  const X = $("#lbX"), palco = (modo, rotulo, pronta) => { const q = $("#lbP"); if (!tem3D) return; import("./bancada3d.js").then(({ Bancada }) => { if (!vivo) return; q.innerHTML = ""; cena = new Bancada(q, { modo, rotulo }); cap = capturarCena(q, cena, () => "laboratorio-do-nox"); pronta(); }).catch(e => { console.error(e); cena = null; pronta(); }); };
+
+  if (A === "pilha") {
+    const S = { esq: "Zn", dir: "Cu", ponte: true, fechado: false, palpite: "" }, op = v => METAIS.map(m => `<option value="${m}" ${m === v ? "selected" : ""}>${M_(nomeDe(m))} (${m})</option>`).join("");
+    X.innerHTML = `<div class="lab"><div class="lab-p" id="lbP"></div><div class="painel lab-c">
+      <div class="lab-2"><label class="campo">Placa da esquerda<select id="lbE">${op(S.esq)}</select></label><label class="campo">Placa da direita<select id="lbR">${op(S.dir)}</select></label></div>
+      <fieldset class="lab-f"><legend>Seu palpite: para onde vão os elétrons no fio?</legend><div class="linha"><button type="button" class="btn" data-pp="esq" aria-pressed="false">← Para a esquerda</button><button type="button" class="btn" data-pp="dir" aria-pressed="false">Para a direita →</button></div></fieldset>
+      <label class="tg"><input type="checkbox" id="lbS" checked> Ponte salina no lugar</label>
+      <p><button type="button" class="btn pri" id="lbL" aria-pressed="false">Fechar o circuito</button></p>
+      <div id="lbT" role="status"></div></div></div>
+      <details class="painel lab-n"><summary>O que cada cor quer dizer e de onde vêm os valores</summary><ul><li><b>Bolinhas amarelas:</b> elétrons, só no fio.</li><li><b>Bolinhas nas soluções:</b> íons do metal. Eles saem do ânodo e chegam ao cátodo.</li><li><b>Bolinhas verdes e lilases:</b> cátions e ânions da ponte salina. Os cátions vão para o lado do cátodo, e os ânions, para o lado do ânodo.</li><li><b>A placa afina ou engrossa</b> muito mais depressa do que na vida real.</li><li><b>A ddp</b> é calculada com os potenciais padrão: 25 °C e soluções de 1 mol/L. Em uma bancada real, o alumínio e o magnésio costumam dar valores menores, por causa do óxido na superfície e da reação com a água.</li></ul>
+      <div class="tab-x" tabindex="0" role="region" aria-label="Potenciais padrão de redução"><table class="tab"><thead><tr><th scope="col">Metal</th><th scope="col">Redução</th><th scope="col">E° (V)</th></tr></thead><tbody>${METAIS.map(m => `<tr><th scope="row">${M_(nomeDe(m))}</th><td class="nw">${ion(m)} + ${E0[m][1] > 1 ? E0[m][1] + " " : ""}e⁻ → ${m}</td><td class="nw">${volts(E0[m][0])}</td></tr>`).join("")}</tbody></table></div></details>`;
+    const mostra = (novo = false) => {
+      const p = montarPilha(S.esq, S.dir), v = !p || !S.ponte ? "0,00 V" : volts(p.ddp).slice(1), corre = p && S.ponte && S.fechado, para = p && (p.catodo === S.dir ? "dir" : "esq"); let t = "";
+      if (!p) t = `<p class="estado neutro"><b>As duas placas são iguais.</b> Não há diferença de potencial, e nenhum elétron é empurrado pelo fio.</p>`;
+      else if (!S.ponte) t = `<p class="estado aviso"><b>Sem a ponte salina, a pilha não funciona.</b> A carga se acumula nas soluções, e os elétrons param.</p>`;
+      else if (!S.fechado) t = `<p class="estado neutro">O voltímetro marca <b>${v}</b>. Dê o seu palpite e feche o circuito.</p>`;
+      else { t = `${S.palpite ? `<p class="estado ${S.palpite === para ? "" : "erro"}"><b>${S.palpite === para ? "Seu palpite estava certo." : "O caminho é o contrário."}</b> Os elétrons vão ${para === "dir" ? "da esquerda para a direita" : "da direita para a esquerda"}.</p>` : ""}
+        <h2>${M_(o_(p.anodo))} se oxida</h2><dl class="lab-d"><dt>Ânodo, oxidação</dt><dd>${p.oxidacao}</dd><dt>Cátodo, redução</dt><dd>${p.reducao}</dd><dt>Reação da pilha</dt><dd>${p.global}</dd><dt>ddp</dt><dd>${volts(E0[p.catodo][0]).replace(" V", "")} − (${volts(E0[p.anodo][0]).replace(" V", "")}) = <b>${v}</b></dd></dl>
+        <p>O E° ${p.catodo === "Ag" ? "da" : "do"} ${nomeDe(p.catodo)} é maior: ${p.catodo === "Ag" ? "ela" : "ele"} recebe os elétrons. A placa de ${nomeDe(p.anodo)} afina, e a de ${nomeDe(p.catodo)} engrossa.</p>`;
+        if (novo) DESAFIOS.filter(d => d[2](p)).forEach(d => { t += cumprir(d[0], d[1]); }); }
+      $("#lbT").innerHTML = t; const b = $("#lbL"); b.disabled = false; b.textContent = S.fechado ? "Abrir o circuito" : "Fechar o circuito"; b.setAttribute("aria-pressed", String(S.fechado)); $$("[data-pp]", X).forEach(x => { x.setAttribute("aria-pressed", String(x.dataset.pp === S.palpite)); x.disabled = S.fechado; });
+      const fala = `Pilha com placa de ${nomeDe(S.esq)} à esquerda e de ${nomeDe(S.dir)} à direita. Voltímetro: ${v}. ${corre ? `Circuito fechado, lâmpada acesa, elétrons indo ${para === "dir" ? "da esquerda para a direita" : "da direita para a esquerda"}.` : "Nenhum elétron passa pelo fio."}`;
+      if (cena) { cena.dizer(fala); cena.pilha({ esq: S.esq, dir: S.dir, ponte: S.ponte, fechado: S.fechado, P: p, revelar: !!corre, volts: v }); } else $("#lbP").innerHTML = `<div class="sem-c um" role="img" aria-label="${fala}">${pilhaSVG(S.esq, S.dir, v, p, S.fechado, S.ponte)}</div>`;
+    };
+    $("#lbE").onchange = $("#lbR").onchange = () => { S.esq = $("#lbE").value; S.dir = $("#lbR").value; S.fechado = false; S.palpite = ""; mostra(); };
+    $("#lbS").onchange = e => { S.ponte = e.target.checked; mostra(S.ponte && S.fechado); }; $$("[data-pp]", X).forEach(b => b.onclick = () => { S.palpite = b.dataset.pp; mostra(); });
+    $("#lbL").onclick = () => { S.fechado = !S.fechado; const p = montarPilha(S.esq, S.dir); if (S.fechado && p && S.ponte) { const ok = !S.palpite || S.palpite === (p.catodo === S.dir ? "dir" : "esq"); tocar(ok ? "certa" : "errada"); if (S.palpite) document.dispatchEvent(new CustomEvent("nox:reagir", { detail: ok })); } mostra(S.fechado); if (!S.fechado) S.palpite = ""; };
+    mostra(); palco("pilha", "Pilha", mostra);
+  } else if (A === "eletrolise") {
+    let h2 = 0, on = false;
+    X.innerHTML = `<div class="lab"><div class="lab-p" id="lbP"></div><div class="painel lab-c"><p>A água pura quase não conduz corrente. Por isso ela recebe um pouco de sulfato de sódio, que não se gasta.</p>
+      <p><b>Antes de ligar:</b> os dois gases vão ocupar o mesmo volume?</p>
+      <p class="linha"><button type="button" class="btn pri" id="lbL" aria-pressed="false">Ligar a fonte</button><button type="button" class="btn" id="lbZ">Recomeçar</button></p>
+      <dl class="lab-v"><div><dt>Hidrogênio (H₂)</dt><dd id="lbH">0 mL</dd></div><div><dt>Oxigênio (O₂)</dt><dd id="lbO">0 mL</dd></div></dl><div id="lbT" role="status"></div></div></div>
+      <div class="painel lab-n"><h2>Pilha e eletrólise são caminhos contrários</h2><p>Na pilha, a reação acontece sozinha e fornece energia elétrica. Na eletrólise, a fonte gasta energia para obrigar a reação. Nas duas, a oxidação é no ânodo e a redução é no cátodo. O que troca é o sinal: na eletrólise, o cátodo é o polo negativo.</p></div>`;
+    const num = v => String(Math.round(v * 10) / 10).replace(".", ","), mostra = () => { const g = gases(h2); $("#lbH").textContent = num(g.h2) + " mL"; $("#lbO").textContent = num(g.o2) + " mL"; const b = $("#lbL"); b.textContent = on ? "Desligar a fonte" : "Ligar a fonte"; b.setAttribute("aria-pressed", String(on)); b.disabled = h2 >= 20;
+      if (cena) { cena.dizer(`Eletrólise da água: ${num(g.h2)} mililitros de hidrogênio no cátodo e ${num(g.o2)} de oxigênio no ânodo.`); cena.agua({ ...g, ligada: on }); } else $("#lbP").innerHTML = `<div class="sem-c um">${aguaSVG(g.h2, g.o2)}</div>`; };
+    const parar = () => { clearInterval(relogio); relogio = 0; }, fim = () => { parar(); on = false; h2 = 20; mostra(); $("#lbT").innerHTML = `<p class="estado"><b>O volume de hidrogênio é o dobro do de oxigênio.</b> É a proporção da equação: 2 H₂O → 2 H₂ + O₂.</p><dl class="lab-d"><dt>Cátodo, redução</dt><dd>O hidrogênio vai de +1 para 0 e forma H₂.</dd><dt>Ânodo, oxidação</dt><dd>O oxigênio vai de −2 para 0 e forma O₂.</dd><dt>Elétrons</dt><dd>4 para cada O₂ formado</dd></dl>${cumprir("agua", OUTROS[0][1])}`; $("#lbZ").focus({ preventScroll: true }); };
+    $("#lbL").onclick = () => { on = !on; parar(); if (on) { tocar("gira"); $("#lbT").innerHTML = "<p>Bolhas nos dois eletrodos. Compare os volumes.</p>"; if (calmo()) return fim(); relogio = setInterval(() => { h2 = Math.min(20, h2 + 0.4); if (h2 >= 20) fim(); else mostra(); }, 200); } mostra(); };
+    $("#lbZ").onclick = () => { parar(); on = false; h2 = 0; $("#lbT").innerHTML = ""; mostra(); }; mostra(); palco("agua", "Eletrólise da água", mostra);
+  } else {
+    let palpite = "", passou = false; const FER = ["#8a929c", "#90867f", "#b0673a", "#a34a1c", "#8a3410"];
+    const prego = ([id, , n]) => { const f = passou ? n : 0, liq = id === "seco" ? "" : `<path d="M22 62h56v82q0 22-28 22t-28-22Z" fill="${passou && n > 2 ? "#f2d3b0" : "#cfe9ff"}"/>${id === "oleo" ? '<path d="M22 48h56v14H22Z" fill="#ffd866"/>' : ""}`;
+      return `<svg viewBox="0 0 100 180" aria-hidden="true">${liq}<g stroke="#10161a" stroke-width="1.6"><path d="M40 52h20v7H40Z" fill="${FER[f]}"/><path d="M46 59h8v84l-4 12-4-12Z" fill="${FER[f]}"/>${id === "zinco" ? `<path d="M${passou ? 56 : 54} 92h${passou ? 7 : 14}v${passou ? 24 : 34}h-${passou ? 7 : 14}Z" fill="#c9d8ea"/>` : id === "cobre" ? '<path d="M54 92h14v34H54Z" fill="#d0763a"/>' : ""}</g>${f ? Array.from({ length: f > 1 ? f * 5 : 2 }, (_, i) => `<circle cx="${43 + (i * 7) % 15}" cy="${68 + (i * 23) % 78}" r="${2 + i % 3}" fill="#c4561b"/>`).join("") : ""}<path d="M22 14v130q0 22 28 22t28-22V14M18 14h64" fill="none" stroke="#10161a" stroke-width="2.4"/></svg>`; };
+    const mostra = foco => { X.innerHTML = `<div class="painel"><p>Seis pregos de ferro iguais, um em cada tubo. <b>${passou ? "Passou uma semana." : "Qual deles vai enferrujar mais? Toque no tubo do seu palpite."}</b></p><ul class="preg">${PREGOS.map(q => `<li><button type="button" data-g="${q[0]}" aria-pressed="${palpite === q[0]}" ${passou ? "disabled" : ""}>${prego(q)}<b>${q[1]}</b></button>${passou ? `<p><b>${["Sem ferrugem", "Quase sem ferrugem", "Ferrugem", "Mais ferrugem", "A maior ferrugem"][q[2]]}.</b> ${q[3]}</p>` : ""}</li>`).join("")}</ul>
+      <p><button type="button" class="btn pri" id="lbL" ${palpite || passou ? "" : "disabled"}>${passou ? "Voltar ao começo" : "Passar uma semana"}</button></p><div id="lbT" role="status">${passou ? `<p class="estado ${palpite === "cobre" ? "" : "erro"}"><b>${palpite === "cobre" ? "Seu palpite estava certo." : "O que mais enferrujou foi o prego com cobre preso."}</b> O cobre recebe os elétrons do ferro, como em uma pilha.</p>` : ""}</div><p class="dica">As figuras comparam os tubos entre si. Elas não medem a ferrugem: isso depende da temperatura, da quantidade de sal e do ar.</p></div>`;
+      $$("[data-g]", X).forEach(b => b.onclick = () => { palpite = b.dataset.g; mostra(`[data-g=${palpite}]`); });
+      $("#lbL").onclick = () => { passou = !passou; if (!passou) palpite = ""; else tocar(palpite === "cobre" ? "certa" : "errada"); mostra("#lbL"); if (passou) $("#lbT").insertAdjacentHTML("beforeend", cumprir("pregos", OUTROS[1][1])); }; if (foco) $(foco, X).focus({ preventScroll: true }); };
+    mostra();
+  }
+  lista();
+  return { desmontar(){ vivo = false; clearInterval(relogio); if (cap) cap.remover(); if (cena) cena.destruir(); } };
+}

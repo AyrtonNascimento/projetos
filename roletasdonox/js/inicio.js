@@ -3,6 +3,7 @@ import { $ } from "../../geometriamolecular/js/util.js";
 import { ROLETAS, NIVEIS, TEMATICAS, roletaSVG } from "./nox/roletas.js";
 import { capturarCena } from "./cap.js";
 import { suporta3D, conquistas, CARTAS, DISTINTAS } from "./festa.js";
+import { COISAS } from "./nox/mundo.js";
 import { DESENHO } from "./mascote.js";
 import { resolver, formulaHTML } from "./nox/quimica.js";
 import { preencher } from "./offline.js";
@@ -11,6 +12,8 @@ import { preencher } from "./offline.js";
 const AREAS = [
   ["aprender", "Aprender", "Cinco unidades: átomos e íons, o que é o NOX, como determinar, oxidação e redução, e eletroquímica.", "#ff9d4d", "M12 6c-2-2-5-2-9-2v14c4 0 7 0 9 2 2-2 5-2 9-2V4c-4 0-7 0-9 2ZM12 6v14"],
   ["jogar", "Jogar", "Gire a roleta, descubra o NOX e guarde elétrons no baú. Individual, em dupla ou em grupos.", "#aede00", "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM12 3v9l6.4 6.4M12 12l-8.5 3"],
+  ["laboratorio", "Laboratório de Eletroquímica", "Monte pilhas em 3D, veja os elétrons no fio, faça a eletrólise da água e compare seis pregos.", "#7be0a0", "M9 3h6M10 3v6L4.500 19a1.500 1.500 0 0 0 1.300 2h12.400a1.500 1.500 0 0 0 1.300-2L14 9V3M7.500 15h9"],
+  ["cotidiano", "Onde está o NOX?", `${COISAS.length} situações do dia a dia, da chama do fogão à fotossíntese. Quem se oxida?`, "#ffb3c7", "M10.500 4a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13ZM15.500 15.500 21 21M8 10.500h5"],
   ["cartas", "Cartas do jogo", `As ${CARTAS.length} cartas originais, com a resposta e a resolução comentada.`, "#5cc8ff", "M5 4h10v14H5ZM9 21h10V8M8 9h4M8 13h4"],
   ["calcular", "Calcular NOX", "Escreva uma fórmula e veja a conta passo a passo, com as regras usadas.", "#ffe100", "M6 3h12v18H6ZM9 7h6M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"],
   ["tabela", "Tabela do NOX", "As regras e a tabela periódica com os NOX mais comuns de cada elemento.", "#cda6f5", "M3 5h18v14H3ZM3 10h18M3 15h18M9 5v14M15 5v14"]

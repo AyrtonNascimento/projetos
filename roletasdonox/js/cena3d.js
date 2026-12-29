@@ -4,9 +4,9 @@ import * as THREE from "three";
 import { roletaSVG } from "./nox/roletas.js";
 import { calmo } from "./festa.js";
 
-const mat = (c, x = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.42, metalness: 0.05, ...x }), bola = (r, m, s = 26) => new THREE.Mesh(new THREE.SphereGeometry(r, s, Math.round(s * 0.7)), m);
-const malha = (g, m, x = 0, y = 0, z = 0) => { const o = new THREE.Mesh(g, m); o.position.set(x, y, z); return o; };
-function limpar(o){ o.traverse(x => { if (x.geometry) x.geometry.dispose(); if (x.material) [].concat(x.material).forEach(m => { if (m.map) m.map.dispose(); m.dispose(); }); }); }
+export const mat = (c, x = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.42, metalness: 0.05, ...x }), bola = (r, m, s = 26) => new THREE.Mesh(new THREE.SphereGeometry(r, s, Math.round(s * 0.7)), m);
+export const malha = (g, m, x = 0, y = 0, z = 0) => { const o = new THREE.Mesh(g, m); o.position.set(x, y, z); return o; };
+export function limpar(o){ o.traverse(x => { if (x.geometry) x.geometry.dispose(); if (x.material) [].concat(x.material).forEach(m => { if (m.map) m.map.dispose(); m.dispose(); }); }); }
 function etiqueta(t, cor, fs = 88){ const c = document.createElement("canvas"); c.width = c.height = 128; const x = c.getContext("2d"); x.font = `900 ${fs}px Arial,sans-serif`; x.textAlign = "center"; x.textBaseline = "middle"; x.fillStyle = cor; x.fillText(t, 64, 70); const m = new THREE.CanvasTexture(c); m.colorSpace = THREE.SRGBColorSpace; return m; }
 
 /* Reducery: túnica azul com barra amarela, barba branca, óculos de proteção, chapéu roxo com e⁻ e um cajado com um átomo na ponta */

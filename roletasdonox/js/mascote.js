@@ -11,12 +11,15 @@ export function mascote(el, fala){
   const d = document.createElement("div"); d.className = "tetra"; d.innerHTML = `<p class="balao" role="status"></p><div class="tetra-c">${suporta3D() ? "" : DESENHO}</div>`; el.appendChild(d);
   const b = $(".balao", d), c = $(".tetra-c", d), dizer = t => { b.textContent = t; }; let cena = null, vivo = true; dizer(fala);
   const resp = e => { dizer(sorteia(e.detail ? BOAS : QUASE)); if (cena) cena.reagir(e.detail ? "certa" : "errada"); }; document.addEventListener("nox:resposta", resp);
+  const reage = e => { dizer(e.detail ? sorteia(["Isso mesmo!", "Muito bem observado.", "Certo! Você seguiu os elétrons."]) : sorteia(["Quase. Siga os elétrons: quem perde se oxida.", "Tudo bem errar aqui. Veja a explicação."])); if (cena) cena.reagir(e.detail ? "certa" : "errada"); }; document.addEventListener("nox:reagir", reage);
   if (suporta3D()) import("./cena3d.js").then(({ Cena }) => { if (!vivo) return; cena = new Cena(c, { quem: "mago", rotulo: ROTULO }); cena.reagir("acena"); }).catch(e => { console.error(e); c.innerHTML = DESENHO; });
-  return { dizer, desmontar(){ vivo = false; document.removeEventListener("nox:resposta", resp); if (cena) cena.destruir(); } };
+  return { dizer, desmontar(){ vivo = false; document.removeEventListener("nox:resposta", resp); document.removeEventListener("nox:reagir", reage); if (cena) cena.destruir(); } };
 }
 const FALAS = {
   aprender: "Primeiro a ideia, depois a conta. Leia com calma, eu espero.",
   jogar: "Oi, eu sou Reducery! Está pronto para os novos desafios? Vem comigo!",
+  laboratorio: "Dê o seu palpite antes de ver o resultado. É assim que se faz ciência!",
+  cotidiano: "O NOX está em toda parte. Olhe para quem perde elétrons.",
   cartas: "Aqui ficam todas as cartas do jogo. Pense na resposta antes de virar.",
   calcular: "Escreva uma fórmula. Eu mostro a conta inteira, não só o resultado.",
   tabela: "Toque em um elemento para ver os NOX mais comuns dele.",

@@ -6,6 +6,8 @@ import { ROLETAS, ROLETA3_LISTA, sortear } from "../js/nox/roletas.js";
 import * as P from "../js/nox/partida.js";
 import { EXTRAS, TODAS, REACOES, analisar, reacaoTxt, PARES, E0, monte, dicasDe, perguntaDe, textoDe } from "../js/nox/extras.js";
 import { NIVEIS, TEMATICAS } from "../js/nox/roletas.js";
+import { METAIS, montarPilha, DESAFIOS, gases, LAB } from "../js/nox/bancada.js";
+import { COISAS, comparar } from "../js/nox/mundo.js";
 
 assert.equal(CARTAS.length, 84); assert.equal(DISTINTAS.length, 51);
 assert.deepEqual(CARTAS.filter(c => c.corrigida === "resposta").map(c => c.id).sort(), ["azul-9", "roxo-10", "roxo-14", "roxo-15", "roxo-16", "roxo-2", "roxo-9"]);
@@ -40,6 +42,14 @@ const RX = REACOES.map(analisar), rx = ["Zn Cu 2", "Mg O 4", "Fe Cu 2", "Cu Ag 2
 for (const [a, b] of PARES) assert.ok(E0[a][0] < E0[b][0], "ânodo primeiro: " + a + b); assert.equal(EXTRAS.find(c => c.monte === "pilha:3" && /cobre e zinco/.test(c.texto)).A.join(), "−1,10 V,+0,42 V,+1,10 V");
 const vN = { "HClO": 1, "SO2": 4, "NO2": 4, "SO4": 6, "KIO3": 5, "PbO2": 4, "PbSO4": 2, "MnO2": 4, "CH4": -4, "N2O": 1, "TiO2": 4, "NaHCO3": 4, "PO4": 5, "NH3": -3 }; for (const [f, v] of Object.entries(vN)) assert.ok(EXTRAS.some(c => !c.A && c.certa === v && c.partes.map(([e, n]) => e + (n > 1 ? n : "")).join("") === f), f);
 J = P.nova({ ...cfg, nivel: "redox", quem: 1, tentativas: 3 }); P.girar(J, 0); { const c = J.carta, erra = (c.certa + 1) % c.A.length; assert.equal(P.responder(J, erra).acabou, c.A.length === 2); }
+// laboratório: a ddp é sempre positiva, a ordem das placas não muda nada e todo desafio tem solução
+for (const a of METAIS) for (const b of METAIS) { const p = montarPilha(a, b); if (a === b) { assert.equal(p, null); continue; } assert.ok(p.ddp > 0); assert.deepEqual(p, montarPilha(b, a)); assert.equal(p.x * E0[p.anodo][1], p.y * E0[p.catodo][1]); }
+assert.equal(montarPilha("Zn", "Cu").ddp, 1.1); assert.equal(montarPilha("Ag", "Al").global, "Al + 3 Ag⁺ → Al³⁺ + 3 Ag"); assert.equal(montarPilha("Mg", "Ag").ddp, 3.17); assert.deepEqual(gases(20), { h2: 20, o2: 10 }); assert.equal(new Set(LAB).size, 7);
+for (const [id, , ok] of DESAFIOS) assert.ok(METAIS.some(a => METAIS.some(b => a !== b && ok(montarPilha(a, b)))), id);
+// dia a dia: equações balanceadas (comparar lança erro se não fecharem) e quem se oxida, conferido à mão
+const CT = { fogao: "C8", palha: "Fe12", prata: "Ag4", bolo: "", pilha: "Zn2", oxigenada: "O2", sanitaria: "Cl1", antiacido: "", respiracao: "C24", bateria: "Pb2", onibus: "H4", portao: "Zn4", tratada: "Cl1", folha: "O24", brasa: "C4", raio: "N4", calcario: "", aluminio: "C12", ferro: "C6", amonia: "H6", cal: "" };
+assert.deepEqual(Object.fromEntries(COISAS.map(c => [c.id, c.certa ? c.certa + c.X.eletrons : ""])), CT); assert.throws(() => comparar([[[1, "H2"], [1, "O2"]], [[1, "H2O"]]]));
+console.log(COISAS.length, "situações do dia a dia e", LAB.length, "desafios do laboratório.");
 console.log(EXTRAS.length, "perguntas novas:", ...[...NIVEIS, ...TEMATICAS].map(R => `${R.id} ${[1, 2, 3].map(v => monte(`${R.id}:${v}`).length).join("+")}`));
 console.log("Tudo certo: 84 cartas (51 perguntas diferentes), 7 respostas e 8 fórmulas corrigidas,", Object.keys(V).length + I.length, "fórmulas de referência, 5 roletas e as regras.");
 for (const c of CARTAS.filter(c => c.corrigida && c.cor !== "vermelho")) console.log(c.id, correcao(c).replace(/<[^>]+>/g, ""), "→", sinal(c.certa));

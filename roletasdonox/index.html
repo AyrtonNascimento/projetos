@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=Titillium+Web:wght@600;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/roletasdonox.css?v=2">
+<link rel="stylesheet" href="css/roletasdonox.css?v=3">
 <script type="importmap">
 { "imports": { "three": "../geometriamolecular/vendor/three/three.module.min.js" } }
 </script>
@@ -33,6 +33,8 @@
     <a href="#/inicio" data-r="inicio">Início</a>
     <a href="#/aprender" data-r="aprender">Aprender</a>
     <a href="#/jogar" data-r="jogar">Jogar</a>
+    <a href="#/laboratorio" data-r="laboratorio">Laboratório</a>
+    <a href="#/cotidiano" data-r="cotidiano">Dia a dia</a>
     <a href="#/cartas" data-r="cartas">Cartas</a>
     <a href="#/calcular" data-r="calcular">Calcular</a>
     <a href="#/tabela" data-r="tabela">Tabela</a>
@@ -68,6 +70,7 @@ GEPTEC.init({
     blocos: [
       { t: "Jogar", html: "<ul><li>Escolha a roleta (as quatro do jogo original, os níveis 4 e 5 ou um tema) e diga se vão jogar individual, em dupla ou em grupos.</li><li>Gire. Se cair em uma pergunta, escolha a resposta e toque em Concluir.</li><li>Cada acerto guarda 10 elétrons no baú; 20 na pergunta 2x; 30 na 3x. Errar tira 5.</li><li>Em Passa a vez e BOOM, a vez acaba. Em Gire novamente, há mais um giro.</li></ul>" },
       { t: "Aprender", html: "<ul><li>Cinco unidades curtas: átomos e íons, o que é o NOX, como determinar, oxidação e redução, e eletroquímica.</li></ul>" },
+      { t: "Laboratório e Dia a dia", html: "<ul><li>Monte pilhas em 3D, faça a eletrólise da água e compare seis pregos.</li><li>Em Onde está o NOX?, descubra quem se oxida em situações do dia a dia.</li></ul>" },
       { t: "Cartas, Calcular e Tabela", html: "<ul><li>As 84 cartas do jogo, com a resolução.</li><li>Uma calculadora que mostra a conta passo a passo.</li><li>As regras e a tabela periódica com os NOX mais comuns.</li></ul>" },
       { t: "Reducery", html: "<ul><li>É o mago da química. Na partida, ele dá até três dicas por pergunta, sem tirar elétrons.</li></ul>" },
       { t: "Acessibilidade", html: "<ul><li>Botão ♿: tamanho da letra, contraste, leitura em voz alta, Libras e menos movimento. Com menos movimento, a roda não gira: o resultado aparece direto.</li><li>Tudo funciona pelo teclado. Os sons começam desligados: use o botão Ligar som, no topo.</li></ul>" }
@@ -80,12 +83,13 @@ GEPTEC.init({
     "Eu consigo usar as regras do hidrogênio, do oxigênio e dos metais.",
     "Eu consigo montar a conta para achar o NOX que falta.",
     "Eu consigo diferenciar oxidação e redução.",
+    "Eu consigo explicar o caminho dos elétrons em uma pilha.",
     "Eu consigo explicar onde errei em uma conta."
   ],
   perguntaAprendi: "O que você aprendeu sobre o NOX?",
   stats: () => window.NOX_STATS ? window.NOX_STATS() : []
 });
 </script>
-<script type="module" src="js/app.js?v=2"></script>
+<script type="module" src="js/app.js?v=3"></script>
 </body>
 </html>
