@@ -27,7 +27,7 @@ const VIS = {
 
 export function montar(el, ctx, [n]){
   const P = ctx.progresso.dados, i = +n - 1, U = UNIDADES[i], feitas = k => +P.unidades[k + 1] || 0;
-  if (!U) { el.innerHTML = `<div class="cab"><h1>Aprender o NOX</h1><p>Cinco unidades curtas. Comece pela primeira ou vá direto à dúvida.</p></div><ol class="uns">${UNIDADES.map((u, k) => `<li><a href="#/aprender/${k + 1}"><i aria-hidden="true">${k + 1}</i><span><b>${u.t}</b><small>${u.r}</small></span><em>${feitas(k)} de ${u.q.length} questões</em></a></li>`).join("")}</ol>`; return; }
+  if (!U) { el.innerHTML = `<div class="cab"><h1>Aprender o NOX</h1><p>Cinco unidades curtas. Comece pela primeira ou vá direto à dúvida.</p></div><ol class="uns">${UNIDADES.map((u, k) => `<li><a href="#/aprender/${k + 1}"><i aria-hidden="true">${k + 1}</i><span><b>${u.t}</b><small>${u.r}</small></span><em>${feitas(k)} de ${u.q.length} questões</em></a></li>`).join("")}</ol><p class="linha un-s"><a class="btn pri" href="#/simulado">Fazer um simulado</a></p>`; return; }
   el.innerHTML = `<div class="cab"><p class="un-n"><a href="#/aprender">Aprender</a>, unidade ${i + 1} de ${UNIDADES.length}</p><h1>${U.t}</h1><p>${U.obj}</p></div><div class="un">
     <section class="painel"><h2>Antes de ler, o que você acha?</h2><p>${U.hip[0]}</p><div class="linha" role="group">${U.hip[1].map(t => `<button type="button" class="btn" data-h aria-pressed="false">${t}</button>`).join("")}</div><p class="dica" id="unH" role="status"></p></section>
     <section class="painel un-c"><div>${U.txt.map(([a, b]) => `<h2>${a}</h2><p>${b}</p>`).join("")}</div><div class="un-v" id="unV"></div></section>

@@ -112,9 +112,9 @@ export const TODAS = new Map([...ORI.CARTAS, ...EXTRAS].map(c => [c.id, c]));
 export const monte = nome => nome.includes(":") ? EXTRAS.filter(c => c.monte === nome) : ORI.CARTAS.filter(c => c.cor === nome);
 
 /* o que a tela mostra, para os dois tipos de carta */
-export const perguntaDe = c => c.A ? c.q : c.onde && c.partes.length > 1 ? `Qual é o NOX ${do_(c.el)} (${c.el})?` : c.onde && c.carga ? "Qual é o NOX do íon?" : ORI.pergunta(c);
-export const corpoDe = c => c.A ? c.texto : formulaHTML(c.partes, c.carga, c.partes.length > 1 ? c.alvo : -1);
-export const falaCorpo = c => c.A ? c.texto : `Fórmula: ${formulaFala(c.partes, c.carga)}`;
+export const perguntaDe = c => c.A ? c.q : (c.onde || c.propria) && c.partes.length > 1 ? `Qual é o NOX ${do_(c.el)} (${c.el})?` : c.onde && c.carga ? "Qual é o NOX do íon?" : ORI.pergunta(c);
+export const corpoDe = c => c.A ? c.texto : c.corpo || formulaHTML(c.partes, c.carga, c.partes.length > 1 ? c.alvo : -1);
+export const falaCorpo = c => c.A ? c.texto : c.fala ? `Fórmula: ${c.fala}` : `Fórmula: ${formulaFala(c.partes, c.carga)}`;
 export const dicasDe = c => c.D || ORI.dicas(c);
 export const respostaTxt = (c, v) => c.A ? c.A[v] : sinal(v);
 export const textoDe = c => c.texto || c.partes.map(([e, n]) => escrito(e + (n > 1 ? n : ""))).join("") + escrito("", c.carga);

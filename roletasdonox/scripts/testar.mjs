@@ -7,6 +7,8 @@ import * as P from "../js/nox/partida.js";
 import { EXTRAS, TODAS, REACOES, analisar, reacaoTxt, PARES, E0, monte, dicasDe, perguntaDe, textoDe } from "../js/nox/extras.js";
 import { NIVEIS, TEMATICAS } from "../js/nox/roletas.js";
 import { METAIS, montarPilha, DESAFIOS, gases, LAB } from "../js/nox/bancada.js";
+import * as O from "../js/nox/oficina.js";
+import * as B from "../js/nox/banco.js";
 import { COISAS, comparar } from "../js/nox/mundo.js";
 
 assert.equal(CARTAS.length, 84); assert.equal(DISTINTAS.length, 51);
@@ -49,6 +51,19 @@ for (const [id, , ok] of DESAFIOS) assert.ok(METAIS.some(a => METAIS.some(b => a
 // dia a dia: equações balanceadas (comparar lança erro se não fecharem) e quem se oxida, conferido à mão
 const CT = { fogao: "C8", palha: "Fe12", prata: "Ag4", bolo: "", pilha: "Zn2", oxigenada: "O2", sanitaria: "Cl1", antiacido: "", respiracao: "C24", bateria: "Pb2", onibus: "H4", portao: "Zn4", tratada: "Cl1", folha: "O24", brasa: "C4", raio: "N4", calcario: "", aluminio: "C12", ferro: "C6", amonia: "H6", cal: "" };
 assert.deepEqual(Object.fromEntries(COISAS.map(c => [c.id, c.certa ? c.certa + c.X.eletrons : ""])), CT); assert.throws(() => comparar([[[1, "H2"], [1, "O2"]], [[1, "H2O"]]]));
+// roletas do professor: o código vai e volta igual, o NOX é recalculado e link estragado é recusado com uma frase
+const MR = { nome: "Turma d'água <b>&", setores: ["verde", "boom", "azul", "roxo", "gire", "passa", "vermelho"], assuntos: ["jogo", "redox"], proprias: [{ f: "K2Cr2O7", el: "Cr", q: 0, v: 3 }, { f: "Fe(OH)3", el: "Fe", q: 0, v: 2 }, { f: "ClO3", el: "Cl", q: -1, v: 1 }] }, cod = O.codigoDe(MR), RP = O.rodaDoCodigo("t." + cod);
+assert.match(cod, /^[\w-]+$/); assert.deepEqual(O.lerCodigo(cod), { ...MR, nome: "Turma d’água be" }); assert.equal(RP.id, "t." + cod); assert.equal(RP.setores.length, 7); assert.equal(RP.montes.verde.length, 24 + monte("redox:1").length + 1); assert.deepEqual(MR.proprias.map(p => O.cartaPropria(p).certa), [6, 3, 5]); assert.equal(O.cartaPropria(MR.proprias[1]).corpo, "<mark>Fe</mark>(OH)<sub>3</sub>"); assert.equal(O.cartaPropria(MR.proprias[2]).corpo, "<mark>Cl</mark>O<sub>3</sub><sup>−</sup>");
+for (const p of [{ f: "Fe3O4", el: "Fe" }, { f: "H2SO4", el: "K" }, { f: "KSCN", el: "S" }, { f: "<b>", el: "B" }, { f: "H2O", el: "O", q: 9 }, { f: "H2O", el: "O", v: 5 }]) assert.throws(() => O.cartaPropria(p), undefined, p.f);
+for (const t of ["", "x", cod.slice(0, 40), cod.slice(3), O.cifrar([1, "a", "vvvv", ["jogo"], []]), O.cifrar([1, "a", "ppppp", ["jogo"], []]), O.cifrar([1, "a", "vvvvv", ["nada"], []]), O.cifrar([1, "a", "vvvvz", ["jogo"], []]), O.cifrar([1, "a", "vvvvr", [], [["H2O", "O", 0, 1]]]), O.cifrar([1, "a", "vvvvv", [], [["Xx", "O", 0, 1]]]), O.cifrar([1, "a", "vvvvv", [], [null]]), O.cifrar(null), "a".repeat(4000)]) assert.throws(() => O.lerCodigo(t), Error, t.slice(0, 60));
+J = P.nova({ ...cfg, nivel: RP.id, R: RP, quem: 1, total: 99 }); for (let i = 0; i < 200; i++) { P.girar(J); if (J.fase === "pergunta") { assert.ok(J.R.montes[J.setor.baralho].includes(J.carta)); P.responder(J, J.carta.certa); } P.proxima(J); }
+// banco: ids únicos, uma alternativa certa entre 2 ou mais diferentes, resolução em todas; a prova vai e volta pelo código
+assert.equal(B.porId.size, B.BANCO.length); assert.equal(B.BANCO.length, 15 + 51 + EXTRAS.length + COISAS.length);
+for (const x of B.BANCO) { assert.ok(x.A.length >= 2 && new Set(x.A).size === x.A.length, x.id); assert.ok(x.A[x.certa] !== undefined && x.q && x.passos.length && B.TEMAS.some(t => t[0] === x.tema), x.id); const c = TODAS.get(x.id); if (c && !c.A) { assert.equal(x.A[x.certa], sinal(c.certa), x.id); assert.equal(x.A.length, 4, x.id); } }
+for (const n of [1, 10, 30]) { const S = B.sortearProva(["jogo", "redox", "conceito"], [1, 2, 3], n); assert.equal(new Set(S).size, n); const L = B.lerProva(B.codigoProva("Prova 1", S)); assert.deepEqual(L.questoes.map(x => x.id), S); assert.equal(L.nome, "Prova 1"); }
+assert.equal(B.sortearProva(["conceito"], [1], 99).length, 15); assert.equal(B.sortearProva([], [1], 5).length, 0); assert.equal(B.lerProva(B.codigoProva("a", ["un1-1", "nada-9"])).sumiram, 1); for (const t of ["", "zz", O.cifrar([1, "a", ["nada"]]), O.cifrar([1, "a", 3])]) assert.throws(() => B.lerProva(t), Error);
+{ const Q = ["un1-1", "azul-1", "azul-2"].map(i => B.porId.get(i)).filter(Boolean), X = B.corrigir(Q, new Map([[Q[0].id, Q[0].certa]])); assert.equal(X.certas, 1); assert.equal(X.total, Q.length); assert.equal(X.temas[0].c, 1); }
+console.log(B.BANCO.length, "questões no banco:", ...B.TEMAS.map(t => t[0] + " " + B.filtrar([t[0]]).length));
 console.log(COISAS.length, "situações do dia a dia e", LAB.length, "desafios do laboratório.");
 console.log(EXTRAS.length, "perguntas novas:", ...[...NIVEIS, ...TEMATICAS].map(R => `${R.id} ${[1, 2, 3].map(v => monte(`${R.id}:${v}`).length).join("+")}`));
 console.log("Tudo certo: 84 cartas (51 perguntas diferentes), 7 respostas e 8 fórmulas corrigidas,", Object.keys(V).length + I.length, "fórmulas de referência, 5 roletas e as regras.");

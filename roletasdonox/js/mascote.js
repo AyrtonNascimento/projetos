@@ -23,6 +23,8 @@ const FALAS = {
   cartas: "Aqui ficam todas as cartas do jogo. Pense na resposta antes de virar.",
   calcular: "Escreva uma fórmula. Eu mostro a conta inteira, não só o resultado.",
   tabela: "Toque em um elemento para ver os NOX mais comuns dele.",
+  simulado: "Sem pressa. Leia, faça a conta e só então marque.",
+  professor: "Colega, a turma é sua: monte a roleta do seu jeito!",
   sobre: "Aqui está de onde vem cada informação, e o que ainda falta confirmar."
 };
 /* chamada por app.js depois de cada página: põe o mago ao lado do título */

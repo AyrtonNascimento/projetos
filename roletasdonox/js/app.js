@@ -1,20 +1,23 @@
-/* Roletas do NOX · rotas e progresso. Etapas 1 a 3: Início, Aprender, Jogar, Laboratório, Onde está o NOX?, Cartas, Calcular, Tabela e Sobre. */
+/* Roletas do NOX · rotas e progresso. Etapas 1 a 4: Início, Aprender, Jogar, Simulado, Laboratório, Onde está o NOX?, Cartas, Calcular, Tabela, Professor e Sobre. */
 import { $, $$, esc } from "../../geometriamolecular/js/util.js";
 import { conferir, zerar, conquistas, DISTINTAS, botaoSom, trilha } from "./festa.js";
 import { TODAS_ROLETAS } from "./nox/roletas.js";
 import { TODAS } from "./nox/extras.js";
 import { LAB } from "./nox/bancada.js";
 import { COISAS } from "./nox/mundo.js";
+import { lerCodigo } from "./nox/oficina.js";
+import { lerProva } from "./nox/banco.js";
 import { vestir } from "./mascote.js";
 import * as OFF from "./offline.js";
 
 export const ID = "roletas_nox", NOME = "Roletas do NOX";
-const TITULOS = { inicio: "Início", aprender: "Aprender", jogar: "Jogar", laboratorio: "Laboratório de Eletroquímica", cotidiano: "Onde está o NOX?", cartas: "Cartas", calcular: "Calcular NOX", tabela: "Tabela do NOX", sobre: "Sobre e fontes" };
+const TITULOS = { inicio: "Início", aprender: "Aprender", jogar: "Jogar", laboratorio: "Laboratório de Eletroquímica", cotidiano: "Onde está o NOX?", cartas: "Cartas", calcular: "Calcular NOX", tabela: "Tabela do NOX", simulado: "Simulado", professor: "Professor", sobre: "Sobre e fontes" };
 let aqui = "", atual = null, despir = () => {}, pedido = 0, jaAbriu = false;
 
 /* progresso do estudante, salvo na conta: perguntas diferentes já acertadas, partidas, roletas terminadas e o maior baú */
-const P = { cartas: [], extras: [], partidas: { j: 0, c: 0, e: 0 }, niveis: [], melhor: 0, unidades: {}, lab: [], achados: [] };
+const P = { cartas: [], extras: [], partidas: { j: 0, c: 0, e: 0 }, niveis: [], melhor: 0, unidades: {}, lab: [], achados: [], minhas: [], provas: [], simulados: 0 };
 const lista = x => Array.isArray(x) ? x : [], inteiro = x => Math.max(0, Math.floor(+x) || 0);
+const guardadas = (x, ler) => lista(x).slice(0, 12).flatMap(g => { try { return [[ler(g[1]).nome, String(g[1])]]; } catch (e) { return []; } }); // [nome, código], conferidos
 const ctx = { mago: null, progresso: { dados: P, salvar(){ conferir(P); if (window.GEPTEC_AUTH) GEPTEC_AUTH.salvarProgresso(ID); } } };
 
 async function rota(){
@@ -34,11 +37,11 @@ async function rota(){
 }
 
 $("#menuBt").onclick = () => { const a = $("#abas").classList.toggle("aberto"); $("#menuBt").setAttribute("aria-expanded", String(a)); };
-window.NOX_STATS = () => [["Perguntas diferentes acertadas", `${P.cartas.length} de ${DISTINTAS.length}`], ["Perguntas dos temas e dos níveis 4 e 5 acertadas", String(P.extras.length)], ["Partidas terminadas", String(P.partidas.j)], ["Respostas certas", String(P.partidas.c)], ["Respostas erradas", String(P.partidas.e)], ["Maior baú de elétrons", String(P.melhor)], ["Desafios do laboratório", `${P.lab.length} de ${LAB.length}`], ["Situações do dia a dia descobertas", `${P.achados.length} de ${COISAS.length}`], ["Conquistas", `${conquistas(P).filter(m => m.ok).length} de ${conquistas(P).length}`]];
+window.NOX_STATS = () => [["Perguntas diferentes acertadas", `${P.cartas.length} de ${DISTINTAS.length}`], ["Perguntas dos temas e dos níveis 4 e 5 acertadas", String(P.extras.length)], ["Partidas terminadas", String(P.partidas.j)], ["Respostas certas", String(P.partidas.c)], ["Respostas erradas", String(P.partidas.e)], ["Maior baú de elétrons", String(P.melhor)], ["Desafios do laboratório", `${P.lab.length} de ${LAB.length}`], ["Situações do dia a dia descobertas", `${P.achados.length} de ${COISAS.length}`], ["Simulados entregues", String(P.simulados)], ["Conquistas", `${conquistas(P).filter(m => m.ok).length} de ${conquistas(P).length}`]];
 botaoSom($("#somBt")); zerar(P); OFF.iniciar($("#offAviso"));
 if (window.GEPTEC_AUTH) GEPTEC_AUTH.progresso(ID, { obter: () => P, aplicar: d => {
   d = d && typeof d === "object" ? d : {}; const q = d.partidas && typeof d.partidas === "object" ? d.partidas : {};
-  P.cartas = lista(d.cartas).filter(k => DISTINTAS.includes(k)); P.partidas = { j: inteiro(q.j), c: inteiro(q.c), e: inteiro(q.e) }; P.niveis = lista(d.niveis).filter(x => TODAS_ROLETAS[x]); P.extras = lista(d.extras).filter(k => TODAS.has(k)); P.melhor = inteiro(d.melhor); P.lab = lista(d.lab).filter(k => LAB.includes(k)); P.achados = lista(d.achados).filter(k => COISAS.some(c => c.id === k)); P.unidades = {}; [1, 2, 3, 4, 5].forEach(k => { const v = Math.min(3, inteiro((d.unidades || {})[k])); if (v) P.unidades[k] = v; }); zerar(P);
-  if (aqui === "inicio") rota(); // a conta chegou depois da página: desenha de novo com o progresso certo
+  P.cartas = lista(d.cartas).filter(k => DISTINTAS.includes(k)); P.partidas = { j: inteiro(q.j), c: inteiro(q.c), e: inteiro(q.e) }; P.niveis = lista(d.niveis).filter(x => TODAS_ROLETAS[x]); P.extras = lista(d.extras).filter(k => TODAS.has(k)); P.melhor = inteiro(d.melhor); P.lab = lista(d.lab).filter(k => LAB.includes(k)); P.achados = lista(d.achados).filter(k => COISAS.some(c => c.id === k)); P.minhas = guardadas(d.minhas, lerCodigo); P.provas = guardadas(d.provas, lerProva); P.simulados = inteiro(d.simulados); P.unidades = {}; [1, 2, 3, 4, 5].forEach(k => { const v = Math.min(3, inteiro((d.unidades || {})[k])); if (v) P.unidades[k] = v; }); zerar(P);
+  if (aqui === "inicio" || aqui === "professor" || (aqui === "jogar" && P.minhas.length && $("#pjF0"))) rota(); // a conta chegou depois da página: desenha de novo com o progresso certo
 } });
 window.addEventListener("hashchange", rota); rota();

@@ -1,7 +1,8 @@
-/* Roletas do NOX · a partida: gira a roda em tela cheia, mostra a carta, recebe o NOX e guarda os elétrons. #/jogar ou #/jogar/3
+/* Roletas do NOX · a partida: gira a roda em tela cheia, mostra a carta, recebe o NOX e guarda os elétrons. #/jogar, #/jogar/3 ou #/jogar/t.CODIGO (roleta do professor)
    As regras ficam em nox/partida.js. A partida vive na memória: dá para abrir a tabela e voltar. */
 import { $, $$ } from "../../geometriamolecular/js/util.js";
 import { ROLETAS, NIVEIS, TEMATICAS, TODAS_ROLETAS, roletaSVG } from "./nox/roletas.js";
+import { rodaDoCodigo } from "./nox/oficina.js";
 import * as R from "./nox/partida.js";
 import { correcao, DISTINTAS } from "./nox/cartas.js";
 import { TODAS as porId, perguntaDe as pergunta, corpoDe as htmlDe, falaCorpo, dicasDe as dicas, respostaTxt, textoDe } from "./nox/extras.js";
@@ -11,11 +12,15 @@ import { capturarPartida } from "./cap.js";
 
 const CORES = ["#5cc8ff", "#ffe100", "#aede00", "#ff8cff", "#ff9d4d", "#c9a2ff", "#7af0c8", "#ff8f8a", "#ffffff", "#c8b27a"];
 export const BAU = `<svg class="bau" viewBox="0 0 48 40" aria-hidden="true"><path d="M4 18a12 12 0 0 1 12-14h16a12 12 0 0 1 12 14Z" fill="#a8621f" stroke="#3b1d05" stroke-width="2.5"/><path d="M4 18h40v18H4Z" fill="#8a4a12" stroke="#3b1d05" stroke-width="2.5"/><path d="M4 18h40" stroke="#ffd21c" stroke-width="4"/><rect x="18" y="13" width="12" height="13" rx="3" fill="#ffd21c" stroke="#3b1d05" stroke-width="2"/><text x="24" y="23" font-size="8.5" font-weight="900" text-anchor="middle" fill="#3b1d05" font-family="Arial">e⁻</text></svg>`;
+const PROF = new Map(), acha = v => TODAS_ROLETAS[v] || PROF.get(v); // roletas do professor abertas por link ou guardadas na conta
 let J = null, escolha = null, cfg = { modo: "individual", grupos: 3, nivel: 1, dur: "r10", pontos: "tabela", tentativas: 3, variante: "figura" };
 
 export function montar(el, ctx, [nivelUrl]){
   const P = ctx.progresso.dados, fala = t => { if (ctx.mago) ctx.mago.dizer(t); }; let vivo = true, cena = null, relogio = 0, ocupado = false, angulo = 0, soltar = null, soltaSom = () => {}, parou = "";
-  if (TODAS_ROLETAS[nivelUrl] && (!J || J.fim)) cfg.nivel = TODAS_ROLETAS[nivelUrl].id;
+  let recado = ""; const recebe = c => { const x = rodaDoCodigo(c); PROF.set(x.id, x); return x.id; };
+  P.minhas.forEach(m => { try { recebe(m[1]); } catch (e) { /* código antigo: não entra na lista */ } });
+  if (/^t\./.test(nivelUrl || "")) try { nivelUrl = recebe(nivelUrl); } catch (e) { recado = `${e.message} Peça o link de novo a quem o enviou, ou escolha uma roleta abaixo.`; }
+  if (acha(nivelUrl) && (!J || J.fim)) cfg.nivel = acha(nivelUrl).id; if (!acha(cfg.nivel)) cfg.nivel = 1;
   el.innerHTML = `<div class="cab"><h1>Gire a roleta</h1><p>Descubra o número de oxidação (NOX) e guarde elétrons no baú.</p></div><div class="cap-jogo" id="pjCap"></div><div id="pj"></div>`;
   const C = $("#pj", el), so = () => J.cfg.quem === 1, time = i => J.cfg.modo === "dupla" ? `Jogador ${i + 1}` : `Grupo ${"ABCDEFGHIJ"[i]}`, eletrons = n => `${n} ${Math.abs(n) === 1 ? "elétron" : "elétrons"}`;
   const cap = capturarPartida($("#pjCap"), olhar, () => "roletas-do-nox-partida");
@@ -29,23 +34,25 @@ export function montar(el, ctx, [nivelUrl]){
 
   function abertura(){
     J = null; trilha("menu"); soltaSom(); const radio = (nome, v, t, d, on) => `<label><input type="radio" name="${nome}" value="${v}" ${on ? "checked" : ""}><span><b>${t}</b><small>${d}</small></span></label>`, op = (L, v) => L.map(([a, t]) => `<option value="${a}" ${String(a) === String(v) ? "selected" : ""}>${t}</option>`).join("");
-    C.innerHTML = `<form class="painel pj-ini" id="pjF0"><fieldset class="pj-modos pj-rod"><legend>Roletas do jogo original</legend>${Object.values(ROLETAS).map(x => `<label><input type="radio" name="nivel" value="${x.id}" ${x.id === cfg.nivel ? "checked" : ""}><span>${roletaSVG(x)}<b>${x.nome}</b><small>${x.quem}</small></span></label>`).join("")}</fieldset>
+    const doProf = PROF.size ? `<fieldset class="pj-modos pj-tem pj-prof"><legend>Roletas do professor</legend>${[...PROF.values()].map(x => `<label style="--c:${x.cor}"><input type="radio" name="nivel" value="${x.id}" ${x.id === cfg.nivel ? "checked" : ""}><span><b>${x.nome}</b><small>${x.quem}</small></span></label>`).join("")}</fieldset>` : "";
+    C.innerHTML = `${recado ? `<p class="estado erro" role="alert">${recado}</p>` : ""}<form class="painel pj-ini" id="pjF0">${doProf}<fieldset class="pj-modos pj-rod"><legend>Roletas do jogo original</legend>${Object.values(ROLETAS).map(x => `<label><input type="radio" name="nivel" value="${x.id}" ${x.id === cfg.nivel ? "checked" : ""}><span>${roletaSVG(x)}<b>${x.nome}</b><small>${x.quem}</small></span></label>`).join("")}</fieldset>
       ${[["Níveis avançados", NIVEIS], ["Roletas temáticas", TEMATICAS]].map(([t, L]) => `<fieldset class="pj-modos pj-tem"><legend>${t}</legend>${L.map(x => `<label style="--c:${x.cor}"><input type="radio" name="nivel" value="${x.id}" ${x.id === cfg.nivel ? "checked" : ""}><span><b>${x.nome}</b><small>${x.quem}</small></span></label>`).join("")}</fieldset>`).join("")}
       <fieldset class="pj-modos"><legend>Como vão jogar?</legend>${[["individual", "Individual", "Uma pessoa, no seu ritmo."], ["dupla", "Dupla", "Dois jogadores, um de cada vez."], ["grupos", "Grupos", "De 2 a 10 grupos, um de cada vez."]].map(([v, t, d]) => radio("modo", v, t, d, v === cfg.modo)).join("")}</fieldset>
       <div class="pj-op"><label class="campo" id="pjNg">Número de grupos<select name="grupos">${op([2, 3, 4, 5, 6, 7, 8, 9, 10].map(i => [i, i]), cfg.grupos)}</select></label>
         <label class="campo">A partida termina<select name="dur">${op([["r5", "depois de 5 rodadas"], ["r10", "depois de 10 rodadas"], ["r15", "depois de 15 rodadas"], ["m100", "com 100 elétrons no baú"], ["m200", "com 200 elétrons no baú"]], cfg.dur)}</select></label></div>
       <label class="pj-som"><input type="checkbox" name="som" ${comSom() ? "checked" : ""}> Jogar com som e música</label>
-      <details class="pj-reg"><summary>Mudar as regras (para o professor)</summary><div class="pj-op"><label class="campo">Elétrons por acerto<select name="pontos">${op(Object.entries(R.PONTOS).map(([k, v]) => [k, v.nome]), cfg.pontos)}</select></label>
+      <details class="pj-reg"><summary>Mudar as regras</summary><div class="pj-op"><label class="campo">Elétrons por acerto<select name="pontos">${op(Object.entries(R.PONTOS).map(([k, v]) => [k, v.nome]), cfg.pontos)}</select></label>
         <label class="campo">Tentativas por pergunta<select name="tentativas">${op([[1, "uma"], [3, "três"]], cfg.tentativas)}</select></label>
         <label class="campo" id="pjVa">Divisões da Roleta 3<select name="variante">${op([["figura", "um 3x e dois BOOM (figura)"], ["lista", "dois 3x e um BOOM (lista)"]], cfg.variante)}</select></label></div></details>
-      <p class="linha"><button class="btn pri gr">Começar a partida</button></p>
+      <p class="linha"><button class="btn pri gr">Começar a partida</button><a class="btn" href="#/professor/roleta">Criar uma roleta</a></p>
       <details class="pj-reg"><summary>Como se joga</summary><ul class="pj-leg"><li><b>?</b> Pergunta verde ou vermelha: a mais simples.</li><li><b>2x</b> Pergunta azul: vale o dobro.</li><li><b>3x</b> Pergunta roxa: vale o triplo.</li><li><b>Passa a vez</b> e <b>BOOM!</b> A vez acaba sem pergunta.</li><li><b>Gire novamente</b> Mais um giro. Se cair nela outra vez, a vez acaba.</li></ul>
       <p class="dica">Os elétrons do baú são os pontos do jogo. Eles não medem a carga de uma substância. O baú nunca fica com menos de zero.</p></details></form>`;
     const F = $("#pjF0"), ve = () => { $("#pjNg").hidden = F.modo.value !== "grupos"; $("#pjVa").hidden = F.nivel.value !== "3"; }; ve();
     $$("input,select", F).forEach(x => { x.onchange = () => { if (x.name === "modo") F.tentativas.value = F.modo.value === "individual" ? 3 : 1; if (x.name === "som") definirSom(x.checked); ve(); }; });
     const sinc = () => { F.som.checked = comSom(); }; document.addEventListener("nox:som", sinc); soltaSom = () => document.removeEventListener("nox:som", sinc);
-    F.onsubmit = e => { e.preventDefault(); cfg = { modo: F.modo.value, grupos: +F.grupos.value, nivel: TODAS_ROLETAS[F.nivel.value].id, dur: F.dur.value, pontos: F.pontos.value, tentativas: +F.tentativas.value, variante: F.variante.value };
-      J = R.nova({ modo: cfg.modo, quem: { individual: 1, dupla: 2 }[cfg.modo] || cfg.grupos, nivel: cfg.nivel, fim: cfg.dur[0] === "r" ? "rodadas" : "meta", total: +cfg.dur.slice(1), pontos: cfg.pontos, tentativas: cfg.tentativas, variante: cfg.variante });
+    F.onsubmit = e => { e.preventDefault(); cfg = { modo: F.modo.value, grupos: +F.grupos.value, nivel: acha(F.nivel.value).id, dur: F.dur.value, pontos: F.pontos.value, tentativas: +F.tentativas.value, variante: F.variante.value };
+      const minha = PROF.get(cfg.nivel); if (minha) Object.values(minha.montes).flat().forEach(c => { if (c.propria) porId.set(c.id, c); });
+      J = R.nova({ R: minha, modo: cfg.modo, quem: { individual: 1, dupla: 2 }[cfg.modo] || cfg.grupos, nivel: cfg.nivel, fim: cfg.dur[0] === "r" ? "rodadas" : "meta", total: +cfg.dur.slice(1), pontos: cfg.pontos, tentativas: cfg.tentativas, variante: cfg.variante });
       mesa(); C.scrollIntoView({ block: "start" }); $("#pjGira").focus({ preventScroll: true }); fala(so() ? "Aperte Girar e veja onde a seta para." : `${time(0)} começa. Aperte Girar!`); };
   }
 
@@ -98,7 +105,7 @@ export function montar(el, ctx, [nivelUrl]){
   function responde(){
     const c = J.carta, x = R.responder(J, escolha); if (!x) return;
     if (!x.acabou) { J.dicas = Math.min(3, J.dicas + 1); escolha = null; tocar("errada"); document.dispatchEvent(new CustomEvent("nox:resposta", { detail: false })); pinta(); foca(); diz(`Ainda não. ${dicas(c)[J.dicas - 1]}`); return; }
-    J.ultima = { ...x, resposta: escolha }; if (x.ok) { P.partidas.c++; const L = DISTINTAS.includes(c.chave) ? P.cartas : P.extras; if (!L.includes(c.chave)) L.push(c.chave); confete(40); } else P.partidas.e++;
+    J.ultima = { ...x, resposta: escolha }; if (x.ok) P.partidas.c++; if (x.ok && !c.propria) { const L = DISTINTAS.includes(c.chave) ? P.cartas : P.extras; if (!L.includes(c.chave)) L.push(c.chave); } x.ok ? confete(40) : P.partidas.e++;
     tocar(x.ok ? "certa" : "errada"); document.dispatchEvent(new CustomEvent("nox:resposta", { detail: x.ok })); ctx.progresso.salvar(); pinta(); foca(); diz(`${x.ok ? "Certo" : "Não foi desta vez"}. A resposta é ${respostaTxt(c, c.certa)}.`);
   }
   function fimDaVez(D){
@@ -112,12 +119,12 @@ export function montar(el, ctx, [nivelUrl]){
   function solta3D(){ if (cena) { const c = cena; cena = null; c.destruir(); } }
   function placar(completa){
     clearTimeout(relogio); document.body.classList.remove("sem-rola"); solta3D(); ocupado = false; if (document.fullscreenElement) document.exitFullscreen(); trilha("menu"); soltaSom(); const G = J, L = R.classificar(G), max = L[0].e, lid = L.filter(t => t.e === max && t.certas === L[0].certas), nome = i => G.cfg.modo === "dupla" ? `Jogador ${i + 1}` : `Grupo ${"ABCDEFGHIJ"[i]}`, solo = G.cfg.quem === 1;
-    if (completa === true) { P.partidas.j++; if (!P.niveis.includes(G.cfg.nivel)) P.niveis.push(G.cfg.nivel); } P.melhor = Math.max(P.melhor, max); ctx.progresso.salvar(); G.fim = true;
+    if (completa === true) { P.partidas.j++; if (TODAS_ROLETAS[G.cfg.nivel] && !P.niveis.includes(G.cfg.nivel)) P.niveis.push(G.cfg.nivel); } P.melhor = Math.max(P.melhor, max); ctx.progresso.salvar(); G.fim = true;
     const QUE = { gire: "Gire novamente", gire2: "Gire novamente, de novo: perdeu a vez", passa: "Passa a vez", boom: "BOOM!" }, rev = [...new Set(G.historico.filter(h => h.que === "errada").map(h => porId.get(h.carta).chave))].map(k => [...porId.values()].find(c => c.chave === k));
     C.innerHTML = `<section class="painel pj-ini" data-foco tabindex="-1" id="pjFim"><h2>Resultado</h2>${solo ? `<p class="pj-res">${BAU} ${eletrons(max)}</p><p>${L[0].certas} ${L[0].certas === 1 ? "acerto" : "acertos"} e ${L[0].erradas} ${L[0].erradas === 1 ? "erro" : "erros"}.</p>` : `<p class="pj-res">${!max && !L[0].certas ? "Nenhum elétron no baú desta vez." : lid.length > 1 ? `Empate: ${lid.map(t => nome(t.i)).join(", ")}` : `${nome(L[0].i)} guardou mais elétrons`}</p><ol class="pj-rk">${L.map(t => `<li><i style="background:${CORES[t.i]}"></i><span>${nome(t.i)}<small>${t.certas} ${t.certas === 1 ? "acerto" : "acertos"}, ${t.erradas} ${t.erradas === 1 ? "erro" : "erros"}</small></span><b>${t.e} e⁻</b></li>`).join("")}</ol>`}
       ${rev.length ? `<h3>Para rever</h3><ul class="rev">${rev.map(c => `<li${c.A ? ' class="tx"' : ""}>${htmlDe(c)}<small>${c.A ? c.q + " " : c.partes.length > 1 ? c.el + " " : ""}${respostaTxt(c, c.certa)}</small></li>`).join("")}</ul>` : ""}
       ${G.historico.length ? `<details><summary>Histórico dos giros (${G.historico.length})</summary><ol class="pj-h">${G.historico.map(h => { const c = h.carta && porId.get(h.carta); return `<li>Rodada ${h.rodada}${solo ? "" : `, ${nome(h.time)}`}: ${c ? `${htmlDe(c)}, ${h.que === "certa" ? "acertou" : `respondeu ${respostaTxt(c, h.resposta)}; o certo é ${respostaTxt(c, c.certa)}`} (${h.delta > 0 ? "+" : h.delta < 0 ? "−" : ""}${Math.abs(h.delta)})` : QUE[h.que]}</li>`; }).join("")}</ol></details>` : ""}
-      <p class="linha"><button type="button" class="btn pri gr" id="pjO">Nova partida</button><a class="btn" href="#/${G.cfg.nivel === "redox" ? "aprender/4" : G.cfg.nivel === "pilha" ? "aprender/5" : TEMATICAS.some(x => x.id === G.cfg.nivel) ? "aprender/3" : "cartas"}">${ROLETAS[G.cfg.nivel] ? "Estudar as cartas" : "Estudar o assunto"}</a></p></section>`;
+      <p class="linha"><button type="button" class="btn pri gr" id="pjO">Nova partida</button><a class="btn" href="#/${G.cfg.nivel === "redox" ? "aprender/4" : G.cfg.nivel === "pilha" ? "aprender/5" : !ROLETAS[G.cfg.nivel] ? "aprender/3" : "cartas"}">${ROLETAS[G.cfg.nivel] ? "Estudar as cartas" : "Estudar o assunto"}</a></p></section>`;
     $("#pjO").onclick = () => { abertura(); $("#pjF0 input:checked").focus(); }; $("#pjFim").focus({ preventScroll: true }); C.scrollIntoView({ block: "start" }); if (completa === true) { tocar("fim"); confete(); } fala(completa === true ? "Fim da partida! Veja o que vale a pena rever." : "Partida encerrada. Volte quando quiser.");
   }
   const tela = () => { const b = $("#pjT"); if (b) b.textContent = document.fullscreenElement ? "Sair da tela cheia" : "Tela cheia"; }, tecla = e => { if (e.key === "Escape" && soltar) soltar(); }; document.addEventListener("fullscreenchange", tela); document.addEventListener("keydown", tecla);

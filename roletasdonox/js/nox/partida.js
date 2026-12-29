@@ -6,11 +6,11 @@ import { roletaDe, sortear } from "./roletas.js";
 export const PONTOS = { tabela: { nome: "10, 20 e 30; errar tira 5", certo: 10, errado: 5 }, narrativa: { nome: "30, 60 e 90; errar tira 10", certo: 30, errado: 10 } };
 const mistura = L => { const a = [...L]; for (let i = a.length - 1; i > 0; i--) { const j = sortear(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
-/* cfg: { modo, quem, nivel, fim: "rodadas"|"meta", total, pontos, tentativas, variante } */
+/* cfg: { modo, quem, nivel, fim: "rodadas"|"meta", total, pontos, tentativas, variante, R (a roleta pronta, quando é do professor) } */
 export function nova(cfg){
-  return { cfg, R: roletaDe(cfg.nivel, cfg.variante), times: Array.from({ length: cfg.quem }, () => ({ e: 0, certas: 0, erradas: 0 })), vez: 0, rodada: 1, fase: "girar", regiro: false, setor: null, carta: null, erros: 0, dicas: 0, montes: {}, historico: [], fim: false };
+  return { cfg, R: cfg.R || roletaDe(cfg.nivel, cfg.variante), times: Array.from({ length: cfg.quem }, () => ({ e: 0, certas: 0, erradas: 0 })), vez: 0, rodada: 1, fase: "girar", regiro: false, setor: null, carta: null, erros: 0, dicas: 0, montes: {}, historico: [], fim: false };
 }
-function puxar(J, cor){ if (!J.montes[cor] || !J.montes[cor].length) J.montes[cor] = mistura(monte(cor)); return J.montes[cor].shift(); } // não repete carta até o monte acabar
+function puxar(J, cor){ if (!J.montes[cor] || !J.montes[cor].length) J.montes[cor] = mistura(J.R.montes ? J.R.montes[cor] : monte(cor)); return J.montes[cor].shift(); } // não repete carta até o monte acabar
 const anota = (J, x) => J.historico.push({ rodada: J.rodada, time: J.vez, setor: J.setor ? J.setor.tipo : "", ...x });
 export const valor = (J, c) => PONTOS[J.cfg.pontos].certo * c.mult;
 

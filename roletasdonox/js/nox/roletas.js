@@ -2,6 +2,7 @@
    As figuras de explosão do original foram redesenhadas, porque a origem delas não está informada. Sem DOM. */
 const T = { verde: ["Pergunta simples verde", "verde", "#aede00"], vermelho: ["Pergunta simples vermelha", "vermelho", "#e8130c"], azul: ["Pergunta 2x azul", "azul", "#0062b8"], roxo: ["Pergunta 3x roxa", "roxo", "#5f00a5"], passa: ["Passa a vez", null, "#ff8cff"], gire: ["Gire novamente", null, "#f9ec56"], boom: ["BOOM", null, "#ff6a00"] };
 const s = (tipo, cor) => ({ tipo, fala: T[tipo][0], baralho: T[tipo][1], cor: cor || T[tipo][2] });
+export const divisao = s, corDaDivisao = t => T[t][2];
 export const ROLETAS = {
   1: { id: 1, nome: "Aprendiz do NOX", sub: "Roleta 1", quem: "Substâncias simples e íons de um átomo só.", setores: [s("verde"), s("passa"), s("vermelho"), s("verde"), s("vermelho")] },
   2: { id: 2, nome: "Explorador dos Elétrons", sub: "Roleta 2", quem: "Entram as cartas azuis (2x) e o Gire novamente.", setores: [s("verde"), s("gire"), s("azul"), s("passa"), s("vermelho"), s("azul")] },
