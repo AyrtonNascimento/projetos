@@ -24,6 +24,8 @@ const FALAS = {
   calcular: "Escreva uma fórmula. Eu mostro a conta inteira, não só o resultado.",
   tabela: "Toque em um elemento para ver os NOX mais comuns dele.",
   simulado: "Sem pressa. Leia, faça a conta e só então marque.",
+  sala: "A turma toda na mesma roda! Digite o código e venha.",
+  turmas: "Uma turma, um código. Assim todo mundo se encontra.",
   professor: "Colega, a turma é sua: monte a roleta do seu jeito!",
   sobre: "Aqui está de onde vem cada informação, e o que ainda falta confirmar."
 };

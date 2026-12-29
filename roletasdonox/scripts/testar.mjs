@@ -5,10 +5,11 @@ import { ler, resolver, sinal } from "../js/nox/quimica.js";
 import { ROLETAS, ROLETA3_LISTA, sortear } from "../js/nox/roletas.js";
 import * as P from "../js/nox/partida.js";
 import { EXTRAS, TODAS, REACOES, analisar, reacaoTxt, PARES, E0, monte, dicasDe, perguntaDe, textoDe } from "../js/nox/extras.js";
-import { NIVEIS, TEMATICAS } from "../js/nox/roletas.js";
+import { NIVEIS, TEMATICAS, TODAS_ROLETAS } from "../js/nox/roletas.js";
 import { METAIS, montarPilha, DESAFIOS, gases, LAB } from "../js/nox/bancada.js";
 import * as O from "../js/nox/oficina.js";
 import * as B from "../js/nox/banco.js";
+import * as SL from "../js/nox/sala.js";
 import { COISAS, comparar } from "../js/nox/mundo.js";
 import { montarReacao, formaDe, RAIO } from "../js/nox/formas.js";
 
@@ -67,10 +68,16 @@ for (const t of ["", "x", cod.slice(0, 40), cod.slice(3), O.cifrar([1, "a", "vvv
 J = P.nova({ ...cfg, nivel: RP.id, R: RP, quem: 1, total: 99 }); for (let i = 0; i < 200; i++) { P.girar(J); if (J.fase === "pergunta") { assert.ok(J.R.montes[J.setor.baralho].includes(J.carta)); P.responder(J, J.carta.certa); } P.proxima(J); }
 // banco: ids únicos, uma alternativa certa entre 2 ou mais diferentes, resolução em todas; a prova vai e volta pelo código
 assert.equal(B.porId.size, B.BANCO.length); assert.equal(B.BANCO.length, 15 + 51 + EXTRAS.length + COISAS.length);
-for (const x of B.BANCO) { assert.ok(x.A.length >= 2 && new Set(x.A).size === x.A.length, x.id); assert.ok(x.A[x.certa] !== undefined && x.q && x.passos.length && B.TEMAS.some(t => t[0] === x.tema), x.id); const c = TODAS.get(x.id); if (c && !c.A) { assert.equal(x.A[x.certa], sinal(c.certa), x.id); assert.equal(x.A.length, 4, x.id); } }
+for (const x of B.BANCO) { assert.ok(x.A.length >= 2 && new Set(x.A).size === x.A.length, x.id); assert.ok(x.A[x.certa] !== undefined && x.q && x.passos.length && B.TEMAS.some(t => t[0] === x.tema), x.id); const c = TODAS.get(x.id); if (c && !c.A) { assert.equal(x.A[x.certa], sinal(c.certa), x.id); assert.equal(x.A.length, 4, x.id); assert.ok(!c.certa || x.A.includes(sinal(-c.certa)), x.id); } }
+{ const q = [0, 0, 0, 0], L = B.BANCO.filter(x => TODAS.get(x.id) && !TODAS.get(x.id).A); L.forEach(x => q[x.certa]++); assert.ok(Math.max(...q) < L.length * 0.4, "letra certa concentrada: " + q); console.log("letra certa nas perguntas de NOX, a a d:", ...q); }
 for (const n of [1, 10, 30]) { const S = B.sortearProva(["jogo", "redox", "conceito"], [1, 2, 3], n); assert.equal(new Set(S).size, n); const L = B.lerProva(B.codigoProva("Prova 1", S)); assert.deepEqual(L.questoes.map(x => x.id), S); assert.equal(L.nome, "Prova 1"); }
 assert.equal(B.sortearProva(["conceito"], [1], 99).length, 15); assert.equal(B.sortearProva([], [1], 5).length, 0); assert.equal(B.lerProva(B.codigoProva("a", ["un1-1", "nada-9"])).sumiram, 1); for (const t of ["", "zz", O.cifrar([1, "a", ["nada"]]), O.cifrar([1, "a", 3])]) assert.throws(() => B.lerProva(t), Error);
 { const Q = ["un1-1", "azul-1", "azul-2"].map(i => B.porId.get(i)).filter(Boolean), X = B.corrigir(Q, new Map([[Q[0].id, Q[0].certa]])); assert.equal(X.certas, 1); assert.equal(X.total, Q.length); assert.equal(X.temas[0].c, 1); }
+// sala ao vivo: toda origem gera perguntas sem repetir, na divisão da cor certa, até acabar; a pergunta se reencontra pelo número; planilha sem fórmula escondida
+for (const o of [...Object.keys(TODAS_ROLETAS), "t." + cod]) { const F = SL.fonte(o), us = []; assert.ok(F.R.setores.length >= 5 && F.R.setores.every(s => s.baralho), o); const tot = F.restam([]);
+  for (let q; (q = F.proxima(us));) { const x = F.item(q.ref); assert.ok(x && !us.includes(q.ref) && q.certa === x.certa && q.alternativas === x.A.length && x.A[q.certa] !== undefined && /^[A-Za-z0-9:_.()[\]-]{1,80}$/.test(q.ref), o + " " + q.ref); assert.equal({ verde: 1, vermelho: 1, azul: 2, roxo: 3 }[F.R.setores[q.setor].tipo], q.mult); us.push(q.ref); } assert.equal(us.length, tot, o); assert.equal(F.restam(us), 0); }
+{ const S = B.sortearProva(["redox"], [1, 2, 3], 4), F = SL.fonte("p." + B.codigoProva("P", S)); assert.deepEqual([0, 1, 2, 3].map(i => F.proxima(S.slice(0, i)).ref), S); assert.equal(F.proxima(S), null); for (const t of ["", "9", "t.x", "p.x", "constructor"]) assert.throws(() => SL.fonte(t), Error, t);
+  const csv = SL.planilha({ modo: "grupos", perguntas: [{ n: 1, ref: S[0], certa: 1 }], respostas: [{ n: 1, usuario_id: 1, nome: '=1+1"', grupo: 2, primeira: 0, resposta: 1 }, { n: 1, usuario_id: 2, nome: "Ana", grupo: 1, primeira: null, resposta: 0 }, { n: 1, usuario_id: 3, nome: "Ana", grupo: 1, primeira: 1, resposta: 1 }] }, F, g => "G" + g).split("\r\n"); assert.equal(csv.length, 4); assert.equal(csv[1], '"\'=1+1""";"G2";"1";"1";"a, depois b (certa)"'); assert.equal(csv[2], '"Ana";"G1";"0";"1";"a"'); assert.ok(!/<\w/.test(csv[0])); }
 console.log(B.BANCO.length, "questões no banco:", ...B.TEMAS.map(t => t[0] + " " + B.filtrar([t[0]]).length));
 console.log(COISAS.length, "situações do dia a dia e", LAB.length, "desafios do laboratório.");
 console.log(EXTRAS.length, "perguntas novas:", ...[...NIVEIS, ...TEMATICAS].map(R => `${R.id} ${[1, 2, 3].map(v => monte(`${R.id}:${v}`).length).join("+")}`));

@@ -12,9 +12,15 @@ import { cifrar, decifrar, limpo } from "./oficina.js";
 export const TEMAS = [["conceito", "Conceitos (questões do Aprender)", "aprender"], ["jogo", "NOX: cartas do jogo original", "aprender/3"], ["redox", "Oxidação e redução", "aprender/4"], ["pilha", "Pilhas, corrosão e eletrólise", "aprender/5"], ["dia", "Onde está o NOX?", "cotidiano"], ...TEMATICAS.map(R => [R.id, `NOX: ${R.nome}`, "aprender/3"])];
 export const MAXQ = 30;
 
-/* alternativas da pergunta de NOX: os erros mais comuns (sinal trocado, total dos átomos em vez de um, zero) e os vizinhos */
-function opcoes(c){ const v = c.certa, n = c.partes[c.alvo][1], L = [v]; for (const x of [-v, v * n, c.carga, 0, v + 1, v - 1, v + 2, v - 2, v + 3]) if (L.length < 4 && Number.isInteger(x) && Math.abs(x) <= 8 && !L.includes(x)) L.push(x === 0 ? 0 : x); L.sort((a, b) => a - b); return [L.map(sinal), L.indexOf(v)]; }
+/* alternativas da pergunta de NOX: os erros mais comuns (sinal trocado, total dos átomos em vez de um, zero) e os vizinhos, em ordem numérica.
+   A posição da certa varia com a pergunta (sempre a mesma para ela), para nenhuma letra ser um bom chute */
+function opcoes(c){
+  const v = c.certa, n = c.partes[c.alvo][1], viz = [...new Set([-v, v * n, c.carga, 0, v + 1, v - 1, v + 2, v - 2, v + 3, v - 3].filter(x => Number.isInteger(x) && Math.abs(x) <= 8 && x !== v).map(x => x || 0))], [menor, maior] = [viz.filter(x => x < v), viz.filter(x => x > v)];
+  const de = Math.max(v > 0 ? 1 : 0, 3 - maior.length), ate = Math.min(v < 0 ? 2 : 3, menor.length); let h = 39; for (const l of c.id) h = (h * 31 + l.charCodeAt(0)) >>> 0; const p = de + (h >>> 4) % (ate - de + 1), L = [...menor.slice(0, p), v, ...maior.slice(0, 3 - p)].sort((a, b) => a - b); return [L.map(sinal), p];
+}
 const daCarta = (c, tema) => { const [A, certa] = c.A ? [c.A, c.certa] : opcoes(c); return { id: c.id, tema, mult: c.mult, q: perguntaDe(c), corpo: corpoDe(c), fala: falaCorpo(c), onde: c.onde || "", A, certa, passos: c.conta.passos }; };
+/* a fórmula escrita pelo professor, no formato do banco (sala ao vivo) */
+export const daPropria = c => daCarta(c, "jogo");
 /* esta questão, na unidade, depende da anterior; no banco ela aparece sozinha */
 const INTEIRA = { "un4-2": "Em 2 Mg + O₂ → 2 MgO, quem é o agente oxidante?" }, M_ = t => t[0].toUpperCase() + t.slice(1);
 export const BANCO = [

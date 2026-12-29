@@ -4,11 +4,11 @@
    Módulo novo em js/ entra em MODULOS (confira com: node ../ferramentas/conferir-offline.mjs roletasdonox). */
 const V = new URL(self.location.href).searchParams.get("v") || "0";
 const CACHE = "roletasdonox-" + V, EXTERNO = "roletasdonox-externo";
-const MODULOS = ["app","aprender","bancada3d","calcular","cap","cartas","cena3d","conteudo","cotidiano","festa","imersao","inicio","jogar","laboratorio","mascote","mundo3d","nox/bancada","nox/banco","nox/cartas","nox/extras","nox/formas","nox/mundo","nox/oficina","nox/partida","nox/quimica","nox/roletas","objetos3d","offline","professor","simulado","sobre","tabela","voz"];
+const MODULOS = ["app","aprender","bancada3d","calcular","cap","cartas","cena3d","conteudo","cotidiano","festa","imersao","inicio","jogar","laboratorio","mascote","mundo3d","nox/bancada","nox/banco","nox/cartas","nox/extras","nox/formas","nox/mundo","nox/oficina","nox/partida","nox/quimica","nox/roletas","nox/sala","objetos3d","offline","professor","rede","sala","simulado","sobre","tabela","turmas","voz"];
 const ARQUIVOS = [
-  "./", "index.html", "manifest.webmanifest?v=1", "css/roletasdonox.css?v=5", ...MODULOS.map(m => `js/${m}.js`), "js/app.js?v=5", "geptec-kit.js?v=1",
+  "./", "index.html", "manifest.webmanifest?v=1", "css/roletasdonox.css?v=6", ...MODULOS.map(m => `js/${m}.js`), "js/app.js?v=6", "geptec-kit.js?v=1",
   "geptec-circulo.png", "geptec-horizontal.png", "ifal-horizontal.png", "ifal-vertical.png", "icone-192.png", "icone-512.png",
-  "../geometriamolecular/vendor/three/three.module.min.js", "../geometriamolecular/js/util.js", "../geometriamolecular/vendor/three/addons/exporters/USDZExporter.js", "../geometriamolecular/vendor/three/addons/libs/fflate.module.js",
+  "../geometriamolecular/vendor/three/three.module.min.js", "../geometriamolecular/js/util.js", "../geometriamolecular/vendor/qrcode/qrcode.js", "../geometriamolecular/vendor/three/addons/exporters/USDZExporter.js", "../geometriamolecular/vendor/three/addons/libs/fflate.module.js",
   // do portal GEPTEC (login, acessibilidade, compartilhar, contador, foto e gravação, cenas 3D)
   "../auth.js?v=23", "../acessibilidade.js?v=2", "../compartilhar.js?v=1", "../contador.js?v=2", "../captura.js?v=6", "../mp4inteiro.js?v=1", "../zip.js?v=1", "../3d/botao.js?v=1"
 ];

@@ -1,5 +1,5 @@
 /* Roletas do NOX · aba Professor: #/professor (guia de aula e o que está guardado), #/professor/roleta (criar uma roleta) e #/professor/prova (banco de questões).
-   Nada aqui recebe dados de estudantes: a roleta e a prova vão inteiras no link. */
+   A roleta e a prova vão inteiras no link. O que precisa do servidor (sala ao vivo e turmas) fica em sala.js e turmas.js. */
 import { $, $$, esc } from "../../geometriamolecular/js/util.js";
 import * as O from "./nox/oficina.js";
 import * as B from "./nox/banco.js";
@@ -17,7 +17,7 @@ export function montar(el, ctx, [parte, codigo]){
   const P = ctx.progresso.dados, onde = ["roleta", "prova"].includes(parte) ? parte : ""; let recado = "";
   if (codigo) try { if (onde === "roleta") roda = O.lerCodigo(codigo); else if (onde === "prova") { const L = B.lerProva(codigo); prova = { nome: L.nome, ids: L.questoes.map(x => x.id) }; } } catch (e) { recado = e.message; }
   const titulo = { "": ["Professor", "Crie roletas e provas para a sua turma e veja uma sugestão de aula."], roleta: ["Criar uma roleta", "Escolha as divisões e as perguntas. A turma joga pelo link."], prova: ["Banco de questões", `${B.BANCO.length} questões com resolução. Monte uma prova para a tela ou para o papel.`] }[onde];
-  el.innerHTML = `<div class="cab"><h1>${titulo[0]}</h1><p>${titulo[1]}</p></div><nav class="cats" aria-label="Partes da aba Professor">${[["", "Guia de aula"], ["roleta", "Criar uma roleta"], ["prova", "Banco de questões"]].map(([r, t]) => `<a class="btn" href="#/professor${r && "/" + r}" ${r === onde ? 'aria-current="page"' : ""}>${t}</a>`).join("")}</nav>${recado ? `<p class="estado erro" role="alert">${esc(recado)}</p>` : ""}<div id="pf"></div>`;
+  el.innerHTML = `<div class="cab"><h1>${titulo[0]}</h1><p>${titulo[1]}</p></div><nav class="cats" aria-label="Partes da aba Professor">${[["", "Guia de aula"], ["roleta", "Criar uma roleta"], ["prova", "Banco de questões"]].map(([r, t]) => `<a class="btn" href="#/professor${r && "/" + r}" ${r === onde ? 'aria-current="page"' : ""}>${t}</a>`).join("")}<a class="btn" href="#/sala">Sala ao vivo</a><a class="btn" href="#/turmas">Turmas</a></nav>${recado ? `<p class="estado erro" role="alert">${esc(recado)}</p>` : ""}<div id="pf"></div>`;
   const C = $("#pf", el); return ({ "": guia, roleta: oficina, prova: banco }[onde](), { desmontar(){ document.body.classList.remove("imprime"); const f = $("#folha"); if (f) f.remove(); } });
 
   /* mostra o link e tenta copiar; o campo fica na tela para quem precisar copiar à mão */
@@ -38,11 +38,11 @@ export function montar(el, ctx, [parte, codigo]){
       <section class="painel pf-s"><h2>Sugestão de aula</h2><p>É uma ideia da plataforma, para adaptar à sua turma e ao seu tempo.</p><ol class="pf-p">
         <li><b>Levante as ideias.</b> Abra <a href="#/cotidiano">Onde está o NOX?</a> no projetor e pergunte, antes de tocar na resposta: quem perde elétrons aqui?</li>
         <li><b>Organize o conceito.</b> Use as <a href="#/aprender">unidades 2 e 3</a> e resolva uma fórmula no quadro. A <a href="#/calcular">calculadora</a> mostra a conta para conferir.</li>
-        <li><b>Jogue.</b> Forme grupos em <a href="#/jogar">Jogar</a>, em uma tela só, ou envie o link de uma roleta sua. Peça que o grupo explique a conta antes de concluir.</li>
-        <li><b>Converse sobre os erros.</b> A tela final traz “Para rever”. Escolha uma carta e refaça com a turma.</li>
+        <li><b>Jogue.</b> Forme grupos em <a href="#/jogar">Jogar</a>, em uma tela só, ou abra uma <a href="#/sala">sala ao vivo</a>, com cada pessoa no seu aparelho. Peça que o grupo explique a conta antes de concluir.</li>
+        <li><b>Converse sobre os erros.</b> Na sala ao vivo, use “Mostrar as respostas e conversar” antes do gabarito. Na partida, a tela final traz “Para rever”: escolha uma carta e refaça com a turma.</li>
         <li><b>Verifique.</b> Passe uma prova curta do <a href="#/professor/prova">banco de questões</a>, na tela ou no papel, e volte ao que mais errarem.</li></ol></section>
       <section class="painel pf-s"><h2>Erros comuns, para conversar com a turma</h2><ul>${UNIDADES.map((u, i) => `<li>${u.erro} <a href="#/aprender/${i + 1}">Unidade ${i + 1}</a></li>`).join("")}</ul></section>
-      <section class="painel pf-s"><h2>O que chega até você</h2><p>A roleta e a prova vão inteiras no link. Nenhum nome nem resposta de estudante é enviado, e por isso a plataforma ainda não mostra o resultado da turma aqui. Para acompanhar, peça que mostrem a tela final ou use a prova impressa.</p></section>`;
+      <section class="painel pf-s"><h2>O que chega até você</h2><p><b>Pelo link da roleta ou da prova:</b> nada. Elas vão inteiras no link, e nenhuma resposta é enviada.</p><p><b>Na <a href="#/sala">sala ao vivo</a>:</b> o nome de quem entrou, as respostas e o baú, só das salas que você abriu. Dá para baixar uma planilha e apagar a sala.</p><p><b>Na <a href="#/turmas">turma</a>:</b> o nome e contagens do progresso de quem entrou com o seu código.</p></section>`;
     $$("[data-x]", C).forEach(b => b.onclick = () => { const [l, i] = b.dataset.x.split("|"); if (!b.dataset.ok) { b.dataset.ok = 1; b.textContent = "Apagar mesmo?"; b.setAttribute("aria-label", `Confirmar: apagar ${P[l][+i][0]}`); return; } P[l].splice(+i, 1); ctx.progresso.salvar(); guia(); $("#pf h2").setAttribute("tabindex", "-1"); $("#pf h2").focus(); });
   }
 

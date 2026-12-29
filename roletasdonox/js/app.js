@@ -1,4 +1,4 @@
-/* Roletas do NOX · rotas e progresso. Etapas 1 a 4: Início, Aprender, Jogar, Simulado, Laboratório, Onde está o NOX?, Cartas, Calcular, Tabela, Professor e Sobre. */
+/* Roletas do NOX · rotas e progresso. Etapas 1 a 6: Início, Aprender, Jogar, Simulado, Sala ao vivo, Turmas, Laboratório, Onde está o NOX?, Cartas, Calcular, Tabela, Professor e Sobre. */
 import { $, $$, esc } from "../../geometriamolecular/js/util.js";
 import { conferir, zerar, conquistas, DISTINTAS, botaoSom, trilha } from "./festa.js";
 import { TODAS_ROLETAS } from "./nox/roletas.js";
@@ -11,7 +11,7 @@ import { vestir } from "./mascote.js";
 import * as OFF from "./offline.js";
 
 export const ID = "roletas_nox", NOME = "Roletas do NOX";
-const TITULOS = { inicio: "Início", aprender: "Aprender", jogar: "Jogar", laboratorio: "Laboratório de Eletroquímica", cotidiano: "Onde está o NOX?", cartas: "Cartas", calcular: "Calcular NOX", tabela: "Tabela do NOX", simulado: "Simulado", professor: "Professor", sobre: "Sobre e fontes" };
+const TITULOS = { inicio: "Início", aprender: "Aprender", jogar: "Jogar", laboratorio: "Laboratório de Eletroquímica", cotidiano: "Onde está o NOX?", cartas: "Cartas", calcular: "Calcular NOX", tabela: "Tabela do NOX", simulado: "Simulado", sala: "Sala ao vivo", turmas: "Turmas", professor: "Professor", sobre: "Sobre e fontes" };
 let aqui = "", atual = null, despir = () => {}, pedido = 0, jaAbriu = false;
 
 /* progresso do estudante, salvo na conta: perguntas diferentes já acertadas, partidas, roletas terminadas e o maior baú */
@@ -42,6 +42,6 @@ botaoSom($("#somBt")); zerar(P); OFF.iniciar($("#offAviso"));
 if (window.GEPTEC_AUTH) GEPTEC_AUTH.progresso(ID, { obter: () => P, aplicar: d => {
   d = d && typeof d === "object" ? d : {}; const q = d.partidas && typeof d.partidas === "object" ? d.partidas : {};
   P.cartas = lista(d.cartas).filter(k => DISTINTAS.includes(k)); P.partidas = { j: inteiro(q.j), c: inteiro(q.c), e: inteiro(q.e) }; P.niveis = lista(d.niveis).filter(x => TODAS_ROLETAS[x]); P.extras = lista(d.extras).filter(k => TODAS.has(k)); P.melhor = inteiro(d.melhor); P.lab = lista(d.lab).filter(k => LAB.includes(k)); P.achados = lista(d.achados).filter(k => COISAS.some(c => c.id === k)); P.minhas = guardadas(d.minhas, lerCodigo); P.provas = guardadas(d.provas, lerProva); P.simulados = inteiro(d.simulados); P.unidades = {}; [1, 2, 3, 4, 5].forEach(k => { const v = Math.min(3, inteiro((d.unidades || {})[k])); if (v) P.unidades[k] = v; }); zerar(P);
-  if (aqui === "inicio" || aqui === "professor" || (aqui === "jogar" && P.minhas.length && $("#pjF0"))) rota(); // a conta chegou depois da página: desenha de novo com o progresso certo
+  if (aqui === "inicio" || aqui === "professor" || (aqui === "jogar" && P.minhas.length && $("#pjF0")) || (aqui === "sala" && $("#slE") && P.minhas.length + P.provas.length)) rota(); // a conta chegou depois da página: desenha de novo com o progresso certo
 } });
 window.addEventListener("hashchange", rota); rota();

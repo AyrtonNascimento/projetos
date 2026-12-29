@@ -272,7 +272,31 @@ const PROJ = [
     await P("Textos do projeto (leitura)", () => chamar("projeto-conteudo", "", null, "p=placas_oxigenadas"));
     await P("Validação: ficha pública no GEPTEC Valida", () => chamar("valida", "produto", null, "p=placas_oxigenadas", "a"), "ok", (j) => j.produto ? (j.produto.publico ? "resultados publicados" : "sem resultados publicados (normal antes da coleta)") : false);
   } },
-  { id: "roletas_nox", nome: "Roletas do NOX", sub: "progresso salvo e textos do projeto", fn: async (P) => {
+  { id: "roletas_nox", nome: "Roletas do NOX", sub: "progresso, turmas e sala ao vivo", fn: async (P, ctx) => {
+    const nx = cham("nox"), ns = cham("nox-sala");
+    await P("Turmas: quem sou eu (papel)", () => nx("eu"), "ok", (j) => `papel: ${j.papel}`);
+    await P("Sala: recusar código inexistente", () => ns("estado", null, "codigo=" + FALSO), 404);
+    const t = await P("Criar turma de teste", () => nx("turma_criar", { nome: nomeT() }), "ok", (j) => j.id ? `código ${j.codigo}` : false);
+    if (t) {
+      ctx.limpar("Limpeza: a turma sumiu", () => nx("turma", null, "id=" + t.id), 404);
+      ctx.limpar("Limpeza: apagar a turma de teste", () => nx("turma_excluir", { id: t.id }));
+      await P("Abrir a turma", () => nx("turma", null, "id=" + t.id), "ok", (j) => `${j.alunos.length} estudante(s)`);
+      const s = await P("Sala ao vivo: criar (em grupos, ligada à turma)", () => ns("criar", { nome: nomeT("sala"), origem: "3", modo: "grupos", ngrupos: 3, turma_id: t.id }), "ok", (j) => j.codigo ? `código ${j.codigo}` : false);
+      if (s) {
+        const c = s.codigo;
+        ctx.limpar("Limpeza: a sala sumiu", () => ns("estado", null, "codigo=" + c), 404);
+        ctx.limpar("Limpeza: apagar a sala de teste", () => ns("excluir", { codigo: c }));
+        await P("Sala: lançar uma pergunta", () => ns("lancar", { codigo: c, n: 1, ref: "azul-1", mult: 2, certa: 1, alternativas: 4, setor: 0 }));
+        await P("Sala: o gabarito não sai antes da hora", () => ns("estado", null, "codigo=" + c), "ok", (j) => j.perg && !("certa" in j.perg) && !("dist" in j.perg) ? "guardado no servidor" : false);
+        await P("Sala: recusar resposta de quem não entrou", () => ns("responder", { codigo: c, n: 1, resposta: 1 }), 403);
+        await P("Sala: conversar", () => ns("conversar", { codigo: c }));
+        await P("Sala: revelar", () => ns("revelar", { codigo: c }));
+        await P("Sala: o gabarito aparece", () => ns("estado", null, "codigo=" + c), "ok", (j) => j.perg && j.perg.certa === 1 ? "sim" : false);
+        await P("Sala: encerrar", () => ns("encerrar", { codigo: c }));
+        await P("Sala: relatório", () => ns("relatorio", null, "codigo=" + c));
+        await P("Sala: aparece em minhas salas", () => ns("minhas"), "ok", (j) => j.conduzo.some((x) => x.codigo === c) ? "sim" : false);
+      }
+    }
     await P(`Progresso de "roletas_nox" (leitura)`, () => chamar("progresso", "", null, "jogo=roletas_nox"), "ok", (r) => r.dados ? "tem progresso salvo" : "sem progresso (normal)");
     await P("Textos do projeto (leitura)", () => chamar("projeto-conteudo", "", null, "p=roletas_nox"));
     await P("Validação: ficha pública no GEPTEC Valida", () => chamar("valida", "produto", null, "p=roletas_nox", "a"), "ok", (j) => j.produto ? (j.produto.publico ? "resultados publicados" : "sem resultados publicados (normal antes da coleta)") : false);

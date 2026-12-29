@@ -10,7 +10,7 @@ import { sinal } from "./nox/quimica.js";
 import { calmo, comSom, definirSom, botaoSom, trilha, tocar, confete, suporta3D } from "./festa.js";
 import { capturarPartida } from "./cap.js";
 
-const CORES = ["#5cc8ff", "#ffe100", "#aede00", "#ff8cff", "#ff9d4d", "#c9a2ff", "#7af0c8", "#ff8f8a", "#ffffff", "#c8b27a"];
+export const CORES = ["#5cc8ff", "#ffe100", "#aede00", "#ff8cff", "#ff9d4d", "#c9a2ff", "#7af0c8", "#ff8f8a", "#ffffff", "#c8b27a"];
 export const BAU = `<svg class="bau" viewBox="0 0 48 40" aria-hidden="true"><path d="M4 18a12 12 0 0 1 12-14h16a12 12 0 0 1 12 14Z" fill="#a8621f" stroke="#3b1d05" stroke-width="2.5"/><path d="M4 18h40v18H4Z" fill="#8a4a12" stroke="#3b1d05" stroke-width="2.5"/><path d="M4 18h40" stroke="#ffd21c" stroke-width="4"/><rect x="18" y="13" width="12" height="13" rx="3" fill="#ffd21c" stroke="#3b1d05" stroke-width="2"/><text x="24" y="23" font-size="8.5" font-weight="900" text-anchor="middle" fill="#3b1d05" font-family="Arial">e⁻</text></svg>`;
 const PROF = new Map(), acha = v => TODAS_ROLETAS[v] || PROF.get(v); // roletas do professor abertas por link ou guardadas na conta
 let J = null, escolha = null, cfg = { modo: "individual", grupos: 3, nivel: 1, dur: "r10", pontos: "tabela", tentativas: 3, variante: "figura" };
@@ -44,7 +44,7 @@ export function montar(el, ctx, [nivelUrl]){
       <details class="pj-reg"><summary>Mudar as regras</summary><div class="pj-op"><label class="campo">Elétrons por acerto<select name="pontos">${op(Object.entries(R.PONTOS).map(([k, v]) => [k, v.nome]), cfg.pontos)}</select></label>
         <label class="campo">Tentativas por pergunta<select name="tentativas">${op([[1, "uma"], [3, "três"]], cfg.tentativas)}</select></label>
         <label class="campo" id="pjVa">Divisões da Roleta 3<select name="variante">${op([["figura", "um 3x e dois BOOM (figura)"], ["lista", "dois 3x e um BOOM (lista)"]], cfg.variante)}</select></label></div></details>
-      <p class="linha"><button class="btn pri gr">Começar a partida</button><a class="btn" href="#/professor/roleta">Criar uma roleta</a></p>
+      <p class="linha"><button class="btn pri gr">Começar a partida</button><a class="btn" href="#/sala">Jogar com a turma, ao vivo</a><a class="btn" href="#/professor/roleta">Criar uma roleta</a></p>
       <details class="pj-reg"><summary>Como se joga</summary><ul class="pj-leg"><li><b>?</b> Pergunta verde ou vermelha: a mais simples.</li><li><b>2x</b> Pergunta azul: vale o dobro.</li><li><b>3x</b> Pergunta roxa: vale o triplo.</li><li><b>Passa a vez</b> e <b>BOOM!</b> A vez acaba sem pergunta.</li><li><b>Gire novamente</b> Mais um giro. Se cair nela outra vez, a vez acaba.</li></ul>
       <p class="dica">Os elétrons do baú são os pontos do jogo. Eles não medem a carga de uma substância. O baú nunca fica com menos de zero.</p></details></form>`;
     const F = $("#pjF0"), ve = () => { $("#pjNg").hidden = F.modo.value !== "grupos"; $("#pjVa").hidden = F.nivel.value !== "3"; }; ve();
