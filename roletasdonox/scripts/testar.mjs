@@ -1,7 +1,7 @@
 /* Confere as 84 cartas, a calculadora, as roletas e as regras da partida. Uso: node scripts/testar.mjs */
 import assert from "node:assert/strict";
 import { CARTAS, DISTINTAS, dicas, correcao } from "../js/nox/cartas.js";
-import { resolver, sinal } from "../js/nox/quimica.js";
+import { ler, resolver, sinal } from "../js/nox/quimica.js";
 import { ROLETAS, ROLETA3_LISTA, sortear } from "../js/nox/roletas.js";
 import * as P from "../js/nox/partida.js";
 import { EXTRAS, TODAS, REACOES, analisar, reacaoTxt, PARES, E0, monte, dicasDe, perguntaDe, textoDe } from "../js/nox/extras.js";
@@ -10,6 +10,7 @@ import { METAIS, montarPilha, DESAFIOS, gases, LAB } from "../js/nox/bancada.js"
 import * as O from "../js/nox/oficina.js";
 import * as B from "../js/nox/banco.js";
 import { COISAS, comparar } from "../js/nox/mundo.js";
+import { montarReacao, formaDe, RAIO } from "../js/nox/formas.js";
 
 assert.equal(CARTAS.length, 84); assert.equal(DISTINTAS.length, 51);
 assert.deepEqual(CARTAS.filter(c => c.corrigida === "resposta").map(c => c.id).sort(), ["azul-9", "roxo-10", "roxo-14", "roxo-15", "roxo-16", "roxo-2", "roxo-9"]);
@@ -51,6 +52,13 @@ for (const [id, , ok] of DESAFIOS) assert.ok(METAIS.some(a => METAIS.some(b => a
 // dia a dia: equações balanceadas (comparar lança erro se não fecharem) e quem se oxida, conferido à mão
 const CT = { fogao: "C8", palha: "Fe12", prata: "Ag4", bolo: "", pilha: "Zn2", oxigenada: "O2", sanitaria: "Cl1", antiacido: "", respiracao: "C24", bateria: "Pb2", onibus: "H4", portao: "Zn4", tratada: "Cl1", folha: "O24", brasa: "C4", raio: "N4", calcario: "", aluminio: "C12", ferro: "C6", amonia: "H6", cal: "" };
 assert.deepEqual(Object.fromEntries(COISAS.map(c => [c.id, c.certa ? c.certa + c.X.eletrons : ""])), CT); assert.throws(() => comparar([[[1, "H2"], [1, "O2"]], [[1, "H2O"]]]));
+// formas em 3D: os átomos de cada fórmula, o caminho de todos os átomos, os elétrons da contagem, nada encavalado
+for (const c of COISAS) {
+  for (const [, f, q = 0] of c.R.flat()) { const n = new Map(); formaDe(f, q).a.forEach(([e]) => n.set(e, (n.get(e) || 0) + 1)); assert.deepEqual([...n].sort(), ler(f).partes.map(([e, k]) => [e, k]).sort(), f); }
+  const X = montarReacao(c.R); assert.equal(X.eletrons.length, c.X.eletrons || 0, c.id); X.eletrons.forEach(([i, j]) => assert.ok(X.atomos[i].para > X.atomos[i].de && X.atomos[j].para < X.atomos[j].de, c.id));
+  for (const k of ["a", "b"]) X.atomos.forEach((x, i) => { assert.ok(RAIO[x.el]); X.atomos.slice(0, i).forEach(y => assert.ok(Math.hypot(...x[k].map((v, m) => v - y[k][m])) > 0.75, `${c.id} ${k} ${x.el}${y.el}`)); });
+  for (const [L, k] of [[X.ligA, "a"], [X.ligB, "b"]]) L.forEach(([i, j]) => assert.ok(Math.hypot(...X.atomos[i][k].map((v, m) => v - X.atomos[j][k][m])) < 2.1, c.id));
+}
 // roletas do professor: o código vai e volta igual, o NOX é recalculado e link estragado é recusado com uma frase
 const MR = { nome: "Turma d'água <b>&", setores: ["verde", "boom", "azul", "roxo", "gire", "passa", "vermelho"], assuntos: ["jogo", "redox"], proprias: [{ f: "K2Cr2O7", el: "Cr", q: 0, v: 3 }, { f: "Fe(OH)3", el: "Fe", q: 0, v: 2 }, { f: "ClO3", el: "Cl", q: -1, v: 1 }] }, cod = O.codigoDe(MR), RP = O.rodaDoCodigo("t." + cod);
 assert.match(cod, /^[\w-]+$/); assert.deepEqual(O.lerCodigo(cod), { ...MR, nome: "Turma d’água be" }); assert.equal(RP.id, "t." + cod); assert.equal(RP.setores.length, 7); assert.equal(RP.montes.verde.length, 24 + monte("redox:1").length + 1); assert.deepEqual(MR.proprias.map(p => O.cartaPropria(p).certa), [6, 3, 5]); assert.equal(O.cartaPropria(MR.proprias[1]).corpo, "<mark>Fe</mark>(OH)<sub>3</sub>"); assert.equal(O.cartaPropria(MR.proprias[2]).corpo, "<mark>Cl</mark>O<sub>3</sub><sup>−</sup>");

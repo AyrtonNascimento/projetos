@@ -2,7 +2,10 @@
 import { $, $$ } from "../../geometriamolecular/js/util.js";
 import { LUGARES, COISAS } from "./nox/mundo.js";
 import { nomeDe, sinal } from "./nox/quimica.js";
-import { tocar, confete } from "./festa.js";
+import { escrito } from "./nox/extras.js";
+import { tocar, confete, calmo, suporta3D } from "./festa.js";
+import { capturarCena } from "./cap.js";
+import { falar, calar, temVoz } from "./voz.js";
 
 const M_ = t => t[0].toUpperCase() + t.slice(1);
 /* desenhos simples, 64 x 64 */
@@ -33,22 +36,49 @@ const desenho = id => `<svg viewBox="0 0 64 64" aria-hidden="true"><g stroke="#1
 
 export function montar(el, ctx, [lugar, coisa]){
   const P = ctx.progresso.dados, L = LUGARES.find(l => l.id === lugar) || LUGARES[0], MEUS = COISAS.filter(c => c.lugar === L.id), achou = c => P.achados.includes(c.id);
-  el.innerHTML = `<div class="cab"><h1>Onde está o NOX?</h1><p>Toque em uma situação e descubra quem se oxida. Cuidado: em algumas, nenhum NOX muda.</p></div>
+  el.innerHTML = `<div class="cab"><h1>Onde está o NOX?</h1><p>Toque em uma situação, veja o objeto e a reação em 3D e descubra quem se oxida. Cuidado: em algumas, nenhum NOX muda.</p></div>
     <nav class="cats" aria-label="Lugares">${LUGARES.map(l => { const n = COISAS.filter(c => c.lugar === l.id); return `<a class="btn" href="#/cotidiano/${l.id}" ${l === L ? 'aria-current="page"' : ""}>${l.nome} <small>${n.filter(achou).length}/${n.length}</small></a>`; }).join("")}</nav>
-    <div class="cot"><ul class="cot-l" style="--c:${L.cor}">${MEUS.map(c => `<li><button type="button" data-c="${c.id}" aria-pressed="false">${desenho(c.id)}<b>${c.nome}</b><small></small></button></li>`).join("")}</ul><section class="painel cot-d" id="ctD" tabindex="-1" aria-live="polite"><p>Escolha uma das situações ${matchMedia("(max-width:900px)").matches ? "acima" : "ao lado"}.</p></section></div>`;
-  const marca = () => { $$("[data-c]", el).forEach(b => { const ok = P.achados.includes(b.dataset.c); $("small", b).textContent = ok ? "✓ Descoberta" : "Investigar"; b.classList.toggle("ok", ok); }); const a = $('nav [aria-current] small', el); a.textContent = `${MEUS.filter(achou).length}/${MEUS.length}`; };
+    <div class="cot"><ul class="cot-l" style="--c:${L.cor}">${MEUS.map(c => `<li><button type="button" data-c="${c.id}" aria-pressed="false">${desenho(c.id)}<canvas aria-hidden="true" hidden></canvas><b>${c.nome}</b><small></small></button></li>`).join("")}</ul><section class="painel cot-d" id="ctD" tabindex="-1"><p>Escolha uma das situações ${matchMedia("(max-width:900px)").matches ? "acima" : "ao lado"}.</p></section></div>`;
+  const marca = () => { $$(".cot-l [data-c]", el).forEach(b => { const ok = P.achados.includes(b.dataset.c); $("small", b).textContent = ok ? "✓ Descoberta" : "Investigar"; b.classList.toggle("ok", ok); }); const a = $('nav [aria-current] small', el); a.textContent = `${MEUS.filter(achou).length}/${MEUS.length}`; };
+  /* o 3D: uma vitrine para os cartões e um palco só, que muda de situação */
+  const tem3D = suporta3D(), palco = document.createElement("div"); palco.className = "c3-p"; let m3 = null, vit = null, vis = null, cap = null, imersa = null, vivo = true, atual = null;
+  const pronto = tem3D ? import("./mundo3d.js").then(m => { if (!vivo) return; m3 = m; vit = new m.Vitrine($$(".cot-l [data-c]", el).map(b => ({ id: b.dataset.c, el: $("canvas", b) }))); $$(".cot-l [data-c]", el).forEach(b => { $("svg", b).remove(); $("canvas", b).hidden = false; }); }).catch(e => { console.error(e); m3 = null; }) : Promise.resolve();
+  const quantos = L => L.map(([n, f, q = 0]) => `${n} ${escrito(f, q)}`).join(" e ");
+  function pinta3D(){
+    const M = vis && vis.M, T = $("#ctD"); if (!M || !$("#c3D")) return; const r = M.vista === "reacao", X = M.rea.userData.X; $$("[data-v]", T).forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === M.vista))); $("#c3R").hidden = !r; momento();
+    const t = r ? `Antes: ${quantos(atual.R[0])}. Depois: ${quantos(atual.R[1])}. Cada bola é um átomo, com o símbolo escrito. Nenhum átomo some nem aparece. ${M.nox ? X.eletrons.length ? "As placas mostram o NOX, e as bolinhas com sinal de menos são os elétrons contados. " : "Nenhuma placa de NOX aparece, porque nenhum NOX muda. " : "Responda à pergunta para ver o NOX e os elétrons. "}${X.rede ? "Metais e compostos iônicos não são moléculas: aqui aparece só um pedaço da rede. " : ""}É um esquema, não um filme da reação.` : `Modelo em 3D: ${m3.DESCRICAO[atual.id]}.`;
+    if ($("#c3D").textContent !== t) $("#c3D").textContent = t; vis.dizer(`${atual.nome}. ${t} Use as setas para girar.`);
+  }
+  function momento(){ const M = vis.M, f = $("#c3F"), b = $("#c3T"); f.value = Math.round(M.f * 100); f.setAttribute("aria-valuetext", M.f < 0.2 ? "antes" : M.f > 0.8 ? "depois" : "os átomos se rearranjam"); const t = M.tocando ? "Pausar" : calmo() ? (M.f < 0.5 ? "Ver depois" : "Ver antes") : M.f >= 1 ? "Ver de novo" : "Tocar"; if (b.textContent !== t) b.textContent = t; }
+  const mostrar = v => { vis.M.ver(v); vis.frente(); pinta3D(); }, tocarR = () => { if (vis.M.vista !== "reacao") mostrar("reacao"); vis.M.tocar(); vis.desenhar(); vis.andar(); momento(); };
+  const imergir = async tipo => { if (imersa) return; imersa = {}; calar(); const I = await import("./imersao.js"); vis.pausar(true); vit.pausar(true); imersa = await I.escolher(tipo, atual, { nox: vis.M.nox, vista: vis.M.vista, aoVoltar: u => { imersa = null; if (!vivo) return; vis.pausar(false); vit.pausar(false); if (u.id !== atual.id) location.hash = `#/cotidiano/${u.lugar}/${u.id}`; } }); };
+  function ligar3D(c){
+    const T = $("#ctD"), o = $("#c3O"); if (temVoz()) o.onclick = () => { if (o.getAttribute("aria-pressed") === "true") return calar(); o.setAttribute("aria-pressed", "true"); o.textContent = "Parar"; falar(`${c.nome}. ${c.texto} ${c.aviso ? "Atenção. " + c.aviso : ""} ${$("#ctR").textContent ? c.frases.join(" ") : ""}`, () => { if (o.isConnected) { o.setAttribute("aria-pressed", "false"); o.textContent = "Ouvir"; } }); }; else o.hidden = true;
+    if (!tem3D) return; pronto.then(() => {
+      if (!vivo || atual !== c || !$("#c3")) return; if (!m3) { $("#c3").classList.add("sem"); return; }
+      $("#c3P").replaceChildren(palco); if (!vis) { vis = new m3.Visor(palco, new m3.Modelo(c), { aoMudar: () => { if ($("#c3F")) momento(); } }); cap = capturarCena(palco, vis, () => "roletas-do-nox-" + atual.id); } else if (vis.M.coisa !== c || vis.M.nox) { vis.M.nox = false; vis.M.trocar(c, "objeto"); }
+      if (calmo()) vis.giro = false; vis.medir(); mostrar("objeto"); $("#c3B").hidden = $("#c3L").hidden = false;
+      $$("[data-v]", T).forEach(b => b.onclick = () => mostrar(b.dataset.v)); $$("[data-z]", T).forEach(b => b.onclick = () => vis.aproximar(+b.dataset.z)); $("#c3T").onclick = tocarR; $("#c3F").oninput = e => { vis.M.ir(e.target.value / 100); vis.desenhar(); momento(); }; $("#c3A").onclick = () => imergir("ra"); $("#c3V").onclick = () => imergir("rv");
+    });
+  }
   const abrir = c => {
-    $$("[data-c]", el).forEach(b => b.setAttribute("aria-pressed", String(b.dataset.c === c.id))); const T = $("#ctD");
-    T.innerHTML = `<h2>${c.nome}</h2><p>${c.texto}</p>${c.aviso ? `<p class="estado aviso"><b>Atenção.</b> ${c.aviso}</p>` : ""}<p class="cot-eq">${c.eq}</p><fieldset class="lab-f"><legend>Qual elemento se oxida?</legend><div class="cot-o">${c.opcoes.map((e, i) => `<button type="button" class="op" data-o="${i}">${e ? `${M_(nomeDe(e))} (${e})` : "Nenhum: os NOX não mudam"}</button>`).join("")}</div></fieldset><div id="ctR" role="status"></div>`;
+    calar(); atual = c;
+    $$(".cot-l [data-c]", el).forEach(b => b.setAttribute("aria-pressed", String(b.dataset.c === c.id))); const T = $("#ctD");
+    T.innerHTML = `<h2>${c.nome}</h2><div class="c3" id="c3" role="group" aria-label="Ver em 3D"><div id="c3P"><div class="c3-p">${desenho(c.id)}</div></div>
+      <div class="c3-b" id="c3B" hidden><button type="button" class="btn" data-v="objeto" aria-pressed="true">Objeto</button><button type="button" class="btn" data-v="reacao" aria-pressed="false">Reação</button><button type="button" class="btn" data-z="0.8" aria-label="Afastar">−</button><button type="button" class="btn" data-z="1.25" aria-label="Aproximar">+</button></div>
+      <div class="c3-r" id="c3R" hidden><button type="button" class="btn pri" id="c3T">Tocar</button><label><span>Antes</span><input type="range" id="c3F" min="0" max="100" value="0" aria-label="Momento da reação"><span>Depois</span></label></div>
+      <p class="dica" id="c3D"></p><p class="linha"><span class="linha" id="c3L" hidden><button type="button" class="btn" id="c3A">Ver em RA</button><button type="button" class="btn" id="c3V">Ver em RV</button></span><button type="button" class="btn" id="c3O" aria-pressed="false">Ouvir</button></p></div><p>${c.texto}</p>${c.aviso ? `<p class="estado aviso"><b>Atenção.</b> ${c.aviso}</p>` : ""}<p class="cot-eq">${c.eq}</p><fieldset class="lab-f"><legend>Qual elemento se oxida?</legend><div class="cot-o">${c.opcoes.map((e, i) => `<button type="button" class="op" data-o="${i}">${e ? `${M_(nomeDe(e))} (${e})` : "Nenhum: os NOX não mudam"}</button>`).join("")}</div></fieldset><div id="ctR" role="status"></div>`;
     $$("[data-o]", T).forEach(b => b.onclick = () => {
       const v = c.opcoes[+b.dataset.o], ok = v === c.certa; $$("[data-o]", T).forEach(x => { x.disabled = true; if (c.opcoes[+x.dataset.o] === c.certa) x.classList.add("certa"); else if (x === b) x.classList.add("errada"); });
       $("#ctR").innerHTML = `<p class="estado ${ok ? "" : "erro"}"><b>${ok ? "Certo." : c.certa ? `Não. Quem se oxida é ${c.certa === "Ag" ? "a" : "o"} ${nomeDe(c.certa)}.` : "Não. Aqui ninguém se oxida."}</b></p>
         <div class="tab-x" tabindex="0" role="region" aria-label="NOX antes e depois"><table class="tab"><thead><tr><th scope="col">Elemento</th><th scope="col">NOX antes</th><th scope="col">NOX depois</th></tr></thead><tbody>${c.X.elementos.map(x => { const m = c.X.mudas.some(y => y.e === x.e); return `<tr class="${m ? "muda" : ""}"><th scope="row">${M_(nomeDe(x.e))}</th><td>${x.de.map(sinal).join(" e ")}</td><td>${x.para.map(sinal).join(" e ")}</td></tr>`; }).join("")}</tbody></table></div>
-        <ul>${c.frases.map(f => `<li>${f}</li>`).join("")}${c.X.eletrons ? `<li>Pela equação, ${c.X.eletrons === 1 ? "passa 1 elétron" : `passam ${c.X.eletrons} elétrons`}.</li>` : ""}</ul><p class="linha">${ok ? "" : '<button type="button" class="btn" id="ctN">Tentar de novo</button>'}<a class="btn" href="#/aprender/4">Rever oxidação e redução</a></p>`;
+        <ul>${c.frases.map(f => `<li>${f}</li>`).join("")}${c.X.eletrons ? `<li>Pela equação, ${c.X.eletrons === 1 ? "passa 1 elétron" : `passam ${c.X.eletrons} elétrons`}.</li>` : ""}</ul><p class="linha">${vis ? `<button type="button" class="btn pri" id="ct3">${c.X.eletrons ? "Ver os elétrons em 3D" : "Ver a reação em 3D"}</button>` : ""}${ok ? "" : '<button type="button" class="btn" id="ctN">Tentar de novo</button>'}<a class="btn" href="#/aprender/4">Rever oxidação e redução</a></p>`;
+      if (vis) { vis.M.nox = true; vis.M.ir(0); mostrar("reacao"); $("#ct3").onclick = () => { $("#c3").scrollIntoView({ block: "start", behavior: calmo() ? "auto" : "smooth" }); vis.M.ir(0); tocarR(); $("#c3T").focus({ preventScroll: true }); }; }
       if ($("#ctN")) $("#ctN").onclick = () => abrir(c); tocar(ok ? "certa" : "errada"); document.dispatchEvent(new CustomEvent("nox:reagir", { detail: ok }));
       if (ok && !P.achados.includes(c.id)) { P.achados.push(c.id); ctx.progresso.salvar(); marca(); if (MEUS.every(achou)) confete(40); }
     });
-    T.focus({ preventScroll: true }); const y = T.getBoundingClientRect().top; if (matchMedia("(max-width:900px)").matches ? y > innerHeight * 0.5 || y < 60 : y < 0) T.scrollIntoView({ block: "start" });
+    ligar3D(c); T.focus({ preventScroll: true }); const y = T.getBoundingClientRect().top; if (matchMedia("(max-width:900px)").matches ? y > innerHeight * 0.5 || y < 60 : y < 0) T.scrollIntoView({ block: "start" });
   };
-  $$("[data-c]", el).forEach(b => b.onclick = () => abrir(COISAS.find(c => c.id === b.dataset.c))); marca(); const c0 = MEUS.find(c => c.id === coisa); if (c0) abrir(c0);
+  $$(".cot-l [data-c]", el).forEach(b => b.onclick = () => abrir(COISAS.find(c => c.id === b.dataset.c))); marca(); const c0 = MEUS.find(c => c.id === coisa); if (c0) abrir(c0);
+  return { desmontar(){ vivo = false; calar(); if (imersa && imersa.fechar) imersa.fechar(); if (cap) cap.remover(); if (vis) vis.destruir(); if (vit) vit.destruir(); } };
 }
