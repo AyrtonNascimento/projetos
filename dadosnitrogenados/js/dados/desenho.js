@@ -5,7 +5,7 @@
    no resultado, a cadeia principal numerada como a IUPAC numera.
    Sem a biblioteca (navegador antigo), fica a descrição em texto.
    ========================================================= */
-import { montar, INFIXOS, FUNCOES, RAMO_NOME } from "./quimica.js";
+import { montar, INFIXOS, FUNCOES, RAMO_NOME, CLASSES, grupoDe } from "./quimica.js";
 import { svg2D } from "../../../organica/js/desenho2d.js";
 import { normalizar2D } from "../../../organica/js/quim3d.js";
 import { funcoes } from "../../../organica/js/estrutura.js";
@@ -45,6 +45,7 @@ export function descrever(cad) {
   partes.push(`Cadeia de ${cad.n} carbono${cad.n > 1 ? "s" : ""}`);
   if (cad.lig !== "an" && cad.pos) partes.push(`ligação ${INFIXOS[cad.lig].ligacao} entre os carbonos ${cad.pos} e ${cad.pos + 1}`);
   (cad.ramos || []).forEach(r => partes.push(`radical ${RAMO_NOME[r.tam]} no carbono ${r.pos}`));
-  if (F) partes.push(`${F.nome.toLowerCase()} (${F.grupo}) no C${F.ponta ? 1 : cad.fpos}${F.ponta ? ", que é o carbono do grupo" : ""}`);
+  const ns = cad.nsub || [];
+  if (F) partes.push(`${F.nome.toLowerCase()}${cad.fn === "amina" ? ` ${CLASSES[1 + ns.length].nome}` : ""} (${grupoDe(cad)}) no C${F.ponta ? 1 : cad.fpos}${F.ponta ? ", que é o carbono do grupo" : ""}${ns.length ? `, com ${ns.map(t => RAMO_NOME[t]).join(" e ")} no nitrogênio` : ""}`);
   return partes.join(", ") + ".";
 }

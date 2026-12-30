@@ -508,3 +508,6 @@ body.modo-jogo .cab{margin:0;padding:0;min-height:0;justify-content:center}
 .ltc b{display:block}.ltc small{display:block;opacity:.8}.ltc p{margin:4px 0 0}
 .dados-folha .rl-disco{background:#fff;border-radius:14px;padding:12px}@media print{.dados-folha .rl-disco{padding:0}}
 @media print{.rl-roda figcaption{color:#111!important}}
+/* Etapa 4: teste do pH */
+.ph-g svg{width:100%;max-width:620px;height:auto;display:block}.ph-g svg text{font-size:13px;fill:#1b2126}
+body.jogo .resultado figcaption{color:#1b2126}

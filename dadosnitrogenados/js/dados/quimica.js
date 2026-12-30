@@ -29,7 +29,8 @@ export const formulaTexto = (c, h, n = 0, o = 0) => `C${c > 1 ? sub(c) : ""}H${h
 
 /* ---------- a molécula de uma rodada ----------
    cad = { n, lig: "an"|"en"|"in", pos (ligação entre os carbonos pos e pos+1, contando da esquerda),
-           ramos: [{ pos, tam }], fn: null|"amina"|"amida"|"nitrila"|"nitro", fpos (carbono do grupo; 1 na amida e na nitrila) }
+           ramos: [{ pos, tam }], fn: null|"amina"|"amida"|"nitrila"|"nitro", fpos (carbono do grupo; 1 na amida e na nitrila),
+           nsub: [tamanhos dos radicais presos ao N da amina: [] primária, [a] secundária, [a, b] terciária] }
    Átomos 0..n-1 são a cadeia que o jogador montou, da esquerda para a direita; os ramos vêm depois e,
    por último, os átomos do grupo (grupoDe guarda os índices, para o desenho). */
 export function montar(cad) {
@@ -43,13 +44,17 @@ export function montar(cad) {
   const grupo = [];
   if (cad.fn) {
     const c = (FUNCOES[cad.fn].ponta ? 1 : cad.fpos) - 1, novo = (el, q) => { atomos.push(q ? { el, q } : { el }); ramoDe.push(-2); grupo.push(atomos.length - 1); return atomos.length - 1; };
-    if (cad.fn === "amina") ligacoes.push({ a: c, b: novo("N"), ordem: 1 });
+    if (cad.fn === "amina") { const N = novo("N"); ligacoes.push({ a: c, b: N, ordem: 1 }); for (const t of cad.nsub || []) { let ant = N; for (let j = 0; j < t; j++) { const k = novo("C"); ligacoes.push({ a: ant, b: k, ordem: 1 }); ant = k; } } }
     if (cad.fn === "nitrila") ligacoes.push({ a: c, b: novo("N"), ordem: 3 });
     if (cad.fn === "amida") { ligacoes.push({ a: c, b: novo("O"), ordem: 2 }); ligacoes.push({ a: c, b: novo("N"), ordem: 1 }); }
     if (cad.fn === "nitro") { const n = novo("N", 1); ligacoes.push({ a: c, b: n, ordem: 1 }); ligacoes.push({ a: n, b: novo("O"), ordem: 2 }); ligacoes.push({ a: n, b: novo("O", -1), ordem: 1 }); }
   }
   return { atomos, ligacoes, ramoDe, grupo };
 }
+
+/* classe da amina: 1, 2 ou 3 carbonos presos ao nitrogênio */
+export const CLASSES = { 1: { nome: "primária", grupo: "–NH₂" }, 2: { nome: "secundária", grupo: "–NH–" }, 3: { nome: "terciária", grupo: "–N<" } };
+export const grupoDe = cad => cad.fn === "amina" ? CLASSES[1 + (cad.nsub || []).length].grupo : FUNCOES[cad.fn].grupo;
 
 /* hidrogênios de cada carbono (o que o jogador precisa completar) */
 export const hidrogenios = m => preparar(m).h;
@@ -141,9 +146,10 @@ export function conferirNome(resposta, certo) {
   const r = String(resposta || "").trim();
   if (!r) return { certo: false, exato: false, numeracao: false, dica: "Escreva o nome." };
   const aceitos = certo.aceitos;
-  const exato = aceitos.some(a => a === r.toLowerCase());
+  const exato = aceitos.some(a => a.toLowerCase() === r.toLowerCase());
   const igual = aceitos.some(a => limpar(a) === limpar(r));
   if (igual) return { certo: true, exato, numeracao: true, dica: exato ? "" : `Está certo. Na escrita, use os hifens assim: ${certo.nome}.` };
+  if (/N-|N,N-/.test(certo.nome) && !/(^|[\s,-])n\s*[-,‐–]/i.test(r)) return { certo: false, exato: false, numeracao: false, dica: "Falta dizer o que está preso ao nitrogênio: esses radicais levam N- na frente (N-metil…). Dois iguais: N,N-dimetil…. A cadeia principal é a mais longa presa ao nitrogênio." };
   const mesmasLetras = aceitos.some(a => letras(a) === letras(r));
   if (mesmasLetras) return { certo: false, exato: false, numeracao: false, dica: temFn(certo) ? "As partes do nome estão certas, mas os números (a numeração) não. Na amina, a ponta mais perto do –NH₂ começa a contagem; na amida e na nitrila, o carbono do grupo é sempre o C1; o nitro é um prefixo e segue a regra dos radicais." : "As partes do nome estão certas, mas os números (a numeração) não. Comece a numerar pela ponta mais perto da ligação múltipla ou, se não houver, do primeiro ramo." };
   return { certo: false, exato: false, numeracao: digitos(r) === digitos(certo.nome), dica: certo.foraDaCadeia ? "Confira a cadeia principal: pela IUPAC 2013 ela é a mais longa, mesmo sem a ligação dupla ou tripla. Essa ligação fica num ramo (metilideno =CH₂, etilideno =CH–CH₃, etenil –CH=CH₂, etinil –C≡CH). Depois confira a numeração e a ordem alfabética dos ramos." : temFn(certo) ? "Confira a cadeia principal, a numeração e a marca da função: …amina, …amida, …nitrila no fim do nome, ou nitro- no começo. Na amida e na nitrila, o carbono do grupo conta no prefixo." : "Confira a cadeia principal (a mais longa; se houver empate, a que tem mais ligações duplas ou triplas), o nome e a ordem alfabética dos ramos e o sufixo da ligação: an, en ou in + o." };

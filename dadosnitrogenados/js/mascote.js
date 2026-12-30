@@ -4,6 +4,8 @@ import { suporta3D } from "./molecula.js";
 import { CIENTISTAS } from "./conteudo/cientistas.js";
 import { cartao, ligarCartoes } from "./retrato.js";
 import { PONTOS, invFeita, temaFeito } from "./xp.js";
+import { INVESTIGACOES } from "./conteudo/investigacoes.js";
+import { TEMAS } from "./conteudo/mundo.js";
 
 const BOAS = ["Isso! Contou os carbonos certinho.", "Certo! Está pegando o jeito.", "Boa leitura do grupo funcional!"], QUASE = ["Quase. Conte de novo os carbonos, inclusive o do grupo.", "Essa engana muita gente. Leia o porquê.", "Tudo bem errar aqui: tentar também ensina."];
 const sorteia = l => l[Math.floor(Math.random() * l.length)];
@@ -26,6 +28,8 @@ export function convidado(el, c, tit, ctx){
 
 const feitas = (o, f) => Object.values(o).filter(f).length;
 const AREAS = {
+  investigar: { fala: "Primeiro o palpite, depois o teste. Comece pelo limão no peixe: o culpado do cheiro sou eu!", xp: P => [`Cada investigação vale ${PONTOS.inv} XP`, feitas(P.investigacoes, invFeita), INVESTIGACOES.length, "concluídas"], quem: "dobereiner", logo: true, tit: "Quem investigou o nitrogênio do solo" },
+  mundo: { fala: "Olhe em volta: tem nitrogênio no remédio, no café, na roupa e na roça.", xp: P => [`Cada tema vale ${PONTOS.tema} XP`, feitas(P.mundo, temaFeito), TEMAS.length, "concluídos"], quem: "ferreira", logo: true, tit: "Química que chegou às pessoas" },
   moleculas: { fala: "Abra uma, gire e toque nos átomos. Conte os carbonos da cadeia: o do –C≡N e o do –CONH₂ também valem!", xp: (P, D) => [`Cada molécula explorada vale ${PONTOS.vista} XP`, P.vistas.length, D.moleculas.length, "exploradas"], quem: "hofmann", tit: "Quem separou as aminas em três tipos" },
   dados: { fala: "Jogue um dado por vez. Quando o 01 cair 1, o próximo é o 02; quando cair 2, o 03. Na 3ª etapa entra o dado 06: o carbono do –C≡N e do –CONH₂ conta na cadeia!", xp: P => ["Cada rodada certa vale 10 XP", Math.min(30, +(P.rodadas || {}).c || 0), 30, "rodadas certas"], quem: "hofmann", tit: "Quem classificou as aminas" },
   molecula: { fala: "Toque em um átomo ou em uma ligação: eu conto o que é. Procure o nitrogênio azul." },

@@ -8,6 +8,7 @@ import { ATIVIDADES, tocavel, visor3D, retorno } from "../../organica/js/ativida
 import { montarMecanismo } from "../../organica/js/mecanismo.js";
 import { linhas, barras, T } from "../../organica/js/grafico.js";
 import { ENSAIOS } from "../../organica/js/ensaios.js";
+import { ENSAIOS_N } from "./ensaios-n.js";
 import { props, tempDe as temp, SERIES } from "../../organica/js/propriedades.js";
 import { pegar, desV, figura, ligarFiguras, galeria, ILUS, botaoOuvir, ligarOuvir, calarTudo, surgir } from "../../organica/js/vivo.js";
 import { retrato } from "./retrato.js";
@@ -26,7 +27,7 @@ export function montarBlocos(el, lista, C){
     if (typeof b === "string") { d.innerHTML = b.startsWith("<") ? b : `<p>${b}</p>`; return; }
     if (b.b === "sup") { if (C.nivel !== "vestibular") { d.remove(); return; } d.className = "bl sup"; d.innerHTML = `<h3>${b.t || "Para ir além"}</h3>`; montarBlocos(d, b.c, C); return; }
     if (b.b === "medio") { if (C.nivel === "vestibular") { d.remove(); return; } montarBlocos(d, b.c, C); return; }
-    const f = BLOCOS[b.b] || ATIVIDADES[b.b] || ENSAIOS[b.b];
+    const f = BLOCOS[b.b] || ATIVIDADES[b.b] || ENSAIOS_N[b.b] || ENSAIOS[b.b];
     if (!f) throw new Error(`bloco desconhecido: ${b.b}`);
     if (b.t && !["par3d", "prever"].includes(b.b)) { d.innerHTML = `<h3>${b.t}</h3>`; const i = document.createElement("div"); d.appendChild(i); f(i, b, C); } else f(d, b, C);
   });

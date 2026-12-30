@@ -30,6 +30,7 @@ export const FALAS = {
   valencia: "Cada carbono faz quatro ligações. Conte as ligações com os vizinhos e complete com hidrogênios o que faltar.",
   ramoPos: "Escolha em que carbono o radical entra. Atenção: depois de prender os radicais, a cadeia mais longa pode mudar!",
   grupoPos: "Escolha em que carbono o grupo entra. Depois conte os carbonos e dê o nome.",
+  classe: "A face mostra as três classes de amina, e quem joga decide. Conte os carbonos presos ao nitrogênio: um, primária; dois, secundária; três, terciária.",
   ponta: f => `Na ${F4[f].nome.toLowerCase()}, ${F4[f].texto}. Na hora de contar, ele vale!`,
   principal: "Antes de dar o nome, procure a cadeia principal: a sequência mais longa de carbonos.",
   certo: ["Isso! Contou os carbonos certinho.", "Muito bem! Nome e estrutura conferem.", "Certo! A IUPAC concorda com você."],
@@ -129,7 +130,7 @@ export function sorteio(el, { etapa = 1, cb, anunciar = () => {}, aoFim }) {
     const s = await fim(d); comb.fn = s.v; comb.giros.push(`${D.titulo}: ${s.escolhida ? `Escolha → ${s.r}` : s.r}`); d.desabilitar(true);
     if (comb.acertos.funcao === null) {
       const F = F4[comb.fn], ops = embaralhar(Object.values(F4).map(x => x.grupo));
-      const r = await perguntar(pergs, `Qual é o grupo funcional das ${F.plural.toLowerCase()}?`, ops, F.grupo, `${F.plural}: <b>${F.grupo}</b>. ${F.ponta ? `O carbono do grupo faz parte da cadeia e conta no prefixo.` : `O grupo não tem carbono: ele entra preso a um carbono da cadeia.`}`);
+      const r = await perguntar(pergs, `Qual é o grupo funcional das ${F.plural.toLowerCase()}?`, ops, F.grupo, `${F.plural}: <b>${F.grupo}</b>. ${F.ponta ? `O carbono do grupo faz parte da cadeia e conta no prefixo.` : comb.fn === "amina" ? `É o da amina primária. Com mais radicais no nitrogênio, ele vira –NH– (secundária) ou –N– (terciária): na construção, você escolhe.` : `O grupo não tem carbono: ele entra preso a um carbono da cadeia.`}`);
       comb.acertos.funcao = r.certo;
     }
   }
@@ -176,28 +177,29 @@ export function sorteio(el, { etapa = 1, cb, anunciar = () => {}, aoFim }) {
     }
     cb.dizer(etapa === 1 ? `Lance feito: ${comb.n} carbono${comb.n > 1 ? "s" : ""} e ligação ${Q.INFIXOS[comb.lig].ligacao}. Agora construa a cadeia.`
       : etapa === 2 ? `Lance feito: cadeia de ${comb.n} carbonos, ligação ${Q.INFIXOS[comb.lig].ligacao} e ${comb.tams.length} radica${comb.tams.length > 1 ? "is" : "l"} (${comb.tams.map(t => Q.RAMO_NOME[t]).join(", ")}).`
-      : `Lance feito: ${comb.n} carbono${comb.n > 1 ? "s" : ""}, ligação ${Q.INFIXOS[comb.lig].ligacao} e ${F4[comb.fn].nome.toLowerCase()} (${F4[comb.fn].grupo}).`);
+      : `Lance feito: ${comb.n} carbono${comb.n > 1 ? "s" : ""}, ligação ${Q.INFIXOS[comb.lig].ligacao} e ${F4[comb.fn].nome.toLowerCase()}${comb.fn === "amina" ? ". Agora escolha a classe da amina" : ` (${F4[comb.fn].grupo})`}.`);
     aoFim(comb);
   })();
   return comb;
 }
 
-export const resumoComb = (comb, etapa) => `${comb.n}C · ${Q.PREFIXOS[comb.n]} · ${comb.lig} (${Q.INFIXOS[comb.lig].ligacao})${comb.tams.length ? ` · ${comb.tams.length} radica${comb.tams.length > 1 ? "is" : "l"}: ${comb.tams.map(t => `${t}C`).join(" e ")}` : ""}${comb.fn ? ` · ${F4[comb.fn].nome} (${F4[comb.fn].grupo})` : ""}`;
+export const resumoComb = (comb, etapa) => `${comb.n}C · ${Q.PREFIXOS[comb.n]} · ${comb.lig} (${Q.INFIXOS[comb.lig].ligacao})${comb.tams.length ? ` · ${comb.tams.length} radica${comb.tams.length > 1 ? "is" : "l"}: ${comb.tams.map(t => `${t}C`).join(" e ")}` : ""}${comb.fn ? ` · ${F4[comb.fn].nome} (${comb.fn === "amina" ? "–NH₂, –NH– ou –N–" : F4[comb.fn].grupo})` : ""}`;
 
 /* ================= CONSTRUÇÃO ================= */
-export const novaResp = comb => { const ps = Q.posGrupo(comb.n, comb.fn); return { pos: comb.lig === "an" ? 0 : null, ramos: comb.tams.map(() => null), fpos: comb.fn ? (ps.length === 1 ? ps[0] : null) : 0, h: Array(comb.n).fill(""), c: "", hh: "", nn: "", oo: "", nome: "", nPrincipal: "", just: "" }; };
+export const novaResp = comb => { const ps = Q.posGrupo(comb.n, comb.fn); return { pos: comb.lig === "an" ? 0 : null, ramos: comb.tams.map(() => null), fpos: comb.fn ? (ps.length === 1 ? ps[0] : null) : 0, nsub: [], h: Array(comb.n).fill(""), c: "", hh: "", nn: "", oo: "", nome: "", nPrincipal: "", just: "" }; };
 export function cadDe(comb, resp) {
   if (comb.lig !== "an" && !resp.pos) return null;
   if (resp.ramos.some(p => !p)) return null;
   if (comb.fn && !resp.fpos) return null;
-  return { n: comb.n, lig: comb.lig, pos: resp.pos || 0, ramos: comb.tams.map((t, k) => ({ pos: resp.ramos[k], tam: t })), fn: comb.fn, fpos: resp.fpos || 0 };
+  if ((resp.nsub || []).some(t => !t)) return null;
+  return { n: comb.n, lig: comb.lig, pos: resp.pos || 0, ramos: comb.tams.map((t, k) => ({ pos: resp.ramos[k], tam: t })), fn: comb.fn, fpos: resp.fpos || 0, nsub: comb.fn === "amina" ? [...(resp.nsub || [])] : [] };
 }
 
 /* Casos de validação: a valência fecha e a IUPAC dá o nome, mas a química real pede um aviso */
 export function validacao(cad) {
   const out = [];
   if (cad.fn === "nitrila" && cad.n === 1) out.push("A metanonitrila é o <b>cianeto de hidrogênio (HCN)</b>, o ácido cianídrico: existe, é extremamente tóxico, e muitos livros o tratam como substância inorgânica. Aqui ele vale como caso de validação.");
-  if (cad.fn === "amina" && cad.lig !== "an" && (cad.fpos === cad.pos || cad.fpos === cad.pos + 1)) out.push(`O nitrogênio ficou num carbono da ligação ${Q.INFIXOS[cad.lig].ligacao}. O nome segue a IUPAC, mas uma amina assim (${cad.lig === "en" ? "enamina" : "inamina"}) é instável: o hidrogênio do N migra e ela vira uma imina. Na prática, prenda o NH₂ longe da ligação múltipla.`);
+  if (cad.fn === "amina" && (cad.nsub || []).length < 2 && cad.lig !== "an" && (cad.fpos === cad.pos || cad.fpos === cad.pos + 1)) out.push(`O nitrogênio ficou num carbono da ligação ${Q.INFIXOS[cad.lig].ligacao}. O nome segue a IUPAC, mas uma amina assim (${cad.lig === "en" ? "enamina" : "inamina"}) é instável: o hidrogênio do N migra e ela vira uma imina. Na prática, prenda o nitrogênio longe da ligação múltipla.`);
   return out;
 }
 
@@ -232,10 +234,12 @@ export function construcao(el, comb, { etapa = 1, cb, anunciar = () => {}, resp 
         comb.lig !== "an" && !resp.pos ? `<small>Primeiro escolha onde fica a ligação ${I.ligacao}.</small>` :
         !antesOk ? `<small>Primeiro prenda o radical ${k}.</small>` : Array.from({ length: comb.n - 2 }, (_, j) => j + 2).map(p => `<button type="button" class="btn peq" data-ramo="${k}" data-p="${p}" aria-pressed="${resp.ramos[k] === p}" ${!livres.includes(p) && resp.ramos[k] !== p || bloqueado || fixo ? "disabled" : ""}>C${p}</button>`).join("")}</div></fieldset>`;
     }).join("");
-    let grupoHTML = "";
+    let grupoHTML = "", classeHTML = "";
+    if (comb.fn === "amina") classeHTML = `<fieldset class="ramo grupo-f"><legend>Classe da amina</legend><div class="opcoes">${[1, 2, 3].map(k => `<button type="button" class="btn peq" data-classe="${k}" aria-pressed="${resp.nsub.length === k - 1}" ${bloqueado ? "disabled" : ""}>${Q.CLASSES[k].nome} (${esc(Q.CLASSES[k].grupo)})</button>`).join("")}</div></fieldset>${resp.nsub.map((t, k) => `<fieldset class="ramo"><legend>${resp.nsub.length > 1 ? `${k + 1}º radical` : "Radical"} preso ao nitrogênio</legend><div class="opcoes">${[1, 2, 3, 4].map(v => `<button type="button" class="btn peq" data-nsub="${k}" data-t="${v}" aria-pressed="${t === v}" ${bloqueado ? "disabled" : ""}>${Q.RAMO_NOME[v]}</button>`).join("")}</div></fieldset>`).join("")}`;
+    const gTx = comb.fn === "amina" ? Q.CLASSES[1 + resp.nsub.length].grupo : F ? F.grupo : "";
     if (F && PG.length > 1) {
       const antes = (comb.lig === "an" || resp.pos) && resp.ramos.every(Boolean);
-      grupoHTML = `<fieldset class="ramo grupo-f"><legend>Grupo ${esc(F.grupo)}: em que carbono ele entra?</legend><div class="opcoes">${!antes ? `<small>Primeiro escolha a ligação${comb.tams.length ? " e os radicais" : ""}.</small>` :
+      grupoHTML = `<fieldset class="ramo grupo-f"><legend>Grupo ${esc(gTx)}: em que carbono ele entra?</legend><div class="opcoes">${!antes ? `<small>Primeiro escolha a ligação${comb.tams.length ? " e os radicais" : ""}.</small>` :
         PG.map(p => `<button type="button" class="btn peq" data-fpos="${p}" aria-pressed="${resp.fpos === p}" ${!posGrupoOk(p) && resp.fpos !== p || bloqueado ? "disabled" : ""}>${`C${p}`}</button>`).join("")}</div></fieldset>`;
     }
     let previa = "";
@@ -252,7 +256,8 @@ export function construcao(el, comb, { etapa = 1, cb, anunciar = () => {}, resp 
       <div class="cadeia" role="group" aria-label="Cadeia de ${comb.n} carbonos">${cadeia}</div>
       ${etapa === 1 && !comb.fn ? passo("Complete as valências: escolha quantos hidrogênios cada carbono tem. <small>(Cada carbono faz 4 ligações.)</small>") : ""}
       ${comb.tams.length ? passo("Prenda os radicais. <small>Os carbonos apagados não têm valência livre ou levariam a um nome que não é único.</small>") + ramosHTML : ""}
-      ${grupoHTML ? passo(`Prenda o grupo ${esc(F.grupo)}.`) + grupoHTML : ""}
+      ${classeHTML ? passo("Escolha a classe da amina. <small>Conte os carbonos presos ao nitrogênio: um, dois ou três.</small>") + classeHTML : ""}
+      ${grupoHTML ? passo(`Prenda o grupo ${esc(gTx)}.`) + grupoHTML : ""}
       ${previa}
       ${etapa >= 2 || comb.fn ? `<label class="campo curto">${n++}. Quantos carbonos tem a cadeia principal?${F && F.ponta ? " <small>(o carbono do grupo conta?)</small>" : ""} <input type="number" inputmode="numeric" min="1" max="20" data-campo="nPrincipal" value="${esc(resp.nPrincipal)}" ${bloqueado ? "disabled" : ""}></label>` : ""}
       <div class="linha formula-in"><span class="passo">${n++}. Fórmula molecular:</span>${campoN("C", "c", 40)}${campoN("H", "hh", 90)}${comb.fn ? campoN("N", "nn", 4) + campoN("O", "oo", 4) : ""}</div>
@@ -267,11 +272,13 @@ export function construcao(el, comb, { etapa = 1, cb, anunciar = () => {}, resp 
       if (cadDe(comb, resp)) cb.dizer(FALAS.principal);
     }));
     el.querySelectorAll("[data-fpos]").forEach(b => b.addEventListener("click", () => { resp.fpos = +b.dataset.fpos; mudou(); desenhar(); el.querySelector(`[data-fpos="${resp.fpos}"]`)?.focus(); anunciar(`${F.nome} no carbono ${resp.fpos}.`); cb.dizer(FALAS.principal); }));
+    el.querySelectorAll("[data-classe]").forEach(b => b.addEventListener("click", () => { const k = +b.dataset.classe - 1; resp.nsub = Array.from({ length: k }, (_, i) => resp.nsub[i] || null); mudou(); desenhar(); el.querySelector(`[data-classe="${k + 1}"]`)?.focus(); anunciar(`Amina ${Q.CLASSES[k + 1].nome}.${k ? " Escolha os radicais do nitrogênio." : ""}`); cb.dizer(FALAS.classe); }));
+    el.querySelectorAll("[data-nsub]").forEach(b => b.addEventListener("click", () => { const k = +b.dataset.nsub; resp.nsub[k] = +b.dataset.t; mudou(); desenhar(); el.querySelector(`[data-nsub="${k}"][data-t="${b.dataset.t}"]`)?.focus(); anunciar(`${Q.RAMO_NOME[resp.nsub[k]]} no nitrogênio.`); }));
     el.querySelectorAll("select[data-h]").forEach(s => s.addEventListener("change", () => { resp.h[+s.dataset.h] = s.value; mudou(); }));
     el.querySelectorAll("[data-campo]").forEach(i => i.addEventListener("input", () => { resp[i.dataset.campo] = i.value; mudou(); }));
   }
   desenhar();
-  if (!bloqueado) cb.dizer(F && F.ponta ? FALAS.ponta(comb.fn) : comb.lig !== "an" ? FALAS.posicao : F ? FALAS.grupoPos : etapa === 1 ? FALAS.valencia : FALAS.ramoPos);
+  if (!bloqueado) cb.dizer(F && F.ponta ? FALAS.ponta(comb.fn) : comb.fn === "amina" ? FALAS.classe : comb.lig !== "an" ? FALAS.posicao : F ? FALAS.grupoPos : etapa === 1 ? FALAS.valencia : FALAS.ramoPos);
   return { resp, desenhar };
 }
 
@@ -283,7 +290,7 @@ const PESOS = {
 };
 export function avaliar(comb, resp, etapa) {
   const cad = cadDe(comb, resp);
-  if (!cad) return { pronta: false, falta: comb.lig !== "an" && !resp.pos ? "Escolha onde fica a ligação dupla ou tripla." : resp.ramos.some(p => !p) ? "Prenda todos os radicais." : "Escolha onde fica o grupo funcional." };
+  if (!cad) return { pronta: false, falta: comb.lig !== "an" && !resp.pos ? "Escolha onde fica a ligação dupla ou tripla." : resp.ramos.some(p => !p) ? "Prenda todos os radicais." : comb.fn && !resp.fpos ? "Escolha onde fica o grupo funcional." : "Escolha os radicais presos ao nitrogênio." };
   const certo = Q.nomeCerto(cad);
   if (!certo.ok) return { pronta: false, falta: certo.motivo };
   const P = { ...PESOS[etapa] }, crit = [], fm = Q.formulaDe(certo.m);
@@ -302,7 +309,7 @@ export function avaliar(comb, resp, etapa) {
   }
   if (P.principal) {
     const okP = Number(resp.nPrincipal) === certo.nPrincipal, F = comb.fn && F4[comb.fn];
-    const expl = F && F.ponta ? ` Na ${F.nome.toLowerCase()}, o carbono do ${F.grupo} é o C1 e entra na conta.` : " Ela é a sequência mais longa de carbonos, que pode passar pelos radicais.";
+    const expl = F && F.ponta ? ` Na ${F.nome.toLowerCase()}, o carbono do ${F.grupo} é o C1 e entra na conta.` : (cad.nsub || []).length ? " Ela é a mais longa entre as cadeias presas ao nitrogênio e não passa por ele: os outros grupos viram radicais com N-." : " Ela é a sequência mais longa de carbonos, que pode passar pelos radicais.";
     add("principal", "Carbonos da cadeia principal", okP, okP ? `Isso: ${certo.nPrincipal} carbono${certo.nPrincipal > 1 ? "s" : ""}.` : `São ${certo.nPrincipal} carbono${certo.nPrincipal > 1 ? "s" : ""} (${certo.nPrincipal > 1 ? "numerados" : "numerado"} no desenho).${expl}`);
   }
   if (P.ramos) {
@@ -315,7 +322,7 @@ export function avaliar(comb, resp, etapa) {
   if (P.numeracao) add("numeracao", "Numeração", conf.certo || conf.numeracao, conf.certo ? "Numeração certa." : comb.fn === "nitro" ? "O nitro é um prefixo: numere pela ponta que dá os menores números à ligação múltipla e, depois, ao nitro e aos radicais." : comb.fn ? `Numere pela ponta que dá o menor número ao grupo ${F4[comb.fn].grupo}${F4[comb.fn].ponta ? " (ele é sempre o C1)" : ""}; depois, à ligação múltipla e aos radicais.` : "Numere pela ponta que dá os menores números à ligação múltipla ou aos radicais.");
   add("nome", "Nomenclatura IUPAC", conf.certo, conf.certo ? (conf.dica || "Nome certo.") : conf.dica);
   const okF = Number(resp.c) === fm.c && Number(resp.hh) === fm.h && (!comb.fn || Number(resp.nn || 0) === fm.n && Number(resp.oo || 0) === fm.o);
-  add("formula", "Fórmula molecular", okF, okF ? `${fm.texto}.` : `A fórmula é ${fm.texto}. Conte os carbonos de todos os radicais${comb.fn ? " e do grupo, os nitrogênios e os oxigênios" : ""} e os hidrogênios de cada átomo.`);
+  add("formula", "Fórmula molecular", okF, okF ? `${fm.texto}.` : `A fórmula é ${fm.texto}. Conte os carbonos de todos os radicais${(cad.nsub || []).length ? ", inclusive os do nitrogênio," : ""}${comb.fn ? " e do grupo, os nitrogênios e os oxigênios" : ""} e os hidrogênios de cada átomo.`);
   const okJ = String(resp.just || "").trim().length >= 20;
   add("just", "Justificativa", okJ, okJ ? "Registrada para o professor ler." : "Sem justificativa (opcional).");
   const pontos = crit.reduce((s, c) => s + c.pts, 0), total = crit.reduce((s, c) => s + c.max, 0);

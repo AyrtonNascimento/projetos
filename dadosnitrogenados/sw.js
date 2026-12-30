@@ -7,12 +7,12 @@
    Módulo novo em js/ entra em MODULOS (confira com: node ../ferramentas/conferir-offline.mjs dadosnitrogenados). */
 const V = new URL(self.location.href).searchParams.get("v") || "0";
 const CACHE = "nitrogenodados-" + V, EXTERNO = "nitrogenodados-externo";
-const MODULOS = ["app","aprender","blocos","unidade","biblioteca","cap2d","cartoes","comparar","dados","dados/dado","dados/desenho","dados/faces","dados/quimica","dados/rodada","conteudo/cientistas","conteudo/indice","conteudo/util","festa","inicio","mapa","marcador","mascote","molecula","offline","palco3d","ra","retrato","rv","sobre","visor","xp"];
+const MODULOS = ["app","aprender","blocos","unidade","biblioteca","cap2d","cartoes","comparar","dados","dados/dado","dados/desenho","dados/faces","dados/quimica","dados/rodada","conteudo/cientistas","conteudo/indice","conteudo/investigacoes","conteudo/mundo","ensaios-n","investigar","mundo","conteudo/util","festa","inicio","mapa","marcador","mascote","molecula","offline","palco3d","ra","retrato","rv","sobre","visor","xp"];
 const ARQUIVOS = [
-  "./", "index.html", "manifest.webmanifest?v=ic2", "css/nitrogenodados.css?v=1", ...MODULOS.map(m => `js/${m}.js`), "js/app.js?v=1", "geptec-kit.js?v=1",
+  "./", "index.html", "manifest.webmanifest?v=ic2", "css/nitrogenodados.css?v=2", ...MODULOS.map(m => `js/${m}.js`), "js/app.js?v=2", "geptec-kit.js?v=1",
   "dados/moleculas.json", "../dadosoxigenados/js/dados/mesa3d.js",
   // motor químico do OrganiLab (compartilhado)
-  ...["estrutura","nomenclatura","desenho2d","propriedades","quim3d","atividades","mecanismo","grafico","ensaios","vivo","conteudo/util","conteudo/fundamentos","conteudo/nitrogenadas","conteudo/mistas"].map(m => `../organica/js/${m}.js`),
+  ...["estrutura","nomenclatura","desenho2d","propriedades","quim3d","atividades","mecanismo","grafico","ensaios","vivo","conteudo/util","conteudo/mundo","conteudo/fundamentos","conteudo/nitrogenadas","conteudo/mistas"].map(m => `../organica/js/${m}.js`),
   // estruturas das unidades da Jornada (Etapa 3)
   "../organica/dados/estruturas.json", "../organica/dados/moleculas.json", "../organica/lib/openchemlib.js", "../organica/lib/openchemlib-dados.json",
   ...["dobereiner.jpg", "franklin.jpg", "hodgkin.jpg", "hofmann.jpg", "pasteur.jpg", "pauling.jpg", "staudinger.jpg", "wohler.jpg"].map(f => `img/cientistas/${f}`),

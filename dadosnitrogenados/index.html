@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/nitrogenodados.css?v=1">
+<link rel="stylesheet" href="css/nitrogenodados.css?v=2">
 <script type="importmap">
 { "imports": { "three": "../geometriamolecular/vendor/three/three.module.min.js",
   "../organica/js/festa.js": "./js/festa.js", "../organica/js/molecula.js": "./js/molecula.js", "../organica/js/visor.js": "./js/visor.js" } }
@@ -33,6 +33,8 @@
     <a href="#/inicio" data-r="inicio">Início</a>
     <a href="#/aprender" data-r="aprender unidade">Aprender</a>
     <a href="#/dados" data-r="dados">Dados</a>
+    <a href="#/investigar" data-r="investigar">Investigar</a>
+    <a href="#/mundo" data-r="mundo">Mundo Real</a>
     <a href="#/moleculas" data-r="moleculas molecula">Moléculas</a>
     <a href="#/comparar" data-r="comparar">Comparar</a>
     <a href="#/ra" data-r="ra" aria-label="RA: Realidade Aumentada" title="Realidade Aumentada">RA</a>
@@ -68,13 +70,14 @@ GEPTEC.init({
     intro: "Uma plataforma para <b>ver, comparar e reconhecer</b> as funções nitrogenadas, com o jogo dos <b>seis dados</b> e os conteúdos das <b>Roletas das Funções Nitrogenadas</b> (Capítulo 13). Use na ordem que quiser.",
     lembrar: "dados_nitrogenadas_regras_ok",
     blocos: [
-      { t: "Dados", html: "<ul><li>Os seis dados rolam numa mesa em 3D, e a partida abre em tela cheia. Os botões acima do jogo desligam a tela cheia, o som e a animação. Comece pelo dado 01: ele diz se o próximo é o 02 (1 a 4 carbonos) ou o 03 (5 a 8). O dado 04 dá a ligação; o 05, os radicais; o 06, a função nitrogenada.</li><li>Monte a molécula, conte os carbonos, escreva a fórmula e o nome: o jogo confere tudo pela IUPAC 2013 e explica cada ponto.</li><li>Veja a molécula que você montou em 3D, RA e RV. Há 8 desafios e as planificações para imprimir.</li></ul>" },
+      { t: "Dados", html: "<ul><li>Os seis dados rolam numa mesa em 3D, e a partida abre em tela cheia. Os botões acima do jogo desligam a tela cheia, o som e a animação. Comece pelo dado 01: ele diz se o próximo é o 02 (1 a 4 carbonos) ou o 03 (5 a 8). O dado 04 dá a ligação; o 05, os radicais; o 06, a função nitrogenada.</li><li>Se cair amina, você escolhe a classe (primária, secundária ou terciária) e os radicais presos ao nitrogênio.</li><li>Monte a molécula, conte os carbonos, escreva a fórmula e o nome: o jogo confere tudo pela IUPAC 2013 e explica cada ponto.</li><li>Veja a molécula que você montou em 3D, RA e RV. Há 8 desafios e as planificações para imprimir.</li></ul>" },
       { t: "Moléculas", html: "<ul><li>São 54 moléculas: aminas, amidas, nitrilas, nitrocompostos e moléculas com mais de uma função, como remédios.</li><li>Na ficha de cada uma, gire o modelo 3D e toque em um átomo ou em uma ligação para ler a explicação.</li><li>A ficha mostra quantos carbonos tem a cadeia principal. Nas nitrilas e nas amidas, o carbono do grupo também conta.</li><li>Toda ficha traz um alerta de segurança.</li></ul>" },
       { t: "Comparar", html: "<ul><li>Coloque de duas a quatro moléculas lado a lado, com a mesma escala.</li><li>Experimente as quatro funções com três carbonos e veja quem ferve mais alto.</li></ul>" },
       { t: "Realidade Aumentada e Virtual", html: "<ul><li>Cada molécula tem um cartão com marcador. Aponte a câmera e o modelo aparece sobre o papel.</li><li>Sem câmera ou sem óculos, o 3D na tela mostra o mesmo conteúdo.</li></ul>" },
       { t: "O Nitrogeninho", html: "<ul><li>É o mediador da plataforma: um nitrogênio de jaleco e óculos de proteção. Ele comenta cada área e aponta quando a contagem de carbonos sai errada, sem tirar pontos.</li></ul>" },
       { t: "Aprender", html: "<ul><li>A Jornada tem seis mundos, na ordem do Capítulo 13. Cada unidade tem oito passos: Despertar, Explorar, Visualizar, Investigar, Experimentar, Aplicar, Avaliar e Refletir.</li><li>Cada passo rende XP. Errar não tira pontos, e refazer mantém o seu melhor resultado.</li><li>Escolha a trilha: Ensino Médio e Técnico Integrado, ou Revisão para vestibulares.</li></ul>" },
-      { t: "O que ainda vem", html: "<ul><li>Investigar, Mundo Real, turmas e aula ao vivo chegam nas próximas etapas.</li></ul>" },
+      { t: "Investigar e Mundo Real", html: "<ul><li>Em cada uma das cinco investigações, você registra a hipótese, faz o teste, julga as evidências e escreve a conclusão. A hipótese não muda depois das evidências.</li><li>O Mundo Real traz onze temas, com moléculas, estudo de caso e uma investigação para fazer fora da tela.</li><li>Cada investigação concluída vale 60 XP, e cada tema, 40.</li></ul>" },
+      { t: "O que ainda vem", html: "<ul><li>Turmas e aula ao vivo chegam nas próximas etapas.</li></ul>" },
       { t: "Acessibilidade", html: "<ul><li>Botão ♿: tamanho da letra, contraste, leitura em voz alta, Libras e menos movimento.</li><li>Todo modelo 3D tem fórmula 2D e descrição em texto, e aceita o teclado.</li></ul>" }
     ],
     botao: "Começar"
@@ -92,6 +95,6 @@ GEPTEC.init({
   stats: () => window.QO_STATS ? window.QO_STATS() : []
 });
 </script>
-<script type="module" src="js/app.js?v=1"></script>
+<script type="module" src="js/app.js?v=2"></script>
 </body>
 </html>
