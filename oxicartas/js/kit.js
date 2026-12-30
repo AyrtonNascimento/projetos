@@ -15,6 +15,7 @@ GEPTEC.init({
       { t: "3. Não tem carta?", html: "<p>Compre uma. Se ela servir, você pode jogar na hora ou passar.</p>" },
       { t: "4. Oxigena!", html: "<p>Quando for ficar com uma carta só, toque em <b>Oxigena!</b>. Quem esquece e é flagrado compra duas.</p>" },
       { t: "Cartas especiais", html: "<p><b>+2</b> e <b>+4</b>: o próximo compra e perde a vez. <b>⇌</b> inverte o sentido. <b>⊘</b> bloqueia. <b>★</b> escolhe a cor. O <b>Feiticeiro Químico</b> tira a vez do próximo e traz um desafio. O <b>0</b> permite trocar as mãos, e o <b>7</b> pede silêncio por uma volta. No <b>6</b> e no <b>9</b>, todos batem na mesa, e o último compra uma.</p>" },
+      { t: "Sala ao vivo", html: "<p>Quem conduz passa um código de seis letras e números. Todos respondem à mesma pergunta ou jogam em várias mesas, cada pessoa no próprio aparelho. Se a internet cair, entre de novo: a sua mão está guardada.</p>" },
       { t: "Pontos", html: "<p>Os XP valorizam as ligações químicas e as explicações. Errar, pedir ajuda ou demorar não tira nada.</p>" },
       { t: "Aprender, 3D, RA e RV", html: "<p>A <b>Jornada do Oxigênio</b> tem seis mundos com unidades em oito passos. Toda estrutura das cartas tem o botão <b>Ver em 3D, RA e RV</b>. Os <b>cartões de RA</b> são para imprimir e ler com a câmera.</p>" },
       { t: "Acessibilidade", html: "<p>Cada cor tem um símbolo: vermelho triângulo, verde círculo, amarelo losango, azul quadrado. O botão ♿ muda letra, contraste e movimento, lê em voz alta e abre Libras. Tudo funciona pelo teclado.</p>" }

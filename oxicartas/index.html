@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Nunito:wght@800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/oxicartas.css?v=3">
+<link rel="stylesheet" href="css/oxicartas.css?v=4">
 <script type="importmap">
 { "imports": { "three": "../geometriamolecular/vendor/three/three.module.min.js" } }
 </script>
@@ -33,14 +33,16 @@
     <a href="#/jogar" data-r="jogar">Jogar</a>
     <a href="lab.html#/aprender" data-r="aprender unidade">Aprender</a>
     <a href="#/desafios" data-r="desafios">Desafios</a>
+    <a href="#/sala" data-r="sala" title="Sala ao vivo">Ao vivo</a>
+    <a href="#/turmas" data-r="turmas">Turmas</a>
     <a href="#/cartas" data-r="cartas auditoria">Baralho</a>
     <a href="lab.html#/moleculas" data-r="moleculas molecula">Moléculas</a>
     <a href="lab.html#/comparar" data-r="comparar">Comparar</a>
     <a href="lab.html#/ra" data-r="ra" aria-label="RA: Realidade Aumentada" title="Realidade Aumentada">RA</a>
     <a href="lab.html#/rv" data-r="rv" aria-label="RV: Realidade Virtual" title="Realidade Virtual">RV</a>
     <a href="lab.html#/cartoes" data-r="cartoes" title="Cartões com marcador de RA e QR Code">Cartões</a>
-    <a href="#/desempenho" data-r="desempenho">Desempenho</a>
-    <a href="#/sobre" data-r="sobre">Sobre</a>
+    <a class="so-menu" href="#/desempenho" data-r="desempenho">Desempenho</a>
+    <a class="so-menu" href="#/sobre" data-r="sobre">Sobre</a>
   </nav>
   <details class="aparencia" id="aparencia"><summary>Aparência</summary><div>
     <label class="campo">Cores<select name="tema"><option value="auto">Como no aparelho</option><option value="claro">Claro</option><option value="escuro">Escuro</option><option value="contraste">Alto contraste</option></select></label>
@@ -54,7 +56,7 @@
 <p class="off-aviso" id="offAviso" role="status" hidden></p>
 <main id="conteudo" tabindex="-1"><p class="vazio">Carregando as cartas…</p></main>
 
-<footer class="rodape"><p><b>OxiCartas</b> · GEPTEC, IFAL Campus Batalha. <a href="#/sobre">Fontes, autoria e privacidade</a></p></footer>
+<footer class="rodape"><p><b>OxiCartas</b> · GEPTEC, IFAL Campus Batalha. <a href="#/desempenho">Meu desempenho</a>. <a href="#/sobre">Sobre: fontes, autoria e privacidade</a></p></footer>
 <noscript><p class="vazio">Esta plataforma precisa de JavaScript ativado.</p></noscript>
 
 <script src="../acessibilidade.js?v=2"></script>
@@ -63,7 +65,7 @@
 <script src="../auth.js?v=28"></script>
 <script src="../3d/botao.js?v=1" data-p="oxicartas" defer></script>
 <script src="geptec-kit.js?v=1"></script>
-<script src="js/kit.js?v=1"></script>
-<script type="module" src="js/app.js?v=3"></script>
+<script src="js/kit.js?v=2"></script>
+<script type="module" src="js/app.js?v=4"></script>
 </body>
 </html>

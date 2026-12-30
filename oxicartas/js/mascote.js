@@ -5,6 +5,8 @@ const FALAS = {
   jogar: "Oi, eu sou o Oxi! Cor igual vale, mas ligação de função vale mais XP.",
   aprender: "Achou o oxigênio? Então olhe para os vizinhos dele.",
   desafios: "O Feiticeiro é meu amigo. Leia com calma e olhe para o oxigênio!",
+  sala: "Peça o código a quem conduz. Aqui a turma toda joga junta!",
+  turmas: "Tem o código da turma? É só digitar aqui.",
   cartas: "Toque em uma carta para abrir a ficha. Tente dizer a função antes!",
   auditoria: "Aqui mostramos o que mudou em relação ao papel, carta por carta.",
   desempenho: "Veja o quanto você já caminhou!",

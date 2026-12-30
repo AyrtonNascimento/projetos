@@ -5,7 +5,7 @@ import { MOL } from "./moleculas.js";
 import { P, ligar, salvar } from "./progresso.js"; import { ligarAparencia, estatisticas } from "./aparencia.js"; import "./ver3d.js";
 import * as OFF from "./offline.js"; import { vestir, despir } from "./mascote.js";
 const NOME = "OxiCartas";
-const ROTAS = { inicio: ["inicio", "Início"], jogar: ["jogar", "Jogar"], aprender: ["aprender", "Unidades curtas"], desafios: ["desafios", "Desafios"], cartas: ["cartastela", "O baralho"], auditoria: ["auditoria", "Auditoria das cartas"], desempenho: ["desempenho", "Meu desempenho"], sobre: ["sobre", "Sobre o projeto"] };
+const ROTAS = { inicio: ["inicio", "Início"], jogar: ["jogar", "Jogar"], aprender: ["aprender", "Unidades curtas"], desafios: ["desafios", "Desafios"], sala: ["sala", "Sala ao vivo"], turmas: ["turmas", "Turmas"], cartas: ["cartastela", "O baralho"], auditoria: ["auditoria", "Auditoria das cartas"], desempenho: ["desempenho", "Meu desempenho"], sobre: ["sobre", "Sobre o projeto"] };
 /* áreas que ficam em lab.html */
 const LAB = ["unidade", "moleculas", "molecula", "comparar", "ra", "rv", "cartoes"]; let atual = null, pedido = 0, aqui = "", abriu = false;
 const foto = () => ({ x: xp(P), n: nivel(xp(P)).n, m: new Set(missoes(P).filter(m => m.ok).map(m => m.id)), d: new Set(medalhas(P).filter(m => m.ok).map(m => m.t)) }); let antes = foto();
