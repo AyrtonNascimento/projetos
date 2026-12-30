@@ -88,3 +88,11 @@ export const formulaHTML = (partes, carga = 0, alvo = -1) => partes.map(([e, n],
 /* fórmula para o leitor de tela */
 export const formulaFala = (partes, carga = 0) => partes.map(([e, n]) => e + (n > 1 ? " " + n : "")).join(" ") + (carga ? `, carga ${Math.abs(carga)} ${carga > 0 ? "positiva" : "negativa"}` : "");
 export const textoHTML = f => String(f).replace(/\d+/g, d => `<sub>${d}</sub>`);
+/* a conta encenada: [{ tipo, t: frase, el: elemento que ganha o NOX neste passo }], a partir do resultado de resolver() */
+export function roteiro(r){
+  if (r.partes.length === 1) return [{ tipo: "unico", t: r.passos[0], el: r.partes[0][0] }];
+  const n = r.regras.length, e = r.incognita, alvo = sinal(r.carga), tot = r.partes.filter(p => p[0] !== e).map(([k, q]) => Math.round(q * r.nox.get(k))), soma = tot.reduce((a, b) => a + b, 0);
+  return [...r.regras.map(([el, t]) => ({ tipo: "regra", t, el })), { tipo: "soma", t: r.passos[n] }, { tipo: "conta", t: r.passos[n + 1] },
+    { tipo: "falta", t: tot.length > 1 ? `Os valores conhecidos: ${tot.map(sinal).join(" e ")}. Juntos, dão ${sinal(soma)}. Para chegar a ${alvo}, falta ${sinal(r.carga - soma)}.` : `O valor conhecido é ${sinal(soma)}. Para chegar a ${alvo}, falta ${sinal(r.carga - soma)}.` },
+    { tipo: "resultado", t: r.passos[n + 2], el: e }, { tipo: "confere", t: `Conferindo: ${r.partes.map(([k, q]) => `(${sinal(Math.round(q * r.nox.get(k)))})`).join(" + ")} = ${alvo}. A conta fechou.` }];
+}

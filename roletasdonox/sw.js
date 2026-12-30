@@ -4,9 +4,9 @@
    Módulo novo em js/ entra em MODULOS (confira com: node ../ferramentas/conferir-offline.mjs roletasdonox). */
 const V = new URL(self.location.href).searchParams.get("v") || "0";
 const CACHE = "roletasdonox-" + V, EXTERNO = "roletasdonox-externo";
-const MODULOS = ["app","aprender","bancada3d","calcular","cap","cartas","cena3d","conteudo","cotidiano","diario","enem","festa","imersao","inicio","jogar","laboratorio","mascote","mundo3d","nox/bancada","nox/banco","nox/cartas","nox/diario","nox/enem","nox/extras","nox/formas","nox/mundo","nox/oficina","nox/partida","nox/quimica","nox/roletas","nox/sala","objetos3d","offline","professor","rede","sala","simulado","sobre","tabela","turmas","voz"];
+const MODULOS = ["app","aprender","bancada3d","calcular","cap","cartas","cena3d","conteudo","cotidiano","diario","enem","festa","imersao","inicio","jogar","laboratorio","manual","mascote","mundo3d","nox/bancada","nox/banco","nox/cartas","nox/diario","nox/enem","nox/extras","nox/formas","nox/mundo","nox/oficina","nox/partida","nox/quimica","nox/roletas","nox/sala","objetos3d","offline","professor","rede","sala","simulado","sobre","tabela","turmas","voz"];
 const ARQUIVOS = [
-  "./", "index.html", "manifest.webmanifest?v=1", "css/roletasdonox.css?v=7", ...MODULOS.map(m => `js/${m}.js`), "js/app.js?v=7", "geptec-kit.js?v=1",
+  "./", "index.html", "manifest.webmanifest?v=1", "css/roletasdonox.css?v=8", ...MODULOS.map(m => `js/${m}.js`), "js/app.js?v=8", "geptec-kit.js?v=1",
   ...["2017-104","2018-125","2019-98","2019-114","2019-123","2022-122","2024-120","2024b-128","2024b-129"].map(f => `enem/${f}.webp`), // figuras das provas do ENEM
   "geptec-circulo.png", "geptec-horizontal.png", "ifal-horizontal.png", "ifal-vertical.png", "icone-192.png", "icone-512.png",
   "../geometriamolecular/vendor/three/three.module.min.js", "../geometriamolecular/js/util.js", "../geometriamolecular/vendor/qrcode/qrcode.js", "../geometriamolecular/vendor/three/addons/exporters/USDZExporter.js", "../geometriamolecular/vendor/three/addons/libs/fflate.module.js",

@@ -88,3 +88,5 @@ console.log(COISAS.length, "situações do dia a dia e", LAB.length, "desafios d
 console.log(EXTRAS.length, "perguntas novas:", ...[...NIVEIS, ...TEMATICAS].map(R => `${R.id} ${[1, 2, 3].map(v => monte(`${R.id}:${v}`).length).join("+")}`));
 console.log("Tudo certo: 84 cartas (51 perguntas diferentes), 7 respostas e 8 fórmulas corrigidas,", Object.keys(V).length + I.length, "fórmulas de referência, 5 roletas e as regras.");
 for (const c of CARTAS.filter(c => c.corrigida && c.cor !== "vermelho")) console.log(c.id, correcao(c).replace(/<[^>]+>/g, ""), "→", sinal(c.certa));
+/* a conta encenada: cada elemento ganha o NOX uma vez, e a conferência dá a carga */
+{ const Q = await import("../js/nox/quimica.js"); for (const [f, q] of [["H2SO4", 0], ["KMnO4", 0], ["Fe2O3", 0], ["CuSO4", 0], ["H2O2", 0], ["NaH", 0], ["NH4", 1], ["Cr2O7", -2], ["Fe3O4", 0], ["O2", 0], ["Na", 1], ["Fe2(SO4)3", 0], ["KO2", 0]]) { const r = Q.resolver(f, q), L = Q.roteiro(r); assert.deepEqual(L.filter(p => p.el).map(p => p.el).sort(), r.partes.map(p => p[0]).sort(), f); assert.equal(r.partes.reduce((s, [e, n]) => s + Math.round(n * r.nox.get(e)), 0), q, f); } }

@@ -1,0 +1,53 @@
+/* Roletas do NOX · manual de quem dá a aula (#/manual e #/manual/validacao). Texto para ler na tela ou imprimir. Os nomes dos botões são os da plataforma. */
+import { $, $$ } from "../../geometriamolecular/js/util.js";
+
+const PARTES = [
+  ["comecar", "Antes da primeira aula", `<ol><li><b>Jogue uma partida.</b> Em <a href="#/jogar">Jogar</a>, escolha a Roleta 1 e o modo individual. Em poucos minutos você conhece a roda, as cartas e as dicas.</li>
+    <li><b>Peça o perfil de professor.</b> Entre com a sua conta e, em <a href="#/turmas">Turmas</a>, toque em “Pedir o perfil de professor”. O administrador do GEPTEC aprova. Você só precisa dele para criar turmas e abrir salas ao vivo; todo o resto já funciona sem ele.</li>
+    <li><b>Teste no lugar da aula.</b> Abra a página no projetor e em um celular, na internet da escola.</li></ol>`],
+  ["escolher", "Que recurso usar", `<div class="tab-x" tabindex="0" role="region" aria-label="Que recurso usar em cada situação"><table class="tab"><thead><tr><th scope="col">Na sua escola há</th><th scope="col">Use</th><th scope="col">Como</th></tr></thead><tbody>
+    <tr><th scope="row">Só o projetor</th><td><a href="#/jogar">Jogar</a>, em grupos</td><td>De 2 a 10 grupos, um de cada vez, na mesma tela.</td></tr>
+    <tr><th scope="row">Um celular por pessoa, com internet</th><td><a href="#/sala">Sala ao vivo</a></td><td>A turma entra pelo código ou pelo QR Code e responde ao mesmo tempo.</td></tr>
+    <tr><th scope="row">Celulares, mas internet fraca</th><td><a href="#/jogar">Jogar</a>, individual ou em dupla</td><td>Peça que abram a página antes, com internet. Depois da primeira visita, o jogo, o Aprender e o simulado funcionam sem conexão. A sala ao vivo não.</td></tr>
+    <tr><th scope="row">Nenhum aparelho para os estudantes</th><td><a href="#/professor/prova">Prova impressa</a></td><td>Monte a prova e imprima com o gabarito separado.</td></tr></tbody></table></div>`],
+  ["aula", "Uma aula de 50 minutos", `<p>É uma sugestão da plataforma. Ajuste os tempos à sua turma.</p><ol><li><b>Abertura (8 min).</b> Projete uma situação de <a href="#/cotidiano">Onde está o NOX?</a> e pergunte quem perde elétrons. Ouça as respostas antes de mostrar a sua.</li>
+    <li><b>Conta no quadro (10 min).</b> Em <a href="#/calcular">Calcular</a>, escolha um exemplo. A conta é feita passo a passo: use “Pausar” e pergunte à turma qual é o próximo passo.</li>
+    <li><b>Jogo (22 min).</b> Use a sala ao vivo ou os grupos. Peça que alguém explique a conta antes de responder.</li>
+    <li><b>Fechamento (10 min).</b> Retome as perguntas mais erradas. Cada estudante anota no <a href="#/diario">diário de bordo</a> um erro e como corrigiu.</li></ol>`],
+  ["sala", "A sala ao vivo, passo a passo", `<ol><li>Em <a href="#/sala">Sala ao vivo</a>, escolha a roleta ou uma prova guardada e o modo: individual, em dupla ou em grupos. Toque em “Abrir a sala”.</li>
+    <li>Projete o código e o QR Code. Use “Tela cheia”. Espere os nomes entrarem.</li>
+    <li>Toque em “Girar a roleta” ou, se for prova, em “Começar a prova”. A pergunta aparece em todos os aparelhos.</li>
+    <li>Toque em “Mostrar as respostas e conversar”: a turma vê quantas pessoas marcaram cada letra, sem saber a certa, discute e pode trocar.</li>
+    <li>Toque em “Revelar o gabarito” e leia a resolução com a turma.</li>
+    <li>No fim, toque em “Encerrar a sala”. Você vê o resultado e pode usar “Baixar a planilha”. “Apagar a sala” apaga também as respostas.</li></ol>
+    <p class="estado aviso">Antes de projetar, deixe fechada a parte “Participantes e nomes”. Assim ninguém é exposto.</p>`],
+  ["regras", "Pontos e tentativas", `<ul><li>Cada acerto vale 10, 20 ou 30 elétrons, conforme a pergunta. Cada erro tira 5, e o baú nunca fica negativo.</li><li>No individual há três tentativas por pergunta. Em dupla ou em grupos, uma.</li><li>Não há cronômetro nem prêmio por rapidez: dá tempo de fazer a conta.</li><li>As dicas não tiram elétrons.</li></ul><p>Você pode mudar os pontos e as tentativas em “Mudar as regras”, antes da partida.</p>`],
+  ["incluir", "Para todos participarem", `<ul><li><b>Botão ♿:</b> aumenta a letra, o contraste e o espaço, e reduz o movimento.</li><li><b>Leitor de tela e teclado:</b> todas as telas funcionam sem mouse, e as fórmulas têm descrição em texto.</li><li><b>Quem se incomoda com movimento:</b> com movimento reduzido, a roda não gira e a conta avança só pelo botão.</li><li><b>Som:</b> começa desligado.</li><li><b>Realidade virtual:</b> é opcional. A mesma situação aparece na página. Use por pouco tempo e com a pessoa sentada.</li></ul>`],
+  ["problemas", "Se algo não funcionar", `<div class="tab-x" tabindex="0" role="region" aria-label="Problemas e soluções"><table class="tab"><thead><tr><th scope="col">O que acontece</th><th scope="col">O que fazer</th></tr></thead><tbody>
+    <tr><th scope="row">A sala não é encontrada</th><td>Confira o código, que tem seis letras e números. Uma sala encerrada não aceita entradas.</td></tr>
+    <tr><th scope="row">A internet caiu durante a sala</th><td>Espere: a tela tenta de novo sozinha, e as respostas enviadas ficam guardadas.</td></tr>
+    <tr><th scope="row">A roda aparece sem 3D</th><td>O aparelho não tem o recurso. O jogo é o mesmo.</td></tr>
+    <tr><th scope="row">A calculadora recusa uma fórmula</th><td>As regras simples não bastam para ela. A mensagem diz o motivo.</td></tr>
+    <tr><th scope="row">Não há som</th><td>Toque no alto-falante no topo da página e confira o volume do aparelho.</td></tr></tbody></table></div>`],
+  ["validacao", "Validar o jogo com a turma", `<p>Validar é verificar, com método e com dados reais, se o jogo é claro, se envolve a turma e se ajuda a aprender. <b>Ainda não há resultado de validação desta versão com estudantes.</b> Os formulários, os cálculos e os gráficos ficam no <a href="validacao.html">GEPTEC Valida</a>, que já traz os instrumentos prontos.</p>
+    <p class="estado aviso"><b>Primeiro, a ética.</b> As coletas com juízes, professores e estudantes só abrem depois que o administrador registra o parecer favorável do Comitê de Ética em Pesquisa (CEP). Estudantes menores de idade precisam também da autorização de quem responde por eles.</p>
+    <h3>As etapas</h3><div class="tab-x" tabindex="0" role="region" aria-label="Etapas da validação"><table class="tab"><thead><tr><th scope="col">Etapa</th><th scope="col">Quem responde</th><th scope="col">Instrumento</th><th scope="col">Critério do protocolo</th></tr></thead><tbody>
+    <tr><th scope="row">1. Interna</th><td>5 a 10 membros do GEPTEC</td><td>Pré-teste interno</td><td>Nenhum erro conceitual</td></tr>
+    <tr><th scope="row">2. Especialistas</th><td>6 a 10 juízes</td><td>Avaliação dos juízes e checklist de acessibilidade</td><td>IVC de cada item a partir de 0,78</td></tr>
+    <tr><th scope="row">3. Professores</th><td>10 a 20 professores</td><td>Avaliação dos professores</td><td>80% de concordância por item</td></tr>
+    <tr><th scope="row">4a. Piloto</th><td>10 a 15 estudantes</td><td>Validação semântica e SUS</td><td>80% de compreensão; SUS a partir de 68</td></tr>
+    <tr><th scope="row">4b. Aplicação</th><td>Uma ou mais turmas</td><td>E-GameFlow, questionário dos estudantes, pré-teste e pós-teste</td><td>80% de concordância e ganho no pós-teste</td></tr></tbody></table></div>
+    <h3>O jogo nas cinco etapas do CEALE</h3><ol><li><b>Antevisão:</b> aplique o pré-teste e o perfil lúdico.</li><li><b>Preparação:</b> trabalhe as lacunas com <a href="#/aprender">Aprender</a> e <a href="#/calcular">Calcular</a>.</li><li><b>Intervenção Lúdica Tecnológica:</b> leia as regras com a turma e joguem. Quem pesquisa preenche o protocolo de observação.</li><li><b>Referendo:</b> aplique o pós-teste, com as mesmas questões do pré-teste, e o E-GameFlow.</li><li><b>Reconstrução Conceitual:</b> conversem sobre os erros e sobre o próprio jogo. O <a href="#/diario">diário de bordo</a> ajuda.</li></ol>
+    <h3>No GEPTEC Valida</h3><ol><li>Abra “Instrumentos e coletas” e escolha um instrumento sugerido. Comece como rascunho.</li><li>Confira os itens na prévia. Depois de aberta, a coleta não deixa mudar o texto.</li><li>Abra a coleta e mostre o link ou o QR Code à turma.</li><li>Encerre. Os cálculos aparecem em “Resultados”, só com respostas reais.</li></ol><p>Os dados do jogo (acertos, partidas) não vão para o Valida, e as respostas do Valida não aparecem no jogo.</p>`],
+  ["dados", "Dados e privacidade", `<ul><li>Pelo link de uma roleta ou de uma prova, nenhuma resposta chega até você.</li><li>Na sala ao vivo, só quem conduz vê os nomes e as respostas.</li><li>Na turma, você vê o nome e contagens do progresso de quem entrou.</li><li>O diário de bordo é da pessoa: nem você nem a turma leem.</li><li>Não peça nome completo, documento nem foto no jogo.</li></ul>`]
+];
+export function montar(el, ctx, [parte]){
+  el.innerHTML = `<div class="cab"><h1>Manual de quem dá a aula</h1><p>Como preparar, conduzir e validar uma aula com o Roletas do NOX.</p></div><p class="linha mn-t"><button type="button" class="btn pri" id="mnP">Imprimir ou salvar em PDF</button><a class="btn" href="#/professor">Aba Professor</a></p>
+    <div class="mn"><nav class="painel mn-i" aria-label="Partes do manual"><ol>${PARTES.map(([id, t]) => `<li><a href="#/manual/${id}">${t}</a></li>`).join("")}</ol></nav><div class="mn-c">${PARTES.map(([id, t, h], i) => `<section class="painel" id="mn-${id}"><h2 tabindex="-1">${i + 1}. ${t}</h2>${h}</section>`).join("")}</div></div>`;
+  const vai = id => { const s = $("#mn-" + id, el); if (s) { s.scrollIntoView({ block: "start" }); $("h2", s).focus({ preventScroll: true }); } };
+  $$(".mn-i a", el).forEach(a => a.onclick = e => { e.preventDefault(); const id = a.hash.split("/").pop(); history.replaceState(null, "", a.hash); vai(id); });
+  $("#mnP").onclick = () => { const f = document.createElement("div"), v = $("#folha"); if (v) v.remove(); f.id = "folha"; f.className = "fo-m"; f.innerHTML = `<h1>Roletas do NOX: manual de quem dá a aula</h1><p>institutoidv.org/geptec/roletasdonox</p>${$(".mn-c", el).innerHTML.replace(/ (id|tabindex)="[^"]*"/g, "")}<p class="fo-p">Roletas do NOX · GEPTEC, IFAL Campus Batalha</p>`;
+    document.body.append(f); document.body.classList.add("imprime"); addEventListener("afterprint", () => { document.body.classList.remove("imprime"); f.remove(); }, { once: true }); window.print(); };
+  if (PARTES.some(p => p[0] === parte)) [60, 500].forEach(ms => setTimeout(() => el.isConnected && vai(parte), ms));
+  return { desmontar(){ document.body.classList.remove("imprime"); const f = $("#folha"); if (f) f.remove(); } };
+}

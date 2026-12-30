@@ -1,4 +1,4 @@
-/* Roletas do NOX · rotas e progresso. Etapas 1 a 7: Início, Aprender, Jogar, Simulado, ENEM, Diário de bordo, Sala ao vivo, Turmas, Laboratório, Onde está o NOX?, Cartas, Calcular, Tabela, Professor e Sobre. */
+/* Roletas do NOX · rotas e progresso. Etapas 1 a 8: Início, Aprender, Jogar, Simulado, ENEM, Diário de bordo, Sala ao vivo, Turmas, Laboratório, Onde está o NOX?, Cartas, Calcular, Tabela, Professor e Sobre. */
 import { $, $$, esc } from "../../geometriamolecular/js/util.js";
 import { conferir, zerar, conquistas, DISTINTAS, botaoSom, trilha } from "./festa.js";
 import { TODAS_ROLETAS } from "./nox/roletas.js";
@@ -13,7 +13,7 @@ import { vestir } from "./mascote.js";
 import * as OFF from "./offline.js";
 
 export const ID = "roletas_nox", NOME = "Roletas do NOX";
-const TITULOS = { inicio: "Início", aprender: "Aprender", jogar: "Jogar", laboratorio: "Laboratório de Eletroquímica", cotidiano: "Onde está o NOX?", cartas: "Cartas", calcular: "Calcular NOX", tabela: "Tabela do NOX", simulado: "Simulado", enem: "Questões do ENEM", diario: "Diário de bordo", sala: "Sala ao vivo", turmas: "Turmas", professor: "Professor", sobre: "Sobre e fontes" };
+const TITULOS = { inicio: "Início", aprender: "Aprender", jogar: "Jogar", laboratorio: "Laboratório de Eletroquímica", cotidiano: "Onde está o NOX?", cartas: "Cartas", calcular: "Calcular NOX", tabela: "Tabela do NOX", simulado: "Simulado", enem: "Questões do ENEM", diario: "Diário de bordo", manual: "Manual", sala: "Sala ao vivo", turmas: "Turmas", professor: "Professor", sobre: "Sobre e fontes" };
 let aqui = "", atual = null, despir = () => {}, pedido = 0, jaAbriu = false;
 
 /* progresso do estudante, salvo na conta: perguntas diferentes já acertadas, partidas, roletas terminadas e o maior baú */
