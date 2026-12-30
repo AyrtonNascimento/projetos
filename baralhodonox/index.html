@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Nunito:wght@800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/baralhodonox.css?v=1">
+<link rel="stylesheet" href="css/baralhodonox.css?v=2">
 <script type="importmap">
 { "imports": { "three": "../geometriamolecular/vendor/three/three.module.min.js" } }
 </script>
@@ -31,6 +31,7 @@
   <nav class="abas" id="abas" aria-label="Áreas">
     <a href="#/inicio" data-r="inicio">Início</a>
     <a href="#/jogar" data-r="jogar">Jogar</a>
+    <a href="#/aprender" data-r="aprender">Aprender</a>
     <a href="#/cartas" data-r="cartas">Cartas</a>
     <a href="#/auditoria" data-r="auditoria">Auditoria</a>
     <a href="#/desempenho" data-r="desempenho">Desempenho</a>
@@ -73,6 +74,7 @@ GEPTEC.init({
       { t: "2. Escolha duas", html: "<p>Toque em uma carta e depois na outra. Também dá para arrastar uma sobre a outra.</p>" },
       { t: "3. Calcule e explique", html: "<p>Descubra o NOX da fórmula, com até quatro dicas, e diga a regra que explica o par. Valores iguais, par formado.</p>" },
       { t: "4. Com cartas na mão", html: "<p>Junte uma carta da mão com uma da mesa. Se nenhuma servir, deixe uma na mesa. Depois você compra outra. Vence quem formar mais pares.</p>" },
+      { t: "Para entender", html: "<p>Em <b>Aprender</b> há cinco unidades curtas com figuras e questões, e as regras do NOX com as cartas do baralho.</p>" },
       { t: "Pontos", html: "<p>O XP mede o que você aprendeu e não depende de vencer. Errar, pedir dica ou demorar não tira nada.</p>" },
       { t: "Para quem dá a aula", html: "<p>Projete <b>Formar pares</b> e peça a cada grupo um par por vez, com justificativa. Em Cartas, há a folha para imprimir frente e verso.</p>" },
       { t: "Acessibilidade", html: "<p>O botão ♿ muda letra, contraste e movimento, lê em voz alta e abre Libras. Aparência e som, no topo, tem o modo escuro, o alto contraste e o modo com menos estímulos. Tudo funciona pelo teclado.</p>" }
@@ -92,6 +94,6 @@ GEPTEC.init({
   stats: () => window.BN_STATS ? window.BN_STATS() : []
 });
 </script>
-<script type="module" src="js/app.js?v=1"></script>
+<script type="module" src="js/app.js?v=2"></script>
 </body>
 </html>

@@ -4,7 +4,7 @@
    Módulo novo entra em MODULOS (confira com: node ../ferramentas/conferir-offline.mjs dominodonox). */
 const V = new URL(self.location.href).searchParams.get("v") || "0";
 const CACHE = "dominodonox-" + V, EXTERNO = "dominodonox-externo";
-const MODULOS = ["app","aprender","arte","auditoria","calculadora","captura-dx","contas","desempenho","domino3d","inicio","jogar","motor","offline","pecas","pecastela","pergunta","revisao","sobre","treinar","util","xp"];
+const MODULOS = ["app","aprender","arte","auditoria","calculadora","captura-dx","contas","desempenho","domino3d","inicio","jogar","motor","offline","pecas","pecastela","pergunta","regras","revisao","sobre","treinar","util","xp"];
 const ARQUIVOS = [
   "./", "index.html", "manifest.webmanifest?v=dx2", "css/dominodonox.css?v=1", ...MODULOS.map(m => `js/${m}.js`), "js/app.js?v=1", "geptec-kit.js?v=1",
   "geptec-circulo.png", "geptec-horizontal.png", "ifal-horizontal.png", "ifal-vertical.png", "icone-192.png?v=dx2", "icone-512.png?v=dx2",

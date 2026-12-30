@@ -1,5 +1,5 @@
 /* DOMINOX Digital · desempenho, missões e medalhas */
-import { xp, nivel, missoes, medalhas, PONTOS, ATIVIDADES } from "./xp.js"; import { ESPECIES, html } from "./pecas.js"; import { REGRAS, EXCECOES } from "./aprender.js";
+import { xp, nivel, missoes, medalhas, PONTOS, ATIVIDADES } from "./xp.js"; import { ESPECIES, html } from "./pecas.js"; import { REGRAS, EXCECOES } from "./regras.js";
 export function montar(el, ctx){
   const P = ctx.P, t = xp(P), n = nivel(t), grupos = [...REGRAS, ...EXCECOES].map(([k, nome]) => { const X = Object.keys(P.top).filter(e => ESPECIES[e]?.regra === k), c = X.reduce((a, e) => a + P.top[e][0], 0), u = X.reduce((a, e) => a + P.top[e][1], 0); return [k, nome, c, u]; }), L = (X, u) => `<ul class="miss">${X.map(m => `<li class="${m.ok ? "ok" : ""}"><b>${m.t}</b><span>${m.d}</span><progress value="${m.v}" max="${m.a}" aria-label="${m.t}"></progress><small>${m.ok ? "✓ Concluída" : `${m.v} de ${m.a}`}</small></li>`).join("")}</ul>`;
   const rever = Object.keys(P.top).filter(k => ESPECIES[k] && P.top[k][0] / P.top[k][1] < 0.7);

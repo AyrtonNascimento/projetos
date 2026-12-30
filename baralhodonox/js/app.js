@@ -1,11 +1,11 @@
-/* Baralho do NOX Digital · rotas e progresso. Fase 1: as 56 cartas, a auditoria e a mesa com formação de pares. */
+/* Baralho do NOX Digital · rotas e progresso. Fase 1: as 56 cartas, a parte conceitual, a auditoria e a mesa com formação de pares. */
 import { $, $$, esc, aviso, confete, tocar, pref, mudar, guardado, guardar, telaCheia } from "./util.js";
 import { NOVO, PONTOS, xp, nivel, missoes, medalhas } from "./xp.js";
 import { ESPECIES } from "./cartas.js";
 import * as OFF from "./offline.js";
 import { ler, aprovada } from "./revisao.js";
 export const ID = "baralho_nox", NOME = "Baralho do NOX Digital";
-const ROTAS = { inicio: ["inicio", "Início"], jogar: ["jogar", "Jogar"], cartas: ["cartastela", "As 56 cartas"], auditoria: ["auditoria", "Auditoria das cartas"], desempenho: ["desempenho", "Meu desempenho"], sobre: ["sobre", "Sobre o projeto"] };
+const ROTAS = { inicio: ["inicio", "Início"], jogar: ["jogar", "Jogar"], aprender: ["aprender", "Aprender"], cartas: ["cartastela", "As 56 cartas"], auditoria: ["auditoria", "Auditoria das cartas"], desempenho: ["desempenho", "Meu desempenho"], sobre: ["sobre", "Sobre o projeto"] };
 const obj = x => x && typeof x === "object" && !Array.isArray(x) ? x : {}, lista = x => Array.isArray(x) ? x : [], num = x => Math.max(0, Math.floor(+x) || 0);
 const P = NOVO(); let atual = null, pedido = 0, aqui = "", abriu = false;
 const foto = () => ({ x: xp(P), n: nivel(xp(P)).n, m: new Set(missoes(P).filter(m => m.ok).map(m => m.id)), d: new Set(medalhas(P).filter(m => m.ok).map(m => m.t)) }); let antes = foto();
@@ -29,5 +29,5 @@ pp.addEventListener("change", e => { const t = e.target; mudar(t.name, t.type ==
 document.addEventListener("click", e => { if (pp.open && !pp.contains(e.target)) pp.open = false; }); pp.addEventListener("keydown", e => { if (e.key === "Escape") { pp.open = false; $("summary", pp).focus(); } });
 window.BN_STATS = () => { const t = xp(P), v = Object.values(P.top); return [["Nível", nivel(t).nome], ["XP", String(t)], ["Partidas terminadas", String(P.jogos.fim)], ["Pares formados", String(P.pts.par || 0)], ["NOX certos", `${v.reduce((a, x) => a + x[0], 0)} de ${v.reduce((a, x) => a + x[1], 0)}`], ["Espécies acertadas", `${P.esp.length} de 28`], ["Missões concluídas", String(missoes(P).filter(m => m.ok).length)]]; };
 OFF.iniciar($("#offAviso")); chip(); ler().then(d => { ctx.revisao = aprovada(d); }).catch(() => { /* sem servidor: vale a revisão aprovada pelo autor */ });
-window.GEPTEC_AUTH?.progresso(ID, { obter: () => P, aplicar: d => { d = obj(d); const g = obj(d.jogos); Object.assign(P, { pts: obj(d.pts), esp: lista(d.esp).filter(k => ESPECIES[k]), top: obj(d.top), val: lista(d.val), ff: num(d.ff), inteiro: num(d.inteiro), jogos: { fim: num(g.fim), venceu: num(g.venceu), pc: num(g.pc), grupos: num(g.grupos) } }); antes = foto(); chip(); if (["inicio", "desempenho"].includes(aqui)) rota(); } });
+window.GEPTEC_AUTH?.progresso(ID, { obter: () => P, aplicar: d => { d = obj(d); const g = obj(d.jogos); Object.assign(P, { pts: obj(d.pts), unid: obj(d.unid), esp: lista(d.esp).filter(k => ESPECIES[k]), top: obj(d.top), val: lista(d.val), ff: num(d.ff), inteiro: num(d.inteiro), jogos: { fim: num(g.fim), venceu: num(g.venceu), pc: num(g.pc), grupos: num(g.grupos) } }); antes = foto(); chip(); if (["inicio", "desempenho"].includes(aqui) || location.hash === "#/aprender") rota(); } });
 addEventListener("hashchange", rota); rota();
