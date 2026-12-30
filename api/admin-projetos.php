@@ -26,6 +26,7 @@ const PROJETOS = [
   'roletas_pauling' => ['Roletas Pauling Digital', ['Roletas Pauling Digital'], ['roletas_pauling']],
   'dominox' => ['DOMINOX Digital', ['DOMINOX Digital'], ['dominox']],
   'baralho_nox' => ['Baralho do NOX Digital', ['Baralho do NOX Digital'], ['baralho_nox']],
+  'oxicartas' => ['OxiCartas', ['OxiCartas'], ['oxicartas']],
   'probabilidade' => ['Roleta da Probabilidade', ['Roleta da Probabilidade'], ['roleta']],
   'auraorganica'  => ['Aura Orgânica', ['Aura Orgânica'], []],
   'farm'          => ['Farm Atômico', ['Farm Atômico'], []],

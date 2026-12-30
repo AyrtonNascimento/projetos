@@ -8,7 +8,7 @@
  */
 if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === '_valida.php') { http_response_code(404); exit; }
 
-const VALIDA_VERSAO = 16;
+const VALIDA_VERSAO = 17;
 const V_ETAPAS = ['0', '1', '2', '3', '4a', '4b', '5'];
 const V_ETAPAS_EXTERNAS = ['2', '3', '4a', '4b'];          // só abrem com parecer do CEP
 const V_PUBLICOS = ['membro' => 'M', 'juiz' => 'J', 'professor' => 'P', 'estudante' => 'E', 'pesquisador' => 'R'];
@@ -43,6 +43,7 @@ const V_PRODUTOS = [
     ['roletas_pauling', 'Roletas Pauling Digital', 'roletaspauling', 'B', 'Jogo digital', '1,4', 'Níveis, subníveis e distribuição eletrônica com seis roletas, diagrama de Pauling interativo e desafios.', '🎡'],
     ['dominox', 'DOMINOX Digital', 'dominodonox', 'B', 'Jogo digital', '1,4', 'Dominó do número de oxidação com 28 peças, cálculo guiado, treino e desafio da linha completa.', '🁢'],
     ['baralho_nox', 'Baralho do NOX Digital', 'baralhodonox', 'B', 'Jogo digital', '1,4', 'Baralho do número de oxidação com 56 cartas: formar pares, calcular e justificar.', '🃏'],
+    ['oxicartas', 'OxiCartas', 'oxicartas', 'B', 'Jogo digital', '1,4', 'Jogo de cartas das funções orgânicas oxigenadas: associar função e estrutura e justificar.', '🧙'],
     ['farm', 'Farm Atômico', 'FarmAtomico', 'B', 'Plataforma educacional', '1,4', 'O Caminho da Aura.', '⚛️'],
     ['nucleo', 'NÚCLEO LAB', 'NucleoLab', 'B', 'Simulador', '1,3,4', 'Laboratório Virtual de Física e Química Nuclear.', '☢️'],
     ['probabilidade', 'Roleta da Probabilidade', 'roleta', 'B', 'Jogo digital', '1,4', 'Probabilidade e genética com roleta.', '🎰'],
@@ -238,6 +239,20 @@ const V_FICHAS = [
         'acessibilidade' => 'Teclado e leitor de tela. Cada cor vem com a letra do subnível. Arrastar tem alternativa por botão. Modos escuro, alto contraste e menos estímulos. Sons desligados no início. Sem cronômetro. Botão de acessibilidade do portal.',
         'link' => 'https://institutoidv.org/geptec/roletaspauling/',
         'expectativas' => ['reconhecer quais subníveis existem em cada nível', 'fazer a distribuição eletrônica pelo diagrama de Pauling', 'relacionar a configuração eletrônica à tabela periódica'],
+    ],
+    'oxicartas' => [
+        'descricao' => 'Versão digital de um jogo de cartas sobre as funções orgânicas oxigenadas, com 207 cartas: números, especiais, funções e estruturas. A carta entra na mesa pela cor, pelo número, pelo símbolo ou pela função. No modo Aprendizagem, o estudante diz o que prova a ligação. Joga-se contra o computador ou em grupos. Traz oito unidades conceituais, um treino de achar o grupo funcional e a auditoria das cartas.',
+        'area' => 'Química',
+        'conteudos' => 'Grupo funcional; álcoois, fenóis, aldeídos, cetonas, ácidos carboxílicos, éteres e ésteres; estruturas com átomos e em bastão.',
+        'objetivos' => "Reconhecer o grupo funcional de sete funções oxigenadas.\nAssociar o nome da função a estruturas diferentes.\nDiferenciar funções parecidas.\nJustificar a associação.",
+        'publico' => 'Ensino médio, técnico integrado e EJA; licenciatura em Química',
+        'nivel' => 'Ensino médio, técnico integrado e superior',
+        'tempo' => 'De 10 a 50 min',
+        'jogadores' => 'Individual, contra até 3 computadores, ou de 2 a 9 grupos no mesmo aparelho',
+        'recursos' => 'Celular, tablet ou computador; funciona sem internet depois da primeira visita.',
+        'acessibilidade' => 'Cada cor tem um símbolo. Teclado e nomes para leitor de tela. Arrastar tem alternativa por toque. Modos escuro, alto contraste e menos estímulos. Sons desligados no início. Sem tempo limite. Botão de acessibilidade do portal.',
+        'link' => 'https://institutoidv.org/geptec/oxicartas/',
+        'expectativas' => ['reconhecer o grupo funcional em estruturas', 'associar função e estrutura', 'justificar por que duas cartas combinam'],
     ],
     'baralho_nox' => [
         'descricao' => 'Versão digital do Baralho do NOX, com 56 cartas: 28 números e 28 fórmulas. Duas cartas formam par quando têm o mesmo NOX. O estudante joga com as cartas abertas, contra o computador ou em grupos. No modo Aprendizagem, calcula o NOX e escolhe a regra que explica o par. Traz a ficha de cada carta, a folha para imprimir e a auditoria do baralho.',
