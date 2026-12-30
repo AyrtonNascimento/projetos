@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NitrogenoDados 3D · GEPTEC</title>
+<meta name="description" content="Funções nitrogenadas (aminas, amidas, nitrilas e nitrocompostos) em 3D, realidade aumentada e virtual, com fichas, cuidados de segurança e cartões para imprimir. Com os dados em 3D para jogar.">
+<meta name="theme-color" content="#1e1145">
+<link rel="icon" href="geptec-circulo.png">
+<link rel="manifest" href="manifest.webmanifest?v=ic2">
+<link rel="apple-touch-icon" href="icone-192.png?v=ic2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/nitrogenodados.css?v=1">
+<script type="importmap">
+{ "imports": { "three": "../geometriamolecular/vendor/three/three.module.min.js",
+  "../organica/js/festa.js": "./js/festa.js", "../organica/js/molecula.js": "./js/molecula.js", "../organica/js/visor.js": "./js/visor.js" } }
+</script>
+</head>
+<body class="jogo">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<div class="topo-inst"><div id="gkBar"></div></div>
+
+<header class="topo">
+  <a class="marca" href="#/inicio" aria-label="NitrogenoDados 3D: início">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="4" width="32" height="32" rx="8" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="12.5" cy="12.5" r="2.6" fill="currentColor" opacity=".6"/><circle cx="27.5" cy="27.5" r="2.6" fill="currentColor" opacity=".6"/><circle cx="20" cy="20" r="8" fill="#2f5bd8" stroke="#fff" stroke-width="2"/><text x="20" y="23.8" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff" font-family="Archivo,sans-serif">N</text></svg>
+    <span>NitrogenoDados <b>3D</b></span>
+  </a>
+  <a class="xp-chip" id="xpChip" href="#/moleculas" hidden></a>
+  <button type="button" class="menu-bt" id="menuBt" aria-expanded="false" aria-controls="abas">Menu</button>
+  <nav class="abas" id="abas" aria-label="Ambientes">
+    <a href="#/inicio" data-r="inicio">Início</a>
+    <a href="#/aprender" data-r="aprender unidade">Aprender</a>
+    <a href="#/dados" data-r="dados">Dados</a>
+    <a href="#/moleculas" data-r="moleculas molecula">Moléculas</a>
+    <a href="#/comparar" data-r="comparar">Comparar</a>
+    <a href="#/ra" data-r="ra" aria-label="RA: Realidade Aumentada" title="Realidade Aumentada">RA</a>
+    <a href="#/rv" data-r="rv" aria-label="RV: Realidade Virtual" title="Realidade Virtual">RV</a>
+    <a href="#/cartoes" data-r="cartoes">Cartões</a>
+    <a href="#/sobre" data-r="sobre">Sobre</a>
+  </nav>
+</header>
+
+<p class="off-aviso" id="offAviso" role="status" hidden></p>
+<main id="conteudo" tabindex="-1"><p class="carregando">Carregando as moléculas nitrogenadas…</p></main>
+
+<footer class="rodape">
+  <p><b>NitrogenoDados 3D</b> · Grupo funcional, estrutura e nomenclatura nitrogenada nos dados · GEPTEC – IFAL Campus Batalha. <a href="#/sobre">Fontes, correções do capítulo e privacidade</a></p>
+</footer>
+<noscript><p class="carregando">Esta plataforma precisa de JavaScript ativado.</p></noscript>
+
+<script src="../acessibilidade.js?v=2"></script>
+<script src="../contador.js?v=2" defer></script>
+<script src="../compartilhar.js?v=1" defer></script>
+<script src="../auth.js?v=24"></script>
+<script src="../3d/botao.js?v=1" data-p="dados_nitrogenadas" defer></script>
+<script src="geptec-kit.js?v=1"></script>
+<script>
+GEPTEC.init({
+  jogo: "NitrogenoDados 3D",
+  subtitulo: "Grupo funcional, estrutura e nomenclatura nitrogenada nos dados",
+  linhas: [[1, "Tecnologias Educacionais e Jogos"], [4, "Recursos Didáticos e Inovação Pedagógica"]],
+  cor: "#1e1145", corTexto: "#fff", corTitulo: "#6d28d9", corSuave: "#efe9fd",
+  fonte: "Archivo,'Segoe UI',system-ui,sans-serif", fonteTitulo: "Archivo,'Segoe UI',system-ui,sans-serif",
+  regras: {
+    titulo: "Como usar o NitrogenoDados 3D",
+    intro: "Uma plataforma para <b>ver, comparar e reconhecer</b> as funções nitrogenadas, com o jogo dos <b>seis dados</b> e os conteúdos das <b>Roletas das Funções Nitrogenadas</b> (Capítulo 13). Use na ordem que quiser.",
+    lembrar: "dados_nitrogenadas_regras_ok",
+    blocos: [
+      { t: "Dados", html: "<ul><li>Os seis dados rolam numa mesa em 3D, e a partida abre em tela cheia. Os botões acima do jogo desligam a tela cheia, o som e a animação. Comece pelo dado 01: ele diz se o próximo é o 02 (1 a 4 carbonos) ou o 03 (5 a 8). O dado 04 dá a ligação; o 05, os radicais; o 06, a função nitrogenada.</li><li>Monte a molécula, conte os carbonos, escreva a fórmula e o nome: o jogo confere tudo pela IUPAC 2013 e explica cada ponto.</li><li>Veja a molécula que você montou em 3D, RA e RV. Há 8 desafios e as planificações para imprimir.</li></ul>" },
+      { t: "Moléculas", html: "<ul><li>São 54 moléculas: aminas, amidas, nitrilas, nitrocompostos e moléculas com mais de uma função, como remédios.</li><li>Na ficha de cada uma, gire o modelo 3D e toque em um átomo ou em uma ligação para ler a explicação.</li><li>A ficha mostra quantos carbonos tem a cadeia principal. Nas nitrilas e nas amidas, o carbono do grupo também conta.</li><li>Toda ficha traz um alerta de segurança.</li></ul>" },
+      { t: "Comparar", html: "<ul><li>Coloque de duas a quatro moléculas lado a lado, com a mesma escala.</li><li>Experimente as quatro funções com três carbonos e veja quem ferve mais alto.</li></ul>" },
+      { t: "Realidade Aumentada e Virtual", html: "<ul><li>Cada molécula tem um cartão com marcador. Aponte a câmera e o modelo aparece sobre o papel.</li><li>Sem câmera ou sem óculos, o 3D na tela mostra o mesmo conteúdo.</li></ul>" },
+      { t: "O Nitrogeninho", html: "<ul><li>É o mediador da plataforma: um nitrogênio de jaleco e óculos de proteção. Ele comenta cada área e aponta quando a contagem de carbonos sai errada, sem tirar pontos.</li></ul>" },
+      { t: "Aprender", html: "<ul><li>A Jornada tem seis mundos, na ordem do Capítulo 13. Cada unidade tem oito passos: Despertar, Explorar, Visualizar, Investigar, Experimentar, Aplicar, Avaliar e Refletir.</li><li>Cada passo rende XP. Errar não tira pontos, e refazer mantém o seu melhor resultado.</li><li>Escolha a trilha: Ensino Médio e Técnico Integrado, ou Revisão para vestibulares.</li></ul>" },
+      { t: "O que ainda vem", html: "<ul><li>Investigar, Mundo Real, turmas e aula ao vivo chegam nas próximas etapas.</li></ul>" },
+      { t: "Acessibilidade", html: "<ul><li>Botão ♿: tamanho da letra, contraste, leitura em voz alta, Libras e menos movimento.</li><li>Todo modelo 3D tem fórmula 2D e descrição em texto, e aceita o teclado.</li></ul>" }
+    ],
+    botao: "Começar"
+  },
+  itens: [
+    "Eu consigo associar de 1C a 8C aos prefixos met, et, prop, but, pent, hex, hept e oct.",
+    "Eu consigo identificar quando uma combinação dos dados é impossível.",
+    "Eu consigo escolher a cadeia principal mais longa.",
+    "Eu consigo diferenciar amina, amida, nitrila e nitrocomposto.",
+    "Eu consigo contar os carbonos dos grupos funcionais, como o do –C≡N e o do –CONH₂.",
+    "Eu consigo classificar as aminas em primárias, secundárias e terciárias.",
+    "Eu consigo justificar as funções presentes em moléculas do cotidiano."
+  ],
+  perguntaAprendi: "O que você aprendeu sobre as funções nitrogenadas?",
+  stats: () => window.QO_STATS ? window.QO_STATS() : []
+});
+</script>
+<script type="module" src="js/app.js?v=1"></script>
+</body>
+</html>

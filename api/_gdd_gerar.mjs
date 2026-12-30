@@ -154,7 +154,7 @@ function doc(g) {
   sec("Objetivos de aprendizagem e conteúdos", `<h3>${ou("Ao final, o estudante deve conseguir", "O que a pessoa consegue fazer")}</h3>${lista(g.objetivos)}<h3>Conteúdos</h3><p>${g.conteudos}</p>` +
     (g.bncc ? `<h3>Alinhamento com a BNCC</h3>` + tabela(["Unidade", "Habilidades da BNCC (Ciências da Natureza – EM)"], g.bncc) : "") + graf(4));
 
-  sec(ou("Ciclo de jogo (fluxograma)", "Ciclo de uso (fluxograma)"), `<p>${g.ciclo.texto}</p>` + fig(svgFluxo(g.ciclo.passos, ou("Ciclo de jogo – ", "Ciclo de uso – ") + g.nome, g.ciclo.volta), g.ciclo.legenda) + (g.ciclo.extra || "") + graf(5));
+  sec(ou("Ciclo de jogo (fluxograma)", "Ciclo de uso (fluxograma)"), `<p>${g.ciclo.texto}</p>` + fig(svgFluxo(g.ciclo.passos, ou("Ciclo de jogo – ", "Ciclo de uso – ") + g.nome, g.ciclo.volta), g.ciclo.legenda || ou("Ciclo de jogo – ", "Ciclo de uso – ") + g.nome + ".") + (g.ciclo.extra || "") + graf(5));
 
   sec("Telas e navegação", `<p>${g.telas.texto}</p>` + fig(svgMapa(g.telas.raiz, g.telas.filhos, "Mapa de telas – " + g.nome), "Mapa de telas e caminhos de navegação do " + g.nome + ".") +
     (g.wire ? fig(g.wire.html, g.wire.legenda) : "") + (g.telas.extra || ""));

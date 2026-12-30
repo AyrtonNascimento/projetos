@@ -21,6 +21,7 @@
     dominoinorganico: { p: "domino", nome: "Dominó Inorgânico", sub: "Funções inorgânicas: ácidos, bases, sais e óxidos", emoji: "🧩", cor: "#0a2a4f", cor2: "#15803d" },
     roletasnitrogenadas: { p: "nitrogenadas_roletas", nome: "RoletasLab 3D", sub: "Funções nitrogenadas com quatro roletas", emoji: "🧪", cor: "#0b1b44", cor2: "#7aa2ff" },
     dadosoxigenados: { p: "dados_oxigenadas", nome: "OxigenoDados 3D", sub: "Funções oxigenadas com os sete dados", emoji: "🎲", cor: "#062a27", cor2: "#5eead4" },
+    dadosnitrogenados: { p: "dados_nitrogenadas", nome: "NitrogenoDados 3D", sub: "Funções nitrogenadas com os seis dados", emoji: "🎲", cor: "#1e1145", cor2: "#c4b5fd" },
     placasoxigenadas: { p: "placas_oxigenadas", nome: "PlacasLab 3D", sub: "Funções oxigenadas com placas hexagonais", emoji: "🔶", cor: "#2b1030", cor2: "#f0a8dc" },
     roletasdonox: { p: "roletas_nox", nome: "Roletas do NOX", sub: "Número de oxidação com roletas", emoji: "⚡", cor: "#0a1a44", cor2: "#5cc8ff" },
     roletasdoshidrocarbonetos: { p: "hidrocarbonetos", nome: "Roletas dos Hidrocarbonetos", sub: "Nomenclatura de hidrocarbonetos com três roletas", emoji: "🌀", cor: "#0b2447", cor2: "#f5b301" },

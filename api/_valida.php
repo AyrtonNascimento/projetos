@@ -8,7 +8,7 @@
  */
 if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === '_valida.php') { http_response_code(404); exit; }
 
-const VALIDA_VERSAO = 11;
+const VALIDA_VERSAO = 12;
 const V_ETAPAS = ['0', '1', '2', '3', '4a', '4b', '5'];
 const V_ETAPAS_EXTERNAS = ['2', '3', '4a', '4b'];          // só abrem com parecer do CEP
 const V_PUBLICOS = ['membro' => 'M', 'juiz' => 'J', 'professor' => 'P', 'estudante' => 'E', 'pesquisador' => 'R'];
@@ -37,6 +37,7 @@ const V_PRODUTOS = [
     ['hidrocarbonetos', 'Roletas dos Hidrocarbonetos', 'roletasdoshidrocarbonetos', 'B', 'Jogo digital', '1,4', 'Nomenclatura e estrutura de hidrocarbonetos com as três roletas do Capítulo 10 e o mediador Carbonito.', '🌀'],
     ['nitrogenadas_roletas', 'RoletasLab 3D', 'roletasnitrogenadas', 'B', 'Jogo digital', '1,4', 'Funções nitrogenadas em 3D, RA e RV a partir das quatro roletas do Capítulo 13, com o mediador Nitrogeninho.', '🧪'],
     ['dados_oxigenadas', 'OxigenoDados 3D', 'dadosoxigenados', 'B', 'Jogo digital', '1,4', 'Funções oxigenadas em 3D, RA e RV a partir dos sete dados do Capítulo 11, com o mediador Ox.', '🎲'],
+    ['dados_nitrogenadas', 'NitrogenoDados 3D', 'dadosnitrogenados', 'B', 'Jogo digital', '1,4', 'Funções nitrogenadas em 3D, RA e RV a partir dos seis dados do jogo original, com o Nitrogeninho como mediador.', '🎲'],
     ['placas_oxigenadas', 'PlacasLab 3D', 'placasoxigenadas', 'B', 'Jogo digital', '1,4', 'Funções oxigenadas em 3D, RA e RV a partir do Jogo de Placas, com a mediadora Hexa.', '🔶'],
     ['roletas_nox', 'Roletas do NOX', 'roletasdonox', 'B', 'Jogo digital', '1,4', 'Número de oxidação com quatro roletas em 3D, cartas com resolução e o mago Reducery.', '⚡'],
     ['farm', 'Farm Atômico', 'FarmAtomico', 'B', 'Plataforma educacional', '1,4', 'O Caminho da Aura.', '⚛️'],
@@ -178,6 +179,20 @@ const V_FICHAS = [
         'acessibilidade' => 'Todo modelo 3D tem fórmula 2D e descrição em texto. Teclado e leitor de tela. Movimento reduzido. Tema escuro. Botão de acessibilidade do portal.',
         'link' => 'https://institutoidv.org/geptec/dadosoxigenados/',
         'expectativas' => ['reconhecer os oito grupos funcionais oxigenados', 'diferenciar aldeído de cetona e ácido de éster', 'relacionar a função a usos do cotidiano'],
+    ],
+    'dados_nitrogenadas' => [
+        'descricao' => 'Plataforma digital NitrogenoDados 3D, feita a partir das planificações dos seis dados das funções nitrogenadas e dos conteúdos do jogo Roletas das Funções Nitrogenadas (Capítulo 13 de Elaboração de Jogos Didáticos no Ensino de Química). O estudante joga os dados, monta a molécula em três etapas e recebe a correção da estrutura, da fórmula e do nome. Reúne também 54 moléculas em 3D, Realidade Aumentada com cartões e Realidade Virtual, com o Nitrogeninho como mediador.',
+        'area' => 'Química',
+        'conteudos' => 'Funções nitrogenadas (aminas, amidas, nitrilas e nitrocompostos); grupo funcional; prefixos e infixos; radicais; cadeia principal; nomenclatura IUPAC; moléculas do cotidiano.',
+        'objetivos' => "Diferenciar amina, amida, nitrila e nitrocomposto pelo grupo funcional.\nContar os carbonos da cadeia principal, incluindo o carbono da amida e da nitrila.\nReconhecer combinações impossíveis e explicar o motivo.\nDar nome IUPAC à cadeia montada com os dados.",
+        'publico' => 'Ensino médio e técnico integrado; revisão para vestibulares',
+        'nivel' => 'Ensino médio (3º ano) e técnico integrado',
+        'tempo' => 'Uma aula de 50 min',
+        'jogadores' => 'Individual ou em grupos com o professor',
+        'recursos' => 'Celular, tablet ou computador; planificações e cartões impressos são opcionais; funciona sem internet depois da primeira visita.',
+        'acessibilidade' => 'Todo modelo 3D tem fórmula 2D e descrição em texto. Teclado e leitor de tela. A animação do dado e o som podem ser desligados. Botão de acessibilidade do portal.',
+        'link' => 'https://institutoidv.org/geptec/dadosnitrogenados/',
+        'expectativas' => ['diferenciar amina, amida, nitrila e nitrocomposto', 'contar os carbonos da cadeia principal', 'explicar por que uma combinação dos dados não existe'],
     ],
     'placas_oxigenadas' => [
         'descricao' => 'Plataforma digital PlacasLab 3D, feita a partir do Jogo de Placas: Funções Oxigenadas, material do GEPTEC. Traz as placas hexagonais para conhecer e imprimir (kit, pôster, 18 estruturas, grupos e tabela de respostas) e 30 moléculas em 3D, Realidade Aumentada com cartões e Realidade Virtual, com ficha, comparação e cuidados de segurança, e a Hexa como mediadora.',

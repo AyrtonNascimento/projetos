@@ -267,6 +267,11 @@ const PROJ = [
     await P("Textos do projeto (leitura)", () => chamar("projeto-conteudo", "", null, "p=dados_oxigenadas"));
     await P("Validação: ficha pública no GEPTEC Valida", () => chamar("valida", "produto", null, "p=dados_oxigenadas", "a"), "ok", (j) => j.produto ? (j.produto.publico ? "resultados publicados" : "sem resultados publicados (normal antes da coleta)") : false);
   } },
+  { id: "dados_nitrogenadas", nome: "NitrogenoDados 3D", sub: "progresso salvo e textos do projeto", fn: async (P) => {
+    await P(`Progresso de "dados_nitrogenadas" (leitura)`, () => chamar("progresso", "", null, "jogo=dados_nitrogenadas"), "ok", (r) => r.dados ? "tem progresso salvo" : "sem progresso (normal)");
+    await P("Textos do projeto (leitura)", () => chamar("projeto-conteudo", "", null, "p=dados_nitrogenadas"));
+    await P("Validação: ficha pública no GEPTEC Valida", () => chamar("valida", "produto", null, "p=dados_nitrogenadas", "a"), "ok", (j) => j.produto ? (j.produto.publico ? "resultados publicados" : "sem resultados publicados (normal antes da coleta)") : false);
+  } },
   { id: "placas_oxigenadas", nome: "PlacasLab 3D", sub: "progresso salvo e textos do projeto", fn: async (P) => {
     await P(`Progresso de "placas_oxigenadas" (leitura)`, () => chamar("progresso", "", null, "jogo=placas_oxigenadas"), "ok", (r) => r.dados ? "tem progresso salvo" : "sem progresso (normal)");
     await P("Textos do projeto (leitura)", () => chamar("projeto-conteudo", "", null, "p=placas_oxigenadas"));

@@ -27,6 +27,7 @@ function pinturaFace(face, D) {   // cada face pode ter cor própria (Dado 02 do
   const T = 512, c = document.createElement("canvas"); c.width = c.height = T; const x = c.getContext("2d"), esc = !!face.escolha;
   x.fillStyle = esc ? "#1b1b1b" : cor; x.fillRect(0, 0, T, T);
   x.strokeStyle = esc ? "rgba(255,255,255,.75)" : "rgba(255,255,255,.6)"; x.lineWidth = 9; x.beginPath(); x.roundRect(62, 62, T - 124, T - 124, 52); x.stroke();
+  if (D.desenhar) { D.desenhar(x, T, face); const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8; return tx; }   // face com desenho próprio (NitrogenoDados 3D)
   let t = face.r.length > 3 ? 120 : 230; const fonte = () => { x.font = `800 ${t}px ${fam}, system-ui, sans-serif`; }; fonte();
   while (x.measureText(face.r).width > T - 168 && t > 40) { t -= 4; fonte(); }
   x.textAlign = "center"; x.textBaseline = "middle"; x.fillStyle = esc ? "#fff" : D.tinta || "#111"; x.fillText(face.r, T / 2, T / 2 + t * 0.05);
@@ -79,7 +80,7 @@ function lancar(lx, lz) {
 
 /* ---------- o renderizador ---------- */
 class Mesa {
-  constructor() {
+  constructor(feltro) {   // feltro: três cores, do meio para a borda
     const r = this.r = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }); // preserve: foto e gravação (cap2d.js)
     r.outputColorSpace = THREE.SRGBColorSpace; r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.05; r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; r.setClearColor(0, 0);
     r.domElement.addEventListener("webglcontextlost", () => { this.perdido = true; });
@@ -92,12 +93,12 @@ class Mesa {
     Object.assign(sol.shadow.camera, { left: -11, right: 11, top: 11, bottom: -11, near: 1, far: 34 }); this.cena.add(sol, new THREE.HemisphereLight(0xffffff, 0x0a3a34, 0.7));
     this.frente = new THREE.DirectionalLight(0xffffff, 0); this.frente.position.set(-1.5, 2, 9); this.cena.add(this.frente);   // só para as fotos dos cartões
     this.geo = caixaRedonda(); this.dado = new THREE.Mesh(this.geo, []); this.dado.castShadow = this.dado.receiveShadow = true; this.cena.add(this.dado);
-    this.mesa = this.fazerMesa(); this.cena.add(this.mesa); this.mats = new Map();
+    this.mesa = this.fazerMesa(feltro); this.cena.add(this.mesa); this.mats = new Map();
   }
   /* feltro verde-petróleo com fibras e um anel claro no meio */
-  fazerMesa() {
+  fazerMesa([meio, corpo, borda] = ["#1a8576", "#0f5c52", "#041f1c"]) {
     const T = 1024, c = document.createElement("canvas"); c.width = c.height = T; const x = c.getContext("2d"), g = x.createRadialGradient(T / 2, T / 2, 40, T / 2, T / 2, T / 2);
-    g.addColorStop(0, "#1a8576"); g.addColorStop(0.45, "#0f5c52"); g.addColorStop(1, "#041f1c"); x.fillStyle = g; x.fillRect(0, 0, T, T);
+    g.addColorStop(0, meio); g.addColorStop(0.45, corpo); g.addColorStop(1, borda); x.fillStyle = g; x.fillRect(0, 0, T, T);
     for (let i = 0; i < 26000; i++) { x.fillStyle = Math.random() < 0.5 ? "rgba(255,255,255,.035)" : "rgba(0,0,0,.06)"; x.fillRect(Math.random() * T, Math.random() * T, 1 + Math.random() * 2, 1); }
     x.strokeStyle = "rgba(233,196,106,.5)"; x.lineWidth = 3; x.beginPath(); x.arc(T / 2, T / 2, 172, 0, 7); x.stroke();
     const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8;
@@ -158,5 +159,5 @@ class Mesa {
 
 let unica = null;
 /* a mesa, criada na primeira vez. Se o vídeo cair (contexto perdido), cria outra */
-export function mesa() { if (!unica || unica.perdido) unica = new Mesa(); return unica; }
+export function mesa(feltro) { if (!unica || unica.perdido) unica = new Mesa(feltro); return unica; }
 export { lancar };

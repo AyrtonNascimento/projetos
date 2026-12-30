@@ -287,7 +287,7 @@ async function graficosVivos() {
 
 /* ---------- qual GDD ---------- */
 const GDDS = [["geral", "📘 Geral – Ecossistema GEPTEC"], ["roleta", "🎡 Roleta Pauling"], ["labquim", "⚗️ LABQUIM"], ["auraorganica", "🧪 Aura Orgânica"],
-  ["geomol", "🕶️ GeoMol Quest"], ["dadospauling", "🎲 Dados Pauling"], ["domino", "🧩 Dominó Inorgânico"], ["hidrocarbonetos", "🌀 Roletas dos Hidrocarbonetos"], ["nitrogenadas_roletas", "🧪 RoletasLab 3D"], ["dados_oxigenadas", "🎲 OxigenoDados 3D"], ["placas_oxigenadas", "🔶 PlacasLab 3D"], ["roletas_nox", "⚡ Roletas do NOX"], ["farm", "⚛️ Farm Atômico"], ["nucleo", "☢️ NÚCLEO LAB"], ["probabilidade", "🎰 Roleta da Probabilidade"], ["organica", "🔗 OrganiLab 3D"], ["separalab", "⚗️ SeparaLab 360°"],
+  ["geomol", "🕶️ GeoMol Quest"], ["dadospauling", "🎲 Dados Pauling"], ["domino", "🧩 Dominó Inorgânico"], ["hidrocarbonetos", "🌀 Roletas dos Hidrocarbonetos"], ["nitrogenadas_roletas", "🧪 RoletasLab 3D"], ["dados_oxigenadas", "🎲 OxigenoDados 3D"], ["dados_nitrogenadas", "🎲 NitrogenoDados 3D"], ["placas_oxigenadas", "🔶 PlacasLab 3D"], ["roletas_nox", "⚡ Roletas do NOX"], ["farm", "⚛️ Farm Atômico"], ["nucleo", "☢️ NÚCLEO LAB"], ["probabilidade", "🎰 Roleta da Probabilidade"], ["organica", "🔗 OrganiLab 3D"], ["separalab", "⚗️ SeparaLab 360°"],
   ["aprovae", "🎓 APROVAÊ"], ["valida", "✅ GEPTEC Valida"], ["publicacoes", "📚 GEPTEC Publicações"], ["estudio3d", "🧊 Estúdio 3D"]];
 let P = new URLSearchParams(location.search).get("p") || "geral";
 if (!GDDS.some(([k]) => k === P)) P = "geral";
