@@ -1,4 +1,4 @@
-/* Diagrama de Linus Pauling · funcionar sem internet (service worker)
+/* EletroGiro · funcionar sem internet (service worker)
    Na primeira visita com internet, guarda no aparelho a página (o jogo inteiro está nela), as imagens
    e os scripts do portal. Com internet vem sempre a versão nova ("rede primeiro"); sem internet (ou com a rede
    presa por mais de 4 s) vem a cópia guardada, procurada pelo caminho, sem olhar o ?v=.
@@ -7,9 +7,9 @@
 const V = new URL(self.location.href).searchParams.get("v") || "0";
 const CACHE = "diagrama-" + V, EXTERNO = "diagrama-externo";
 const ARQUIVOS = [
-  "./", "index.html", "manifest.webmanifest?v=ic2", "js/offline.js",
+  "./", "index.html", "manifest.webmanifest?v=ic3", "js/offline.js",
   ...["geptec-circulo", "geptec-horizontal", "ifal-horizontal", "ifal-vertical", "seu-avatar"].map(f => `${f}.png`), "logoquimica.jpg",
-  "icone-192.png?v=ic2", "icone-512.png?v=ic2",
+  "icone-192.png?v=ic3", "icone-512.png?v=ic3",
   // do portal GEPTEC (login, acessibilidade, compartilhar, contador, botão das cenas 3D)
   "../auth.js", "../acessibilidade.js", "../compartilhar.js", "../contador.js", "../3d/botao.js"
 ];
@@ -24,8 +24,8 @@ self.addEventListener("activate", e => {
 });
 
 const SEM_INTERNET = `<!DOCTYPE html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sem internet · Diagrama de Linus Pauling</title><body style="font:600 1.05rem/1.5 system-ui,sans-serif;padding:1.5rem;max-width:36rem;margin:auto;color:#14213D">
-<h1>📴 Sem internet</h1><p>Esta página precisa de conexão. O Diagrama de Linus Pauling funciona sem internet:</p><p><a href="./" style="color:#0A7D70">📊 Abrir o Diagrama de Linus Pauling</a></p></body></html>`;
+<title>Sem internet · EletroGiro</title><body style="font:600 1.05rem/1.5 system-ui,sans-serif;padding:1.5rem;max-width:36rem;margin:auto;color:#14213D">
+<h1>📴 Sem internet</h1><p>Esta página precisa de conexão. O EletroGiro funciona sem internet:</p><p><a href="./" style="color:#0A7D70">🎡 Abrir o EletroGiro</a></p></body></html>`;
 const pagina = () => new Response(SEM_INTERNET, { headers: { "Content-Type": "text/html; charset=utf-8" } });
 
 /* rede primeiro, com prazo: se a rede não responder em 4 s e houver cópia, usa a cópia.

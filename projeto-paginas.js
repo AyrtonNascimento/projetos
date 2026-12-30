@@ -26,7 +26,7 @@
     roletasdonox: { p: "roletas_nox", nome: "Roletas do NOX", sub: "Número de oxidação com roletas", emoji: "⚡", cor: "#0a1a44", cor2: "#5cc8ff" },
     roletasdoshidrocarbonetos: { p: "hidrocarbonetos", nome: "Roletas dos Hidrocarbonetos", sub: "Nomenclatura de hidrocarbonetos com três roletas", emoji: "🌀", cor: "#0b2447", cor2: "#f5b301" },
     dadospauling: { p: "dadospauling", nome: "Dados Pauling", sub: "Distribuição Eletrônica com dados", emoji: "🎲", cor: "#257de0", cor2: "#0891b2" },
-    diagramadelinuspauling: { p: "roleta", nome: "Roleta Pauling", sub: "Diagrama de Linus Pauling", emoji: "🎡", cor: "#0ea5e9", cor2: "#4338ca" },
+    diagramadelinuspauling: { p: "roleta", nome: "EletroGiro", sub: "Diagrama de Linus Pauling", emoji: "🎡", cor: "#0ea5e9", cor2: "#4338ca" },
     roleta: { p: "probabilidade", nome: "Roleta da Probabilidade", sub: "Probabilidade e genética", emoji: "🎰", cor: "#e2557f", cor2: "#7c3aed" },
     organica: { p: "organica", nome: "OrganiLab 3D", sub: "Funções oxigenadas, nitrogenadas, sulfuradas e mistas", emoji: "🔗", cor: "#3f6fd8", cor2: "#b23a34" },
     separalab: { p: "separalab", nome: "SeparaLab 360°", sub: "Laboratório virtual de separação de misturas", emoji: "⚗️", cor: "#0f9d8a", cor2: "#2563eb" }

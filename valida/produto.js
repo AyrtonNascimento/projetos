@@ -12,7 +12,7 @@
   G.st = st;
 
   G.paginaProduto = async alvo => {
-    el = alvo; const q = new URLSearchParams(location.search), id = (el.dataset.produto || q.get("p") || "").toLowerCase(), pasta = (q.get("pasta") || decodeURIComponent(location.pathname).split("/").filter(Boolean).slice(-2, -1)[0] || "").toLowerCase();   // pasta e id são coisas diferentes: a pasta "roleta" é a Roleta da Probabilidade; o id "roleta" é a Roleta Pauling
+    el = alvo; const q = new URLSearchParams(location.search), id = (el.dataset.produto || q.get("p") || "").toLowerCase(), pasta = (q.get("pasta") || decodeURIComponent(location.pathname).split("/").filter(Boolean).slice(-2, -1)[0] || "").toLowerCase();   // pasta e id são coisas diferentes: a pasta "roleta" é a Roleta da Probabilidade; o id "roleta" é a EletroGiro
     el.innerHTML = '<div class="gv-caixa gv-centro"><p>Carregando…</p></div>';
     try { const c = await G.api("catalogo"); st.p = c.produtos.find(p => id ? p.id === id : (p.pasta || "").toLowerCase() === pasta); if (!st.p) throw new Error("Este projeto ainda não está registrado no GEPTEC Valida."); await carregar(); } catch (e) { el.innerHTML = `<div class="gv-caixa gv-centro"><p class="gv-emoji" aria-hidden="true">🔬</p><h1>Validação dos Produtos Educacionais</h1><p>${esc(e.message)}</p><p>A metodologia completa está na página central.</p><div class="gv-acoes meio"><a class="gv-bt pri" href="${central()}">Abrir o GEPTEC Valida</a><button class="gv-bt" onclick="location.reload()">Tentar de novo</button></div></div>`; return; }
     desenha(); addEventListener("hashchange", () => aba());

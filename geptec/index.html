@@ -36,7 +36,7 @@
       <div class="menu" data-bt="menu-jogos">
         <a href="#jogos" class="menu-bt" aria-haspopup="true">Jogos Digitais <span aria-hidden="true">▾</span></a>
         <div class="submenu">
-          <a href="../diagramadelinuspauling/">Roleta Pauling</a>
+          <a href="../diagramadelinuspauling/">EletroGiro</a>
           <a href="../vidrariasequipamentos/">LABQUIM</a>
           <a href="../auraorganica/">Aura Orgânica</a>
           <a href="../geometriamolecular/">GeoMol Quest</a>
@@ -189,8 +189,8 @@
     <div class="tit"><div><h2 id="t-jog">Jogos Digitais</h2><p>Jogos e laboratórios virtuais produzidos pelo GEPTEC para o ensino de Química. Para jogar, entre com a sua conta do GEPTEC. ♿ Todos são acessíveis: no botão do canto inferior esquerdo você escolhe texto maior, alto contraste, leitura em voz alta, Libras (VLibras), legendas dos sons, mais tempo e outras adaptações.</p></div></div>
     <div class="jogos">
       <article class="jogo" style="--c:var(--l1)">
-        <div class="ic app" aria-hidden="true"><img src="../diagramadelinuspauling/icone-192.png" alt="" width="56" height="56" loading="lazy"></div>
-        <h3>Roleta Pauling</h3>
+        <div class="ic app" aria-hidden="true"><img src="../diagramadelinuspauling/icone-192.png?v=ic3" alt="" width="56" height="56" loading="lazy"></div>
+        <h3>EletroGiro</h3>
         <p>Gire a roleta e monte a distribuição eletrônica dos elementos pelo diagrama de Linus Pauling.</p>
         <div class="selos"><span class="selo" style="--c:var(--l1)"><i></i>Linha 1 – Tecnologias Educacionais e Jogos</span><span class="selo" style="--c:var(--l4)"><i></i>Linha 4 – Recursos Didáticos e Inovação Pedagógica</span></div>
         <a class="btn pri" href="../diagramadelinuspauling/">Jogar →</a>
@@ -342,7 +342,7 @@
 <script src="../acessibilidade.js?v=2"></script>
 <script src="../contador.js?v=2" defer></script>
 <script src="../compartilhar.js?v=1" defer></script>
-<script src="dados.js?v=20261220b"></script>
+<script src="dados.js?v=20261230a"></script>
 <script>
 (async () => {
 "use strict";
@@ -789,7 +789,7 @@ $("#citacao").textContent = citacao;
 $("#bCitar").addEventListener("click", async () => { try { await navigator.clipboard.writeText($("#citacao").textContent); $("#bCitar").textContent = "Citação copiada ✓"; } catch (_) { $("#bCitar").textContent = "Selecione o texto acima e copie"; } });
 
 /* ---------- acessos (dados de ../contador.js) ---------- */
-const NOME_PAGINA = { farmatomico: "Farm Atômico", nucleolab: "NÚCLEO LAB", geometriamolecular: "GeoMol Quest", auraorganica: "Aura Orgânica", dadospauling: "Dados Pauling", diagramadelinuspauling: "Roleta Pauling", vidrariasequipamentos: "LABQUIM", organica: "OrganiLab 3D", separalab: "SeparaLab 360°", dominoinorganico: "Dominó Inorgânico", roletasdoshidrocarbonetos: "Roletas dos Hidrocarbonetos", roletasnitrogenadas: "RoletasLab 3D", dadosoxigenados: "OxigenoDados 3D", dadosnitrogenados: "NitrogenoDados 3D", placasoxigenadas: "PlacasLab 3D", roletasdonox: "Roletas do NOX" };
+const NOME_PAGINA = { farmatomico: "Farm Atômico", nucleolab: "NÚCLEO LAB", geometriamolecular: "GeoMol Quest", auraorganica: "Aura Orgânica", dadospauling: "Dados Pauling", diagramadelinuspauling: "EletroGiro", vidrariasequipamentos: "LABQUIM", organica: "OrganiLab 3D", separalab: "SeparaLab 360°", dominoinorganico: "Dominó Inorgânico", roletasdoshidrocarbonetos: "Roletas dos Hidrocarbonetos", roletasnitrogenadas: "RoletasLab 3D", dadosoxigenados: "OxigenoDados 3D", dadosnitrogenados: "NitrogenoDados 3D", placasoxigenadas: "PlacasLab 3D", roletasdonox: "Roletas do NOX" };
 const TEMA = window.GEPTEC_GRAF ? GEPTEC_GRAF.tema("coral") : null;
 const grAc = {};
 function desenharAcessos(d) {

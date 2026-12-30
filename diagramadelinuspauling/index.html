@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Roleta de Pauling - Alquimia com o Prof. Ayrton</title>
+<title>EletroGiro - Alquimia com o Prof. Ayrton</title>
 <meta name="claude:search" content="Jogo educativo de química sobre distribuição eletrônica pelo Diagrama de Linus Pauling. Uma roleta sorteia um elemento da tabela periódica e o aluno distribui os elétrons clicando nos subníveis, escolhe a família e os quatro números quânticos do elétron de diferenciação. Tem dicas, cronômetro, placar e resolução animada passo a passo com a Regra de Hund, em visual azul-marinho com detalhes em amarelo.">
-<link rel="manifest" href="manifest.webmanifest?v=ic2">
-<link rel="apple-touch-icon" href="icone-192.png?v=ic2">
+<link rel="manifest" href="manifest.webmanifest?v=ic3">
+<link rel="apple-touch-icon" href="icone-192.png?v=ic3">
 <meta name="theme-color" content="#0d3b66">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -401,7 +401,7 @@ footer .partners{display:block; margin-top:4px; color:#b9c8de}
     <div class="brand">
       <div class="logo-box"><img src="logoquimica.jpg" alt="Alquimia com o Prof. Ayrton" onerror="this.parentElement.style.display='none'"></div>
       <div>
-        <h1>Roleta de <span>Pauling</span></h1>
+        <h1>Eletro<span>Giro</span></h1>
         <p>Distribuição eletrônica · Famílias · Números quânticos</p>
       </div>
     </div>
@@ -530,7 +530,7 @@ footer .partners{display:block; margin-top:4px; color:#b9c8de}
       <img src="ifal-vertical.png" alt="IFAL Campus Batalha" onerror="this.style.display='none'">
       <img src="geptec-circulo.png" alt="GEPTEC" onerror="this.style.display='none'">
     </div>
-    <h2 id="rulesTitle">📜 Regras da Roleta de Pauling</h2>
+    <h2 id="rulesTitle">📜 Regras do EletroGiro</h2>
     <p class="rules-lead">Leia com atenção antes de girar a roleta.</p>
 
     <div class="rules-grid">
@@ -698,7 +698,7 @@ footer .partners{display:block; margin-top:4px; color:#b9c8de}
 <script src="../compartilhar.js?v=1" defer></script>
 <script src="../auth.js?v=20"></script>
 <script src="../3d/botao.js?v=1" data-p="roleta" defer></script>
-<script src="js/offline.js?v=20261226a" defer></script>
+<script src="js/offline.js?v=20261230a" defer></script>
 <script>
 /* =========================================================
    DADOS
@@ -1566,8 +1566,8 @@ function montarEnvio(){
   const agora = new Date();
   const data = agora.toLocaleDateString("pt-BR") + " " + agora.toLocaleTimeString("pt-BR", {hour:"2-digit", minute:"2-digit"});
   const dados = {
-    _subject: `Autoavaliação – Roleta de Pauling – ${nome} (${turma})`,
-    "Atividade": "Roleta de Pauling",
+    _subject: `Autoavaliação – EletroGiro – ${nome} (${turma})`,
+    "Atividade": "EletroGiro",
     "Linhas de Pesquisa": "Linha 1 – Tecnologias Educacionais e Jogos · Linha 4 – Recursos Didáticos e Inovação Pedagógica",
     "Nome": nome, "Turma": turma, "Data e hora": data
   };
@@ -1607,7 +1607,7 @@ function respostasLista(){
 function montarEstrutura(){
   const r = resumoJogo();
   return {
-    atividade: "Roleta de Pauling", turma: $("aTurma").value.trim(),
+    atividade: "EletroGiro", turma: $("aTurma").value.trim(),
     linhas: "Linha 1 – Tecnologias Educacionais e Jogos · Linha 4 – Recursos Didáticos e Inovação Pedagógica",
     itens: AUTO_ITENS.map((t,i) => ({ item: t, nota: auto.likert[i] })),
     humor: auto.humor || "", dificil: $("aDificil").value.trim(), aprendi: $("aAprendi").value.trim(),

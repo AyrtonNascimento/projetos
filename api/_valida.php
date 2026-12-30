@@ -8,7 +8,7 @@
  */
 if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === '_valida.php') { http_response_code(404); exit; }
 
-const VALIDA_VERSAO = 12;
+const VALIDA_VERSAO = 13;
 const V_ETAPAS = ['0', '1', '2', '3', '4a', '4b', '5'];
 const V_ETAPAS_EXTERNAS = ['2', '3', '4a', '4b'];          // só abrem com parecer do CEP
 const V_PUBLICOS = ['membro' => 'M', 'juiz' => 'J', 'professor' => 'P', 'estudante' => 'E', 'pesquisador' => 'R'];
@@ -28,7 +28,7 @@ const V_TIPOS_ITEM = ['likert', 'relevancia', 'texto', 'opcao', 'multi', 'numero
 
 /* Projetos que já existem: [id, nome, pasta, categoria, subcategoria, linhas, descrição, ícone] */
 const V_PRODUTOS = [
-    ['roleta', 'Roleta Pauling', 'diagramadelinuspauling', 'B', 'Jogo digital', '1,4', 'Distribuição eletrônica, famílias e números quânticos com uma roleta interativa.', '🎡'],
+    ['roleta', 'EletroGiro', 'diagramadelinuspauling', 'B', 'Jogo digital', '1,4', 'Distribuição eletrônica, famílias e números quânticos com uma roleta interativa.', '🎡'],
     ['labquim', 'LABQUIM', 'vidrariasequipamentos', 'B', 'Laboratório virtual', '1,3,4', 'Laboratório Virtual de Vidrarias e Equipamentos, com modelos em 3D, RA e RV.', '⚗️'],
     ['auraorganica', 'Aura Orgânica', 'auraorganica', 'B', 'Jogo digital', '1,4', 'Duelo de Funções Oxigenadas, em grupo ou individual.', '🧪'],
     ['geomol', 'GeoMol Quest', 'geometriamolecular', 'B', 'Realidade aumentada e virtual', '1,2,4', 'Geometria Molecular em 3D, RA e RV.', '🕶️'],
@@ -459,6 +459,8 @@ function garantirValida(PDO $pdo): void {
         $ficha = str_replace(['A Química Orgânica Interativa', 'Química Orgânica Interativa'], ['O OrganiLab 3D', 'OrganiLab 3D'], (string)$l['ficha']);
         $pdo->prepare('UPDATE valida_produtos SET nome = ?, ficha = ? WHERE id = ?')->execute(['OrganiLab 3D', $ficha, 'organica']);
     }
+    // a Roleta Pauling passou a se chamar EletroGiro (30/12/2026): só o nome; id, pasta e coletas continuam os mesmos
+    $pdo->prepare('UPDATE valida_produtos SET nome = ? WHERE id = ? AND nome = ?')->execute(['EletroGiro', 'roleta', 'Roleta Pauling']);
     // nome sem acento (até 20/12/2026): corrige o nome e a ficha já gravados
     $st->execute(['nucleo']);
     if (($l = $st->fetch()) && str_contains($l['nome'] . $l['ficha'], 'NUCLEO LAB')) {
