@@ -1,6 +1,6 @@
 /* OxiCartas · o motor de regras. Sem DOM. As regras do jogo de papel vêm do regulamento do autor; o que é proposta digital está em PADRAO e na página Sobre. */
-import { BARALHO, carta, func, preta, eNumero, FUNCOES7, CORES } from "./cartas.js"; import { MOL } from "./moleculas.js";
-export const PADRAO = { n: 2, mao: 7, funcoes: Object.keys(FUNCOES7), criterio: "cor-ou-funcao", acumula: false, zero: true, sete: true, mais4: true, multa: 2, rodadas: 1 };
+import { BARALHO, carta, func, preta, eNumero, FUNCOES7, CORES } from "./cartas.js";
+export const PADRAO = { n: 2, mao: 7, funcoes: Object.keys(FUNCOES7), criterio: "cor-ou-funcao", acumula: false, zero: true, sete: true, mais4: true, multa: 2, tapa: "69", tapaMulta: 1, rodadas: 1 };
 export function embaralhar(L, r = Math.random){ const a = [...L]; for (let i = a.length - 1; i > 0; i--) { const k = Math.floor(r() * (i + 1)); [a[i], a[k]] = [a[k], a[i]]; } return a; }
 export const baralhoDe = F => BARALHO.filter(c => { const f = func(c); return !f || F.includes(f); }).map(c => c.id);
 export const topo = j => carta(j.descarte.at(-1));
@@ -38,6 +38,7 @@ export function jogar(j, id, x = {}){
   else if (c.tipo === "mais2" || c.tipo === "mais4") { const v = c.tipo === "mais2" ? 2 : 4; ev.alvo = prox; if (j.c.acumula) { j.pend += v; j.pendTipo = c.tipo; ev.fez = "acumula"; ev.total = j.pend; } else { ev.fez = "compra"; ev.total = v; pegar(j, prox, v); passo = 2; } }
   else if (c.tipo === "num" && c.valor === 0 && j.c.zero && Number.isInteger(x.troca) && x.troca !== q && j.maos[x.troca]) { [j.maos[q], j.maos[x.troca]] = [j.maos[x.troca], j.maos[q]]; for (const i of [q, x.troca]) j.gritou[i] = j.maos[i].length === 1; ev.fez = "troca"; ev.alvo = x.troca; }
   else if (c.tipo === "num" && c.valor === 7 && j.c.sete) { j.silencio = q; ev.fez = "silencio"; }
+  else if (c.tipo === "num" && [6, 9].includes(c.valor) && String(j.c.tapa).includes(c.valor)) ev.fez = "tapa";
   j.historico.unshift(ev); andar(j, passo); return ev;
 }
 /* comprar: uma carta por vez; com compra acumulada, leva tudo e perde a vez */
@@ -52,6 +53,8 @@ export const gritar = (j, i) => podeGritar(j, i) ? (j.gritou[i] = true) : false;
 export const esqueceu = (j, i) => !j.fim && j.maos[i].length === 1 && !j.gritou[i];
 export function flagrar(j, i){ if (!esqueceu(j, i)) return 0; if (!j.c.multa) { j.gritou[i] = true; return 0; } return pegar(j, i, j.c.multa).length; }
 export const falou = (j, i) => j.silencio === null || j.fim ? 0 : (j.historico.unshift({ quem: i, comprou: 1, fez: "falou" }), pegar(j, i, 1).length);
+/* tapa na mesa (6 e 9): quem bateu por último compra. Quem foi o último, a tela descobre e informa aqui. */
+export const tapa = (j, i) => { if (j.fim) return []; const L = pegar(j, i, j.c.tapaMulta); j.historico.unshift({ quem: i, comprou: L.length, fez: "tapa" }); return L; };
 /* o computador só usa a própria mão, a mesa e quantas cartas os outros têm */
 const maisCor = (M, r) => { const q = Object.keys(CORES).map(k => [k, M.filter(id => carta(id).cor === k).length + r() * 0.5]); return q.sort((a, b) => b[1] - a[1])[0][0]; };
 export function escolher(j, nivel = "medio", r = j.r){
@@ -67,16 +70,7 @@ export function escolher(j, nivel = "medio", r = j.r){
 export function simular(vezes, op = {}, niveis = [], r = Math.random){
   const s = { venceu: Array(op.n || 2).fill(0), jogadas: 0, voltas: 0, travou: 0, maxMao: 0 };
   for (let k = 0; k < vezes; k++) { const j = nova(op, r), T = j.maos.flat().length + j.monte.length + 1; let g = 0;
-    while (!j.fim && g++ < 3000) { const i = j.vez, n = niveis[i] || "medio"; if (j.maos[i].length === 2) gritar(j, i); const e = escolher(j, n, r); if (e) { if (!jogar(j, e.id, e.x)) throw new Error("jogada recusada"); } else { const q = comprar(j); if (q && !q.passou) { const f = escolher(j, n, r); if (f) jogar(j, f.id, f.x); else passar(j); } } if (j.maos.flat().length + j.monte.length + j.descarte.length !== T) throw new Error("sumiu carta"); s.maxMao = Math.max(s.maxMao, j.maos[i].length); }
+    while (!j.fim && g++ < 3000) { const i = j.vez, n = niveis[i] || "medio"; if (j.maos[i].length === 2) gritar(j, i); const e = escolher(j, n, r); if (e) { const ev = jogar(j, e.id, e.x); if (!ev) throw new Error("jogada recusada"); if (ev.fez === "tapa") tapa(j, Math.floor(r() * j.c.n)); } else { const q = comprar(j); if (q && !q.passou) { const f = escolher(j, n, r); if (f) jogar(j, f.id, f.x); else passar(j); } } if (j.maos.flat().length + j.monte.length + j.descarte.length !== T) throw new Error("sumiu carta"); s.maxMao = Math.max(s.maxMao, j.maos[i].length); }
     if (j.fim) s.venceu[j.fim.venceu]++; else s.travou++; s.jogadas += g; } s.jogadas = Math.round(s.jogadas / vezes); return s;
 }
-/* a justificativa: três motivos, só um verdadeiro para aquela função. Os outros dois vêm das funções que mais se confundem com ela. */
-const PERTO = { alcool: ["fenol", "acido", "eter"], fenol: ["alcool", "acido", "eter"], aldeido: ["cetona", "acido", "ester"], cetona: ["aldeido", "ester", "acido"], acido: ["ester", "aldeido", "alcool"], eter: ["ester", "alcool", "cetona"], ester: ["acido", "eter", "cetona"] };
-export const motivos = (f, r = Math.random) => embaralhar([f, ...embaralhar(PERTO[f], r).slice(0, 2)], r);
-/* o desafio do Feiticeiro Químico: três alternativas, conferidas pelas funções calculadas */
-export function desafio(funcoes = Object.keys(FUNCOES7), r = Math.random){
-  const K = Object.keys(MOL), um = L => L[Math.floor(r() * L.length)], q = um(["qual", "fora", "par"]), f = um(funcoes), daF = embaralhar(K.filter(k => MOL[k].f === f), r), F = Object.keys(FUNCOES7), g = um(PERTO[f]);
-  if (q === "qual") return { q, t: "Que função é esta?", mostra: [daF[0]], op: motivos(f, r).map(x => ({ t: FUNCOES7[x].nome, ok: x === f })), ex: FUNCOES7[f].porque };
-  if (q === "fora") { const x = um(K.filter(k => MOL[k].f === g)); return { q, t: `Duas destas estruturas são ${FUNCOES7[f].nome.toLowerCase()}. Qual é a intrusa?`, op: embaralhar([{ mol: daF[0], ok: false }, { mol: daF[1], ok: false }, { mol: x, ok: true }], r), ex: `A intrusa é ${FUNCOES7[g].art} ${FUNCOES7[g].um}. ${FUNCOES7[g].porque}` }; }
-  const h = um(F.filter(y => y !== f && y !== g)); return { q, t: `Qual destas estruturas é ${FUNCOES7[f].art} ${FUNCOES7[f].um}?`, op: embaralhar([{ mol: daF[0], ok: true }, { mol: um(K.filter(k => MOL[k].f === g)), ok: false }, { mol: um(K.filter(k => MOL[k].f === h)), ok: false }], r), ex: FUNCOES7[f].porque };
-}
+export { motivos, desafio } from "./desafio.js";

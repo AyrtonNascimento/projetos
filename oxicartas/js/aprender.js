@@ -29,7 +29,7 @@ export async function montar(el, ctx, [n]){
     figura: cx => { if (U[i].f) acharGrupo(cx, ctx, K.filter(k => MOL[k].f === U[i].f)); else cx.innerHTML = `<div class="sete">${F.map((f, k) => `<a href="#/aprender/${k + 2}" aria-label="${FUNCOES7[f].nome}: abrir a unidade">${cartaSVG({ ...cf(f), cor: ["vm", "am", "vd", "az"][k % 4] })}</a>`).join("")}</div>`; },
     aoFechar(t, max){ if (t > (+P.unid[i + 1] || 0)) { const d = t - (+P.unid[i + 1] || 0); P.unid[i + 1] = t; ctx.ponto("conceito", d); } if (t === max) confete(30); } });
   el.innerHTML = `<div class="cab"><h1>Aprenda as funções</h1><p>Uma unidade para começar e uma para cada função. Leia na ordem ou vá direto à dúvida.</p></div>${listaUnidades(U, feitas)}
-    <section class="bloco"><h2>Ache o grupo funcional</h2><p>As 34 estruturas do baralho, uma de cada vez. Cada grupo achado pela primeira vez vale 20 XP.</p><div id="aG"></div></section>
+    <section class="bloco"><h2>Ache o grupo funcional</h2><p>As 35 estruturas do baralho, uma de cada vez. Cada grupo achado pela primeira vez vale 20 XP.</p><div id="aG"></div></section>
     <section class="bloco texto"><h2>Para ir além</h2><p>O <a href="../organica/">OrganiLab 3D</a> traz as mesmas funções com moléculas em 3D, realidade aumentada e virtual, e o caminho para dar nome a elas.</p></section>`;
   acharGrupo($("#aG", el), ctx, embaralhar(K));
 }

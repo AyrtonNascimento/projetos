@@ -1,6 +1,6 @@
 /* OxiCartas · as cartas em SVG. Identidade própria: o campo branco é o átomo de oxigênio, com os dois pares de elétrons, ou a janela da estrutura.
    Cor e símbolo andam juntos: vermelho triângulo, verde círculo, amarelo losango, azul quadrado. As medidas valem para 120 x 188. */
-import { CORES, FUNCOES7, emBastao } from "./cartas.js"; import { MOL } from "./moleculas.js";
+import { CORES, FUNCOES7 } from "./cartas.js"; import { MOL } from "./moleculas.js";
 const INK = "#1f1e22", F = `font-family="Nunito,'Arial Rounded MT Bold',Arial,sans-serif" font-weight="900"`, MULTI = ["vm", "am", "vd", "az"].map(k => CORES[k].hex), r1 = v => +v.toFixed(1);
 export const fonte = Promise.race([document.fonts ? document.fonts.load("900 40px Nunito", "CF₂+4") : 0, new Promise(r => setTimeout(r, 2500))]).catch(() => {});
 export const simbolo = (k, x, y, r, cor) => k === "vm" ? `<path d="M${x} ${y - r}L${x + r * 1.05} ${y + r * 0.85}H${x - r * 1.05}Z" fill="${cor}"/>` : k === "vd" ? `<circle cx="${x}" cy="${y}" r="${r * 0.95}" fill="${cor}"/>` : k === "am" ? `<path d="M${x} ${y - r * 1.15}L${x + r} ${y}L${x} ${y + r * 1.15}L${x - r} ${y}Z" fill="${cor}"/>` : `<rect x="${x - r * 0.88}" y="${y - r * 0.88}" width="${r * 1.76}" height="${r * 1.76}" fill="${cor}"/>`;
@@ -36,7 +36,7 @@ export function cartaSVG(c, { bastao = false, grupo = false, cl = "" } = {}){
   const grande = (t, tam, dy) => `<text x="60" y="${94 + dy}" font-size="${tam}" text-anchor="middle" fill="${nt}" ${F}>${t}</text>`;
   if (c.tipo === "num") m = cantos(c.valor, c.cor, tx, 25) + atomo(94, 41, "#fff", tx) + grande(c.valor, 62, 21) + ([6, 9].includes(c.valor) ? `<path d="M45 122h30" stroke="${nt}" stroke-width="4.5"/>` : "");
   else if (c.tipo === "CF") { const N = NOMES[c.valor]; m = cantos("CF", c.cor, tx) + `<rect x="7" y="37" width="106" height="114" rx="13" fill="#fff"/>${N.map((t, i) => `<text x="60" y="${(N.length > 1 ? 55 : 64) + i * 16.5}" font-size="${N.length > 1 ? 16 : 19}" text-anchor="middle" fill="${INK}" ${F}>${t}</text>`).join("")}${geral(c.valor, N.length > 1 ? 126 : 121)}`; }
-  else if (c.tipo === "CE") m = cantos("CE", c.cor, tx) + `<rect x="7" y="36" width="106" height="116" rx="13" fill="#fff"/>${molecula(c.valor, { bastao: bastao || emBastao(c), grupo })}`;
+  else if (c.tipo === "CE") m = cantos("CE", c.cor, tx) + `<rect x="7" y="36" width="106" height="116" rx="13" fill="#fff"/>${molecula(c.valor, { bastao, grupo })}`;
   else if (c.tipo === "mais2") m = cantos("+2", c.cor, tx) + atomo(94, 41, "#fff", tx) + grande("+2", 46, 16);
   else if (c.tipo === "inverte") m = cantos("⇌", c.cor, tx) + atomo(94, 41, "#fff", tx) + `<path d="M33 87h50M72 73l15 14H33M87 101H37M48 115 33 101h54" fill="none" stroke="${nt}" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"/>`;
   else if (c.tipo === "bloqueio") m = cantos("⊘", c.cor, tx) + atomo(94, 41, "#fff", tx) + `<circle cx="60" cy="94" r="24" fill="none" stroke="${nt}" stroke-width="8.5"/><path d="M43 111 77 77" stroke="${nt}" stroke-width="8.5"/>`;

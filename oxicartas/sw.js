@@ -4,9 +4,9 @@
    Módulo novo entra em MODULOS (confira com: node ../ferramentas/conferir-offline.mjs oxicartas). */
 const V = new URL(self.location.href).searchParams.get("v") || "0";
 const CACHE = "oxicartas-" + V, EXTERNO = "oxicartas-externo";
-const MODULOS = ["app","aprender","arte","auditoria","captura-ox","cartas","cartastela","desempenho","grupo","inicio","jogar","leque3d","mascote","moleculas","motor","offline","pergunta","sobre","util","xp"];
+const MODULOS = ["app","aprender","arte","auditoria","captura-ox","cartas","cartastela","desafio","desafios","desempenho","grupo","inicio","jogar","leque3d","mascote","moleculas","motor","offline","pergunta","sobre","util","xp"];
 const ARQUIVOS = [
-  "./", "index.html", "manifest.webmanifest?v=ox1", "css/oxicartas.css?v=1", ...MODULOS.map(m => `js/${m}.js`), "js/app.js?v=1", "geptec-kit.js?v=1",
+  "./", "index.html", "manifest.webmanifest?v=ox1", "css/oxicartas.css?v=2", ...MODULOS.map(m => `js/${m}.js`), "js/app.js?v=2", "geptec-kit.js?v=1",
   "geptec-circulo.png", "geptec-horizontal.png", "ifal-horizontal.png", "ifal-vertical.png", "icone-192.png?v=ox1", "icone-512.png?v=ox1",
   "../roletasdonox/js/unidade.js", ...["conteudo/oxigenadas", "conteudo/util", "estrutura", "nomenclatura"].map(m => `../organica/js/${m}.js`), "../geometriamolecular/js/util.js", "../geometriamolecular/vendor/three/three.module.min.js",
   ...["mascote","palco","personagens"].map(m => `../mascote/${m}.js`),

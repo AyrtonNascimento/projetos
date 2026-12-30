@@ -36,7 +36,9 @@ const L = [["COC", "CH₃–O–CH₃", "Também chamado de éter dimetílico. �
   ["CCO", "CH₃–CH₂–OH", "É o álcool dos combustíveis, das bebidas e do álcool em gel."],
   ["Oc1ccccc1", "C₆H₅–OH", "É o fenol mais simples e dá nome à função."],
   ["O=C(O)c1ccccc1", "C₆H₅–COOH", "Conservante de alimentos. O anel não faz dele um fenol: a hidroxila está na carboxila."],
-  ["CCCC(=O)OCC", "CH₃–CH₂–CH₂–COO–CH₂–CH₃", "Faz parte do aroma do abacaxi."]];
+  ["CCCC(=O)OCC", "CH₃–CH₂–CH₂–COO–CH₂–CH₃", "Faz parte do aroma do abacaxi."],
+  /* no lugar da segunda carta do etanoato de etila */
+  ["CC(C)CCOC(C)=O", "CH₃–COO–CH₂–CH₂–CH(CH₃)–CH₃", "Também chamado de acetato de isoamila. É o principal responsável pelo cheiro de banana."]];
 const EL = { 6: "C", 8: "O" }, r2 = v => +v.toFixed(2), PW = 92, PH = 104, U = 40, T = 17, SUB = "₀₁₂₃₄";
 function ler(s){ const M = OCL.Molecule.fromSmiles(s); M.inventCoordinates(); M.ensureHelperArrays(1); const N = M.getAllAtoms(), at = Array.from({ length: N }, (_, i) => ({ el: EL[M.getAtomicNo(i)], x: M.getAtomX(i), y: M.getAtomY(i) })), li = Array.from({ length: M.getAllBonds() }, (_, i) => ({ a: M.getBondAtom(0, i), b: M.getBondAtom(1, i), ordem: M.getBondOrder(i) }));
   const m = li.reduce((x, l) => x + Math.hypot(at[l.a].x - at[l.b].x, at[l.a].y - at[l.b].y), 0) / li.length; at.forEach(a => { a.x *= U / m; a.y *= U / m; }); return { atomos: at, ligacoes: li }; }
@@ -57,4 +59,4 @@ const M = {};
 for (const [k, cond, nota] of L) { const m = ler(k), G = preparar(m), ar = aromaticos(G), anel = new Set(ar.flat()), F = funcoes(m, G), nm = nomear(m); if (!nm.ok || new Set(F.map(x => x.f)).size !== 1) throw new Error(k);
   const melhor = b => Array.from({ length: 72 }, (_, i) => [m, { ...m, atomos: m.atomos.map(a => ({ ...a, x: -a.x })) }][i % 2 ? 1 : 0] && compor(i % 2 ? { ...m, atomos: m.atomos.map(a => ({ ...a, x: -a.x })) } : m, G, anel, Math.floor(i / 2) * Math.PI / 18, b)).sort((x, y) => y.nota - x.nota)[0], c = melhor(false), b = melhor(true);
   if (c.bate) console.log("atenção, letras encostando:", k, c.bate.toFixed(2)); M[k] = { f: F[0].f, nome: nm.nome, cond, formula: formula(m), nota, g: [...new Set(F.flatMap(x => x.atomos))], l: m.ligacoes.map(l => [l.a, l.b, anel.has(l.a) && anel.has(l.b) ? 1 : l.ordem]), an: ar, e: r2(c.e), a: c.a, eb: r2(b.e), b: b.a }; console.log(k.padEnd(20), F[0].f.padEnd(8), nm.nome.padEnd(32), M[k].formula, "escala", r2(c.e)); }
-fs.writeFileSync(new URL("../js/moleculas.js", import.meta.url), `/* OxiCartas · as 25 estruturas. ARQUIVO GERADO por scripts/gerar-moleculas.mjs: não edite à mão.\n   f função, g átomos do grupo, l ligações [a, b, ordem], an anéis aromáticos, a desenho condensado [letra, x, y, lado do H, H], b desenho em bastão, e e eb escalas. */\nexport const MOL = {\n${Object.entries(M).map(([k, v]) => `  ${JSON.stringify(k)}: ${JSON.stringify(v)}`).join(",\n")}\n};\n`);
+fs.writeFileSync(new URL("../js/moleculas.js", import.meta.url), `/* OxiCartas · as 35 estruturas. ARQUIVO GERADO por scripts/gerar-moleculas.mjs: não edite à mão.\n   f função, g átomos do grupo, l ligações [a, b, ordem], an anéis aromáticos, a desenho condensado [letra, x, y, lado do H, H], b desenho em bastão, e e eb escalas. */\nexport const MOL = {\n${Object.entries(M).map(([k, v]) => `  ${JSON.stringify(k)}: ${JSON.stringify(v)}`).join(",\n")}\n};\n`);

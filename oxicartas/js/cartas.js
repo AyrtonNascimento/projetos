@@ -1,6 +1,6 @@
 /* OxiCartas · Estruturas I · as cartas. O jogo de papel tem 17 pranchas de 12 cartas (204 posições); CARTAS guarda todas, com o código prancha-posição, e mais as sete da prancha 18, só digital.
    BARALHO é o que se joga: 207 cartas. Decisões do autor em 30/12/2026: oito CF por função (saem as quatro de ácidos repetidas na prancha 11) e cinco CE por função
-   (entram sete, e duas repetidas viram outras; "papel" guarda o que está impresso).
+   (entram sete, e três repetidas viram outras; "papel" guarda o que está impresso).
    A função e o nome de cada estrutura não são digitados: vêm de moleculas.js, gerado e conferido pelos módulos do OrganiLab. Sem DOM. */
 import { MOL } from "./moleculas.js";
 export const CORES = { vm: { nome: "vermelho", simb: "triângulo", hex: "#d3202a", txt: "#fff" }, vd: { nome: "verde", simb: "círculo", hex: "#0a7a3c", txt: "#fff" }, am: { nome: "amarelo", simb: "losango", hex: "#ffd21a", txt: "#1f1e22" }, az: { nome: "azul", simb: "quadrado", hex: "#1257b0", txt: "#fff" } };
@@ -36,7 +36,7 @@ const PRANCHAS = [
   [...f("aldeido", "vm", "az", "vd", "am"), ...e(["COC", "Cc1ccc(O)cc1", "CC(C)C(O)C(C)C", "CCCCOC=O"])],
   [...f("cetona", "am", "vd"), ...f("acido", "am", "vd", "vm", "az")],
   e(["CC=O", "CCCC(=O)O", "CCC(C)C(C)C(C)=O", "CCC(C)=O", "CCOc1ccccc1", "CC(C)(C)CCO", "Cc1ccc(O)cc1CC", "CCOC(C)=O", "CCCC=O<CC=O", "CCCC(C)=CC(=O)O", "CCC(=O)O", "Cc1cc(O)cc(CC)c1"]),
-  e(["CC(C)CC=O", "CC=CC(O)CC(C)C", "Oc1ccc(C)c(O)c1C", "CC(C)O", "CCOC(C)=O", "CC(=O)O", "CCOC(=O)CC(C)C", "COC(C)(C)C", "CCCC(C(C)C)C(C)=O", "CCC(C)OC", "CCC=O", "CC(C)=O<COC(C)(C)C"]),
+  e(["CC(C)CC=O", "CC=CC(O)CC(C)C", "Oc1ccc(C)c(O)c1C", "CC(C)O", "CC(C)CCOC(C)=O<CCOC(C)=O", "CC(=O)O", "CCOC(=O)CC(C)C", "COC(C)(C)C", "CCCC(C(C)C)C(C)=O", "CCC(C)OC", "CCC=O", "CC(C)=O<COC(C)(C)C"]),
   [...f("fenol", "vm", "az", "am", "vd"), ...f("cetona", "vm", "az")],
   [...f("ester", "vm", "az"), ...f("alcool", "vm", "az", "am", "vd")],
   [["CCO", "vd"], ["Oc1ccccc1", "vd"], ["O=Cc1ccccc1", "az"], ["CCC(=O)CC", "vm"], ["O=C(O)c1ccccc1", "az"], ["CCOCC", "am"], ["CCCC(=O)OCC", "vm"]].map(([valor, cor]) => ({ tipo: "CE", valor, cor, nova: true })),
@@ -45,8 +45,6 @@ export const CARTAS = PRANCHAS.flatMap((L, p) => L.map((c, i) => ({ id: p * 12 +
 export const BARALHO = CARTAS.filter(c => !c.fora), carta = id => CARTAS[id - 1];
 export const func = c => c.tipo === "CF" ? c.valor : c.tipo === "CE" ? MOL[c.valor].f : null;
 export const preta = c => c.cor === null, eNumero = c => c.tipo === "num";
-/* o etanoato de etila aparece em duas cartas com desenhos diferentes, como no papel: a verde vai em bastão */
-export const emBastao = c => c.cod === "OX-1505";
 /* "CH₃–CO–CH₃" lido em voz alta, sem dizer a função */
 export const ditar = t => t.replace(/[\[\]]/g, m => m === "[" ? "(" : ")").replace(/\)([₀-₉])/g, (_, d) => `), ${"₀₁₂₃₄₅₆₇₈₉".indexOf(d)} vezes, `)
   .replace(/[₀-₉]/g, x => " " + "₀₁₂₃₄₅₆₇₈₉".indexOf(x)).replace(/=/g, ", dupla, ").replace(/–/g, ", ").replace(/\(/g, ", ramo ").replace(/\)/g, ", ").replace(/(\d)(?=[A-Z])/g, "$1 ").replace(/([A-Z])(?=[A-Z])/g, "$1 ").replace(/(, )+/g, ", ").replace(/ ,/g, ",").replace(/,\s*,/g, ",").trim().replace(/,$/, "");

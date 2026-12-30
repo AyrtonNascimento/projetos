@@ -4,6 +4,7 @@ const sorteia = L => L[Math.floor(Math.random() * L.length)], BOAS = ["Isso! Voc
 const FALAS = {
   jogar: "Oi, eu sou o Oxi! Cor igual vale, mas ligação de função vale mais XP.",
   aprender: "Achou o oxigênio? Então olhe para os vizinhos dele.",
+  desafios: "O Feiticeiro é meu amigo. Leia com calma e olhe para o oxigênio!",
   cartas: "Toque em uma carta para abrir a ficha. Tente dizer a função antes!",
   auditoria: "Aqui mostramos o que mudou em relação ao papel, carta por carta.",
   desempenho: "Veja o quanto você já caminhou!",
