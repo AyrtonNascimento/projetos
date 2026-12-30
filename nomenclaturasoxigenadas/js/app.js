@@ -5,7 +5,7 @@ import { MOL } from "./moleculas.js";
 import { P, ligar, salvar } from "./progresso.js"; import { ligarAparencia, estatisticas } from "./aparencia.js"; import "./ver3d.js";
 import * as OFF from "./offline.js"; import { vestir, despir } from "./mascote.js";
 const NOME = "OxiNomes";
-const ROTAS = { inicio: ["inicio", "Início"], jogar: ["jogar", "Jogar"], aprender: ["aprender", "Aprender"], cartas: ["cartastela", "O baralho"], auditoria: ["auditoria", "Auditoria das cartas"], desempenho: ["desempenho", "Meu desempenho"], sobre: ["sobre", "Sobre o projeto"] };
+const ROTAS = { inicio: ["inicio", "Início"], jogar: ["jogar", "Jogar"], aprender: ["aprender", "Aprender"], laboratorio: ["laboratorio", "Laboratório de Nomenclatura"], desafios: ["desafios", "Desafios"], cartas: ["cartastela", "O baralho"], auditoria: ["auditoria", "Auditoria das cartas"], desempenho: ["desempenho", "Meu desempenho"], sobre: ["sobre", "Sobre o projeto"] };
 let atual = null, pedido = 0, aqui = "", abriu = false;
 const foto = () => ({ x: xp(P), n: nivel(xp(P)).n, m: new Set(missoes(P).filter(m => m.ok).map(m => m.id)), d: new Set(medalhas(P).filter(m => m.ok).map(m => m.t)) }); let antes = foto();
 function chip(){ const t = xp(P), e = $("#xpChip"); e.hidden = false; e.innerHTML = `<b>${nivel(t).nome}</b><span>${t} XP</span>`; }
@@ -24,5 +24,5 @@ async function rota(){
 }
 ligarAparencia(); window.OX_STATS = estatisticas;
 OFF.iniciar($("#offAviso")); chip();
-ligar(() => { antes = foto(); chip(); if (["inicio", "desempenho"].includes(aqui)) rota(); }); antes = foto(); chip();
+ligar(() => { antes = foto(); chip(); if (["inicio", "desempenho"].includes(aqui) || /^#\/(laboratorio|desafios)$/.test(location.hash)) rota(); }); antes = foto(); chip();
 addEventListener("hashchange", rota); rota();

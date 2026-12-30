@@ -4,9 +4,9 @@
    Módulo novo entra em MODULOS (confira com: node ../ferramentas/conferir-offline.mjs nomenclaturasoxigenadas). */
 const V = new URL(self.location.href).searchParams.get("v") || "0";
 const CACHE = "oxinomes-" + V, EXTERNO = "oxinomes-externo";
-const MODULOS = ["app","aparencia","aprender","arte","auditoria","captura","cartas","cartastela","desafio","desempenho","inicio","jogar","kit","leque3d","mascote","mesa-comum","moleculas","motor","offline","partes","pergunta","progresso","sobre","treino","util","ver3d","xp"];
+const MODULOS = ["app","aparencia","aprender","arte","auditoria","captura","cartas","cartastela","desafio","desafios","desempenho","inicio","jogar","kit","laboratorio","leque3d","mascote","mesa-comum","moleculas","motor","offline","partes","passos","pergunta","progresso","sobre","treino","util","ver3d","xp"];
 const ARQUIVOS = [
-  "./", "index.html", "manifest.webmanifest?v=on1", "../oxicartas/css/oxicartas.css?v=4", "css/oxinomes.css?v=1", ...MODULOS.map(m => `js/${m}.js`), "js/app.js?v=1", "js/kit.js?v=1", "dados/moleculas3d.json", "geptec-kit.js?v=1",
+  "./", "index.html", "manifest.webmanifest?v=on1", "../oxicartas/css/oxicartas.css?v=4", "css/oxinomes.css?v=2", ...MODULOS.map(m => `js/${m}.js`), "js/app.js?v=2", "js/kit.js?v=1", "dados/moleculas3d.json", "geptec-kit.js?v=1",
   "geptec-circulo.png", "geptec-horizontal.png", "ifal-horizontal.png", "ifal-vertical.png", "icone-192.png?v=on1", "icone-512.png?v=on1",
   "../oxicartas/js/lab/visor.js", "../oxicartas/js/lab/funcoes.js", "../roletasdonox/js/unidade.js", ...["conteudo/oxigenadas", "conteudo/util", "estrutura", "nomenclatura", "desenho2d", "propriedades"].map(m => `../organica/js/${m}.js`), "../geometriamolecular/vendor/three/three.module.min.js",
   ...["util", "visor3d", "quimica", "vsepr"].map(m => `../geometriamolecular/js/${m}.js`),
