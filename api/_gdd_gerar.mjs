@@ -3,22 +3,25 @@
    Rodar:  node api/_gdd_gerar.mjs
    Os arquivos começam com "_": o .htaccess da api/ bloqueia o acesso direto;
    só saem por api/admin-gdd.php, para o administrador.
-   O conteúdo de cada jogo está em _gdd_jogos.mjs.
+   O conteúdo de cada jogo está em _gdd_jogos.mjs; o das plataformas
+   que não são jogos, em _gdd_plataformas.mjs (campo ehPlataforma: true).
    ========================================================= */
 import { writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { JOGOS } from "./_gdd_jogos.mjs";
+import { PLATAFORMAS } from "./_gdd_plataformas.mjs";
 
 const AQUI = dirname(fileURLToPath(import.meta.url));
-const DATA = "11/12/2026";
 /* Histórico comum a todos os GDDs de jogo. Cada mudança pedida num jogo entra no "historico" da ficha dele
    (em _gdd_jogos.mjs); mudanças que valem para todos entram aqui. A capa mostra a última versão. */
 const HIST_TODOS = [
   ["1.0", "11/12/2026", "Primeira versão deste GDD, separada do GDD geral do GEPTEC (que continua valendo para o que é comum a todos os jogos)."],
   ["1.1", "11/12/2026", "Tabelas e quadros ganharam o botão “Salvar em imagem”; o texto passou a ser editável pelo administrador na própria página."],
 ];
-const historico = (g) => [...HIST_TODOS, ...(g.historico || [])];
+/* Em ordem de versão, qualquer que seja a ordem na ficha: a capa mostra a maior. Ficha que já conta a própria 1.0 não recebe as linhas comuns. */
+const ordem = (a, b) => { const x = a[0].split(".").map(Number), y = b[0].split(".").map(Number); return x[0] - y[0] || (x[1] || 0) - (y[1] || 0) || (x[2] || 0) - (y[2] || 0); };
+const historico = (g) => { const h = g.historico || []; return [...(h.some((l) => l[0] === "1.0") ? [] : HIST_TODOS), ...h].sort(ordem); };
 const ultima = (g) => historico(g).at(-1);
 const LINHAS = {
   1: "Tecnologias Educacionais e Jogos",
@@ -129,54 +132,55 @@ const selos = (ls) => `<div class="selos-g">${ls.map((n) => `<span class="lp l${
 function doc(g) {
   NFIG = 0;
   const S = []; let n = 0;
+  const P = !!g.ehPlataforma, ou = (jogo, plat) => P ? plat : jogo;
   const sec = (titulo, corpo) => { n++; S.push(`<section id="s${n}"><h2><span>${n}</span>${titulo}</h2>${corpo}</section>`); };
   const graf = (k) => (g.graficos || []).filter((x) => x.sec === k).map((x) => (x.antes || "") + grafico(x.cfg, x.alto) + (x.nota ? `<p class="nota">${x.nota}</p>` : "")).join("");
 
   sec("Identificação e controle do documento", ficha([
-    ["Jogo", `${g.emoji} <b>${g.nome}</b>`], ["Tipo", g.genero], ["Pasta no repositório", `<code>${g.pasta}/</code>`],
+    [ou("Jogo", "Projeto"), `${g.emoji} <b>${g.nome}</b>`], ["Tipo", g.genero], ["Pasta no repositório", `<code>${g.pasta}/</code>`],
     ["Endereço", `<code>https://institutoidv.org/geptec/${g.pasta}/</code>`], ["Instituição", "IFAL – Campus Batalha · GEPTEC"],
     ["Linhas de Pesquisa", g.linhas.map((l) => `Linha ${l} – ${LINHAS[l]}`).join("<br>")],
     ["Plataforma", g.plataforma || "Navegador (celular, tablet e computador), sem instalação"],
-    ["Público", g.publico], ["Duração típica", g.duracao], ["Quem lê este GDD", "Administrador, coordenação do GEPTEC, professores que vão aplicar o jogo e desenvolvedores que vão mantê-lo"]
+    ["Público", g.publico], ["Duração típica", g.duracao], ["Quem lê este GDD", "Administrador, coordenação do GEPTEC, professores que vão usar o projeto e desenvolvedores que vão mantê-lo"]
   ]) + `<h3>Histórico de versões</h3>` + tabela(["Versão", "Data", "O que mudou"], historico(g)) +
-    `<p class="nota">Este documento descreve o que está no código em ${DATA}. O que é proposta ou estimativa está marcado no próprio trecho.</p>`);
+    `<p class="nota">Este documento descreve o que está no código em ${ultima(g)[1]}. O que é proposta ou estimativa está marcado no próprio trecho.</p>`);
 
   sec("Visão geral e conceito", `<p class="lead">${g.pitch}</p>` +
     (g.kpis ? `<div class="kpis">${g.kpis.map(([t, v]) => `<div class="kpi"><span>${t}</span><b>${v}</b></div>`).join("")}</div>` : "") +
-    `<h3>Pilares deste jogo</h3>` + tabela(["Pilar", "Como aparece"], g.pilares) + (g.diferencial ? `<h3>O que torna este jogo diferente</h3>${lista(g.diferencial)}` : ""));
+    `<h3>Pilares</h3>` + tabela(["Pilar", "Como aparece"], g.pilares) + (g.diferencial ? `<h3>O que ${ou("torna este jogo", "o torna")} diferente</h3>${lista(g.diferencial)}` : ""));
 
-  sec("Público, contexto e modos de uso", tabela(["Modo", "Quem usa", "Como funciona"], g.modos) + (g.contexto ? `<h3>Contexto de uso em sala</h3>${lista(g.contexto)}` : ""));
+  sec("Público, contexto e modos de uso", tabela(["Modo", "Quem usa", "Como funciona"], g.modos) + (g.contexto ? `<h3>${ou("Contexto de uso em sala", "Contexto de uso")}</h3>${lista(g.contexto)}` : ""));
 
-  sec("Objetivos de aprendizagem e conteúdos", `<h3>Ao final, o estudante deve conseguir</h3>${lista(g.objetivos)}<h3>Conteúdos</h3><p>${g.conteudos}</p>` +
+  sec("Objetivos de aprendizagem e conteúdos", `<h3>${ou("Ao final, o estudante deve conseguir", "O que a pessoa consegue fazer")}</h3>${lista(g.objetivos)}<h3>Conteúdos</h3><p>${g.conteudos}</p>` +
     (g.bncc ? `<h3>Alinhamento com a BNCC</h3>` + tabela(["Unidade", "Habilidades da BNCC (Ciências da Natureza – EM)"], g.bncc) : "") + graf(4));
 
-  sec("Ciclo de jogo (fluxograma)", `<p>${g.ciclo.texto}</p>` + fig(svgFluxo(g.ciclo.passos, "Ciclo de jogo – " + g.nome, g.ciclo.volta), g.ciclo.legenda) + (g.ciclo.extra || "") + graf(5));
+  sec(ou("Ciclo de jogo (fluxograma)", "Ciclo de uso (fluxograma)"), `<p>${g.ciclo.texto}</p>` + fig(svgFluxo(g.ciclo.passos, ou("Ciclo de jogo – ", "Ciclo de uso – ") + g.nome, g.ciclo.volta), g.ciclo.legenda) + (g.ciclo.extra || "") + graf(5));
 
   sec("Telas e navegação", `<p>${g.telas.texto}</p>` + fig(svgMapa(g.telas.raiz, g.telas.filhos, "Mapa de telas – " + g.nome), "Mapa de telas e caminhos de navegação do " + g.nome + ".") +
     (g.wire ? fig(g.wire.html, g.wire.legenda) : "") + (g.telas.extra || ""));
 
-  sec("Botões e controles", `<p>Todos os botões funcionam com mouse, toque e teclado (Tab + Enter/Espaço). O botão ♿ abre o painel de acessibilidade comum a todos os jogos.</p>` + tabela(["Botão", "Onde fica", "O que faz"], g.botoes));
+  sec("Botões e controles", `<p>Todos os botões funcionam com mouse, toque e teclado (Tab + Enter/Espaço). ${g.acessTexto ? "" : "O botão ♿ abre o painel de acessibilidade comum a todos os projetos do GEPTEC."}</p>` + tabela(["Botão", "Onde fica", "O que faz"], g.botoes));
 
-  sec("Regras, mecânicas e pontuação", tabela(["Regra / mecânica", "Detalhe"], g.mecanicas) + graf(8));
+  sec(ou("Regras, mecânicas e pontuação", "Regras de funcionamento"), tabela([ou("Regra / mecânica", "Regra"), "Detalhe"], g.mecanicas) + graf(8));
 
-  sec("Conteúdo e dados do jogo", `<p>${g.dados.texto}</p>` + (g.dados.tabela ? tabela(g.dados.tabela[0], g.dados.tabela[1]) : "") + graf(9));
+  sec(ou("Conteúdo e dados do jogo", "Conteúdo e dados"), `<p>${g.dados.texto}</p>` + (g.dados.tabela ? tabela(g.dados.tabela[0], g.dados.tabela[1]) : "") + graf(9));
 
-  sec("Design pedagógico", tabela(["Fundamento", "Como aparece neste jogo"], g.pedagogia.fundamentos) +
+  sec("Design pedagógico", tabela(["Fundamento", ou("Como aparece neste jogo", "Como aparece")], g.pedagogia.fundamentos) +
     `<h3>Papel do professor</h3>${lista(g.pedagogia.professor)}` +
-    `<h3>Autoavaliação deste jogo</h3><p>${g.pedagogia.autoTexto || "Ao final, o estudante dá uma nota de 1 a 5 para cada item abaixo, escolhe como se sentiu e responde “o que foi mais difícil” e “o que aprendeu / quer melhorar”. Vai junto o desempenho no jogo. O envio grava no banco (painel do administrador) e manda e-mail ao professor."}</p>` +
-    `<ol>${g.pedagogia.auto.map((i) => `<li>${i}</li>`).join("")}</ol>` + graf(10));
+    (P ? "" : `<h3>Autoavaliação deste jogo</h3><p>${g.pedagogia.autoTexto || "Ao final, o estudante dá uma nota de 1 a 5 para cada item abaixo, escolhe como se sentiu e responde “o que foi mais difícil” e “o que aprendeu / quer melhorar”. Vai junto o desempenho no jogo. O envio grava no banco (painel do administrador) e manda e-mail ao professor."}</p>` +
+    `<ol>${(g.pedagogia.auto || []).map((i) => `<li>${i}</li>`).join("")}</ol>`) + graf(10));
 
-  sec("Design lúdico", `<p>Modelo <b>MDA</b>: as mecânicas (regras) geram dinâmicas (comportamentos durante o jogo) que produzem estéticas (a experiência sentida).</p>` +
+  sec("Design lúdico", `<p>Modelo <b>MDA</b>: as mecânicas (regras) geram dinâmicas (comportamentos durante o uso) que produzem estéticas (a experiência sentida).</p>` +
     tabela(["Mecânica", "Dinâmica", "Estética (experiência)"], g.ludico.mda) +
     grafico({ tipo: "radar", titulo: "Perfil lúdico estimado (0 a 3)", rotulos: ["Sorte", "Estratégia", "Cooperação", "Competição", "Exploração", "Narrativa", "Imersão 3D"], series: [{ nome: g.nome, valores: g.ludico.radar, cor: g.cor }], min: 0, max: 3 }, true) +
     `<p class="nota">O perfil lúdico é uma estimativa da equipe a partir das mecânicas, não uma medida feita com alunos.</p>` + (g.ludico.extra || ""));
 
-  sec("Acessibilidade e inclusão", `<p>O jogo carrega o <code>acessibilidade.js</code> comum do GEPTEC: o estudante pode informar uma necessidade (opcional, com consentimento) e o sistema liga os ajustes, ou ele liga cada ajuste à mão. O professor vê só os ajustes ligados, nunca o tipo de deficiência.</p>` +
-    tabela(["Ajuste", "Como vale neste jogo"], g.acess) + (g.acessExtra ? `<h3>Recursos próprios do jogo</h3>${lista(g.acessExtra)}` : ""));
+  sec("Acessibilidade e inclusão", `<p>${g.acessTexto || `O ${ou("jogo", "projeto")} carrega o <code>acessibilidade.js</code> comum do GEPTEC: o estudante pode informar uma necessidade (opcional, com consentimento) e o sistema liga os ajustes, ou ele liga cada ajuste à mão. O professor vê só os ajustes ligados, nunca o tipo de deficiência.`}</p>` +
+    tabela(["Ajuste", ou("Como vale neste jogo", "Como vale")], g.acess) + (g.acessExtra ? `<h3>Recursos próprios</h3>${lista(g.acessExtra)}` : ""));
 
   sec("3D, Realidade Aumentada (RA) e Realidade Virtual (RV)", g.xr);
 
-  sec("Tecnologia: linguagens, arquivos, bibliotecas e sites", `<h3>Linguagens</h3>` + tabela(["Linguagem", "Uso neste jogo"], g.tec.linguagens) +
+  sec("Tecnologia: linguagens, arquivos, bibliotecas e sites", `<h3>Linguagens</h3>` + tabela(["Linguagem", ou("Uso neste jogo", "Uso")], g.tec.linguagens) +
     `<h3>Arquivos</h3>` + tabela(["Arquivo", "Papel"], g.tec.arquivos) +
     `<h3>Bibliotecas, plugins e fontes</h3>` + tabela(["Nome", "Versão", "Licença", "Para que serve"], g.tec.libs) +
     `<h3>Sites e serviços externos</h3>` + tabela(["Site / serviço", "Para que serve"], g.tec.sites) + graf(14));
@@ -186,7 +190,7 @@ function doc(g) {
     `<h3>Ações da API usadas</h3>` + tabela(["Arquivo PHP", "Ações"], g.tec.api) +
     `<h3>Tabelas do banco</h3><div class="chips">${g.tec.tabelas.map((t) => `<span>${t}</span>`).join("")}</div>`);
 
-  sec("Dados, privacidade e segurança (LGPD)", lista(g.lgpd.concat([
+  sec("Dados, privacidade e segurança (LGPD)", lista(g.lgpd.concat(g.lgpdSo ? [] : [
     "Senhas com <code>password_hash</code> (bcrypt); sessão com cookie <code>HttpOnly</code>; limite de tentativas de login.",
     "O tipo de deficiência é opcional, pedido com consentimento, e só o administrador vê (dado sensível, LGPD art. 11).",
     "O estudante pode baixar ou apagar os próprios dados pela conta do GEPTEC."])));
@@ -203,7 +207,7 @@ function doc(g) {
   <p class="capa-sub">${g.subtitulo}</p>
   <div class="capa-meta"><div><b>Versão</b>${ultima(g)[0]}</div><div><b>Data</b>${ultima(g)[1]}</div><div><b>Pasta</b>${g.pasta}/</div><div><b>Acesso</b>Restrito ao administrador</div></div>
   ${selos(g.linhas)}
-  <p class="nota">GDD específico deste jogo. O GDD geral do GEPTEC descreve o que é comum a todos (site, conta, acessibilidade, autoavaliação, área do administrador, infraestrutura).</p>
+  <p class="nota">GDD específico deste ${ou("jogo", "projeto")}. O GDD geral do GEPTEC descreve o que é comum a todos (site, conta, acessibilidade, autoavaliação, área do administrador, infraestrutura).</p>
 </header>`;
   const defs = `<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
 <marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0d3b66"/></marker>
@@ -212,7 +216,7 @@ function doc(g) {
   return `<!-- GDD do jogo ${g.nome}. Gerado por api/_gdd_gerar.mjs; servido só ao administrador por admin-gdd.php. -->\n${defs}\n${capa}\n${S.join("\n")}\n`;
 }
 
-for (const g of JOGOS) {
+for (const g of [...JOGOS, ...PLATAFORMAS]) {
   const html = doc(g);
   writeFileSync(join(AQUI, `_gdd-${g.id}.html`), html);
   console.log(`_gdd-${g.id}.html`, html.length, "bytes,", NFIG, "figuras");

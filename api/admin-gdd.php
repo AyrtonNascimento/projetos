@@ -16,7 +16,9 @@ require __DIR__ . '/_base.php';
 $adm = exigirAdmin();
 const GDDS = ['geral' => '_gdd.html', 'roleta' => '_gdd-roleta.html', 'labquim' => '_gdd-labquim.html',
   'auraorganica' => '_gdd-auraorganica.html', 'geomol' => '_gdd-geomol.html', 'dadospauling' => '_gdd-dadospauling.html', 'domino' => '_gdd-domino.html', 'hidrocarbonetos' => '_gdd-hidrocarbonetos.html',
-  'farm' => '_gdd-farm.html', 'nucleo' => '_gdd-nucleo.html', 'probabilidade' => '_gdd-probabilidade.html', 'organica' => '_gdd-organica.html', 'separalab' => '_gdd-separalab.html'];
+  'farm' => '_gdd-farm.html', 'nucleo' => '_gdd-nucleo.html', 'probabilidade' => '_gdd-probabilidade.html', 'organica' => '_gdd-organica.html', 'separalab' => '_gdd-separalab.html',
+  'nitrogenadas_roletas' => '_gdd-nitrogenadas_roletas.html', 'dados_oxigenadas' => '_gdd-dados_oxigenadas.html', 'placas_oxigenadas' => '_gdd-placas_oxigenadas.html', 'roletas_nox' => '_gdd-roletas_nox.html',
+  'aprovae' => '_gdd-aprovae.html', 'valida' => '_gdd-valida.html', 'publicacoes' => '_gdd-publicacoes.html', 'estudio3d' => '_gdd-estudio3d.html'];
 
 function gdd_ler(string $chave): ?array {
     $st = db()->prepare('SELECT dados, atualizado_em FROM site_conteudo WHERE chave = ?');

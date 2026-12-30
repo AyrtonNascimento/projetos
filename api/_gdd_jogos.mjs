@@ -901,3 +901,4 @@ const NOX = {
 };
 
 export const JOGOS = [ROLETA_PAULING, LABQUIM, AURA, GEOMOL, DADOS, FARM, NUCLEO, PROB, ORGANICA, SEPARALAB, DOMINO, HIDRO, NITRO, OXI, PLA, NOX];
+export { acess, FUND_BASE, REF_COMUNS, SITES_COMUNS };   // usados por _gdd_plataformas.mjs
