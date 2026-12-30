@@ -6,8 +6,8 @@ const V = new URL(self.location.href).searchParams.get("v") || "0";
 const CACHE = "dominodonox-" + V, EXTERNO = "dominodonox-externo";
 const MODULOS = ["app","aprender","arte","auditoria","calculadora","captura-dx","contas","desempenho","domino3d","inicio","jogar","motor","offline","pecas","pecastela","pergunta","revisao","sobre","treinar","util","xp"];
 const ARQUIVOS = [
-  "./", "index.html", "manifest.webmanifest?v=dx1", "css/dominodonox.css?v=1", ...MODULOS.map(m => `js/${m}.js`), "js/app.js?v=1", "geptec-kit.js?v=1",
-  "geptec-circulo.png", "geptec-horizontal.png", "ifal-horizontal.png", "ifal-vertical.png", "icone-192.png?v=dx1", "icone-512.png?v=dx1",
+  "./", "index.html", "manifest.webmanifest?v=dx2", "css/dominodonox.css?v=1", ...MODULOS.map(m => `js/${m}.js`), "js/app.js?v=1", "geptec-kit.js?v=1",
+  "geptec-circulo.png", "geptec-horizontal.png", "ifal-horizontal.png", "ifal-vertical.png", "icone-192.png?v=dx2", "icone-512.png?v=dx2",
   ...Array.from({ length: 28 }, (_, i) => `pecas/${String(i + 1).padStart(2, "0")}.webp`), "pecas/verso.webp", "../roletasdonox/js/nox/quimica.js", "../roletasdonox/js/conteudo.js", "../geometriamolecular/js/util.js", "../geometriamolecular/vendor/three/three.module.min.js",
   "../auth.js?v=26", "../acessibilidade.js?v=2", "../compartilhar.js?v=1", "../contador.js?v=2", "../captura.js?v=6", "../mp4inteiro.js?v=1", "../3d/botao.js?v=1"
 ];
