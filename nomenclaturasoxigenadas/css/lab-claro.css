@@ -1,0 +1,13 @@
+/* OxiNomes · a página das moléculas no tema claro. A base (OxigenoDados 3D e OxiCartas) é escura com a classe "jogo" no body;
+   no tema claro, js/lab/app.js tira essa classe e aqui as cores pensadas para o fundo escuro ganham a versão clara. O cabeçalho fica verde, como no jogo. */
+body:not(.jogo){--aura:#0f766e;--ouro:#b7791f;--claro:#1b2126;--claro2:#4a545c;--vidro:#fff;--vidro2:#f3f5f7;--risco:#c9d0d5;background:var(--fundo)}
+body:not(.jogo) .topo{background:#07512a;border-bottom:4px solid #ffd21a}
+body:not(.jogo) .xpb{background:#dfe4e8}body:not(.jogo) .no-c{background:conic-gradient(var(--c) var(--p),#d3d9dd 0)}
+body:not(.jogo) .no.atual .no-c{box-shadow:0 0 0 4px var(--fundo),0 0 0 8px #b7791f}body:not(.jogo) .mapa li+li::before{border-color:#8d99a1}
+body:not(.jogo) :is(.cad-n line,.cad-n circle){stroke:#8d99a1}body:not(.jogo) .medalhas svg{stroke:#8d99a1}
+body:not(.jogo) .quem-o .certa{background:#dff3e8}body:not(.jogo) .quem-o .certa .rv{--c:#0b6b4f}
+body:not(.jogo) .unj .passos-n i{background:#fff;border-color:#8d99a1}body:not(.jogo) .unj .passos-n li+li a::before{background:#d3d9dd}
+body:not(.jogo) .xp-a{background:#fff;color:var(--tinta);border-color:#b7791f}body:not(.jogo) .visita{--c:#c2312b}
+body:not(.jogo) :is(.jor a:not([class]),.como summary,.rodape a){color:#1257b0}body:not(.jogo) .cat-enol{--c:#0f766e}
+/* com 13 áreas no menu, os links ficam um pouco mais compactos entre 1240 e 1599 px (abaixo disso o menu vira botão) */
+@media(min-width:1240px) and (max-width:1599px){.topo{gap:0 10px}.topo .abas a{padding-inline:3px;font-size:.92rem}}

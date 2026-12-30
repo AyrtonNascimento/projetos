@@ -28,3 +28,5 @@ html[data-tema=claro] .topo{background:#07512a}
 @media(max-width:860px){.lab{grid-template-columns:minmax(0,1fr)}.lab-e{max-width:420px}.lab-l{aspect-ratio:3/2}}
 @media(max-width:560px){.lab-num{grid-template-columns:repeat(2,minmax(0,1fr))}.lab-k .bt{min-width:44px;padding-inline:4px}}
 .lab fieldset.seg{border:0;padding:0}
+/* com 13 áreas no menu, os links ficam um pouco mais compactos entre 1240 e 1599 px (abaixo disso o menu vira botão) */
+@media(min-width:1240px) and (max-width:1599px){.topo{gap:0 12px}.abas a{padding-inline:4px;font-size:.93rem}}
