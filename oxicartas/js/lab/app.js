@@ -1,5 +1,5 @@
 /* OxiCartas · a página do laboratório: Jornada do Oxigênio, unidades, Moléculas, Comparar, RA, RV e Cartões.
-   Mesmo formato do OxigenoDados 3D e do OrganiLab 3D. As outras áreas estão em index.html; o endereço de uma área que não é daqui vai para lá. */
+   Mesmo formato do OxigenoDados 3D e do OrganiLab 3D. A cor escolhida em Aparência vale nas duas páginas: no tema claro, a página fica clara (sem a classe "jogo"). As outras áreas estão em index.html; o endereço de uma área que não é daqui vai para lá. */
 import { $, $$, esc } from "../../../geometriamolecular/js/util.js"; import { funcoes } from "./funcoes.js"; import { conferir, zerar } from "./festa.js"; import { vestir } from "./mascote.js"; import { P, ligar, salvar } from "../progresso.js"; import * as OFF from "../offline.js"; import { ligarAparencia, estatisticas } from "../aparencia.js";
 const ROTAS = { aprender: ["aprender", "Jornada do Oxigênio"], unidade: ["unidade", "Unidade"], moleculas: ["biblioteca", "Moléculas"], molecula: ["molecula", "Molécula"], comparar: ["comparar", "Comparar moléculas"], ra: ["ra", "Realidade Aumentada"], rv: ["rv", "Realidade Virtual"], cartoes: ["cartoes", "Cartões de RA"] };
 let aqui = "", atual = null, despir = () => {}, pedido = 0, abriu = false, baixando = null;
@@ -24,6 +24,7 @@ async function rota(){
     atual = t || null; despir = vestir(el, r, ctx); if (abriu) el.focus({ preventScroll: true }); abriu = true;
   } catch (e) { console.error(e); if (n === pedido) el.innerHTML = `<p class="vazio">Não foi possível abrir esta página: ${esc(e.message)}. <a href="index.html#/inicio">Voltar ao início</a></p>`; }
 }
+const cor = () => document.body.classList.toggle("jogo", document.documentElement.dataset.tema !== "claro"); cor(); new MutationObserver(cor).observe(document.documentElement, { attributes: true, attributeFilter: ["data-tema"] });
 ligarAparencia(); OFF.iniciar($("#offAviso")); window.OX_STATS = estatisticas; zerar(P);
 (async () => {
   try { ctx.D = await baixar("dados/moleculas.json"); ctx.D.porId = new Map(ctx.D.moleculas.map(m => [m.id, m])); ctx.D.porMarcador = new Map(ctx.D.moleculas.map(m => [m.marcador, m])); }
