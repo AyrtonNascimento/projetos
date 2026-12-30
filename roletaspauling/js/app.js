@@ -1,0 +1,34 @@
+/* Roletas Pauling Digital · rotas e progresso. Etapa 1: as seis roletas, o jogo, o diagrama, a tabela, os desafios e o guia. */
+import { $, $$, esc, aviso, confete, tocar, pref, mudar, guardado, guardar, telaCheia } from "./util.js";
+import { NOVO, xp, nivel, missoes, medalhas } from "./xp.js";
+import { PONTOS } from "./banco.js";
+import { PADRAO } from "./roletas.js";
+import * as OFF from "./offline.js";
+export const ID = "roletas_pauling", NOME = "Roletas Pauling Digital";
+const ROTAS = { inicio: ["inicio", "Início"], jogar: ["jogar", "Jogar"], roletas: ["seis", "As seis roletas"], regras: ["regras", "Regras da partida"], diagrama: ["diagrama", "Diagrama de Pauling"], tabela: ["tabela", "Tabela periódica"], desafios: ["desafios", "Desafios e missões"], guia: ["guia", "Guia de conceitos"], sobre: ["sobre", "Sobre o projeto"] };
+const obj = x => x && typeof x === "object" && !Array.isArray(x) ? x : {}, lista = x => Array.isArray(x) ? x : [];
+const P = NOVO(); let atual = null, pedido = 0, aqui = "", abriu = false;
+const foto = () => ({ x: xp(P), n: nivel(xp(P)).n, m: new Set(missoes(P).filter(m => m.ok).map(m => m.id)), d: new Set(medalhas(P).filter(m => m.ok).map(m => m.t)) }); let antes = foto();
+function chip(){ const t = xp(P), n = nivel(t), e = $("#xpChip"); e.hidden = false; e.innerHTML = `<b>${n.nome}</b><span>${t} XP</span>`; }
+export const ctx = { P,
+  cfg(){ const c = obj(guardado("cfg", {})); return { ...PADRAO, teoricos: false, placar: true, ...c, pesos: obj(c.pesos), pontos: { ...PONTOS, ...obj(c.pontos) } }; }, guardarCfg(c){ guardar("cfg", c); },
+  /* registra uma resposta: certa soma XP; o resto só entra no histórico do estudante, para a revisão */
+  resposta({ ok, q }){ const t = P.top[q.tipo] = P.top[q.tipo] || [0, 0]; t[1]++; if (ok) { t[0]++; if (q.at === "contexto") { if (!P.ctx.includes(q.i)) { P.ctx.push(q.i); P.pts.contexto = P.ctx.length; } } else P.pts[q.at] = (P.pts[q.at] || 0) + 1; if (q.tipo === "elemento" && !P.el.includes(q.z)) P.el.push(q.z); } ctx.salvar(); },
+  salvar(){ const d = foto(), a = antes; antes = d; chip(); if (d.x > a.x) aviso(`<b>+${d.x - a.x} XP</b>`); missoes(P).filter(m => m.ok && !a.m.has(m.id)).forEach(m => { aviso(`<b>Missão concluída: ${m.t}</b> +${PONTOS.missao} XP`, 6000); confete(); tocar("festa"); }); medalhas(P).filter(m => m.ok && !a.d.has(m.t)).forEach(m => aviso(`<b>Medalha: ${m.t}</b> ${m.d}.`, 6000)); if (d.n > a.n) { aviso(`<b>Você chegou à ${nivel(d.x).nome.toLowerCase()}!</b>`, 6000); confete(); } if (window.GEPTEC_AUTH) GEPTEC_AUTH.salvarProgresso(ID); }
+};
+async function rota(){
+  const [nome, ...par] = location.hash.replace(/^#\/?/, "").split("/").map(s => { try { return decodeURIComponent(s) || undefined; } catch (e) { return undefined; } });
+  const r = aqui = ROTAS[nome] ? nome : "inicio", k = ++pedido, el = $("#conteudo"); atual?.desmontar?.(); atual = null; telaCheia(false);
+  $("#abas").classList.remove("aberto"); $("#menuBt").setAttribute("aria-expanded", "false"); $$("#abas a").forEach(a => a.dataset.r.split(" ").includes(r) ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")); document.title = `${ROTAS[r][1]} · ${NOME}`;
+  try { const m = await import(`./${ROTAS[r][0]}.js`); if (k !== pedido) return; el.innerHTML = ""; scrollTo(0, 0); const t = await m.montar(el, ctx, par); if (k !== pedido) { t?.desmontar?.(); return; } atual = t || null; if (abriu && !el.contains(document.activeElement)) el.focus({ preventScroll: true }); abriu = true; }
+  catch (e) { console.error(e); if (k === pedido) el.innerHTML = `<p class="vazio">Não foi possível abrir esta página: ${esc(e.message)}. <a href="#/inicio">Voltar ao início</a></p>`; }
+}
+$("#menuBt").onclick = () => $("#menuBt").setAttribute("aria-expanded", String($("#abas").classList.toggle("aberto")));
+/* aparência e sons */
+const pp = $("#aparencia"), pintarPref = () => { $("[name=tema]", pp).value = pref.tema; ["som", "anima", "calma", "cheia"].forEach(k => { $(`[name=${k}]`, pp).checked = pref[k]; }); }; pintarPref();
+pp.addEventListener("change", e => { const t = e.target; mudar(t.name, t.type === "checkbox" ? t.checked : t.value); if (t.name === "som" && t.checked) tocar("certa"); }); document.addEventListener("rp:pref", pintarPref);
+document.addEventListener("click", e => { if (pp.open && !pp.contains(e.target)) pp.open = false; }); pp.addEventListener("keydown", e => { if (e.key === "Escape") { pp.open = false; $("summary", pp).focus(); } });
+window.RP_STATS = () => { const t = xp(P), v = Object.values(P.top); return [["Nível", nivel(t).nome], ["XP", String(t)], ["Rodadas concluídas", String(P.rod)], ["Respostas certas", `${v.reduce((a, x) => a + x[0], 0)} de ${v.reduce((a, x) => a + x[1], 0)}`], ["Elementos na coleção", String(P.el.length)], ["Missões concluídas", String(missoes(P).filter(m => m.ok).length)]]; };
+OFF.iniciar($("#offAviso")); chip();
+window.GEPTEC_AUTH?.progresso(ID, { obter: () => P, aplicar: d => { d = obj(d); Object.assign(P, { pts: obj(d.pts), subs: obj(d.subs), rod: +d.rod || 0, el: lista(d.el), ctx: lista(d.ctx), top: obj(d.top), dias: obj(d.dias) }); antes = foto(); chip(); if (["inicio", "tabela", "desafios"].includes(aqui)) rota(); } });
+addEventListener("hashchange", rota); rota();
