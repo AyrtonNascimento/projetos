@@ -8,7 +8,7 @@
  */
 if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === '_valida.php') { http_response_code(404); exit; }
 
-const VALIDA_VERSAO = 15;
+const VALIDA_VERSAO = 16;
 const V_ETAPAS = ['0', '1', '2', '3', '4a', '4b', '5'];
 const V_ETAPAS_EXTERNAS = ['2', '3', '4a', '4b'];          // só abrem com parecer do CEP
 const V_PUBLICOS = ['membro' => 'M', 'juiz' => 'J', 'professor' => 'P', 'estudante' => 'E', 'pesquisador' => 'R'];
@@ -42,6 +42,7 @@ const V_PRODUTOS = [
     ['roletas_nox', 'Roletas do NOX', 'roletasdonox', 'B', 'Jogo digital', '1,4', 'Número de oxidação com quatro roletas em 3D, cartas com resolução e o mago Reducery.', '⚡'],
     ['roletas_pauling', 'Roletas Pauling Digital', 'roletaspauling', 'B', 'Jogo digital', '1,4', 'Níveis, subníveis e distribuição eletrônica com seis roletas, diagrama de Pauling interativo e desafios.', '🎡'],
     ['dominox', 'DOMINOX Digital', 'dominodonox', 'B', 'Jogo digital', '1,4', 'Dominó do número de oxidação com 28 peças, cálculo guiado, treino e desafio da linha completa.', '🁢'],
+    ['baralho_nox', 'Baralho do NOX Digital', 'baralhodonox', 'B', 'Jogo digital', '1,4', 'Baralho do número de oxidação com 56 cartas: formar pares, calcular e justificar.', '🃏'],
     ['farm', 'Farm Atômico', 'FarmAtomico', 'B', 'Plataforma educacional', '1,4', 'O Caminho da Aura.', '⚛️'],
     ['nucleo', 'NÚCLEO LAB', 'NucleoLab', 'B', 'Simulador', '1,3,4', 'Laboratório Virtual de Física e Química Nuclear.', '☢️'],
     ['probabilidade', 'Roleta da Probabilidade', 'roleta', 'B', 'Jogo digital', '1,4', 'Probabilidade e genética com roleta.', '🎰'],
@@ -237,6 +238,20 @@ const V_FICHAS = [
         'acessibilidade' => 'Teclado e leitor de tela. Cada cor vem com a letra do subnível. Arrastar tem alternativa por botão. Modos escuro, alto contraste e menos estímulos. Sons desligados no início. Sem cronômetro. Botão de acessibilidade do portal.',
         'link' => 'https://institutoidv.org/geptec/roletaspauling/',
         'expectativas' => ['reconhecer quais subníveis existem em cada nível', 'fazer a distribuição eletrônica pelo diagrama de Pauling', 'relacionar a configuração eletrônica à tabela periódica'],
+    ],
+    'baralho_nox' => [
+        'descricao' => 'Versão digital do Baralho do NOX, com 56 cartas: 28 números e 28 fórmulas. Duas cartas formam par quando têm o mesmo NOX. O estudante joga com as cartas abertas, contra o computador ou em grupos. No modo Aprendizagem, calcula o NOX e escolhe a regra que explica o par. Traz a ficha de cada carta, a folha para imprimir e a auditoria do baralho.',
+        'area' => 'Química',
+        'conteudos' => 'Número de oxidação em substâncias simples, íons, compostos neutros e íons com vários átomos; peróxidos, hidretos e compostos de oxigênio com flúor.',
+        'objetivos' => "Determinar o NOX em substâncias simples, íons e compostos.\nMontar a conta em que a soma dos NOX é igual à carga.\nReconhecer as principais exceções.\nEscolher a regra que explica cada valor.",
+        'publico' => 'Ensino médio, técnico integrado e EJA; licenciatura em Química',
+        'nivel' => 'Ensino médio, técnico integrado e superior',
+        'tempo' => 'De 10 a 50 min',
+        'jogadores' => 'Individual, contra o computador ou até 4 grupos no mesmo aparelho',
+        'recursos' => 'Celular, tablet ou computador; cartas impressas são opcionais; funciona sem internet depois da primeira visita.',
+        'acessibilidade' => 'Teclado e nomes para leitor de tela. Arrastar tem alternativa por toque. Modos escuro, alto contraste e menos estímulos. Sons desligados no início. Sem cronômetro. Botão de acessibilidade do portal.',
+        'link' => 'https://institutoidv.org/geptec/baralhodonox/',
+        'expectativas' => ['determinar o NOX em substâncias simples, íons e compostos', 'reconhecer as exceções', 'justificar por que duas cartas formam par'],
     ],
     'dominox' => [
         'descricao' => 'Versão digital do DOMINOX, dominó do número de oxidação. Duas peças se ligam quando as metades que se tocam têm o mesmo NOX. O estudante joga só, contra o computador ou em grupos, e pode tentar ligar as 28 peças numa linha. Traz a ficha de cada peça, a auditoria do conjunto, uma calculadora guiada, treino por nível e unidades de conceito.',

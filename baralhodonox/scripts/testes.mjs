@@ -1,0 +1,16 @@
+/* Baralho do NOX Digital · testes das regras, sem navegador. Uso: node scripts/testes.mjs */
+import assert from "node:assert/strict";
+import * as C from "../js/cartas.js"; import * as M from "../js/motor.js";
+let n = 0; const t = (nome, f) => { f(); n++; console.log("ok", nome); };
+const freq = q => C.VALORES.map(v => C.CARTAS.filter(c => C.num(c.id) === q && C.val(c.id) === v).length);
+t("56 cartas: 28 números e 28 fórmulas diferentes", () => { assert.equal(C.CARTAS.length, 56); assert.equal(C.CARTAS.filter(c => C.num(c.id)).length, 28); assert.equal(new Set(C.CARTAS.filter(c => !C.num(c.id)).map(c => c.m)).size, 28); assert.equal(new Set(C.CARTAS.map(c => c.cod)).size, 56); });
+t("números e fórmulas batem em todos os valores, menos +3 e +4", () => { const a = freq(true), b = freq(false); C.VALORES.forEach((v, i) => assert.equal(a[i] - b[i], v === 3 ? -1 : v === 4 ? 1 : 0, `NOX ${v}`)); });
+t("NOX conferidos à mão", () => { const G = { CO2: 4, Cr2O7: 6, OF2: 2, Na4P2O7: 5, KCl: -1, Al2O3: 3, MnO4: 7, CrO3: 6, H2SO4: 6, Mn: 0, H2: 0, B4O7: 3, COCl2: 4, H4P2O5: 3, KAlSi3O8: 4, O2: 0, N: -3, MgBr2: -1, NaCl: 1, Pb: 4, NaH: -1, H2O: -2, CaS: -2, Fe2O3: 3, ZnO2: 2, O2F2: -1, CO: 2, H2O2: -1 }; assert.equal(Object.keys(G).length, 28); for (const k in G) assert.equal(C.ESPECIES[k].nox, G[k], k); });
+t("baralhos menores: sem repetição e com par para todas", () => { for (const q of [16, 28]) for (let i = 0; i < 200; i++) { const b = M.baralho(q); assert.equal(new Set(b).size, q); for (const v of C.VALORES) assert.equal(b.filter(x => C.val(x) === v && C.num(x)).length, b.filter(x => C.val(x) === v && !C.num(x)).length); } });
+t("formar pares: 16 e 28 sempre limpam a mesa", () => { for (const regra of ["nf", "nf-ff"]) for (const tam of [16, 28]) assert.equal(M.simular(1000, { jogo: "pares", tam, regra }).limpa, 1000, `${regra} ${tam}`); });
+t("baralho de 56: sobram sempre duas cartas", () => { for (const regra of ["nf", "nf-ff", "todas"]) assert.equal(M.simular(500, { jogo: "pares", tam: 56, regra }).sobra, 1000, regra); });
+t("par de valores diferentes ou da mesma carta não passa", () => { const j = M.nova({ jogo: "pares" }), a = j.mesa[0], b = j.mesa.find(x => C.val(x) !== C.val(a)); assert.equal(M.formar(j, a, b), null); assert.equal(j.pares.length, 0); assert.equal(M.combina(1, 1), false); });
+t("de 2 a 4 jogadores: toda partida termina e nenhum lugar é favorecido", () => { for (const q of [2, 3, 4]) { const s = M.simular(3000, { jogo: "mesa", n: q, tam: 28 }), r = Math.max(...s.venceu) / Math.min(...s.venceu); assert.ok(s.venceu.reduce((a, b) => a + b, 0) + s.empate === 3000); assert.ok(r < 1.35, `${q} jogadores: ${s.venceu}`); } });
+t("os níveis do computador estão em ordem", () => { const f = M.simular(3000, { jogo: "mesa", n: 2, tam: 28 }, ["medio", "facil"]).venceu, d = M.simular(3000, { jogo: "mesa", n: 2, tam: 28 }, ["medio", "dificil"]).venceu; assert.ok(f[0] > f[1] * 1.15, `fácil ${f}`); assert.ok(d[1] > d[0] * 1.15, `avançado ${d}`); });
+t("justificativas: três opções, só uma verdadeira", () => { for (const k in C.ESPECIES) for (let i = 0; i < 40; i++) { const o = C.opcoes(k), s = C.ESPECIES[k]; assert.equal(new Set(o).size, 3); assert.ok(o.includes(s.regra)); if (!s.carga && s.regra !== "soma") assert.ok(!o.includes("soma"), k); } });
+console.log(`${n} testes certos`);
