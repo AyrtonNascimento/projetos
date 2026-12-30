@@ -23,6 +23,8 @@ const FAM = {
 const AREAS = [
   ["aprender", "Jornada do Oxigênio", "Seis mundos e 16 unidades em oito passos: da cadeia de carbonos aos álcoois, carbonilas, ácidos, ésteres e funções mistas.", "fund", "M4 19V6l8-3 8 3v13l-8 3ZM12 3v18M4 6l8 3 8-3"],
   ["dados", "Jogar os dados", "Os sete dados do capítulo rolando em 3D: monte a molécula, dê o nome e veja em 3D, RA e RV. Com 8 desafios.", "ox", "M5 5h14v14H5ZM9 9h.01M15 9h.01M12 12h.01M9 15h.01M15 15h.01"],
+  ["investigar", "Investigar", "Cinco perguntas: o etanol na água, quem ferve primeiro, os cheiros que somem, o grupo que decide e os ramos da cadeia.", "ox", "M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM15.5 15.5 21 21"],
+  ["mundo", "Mundo Real", "Nove temas, da cozinha à usina de etanol, com estudos de caso e tarefas para fazer fora da tela.", "s", "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"],
   ["moleculas", "Moléculas", "Filtre por grupo, função, fórmula, nível ou aplicação, e abra o modelo 3D com a ficha e os cuidados.", "mix", "M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9ZM12 7l4.3 2.5"],
   ["comparar", "Comparar", "De duas a quatro moléculas lado a lado: álcool, éter, aldeído e ácido com dois carbonos, e quem ferve primeiro.", "fund", "M4 20V10M10 20V4M16 20v-8M21 20H2"],
   ["ra", "Realidade Aumentada", "A molécula sobre a mesa, com cartão impresso, rastreamento ou câmera de fundo.", "ox", "M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M12 8l3.5 2v4L12 16l-3.5-2v-4Z"],

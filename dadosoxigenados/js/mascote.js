@@ -4,6 +4,8 @@ import { suporta3D } from "./molecula.js";
 import { CIENTISTAS } from "./conteudo/cientistas.js";
 import { cartao, ligarCartoes } from "./retrato.js";
 import { PONTOS, invFeita, temaFeito } from "./xp.js";
+import { INVESTIGACOES } from "./conteudo/investigacoes.js";
+import { TEMAS } from "./conteudo/mundo.js";
 
 const BOAS = ["Isso! Quatro ligações em cada carbono, tudo conferido.", "Certo! A numeração começou pela ponta certa.", "Boa leitura do grupo funcional!"], QUASE = ["Quase. Confira se cada carbono tem quatro ligações.", "Essa engana muita gente: veja de que ponta começa a numeração.", "Tudo bem errar aqui: tentar também ensina."];
 const sorteia = l => l[Math.floor(Math.random() * l.length)];
@@ -33,6 +35,8 @@ const AREAS = {
   ra: { fala: "Ponha a molécula na mesa e ande em volta dela.", quem: "williamson", tit: "Quem explicou a estrutura dos éteres" },
   rv: { fala: "Aqui você entra na molécula. Sente-se antes de pôr os óculos.", quem: "liebig", tit: "Quem deu nome aos aldeídos" },
   cartoes: { fala: "Imprima, recorte e aponte a câmera: a molécula sai do papel." },
+  investigar: { fala: "Primeiro o palpite, depois o teste. Comece pelo etanol na água: quem segura quem é o meu oxigênio!", xp: P => [`Cada investigação vale ${PONTOS.inv} XP`, feitas(P.investigacoes, invFeita), INVESTIGACOES.length, "concluídas"], quem: "dumas", logo: true, tit: "Quem organizou os compostos em famílias" },
+  mundo: { fala: "Olhe em volta: tem oxigênio no vinagre, no álcool, no perfume e na garrafa PET.", xp: P => [`Cada tema vale ${PONTOS.tema} XP`, feitas(P.mundo, temaFeito), TEMAS.length, "concluídos"], quem: "chevreul", logo: true, tit: "Quem estudou as gorduras e os ácidos" },
   sobre: { fala: "Aqui está de onde vem cada informação, e o que eu corrigi no capítulo." }
 };
 const faixa = (t, v, n, f) => `<p>${t}. <b>${v} de ${n}</b> ${f}.</p><div class="xpb" aria-hidden="true"><i style="width:${Math.max(2, v / n * 100)}%"></i></div>`;

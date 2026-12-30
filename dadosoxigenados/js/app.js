@@ -9,8 +9,8 @@ import { vestir } from "./mascote.js";
 import * as OFF from "./offline.js";
 
 export const ID = "dados_oxigenadas", NOME = "OxigenoDados 3D";
-const ROTAS = { inicio: "inicio", aprender: "aprender", unidade: "unidade", dados: "dados", moleculas: "biblioteca", molecula: "molecula", comparar: "comparar", ra: "ra", rv: "rv", cartoes: "cartoes", sobre: "sobre" };
-const TITULOS = { inicio: "Início", aprender: "Aprender", unidade: "Unidade", dados: "Dados", moleculas: "Moléculas", molecula: "Molécula", comparar: "Comparar moléculas", ra: "Realidade Aumentada", rv: "Realidade Virtual", cartoes: "Cartões", sobre: "Fontes e requisitos" };
+const ROTAS = { inicio: "inicio", aprender: "aprender", unidade: "unidade", dados: "dados", investigar: "investigar", mundo: "mundo", moleculas: "biblioteca", molecula: "molecula", comparar: "comparar", ra: "ra", rv: "rv", cartoes: "cartoes", sobre: "sobre" };
+const TITULOS = { inicio: "Início", aprender: "Aprender", unidade: "Unidade", dados: "Dados", investigar: "Investigar", mundo: "Mundo Real", moleculas: "Moléculas", molecula: "Molécula", comparar: "Comparar moléculas", ra: "Realidade Aumentada", rv: "Realidade Virtual", cartoes: "Cartões", sobre: "Fontes e requisitos" };
 let aqui = "", atual = null, despir = () => {}, pedido = 0, jaAbriu = false;
 
 /* progresso do estudante, salvo na conta como nos outros projetos */
@@ -51,7 +51,7 @@ async function rota(){
 }
 
 $("#menuBt").onclick = () => { const a = $("#abas").classList.toggle("aberto"); $("#menuBt").setAttribute("aria-expanded", String(a)); };
-window.QO_STATS = () => [["Nível", (n => `${n.n} (${n.nome})`)(nivel(xp(P).total))], ["XP", String(xp(P).total)], ["Unidades concluídas", String(Object.values(P.unidades).filter(u => resumoUnidade(u).feita).length)], ["Moléculas exploradas", `${P.vistas.length} de ${ctx.D ? ctx.D.moleculas.length : "—"}`], ["Cientistas ouvidos ou lidos", String(P.sab.length)], ["Rodadas dos dados", `${+(P.rodadas || {}).c || 0} certas de ${+(P.rodadas || {}).j || 0}`], ["Desafios dos dados", `${P.desafios.length} de 8`]];
+window.QO_STATS = () => [["Nível", (n => `${n.n} (${n.nome})`)(nivel(xp(P).total))], ["XP", String(xp(P).total)], ["Unidades concluídas", String(Object.values(P.unidades).filter(u => resumoUnidade(u).feita).length)], ["Investigações concluídas", String(Object.values(P.investigacoes).filter(invFeita).length)], ["Temas do Mundo Real concluídos", String(Object.values(P.mundo).filter(temaFeito).length)], ["Moléculas exploradas", `${P.vistas.length} de ${ctx.D ? ctx.D.moleculas.length : "—"}`], ["Cientistas ouvidos ou lidos", String(P.sab.length)], ["Rodadas dos dados", `${+(P.rodadas || {}).c || 0} certas de ${+(P.rodadas || {}).j || 0}`], ["Desafios dos dados", `${P.desafios.length} de 8`]];
 zerar(P);
 OFF.iniciar($("#offAviso"));
 (async () => {
@@ -60,6 +60,6 @@ OFF.iniciar($("#offAviso"));
     ctx.D = await r.json(); ctx.D.porId = new Map(ctx.D.moleculas.map(m => [m.id, m])); ctx.D.porMarcador = new Map(ctx.D.moleculas.map(m => [m.marcador, m]));
   } catch (e) { $("#conteudo").innerHTML = `<p class="vazio">${esc(e.message)} Recarregue a página.</p>`; return; }
   if (window.GEPTEC_AUTH) GEPTEC_AUTH.progresso(ID, { obter: () => P, aplicar: d => { d = obj(d); P.trilha = d.trilha === "vestibular" ? "vestibular" : "medio"; P.desafios = lista(d.desafios); P.rodadas = obj(d.rodadas); P.vistas = lista(d.vistas); P.unidades = obj(d.unidades); P.investigacoes = obj(d.investigacoes); P.mundo = obj(d.mundo); P.quem = +d.quem || 0; P.sab = lista(d.sab); P.salas = obj(d.salas); zerar(P);
-    document.dispatchEvent(new Event("qo:progresso")); if (["inicio", "moleculas", "aprender", "unidade"].includes(aqui)) rota(); } }); // a conta chegou depois da página: desenha de novo com o progresso certo
+    document.dispatchEvent(new Event("qo:progresso")); if (["inicio", "moleculas", "aprender", "unidade", "investigar", "mundo"].includes(aqui)) rota(); } }); // a conta chegou depois da página: desenha de novo com o progresso certo
   window.addEventListener("hashchange", rota); rota();
 })();
