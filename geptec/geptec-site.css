@@ -258,3 +258,9 @@ img,video,canvas,iframe{max-width:100%}
 #eventos .filtros select,#noticias .filtros select{flex:0 1 240px}
 .nt-ic{aspect-ratio:auto;height:110px}
 @media(max-width:600px){.filtros .seg{grid-column:1/-1;display:flex}.filtros .seg .seg-b{flex:1}#eventos .filtros select,#noticias .filtros select{flex:none}}
+
+/* página de jogos */
+.todos-jogos{text-align:center;margin:20px 0 0}.jogos-barra{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:end;margin-bottom:14px}.jogos-barra label{min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:4px;font-weight:800;font-size:.9rem;color:var(--text-secondary)}.jogos-barra input,.jogos-barra select{min-height:46px;padding:8px 12px;border-radius:10px;border:2px solid var(--line);background:#fff;font:700 1rem inherit;font-family:inherit;color:var(--text-primary);max-width:100%;box-sizing:border-box}.jogos-barra .busca{flex:1 1 280px}.jogos-barra input,.jogos-barra select{width:100%}
+.assuntos{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}.assuntos button{min-height:44px;border:2px solid var(--line);background:#fff;color:var(--navy);border-radius:10px;padding:8px 14px;font:800 .92rem inherit;font-family:inherit;cursor:pointer}.assuntos button:hover{border-color:var(--navy)}.assuntos button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.assunto-j{color:var(--text-secondary);font-weight:800;font-size:.88rem}.hero.curta{padding:34px 0 30px}.hero.curta .wrap{grid-template-columns:minmax(0,1fr)}.hero.curta p{margin-bottom:0}
+@media(max-width:600px){.jogos{grid-template-columns:minmax(0,1fr)}.jogos-barra label{flex:1 1 100%}}

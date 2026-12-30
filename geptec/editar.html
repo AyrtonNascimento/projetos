@@ -194,7 +194,7 @@ details.pb .corpo{padding:14px}
     </section>
 
     <section id="aba-jogos" hidden style="padding:0">
-      <p class="ajuda-top">Escolha quais jogos aparecem no menu "Jogos digitais" e na seção de jogos da página do GEPTEC. Um jogo desligado some da página, mas continua no ar pelo endereço direto. Clique em "Salvar alterações" depois de mudar.</p>
+      <p class="ajuda-top">Escolha quais jogos aparecem na página "Jogos Digitais" e na página inicial do GEPTEC. Um jogo desligado some da página, mas continua no ar pelo endereço direto. Clique em "Salvar alterações" depois de mudar.</p>
       <div id="lista-j" class="jg-lista"></div>
     </section>
 
@@ -207,6 +207,7 @@ details.pb .corpo{padding:14px}
 
 <script src="../acessibilidade.js?v=2"></script>
 <script src="dados.js?v=20261230c"></script>
+<script src="jogos.js?v=1"></script>
 <datalist id="nomesEquipe"></datalist>
 <script>
 (() => {
@@ -455,26 +456,7 @@ $("#bRestaurar").addEventListener("click", async () => {
 });
 
 /* ---------- jogos ---------- */
-const JOGOS = [
-  ["roleta", "🎡 EletroGiro", "Diagrama de Linus Pauling com roleta."],
-  ["labquim", "⚗️ LABQUIM", "Vidrarias e equipamentos de laboratório."],
-  ["auraorganica", "🌿 Aura Orgânica", "Funções orgânicas e nomenclatura."],
-  ["geomol", "🔷 GeoMol Quest", "Moléculas em 3D, VSEPR e polaridade."],
-  ["dadospauling", "🎲 Dados Pauling", "Distribuição eletrônica com dados."],
-  ["domino", "🧩 Dominó Inorgânico", "Funções inorgânicas com as 28 peças do dominó."],
-  ["hidrocarbonetos", "🌀 Roletas dos Hidrocarbonetos", "Nomenclatura de hidrocarbonetos com três roletas e o Carbonito."],
-  ["nitrogenadas_roletas", "🧪 RoletasLab 3D", "Funções nitrogenadas com quatro roletas, 3D, RA e RV, e o Nitrogeninho."],
-  ["dados_oxigenadas", "🎲 OxigenoDados 3D", "Funções oxigenadas com os sete dados, 3D, RA e RV, e o Ox."],
-  ["dados_nitrogenadas", "🎲 NitrogenoDados 3D", "Funções nitrogenadas com os seis dados, 3D, RA e RV, e o Nitrogeninho."],
-  ["placas_oxigenadas", "🔶 PlacasLab 3D", "Funções oxigenadas com placas hexagonais, 3D, RA e RV, e a Hexa."],
-  ["roletas_nox", "⚡ Roletas do NOX", "Número de oxidação com roletas em 3D, cinco unidades de estudo e o mago Reducery."],
-  ["roletas_pauling", "🎡 Roletas Pauling Digital", "Distribuição eletrônica com seis roletas, diagrama de Pauling e desafios."],
-  ["dominox", "🁢 DOMINOX Digital", "Dominó do número de oxidação, com calculadora guiada e as 28 peças."],
-  ["farm", "⚛️ Farm Atômico", "Modelos atômicos, Jornada 3D, RA e RV."],
-  ["nucleo", "☢️ NÚCLEO LAB", "Física e química nuclear, simuladores, 3D, RA e RV."],
-  ["organica", "🔗 OrganiLab 3D", "Funções orgânicas, construtor de moléculas, 3D, RA e RV."],
-  ["separalab", "⚗️ SeparaLab 360°", "Separação de misturas: fases e componentes, 30 processos, destilação 3D, SeparaFlow e missões."],
-];
+const JOGOS = window.GEPTEC_JOGOS.map((j) => [j.id, `${j.emoji} ${j.nome}`, j.resumo]);
 function desenharJ() {
   $("#lista-j").innerHTML = JOGOS.map(([id, nome, d]) => {
     const on = S.jogos[id] !== false;

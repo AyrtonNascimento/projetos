@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jogos Digitais · GEPTEC – IFAL Campus Batalha</title>
+<meta name="description" content="Todos os jogos e laboratórios virtuais de Química do GEPTEC (IFAL Campus Batalha), com busca por nome, assunto e linha de pesquisa.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Jogos Digitais · GEPTEC – IFAL Campus Batalha">
+<meta property="og:description" content="Todos os jogos e laboratórios virtuais de Química do GEPTEC, por assunto.">
+<meta property="og:image" content="https://institutoidv.org/geptec/geptec/geptec-horizontal.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="geptec-circulo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="geptec-site.css?v=20261230a">
+</head>
+<body>
+
+<header class="inst">
+  <div class="wrap">
+    <a href="./"><img src="ifal-horizontal.png" alt="Instituto Federal de Alagoas"></a>
+    <a href="./"><img src="geptec-horizontal.png" alt="GEPTEC – página inicial"></a>
+    <nav aria-label="Seções">
+      <a href="./#sobre">Sobre</a>
+      <a href="./#linhas">Linhas</a>
+      <a href="./#equipe">Equipe</a>
+      <a href="../publicacoes/">Publicações</a>
+      <a href="../publicacoes/recomenda.html">Recomenda</a>
+      <a href="jogos.html" aria-current="page">Jogos Digitais</a>
+      <a href="validacao.html">Validação de Produtos Educacionais</a>
+      <a href="./#acessos">Acessos</a>
+      <a href="contato.html">Contato</a>
+      <a href="formulario.html" class="cta">Participar →</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero curta"><div class="wrap"><div>
+  <h1>Jogos Digitais</h1>
+  <p>Jogos e laboratórios virtuais do GEPTEC para o ensino de Química. Para jogar, entre com a sua conta do GEPTEC. Em todos, o botão ♿ ajusta letra, contraste, leitura em voz alta, Libras e movimento.</p>
+</div></div></div>
+
+<main class="wrap">
+  <section aria-label="Lista de jogos" style="padding-top:26px">
+    <div class="jogos-barra">
+      <label class="busca">Buscar<input id="j-busca" type="search" placeholder="Nome ou assunto, como NOX, dados, 3D"></label>
+      <label>Linha de pesquisa<select id="j-linha"><option value="">Todas</option></select></label>
+    </div>
+    <div class="assuntos" id="j-assuntos" role="group" aria-label="Assunto"></div>
+    <p class="contador" id="j-cont" role="status"></p>
+    <div class="jogos" id="lista-jogos"></div>
+  </section>
+</main>
+
+<footer class="rodape-j wrap" style="padding:26px 16px 90px;text-align:center"><p>GEPTEC · IFAL Campus Batalha. <a href="./">Página inicial</a> · <a href="contato.html">Contato</a></p></footer>
+
+<script src="../acessibilidade.js?v=2"></script>
+<script src="../contador.js?v=2" defer></script>
+<script src="../compartilhar.js?v=1" defer></script>
+<script src="dados.js?v=20261230c"></script>
+<script src="jogos.js?v=1"></script>
+<script>
+(async () => {
+"use strict";
+const $ = (s) => document.querySelector(s), G = window.GEPTEC, A = window.GEPTEC_ASSUNTOS;
+/* o que o administrador salvou no painel: jogos ocultos e botões desligados */
+try { const j = await (await fetch("../api/geptec-conteudo.php", { cache: "no-cache" })).json(); ["jogos", "botoes"].forEach((k) => { if (j.dados && j.dados[k]) G[k] = j.dados[k]; }); } catch (_) { /* sem servidor: mostra todos */ }
+const JOGOS = window.GEPTEC_JOGOS.filter((j) => !(G.jogos && G.jogos[j.id] === false)), B = G.botoes || {};
+const linha = (n) => (G.linhas.find((l) => l.n === n) || {}).nome || "", selo = (n) => `<span class="selo" style="--c:var(--l${n})"><i></i>Linha ${n} – ${linha(n)}</span>`;
+const limpo = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const q = new URLSearchParams(location.search); let assunto = A[q.get("assunto")] ? q.get("assunto") : "";
+$("#j-linha").innerHTML += G.linhas.map((l) => `<option value="${l.n}">${l.n} – ${l.nome}</option>`).join("");
+$("#j-assuntos").innerHTML = [["", "Todos"], ...Object.entries(A)].map(([k, t]) => [k, t, k ? JOGOS.filter((j) => j.assunto === k).length : JOGOS.length]).filter((x) => x[2]).map(([k, t, n]) => `<button type="button" data-a="${k}">${t} (${n})</button>`).join("");
+function desenhar() {
+  const b = limpo($("#j-busca").value.trim()).split(/\s+/).filter(Boolean), l = +$("#j-linha").value;
+  const L = JOGOS.filter((j) => { const t = limpo([j.nome, j.texto, j.resumo, A[j.assunto]].join(" ")); return (!assunto || j.assunto === assunto) && (!l || j.linhas.includes(l)) && b.every((p) => t.includes(p)); });
+  $("#j-assuntos").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.a === assunto)));
+  $("#j-cont").textContent = L.length === JOGOS.length ? `${L.length} jogos, do mais recente ao mais antigo` : `${L.length} de ${JOGOS.length} jogos`;
+  $("#lista-jogos").innerHTML = L.length ? L.map((j) => GEPTEC_CARTAO(j, selo)).join("") : `<div class="vazio-box">Nenhum jogo com esses filtros. <button type="button" class="btn sm" id="j-limpar">Limpar filtros</button></div>`;
+  document.querySelectorAll("#lista-jogos [data-bt]").forEach((e) => { const s = B[e.dataset.bt]; if (s === "oculto") e.hidden = true; if (s === "off") { e.setAttribute("aria-disabled", "true"); e.style.opacity = ".45"; } });
+  if ($("#j-limpar")) $("#j-limpar").onclick = () => { $("#j-busca").value = ""; $("#j-linha").value = ""; escolher(""); $("#j-busca").focus(); };
+}
+function escolher(a) { assunto = a; history.replaceState(null, "", a ? "?assunto=" + a : location.pathname); desenhar(); }
+$("#j-assuntos").onclick = (e) => { const b = e.target.closest("button"); if (b) escolher(b.dataset.a); };
+$("#j-busca").oninput = desenhar; $("#j-linha").onchange = desenhar;
+$("#lista-jogos").addEventListener("click", (e) => { if (e.target.closest('[aria-disabled="true"]')) { e.preventDefault(); e.stopPropagation(); } }, true);
+desenhar();
+})();
+</script>
+</body>
+</html>
