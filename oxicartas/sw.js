@@ -4,11 +4,15 @@
    Módulo novo entra em MODULOS (confira com: node ../ferramentas/conferir-offline.mjs oxicartas). */
 const V = new URL(self.location.href).searchParams.get("v") || "0";
 const CACHE = "oxicartas-" + V, EXTERNO = "oxicartas-externo";
-const MODULOS = ["app","aprender","arte","auditoria","captura-ox","cartas","cartastela","desafio","desafios","desempenho","grupo","inicio","jogar","leque3d","mascote","moleculas","motor","offline","pergunta","sobre","util","xp"];
+const MODULOS = ["app","aparencia","aprender","arte","auditoria","captura-ox","cartas","cartastela","desafio","desafios","desempenho","em3d","grupo","inicio","jogar","kit","leque3d","mascote","moleculas","motor","offline","pergunta","progresso","sobre","util","ver3d","xp"], LAB = ["app","aprender","biblioteca","blocos","cartoes","comparar","festa","funcoes","mapa","marcador","mascote","molecula","palco3d","ra","retrato","rv","unidade","visor","xp","conteudo/cientistas","conteudo/indice","conteudo/util"];
 const ARQUIVOS = [
-  "./", "index.html", "manifest.webmanifest?v=ox1", "css/oxicartas.css?v=2", ...MODULOS.map(m => `js/${m}.js`), "js/app.js?v=2", "geptec-kit.js?v=1",
+  "./", "index.html", "lab.html", "manifest.webmanifest?v=ox1", "css/oxicartas.css?v=3", "css/lab.css?v=1", "../dadosoxigenados/css/oxigenodados.css?v=4", ...MODULOS.map(m => `js/${m}.js`), ...LAB.map(m => `js/lab/${m}.js`), "js/app.js?v=3", "js/lab/app.js?v=1", "js/kit.js?v=1", "dados/moleculas.json", "geptec-kit.js?v=1",
   "geptec-circulo.png", "geptec-horizontal.png", "ifal-horizontal.png", "ifal-vertical.png", "icone-192.png?v=ox1", "icone-512.png?v=ox1",
-  "../roletasdonox/js/unidade.js", ...["conteudo/oxigenadas", "conteudo/util", "estrutura", "nomenclatura"].map(m => `../organica/js/${m}.js`), "../geometriamolecular/js/util.js", "../geometriamolecular/vendor/three/three.module.min.js",
+  "../roletasdonox/js/unidade.js", ...["conteudo/oxigenadas", "conteudo/util", "conteudo/fundamentos", "conteudo/mistas", "estrutura", "nomenclatura", "desenho2d", "propriedades", "quim3d", "atividades", "mecanismo", "grafico", "ensaios", "vivo"].map(m => `../organica/js/${m}.js`), "../geometriamolecular/vendor/three/three.module.min.js",
+  "../organica/dados/estruturas.json", "../organica/dados/moleculas.json", "../organica/lib/openchemlib.js", "../organica/lib/openchemlib-dados.json",
+  ...["butlerov", "chevreul", "dumas", "hofmann", "liebig", "lister", "pasteur", "williamson", "wohler", "wurtz"].map(f => `../dadosoxigenados/img/cientistas/${f}.jpg`),
+  ...["util", "visor3d", "quimica", "vsepr"].map(m => `../geometriamolecular/js/${m}.js`), "../geometriamolecular/vendor/qrcode/qrcode.js", "../geometriamolecular/vendor/aruco/aruco.js?v=1",
+  ...["controls/OrbitControls", "exporters/GLTFExporter", "exporters/USDZExporter", "libs/fflate.module"].map(m => `../geometriamolecular/vendor/three/addons/${m}.js`), "../zip.js?v=1",
   ...["mascote","palco","personagens"].map(m => `../mascote/${m}.js`),
   "../auth.js?v=28", "../acessibilidade.js?v=2", "../compartilhar.js?v=1", "../contador.js?v=2", "../captura.js?v=6", "../mp4inteiro.js?v=1", "../3d/botao.js?v=1"
 ];
@@ -48,7 +52,7 @@ self.addEventListener("fetch", e => {
   if (mesmo && (url.pathname.includes("/api/") || url.pathname.endsWith(".php"))) return;   // servidor: nunca do cache
   if (req.mode === "navigate") {
     const chave = new URL(url.pathname.endsWith("/") ? url.pathname + "index.html" : url.pathname, url.origin).href;
-    if (/\/oxicartas\/(index\.html)?$/.test(url.pathname)) return e.respondWith(redePrimeiro(e, req, CACHE, chave));
+    if (/\/oxicartas\/(index\.html|lab\.html)?$/.test(url.pathname)) return e.respondWith(redePrimeiro(e, req, CACHE, chave));
     return e.respondWith(fetch(req).catch(async () => (await caches.match(chave)) || new Response(SEM_INTERNET, { headers: { "Content-Type": "text/html; charset=utf-8" } })));
   }
   if (mesmo && url.search.includes("v=")) {                           // com carimbo ?v=: o guardado vale

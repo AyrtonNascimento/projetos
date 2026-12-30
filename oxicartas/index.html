@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Nunito:wght@800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/oxicartas.css?v=2">
+<link rel="stylesheet" href="css/oxicartas.css?v=3">
 <script type="importmap">
 { "imports": { "three": "../geometriamolecular/vendor/three/three.module.min.js" } }
 </script>
@@ -31,14 +31,18 @@
   <nav class="abas" id="abas" aria-label="Áreas">
     <a href="#/inicio" data-r="inicio">Início</a>
     <a href="#/jogar" data-r="jogar">Jogar</a>
-    <a href="#/aprender" data-r="aprender">Aprender</a>
+    <a href="lab.html#/aprender" data-r="aprender unidade">Aprender</a>
     <a href="#/desafios" data-r="desafios">Desafios</a>
-    <a href="#/cartas" data-r="cartas">Cartas</a>
-    <a href="#/auditoria" data-r="auditoria">Auditoria</a>
+    <a href="#/cartas" data-r="cartas auditoria">Baralho</a>
+    <a href="lab.html#/moleculas" data-r="moleculas molecula">Moléculas</a>
+    <a href="lab.html#/comparar" data-r="comparar">Comparar</a>
+    <a href="lab.html#/ra" data-r="ra" aria-label="RA: Realidade Aumentada" title="Realidade Aumentada">RA</a>
+    <a href="lab.html#/rv" data-r="rv" aria-label="RV: Realidade Virtual" title="Realidade Virtual">RV</a>
+    <a href="lab.html#/cartoes" data-r="cartoes" title="Cartões com marcador de RA e QR Code">Cartões</a>
     <a href="#/desempenho" data-r="desempenho">Desempenho</a>
     <a href="#/sobre" data-r="sobre">Sobre</a>
   </nav>
-  <details class="aparencia" id="aparencia"><summary>Aparência e som</summary><div>
+  <details class="aparencia" id="aparencia"><summary>Aparência</summary><div>
     <label class="campo">Cores<select name="tema"><option value="auto">Como no aparelho</option><option value="claro">Claro</option><option value="escuro">Escuro</option><option value="contraste">Alto contraste</option></select></label>
     <label class="ck"><input type="checkbox" name="som"> Sons e voz</label>
     <label class="ck"><input type="checkbox" name="anima"> Animar as cartas</label>
@@ -59,41 +63,7 @@
 <script src="../auth.js?v=28"></script>
 <script src="../3d/botao.js?v=1" data-p="oxicartas" defer></script>
 <script src="geptec-kit.js?v=1"></script>
-<script>
-GEPTEC.init({
-  jogo: "OxiCartas",
-  subtitulo: "Descubra, associe e domine as funções orgânicas!",
-  linhas: [[1, "Tecnologias Educacionais e Jogos"], [4, "Recursos Didáticos e Inovação Pedagógica"]],
-  cor: "#1f1e22", corTexto: "#fff", corTitulo: "#1257b0", corSuave: "#e9f0fa",
-  fonte: "'Atkinson Hyperlegible','Segoe UI',system-ui,sans-serif", fonteTitulo: "Nunito,'Arial Rounded MT Bold',sans-serif",
-  regras: {
-    titulo: "Como jogar",
-    intro: "Fique sem cartas antes dos outros. Cada carta jogada precisa combinar com a da mesa.",
-    lembrar: "oxicartas_regras_ok",
-    blocos: [
-      { t: "1. Combine", html: "<p>Jogue uma carta da mesma cor, do mesmo número ou da mesma função orgânica que a carta da mesa.</p>" },
-      { t: "2. Use a química", html: "<p>A carta CF traz o nome da função. A carta CE traz uma estrutura. Uma cetona combina com a carta Cetonas de qualquer cor, e também com outra cetona.</p>" },
-      { t: "3. Não tem carta?", html: "<p>Compre uma. Se ela servir, você pode jogar na hora ou passar.</p>" },
-      { t: "4. Oxigena!", html: "<p>Quando for ficar com uma carta só, toque em <b>Oxigena!</b>. Quem esquece e é flagrado compra duas.</p>" },
-      { t: "Cartas especiais", html: "<p><b>+2</b> e <b>+4</b>: o próximo compra e perde a vez. <b>⇌</b> inverte o sentido. <b>⊘</b> bloqueia. <b>★</b> escolhe a cor. O <b>Feiticeiro Químico</b> tira a vez do próximo e traz um desafio. O <b>0</b> permite trocar as mãos, e o <b>7</b> pede silêncio por uma volta. No <b>6</b> e no <b>9</b>, todos batem na mesa, e o último compra uma.</p>" },
-      { t: "Pontos", html: "<p>Os XP valorizam as ligações químicas e as explicações. Errar, pedir ajuda ou demorar não tira nada.</p>" },
-      { t: "Acessibilidade", html: "<p>Cada cor tem um símbolo: vermelho triângulo, verde círculo, amarelo losango, azul quadrado. O botão ♿ muda letra, contraste e movimento, lê em voz alta e abre Libras. Tudo funciona pelo teclado.</p>" }
-    ],
-    botao: "Começar"
-  },
-  itens: [
-    "Eu consigo dizer o que é um grupo funcional.",
-    "Eu consigo diferenciar um álcool de um fenol.",
-    "Eu consigo diferenciar um aldeído de uma cetona.",
-    "Eu consigo diferenciar um ácido carboxílico de um éster.",
-    "Eu consigo reconhecer um éter, mesmo com anel aromático.",
-    "Eu consigo achar a função em uma estrutura ramificada.",
-    "Eu consigo explicar por que uma estrutura combina com uma função."
-  ],
-  perguntaAprendi: "O que você aprendeu sobre as funções oxigenadas?",
-  stats: () => window.OX_STATS ? window.OX_STATS() : []
-});
-</script>
-<script type="module" src="js/app.js?v=2"></script>
+<script src="js/kit.js?v=1"></script>
+<script type="module" src="js/app.js?v=3"></script>
 </body>
 </html>

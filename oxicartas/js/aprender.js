@@ -1,6 +1,6 @@
 /* OxiCartas · a parte conceitual: como reconhecer a função e uma unidade para cada uma das sete. Os textos das funções vêm do OrganiLab 3D (../../organica/js/conteudo/oxigenadas.js), para o conteúdo ser o mesmo nos dois. */
 import { $, tocar, confete } from "./util.js"; import O from "../../organica/js/conteudo/oxigenadas.js"; import { listaUnidades, montarUnidade } from "../../roletasdonox/js/unidade.js";
-import { FUNCOES7, BARALHO } from "./cartas.js"; import { MOL } from "./moleculas.js"; import { embaralhar, motivos } from "./motor.js"; import { cartaSVG, fonte } from "./arte.js"; import { acharGrupo } from "./grupo.js"; import { reagir } from "./mascote.js";
+import { FUNCOES7, BARALHO } from "./cartas.js"; import { bt3d } from "./ver3d.js"; import { MOL } from "./moleculas.js"; import { embaralhar, motivos } from "./motor.js"; import { cartaSVG, fonte } from "./arte.js"; import { acharGrupo } from "./grupo.js"; import { reagir } from "./mascote.js";
 const F = Object.keys(FUNCOES7), K = Object.keys(MOL), cond = f => K.find(k => MOL[k].f === f && !MOL[k].an.length) || K.find(k => MOL[k].f === f);
 const perg = (p, certa, erradas, ex) => { const A = embaralhar([certa, ...erradas]); return [p, A, A.indexOf(certa), ex]; };
 const CONFUSAO = {
@@ -26,10 +26,10 @@ const unidade = f => { const u = O[f], G = u.e[0], N = FUNCOES7[f], tx = x => x.
 export async function montar(el, ctx, [n]){
   await fonte; const P = ctx.P, U = [PRIMEIRA(), ...F.map(unidade)], i = +n - 1, feitas = k => Math.min(+P.unid[k + 1] || 0, U[k].q.length), cf = f => BARALHO.find(c => c.tipo === "CF" && c.valor === f);
   if (U[i]) return montarUnidade(el, { U, i, tocar: s => { tocar(s); if (s === "certa" || s === "ainda") reagir(s === "certa"); }, praticar: ["#/jogar", "Praticar com as cartas"],
-    figura: cx => { if (U[i].f) acharGrupo(cx, ctx, K.filter(k => MOL[k].f === U[i].f)); else cx.innerHTML = `<div class="sete">${F.map((f, k) => `<a href="#/aprender/${k + 2}" aria-label="${FUNCOES7[f].nome}: abrir a unidade">${cartaSVG({ ...cf(f), cor: ["vm", "am", "vd", "az"][k % 4] })}</a>`).join("")}</div>`; },
+    figura: cx => { if (U[i].f) { const c3 = document.createElement("p"); c3.className = "linha"; c3.innerHTML = `${bt3d(K.filter(k => MOL[k].f === U[i].f), "Ver as cinco em 3D, RA e RV")}<a href="lab.html#/unidade/${U[i].f}">Aprofundar na Jornada</a>`; cx.after(c3); acharGrupo(cx, ctx, K.filter(k => MOL[k].f === U[i].f)); } else cx.innerHTML = `<div class="sete">${F.map((f, k) => `<a href="#/aprender/${k + 2}" aria-label="${FUNCOES7[f].nome}: abrir a unidade">${cartaSVG({ ...cf(f), cor: ["vm", "am", "vd", "az"][k % 4] })}</a>`).join("")}</div>`; },
     aoFechar(t, max){ if (t > (+P.unid[i + 1] || 0)) { const d = t - (+P.unid[i + 1] || 0); P.unid[i + 1] = t; ctx.ponto("conceito", d); } if (t === max) confete(30); } });
-  el.innerHTML = `<div class="cab"><h1>Aprenda as funções</h1><p>Uma unidade para começar e uma para cada função. Leia na ordem ou vá direto à dúvida.</p></div>${listaUnidades(U, feitas)}
+  el.innerHTML = `<div class="cab"><h1>Unidades curtas</h1><p>Uma para começar e uma para cada função. Leia na ordem ou vá direto à dúvida.</p></div><section class="faixa jorn"><p><b>Quer o caminho completo?</b> A Jornada do Oxigênio tem seis mundos, dez cientistas e moléculas em 3D, RA e RV.</p><a class="bt pri" href="lab.html#/aprender">Abrir a Jornada</a></section>${listaUnidades(U, feitas)}
     <section class="bloco"><h2>Ache o grupo funcional</h2><p>As 35 estruturas do baralho, uma de cada vez. Cada grupo achado pela primeira vez vale 20 XP.</p><div id="aG"></div></section>
-    <section class="bloco texto"><h2>Para ir além</h2><p>O <a href="../organica/">OrganiLab 3D</a> traz as mesmas funções com moléculas em 3D, realidade aumentada e virtual, e o caminho para dar nome a elas.</p></section>`;
+    <section class="bloco texto"><h2>Para ir além</h2><p>Compare <a href="lab.html#/moleculas/cartas">as 35 moléculas do baralho</a> lado a lado, em 3D. O <a href="../organica/">OrganiLab 3D</a> mostra também outras famílias de compostos.</p></section>`;
   acharGrupo($("#aG", el), ctx, embaralhar(K));
 }
