@@ -9,12 +9,12 @@ const V = new URL(self.location.href).searchParams.get("v") || "0";
 const CACHE = "placaslab-" + V, EXTERNO = "placaslab-externo";
 const MODULOS = ["app","biblioteca","cartoes","comparar","conteudo/cientistas","conteudo/indice","festa","funcoes","inicio","jogar","mapa","marcador","mascote","molecula","offline","palco3d","placas","placas/desenho","placas/folhas","placas/partida","ra","retrato","rv","sobre","visor","xp"];
 const ARQUIVOS = [
-  "./", "index.html", "manifest.webmanifest?v=1", "css/placaslab.css?v=3", ...MODULOS.map(m => `js/${m}.js`), "js/app.js?v=2", "geptec-kit.js?v=1",
+  "./", "index.html", "manifest.webmanifest?v=esc1", "css/placaslab.css?v=3", ...MODULOS.map(m => `js/${m}.js`), "js/app.js?v=2", "geptec-kit.js?v=1",
   "dados/moleculas.json",
   // motor químico do OrganiLab (compartilhado)
   ...["estrutura","desenho2d","propriedades"].map(m => `../organica/js/${m}.js`),
   ...["butlerov.jpg", "chevreul.jpg", "dumas.jpg", "hofmann.jpg", "liebig.jpg", "lister.jpg", "williamson.jpg"].map(f => `img/cientistas/${f}`),
-  "geptec-circulo.png", "geptec-horizontal.png", "ifal-horizontal.png", "ifal-vertical.png", "icone-192.png", "icone-512.png",
+  "geptec-circulo.png", "geptec-horizontal.png", "ifal-horizontal.png", "ifal-vertical.png", "icone-192.png?v=esc1", "icone-512.png?v=esc1",
   // do GeoMol: three.js, QR Code, utilitários e o visor 3D
   "../geometriamolecular/vendor/three/three.module.min.js", "../geometriamolecular/vendor/qrcode/qrcode.js",
   ...["util", "visor3d", "quimica", "vsepr"].map(m => `../geometriamolecular/js/${m}.js`), "../geometriamolecular/vendor/aruco/aruco.js?v=1",
