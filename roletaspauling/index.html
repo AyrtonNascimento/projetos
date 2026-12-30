@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bitter:wght@700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/roletaspauling.css?v=1">
+<link rel="stylesheet" href="css/roletaspauling.css?v=2">
 <script type="importmap">
 { "imports": { "three": "../geometriamolecular/vendor/three/three.module.min.js" } }
 </script>
@@ -34,6 +34,7 @@
     <a href="#/roletas" data-r="roletas">Roletas</a>
     <a href="#/diagrama" data-r="diagrama">Diagrama</a>
     <a href="#/tabela" data-r="tabela">Tabela</a>
+    <a href="#/minijogos" data-r="minijogos">Minijogos</a>
     <a href="#/desafios" data-r="desafios">Desafios</a>
     <a href="#/guia" data-r="guia">Guia</a>
     <a href="#/sobre" data-r="sobre">Sobre</a>
@@ -75,6 +76,7 @@ GEPTEC.init({
       { t: "2. Subnível", html: "<p>Gire a roleta 02: s (azul), p (vermelho), d (verde) ou f (laranja). Se a combinação não existir, o jogo explica por quê, e você gira de novo sem perder nada.</p>" },
       { t: "3. Elétrons", html: "<ul><li>s: roleta 03, de 1 a 2.</li><li>p: roleta 04, de 1 a 6.</li><li>d: roleta 05, de 1 a 10.</li><li>f: roleta 06, de 1 a 14.</li></ul>" },
       { t: "4. Desafio", html: "<p>Responda sobre orbitais, configuração eletrônica, elemento, lugar na tabela periódica e números quânticos. Há dicas em todas as perguntas. Errar, pedir dica ou demorar não tira pontos.</p>" },
+      { t: "Minijogos", html: "<ul><li>Quebra-cabeça dos orbitais: encaixe as peças certas nos subníveis.</li><li>Corrida dos elétrons: avance pela tabela periódica, em disputa ou com todos no mesmo peão.</li><li>Elemento misterioso: descubra o elemento pelas pistas.</li></ul>" },
       { t: "Para quem dá a aula", html: "<p>Em Regras da partida, dá para mudar as probabilidades, os pontos e o placar. Em As seis roletas, há a demonstração com resultado escolhido, a conferência do sorteio e a folha para imprimir.</p>" },
       { t: "Acessibilidade", html: "<p>O botão ♿ muda letra, contraste e movimento, lê em voz alta e abre Libras. Aparência e som, no topo, tem o modo escuro, o alto contraste e o modo com menos estímulos. Tudo funciona pelo teclado.</p>" }
     ],
@@ -93,6 +95,6 @@ GEPTEC.init({
   stats: () => window.RP_STATS ? window.RP_STATS() : []
 });
 </script>
-<script type="module" src="js/app.js?v=1"></script>
+<script type="module" src="js/app.js?v=2"></script>
 </body>
 </html>
