@@ -8,7 +8,7 @@ export const GRUPOS = { alcool: { nome: "Álcoois", grupo: "R–OH", cor: "alcoo
   aldeido: { nome: "Aldeídos", grupo: "R–CHO", cor: "aldeido" }, cetona: { nome: "Cetonas", grupo: "R–CO–R′", cor: "cetona" }, acido: { nome: "Ácidos carboxílicos", grupo: "R–COOH", cor: "acido" },
   ester: { nome: "Ésteres", grupo: "R–COO–R′", cor: "ester" }, enol: { nome: "Enóis", grupo: "C=C–OH", cor: "enol" }, sal: { nome: "Sais de ácido carboxílico", grupo: "R–COO⁻ M⁺", cor: "sal" }, mista: { nome: "Funções mistas", grupo: "duas ou mais funções", cor: "mista" },
   ref: { nome: "Hidrocarbonetos de referência", grupo: "só C e H, para comparar", cor: "ref" } };
-export const NIVEL = { medio: "Ensino Médio", vestibular: "Revisão e vestibulares" }, DIF = { 1: "Básica", 2: "Intermediária", 3: "Avançada" };
+export const NIVEL = { medio: "Ensino Médio", vestibular: "Revisão e vestibulares", superior: "Ensino Superior" }, DIF = { 1: "Básica", 2: "Intermediária", 3: "Avançada" };
 const norm = s => String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[₀-₉]/g, d => "₀₁₂₃₄₅₆₇₈₉".indexOf(d));
 
 export function montar(el, ctx, [cat = "", fn = ""]){

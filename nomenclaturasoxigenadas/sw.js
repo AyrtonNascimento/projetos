@@ -4,11 +4,11 @@
    Módulo novo entra em MODULOS (confira com: node ../ferramentas/conferir-offline.mjs nomenclaturasoxigenadas). */
 const V = new URL(self.location.href).searchParams.get("v") || "0";
 const CACHE = "oxinomes-" + V, EXTERNO = "oxinomes-externo";
-const MODULOS = ["app","aparencia","aprender","arte","auditoria","captura","cartas","cartastela","desafio","desafios","desempenho","inicio","jogar","kit","laboratorio","leque3d","mascote","mesa-comum","moleculas","motor","offline","partes","passos","pergunta","progresso","sobre","treino","util","ver3d","xp"];
+const MODULOS = ["app","aparencia","aprender","arte","auditoria","captura","cartas","cartastela","desafio","desafios","desempenho","em3d","inicio","jogar","kit","laboratorio","leque3d","mascote","mesa-comum","moleculas","motor","offline","partes","passos","pergunta","progresso","sobre","treino","util","ver3d","xp"], LAB = ["app","biblioteca","cartoes","codigos","comparar","festa","funcoes","marcador","mascote","molecula","ra","rv","visor"];
 const ARQUIVOS = [
-  "./", "index.html", "manifest.webmanifest?v=on1", "../oxicartas/css/oxicartas.css?v=4", "css/oxinomes.css?v=2", ...MODULOS.map(m => `js/${m}.js`), "js/app.js?v=2", "js/kit.js?v=1", "dados/moleculas3d.json", "geptec-kit.js?v=1",
+  "./", "index.html", "lab.html", "manifest.webmanifest?v=on1", "../oxicartas/css/oxicartas.css?v=4", "css/oxinomes.css?v=3", ...MODULOS.map(m => `js/${m}.js`), ...LAB.map(m => `js/lab/${m}.js`), "js/app.js?v=3", "js/lab/app.js?v=1", "dados/moleculas.json", "../oxicartas/css/lab.css?v=2", "../dadosoxigenados/css/oxigenodados.css?v=4", "js/kit.js?v=1", "dados/moleculas3d.json", "geptec-kit.js?v=1",
   "geptec-circulo.png", "geptec-horizontal.png", "ifal-horizontal.png", "ifal-vertical.png", "icone-192.png?v=on1", "icone-512.png?v=on1",
-  "../oxicartas/js/lab/visor.js", "../oxicartas/js/lab/funcoes.js", "../roletasdonox/js/unidade.js", ...["conteudo/oxigenadas", "conteudo/util", "estrutura", "nomenclatura", "desenho2d", "propriedades"].map(m => `../organica/js/${m}.js`), "../geometriamolecular/vendor/three/three.module.min.js",
+  "../oxicartas/js/lab/funcoes.js", "../roletasdonox/js/unidade.js", ...["conteudo/oxigenadas", "conteudo/util", "estrutura", "nomenclatura", "desenho2d", "propriedades"].map(m => `../organica/js/${m}.js`), "../geometriamolecular/vendor/three/three.module.min.js", "../zip.js?v=1", "../geometriamolecular/vendor/qrcode/qrcode.js", "../geometriamolecular/vendor/aruco/aruco.js?v=1",
   ...["util", "visor3d", "quimica", "vsepr"].map(m => `../geometriamolecular/js/${m}.js`),
   ...["controls/OrbitControls", "exporters/GLTFExporter", "exporters/USDZExporter", "libs/fflate.module"].map(m => `../geometriamolecular/vendor/three/addons/${m}.js`),
   ...["mascote", "palco", "personagens"].map(m => `../mascote/${m}.js`),
@@ -50,7 +50,7 @@ self.addEventListener("fetch", e => {
   if (mesmo && (url.pathname.includes("/api/") || url.pathname.endsWith(".php"))) return;   // servidor: nunca do cache
   if (req.mode === "navigate") {
     const chave = new URL(url.pathname.endsWith("/") ? url.pathname + "index.html" : url.pathname, url.origin).href;
-    if (/\/nomenclaturasoxigenadas\/(index\.html)?$/.test(url.pathname)) return e.respondWith(redePrimeiro(e, req, CACHE, chave));
+    if (/\/nomenclaturasoxigenadas\/(index\.html|lab\.html)?$/.test(url.pathname)) return e.respondWith(redePrimeiro(e, req, CACHE, chave));
     return e.respondWith(fetch(req).catch(async () => (await caches.match(chave)) || new Response(SEM_INTERNET, { headers: { "Content-Type": "text/html; charset=utf-8" } })));
   }
   if (mesmo && url.search.includes("v=")) {                           // com carimbo ?v=: o guardado vale
