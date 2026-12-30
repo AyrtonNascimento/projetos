@@ -2,6 +2,7 @@
    Texto, alternativas e gabarito copiados das provas e dos gabaritos oficiais do INEP (2º dia, Caderno 5, Amarelo). As figuras são recortes da própria prova.
    Do GEPTEC são só o título curto, a descrição das figuras e a resolução (passos).
    Marcas: H_2O → índice; Fe^2+; → expoente (termina no ponto e vírgula); **negrito**. */
+const PASTA = new URL("../../enem/", import.meta.url).href; // endereço inteiro: o Baralho e o DOMINOX também mostram estas questões
 const G = "https://download.inep.gov.br/enem/provas_e_gabaritos/", V = "https://download.inep.gov.br/educacao_basica/enem/";
 const ARQ = {
   "2017": [V + "provas/2017/2017_PV_impresso_D2_CD5.pdf", V + "gabaritos/2017/cad_5_gabarito_amarelo_12112017.pdf"],
@@ -126,7 +127,7 @@ const L = [
 ];
 
 const bloco = b => b.p ? `<p>${marca(b.p)}</p>` : b.eq ? `<p class="en-eq">${marca(b.eq)}</p>` : b.cr ? `<p class="en-cr">${marca(b.cr)}</p>`
-  : b.fig ? `<img class="en-f" src="enem/${b.fig[0]}.webp" width="${b.fig[1]}" height="${b.fig[2]}" alt="${b.fig[3]}">`
+  : b.fig ? `<img class="en-f" src="${PASTA}${b.fig[0]}.webp" width="${b.fig[1]}" height="${b.fig[2]}" alt="${b.fig[3]}">`
   : `<div class="tab-x"><table class="tab"><thead><tr>${b.tab[0].map(c => `<th scope="col">${marca(c)}</th>`).join("")}</tr></thead><tbody>${b.tab.slice(1).map(l => `<tr>${l.map(c => `<td>${marca(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
 /* no formato do banco (nox/banco.js); texto é o que vem antes do comando da questão */
 export const ENEM = L.map(e => {

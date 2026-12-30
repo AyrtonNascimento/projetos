@@ -1,8 +1,8 @@
 /* DOMINOX Digital · XP, missões e medalhas. Tudo sai do progresso guardado na conta. Sem DOM.
    O resultado da partida (quem bateu) não soma XP: é contado à parte. */
-export const PONTOS = { nox: 20, encaixe: 20, excecao: 30, conta: 15, missao: 100 };
-export const ATIVIDADES = { nox: "Acertar o NOX de uma peça", encaixe: "Encaixar uma peça", excecao: "Acertar o NOX de uma exceção", conta: "Montar uma conta na calculadora", missao: "Concluir uma missão" };
-export const NOVO = () => ({ pts: {}, esp: [], top: {}, jogos: { fim: 0, bateu: 0, pc: 0, grupos: 0 }, completa: 0, melhor: 0, formulas: [], quiz: [] });
+export const PONTOS = { nox: 20, encaixe: 20, excecao: 30, conta: 15, conceito: 15, lab: 20, dia: 10, missao: 100 };
+export const ATIVIDADES = { nox: "Acertar o NOX de uma peça", encaixe: "Encaixar uma peça", excecao: "Acertar o NOX de uma exceção", conta: "Montar uma conta na calculadora", conceito: "Acertar uma questão das unidades", lab: "Cumprir um desafio do laboratório", dia: "Descobrir uma situação do dia a dia", missao: "Concluir uma missão" };
+export const NOVO = () => ({ pts: {}, unid: {}, esp: [], top: {}, jogos: { fim: 0, bateu: 0, pc: 0, grupos: 0 }, completa: 0, melhor: 0, formulas: [], quiz: [] });
 const n = (P, k) => +P.pts[k] || 0, EXC = ["OF2", "O2F2", "NaH", "H2O2", "ZnO2"];
 export const MISSOES = [
   ["primeira", "Primeira linha", "Termine uma partida", P => [P.jogos.fim, 1]], ["elos", "Trinta elos", "Encaixe 30 peças", P => [n(P, "encaixe"), 30]], ["colecao", "Coleção completa", "Acerte o NOX das 28 espécies do dominó", P => [P.esp.length, 28]],

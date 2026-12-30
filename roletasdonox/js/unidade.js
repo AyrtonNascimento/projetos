@@ -14,8 +14,8 @@ export function montarUnidade(el, { U, i, figura, praticar = ["#/jogar", "Pratic
   $$("[data-h]", el).forEach(b => { b.onclick = () => { $$("[data-h]", el).forEach(x => x.setAttribute("aria-pressed", String(x === b))); $("[data-hr]", el).textContent = "Guarde a sua ideia e compare com o texto. Esta pergunta não vale pontos."; }; });
   const R = new Map();
   $$("[data-q]", el).forEach(f => $$("[data-a]", f).forEach(b => { b.onclick = () => {
-    const [, A, c, x] = u.q[+f.dataset.q], ok = +b.dataset.a === c; R.set(f.dataset.q, ok); $$("[data-a]", f).forEach((o, j) => { o.disabled = true; if (j === c) o.classList.add("sim"); else if (o === b) o.classList.add("nao"); });
-    $("[role=status]", f).innerHTML = `<div class="fb ${ok ? "sim" : "nao"}"><p><b>${ok ? "Certo." : `Não. A resposta é “${A[c]}”.`}</b> ${x}</p></div>`; tocar(ok ? "certa" : "ainda");
+    const [, A, c, x, rot] = u.q[+f.dataset.q], ok = +b.dataset.a === c; R.set(f.dataset.q, ok); $$("[data-a]", f).forEach((o, j) => { o.disabled = true; if (j === c) o.classList.add("sim"); else if (o === b) o.classList.add("nao"); });
+    $("[role=status]", f).innerHTML = `<div class="fb ${ok ? "sim" : "nao"}"><p><b>${ok ? "Certo." : `Não. A resposta é “${rot || A[c]}”.`}</b> ${x}</p></div>`; tocar(ok ? "certa" : "ainda");
     if (R.size === u.q.length) { const t = [...R.values()].filter(Boolean).length; aoFechar(t, u.q.length); $("[data-fim]", el).innerHTML = `<b>Você acertou ${t} de ${u.q.length}.</b> ${t === u.q.length ? "Pode seguir em frente." : "Releia a unidade e abra de novo para tentar outra vez."}`; }
   }; }));
   return { desmontar(){ parar?.(); } };

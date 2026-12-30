@@ -7,9 +7,9 @@ import { COISAS } from "./nox/mundo.js";
 
 const ler = k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, gravar = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* sem armazenamento: vale só agora */ } };
 let som = ler("roletas_nox_som") === "1";
-export const calmo = () => document.documentElement.classList.contains("a11y-movimento") || matchMedia("(prefers-reduced-motion:reduce)").matches;
+export const calmo = () => /(^| )(a11y-movimento|calma)( |$)/.test(document.documentElement.className) || matchMedia("(prefers-reduced-motion:reduce)").matches;
 new MutationObserver(() => document.dispatchEvent(new Event("nox:movimento"))).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] }); // o botão ♿ liga e desliga o movimento
-export const comSom = () => som;
+export const comSom = () => som, somDaCasa = v => { som = !!v; }; // somDaCasa: outro jogo de NOX abriu uma área daqui (ponte.js) e manda no som
 export function definirSom(v){ som = v; gravar("roletas_nox_som", v ? "1" : "0"); if (v) tocar("certa"); aplicarTrilha(); document.dispatchEvent(new Event("nox:som")); }
 /* botão de som: usado no topo e na mesa */
 export function botaoSom(b){ const pinta = () => { b.setAttribute("aria-pressed", String(som)); b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9Z"/>${som ? '<path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11" fill="none"/>' : '<path d="m16 9.5 5 5m0-5-5 5" fill="none"/>'}</svg><span>${som ? "Desligar som" : "Ligar som"}</span>`; }; b.onclick = () => definirSom(!som); pinta(); document.addEventListener("nox:som", pinta); return () => document.removeEventListener("nox:som", pinta); }

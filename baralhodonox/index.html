@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Nunito:wght@800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/baralhodonox.css?v=2">
+<link rel="stylesheet" href="css/baralhodonox.css?v=3">
 <script type="importmap">
 { "imports": { "three": "../geometriamolecular/vendor/three/three.module.min.js" } }
 </script>
@@ -30,14 +30,17 @@
   <button type="button" class="menu-bt" id="menuBt" aria-expanded="false" aria-controls="abas">Menu</button>
   <nav class="abas" id="abas" aria-label="Áreas">
     <a href="#/inicio" data-r="inicio">Início</a>
-    <a href="#/jogar" data-r="jogar">Jogar</a>
     <a href="#/aprender" data-r="aprender">Aprender</a>
-    <a href="#/cartas" data-r="cartas">Cartas</a>
-    <a href="#/auditoria" data-r="auditoria">Auditoria</a>
-    <a href="#/desempenho" data-r="desempenho">Desempenho</a>
+    <a href="#/jogar" data-r="jogar">Jogar</a>
+    <a href="#/laboratorio" data-r="laboratorio">Laboratório</a>
+    <a href="#/cotidiano" data-r="cotidiano">Dia a dia</a>
+    <a href="#/cartas" data-r="cartas auditoria">Cartas</a>
+    <a href="#/calcular" data-r="calcular">Calcular</a>
+    <a href="#/tabela" data-r="tabela">Tabela</a>
+    <a href="#/professor" data-r="professor simulado enem diario">Professor</a>
     <a href="#/sobre" data-r="sobre">Sobre</a>
   </nav>
-  <details class="aparencia" id="aparencia"><summary>Aparência e som</summary><div>
+  <details class="aparencia" id="aparencia"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9m5 0h2M4 17h2m5 0h9" /><circle cx="15.5" cy="7" r="2.5"/><circle cx="8.5" cy="17" r="2.5"/></svg><span>Aparência e som</span></summary><div>
     <label class="campo">Cores<select name="tema"><option value="auto">Como no aparelho</option><option value="claro">Claro</option><option value="escuro">Escuro</option><option value="contraste">Alto contraste</option></select></label>
     <label class="ck"><input type="checkbox" name="som"> Sons e voz</label>
     <label class="ck"><input type="checkbox" name="anima"> Animar as cartas</label>
@@ -94,6 +97,6 @@ GEPTEC.init({
   stats: () => window.BN_STATS ? window.BN_STATS() : []
 });
 </script>
-<script type="module" src="js/app.js?v=2"></script>
+<script type="module" src="js/app.js?v=3"></script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 /* Baralho do NOX Digital · XP, missões e medalhas. Tudo sai do progresso guardado na conta. Sem DOM. Vencer não soma XP: é contado à parte. */
-export const PONTOS = { nox: 20, par: 25, justifica: 15, excecao: 30, conceito: 15, missao: 100 };
-export const ATIVIDADES = { nox: "Acertar o NOX de uma carta", par: "Formar um par", justifica: "Dizer a regra que explica o par", excecao: "Acertar o NOX de uma exceção", conceito: "Acertar uma questão das unidades", missao: "Concluir uma missão" };
+export const PONTOS = { nox: 20, par: 25, justifica: 15, excecao: 30, conceito: 15, lab: 20, dia: 10, missao: 100 };
+export const ATIVIDADES = { nox: "Acertar o NOX de uma carta", par: "Formar um par", justifica: "Dizer a regra que explica o par", excecao: "Acertar o NOX de uma exceção", conceito: "Acertar uma questão das unidades", lab: "Cumprir um desafio do laboratório", dia: "Descobrir uma situação do dia a dia", missao: "Concluir uma missão" };
 export const NOVO = () => ({ pts: {}, unid: {}, esp: [], top: {}, val: [], ff: 0, jogos: { fim: 0, venceu: 0, pc: 0, grupos: 0 }, inteiro: 0 });
 const n = (P, k) => +P.pts[k] || 0, EXC = ["OF2", "O2F2", "NaH", "H2O2", "ZnO2"], tem = (P, L) => L.filter(k => P.esp.includes(k)).length;
 export const MISSOES = [["primeira", "Primeira mão", "Termine uma partida", P => [P.jogos.fim, 1]], ["trinta", "Trinta pares", "Forme 30 pares", P => [n(P, "par"), 30]], ["colecao", "Todas as fórmulas", "Acerte o NOX das 28 espécies do baralho", P => [P.esp.length, 28]], ["excecoes", "Fora da regra", "Acerte as 5 exceções do baralho", P => [tem(P, EXC), 5]],
