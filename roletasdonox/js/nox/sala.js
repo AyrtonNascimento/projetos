@@ -27,7 +27,7 @@ function daProva({ nome, questoes }){
 /* a planilha de quem conduz: uma linha por pessoa, uma coluna por pergunta. O apóstrofo impede que a planilha leia um nome como conta */
 const semMarca = t => String(t).replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim(), celula = t => { t = String(t); if (/^[=+\-@\t]/.test(t)) t = "'" + t; return `"${t.replace(/"/g, '""')}"`; };
 export function planilha(D, F, grupo){
-  const Q = D.perguntas.map(q => { const x = F.item(q.ref); return { ...q, t: x ? semMarca(`${x.q} ${x.corpo}`) : q.ref }; }), P = new Map(), l = i => "abcdefgh"[i];
+  const Q = D.perguntas.map(q => { const x = F.item(q.ref); return { ...q, t: x ? semMarca(x.curto || `${x.q} ${x.corpo}`) : q.ref }; }), P = new Map(), l = i => "abcdefgh"[i];
   D.respostas.forEach((r, i) => { const k = r.usuario_id ?? r.nome; if (!P.has(k)) P.set(k, { nome: r.nome, grupo: r.grupo, R: new Map() }); P.get(k).R.set(r.n, r); });
   const G = D.modo === "grupos", linhas = [["Nome", ...(G ? ["Grupo"] : []), "Acertos", "Respondidas", ...Q.map(q => `${q.n}. ${q.t} (certa: ${l(q.certa)})`)]];
   for (const p of P.values()) linhas.push([p.nome, ...(G ? [grupo(p.grupo)] : []), Q.filter(q => p.R.get(q.n)?.resposta === q.certa).length, p.R.size, ...Q.map(q => { const r = p.R.get(q.n); return !r ? "" : `${r.primeira !== null && r.primeira !== r.resposta ? `${l(r.primeira)}, depois ` : ""}${l(r.resposta)}${r.resposta === q.certa ? " (certa)" : ""}`; })]);

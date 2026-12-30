@@ -18,6 +18,8 @@ const AREAS = [
   ["calcular", "Calcular NOX", "Escreva uma fórmula e veja a conta passo a passo, com as regras usadas.", "#ffe100", "M6 3h12v18H6ZM9 7h6M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"],
   ["tabela", "Tabela do NOX", "As regras e a tabela periódica com os NOX mais comuns de cada elemento.", "#cda6f5", "M3 5h18v14H3ZM3 10h18M3 15h18M9 5v14M15 5v14"],
   ["simulado", "Simulado", "Escolha os assuntos, responda sem pressa e veja a resolução de cada questão.", "#7af0c8", "M5 3h14v18H5ZM8.500 8l1.200 1.200L12 7M8.500 14l1.200 1.200L12 13M14 8.500h2.500M14 14.500h2.500"],
+  ["enem", "Questões do ENEM", "Questões oficiais de 2017 a 2025, com a fonte, o gabarito do INEP e a resolução.", "#5cc8ff", "M4 5h11v16H4ZM15 8l5 1.500-3.500 12-1.500-.500M7 10h5M7 14h5"],
+  ["diario", "Diário de bordo", "Anote o que descobriu, onde errou e como corrigiu. Só você lê.", "#ffb3c7", "M6 3h13v18H6ZM6 7H4M6 12H4M6 17H4M10 8h5M10 12h5"],
   ["sala", "Sala ao vivo", "Entre com o código e jogue com a turma toda, cada pessoa no seu aparelho.", "#ff9d4d", "M4 5h16v10H4ZM8 20h8M12 15v5M9 10h.01M12 10h.01M15 10h.01"],
   ["professor", "Professor", "Abra uma sala ao vivo, crie turmas, roletas e provas, e veja uma sugestão de aula.", "#ffd21c", "M3 4h18v12H3ZM12 16v4M8 20h8M7 8h6M7 12h9"]
 ];

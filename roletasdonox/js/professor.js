@@ -7,7 +7,7 @@ import { ROLETAS, roletaSVG } from "./nox/roletas.js";
 import { sinal, nomeDe } from "./nox/quimica.js";
 import { escrito } from "./nox/extras.js";
 import { UNIDADES } from "./conteudo.js";
-import { corpo, LETRA } from "./simulado.js";
+import { corpo, onde as ondeDe, titulo as tituloDe, LETRA } from "./simulado.js";
 
 const MAX_G = 12, link = h => location.origin + location.pathname + "#/" + h, comConta = () => !!(window.GEPTEC_AUTH && GEPTEC_AUTH.usuario), M_ = t => t[0].toUpperCase() + t.slice(1);
 const daRoleta = R => R.setores.map(s => s.tipo);
@@ -40,7 +40,8 @@ export function montar(el, ctx, [parte, codigo]){
         <li><b>Organize o conceito.</b> Use as <a href="#/aprender">unidades 2 e 3</a> e resolva uma fórmula no quadro. A <a href="#/calcular">calculadora</a> mostra a conta para conferir.</li>
         <li><b>Jogue.</b> Forme grupos em <a href="#/jogar">Jogar</a>, em uma tela só, ou abra uma <a href="#/sala">sala ao vivo</a>, com cada pessoa no seu aparelho. Peça que o grupo explique a conta antes de concluir.</li>
         <li><b>Converse sobre os erros.</b> Na sala ao vivo, use “Mostrar as respostas e conversar” antes do gabarito. Na partida, a tela final traz “Para rever”: escolha uma carta e refaça com a turma.</li>
-        <li><b>Verifique.</b> Passe uma prova curta do <a href="#/professor/prova">banco de questões</a>, na tela ou no papel, e volte ao que mais errarem.</li></ol></section>
+        <li><b>Verifique.</b> Passe uma prova curta do <a href="#/professor/prova">banco de questões</a>, na tela ou no papel, e volte ao que mais errarem. Ele tem também <a href="#/enem">questões do ENEM</a>.</li>
+        <li><b>Registre.</b> Peça que cada estudante escreva no <a href="#/diario">diário de bordo</a> um erro e como corrigiu. O diário é só da pessoa: quem quiser mostrar imprime.</li></ol></section>
       <section class="painel pf-s"><h2>Erros comuns, para conversar com a turma</h2><ul>${UNIDADES.map((u, i) => `<li>${u.erro} <a href="#/aprender/${i + 1}">Unidade ${i + 1}</a></li>`).join("")}</ul></section>
       <section class="painel pf-s"><h2>O que chega até você</h2><p><b>Pelo link da roleta ou da prova:</b> nada. Elas vão inteiras no link, e nenhuma resposta é enviada.</p><p><b>Na <a href="#/sala">sala ao vivo</a>:</b> o nome de quem entrou, as respostas e o baú, só das salas que você abriu. Dá para baixar uma planilha e apagar a sala.</p><p><b>Na <a href="#/turmas">turma</a>:</b> o nome e contagens do progresso de quem entrou com o seu código.</p></section>`;
     $$("[data-x]", C).forEach(b => b.onclick = () => { const [l, i] = b.dataset.x.split("|"); if (!b.dataset.ok) { b.dataset.ok = 1; b.textContent = "Apagar mesmo?"; b.setAttribute("aria-label", `Confirmar: apagar ${P[l][+i][0]}`); return; } P[l].splice(+i, 1); ctx.progresso.salvar(); guia(); $("#pf h2").setAttribute("tabindex", "-1"); $("#pf h2").focus(); });
@@ -85,10 +86,10 @@ export function montar(el, ctx, [parte, codigo]){
       <h2 id="bqT"></h2><ul class="bq-l" id="bqL"></ul><p class="linha"><button type="button" class="btn" id="bqX">Mostrar mais</button></p></section>
       <section class="painel bq-p"><h2 id="bqH" tabindex="-1"></h2><label class="campo">Nome da prova<input id="bqNo" maxlength="60" autocomplete="off" placeholder="Ex.: NOX, 2º ano B" value="${esc(prova.nome)}"></label><ol class="bq-o" id="bqO"></ol>
       <div id="bqA"><p class="linha"><button type="button" class="btn pri" id="bqI">Imprimir a prova</button><button type="button" class="btn" id="bqG">Imprimir o gabarito</button></p><p class="linha"><button type="button" class="btn" id="bqK">Copiar o link</button><button type="button" class="btn" id="bqU">Guardar</button><a class="btn" id="bqV" href="#/simulado">Ver na tela</a></p><div class="of-l" id="bqR" hidden></div><p class="linha"><button type="button" class="btn peq" id="bqZ">Esvaziar a prova</button></p></div></section></div>`;
-    const cod = () => B.codigoProva(prova.nome || "Prova", prova.ids), curto = x => `${x.q}${x.corpo ? ` <b>${x.corpo}</b>` : ""}`, diz = t => { $("#bqM").textContent = t; };
+    const cod = () => B.codigoProva(prova.nome || "Prova", prova.ids), curto = x => x.curto || `${x.q}${x.corpo ? ` <b>${x.corpo}</b>` : ""}`, diz = t => { $("#bqM").textContent = t; };
     const pinta = () => {
       const L = B.filtrar(filtro.temas, filtro.valores), n = prova.ids.length; $("#bqT").textContent = L.length === 1 ? "1 questão" : `${L.length} questões`; $("#bqX").hidden = L.length <= mostra;
-      $("#bqL").innerHTML = L.slice(0, mostra).map(x => { const on = prova.ids.includes(x.id); return `<li><details data-id="${x.id}"><summary>${curto(x)}</summary>${x.onde ? `<p class="dica">${x.onde}</p>` : ""}<ol type="a">${x.A.map((a, j) => `<li>${j === x.certa ? `<b>${a} ✓</b>` : a}</li>`).join("")}</ol><p>${x.passos.join(" ")}</p></details><button type="button" class="btn peq" data-p="${x.id}" aria-pressed="${on}">${on ? "Tirar" : "Pôr na prova"}</button></li>`; }).join("") || "<li>Escolha pelo menos um assunto e uma dificuldade.</li>";
+      $("#bqL").innerHTML = L.slice(0, mostra).map(x => { const on = prova.ids.includes(x.id); return `<li><details data-id="${x.id}"><summary>${curto(x)}</summary>${x.texto ? corpo(x) : ondeDe(x)}<ol type="a">${x.A.map((a, j) => `<li>${j === x.certa ? `<b>${a} ✓</b>` : a}</li>`).join("")}</ol><p>${x.passos.join(" ")}</p></details><button type="button" class="btn peq" data-p="${x.id}" aria-pressed="${on}">${on ? "Tirar" : "Pôr na prova"}</button></li>`; }).join("") || "<li>Escolha pelo menos um assunto e uma dificuldade.</li>";
       $$("[data-p]", C).forEach(b => b.onclick = () => { const i = prova.ids.indexOf(b.dataset.p); if (i < 0 && prova.ids.length >= B.MAXQ) return diz(`A prova tem o máximo de ${B.MAXQ} questões.`); i < 0 ? prova.ids.push(b.dataset.p) : prova.ids.splice(i, 1); const on = i < 0; b.setAttribute("aria-pressed", String(on)); b.textContent = on ? "Tirar" : "Pôr na prova"; daProva(); }); daProva();
       function daProva(){ const n = prova.ids.length; $("#bqH").textContent = n ? `Sua prova: ${n} ${n === 1 ? "questão" : "questões"}` : "Sua prova está vazia"; $("#bqA").hidden = !n; $("#bqR").hidden = true; $("#bqV").href = "#/simulado/" + cod();
         $("#bqO").innerHTML = prova.ids.map((id, i) => `<li><span>${curto(B.porId.get(id))}</span><span class="linha"><button type="button" class="btn peq" data-tr="${i}" aria-label="Trocar a questão ${i + 1}">Trocar</button><button type="button" class="btn peq" data-ti="${i}" aria-label="Tirar a questão ${i + 1}">Tirar</button></span></li>`).join("");
@@ -103,10 +104,11 @@ export function montar(el, ctx, [parte, codigo]){
   }
 
   /* a folha fica fora da página e só aparece no papel */
-  function imprimir(gabarito){
+  async function imprimir(gabarito){
     const Q = prova.ids.map(i => B.porId.get(i)), f = document.createElement("div"); f.id = "folha"; const velha = $("#folha"); if (velha) velha.remove();
     f.innerHTML = `<h1>${prova.nome || "Prova"}${gabarito ? ": gabarito" : ""}</h1>${gabarito ? `<p class="fo-r">${Q.map((x, i) => `<span>${i + 1}. <b>${LETRA[x.certa]}</b></span>`).join("")}</p>` : `<p class="fo-l"><span>Escola:</span><span>Turma:</span></p><p class="fo-l"><span>Nome:</span><span>Data:</span></p>`}
-      <ol>${Q.map(x => `<li><p>${x.q}</p>${corpo(x)}${x.onde ? `<p class="fo-o">${x.onde}</p>` : ""}${gabarito ? `<p>Resposta: <b>${LETRA[x.certa]}) ${x.A[x.certa]}</b></p><p>${x.passos.join(" ")}</p>` : `<ol class="fo-a" type="a">${x.A.map(a => `<li>${a}</li>`).join("")}</ol>`}</li>`).join("")}</ol><p class="fo-p">Roletas do NOX · GEPTEC, IFAL Campus Batalha</p>`;
-    document.body.append(f); document.body.classList.add("imprime"); addEventListener("afterprint", () => { document.body.classList.remove("imprime"); f.remove(); }, { once: true }); window.print();
+      <ol>${Q.map(x => `<li${x.texto ? ' class="fo-e"' : ""}><p>${tituloDe(x)}</p>${corpo(x)}${x.onde && !x.texto ? `<p class="fo-o">${x.onde}</p>` : ""}${gabarito ? `<p>Resposta: <b>${LETRA[x.certa]}) ${x.A[x.certa]}</b></p><p>${x.passos.join(" ")}</p>` : `<ol class="fo-a" type="a">${x.A.map(a => `<li>${a}</li>`).join("")}</ol>`}</li>`).join("")}</ol><p class="fo-p">Roletas do NOX · GEPTEC, IFAL Campus Batalha</p>`;
+    document.body.append(f); await Promise.all($$("img", f).map(i => i.decode().catch(() => {}))); if (!f.isConnected) return; document.body.classList.add("imprime"); // espera as figuras, para não saírem em branco
+    addEventListener("afterprint", () => { document.body.classList.remove("imprime"); f.remove(); }, { once: true }); window.print();
   }
 }

@@ -135,5 +135,5 @@ function nxResumo(?string $json): array {
     $pa = is_array($d['partidas'] ?? null) ? $d['partidas'] : [];
     $num = fn($v): int => is_numeric($v) ? max(0, (int)$v) : 0;
     return ['perguntas' => $n('cartas') + $n('extras'), 'partidas' => $num($pa['j'] ?? 0), 'unidades' => count(array_filter($un, fn($v) => $num($v) >= 3)),
-            'lab' => $n('lab'), 'dia' => $n('achados'), 'simulados' => $num($d['simulados'] ?? 0)];
+            'lab' => $n('lab'), 'dia' => $n('achados'), 'enem' => $n('enem'), 'simulados' => $num($d['simulados'] ?? 0)];
 }

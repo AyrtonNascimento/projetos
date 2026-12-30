@@ -4,12 +4,13 @@ import { CARTAS } from "./cartas.js";
 import { EXTRAS, perguntaDe, corpoDe, falaCorpo } from "./extras.js";
 import { COISAS } from "./mundo.js";
 import { UNIDADES } from "../conteudo.js";
+import { ENEM } from "./enem.js";
 import { nomeDe, sinal } from "./quimica.js";
 import { sortear, NIVEIS, TEMATICAS } from "./roletas.js";
 import { cifrar, decifrar, limpo } from "./oficina.js";
 
 /* [id, nome, onde estudar] */
-export const TEMAS = [["conceito", "Conceitos (questões do Aprender)", "aprender"], ["jogo", "NOX: cartas do jogo original", "aprender/3"], ["redox", "Oxidação e redução", "aprender/4"], ["pilha", "Pilhas, corrosão e eletrólise", "aprender/5"], ["dia", "Onde está o NOX?", "cotidiano"], ...TEMATICAS.map(R => [R.id, `NOX: ${R.nome}`, "aprender/3"])];
+export const TEMAS = [["conceito", "Conceitos (questões do Aprender)", "aprender"], ["jogo", "NOX: cartas do jogo original", "aprender/3"], ["redox", "Oxidação e redução", "aprender/4"], ["pilha", "Pilhas, corrosão e eletrólise", "aprender/5"], ["dia", "Onde está o NOX?", "cotidiano"], ["enem", "Questões do ENEM", "enem"], ...TEMATICAS.map(R => [R.id, `NOX: ${R.nome}`, "aprender/3"])];
 export const MAXQ = 30;
 
 /* alternativas da pergunta de NOX: os erros mais comuns (sinal trocado, total dos átomos em vez de um, zero) e os vizinhos, em ordem numérica.
@@ -28,6 +29,7 @@ export const BANCO = [
   ...[...new Map(CARTAS.filter(c => c.cor !== "vermelho").reverse().map(c => [c.chave, c])).values()].reverse().map(c => daCarta(c, "jogo")),
   ...NIVEIS.flatMap(R => EXTRAS.filter(c => c.monte.startsWith(R.id + ":")).map(c => daCarta(c, R.id))),
   ...COISAS.map(c => ({ id: `dia-${c.id}`, tema: "dia", mult: 2, q: "Qual elemento se oxida?", corpo: c.eq, fala: c.eq, onde: c.nome + ".", A: c.opcoes.map(e => e ? `${M_(nomeDe(e))} (${e})` : "Nenhum: os NOX não mudam"), certa: c.opcoes.indexOf(c.certa), passos: c.frases })),
+  ...ENEM,
   ...TEMATICAS.flatMap(R => EXTRAS.filter(c => c.monte.startsWith(R.id + ":")).map(c => daCarta(c, R.id)))
 ];
 export const porId = new Map(BANCO.map(x => [x.id, x]));

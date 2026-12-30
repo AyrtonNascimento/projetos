@@ -1,5 +1,8 @@
 /* Confere as 84 cartas, a calculadora, as roletas e as regras da partida. Uso: node scripts/testar.mjs */
 import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
+import { ENEM, GRUPOS } from "../js/nox/enem.js";
+import * as D from "../js/nox/diario.js";
 import { CARTAS, DISTINTAS, dicas, correcao } from "../js/nox/cartas.js";
 import { ler, resolver, sinal } from "../js/nox/quimica.js";
 import { ROLETAS, ROLETA3_LISTA, sortear } from "../js/nox/roletas.js";
@@ -67,7 +70,9 @@ for (const p of [{ f: "Fe3O4", el: "Fe" }, { f: "H2SO4", el: "K" }, { f: "KSCN",
 for (const t of ["", "x", cod.slice(0, 40), cod.slice(3), O.cifrar([1, "a", "vvvv", ["jogo"], []]), O.cifrar([1, "a", "ppppp", ["jogo"], []]), O.cifrar([1, "a", "vvvvv", ["nada"], []]), O.cifrar([1, "a", "vvvvz", ["jogo"], []]), O.cifrar([1, "a", "vvvvr", [], [["H2O", "O", 0, 1]]]), O.cifrar([1, "a", "vvvvv", [], [["Xx", "O", 0, 1]]]), O.cifrar([1, "a", "vvvvv", [], [null]]), O.cifrar(null), "a".repeat(4000)]) assert.throws(() => O.lerCodigo(t), Error, t.slice(0, 60));
 J = P.nova({ ...cfg, nivel: RP.id, R: RP, quem: 1, total: 99 }); for (let i = 0; i < 200; i++) { P.girar(J); if (J.fase === "pergunta") { assert.ok(J.R.montes[J.setor.baralho].includes(J.carta)); P.responder(J, J.carta.certa); } P.proxima(J); }
 // banco: ids únicos, uma alternativa certa entre 2 ou mais diferentes, resolução em todas; a prova vai e volta pelo código
-assert.equal(B.porId.size, B.BANCO.length); assert.equal(B.BANCO.length, 15 + 51 + EXTRAS.length + COISAS.length);
+assert.equal(B.porId.size, B.BANCO.length); assert.equal(B.BANCO.length, 15 + 51 + EXTRAS.length + COISAS.length + ENEM.length);
+{ const vistos = new Set(); for (const x of ENEM) { assert.equal(x.A.length, 5, x.id); assert.ok(x.certa >= 0 && x.texto && x.titulo && GRUPOS.some(g => g[0] === x.grupo), x.id); assert.match(x.prova, /^https:\/\/download\.inep\.gov\.br\/.+\.pdf$/); assert.match(x.gabarito, /^https:\/\/download\.inep\.gov\.br\/.+\.pdf$/); assert.ok(!/[_^*;]\d|\*\*|_\d|\^/.test((x.texto + x.q + x.A.join() + x.passos.join()).replace(/<[^>]+>/g, "")), "marca sobrando em " + x.id); assert.ok(!vistos.has(x.q), x.id); vistos.add(x.q); for (const b of x.blocos) if (b.fig) assert.ok(existsSync(new URL(`../enem/${b.fig[0]}.webp`, import.meta.url)) && b.fig[3].length > 60, x.id); } }
+{ const bom = { d: 5, a: "nox", q: "azul-1", x: " a ", e: "", c: "" }; assert.deepEqual(D.lerDiario([bom, bom, { d: 6 }, null, 3, { ...bom, d: -1 }, { ...bom, d: 9, a: "zz", q: "nada", x: "y".repeat(900) }], k => B.porId.has(k)), [{ d: 9, a: "outro", q: "", x: "y".repeat(600), e: "", c: "" }, { ...bom, x: "a" }]); assert.deepEqual(D.lerDiario("x"), []); assert.equal(D.lerDiario(Array.from({ length: 200 }, (_, i) => ({ ...bom, d: i + 1 }))).length, D.MAX); }
 for (const x of B.BANCO) { assert.ok(x.A.length >= 2 && new Set(x.A).size === x.A.length, x.id); assert.ok(x.A[x.certa] !== undefined && x.q && x.passos.length && B.TEMAS.some(t => t[0] === x.tema), x.id); const c = TODAS.get(x.id); if (c && !c.A) { assert.equal(x.A[x.certa], sinal(c.certa), x.id); assert.equal(x.A.length, 4, x.id); assert.ok(!c.certa || x.A.includes(sinal(-c.certa)), x.id); } }
 { const q = [0, 0, 0, 0], L = B.BANCO.filter(x => TODAS.get(x.id) && !TODAS.get(x.id).A); L.forEach(x => q[x.certa]++); assert.ok(Math.max(...q) < L.length * 0.4, "letra certa concentrada: " + q); console.log("letra certa nas perguntas de NOX, a a d:", ...q); }
 for (const n of [1, 10, 30]) { const S = B.sortearProva(["jogo", "redox", "conceito"], [1, 2, 3], n); assert.equal(new Set(S).size, n); const L = B.lerProva(B.codigoProva("Prova 1", S)); assert.deepEqual(L.questoes.map(x => x.id), S); assert.equal(L.nome, "Prova 1"); }
