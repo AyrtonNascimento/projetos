@@ -7,6 +7,8 @@
 const V = new URL(self.location.href).searchParams.get("v") || "0";
 const CACHE = "pauling-" + V, EXTERNO = "pauling-externo";
 const ARQUIVOS = [
+  // o mascote 3D da página inicial (módulo comum a todos os jogos)
+  "../mascote/pagina.js?quem=dadinho&v=1", "../mascote/mascote.js", "../mascote/palco.js", "../mascote/personagens.js",
   "./", "index.html", "manifest.webmanifest?v=ic2", "js/offline.js", "lib/tailwindcss-3.4.17.js", "geptec-kit.js",
   ...["geptec-circulo", "geptec-horizontal", "ifal-horizontal", "ifal-vertical"].map(f => `${f}.png`), "icone-192.png?v=ic2", "icone-512.png?v=ic2",
   // do portal GEPTEC (login, acessibilidade, compartilhar, contador, botão das cenas 3D)

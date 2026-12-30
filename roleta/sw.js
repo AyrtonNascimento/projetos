@@ -7,6 +7,8 @@
 const V = new URL(self.location.href).searchParams.get("v") || "0";
 const CACHE = "roleta-" + V, EXTERNO = "roleta-externo";
 const ARQUIVOS = [
+  // o mascote 3D da página inicial (módulo comum a todos os jogos)
+  "../mascote/pagina.js?quem=acaso&v=1", "../mascote/mascote.js", "../mascote/palco.js", "../mascote/personagens.js", "../geometriamolecular/vendor/three/three.module.min.js",
   "./", "index.html", "manifest.webmanifest?v=ic2", "js/offline.js", "geptec-kit.js",
   ...["geptec-circulo", "geptec-horizontal", "ifal-horizontal", "ifal-vertical"].map(f => `${f}.png`), "icone-192.png?v=ic2", "icone-512.png?v=ic2",
   // do portal GEPTEC (login, acessibilidade, compartilhar, contador, botão das cenas 3D)

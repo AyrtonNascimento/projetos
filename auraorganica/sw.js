@@ -11,6 +11,8 @@ const CACHE = "aura-" + V, EXTERNO = "aura-externo";
 const IMAGENS = ["P10.png", "P11.png", "P12.png", "P13.png", "P14.png", "P15.png", "P16.png", "P18.png", "P20.png", "P21.png", "P22.png", "P24.png", "P25.png", "P26.png", "P27.png", "P28.png", "P29.png", "P3.png", "P6.png", "P7.png", "P8.png", "P9.png", "p2.xilitol.png"];
 const MOLECULAS = [996, 6912, 992, 8370, 702, 753, 3314, 5988, 3283, 6212, 612, 757, 31276, 176, 31260, 442070, 445434, 637563, 637511, 101989, 264, 7762, 1183, 2337, 107526, 7865, 224004, 10430, 4764, 2244, 7794, 6549, 137270, 7771, 151039, 31404, 180, 712, 8857];
 const ARQUIVOS = [
+  // o mascote 3D da página inicial (módulo comum a todos os jogos)
+  "../mascote/pagina.js?quem=broto&v=1", "../mascote/mascote.js", "../mascote/palco.js", "../mascote/personagens.js", "../geometriamolecular/vendor/three/three.module.min.js",
   "./", "index.html", "manifest.webmanifest?v=ic2", "js/offline.js", "geptec-kit.js", "dados/treino.json",
   "lib/3Dmol-2.5.5-min.js", "mol/indice.json", ...MOLECULAS.map(c => `mol/${c}.sdf`), ...IMAGENS,
   ...["geptec-circulo", "geptec-horizontal", "ifal-horizontal", "ifal-vertical"].map(f => `${f}.png`), "icone-192.png?v=ic2", "icone-512.png?v=ic2",

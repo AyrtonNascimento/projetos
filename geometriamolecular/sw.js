@@ -10,6 +10,8 @@ const V = new URL(self.location.href).searchParams.get("v") || "0";
 const CACHE = "geomol-" + V, EXTERNO = "geomol-externo";
 const MODULOS = ["app","arena","biblioteca","captura-gm","cartoes","cartoesra","construtor","estudante","gamificacao","graficos","lab","lewis","marcador","professor","quimica","ra","rv","salas","textos-inicio","util","visor3d","vsepr","offline"];
 const ARQUIVOS = [
+  // o mascote 3D da página inicial (módulo comum a todos os jogos)
+  "../mascote/pagina.js?quem=geo&v=1", "../mascote/mascote.js", "../mascote/palco.js", "../mascote/personagens.js",
   "./", "index.html", "manifest.webmanifest?v=ic2", "css/gm.css", ...MODULOS.map(m => `js/${m}.js`), "geptec-kit.js",
   ...["moleculas", "geometrias", "elementos", "questoes"].map(d => `dados/${d}.json`),
   "vendor/three/three.module.min.js", "vendor/qrcode/qrcode.js", "vendor/aruco/aruco.js", "vendor/chartjs/chart.umd.min.js",

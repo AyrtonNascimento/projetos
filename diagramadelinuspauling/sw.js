@@ -7,6 +7,8 @@
 const V = new URL(self.location.href).searchParams.get("v") || "0";
 const CACHE = "diagrama-" + V, EXTERNO = "diagrama-externo";
 const ARQUIVOS = [
+  // o mascote 3D da página inicial (módulo comum a todos os jogos)
+  "../mascote/pagina.js?quem=giro&v=1", "../mascote/mascote.js", "../mascote/palco.js", "../mascote/personagens.js", "../geometriamolecular/vendor/three/three.module.min.js",
   "./", "index.html", "manifest.webmanifest?v=ic3", "js/offline.js",
   ...["geptec-circulo", "geptec-horizontal", "ifal-horizontal", "ifal-vertical", "seu-avatar"].map(f => `${f}.png`), "logoquimica.jpg",
   "icone-192.png?v=ic3", "icone-512.png?v=ic3",

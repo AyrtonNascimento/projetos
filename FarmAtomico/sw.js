@@ -12,6 +12,8 @@ const CIENTISTAS = ["bohr","chadwick","dalton","debroglie","democrito","heisenbe
 const MIDIA = ["balas-perdidas.jpg","cores-pirotecnia.jpg","eugenia-e-lolita.jpg","fogos-de-artificio.jpg","folha-de-ouro.png","lamina-de-ouro.jpg",
   "potassio-39.jpg","pudim-de-passas.jpg","raios-catodicos.jpg","sequencia-modelos.svg","teste-de-chama.jpg"];
 const ARQUIVOS = [
+  // o mascote 3D da página inicial (módulo comum a todos os jogos)
+  "../mascote/pagina.js?quem=tomito&v=1", "../mascote/mascote.js", "../mascote/palco.js", "../mascote/personagens.js", "../geometriamolecular/vendor/three/three.module.min.js",
   "./", "index.html", "manifest.webmanifest?v=ic2", "css/farm.css", ...MODULOS.map(m => `js/${m}.js`), "geptec-kit.js",
   "dados/questoes.json", "dados/laboratorio.json", "dados/jornada.json",
   ...["alquimiacomayrton.jpg", "geptec-circulo.png", "geptec-horizontal.png", "ifal-horizontal.png", "ifal-vertical.png", "logoquimica.png", "minhalogo.png"].map(f => `img/${f}`),

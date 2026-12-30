@@ -9,6 +9,8 @@ const V = new URL(self.location.href).searchParams.get("v") || "0";
 const CACHE = "nucleo-" + V, EXTERNO = "nucleo-externo";
 const MODULOS = ["admin","app","avaliacoes","cena3d","conteudo","estudante","fisica","glossario","laboratorios","praticar","professor","questoes","trilhas","util","xr","offline"];
 const ARQUIVOS = [
+  // o mascote 3D da página inicial (módulo comum a todos os jogos)
+  "../mascote/pagina.js?quem=nuclinho&v=1", "../mascote/mascote.js", "../mascote/palco.js", "../mascote/personagens.js", "../geometriamolecular/vendor/three/three.module.min.js",
   "./", "index.html", "manifest.webmanifest?v=ic2", "css/nucleo.css", ...MODULOS.map(m => `js/${m}.js`), "geptec-kit.js",
   "lib/three/three.module.min.js", ...["controls/OrbitControls", "environments/RoomEnvironment", "exporters/USDZExporter", "libs/fflate.module"].map(m => `lib/three/addons/${m}.js`),
   ...["geptec-circulo", "geptec-horizontal", "ifal-horizontal", "ifal-vertical"].map(f => `img/${f}.png`), "icone-192.png?v=ic2", "icone-512.png?v=ic2",

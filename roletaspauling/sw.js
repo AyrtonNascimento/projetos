@@ -6,6 +6,8 @@ const V = new URL(self.location.href).searchParams.get("v") || "0";
 const CACHE = "roletaspauling-" + V, EXTERNO = "roletaspauling-externo";
 const MODULOS = ["app","atomo","banco","desafios","diagrama","guia","inicio","jogar","mini","minijogos","offline","questao","regras","roda","roletas","seis","sobre","tabela","util","xp"];
 const ARQUIVOS = [
+  // o mascote 3D da página inicial (módulo comum a todos os jogos)
+  "../mascote/pagina.js?quem=spin&v=1", "../mascote/mascote.js", "../mascote/palco.js", "../mascote/personagens.js",
   "./", "index.html", "manifest.webmanifest?v=rp1", "css/roletaspauling.css?v=2", ...MODULOS.map(m => `js/${m}.js`), "js/app.js?v=2", "geptec-kit.js?v=1",
   "geptec-circulo.png", "geptec-horizontal.png", "ifal-horizontal.png", "ifal-vertical.png", "icone-192.png?v=rp1", "icone-512.png?v=rp1",
   "../dominoinorganico/js/tabela.js", "../geometriamolecular/js/util.js", "../geometriamolecular/vendor/three/three.module.min.js",
