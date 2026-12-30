@@ -48,6 +48,7 @@
           <a href="../dadosnitrogenados/">NitrogenoDados 3D</a>
           <a href="../placasoxigenadas/">PlacasLab 3D</a>
           <a href="../roletasdonox/">Roletas do NOX</a>
+          <a href="../roletaspauling/">Roletas Pauling Digital</a>
           <a href="../FarmAtomico/">Farm Atômico</a>
           <a href="../NucleoLab/">NÚCLEO LAB</a>
           <a href="../organica/">OrganiLab 3D</a>
@@ -273,6 +274,13 @@
         <a class="btn pri" href="../roletasdonox/#/jogar">Jogar →</a>
       </article>
       <article class="jogo" style="--c:var(--l1)">
+        <div class="ic app" aria-hidden="true"><img src="../roletaspauling/icone-192.png" alt="" width="56" height="56" loading="lazy"></div>
+        <h3>Roletas Pauling Digital</h3>
+        <p>Gire o nível, o subnível e os elétrons nas seis roletas do jogo de papel e descubra se a combinação existe. Monte átomos e íons no diagrama de Pauling, consulte os 118 elementos e resolva desafios de distribuição eletrônica.</p>
+        <div class="selos"><span class="selo" style="--c:var(--l1)"><i></i>Linha 1 – Tecnologias Educacionais e Jogos</span><span class="selo" style="--c:var(--l4)"><i></i>Linha 4 – Recursos Didáticos e Inovação Pedagógica</span></div>
+        <a class="btn pri" href="../roletaspauling/#/jogar">Jogar →</a>
+      </article>
+      <article class="jogo" style="--c:var(--l1)">
         <div class="ic app" aria-hidden="true"><img src="../FarmAtomico/icone-192.png" alt="" width="56" height="56" loading="lazy"></div>
         <h3>Farm Atômico</h3>
         <p>O Caminho da Aura: modelos atômicos e estrutura do átomo em um jogo de perguntas com vidas, pulos e ajuda, Laboratório da Aura com animações, desafio diário, revisão por tema, simulados e salas ao vivo com o professor.</p>
@@ -342,7 +350,7 @@
 <script src="../acessibilidade.js?v=2"></script>
 <script src="../contador.js?v=2" defer></script>
 <script src="../compartilhar.js?v=1" defer></script>
-<script src="dados.js?v=20261230a"></script>
+<script src="dados.js?v=20261230b"></script>
 <script>
 (async () => {
 "use strict";
@@ -614,7 +622,7 @@ function desenharPubs() {
 $("#p-busca").addEventListener("input", desenharPubs);
 
 /* ---------- jogos: o painel do administrador escolhe quais aparecem ---------- */
-const PASTA_JOGO = { diagramadelinuspauling: "roleta", vidrariasequipamentos: "labquim", auraorganica: "auraorganica", geometriamolecular: "geomol", dadospauling: "dadospauling", farmatomico: "farm", nucleolab: "nucleo", organica: "organica", separalab: "separalab", dominoinorganico: "domino", roletasdoshidrocarbonetos: "hidrocarbonetos", roletasnitrogenadas: "nitrogenadas_roletas", dadosoxigenados: "dados_oxigenadas", dadosnitrogenados: "dados_nitrogenadas", placasoxigenadas: "placas_oxigenadas", roletasdonox: "roletas_nox" };
+const PASTA_JOGO = { diagramadelinuspauling: "roleta", vidrariasequipamentos: "labquim", auraorganica: "auraorganica", geometriamolecular: "geomol", dadospauling: "dadospauling", farmatomico: "farm", nucleolab: "nucleo", organica: "organica", separalab: "separalab", dominoinorganico: "domino", roletasdoshidrocarbonetos: "hidrocarbonetos", roletasnitrogenadas: "nitrogenadas_roletas", dadosoxigenados: "dados_oxigenadas", dadosnitrogenados: "dados_nitrogenadas", placasoxigenadas: "placas_oxigenadas", roletasdonox: "roletas_nox", roletaspauling: "roletas_pauling" };
 const idJogo = (href) => PASTA_JOGO[((String(href).match(/\.\.\/([^/]+)\//) || [])[1] || "").toLowerCase()];
 const visivel = (id) => !(G.jogos && G.jogos[id] === false);
 document.querySelectorAll(".submenu a").forEach((a) => { const id = idJogo(a.getAttribute("href")); if (id && !visivel(id)) a.hidden = true; });
@@ -789,7 +797,7 @@ $("#citacao").textContent = citacao;
 $("#bCitar").addEventListener("click", async () => { try { await navigator.clipboard.writeText($("#citacao").textContent); $("#bCitar").textContent = "Citação copiada ✓"; } catch (_) { $("#bCitar").textContent = "Selecione o texto acima e copie"; } });
 
 /* ---------- acessos (dados de ../contador.js) ---------- */
-const NOME_PAGINA = { farmatomico: "Farm Atômico", nucleolab: "NÚCLEO LAB", geometriamolecular: "GeoMol Quest", auraorganica: "Aura Orgânica", dadospauling: "Dados Pauling", diagramadelinuspauling: "EletroGiro", vidrariasequipamentos: "LABQUIM", organica: "OrganiLab 3D", separalab: "SeparaLab 360°", dominoinorganico: "Dominó Inorgânico", roletasdoshidrocarbonetos: "Roletas dos Hidrocarbonetos", roletasnitrogenadas: "RoletasLab 3D", dadosoxigenados: "OxigenoDados 3D", dadosnitrogenados: "NitrogenoDados 3D", placasoxigenadas: "PlacasLab 3D", roletasdonox: "Roletas do NOX" };
+const NOME_PAGINA = { farmatomico: "Farm Atômico", nucleolab: "NÚCLEO LAB", geometriamolecular: "GeoMol Quest", auraorganica: "Aura Orgânica", dadospauling: "Dados Pauling", diagramadelinuspauling: "EletroGiro", vidrariasequipamentos: "LABQUIM", organica: "OrganiLab 3D", separalab: "SeparaLab 360°", dominoinorganico: "Dominó Inorgânico", roletasdoshidrocarbonetos: "Roletas dos Hidrocarbonetos", roletasnitrogenadas: "RoletasLab 3D", dadosoxigenados: "OxigenoDados 3D", dadosnitrogenados: "NitrogenoDados 3D", placasoxigenadas: "PlacasLab 3D", roletasdonox: "Roletas do NOX", roletaspauling: "Roletas Pauling Digital" };
 const TEMA = window.GEPTEC_GRAF ? GEPTEC_GRAF.tema("coral") : null;
 const grAc = {};
 function desenharAcessos(d) {

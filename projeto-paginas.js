@@ -24,6 +24,7 @@
     dadosnitrogenados: { p: "dados_nitrogenadas", nome: "NitrogenoDados 3D", sub: "Funções nitrogenadas com os seis dados", emoji: "🎲", cor: "#1e1145", cor2: "#c4b5fd" },
     placasoxigenadas: { p: "placas_oxigenadas", nome: "PlacasLab 3D", sub: "Funções oxigenadas com placas hexagonais", emoji: "🔶", cor: "#2b1030", cor2: "#f0a8dc" },
     roletasdonox: { p: "roletas_nox", nome: "Roletas do NOX", sub: "Número de oxidação com roletas", emoji: "⚡", cor: "#0a1a44", cor2: "#5cc8ff" },
+    roletaspauling: { p: "roletas_pauling", nome: "Roletas Pauling Digital", sub: "Gire, descubra, distribua e aprenda Química!", emoji: "🎡", cor: "#161616", cor2: "#ffdd00" },
     roletasdoshidrocarbonetos: { p: "hidrocarbonetos", nome: "Roletas dos Hidrocarbonetos", sub: "Nomenclatura de hidrocarbonetos com três roletas", emoji: "🌀", cor: "#0b2447", cor2: "#f5b301" },
     dadospauling: { p: "dadospauling", nome: "Dados Pauling", sub: "Distribuição Eletrônica com dados", emoji: "🎲", cor: "#257de0", cor2: "#0891b2" },
     diagramadelinuspauling: { p: "roleta", nome: "EletroGiro", sub: "Diagrama de Linus Pauling", emoji: "🎡", cor: "#0ea5e9", cor2: "#4338ca" },

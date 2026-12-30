@@ -8,7 +8,7 @@
  */
 if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === '_valida.php') { http_response_code(404); exit; }
 
-const VALIDA_VERSAO = 13;
+const VALIDA_VERSAO = 14;
 const V_ETAPAS = ['0', '1', '2', '3', '4a', '4b', '5'];
 const V_ETAPAS_EXTERNAS = ['2', '3', '4a', '4b'];          // só abrem com parecer do CEP
 const V_PUBLICOS = ['membro' => 'M', 'juiz' => 'J', 'professor' => 'P', 'estudante' => 'E', 'pesquisador' => 'R'];
@@ -40,6 +40,7 @@ const V_PRODUTOS = [
     ['dados_nitrogenadas', 'NitrogenoDados 3D', 'dadosnitrogenados', 'B', 'Jogo digital', '1,4', 'Funções nitrogenadas em 3D, RA e RV a partir dos seis dados do jogo original, com o Nitrogeninho como mediador.', '🎲'],
     ['placas_oxigenadas', 'PlacasLab 3D', 'placasoxigenadas', 'B', 'Jogo digital', '1,4', 'Funções oxigenadas em 3D, RA e RV a partir do Jogo de Placas, com a mediadora Hexa.', '🔶'],
     ['roletas_nox', 'Roletas do NOX', 'roletasdonox', 'B', 'Jogo digital', '1,4', 'Número de oxidação com quatro roletas em 3D, cartas com resolução e o mago Reducery.', '⚡'],
+    ['roletas_pauling', 'Roletas Pauling Digital', 'roletaspauling', 'B', 'Jogo digital', '1,4', 'Níveis, subníveis e distribuição eletrônica com seis roletas, diagrama de Pauling interativo e desafios.', '🎡'],
     ['farm', 'Farm Atômico', 'FarmAtomico', 'B', 'Plataforma educacional', '1,4', 'O Caminho da Aura.', '⚛️'],
     ['nucleo', 'NÚCLEO LAB', 'NucleoLab', 'B', 'Simulador', '1,3,4', 'Laboratório Virtual de Física e Química Nuclear.', '☢️'],
     ['probabilidade', 'Roleta da Probabilidade', 'roleta', 'B', 'Jogo digital', '1,4', 'Probabilidade e genética com roleta.', '🎰'],
@@ -221,6 +222,20 @@ const V_FICHAS = [
         'acessibilidade' => 'Teclado e leitor de tela. Fórmulas com descrição em texto. Movimento reduzido: o resultado aparece sem a roda girar. Sons desligados no início. Sem cronômetro. Botão de acessibilidade do portal.',
         'link' => 'https://institutoidv.org/geptec/roletasdonox/',
         'expectativas' => ['determinar o NOX de um elemento em uma substância', 'explicar o que o NOX representa', 'reconhecer oxidação e redução'],
+    ],
+    'roletas_pauling' => [
+        'descricao' => 'Versão digital das seis roletas do jogo Roletas Pauling. O estudante gira o nível, o subnível e a quantidade de elétrons, descobre se a combinação existe e responde a perguntas sobre o resultado. Traz também o diagrama de Pauling interativo, a tabela periódica com a configuração dos 118 elementos, desafios por assunto e um guia de conceitos.',
+        'area' => 'Química',
+        'conteudos' => 'Níveis e subníveis de energia; orbitais; princípio de Pauli e regra de Hund; diagrama de Pauling; distribuição eletrônica de átomos e íons; camada de valência; números quânticos; tabela periódica; exceções ao diagrama.',
+        'objetivos' => "Reconhecer quais subníveis existem em cada nível.\nFazer a distribuição eletrônica de átomos neutros e de íons.\nRepresentar elétrons em orbitais pela regra de Hund.\nRelacionar a configuração eletrônica ao lugar do elemento na tabela periódica.\nExplicar por que há exceções ao diagrama.",
+        'publico' => 'Ensino médio, técnico integrado e EJA; licenciatura em Química',
+        'nivel' => 'Ensino médio, técnico integrado e superior',
+        'tempo' => 'Uma aula de 50 min',
+        'jogadores' => 'Individual, dupla ou até 4 grupos no mesmo aparelho',
+        'recursos' => 'Celular, tablet ou computador; roletas impressas são opcionais; funciona sem internet depois da primeira visita.',
+        'acessibilidade' => 'Teclado e leitor de tela. Cada cor vem com a letra do subnível. Arrastar tem alternativa por botão. Modos escuro, alto contraste e menos estímulos. Sons desligados no início. Sem cronômetro. Botão de acessibilidade do portal.',
+        'link' => 'https://institutoidv.org/geptec/roletaspauling/',
+        'expectativas' => ['reconhecer quais subníveis existem em cada nível', 'fazer a distribuição eletrônica pelo diagrama de Pauling', 'relacionar a configuração eletrônica à tabela periódica'],
     ],
     'farm' => [
         'descricao' => 'O Farm Atômico transforma o estudo dos modelos atômicos num caminho de perguntas com 3 vidas, 3 pulos e 1 ajuda dos universitários. Em volta dele: Desafio Diário, Revisão por eixo, Simulados, Arena ao vivo, Laboratório da Aura, Jornada 3D de Demócrito ao modelo quântico, Moléculas 3D, Fórum e painel do professor.',
