@@ -27,7 +27,7 @@ window.GEPTEC_JOGOS = [
 window.GEPTEC_CARTAO = (j, selo) => {
   const u = `../${j.pasta}/${j.ir}`;
   return `<article class="jogo" style="--c:var(--l${j.linhas.includes(3) ? 3 : 1})">
-    <div class="ic app" aria-hidden="true"><img src="../${j.pasta}/icone-192.png?v=20261230b" alt="" width="56" height="56" loading="lazy"></div>
+    <div class="ic app" aria-hidden="true"><img src="../${j.pasta}/icone-192.png?v=20261230c" alt="" width="56" height="56" loading="lazy"></div>
     <h3>${j.nome}</h3><p>${j.texto}</p><div class="selos">${j.linhas.map((n) => selo(n)).join("")}</div>
     <a class="btn pri" href="${u}" data-bt="jogar-${j.id}" aria-label="${j.botao}: ${j.nome}">${j.botao} →</a>
     <div data-bt="compartilhar-jogo" data-compartilhar data-compacta data-rotulo="" data-url="${u}" data-titulo="${j.nome} · GEPTEC" data-texto="${j.nome}: ${j.resumo.replace(/"/g, "&quot;")}"></div>
