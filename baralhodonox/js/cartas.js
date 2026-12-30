@@ -5,7 +5,9 @@ export * from "../../dominodonox/js/pecas.js";
 const T = [3, 2, "Cr2O7", -1, 6, 6, "Al2O3", -2, 4, 5, "Mn", 4, -1, "H4P2O5",
   4, "CO2", -2, "OF2", "Na4P2O7", "KCl", -1, "MnO4", "CrO3", "H2SO4", "H2", "B4O7", "COCl2", "KAlSi3O8",
   2, "O2", "N", "MgBr2", "NaCl", "Pb", 6, "H2O", "CaS", -1, "Fe2O3", "ZnO2", 4, "H2O2",
-  2, -1, 7, 1, 4, -3, "NaH", 0, 0, 3, 0, "O2F2", "CO", 3];
+  2, -1, 7, 1, 3, -3, "NaH", 0, 0, 3, 0, "O2F2", "CO", 3];
+/* A BN-47 foi impressa como +4. Em 30/12/2026 o autor confirmou que uma das cinco +4 deveria ser +3; assim as 56 fecham em 28 pares. */
+export const IMPRESSA = { 47: 4 };
 export const CARTAS = T.map((m, i) => ({ id: i + 1, cod: `BN-${String(i + 1).padStart(2, "0")}`, prancha: Math.floor(i / 14) + 1, m }));
 export const carta = id => CARTAS[id - 1], doId = id => T[id - 1], val = id => noxDe(T[id - 1]), num = id => ehNum(T[id - 1]);
 export const VALORES = [-3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7];
