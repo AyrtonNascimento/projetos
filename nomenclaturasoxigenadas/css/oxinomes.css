@@ -1,0 +1,17 @@
+/* OxiNomes · o que muda em relação à folha do OxiCartas (../../oxicartas/css/oxicartas.css): o verde do crachá, o nome em partes e a janela 3D */
+:root{--marca:#0a7a3c;--ks:#0a7a3c}
+html[data-tema=claro] .topo{background:#07512a}
+.q-nome{font:900 clamp(1.35rem,1.1rem + 1.6vw,2rem)/1.2 var(--fb);margin:14px 0 18px;overflow-wrap:anywhere}
+.np{display:flex;flex-wrap:wrap;align-items:flex-start;gap:4px 3px;margin:14px 0 16px;font:900 clamp(1.3rem,1.05rem + 1.4vw,1.9rem)/1.2 var(--fb)}
+.np i{font-style:normal;padding:8px 0;white-space:pre}.np button{display:grid;justify-items:center;min-width:46px;min-height:50px;padding:7px 8px;border:2px solid var(--traco);border-radius:8px;background:var(--papel);color:var(--tinta);font:inherit;cursor:pointer}
+.np button:hover:enabled{background:var(--amarelo);color:#1f1e22}.np button:disabled{cursor:default;opacity:1}.np small{font:700 .8rem/1.2 var(--ft);color:var(--tinta2)}.np small:empty{display:none}
+.np .sim{background:#0a6b35;color:#fff;border-color:#0a6b35}.np .sim small{color:#fff}.np .nao{border-style:dashed;text-decoration:line-through}
+.np-l{margin:12px 0 0;display:grid;gap:8px}.np-l div{display:grid;grid-template-columns:minmax(84px,auto) 1fr;gap:12px;align-items:baseline}.np-l dt{font:900 1.05rem var(--fb)}.np-l dd{margin:0}
+.fins{list-style:none;margin:20px 0 40px;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:18px 12px}.fins li{margin:0}.fins a{display:grid;gap:6px;color:var(--tinta);text-decoration:none;line-height:1.25}.fins b{font:900 1.55rem/1.1 var(--fb);padding:0 0 8px;border-bottom:5px solid var(--marca)}.fins a:hover span{text-decoration:underline}.fins small{font-size:.95rem;color:var(--tinta2);overflow-wrap:anywhere}
+.v3-g{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:start}.v3-g .est{max-width:210px;border:1px solid var(--linha)}.v3>section{width:min(900px,100%)}
+.un .q-m{margin:8px 0}.qz .q-m{width:190px}.tr{max-width:640px}
+.par{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,370px),1fr));gap:26px 34px;list-style:none;margin:14px 0 0;padding:0}.par li{display:grid;grid-template-columns:104px 104px minmax(0,1fr);gap:12px;align-items:start;margin:0}.par figure{margin:0}.par figcaption{font-size:.92rem;margin-top:4px}.par svg{width:100%;height:auto;display:block}.par p{margin:0 0 8px;font-size:1rem;line-height:1.45}
+@media(max-width:1000px){.fins{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:700px){.fins{grid-template-columns:repeat(2,minmax(0,1fr))}.v3-g{grid-template-columns:1fr}}
+@media(max-width:420px){.par li{grid-template-columns:1fr 1fr}.par li>div{grid-column:1/-1}.par svg{max-width:150px}}
+.un-c{align-items:start}

@@ -8,7 +8,7 @@
  */
 if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === '_valida.php') { http_response_code(404); exit; }
 
-const VALIDA_VERSAO = 17;
+const VALIDA_VERSAO = 18;
 const V_ETAPAS = ['0', '1', '2', '3', '4a', '4b', '5'];
 const V_ETAPAS_EXTERNAS = ['2', '3', '4a', '4b'];          // só abrem com parecer do CEP
 const V_PUBLICOS = ['membro' => 'M', 'juiz' => 'J', 'professor' => 'P', 'estudante' => 'E', 'pesquisador' => 'R'];
@@ -44,6 +44,7 @@ const V_PRODUTOS = [
     ['dominox', 'DOMINOX Digital', 'dominodonox', 'B', 'Jogo digital', '1,4', 'Dominó do número de oxidação com 28 peças, cálculo guiado, treino e desafio da linha completa.', '🁢'],
     ['baralho_nox', 'Baralho do NOX Digital', 'baralhodonox', 'B', 'Jogo digital', '1,4', 'Baralho do número de oxidação com 56 cartas: formar pares, calcular e justificar.', '🃏'],
     ['oxicartas', 'OxiCartas', 'oxicartas', 'B', 'Jogo digital', '1,4', 'Jogo de cartas das funções orgânicas oxigenadas: associar função e estrutura e justificar.', '🧙'],
+    ['oxinomes', 'OxiNomes', 'nomenclaturasoxigenadas', 'B', 'Jogo digital', '1,4', 'Jogo de cartas da nomenclatura das funções oxigenadas: ler o nome, achar a função e ligar à estrutura.', '🏷️'],
     ['farm', 'Farm Atômico', 'FarmAtomico', 'B', 'Plataforma educacional', '1,4', 'O Caminho da Aura.', '⚛️'],
     ['nucleo', 'NÚCLEO LAB', 'NucleoLab', 'B', 'Simulador', '1,3,4', 'Laboratório Virtual de Física e Química Nuclear.', '☢️'],
     ['probabilidade', 'Roleta da Probabilidade', 'roleta', 'B', 'Jogo digital', '1,4', 'Probabilidade e genética com roleta.', '🎰'],
@@ -239,6 +240,20 @@ const V_FICHAS = [
         'acessibilidade' => 'Teclado e leitor de tela. Cada cor vem com a letra do subnível. Arrastar tem alternativa por botão. Modos escuro, alto contraste e menos estímulos. Sons desligados no início. Sem cronômetro. Botão de acessibilidade do portal.',
         'link' => 'https://institutoidv.org/geptec/roletaspauling/',
         'expectativas' => ['reconhecer quais subníveis existem em cada nível', 'fazer a distribuição eletrônica pelo diagrama de Pauling', 'relacionar a configuração eletrônica à tabela periódica'],
+    ],
+    'oxinomes' => [
+        'descricao' => 'Versão digital de um jogo de cartas sobre a nomenclatura das funções orgânicas oxigenadas, com 200 cartas: números, especiais, funções e nomes. A carta entra na mesa pela cor, pelo número, pelo símbolo ou pela função. No modo Aprendizagem, o estudante toca na parte do nome que prova a função. Joga-se contra o computador ou em grupos. Traz oito unidades conceituais, 28 moléculas em 3D e a auditoria das cartas.',
+        'area' => 'Química',
+        'conteudos' => 'Nomenclatura de álcoois, fenóis, aldeídos, cetonas, ácidos carboxílicos, éteres e ésteres; cadeia principal, ramos e posição.',
+        'objetivos' => "Reconhecer a função pelo nome.\nSeparar um nome em partes e dizer o que cada uma informa.\nLigar o nome à estrutura.\nNumerar a cadeia pela ponta certa.",
+        'publico' => 'Ensino médio, técnico integrado e EJA; licenciatura em Química',
+        'nivel' => 'Ensino médio, técnico integrado e superior',
+        'tempo' => 'De 10 a 50 min',
+        'jogadores' => 'Individual, contra até 3 computadores, ou de 2 a 9 grupos no mesmo aparelho',
+        'recursos' => 'Celular, tablet ou computador; funciona sem internet depois da primeira visita.',
+        'acessibilidade' => 'Cada cor tem um símbolo. Teclado e nomes para leitor de tela. Arrastar tem alternativa por toque. Modos escuro, alto contraste e menos estímulos. Sons desligados no início. Sem tempo limite. Botão de acessibilidade do portal.',
+        'link' => 'https://institutoidv.org/geptec/nomenclaturasoxigenadas/',
+        'expectativas' => ['reconhecer a função orgânica pelo nome', 'ligar um nome à estrutura', 'dizer o que cada parte de um nome informa'],
     ],
     'oxicartas' => [
         'descricao' => 'Versão digital de um jogo de cartas sobre as funções orgânicas oxigenadas, com 207 cartas: números, especiais, funções e estruturas. A carta entra na mesa pela cor, pelo número, pelo símbolo ou pela função. No modo Aprendizagem, o estudante diz o que prova a ligação. Joga-se contra o computador ou em grupos. Traz oito unidades conceituais, um treino de achar o grupo funcional e a auditoria das cartas.',

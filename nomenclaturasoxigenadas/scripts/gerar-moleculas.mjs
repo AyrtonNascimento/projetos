@@ -1,4 +1,4 @@
-/* Nomenclaturas oxigenadas · gera js/moleculas.js: reconhece a função, dá o nome (módulos do OrganiLab) e calcula o desenho que melhor cabe na carta.
+/* OxiNomes · gera js/moleculas.js: reconhece a função, dá o nome (módulos do OrganiLab) e calcula o desenho que melhor cabe na carta.
    Uso: node scripts/gerar-moleculas.mjs   Aqui só se digitam o SMILES, a fórmula condensada e a nota de cada estrutura. */
 import fs from "node:fs"; import * as OCL from "../../organica/lib/openchemlib.js"; import { preparar, funcoes, aromaticos, formula } from "../../organica/js/estrutura.js"; import { nomear } from "../../organica/js/nomenclatura.js";
 OCL.Resources.register(JSON.parse(fs.readFileSync(new URL("../../organica/lib/openchemlib-dados.json", import.meta.url))));
@@ -30,7 +30,7 @@ const L = [["CCOc1ccccc1", "CH₃–CH₂–O–C₆H₅", "O oxigênio liga o a
   ["CCCC(CC)CCC(=O)O", "CH₃–CH₂–CH₂–CH(C₂H₅)–CH₂–CH₂–COOH", "O carbono 1 é o da carboxila."],
   ["CCCC(=O)OCCC", "CH₃–CH₂–CH₂–COO–CH₂–CH₂–CH₃", "O butanoato vem do lado da carbonila, e a propila, do outro oxigênio."],
   ["CCCCCCOC", "CH₃–O–CH₂–(CH₂)₄–CH₃", "O número 1 diz que o oxigênio está na ponta do hexano."],
-  /* proposta para o lugar da carta repetida: aguarda o autor */
+  /* entrou no lugar da carta repetida, com aprovação do autor em 30/12/2026 */
   ["Cc1ccccc1O", "CH₃–C₆H₄–OH", "Também chamado de o-cresol. Tem a mesma fórmula do 4-metilfenol e muda só a posição do metil."]];
 const EL = { 6: "C", 8: "O" }, r2 = v => +v.toFixed(2), PW = 92, PH = 104, U = 40, T = 17, SUB = "₀₁₂₃₄";
 function ler(s){ const M = OCL.Molecule.fromSmiles(s); M.inventCoordinates(); M.ensureHelperArrays(1); const N = M.getAllAtoms(), at = Array.from({ length: N }, (_, i) => ({ el: EL[M.getAtomicNo(i)], x: M.getAtomX(i), y: M.getAtomY(i) })), li = Array.from({ length: M.getAllBonds() }, (_, i) => ({ a: M.getBondAtom(0, i), b: M.getBondAtom(1, i), ordem: M.getBondOrder(i) }));

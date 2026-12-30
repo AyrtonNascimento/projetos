@@ -27,6 +27,7 @@ const PROJETOS = [
   'dominox' => ['DOMINOX Digital', ['DOMINOX Digital'], ['dominox']],
   'baralho_nox' => ['Baralho do NOX Digital', ['Baralho do NOX Digital'], ['baralho_nox']],
   'oxicartas' => ['OxiCartas', ['OxiCartas'], ['oxicartas']],
+  'oxinomes' => ['OxiNomes', ['OxiNomes'], ['oxinomes']],
   'probabilidade' => ['Roleta da Probabilidade', ['Roleta da Probabilidade'], ['roleta']],
   'auraorganica'  => ['Aura Orgânica', ['Aura Orgânica'], []],
   'farm'          => ['Farm Atômico', ['Farm Atômico'], []],

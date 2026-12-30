@@ -1,6 +1,6 @@
-/* Nomenclaturas oxigenadas · as cartas. O jogo de papel (Parte II) tem 17 pranchas de 12 cartas. As 176 cartas de número, especiais e de função são as mesmas da Parte I, o OxiCartas; mudam as 28 de nome (CN).
+/* OxiNomes · as cartas. O jogo de papel (Parte II) tem 17 pranchas de 12 cartas. As 176 cartas de número, especiais e de função são as mesmas da Parte I, o OxiCartas; mudam as 28 de nome (CN).
    CARTAS guarda as 204, com o código prancha-posição. "papel" é o texto impresso, "tipoAj" o tipo de ajuste e "usual" o segundo nome da carta. O nome corrigido vem de moleculas.js. Sem DOM.
-   PROPOSTAS QUE AGUARDAM O AUTOR (30/12/2026): as correções abaixo, a troca da carta repetida e a saída das quatro CF de ácidos repetidas, como no OxiCartas. */
+   APROVADO PELO AUTOR EM 30/12/2026: as correções dos nomes, a heptan-3-ona da carta "4-propil-heptanona", a carta repetida que virou 2-metilfenol e a saída das quatro CF de ácidos repetidas ("fora"), como no OxiCartas. */
 import { MOL } from "./moleculas.js";
 export const CORES = { vm: { nome: "vermelho", simb: "triângulo", hex: "#d3202a", txt: "#fff" }, vd: { nome: "verde", simb: "círculo", hex: "#0a7a3c", txt: "#fff" }, am: { nome: "amarelo", simb: "losango", hex: "#ffd21a", txt: "#1f1e22" }, az: { nome: "azul", simb: "quadrado", hex: "#1257b0", txt: "#fff" } };
 export const FUNCOES7 = {
@@ -53,3 +53,6 @@ export const ditar = t => t.replace(/[\[\]]/g, m => m === "[" ? "(" : ")").repla
 const cor = c => c.cor ? `, ${CORES[c.cor].nome}` : "";
 export const falaCarta = c => c.tipo === "num" ? `Número ${c.valor}${cor(c)}` : c.tipo === "CF" ? `Função ${FUNCOES7[c.valor].nome}${cor(c)}` : c.tipo === "CN" ? `Nome: ${MOL[c.valor].nome}${cor(c)}` : `${ESPECIAIS[c.tipo].nome}${cor(c)}`;
 export const curto = c => c.tipo === "num" ? `<b>${c.valor}</b>${cor(c).slice(1)}` : c.tipo === "CF" ? `<b>${FUNCOES7[c.valor].nome}</b>${cor(c).slice(1)}` : c.tipo === "CN" ? `<b>${MOL[c.valor].nome}</b>${cor(c).slice(1)}` : `<b>${ESPECIAIS[c.tipo].nome.split(",")[0]}</b>${cor(c).slice(1)}`;
+/* por voz, a fórmula dos fenóis não diz onde estão os grupos do anel: a posição é dita à parte */
+const NO_ANEL = { "Cc1ccccc1O": "metil no carbono vizinho ao do OH", "Cc1ccc(O)cc1": "metil no carbono oposto ao do OH", "Cc1c(O)cccc1CC": "metil no carbono vizinho ao do OH, e etil no carbono seguinte", "Cc1ccc(O)cc1CC": "metil no carbono oposto ao do OH, e etil ao lado do metil" };
+export const porEscrito = k => `Estrutura: ${ditar(MOL[k].cond)}${NO_ANEL[k] ? `. No anel, ${NO_ANEL[k]}` : ""}`;

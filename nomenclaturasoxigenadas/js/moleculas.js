@@ -1,4 +1,4 @@
-/* Nomenclaturas oxigenadas · as 28 moléculas das cartas de nome. ARQUIVO GERADO por scripts/gerar-moleculas.mjs: não edite à mão.
+/* OxiNomes · as 28 moléculas das cartas de nome. ARQUIVO GERADO por scripts/gerar-moleculas.mjs: não edite à mão.
    f função, g átomos do grupo, l ligações [a, b, ordem], an anéis aromáticos, a desenho condensado [letra, x, y, lado do H, H], b desenho em bastão, e e eb escalas. */
 export const MOL = {
   "CCOc1ccccc1": {"f":"eter","nome":"etoxibenzeno","cond":"CH₃–CH₂–O–C₆H₅","formula":"C₈H₁₀O","nota":"O oxigênio liga o anel ao etil. Não é fenol, porque falta a hidroxila.","g":[1,2,3],"l":[[0,1,1],[1,2,1],[2,3,1],[3,4,1],[4,5,1],[5,6,1],[6,7,1],[7,8,1],[3,8,1]],"an":[[8,7,6,5,4,3]],"e":0.62,"a":[["C",-34.04,-47.03,"d","H₃"],["C",-25.53,-23.66,"e","H₂"],["O",-1.04,-19.34,"",""],["",7.46,4.02],["",31.95,8.34],["",40.45,31.71],["",24.47,50.76],["",-0.02,46.44],["",-8.52,23.07]],"eb":0.65,"b":[["",39.85,50.7],["",19.93,33.98],["O",24.44,8.36,"",""],["",4.52,-8.36],["",9.03,-33.98],["",-10.89,-50.7],["",-35.34,-41.8],["",-39.85,-16.18],["",-19.93,0.54]]},

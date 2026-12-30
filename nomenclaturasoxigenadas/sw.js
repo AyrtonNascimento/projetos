@@ -1,0 +1,64 @@
+/* OxiNomes · funcionar sem internet (service worker)
+   Guarda a página, os módulos, os conteúdos do OrganiLab, o three.js e os scripts do portal.
+   Módulos sem carimbo ?v=: rede primeiro. O servidor (api/, .php) nunca vem do cache.
+   Módulo novo entra em MODULOS (confira com: node ../ferramentas/conferir-offline.mjs nomenclaturasoxigenadas). */
+const V = new URL(self.location.href).searchParams.get("v") || "0";
+const CACHE = "oxinomes-" + V, EXTERNO = "oxinomes-externo";
+const MODULOS = ["app","aparencia","aprender","arte","auditoria","captura","cartas","cartastela","desafio","desempenho","inicio","jogar","kit","leque3d","mascote","mesa-comum","moleculas","motor","offline","partes","pergunta","progresso","sobre","treino","util","ver3d","xp"];
+const ARQUIVOS = [
+  "./", "index.html", "manifest.webmanifest?v=on1", "../oxicartas/css/oxicartas.css?v=4", "css/oxinomes.css?v=1", ...MODULOS.map(m => `js/${m}.js`), "js/app.js?v=1", "js/kit.js?v=1", "dados/moleculas3d.json", "geptec-kit.js?v=1",
+  "geptec-circulo.png", "geptec-horizontal.png", "ifal-horizontal.png", "ifal-vertical.png", "icone-192.png?v=on1", "icone-512.png?v=on1",
+  "../oxicartas/js/lab/visor.js", "../oxicartas/js/lab/funcoes.js", "../roletasdonox/js/unidade.js", ...["conteudo/oxigenadas", "conteudo/util", "estrutura", "nomenclatura", "desenho2d", "propriedades"].map(m => `../organica/js/${m}.js`), "../geometriamolecular/vendor/three/three.module.min.js",
+  ...["util", "visor3d", "quimica", "vsepr"].map(m => `../geometriamolecular/js/${m}.js`),
+  ...["controls/OrbitControls", "exporters/GLTFExporter", "exporters/USDZExporter", "libs/fflate.module"].map(m => `../geometriamolecular/vendor/three/addons/${m}.js`),
+  ...["mascote", "palco", "personagens"].map(m => `../mascote/${m}.js`),
+  "../auth.js?v=28", "../acessibilidade.js?v=2", "../compartilhar.js?v=1", "../contador.js?v=2", "../captura.js?v=6", "../mp4inteiro.js?v=1", "../3d/botao.js?v=1"
+];
+
+self.addEventListener("install", e => {
+  e.waitUntil(caches.open(CACHE).then(c => Promise.all(ARQUIVOS.map(a => c.add(new Request(a, { cache: "reload" })).catch(() => null))))
+    .then(() => self.skipWaiting()));
+});
+self.addEventListener("activate", e => {
+  e.waitUntil(caches.keys().then(l => Promise.all(l.filter(k => k.startsWith("oxinomes-") && k !== CACHE && k !== EXTERNO).map(k => caches.delete(k))))
+    .then(() => self.clients.claim()));
+});
+
+const SEM_INTERNET = `<!DOCTYPE html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sem internet · OxiNomes</title><body style="font:600 1.05rem/1.5 system-ui,sans-serif;padding:1.5rem;max-width:36rem;margin:auto;color:#14213D">
+<h1>Sem internet</h1><p>Esta página precisa de conexão. O jogo funciona sem internet:</p><p><a href="./" style="color:#07512a">Abrir o OxiNomes</a></p></body></html>`;
+
+/* rede primeiro, com prazo: se a rede não responder em 4 s e houver cópia, usa a cópia */
+function redePrimeiro(e, req, cacheNome, chave) {
+  const guardar = r => { if (r && (r.ok || r.type === "opaque")) { const c = r.clone(); caches.open(cacheNome).then(k => k.put(chave || req, c)); } return r; };
+  const rede = fetch(req).then(guardar);
+  e.waitUntil(rede.catch(() => null));
+  return new Promise(res => {
+    let feito = false;
+    const copia = () => caches.match(chave || req, { ignoreSearch: req.mode === "navigate" });
+    const t = setTimeout(async () => { const g = await copia(); if (g && !feito) { feito = true; res(g); } }, 4000);
+    rede.then(r => { if (!feito) { feito = true; clearTimeout(t); res(r); } })
+      .catch(async () => { clearTimeout(t); if (feito) return; feito = true;
+        res((await copia()) || (req.mode === "navigate" ? (await caches.match("index.html")) || new Response(SEM_INTERNET, { headers: { "Content-Type": "text/html; charset=utf-8" } }) : Response.error())); });
+  });
+}
+
+self.addEventListener("fetch", e => {
+  const req = e.request;
+  if (req.method !== "GET") return;                                   // envios (progresso, salas) vão sempre à rede
+  const url = new URL(req.url), mesmo = url.origin === self.location.origin;
+  if (mesmo && (url.pathname.includes("/api/") || url.pathname.endsWith(".php"))) return;   // servidor: nunca do cache
+  if (req.mode === "navigate") {
+    const chave = new URL(url.pathname.endsWith("/") ? url.pathname + "index.html" : url.pathname, url.origin).href;
+    if (/\/nomenclaturasoxigenadas\/(index\.html)?$/.test(url.pathname)) return e.respondWith(redePrimeiro(e, req, CACHE, chave));
+    return e.respondWith(fetch(req).catch(async () => (await caches.match(chave)) || new Response(SEM_INTERNET, { headers: { "Content-Type": "text/html; charset=utf-8" } })));
+  }
+  if (mesmo && url.search.includes("v=")) {                           // com carimbo ?v=: o guardado vale
+    e.respondWith(caches.match(req).then(g => g || fetch(req).then(r => {
+      if (r.ok) { const c = r.clone(); caches.open(CACHE).then(k => k.put(req, c)); }
+      return r;
+    })));
+    return;
+  }
+  e.respondWith(redePrimeiro(e, req, mesmo ? CACHE : EXTERNO));        // módulos sem carimbo, dados e de fora: rede primeiro
+});
