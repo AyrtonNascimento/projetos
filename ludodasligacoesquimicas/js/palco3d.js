@@ -117,7 +117,8 @@ export function montarCena(raiz, spec){
     if (!caixa2d.hidden) mostrar2d(true);
   }
   function enquadrar(){
-    const d = raio / Math.sin(cam.fov * Math.PI / 360) * 1.02;
+    /* item.largo: enquadra também pela largura (cenas largas, como o tabuleiro, no celular em pé) */
+    const v = cam.fov * Math.PI / 360, h = Math.atan(Math.tan(v) * cam.aspect), d = raio / Math.sin(item && item.largo ? Math.min(v, h) : v) * 1.02;
     cam.position.set(0, raio * 0.2, d); ctl.target.set(0, 0, 0); ctl.update();
   }
   function mostrar2d(v){
@@ -126,8 +127,9 @@ export function montarCena(raiz, spec){
   }
   function tamanho(){
     const alvo = im ? im.palco : tela, w = alvo.clientWidth || 320, h = alvo.clientHeight || 300;
-    ren.setSize(w, h, false); cam.aspect = (estereo ? w / 2 : w) / h; cam.updateProjectionMatrix();
+    ren.setSize(w, h, false); cam.aspect = (estereo ? w / 2 : w) / h; cam.updateProjectionMatrix(); if (item && item.largo && !im && w !== largAnt) { largAnt = w; enquadrar(); }
   }
+  let largAnt = 0;
   function quadro(time, frame){
     const dt = Math.min(relogio.getDelta(), 0.05);
     if (tocando) t += dt;

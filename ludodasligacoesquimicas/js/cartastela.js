@@ -3,6 +3,7 @@ import { esc } from "./util.js";
 import { CARTAS, CATEGORIAS, PARTES, TEMAS, REF } from "./cartas.js";
 import { INFO } from "./tabuleiro.js";
 import { MOD_DO_TEMA, porId } from "./conteudo/modulos.js";
+import { ver3D } from "./carta.js";
 
 export function montar(el, ctx, par){
   const corr = CARTAS.filter(c => c.correcao);
@@ -20,7 +21,7 @@ export function montar(el, ctx, par){
     el.querySelector("#conta").textContent = `${L.length} ${L.length === 1 ? "carta" : "cartas"}`;
     lista.innerHTML = L.map(c => { const cor = c.cor ? INFO[c.cor] : null, h = ctx.P.cartas[c.id];
       return `<article class="carta-item" id="c-${c.id}" ${cor ? `style="--c:${cor.cor}"` : ""}><header><b>${c.id}</b> · ${esc(CATEGORIAS[c.cat].nome)} (${esc(CATEGORIAS[c.cat].nivel)}) · ${esc(TEMAS[c.tema])}${cor ? ` · só no baralho ${esc(cor.nome.toLowerCase())}` : ""}${h ? ` · você acertou ${h[0]} de ${h[1]}` : ""}</header>
-      <p class="ci-p">${esc(c.p)}</p><details><summary>Ver a resposta e a explicação</summary><p><b>Resposta:</b> ${esc(c.r)}</p><p>${esc(c.explica)}</p><p class="mini">Alternativas no modo automático: ${c.alt.map(esc).join(" · ")}</p>${porId(MOD_DO_TEMA[c.tema]) ? `<p class="mini">Para estudar: <a href="#/aprender/${MOD_DO_TEMA[c.tema]}">Módulo ${porId(MOD_DO_TEMA[c.tema]).n} · ${esc(porId(MOD_DO_TEMA[c.tema]).titulo)}</a></p>` : ""}</details>
+      <p class="ci-p">${esc(c.p)}</p><details><summary>Ver a resposta e a explicação</summary><p><b>Resposta:</b> ${esc(c.r)}</p><p>${esc(c.explica)}</p>${ver3D(c, false)}<p class="mini">Alternativas no modo automático: ${c.alt.map(esc).join(" · ")}</p>${porId(MOD_DO_TEMA[c.tema]) ? `<p class="mini">Para estudar: <a href="#/aprender/${MOD_DO_TEMA[c.tema]}">Módulo ${porId(MOD_DO_TEMA[c.tema]).n} · ${esc(porId(MOD_DO_TEMA[c.tema]).titulo)}</a></p>` : ""}</details>
       ${c.correcao ? `<details class="ci-corr" open><summary>Correção</summary><p><b>Como estava no jogo de papel:</b> ${esc(c.original.p)} <i>Resposta: ${esc(c.original.r)}</i></p><p><b>Por que mudou:</b> ${esc(c.correcao.porque)}</p><p class="mini">Referência: ${esc(REF[c.correcao.ref])}</p></details>` : c.original.p ? `<p class="mini">Texto do jogo de papel: ${esc(c.original.p)} <i>Resposta: ${esc(c.original.r)}</i></p>` : `<p class="mini">Carta nova do banco ampliado: não existe no jogo de papel.</p>`}</article>`; }).join("");
   };
   f.addEventListener("change", desenhar); desenhar();

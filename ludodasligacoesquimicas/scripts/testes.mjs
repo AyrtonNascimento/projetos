@@ -194,4 +194,11 @@ t("os marcadores de RA do Ludo não se confundem entre si nem com os dos outros 
   const A = CODIGOS.map(bits), O = outros.map(bits);
   A.forEach((x, i) => { igual(x.length, 36); const g = giros(x); verdade(g.slice(1).every(y => dist(y, x) >= 11), "giro do " + i); A.forEach((b, j) => { if (i !== j) verdade(g.every(y => dist(y, b) >= 11), `${i} e ${j}`); }); O.forEach(b => verdade(g.every(y => dist(y, b) >= 10), "contra outro jogo: " + i)); });
 });
+const { citadas, FORMULAS } = await import("../js/formulas.js");
+t("Ver em 3D: as cartas acham as substâncias certas (H₂ não conta dentro de H₂O)", () => {
+  igual(citadas("A água, H₂O, e o gás H₂.").map(x => x.id), ["h2o", "h2"]); igual(citadas("N₂O não é N₂").map(x => x.id), ["n2o", "n2"]);
+  igual(citadas("trans-C₂H₂Cl₂").map(x => x.id), ["trans-c2h2cl2"]); igual(citadas("CO₃²⁻ e NO₃⁻").map(x => x.id), ["co3-2", "no3-"]); igual(citadas("sem fórmula").length, 0);
+  igual(FORMULAS.map(x => x[0]), ORDEM, "a lista segue a ordem dos cartões de RA");
+  const com = CARTAS.filter(c => citadas([c.p, c.r, c.explica].join(" ")).length).length; verdade(com >= 30, "poucas cartas com substância: " + com);
+});
 console.log(`\n${ok} certos, ${falhas} com falha`); process.exitCode = falhas ? 1 : 0;

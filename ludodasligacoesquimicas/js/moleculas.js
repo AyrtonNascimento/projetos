@@ -148,7 +148,7 @@ function fichaAtomo(mol, i){
 
 export async function montar(el, ctx, par){
   el.innerHTML = `<section class="pagina mv-pag"><h1>Moléculas em 3D</h1>
-    <p class="lead">Escolha uma substância e gire, aproxime, veja em Realidade Aumentada ou Virtual. Os botões mostram ângulos, pares de elétrons, cargas formais, setas de polaridade e a nuvem de elétrons. Os dados das moléculas vêm do GeoMol Quest, do GEPTEC. Para a sala de aula, imprima os <a href="#/cartoesra">cartões de RA</a> e use o <a href="#/ra">leitor</a>.</p>
+    <p class="lead">Escolha uma substância e gire, aproxime, veja em Realidade Aumentada ou Virtual. Os botões mostram ângulos, pares de elétrons, cargas formais, setas de polaridade e a nuvem de elétrons. Os dados das moléculas vêm do GeoMol Quest, do GEPTEC. Para a sala de aula, imprima os <a href="#/cartoesra">cartões de RA</a> e use o <a href="#/ra">leitor</a>. Visite também o <a href="#/universo">Universo das Ligações Químicas</a>.</p>
     <div class="mv"><div class="mv-lista"><label class="campo">Procurar<input type="search" id="mvBusca" placeholder="Fórmula ou nome, como H₂O ou amônia" autocomplete="off"></label><div id="mvGrupos"><p class="mini">Carregando as moléculas…</p></div></div>
     <div class="mv-meio"><div class="c3d-slot" id="mvPalco"></div><aside class="mv-ficha cartao" id="mvFicha" aria-live="polite"></aside></div></div></section>`;
   const { todas, grupos, falhou } = await catalogo();
