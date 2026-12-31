@@ -4,11 +4,13 @@
    Módulo novo entra em MODULOS (confira com: node ../ferramentas/conferir-offline.mjs azocartas). */
 const V = new URL(self.location.href).searchParams.get("v") || "0";
 const CACHE = "azocartas-" + V, EXTERNO = "azocartas-externo";
-const MODULOS = ["aparencia","aprender","arte","captura","cartas","cartastela","desafio","desafios","desempenho","em3d","grupo","inicio","jogar","leque3d","mascote","mesa-comum","moleculas","motor","offline","partes","pergunta","progresso","sobre","util","ver3d","xp"], LAB = ["funcoes", "visor"];
+const MODULOS = ["aparencia","aprender","arte","captura","cartas","cartastela","desafio","desafios","desempenho","em3d","grupo","inicio","jogar","leque3d","mascote","mesa-comum","moleculas","motor","offline","partes","pergunta","progresso","sobre","util","ver3d","xp"], LAB = ["app","aprender","biblioteca","blocos","cartoes","codigos","comparar","ensaios-n","festa","funcoes","investigar","mapa","marcador","mascote","molecula","mundo","palco3d","ra","retrato","rv","unidade","visor","xp","conteudo/cientistas","conteudo/indice","conteudo/investigacoes","conteudo/mundo","conteudo/util"];
 const ARQUIVOS = [
-  "./", "index.html", "manifest.webmanifest?v=ac1", "css/azocartas.css?v=1", ...MODULOS.map(m => `js/${m}.js`), ...LAB.map(m => `js/lab/${m}.js`), "js/app.js?v=1", "js/kit.js?v=1", "dados/moleculas3d.json", "geptec-kit.js?v=1",
+  "./", "index.html", "lab.html", "manifest.webmanifest?v=ac1", "css/azocartas.css?v=1", ...MODULOS.map(m => `js/${m}.js`), ...LAB.map(m => `js/lab/${m}.js`), "js/app.js?v=1", "js/lab/app.js?v=1", "css/lab.css?v=1", "css/lab-claro.css?v=1", "dados/moleculas.json", "../azonomes/js/lab/codigos.js", "../dadosnitrogenados/css/nitrogenodados.css?v=2", "js/kit.js?v=1", "dados/moleculas3d.json", "geptec-kit.js?v=1",
   "geptec-circulo.png", "geptec-horizontal.png", "ifal-horizontal.png", "ifal-vertical.png", "icone-192.png?v=ac1", "icone-512.png?v=ac1",
-  "../roletasdonox/js/unidade.js", ...["conteudo/nitrogenadas", "conteudo/util", "estrutura", "nomenclatura", "desenho2d", "propriedades"].map(m => `../organica/js/${m}.js`),
+  "../roletasdonox/js/unidade.js", ...["conteudo/nitrogenadas", "conteudo/util", "conteudo/fundamentos", "conteudo/mistas", "conteudo/mundo", "estrutura", "nomenclatura", "desenho2d", "propriedades", "quim3d", "atividades", "mecanismo", "grafico", "ensaios", "vivo"].map(m => `../organica/js/${m}.js`),
+  "../organica/dados/estruturas.json", "../organica/dados/moleculas.json", "../organica/lib/openchemlib.js", "../organica/lib/openchemlib-dados.json",
+  ...["dobereiner", "franklin", "hodgkin", "hofmann", "pasteur", "pauling", "staudinger", "wohler"].map(f => `../dadosnitrogenados/img/cientistas/${f}.jpg`), "../zip.js?v=1", "../geometriamolecular/vendor/qrcode/qrcode.js", "../geometriamolecular/vendor/aruco/aruco.js?v=1",
   "../geometriamolecular/vendor/three/three.module.min.js",
   ...["util", "visor3d", "quimica", "vsepr"].map(m => `../geometriamolecular/js/${m}.js`),
   ...["controls/OrbitControls", "exporters/GLTFExporter", "exporters/USDZExporter", "libs/fflate.module"].map(m => `../geometriamolecular/vendor/three/addons/${m}.js`),

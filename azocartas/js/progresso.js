@@ -6,7 +6,7 @@ const obj = x => x && typeof x === "object" && !Array.isArray(x) ? x : {}, lista
 const nums = x => Object.fromEntries(Object.entries(obj(x)).map(([k, v]) => [k, num(v)]).filter(([, v]) => v)), mols = x => [...new Set(lista(x).filter(k => MOL[k]))];
 export function preencher(d){ d = obj(d); const g = obj(d.jogos);
   return Object.assign(P, { pts: obj(d.pts), unid: obj(d.unid), top: Object.fromEntries(Object.entries(obj(d.top)).filter(([k, v]) => FUNCOES[k] && Array.isArray(v))), grupos: mols(d.grupos), usadas: mols(d.usadas), rever: mols(d.rever), selos: nums(d.selos), treino: nums(d.treino), jogos: { fim: num(g.fim), pc: num(g.pc), grupos: num(g.grupos), venceu: num(g.venceu) },
-    trilha: d.trilha === "vestibular" ? "vestibular" : "medio", vistas: textos(d.vistas), unidades: obj(d.unidades), sab: textos(d.sab), quem: num(d.quem), desafios: textos(d.desafios) }); }
+    trilha: d.trilha === "vestibular" ? "vestibular" : "medio", vistas: textos(d.vistas), unidades: obj(d.unidades), sab: textos(d.sab), quem: num(d.quem), desafios: textos(d.desafios), investigacoes: obj(d.investigacoes), mundo: obj(d.mundo) }); }
 const passagem = () => { try { const x = JSON.parse(sessionStorage.getItem(CHAVE)); return x && x.u === quem() && (!x.u || Date.now() - x.t < 60000) ? x.d : null; } catch (e) { return null; } };
 addEventListener("pagehide", () => { try { sessionStorage.setItem(CHAVE, JSON.stringify({ u: quem(), t: Date.now(), d: P })); } catch (e) { /* sem armazenamento */ } });
 export const salvar = () => window.GEPTEC_AUTH?.salvarProgresso(ID);

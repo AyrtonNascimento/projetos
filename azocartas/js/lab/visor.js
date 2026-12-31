@@ -14,9 +14,8 @@ import { COR_CAT } from "../../../organica/js/desenho2d.js";
 
 export const ESTILOS = { bolas: "Esferas e varetas", palitos: "Bastões", espaco: "Espacial", superficie: "Superfície" };
 export const PADRAO = { estilo: "bolas", hidrogenios: true, rotulos: "hetero", grupos: false, angulos: true };
-/* Na e K: o íon metálico dos sais de ácido carboxílico (violeta, como no padrão CPK) */
-export const COR3D = { C: 0x3c444b, H: 0xe9edf0, O: 0xd93a33, N: 0x3566dd, S: 0xe3b015, Na: 0xab5cf2, K: 0x8f40d4 };
-const VDW = { H: 1.2, C: 1.7, N: 1.55, O: 1.52, S: 1.8, Na: 2.27, K: 2.75 }, RAIO = { H: 0.24, C: 0.38, N: 0.37, O: 0.36, S: 0.46, Na: 0.52, K: 0.6 };
+export const COR3D = { C: 0x3c444b, H: 0xe9edf0, O: 0xd93a33, N: 0x3566dd, S: 0xe3b015 };
+const VDW = { H: 1.2, C: 1.7, N: 1.55, O: 1.52, S: 1.8 }, RAIO = { H: 0.24, C: 0.38, N: 0.37, O: 0.36, S: 0.46 };
 const V = a => new THREE.Vector3(...a);
 const mat = (cor, x = {}) => new THREE.MeshStandardMaterial({ color: cor, roughness: 0.45, metalness: 0.02, ...x });
 

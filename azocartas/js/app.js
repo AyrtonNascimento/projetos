@@ -7,7 +7,8 @@ import { capturaHTML } from "../../capdom.js?v=1";
 import * as OFF from "./offline.js"; import { vestir, despir } from "./mascote.js";
 const NOME = "AzoCartas";
 const ROTAS = { inicio: ["inicio", "Início"], jogar: ["jogar", "Jogar"], aprender: ["aprender", "Unidades curtas"], desafios: ["desafios", "Desafios"], cartas: ["cartastela", "O baralho"], desempenho: ["desempenho", "Meu desempenho"], sobre: ["sobre", "Sobre o projeto"] };
-let atual = null, pedido = 0, aqui = "", abriu = false;
+/* áreas que ficam em lab.html */
+const LAB = ["unidade", "investigar", "mundo", "moleculas", "molecula", "comparar", "ra", "rv", "cartoes"]; let atual = null, pedido = 0, aqui = "", abriu = false;
 const foto = () => ({ x: xp(P), n: nivel(xp(P)).n, m: new Set(missoes(P).filter(m => m.ok).map(m => m.id)), d: new Set(medalhas(P).filter(m => m.ok).map(m => m.t)) }); let antes = foto();
 function chip(){ const t = xp(P), e = $("#xpChip"); e.hidden = false; e.innerHTML = `<b>${nivel(t).nome}</b><span>${t} XP</span>`; }
 export const ctx = { P, forma: () => guardado("forma", "atomos"), guardarForma: f => guardar("forma", f),
@@ -18,6 +19,7 @@ export const ctx = { P, forma: () => guardado("forma", "atomos"), guardarForma: 
 };
 async function rota(){
   const [nome, ...par] = location.hash.replace(/^#\/?/, "").split("/").map(s => { try { return decodeURIComponent(s) || undefined; } catch (e) { return undefined; } });
+  if (LAB.includes(nome)) return location.replace("lab.html" + location.hash);
   const r = aqui = ROTAS[nome] ? nome : "inicio", k = ++pedido, el = $("#conteudo"); atual?.desmontar?.(); atual = null; despir(); telaCheia(false); capRota(r);
   $("#abas").classList.remove("aberto"); $("#menuBt").setAttribute("aria-expanded", "false"); $$("#abas a").forEach(a => a.dataset.r.split(" ").includes(r) ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")); document.title = `${ROTAS[r][1]} · ${NOME}`;
   try { const m = await import(`./${ROTAS[r][0]}.js`); if (k !== pedido) return; el.innerHTML = ""; scrollTo(0, 0); const t = await m.montar(el, ctx, par); if (k !== pedido) { t?.desmontar?.(); return; } atual = t || null; vestir(el, r); if (abriu && !el.contains(document.activeElement)) el.focus({ preventScroll: true }); abriu = true; }

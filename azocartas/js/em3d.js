@@ -1,2 +1,31 @@
-/* AzoCartas · liga a molécula da carta à ficha do catálogo (lab.html). O laboratório chega na Etapa 2; até lá a lista fica vazia e o visor não mostra os botões de RA, RV e ficha. */
-export const EM3D = {};
+/* AzoCartas · ARQUIVO GERADO por azonomes/scripts/gerar-catalogo.mjs: não edite à mão. Liga a molécula da carta à ficha do catálogo (lab.html). */
+export const EM3D = {
+ "CCCN": "propan-1-amina",
+ "CC(C)N": "propan-2-amina",
+ "CC(C)CCN": "3-metilbutan-1-amina",
+ "CC(N)CC(C)C": "4-metilpentan-2-amina",
+ "CNCC": "n-metiletanamina",
+ "CCN(C)C": "n-n-dimetiletanamina",
+ "Nc1ccccc1": "anilina",
+ "CC(N)=O": "acetamida",
+ "CC(C)C(N)=O": "2-metilpropanamida",
+ "CCC(C)CC(N)=O": "3-metilpentanamida",
+ "CNC(C)=O": "n-metiletanamida",
+ "CN(C)C=O": "dmf",
+ "CCN(CC)C(=O)CC": "n-n-dietilpropanamida",
+ "NC(=O)c1ccccc1": "benzamida",
+ "CC#N": "acetonitrila",
+ "CCCC#N": "butanonitrila",
+ "CC(C)C#N": "2-metilpropanonitrila",
+ "CC(C)CC#N": "3-metilbutanonitrila",
+ "CCC(C)(C)C#N": "2-2-dimetilbutanonitrila",
+ "C=CC#N": "acrilonitrila",
+ "N#Cc1ccccc1": "benzonitrila",
+ "C[N+](=O)[O-]": "nitrometano",
+ "CC(C)[N+](=O)[O-]": "2-nitropropano",
+ "CCCC[N+](=O)[O-]": "1-nitrobutano",
+ "CC(C)CC[N+](=O)[O-]": "3-metil-1-nitrobutano",
+ "CCC(C)(C)[N+](=O)[O-]": "2-metil-2-nitrobutano",
+ "CCC(C)C(C)[N+](=O)[O-]": "3-metil-2-nitropentano",
+ "[O-][N+](=O)c1ccccc1": "nitrobenzeno"
+};

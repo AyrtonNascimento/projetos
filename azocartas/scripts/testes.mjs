@@ -33,4 +33,11 @@ t("desafios dos três níveis: uma só resposta certa, conferida pela estrutura"
   assert.ok(!vistos.has("comparafalsetrue")); assert.equal(vistos.size, 10, [...vistos].join()); });
 t("a fórmula condensada dá a mesma contagem de átomos que a molecular", () => { const dig = s => [...s].map(x => "₀₁₂₃₄₅₆₇₈₉".indexOf(x)).join(""), conta = s => { let i = 0; const grupo = () => { const T = {}; while (i < s.length && s[i] !== ")") { let S; if (s[i] === "(") { i++; S = grupo(); i++; } else if (/[CHON]/.test(s[i])) S = { [s[i++]]: 1 }; else { i++; continue; } let q = ""; while (i < s.length && /[₀-₉]/.test(s[i])) q += s[i++]; const m = q ? +dig(q) : 1; for (const k in S) T[k] = (T[k] || 0) + S[k] * m; } return T; }; return grupo(); }; for (const k in MOL) assert.deepEqual(conta(MOL[k].cond.replace(/\[/g, "(").replace(/\]/g, ")")), { ...conta(MOL[k].formula) }, k); });
 t("os 28 modelos 3D têm a fórmula da carta", () => { const T = JSON.parse(fs.readFileSync(new URL("../dados/moleculas3d.json", import.meta.url))), sub = s => s.replace(/[₀-₉]/g, x => "₀₁₂₃₄₅₆₇₈₉".indexOf(x)); for (const k of Object.keys(MOL)) { const el = {}; for (const a of T[k].atomos) el[a.el] = (el[a.el] || 0) + 1; assert.equal(["C", "H", "N", "O"].map(e => el[e] ? e + (el[e] > 1 ? el[e] : "") : "").join(""), sub(MOL[k].formula), k); } });
+const { EM3D } = await import("../js/em3d.js"), { CODIGOS } = await import("../js/lab/codigos.js");
+t("laboratório: catálogo com as 28 estruturas do baralho, cada uma com suas cartas CE e um cartão de RA", () => {
+  const D = JSON.parse(fs.readFileSync(new URL("../dados/moleculas.json", import.meta.url)));
+  assert.equal(D.moleculas.length, 66); assert.ok(D.moleculas.length <= CODIGOS.length); assert.deepEqual(D.moleculas.map(m => m.marcador), D.moleculas.map((_, i) => i));
+  const K = Object.keys(MOL); assert.equal(Object.keys(EM3D).length, 28); assert.deepEqual(Object.keys(EM3D).sort(), [...K].sort());
+  for (const k of K) { const m = D.moleculas.find(x => x.id === EM3D[k]); assert.ok(m, k); assert.equal(m.iupac, MOL[k].nome); assert.equal(m.grupo, MOL[k].f); assert.deepEqual(m.carta, BARALHO.filter(c => c.tipo === "CE" && c.valor === k).map(c => c.cod)); }
+});
 console.log(`${n} testes certos`);

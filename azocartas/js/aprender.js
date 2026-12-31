@@ -27,6 +27,6 @@ export async function montar(el, ctx, [n]){
     aoFechar(t, max){ if (t > (+P.unid[i + 1] || 0)) { const d = t - (+P.unid[i + 1] || 0); P.unid[i + 1] = t; ctx.ponto("conceito", d); } if (t === max) confete(30); } });
   el.innerHTML = `<div class="cab"><h1>Unidades curtas</h1><p>Uma para começar e uma para cada função. Leia na ordem ou vá direto à dúvida.</p></div>${listaUnidades(U, feitas)}
     <section class="bloco"><h2>Ache o grupo funcional</h2><p>As 28 estruturas do baralho, uma de cada vez. Cada grupo achado pela primeira vez vale 20 XP.</p><div id="aG"></div></section>
-    <section class="bloco texto"><h2>Para ir além</h2><p>O <a href="../dadosnitrogenados/">NitrogenoDados 3D</a> tem as mesmas funções, com moléculas em 3D, RA e RV. O <a href="../organica/">OrganiLab 3D</a> mostra também outras famílias de compostos. O jogo irmão, <a href="../azonomes/">AzoNomes</a>, treina os nomes.</p></section>`;
+    <section class="bloco texto"><h2>Para ir além</h2><p>Compare <a href="lab.html#/moleculas/cartas">as 28 moléculas do baralho</a> lado a lado, em 3D, e siga a <a href="lab.html#/aprender">Jornada do Nitrogênio</a>. O <a href="../dadosnitrogenados/">NitrogenoDados 3D</a> tem as mesmas funções, com moléculas em 3D, RA e RV. O <a href="../organica/">OrganiLab 3D</a> mostra também outras famílias de compostos. O jogo irmão, <a href="../azonomes/">AzoNomes</a>, treina os nomes.</p></section>`;
   acharGrupo($("#aG", el), ctx, embaralhar(K));
 }
