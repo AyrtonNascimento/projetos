@@ -48,6 +48,7 @@ const V_PRODUTOS = [
     ['azonomes', 'AzoNomes', 'azonomes', 'B', 'Jogo digital', '1,4', 'Jogo de cartas da nomenclatura das funções nitrogenadas: ler o nome, achar a função e ligar à estrutura.', '🔵'],
     ['azocartas', 'AzoCartas', 'azocartas', 'B', 'Jogo digital', '1,4', 'Jogo de cartas das funções orgânicas nitrogenadas: associar função e estrutura e justificar.', '🃏'],
     ['ludo_ligacoes', 'Ludo das Ligações Químicas', 'ludodasligacoesquimicas', 'B', 'Jogo digital', '1,4', 'Jogo de tabuleiro das ligações químicas: Bases Químicas, Torres Químicas, Onda Eletromagnética e Casas de Questão com cartas revisadas.', '🎯'],
+    ['radiolab', 'RadioLab 3D', 'particulasradioativas', 'B', 'Jogo digital', '1,3,4', 'Versão digital do jogo de cartas Partículas Radioativas: base de 76 nuclídeos do IAEA, motor do balanço nuclear e mapa das quatro séries radioativas.', '🔬'],
     ['farm', 'Farm Atômico', 'FarmAtomico', 'B', 'Plataforma educacional', '1,4', 'O Caminho da Aura.', '⚛️'],
     ['nucleo', 'NÚCLEO LAB', 'NucleoLab', 'B', 'Simulador', '1,3,4', 'Laboratório Virtual de Física e Química Nuclear.', '☢️'],
     ['probabilidade', 'Roleta da Probabilidade', 'roleta', 'B', 'Jogo digital', '1,4', 'Probabilidade e genética com roleta.', '🎰'],
@@ -274,6 +275,23 @@ Usar a letra N nos nomes de aminas e amidas.",
         'acessibilidade' => 'Cada cor tem um símbolo. Teclado e nomes para leitor de tela. Arrastar tem alternativa por toque. Modos escuro, alto contraste e menos estímulos. Sons desligados no início. Sem tempo limite. Botão de acessibilidade do portal.',
         'link' => 'https://institutoidv.org/geptec/azonomes/',
         'expectativas' => ['reconhecer a função nitrogenada pelo nome', 'ligar um nome à estrutura', 'dizer o que cada parte de um nome informa'],
+    ],
+    'radiolab' => [
+        'descricao' => 'Versão digital do jogo de cartas Partículas Radioativas, de Ayrton Matheus da Silva Nascimento. A V1.0 traz a base de 76 nuclídeos das quatro séries radioativas e de exemplos do cotidiano, com os dados do IAEA LiveChart (ENSDF) e a fonte em cada registro; o motor do balanço nuclear, que separa a conta que fecha da transição que existe; o mapa das séries no diagrama N × Z; e a auditoria do produto. O jogo de cartas entra na V2.0.',
+        'area' => 'Química',
+        'conteudos' => 'Radioatividade; emissões alfa, beta menos, beta mais, captura eletrônica e gama; séries radioativas; ramificações; meia-vida.',
+        'objetivos' => "Dizer o que muda em A e Z em cada emissão.
+Calcular as quantidades de alfa e beta menos entre dois nuclídeos de uma série.
+Explicar por que a quantidade de gama não se determina só com A e Z.
+Diferenciar uma conta que fecha de uma transição nuclear documentada.",
+        'publico' => 'Ensino médio, técnico integrado e licenciatura em Química',
+        'nivel' => 'Ensino médio e técnico integrado',
+        'tempo' => 'De 20 a 50 min',
+        'jogadores' => '1 pessoa ou a turma, com o mapa projetado',
+        'recursos' => 'Celular, tablet ou computador; funciona sem internet depois da primeira visita.',
+        'acessibilidade' => 'Cada emissão tem cor, símbolo e nome escrito. O diagrama das séries tem a versão em texto. Teclado e nomes para leitor de tela.',
+        'link' => 'https://institutoidv.org/geptec/particulasradioativas/',
+        'expectativas' => ['dizer o que muda em A e Z em cada emissão', 'calcular alfa e beta menos numa série', 'diferenciar conta que fecha de transição documentada'],
     ],
     'ludo_ligacoes' => [
         'descricao' => 'Versão digital do jogo de tabuleiro Ludo das Ligações Químicas, de autoria do Prof. Ayrton Nascimento (JODEQ). Quatro Bases Químicas com quatro peças cada; saída com 1 ou 6, captura (Onda Eletromagnética), Torres Químicas, Área de Segurança e Zona Final. Nas 16 Casas de Questão, cartas de categorias I, II e III sobre ligações químicas, com as 36 cartas do jogo de papel revisadas e 12 cartas de ligações covalentes do GT de Jogos.',

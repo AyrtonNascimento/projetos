@@ -1,0 +1,9 @@
+/* RadioLab 3D · símbolo e nome (em português, IUPAC) de cada elemento, pelo número atômico Z. Sem DOM. */
+const LISTA = "H Hidrogênio|He Hélio|Li Lítio|Be Berílio|B Boro|C Carbono|N Nitrogênio|O Oxigênio|F Flúor|Ne Neônio|Na Sódio|Mg Magnésio|Al Alumínio|Si Silício|P Fósforo|S Enxofre|Cl Cloro|Ar Argônio|K Potássio|Ca Cálcio|Sc Escândio|Ti Titânio|V Vanádio|Cr Crômio|Mn Manganês|Fe Ferro|Co Cobalto|Ni Níquel|Cu Cobre|Zn Zinco|Ga Gálio|Ge Germânio|As Arsênio|Se Selênio|Br Bromo|Kr Criptônio|Rb Rubídio|Sr Estrôncio|Y Ítrio|Zr Zircônio|Nb Nióbio|Mo Molibdênio|Tc Tecnécio|Ru Rutênio|Rh Ródio|Pd Paládio|Ag Prata|Cd Cádmio|In Índio|Sn Estanho|Sb Antimônio|Te Telúrio|I Iodo|Xe Xenônio|Cs Césio|Ba Bário|La Lantânio|Ce Cério|Pr Praseodímio|Nd Neodímio|Pm Promécio|Sm Samário|Eu Európio|Gd Gadolínio|Tb Térbio|Dy Disprósio|Ho Hólmio|Er Érbio|Tm Túlio|Yb Itérbio|Lu Lutécio|Hf Háfnio|Ta Tântalo|W Tungstênio|Re Rênio|Os Ósmio|Ir Irídio|Pt Platina|Au Ouro|Hg Mercúrio|Tl Tálio|Pb Chumbo|Bi Bismuto|Po Polônio|At Astato|Rn Radônio|Fr Frâncio|Ra Rádio|Ac Actínio|Th Tório|Pa Protactínio|U Urânio|Np Neptúnio|Pu Plutônio|Am Amerício|Cm Cúrio|Bk Berquélio|Cf Califórnio|Es Einstênio|Fm Férmio|Md Mendelévio|No Nobélio|Lr Laurêncio|Rf Rutherfórdio|Db Dúbnio|Sg Seabórgio|Bh Bóhrio|Hs Hássio|Mt Meitnério|Ds Darmstádio|Rg Roentgênio|Cn Copernício|Nh Nihônio|Fl Fleróvio|Mc Moscóvio|Lv Livermório|Ts Tenessino|Og Oganessônio"
+  .split("|").map(s => { const i = s.indexOf(" "); return [s.slice(0, i), s.slice(i + 1)]; });
+
+export const SIMBOLO = LISTA.map(e => e[0]), NOME = LISTA.map(e => e[1]);
+/* Z de 1 a 118; fora disso devolve null */
+export const simbolo = z => Number.isInteger(z) && z >= 1 && z <= 118 ? SIMBOLO[z - 1] : null;
+export const nomeElemento = z => Number.isInteger(z) && z >= 1 && z <= 118 ? NOME[z - 1] : null;
+export const zDe = s => { const i = SIMBOLO.findIndex(x => x.toLowerCase() === String(s || "").trim().toLowerCase()); return i < 0 ? null : i + 1; };

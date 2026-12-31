@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RadioLab 3D · GEPTEC</title>
+<meta name="description" content="RadioLab 3D: séries radioativas, da carta ao núcleo. Base de nuclídeos com fonte, motor do balanço nuclear (α e β⁻), as quatro séries e as ramificações. Versão digital do jogo Partículas Radioativas.">
+<meta name="theme-color" content="#10253B">
+<link rel="icon" href="geptec-circulo.png">
+<link rel="manifest" href="manifest.webmanifest?v=ic1">
+<link rel="apple-touch-icon" href="icone-192.png?v=ic1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/radiolab.css?v=1">
+</head>
+<body class="jogo">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<div class="topo-inst"><div id="gkBar"></div></div>
+
+<header class="topo">
+  <a class="marca" href="#/inicio" aria-label="RadioLab 3D: início">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#00A9E0" stroke-width="2" stroke-dasharray="3 3"/><circle cx="16" cy="17" r="5" fill="#EF4444"/><circle cx="24" cy="17" r="5" fill="#00A9E0"/><circle cx="20" cy="24" r="5" fill="#EF4444"/><circle cx="36" cy="14" r="2.6" fill="#FACC15"/></svg>
+    <span>RadioLab <b>3D</b></span>
+  </a>
+  <button type="button" class="menu-bt" id="menuBt" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav aria-label="Ambientes"><ul class="menu" id="menu"></ul></nav>
+</header>
+
+<p class="off-aviso" id="offAviso" role="status" hidden></p>
+<main id="conteudo" tabindex="-1"><p class="carregando">Carregando a base de nuclídeos…</p></main>
+
+<footer class="rodape">
+  <p><b>RadioLab 3D</b> · Do núcleo instável à estabilidade: descubra, transforme e aprenda · GEPTEC – IFAL Campus Batalha. <a href="#/sobre">Autoria, fontes, correções e privacidade</a></p>
+</footer>
+<noscript><p class="carregando">Esta plataforma precisa de JavaScript ativado.</p></noscript>
+
+<script src="../acessibilidade.js?v=2"></script>
+<script src="../contador.js?v=2" defer></script>
+<script src="../compartilhar.js?v=1" defer></script>
+<script src="../auth.js?v=30"></script>
+<script src="geptec-kit.js?v=1"></script>
+<script>
+GEPTEC.init({
+  jogo: "RadioLab 3D",
+  subtitulo: "Do núcleo instável à estabilidade: descubra, transforme e aprenda",
+  linhas: [[1, "Tecnologias Educacionais e Jogos"], [3, "Experimentação Científica e Tecnológica"], [4, "Recursos Didáticos e Inovação Pedagógica"]],
+  cor: "#10253B", corTexto: "#fff", corTitulo: "#03658f", corSuave: "#e0f5fc",
+  fonte: "Archivo,'Segoe UI',system-ui,sans-serif", fonteTitulo: "Archivo,'Segoe UI',system-ui,sans-serif",
+  regras: {
+    titulo: "Como usar o RadioLab 3D",
+    intro: "A versão digital do jogo <b>Partículas Radioativas</b>, de Ayrton Matheus da Silva Nascimento. Esta é a <b>V1.0, a fundação</b>: a base científica e o motor das contas. O jogo de cartas chega na V2.0.",
+    lembrar: "radiolab_regras_ok",
+    blocos: [
+      { t: "Radionuclídeos", html: "<ul><li>São 76 nuclídeos: as quatro séries radioativas, com as ramificações, e exemplos do cotidiano.</li><li>Cada ficha mostra A, Z, N, a meia-vida, os modos de decaimento com a porcentagem de cada ramo e a fonte (IAEA LiveChart, dados do ENSDF).</li></ul>" },
+      { t: "Balanço nuclear", html: "<ul><li>Na ficha, escolha até qual nuclídeo ir: o motor faz a conta de α e β⁻ passo a passo.</li><li>A quantidade de γ não se determina só com A e Z.</li><li>Ao lado da conta, a ficha mostra se existe, de verdade, uma cadeia de decaimentos entre os dois.</li></ul>" },
+      { t: "Mapa das séries", html: "<ul><li>Cada série no diagrama de nêutrons por prótons. α desce dois e vai dois para a esquerda; β⁻ sobe um e vai um para a esquerda.</li><li>Tudo também aparece em texto.</li></ul>" },
+      { t: "O Nuclídeo", html: "<ul><li>É o mediador da plataforma: um núcleo de prótons e nêutrons, de óculos de proteção e lupa. Ele explica cada área.</li></ul>" },
+      { t: "O que ainda vem", html: "<ul><li>Os itens do menu com uma versão ao lado (V2.0, V3.0…) ainda estão em desenvolvimento.</li></ul>" },
+      { t: "Acessibilidade", html: "<ul><li>Botão ♿: tamanho da letra, contraste, leitura em voz alta, Libras e menos movimento.</li><li>Cada emissão tem cor, símbolo e nome escrito. Todo diagrama tem a versão em texto.</li></ul>" }
+    ],
+    botao: "Começar"
+  },
+  itens: [
+    "Eu consigo dizer o que muda em A e Z numa emissão α e numa emissão β⁻.",
+    "Eu consigo calcular quantas α e β⁻ separam dois nuclídeos de uma série.",
+    "Eu consigo explicar por que a quantidade de γ não sai só de A e Z.",
+    "Eu consigo diferenciar uma conta que fecha de uma transição que existe.",
+    "Eu consigo ler a meia-vida e as ramificações de um nuclídeo."
+  ],
+  perguntaAprendi: "O que você aprendeu sobre as séries radioativas?",
+  stats: () => window.RL_STATS ? window.RL_STATS() : []
+});
+</script>
+<script type="module" src="js/app.js?v=1"></script>
+</body>
+</html>

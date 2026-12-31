@@ -31,6 +31,7 @@ const PROJETOS = [
   'azonomes' => ['AzoNomes', ['AzoNomes'], ['azonomes']],
   'azocartas' => ['AzoCartas', ['AzoCartas'], ['azocartas']],
   'ludo_ligacoes' => ['Ludo das Ligações Químicas', ['Ludo das Ligações Químicas', 'Ludo das Ligações'], ['ludodasligacoesquimicas']],
+  'radiolab' => ['RadioLab 3D', ['RadioLab 3D', 'RadioLab', 'Partículas Radioativas'], ['particulasradioativas']],
   'probabilidade' => ['Roleta da Probabilidade', ['Roleta da Probabilidade'], ['roleta']],
   'auraorganica'  => ['Aura Orgânica', ['Aura Orgânica'], []],
   'farm'          => ['Farm Atômico', ['Farm Atômico'], []],

@@ -1,0 +1,3841 @@
+{
+ "versao": 1,
+ "geradoEm": "2026-12-31",
+ "fonte": {
+  "nome": "IAEA Nuclear Data Section, LiveChart of Nuclides (API relnsd v1), com dados avaliados do ENSDF",
+  "url": "https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html",
+  "arquivo": "dados/fontes/iaea-livechart-20261231.csv",
+  "consultadoEm": "2026-12-31",
+  "reuso": "Dados de livre acesso do IAEA, citados com a fonte. As condições de reúso estão no site do IAEA e aguardam a conferência da coordenação."
+ },
+ "series": [
+  {
+   "id": "u238",
+   "nome": "Série do urânio-238",
+   "familia": "4n + 2",
+   "inicio": "u-238",
+   "fim": "pb-206",
+   "natural": true,
+   "texto": "Também chamada série do urânio (ou do rádio). Termina no chumbo-206, estável.",
+   "membros": [
+    "u-238",
+    "th-234",
+    "pa-234m",
+    "u-234",
+    "pa-234",
+    "th-230",
+    "ra-226",
+    "rn-222",
+    "po-218",
+    "pb-214",
+    "at-218",
+    "bi-214",
+    "rn-218",
+    "po-214",
+    "tl-210",
+    "pb-210",
+    "bi-210",
+    "hg-206",
+    "po-210",
+    "tl-206",
+    "pb-206"
+   ]
+  },
+  {
+   "id": "u235",
+   "nome": "Série do urânio-235",
+   "familia": "4n + 3",
+   "inicio": "u-235",
+   "fim": "pb-207",
+   "natural": true,
+   "texto": "Também chamada série do actínio. Termina no chumbo-207, estável.",
+   "membros": [
+    "u-235",
+    "th-231",
+    "pa-231",
+    "ac-227",
+    "th-227",
+    "fr-223",
+    "ra-223",
+    "at-219",
+    "rn-219",
+    "bi-215",
+    "po-215",
+    "pb-211",
+    "at-215",
+    "bi-211",
+    "tl-207",
+    "po-211",
+    "pb-207"
+   ]
+  },
+  {
+   "id": "th232",
+   "nome": "Série do tório-232",
+   "familia": "4n",
+   "inicio": "th-232",
+   "fim": "pb-208",
+   "natural": true,
+   "texto": "Termina no chumbo-208, estável.",
+   "membros": [
+    "th-232",
+    "ra-228",
+    "ac-228",
+    "th-228",
+    "ra-224",
+    "rn-220",
+    "po-216",
+    "pb-212",
+    "bi-212",
+    "po-212",
+    "tl-208",
+    "pb-208"
+   ]
+  },
+  {
+   "id": "np237",
+   "nome": "Série do neptúnio-237",
+   "familia": "4n + 1",
+   "inicio": "np-237",
+   "fim": "bi-209",
+   "fimEstendido": "tl-205",
+   "natural": false,
+   "texto": "Os nuclídeos desta série têm meias-vidas curtas perto da idade da Terra, por isso ela não se encontra mais na natureza. Termina no bismuto-209, de meia-vida tão longa (2,01 × 10¹⁹ anos) que na prática é estável; o caminho estendido segue até o tálio-205.",
+   "membros": [
+    "np-237",
+    "pa-233",
+    "u-233",
+    "th-229",
+    "ra-225",
+    "ac-225",
+    "fr-221",
+    "at-217",
+    "ra-221",
+    "bi-213",
+    "rn-217",
+    "po-213",
+    "tl-209",
+    "pb-209",
+    "bi-209",
+    "tl-205"
+   ]
+  }
+ ],
+ "nuclideos": [
+  {
+   "id": "np-237",
+   "nome": "Neptúnio-237",
+   "simbolo": "Np",
+   "A": 237,
+   "Z": 93,
+   "N": 144,
+   "estado": "fundamental",
+   "energiaKeV": 0,
+   "estavel": false,
+   "meiaVida": {
+    "valor": "2.144E+6",
+    "operador": "",
+    "incerteza": "7",
+    "unidade": "a",
+    "segundos": 67658049289525.25
+   },
+   "modos": [
+    {
+     "tipo": "alfa",
+     "rotulo": "α",
+     "pct": 100,
+     "produto": "pa-233",
+     "produtoNotacao": "233Pa"
+    }
+   ],
+   "outros": [
+    {
+     "tipo": "SF",
+     "nome": "fissão espontânea",
+     "pct": 2e-10
+    }
+   ],
+   "abundancia": null,
+   "niveis": [],
+   "fonte": {
+    "nome": "IAEA LiveChart of Nuclides (dados avaliados do ENSDF)",
+    "url": "https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html#np237",
+    "api": "https://nds.iaea.org/relnsd/v1/data?fields=ground_states&nuclides=237np",
+    "corteEnsdf": "15-Mar-2006",
+    "autoresEnsdf": "M.S. Basunia",
+    "consultadoEm": "2026-12-31"
+   },
+   "revisao": {
+    "status": "a revisar",
+    "nota": "Valores copiados da fonte; aguardam a conferência da revisão científica."
+   },
+   "series": [
+    "np237"
+   ],
+   "grupo": "serie",
+   "familia": "4n + 1"
+  },
+  {
+   "id": "u-238",
+   "nome": "Urânio-238",
+   "simbolo": "U",
+   "A": 238,
+   "Z": 92,
+   "N": 146,
+   "estado": "fundamental",
+   "energiaKeV": 0,
+   "estavel": false,
+   "meiaVida": {
+    "valor": "4.468E9",
+    "operador": "",
+    "incerteza": "6",
+    "unidade": "a",
+    "segundos": 140996345254477060
+   },
+   "modos": [
+    {
+     "tipo": "alfa",
+     "rotulo": "α",
+     "pct": 100,
+     "produto": "th-234",
+     "produtoNotacao": "234Th"
+    }
+   ],
+   "outros": [
+    {
+     "tipo": "SF",
+     "nome": "fissão espontânea",
+     "pct": 0.0000545
+    }
+   ],
+   "abundancia": 99.2742,
+   "niveis": [],
+   "fonte": {
+    "nome": "IAEA LiveChart of Nuclides (dados avaliados do ENSDF)",
+    "url": "https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html#u238",
+    "api": "https://nds.iaea.org/relnsd/v1/data?fields=ground_states&nuclides=238u",
+    "corteEnsdf": "1-Jun-2014",
+    "autoresEnsdf": "E. BROWNE and  J. K. TULI",
+    "consultadoEm": "2026-12-31"
+   },
+   "revisao": {
+    "status": "a revisar",
+    "nota": "Valores copiados da fonte; aguardam a conferência da revisão científica."
+   },
+   "series": [
+    "u238"
+   ],
+   "grupo": "serie",
+   "familia": "4n + 2"
+  },
+  {
+   "id": "u-235",
+   "nome": "Urânio-235",
+   "simbolo": "U",
+   "A": 235,
+   "Z": 92,
+   "N": 143,
+   "estado": "fundamental",
+   "energiaKeV": 0,
+   "estavel": false,
+   "meiaVida": {
+    "valor": "7.04E+8",
+    "operador": "",
+    "incerteza": "1",
+    "unidade": "a",
+    "segundos": 22216075886112770
+   },
+   "modos": [
+    {
+     "tipo": "alfa",
+     "rotulo": "α",
+     "pct": 100,
+     "produto": "th-231",
+     "produtoNotacao": "231Th"
+    }
+   ],
+   "outros": [
+    {
+     "tipo": "SF",
+     "nome": "fissão espontânea",
+     "pct": 7e-9
+    },
+    {
+     "tipo": "28MG",
+     "nome": "emissão de magnésio-28",
+     "pct": 8e-10
+    }
+   ],
+   "abundancia": 0.7204,
+   "niveis": [],
+   "fonte": {
+    "nome": "IAEA LiveChart of Nuclides (dados avaliados do ENSDF)",
+    "url": "https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html#u235",
+    "api": "https://nds.iaea.org/relnsd/v1/data?fields=ground_states&nuclides=235u",
+    "corteEnsdf": "1-Feb-2014",
+    "autoresEnsdf": "E. BROWNE and  J. K. TULI",
+    "consultadoEm": "2026-12-31"
+   },
+   "revisao": {
+    "status": "a revisar",
+    "nota": "Valores copiados da fonte; aguardam a conferência da revisão científica."
+   },
+   "series": [
+    "u235"
+   ],
+   "grupo": "serie",
+   "familia": "4n + 3"
+  },
+  {
+   "id": "u-234",
+   "nome": "Urânio-234",
+   "simbolo": "U",
+   "A": 234,
+   "Z": 92,
+   "N": 142,
+   "estado": "fundamental",
+   "energiaKeV": 0,
+   "estavel": false,
+   "meiaVida": {
+    "valor": "2.455E+5",
+    "operador": "",
+    "incerteza": "2",
+    "unidade": "a",
+    "segundos": 7747225326762.336
+   },
+   "modos": [
+    {
+     "tipo": "alfa",
+     "rotulo": "α",
+     "pct": 100,
+     "produto": "th-230",
+     "produtoNotacao": "230Th"
+    }
+   ],
+   "outros": [
+    {
+     "tipo": "SF",
+     "nome": "fissão espontânea",
+     "pct": 1.64e-9
+    }
+   ],
+   "abundancia": 0.0054,
+   "niveis": [],
+   "fonte": {
+    "nome": "IAEA LiveChart of Nuclides (dados avaliados do ENSDF)",
+    "url": "https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html#u234",
+    "api": "https://nds.iaea.org/relnsd/v1/data?fields=ground_states&nuclides=234u",
+    "corteEnsdf": "1-Dec-2023",
+    "autoresEnsdf": "S. Ota",
+    "consultadoEm": "2026-12-31"
+   },
+   "revisao": {
+    "status": "a revisar",
+    "nota": "Valores copiados da fonte; aguardam a conferência da revisão científica."
+   },
+   "series": [
+    "u238"
+   ],
+   "grupo": "serie",
+   "familia": "4n + 2"
+  },
+  {
+   "id": "u-233",
+   "nome": "Urânio-233",
+   "simbolo": "U",
+   "A": 233,
+   "Z": 92,
+   "N": 141,
+   "estado": "fundamental",
+   "energiaKeV": 0,
+   "estavel": false,
+   "meiaVida": {
+    "valor": "1.5919E5",
+    "operador": "",
+    "incerteza": "15",
+    "unidade": "a",
+    "segundos": 5023547045895.301
+   },
+   "modos": [
+    {
+     "tipo": "alfa",
+     "rotulo": "α",
+     "pct": 100,
+     "produto": "th-229",
+     "produtoNotacao": "229Th"
+    }
+   ],
+   "outros": [
+    {
+     "tipo": "24NE",
+     "nome": "emissão de neônio-24",
+     "pct": 7.2e-11
+    },
+    {
+     "tipo": "SF",
+     "nome": "fissão espontânea",
+     "pct": 6e-11
+    }
+   ],
+   "abundancia": null,
+   "niveis": [],
+   "fonte": {
+    "nome": "IAEA LiveChart of Nuclides (dados avaliados do ENSDF)",
+    "url": "https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html#u233",
+    "api": "https://nds.iaea.org/relnsd/v1/data?fields=ground_states&nuclides=233u",
+    "corteEnsdf": "8-Oct-2020",
+    "autoresEnsdf": "B. Singh and  J. K. Tuli and  E. Browne",
+    "consultadoEm": "2026-12-31"
+   },
+   "revisao": {
+    "status": "a revisar",
+    "nota": "Valores copiados da fonte; aguardam a conferência da revisão científica."
+   },
+   "series": [
+    "np237"
+   ],
+   "grupo": "serie",
+   "familia": "4n + 1"
+  },
+  {
+   "id": "pa-234",
+   "nome": "Protactínio-234",
+   "simbolo": "Pa",
+   "A": 234,
+   "Z": 91,
+   "N": 143,
+   "estado": "fundamental",
+   "energiaKeV": 0,
+   "estavel": false,
+   "meiaVida": {
+    "valor": "6.70",
+    "operador": "",
+    "incerteza": "5",
+    "unidade": "h",
+    "segundos": 24120
+   },
+   "modos": [
+    {
+     "tipo": "betaMenos",
+     "rotulo": "β⁻",
+     "pct": 100,
+     "produto": "u-234",
+     "produtoNotacao": "234U"
+    }
+   ],
+   "outros": [],
+   "abundancia": null,
+   "niveis": [],
+   "fonte": {
+    "nome": "IAEA LiveChart of Nuclides (dados avaliados do ENSDF)",
+    "url": "https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html#pa234",
+    "api": "https://nds.iaea.org/relnsd/v1/data?fields=ground_states&nuclides=234pa",
+    "corteEnsdf": "1-Dec-2023",
+    "autoresEnsdf": "S. Ota",
+    "consultadoEm": "2026-12-31"
+   },
+   "revisao": {
+    "status": "a revisar",
+    "nota": "Valores copiados da fonte; aguardam a conferência da revisão científica."
+   },
+   "series": [
+    "u238"
+   ],
+   "grupo": "serie",
+   "familia": "4n + 2"
+  },
+  {
+   "id": "pa-234m",
+   "nome": "Protactínio-234m",
+   "simbolo": "Pa",
+   "A": 234,
+   "Z": 91,
+   "N": 143,
+   "estado": "isômero (76,5 keV)",
+   "energiaKeV": 76.5,
+   "estavel": false,
+   "meiaVida": {
+    "valor": "1.159",
+    "operador": "",
+    "incerteza": "11",
+    "unidade": "min",
+    "segundos": 69.54
+   },
+   "modos": [
+    {
+     "tipo": "betaMenos",
+     "rotulo": "β⁻",
+     "pct": 99.84,
+     "produto": "u-234",
+     "produtoNotacao": "234U"
+    },
+    {
+     "tipo": "ti",
+     "rotulo": "TI",
+     "pct": 0.16,
+     "produto": "pa-234",
+     "produtoNotacao": "234Pa"
+    }
+   ],
+   "outros": [],
+   "abundancia": null,
+   "niveis": [
+    {
+     "energiaKeV": 76.5,
+     "nota": "estado isomérico"
+    }
+   ],
+   "fonte": {
+    "nome": "IAEA LiveChart of Nuclides (dados avaliados do ENSDF)",
+    "url": "https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html#pa234",
+    "api": "https://nds.iaea.org/relnsd/v1/data?fields=levels&nuclides=234pa",
+    "corteEnsdf": "1-Dec-2023",
+    "autoresEnsdf": "S. Ota",
+    "consultadoEm": "2026-12-31"
+   },
+   "revisao": {
+    "status": "a revisar",
+    "nota": "Valores copiados da fonte; aguardam a conferência da revisão científica."
+   },
+   "series": [
+    "u238"
+   ],
+   "grupo": "serie",
+   "familia": "4n + 2"
+  },
+  {
+   "id": "pa-233",
+   "nome": "Protactínio-233",
+   "simbolo": "Pa",
+   "A": 233,
+   "Z": 91,
+   "N": 142,
+   "estado": "fundamental",
+   "energiaKeV": 0,
+   "estavel": false,
+   "meiaVida": {
+    "valor": "26.975",
+    "operador": "",
+    "incerteza": "13",
+    "unidade": "d",
+    "segundos": 2330640
+   },
+   "modos": [
+    {
+     "tipo": "betaMenos",
+     "rotulo": "β⁻",
+     "pct": 100,
+     "produto": "u-233",
+     "produtoNotacao": "233U"
+    }
+   ],
+   "outros": [],
+   "abundancia": null,
+   "niveis": [],
+   "fonte": {
+    "nome": "IAEA LiveChart of Nuclides (dados avaliados do ENSDF)",
+    "url": "https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html#pa233",
+    "api": "https://nds.iaea.org/relnsd/v1/data?fields=ground_states&nuclides=233pa",
+    "corteEnsdf": "8-Oct-2020",
+    "autoresEnsdf": "B. Singh and  J. K. Tuli and  E. Browne",
+    "consultadoEm": "2026-12-31"
+   },
+   "revisao": {
+    "status": "a revisar",
+    "nota": "Valores copiados da fonte; aguardam a conferência da revisão científica."
+   },
+   "series": [
+    "np237"
+   ],
+   "grupo": "serie",
+   "familia": "4n + 1"
+  },
+  {
+   "id": "pa-231",
+   "nome": "Protactínio-231",
+   "simbolo": "Pa",
+   "A": 231,
+   "Z": 91,
+   "N": 140,
+   "estado": "fundamental",
+   "energiaKeV": 0,
+   "estavel": false,
+   "meiaVida": {
+    "valor": "32570",
+    "operador": "",
+    "incerteza": "130",
+    "unidade": "a",
+    "segundos": 1027809078992.4614
+   },
+   "modos": [
+    {
+     "tipo": "alfa",
+     "rotulo": "α",
+     "pct": 100,
+     "produto": "ac-227",
+     "produtoNotacao": "227Ac"
+    }
+   ],
+   "outros": [
+    {
+     "tipo": "SF",
+     "nome": "fissão espontânea",
+     "pct": 3e-10
+    }
+   ],
+   "abundancia": 100,
+   "niveis": [],
+   "fonte": {
+    "nome": "IAEA LiveChart of Nuclides (dados avaliados do ENSDF)",
+    "url": "https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html#pa231",
+    "api": "https://nds.iaea.org/relnsd/v1/data?fields=ground_states&nuclides=231pa",
+    "corteEnsdf": "31-Aug-2022",
+    "autoresEnsdf": "Balraj Singh and  Jagdish K. Tuli and  and Edgardo Browne",
+    "consultadoEm": "2026-12-31"
+   },
+   "revisao": {
+    "status": "a revisar",
+    "nota": "Valores copiados da fonte; aguardam a conferência da revisão científica."
+   },
+   "series": [
+    "u235"
+   ],
+   "grupo": "serie",
+   "familia": "4n + 3"
+  },
+  {
+   "id": "th-234",
+   "nome": "Tório-234",
+   "simbolo": "Th",
+   "A": 234,
+   "Z": 90,
+   "N": 144,
+   "estado": "fundamental",
+   "energiaKeV": 0,
+   "estavel": false,
+   "meiaVida": {
+    "valor": "24.157",
+    "operador": "",
+    "incerteza": "73",
+    "unidade": "d",
+    "segundos": 2087164.8
+   },
+   "modos": [
+    {
+     "tipo": "betaMenos",
+     "rotulo": "β⁻",
+     "pct": 100,
+     "nota": "alimenta principalmente o isômero Pa-234m (ENSDF)",
+     "produto": "pa-234m",
+     "produtoNotacao": "234Pa"
+    }
+   ],
+   "outros": [],
+   "abundancia": null,
+   "niveis": [],
+   "fonte": {
+    "nome": "IAEA LiveChart of Nuclides (dados avaliados do ENSDF)",
+    "url": "https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html#th234",
+    "api": "https://nds.iaea.org/relnsd/v1/data?fields=ground_states&nuclides=234th",
+    "corteEnsdf": "1-Dec-2023",
+    "autoresEnsdf": "S. Ota",
+    "consultadoEm": "2026-12-31"
+   },
+   "revisao": {
+    "status": "a revisar",
+    "nota": "Valores copiados da fonte; aguardam a conferência da revisão científica."
+   },
+   "series": [
+    "u238"
+   ],
+   "grupo": "serie",
+   "familia": "4n + 2"
+  },
+  {
+   "id": "th-232",
+   "nome": "Tório-232",
+   "simbolo": "Th",
+   "A": 232,
+   "Z": 90,
+   "N": 142,
+   "estado": "fundamental",
+   "energiaKeV": 0,
+   "estavel": false,
+   "meiaVida": {
+    "valor": "1.40E10",
+    "operador": "",
+    "incerteza": "1",
+    "unidade": "a",
+    "segundos": 441796963644288000
+   },
+   "modos": [
+    {
+     "tipo": "alfa",
+     "rotulo": "α",
+     "pct": 100,
+     "produto": "ra-228",
+     "produtoNotacao": "228Ra"
+    }
+   ],
+   "outros": [
+    {
+     "tipo": "SF",
+     "nome": "fissão espontânea",
+     "pct": 1.1e-9
+    }
+   ],
+   "abundancia": 99.98,
+   "niveis": [],
+   "fonte": {
+    "nome": "IAEA LiveChart of Nuclides (dados avaliados do ENSDF)",
+    "url": "https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html#th232",
+    "api": "https://nds.iaea.org/relnsd/v1/data?fields=ground_states&nuclides=232th",
+    "corteEnsdf": "1-Nov-2004",
+    "autoresEnsdf": "E. BROWNE",
+    "consultadoEm": "2026-12-31"
+   },
+   "revisao": {
+    "status": "a revisar",
+    "nota": "Valores copiados da fonte; aguardam a conferência da revisão científica."
+   },
+   "series": [
+    "th232"
+   ],
+   "grupo": "serie",
+   "familia": "4n"
+  },
+  {
+   "id": "th-231",
+   "nome": "Tório-231",
+   "simbolo": "Th",
+   "A": 231,
+   "Z": 90,
+   "N": 141,
+   "estado": "fundamental",
+   "energiaKeV": 0,
+   "estavel": false,
+   "meiaVida": {
+    "valor": "25.57",
+    "operador": "",
+    "incerteza": "8",
+    "unidade": "h",
+    "segundos": 92052
+   },
+   "modos": [
+    {
+     "tipo": "betaMenos",
+     "rotulo": "β⁻",
+     "pct": 100,
+     "produto": "pa-231",
+     "produtoNotacao": "231Pa"
+    }
+   ],
+   "outros": [],
+   "abundancia": null,
+   "niveis": [],
+   "fonte": {
+    "nome": "IAEA LiveChart of Nuclides (dados avaliados do ENSDF)",
+    "url": "https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html#th231",
+    "api": "https://nds.iaea.org/relnsd/v1/data?fields=ground_states&nuclides=231th",
+    "corteEnsdf": "31-Aug-2022",
+    "autoresEnsdf": "Balraj Singh and  Jagdish K. Tuli and  and Edgardo Browne",
+    "consultadoEm": "2026-12-31"
+   },
+   "revisao": {
+    "status": "a revisar",
+    "nota": "Valores copiados da fonte; aguardam a conferência da revisão científica."
+   },
+   "series": [
+    "u235"
+   ],
+   "grupo": "serie",
+   "familia": "4n + 3"
+  },
+  {
+   "id": "th-230",
+   "nome": "Tório-230",
+   "simbolo": "Th",
+   "A": 230,
+   "Z": 90,
+   "N": 140,
+   "estado": "fundamental",
+   "energiaKeV": 0,
+   "estavel": false,
+   "meiaVida": {
+    "valor": "75584",
+    "operador": "",
+    "incerteza": "55",
+    "unidade": "a",
+    "segundos": 2385198692863.5615
+   },
+   "modos": [
+    {
+     "tipo": "alfa",
+     "rotulo": "α",
+     "pct": 100,
+     "produto": "ra-226",
+     "produtoNotacao": "226Ra"
+    }
+   ],
+   "outros": [
+    {
+     "tipo": "24NE",
+     "nome": "emissão de neônio-24",
+     "pct": 5.8e-11
+    },
+    {
+     "tipo": "SF",
+     "nome": "fissão espontânea",
+     "pct": 4e-12
+    }
+   ],
+   "abundancia": 0.02,
+   "niveis": [],
+   "fonte": {
+    "nome": "IAEA LiveChart of Nuclides (dados avaliados do ENSDF)",
+    "url": "https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html#th230",
+    "api": "https://nds.iaea.org/relnsd/v1/data?fields=ground_states&nuclides=230th",
+    "corteEnsdf": "26-Sep-2023",
+    "autoresEnsdf": "C. Morse",
+    "consultadoEm": "2026-12-31"
+   },
+   "revisao": {
+    "status": "a revisar",
+    "nota": "Valores copiados da fonte; aguardam a conferência da revisão científica."
+   },
+   "series": [
+    "u238"
+   ],
+   "grupo": "serie",
+   "familia": "4n + 2"
+  },
+  {
+   "id": "th-229",
+   "nome": "Tório-229",
+   "simbolo": "Th",
+   "A": 229,
+   "Z": 90,
+   "N": 139,
+   "estado": "fundamental",
+   "energiaKeV": 0,
+   "estavel": false,
+   "meiaVida": {
+    "valor": "7907",
+    "operador": "",
+    "incerteza": "24",
+    "unidade": "a",
+    "segundos": 249520613681.09894
+   },
+   "modos": [
+    {
+     "tipo": "alfa",
+     "rotulo": "α",
+     "pct": 100,
+     "produto": "ra-225",
+     "produtoNotacao": "225Ra"
+    }
+   ],
+   "outros": [],
+   "abundancia": null,
+   "niveis": [],
+   "fonte": {
+    "nome": "IAEA LiveChart of Nuclides (dados avaliados do ENSDF)",
+    "url": "https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html#th229",
+    "api": "https://nds.iaea.org/relnsd/v1/data?fields=ground_states&nuclides=229th",
+    "corteEnsdf": "23-Oct-2025",
+    "autoresEnsdf": "F.G. KONDEV and  J.K. TULI and E. BROWNE",
+    "consultadoEm": "2026-12-31"
+   },
+   "revisao": {
+    "status": "a revisar",
+    "nota": "Valores copiados da fonte; aguardam a conferência da revisão científica."
+   },
+   "series": [
+    "np237"
+   ],
+   "grupo": "serie",
+   "familia": "4n + 1"
+  },
+  {
+   "id": "th-228",
+   "nome": "Tório-228",
+   "simbolo": "Th",
+   "A": 228,
+   "Z": 90,
+   "N": 138,
+   "estado": "fundamental",
+   "energiaKeV": 0,
+   "estavel": false,
+   "meiaVida": {
+    "valor": "1.9116",
+    "operador": "",
+    "incerteza": "16",
+    "unidade": "a",
+    "segundos": 60324219.69303007
+   },
+   "modos": [
+    {
+     "tipo": "alfa",
+     "rotulo": "α",
+     "pct": 100,
+     "produto": "ra-224",
+     "produtoNotacao": "224Ra"
+    }
+   ],
+   "outros": [],
+   "abundancia": null,
+   "niveis": [],
+   "fonte": {
+    "nome": "IAEA LiveChart of Nuclides (dados avaliados do ENSDF)",
+    "url": "https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html#th228",
+    "api": "https://nds.iaea.org/relnsd/v1/data?fields=ground_states&nuclides=228th",
+    "corteEnsdf": "31-Dec-2012",
+    "autoresEnsdf": "KHALIFEH ABUSALEEM",
+    "consultadoEm": "2026-12-31"
+   },
+   "revisao": {
+    "status": "a revisar",
+    "nota": "Valores copiados da fonte; aguardam a conferência da revisão científica."
+   },
+   "series": [
+    "th232"
+   ],
+   "grupo": "serie",
+   "familia": "4n"
+  },
+  {
+   "id": "th-227",
+   "nome": "Tório-227",
+   "simbolo": "Th",
+   "A": 227,
+   "Z": 90,
+   "N": 137,
+   "estado": "fundamental",
+   "energiaKeV": 0,
+   "estavel": false,
+   "meiaVida": {
+    "valor": "18.697",
+    "operador": "",
+    "incerteza": "7",
+    "unidade": "d",
+    "segundos": 1615420.8
+   },
+   "modos": [
+    {
+     "tipo": "alfa",
+     "rotulo": "α",
+     "pct": 100,
+     "produto": "ra-223",
+     "produtoNotacao": "223Ra"
+    }
+   ],
+   "outros": [],
+   "abundancia": null,
+   "niveis": [],
+   "fonte": {
+    "nome": "IAEA LiveChart of Nuclides (dados avaliados do ENSDF)",
+    "url": "https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html#th227",
+    "api": "https://nds.iaea.org/relnsd/v1/data?fields=ground_states&nuclides=227th",
+    "corteEnsdf": "15-Jan-2016",
+    "autoresEnsdf": "ICTP-2014 Workshop Group",
+    "consultadoEm": "2026-12-31"
+   },
+   "revisao": {
+    "status": "a revisar",
+    "nota": "Valores copiados da fonte; aguardam a conferência da revisão científica."
+   },
+   "series": [
+    "u235"
+   ],
+   "grupo": "serie",
+   "familia": "4n + 3"
+  },
+  {
+   "id": "ac-228",
+   "nome": "Actínio-228",
+   "simbolo": "Ac",
+   "A": 228,
+   "Z": 89,
+   "N": 139,
+   "estado": "fundamental",
+   "energiaKeV": 0,
+   "estavel": false,
+   "meiaVida": {
+    "valor": "6.15",
+    "operador": "",
+    "incerteza": "2",
+    "unidade": "h",
+    "segundos": 22140
+   },
+   "modos": [
+    {
+     "tipo": "betaMenos",
+     "rotulo": "β⁻",
+     "pct": 100,
+     "produto": "th-228",
+     "produtoNotacao": "228Th"
+    }
+   ],
+   "outros": [],
+   "abundancia": null,
+   "niveis": [],
+   "fonte": {
+    "nome": "IAEA LiveChart of Nuclides (dados avaliados do ENSDF)",
+    "url": "https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html#ac228",
+    "api": "https://nds.iaea.org/relnsd/v1/data?fields=ground_states&nuclides=228ac",
+    "corteEnsdf": "31-Dec-2012",
+    "autoresEnsdf": "KHALIFEH ABUSALEEM",
+    "consultadoEm": "2026-12-31"
+   },
+   "revisao": {
+    "status": "a revisar",
+    "nota": "Valores copiados da fonte; aguardam a conferência da revisão científica."
+   },
+   "series": [
+    "th232"
+   ],
+   "grupo": "serie",
+   "familia": "4n"
+  },
+  {
+   "id": "ac-227",
+   "nome": "Actínio-227",
+   "simbolo": "Ac",
+   "A": 227,
+   "Z": 89,
+   "N": 138,
+   "estado": "fundamental",
+   "energiaKeV": 0,
+   "estavel": false,
+   "meiaVida": {
+    "valor": "21.772",
+    "operador": "",
+    "incerteza": "3",
+    "unidade": "a",
+    "segundos": 687057392.318817
+   },
+   "modos": [
+    {
+     "tipo": "betaMenos",
+     "rotulo": "β⁻",
+     "pct": 98.62,
+     "produto": "th-227",
+     "produtoNotacao": "227Th"
+    },
+    {
+     "tipo": "alfa",
+     "rotulo": "α",
+     "pct": 1.38,
+     "produto": "fr-223",
+     "produtoNotacao": "223Fr"
+    }
+   ],
+   "outros": [],
+   "abundancia": null,
+   "niveis": [],
+   "fonte": {
+    "nome": "IAEA LiveChart of Nuclides (dados avaliados do ENSDF)",
+    "url": "https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html#ac227",
+    "api": "https://nds.iaea.org/relnsd/v1/data?fields=ground_states&nuclides=227ac",
+    "corteEnsdf": "15-Jan-2016",
+    "autoresEnsdf": "ICTP-2014 Workshop Group",
+    "consultadoEm": "2026-12-31"
+   },
+   "revisao": {
+    "status": "a revisar",
+    "nota": "Valores copiados da fonte; aguardam a conferência da revisão científica."
+   },
+   "series": [
+    "u235"
+   ],
+   "grupo": "serie",
+   "familia": "4n + 3"
+  },
+  {
+   "id": "ac-225",
+   "nome": "Actínio-225",
+   "simbolo": "Ac",
+   "A": 225,
+   "Z": 89,
+   "N": 136,
+   "estado": "fundamental",
+   "energiaKeV": 0,
+   "estavel": false,
+   "meiaVida": {
+    "valor": "9.920",
+    "operador": "",
+    "incerteza": "3",
+    "unidade": "d",
+    "segundos": 857088
+   },
+   "modos": [
+    {
+     "tipo": "alfa",
+     "rotulo": "α",
+     "pct": 100,
+     "produto": "fr-221",
+     "produtoNotacao": "221Fr"
+    }
+   ],
+   "outros": [
+    {
+     "tipo": "14C",
+     "nome": "emissão de carbono-14",
+     "pct": 5.3e-10
+    }
+   ],
+   "abundancia": null,
+   "niveis": [],
+   "fonte": {
+    "nome": "IAEA LiveChart of Nuclides (dados avaliados do ENSDF)",
+    "url": "https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html#ac225",
+    "api": "https://nds.iaea.org/relnsd/v1/data?fields=ground_states&nuclides=225ac",
+    "corteEnsdf": "25-OCT-2019",
+    "autoresEnsdf": "BALRAJ SINGH",
+    "consultadoEm": "2026-12-31"
+   },
+   "revisao": {
+    "status": "a revisar",
+    "nota": "Valores copiados da fonte; aguardam a conferência da revisão científica."
+   },
+   "series": [
+    "np237"
+   ],
+   "grupo": "serie",
+   "familia": "4n + 1"
+  },
+  {
+   "id": "ra-228",
+   "nome": "Rádio-228",
+   "simbolo": "Ra",
+   "A": 228,
+   "Z": 88,
+   "N": 140,
+   "estado": "fundamental",
+   "energiaKeV": 0,
+   "estavel": false,
+   "meiaVida": {
+    "valor": "5.75",
+    "operador": "",
+    "incerteza": "3",
+    "unidade": "a",
+    "segundos": 181452324.353904
+   },
+   "modos": [
+    {
+     "tipo": "betaMenos",
+     "rotulo": "β⁻",
+     "pct": 100,
+     "produto": "ac-228",
+     "produtoNotacao": "228Ac"
+    }
+   ],
+   "outros": [],
+   "abundancia": null,
+   "niveis": [],
+   "fonte": {
+    "nome": "IAEA LiveChart of Nuclides (dados avaliados do ENSDF)",
+    "url": "https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html#ra228",
+    "api": "https://nds.iaea.org/relnsd/v1/data?fields=ground_states&nuclides=228ra",
+    "corteEnsdf": "31-Dec-2012",
+    "autoresEnsdf": "KHALIFEH ABUSALEEM",
+    "consultadoEm": "2026-12-31"
+   },
+   "revisao": {
+    "status": "a revisar",
+    "nota": "Valores copiados da fonte; aguardam a conferência da revisão científica."
+   },
+   "series": [
+    "th232"
+   ],
+   "grupo": "serie",
+   "familia": "4n"
+  },
+  {
+   "id": "ra-226",
+   "nome": "Rádio-226",
+   "simbolo": "Ra",
+   "A": 226,
+   "Z": 88,
+   "N": 138,
+   "estado": "fundamental",
+   "energiaKeV": 0,
+   "estavel": false,
+   "meiaVida": {
+    "valor": "1600",
+    "operador": "",
+    "incerteza": "7",
+    "unidade": "a",
+    "segundos": 50491081559.3472
+   },
+   "modos": [
+    {
+     "tipo": "alfa",
+     "rotulo": "α",
+     "pct": 100,
+     "produto": "rn-222",
+     "produtoNotacao": "222Rn"
+    }
+   ],
+   "outros": [
+    {
+     "tipo": "14C",
+     "nome": "emissão de carbono-14",
+     "pct": 3.2e-9
+    }
+   ],
+   "abundancia": null,
+   "niveis": [],
+   "fonte": {
+    "nome": "IAEA LiveChart of Nuclides (dados avaliados do ENSDF)",
+    "url": "https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html#ra226",
+    "api": "https://nds.iaea.org/relnsd/v1/data?fields=ground_states&nuclides=226ra",
+    "corteEnsdf": "1-Feb-1996",
+    "autoresEnsdf": "Y. A. AKOVALI",
+    "consultadoEm": "2026-12-31"
+   },
+   "revisao": {
+    "status": "a revisar",
+    "nota": "Valores copiados da fonte; aguardam a conferência da revisão científica."
+   },
+   "series": [
+    "u238"
+   ],
+   "grupo": "serie",
+   "familia": "4n + 2"
+  },
+  {
+   "id": "ra-225",
+   "nome": "Rádio-225",
+   "simbolo": "Ra",
+   "A": 225,
+   "Z": 88,
+   "N": 137,
+   "estado": "fundamental",
+   "energiaKeV": 0,
+   "estavel": false,
+   "meiaVida": {
+    "valor": "14.9",
+    "operador": "",
+    "incerteza": "2",
+    "unidade": "d",
+    "segundos": 1287360
+   },
+   "modos": [
+    {
+     "tipo": "betaMenos",
+     "rotulo": "β⁻",
+     "pct": 100,
+     "produto": "ac-225",
+     "produtoNotacao": "225Ac"
+    }
+   ],
+   "outros": [],
+   "abundancia": null,
+   "niveis": [],
+   "fonte": {
+    "nome": "IAEA LiveChart of Nuclides (dados avaliados do ENSDF)",
+    "url": "https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html#ra225",
+    "api": "https://nds.iaea.org/relnsd/v1/data?fields=ground_states&nuclides=225ra",
+    "corteEnsdf": "1-Dec-2008",
+    "autoresEnsdf": "A. K. Jain (a) and  R. Raut (b) and  J. K. Tuli",
+    "consultadoEm": "2026-12-31"
+   },
+   "revisao": {
+    "status": "a revisar",
+    "nota": "Valores copiados da fonte; aguardam a conferência da revisão científica."
+   },
+   "series": [
+    "np237"
+   ],
+   "grupo": "serie",
+   "familia": "4n + 1"
+  },
+  {
+   "id": "ra-224",
+   "nome": "Rádio-224",
+   "simbolo": "Ra",
+   "A": 224,
+   "Z": 88,
+   "N": 136,
+   "estado": "fundamental",
+   "energiaKeV": 0,
+   "estavel": false,
+   "meiaVida": {
+    "valor": "3.6316",
+    "operador": "",
+    "incerteza": "23",
+    "unidade": "d",
+    "segundos": 313770.24
+   },
+   "modos": [
+    {
+     "tipo": "alfa",
+     "rotulo": "α",
+     "pct": 100,
+     "produto": "rn-220",
+     "produtoNotacao": "220Rn"
+    }
+   ],
+   "outros": [
+    {
+     "tipo": "14C",
+     "nome": "emissão de carbono-14",
+     "pct": 4e-9
+    }
+   ],
+   "abundancia": null,
+   "niveis": [],
+   "fonte": {
+    "nome": "IAEA LiveChart of Nuclides (dados avaliados do ENSDF)",
+    "url": "https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html#ra224",
+    "api": "https://nds.iaea.org/relnsd/v1/data?fields=ground_states&nuclides=224ra",
+    "corteEnsdf": "08-Mar-2022",
+    "autoresEnsdf": "Balraj Singh and  Sukhjeet Singh",
+    "consultadoEm": "2026-12-31"
+   },
+   "revisao": {
+    "status": "a revisar",
+    "nota": "Valores copiados da fonte; aguardam a conferência da revisão científica."
+   },
+   "series": [
+    "th232"
+   ],
+   "grupo": "serie",
+   "familia": "4n"
+  },
+  {
+   "id": "ra-223",
+   "nome": "Rádio-223",
+   "simbolo": "Ra",
+   "A": 223,
+   "Z": 88,
+   "N": 135,
+   "estado": "fundamental",
+   "energiaKeV": 0,
+   "estavel": false,
+   "meiaVida": {
+    "valor": "11.43",
+    "operador": "",
+    "incerteza": "5",
+    "unidade": "d",
+    "segundos": 987552
+   },
+   "modos": [
+    {
+     "tipo": "alfa",
+     "rotulo": "α",
+     "pct": 100,
+     "produto": "rn-219",
+     "produtoNotacao": "219Rn"
+    }
+   ],
+   "outros": [
+    {
+     "tipo": "14C",
+     "nome": "emissão de carbono-14",
+     "pct": 8.9e-8
+    }
+   ],
+   "abundancia": null,
+   "niveis": [],
+   "fonte": {
+    "nome": "IAEA LiveChart of Nuclides (dados avaliados do ENSDF)",
+    "url": "https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html#ra223",
+    "api": "https://nds.iaea.org/relnsd/v1/data?fields=ground_states&nuclides=223ra",
+    "corteEnsdf": "1-May-2001",
+    "autoresEnsdf": "E. BROWNE",
+    "consultadoEm": "2026-12-31"
+   },
+   "revisao": {
+    "status": "a revisar",
+    "nota": "Valores copiados da fonte; aguardam a conferência da revisão científica."
+   },
+   "series": [
+    "u235"
+   ],
+   "grupo": "serie",
+   "familia": "4n + 3"
+  },
+  {
+   "id": "ra-221",
+   "nome": "Rádio-221",
+   "simbolo": "Ra",
+   "A": 221,
+   "Z": 88,
+   "N": 133,
+   "estado": "fundamental",
+   "energiaKeV": 0,
+   "estavel": false,
+   "meiaVida": {
+    "valor": "28",
+    "operador": "",
+    "incerteza": "2",
+    "unidade": "s",
+    "segundos": 28
+   },
+   "modos": [
+    {
+     "tipo": "alfa",
+     "rotulo": "α",
+     "pct": 100,
+     "produto": "rn-217",
+     "produtoNotacao": "217Rn"
+    }
+   ],
+   "outros": [],
+   "abundancia": null,
+   "niveis": [],
+   "fonte": {
+    "nome": "IAEA LiveChart of Nuclides (dados avaliados do ENSDF)",
+    "url": "https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html#ra221",
+    "api": "https://nds.iaea.org/relnsd/v1/data?fields=ground_states&nuclides=221ra",
+    "corteEnsdf": "15-Jan-2007",
+    "autoresEnsdf": "Ashok Jain and  Sukhjeet Singh and  Suresh Kumar and  Jagdish Tuli",
+    "consultadoEm": "2026-12-31"
+   },
+   "revisao": {
+    "status": "a revisar",
+    "nota": "Valores copiados da fonte; aguardam a conferência da revisão científica."
+   },
+   "series": [
+    "np237"
+   ],
+   "grupo": "serie",
+   "familia": "4n + 1"
+  },
+  {
+   "id": "fr-223",
+   "nome": "Frâncio-223",
+   "simbolo": "Fr",
+   "A": 223,
+   "Z": 87,
+   "N": 136,
+   "estado": "fundamental",
+   "energiaKeV": 0,
+   "estavel": false,
+   "meiaVida": {
+    "valor": "22.00",
+    "operador": "",
+    "incerteza": "7",
+    "unidade": "min",
+    "segundos": 1320
+   },
+   "modos": [
+    {
+     "tipo": "betaMenos",
+     "rotulo": "β⁻",
+     "pct": 99.994,
+     "produto": "ra-223",
+     "produtoNotacao": "223Ra"
+    },
+    {
+     "tipo": "alfa",
+     "rotulo": "α",
+     "pct": 0.006,
+     "produto": "at-219",
+     "produtoNotacao": "219At"
+    }
+   ],
+   "outros": [],
+   "abundancia": null,
+   "niveis": [],
+   "fonte": {
+    "nome": "IAEA LiveChart of Nuclides (dados avaliados do ENSDF)",
+    "url": "https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html#fr223",
+    "api": "https://nds.iaea.org/relnsd/v1/data?fields=ground_states&nuclides=223fr",
+    "corteEnsdf": "1-May-2001",
+    "autoresEnsdf": "E. BROWNE",
+    "consultadoEm": "2026-12-31"
+   },
+   "revisao": {
+    "status": "a revisar",
+    "nota": "Valores copiados da fonte; aguardam a conferência da revisão científica."
+   },
+   "series": [
+    "u235"
+   ],
+   "grupo": "serie",
+   "familia": "4n + 3"
+  },
+  {
+   "id": "fr-221",
+   "nome": "Frâncio-221",
+   "simbolo": "Fr",
+   "A": 221,
+   "Z": 87,
+   "N": 134,
+   "estado": "fundamental",
+   "energiaKeV": 0,
+   "estavel": false,
+   "meiaVida": {
+    "valor": "4.9",
+    "operador": "",
+    "incerteza": "2",
+    "unidade": "min",
+    "segundos": 294
+   },
+   "modos": [
+    {
+     "tipo": "alfa",
+     "rotulo": "α",
+     "pct": 100,
+     "produto": "at-217",
+     "produtoNotacao": "217At"
+    },
+    {
+     "tipo": "betaMenos",
+     "rotulo": "β⁻",
+     "pct": 0.1,
+     "produto": "ra-221",
+     "produtoNotacao": "221Ra"
+    }
+   ],
+   "outros": [],
+   "abundancia": null,
+   "niveis": [],
+   "fonte": {
+    "nome": "IAEA LiveChart of Nuclides (dados avaliados do ENSDF)",
+    "url": "https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html#fr221",
+    "api": "https://nds.iaea.org/relnsd/v1/data?fields=ground_states&nuclides=221fr",
+    "corteEnsdf": "15-Jan-2007",
+    "autoresEnsdf": "Ashok Jain and  Sukhjeet Singh and  Suresh Kumar and  Jagdish Tuli",
+    "consultadoEm": "2026-12-31"
+   },
+   "revisao": {
+    "status": "a revisar",
+    "nota": "Valores copiados da fonte; aguardam a conferência da revisão científica."
+   },
+   "series": [
+    "np237"
+   ],
+   "grupo": "serie",
+   "familia": "4n + 1"
+  },
+  {
+   "id": "rn-222",
+   "nome": "Radônio-222",
+   "simbolo": "Rn",
+   "A": 222,
+   "Z": 86,
+   "N": 136,
+   "estado": "fundamental",
+   "energiaKeV": 0,
+   "estavel": false,
+   "meiaVida": {
+    "valor": "3.8222",
+    "operador": "",
+    "incerteza": "9",
+    "unidade": "d",
+    "segundos": 330238.08
+   },
+   "modos": [
+    {
+     "tipo": "alfa",
+     "rotulo": "α",
+     "pct": 100,
+     "produto": "po-218",
+     "produtoNotacao": "218Po"
+    }
+   ],
+   "outros": [],
+   "abundancia": null,
+   "niveis": [],
+   "fonte": {
+    "nome": "IAEA LiveChart of Nuclides (dados avaliados do ENSDF)",
+    "url": "https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html#rn222",
+    "api": "https://nds.iaea.org/relnsd/v1/data?fields=ground_states&nuclides=222rn",
+    "corteEnsdf": "25-Sep-2023",
+    "autoresEnsdf": "Balraj Singh and  M.S. Basunia and  Jun Chen et al. and",
+    "consultadoEm": "2026-12-31"
+   },
+   "revisao": {
+    "status": "a revisar",
+    "nota": "Valores copiados da fonte; aguardam a conferência da revisão científica."
+   },
+   "series": [
+    "u238"
+   ],
+   "grupo": "serie",
+   "familia": "4n + 2"
+  },
+  {
+   "id": "rn-220",
+   "nome": "Radônio-220",
+   "simbolo": "Rn",
+   "A": 220,
+   "Z": 86,
+   "N": 134,
+   "estado": "fundamental",
+   "energiaKeV": 0,
+   "estavel": false,
+   "meiaVida": {
+    "valor": "55.6",
+    "operador": "",
+    "incerteza": "1",
+    "unidade": "s",
+    "segundos": 55.6
+   },
+   "modos": [
+    {
+     "tipo": "alfa",
+     "rotulo": "α",
+     "pct": 100,
+     "produto": "po-216",
+     "produtoNotacao": "216Po"
+    }
+   ],
+   "outros": [],
+   "abundancia": null,
+   "niveis": [],
+   "fonte": {
+    "nome": "IAEA LiveChart of Nuclides (dados avaliados do ENSDF)",
+    "url": "https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html#rn220",
+    "api": "https://nds.iaea.org/relnsd/v1/data?fields=ground_states&nuclides=220rn",
+    "corteEnsdf": "31-Oct-2010",
+    "autoresEnsdf": "E. BROWNE and  J. K. TULI",
+    "consultadoEm": "2026-12-31"
+   },
+   "revisao": {
+    "status": "a revisar",
+    "nota": "Valores copiados da fonte; aguardam a conferência da revisão científica."
+   },
+   "series": [
+    "th232"
+   ],
+   "grupo": "serie",
+   "familia": "4n"
+  },
+  {
+   "id": "rn-219",
+   "nome": "Radônio-219",
+   "simbolo": "Rn",
+   "A": 219,
+   "Z": 86,
+   "N": 133,
+   "estado": "fundamental",
+   "energiaKeV": 0,
+   "estavel": false,
+   "meiaVida": {
+    "valor": "3.96",
+    "operador": "",
+    "incerteza": "1",
+    "unidade": "s",
+    "segundos": 3.96
+   },
+   "modos": [
+    {
+     "tipo": "alfa",
+     "rotulo": "α",
+     "pct": 100,
+     "produto": "po-215",
+     "produtoNotacao": "215Po"
+    }
+   ],
+   "outros": [],
+   "abundancia": null,
+   "niveis": [],
+   "fonte": {
+    "nome": "IAEA LiveChart of Nuclides (dados avaliados do ENSDF)",
+    "url": "https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html#rn219",
+    "api": "https://nds.iaea.org/relnsd/v1/data?fields=ground_states&nuclides=219rn",
+    "corteEnsdf": "19-May-2021",
+    "autoresEnsdf": "Balraj Singh et al. and",
+    "consultadoEm": "2026-12-31"
+   },
+   "revisao": {
+    "status": "a revisar",
+    "nota": "Valores copiados da fonte; aguardam a conferência da revisão científica."
+   },
+   "series": [
+    "u235"
+   ],
+   "grupo": "serie",
+   "familia": "4n + 3"
+  },
+  {
+   "id": "rn-218",
+   "nome": "Radônio-218",
+   "simbolo": "Rn",
+   "A": 218,
+   "Z": 86,
+   "N": 132,
+   "estado": "fundamental",
+   "energiaKeV": 0,
+   "estavel": false,
+   "meiaVida": {
+    "valor": "33.75",
+    "operador": "",
+    "incerteza": "15",
+    "unidade": "ms",
+    "segundos": 0.03375
+   },
+   "modos": [
+    {
+     "tipo": "alfa",
+     "rotulo": "α",
+     "pct": 100,
+     "produto": "po-214",
+     "produtoNotacao": "214Po"
+    }
+   ],
+   "outros": [],
+   "abundancia": null,
+   "niveis": [],
+   "fonte": {
+    "nome": "IAEA LiveChart of Nuclides (dados avaliados do ENSDF)",
+    "url": "https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html#rn218",
+    "api": "https://nds.iaea.org/relnsd/v1/data?fields=ground_states&nuclides=218rn",
+    "corteEnsdf": "30-Oct-2019",
+    "autoresEnsdf": "Balraj Singh and  M.S. Basunia and  Murray Martin et al. and",
+    "consultadoEm": "2026-12-31"
+   },
+   "revisao": {
+    "status": "a revisar",
+    "nota": "Valores copiados da fonte; aguardam a conferência da revisão científica."
+   },
+   "series": [
+    "u238"
+   ],
+   "grupo": "serie",
+   "familia": "4n + 2"
+  },
+  {
+   "id": "rn-217",
+   "nome": "Radônio-217",
+   "simbolo": "Rn",
+   "A": 217,
+   "Z": 86,
+   "N": 131,
+   "estado": "fundamental",
+   "energiaKeV": 0,
+   "estavel": false,
+   "meiaVida": {
+    "valor": "0.54",
+    "operador": "",
+    "incerteza": "5",
+    "unidade": "ms",
+    "segundos": 0.00054
+   },
+   "modos": [
+    {
+     "tipo": "alfa",
+     "rotulo": "α",
+     "pct": 100,
+     "produto": "po-213",
+     "produtoNotacao": "213Po"
+    }
+   ],
+   "outros": [],
+   "abundancia": null,
+   "niveis": [],
+   "fonte": {
+    "nome": "IAEA LiveChart of Nuclides (dados avaliados do ENSDF)",
+    "url": "https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html#rn217",
+    "api": "https://nds.iaea.org/relnsd/v1/data?fields=ground_states&nuclides=217rn",
+    "corteEnsdf": "1-DEC-2017",
+    "autoresEnsdf": "E.A. MCCUTCHAN and  J. LEE and  N. JOVANCEVIC",
+    "consultadoEm": "2026-12-31"
+   },
+   "revisao": {
+    "status": "a revisar",
+    "nota": "Valores copiados da fonte; aguardam a conferência da revisão científica."
+   },
+   "series": [
+    "np237"
+   ],
+   "grupo": "serie",
+   "familia": "4n + 1"
+  },
+  {
+   "id": "at-219",
+   "nome": "Astato-219",
+   "simbolo": "At",
+   "A": 219,
+   "Z": 85,
+   "N": 134,
+   "estado": "fundamental",
+   "energiaKeV": 0,
+   "estavel": false,
+   "meiaVida": {
+    "valor": "56",
+    "operador": "",
+    "incerteza": "4",
+    "unidade": "s",
+    "segundos": 56
+   },
+   "modos": [
+    {
+     "tipo": "alfa",
+     "rotulo": "α",
+     "pct": 93.6,
+     "produto": "bi-215",
+     "produtoNotacao": "215Bi"
+    },
+    {
+     "tipo": "betaMenos",
+     "rotulo": "β⁻",
+     "pct": 6.4,
+     "produto": "rn-219",
+     "produtoNotacao": "219Rn"
+    }
+   ],
+   "outros": [],
+   "abundancia": null,
+   "niveis": [],
+   "fonte": {
+    "nome": "IAEA LiveChart of Nuclides (dados avaliados do ENSDF)",
+    "url": "https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html#at219",
+    "api": "https://nds.iaea.org/relnsd/v1/data?fields=ground_states&nuclides=219at",
+    "corteEnsdf": "19-May-2021",
+    "autoresEnsdf": "Balraj Singh et al. and",
+    "consultadoEm": "2026-12-31"
+   },
+   "revisao": {
+    "status": "a revisar",
+    "nota": "Valores copiados da fonte; aguardam a conferência da revisão científica."
+   },
+   "series": [
+    "u235"
+   ],
+   "grupo": "serie",
+   "familia": "4n + 3"
+  },
+  {
+   "id": "at-218",
+   "nome": "Astato-218",
+   "simbolo": "At",
+   "A": 218,
+   "Z": 85,
+   "N": 133,
+   "estado": "fundamental",
+   "energiaKeV": 0,
+   "estavel": false,
+   "meiaVida": {
+    "valor": "1.28",
+    "operador": "",
+    "incerteza": "6",
+    "unidade": "s",
+    "segundos": 1.28
+   },
+   "modos": [
+    {
+     "tipo": "alfa",
+     "rotulo": "α",
+     "pct": 99.95,
+     "produto": "bi-214",
+     "produtoNotacao": "214Bi"
+    },
+    {
+     "tipo": "betaMenos",
+     "rotulo": "β⁻",
+     "pct": 0.05,
+     "produto": "rn-218",
+     "produtoNotacao": "218Rn"
+    }
+   ],
+   "outros": [],
+   "abundancia": null,
+   "niveis": [],
+   "fonte": {
+    "nome": "IAEA LiveChart of Nuclides (dados avaliados do ENSDF)",
+    "url": "https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html#at218",
+    "api": "https://nds.iaea.org/relnsd/v1/data?fields=ground_states&nuclides=218at",
+    "corteEnsdf": "30-Oct-2019",
+    "autoresEnsdf": "Balraj Singh and  M.S. Basunia and  Murray Martin et al. and",
+    "consultadoEm": "2026-12-31"
+   },
+   "revisao": {
+    "status": "a revisar",
+    "nota": "Valores copiados da fonte; aguardam a conferência da revisão científica."
+   },
+   "series": [
+    "u238"
+   ],
+   "grupo": "serie",
+   "familia": "4n + 2"
+  },
+  {
+   "id": "at-217",
+   "nome": "Astato-217",
+   "simbolo": "At",
+   "A": 217,
+   "Z": 85,
+   "N": 132,
+   "estado": "fundamental",
+   "energiaKeV": 0,
+   "estavel": false,
+   "meiaVida": {
+    "valor": "32.6",
+    "operador": "",
+    "incerteza": "3",
+    "unidade": "ms",
+    "segundos": 0.0326
+   },
+   "modos": [
+    {
+     "tipo": "alfa",
+     "rotulo": "α",
+     "pct": 99.993,
+     "produto": "bi-213",
+     "produtoNotacao": "213Bi"
+    },
+    {
+     "tipo": "betaMenos",
+     "rotulo": "β⁻",
+     "pct": 0.007,
+     "produto": "rn-217",
+     "produtoNotacao": "217Rn"
+    }
+   ],
+   "outros": [],
+   "abundancia": null,
+   "niveis": [],
+   "fonte": {
+    "nome": "IAEA LiveChart of Nuclides (dados avaliados do ENSDF)",
+    "url": "https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html#at217",
+    "api": "https://nds.iaea.org/relnsd/v1/data?fields=ground_states&nuclides=217at",
+    "corteEnsdf": "1-DEC-2017",
+    "autoresEnsdf": "F.G. KONDEV and  S. KUMAR",
+    "consultadoEm": "2026-12-31"
+   },
+   "revisao": {
+    "status": "a revisar",
+    "nota": "Valores copiados da fonte; aguardam a conferência da revisão científica."
+   },
+   "series": [
+    "np237"
+   ],
+   "grupo": "serie",
+   "familia": "4n + 1"
+  },
+  {
+   "id": "at-215",
+   "nome": "Astato-215",
+   "simbolo": "At",
+   "A": 215,
+   "Z": 85,
+   "N": 130,
+   "estado": "fundamental",
+   "energiaKeV": 0,
+   "estavel": false,
+   "meiaVida": {
+    "valor": "0.10",
+    "operador": "",
+    "incerteza": "2",
+    "unidade": "ms",
+    "segundos": 0.0001
+   },
+   "modos": [
+    {
+     "tipo": "alfa",
+     "rotulo": "α",
+     "pct": 100,
+     "produto": "bi-211",
+     "produtoNotacao": "211Bi"
+    }
+   ],
+   "outros": [],
+   "abundancia": null,
+   "niveis": [],
+   "fonte": {
+    "nome": "IAEA LiveChart of Nuclides (dados avaliados do ENSDF)",
+    "url": "https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html#at215",
+    "api": "https://nds.iaea.org/relnsd/v1/data?fields=ground_states&nuclides=215at",
+    "corteEnsdf": "23-SEP-2013",
+    "autoresEnsdf": "S.K. Basu and  G. Mukherjee and  B. Singh and  S. Bhattacharya and  A. De and  D. Mondal",
+    "consultadoEm": "2026-12-31"
+   },
+   "revisao": {
+    "status": "a revisar",
+    "nota": "Valores copiados da fonte; aguardam a conferência da revisão científica."
+   },
+   "series": [
+    "u235"
+   ],
+   "grupo": "serie",
+   "familia": "4n + 3"
+  },
+  {
+   "id": "po-218",
+   "nome": "Polônio-218",
+   "simbolo": "Po",
+   "A": 218,
+   "Z": 84,
+   "N": 134,
+   "estado": "fundamental",
+   "energiaKeV": 0,
+   "estavel": false,
+   "meiaVida": {
+    "valor": "3.097",
+    "operador": "",
+    "incerteza": "12",
+    "unidade": "min",
+    "segundos": 185.82
+   },
+   "modos": [
+    {
+     "tipo": "alfa",
+     "rotulo": "α",
+     "pct": 99.98,
+     "produto": "pb-214",
+     "produtoNotacao": "214Pb"
+    },
+    {
+     "tipo": "betaMenos",
+     "rotulo": "β⁻",
+     "pct": 0.02,
+     "produto": "at-218",
+     "produtoNotacao": "218At"
+    }
+   ],
+   "outros": [],
+   "abundancia": null,
+   "niveis": [],
+   "fonte": {
+    "nome": "IAEA LiveChart of Nuclides (dados avaliados do ENSDF)",
+    "url": "https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html#po218",
+    "api": "https://nds.iaea.org/relnsd/v1/data?fields=ground_states&nuclides=218po",
+    "corteEnsdf": "30-Oct-2019",
+    "autoresEnsdf": "Balraj Singh and  M.S. Basunia and  Murray Martin et al. and",
+    "consultadoEm": "2026-12-31"
+   },
+   "revisao": {
+    "status": "a revisar",
+    "nota": "Valores copiados da fonte; aguardam a conferência da revisão científica."
+   },
+   "series": [
+    "u238"
+   ],
+   "grupo": "serie",
+   "familia": "4n + 2"
+  },
+  {
+   "id": "po-216",
+   "nome": "Polônio-216",
+   "simbolo": "Po",
+   "A": 216,
+   "Z": 84,
+   "N": 132,
+   "estado": "fundamental",
+   "energiaKeV": 0,
+   "estavel": false,
+   "meiaVida": {
+    "valor": "144.0",
+    "operador": "",
+    "incerteza": "6",
+    "unidade": "ms",
+    "segundos": 0.144
+   },
+   "modos": [
+    {
+     "tipo": "alfa",
+     "rotulo": "α",
+     "pct": 100,
+     "produto": "pb-212",
+     "produtoNotacao": "212Pb"
+    }
+   ],
+   "outros": [],
+   "abundancia": null,
+   "niveis": [],
+   "fonte": {
+    "nome": "IAEA LiveChart of Nuclides (dados avaliados do ENSDF)",
+    "url": "https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html#po216",
+    "api": "https://nds.iaea.org/relnsd/v1/data?fields=ground_states&nuclides=216po",
+    "corteEnsdf": "5-Aug-2025",
+    "autoresEnsdf": "C. Morse",
+    "consultadoEm": "2026-12-31"
+   },
+   "revisao": {
+    "status": "a revisar",
+    "nota": "Valores copiados da fonte; aguardam a conferência da revisão científica."
+   },
+   "series": [
+    "th232"
+   ],
+   "grupo": "serie",
+   "familia": "4n"
+  },
+  {
+   "id": "po-215",
+   "nome": "Polônio-215",
+   "simbolo": "Po",
+   "A": 215,
+   "Z": 84,
+   "N": 131,
+   "estado": "fundamental",
+   "energiaKeV": 0,
+   "estavel": false,
+   "meiaVida": {
+    "valor": "1.781",
+    "operador": "",
+    "incerteza": "5",
+    "unidade": "ms",
+    "segundos": 0.001781
+   },
+   "modos": [
+    {
+     "tipo": "alfa",
+     "rotulo": "α",
+     "pct": 99.99977,
+     "produto": "pb-211",
+     "produtoNotacao": "211Pb"
+    },
+    {
+     "tipo": "betaMenos",
+     "rotulo": "β⁻",
+     "pct": 0.00023,
+     "produto": "at-215",
+     "produtoNotacao": "215At"
+    }
+   ],
+   "outros": [],
+   "abundancia": null,
+   "niveis": [],
+   "fonte": {
+    "nome": "IAEA LiveChart of Nuclides (dados avaliados do ENSDF)",
+    "url": "https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html#po215",
+    "api": "https://nds.iaea.org/relnsd/v1/data?fields=ground_states&nuclides=215po",
+    "corteEnsdf": "23-SEP-2013",
+    "autoresEnsdf": "J.K. Tuli and  B. Singh and  S. Bhattacharya and  S. Dasgupta and  J.Y. Lee",
+    "consultadoEm": "2026-12-31"
+   },
+   "revisao": {
+    "status": "a revisar",
+    "nota": "Valores copiados da fonte; aguardam a conferência da revisão científica."
+   },
+   "series": [
+    "u235"
+   ],
+   "grupo": "serie",
+   "familia": "4n + 3"
+  },
+  {
+   "id": "po-214",
+   "nome": "Polônio-214",
+   "simbolo": "Po",
+   "A": 214,
+   "Z": 84,
+   "N": 130,
+   "estado": "fundamental",
+   "energiaKeV": 0,
+   "estavel": false,
+   "meiaVida": {
+    "valor": "163.46",
+    "operador": "",
+    "incerteza": "4",
+    "unidade": "µs",
+    "segundos": 0.00016346
+   },
+   "modos": [
+    {
+     "tipo": "alfa",
+     "rotulo": "α",
+     "pct": 100,
+     "produto": "pb-210",
+     "produtoNotacao": "210Pb"
+    }
+   ],
+   "outros": [],
+   "abundancia": null,
+   "niveis": [],
+   "fonte": {
+    "nome": "IAEA LiveChart of Nuclides (dados avaliados do ENSDF)",
+    "url": "https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html#po214",
+    "api": "https://nds.iaea.org/relnsd/v1/data?fields=ground_states&nuclides=214po",
+    "corteEnsdf": "1-May-2021",
+    "autoresEnsdf": "Shaofei Zhu and E. A. McCutchan",
+    "consultadoEm": "2026-12-31"
+   },
+   "revisao": {
+    "status": "a revisar",
+    "nota": "Valores copiados da fonte; aguardam a conferência da revisão científica."
+   },
+   "series": [
+    "u238"
+   ],
+   "grupo": "serie",
+   "familia": "4n + 2"
+  },
+  {
+   "id": "po-213",
+   "nome": "Polônio-213",
+   "simbolo": "Po",
+   "A": 213,
+   "Z": 84,
+   "N": 129,
+   "estado": "fundamental",
+   "energiaKeV": 0,
+   "estavel": false,
+   "meiaVida": {
+    "valor": "3.706",
+    "operador": "",
+    "incerteza": "1",
+    "unidade": "µs",
+    "segundos": 0.000003706
+   },
+   "modos": [
+    {
+     "tipo": "alfa",
+     "rotulo": "α",
+     "pct": 100,
+     "produto": "pb-209",
+     "produtoNotacao": "209Pb"
+    }
+   ],
+   "outros": [],
+   "abundancia": null,
+   "niveis": [],
+   "fonte": {
+    "nome": "IAEA LiveChart of Nuclides (dados avaliados do ENSDF)",
+    "url": "https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html#po213",
+    "api": "https://nds.iaea.org/relnsd/v1/data?fields=ground_states&nuclides=213po",
+    "corteEnsdf": "1-Jan-2022",
+    "autoresEnsdf": "M. S. Basunia",
+    "consultadoEm": "2026-12-31"
+   },
+   "revisao": {
+    "status": "a revisar",
+    "nota": "Valores copiados da fonte; aguardam a conferência da revisão científica."
+   },
+   "series": [
+    "np237"
+   ],
+   "grupo": "serie",
+   "familia": "4n + 1"
+  },
+  {
+   "id": "po-212",
+   "nome": "Polônio-212",
+   "simbolo": "Po",
+   "A": 212,
+   "Z": 84,
+   "N": 128,
+   "estado": "fundamental",
+   "energiaKeV": 0,
+   "estavel": false,
+   "meiaVida": {
+    "valor": "294.3",
+    "operador": "",
+    "incerteza": "8",
+    "unidade": "ns",
+    "segundos": 2.943e-7
+   },
+   "modos": [
+    {
+     "tipo": "alfa",
+     "rotulo": "α",
+     "pct": 100,
+     "produto": "pb-208",
+     "produtoNotacao": "208Pb"
+    }
+   ],
+   "outros": [],
+   "abundancia": null,
+   "niveis": [],
+   "fonte": {
+    "nome": "IAEA LiveChart of Nuclides (dados avaliados do ENSDF)",
+    "url": "https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html#po212",
+    "api": "https://nds.iaea.org/relnsd/v1/data?fields=ground_states&nuclides=212po",
+    "corteEnsdf": "1-Aug-2020",
+    "autoresEnsdf": "K. Auranen and E.A. McCutchan",
+    "consultadoEm": "2026-12-31"
+   },
+   "revisao": {
+    "status": "a revisar",
+    "nota": "Valores copiados da fonte; aguardam a conferência da revisão científica."
+   },
+   "series": [
+    "th232"
+   ],
+   "grupo": "serie",
+   "familia": "4n"
+  },
+  {
+   "id": "po-211",
+   "nome": "Polônio-211",
+   "simbolo": "Po",
+   "A": 211,
+   "Z": 84,
+   "N": 127,
+   "estado": "fundamental",
+   "energiaKeV": 0,
+   "estavel": false,
+   "meiaVida": {
+    "valor": "0.516",
+    "operador": "",
+    "incerteza": "3",
+    "unidade": "s",
+    "segundos": 0.516
+   },
+   "modos": [
+    {
+     "tipo": "alfa",
+     "rotulo": "α",
+     "pct": 100,
+     "produto": "pb-207",
+     "produtoNotacao": "207Pb"
+    }
+   ],
+   "outros": [],
+   "abundancia": null,
+   "niveis": [],
+   "fonte": {
+    "nome": "IAEA LiveChart of Nuclides (dados avaliados do ENSDF)",
+    "url": "https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html#po211",
+    "api": "https://nds.iaea.org/relnsd/v1/data?fields=ground_states&nuclides=211po",
+    "corteEnsdf": "28-FEB-2013",
+    "autoresEnsdf": "J.K. Tuli and  P. Blokhin and  J. Kaur and  J.Y. Lee and N. Sharma",
+    "consultadoEm": "2026-12-31"
+   },
+   "revisao": {
+    "status": "a revisar",
+    "nota": "Valores copiados da fonte; aguardam a conferência da revisão científica."
+   },
+   "series": [
+    "u235"
+   ],
+   "grupo": "serie",
+   "familia": "4n + 3"
+  },
+  {
+   "id": "po-210",
+   "nome": "Polônio-210",
+   "simbolo": "Po",
+   "A": 210,
+   "Z": 84,
+   "N": 126,
+   "estado": "fundamental",
+   "energiaKeV": 0,
+   "estavel": false,
+   "meiaVida": {
+    "valor": "138.376",
+    "operador": "",
+    "incerteza": "2",
+    "unidade": "d",
+    "segundos": 11955686.4
+   },
+   "modos": [
+    {
+     "tipo": "alfa",
+     "rotulo": "α",
+     "pct": 100,
+     "produto": "pb-206",
+     "produtoNotacao": "206Pb"
+    }
+   ],
+   "outros": [],
+   "abundancia": null,
+   "niveis": [],
+   "fonte": {
+    "nome": "IAEA LiveChart of Nuclides (dados avaliados do ENSDF)",
+    "url": "https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html#po210",
+    "api": "https://nds.iaea.org/relnsd/v1/data?fields=ground_states&nuclides=210po",
+    "corteEnsdf": "31-Mar-2014",
+    "autoresEnsdf": "M. SHAMSUZZOHA BASUNIA",
+    "consultadoEm": "2026-12-31"
+   },
+   "revisao": {
+    "status": "a revisar",
+    "nota": "Valores copiados da fonte; aguardam a conferência da revisão científica."
+   },
+   "series": [
+    "u238"
+   ],
+   "grupo": "serie",
+   "familia": "4n + 2"
+  },
+  {
+   "id": "bi-215",
+   "nome": "Bismuto-215",
+   "simbolo": "Bi",
+   "A": 215,
+   "Z": 83,
+   "N": 132,
+   "estado": "fundamental",
+   "energiaKeV": 0,
+   "estavel": false,
+   "meiaVida": {
+    "valor": "7.6",
+    "operador": "",
+    "incerteza": "2",
+    "unidade": "min",
+    "segundos": 456
+   },
+   "modos": [
+    {
+     "tipo": "betaMenos",
+     "rotulo": "β⁻",
+     "pct": 100,
+     "produto": "po-215",
+     "produtoNotacao": "215Po"
+    }
+   ],
+   "outros": [],
+   "abundancia": null,
+   "niveis": [],
+   "fonte": {
+    "nome": "IAEA LiveChart of Nuclides (dados avaliados do ENSDF)",
+    "url": "https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html#bi215",
+    "api": "https://nds.iaea.org/relnsd/v1/data?fields=ground_states&nuclides=215bi",
+    "corteEnsdf": "23-SEP-2013",
+    "autoresEnsdf": "D. Abriola and  P. Demetriou and  B. Singh and  R. Gowrishankar and  K. Vijay Sai",
+    "consultadoEm": "2026-12-31"
+   },
+   "revisao": {
+    "status": "a revisar",
+    "nota": "Valores copiados da fonte; aguardam a conferência da revisão científica."
+   },
+   "series": [
+    "u235"
+   ],
+   "grupo": "serie",
+   "familia": "4n + 3"
+  },
+  {
+   "id": "bi-214",
+   "nome": "Bismuto-214",
+   "simbolo": "Bi",
+   "A": 214,
+   "Z": 83,
+   "N": 131,
+   "estado": "fundamental",
+   "energiaKeV": 0,
+   "estavel": false,
+   "meiaVida": {
+    "valor": "19.71",
+    "operador": "",
+    "incerteza": "2",
+    "unidade": "min",
+    "segundos": 1182.6
+   },
+   "modos": [
+    {
+     "tipo": "betaMenos",
+     "rotulo": "β⁻",
+     "pct": 99.979,
+     "produto": "po-214",
+     "produtoNotacao": "214Po"
+    },
+    {
+     "tipo": "alfa",
+     "rotulo": "α",
+     "pct": 0.021,
+     "produto": "tl-210",
+     "produtoNotacao": "210Tl"
+    }
+   ],
+   "outros": [],
+   "abundancia": null,
+   "niveis": [],
+   "fonte": {
+    "nome": "IAEA LiveChart of Nuclides (dados avaliados do ENSDF)",
+    "url": "https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html#bi214",
+    "api": "https://nds.iaea.org/relnsd/v1/data?fields=ground_states&nuclides=214bi",
+    "corteEnsdf": "1-May-2021",
+    "autoresEnsdf": "Shaofei Zhu and E. A. McCutchan",
+    "consultadoEm": "2026-12-31"
+   },
+   "revisao": {
+    "status": "a revisar",
+    "nota": "Valores copiados da fonte; aguardam a conferência da revisão científica."
+   },
+   "series": [
+    "u238"
+   ],
+   "grupo": "serie",
+   "familia": "4n + 2"
+  },
+  {
+   "id": "bi-213",
+   "nome": "Bismuto-213",
+   "simbolo": "Bi",
+   "A": 213,
+   "Z": 83,
+   "N": 130,
+   "estado": "fundamental",
+   "energiaKeV": 0,
+   "estavel": false,
+   "meiaVida": {
+    "valor": "45.59",
+    "operador": "",
+    "incerteza": "6",
+    "unidade": "min",
+    "segundos": 2735.4
+   },
+   "modos": [
+    {
+     "tipo": "betaMenos",
+     "rotulo": "β⁻",
+     "pct": 97.86,
+     "produto": "po-213",
+     "produtoNotacao": "213Po"
+    },
+    {
+     "tipo": "alfa",
+     "rotulo": "α",
+     "pct": 2.14,
+     "produto": "tl-209",
+     "produtoNotacao": "209Tl"
+    }
+   ],
+   "outros": [],
+   "abundancia": null,
+   "niveis": [],
+   "fonte": {
+    "nome": "IAEA LiveChart of Nuclides (dados avaliados do ENSDF)",
+    "url": "https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html#bi213",
+    "api": "https://nds.iaea.org/relnsd/v1/data?fields=ground_states&nuclides=213bi",
+    "corteEnsdf": "1-Jan-2022",
+    "autoresEnsdf": "M. S. Basunia",
+    "consultadoEm": "2026-12-31"
+   },
+   "revisao": {
+    "status": "a revisar",
+    "nota": "Valores copiados da fonte; aguardam a conferência da revisão científica."
+   },
+   "series": [
+    "np237"
+   ],
+   "grupo": "serie",
+   "familia": "4n + 1"
+  },
+  {
+   "id": "bi-212",
+   "nome": "Bismuto-212",
+   "simbolo": "Bi",
+   "A": 212,
+   "Z": 83,
+   "N": 129,
+   "estado": "fundamental",
+   "energiaKeV": 0,
+   "estavel": false,
+   "meiaVida": {
+    "valor": "60.55",
+    "operador": "",
+    "incerteza": "6",
+    "unidade": "min",
+    "segundos": 3633
+   },
+   "modos": [
+    {
+     "tipo": "betaMenos",
+     "rotulo": "β⁻",
+     "pct": 64.06,
+     "produto": "po-212",
+     "produtoNotacao": "212Po"
+    },
+    {
+     "tipo": "alfa",
+     "rotulo": "α",
+     "pct": 35.94,
+     "produto": "tl-208",
+     "produtoNotacao": "208Tl"
+    }
+   ],
+   "outros": [],
+   "abundancia": null,
+   "niveis": [],
+   "fonte": {
+    "nome": "IAEA LiveChart of Nuclides (dados avaliados do ENSDF)",
+    "url": "https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html#bi212",
+    "api": "https://nds.iaea.org/relnsd/v1/data?fields=ground_states&nuclides=212bi",
+    "corteEnsdf": "1-Aug-2020",
+    "autoresEnsdf": "K. Auranen and E.A. McCutchan",
+    "consultadoEm": "2026-12-31"
+   },
+   "revisao": {
+    "status": "a revisar",
+    "nota": "Valores copiados da fonte; aguardam a conferência da revisão científica."
+   },
+   "series": [
+    "th232"
+   ],
+   "grupo": "serie",
+   "familia": "4n"
+  },
+  {
+   "id": "bi-211",
+   "nome": "Bismuto-211",
+   "simbolo": "Bi",
+   "A": 211,
+   "Z": 83,
+   "N": 128,
+   "estado": "fundamental",
+   "energiaKeV": 0,
+   "estavel": false,
+   "meiaVida": {
+    "valor": "2.14",
+    "operador": "",
+    "incerteza": "2",
+    "unidade": "min",
+    "segundos": 128.4
+   },
+   "modos": [
+    {
+     "tipo": "alfa",
+     "rotulo": "α",
+     "pct": 99.724,
+     "produto": "tl-207",
+     "produtoNotacao": "207Tl"
+    },
+    {
+     "tipo": "betaMenos",
+     "rotulo": "β⁻",
+     "pct": 0.276,
+     "produto": "po-211",
+     "produtoNotacao": "211Po"
+    }
+   ],
+   "outros": [],
+   "abundancia": null,
+   "niveis": [],
+   "fonte": {
+    "nome": "IAEA LiveChart of Nuclides (dados avaliados do ENSDF)",
+    "url": "https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html#bi211",
+    "api": "https://nds.iaea.org/relnsd/v1/data?fields=ground_states&nuclides=211bi",
+    "corteEnsdf": "28-FEB-2013",
+    "autoresEnsdf": "E.A. McCutchan and  C.M. Baglin and  O. Gorbachenko and  N. Todorovic",
+    "consultadoEm": "2026-12-31"
+   },
+   "revisao": {
+    "status": "a revisar",
+    "nota": "Valores copiados da fonte; aguardam a conferência da revisão científica."
+   },
+   "series": [
+    "u235"
+   ],
+   "grupo": "serie",
+   "familia": "4n + 3"
+  },
+  {
+   "id": "bi-210",
+   "nome": "Bismuto-210",
+   "simbolo": "Bi",
+   "A": 210,
+   "Z": 83,
+   "N": 127,
+   "estado": "fundamental",
+   "energiaKeV": 0,
+   "estavel": false,
+   "meiaVida": {
+    "valor": "5.012",
+    "operador": "",
+    "incerteza": "5",
+    "unidade": "d",
+    "segundos": 433036.8
+   },
+   "modos": [
+    {
+     "tipo": "betaMenos",
+     "rotulo": "β⁻",
+     "pct": 100,
+     "produto": "po-210",
+     "produtoNotacao": "210Po"
+    },
+    {
+     "tipo": "alfa",
+     "rotulo": "α",
+     "pct": 0.000132,
+     "produto": "tl-206",
+     "produtoNotacao": "206Tl"
+    }
+   ],
+   "outros": [],
+   "abundancia": null,
+   "niveis": [],
+   "fonte": {
+    "nome": "IAEA LiveChart of Nuclides (dados avaliados do ENSDF)",
+    "url": "https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html#bi210",
+    "api": "https://nds.iaea.org/relnsd/v1/data?fields=ground_states&nuclides=210bi",
+    "corteEnsdf": "31-Mar-2014",
+    "autoresEnsdf": "M. SHAMSUZZOHA BASUNIA",
+    "consultadoEm": "2026-12-31"
+   },
+   "revisao": {
+    "status": "a revisar",
+    "nota": "Valores copiados da fonte; aguardam a conferência da revisão científica."
+   },
+   "series": [
+    "u238"
+   ],
+   "grupo": "serie",
+   "familia": "4n + 2"
+  },
+  {
+   "id": "bi-209",
+   "nome": "Bismuto-209",
+   "simbolo": "Bi",
+   "A": 209,
+   "Z": 83,
+   "N": 126,
+   "estado": "fundamental",
+   "energiaKeV": 0,
+   "estavel": false,
+   "meiaVida": {
+    "valor": "2.01E19",
+    "operador": "",
+    "incerteza": "8",
+    "unidade": "a",
+    "segundos": 6.342942120892992e+26
+   },
+   "modos": [
+    {
+     "tipo": "alfa",
+     "rotulo": "α",
+     "pct": 100,
+     "produto": "tl-205",
+     "produtoNotacao": "205Tl"
+    }
+   ],
+   "outros": [],
+   "abundancia": 100,
+   "niveis": [],
+   "fonte": {
+    "nome": "IAEA LiveChart of Nuclides (dados avaliados do ENSDF)",
+    "url": "https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html#bi209",
+    "api": "https://nds.iaea.org/relnsd/v1/data?fields=ground_states&nuclides=209bi",
+    "corteEnsdf": "30-Sep-2013",
+    "autoresEnsdf": "J. CHEN {+#} AND F.G. KONDEV",
+    "consultadoEm": "2026-12-31"
+   },
+   "revisao": {
+    "status": "a revisar",
+    "nota": "Valores copiados da fonte; aguardam a conferência da revisão científica."
+   },
+   "series": [
+    "np237"
+   ],
+   "grupo": "serie",
+   "familia": "4n + 1"
+  },
+  {
+   "id": "pb-214",
+   "nome": "Chumbo-214",
+   "simbolo": "Pb",
+   "A": 214,
+   "Z": 82,
+   "N": 132,
+   "estado": "fundamental",
+   "energiaKeV": 0,
+   "estavel": false,
+   "meiaVida": {
+    "valor": "27.06",
+    "operador": "",
+    "incerteza": "7",
+    "unidade": "min",
+    "segundos": 1623.6
+   },
+   "modos": [
+    {
+     "tipo": "betaMenos",
+     "rotulo": "β⁻",
+     "pct": 100,
+     "produto": "bi-214",
+     "produtoNotacao": "214Bi"
+    }
+   ],
+   "outros": [],
+   "abundancia": null,
+   "niveis": [],
+   "fonte": {
+    "nome": "IAEA LiveChart of Nuclides (dados avaliados do ENSDF)",
+    "url": "https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html#pb214",
+    "api": "https://nds.iaea.org/relnsd/v1/data?fields=ground_states&nuclides=214pb",
+    "corteEnsdf": "1-May-2021",
+    "autoresEnsdf": "Shaofei Zhu and E. A. McCutchan",
+    "consultadoEm": "2026-12-31"
+   },
+   "revisao": {
+    "status": "a revisar",
+    "nota": "Valores copiados da fonte; aguardam a conferência da revisão científica."
+   },
+   "series": [
+    "u238"
+   ],
+   "grupo": "serie",
+   "familia": "4n + 2"
+  },
+  {
+   "id": "pb-212",
+   "nome": "Chumbo-212",
+   "simbolo": "Pb",
+   "A": 212,
+   "Z": 82,
+   "N": 130,
+   "estado": "fundamental",
+   "energiaKeV": 0,
+   "estavel": false,
+   "meiaVida": {
+    "valor": "10.622",
+    "operador": "",
+    "incerteza": "7",
+    "unidade": "h",
+    "segundos": 38239.2
+   },
+   "modos": [
+    {
+     "tipo": "betaMenos",
+     "rotulo": "β⁻",
+     "pct": 100,
+     "produto": "bi-212",
+     "produtoNotacao": "212Bi"
+    }
+   ],
+   "outros": [],
+   "abundancia": null,
+   "niveis": [],
+   "fonte": {
+    "nome": "IAEA LiveChart of Nuclides (dados avaliados do ENSDF)",
+    "url": "https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html#pb212",
+    "api": "https://nds.iaea.org/relnsd/v1/data?fields=ground_states&nuclides=212pb",
+    "corteEnsdf": "1-Aug-2020",
+    "autoresEnsdf": "K. Auranen and E.A. McCutchan",
+    "consultadoEm": "2026-12-31"
+   },
+   "revisao": {
+    "status": "a revisar",
+    "nota": "Valores copiados da fonte; aguardam a conferência da revisão científica."
+   },
+   "series": [
+    "th232"
+   ],
+   "grupo": "serie",
+   "familia": "4n"
+  },
+  {
+   "id": "pb-211",
+   "nome": "Chumbo-211",
+   "simbolo": "Pb",
+   "A": 211,
+   "Z": 82,
+   "N": 129,
+   "estado": "fundamental",
+   "energiaKeV": 0,
+   "estavel": false,
+   "meiaVida": {
+    "valor": "36.1",
+    "operador": "",
+    "incerteza": "2",
+    "unidade": "min",
+    "segundos": 2166
+   },
+   "modos": [
+    {
+     "tipo": "betaMenos",
+     "rotulo": "β⁻",
+     "pct": 100,
+     "produto": "bi-211",
+     "produtoNotacao": "211Bi"
+    }
+   ],
+   "outros": [],
+   "abundancia": null,
+   "niveis": [],
+   "fonte": {
+    "nome": "IAEA LiveChart of Nuclides (dados avaliados do ENSDF)",
+    "url": "https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html#pb211",
+    "api": "https://nds.iaea.org/relnsd/v1/data?fields=ground_states&nuclides=211pb",
+    "corteEnsdf": "28-FEB-2013",
+    "autoresEnsdf": "A. Sonzogni and  G. Mukherjee and  H. Huang and  A. Tarazaga and",
+    "consultadoEm": "2026-12-31"
+   },
+   "revisao": {
+    "status": "a revisar",
+    "nota": "Valores copiados da fonte; aguardam a conferência da revisão científica."
+   },
+   "series": [
+    "u235"
+   ],
+   "grupo": "serie",
+   "familia": "4n + 3"
+  },
+  {
+   "id": "pb-210",
+   "nome": "Chumbo-210",
+   "simbolo": "Pb",
+   "A": 210,
+   "Z": 82,
+   "N": 128,
+   "estado": "fundamental",
+   "energiaKeV": 0,
+   "estavel": false,
+   "meiaVida": {
+    "valor": "22.20",
+    "operador": "",
+    "incerteza": "22",
+    "unidade": "a",
+    "segundos": 700563756.6359425
+   },
+   "modos": [
+    {
+     "tipo": "betaMenos",
+     "rotulo": "β⁻",
+     "pct": 100,
+     "produto": "bi-210",
+     "produtoNotacao": "210Bi"
+    },
+    {
+     "tipo": "alfa",
+     "rotulo": "α",
+     "pct": 0.0000019,
+     "produto": "hg-206",
+     "produtoNotacao": "206Hg"
+    }
+   ],
+   "outros": [],
+   "abundancia": null,
+   "niveis": [],
+   "fonte": {
+    "nome": "IAEA LiveChart of Nuclides (dados avaliados do ENSDF)",
+    "url": "https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html#pb210",
+    "api": "https://nds.iaea.org/relnsd/v1/data?fields=ground_states&nuclides=210pb",
+    "corteEnsdf": "31-Mar-2014",
+    "autoresEnsdf": "M. SHAMSUZZOHA BASUNIA",
+    "consultadoEm": "2026-12-31"
+   },
+   "revisao": {
+    "status": "a revisar",
+    "nota": "Valores copiados da fonte; aguardam a conferência da revisão científica."
+   },
+   "series": [
+    "u238"
+   ],
+   "grupo": "serie",
+   "familia": "4n + 2"
+  },
+  {
+   "id": "pb-209",
+   "nome": "Chumbo-209",
+   "simbolo": "Pb",
+   "A": 209,
+   "Z": 82,
+   "N": 127,
+   "estado": "fundamental",
+   "energiaKeV": 0,
+   "estavel": false,
+   "meiaVida": {
+    "valor": "3.234",
+    "operador": "",
+    "incerteza": "7",
+    "unidade": "h",
+    "segundos": 11642.4
+   },
+   "modos": [
+    {
+     "tipo": "betaMenos",
+     "rotulo": "β⁻",
+     "pct": 100,
+     "produto": "bi-209",
+     "produtoNotacao": "209Bi"
+    }
+   ],
+   "outros": [],
+   "abundancia": null,
+   "niveis": [],
+   "fonte": {
+    "nome": "IAEA LiveChart of Nuclides (dados avaliados do ENSDF)",
+    "url": "https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html#pb209",
+    "api": "https://nds.iaea.org/relnsd/v1/data?fields=ground_states&nuclides=209pb",
+    "corteEnsdf": "30-Sep-2013",
+    "autoresEnsdf": "J. CHEN {+#} AND F.G. KONDEV",
+    "consultadoEm": "2026-12-31"
+   },
+   "revisao": {
+    "status": "a revisar",
+    "nota": "Valores copiados da fonte; aguardam a conferência da revisão científica."
+   },
+   "series": [
+    "np237"
+   ],
+   "grupo": "serie",
+   "familia": "4n + 1"
+  },
+  {
+   "id": "pb-208",
+   "nome": "Chumbo-208",
+   "simbolo": "Pb",
+   "A": 208,
+   "Z": 82,
+   "N": 126,
+   "estado": "fundamental",
+   "energiaKeV": 0,
+   "estavel": true,
+   "meiaVida": null,
+   "modos": [],
+   "outros": [],
+   "abundancia": 52.4,
+   "niveis": [],
+   "fonte": {
+    "nome": "IAEA LiveChart of Nuclides (dados avaliados do ENSDF)",
+    "url": "https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html#pb208",
+    "api": "https://nds.iaea.org/relnsd/v1/data?fields=ground_states&nuclides=208pb",
+    "corteEnsdf": "1-Jun-2007",
+    "autoresEnsdf": "M. J. MARTIN",
+    "consultadoEm": "2026-12-31"
+   },
+   "revisao": {
+    "status": "a revisar",
+    "nota": "Valores copiados da fonte; aguardam a conferência da revisão científica."
+   },
+   "series": [
+    "th232"
+   ],
+   "grupo": "serie",
+   "familia": "4n"
+  },
+  {
+   "id": "pb-207",
+   "nome": "Chumbo-207",
+   "simbolo": "Pb",
+   "A": 207,
+   "Z": 82,
+   "N": 125,
+   "estado": "fundamental",
+   "energiaKeV": 0,
+   "estavel": true,
+   "meiaVida": null,
+   "modos": [],
+   "outros": [],
+   "abundancia": 22.1,
+   "niveis": [],
+   "fonte": {
+    "nome": "IAEA LiveChart of Nuclides (dados avaliados do ENSDF)",
+    "url": "https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html#pb207",
+    "api": "https://nds.iaea.org/relnsd/v1/data?fields=ground_states&nuclides=207pb",
+    "corteEnsdf": "1-Aug-2010",
+    "autoresEnsdf": "F.G. KONDEV and  S. LALKOVSKI",
+    "consultadoEm": "2026-12-31"
+   },
+   "revisao": {
+    "status": "a revisar",
+    "nota": "Valores copiados da fonte; aguardam a conferência da revisão científica."
+   },
+   "series": [
+    "u235"
+   ],
+   "grupo": "serie",
+   "familia": "4n + 3"
+  },
+  {
+   "id": "pb-206",
+   "nome": "Chumbo-206",
+   "simbolo": "Pb",
+   "A": 206,
+   "Z": 82,
+   "N": 124,
+   "estado": "fundamental",
+   "energiaKeV": 0,
+   "estavel": true,
+   "meiaVida": null,
+   "modos": [],
+   "outros": [],
+   "abundancia": 24.1,
+   "niveis": [],
+   "fonte": {
+    "nome": "IAEA LiveChart of Nuclides (dados avaliados do ENSDF)",
+    "url": "https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html#pb206",
+    "api": "https://nds.iaea.org/relnsd/v1/data?fields=ground_states&nuclides=206pb",
+    "corteEnsdf": "21-Jan-2025",
+    "autoresEnsdf": "F.G. KONDEV",
+    "consultadoEm": "2026-12-31"
+   },
+   "revisao": {
+    "status": "a revisar",
+    "nota": "Valores copiados da fonte; aguardam a conferência da revisão científica."
+   },
+   "series": [
+    "u238"
+   ],
+   "grupo": "serie",
+   "familia": "4n + 2"
+  },
+  {
+   "id": "tl-210",
+   "nome": "Tálio-210",
+   "simbolo": "Tl",
+   "A": 210,
+   "Z": 81,
+   "N": 129,
+   "estado": "fundamental",
+   "energiaKeV": 0,
+   "estavel": false,
+   "meiaVida": {
+    "valor": "1.30",
+    "operador": "",
+    "incerteza": "3",
+    "unidade": "min",
+    "segundos": 78
+   },
+   "modos": [
+    {
+     "tipo": "betaMenos",
+     "rotulo": "β⁻",
+     "pct": 100,
+     "produto": "pb-210",
+     "produtoNotacao": "210Pb"
+    }
+   ],
+   "outros": [
+    {
+     "tipo": "B-N",
+     "nome": "β⁻ seguido de emissão de nêutron",
+     "pct": 0.007
+    }
+   ],
+   "abundancia": null,
+   "niveis": [],
+   "fonte": {
+    "nome": "IAEA LiveChart of Nuclides (dados avaliados do ENSDF)",
+    "url": "https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html#tl210",
+    "api": "https://nds.iaea.org/relnsd/v1/data?fields=ground_states&nuclides=210tl",
+    "corteEnsdf": "31-Mar-2014",
+    "autoresEnsdf": "M. SHAMSUZZOHA BASUNIA",
+    "consultadoEm": "2026-12-31"
+   },
+   "revisao": {
+    "status": "a revisar",
+    "nota": "Valores copiados da fonte; aguardam a conferência da revisão científica."
+   },
+   "series": [
+    "u238"
+   ],
+   "grupo": "serie",
+   "familia": "4n + 2"
+  },
+  {
+   "id": "tl-209",
+   "nome": "Tálio-209",
+   "simbolo": "Tl",
+   "A": 209,
+   "Z": 81,
+   "N": 128,
+   "estado": "fundamental",
+   "energiaKeV": 0,
+   "estavel": false,
+   "meiaVida": {
+    "valor": "2.162",
+    "operador": "",
+    "incerteza": "7",
+    "unidade": "min",
+    "segundos": 129.72
+   },
+   "modos": [
+    {
+     "tipo": "betaMenos",
+     "rotulo": "β⁻",
+     "pct": 100,
+     "produto": "pb-209",
+     "produtoNotacao": "209Pb"
+    }
+   ],
+   "outros": [],
+   "abundancia": null,
+   "niveis": [],
+   "fonte": {
+    "nome": "IAEA LiveChart of Nuclides (dados avaliados do ENSDF)",
+    "url": "https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html#tl209",
+    "api": "https://nds.iaea.org/relnsd/v1/data?fields=ground_states&nuclides=209tl",
+    "corteEnsdf": "30-Sep-2013",
+    "autoresEnsdf": "J. CHEN {+#} AND F.G. KONDEV",
+    "consultadoEm": "2026-12-31"
+   },
+   "revisao": {
+    "status": "a revisar",
+    "nota": "Valores copiados da fonte; aguardam a conferência da revisão científica."
+   },
+   "series": [
+    "np237"
+   ],
+   "grupo": "serie",
+   "familia": "4n + 1"
+  },
+  {
+   "id": "tl-208",
+   "nome": "Tálio-208",
+   "simbolo": "Tl",
+   "A": 208,
+   "Z": 81,
+   "N": 127,
+   "estado": "fundamental",
+   "energiaKeV": 0,
+   "estavel": false,
+   "meiaVida": {
+    "valor": "3.053",
+    "operador": "",
+    "incerteza": "4",
+    "unidade": "min",
+    "segundos": 183.18
+   },
+   "modos": [
+    {
+     "tipo": "betaMenos",
+     "rotulo": "β⁻",
+     "pct": 100,
+     "produto": "pb-208",
+     "produtoNotacao": "208Pb"
+    }
+   ],
+   "outros": [],
+   "abundancia": null,
+   "niveis": [],
+   "fonte": {
+    "nome": "IAEA LiveChart of Nuclides (dados avaliados do ENSDF)",
+    "url": "https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html#tl208",
+    "api": "https://nds.iaea.org/relnsd/v1/data?fields=ground_states&nuclides=208tl",
+    "corteEnsdf": "1-Jun-2007",
+    "autoresEnsdf": "M. J. MARTIN",
+    "consultadoEm": "2026-12-31"
+   },
+   "revisao": {
+    "status": "a revisar",
+    "nota": "Valores copiados da fonte; aguardam a conferência da revisão científica."
+   },
+   "series": [
+    "th232"
+   ],
+   "grupo": "serie",
+   "familia": "4n"
+  },
+  {
+   "id": "tl-207",
+   "nome": "Tálio-207",
+   "simbolo": "Tl",
+   "A": 207,
+   "Z": 81,
+   "N": 126,
+   "estado": "fundamental",
+   "energiaKeV": 0,
+   "estavel": false,
+   "meiaVida": {
+    "valor": "4.77",
+    "operador": "",
+    "incerteza": "3",
+    "unidade": "min",
+    "segundos": 286.2
+   },
+   "modos": [
+    {
+     "tipo": "betaMenos",
+     "rotulo": "β⁻",
+     "pct": 100,
+     "produto": "pb-207",
+     "produtoNotacao": "207Pb"
+    }
+   ],
+   "outros": [],
+   "abundancia": null,
+   "niveis": [],
+   "fonte": {
+    "nome": "IAEA LiveChart of Nuclides (dados avaliados do ENSDF)",
+    "url": "https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html#tl207",
+    "api": "https://nds.iaea.org/relnsd/v1/data?fields=ground_states&nuclides=207tl",
+    "corteEnsdf": "1-Aug-2010",
+    "autoresEnsdf": "F.G. KONDEV and  S. LALKOVSKI",
+    "consultadoEm": "2026-12-31"
+   },
+   "revisao": {
+    "status": "a revisar",
+    "nota": "Valores copiados da fonte; aguardam a conferência da revisão científica."
+   },
+   "series": [
+    "u235"
+   ],
+   "grupo": "serie",
+   "familia": "4n + 3"
+  },
+  {
+   "id": "tl-206",
+   "nome": "Tálio-206",
+   "simbolo": "Tl",
+   "A": 206,
+   "Z": 81,
+   "N": 125,
+   "estado": "fundamental",
+   "energiaKeV": 0,
+   "estavel": false,
+   "meiaVida": {
+    "valor": "4.202",
+    "operador": "",
+    "incerteza": "14",
+    "unidade": "min",
+    "segundos": 252.12
+   },
+   "modos": [
+    {
+     "tipo": "betaMenos",
+     "rotulo": "β⁻",
+     "pct": 100,
+     "produto": "pb-206",
+     "produtoNotacao": "206Pb"
+    }
+   ],
+   "outros": [],
+   "abundancia": null,
+   "niveis": [],
+   "fonte": {
+    "nome": "IAEA LiveChart of Nuclides (dados avaliados do ENSDF)",
+    "url": "https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html#tl206",
+    "api": "https://nds.iaea.org/relnsd/v1/data?fields=ground_states&nuclides=206tl",
+    "corteEnsdf": "21-Jan-2025",
+    "autoresEnsdf": "F.G. KONDEV",
+    "consultadoEm": "2026-12-31"
+   },
+   "revisao": {
+    "status": "a revisar",
+    "nota": "Valores copiados da fonte; aguardam a conferência da revisão científica."
+   },
+   "series": [
+    "u238"
+   ],
+   "grupo": "serie",
+   "familia": "4n + 2"
+  },
+  {
+   "id": "tl-205",
+   "nome": "Tálio-205",
+   "simbolo": "Tl",
+   "A": 205,
+   "Z": 81,
+   "N": 124,
+   "estado": "fundamental",
+   "energiaKeV": 0,
+   "estavel": true,
+   "meiaVida": null,
+   "modos": [],
+   "outros": [],
+   "abundancia": 70.485,
+   "niveis": [],
+   "fonte": {
+    "nome": "IAEA LiveChart of Nuclides (dados avaliados do ENSDF)",
+    "url": "https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html#tl205",
+    "api": "https://nds.iaea.org/relnsd/v1/data?fields=ground_states&nuclides=205tl",
+    "corteEnsdf": "20-Apr-2020",
+    "autoresEnsdf": "F.G. KONDEV",
+    "consultadoEm": "2026-12-31"
+   },
+   "revisao": {
+    "status": "a revisar",
+    "nota": "Valores copiados da fonte; aguardam a conferência da revisão científica."
+   },
+   "series": [
+    "np237"
+   ],
+   "grupo": "serie",
+   "familia": "4n + 1"
+  },
+  {
+   "id": "hg-206",
+   "nome": "Mercúrio-206",
+   "simbolo": "Hg",
+   "A": 206,
+   "Z": 80,
+   "N": 126,
+   "estado": "fundamental",
+   "energiaKeV": 0,
+   "estavel": false,
+   "meiaVida": {
+    "valor": "8.32",
+    "operador": "",
+    "incerteza": "13",
+    "unidade": "min",
+    "segundos": 499.2
+   },
+   "modos": [
+    {
+     "tipo": "betaMenos",
+     "rotulo": "β⁻",
+     "pct": 100,
+     "produto": "tl-206",
+     "produtoNotacao": "206Tl"
+    }
+   ],
+   "outros": [],
+   "abundancia": null,
+   "niveis": [],
+   "fonte": {
+    "nome": "IAEA LiveChart of Nuclides (dados avaliados do ENSDF)",
+    "url": "https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html#hg206",
+    "api": "https://nds.iaea.org/relnsd/v1/data?fields=ground_states&nuclides=206hg",
+    "corteEnsdf": "21-Jan-2025",
+    "autoresEnsdf": "F.G. KONDEV",
+    "consultadoEm": "2026-12-31"
+   },
+   "revisao": {
+    "status": "a revisar",
+    "nota": "Valores copiados da fonte; aguardam a conferência da revisão científica."
+   },
+   "series": [
+    "u238"
+   ],
+   "grupo": "serie",
+   "familia": "4n + 2"
+  },
+  {
+   "id": "am-241",
+   "nome": "Amerício-241",
+   "simbolo": "Am",
+   "A": 241,
+   "Z": 95,
+   "N": 146,
+   "estado": "fundamental",
+   "energiaKeV": 0,
+   "estavel": false,
+   "meiaVida": {
+    "valor": "432.6",
+    "operador": "",
+    "incerteza": "6",
+    "unidade": "a",
+    "segundos": 13651526176.6085
+   },
+   "modos": [
+    {
+     "tipo": "alfa",
+     "rotulo": "α",
+     "pct": 100,
+     "produto": "np-237",
+     "produtoNotacao": "237Np"
+    }
+   ],
+   "outros": [
+    {
+     "tipo": "SF",
+     "nome": "fissão espontânea",
+     "pct": 3.6e-10
+    }
+   ],
+   "abundancia": null,
+   "niveis": [],
+   "fonte": {
+    "nome": "IAEA LiveChart of Nuclides (dados avaliados do ENSDF)",
+    "url": "https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html#a241",
+    "api": "https://nds.iaea.org/relnsd/v1/data?fields=ground_states&nuclides=241am",
+    "corteEnsdf": "30-Sep-2015",
+    "autoresEnsdf": "C.D. NESARAJA",
+    "consultadoEm": "2026-12-31"
+   },
+   "revisao": {
+    "status": "a revisar",
+    "nota": "Valores copiados da fonte; aguardam a conferência da revisão científica."
+   },
+   "series": [],
+   "grupo": "complementar",
+   "familia": "4n + 1"
+  },
+  {
+   "id": "cs-137",
+   "nome": "Césio-137",
+   "simbolo": "Cs",
+   "A": 137,
+   "Z": 55,
+   "N": 82,
+   "estado": "fundamental",
+   "energiaKeV": 0,
+   "estavel": false,
+   "meiaVida": {
+    "valor": "30.08",
+    "operador": "",
+    "incerteza": "9",
+    "unidade": "a",
+    "segundos": 949232333.3157274
+   },
+   "modos": [
+    {
+     "tipo": "betaMenos",
+     "rotulo": "β⁻",
+     "pct": 100,
+     "produto": null,
+     "produtoNotacao": "137Ba"
+    }
+   ],
+   "outros": [],
+   "abundancia": null,
+   "niveis": [],
+   "fonte": {
+    "nome": "IAEA LiveChart of Nuclides (dados avaliados do ENSDF)",
+    "url": "https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html#cs137",
+    "api": "https://nds.iaea.org/relnsd/v1/data?fields=ground_states&nuclides=137cs",
+    "corteEnsdf": "1-Oct-2006",
+    "autoresEnsdf": "E. BROWNE and  J. K. TULI",
+    "consultadoEm": "2026-12-31"
+   },
+   "revisao": {
+    "status": "a revisar",
+    "nota": "Valores copiados da fonte; aguardam a conferência da revisão científica."
+   },
+   "series": [],
+   "grupo": "complementar",
+   "familia": "4n + 1"
+  },
+  {
+   "id": "i-131",
+   "nome": "Iodo-131",
+   "simbolo": "I",
+   "A": 131,
+   "Z": 53,
+   "N": 78,
+   "estado": "fundamental",
+   "energiaKeV": 0,
+   "estavel": false,
+   "meiaVida": {
+    "valor": "8.0252",
+    "operador": "",
+    "incerteza": "6",
+    "unidade": "d",
+    "segundos": 693377.28
+   },
+   "modos": [
+    {
+     "tipo": "betaMenos",
+     "rotulo": "β⁻",
+     "pct": 100,
+     "produto": null,
+     "produtoNotacao": "131Xe"
+    }
+   ],
+   "outros": [],
+   "abundancia": null,
+   "niveis": [],
+   "fonte": {
+    "nome": "IAEA LiveChart of Nuclides (dados avaliados do ENSDF)",
+    "url": "https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html#i131",
+    "api": "https://nds.iaea.org/relnsd/v1/data?fields=ground_states&nuclides=131i",
+    "corteEnsdf": "17-Jul-2006",
+    "autoresEnsdf": "YU. KHAZOV and  I. MITROPOLSKY and  A. RODIONOV",
+    "consultadoEm": "2026-12-31"
+   },
+   "revisao": {
+    "status": "a revisar",
+    "nota": "Valores copiados da fonte; aguardam a conferência da revisão científica."
+   },
+   "series": [],
+   "grupo": "complementar",
+   "familia": "4n + 3"
+  },
+  {
+   "id": "tc-99",
+   "nome": "Tecnécio-99",
+   "simbolo": "Tc",
+   "A": 99,
+   "Z": 43,
+   "N": 56,
+   "estado": "fundamental",
+   "energiaKeV": 0,
+   "estavel": false,
+   "meiaVida": {
+    "valor": "2.111E+5",
+    "operador": "",
+    "incerteza": "12",
+    "unidade": "a",
+    "segundos": 6661667073236.371
+   },
+   "modos": [
+    {
+     "tipo": "betaMenos",
+     "rotulo": "β⁻",
+     "pct": 100,
+     "produto": null,
+     "produtoNotacao": "99Ru"
+    }
+   ],
+   "outros": [],
+   "abundancia": null,
+   "niveis": [],
+   "fonte": {
+    "nome": "IAEA LiveChart of Nuclides (dados avaliados do ENSDF)",
+    "url": "https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html#tc99",
+    "api": "https://nds.iaea.org/relnsd/v1/data?fields=ground_states&nuclides=99tc",
+    "corteEnsdf": "1-Jul-2017",
+    "autoresEnsdf": "E. BROWNE and  J. K. TULI",
+    "consultadoEm": "2026-12-31"
+   },
+   "revisao": {
+    "status": "a revisar",
+    "nota": "Valores copiados da fonte; aguardam a conferência da revisão científica."
+   },
+   "series": [],
+   "grupo": "complementar",
+   "familia": "4n + 3"
+  },
+  {
+   "id": "sr-90",
+   "nome": "Estrôncio-90",
+   "simbolo": "Sr",
+   "A": 90,
+   "Z": 38,
+   "N": 52,
+   "estado": "fundamental",
+   "energiaKeV": 0,
+   "estavel": false,
+   "meiaVida": {
+    "valor": "28.91",
+    "operador": "",
+    "incerteza": "3",
+    "unidade": "a",
+    "segundos": 912310729.9254547
+   },
+   "modos": [
+    {
+     "tipo": "betaMenos",
+     "rotulo": "β⁻",
+     "pct": 100,
+     "produto": null,
+     "produtoNotacao": "90Y"
+    }
+   ],
+   "outros": [],
+   "abundancia": null,
+   "niveis": [],
+   "fonte": {
+    "nome": "IAEA LiveChart of Nuclides (dados avaliados do ENSDF)",
+    "url": "https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html#sr90",
+    "api": "https://nds.iaea.org/relnsd/v1/data?fields=ground_states&nuclides=90sr",
+    "corteEnsdf": "1-Mar-2020",
+    "autoresEnsdf": "S. K. Basu and  E.A. MCCUTCHAN",
+    "consultadoEm": "2026-12-31"
+   },
+   "revisao": {
+    "status": "a revisar",
+    "nota": "Valores copiados da fonte; aguardam a conferência da revisão científica."
+   },
+   "series": [],
+   "grupo": "complementar",
+   "familia": "4n + 2"
+  },
+  {
+   "id": "co-60",
+   "nome": "Cobalto-60",
+   "simbolo": "Co",
+   "A": 60,
+   "Z": 27,
+   "N": 33,
+   "estado": "fundamental",
+   "energiaKeV": 0,
+   "estavel": false,
+   "meiaVida": {
+    "valor": "1925.28",
+    "operador": "",
+    "incerteza": "14",
+    "unidade": "d",
+    "segundos": 166344192
+   },
+   "modos": [
+    {
+     "tipo": "betaMenos",
+     "rotulo": "β⁻",
+     "pct": 100,
+     "produto": null,
+     "produtoNotacao": "60Ni"
+    }
+   ],
+   "outros": [],
+   "abundancia": null,
+   "niveis": [],
+   "fonte": {
+    "nome": "IAEA LiveChart of Nuclides (dados avaliados do ENSDF)",
+    "url": "https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html#co60",
+    "api": "https://nds.iaea.org/relnsd/v1/data?fields=ground_states&nuclides=60co",
+    "corteEnsdf": "31-Dec-2012",
+    "autoresEnsdf": "E. BROWNE and  J. K. TULI",
+    "consultadoEm": "2026-12-31"
+   },
+   "revisao": {
+    "status": "a revisar",
+    "nota": "Valores copiados da fonte; aguardam a conferência da revisão científica."
+   },
+   "series": [],
+   "grupo": "complementar",
+   "familia": "4n"
+  },
+  {
+   "id": "k-40",
+   "nome": "Potássio-40",
+   "simbolo": "K",
+   "A": 40,
+   "Z": 19,
+   "N": 21,
+   "estado": "fundamental",
+   "energiaKeV": 0,
+   "estavel": false,
+   "meiaVida": {
+    "valor": "1.248E+9",
+    "operador": "",
+    "incerteza": "3",
+    "unidade": "a",
+    "segundos": 39383043616290820
+   },
+   "modos": [
+    {
+     "tipo": "betaMenos",
+     "rotulo": "β⁻",
+     "pct": 89.28,
+     "produto": null,
+     "produtoNotacao": "40Ca"
+    },
+    {
+     "tipo": "captura",
+     "rotulo": "CE/β⁺",
+     "pct": 10.72,
+     "nota": "a fonte soma captura eletrônica e emissão β⁺",
+     "produto": null,
+     "produtoNotacao": "40Ar"
+    }
+   ],
+   "outros": [],
+   "abundancia": 0.0117,
+   "niveis": [],
+   "fonte": {
+    "nome": "IAEA LiveChart of Nuclides (dados avaliados do ENSDF)",
+    "url": "https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html#k40",
+    "api": "https://nds.iaea.org/relnsd/v1/data?fields=ground_states&nuclides=40k",
+    "corteEnsdf": "30-Sep-2015",
+    "autoresEnsdf": "JUN CHEN",
+    "consultadoEm": "2026-12-31"
+   },
+   "revisao": {
+    "status": "a revisar",
+    "nota": "Valores copiados da fonte; aguardam a conferência da revisão científica."
+   },
+   "series": [],
+   "grupo": "complementar",
+   "familia": "4n"
+  },
+  {
+   "id": "f-18",
+   "nome": "Flúor-18",
+   "simbolo": "F",
+   "A": 18,
+   "Z": 9,
+   "N": 9,
+   "estado": "fundamental",
+   "energiaKeV": 0,
+   "estavel": false,
+   "meiaVida": {
+    "valor": "109.77",
+    "operador": "",
+    "incerteza": "5",
+    "unidade": "min",
+    "segundos": 6586.2
+   },
+   "modos": [
+    {
+     "tipo": "captura",
+     "rotulo": "CE/β⁺",
+     "pct": 100,
+     "nota": "a fonte soma captura eletrônica e emissão β⁺",
+     "produto": null,
+     "produtoNotacao": "18O"
+    }
+   ],
+   "outros": [],
+   "abundancia": null,
+   "niveis": [],
+   "fonte": {
+    "nome": "IAEA LiveChart of Nuclides (dados avaliados do ENSDF)",
+    "url": "https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html#f18",
+    "api": "https://nds.iaea.org/relnsd/v1/data?fields=ground_states&nuclides=18f",
+    "corteEnsdf": "31-OCT-1994",
+    "autoresEnsdf": "TILLEY and  WELLER and  CHEVES and  CHASTELER",
+    "consultadoEm": "2026-12-31"
+   },
+   "revisao": {
+    "status": "a revisar",
+    "nota": "Valores copiados da fonte; aguardam a conferência da revisão científica."
+   },
+   "series": [],
+   "grupo": "complementar",
+   "familia": "4n + 2"
+  },
+  {
+   "id": "c-14",
+   "nome": "Carbono-14",
+   "simbolo": "C",
+   "A": 14,
+   "Z": 6,
+   "N": 8,
+   "estado": "fundamental",
+   "energiaKeV": 0,
+   "estavel": false,
+   "meiaVida": {
+    "valor": "5700",
+    "operador": "",
+    "incerteza": "30",
+    "unidade": "a",
+    "segundos": 179874478055.1744
+   },
+   "modos": [
+    {
+     "tipo": "betaMenos",
+     "rotulo": "β⁻",
+     "pct": 100,
+     "produto": null,
+     "produtoNotacao": "14N"
+    }
+   ],
+   "outros": [],
+   "abundancia": null,
+   "niveis": [],
+   "fonte": {
+    "nome": "IAEA LiveChart of Nuclides (dados avaliados do ENSDF)",
+    "url": "https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html#c14",
+    "api": "https://nds.iaea.org/relnsd/v1/data?fields=ground_states&nuclides=14c",
+    "corteEnsdf": "1-JUL-1990",
+    "autoresEnsdf": "F. AJZENBERG-SELOVE",
+    "consultadoEm": "2026-12-31"
+   },
+   "revisao": {
+    "status": "a revisar",
+    "nota": "Valores copiados da fonte; aguardam a conferência da revisão científica."
+   },
+   "series": [],
+   "grupo": "complementar",
+   "familia": "4n + 2"
+  },
+  {
+   "id": "h-3",
+   "nome": "Hidrogênio-3",
+   "simbolo": "H",
+   "A": 3,
+   "Z": 1,
+   "N": 2,
+   "estado": "fundamental",
+   "energiaKeV": 0,
+   "estavel": false,
+   "meiaVida": {
+    "valor": "12.32",
+    "operador": "",
+    "incerteza": "2",
+    "unidade": "a",
+    "segundos": 388781328.00697345
+   },
+   "modos": [
+    {
+     "tipo": "betaMenos",
+     "rotulo": "β⁻",
+     "pct": 100,
+     "produto": null,
+     "produtoNotacao": "3He"
+    }
+   ],
+   "outros": [],
+   "abundancia": null,
+   "niveis": [],
+   "fonte": {
+    "nome": "IAEA LiveChart of Nuclides (dados avaliados do ENSDF)",
+    "url": "https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html#h3",
+    "api": "https://nds.iaea.org/relnsd/v1/data?fields=ground_states&nuclides=3h",
+    "corteEnsdf": "30-Jun-2015",
+    "autoresEnsdf": "J.E. Purcell{+#} and  C.G. Sheu{+*}",
+    "consultadoEm": "2026-12-31"
+   },
+   "revisao": {
+    "status": "a revisar",
+    "nota": "Valores copiados da fonte; aguardam a conferência da revisão científica."
+   },
+   "series": [],
+   "grupo": "complementar",
+   "familia": "4n + 3"
+  }
+ ]
+}

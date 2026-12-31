@@ -1,0 +1,83 @@
+/* RadioLab 3D · rotas, menu agrupado, base de nuclídeos e progresso. V1.0 (fundação): Início, Radionuclídeos, ficha de cada
+   nuclídeo, Mapa das séries, Sobre e Auditoria (só administrador). O resto do menu aparece como "em desenvolvimento", sem link. */
+import { $, $$, esc } from "../../geometriamolecular/js/util.js";
+import { vestir } from "./mascote.js";
+import * as OFF from "./offline.js";
+
+export const ID = "radiolab", NOME = "RadioLab 3D";
+const ROTAS = { inicio: "inicio", nuclideos: "nuclideos", nuclideo: "nuclideo", series: "series", sobre: "sobre", auditoria: "auditoria" };
+const TITULOS = { inicio: "Início", nuclideos: "Radionuclídeos", nuclideo: "Nuclídeo", series: "Mapa das séries", sobre: "Sobre", auditoria: "Auditoria do Produto Educacional" };
+
+/* o menu da seção 5, em grupos. Item com "r" tem página; item com "v" mostra a versão em que entra. */
+export const MENU = [
+  { t: "Início", r: "inicio" },
+  { t: "Aprender", itens: [{ t: "Jornada Nuclear", v: "V4.0" }, { t: "Biblioteca", v: "V4.0" }, { t: "Cientistas", v: "V4.0" }, { t: "Exercícios", v: "V8.0" }, { t: "ENEM e Vestibulares", v: "V8.0" }] },
+  { t: "Jogar", itens: [{ t: "Séries Radioativas (jogo)", v: "V2.0" }, { t: "Construtor Nuclear", v: "V3.0" }] },
+  { t: "Explorar", itens: [{ t: "Radionuclídeos", r: "nuclideos", rs: "nuclideos nuclideo" }, { t: "Mapa das séries", r: "series" }, { t: "Comparar", v: "V5.0" }, { t: "Laboratório Virtual", v: "V7.0" }, { t: "Investigar", v: "V7.0" }, { t: "Mundo Real", v: "V7.0" }] },
+  { t: "RA e RV", itens: [{ t: "Realidade Aumentada", v: "V6.0" }, { t: "Realidade Virtual", v: "V6.0" }, { t: "Cartões", v: "V6.0" }] },
+  { t: "Turmas", itens: [{ t: "Turmas", v: "V9.0" }, { t: "Aula ao Vivo", v: "V9.0" }, { t: "Professor", v: "V10.0" }] },
+  { t: "Sobre", itens: [{ t: "Sobre o RadioLab", r: "sobre" }, { t: "Validação", href: "validacao.html" }, { t: "Contato", href: "contato.html" }, { t: "Auditoria do Produto", r: "auditoria", admin: true }] }
+];
+
+let aqui = "", atual = null, despir = () => {}, pedido = 0, jaAbriu = false;
+const P = { vistas: [] };
+const lista = x => Array.isArray(x) ? x.filter(v => typeof v === "string").slice(0, 500) : [];
+export const ehAdmin = () => !!(window.GEPTEC_AUTH && GEPTEC_AUTH.usuario && GEPTEC_AUTH.usuario.admin);
+const ctx = { D: null, admin: ehAdmin,
+  progresso: { dados: P, salvar(){ if (window.GEPTEC_AUTH) GEPTEC_AUTH.salvarProgresso(ID); }, marcar(id){ if (P.vistas.includes(id)) return; P.vistas.push(id); this.salvar(); } }
+};
+
+function montarMenu(){
+  const ul = $("#menu"); let n = 0;
+  ul.innerHTML = MENU.map(g => {
+    if (g.r) return `<li><a href="#/${g.r}" data-r="${g.r}">${esc(g.t)}</a></li>`;
+    const id = `sub${n++}`;
+    return `<li class="g" data-rs="${g.itens.map(i => i.rs || i.r || "").join(" ")}"><button type="button" class="grupo" aria-expanded="false" aria-controls="${id}">${esc(g.t)}</button><ul class="sub" id="${id}" hidden>${g.itens.map(i =>
+      i.r ? `<li${i.admin ? ' data-admin hidden' : ""}><a href="#/${i.r}" data-r="${i.rs || i.r}">${esc(i.t)}</a></li>`
+      : i.href ? `<li><a href="${i.href}">${esc(i.t)}</a></li>`
+      : `<li class="breve">${esc(i.t)}<span class="sr"> (em desenvolvimento, entra na ${i.v})</span> <small aria-hidden="true">${i.v}</small></li>`).join("")}</ul></li>`;
+  }).join("");
+  const fechar = (exceto) => $$(".grupo", ul).forEach(b => { if (b !== exceto) { b.setAttribute("aria-expanded", "false"); $("#" + b.getAttribute("aria-controls")).hidden = true; } });
+  $$(".grupo", ul).forEach(b => b.addEventListener("click", () => { const abrir = b.getAttribute("aria-expanded") !== "true"; fechar(b); b.setAttribute("aria-expanded", String(abrir)); $("#" + b.getAttribute("aria-controls")).hidden = !abrir; }));
+  document.addEventListener("click", e => { if (!e.target.closest("#menu") && !e.target.closest("#menuBt")) fechar(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") { const b = $(".grupo[aria-expanded=true]", ul); fechar(); if (b) b.focus(); } });
+  ctx.fecharMenu = () => { fechar(); ul.classList.remove("aberto"); $("#menuBt").setAttribute("aria-expanded", "false"); };
+}
+function marcarMenu(r){
+  $$("#menu a[data-r]").forEach(a => a.dataset.r.split(" ").includes(r) ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  $$("#menu li.g").forEach(li => li.classList.toggle("atual", li.dataset.rs.split(" ").includes(r)));
+  $$("#menu [data-admin]").forEach(li => { li.hidden = !ehAdmin(); });
+}
+
+async function rota(){
+  const [nome, ...params] = location.hash.replace(/^#\/?/, "").split("/").map(s => { try { return decodeURIComponent(s) || undefined; } catch (e) { return undefined; } });
+  const r = aqui = ROTAS[nome] ? nome : "inicio", n = ++pedido, el = $("#conteudo");
+  if (atual && atual.desmontar) atual.desmontar();
+  atual = null; despir(); despir = () => {};
+  if (ctx.fecharMenu) ctx.fecharMenu();
+  marcarMenu(r);
+  document.title = `${TITULOS[r]} · ${NOME}`;
+  try {
+    const mod = await import(`./${ROTAS[r]}.js`); if (n !== pedido) return;
+    el.innerHTML = ""; scrollTo(0, 0);
+    const t = await mod.montar(el, ctx, params);
+    if (n !== pedido) { if (t && t.desmontar) t.desmontar(); return; }
+    atual = t || null; despir = vestir(el, r);
+    if (jaAbriu) el.focus({ preventScroll: true }); jaAbriu = true;
+  } catch (e) { console.error(e); if (n === pedido) el.innerHTML = `<p class="vazio">Não foi possível abrir esta página: ${esc(e.message)}<br><a href="#/inicio">Voltar ao início</a></p>`; }
+}
+
+$("#menuBt").onclick = () => { const a = $("#menu").classList.toggle("aberto"); $("#menuBt").setAttribute("aria-expanded", String(a)); };
+window.RL_STATS = () => [["Nuclídeos explorados", `${P.vistas.length} de ${ctx.D ? ctx.D.nuclideos.length : "—"}`]];
+montarMenu();
+OFF.iniciar($("#offAviso"));
+(async () => {
+  try {
+    const r = await fetch("dados/nuclideos.json"); if (!r.ok) throw new Error("A base de nuclídeos não carregou.");
+    ctx.D = await r.json(); ctx.D.porId = new Map(ctx.D.nuclideos.map(n => [n.id, n]));
+  } catch (e) { $("#conteudo").innerHTML = `<p class="vazio">${esc(e.message)} Recarregue a página.</p>`; return; }
+  if (window.GEPTEC_AUTH) GEPTEC_AUTH.progresso(ID, { obter: () => P, aplicar: d => { P.vistas = lista(d && d.vistas); if (["inicio", "nuclideos"].includes(aqui)) rota(); } });
+  /* o login chega depois da página: a aba da auditoria aparece e, se a pessoa já estava nela, a página se redesenha */
+  document.addEventListener("geptec:login", () => { marcarMenu(aqui); if (aqui === "auditoria" || aqui === "nuclideo") rota(); });
+  window.addEventListener("hashchange", rota); rota();
+})();

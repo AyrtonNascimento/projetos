@@ -1,0 +1,77 @@
+id,z,n,symbol,estado,energia_kev,half_life,operator_hl,unc_hl,unit_hl,half_life_sec,decay_1,decay_1_%,decay_2,decay_2_%,decay_3,decay_3_%,abundance,ensdf_corte,ensdf_autores,extraido_em
+ac-225,89,136,Ac,fundamental,0,9.920,,3,d,857088,A,100,14C,0.00000000053,,,,25-OCT-2019,BALRAJ SINGH,2026-12-31
+ac-227,89,138,Ac,fundamental,0,21.772,,3,Y,687057392.318817,B-,98.62,A,1.38,,,,15-Jan-2016,ICTP-2014 Workshop Group,2026-12-31
+ac-228,89,139,Ac,fundamental,0,6.15,,2,h,22140,B-,100,,,,,,31-Dec-2012,KHALIFEH ABUSALEEM,2026-12-31
+am-241,95,146,Am,fundamental,0,432.6,,6,Y,13651526176.6085,A,100,SF,0.00000000036,,,,30-Sep-2015,C.D. NESARAJA,2026-12-31
+at-215,85,130,At,fundamental,0,0.10,,2,ms,0.0001,A,100,,,,,,23-SEP-2013,S.K. Basu and  G. Mukherjee and  B. Singh and  S. Bhattacharya and  A. De and  D. Mondal,2026-12-31
+at-217,85,132,At,fundamental,0,32.6,,3,ms,0.0326,A,99.993,B-,0.007,,,,1-DEC-2017,F.G. KONDEV and  S. KUMAR,2026-12-31
+at-218,85,133,At,fundamental,0,1.28,,6,s,1.28,A,99.95,B-,0.05,,,,30-Oct-2019,Balraj Singh and  M.S. Basunia and  Murray Martin et al. and,2026-12-31
+at-219,85,134,At,fundamental,0,56,,4,s,56,A,93.6,B-,6.4,,,,19-May-2021,Balraj Singh et al. and,2026-12-31
+bi-209,83,126,Bi,fundamental,0,2.01E19,,8,Y,6.342942120892992e26,A,100,,,,,100,30-Sep-2013,J. CHEN {+#} AND F.G. KONDEV,2026-12-31
+bi-210,83,127,Bi,fundamental,0,5.012,,5,d,433036.8,B-,100,A,0.000132,,,,31-Mar-2014,M. SHAMSUZZOHA BASUNIA,2026-12-31
+bi-211,83,128,Bi,fundamental,0,2.14,,2,m,128.4,A,99.724,B-,0.276,,,,28-FEB-2013,E.A. McCutchan and  C.M. Baglin and  O. Gorbachenko and  N. Todorovic,2026-12-31
+bi-212,83,129,Bi,fundamental,0,60.55,,6,m,3633,B-,64.06,A,35.94,,,,1-Aug-2020,K. Auranen and E.A. McCutchan,2026-12-31
+bi-213,83,130,Bi,fundamental,0,45.59,,6,m,2735.4,B-,97.86,A,2.14,,,,1-Jan-2022,M. S. Basunia,2026-12-31
+bi-214,83,131,Bi,fundamental,0,19.71,,2,m,1182.6,B-,99.979,A,0.021,,,,1-May-2021,Shaofei Zhu and E. A. McCutchan,2026-12-31
+bi-215,83,132,Bi,fundamental,0,7.6,,2,m,456,B-,100,,,,,,23-SEP-2013,D. Abriola and  P. Demetriou and  B. Singh and  R. Gowrishankar and  K. Vijay Sai,2026-12-31
+c-14,6,8,C,fundamental,0,5700,,30,Y,179874478055.1744,B-,100,,,,,,1-JUL-1990,F. AJZENBERG-SELOVE,2026-12-31
+co-60,27,33,Co,fundamental,0,1925.28,,14,d,166344192,B-,100,,,,,,31-Dec-2012,E. BROWNE and  J. K. TULI,2026-12-31
+cs-137,55,82,Cs,fundamental,0,30.08,,9,Y,949232333.3157274,B-,100,,,,,,1-Oct-2006,E. BROWNE and  J. K. TULI,2026-12-31
+f-18,9,9,F,fundamental,0,109.77,,5,m,6586.2,EC+B+,100,,,,,,31-OCT-1994,TILLEY and  WELLER and  CHEVES and  CHASTELER,2026-12-31
+fr-221,87,134,Fr,fundamental,0,4.9,,2,m,294,A,100,B-,0.1,,,,15-Jan-2007,Ashok Jain and  Sukhjeet Singh and  Suresh Kumar and  Jagdish Tuli,2026-12-31
+fr-223,87,136,Fr,fundamental,0,22.00,,7,m,1320,B-,99.994,A,0.006,,,,1-May-2001,E. BROWNE,2026-12-31
+h-3,1,2,H,fundamental,0,12.32,,2,Y,388781328.00697345,B-,100,,,,,,30-Jun-2015,J.E. Purcell{+#} and  C.G. Sheu{+*},2026-12-31
+hg-206,80,126,Hg,fundamental,0,8.32,,13,m,499.2,B-,100,,,,,,21-Jan-2025,F.G. KONDEV,2026-12-31
+i-131,53,78,I,fundamental,0,8.0252,,6,d,693377.28,B-,100,,,,,,17-Jul-2006,YU. KHAZOV and  I. MITROPOLSKY and  A. RODIONOV,2026-12-31
+k-40,19,21,K,fundamental,0,1.248E+9,,3,Y,3.938304361629082e16,B-,89.28,EC+B+,10.72,,,0.0117,30-Sep-2015,JUN CHEN,2026-12-31
+np-237,93,144,Np,fundamental,0,2.144E+6,,7,Y,67658049289525.25,A,100,SF,0.0000000002,,,,15-Mar-2006,M.S. Basunia,2026-12-31
+pa-231,91,140,Pa,fundamental,0,32570,,130,Y,1027809078992.4614,A,100,SF,0.0000000003,,,100,31-Aug-2022,Balraj Singh and  Jagdish K. Tuli and  and Edgardo Browne,2026-12-31
+pa-233,91,142,Pa,fundamental,0,26.975,,13,d,2330640,B-,100,,,,,,8-Oct-2020,B. Singh and  J. K. Tuli and  E. Browne,2026-12-31
+pa-234,91,143,Pa,fundamental,0,6.70,,5,h,24120,B-,100,,,,,,1-Dec-2023,S. Ota,2026-12-31
+pb-206,82,124,Pb,fundamental,0,STABLE,,,,,,,,,,,24.1,21-Jan-2025,F.G. KONDEV,2026-12-31
+pb-207,82,125,Pb,fundamental,0,STABLE,,,,,,,,,,,22.1,1-Aug-2010,F.G. KONDEV and  S. LALKOVSKI,2026-12-31
+pb-208,82,126,Pb,fundamental,0,STABLE,,,,,,,,,,,52.4,1-Jun-2007,M. J. MARTIN,2026-12-31
+pb-209,82,127,Pb,fundamental,0,3.234,,7,h,11642.4,B-,100,,,,,,30-Sep-2013,J. CHEN {+#} AND F.G. KONDEV,2026-12-31
+pb-210,82,128,Pb,fundamental,0,22.20,,22,Y,700563756.6359425,B-,100,A,0.0000019,,,,31-Mar-2014,M. SHAMSUZZOHA BASUNIA,2026-12-31
+pb-211,82,129,Pb,fundamental,0,36.1,,2,m,2166,B-,100,,,,,,28-FEB-2013,A. Sonzogni and  G. Mukherjee and  H. Huang and  A. Tarazaga and,2026-12-31
+pb-212,82,130,Pb,fundamental,0,10.622,,7,h,38239.2,B-,100,,,,,,1-Aug-2020,K. Auranen and E.A. McCutchan,2026-12-31
+pb-214,82,132,Pb,fundamental,0,27.06,,7,m,1623.6,B-,100,,,,,,1-May-2021,Shaofei Zhu and E. A. McCutchan,2026-12-31
+po-210,84,126,Po,fundamental,0,138.376,,2,d,11955686.4,A,100,,,,,,31-Mar-2014,M. SHAMSUZZOHA BASUNIA,2026-12-31
+po-211,84,127,Po,fundamental,0,0.516,,3,s,0.516,A,100,,,,,,28-FEB-2013,J.K. Tuli and  P. Blokhin and  J. Kaur and  J.Y. Lee and N. Sharma,2026-12-31
+po-212,84,128,Po,fundamental,0,294.3,,8,ns,0.0000002943,A,100,,,,,,1-Aug-2020,K. Auranen and E.A. McCutchan,2026-12-31
+po-213,84,129,Po,fundamental,0,3.706,,1,us,0.000003706,A,100,,,,,,1-Jan-2022,M. S. Basunia,2026-12-31
+po-214,84,130,Po,fundamental,0,163.46,,4,us,0.00016346,A,100,,,,,,1-May-2021,Shaofei Zhu and E. A. McCutchan,2026-12-31
+po-215,84,131,Po,fundamental,0,1.781,,5,ms,0.001781,A,99.99977,B-,0.00023,,,,23-SEP-2013,J.K. Tuli and  B. Singh and  S. Bhattacharya and  S. Dasgupta and  J.Y. Lee,2026-12-31
+po-216,84,132,Po,fundamental,0,144.0,,6,ms,0.144,A,100,,,,,,5-Aug-2025,C. Morse,2026-12-31
+po-218,84,134,Po,fundamental,0,3.097,,12,m,185.82,A,99.98,B-,0.02,,,,30-Oct-2019,Balraj Singh and  M.S. Basunia and  Murray Martin et al. and,2026-12-31
+ra-221,88,133,Ra,fundamental,0,28,,2,s,28,A,100,,,,,,15-Jan-2007,Ashok Jain and  Sukhjeet Singh and  Suresh Kumar and  Jagdish Tuli,2026-12-31
+ra-223,88,135,Ra,fundamental,0,11.43,,5,d,987552,A,100,14C,0.000000089,,,,1-May-2001,E. BROWNE,2026-12-31
+ra-224,88,136,Ra,fundamental,0,3.6316,,23,d,313770.24,A,100,14C,0.000000004,,,,08-Mar-2022,Balraj Singh and  Sukhjeet Singh,2026-12-31
+ra-225,88,137,Ra,fundamental,0,14.9,,2,d,1287360,B-,100,,,,,,1-Dec-2008,A. K. Jain (a) and  R. Raut (b) and  J. K. Tuli,2026-12-31
+ra-226,88,138,Ra,fundamental,0,1600,,7,Y,50491081559.3472,A,100,14C,0.0000000032,,,,1-Feb-1996,Y. A. AKOVALI,2026-12-31
+ra-228,88,140,Ra,fundamental,0,5.75,,3,Y,181452324.353904,B-,100,,,,,,31-Dec-2012,KHALIFEH ABUSALEEM,2026-12-31
+rn-217,86,131,Rn,fundamental,0,0.54,,5,ms,0.00054,A,100,,,,,,1-DEC-2017,E.A. MCCUTCHAN and  J. LEE and  N. JOVANCEVIC,2026-12-31
+rn-218,86,132,Rn,fundamental,0,33.75,,15,ms,0.03375,A,100,,,,,,30-Oct-2019,Balraj Singh and  M.S. Basunia and  Murray Martin et al. and,2026-12-31
+rn-219,86,133,Rn,fundamental,0,3.96,,1,s,3.96,A,100,,,,,,19-May-2021,Balraj Singh et al. and,2026-12-31
+rn-220,86,134,Rn,fundamental,0,55.6,,1,s,55.6,A,100,,,,,,31-Oct-2010,E. BROWNE and  J. K. TULI,2026-12-31
+rn-222,86,136,Rn,fundamental,0,3.8222,,9,d,330238.08,A,100,,,,,,25-Sep-2023,Balraj Singh and  M.S. Basunia and  Jun Chen et al. and,2026-12-31
+sr-90,38,52,Sr,fundamental,0,28.91,,3,Y,912310729.9254547,B-,100,,,,,,1-Mar-2020,S. K. Basu and  E.A. MCCUTCHAN,2026-12-31
+tc-99,43,56,Tc,fundamental,0,2.111E+5,,12,Y,6661667073236.371,B-,100,,,,,,1-Jul-2017,E. BROWNE and  J. K. TULI,2026-12-31
+th-227,90,137,Th,fundamental,0,18.697,,7,d,1615420.8,A,100,,,,,,15-Jan-2016,ICTP-2014 Workshop Group,2026-12-31
+th-228,90,138,Th,fundamental,0,1.9116,,16,Y,60324219.69303007,A,100,,,,,,31-Dec-2012,KHALIFEH ABUSALEEM,2026-12-31
+th-229,90,139,Th,fundamental,0,7907,,24,Y,249520613681.09894,A,100,,,,,,23-Oct-2025,F.G. KONDEV and  J.K. TULI and E. BROWNE,2026-12-31
+th-230,90,140,Th,fundamental,0,75584,,55,Y,2385198692863.5615,A,100,24NE,0.000000000058,SF,0.000000000004,0.02,26-Sep-2023,C. Morse,2026-12-31
+th-231,90,141,Th,fundamental,0,25.57,,8,h,92052,B-,100,,,,,,31-Aug-2022,Balraj Singh and  Jagdish K. Tuli and  and Edgardo Browne,2026-12-31
+th-232,90,142,Th,fundamental,0,1.40E10,,1,Y,4.41796963644288e17,A,100,SF,0.0000000011,,,99.98,1-Nov-2004,E. BROWNE,2026-12-31
+th-234,90,144,Th,fundamental,0,24.157,,73,d,2087164.8,B-,100,,,,,,1-Dec-2023,S. Ota,2026-12-31
+tl-205,81,124,Tl,fundamental,0,STABLE,,,,,,,,,,,70.485,20-Apr-2020,F.G. KONDEV,2026-12-31
+tl-206,81,125,Tl,fundamental,0,4.202,,14,m,252.12,B-,100,,,,,,21-Jan-2025,F.G. KONDEV,2026-12-31
+tl-207,81,126,Tl,fundamental,0,4.77,,3,m,286.2,B-,100,,,,,,1-Aug-2010,F.G. KONDEV and  S. LALKOVSKI,2026-12-31
+tl-208,81,127,Tl,fundamental,0,3.053,,4,m,183.18,B-,100,,,,,,1-Jun-2007,M. J. MARTIN,2026-12-31
+tl-209,81,128,Tl,fundamental,0,2.162,,7,m,129.72,B-,100,,,,,,30-Sep-2013,J. CHEN {+#} AND F.G. KONDEV,2026-12-31
+tl-210,81,129,Tl,fundamental,0,1.30,,3,m,78,B-,100,B-N,0.007,,,,31-Mar-2014,M. SHAMSUZZOHA BASUNIA,2026-12-31
+u-233,92,141,U,fundamental,0,1.5919E5,,15,Y,5023547045895.301,A,100,24NE,0.000000000072,SF,0.00000000006,,8-Oct-2020,B. Singh and  J. K. Tuli and  E. Browne,2026-12-31
+u-234,92,142,U,fundamental,0,2.455E+5,,2,Y,7747225326762.336,A,100,SF,0.00000000164,,,0.0054,1-Dec-2023,S. Ota,2026-12-31
+u-235,92,143,U,fundamental,0,7.04E+8,,1,Y,2.221607588611277e16,A,100,SF,0.000000007,28MG,0.0000000008,0.7204,1-Feb-2014,E. BROWNE and  J. K. TULI,2026-12-31
+u-238,92,146,U,fundamental,0,4.468E9,,6,Y,1.4099634525447706e17,A,100,SF,0.0000545,,,99.2742,1-Jun-2014,E. BROWNE and  J. K. TULI,2026-12-31
+pa-234m,91,143,Pa,isômero,76.5,1.159,,11,m,69.54,B-,99.84,IT,0.16,,,,1-Dec-2023,S. Ota,2026-12-31

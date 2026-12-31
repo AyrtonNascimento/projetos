@@ -1,0 +1,94 @@
+/* RadioLab 3D · testes do motor e da base (casos científicos obrigatórios da seção 47 do prompt).
+   Uso: node scripts/testes.mjs  (sai com código 1 se algum teste falhar) */
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { balanco, emitir, fecha, conferir, documentada, caminhos, contar, analisar, meiaVida, GAMA_INDETERMINADA, PROCESSOS } from "../js/motor.js";
+import { simbolo, zDe } from "../js/elementos.js";
+import { REQUISITOS, STATUS, indicadores } from "../js/auditoria-dados.js";
+
+const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const D = JSON.parse(fs.readFileSync(path.join(RAIZ, "dados/nuclideos.json"), "utf8")), B = D.nuclideos, por = new Map(B.map(n => [n.id, n]));
+let ok = 0, falhas = 0;
+const t = (nome, cond, extra = "") => { if (cond) { ok++; } else { falhas++; console.log(`❌ ${nome} ${extra}`); } };
+const N = id => por.get(id);
+
+/* 1. os cinco caminhos obrigatórios */
+for (const [de, para, a, b] of [["u-238", "pb-206", 8, 6], ["u-235", "pb-207", 7, 4], ["th-232", "pb-208", 6, 4], ["np-237", "bi-209", 7, 4], ["np-237", "tl-205", 8, 4]]) {
+  const r = balanco(N(de), N(para));
+  t(`${de} → ${para}: ${a} α e ${b} β⁻`, r.ok && r.alfa === a && r.betaMenos === b, JSON.stringify(r));
+  t(`${de} → ${para}: γ indeterminada`, r.gama === GAMA_INDETERMINADA && r.gamaDeterminavel === false);
+  const d = documentada(B, de, para);
+  t(`${de} → ${para}: transição documentada na base`, d.existe);
+  t(`${de} → ${para}: todo caminho documentado tem as mesmas ${a} α e ${b} β⁻`, d.caminhos.every(c => { const k = contar(c.passos.filter(p => p !== "ti")); return k.alfa === a && k.betaMenos === b; }));
+}
+/* 2. gama e transição isomérica não mudam A nem Z */
+const g = emitir({ A: 238, Z: 92 }, "gama"); t("γ não muda A nem Z", g.A === 238 && g.Z === 92 && g.muda === false);
+const ti = emitir({ A: 234, Z: 91 }, "ti"); t("TI não muda A nem Z", ti.A === 234 && ti.Z === 91 && ti.muda === false);
+t("α: A − 4 e Z − 2", (r => r.A === 234 && r.Z === 90 && r.simbolo === "Th")(emitir({ A: 238, Z: 92 }, "alfa")));
+t("β⁻: Z + 1", (r => r.A === 234 && r.Z === 91 && r.simbolo === "Pa")(emitir({ A: 234, Z: 90 }, "betaMenos")));
+t("β⁺ e CE: Z − 1", emitir({ A: 18, Z: 9 }, "betaMais").Z === 8 && emitir({ A: 40, Z: 19 }, "captura").Z === 18);
+t("γ nunca aparece no balanço com número", Object.values(balanco(N("u-238"), N("pb-206"))).every(v => typeof v !== "number" || v === 8 || v === 6));
+/* 3. chumbo e polônio */
+t("Chumbo: Z = 82", zDe("Pb") === 82 && simbolo(82) === "Pb" && B.filter(n => n.simbolo === "Pb").every(n => n.Z === 82));
+t("Polônio: Z = 84", zDe("Po") === 84 && simbolo(84) === "Po" && B.filter(n => n.simbolo === "Po").every(n => n.Z === 84));
+t("Correção C1: o Pb-212 da base tem Z = 82", N("pb-212").Z === 82);
+/* 4. quantidades negativas e fracionárias são recusadas */
+t("U-238 → Pb-208 recusado (α fracionário)", (r => !r.ok && r.motivo === "fracionario")(balanco(N("u-238"), N("pb-208"))));
+t("Pb-206 → U-238 recusado (A aumenta)", (r => !r.ok && r.motivo === "massa")(balanco(N("pb-206"), N("u-238"))));
+t("β⁻ negativo recusado (Ra-226 → Pb-222 daria β⁻ = −4)", (r => !r.ok && r.motivo === "negativo" && r.betaMenos === -4)(balanco({ A: 226, Z: 88 }, { A: 222, Z: 82 })));
+t("Rn-222 → Rn-218 fecha com 1 α e 2 β⁻", (r => r.ok && r.alfa === 1 && r.betaMenos === 2)(balanco({ A: 222, Z: 86 }, { A: 218, Z: 86 })));
+t("resposta com fração é recusada", conferir(N("u-238"), N("pb-206"), { alfa: "7.5", betaMenos: 6 }).etapa === "invalido");
+t("resposta negativa é recusada", conferir(N("u-238"), N("pb-206"), { alfa: 8, betaMenos: -6 }).etapa === "invalido");
+t("generalizado recusa quantidade negativa", fecha(N("u-238"), N("pb-206"), { alfa: 8, betaMenos: -1 }).ok === false);
+t("generalizado: 8 α e 6 β⁻ fecham U-238 → Pb-206", fecha(N("u-238"), N("pb-206"), { alfa: 8, betaMenos: 6 }).ok);
+t("generalizado: com γ a mais continua fechando", fecha(N("u-238"), N("pb-206"), { alfa: 8, betaMenos: 6, gama: 5 }).ok);
+/* 5. a conferência aponta a etapa do erro */
+t("erro no α é apontado", conferir(N("u-238"), N("pb-206"), { alfa: 7, betaMenos: 6 }).etapa === "alfa");
+t("erro no β⁻ é apontado", conferir(N("u-238"), N("pb-206"), { alfa: 8, betaMenos: 5 }).etapa === "beta");
+t("número de γ é apontado como erro", conferir(N("u-238"), N("pb-206"), { alfa: 8, betaMenos: 6, gama: "3" }).etapa === "gama");
+t("γ indeterminado é aceito", conferir(N("u-238"), N("pb-206"), { alfa: 8, betaMenos: 6, gama: "indeterminado" }).certo);
+/* 6. balanço matemático ≠ transição documentada */
+const so = analisar(B, "np-237", "pb-209"), pb205 = balanco(N("np-237"), { A: 205, Z: 82 });
+t("Np-237 → Pb-209: a conta fecha e o caminho existe", so.balanco.ok && so.documentada.existe && !so.so_conta);
+t("Np-237 → Pb-205: a conta fecha (8 α e 5 β⁻), mas não há transição na base", pb205.ok && pb205.alfa === 8 && pb205.betaMenos === 5 && !B.some(n => n.A === 205 && n.Z === 82));
+const u238pb214 = analisar(B, "u-238", "pb-214"), th232pb206 = balanco(N("th-232"), N("pb-206"));
+t("U-238 → Pb-214: conta e transição de acordo", u238pb214.balanco.ok && u238pb214.documentada.existe);
+t("Th-232 → Pb-206: recusado pela conta (famílias diferentes)", !th232pb206.ok && N("th-232").familia === "4n" && N("pb-206").familia === "4n + 2");
+t("U-235 → Pb-206 sem transição: séries diferentes", !documentada(B, "u-235", "pb-206").existe);
+t("cada série fica numa família de massa (A mod 4)", D.series.every(s => s.membros.every(id => N(id).A % 4 === N(s.inicio).A % 4)));
+/* 7. ramificações */
+const bi212 = documentada(B, "bi-212", "pb-208");
+t("Bi-212 → Pb-208: dois caminhos (via Po-212 e via Tl-208)", bi212.caminhos.length === 2 && bi212.caminhos.some(c => c.ids.includes("po-212")) && bi212.caminhos.some(c => c.ids.includes("tl-208")));
+t("Bi-212: as duas ramificações somam 100 %", Math.abs(bi212.prob - 1) < 1e-9, String(bi212.prob));
+t("Bi-212: 64,06 % por β⁻ e 35,94 % por α (IAEA)", (m => m.betaMenos === 64.06 && m.alfa === 35.94)(Object.fromEntries(N("bi-212").modos.map(m => [m.tipo, m.pct]))));
+t("ramificações dos dois lados dão as mesmas contas", bi212.caminhos.every(c => (k => k.alfa === 1 && k.betaMenos === 1)(contar(c.passos))));
+t("Bi-214 também se ramifica (Po-214 e Tl-210)", N("bi-214").modos.length === 2 && N("bi-214").modos.every(m => m.produto));
+t("Ac-227 se ramifica (Th-227 e Fr-223)", (p => p.includes("th-227") && p.includes("fr-223"))(N("ac-227").modos.map(m => m.produto)));
+t("Th-234 leva ao isômero Pa-234m, e a TI dele ao Pa-234", N("th-234").modos[0].produto === "pa-234m" && N("pa-234m").modos.some(m => m.tipo === "ti" && m.produto === "pa-234"));
+/* a fonte arredonda o modo principal para 100 % quando a outra ramificação é mínima (Bi-210: β⁻ 100 % e α 0,000132 %) */
+t("modos de cada nuclídeo somam 100 %, com a tolerância do arredondamento da fonte", B.every(n => n.estavel || Math.abs(n.modos.reduce((s, m) => s + m.pct, 0) + n.outros.reduce((s, m) => s + m.pct, 0) - 100) < 0.2), B.filter(n => !n.estavel && Math.abs(n.modos.reduce((s, m) => s + m.pct, 0) + n.outros.reduce((s, m) => s + m.pct, 0) - 100) >= 0.2).map(n => n.id).join(" "));
+t("toda probabilidade de caminho fica entre 0 e 1", ["u-238", "u-235", "th-232", "np-237"].every(i => caminhos(B, i, D.series.find(s => s.inicio === i).fim).every(c => c.prob > 0 && c.prob <= 1)));
+/* 8. a base: pelo menos 60 nuclídeos, quatro séries, campos e fonte em todos */
+t("pelo menos 60 nuclídeos", B.length >= 60, String(B.length));
+t("quatro séries", D.series.length === 4 && D.series.every(s => N(s.inicio) && N(s.fim)));
+t("os fins das séries naturais são estáveis", ["pb-206", "pb-207", "pb-208"].every(i => N(i).estavel));
+t("Bi-209 tem meia-vida longuíssima, não é estável", !N("bi-209").estavel && N("bi-209").meiaVida.unidade === "a");
+t("todo registro tem A = Z + N", B.every(n => n.A === n.Z + n.N));
+t("todo registro tem fonte, data e status de revisão", B.every(n => n.fonte && n.fonte.consultadoEm === "2026-12-31" && n.fonte.corteEnsdf && n.revisao && n.revisao.status === "a revisar"));
+t("todo instável tem meia-vida em segundos", B.every(n => n.estavel || (n.meiaVida && n.meiaVida.segundos > 0)));
+t("ids únicos", por.size === B.length);
+t("meia-vida legível do U-238", meiaVida(N("u-238").meiaVida) === "4,468 × 10⁹ anos", meiaVida(N("u-238").meiaVida));
+t("meia-vida legível do Po-214", meiaVida(N("po-214").meiaVida) === "163,46 microssegundos", meiaVida(N("po-214").meiaVida));
+t("processos conhecidos", Object.keys(PROCESSOS).length === 6);
+/* 9. a auditoria: requisitos dos 50 tópicos e percentuais só do que foi verificado */
+t("auditoria cobre as 50 seções", new Set(REQUISITOS.map(r => r.secao)).size === 50, String(new Set(REQUISITOS.map(r => r.secao)).size));
+t("códigos únicos na auditoria", new Set(REQUISITOS.map(r => r.cod)).size === REQUISITOS.length);
+t("todo status é da lista da seção 48", REQUISITOS.every(r => STATUS.includes(r.status)));
+t("requisito aprovado precisa de evidência e teste", REQUISITOS.filter(r => r.status === "Testado e aprovado").every(r => r.evidencia && r.teste));
+const ind = indicadores(REQUISITOS);
+t("indicadores calculados só sobre requisitos cadastrados", ind.every(i => i.total === REQUISITOS.filter(r => r.ind.includes(i.id)).length && i.pct >= 0 && i.pct <= 100));
+t("pedagogia e validação não aparecem aprovadas na V1.0", ind.find(i => i.id === "pedagogica").aprovados === 0 && ind.find(i => i.id === "validacao").aprovados === 0);
+
+console.log(`${ok} testes passaram, ${falhas} falharam.`);
+process.exit(falhas ? 1 : 0);
