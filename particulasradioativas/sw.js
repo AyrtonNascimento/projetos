@@ -5,13 +5,15 @@
    Módulo novo em js/ entra em MODULOS (confira com: node ../ferramentas/conferir-offline.mjs particulasradioativas). */
 const V = new URL(self.location.href).searchParams.get("v") || "0";
 const CACHE = "radiolab-" + V, EXTERNO = "radiolab-externo";
-const MODULOS = ["app","auditoria","auditoria-dados","diagrama","elementos","inicio","mascote","motor","nuclideo","nuclideos","offline","series","sobre","verso"];
+const MODULOS = ["app","auditoria","auditoria-dados","diagrama","elementos","inicio","mascote","motor","nuclideo","nuclideos","offline","series","sobre","verso","palco3d","cenas3d","universo"];
 const ARQUIVOS = [
-  "./", "index.html", "manifest.webmanifest?v=ic2", "css/radiolab.css?v=1", ...MODULOS.map(m => `js/${m}.js`), "js/app.js?v=1", "geptec-kit.js?v=1",
+  "./", "index.html", "manifest.webmanifest?v=ic2", "css/radiolab.css?v=2", ...MODULOS.map(m => `js/${m}.js`), "js/app.js?v=2", "geptec-kit.js?v=1",
   "dados/nuclideos.json",
   "geptec-circulo.png", "geptec-horizontal.png", "ifal-horizontal.png", "ifal-vertical.png", "icone-192.png?v=ic2", "icone-512.png?v=ic2",
   // do GeoMol: utilitários
   "../geometriamolecular/js/util.js",
+  // 3D: Three.js do GeoMol e a foto/gravação comum do portal
+  "../geometriamolecular/vendor/three/three.module.min.js", "../geometriamolecular/vendor/three/addons/controls/OrbitControls.js", "../captura.js?v=6", "../mp4inteiro.js?v=1",
   // do portal GEPTEC (login, acessibilidade, compartilhar, contador)
   "../auth.js?v=30", "../acessibilidade.js?v=2", "../compartilhar.js?v=1", "../contador.js?v=2"
 ];

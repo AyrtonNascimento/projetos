@@ -69,7 +69,7 @@ for (const n of base) n.grupo = n.series.length ? "serie" : "complementar";
 for (const n of base) n.familia = ["4n", "4n + 1", "4n + 2", "4n + 3"][n.A % 4];
 
 base.sort((a, b) => (a.grupo === b.grupo ? 0 : a.grupo === "serie" ? -1 : 1) || b.Z - a.Z || b.A - a.A || a.id.localeCompare(b.id));
-const saida = { versao: 1, geradoEm: "2026-12-31", fonte: { nome: "IAEA Nuclear Data Section, LiveChart of Nuclides (API relnsd v1), com dados avaliados do ENSDF", url: "https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html", arquivo: FONTE, consultadoEm: "2026-12-31", reuso: "Dados de livre acesso do IAEA, citados com a fonte. As condições de reúso estão no site do IAEA e aguardam a conferência da coordenação." }, series: SERIES, nuclideos: base };
+const saida = { versao: 1, geradoEm: "2026-12-31", fonte: { nome: "IAEA Nuclear Data Section, LiveChart of Nuclides (API relnsd v1), com dados avaliados do ENSDF", url: "https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html", arquivo: FONTE, consultadoEm: "2026-12-31", reuso: "Os termos de uso do IAEA (iaea.org/about/terms-of-use, conferidos em 31/12/2026) permitem copiar e adaptar os dados para estudo, pesquisa e ensino, com o IAEA citado como fonte e sem sugerir que o IAEA endossa este produto. O RadioLab cita a fonte em cada ficha e não é endossado pelo IAEA." }, series: SERIES, nuclideos: base };
 fs.writeFileSync(path.join(RAIZ, "dados/nuclideos.json"), JSON.stringify(saida, null, 1) + "\n");
 console.log(`${base.length} nuclídeos (${base.filter(n => n.grupo === "serie").length} nas séries, ${base.filter(n => n.grupo !== "serie").length} complementares).`);
 for (const s of SERIES) console.log(`${s.nome}: ${s.membros.length} nuclídeos`);

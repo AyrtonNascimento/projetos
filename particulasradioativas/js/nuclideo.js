@@ -77,5 +77,9 @@ export function montar(el, ctx, [id]){
       catch (er) { msg.textContent = er.message; }
     });
   }
-  return { desmontar(){ vivo = false; } };
+  let palco = null;
+  el.querySelector(".f-grade").insertAdjacentHTML("beforebegin", `<section class="c3d-slot" id="n3d" aria-label="O núcleo em 3D"></section>`);
+  Promise.all([import("./palco3d.js"), import("./cenas3d.js")]).then(([Pc, C]) => { if (!vivo) return; palco = Pc.montarCena($("#n3d", el), { titulo: `O núcleo de ${n.nome} em 3D`, itens: [{ rot: n.nome, f: C.cNucleo, a: { D, id: n.id } }] }); })
+    .catch(e => { $("#n3d", el).innerHTML = `<p class="vazio">O 3D não carregou neste aparelho (${esc(e.message)}).</p>`; });
+  return { desmontar(){ vivo = false; if (palco) palco.destruir(); } };
 }

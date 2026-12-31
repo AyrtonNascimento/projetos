@@ -156,4 +156,51 @@ table.aud th{position:sticky;top:0;background:#f4f7fa;font-weight:700}
 @media(max-width:640px){main{padding:18px 12px 60px}.painel{padding:14px}.heroi{padding:20px;border-radius:14px}.nucs{grid-template-columns:minmax(0,1fr)}.nuc-c{width:92px;height:92px}.nuc{flex-direction:row-reverse}.nuc .balao::after{right:auto;left:-9px;transform:translateY(-50%) rotate(-135deg)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 html.a11y-movimento *{animation:none!important;transition:none!important}
+
+/* ---------- cenas 3D, RA e RV (V1.1; mesmo palco do Ludo) ---------- */
+.c3d-cab .cap-c3d{margin-left:auto}.c3d-cab .cap-c3d button{background:var(--tinta);border-color:var(--tinta)}.c3d-im-barra .cap-c3d-im{margin-left:auto}
+.cap-barra button:focus-visible{outline:3px solid #ffd54a;outline-offset:2px}.cap-barra button.on{background:#c81e3c}
+
+/* ---------- cenas 3D (Etapa 3) ---------- */
+.c3d-slot{margin:1.2rem 0}
+.c3d{margin:0;border:2px solid var(--linha);border-radius:16px;background:var(--papel);padding:.8rem;display:grid;gap:.55rem}
+.c3d-cab{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;font-family:var(--f);font-size:1.05rem}
+.c3d-selo{font-size:.75rem;font-weight:800;background:var(--noite);color:#fff;border-radius:99px;padding:.15rem .6rem}
+.c3d-itens{display:flex;flex-wrap:wrap;gap:.4rem}
+.c3d-it{font:700 .9rem var(--f);border:2px solid var(--linha);background:var(--papel);color:var(--tinta);border-radius:99px;padding:.35rem .8rem;cursor:pointer;min-height:40px}
+.c3d-it[aria-pressed=true]{background:var(--noite);color:#fff;border-color:var(--noite)}
+.c3d-esc select{font:inherit;min-height:40px;margin-left:.4rem}
+.c3d-tela{position:relative;height:min(62vh,440px);min-height:280px;border-radius:12px;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#24305e,#0b1024 75%)}
+.c3d-cv{width:100%;height:100%;display:block;touch-action:none;outline:none}
+.c3d-cv:focus-visible{box-shadow:inset 0 0 0 3px #ffd166}
+.c3d-msg{color:#dfe6ff;padding:1rem;margin:0}
+.c3d-leg{margin:0;font-weight:700;line-height:1.5;min-height:3em}
+.c3d-bts,.c3d-extra{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.c3d-b{min-height:42px;padding:.4rem .8rem;font-size:.92rem}
+.c3d-ac[aria-pressed=true]{outline:3px solid #ffd166;outline-offset:1px}
+.c3d-2d{border-top:1px dashed var(--linha);padding-top:.6rem}
+.c3d-2d svg{max-width:100%;height:auto}
+.c3d-lewis svg{max-width:280px;height:auto;display:block;margin:auto}
+.lab-3d{margin-top:1.4rem}
+body.c3d-aberto{overflow:hidden}
+.c3d-imersivo{position:fixed;inset:0;z-index:2147483000;background:#070b1d;color:#fff;display:block}
+.c3d-imersivo .c3d-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.c3d-im-palco{position:absolute;inset:0}
+.c3d-imersivo.ra .c3d-im-palco{background:transparent}
+.c3d-imersivo.ra.sem-camera{background:radial-gradient(ellipse at 50% 35%,#3a4a7a,#141a33 75%)}
+.c3d-im-barra{position:absolute;top:0;left:0;right:0;display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;padding:.55rem .7rem calc(.55rem) .7rem;padding-top:max(.55rem,env(safe-area-inset-top));background:rgba(7,11,29,.78)}
+.c3d-im-barra b{font-family:var(--f);margin-right:auto}
+.c3d-im-opc{display:flex;flex-wrap:wrap;gap:.4rem}
+.c3d-im-barra .bt{min-height:44px}
+.c3d-sair{background:#c4161c;color:#fff;border-color:#c4161c}
+.c3d-im-leg,.c3d-im-aviso{position:absolute;left:.7rem;right:.7rem;margin:0;background:rgba(7,11,29,.78);border-radius:10px;padding:.5rem .7rem;font-weight:700;line-height:1.4}
+.c3d-im-leg{bottom:calc(.7rem + env(safe-area-inset-bottom))}
+.c3d-im-aviso{bottom:calc(5.6rem + env(safe-area-inset-bottom));font-weight:400;font-size:.9rem}
+.c3d-im-aviso:empty{display:none}
+.c3d-imersivo.estereo .c3d-im-leg,.c3d-imersivo.estereo .c3d-im-aviso{display:none}
+@media (max-width:560px){.c3d{padding:.55rem}.c3d-tela{height:58vh}.c3d-b{font-size:.85rem;padding:.35rem .6rem}}
+.c3d-vel{display:inline-flex;align-items:center;gap:6px;font-size:.9rem;font-weight:600}.c3d-vel select{min-height:40px;font:inherit;border:1.5px solid var(--borda);border-radius:8px;padding:2px 6px}
+.c3d:fullscreen{background:#fff;padding:14px;overflow:auto}.c3d:fullscreen .c3d-tela{height:calc(100vh - 220px)}
+#carta3dBox{margin:14px 0}#carta3dBox summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:6px}
+
 @media print{.topo,.topo-inst,.rodape,.nuc,.nao-imprimir,.ga-user{display:none!important}main{padding:0}body{background:#fff}.tab-wrap{overflow:visible;border:0}table.aud{min-width:0;font-size:9pt}}

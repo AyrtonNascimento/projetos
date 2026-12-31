@@ -5,8 +5,8 @@ import { vestir } from "./mascote.js";
 import * as OFF from "./offline.js";
 
 export const ID = "radiolab", NOME = "RadioLab 3D";
-const ROTAS = { inicio: "inicio", nuclideos: "nuclideos", nuclideo: "nuclideo", series: "series", sobre: "sobre", auditoria: "auditoria" };
-const TITULOS = { inicio: "Início", nuclideos: "Radionuclídeos", nuclideo: "Nuclídeo", series: "Mapa das séries", sobre: "Sobre", auditoria: "Auditoria do Produto Educacional" };
+const ROTAS = { inicio: "inicio", nuclideos: "nuclideos", nuclideo: "nuclideo", series: "series", universo: "universo", sobre: "sobre", auditoria: "auditoria" };
+const TITULOS = { inicio: "Início", nuclideos: "Radionuclídeos", nuclideo: "Nuclídeo", series: "Mapa das séries", universo: "Universo Nuclear", sobre: "Sobre", auditoria: "Auditoria do Produto Educacional" };
 
 /* o menu da seção 5, em grupos. Item com "r" tem página; item com "v" mostra a versão em que entra. */
 export const MENU = [
@@ -14,7 +14,7 @@ export const MENU = [
   { t: "Aprender", itens: [{ t: "Jornada Nuclear", v: "V4.0" }, { t: "Biblioteca", v: "V4.0" }, { t: "Cientistas", v: "V4.0" }, { t: "Exercícios", v: "V8.0" }, { t: "ENEM e Vestibulares", v: "V8.0" }] },
   { t: "Jogar", itens: [{ t: "Séries Radioativas (jogo)", v: "V2.0" }, { t: "Construtor Nuclear", v: "V3.0" }] },
   { t: "Explorar", itens: [{ t: "Radionuclídeos", r: "nuclideos", rs: "nuclideos nuclideo" }, { t: "Mapa das séries", r: "series" }, { t: "Comparar", v: "V5.0" }, { t: "Laboratório Virtual", v: "V7.0" }, { t: "Investigar", v: "V7.0" }, { t: "Mundo Real", v: "V7.0" }] },
-  { t: "RA e RV", itens: [{ t: "Realidade Aumentada", v: "V6.0" }, { t: "Realidade Virtual", v: "V6.0" }, { t: "Cartões", v: "V6.0" }] },
+  { t: "RA e RV", itens: [{ t: "Universo Nuclear (3D, RA e RV)", r: "universo" }, { t: "Cartões com marcador", v: "V6.0" }] },
   { t: "Turmas", itens: [{ t: "Turmas", v: "V9.0" }, { t: "Aula ao Vivo", v: "V9.0" }, { t: "Professor", v: "V10.0" }] },
   { t: "Sobre", itens: [{ t: "Sobre o RadioLab", r: "sobre" }, { t: "Validação", href: "validacao.html" }, { t: "Contato", href: "contato.html" }, { t: "Auditoria do Produto", r: "auditoria", admin: true }] }
 ];

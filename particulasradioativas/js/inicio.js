@@ -6,6 +6,7 @@ import * as OFF from "./offline.js";
 
 export const VERSOES = [
   ["V1.0", "Fundação", "base científica, motor matemático, mapa das séries e auditoria", true],
+  ["V1.1", "3D, RA e RV antecipados", "o núcleo e as emissões em 3D, as séries e a carta dos nuclídeos, com RA e RV", true],
   ["V2.0", "Cartas e jogo principal", "as 80 cartas corrigidas, regras e modos básicos"],
   ["V3.0", "Construtor Nuclear", "equações, ramificações e espectroscopia"],
   ["V4.0", "Jornada e Biblioteca", "10 mundos, 60 unidades e cientistas"],
@@ -39,6 +40,7 @@ export function montar(el, ctx){
       <li>O motor do balanço nuclear: α = (A inicial − A final) ÷ 4 e β⁻ = Z final − Z inicial + 2α, com recusa de quantidades negativas ou fracionárias. Para γ, a resposta é sempre: <i>não é possível determinar com os dados fornecidos</i>.</li>
       <li>A diferença entre uma conta que fecha e uma transição que existe de verdade, mostrada na ficha de cada nuclídeo.</li>
       <li>O <a href="#/series">mapa das séries</a> no diagrama de nêutrons por prótons, com a lista em texto.</li>
+      <li>O <a href="#/universo">Universo Nuclear</a>: o núcleo de cada nuclídeo em 3D, com as emissões α, β⁻, β⁺, captura eletrônica e γ animadas, as séries e a carta dos nuclídeos em 3D, tudo com Realidade Aumentada e Realidade Virtual.</li>
     </ul>
   </div>
   <h2 style="margin-bottom:10px">As dez versões</h2>

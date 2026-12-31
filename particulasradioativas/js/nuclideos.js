@@ -16,6 +16,7 @@ export function montar(el, ctx){
     <label class="campo">Ordem<select id="ordem"><option value="z">Z, do maior para o menor</option><option value="mv">Meia-vida, da mais longa</option><option value="nome">Nome</option></select></label>
   </div>
   <div class="series-bt" role="group" aria-label="Série">${[["", "Todas"], ...D.series.map(s => [s.id, s.nome.replace("Série do ", "")]), ["complementar", "Exemplos do cotidiano"]].map(([v, t], i) => `<button type="button" data-s="${v}" aria-pressed="${i === 0}">${esc(t)}</button>`).join("")}</div>
+  <details class="painel" id="carta3dBox"><summary><b>Ver todos em 3D</b> (carta dos nuclídeos, com RA e RV)</summary><div class="c3d-slot" id="carta3d"></div><p id="abrir3d" role="status"></p></details>
   <p class="dica" id="quantos" role="status"></p>
   <ul class="nucs" id="lista"></ul>`;
   let serie = "";
@@ -33,4 +34,15 @@ export function montar(el, ctx){
   $$(".series-bt button", el).forEach(b => b.addEventListener("click", () => { serie = b.dataset.s; $$(".series-bt button", el).forEach(x => x.setAttribute("aria-pressed", String(x === b))); desenhar(); }));
   ["#busca", "#modo", "#ordem"].forEach(s => $(s, el).addEventListener("input", desenhar));
   desenhar();
+  /* a carta em 3D só monta quando o painel é aberto */
+  let palco = null, vivo = true;
+  $("#carta3dBox", el).addEventListener("toggle", e => {
+    if (!e.target.open || palco) return;
+    Promise.all([import("./palco3d.js"), import("./cenas3d.js")]).then(([Pc, C]) => {
+      if (!vivo) return;
+      const abrir = id => { const n = D.porId.get(id); $("#abrir3d", el).innerHTML = `<a class="btn peq" href="#/nuclideo/${n.id}">Abrir a ficha de ${esc(n.nome)}</a>`; };
+      palco = Pc.montarCena($("#carta3d", el), { titulo: "A carta dos nuclídeos em 3D", itens: [{ rot: "Todos", f: C.cCarta, a: { D, abrir } }] });
+    }).catch(err => { $("#carta3d", el).innerHTML = `<p class="vazio">O 3D não carregou neste aparelho (${esc(err.message)}).</p>`; });
+  });
+  return { desmontar(){ vivo = false; if (palco) palco.destruir(); } };
 }
