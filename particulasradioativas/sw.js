@@ -5,10 +5,11 @@
    Módulo novo em js/ entra em MODULOS (confira com: node ../ferramentas/conferir-offline.mjs particulasradioativas). */
 const V = new URL(self.location.href).searchParams.get("v") || "0";
 const CACHE = "radiolab-" + V, EXTERNO = "radiolab-externo";
-const MODULOS = ["app","auditoria","auditoria-dados","diagrama","elementos","inicio","mascote","motor","nuclideo","nuclideos","offline","series","sobre","verso","palco3d","cenas3d","universo","baralho","partida","cartaui","cartas","regras","jogar","construtor","construtor-motor"];
+const MODULOS = ["app","auditoria","auditoria-dados","diagrama","elementos","inicio","mascote","motor","nuclideo","nuclideos","offline","series","sobre","verso","palco3d","cenas3d","universo","baralho","partida","cartaui","cartas","regras","jogar","construtor","construtor-motor","blocos","unidade","jornada","biblioteca","cientistas","jornada/indice","jornada/m1","jornada/m2","jornada/m3","jornada/m4","jornada/m5","jornada/m6","jornada/m7","jornada/m8","jornada/m9","jornada/m10"];
 const ARQUIVOS = [
-  "./", "index.html", "manifest.webmanifest?v=ic2", "css/radiolab.css?v=4", ...MODULOS.map(m => `js/${m}.js`), "js/app.js?v=4", "geptec-kit.js?v=1",
+  "./", "index.html", "manifest.webmanifest?v=ic2", "css/radiolab.css?v=5", ...MODULOS.map(m => `js/${m}.js`), "js/app.js?v=5", "geptec-kit.js?v=1",
   "dados/nuclideos.json",
+  "img/cientistas/rutherford.jpg", "img/cientistas/chadwick.jpg",
   "geptec-circulo.png", "geptec-horizontal.png", "ifal-horizontal.png", "ifal-vertical.png", "icone-192.png?v=ic2", "icone-512.png?v=ic2",
   // do GeoMol: utilitários
   "../geometriamolecular/js/util.js",

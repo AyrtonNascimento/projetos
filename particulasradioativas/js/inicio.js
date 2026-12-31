@@ -9,7 +9,7 @@ export const VERSOES = [
   ["V1.1", "3D, RA e RV antecipados", "o núcleo e as emissões em 3D, as séries e a carta dos nuclídeos, com RA e RV", true],
   ["V2.0", "Cartas e jogo principal", "as 80 cartas corrigidas, regras e modos básicos", true],
   ["V3.0", "Construtor Nuclear", "equações, séries, ramificações, validação dupla e o modo Detetive nuclear", true],
-  ["V4.0", "Jornada e Biblioteca", "10 mundos, 60 unidades e cientistas"],
+  ["V4.0", "Jornada e Biblioteca", "10 mundos, 60 unidades, Biblioteca e Cientistas", true],
   ["V5.0", "3D", "modelos de núcleo e emissões em quatro estilos"],
   ["V6.0", "RA, RV e cartões", "cartas na câmera e o Universo Nuclear"],
   ["V7.0", "Laboratório e investigações", "meia-vida, experimentos e Mundo Real"],

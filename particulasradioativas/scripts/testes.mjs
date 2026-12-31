@@ -169,5 +169,71 @@ D.porId = por;
   const fi = M.importar(D, falso); tc(fi.caminhos[0].passos[0].para === "th-234" && fi.caminhos[0].passos[0].A === 234, "importar refaz os passos pela base (não confia no arquivo)");
 }
 
+/* 6. Jornada Nuclear (V4.0): 10 mundos, 60 unidades, oito passos, blocos, questões, marcadores, Biblioteca e Cientistas */
+{
+  globalThis.location ??= { href: "http://localhost/particulasradioativas/index.html" };
+  const J = await import("../js/jornada/indice.js"), Bl = await import("../js/blocos.js"), Bi = await import("../js/biblioteca.js"), Ci = await import("../js/cientistas.js");
+  const tj = (c, n, x = "") => t(`Jornada: ${n}`, c, x);
+  D.porId = por;
+  tj(J.MUNDOS.length === 10 && J.UNIDADES.length === 60, "10 mundos e 60 unidades");
+  tj(J.MUNDOS.every(m => J.daMundo(m.n).length === 6), "6 unidades em cada mundo");
+  tj(new Set(J.UNIDADES.map(u => u.id)).size === 60, "ids das unidades sem repetição");
+  const TIPOS = ["txt", "lista", "obj", "tab", "eq", "ex", "curio", "alerta", "prof", "cards", "mapa", "linha", "nuc", "serie", "3d", "link", ...Bl.ATIVIDADES];
+  const ROTAS = ["inicio", "nuclideos", "nuclideo", "series", "universo", "jogar", "cartas", "regras", "construtor", "jornada", "unidade", "biblioteca", "cientistas", "sobre"];
+  const appTxt = fs.readFileSync(path.join(RAIZ, "js/app.js"), "utf8");
+  tj(["jornada", "unidade", "biblioteca", "cientistas"].every(r => appTxt.includes(`${r}: "${r}"`)) && appTxt.includes('r: "jornada", rs: "jornada unidade"'), "rotas e menu da V4.0 no app");
+  const series = new Set(D.series.map(s => s.id)), nTermos = new Set();
+  for (const m of J.MUNDOS) {
+    const mod = (await import(`../js/jornada/m${m.n}.js`)).default;
+    for (const u of J.daMundo(m.n)) {
+      const U = mod[u.id], q = `${u.id}:`;
+      if (!U) { tj(false, `${q} conteúdo existe`); continue; }
+      tj(U.d && U.d.x && U.d.q && U.d.r && Array.isArray(U.d.op) && U.d.op.length >= 2, `${q} passo Despertar completo (situação, palpite, retomada)`);
+      tj(Array.isArray(U.o) && U.o.length >= 2, `${q} objetivos`);
+      for (const k of ["e", "v", "i", "x", "a"]) tj(Array.isArray(U[k]) && U[k].length >= 1, `${q} passo ${k} com blocos`);
+      tj(typeof U.c === "string" && U.c.length > 20, `${q} curiosidade`);
+      tj([...U.i, ...U.x].some(b => Bl.ATIVIDADES.includes(b.b)), `${q} pelo menos uma atividade conferida (Investigar ou Experimentar)`);
+      for (const nv of [0, 1, 2, 3]) tj((U.q || []).filter(x => Bl.vale(x, nv)).length >= 3, `${q} 3 questões ou mais no nível ${nv}`);
+      tj((U.q || []).every(x => Array.isArray(x.op) && x.op.length >= 2 && Number.isInteger(x.c) && x.c >= 0 && x.c < x.op.length && x.ex), `${q} questões com gabarito válido e explicação`);
+      tj((U.q || []).every(x => new Set(x.op).size === x.op.length), `${q} alternativas sem repetição`);
+      tj(Array.isArray(U.k) && U.k.length >= 2, `${q} ideias principais`);
+      tj(Array.isArray(U.g) && U.g.length >= 1 && U.g.every(x => x.length === 2 && x[0] && x[1]), `${q} glossário`);
+      U.g.forEach(([x]) => nTermos.add(x.toLowerCase()));
+      tj(Array.isArray(U.ref) && U.ref.length >= 1 && U.ref.every(r => J.REFS[r]), `${q} referências conhecidas`, JSON.stringify(U.ref));
+      const ids = Bl.marcadores(JSON.stringify(U)), faltam = ids.filter(id => !por.has(id));
+      tj(!faltam.length, `${q} todo marcador [[...]] aponta para um nuclídeo da base`, faltam.join(", "));
+      tj(!/\[\[[a-zA-Z]+:/.test(Bl.marcar(D, JSON.stringify(U))), `${q} nenhum marcador mal escrito`, (Bl.marcar(D, JSON.stringify(U)).match(/\[\[[a-zA-Z]+:[^\]]*\]\]/g) || []).join(" "));
+      for (const b of [...U.e, ...U.v, ...U.i, ...U.x, ...U.a]) {
+        const r = `${q} bloco ${b.b}`;
+        tj(TIPOS.includes(b.b), `${r}: tipo conhecido`);
+        if (b.b === "nuc") tj(por.has(b.id), `${r}: nuclídeo existe`);
+        if (b.b === "serie") tj(series.has(b.sid), `${r}: série existe`);
+        if (b.b === "3d") tj(["nucleo", "serie", "carta"].includes(b.cena) && (b.cena !== "nucleo" || b.id.split(",").every(k => por.has(k))) && (b.cena !== "serie" || series.has(b.sid)), `${r}: cena válida`);
+        if (b.b === "link") tj(/^#\/[a-z]+/.test(b.href) && ROTAS.includes(b.href.slice(2).split("/")[0]), `${r}: link para uma rota que existe`, b.href);
+        if (b.b === "anz") tj(b.ids.every(k => por.has(k)), `${r}: nuclídeos existem`);
+        if (b.b === "emitir") tj(por.has(b.id) && PROCESSOS[b.em] && !emitir(por.get(b.id), b.em).erro, `${r}: emissão possível`);
+        if (b.b === "balanco") tj(por.has(b.de) && por.has(b.para) && balanco(N(b.de), N(b.para)).ok, `${r}: o balanço fecha`, `${b.de} → ${b.para}`);
+        if (b.b === "classif") tj(b.cats.length >= 2 && b.l.length >= 2 && b.l.every(x => Number.isInteger(x[1]) && x[1] >= 0 && x[1] < b.cats.length), `${r}: categorias válidas`);
+        if (b.b === "ordenar") tj(b.l.length >= 3 && new Set(b.l).size === b.l.length, `${r}: itens para ordenar`);
+        if (b.b === "calc") tj(Number.isFinite(b.r) && b.p && b.ex, `${r}: resposta numérica e explicação`);
+        if (b.b === "tab") tj(b.l.every(l => l.length === b.cab.length), `${r}: linhas com o número de colunas do cabeçalho`);
+      }
+    }
+  }
+  /* respostas conferidas por conta, nas atividades de cálculo que dependem da base */
+  const mv = id => N(id).meiaVida.segundos;
+  tj(Math.abs(mv("i-131") / 86400 - 8.0252) < 0.01 && Math.abs(mv("co-60") / 86400 / 365.25 - 5.27) < 0.01 && Math.abs(mv("cs-137") / 86400 / 365.25 - 30.08) < 0.05, "meias-vidas usadas nas contas (I-131, Co-60, Cs-137) batem com a base");
+  tj(balanco(N("u-238"), N("rn-222")).alfa === 4 && balanco(N("u-238"), N("rn-222")).betaMenos === 2, "U-238 → Rn-222: 4 α e 2 β⁻ (texto do Mundo 6)");
+  const gl = await Bi.glossario();
+  tj(gl.length >= 100 && gl.length === nTermos.size, `glossário da Biblioteca reúne os ${nTermos.size} termos sem repetir`, String(gl.length));
+  tj(gl.every((x, i) => i === 0 || gl[i - 1].t.localeCompare(x.t, "pt-BR") <= 0), "glossário em ordem alfabética");
+  tj(Ci.CIENTISTAS.length >= 12 && Ci.CIENTISTAS.every(c => c.nome && c.vida && c.resumo && c.contrib.length && c.contexto && c.curio && c.marcos.length && c.ref.every(r => J.REFS[r])), "12 fichas de cientistas completas");
+  tj(Ci.CIENTISTAS.every(c => c.un.every(id => J.UNIDADES.some(u => u.id === id))), "fichas ligam a unidades que existem");
+  tj(Ci.CIENTISTAS.filter(c => c.foto).every(c => c.credito && fs.existsSync(path.join(RAIZ, c.foto))), "retratos existem e têm crédito");
+  tj(Ci.DESCOBERTAS.length >= 8 && Ci.DESCOBERTAS.every(([, id]) => Ci.CIENTISTAS.some(c => c.id === id)), "o jogo tem 8 rodadas ou mais, com respostas válidas");
+  const sw = fs.readFileSync(path.join(RAIZ, "sw.js"), "utf8");
+  tj(["blocos", "unidade", "jornada", "biblioteca", "cientistas", "jornada/indice", ...J.MUNDOS.map(m => `jornada/m${m.n}`)].every(m => sw.includes(`"${m}"`)), "módulos da V4.0 guardados para usar sem internet");
+}
+
 console.log(`${ok} testes passaram, ${falhas} falharam.`);
 process.exit(falhas ? 1 : 0);

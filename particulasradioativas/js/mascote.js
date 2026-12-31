@@ -20,6 +20,9 @@ export const FALAS = {
   nuclideos: "Escolha um nuclídeo. Na ficha, eu mostro de onde veio cada número e faço a conta até o fim da série.",
   nuclideo: "Repare: α tira 4 de A e 2 de Z; β⁻ não mexe em A e soma 1 em Z. E γ? Não muda nenhum dos dois.",
   series: "Cada seta é um decaimento. Seta para baixo e à esquerda: α. Seta para cima e à esquerda: β⁻.",
+  jornada: "Dez mundos, do átomo à sociedade. Escolha a sua trilha e comece pelo Mundo 1, ou vá direto ao que precisa.",
+  biblioteca: "Escolha um núcleo e uma emissão: eu aplico a lei e confiro na base se esse decaimento acontece mesmo.",
+  cientistas: "Cada descoberta veio de muita gente trabalhando junta. Leia as fichas e depois jogue: quem fez o quê?",
   sobre: "Aqui está de onde vem cada informação, quem criou o jogo e o que foi corrigido nas cartas.",
   auditoria: "Só conta como pronto o que foi testado. O resto fica com o status certo, sem enfeitar."
 };
