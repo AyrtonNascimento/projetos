@@ -4,9 +4,9 @@
    Módulo novo entra em MODULOS (confira com: node ../ferramentas/conferir-offline.mjs ludodasligacoesquimicas). */
 const V = new URL(self.location.href).searchParams.get("v") || "0";
 const CACHE = "ludolq-" + V, EXTERNO = "ludolq-externo";
-const MODULOS = ["app","aprender","captura-tab","carta","cartas","cartastela","desempenho","desenho","figuras","inicio","jogar","lab","labexp","labmol","manual","motor","offline","sobre","tabuleiro","util","xp","conteudo/elementos","conteudo/modulos","palco3d","cenas3d","cenas3d2","cenas-lugar"];
+const MODULOS = ["app","aprender","captura-tab","carta","cartas","cartastela","desempenho","desenho","figuras","inicio","jogar","lab","labexp","labmol","manual","motor","offline","sobre","tabuleiro","util","xp","conteudo/elementos","conteudo/modulos","palco3d","cenas3d","cenas3d2","cenas-lugar", "moleculas"];
 const ARQUIVOS = [
-  "./", "index.html", "manifest.webmanifest?v=1", "css/ludo.css?v=4", ...MODULOS.map(m => `js/${m}.js`), "js/app.js?v=4", "geptec-kit.js?v=1",
+  "./", "index.html", "manifest.webmanifest?v=1", "css/ludo.css?v=5", ...MODULOS.map(m => `js/${m}.js`), "js/app.js?v=5", "geptec-kit.js?v=1",
   "geptec-circulo.png", "geptec-horizontal.png", "ifal-horizontal.png", "ifal-vertical.png", "icone-192.png?v=1", "icone-512.png?v=1",
   "../geometriamolecular/js/util.js", "../geometriamolecular/js/quimica.js", "../geometriamolecular/js/vsepr.js",
   "../geometriamolecular/js/visor3d.js", "../geometriamolecular/vendor/three/three.module.min.js", "../geometriamolecular/vendor/three/addons/controls/OrbitControls.js", "../geometriamolecular/dados/moleculas.json", "../geometriamolecular/vendor/three/addons/exporters/GLTFExporter.js", "../geometriamolecular/vendor/three/addons/exporters/USDZExporter.js", "../geometriamolecular/vendor/three/addons/libs/fflate.module.js",

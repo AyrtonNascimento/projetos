@@ -223,7 +223,7 @@ export function cMetal(P, { el = "Cu", q = 1 } = {}){
 let DADOS = null;
 export const moleculas = () => DADOS || (DADOS = fetch("../geometriamolecular/dados/moleculas.json").then(r => { if (!r.ok) throw new Error("sem os dados das moléculas"); return r.json(); }).then(d => { const a = Array.isArray(d) ? d : (d.moleculas || Object.values(d)); return Object.fromEntries(a.map(m => [m.id, m])); }));
 const d3 = (x, y, z) => { const l = Math.hypot(x, y, z); return [x / l, y / l, z / l]; };
-const EXTRA = {
+export const EXTRA = {
   o2: { id: "o2", formula: "O₂", nome: "oxigênio", atomos: [{ el: "O", pos: [-0.605, 0, 0], central: false, pares: 2 }, { el: "O", pos: [0.605, 0, 0], central: false, pares: 2 }], ligacoes: [{ a: 0, b: 1, ordem: 2 }],
     pares_isolados: [{ atomo: 0, dir: d3(-0.5, 0.866, 0), eletrons: 2 }, { atomo: 0, dir: d3(-0.5, -0.866, 0), eletrons: 2 }, { atomo: 1, dir: d3(0.5, 0.866, 0), eletrons: 2 }, { atomo: 1, dir: d3(0.5, -0.866, 0), eletrons: 2 }],
     angulos: [], centros: [], geo_molecular: { nome: "Linear" }, polaridade: { polar: false, dipolo_D: 0 } },
@@ -231,7 +231,7 @@ const EXTRA = {
     ligacoes: [1, 2, 3, 4].map(b => ({ a: 0, b, ordem: 1 })), pares_isolados: [], angulos: [], centros: [{ atomo: 0, n: 4, E: 0, axe: "AX₄", geo_molecular: { nome: "Tetraédrica" } }],
     geo_molecular: { nome: "Tetraédrica" }, geo_eletronica: { nome: "Tetraédrica" }, polaridade: { polar: null } }
 };
-const NOTA = {
+export const NOTA = {
   pcl5: "O fósforo fica com 10 elétrons ao redor (5 pares ligantes): camada expandida, espécie hipervalente.",
   sf6: "O enxofre fica com 12 elétrons ao redor (6 pares ligantes): hipervalente.",
   xef4: "O xenônio fica com 12 elétrons ao redor: 4 pares ligantes e 2 pares isolados, um em cima e outro embaixo. Até um gás nobre forma ligações.",

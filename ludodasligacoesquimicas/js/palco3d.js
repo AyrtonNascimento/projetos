@@ -5,6 +5,7 @@
    · RV: tela cheia no espaço; óculos de papelão (tela dividida), mover com o celular (giroscópio) e óculos VR (WebXR).
    Sem WebGL, mostra o desenho 2D. Com "menos movimento", começa parada no estado final. */
 import * as THREE from "three";
+import { barraCaptura } from "../../captura.js?v=6";
 import { OrbitControls } from "../../geometriamolecular/vendor/three/addons/controls/OrbitControls.js";
 import { esc, semAnimar } from "./util.js";
 
@@ -69,7 +70,7 @@ export function montarCena(raiz, spec){
     <div class="c3d-bts"><span class="c3d-extra"></span><button type="button" class="bt sec c3d-b" data-c="play"></button><button type="button" class="bt sec c3d-b" data-c="ra" title="Realidade Aumentada">📷 RA</button><button type="button" class="bt sec c3d-b" data-c="rv" title="Realidade Virtual">🥽 RV</button><button type="button" class="bt sec c3d-b" data-c="d2" aria-expanded="false">🖼 Desenho 2D</button></div>
     <div class="c3d-2d" hidden></div><p class="c3d-alt sr-only"></p></figure>`;
   const $ = q => raiz.querySelector(q), tela = $(".c3d-tela"), leg = $(".c3d-leg"), extra = $(".c3d-extra"), bPlay = $("[data-c=play]"), caixa2d = $(".c3d-2d");
-  let ren, cena, cam, ctl, conteudo, item, idx = spec.inicial || 0, t = 0, tocando = !semAnimar(), visivel = false, ro, io, raio = 3, im = null, estereo = null, giro = null, xrS = null, hit = null, retic, estrelas, ok = true, vivo = true;
+  let ren, cena, cam, ctl, conteudo, item, idx = spec.inicial || 0, t = 0, tocando = !semAnimar(), visivel = false, ro, io, raio = 3, im = null, estereo = null, giro = null, xrS = null, hit = null, retic, estrelas, ok = true, vivo = true, aoToque = null, cap = null;
   const relogio = new THREE.Clock();
   const pintarPlay = () => { bPlay.textContent = tocando ? "⏸ Pausar" : "▶ Animar"; bPlay.setAttribute("aria-pressed", String(!tocando)); };
   pintarPlay();
@@ -84,13 +85,19 @@ export function montarCena(raiz, spec){
       b.onclick = () => { if (alterna) b.setAttribute("aria-pressed", String(b.getAttribute("aria-pressed") !== "true")); if (!tocando && !semAnimar()) P.tocar(true); fn(b); };
       extra.appendChild(b); return b;
     },
+    /* toque (ou clique sem arrastar) num objeto da cena: fn(objeto ou null) */
+    aoTocar(fn){ aoToque = fn; },
     /* ação com início marcado: no modo calmo, já começa no fim */
     marca: () => semAnimar() ? t - 999 : t
   };
+  const MARCA_CAP = "Ludo das Ligações Químicas · GEPTEC/IFAL";
+  const fonteCap = () => ren ? { canvas: ren.domElement, renderer: ren, camera: cam, imersiva: !!im, video: im && im.stream ? im.ov.querySelector("video") : null, fundo: im && !im.stream && im.ov.classList.contains("ra") ? "#e9edf5" : ["#26346b", "#0b1430"] } : null;
+  const nomeCap = () => "ludo-" + (spec.titulo + "-" + ((itens[idx] || {}).rot || "")).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60) + (im ? (im.ov.classList.contains("ra") ? "-ra" : "-rv") : "-3d");
+  const legendaCap = () => ({ titulo: spec.titulo, sub: (itens[idx] || {}).rot || "" });
   function limpar(){
     if (item && item.desmontar) item.desmontar();
     conteudo.traverse(o => { if (o.isSprite && o.material.map) { o.material.map.dispose(); o.material.dispose(); } });
-    conteudo.clear(); extra.innerHTML = ""; item = null;
+    conteudo.clear(); extra.innerHTML = ""; item = null; aoToque = null;
   }
   async function escolher(i){
     idx = i; raiz.querySelectorAll(".c3d-it").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.i === i)));
@@ -139,7 +146,7 @@ export function montarCena(raiz, spec){
   const ligarLaco = () => { if (!ren) return; ren.setAnimationLoop(visivel || im || xrS ? quadro : null); };
   function iniciar(){
     try {
-      ren = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      ren = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
       ren.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); ren.outputColorSpace = THREE.SRGBColorSpace; ren.xr.enabled = true;
     } catch (e) { ok = false; tela.innerHTML = `<p class="c3d-msg">Este aparelho não mostra 3D. Veja o desenho 2D abaixo.</p>`; ["ra", "rv"].forEach(k => $(`[data-c=${k}]`).hidden = true); escolher(idx); return; }
     ren.domElement.className = "c3d-cv"; ren.domElement.tabIndex = 0; ren.domElement.setAttribute("role", "img"); ren.domElement.setAttribute("aria-label", spec.titulo + ". Arraste para girar; use dois dedos ou a roda do mouse para aproximar.");
@@ -152,6 +159,16 @@ export function montarCena(raiz, spec){
     ctl = new OrbitControls(cam, ren.domElement); ctl.enableDamping = !semAnimar(); ctl.enablePan = false; ctl.minDistance = 1.5; ctl.maxDistance = 80;
     retic = new THREE.Mesh(new THREE.RingGeometry(0.05, 0.07, 32).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0xffd166 })); retic.matrixAutoUpdate = false; retic.visible = false; cena.add(retic);
     ro = new ResizeObserver(tamanho); ro.observe(tela); tamanho();
+    /* foto e gravação da cena (a barra só aparece para o administrador) */
+    cap = barraCaptura($(".c3d-cab"), fonteCap, nomeCap, { classe: "cap-c3d", marca: MARCA_CAP, legenda: legendaCap });
+    let pd = null; const rc = new THREE.Raycaster(), nd = new THREE.Vector2();
+    ren.domElement.addEventListener("pointerdown", e => { pd = [e.clientX, e.clientY]; });
+    ren.domElement.addEventListener("pointerup", e => {
+      if (!pd || !aoToque || estereo || Math.hypot(e.clientX - pd[0], e.clientY - pd[1]) > 6) return;
+      const r = ren.domElement.getBoundingClientRect(); nd.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
+      rc.setFromCamera(nd, cam); const h = rc.intersectObject(conteudo, true).find(x => x.object.isMesh && !x.object.userData.decorativo && !x.object.userData.par);
+      aoToque(h ? h.object : null);
+    });
     ren.domElement.addEventListener("keydown", e => {
       const k = { ArrowLeft: [0.15, 0], ArrowRight: [-0.15, 0], ArrowUp: [0, 0.15], ArrowDown: [0, -0.15] }[e.key];
       if (k) { e.preventDefault(); const s = new THREE.Spherical().setFromVector3(cam.position); s.theta += k[0]; s.phi = Math.min(3, Math.max(0.15, s.phi - k[1])); cam.position.setFromSpherical(s); cam.lookAt(0, 0, 0); }
@@ -169,6 +186,7 @@ export function montarCena(raiz, spec){
       <p class="c3d-im-leg" aria-live="polite"></p><p class="c3d-im-aviso"></p>`;
     document.body.appendChild(ov);
     im = { ov, modo, palco: ov.querySelector(".c3d-im-palco"), leg: ov.querySelector(".c3d-im-leg"), aviso: ov.querySelector(".c3d-im-aviso"), opc: ov.querySelector(".c3d-im-opc"), stream: null };
+    im.cap = barraCaptura(ov.querySelector(".c3d-im-barra"), fonteCap, nomeCap, { classe: "cap-c3d-im", marca: MARCA_CAP, legenda: legendaCap });
     im.leg.textContent = leg.textContent; im.palco.appendChild(ren.domElement); document.body.classList.add("c3d-aberto");
     ov.querySelector(".c3d-sair").onclick = fechar; im.tecla = e => { if (e.key === "Escape") fechar(); }; document.addEventListener("keydown", im.tecla);
     const op = (rot, fn, alterna) => { const b = document.createElement("button"); b.type = "button"; b.className = "bt sec"; b.textContent = rot; if (alterna) b.setAttribute("aria-pressed", "false"); b.onclick = () => fn(b); im.opc.appendChild(b); return b; };
@@ -217,6 +235,7 @@ export function montarCena(raiz, spec){
   }
   function fechar(){
     if (!im) return;
+    if (im.cap) im.cap.parar();
     if (xrS) xrS.end().catch(() => {});
     if (im.stream) im.stream.getTracks().forEach(k => k.stop());
     if (giro) { removeEventListener("deviceorientation", giro.fn); giro = null; ctl.enabled = true; }
@@ -240,7 +259,7 @@ export function montarCena(raiz, spec){
     escolher: i => escolher(i),
     trocar(novos, i = 0){ itens.splice(0, itens.length, ...novos); return escolher(i); },
     destruir(){
-      vivo = false; fechar(); if (io) io.disconnect(); if (ro) ro.disconnect();
+      vivo = false; fechar(); if (cap) cap.parar(); if (io) io.disconnect(); if (ro) ro.disconnect();
       if (ren) { if (item && item.desmontar) item.desmontar(); ren.setAnimationLoop(null); ctl.dispose(); ren.dispose(); if (ren.forceContextLoss) ren.forceContextLoss(); }
     }
   };
