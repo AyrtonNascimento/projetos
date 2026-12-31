@@ -41,7 +41,7 @@ function configurar(el, ctx, cfg, salva, minha){
     <label class="ck"><input type="checkbox" name="duplas" ${cfg.duplas ? "checked" : ""}> Jogar em duplas (até 12 pessoas: cada dupla cuida de uma base e decide junto)</label></fieldset>
     <fieldset><legend>Regras</legend>
       <label class="ck"><input type="checkbox" name="torres" ${cfg.torres ? "checked" : ""}> Usar as Torres Químicas (duas peças da mesma cor na mesma casa bloqueiam a passagem)</label>
-      <label class="ck"><input type="checkbox" name="bonus" ${cfg.bonus !== false ? "checked" : ""}> Bônus da Zona Final: quem leva uma peça à Zona Final escolhe outra peça para avançar 10 casas</label>
+      <label class="ck"><input type="checkbox" name="bonus" ${cfg.bonus !== false ? "checked" : ""}> Bônus de 10 casas: quem captura uma peça ou leva uma peça à Zona Final escolhe uma peça para avançar 10 casas</label>
       <label class="campo">Casas de Questão<select name="modo"><option value="auto" ${cfg.modo === "auto" ? "selected" : ""}>Modo automático: o sistema mostra as alternativas e corrige</option><option value="classico" ${cfg.modo === "classico" ? "selected" : ""}>Modo clássico: o Rei da Base lê e diz se acertou</option></select></label>
       <label class="ck"><input type="checkbox" name="inclusivo" ${cfg.inclusivo ? "checked" : ""}> Modo inclusivo: no lugar de “fica uma rodada sem jogar”, uma atividade de recuperação</label>
       <label class="campo">Cartas<select name="conjunto"><option value="todas" ${cfg.conjunto === "todas" ? "selected" : ""}>Todas: as 36 do jogo de papel, as 12 de covalentes do GT de Jogos e as 30 do banco ampliado</option><option value="originais" ${cfg.conjunto === "originais" ? "selected" : ""}>Só as 36 do jogo de papel</option></select></label>
@@ -180,21 +180,24 @@ function partida(el, ctx, S, minha){
     else diz(m.bonus ? `⭐ ${quem} usou o bônus e avançou ${BONUS} casas.` : `${quem} andou ${E.dado} ${E.dado === 1 ? "casa" : "casas"}.`);
     if (ev.concluiu) { S.stats.concluidas[b] = (S.stats.concluidas[b] || 0) + 1; diz(`${quem} levou uma peça à Zona Final.`, "forte"); tocar("certa"); if (!J(b).bot) ctx.P.jogos.concluidas++; }
     pintar(); salvar();
-    if (ev.cq !== null && !E.fim && !m.bonus) await carta(b, m.tipo === "torre" ? m.ks[0] : m.k, ev.cq);
+    let capCarta = false;
+    if (ev.cq !== null && !E.fim && !m.bonus) capCarta = !!(await carta(b, m.tipo === "torre" ? m.ks[0] : m.k, ev.cq));
     if (!vivoAinda()) return;
     if (ev.venceu) { diz(`🏆 ${quem} levou as quatro peças à Zona de Isolamento Químico e venceu! A partida segue pelas outras colocações.`, "forte"); confete(); tocar("festa"); }
     else if (ev.lugar) diz(`${quem} concluiu o percurso em ${ev.lugar}º lugar.`, "forte");
     ocupado = false;
-    if (ev.concluiu && !E.fim && !E.colocacao.includes(b) && await bonus(b, seis)) return;
+    /* bônus de 10 casas: por levar uma peça à Zona Final ou por capturar (no lance ou no avanço da carta); um por jogada */
+    const porque = ev.concluiu ? "da Zona Final" : (m.captura.length || capCarta) ? "da captura" : "";
+    if (porque && !E.fim && !E.colocacao.includes(b) && await bonus(b, seis, porque)) return;
     seguir(seis);
   }
 
-  /* o Bônus da Zona Final: escolher uma peça para avançar 10 casas */
-  async function bonus(b, seis){
+  /* o bônus de 10 casas (Zona Final ou captura): escolher uma peça para avançar 10 casas */
+  async function bonus(b, seis, porque = "da Zona Final"){
     const LB = jogadasBonus(E), quem = cfg.jog[b].nome;
     if (!LB.length) { if (E.regras.bonus !== false) diz(`${quem} ganhou o bônus de ${BONUS} casas, mas nenhuma peça pode usá-lo agora.`); return false; }
     S.bonus = { seis }; salvar();
-    diz(`⭐ Bônus da Zona Final: ${quem} escolhe uma peça para avançar ${BONUS} casas.`, "forte"); tocar("certa");
+    diz(`⭐ Bônus ${porque}: ${quem} escolhe uma peça para avançar ${BONUS} casas.`, "forte"); tocar("certa");
     dadoTxt.textContent = `${quem}: bônus de ${BONUS} casas`; L = LB;
     if (J(b).bot) { travar(); await espera(650); if (vivoAinda()) executar(escolher(E, L, cfg.jog[b].tipo)); return true; }
     fase = "mover"; oferecer(); return true;
@@ -202,6 +205,7 @@ function partida(el, ctx, S, minha){
 
   /* a Casa de Questão: a carta sai do baralho do Rei da Base dono do braço, sem repetir até acabar */
   async function carta(b, k, abs){
+    let cap = false;
     const dono = DONO_BRACO(abs), leitorB = E.bases.includes(dono) && dono !== b ? dono : E.bases[(E.vez + 1) % E.bases.length];
     let pilha = S.pilhas[dono]; if (!pilha || !pilha.length) pilha = S.pilhas[dono] = embaralhar(baralho(dono, cfg.conjunto).map(c => c.id));
     const c = porId(pilha.pop()); salvar();
@@ -210,11 +214,12 @@ function partida(el, ctx, S, minha){
     S.stats.cartas++; if (r.ok) S.stats.certas++; if (r.recuperou) S.stats.recuperacoes++;
     if (!J(b).bot) ctx.carta(c, r);
     const cat = CATEGORIAS[c.cat], quem = cfg.jog[b].nome;
-    if (r.ok) { const x = efeitoCarta(E, b, k, cat.acerto); diz(x.ok ? `${quem} acertou e avançou ${cat.acerto === 1 ? "uma casa" : "duas casas"}${x.ev?.captura?.length ? ", com captura" : ""}.` : `${quem} acertou, mas não pôde avançar: ${x.motivo}.`, "ok"); if (x.ev?.captura?.length) S.stats.capturas[b] = (S.stats.capturas[b] || 0) + x.ev.captura.length; if (x.ev?.venceu) { diz(`🏆 ${quem} venceu!`, "forte"); confete(); } }
+    if (r.ok) { const x = efeitoCarta(E, b, k, cat.acerto); cap = !!x.ev?.captura?.length; diz(x.ok ? `${quem} acertou e avançou ${cat.acerto === 1 ? "uma casa" : "duas casas"}${x.ev?.captura?.length ? ", com captura" : ""}.` : `${quem} acertou, mas não pôde avançar: ${x.motivo}.`, "ok"); if (x.ev?.captura?.length) S.stats.capturas[b] = (S.stats.capturas[b] || 0) + x.ev.captura.length; if (x.ev?.venceu) { diz(`🏆 ${quem} venceu!`, "forte"); confete(); } }
     else if (cat.erro === -1) { const x = efeitoCarta(E, b, k, -1); diz(x.ok ? `${quem} errou e voltou uma casa.` : `${quem} errou; ia voltar uma casa, mas ${x.motivo}.`); }
     else if (cat.erro === "rodada") { if (r.recuperou) diz(`${quem} fez a atividade de recuperação e segue jogando.`, "ok"); else { E.pular[b] = (E.pular[b] || 0) + 1; diz(`${quem} errou e fica uma rodada sem jogar.`); } }
     else diz(`${quem} errou e fica na mesma casa.`);
     pintar(); salvar();
+    return cap;
   }
 
   async function seguir(deNovo){

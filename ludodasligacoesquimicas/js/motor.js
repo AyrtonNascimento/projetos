@@ -6,7 +6,7 @@
 import { BASES, SAIDA, SAIDAS, ULTIMA, ZF, CQ, N, NB, absoluta, usarTabuleiro } from "./tabuleiro.js";
 
 export const REGRAS_PADRAO = { torres: true, duplas: false, bonus: true };
-/* Bônus da Zona Final (regra do GEPTEC, que dá para desligar): quem leva uma peça à ZF escolhe outra peça sua do percurso
+/* Bônus de 10 casas (regra do GEPTEC, que dá para desligar): quem leva uma peça à ZF ou captura (desde 1.6.1, decidido em jogar.js) escolhe uma peça sua do percurso
    ou da AS para avançar BONUS casas, com as regras de sempre (torres bloqueiam, pode capturar, bate e volta na ZF). */
 export const BONUS = 10;
 export const jogadasBonus = E => E.regras.bonus === false || E.fim ? [] : jogadas(E, BONUS).filter(m => m.tipo !== "sair").map(m => ({ ...m, bonus: true }));
