@@ -8,7 +8,7 @@ const semRede = () => navigator.onLine === false;
 
 export function iniciar(aviso) {
   if ("serviceWorker" in navigator && location.protocol !== "file:") {
-    navigator.serviceWorker.register("./sw.js?v=20261230h", { scope: "./" })
+    navigator.serviceWorker.register("./sw.js?v=20261230i", { scope: "./" })
       .then(() => navigator.serviceWorker.ready).then(() => { pronto = true; atualizarSlots(); })
       .catch(() => { /* navegador sem suporte ou bloqueado: o laboratório segue funcionando com internet */ });
   }

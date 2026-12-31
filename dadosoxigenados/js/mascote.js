@@ -36,6 +36,8 @@ const AREAS = {
   rv: { fala: "Aqui você entra na molécula. Sente-se antes de pôr os óculos.", quem: "liebig", tit: "Quem deu nome aos aldeídos" },
   cartoes: { fala: "Imprima, recorte e aponte a câmera: a molécula sai do papel." },
   investigar: { fala: "Primeiro o palpite, depois o teste. Comece pelo etanol na água: quem segura quem é o meu oxigênio!", xp: P => [`Cada investigação vale ${PONTOS.inv} XP`, feitas(P.investigacoes, invFeita), INVESTIGACOES.length, "concluídas"], quem: "dumas", logo: true, tit: "Quem organizou os compostos em famílias" },
+  turmas: { fala: "Sozinho eu faço duas ligações. Em turma, a molécula vai longe." },
+  aovivo: { fala: "Peça o código de seis letras a quem dá a aula e entre por aqui.", xp: P => ["Cada atividade em aula vale 5 XP, e cada acerto, mais 10", Math.min(3, feitas(P.salas || {}, r => r && r.r)), 3, "aulas para a medalha Boa equipe"], quem: "hofmann", tit: "Quem fez da aula um espetáculo" },
   mundo: { fala: "Olhe em volta: tem oxigênio no vinagre, no álcool, no perfume e na garrafa PET.", xp: P => [`Cada tema vale ${PONTOS.tema} XP`, feitas(P.mundo, temaFeito), TEMAS.length, "concluídos"], quem: "chevreul", logo: true, tit: "Quem estudou as gorduras e os ácidos" },
   sobre: { fala: "Aqui está de onde vem cada informação, e o que eu corrigi no capítulo." }
 };

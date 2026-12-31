@@ -262,10 +262,26 @@ const PROJ = [
     await P("Textos do projeto (leitura)", () => chamar("projeto-conteudo", "", null, "p=nitrogenadas_roletas"));
     await P("Validação: ficha pública no GEPTEC Valida", () => chamar("valida", "produto", null, "p=nitrogenadas_roletas", "a"), "ok", (j) => j.produto ? (j.produto.publico ? "resultados publicados" : "sem resultados publicados (normal antes da coleta)") : false);
   } },
-  { id: "dados_oxigenadas", nome: "OxigenoDados 3D", sub: "progresso salvo e textos do projeto", fn: async (P) => {
+  { id: "dados_oxigenadas", nome: "OxigenoDados 3D", sub: "progresso, textos, turmas, tarefas e aula ao vivo", fn: async (P, ctx) => {
     await P(`Progresso de "dados_oxigenadas" (leitura)`, () => chamar("progresso", "", null, "jogo=dados_oxigenadas"), "ok", (r) => r.dados ? "tem progresso salvo" : "sem progresso (normal)");
     await P("Textos do projeto (leitura)", () => chamar("projeto-conteudo", "", null, "p=dados_oxigenadas"));
     await P("Validação: ficha pública no GEPTEC Valida", () => chamar("valida", "produto", null, "p=dados_oxigenadas", "a"), "ok", (j) => j.produto ? (j.produto.publico ? "resultados publicados" : "sem resultados publicados (normal antes da coleta)") : false);
+    const ol = cham("oxidados"), os = cham("oxidados-sala");
+    await P("Quem sou eu", () => ol("eu"));
+    const t = await P("Criar turma de teste", () => ol("turma_criar", { nome: nomeT(), trilha: "medio" }), "ok", (j) => j.id ? `código ${j.codigo}` : false);
+    if (!t) return;
+    ctx.limpar("Limpeza: a turma sumiu", () => ol("turma", null, "id=" + t.id), "recusa");
+    ctx.limpar("Limpeza: apagar a turma de teste", () => ol("turma_excluir", { id: t.id }));
+    await P("Editar a turma (trilha vestibular)", () => ol("turma_editar", { id: t.id, nome: nomeT("(editada)"), trilha: "vestibular" }));
+    await P("Abrir a turma", () => ol("turma", null, "id=" + t.id), "ok", (j) => j.turma && j.turma.trilha === "vestibular" ? `trilha vestibular, ${j.alunos.length} estudante(s)` : false);
+    const s = await P("Aula ao vivo: criar (ligada à turma)", () => os("criar", { nome: nomeT("aula"), turma_id: t.id }), "ok", (j) => j.codigo ? `código ${j.codigo}` : false);
+    if (!s) return;
+    ctx.limpar("Limpeza: a aula sumiu", () => os("estado", null, "codigo=" + s.codigo), "recusa");
+    ctx.limpar("Limpeza: apagar a aula de teste", () => os("excluir", { codigo: s.codigo }));
+    await P("Aula: aparece em minhas aulas", () => os("minhas"), "ok", (j) => JSON.stringify(j).includes(s.codigo) ? "sim" : false);
+    await P("Aula: estado", () => os("estado", null, "codigo=" + s.codigo));
+    await P("Aula: relatório", () => os("relatorio", null, "codigo=" + s.codigo));
+    await P("Aula: encerrar", () => os("encerrar", { codigo: s.codigo }));
   } },
   { id: "dados_nitrogenadas", nome: "NitrogenoDados 3D", sub: "progresso salvo e textos do projeto", fn: async (P) => {
     await P(`Progresso de "dados_nitrogenadas" (leitura)`, () => chamar("progresso", "", null, "jogo=dados_nitrogenadas"), "ok", (r) => r.dados ? "tem progresso salvo" : "sem progresso (normal)");

@@ -7,12 +7,12 @@
    Módulo novo em js/ entra em MODULOS (confira com: node ../ferramentas/conferir-offline.mjs dadosoxigenados). */
 const V = new URL(self.location.href).searchParams.get("v") || "0";
 const CACHE = "oxigenodados-" + V, EXTERNO = "oxigenodados-externo";
-const MODULOS = ["app","aprender","blocos","unidade","biblioteca","cap2d","cartoes","comparar","dados","dados/dado","dados/desenho","dados/mesa3d","dados/quimica","dados/rodada","conteudo/cientistas","conteudo/investigacoes","conteudo/mundo","investigar","mundo","conteudo/indice","conteudo/util","festa","funcoes","inicio","mapa","marcador","mascote","molecula","offline","palco3d","ra","retrato","rv","sobre","visor","xp"];
+const MODULOS = ["app","aprender","blocos","unidade","biblioteca","cap2d","cartoes","comparar","dados","dados/dado","dados/desenho","dados/mesa3d","dados/quimica","dados/rodada","conteudo/cientistas","conteudo/investigacoes","conteudo/mundo","investigar","mundo","turmas","aovivo","sala-host","sala-pecas","conteudo/indice","conteudo/util","festa","funcoes","inicio","mapa","marcador","mascote","molecula","offline","palco3d","ra","retrato","rv","sobre","visor","xp"];
 const ARQUIVOS = [
-  "./", "index.html", "manifest.webmanifest?v=ic2", "css/oxigenodados.css?v=4", ...MODULOS.map(m => `js/${m}.js`), "js/app.js?v=2", "geptec-kit.js?v=1",
+  "./", "index.html", "manifest.webmanifest?v=ic2", "css/oxigenodados.css?v=4", ...MODULOS.map(m => `js/${m}.js`), "js/app.js?v=3", "geptec-kit.js?v=1",
   "dados/moleculas.json",
   // motor químico do OrganiLab (compartilhado)
-  ...["estrutura","nomenclatura","desenho2d","propriedades","quim3d","atividades","mecanismo","grafico","ensaios","vivo","conteudo/util","conteudo/fundamentos","conteudo/oxigenadas","conteudo/mistas","conteudo/investigacoes","conteudo/mundo"].map(m => `../organica/js/${m}.js`),
+  ...["estrutura","nomenclatura","desenho2d","propriedades","quim3d","atividades","mecanismo","grafico","ensaios","vivo","conteudo/util","conteudo/fundamentos","conteudo/oxigenadas","conteudo/mistas","conteudo/investigacoes","conteudo/mundo","construtor","conteudo/indice"].map(m => `../organica/js/${m}.js`),
   // estruturas das unidades da Jornada (Etapa 3)
   "../organica/dados/estruturas.json", "../organica/dados/moleculas.json", "../organica/lib/openchemlib.js", "../organica/lib/openchemlib-dados.json",
   ...["butlerov.jpg", "chevreul.jpg", "dumas.jpg", "hofmann.jpg", "liebig.jpg", "lister.jpg", "pasteur.jpg", "williamson.jpg", "wohler.jpg", "wurtz.jpg"].map(f => `img/cientistas/${f}`),
