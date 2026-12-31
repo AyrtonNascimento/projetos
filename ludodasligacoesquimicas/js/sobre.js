@@ -1,0 +1,38 @@
+/* Ludo das Ligações Químicas · sobre o projeto: autoria, fundamentos, o que já existe e o que ainda está em desenvolvimento */
+import { esc } from "./util.js";
+import { REF } from "./cartas.js";
+
+const FALTA = [
+  ["Aprender Ligações Químicas", "Os 11 módulos (estrutura atômica, íons, ligações iônicas, covalentes e metálicas, octeto, geometria, polaridade, interações intermoleculares, cotidiano e conteúdos avançados), com trilhas e recomendação depois de cada erro."],
+  ["LabLigações", "Laboratório virtual: tabela periódica, elétrons de valência, formação de íons, estruturas de Lewis, montagem de moléculas e experimentos de condutividade e solubilidade."],
+  ["Moléculas em 3D, Realidade Aumentada e Realidade Virtual", "Visualizador com H₂, O₂, N₂, H₂O, NH₃, CO₂, CH₄, BF₃, PCl₅, SF₆ e o retículo do NaCl; cartões com marcador e QR Code; o Universo das Ligações Químicas em RV."],
+  ["Banco de questões", "Pelo menos 500 questões revisadas, em cinco níveis e vários formatos; o professor cria, importa e exporta. Questões feitas com inteligência artificial ficam pendentes até a revisão."],
+  ["Partidas online e Sala de Aula ao Vivo", "Partidas entre aparelhos diferentes, com as jogadas conferidas no servidor, reconexão, turmas e salas com código e QR Code."],
+  ["Outros modos", "Treinamento, desafio científico, cooperativo, aventura (oito mundos) e avaliação."],
+  ["Cartas especiais", "Escudo Químico, Energia de Ligação, Portal Molecular e outras, num modo expandido que não muda o clássico."],
+  ["Dashboard pedagógico e LudoQuim IA", "Painéis por turma, conteúdo e período, e o assistente que dá dicas sem entregar a resposta."],
+  ["Validação do Produto Educacional", "Instrumentos do GEPTEC Valida (E-GameFlow, usabilidade, acessibilidade e outros), pré e pós-teste."]
+];
+
+export function montar(el){
+  el.innerHTML = `<section class="pagina"><h1>Sobre o projeto</h1>
+  <p class="lead">O Ludo das Ligações Químicas é um produto educacional do GEPTEC (IFAL Campus Batalha). Ele leva para o digital o jogo de tabuleiro de papel e mantém o modo clássico como referência.</p>
+  <h2>Autoria</h2><p>Jogo de papel original: <b>Prof. Ayrton Nascimento</b>, projeto Jogos Didáticos no Ensino de Química (JODEQ): tabuleiro, regras e as cartas das Partes 1 a 3. As cartas da Parte 4 vêm do rascunho de ligações covalentes do GT de Jogos. Versão digital: GEPTEC.</p>
+  <h2>Para quem</h2><p>Ensino Médio, Ensino Técnico Integrado e Ensino Superior (revisão de ligações químicas).</p>
+  <h2>Linhas de Pesquisa do GEPTEC</h2><ul><li>Linha 1 · Tecnologias Educacionais e Jogos</li><li>Linha 4 · Recursos Didáticos e Inovação Pedagógica</li></ul>
+  <h2>Fundamentos</h2><p>O jogo une a função lúdica e a função educativa, em equilíbrio. As cartas trabalham os três níveis do conhecimento químico: o macroscópico (o sal, o metal), o submicroscópico (íons, elétrons, pares) e o simbólico (fórmulas e estruturas). Errar não tira pontos, e a recuperação do modo inclusivo evita que alguém fique de fora da partida. A plataforma segue o Desenho Universal para a Aprendizagem.</p>
+  <h2>O que já existe (versão 1.0)</h2><ul>
+    <li>O tabuleiro digital fiel ao de papel, com as 52 casas, as coroas, as 16 Casas de Questão, as Áreas de Segurança e a Zona Final.</li>
+    <li>O motor de regras completo, com testes automáticos de cada regra (saída com 1 ou 6, lances extras, captura, proteção nas saídas e na AS, torres, bloqueio, captura entre torres, bate e volta, fim e colocações).</li>
+    <li>Partidas de 2 a 4 bases no mesmo aparelho, em duplas ou contra o computador (fácil ou estratégico), salvas automaticamente.</li>
+    <li>As 48 cartas revisadas, nos modos clássico e automático, com voz, dica, explicação, histórico de correções e modo inclusivo.</li>
+    <li>Glossário, manual, desempenho com XP e conquistas, aparência clara, escura e de alto contraste e uso sem internet.</li></ul>
+  <h2>Em desenvolvimento</h2><p>Estas partes ainda não existem. Elas entram uma etapa por vez e não aparecem como botão antes de funcionar:</p>
+  <dl class="falta">${FALTA.map(([t, d]) => `<dt>${esc(t)}</dt><dd>${esc(d)}</dd>`).join("")}</dl>
+  <h2>Referências científicas</h2><ul class="refs">${Object.values(REF).map(r => `<li>${esc(r)}</li>`).join("")}
+    <li>ZANON, D. A. V.; GUERREIRO, M. A. S.; OLIVEIRA, R. C. Jogo didático Ludo Químico para o ensino de nomenclatura dos compostos orgânicos: projeto, produção, aplicação e avaliação. Ciências &amp; Cognição, v. 13, p. 72-81, 2008.</li>
+    <li>KISHIMOTO, T. M. (org.). Jogo, brinquedo, brincadeira e a educação. São Paulo: Cortez, 1996.</li></ul>
+  <h2>Privacidade</h2><p>A partida e o progresso ficam neste aparelho. Com a conta do GEPTEC aberta, o progresso vai para a conta. Não há ranking público, e nenhum dado de acessibilidade é pedido.</p>
+  <h2>Versões</h2><ul><li>1.0 (31/12/2026): tabuleiro, motor de regras, partidas locais e contra o computador e as 48 cartas revisadas.</li></ul>
+  <p><a class="bt sec" href="validacao.html">Validação do produto (GEPTEC Valida)</a> <a class="bt sec" href="contato.html">Contato</a></p></section>`;
+}

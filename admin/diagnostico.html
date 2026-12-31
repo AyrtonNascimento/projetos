@@ -381,6 +381,11 @@ const PROJ = [
     await P("Textos do projeto (leitura)", () => chamar("projeto-conteudo", "", null, "p=azocartas"));
     await P("Validação: ficha pública no GEPTEC Valida", () => chamar("valida", "produto", null, "p=azocartas", "a"), "ok", (j) => j.produto ? (j.produto.publico ? "resultados publicados" : "sem resultados publicados (normal antes da coleta)") : false);
   } },
+  { id: "ludo_ligacoes", nome: "Ludo das Ligações Químicas", sub: "progresso salvo e textos do projeto", fn: async (P) => {
+    await P(`Progresso de "ludo_ligacoes" (leitura)`, () => chamar("progresso", "", null, "jogo=ludo_ligacoes"), "ok", (r) => r.dados ? "tem progresso salvo" : "sem progresso (normal)");
+    await P("Textos do projeto (leitura)", () => chamar("projeto-conteudo", "", null, "p=ludo_ligacoes"));
+    await P("Validação: ficha pública no GEPTEC Valida", () => chamar("valida", "produto", null, "p=ludo_ligacoes", "a"), "ok", (j) => j.produto ? (j.produto.publico ? "resultados publicados" : "sem resultados publicados (normal antes da coleta)") : false);
+  } },
   { id: "hidrocarbonetos", nome: "Roletas dos Hidrocarbonetos", sub: "progresso salvo e textos do projeto", fn: async (P) => {
     await P(`Progresso de "hidrocarbonetos" (leitura)`, () => chamar("progresso", "", null, "jogo=hidrocarbonetos"), "ok", (r) => r.dados ? "tem progresso salvo" : "sem progresso (normal)");
     await P("Textos do projeto (leitura)", () => chamar("projeto-conteudo", "", null, "p=hidrocarbonetos"));

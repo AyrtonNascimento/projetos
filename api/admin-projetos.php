@@ -30,6 +30,7 @@ const PROJETOS = [
   'oxinomes' => ['OxiNomes', ['OxiNomes'], ['oxinomes']],
   'azonomes' => ['AzoNomes', ['AzoNomes'], ['azonomes']],
   'azocartas' => ['AzoCartas', ['AzoCartas'], ['azocartas']],
+  'ludo_ligacoes' => ['Ludo das Ligações Químicas', ['Ludo das Ligações Químicas', 'Ludo das Ligações'], ['ludodasligacoesquimicas']],
   'probabilidade' => ['Roleta da Probabilidade', ['Roleta da Probabilidade'], ['roleta']],
   'auraorganica'  => ['Aura Orgânica', ['Aura Orgânica'], []],
   'farm'          => ['Farm Atômico', ['Farm Atômico'], []],

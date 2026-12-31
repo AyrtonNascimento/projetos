@@ -1,0 +1,227 @@
+/* Ludo das Ligações Químicas · a partida. Configuração, tabuleiro, dado, jogadas, cartas e fim.
+   Toda jogada vem do motor (motor.js): a tela só oferece o que é permitido.
+   Mesmo aparelho para todas as pessoas; adversários do sistema em dois níveis. A partida fica salva neste aparelho. */
+import { $, $$, esc, aviso, confete, tocar, pref, guardado, guardar, semAnimar, telaCheia } from "./util.js";
+import { BASES, INFO, casaDe, vagaBase, vagaZF, ZF, ULTIMA, CQ, DONO_BRACO, absoluta } from "./tabuleiro.js";
+import { novaPartida, jogadas, aplicar, proxima, efeitoCarta, rolar, escolher, onde, caminho, ocupacao, chave } from "./motor.js";
+import { tabuleiroSVG, pecaSVG, dadoHTML, GIRO } from "./desenho.js";
+import { baralho, porId, CATEGORIAS } from "./cartas.js";
+import { abrirCarta } from "./carta.js";
+import { embaralhar } from "../../geometriamolecular/js/util.js";
+
+const TIPOS = { pessoa: "Pessoa", facil: "Computador (fácil)", estrategico: "Computador (estratégico)" };
+const PADRAO = { jog: { azul: { em: true, nome: "Rei Azul", tipo: "pessoa" }, roxo: { em: false, nome: "Rei Roxo", tipo: "estrategico" }, vermelho: { em: true, nome: "Rei Vermelho", tipo: "estrategico" }, verde: { em: false, nome: "Rei Verde", tipo: "pessoa" } },
+  duplas: false, torres: true, modo: "auto", inclusivo: true, conjunto: "todas", ordem: "sorteio", tema: "ficha", vista: "plana" };
+const espera = ms => new Promise(r => setTimeout(r, ms));
+let vivo = 0;                                                         // muda a cada montagem: laços antigos param sozinhos
+
+export async function montar(el, ctx, par){
+  const minha = ++vivo, cfg = { ...PADRAO, ...guardado("cfg", {}), jog: { ...PADRAO.jog, ...(guardado("cfg", {}).jog || {}) } };
+  const salva = guardado("partida", null);
+  if (par[0] === "nova" || !salva || salva.E?.fim) return configurar(el, ctx, cfg, salva && !salva.E?.fim ? salva : null, minha);
+  return partida(el, ctx, salva, minha);
+}
+
+function configurar(el, ctx, cfg, salva, minha){
+  telaCheia(false);
+  el.innerHTML = `<section class="pagina"><h1>Jogar</h1><p class="lead">Escolha as bases, quem joga com cada uma e as regras. Todos jogam no mesmo aparelho; o computador pode ocupar bases vazias.</p>
+  ${salva ? `<div class="faixa"><p><b>Há uma partida salva neste aparelho</b> (rodada ${salva.E.rodada}).</p><p><a class="bt" href="#/jogar/continuar">Continuar a partida salva</a></p></div>` : ""}
+  <form id="cfg" class="cfg">
+    <fieldset><legend>Bases Químicas (de 2 a 4)</legend>
+    ${BASES.map(b => { const j = cfg.jog[b], I = INFO[b]; return `<div class="cfg-base" style="--c:${I.cor}"><label class="ck"><input type="checkbox" name="em-${b}" ${j.em ? "checked" : ""}> <span class="cfg-peca">${pecaSVG(b, cfg.tema)}</span> Base ${I.nome} <span class="mini">(${I.forma})</span></label>
+      <label class="campo">Nome do Rei da Base${cfg.duplas ? " (ou da dupla)" : ""}<input name="nome-${b}" maxlength="30" value="${esc(j.nome)}"></label>
+      <label class="campo">Quem joga<select name="tipo-${b}">${Object.entries(TIPOS).map(([k, v]) => `<option value="${k}" ${j.tipo === k ? "selected" : ""}>${v}</option>`).join("")}</select></label></div>`; }).join("")}
+    <label class="ck"><input type="checkbox" name="duplas" ${cfg.duplas ? "checked" : ""}> Jogar em duplas (até 8 pessoas: cada dupla cuida de uma base e decide junto)</label></fieldset>
+    <fieldset><legend>Regras</legend>
+      <label class="ck"><input type="checkbox" name="torres" ${cfg.torres ? "checked" : ""}> Usar as Torres Químicas (duas peças da mesma cor na mesma casa bloqueiam a passagem)</label>
+      <label class="campo">Casas de Questão<select name="modo"><option value="auto" ${cfg.modo === "auto" ? "selected" : ""}>Modo automático: o sistema mostra as alternativas e corrige</option><option value="classico" ${cfg.modo === "classico" ? "selected" : ""}>Modo clássico: o Rei da Base lê e diz se acertou</option></select></label>
+      <label class="ck"><input type="checkbox" name="inclusivo" ${cfg.inclusivo ? "checked" : ""}> Modo inclusivo: no lugar de “fica uma rodada sem jogar”, uma atividade de recuperação</label>
+      <label class="campo">Cartas<select name="conjunto"><option value="todas" ${cfg.conjunto === "todas" ? "selected" : ""}>As 36 do jogo de papel e as 12 de covalentes do GT de Jogos</option><option value="originais" ${cfg.conjunto === "originais" ? "selected" : ""}>Só as 36 do jogo de papel</option></select></label>
+      <label class="campo">Quem começa<select name="ordem"><option value="sorteio" ${cfg.ordem === "sorteio" ? "selected" : ""}>Sorteio</option><option value="dado" ${cfg.ordem === "dado" ? "selected" : ""}>Cada base lança o dado; o maior começa</option></select></label></fieldset>
+    <fieldset><legend>Aparência da partida</legend>
+      <label class="campo">Peças<select name="tema"><option value="ficha" ${cfg.tema === "ficha" ? "selected" : ""}>Fichas com símbolo</option><option value="atomo" ${cfg.tema === "atomo" ? "selected" : ""}>Átomos</option><option value="vidraria" ${cfg.tema === "vidraria" ? "selected" : ""}>Vidrarias (erlenmeyer)</option></select></label>
+      <label class="campo">Vista do tabuleiro<select name="vista"><option value="plana" ${cfg.vista === "plana" ? "selected" : ""}>De cima (2D)</option><option value="inclinada" ${cfg.vista === "inclinada" ? "selected" : ""}>Inclinada, em perspectiva (3D)</option></select></label></fieldset>
+    <p class="erro" id="cfgErro" role="alert" hidden></p>
+    <p><button type="submit" class="bt grande">Começar a partida</button> <a class="bt sec" href="#/manual">Ler as regras</a></p>
+  </form></section>`;
+  const f = $("#cfg", el);
+  f.addEventListener("change", e => { if (e.target.name === "tema") $$(".cfg-peca", f).forEach((s, i) => s.innerHTML = pecaSVG(BASES[i], e.target.value)); });
+  f.onsubmit = e => {
+    e.preventDefault(); const d = new FormData(f), g = k => d.get(k);
+    const nc = { duplas: !!g("duplas"), torres: !!g("torres"), modo: g("modo"), inclusivo: !!g("inclusivo"), conjunto: g("conjunto"), ordem: g("ordem"), tema: g("tema"), vista: g("vista"),
+      jog: Object.fromEntries(BASES.map(b => [b, { em: !!g("em-" + b), nome: (String(g("nome-" + b) || "").trim() || "Rei " + INFO[b].nome).slice(0, 30), tipo: g("tipo-" + b) }])) };
+    const em = BASES.filter(b => nc.jog[b].em);
+    if (em.length < 2) { const x = $("#cfgErro", el); x.hidden = false; x.textContent = "Escolha pelo menos duas bases."; return; }
+    guardar("cfg", nc);
+    const E = novaPartida(em, { torres: nc.torres });
+    const S = { E, cfg: nc, pilhas: {}, stats: { capturas: {}, concluidas: {}, cartas: 0, certas: 0, recuperacoes: 0, torres: 0 }, log: [], ordem: null, ini: Date.now() };
+    if (nc.ordem === "dado") { const lances = em.map(b => [b, rolar()]); lances.sort((a, b) => b[1] - a[1]); E.vez = em.indexOf(lances[0][0]); S.ordem = lances; }
+    else E.vez = Math.floor(Math.random() * em.length);
+    guardar("partida", S); ctx.P.jogos.iniciadas = (ctx.P.jogos.iniciadas || 0) + 1;
+    location.hash = "#/jogar/continuar";
+  };
+}
+
+function partida(el, ctx, S, minha){
+  const { E, cfg } = S, J = b => ({ base: b, nome: cfg.jog[b].nome, bot: cfg.jog[b].tipo !== "pessoa", nivel: cfg.jog[b].tipo });
+  let fase = "rolar", L = [], ocupado = false;
+  telaCheia(true);
+  el.innerHTML = `<section class="jogo-area ${cfg.vista === "inclinada" ? "inclinada" : ""}">
+    <div class="jogo-topo"><div class="vez" id="vez" aria-live="polite"></div>
+      <div class="jogo-bts"><a class="bt sec mini-bt" href="#/manual" target="_blank" rel="noopener">Regras</a><button type="button" class="bt sec mini-bt" id="btSit" aria-expanded="false" aria-controls="sit">Situação</button><button type="button" class="bt sec mini-bt" id="btSair">🚪 Sair</button></div></div>
+    <div class="jogo-meio">
+      <div class="tab-caixa"><div class="tab" id="tab">${tabuleiroSVG()}<div class="tab-marcas" id="marcas" aria-hidden="true"></div><div class="tab-pecas" id="pecas"></div></div></div>
+      <aside class="jogo-lado">
+        <div class="dado-caixa"><button type="button" class="dado" id="dado" aria-label="Lançar o dado">${dadoHTML()}</button><p class="dado-txt" id="dadoTxt">Lance o dado</p></div>
+        <div class="jogadas" id="jogadas" role="group" aria-label="Jogadas possíveis"></div>
+        <p class="msg" id="msg" role="status" aria-live="polite"></p>
+        <ol class="placar" id="placar" aria-label="Bases em jogo"></ol>
+        <details class="diario"><summary>O que aconteceu</summary><ol id="diario" class="diario-l"></ol></details>
+      </aside>
+    </div>
+    <div class="sit" id="sit" hidden></div>
+  </section>`;
+  const tab = $("#tab", el), pecasEl = $("#pecas", el), marcas = $("#marcas", el), msg = $("#msg", el), dado = $("#dado", el), dadoTxt = $("#dadoTxt", el), boxJ = $("#jogadas", el);
+  const pos = ([l, c]) => `left:${((c + 0.5) / 15 * 100).toFixed(3)}%;top:${((l + 0.5) / 15 * 100).toFixed(3)}%`;
+  const vivoAinda = () => minha === vivo && el.isConnected;
+  const salvar = () => guardar("partida", S);
+  const diz = (t, tom = "") => { msg.textContent = t; msg.className = "msg " + tom; S.log.unshift(t); S.log = S.log.slice(0, 40); $("#diario", el).innerHTML = S.log.map(x => `<li>${esc(x)}</li>`).join(""); };
+
+  /* desenha as peças nos lugares do estado (agrupando torres) */
+  function pintar(){
+    const occ = ocupacao(E), feitas = new Set(); let h = "";
+    for (const b of E.bases) E.pecas[b].forEach((r, k) => {
+      let lugar, torre = false;
+      if (r < 0) lugar = vagaBase(b, k);
+      else if (r === ZF) lugar = vagaZF(b, k);
+      else { const c = chave(b, r), lst = occ[c] || []; torre = lst.length === 2; if (torre && feitas.has(c)) return; feitas.add(c); lugar = casaDe(b, r); }
+      const txt = `${torre ? "Torre Química de duas peças" : "Peça " + (k + 1)} ${INFO[b].nome.toLowerCase()}, ${onde(r)}`;
+      h += `<button type="button" class="peca ${torre ? "torre" : ""} ${r === ZF ? "fim" : ""}" data-b="${b}" data-k="${k}" style="${pos(lugar)}" aria-label="${esc(txt)}" tabindex="-1" disabled>${pecaSVG(b, cfg.tema, torre)}</button>`;
+    });
+    pecasEl.innerHTML = h;
+    $$(".peca", pecasEl).forEach(p => p.addEventListener("click", () => tocarPeca(p.dataset.b, +p.dataset.k)));
+    $$(".peca", pecasEl).forEach(p => { p.addEventListener("mouseenter", () => prever(p)); p.addEventListener("focus", () => prever(p)); p.addEventListener("mouseleave", limparPrevia); p.addEventListener("blur", limparPrevia); });
+    placar();
+  }
+  function placar(){
+    $("#placar", el).innerHTML = E.bases.map((b, i) => { const P = E.pecas[b], I = INFO[b], lugar = E.colocacao.indexOf(b);
+      return `<li class="${i === E.vez && !E.fim ? "agora" : ""}" style="--c:${I.cor}"><span class="pl-peca">${pecaSVG(b, cfg.tema)}</span><b>${esc(cfg.jog[b].nome)}</b> <span class="mini">${cfg.jog[b].tipo !== "pessoa" ? "computador" : cfg.duplas ? "dupla" : "pessoa"}</span>
+      <span class="pl-num">Na BQ: ${P.filter(r => r < 0).length} · no percurso: ${P.filter(r => r >= 0 && r < ZF).length} · na ZF: ${P.filter(r => r === ZF).length}${E.pular[b] ? " · fica uma rodada sem jogar" : ""}${lugar >= 0 ? ` · <b>${lugar + 1}º lugar</b>` : ""}</span></li>`; }).join("");
+    const b = E.bases[E.vez], I = INFO[b];
+    $("#vez", el).innerHTML = E.fim ? "<b>Fim da partida</b>" : `<span class="vez-peca" style="--c:${I.cor}">${pecaSVG(b, cfg.tema)}</span><span>Vez de <b>${esc(cfg.jog[b].nome)}</b> · Base ${I.nome} (${I.forma})${E.lances ? " · lance extra" : ""}</span>`;
+  }
+  function situacao(){
+    const s = $("#sit", el);
+    s.innerHTML = `<h2>Situação da partida</h2><table class="tabela"><caption>Onde está cada peça, rodada ${E.rodada}</caption><thead><tr><th scope="col">Base</th>${[1, 2, 3, 4].map(n => `<th scope="col">Peça ${n}</th>`).join("")}</tr></thead><tbody>${E.bases.map(b => `<tr><th scope="row">${esc(cfg.jog[b].nome)} (${INFO[b].nome})</th>${E.pecas[b].map(r => `<td>${esc(onde(r))}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+  }
+  const fala = m => m.tipo === "sair" ? "tirar uma peça da Base Química" : `${m.tipo === "torre" ? "a Torre Química" : "a peça " + (m.k + 1)} ${onde(m.de).replace(/^no |^na /, "do ").replace(/^do percurso, /, "da ")} para ${m.para === ZF ? "a Zona Final" : m.para > ULTIMA ? "a casa " + (m.para - ULTIMA) + " da Área de Segurança" : "a " + (m.para + 1) + "ª casa"}${m.captura.length ? " e capturar" : ""}${m.forma ? " e formar uma torre" : ""}${m.desfaz ? " (desfaz a torre)" : ""}`;
+  function marcar(m){ marcas.innerHTML = m ? `<span class="alvo ${m.captura.length ? "captura" : ""}" style="${pos(m.tipo === "sair" ? casaDe(m.base, 0) : casaDe(m.base, m.para))}"></span>` : ""; }
+  function prever(p){ if (fase !== "mover") return; const m = L.find(j => j.base === p.dataset.b && (j.k === +p.dataset.k || (j.tipo === "sair" && E.pecas[j.base][+p.dataset.k] < 0))); marcar(m); }
+  const limparPrevia = () => marcar(null);
+
+  function oferecer(){
+    const b = E.bases[E.vez];
+    $$(".peca", pecasEl).forEach(p => { const pode = L.some(j => j.base === p.dataset.b && (j.k === +p.dataset.k || (j.tipo === "sair" && p.dataset.b === b && E.pecas[b][+p.dataset.k] < 0))); p.disabled = !pode; p.tabIndex = pode ? 0 : -1; p.classList.toggle("pode", pode); });
+    boxJ.innerHTML = `<p class="mini">Toque numa peça destacada ou escolha aqui:</p>` + L.map((m, i) => `<button type="button" class="bt sec jog" data-i="${i}">${esc(fala(m)[0].toUpperCase() + fala(m).slice(1))}</button>`).join("");
+    $$(".jog", boxJ).forEach(x => { x.onclick = () => executar(L[+x.dataset.i]); x.onmouseenter = x.onfocus = () => marcar(L[+x.dataset.i]); x.onmouseleave = x.onblur = limparPrevia; });
+    $(".jog", boxJ)?.focus({ preventScroll: true });
+  }
+  function tocarPeca(b, k){
+    if (fase !== "mover" || ocupado) return;
+    const op = L.filter(j => j.base === b && (j.k === k || (j.tipo === "sair" && E.pecas[b][k] < 0)));
+    if (op.length === 1) executar(op[0]); else if (op.length > 1) { diz("Esta peça tem mais de uma jogada: escolha na lista ao lado."); $$(".jog", boxJ).find(x => op.includes(L[+x.dataset.i]))?.focus(); }
+  }
+  function travar(){ fase = "esperar"; boxJ.innerHTML = ""; marcar(null); $$(".peca", pecasEl).forEach(p => { p.disabled = true; p.tabIndex = -1; p.classList.remove("pode"); }); }
+
+  /* anima a peça casa por casa (ou pula direto, sem movimento) */
+  async function andar(m){
+    const sel = `.peca[data-b="${m.base}"][data-k="${m.k}"]`, p = $(sel, pecasEl); if (!p || semAnimar()) return;
+    p.classList.add("andando");
+    const passos = m.tipo === "sair" ? [0] : caminho(m.de, E.dado);
+    for (const r of passos) { p.style.cssText = pos(casaDe(m.base, r)); tocar("tique"); await espera(150); if (!vivoAinda()) return; }
+  }
+
+  async function lancar(){
+    if (fase !== "rolar" || ocupado || !vivoAinda()) return; ocupado = true; fase = "rolando"; dado.disabled = true;
+    const d = rolar(); E.dado = d;
+    if (!semAnimar()) { const cubo = $(".cubo", dado); cubo.style.transition = "none"; cubo.style.transform = `rotateX(${360 + Math.random() * 360}deg) rotateY(${360 + Math.random() * 360}deg)`; void cubo.offsetWidth; cubo.style.transition = ""; cubo.style.transform = GIRO[d]; tocar("tique"); await espera(700); }
+    else { dado.classList.add("sem-giro"); $(".cubo", dado).style.transform = GIRO[d]; }
+    if (!vivoAinda()) return;
+    const b = E.bases[E.vez], quem = cfg.jog[b].nome; dadoTxt.textContent = `${quem} tirou ${d}`;
+    L = jogadas(E); salvar(); ocupado = false;
+    if (!L.length) { diz(`${quem} tirou ${d} e não tem jogada${d === 6 ? ", mas o 6 dá outro lance" : ""}.`); await espera(J(b).bot ? 900 : 1500); return seguir(d === 6); }
+    diz(`${quem} tirou ${d}. ${L.length === 1 ? "Uma jogada possível." : L.length + " jogadas possíveis."}`);
+    if (J(b).bot) { travar(); await espera(650); if (vivoAinda()) executar(escolher(E, L, cfg.jog[b].tipo)); return; }
+    fase = "mover"; oferecer();
+  }
+
+  async function executar(m){
+    if (!m || ocupado || !vivoAinda()) return; ocupado = true; travar();
+    const b = m.base, quem = cfg.jog[b].nome;
+    await andar(m); if (!vivoAinda()) return;
+    const ev = aplicar(E, m);
+    if (m.captura.length) { S.stats.capturas[b] = (S.stats.capturas[b] || 0) + m.captura.length; const vit = m.captura[0].base; diz(`🌊 Onda Eletromagnética! ${quem} mandou ${m.captura.length === 2 ? "a torre" : "uma peça"} de ${cfg.jog[vit].nome} de volta à Base Química.`, "forte"); tocar("para"); if (!J(b).bot) ctx.P.jogos.capturas++; }
+    else if (m.tipo === "sair") diz(`${quem} tirou uma peça da Base Química.`);
+    else if (m.forma) { S.stats.torres++; diz(`${quem} formou uma Torre Química: ninguém passa por ela.`); if (!J(b).bot) ctx.P.jogos.torres++; }
+    else diz(`${quem} andou ${E.dado} ${E.dado === 1 ? "casa" : "casas"}.`);
+    if (ev.concluiu) { S.stats.concluidas[b] = (S.stats.concluidas[b] || 0) + 1; diz(`${quem} levou uma peça à Zona Final.`, "forte"); tocar("certa"); if (!J(b).bot) ctx.P.jogos.concluidas++; }
+    pintar(); salvar();
+    if (ev.cq !== null && !E.fim) await carta(b, m.tipo === "torre" ? m.ks[0] : m.k, ev.cq);
+    if (!vivoAinda()) return;
+    if (ev.venceu) { diz(`🏆 ${quem} levou as quatro peças à Zona de Isolamento Químico e venceu! A partida segue pelas outras colocações.`, "forte"); confete(); tocar("festa"); }
+    else if (ev.lugar) diz(`${quem} concluiu o percurso em ${ev.lugar}º lugar.`, "forte");
+    ocupado = false; seguir(E.dado === 6);
+  }
+
+  /* a Casa de Questão: a carta sai do baralho do Rei da Base dono do braço, sem repetir até acabar */
+  async function carta(b, k, abs){
+    const dono = DONO_BRACO(abs), leitorB = E.bases.includes(dono) && dono !== b ? dono : E.bases[(E.vez + 1) % E.bases.length];
+    let pilha = S.pilhas[dono]; if (!pilha || !pilha.length) pilha = S.pilhas[dono] = embaralhar(baralho(dono, cfg.conjunto).map(c => c.id));
+    const c = porId(pilha.pop()); salvar();
+    const r = await abrirCarta({ carta: c, jogador: J(b), leitor: { base: leitorB, nome: cfg.jog[leitorB].nome }, modo: cfg.modo, inclusivo: cfg.inclusivo, rapido: true });
+    if (!vivoAinda()) return;
+    S.stats.cartas++; if (r.ok) S.stats.certas++; if (r.recuperou) S.stats.recuperacoes++;
+    if (!J(b).bot) ctx.carta(c, r);
+    const cat = CATEGORIAS[c.cat], quem = cfg.jog[b].nome;
+    if (r.ok) { const x = efeitoCarta(E, b, k, cat.acerto); diz(x.ok ? `${quem} acertou e avançou ${cat.acerto === 1 ? "uma casa" : "duas casas"}${x.ev?.captura?.length ? ", com captura" : ""}.` : `${quem} acertou, mas não pôde avançar: ${x.motivo}.`, "ok"); if (x.ev?.captura?.length) S.stats.capturas[b] = (S.stats.capturas[b] || 0) + x.ev.captura.length; if (x.ev?.venceu) { diz(`🏆 ${quem} venceu!`, "forte"); confete(); } }
+    else if (cat.erro === -1) { const x = efeitoCarta(E, b, k, -1); diz(x.ok ? `${quem} errou e voltou uma casa.` : `${quem} errou; ia voltar uma casa, mas ${x.motivo}.`); }
+    else if (cat.erro === "rodada") { if (r.recuperou) diz(`${quem} fez a atividade de recuperação e segue jogando.`, "ok"); else { E.pular[b] = (E.pular[b] || 0) + 1; diz(`${quem} errou e fica uma rodada sem jogar.`); } }
+    else diz(`${quem} errou e fica na mesma casa.`);
+    pintar(); salvar();
+  }
+
+  async function seguir(deNovo){
+    if (!vivoAinda()) return;
+    if (E.fim) return terminar();
+    const pulos = proxima(E, deNovo);
+    pulos.forEach(pb => diz(`${cfg.jog[pb].nome} fica esta rodada sem jogar.`));
+    salvar(); pintar(); fase = "rolar"; L = [];
+    const b = E.bases[E.vez];
+    dadoTxt.textContent = deNovo && E.lances ? `${cfg.jog[b].nome}: o 6 dá outro lance!` : `Vez de ${cfg.jog[b].nome}`;
+    if (J(b).bot) { dado.disabled = true; await espera(700); if (vivoAinda()) lancar(); }
+    else { dado.disabled = false; dado.focus({ preventScroll: true }); }
+  }
+
+  function terminar(){
+    telaCheia(false); travar(); dado.disabled = true;
+    if (!S.contou) { S.contou = true; ctx.P.jogos.fim++; ctx.salvar(); }
+    salvar();
+    const ord = E.colocacao.map((b, i) => `<li style="--c:${INFO[b].cor}"><span class="pl-peca">${pecaSVG(b, cfg.tema)}</span><b>${i + 1}º lugar: ${esc(cfg.jog[b].nome)}</b> · capturas: ${S.stats.capturas[b] || 0}</li>`).join("");
+    const caixa = document.createElement("div"); caixa.className = "fim-partida";
+    caixa.innerHTML = `<h2>Fim da partida</h2><ol class="placar">${ord}</ol>
+      <p>Cartas respondidas: <b>${S.stats.cartas}</b>, com <b>${S.stats.certas}</b> acertos${S.stats.recuperacoes ? ` e ${S.stats.recuperacoes} recuperações` : ""}. Torres formadas: ${S.stats.torres}.</p>
+      <p class="mini">Vencer não vale nota: o que conta para aprender está em <a href="#/desempenho">Meu desempenho</a>.</p>
+      <p><a class="bt" href="#/jogar/nova">Nova partida</a> <a class="bt sec" href="#/cartas">Rever as cartas</a></p>`;
+    $(".jogo-meio", el).before(caixa); caixa.querySelector("a").focus();
+  }
+
+  dado.onclick = lancar;
+  $("#btSit", el).onclick = e => { const s = $("#sit", el), ab = s.hidden; s.hidden = !ab; e.target.setAttribute("aria-expanded", String(ab)); if (ab) { situacao(); s.scrollIntoView({ behavior: semAnimar() ? "auto" : "smooth" }); } };
+  $("#btSair", el).onclick = () => { if (E.fim || confirm("Sair da partida? Ela fica salva neste aparelho e dá para continuar depois.")) { salvar(); location.hash = "#/jogar/nova"; } };
+  pintar();
+  if (S.ordem && !S.ordemDita) { S.ordemDita = true; diz("Lances para decidir quem começa: " + S.ordem.map(([b, d]) => `${cfg.jog[b].nome} ${d}`).join(", ") + "."); }
+  if (E.fim) terminar();
+  else { const b = E.bases[E.vez]; dadoTxt.textContent = `Vez de ${cfg.jog[b].nome}`; if (E.dado) { L = jogadas(E); if (J(b).bot) { travar(); setTimeout(() => vivoAinda() && executar(escolher(E, L, cfg.jog[b].tipo)), 600); } else if (L.length) { fase = "mover"; oferecer(); dado.disabled = true; $(".cubo", dado).style.transform = GIRO[E.dado]; } else seguir(E.dado === 6); }
+    else if (J(b).bot) { dado.disabled = true; setTimeout(() => vivoAinda() && lancar(), 700); } else dado.focus({ preventScroll: true }); }
+  return { desmontar(){ vivo++; telaCheia(false); } };
+}

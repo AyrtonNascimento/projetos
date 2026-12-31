@@ -1,0 +1,16 @@
+{
+  "name": "Ludo das Ligações Químicas · GEPTEC",
+  "short_name": "Ludo Químico",
+  "description": "Ludo das Ligações Químicas: quatro Bases Químicas, Torres Químicas e Casas de Questão com 48 cartas revisadas. Funciona sem internet depois da primeira visita.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#171933",
+  "theme_color": "#171933",
+  "icons": [
+    { "src": "icone-192.png?v=1", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icone-512.png?v=1", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icone-maskable-512.png?v=1", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

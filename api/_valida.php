@@ -47,6 +47,7 @@ const V_PRODUTOS = [
     ['oxinomes', 'OxiNomes', 'nomenclaturasoxigenadas', 'B', 'Jogo digital', '1,4', 'Jogo de cartas da nomenclatura das funções oxigenadas: ler o nome, achar a função e ligar à estrutura.', '🏷️'],
     ['azonomes', 'AzoNomes', 'azonomes', 'B', 'Jogo digital', '1,4', 'Jogo de cartas da nomenclatura das funções nitrogenadas: ler o nome, achar a função e ligar à estrutura.', '🔵'],
     ['azocartas', 'AzoCartas', 'azocartas', 'B', 'Jogo digital', '1,4', 'Jogo de cartas das funções orgânicas nitrogenadas: associar função e estrutura e justificar.', '🃏'],
+    ['ludo_ligacoes', 'Ludo das Ligações Químicas', 'ludodasligacoesquimicas', 'B', 'Jogo digital', '1,4', 'Jogo de tabuleiro das ligações químicas: Bases Químicas, Torres Químicas, Onda Eletromagnética e Casas de Questão com cartas revisadas.', '🎯'],
     ['farm', 'Farm Atômico', 'FarmAtomico', 'B', 'Plataforma educacional', '1,4', 'O Caminho da Aura.', '⚛️'],
     ['nucleo', 'NÚCLEO LAB', 'NucleoLab', 'B', 'Simulador', '1,3,4', 'Laboratório Virtual de Física e Química Nuclear.', '☢️'],
     ['probabilidade', 'Roleta da Probabilidade', 'roleta', 'B', 'Jogo digital', '1,4', 'Probabilidade e genética com roleta.', '🎰'],
@@ -273,6 +274,23 @@ Usar a letra N nos nomes de aminas e amidas.",
         'acessibilidade' => 'Cada cor tem um símbolo. Teclado e nomes para leitor de tela. Arrastar tem alternativa por toque. Modos escuro, alto contraste e menos estímulos. Sons desligados no início. Sem tempo limite. Botão de acessibilidade do portal.',
         'link' => 'https://institutoidv.org/geptec/azonomes/',
         'expectativas' => ['reconhecer a função nitrogenada pelo nome', 'ligar um nome à estrutura', 'dizer o que cada parte de um nome informa'],
+    ],
+    'ludo_ligacoes' => [
+        'descricao' => 'Versão digital do jogo de tabuleiro Ludo das Ligações Químicas, de autoria do Prof. Ayrton Nascimento (JODEQ). Quatro Bases Químicas com quatro peças cada; saída com 1 ou 6, captura (Onda Eletromagnética), Torres Químicas, Área de Segurança e Zona Final. Nas 16 Casas de Questão, cartas de categorias I, II e III sobre ligações químicas, com as 36 cartas do jogo de papel revisadas e 12 cartas de ligações covalentes do GT de Jogos.',
+        'area' => 'Química',
+        'conteudos' => 'Valência, formação de íons, ligação iônica, covalente e metálica, regra do octeto e seus limites, fórmulas de compostos iônicos.',
+        'objetivos' => "Prever o íon que um elemento costuma formar.
+Montar a fórmula de um composto iônico.
+Diferenciar ligação iônica, covalente e metálica.
+Explicar a regra do octeto e os casos em que ela falha.",
+        'publico' => 'Ensino médio, técnico integrado e EJA; licenciatura em Química',
+        'nivel' => 'Ensino médio e técnico integrado',
+        'tempo' => 'De 20 a 50 min',
+        'jogadores' => 'De 2 a 4 bases (até 8 pessoas em duplas), no mesmo aparelho; o computador pode ocupar bases',
+        'recursos' => 'Celular, tablet ou computador; funciona sem internet depois da primeira visita.',
+        'acessibilidade' => 'Cada base tem cor, símbolo e textura. Teclado e nomes para leitor de tela em todas as peças. Modo inclusivo com recuperação no lugar de ficar sem jogar. Modos escuro, alto contraste e menos estímulos. Sons desligados no início. Sem tempo limite. Botão de acessibilidade do portal.',
+        'link' => 'https://institutoidv.org/geptec/ludodasligacoesquimicas/',
+        'expectativas' => ['prever o íon que um elemento forma', 'diferenciar os tipos de ligação química', 'explicar a regra do octeto e seus limites'],
     ],
     'azocartas' => [
         'descricao' => 'Jogo de cartas sobre as funções orgânicas nitrogenadas, com 192 cartas: números, especiais, funções e estruturas. A carta entra na mesa pela cor, pelo número, pelo símbolo ou pela função, e a ligação química pede uma justificativa.',

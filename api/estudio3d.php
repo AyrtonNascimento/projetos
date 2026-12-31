@@ -11,7 +11,7 @@
  */
 require __DIR__ . '/_base.php';
 
-const E3_PROJETOS = ['labquim', 'geomol', 'farm', 'nucleo', 'auraorganica', 'dadospauling', 'roleta', 'probabilidade', 'organica', 'separalab', 'domino', 'hidrocarbonetos', 'nitrogenadas_roletas', 'dados_oxigenadas', 'dados_nitrogenadas', 'placas_oxigenadas', 'roletas_nox', 'roletas_pauling', 'dominox', 'baralho_nox', 'oxicartas', 'oxinomes', 'azonomes', 'azocartas'];
+const E3_PROJETOS = ['labquim', 'geomol', 'farm', 'nucleo', 'auraorganica', 'dadospauling', 'roleta', 'probabilidade', 'organica', 'separalab', 'domino', 'hidrocarbonetos', 'nitrogenadas_roletas', 'dados_oxigenadas', 'dados_nitrogenadas', 'placas_oxigenadas', 'roletas_nox', 'roletas_pauling', 'dominox', 'baralho_nox', 'oxicartas', 'oxinomes', 'azonomes', 'azocartas', 'ludo_ligacoes'];
 const E3_PARTE = 491520;          // 480 KB por pedaço (a hospedagem recusa envios perto de 1 MB)
 const E3_MAX = 26214400;          // 25 MB por modelo
 const E3_FOTO = '#^\.\./api/geptec-foto\.php\?id=\d{1,9}$#';

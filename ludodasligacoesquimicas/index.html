@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ludo das Ligações Químicas · GEPTEC</title>
+<meta name="description" content="Ludo das Ligações Químicas digital: o jogo de tabuleiro com quatro Bases Químicas, Torres Químicas, a Onda Eletromagnética e Casas de Questão com cartas revisadas de ligações químicas. De 2 a 4 bases, contra o computador ou com colegas.">
+<meta name="theme-color" content="#171933">
+<link rel="icon" href="icone-192.png?v=1">
+<link rel="manifest" href="manifest.webmanifest?v=1">
+<link rel="apple-touch-icon" href="icone-192.png?v=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Nunito:wght@800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/ludo.css?v=1">
+</head>
+<body class="jogo">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<div class="topo-inst"><div id="gkBar"></div></div>
+
+<header class="topo">
+  <a class="marca" href="#/inicio" aria-label="Ludo das Ligações Químicas: início">
+    <svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="20" fill="#fff"/><rect x="8" y="8" width="34" height="34" rx="5" fill="#1f9fd6"/><rect x="58" y="8" width="34" height="34" rx="5" fill="#5b2bd9"/><rect x="58" y="58" width="34" height="34" rx="5" fill="#c4161c"/><rect x="8" y="58" width="34" height="34" rx="5" fill="#3f9e12"/><path d="M50 30 70 50 50 70 30 50Z" fill="#171933"/><circle cx="25" cy="25" r="7" fill="#fff"/><path d="M75 18l7 4v8l-7 4-7-4v-8Z" fill="#fff"/><rect x="69" y="69" width="12" height="12" rx="2" fill="#fff"/><path d="M25 67l8 14H17Z" fill="#fff"/></svg>
+    <span><b>Ludo</b> das Ligações Químicas</span>
+  </a>
+  <a class="xp-chip" id="xpChip" href="#/desempenho" hidden></a>
+  <button type="button" class="menu-bt" id="menuBt" aria-expanded="false" aria-controls="abas">Menu</button>
+  <nav class="abas" id="abas" aria-label="Áreas">
+    <a href="#/inicio" data-r="inicio">Início</a>
+    <a href="#/jogar" data-r="jogar">Jogar</a>
+    <a href="#/manual" data-r="manual">Manual</a>
+    <a href="#/cartas" data-r="cartas">Cartas</a>
+    <a href="#/desempenho" data-r="desempenho">Desempenho</a>
+    <a href="#/sobre" data-r="sobre">Sobre</a>
+  </nav>
+  <details class="aparencia" id="aparencia"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9m5 0h2M4 17h2m5 0h9" /><circle cx="15.5" cy="7" r="2.5"/><circle cx="8.5" cy="17" r="2.5"/></svg><span>Aparência e som</span></summary><div>
+    <label class="campo">Cores<select name="tema"><option value="auto">Como no aparelho</option><option value="claro">Claro</option><option value="escuro">Escuro</option><option value="contraste">Alto contraste</option></select></label>
+    <label class="ck"><input type="checkbox" name="som"> Sons e voz</label>
+    <label class="ck"><input type="checkbox" name="anima"> Animar o dado e as peças</label>
+    <label class="ck"><input type="checkbox" name="cheia"> Partida em tela cheia</label>
+    <label class="ck"><input type="checkbox" name="calma"> Menos estímulos (sem som, sem movimento e sem confete)</label>
+  </div></details>
+</header>
+
+<p class="off-aviso" id="offAviso" role="status" hidden></p>
+<main id="conteudo" tabindex="-1"><p class="vazio">Arrumando o tabuleiro…</p></main>
+
+<footer class="rodape"><p><b>Ludo das Ligações Químicas</b> · GEPTEC, IFAL Campus Batalha. <a href="#/sobre">Autoria, fontes e privacidade</a></p></footer>
+<noscript><p class="vazio">Esta plataforma precisa de JavaScript ativado.</p></noscript>
+
+<script src="../acessibilidade.js?v=2"></script>
+<script src="../contador.js?v=2" defer></script>
+<script src="../compartilhar.js?v=1" defer></script>
+<script src="../auth.js?v=29"></script>
+<script src="geptec-kit.js?v=1"></script>
+<script>
+GEPTEC.init({
+  jogo: "Ludo das Ligações Químicas",
+  subtitulo: "Cada jogada, uma ligação. Cada desafio, uma aprendizagem.",
+  linhas: [[1, "Tecnologias Educacionais e Jogos"], [4, "Recursos Didáticos e Inovação Pedagógica"]],
+  cor: "#171933", corTexto: "#fff", corTitulo: "#4a1fc0", corSuave: "#efeaff",
+  fonte: "'Atkinson Hyperlegible','Segoe UI',system-ui,sans-serif", fonteTitulo: "Nunito,'Arial Rounded MT Bold',sans-serif",
+  regras: {
+    titulo: "Como jogar",
+    intro: "Leve as quatro peças da sua Base Química até a Zona Final, no centro do tabuleiro.",
+    lembrar: "ludolq_regras_ok",
+    blocos: [
+      { t: "1. Sair da base", html: "<p>Lance o dado. Com <b>1</b> ou <b>6</b>, uma peça sai da Base Química (BQ) para a casa com a coroa. O 6 dá outro lance.</p>" },
+      { t: "2. Andar e capturar", html: "<p>As peças andam no sentido horário. Parar na casa de outra cor manda a peça de lá de volta à base: é a <b>Onda Eletromagnética</b>. Nas casas com coroa e na Área de Segurança ninguém é capturado.</p>" },
+      { t: "3. Torres Químicas", html: "<p>Duas peças da mesma cor na mesma casa formam uma torre. Ninguém passa por ela. Dá para desligar as torres antes da partida.</p>" },
+      { t: "4. Casas de Questão", html: "<p>Parou numa casa com <b>?</b>, responde uma carta de ligações químicas. Acertar faz avançar; errar pode fazer voltar ou ficar uma rodada sem jogar, conforme a categoria da carta.</p>" },
+      { t: "5. Chegar ao centro", html: "<p>Na Área de Segurança (AS) é preciso o número exato para entrar na Zona Final (ZF). Se sobrar, a peça bate e volta. Vence quem levar as quatro peças primeiro.</p>" },
+      { t: "Pontos", html: "<p>O XP vem das cartas acertadas e da recuperação. Vencer, a sorte no dado e errar não tiram nada.</p>" },
+      { t: "Para quem dá a aula", html: "<p>No <b>modo clássico</b>, o Rei da Base lê a carta e diz se a resposta está certa, como no jogo de papel. Em <b>Cartas</b> há as 48 cartas, com as correções e as referências.</p>" },
+      { t: "Acessibilidade", html: "<p>Cada base tem cor, símbolo e textura. O botão ♿ muda letra, contraste e movimento, lê em voz alta e abre Libras. O <b>modo inclusivo</b> troca o \"fica uma rodada sem jogar\" por uma atividade de recuperação. Tudo funciona pelo teclado.</p>" }
+    ],
+    botao: "Começar"
+  },
+  itens: [
+    "Eu consigo explicar o que é uma ligação química.",
+    "Eu consigo dizer a valência de um elemento pelos elétrons da camada de valência.",
+    "Eu consigo prever o íon que um metal ou um ametal costuma formar.",
+    "Eu consigo montar a fórmula de um composto iônico.",
+    "Eu consigo diferenciar ligação iônica, covalente e metálica.",
+    "Eu consigo explicar a regra do octeto e os casos em que ela falha."
+  ],
+  perguntaAprendi: "O que você aprendeu sobre ligações químicas?",
+  stats: () => window.LQ_STATS ? window.LQ_STATS() : []
+});
+</script>
+<script type="module" src="js/app.js?v=1"></script>
+</body>
+</html>
