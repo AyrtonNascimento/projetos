@@ -1,4 +1,4 @@
-/* AzoCartas · biblioteca de moléculas com filtros. #/moleculas/<grupo>/<função>, ou #/moleculas/cartas para as 28 do baralho */
+/* AzoCartas · biblioteca de moléculas com filtros. #/moleculas/<grupo>/<função>, ou #/moleculas/cartas para as 56 do baralho */
 import { $, $$, esc } from "../../../geometriamolecular/js/util.js";
 import { FUNCOES } from "./funcoes.js";
 import { svg2D } from "../../../organica/js/desenho2d.js";

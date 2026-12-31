@@ -3,8 +3,8 @@
 export const PAPEL = {
   func: ["Função", "mostra a função"], cad: ["Carbonos", "diz quantos carbonos há em um trecho"], lig: ["Ligações", "“an”: entre os carbonos, só ligações simples. “en”: há uma dupla"],
   pos: ["Posição", "diz em que carbono está o grupo que vem depois. A letra N diz que ele está no nitrogênio"], ramo: ["Ramos", "diz o que está pendurado na cadeia"], anel: ["Anel", "o anel aromático de seis carbonos"] };
-const REGRAS = [[/^[\dN](,[\dN])*/, "pos"], [/^(di)?(metil|etil|propil)/, "ramo"], [/^nitro/, "func"], [/^anilina/, "func"], [/^benzeno/, "anel"], [/^benz(?=amida|onitrila)/, "anel"], [/^o(?=nitrila)/, ""],
-  [/^(met|et|prop|but|pent|hex|hept|oct)(?=an|-)/, "cad"], [/^(an|en)o(?=nitrila)/, "lig"], [/^ano$/, "lig"], [/^(an|en)/, "lig"], [/^(amina|amida|nitrila)/, "func"], [/^-/, ""]];
+const REGRAS = [[/^[\dN](,[\dN])*/, "pos"], [/^(di)?(metil|etil|propil|fenil)/, "ramo"], [/^(di|tri)?nitro/, "func"], [/^anilina/, "func"], [/^benzeno/, "anel"], [/^benz(?=amida|onitrila)/, "anel"], [/^o(?=nitrila)/, ""],
+  [/^(met|et|prop|but|pent|hex|hept|oct)(?=an|-)/, "cad"], [/^(an|en)o(?=nitrila|di|-)/, "lig"], [/^ano$/, "lig"], [/^(an|en)/, "lig"], [/^(di)?(amina|amida|nitrila)/, "func"], [/^-/, ""]];
 export function partes(nome){ const L = []; let r = nome; while (r) { const x = REGRAS.map(([e, p]) => [e.exec(r)?.[0], p]).find(y => y[0]); if (!x) throw new Error(`parte desconhecida: ${r} em ${nome}`); L.push(x); r = r.slice(x[0].length); } return L; }
 export const PRE = { met: 1, et: 2, prop: 3, but: 4, pent: 5, hex: 6, hept: 7, oct: 8 };
 /* o que no nome mostra cada função */

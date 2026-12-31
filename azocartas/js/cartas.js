@@ -1,5 +1,5 @@
-/* AzoCartas · as cartas. O baralho tem 16 pranchas de 12 cartas, as mesmas do AzoNomes: 80 de número, 36 especiais, 48 de função (CF, 12 por função) e 28 de estrutura (CE, 7 por função).
-   Onde o AzoNomes mostra o nome, aqui a carta mostra a estrutura. CARTAS guarda as 192, com o código prancha-posição. A função, o nome e o desenho vêm de moleculas.js, que sai dos módulos do OrganiLab. Sem DOM. */
+/* AzoCartas · as cartas. O baralho tem 220 cartas em 19 pranchas: 18 de 12 e a última de 4, as mesmas do AzoNomes: 80 de número, 36 especiais, 48 de função (CF, 12 por função) e 56 de estrutura (CE, 14 por função).
+   Onde o AzoNomes mostra o nome, aqui a carta mostra a estrutura. CARTAS guarda as 220, com o código prancha-posição. A função, o nome e o desenho vêm de moleculas.js, que sai dos módulos do OrganiLab. Sem DOM. */
 import { MOL } from "./moleculas.js";
 export const CORES = { vm: { nome: "vermelho", simb: "triângulo", hex: "#d3202a", txt: "#fff" }, vd: { nome: "verde", simb: "círculo", hex: "#0a7a3c", txt: "#fff" }, am: { nome: "amarelo", simb: "losango", hex: "#ffd21a", txt: "#1f1e22" }, az: { nome: "azul", simb: "quadrado", hex: "#1257b0", txt: "#fff" } };
 export const FUNCOES = {
@@ -35,8 +35,12 @@ const PRANCHAS = [
   [...f("nitro"), ...N([["CCCN"], ["CC(C)N"], ["CC(C)CCN"], ["CC(N)CC(C)C"]])],
   N([["CNCC"], ["CCN(C)C"], ["Nc1ccccc1"], ["CC(N)=O", "acetamida"], ["CC(C)C(N)=O"], ["CCC(C)CC(N)=O"], ["CNC(C)=O"], ["CN(C)C=O", "dimetilformamida"], ["CCN(CC)C(=O)CC"], ["NC(=O)c1ccccc1"], ["CC#N", "acetonitrila"], ["CCCC#N"]]),
   N([["CC(C)C#N"], ["CC(C)CC#N"], ["CCC(C)(C)C#N"], ["C=CC#N", "acrilonitrila"], ["N#Cc1ccccc1"], ["C[N+](=O)[O-]"], ["CC(C)[N+](=O)[O-]"], ["CCCC[N+](=O)[O-]"], ["CC(C)CC[N+](=O)[O-]"], ["CCC(C)(C)[N+](=O)[O-]"], ["CCC(C)C(C)[N+](=O)[O-]"], ["[O-][N+](=O)c1ccccc1"]]),
+  /* segunda leva (31/12/2026): mais sete estruturas por função. Vem depois das outras para não mudar o código das cartas já impressas; a última prancha tem só quatro. */
+  N([["CN"], ["CCN"], ["CCCCN"], ["CC(C)(C)N", "terc-butilamina"], ["CNC", "dimetilamina"], ["CN(C)C", "trimetilamina"], ["NCCCCN", "putrescina"], ["NC=O", "formamida"], ["CCC(N)=O"], ["CCCC(N)=O"], ["C=CC(N)=O", "acrilamida"], ["CNC=O", "N-metilformamida"]]),
+  N([["CC(=O)N(C)C", "dimetilacetamida"], ["CC(=O)Nc1ccccc1", "acetanilida"], ["CCC#N"], ["CCCCC#N"], ["CCCCCC#N"], ["N#CCc1ccccc1", "cianeto de benzila"], ["N#CCC#N", "malononitrila"], ["N#CCCC#N", "succinonitrila"], ["N#CCCCCC#N", "adiponitrila"], ["CC[N+](=O)[O-]"], ["CCC[N+](=O)[O-]"], ["CCC(C)[N+](=O)[O-]"]]),
+  N([["CC(C)CCC[N+](=O)[O-]"], ["Cc1c([N+](=O)[O-])cc([N+](=O)[O-])cc1[N+](=O)[O-]", "TNT"], ["[O-][N+](=O)c1cccc([N+](=O)[O-])c1"], ["Cc1ccc([N+](=O)[O-])cc1"]]),
 ];
-if (PRANCHAS.some(L => L.length !== 12)) throw new Error("prancha sem 12 cartas");
+if (PRANCHAS.some((L, i) => L.length !== 12 && i < PRANCHAS.length - 1)) throw new Error("prancha sem 12 cartas");
 export const CARTAS = PRANCHAS.flatMap((L, p) => L.map((c, i) => ({ id: p * 12 + i + 1, cod: `AC-${String(p + 1).padStart(2, "0")}${String(i + 1).padStart(2, "0")}`, prancha: p + 1, ...c })));
 export const BARALHO = CARTAS, carta = id => CARTAS[id - 1];
 export const func = c => c.tipo === "CF" ? c.valor : c.tipo === "CE" ? MOL[c.valor].f : null;
