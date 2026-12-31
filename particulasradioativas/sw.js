@@ -7,9 +7,9 @@ const V = new URL(self.location.href).searchParams.get("v") || "0";
 const CACHE = "radiolab-" + V, EXTERNO = "radiolab-externo";
 const MODULOS = ["app","auditoria","auditoria-dados","diagrama","elementos","inicio","mascote","motor","nuclideo","nuclideos","offline","series","sobre","verso"];
 const ARQUIVOS = [
-  "./", "index.html", "manifest.webmanifest?v=ic1", "css/radiolab.css?v=1", ...MODULOS.map(m => `js/${m}.js`), "js/app.js?v=1", "geptec-kit.js?v=1",
+  "./", "index.html", "manifest.webmanifest?v=ic2", "css/radiolab.css?v=1", ...MODULOS.map(m => `js/${m}.js`), "js/app.js?v=1", "geptec-kit.js?v=1",
   "dados/nuclideos.json",
-  "geptec-circulo.png", "geptec-horizontal.png", "ifal-horizontal.png", "ifal-vertical.png", "icone-192.png?v=ic1", "icone-512.png?v=ic1",
+  "geptec-circulo.png", "geptec-horizontal.png", "ifal-horizontal.png", "ifal-vertical.png", "icone-192.png?v=ic2", "icone-512.png?v=ic2",
   // do GeoMol: utilitários
   "../geometriamolecular/js/util.js",
   // do portal GEPTEC (login, acessibilidade, compartilhar, contador)

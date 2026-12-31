@@ -277,7 +277,7 @@ Usar a letra N nos nomes de aminas e amidas.",
         'expectativas' => ['reconhecer a função nitrogenada pelo nome', 'ligar um nome à estrutura', 'dizer o que cada parte de um nome informa'],
     ],
     'radiolab' => [
-        'descricao' => 'Versão digital do jogo de cartas Partículas Radioativas, de Ayrton Matheus da Silva Nascimento. A V1.0 traz a base de 76 nuclídeos das quatro séries radioativas e de exemplos do cotidiano, com os dados do IAEA LiveChart (ENSDF) e a fonte em cada registro; o motor do balanço nuclear, que separa a conta que fecha da transição que existe; o mapa das séries no diagrama N × Z; e a auditoria do produto. O jogo de cartas entra na V2.0.',
+        'descricao' => 'Versão digital do jogo de cartas Partículas Radioativas (2025), de Ayrton Matheus da Silva Nascimento. A V1.0 traz a base de 76 nuclídeos das quatro séries radioativas e de exemplos do cotidiano, com os dados do IAEA LiveChart (ENSDF) e a fonte em cada registro; o motor do balanço nuclear, que separa a conta que fecha da transição que existe; o mapa das séries no diagrama N × Z; e a auditoria do produto. O jogo de cartas entra na V2.0.',
         'area' => 'Química',
         'conteudos' => 'Radioatividade; emissões alfa, beta menos, beta mais, captura eletrônica e gama; séries radioativas; ramificações; meia-vida.',
         'objetivos' => "Dizer o que muda em A e Z em cada emissão.

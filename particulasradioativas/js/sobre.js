@@ -19,7 +19,7 @@ export function montar(el, ctx){
   <div class="cab"><h1>Sobre o RadioLab 3D</h1><p>Do núcleo instável à estabilidade: descubra, transforme e aprenda.</p></div>
   <div class="prosa">
     <h2>O jogo original</h2>
-    <p>O RadioLab 3D é a versão digital do jogo de cartas <b>Partículas Radioativas</b>, criado por <b>Ayrton Matheus da Silva Nascimento</b>. São 80 cartas: 48 de radionuclídeo e 32 de emissão (12 α em vermelho, 12 β⁻ em azul e 8 γ em amarelo), em sete pranchas de impressão (três de frente das cartas de radionuclídeo, uma das cartas de emissão e três de verso).</p>
+    <p>O RadioLab 3D é a versão digital do jogo de cartas <b>Partículas Radioativas</b>, criado em 2025 por <b>Ayrton Matheus da Silva Nascimento</b>. São 80 cartas: 48 de radionuclídeo e 32 de emissão (12 α em vermelho, 12 β⁻ em azul e 8 γ em amarelo), em sete pranchas de impressão (três de frente das cartas de radionuclídeo, uma das cartas de emissão e três de verso).</p>
     <p>As cartas não trazem as regras escritas. Por isso, a mecânica digital (que chega na V2.0) é uma adaptação a partir das orientações do projeto e fica registrada como adaptação, até que a coordenação indique o manual do jogo físico.</p>
     <h2>Correções das cartas</h2>
     <p>As correções abaixo foram conferidas na base científica e aprovadas pela coordenação em 31/12/2026. Elas valem para as cartas digitais; as cartas originais ficam guardadas como estão, como registro histórico.</p>
