@@ -3,7 +3,7 @@ import { $, $$, esc, aviso, confete, tocar, guardado, guardar, telaCheia } from 
 import { PONTOS, xp, nivel, missoes, medalhas } from "./xp.js";
 import { MOL } from "./moleculas.js";
 import { P, ligar, salvar } from "./progresso.js"; import { ligarAparencia, estatisticas } from "./aparencia.js"; import "./ver3d.js";
-import { capturaHTML } from "../../capdom.js?v=1";
+import { capturaHTML } from "../../capdom.js?v=2";
 import * as OFF from "./offline.js"; import { vestir, despir } from "./mascote.js";
 const NOME = "OxiCartas";
 const ROTAS = { inicio: ["inicio", "Início"], jogar: ["jogar", "Jogar"], aprender: ["aprender", "Unidades curtas"], desafios: ["desafios", "Desafios"], sala: ["sala", "Sala ao vivo"], turmas: ["turmas", "Turmas"], cartas: ["cartastela", "O baralho"], auditoria: ["auditoria", "Auditoria das cartas"], desempenho: ["desempenho", "Meu desempenho"], sobre: ["sobre", "Sobre o projeto"] };

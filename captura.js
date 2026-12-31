@@ -44,20 +44,26 @@ export function compor(c, { canvas, video, fundo }, marca, legenda){
 }
 const FM = "'Archivo','Plus Jakarta Sans','Segoe UI',sans-serif";
 /* nome da plataforma no canto, legível também no vídeo visto no celular */
+/* o ícone do app (icone-192.png da pasta do jogo, o mesmo do painel de logos), desenhado ao lado do nome */
+const ICONE = (() => { try { const l = document.querySelector('link[href*="icone-192"]'); if (!l) return null; const im = new Image(); im.src = l.href; return im; } catch (e) { return null; } })();
+const icone = () => ICONE && ICONE.complete && ICONE.naturalWidth ? ICONE : null;
 function carimbar(c, W, H, marca){
   let t = Math.max(14, Math.round(Math.min(W, H) / 28)); c.font = `800 ${t}px ${FM}`;
   const larg = c.measureText(marca).width; if (larg > W * 0.8) { t *= W * 0.8 / larg; c.font = `800 ${t}px ${FM}`; }
   c.textAlign = "right"; c.textBaseline = "bottom"; c.lineJoin = "round"; c.lineWidth = Math.max(3, t / 5); c.strokeStyle = "rgba(0,0,0,.55)"; c.fillStyle = "#fff";
-  c.strokeText(marca, W - t * 0.8, H - t * 0.6); c.fillText(marca, W - t * 0.8, H - t * 0.6);
+  const ic = icone(), s = t * 1.7, x = W - t * 0.8 - (ic ? s + t * 0.45 : 0);
+  if (ic) { c.save(); c.shadowColor = "rgba(0,0,0,.45)"; c.shadowBlur = t / 3; c.drawImage(ic, W - t * 0.8 - s, H - t * 0.6 - s * 0.92, s, s); c.restore(); }
+  c.strokeText(marca, x, H - t * 0.6); c.fillText(marca, x, H - t * 0.6);
 }
 /* faixa embaixo: o que está na vista (legenda = { titulo, sub }) à esquerda e a plataforma à direita */
 function faixa(c, W, H, marca, { titulo = "", sub = "" }){
   const u = Math.max(14, Math.min(W, H) / 24), h = u * 2.7, m = u * 0.8, [plat, ...inst] = marca.split(" · ");
   const texto = (s, x, y, peso, tam, alin, max) => { c.font = `${peso} ${tam}px ${FM}`; const l = c.measureText(s).width; if (l > max) c.font = `${peso} ${Math.max(tam * 0.6, tam * max / l)}px ${FM}`; c.textAlign = alin; c.fillText(s, x, y, max); };
   c.fillStyle = "rgba(20,25,29,.86)"; c.fillRect(0, H - h, W, h); c.fillStyle = "#fff"; c.textBaseline = "middle";
-  const max = titulo ? W * 0.4 : W - 2 * m; c.font = `800 ${u}px ${FM}`; const dir = Math.min(max, c.measureText(plat).width);
-  texto(plat, W - m, H - h * 0.64, 800, u, "right", max); texto(inst.join(" · "), W - m, H - h * 0.27, 500, u * 0.66, "right", max);
-  if (titulo) { const r = W - dir - 3 * m; texto(titulo, m, H - h * (sub ? 0.64 : 0.5), 700, u, "left", r); if (sub) texto(sub, m, H - h * 0.27, 500, u * 0.7, "left", r); }
+  const ic = icone(), s = h * 0.72, d = ic ? s + m * 0.6 : 0; if (ic) c.drawImage(ic, W - m - s, H - h + (h - s) / 2, s, s);
+  const max = titulo ? W * 0.4 : W - 2 * m - d; c.font = `800 ${u}px ${FM}`; const dir = Math.min(max, c.measureText(plat).width);
+  texto(plat, W - m - d, H - h * 0.64, 800, u, "right", max); texto(inst.join(" · "), W - m - d, H - h * 0.27, 500, u * 0.66, "right", max);
+  if (titulo) { const r = W - dir - d - 3 * m; texto(titulo, m, H - h * (sub ? 0.64 : 0.5), 700, u, "left", r); if (sub) texto(sub, m, H - h * 0.27, 500, u * 0.7, "left", r); }
 }
 export function novoCanvas(canvas){
   const cv = document.createElement("canvas");

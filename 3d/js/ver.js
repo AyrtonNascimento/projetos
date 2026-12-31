@@ -3,12 +3,12 @@
    A RA e a RV são as do LABQUIM (rarv.js): as cenas entram na lista como se fossem materiais.
    ========================================================= */
 import * as THREE from "three";
-import { suporta3D, usdzDe } from "../../vidrariasequipamentos/js/visor3d.js?v=20261220a";
-import { suportaXR, iniciarWebXR, iniciarRV } from "../../vidrariasequipamentos/js/rarv.js?v=20261220a";
-import { qrSvg } from "../../vidrariasequipamentos/js/marcador.js?v=20261220a";
-import { barraCaptura } from "../../captura.js?v=6";
-import { buscarCena, montarCena } from "./cena.js?v=20261220a";
-import { Palco } from "./palco.js?v=20261220a";
+import { suporta3D, usdzDe } from "../../vidrariasequipamentos/js/visor3d.js?v=20261231a";
+import { suportaXR, iniciarWebXR, iniciarRV } from "../../vidrariasequipamentos/js/rarv.js?v=20261231a";
+import { qrSvg } from "../../vidrariasequipamentos/js/marcador.js?v=20261231a";
+import { barraCaptura } from "../../captura.js?v=7";
+import { buscarCena, montarCena } from "./cena.js?v=20261231a";
+import { Palco } from "./palco.js?v=20261231a";
 import { PROJETOS } from "./dados.js?v=6";
 
 const $ = s => document.querySelector(s), esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));

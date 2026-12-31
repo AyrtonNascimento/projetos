@@ -8,7 +8,7 @@
    sistema desligadas; quem precisa de menos movimento usa o botão 🎬 ou o ♿.
    A página precisa do importmap com "three". Uso: veja dadospauling/js/dados3d.js.
    ========================================================= */
-import { barraCaptura } from "./captura.js?v=6";
+import { barraCaptura } from "./captura.js?v=7";
 
 const CSS = `
 .d3-lugar{display:flex;flex-direction:column;align-items:center;gap:6px;flex-shrink:0}

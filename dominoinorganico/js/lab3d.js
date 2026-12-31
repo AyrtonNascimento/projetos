@@ -84,7 +84,7 @@ export function expSVG(exp) {
 let LQ = null, LQerro = false;
 export async function carregarLabquim() {
   if (LQ || LQerro) return LQ;
-  try { LQ = await import("../../vidrariasequipamentos/js/modelos3d.js?v=20261220a"); } catch (e) { LQerro = true; console.warn("LABQUIM indisponível:", e); }
+  try { LQ = await import("../../vidrariasequipamentos/js/modelos3d.js?v=20261231a"); } catch (e) { LQerro = true; console.warn("LABQUIM indisponível:", e); }
   return LQ;
 }
 export const labquimOk = () => !!LQ;

@@ -5,7 +5,7 @@
    quadro, com o giro das roletas. Aparece nas telas Roletas, Treino e Modo clássico.
    As moléculas em 3D têm a própria barra, dentro do visor (mol3d.js → palco3d.js).
    ========================================================= */
-import { barraCaptura } from "../../captura.js?v=6";
+import { barraCaptura } from "../../captura.js?v=7";
 /* mesma marca e mesmo nome de arquivo do palco 3D, sem carregar o Three.js aqui */
 const MARCA_CAP = "Roletas dos Hidrocarbonetos · GEPTEC/IFAL";
 const arquivoCap = (t, modo) => `roletas-hidrocarbonetos-${t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}-${modo}`;

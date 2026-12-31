@@ -2,7 +2,7 @@
    #/jogar/<modo> joga as rodadas. Toda correção vem de partida.js (regras de A, Z e da base), nunca de IA.
    Foto e gravação da mesa: só o administrador (capdom.js). */
 import { $, $$, esc } from "../../geometriamolecular/js/util.js";
-import { capturaHTML } from "../../capdom.js?v=1";
+import { capturaHTML } from "../../capdom.js?v=2";
 import * as Pm from "./partida.js";
 import { EMISSOES, ROT } from "./baralho.js";
 import { cartaNucleo, cartaEmissao } from "./cartaui.js";

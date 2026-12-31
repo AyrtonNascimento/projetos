@@ -162,7 +162,7 @@ t("questões com modelo 3D depois de responder", QUESTOES_CAP.filter(q => q.m3d)
 t("resultado da rodada tem botão 3D", ler("js/rodada.js").includes("botao3D(av.cad"));
 t("importmap do Three.js", html.includes('"three": "./lib/three/three.module.min.js"'));
 for (const f of (sw.match(/"(lib\/three\/[^"]+)"/g) || []).map(s => s.slice(1, -1))) t(`existe ${f}`, existsSync(join(RAIZ, f)));
-t("sw guarda o Three.js", sw.includes("lib/three/three.module.min.js") && sw.includes("../captura.js?v=6"));
+t("sw guarda o Three.js", sw.includes("lib/three/three.module.min.js") && sw.includes("../captura.js?v=7"));
 t("captura só para administrador (captura.js)", /barra\.hidden = !ehAdmin\(\)/.test(ler("../captura.js")));
 t("cap2d não carrega o Three.js", !/palco3d/.test(ler("js/cap2d.js").split("\n").filter(l => l.startsWith("import")).join("\n")));
 

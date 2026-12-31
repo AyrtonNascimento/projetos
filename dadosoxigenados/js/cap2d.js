@@ -5,7 +5,7 @@
    quadro. Aparece na tela Dados (jogo, desafios, dados soltos e planificações).
    Veio do RoletasLab 3D. As moléculas em 3D têm a própria barra, dentro do visor (visor.js).
    ========================================================= */
-import { barraCaptura } from "../../captura.js?v=6";
+import { barraCaptura } from "../../captura.js?v=7";
 /* mesma marca e mesmo nome de arquivo do palco 3D, sem carregar o Three.js aqui */
 const MARCA_CAP = "OxigenoDados 3D · GEPTEC/IFAL";
 const arquivoCap = (t, modo) => `oxigenodados-${t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}-${modo}`;

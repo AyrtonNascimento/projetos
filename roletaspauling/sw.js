@@ -11,7 +11,7 @@ const ARQUIVOS = [
   "./", "index.html", "manifest.webmanifest?v=rp1", "css/roletaspauling.css?v=2", ...MODULOS.map(m => `js/${m}.js`), "js/app.js?v=2", "geptec-kit.js?v=1",
   "geptec-circulo.png", "geptec-horizontal.png", "ifal-horizontal.png", "ifal-vertical.png", "icone-192.png?v=rp1", "icone-512.png?v=rp1",
   "../dominoinorganico/js/tabela.js", "../geometriamolecular/js/util.js", "../geometriamolecular/vendor/three/three.module.min.js",
-  "../auth.js?v=25", "../acessibilidade.js?v=2", "../compartilhar.js?v=1", "../contador.js?v=2", "../captura.js?v=6", "../mp4inteiro.js?v=1", "../3d/botao.js?v=1"
+  "../auth.js?v=25", "../acessibilidade.js?v=2", "../compartilhar.js?v=1", "../contador.js?v=2", "../captura.js?v=7", "../logo-jogo.js?v=1", "../mp4inteiro.js?v=1", "../3d/botao.js?v=1"
 ];
 
 self.addEventListener("install", e => {

@@ -4,7 +4,7 @@
    reconhece os próprios cartões. A imagem da câmera não sai do aparelho.
    ========================================================= */
 import { $, esc } from "../../../geometriamolecular/js/util.js";
-import { barraCaptura } from "../../../captura.js?v=6";
+import { barraCaptura } from "../../../captura.js?v=7";
 import { FUNCOES } from "./funcoes.js"; import { NOME, BITS, CODIGOS } from "./codigos.js";
 
 let promAruco = null;

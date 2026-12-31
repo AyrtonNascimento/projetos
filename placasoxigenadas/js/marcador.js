@@ -4,7 +4,7 @@
    RoletasLab 40 a 99 e o OrganiLab 100 a 154 e o OxigenoDados 160 a 219: cada plataforma só reconhece os próprios cartões. A imagem da câmera não sai do aparelho.
    ========================================================= */
 import { $, esc } from "../../geometriamolecular/js/util.js";
-import { barraCaptura } from "../../captura.js?v=6";
+import { barraCaptura } from "../../captura.js?v=7";
 import { FUNCOES } from "./funcoes.js";
 
 let promAruco = null;

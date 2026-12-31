@@ -6,7 +6,7 @@ import { esc } from "./util.js?v=20261226s";
 
 const BASE = "../vidrariasequipamentos/";   // links e CSS (relativos ao index.html)
 const MOD = new URL("../../vidrariasequipamentos/", import.meta.url).href;   // import() é relativo a este arquivo
-const V = "?v=20261220a";
+const V = "?v=20261231a";
 let mods = null;
 async function carregar(){
   if (!mods) mods = Promise.all([

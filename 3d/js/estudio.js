@@ -5,10 +5,10 @@
    ========================================================= */
 import * as THREE from "three";
 import { TransformControls } from "../../vidrariasequipamentos/lib/three/addons/controls/TransformControls.js";
-import { paraExportar } from "../../vidrariasequipamentos/js/base3d.js?v=20261220a";
-import { qrSvg } from "../../vidrariasequipamentos/js/marcador.js?v=20261220a";
-import { criarObjeto, posicionar, lerMolecula, lerGlb, buscarCena, montarCena, molecula, substancia } from "./cena.js?v=20261220a";
-import { Palco, AMBIENTE, PISOS, baixar, carimbo } from "./palco.js?v=20261220a";
+import { paraExportar } from "../../vidrariasequipamentos/js/base3d.js?v=20261231a";
+import { qrSvg } from "../../vidrariasequipamentos/js/marcador.js?v=20261231a";
+import { criarObjeto, posicionar, lerMolecula, lerGlb, buscarCena, montarCena, molecula, substancia } from "./cena.js?v=20261231a";
+import { Palco, AMBIENTE, PISOS, baixar, carimbo } from "./palco.js?v=20261231a";
 import { PROJETOS, SUBSTANCIAS, FORMAS, MATERIAIS, COM_LIQUIDO, SO_COR, COM_VISOR } from "./dados.js?v=6";
 
 const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];

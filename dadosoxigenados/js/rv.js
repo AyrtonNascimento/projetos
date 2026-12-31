@@ -5,7 +5,7 @@
 import * as THREE from "three";
 import { Visor, construirGrupo, descricao, limpar, capturarVisor, placaNome, legendaDe, MARCA } from "./visor.js";
 import { $, esc, toast, semMovimento } from "../../geometriamolecular/js/util.js";
-import { barraCaptura } from "../../captura.js?v=6";
+import { barraCaptura } from "../../captura.js?v=7";
 import { suporta3D } from "./molecula.js";
 import { opcoesMoleculas } from "./ra.js";
 import { quebrar } from "../../organica/js/desenho2d.js";

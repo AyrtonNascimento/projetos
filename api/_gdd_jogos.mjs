@@ -16,7 +16,7 @@ const PADRAO_ACESS = {
   "Libras (VLibras)": "Avatar do VLibras (governo federal) traduz o texto da página para Libras."
 };
 const acess = (mudar = {}) => Object.keys(PADRAO_ACESS).map((k) => [k, mudar[k] || PADRAO_ACESS[k]]);
-const COMUNS = "auth.js (conta e login) · acessibilidade.js (12 ajustes + VLibras) · contador.js (acessos) · compartilhar.js (redes) · geptec-kit.js (faixa IFAL/GEPTEC, regras e autoavaliação)";
+const COMUNS = "auth.js (conta e login) · acessibilidade.js (12 ajustes + VLibras) · contador.js (acessos) · compartilhar.js (redes) · geptec-kit.js (faixa IFAL/GEPTEC, regras e autoavaliação) · logo-jogo.js (a logo do app no cabeçalho e na mesa)";
 const LIB_COMUNS = [
   ["VLibras", "atual", "LGPL", "Avatar de Libras, carregado pelo acessibilidade.js"],
   ["PHPMailer (no servidor)", "6.9.3", "LGPL 2.1", "Envia a autoavaliação por e-mail ao professor"]

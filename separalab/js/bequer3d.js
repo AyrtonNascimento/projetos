@@ -7,7 +7,7 @@ import * as THREE from "three";
 import { SUBST } from "./materiais.js?v=20261226s";
 import { molecula, infoMol } from "./moleculas3d.js?v=20261226s";
 
-const MOD = new URL("../../vidrariasequipamentos/js/", import.meta.url).href, V = "?v=20261220a";
+const MOD = new URL("../../vidrariasequipamentos/js/", import.meta.url).href, V = "?v=20261231a";
 let libs = null;
 export function carregarLab(){
   if (!libs) libs = Promise.all([import(MOD + "visor3d.js" + V), import(MOD + "modelos3d.js" + V), import(MOD + "base3d.js" + V)])

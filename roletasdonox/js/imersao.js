@@ -3,7 +3,7 @@
    Cada modo só fica liberado onde funciona de verdade. A imagem da câmera não sai do aparelho. */
 import * as THREE from "three";
 import { $, $$, esc, toast } from "../../geometriamolecular/js/util.js";
-import { barraCaptura } from "../../captura.js?v=6";
+import { barraCaptura } from "../../captura.js?v=7";
 import { Modelo, luzes } from "./mundo3d.js";
 import { criarObjeto } from "./objetos3d.js";
 import { limpar } from "./cena3d.js";

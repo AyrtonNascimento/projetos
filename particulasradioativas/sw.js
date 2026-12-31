@@ -13,7 +13,7 @@ const ARQUIVOS = [
   // do GeoMol: utilitários
   "../geometriamolecular/js/util.js",
   // 3D: Three.js do GeoMol e a foto/gravação comum do portal
-  "../geometriamolecular/vendor/three/three.module.min.js", "../geometriamolecular/vendor/three/addons/controls/OrbitControls.js", "../captura.js?v=6", "../capdom.js?v=1", "../mp4inteiro.js?v=1",
+  "../geometriamolecular/vendor/three/three.module.min.js", "../geometriamolecular/vendor/three/addons/controls/OrbitControls.js", "../captura.js?v=7", "../logo-jogo.js?v=1", "../capdom.js?v=2", "../mp4inteiro.js?v=1",
   // do portal GEPTEC (login, acessibilidade, compartilhar, contador)
   "../auth.js?v=30", "../acessibilidade.js?v=2", "../compartilhar.js?v=1", "../contador.js?v=2"
 ];

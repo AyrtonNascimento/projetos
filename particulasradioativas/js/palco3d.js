@@ -5,7 +5,7 @@
    · RV: tela cheia no espaço; óculos de papelão (tela dividida), mover com o celular (giroscópio) e óculos VR (WebXR).
    Sem WebGL, mostra o desenho 2D. Com "menos movimento", começa parada no estado final. */
 import * as THREE from "three";
-import { barraCaptura } from "../../captura.js?v=6";
+import { barraCaptura } from "../../captura.js?v=7";
 import { OrbitControls } from "../../geometriamolecular/vendor/three/addons/controls/OrbitControls.js";
 import { esc } from "../../geometriamolecular/js/util.js";
 /* menos movimento: a preferência do sistema ou o ajuste do ♿ */

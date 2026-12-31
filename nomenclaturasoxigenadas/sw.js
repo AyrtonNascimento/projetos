@@ -14,7 +14,7 @@ const ARQUIVOS = [
   ...["util", "visor3d", "quimica", "vsepr"].map(m => `../geometriamolecular/js/${m}.js`),
   ...["controls/OrbitControls", "exporters/GLTFExporter", "exporters/USDZExporter", "libs/fflate.module"].map(m => `../geometriamolecular/vendor/three/addons/${m}.js`),
   ...["mascote", "palco", "personagens"].map(m => `../mascote/${m}.js`),
-  "../auth.js?v=28", "../acessibilidade.js?v=2", "../compartilhar.js?v=1", "../contador.js?v=2", "../captura.js?v=6", "../capdom.js?v=1", "../mp4inteiro.js?v=1", "../3d/botao.js?v=1"
+  "../auth.js?v=28", "../acessibilidade.js?v=2", "../compartilhar.js?v=1", "../contador.js?v=2", "../captura.js?v=7", "../logo-jogo.js?v=1", "../capdom.js?v=2", "../mp4inteiro.js?v=1", "../3d/botao.js?v=1"
 ];
 
 self.addEventListener("install", e => {

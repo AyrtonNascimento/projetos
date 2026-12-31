@@ -11,9 +11,9 @@ const ARQUIVOS = [
   "./", "index.html", "manifest.webmanifest?v=ic2", `css/separalab.css?v=${V}`, ...MODULOS.map(m => `js/${m}.js?v=${V}`), "geptec-kit.js?v=1",
   "geptec-circulo.png", "geptec-horizontal.png", "ifal-horizontal.png", "ifal-vertical.png", "icone-192.png?v=ic2", "icone-512.png?v=ic2",
   // do LABQUIM: three.js, QR Code e o acervo de vidrarias
-  "../vidrariasequipamentos/lib/three/three.module.min.js", "../vidrariasequipamentos/lib/qrcode/qrcode.js", "../vidrariasequipamentos/acervo.js?v=20261220a",
+  "../vidrariasequipamentos/lib/three/three.module.min.js", "../vidrariasequipamentos/lib/qrcode/qrcode.js", "../vidrariasequipamentos/acervo.js?v=20261231a",
   // do portal GEPTEC (login, acessibilidade, compartilhar, contador, botão das cenas 3D)
-  "../auth.js?v=20", "../acessibilidade.js?v=2", "../compartilhar.js?v=1", "../contador.js?v=2", "../3d/botao.js?v=1",
+  "../auth.js?v=20", "../acessibilidade.js?v=2", "../logo-jogo.js?v=1", "../compartilhar.js?v=1", "../contador.js?v=2", "../3d/botao.js?v=1",
   // o relatório em PDF e Word usa o exportador do GEPTEC Valida
   "../valida/exportar.js?v=1"
 ];

@@ -6,7 +6,7 @@ import { esc, ler, reduzMov } from "./util.js?v=20261226s";
 import { carregarLab, gravador, ehAdmin } from "./bequer3d.js?v=20261226s";
 import { kit, CENA_DE } from "./cenas3d.js?v=20261226s";
 
-const MOD = new URL("../../vidrariasequipamentos/", import.meta.url).href, V = "?v=20261220a";
+const MOD = new URL("../../vidrariasequipamentos/", import.meta.url).href, V = "?v=20261231a";
 let rv = null; const carregarRV = () => rv || (rv = import(MOD + "js/rarv.js?v=20261226b"));
 function cssRV(){ if (document.getElementById("cssRarv")) return; const l = document.createElement("link"); l.id = "cssRarv"; l.rel = "stylesheet"; l.href = "../vidrariasequipamentos/rarv.css?v=20261226c"; document.head.appendChild(l); }
 export const temCena = id => !!CENA_DE[id];

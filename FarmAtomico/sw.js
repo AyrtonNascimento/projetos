@@ -21,7 +21,7 @@ const ARQUIVOS = [
   "lib/three/three.module.min.js", ...["controls/OrbitControls", "environments/RoomEnvironment", "exporters/USDZExporter", "libs/fflate.module"].map(m => `lib/three/addons/${m}.js`),
   "lib/chartjs/chart.umd.min.js", "lib/qrcode/qrcode.js",
   // do portal GEPTEC (login, acessibilidade, compartilhar, contador, gráficos, conteúdo do projeto, cenas 3D, foto e gravação)
-  "../auth.js", "../acessibilidade.js", "../compartilhar.js", "../contador.js", "../graficos.js", "../projeto-conteudo.js", "../3d/botao.js",
+  "../auth.js", "../acessibilidade.js", "../logo-jogo.js?v=1", "../compartilhar.js", "../contador.js", "../graficos.js", "../projeto-conteudo.js", "../3d/botao.js",
   "../captura.js", "../mp4inteiro.js"
 ];
 

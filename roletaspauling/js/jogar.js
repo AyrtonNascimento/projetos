@@ -2,7 +2,7 @@
 import { $, $$, esc, tocar, falar, confete, telaCheia, semAnimar } from "./util.js";
 import * as A from "./atomo.js"; import * as R from "./roletas.js"; import * as B from "./banco.js";
 import { Roda } from "./roda.js"; import { questao, caixasHTML } from "./questao.js";
-import { barraCaptura } from "../../captura.js?v=6";
+import { barraCaptura } from "../../captura.js?v=7";
 export const MODOS = {
   classico: ["Clássico", "Os três giros e uma leitura rápida do resultado: camada, capacidade e elétrons que faltam."],
   aprendizagem: ["Aprendizagem", "Os três giros e o desafio completo, com uma dica antes de cada pergunta."],

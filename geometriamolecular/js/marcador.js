@@ -6,7 +6,7 @@
    (Android e iPhone), sem aplicativo: só precisa de câmera e HTTPS.
    ========================================================= */
 import { $, esc, msgErro, dialogo, toast, formulaNoCanvas } from "./util.js";
-import { barraCaptura } from "../../captura.js?v=6";
+import { barraCaptura } from "../../captura.js?v=7";
 
 /* Número do marcador de cada molécula. NÃO reordenar: os cartões já impressos usam estes números.
    Molécula nova entra no fim da lista. */

@@ -14,7 +14,7 @@ const ARQUIVOS = [
   // do portal GEPTEC (login, acessibilidade, compartilhar, contador, botão das cenas 3D)
   // os dados em 3D (kit dos jogos de dados, mesa com física, Three.js) e a foto/gravação
   "js/dados3d.js", "../dados3d.js", "../dadosoxigenados/js/dados/mesa3d.js", "../geometriamolecular/vendor/three/three.module.min.js", "../captura.js", "../mp4inteiro.js",
-  "../auth.js", "../acessibilidade.js", "../compartilhar.js", "../contador.js", "../3d/botao.js"
+  "../auth.js", "../acessibilidade.js", "../logo-jogo.js?v=1", "../compartilhar.js", "../contador.js", "../3d/botao.js"
 ];
 
 self.addEventListener("install", e => {

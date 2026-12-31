@@ -16,7 +16,7 @@ const ARQUIVOS = [
   "lib/three/three.module.min.js", "lib/three/addons/controls/OrbitControls.js", "lib/three/addons/environments/RoomEnvironment.js",
   "lib/three/addons/exporters/USDZExporter.js", "lib/three/addons/libs/fflate.module.js",
   // foto e gravação (só administrador), do portal GEPTEC
-  "../captura.js?v=6", "../mp4inteiro.js?v=1",
+  "../captura.js?v=7", "../logo-jogo.js?v=1", "../mp4inteiro.js?v=1",
   // o motor de nomenclatura do OrganiLab 3D (corrige os nomes)
   "../organica/js/estrutura.js", "../organica/js/nomenclatura.js",
   // do portal GEPTEC (login, acessibilidade, compartilhar, contador)

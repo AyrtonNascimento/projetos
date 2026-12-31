@@ -155,7 +155,7 @@ export async function miniaturas(cartoes, { mapa = CENAS, w = 280, h = 200, rotu
 }
 
 /* ---------- cena grande, para girar e aproximar ---------- */
-const MOD = new URL("../../vidrariasequipamentos/", import.meta.url).href, VR = "?v=20261220a";
+const MOD = new URL("../../vidrariasequipamentos/", import.meta.url).href, VR = "?v=20261231a";
 let rv = null; const carregarRV = () => rv || (rv = import(MOD + "js/rarv.js?v=20261226b"));
 function cssRV(){ if (document.getElementById("cssRarv")) return; const l = document.createElement("link"); l.id = "cssRarv"; l.rel = "stylesheet"; l.href = "../vidrariasequipamentos/rarv.css?v=20261226c"; document.head.appendChild(l); }
 const tamanho = g => { g.updateMatrixWorld(true); const b = new THREE.Box3(); g.traverse(o => { if (o.isMesh && !o.isInstancedMesh) b.expandByObject(o); }); if (b.isEmpty()) g.traverse(o => { if (o.isInstancedMesh) { o.computeBoundingBox?.(); b.expandByObject(o); } }); const t = b.getSize(V()); g.userData.tamanho = { x: t.x || .1, y: t.y || .1, z: t.z || .1 }; return g; };

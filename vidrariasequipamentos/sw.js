@@ -6,7 +6,7 @@
    Ao trocar o ?v= de um módulo em js/, troque o mesmo ?v= aqui e o carimbo do registro em js/offline.js. */
 const V = new URL(self.location.href).searchParams.get("v") || "0";
 const CACHE = "labquim-" + V, EXTERNO = "labquim-externo";
-const M = "20261220a";
+const M = "20261231a";
 const M2 = "20261226b", NOVOS = ["rarv", "ra-pagina"]; // módulos trocados depois (o resto do site importa os outros com M)
 const MODULOS = ["atualizar3d", "base3d", "captura", "editor", "epi3d", "equip3d", "marcador", "modelos3d", "ra-pagina", "rarv", "utensilios3d", "visor3d"];
 const ARQUIVOS = [
@@ -22,7 +22,7 @@ const ARQUIVOS = [
   ...["agitador", "banho-maria", "barra-magnetica", "capela", "jaleco", "micropipeta", "microscopio", "phmetro", "termometro"].map(m => `modelos/${m}.png`),
   // do portal GEPTEC (login, acessibilidade, compartilhar, contador, conteúdo editável, foto e gravação, cenas 3D)
   "../auth.js?v=20", "../acessibilidade.js?v=2", "../compartilhar.js?v=1", "../contador.js?v=2", "../projeto-conteudo.js?v=2",
-  "../captura.js?v=6", "../mp4inteiro.js?v=1", "../zip.js?v=1", "../3d/botao.js?v=1", `../3d/js/cena.js?v=${M}`, `../3d/js/palco.js?v=${M}`
+  "../captura.js?v=7", "../logo-jogo.js?v=1", "../mp4inteiro.js?v=1", "../zip.js?v=1", "../3d/botao.js?v=1", `../3d/js/cena.js?v=${M}`, `../3d/js/palco.js?v=${M}`
 ];
 
 self.addEventListener("install", e => {

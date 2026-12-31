@@ -11,7 +11,7 @@ const ARQUIVOS = [
   "geptec-circulo.png", "geptec-horizontal.png", "ifal-horizontal.png", "ifal-vertical.png", "icone-192.png?v=esc1", "icone-512.png?v=esc1",
   "../geometriamolecular/vendor/three/three.module.min.js", "../geometriamolecular/js/util.js", "../geometriamolecular/vendor/qrcode/qrcode.js", "../geometriamolecular/vendor/three/addons/exporters/USDZExporter.js", "../geometriamolecular/vendor/three/addons/libs/fflate.module.js",
   // do portal GEPTEC (login, acessibilidade, compartilhar, contador, foto e gravação, cenas 3D)
-  "../auth.js?v=23", "../acessibilidade.js?v=2", "../compartilhar.js?v=1", "../contador.js?v=2", "../captura.js?v=6", "../mp4inteiro.js?v=1", "../zip.js?v=1", "../3d/botao.js?v=1"
+  "../auth.js?v=23", "../acessibilidade.js?v=2", "../compartilhar.js?v=1", "../contador.js?v=2", "../captura.js?v=7", "../logo-jogo.js?v=1", "../mp4inteiro.js?v=1", "../zip.js?v=1", "../3d/botao.js?v=1"
 ];
 
 self.addEventListener("install", e => {

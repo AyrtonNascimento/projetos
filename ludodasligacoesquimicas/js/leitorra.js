@@ -2,7 +2,7 @@
    A câmera procura os marcadores próprios do Ludo (codigos.js) com o js-aruco2 do GeoMol Quest e põe a molécula em 3D
    em pé sobre cada cartão. Mais de um cartão na mesa: aparecem todas. A imagem da câmera não sai do aparelho. */
 import { $, esc } from "./util.js";
-import { barraCaptura } from "../../captura.js?v=6";
+import { barraCaptura } from "../../captura.js?v=7";
 import { NOME, BITS, CODIGOS, ORDEM } from "./codigos.js";
 
 let promAruco = null;

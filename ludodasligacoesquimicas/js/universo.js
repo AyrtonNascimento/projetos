@@ -105,7 +105,7 @@ export async function cTabuleiro(P, { n = 4, galeria = false } = {}){
 
 /* ---------- a bancada com as vidrarias do LABQUIM ---------- */
 export async function cBancada(P){
-  const M3 = await import("../../vidrariasequipamentos/js/modelos3d.js?v=20261220a"), mundo = new THREE.Group(); P.add(mundo);
+  const M3 = await import("../../vidrariasequipamentos/js/modelos3d.js?v=20261231a"), mundo = new THREE.Group(); P.add(mundo);
   const mesa = new THREE.Mesh(new THREE.BoxGeometry(7.4, 0.24, 3.2), mat(0xd9dde6)); mesa.position.y = -0.12; mundo.add(info(mesa, "A bancada do laboratório. Toque numa vidraria para saber para que ela serve."));
   const K = 14, itens = [["bequer", -2.6, "Béquer: com água e sal de cozinha. O NaCl se dissolve: a água separa os íons Na⁺ e Cl⁻, que ficam soltos e conduzem corrente."],
     ["erlenmeyer", -0.9, "Erlenmeyer: bom para agitar soluções sem derramar. Ligação iônica ou covalente? Teste a condutividade da solução."],

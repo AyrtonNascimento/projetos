@@ -9,7 +9,7 @@
    Uso:  const cap = capturaHTML(onde, () => elemento, { nome: () => "oxinomes-mesa", marca: "OxiNomes · GEPTEC/IFAL" });
          cap.remover() ao sair da tela.
    ========================================================= */
-import { barraCaptura } from "./captura.js?v=6";
+import { barraCaptura } from "./captura.js?v=7";
 
 const dados = async u => { const r = await fetch(u); if (!r.ok) throw new Error(u); const b = await r.blob(); return new Promise((ok, no) => { const f = new FileReader(); f.onload = () => ok(f.result); f.onerror = no; f.readAsDataURL(b); }); };
 const cacheImg = new Map(), img = u => { if (/^data:/.test(u)) return Promise.resolve(u); if (!cacheImg.has(u)) cacheImg.set(u, dados(u).catch(() => "")); return cacheImg.get(u); };

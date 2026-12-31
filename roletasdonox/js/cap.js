@@ -1,6 +1,6 @@
 /* Roletas do NOX · foto e gravação (só administrador): os botões vêm de ../../captura.js. Na partida, um quadro é redesenhado
    a cada instante com o que está na tela (a roda em 3D, a carta ou o resultado), porque a página em si não pode ser gravada. */
-import { barraCaptura } from "../../captura.js?v=6";
+import { barraCaptura } from "../../captura.js?v=7";
 
 let MARCA = "Roletas do NOX · GEPTEC/IFAL"; export const marcar = n => { MARCA = `${n} · GEPTEC/IFAL`; }; // a ponte troca o nome
 const L = 1080, F = "'Archivo','Segoe UI',sans-serif", FC = { verde: ["#e9f7ab", "#aede00"], vermelho: ["#ffb5b1", "#e8130c"], azul: ["#9bd0fb", "#0062b8"], roxo: ["#dfc8f8", "#5f00a5"] };

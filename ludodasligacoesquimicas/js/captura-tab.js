@@ -2,7 +2,7 @@
    O tabuleiro e as peças são SVG: a cada décimo de segundo eles são copiados para um quadro (canvas) de 1280 × 760,
    com a vez, o dado, o que aconteceu e, se estiver aberta, a carta da Casa de Questão. A barra de captura do GEPTEC
    (captura.js) tira a foto ou grava esse quadro; ela só aparece para o administrador. */
-import { barraCaptura } from "../../captura.js?v=6";
+import { barraCaptura } from "../../captura.js?v=7";
 
 const MARCA = "Ludo das Ligações Químicas · GEPTEC/IFAL";
 const LARG = 1280, ALT = 760, M = 36;

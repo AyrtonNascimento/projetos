@@ -6,7 +6,7 @@
    Com “reduzir movimento”, tudo fica parado. O 3D usa o palco do Dominó (RA, RV, foto e gravação).
    ========================================================= */
 import { distribuicao, CAMADAS, POR_SIMBOLO, CATEGORIAS } from "./tabela.js?v=20261227a";
-import { barraCaptura } from "../../captura.js?v=6";
+import { barraCaptura } from "../../captura.js?v=7";
 
 const escH = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const parado = () => matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("a11y-movimento");

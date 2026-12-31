@@ -7,7 +7,7 @@
 import * as THREE from "three";
 import { Visor as VisorBase } from "../../geometriamolecular/js/visor3d.js";
 import { num } from "../../geometriamolecular/js/util.js";
-import { barraCaptura } from "../../captura.js?v=6";
+import { barraCaptura } from "../../captura.js?v=7";
 import { preparar, FUNCOES, CATEGORIAS } from "./estrutura.js";
 import { COR_CAT } from "./desenho2d.js";
 

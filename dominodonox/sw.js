@@ -9,7 +9,7 @@ const ARQUIVOS = [
   "./", "index.html", "manifest.webmanifest?v=dx2", "css/dominodonox.css?v=2", ...MODULOS.map(m => `js/${m}.js`), "js/app.js?v=2", "geptec-kit.js?v=1",
   "geptec-circulo.png", "geptec-horizontal.png", "ifal-horizontal.png", "ifal-vertical.png", "icone-192.png?v=dx2", "icone-512.png?v=dx2",
   ...Array.from({ length: 28 }, (_, i) => `pecas/${String(i + 1).padStart(2, "0")}.webp`), "pecas/verso.webp", ...["bancada3d","calcular","cap","cena3d","conteudo","cotidiano","diario","enem","festa","figuras","imersao","laboratorio","mundo3d","objetos3d","ponte","professor","simulado","tabela","unidade","voz","nox/bancada","nox/banco","nox/cartas","nox/diario","nox/enem","nox/extras","nox/formas","nox/mundo","nox/oficina","nox/partida","nox/quimica","nox/roletas"].map(m => `../roletasdonox/js/${m}.js`), "../roletasdonox/css/ponte.css?v=1", ...["2017-104","2018-125","2019-98","2019-114","2019-123","2022-122","2024-120","2024b-128","2024b-129"].map(f => `../roletasdonox/enem/${f}.webp`), "../geometriamolecular/vendor/three/addons/exporters/USDZExporter.js", "../geometriamolecular/vendor/three/addons/libs/fflate.module.js", "../mascote/mascote.js", "../mascote/palco.js", "../mascote/personagens.js", "../geometriamolecular/js/util.js", "../geometriamolecular/vendor/three/three.module.min.js",
-  "../auth.js?v=26", "../acessibilidade.js?v=2", "../compartilhar.js?v=1", "../contador.js?v=2", "../captura.js?v=6", "../mp4inteiro.js?v=1", "../3d/botao.js?v=1"
+  "../auth.js?v=26", "../acessibilidade.js?v=2", "../compartilhar.js?v=1", "../contador.js?v=2", "../captura.js?v=7", "../logo-jogo.js?v=1", "../mp4inteiro.js?v=1", "../3d/botao.js?v=1"
 ];
 
 self.addEventListener("install", e => {
