@@ -45,6 +45,8 @@ const V_PRODUTOS = [
     ['baralho_nox', 'Baralho do NOX Digital', 'baralhodonox', 'B', 'Jogo digital', '1,4', 'Baralho do número de oxidação com 56 cartas: formar pares, calcular e justificar.', '🃏'],
     ['oxicartas', 'OxiCartas', 'oxicartas', 'B', 'Jogo digital', '1,4', 'Jogo de cartas das funções orgânicas oxigenadas: associar função e estrutura e justificar.', '🧙'],
     ['oxinomes', 'OxiNomes', 'nomenclaturasoxigenadas', 'B', 'Jogo digital', '1,4', 'Jogo de cartas da nomenclatura das funções oxigenadas: ler o nome, achar a função e ligar à estrutura.', '🏷️'],
+    ['azonomes', 'AzoNomes', 'azonomes', 'B', 'Jogo digital', '1,4', 'Jogo de cartas da nomenclatura das funções nitrogenadas: ler o nome, achar a função e ligar à estrutura.', '🔵'],
+    ['azocartas', 'AzoCartas', 'azocartas', 'B', 'Jogo digital', '1,4', 'Jogo de cartas das funções orgânicas nitrogenadas: associar função e estrutura e justificar.', '🃏'],
     ['farm', 'Farm Atômico', 'FarmAtomico', 'B', 'Plataforma educacional', '1,4', 'O Caminho da Aura.', '⚛️'],
     ['nucleo', 'NÚCLEO LAB', 'NucleoLab', 'B', 'Simulador', '1,3,4', 'Laboratório Virtual de Física e Química Nuclear.', '☢️'],
     ['probabilidade', 'Roleta da Probabilidade', 'roleta', 'B', 'Jogo digital', '1,4', 'Probabilidade e genética com roleta.', '🎰'],
@@ -254,6 +256,40 @@ const V_FICHAS = [
         'acessibilidade' => 'Cada cor tem um símbolo. Teclado e nomes para leitor de tela. Arrastar tem alternativa por toque. Modos escuro, alto contraste e menos estímulos. Sons desligados no início. Sem tempo limite. Botão de acessibilidade do portal.',
         'link' => 'https://institutoidv.org/geptec/nomenclaturasoxigenadas/',
         'expectativas' => ['reconhecer a função orgânica pelo nome', 'ligar um nome à estrutura', 'dizer o que cada parte de um nome informa'],
+    ],
+    'azonomes' => [
+        'descricao' => 'Jogo de cartas sobre a nomenclatura das funções orgânicas nitrogenadas, com 192 cartas: números, especiais, funções e nomes. A carta entra na mesa pela cor, pelo número, pelo símbolo ou pela função, e o nome precisa mostrar o que prova a função.',
+        'area' => 'Química',
+        'conteudos' => 'Nomenclatura de aminas, amidas, nitrilas e nitrocompostos (IUPAC 2013); cadeia principal, ramos, posição e a letra N.',
+        'objetivos' => "Reconhecer a função pelo nome.
+Separar um nome em partes e dizer o que cada uma informa.
+Ligar o nome à estrutura.
+Usar a letra N nos nomes de aminas e amidas.",
+        'publico' => 'Ensino médio, técnico integrado e EJA; licenciatura em Química',
+        'nivel' => 'Ensino médio, técnico integrado e superior',
+        'tempo' => 'De 10 a 50 min',
+        'jogadores' => 'Individual, contra até 3 computadores, ou de 2 a 9 grupos no mesmo aparelho',
+        'recursos' => 'Celular, tablet ou computador; funciona sem internet depois da primeira visita.',
+        'acessibilidade' => 'Cada cor tem um símbolo. Teclado e nomes para leitor de tela. Arrastar tem alternativa por toque. Modos escuro, alto contraste e menos estímulos. Sons desligados no início. Sem tempo limite. Botão de acessibilidade do portal.',
+        'link' => 'https://institutoidv.org/geptec/azonomes/',
+        'expectativas' => ['reconhecer a função nitrogenada pelo nome', 'ligar um nome à estrutura', 'dizer o que cada parte de um nome informa'],
+    ],
+    'azocartas' => [
+        'descricao' => 'Jogo de cartas sobre as funções orgânicas nitrogenadas, com 192 cartas: números, especiais, funções e estruturas. A carta entra na mesa pela cor, pelo número, pelo símbolo ou pela função, e a ligação química pede uma justificativa.',
+        'area' => 'Química',
+        'conteudos' => 'Aminas, amidas, nitrilas e nitrocompostos: grupo funcional, fórmula condensada e fórmula molecular.',
+        'objetivos' => "Reconhecer a função em uma estrutura.
+Achar o grupo funcional.
+Justificar por que uma estrutura combina com uma função.
+Comparar moléculas pela função e pela fórmula.",
+        'publico' => 'Ensino médio, técnico integrado e EJA; licenciatura em Química',
+        'nivel' => 'Ensino médio, técnico integrado e superior',
+        'tempo' => 'De 10 a 50 min',
+        'jogadores' => 'Individual, contra até 3 computadores, ou de 2 a 9 grupos no mesmo aparelho',
+        'recursos' => 'Celular, tablet ou computador; funciona sem internet depois da primeira visita.',
+        'acessibilidade' => 'Cada cor tem um símbolo. Teclado e nomes para leitor de tela. Arrastar tem alternativa por toque. Modos escuro, alto contraste e menos estímulos. Sons desligados no início. Sem tempo limite. Botão de acessibilidade do portal.',
+        'link' => 'https://institutoidv.org/geptec/azocartas/',
+        'expectativas' => ['reconhecer a função nitrogenada em uma estrutura', 'achar o grupo funcional', 'justificar a ligação entre função e estrutura'],
     ],
     'oxicartas' => [
         'descricao' => 'Versão digital de um jogo de cartas sobre as funções orgânicas oxigenadas, com 207 cartas: números, especiais, funções e estruturas. A carta entra na mesa pela cor, pelo número, pelo símbolo ou pela função. No modo Aprendizagem, o estudante diz o que prova a ligação. Joga-se contra o computador ou em grupos. Traz oito unidades conceituais, um treino de achar o grupo funcional e a auditoria das cartas.',

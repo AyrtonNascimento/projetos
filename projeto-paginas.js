@@ -29,6 +29,8 @@
     baralhodonox: { p: "baralho_nox", nome: "Baralho do NOX Digital", sub: "Calcule, associe, desafie e aprenda Química!", emoji: "🃏", cor: "#2b2a2c", cor2: "#f87600" },
     oxicartas: { p: "oxicartas", nome: "OxiCartas", sub: "Descubra, associe e domine as funções orgânicas!", emoji: "🧙", cor: "#1f1e22", cor2: "#1257b0" },
     nomenclaturasoxigenadas: { p: "oxinomes", nome: "OxiNomes", sub: "Leia o nome, descubra a função e monte a molécula!", emoji: "🏷️", cor: "#1f1e22", cor2: "#0a7a3c" },
+    azonomes: { p: "azonomes", nome: "AzoNomes", sub: "Leia o nome, descubra a função e monte a molécula!", emoji: "🔵", cor: "#0d3b78", cor2: "#1257b0" },
+    azocartas: { p: "azocartas", nome: "AzoCartas", sub: "Descubra, associe e domine as funções orgânicas!", emoji: "🃏", cor: "#1f1e22", cor2: "#4338ca" },
     roletasdoshidrocarbonetos: { p: "hidrocarbonetos", nome: "Roletas dos Hidrocarbonetos", sub: "Nomenclatura de hidrocarbonetos com três roletas", emoji: "🌀", cor: "#0b2447", cor2: "#f5b301" },
     dadospauling: { p: "dadospauling", nome: "Dados Pauling", sub: "Distribuição Eletrônica com dados", emoji: "🎲", cor: "#257de0", cor2: "#0891b2" },
     diagramadelinuspauling: { p: "roleta", nome: "EletroGiro", sub: "Diagrama de Linus Pauling", emoji: "🎡", cor: "#0ea5e9", cor2: "#4338ca" },

@@ -1,0 +1,38 @@
+/* AzoNomes · o que muda em relação à folha base (base.css, a mesma do OxiCartas): o azul do nitrogênio, o nome em partes e a janela 3D */
+:root{--marca:#1257b0;--ks:#1257b0}
+html[data-tema=claro] .topo{background:#0d3b78}
+.q-nome{font:900 clamp(1.35rem,1.1rem + 1.6vw,2rem)/1.2 var(--fb);margin:14px 0 18px;overflow-wrap:anywhere}
+.np{display:flex;flex-wrap:wrap;align-items:flex-start;gap:4px 3px;margin:14px 0 16px;font:900 clamp(1.3rem,1.05rem + 1.4vw,1.9rem)/1.2 var(--fb)}
+.np i{font-style:normal;padding:8px 0;white-space:pre}.np button{display:grid;justify-items:center;min-width:46px;min-height:50px;padding:7px 8px;border:2px solid var(--traco);border-radius:8px;background:var(--papel);color:var(--tinta);font:inherit;cursor:pointer}
+.np button:hover:enabled{background:var(--amarelo);color:#1f1e22}.np button:disabled{cursor:default;opacity:1}.np small{font:700 .8rem/1.2 var(--ft);color:var(--tinta2)}.np small:empty{display:none}
+.np .sim{background:#0d4fa0;color:#fff;border-color:#0d4fa0}.np .sim small{color:#fff}.np .nao{border-style:dashed;text-decoration:line-through}
+.np-l{margin:12px 0 0;display:grid;gap:8px}.np-l div{display:grid;grid-template-columns:minmax(84px,auto) 1fr;gap:12px;align-items:baseline}.np-l dt{font:900 1.05rem var(--fb)}.np-l dd{margin:0}
+.fins{list-style:none;margin:20px 0 40px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 12px}.fins li{margin:0}.fins a{display:grid;gap:6px;color:var(--tinta);text-decoration:none;line-height:1.25}.fins b{font:900 1.55rem/1.1 var(--fb);padding:0 0 8px;border-bottom:5px solid var(--marca)}.fins a:hover span{text-decoration:underline}.fins small{font-size:.95rem;color:var(--tinta2);overflow-wrap:anywhere}
+.v3-g{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:start}.v3-g .est{max-width:210px;border:1px solid var(--linha)}.v3>section{width:min(900px,100%)}
+.un .q-m{margin:8px 0}.qz .q-m{width:190px}.tr{max-width:640px}
+.par{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,370px),1fr));gap:26px 34px;list-style:none;margin:14px 0 0;padding:0}.par li{display:grid;grid-template-columns:104px 104px minmax(0,1fr);gap:12px;align-items:start;margin:0}.par figure{margin:0}.par figcaption{font-size:.92rem;margin-top:4px}.par svg{width:100%;height:auto;display:block}.par p{margin:0 0 8px;font-size:1rem;line-height:1.45}
+@media(max-width:1000px){.fins{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:700px){.fins{grid-template-columns:repeat(2,minmax(0,1fr))}.v3-g{grid-template-columns:1fr}}
+@media(max-width:420px){.par li{grid-template-columns:1fr 1fr}.par li>div{grid-column:1/-1}.par svg{max-width:150px}}
+.un-c{align-items:start}
+/* Laboratório */
+.lab{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:26px 44px;align-items:start;scroll-margin-top:84px}.lab .q h2{outline:0}
+.lab-m{position:relative;background:#fff;border:2px solid var(--traco);border-radius:10px;overflow:hidden;aspect-ratio:1;color:#1f1e22}.lab-m .est{border-radius:0}.lab-m button{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border:2px dashed #0d4fa0;border-radius:50%;background:none;cursor:pointer;padding:0}.lab-m button:hover{background:#ffe27a55}.lab-m button[aria-pressed=true]{border:3px solid #0d4fa0}.lab-m button:focus-visible{outline:3px solid #1257b0;outline-offset:1px}
+.lab-l{aspect-ratio:4/3;display:grid;place-items:center}.lab-l>div{position:absolute;inset:6px;display:grid;place-items:center}.lab-l svg{position:absolute;inset:0;margin:auto;width:100%;height:100%}
+.lab-p{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}.lab-p li{margin:0;padding:5px 10px;border:2px solid var(--linha);border-radius:6px;color:var(--tinta2);font-size:.95rem;line-height:1.25}.lab-p b{font-weight:400}.lab-p span{display:block;font-weight:700;color:var(--tinta)}.lab-p .ok{border-color:var(--ok)}.lab-p [aria-current]{border-color:var(--traco);background:var(--amarelo);color:#1f1e22}.lab-p [aria-current] b{font-weight:700}
+.lab-num{grid-template-columns:repeat(auto-fit,minmax(0,230px))}.lab-nome{font:900 clamp(1.15rem,1rem + 1vw,1.6rem)/1.3 var(--fb);min-height:2.6em;padding:12px 14px;border:2px solid var(--traco);border-radius:8px;background:var(--papel);margin:12px 0;overflow-wrap:anywhere}.lab-b button:disabled{opacity:.35}
+.lab-i details{margin-top:8px}.lab-d{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:12px}.lab-d li{margin:0}.lab-d a{display:block;color:var(--tinta);font-weight:700;text-align:center;text-decoration:none}.lab-d .est{border:2px solid var(--linha);margin-bottom:4px}.lab-d a:hover .est{border-color:var(--marca)}
+.lab-n{list-style:none;padding:0;margin:14px 0 0;columns:3 230px}.lab-n li{margin:0;padding:7px 0;break-inside:avoid}
+.lab-c,.lab-k,.lab-x{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 0}.lab-c output{font:900 1.5rem var(--fb);min-width:1.6em;text-align:center}.lab-c .bt,.lab-k .bt{min-width:46px;padding-inline:10px}.lab-k b{margin-right:6px}.lab-k [aria-pressed=true],.lab-g [aria-pressed=true]{background:var(--amarelo);color:#1f1e22;border-color:#1f1e22}
+.lab-g{margin:16px 0 0}.lab-g>div{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.lab-g .bt{padding-inline:13px}.lab-x{color:var(--tinta2);min-height:46px}.lab-x .bt{padding-inline:11px}
+@media(max-width:860px){.lab{grid-template-columns:minmax(0,1fr)}.lab-e{max-width:420px}.lab-l{aspect-ratio:3/2}}
+@media(max-width:560px){.lab-num{grid-template-columns:repeat(2,minmax(0,1fr))}.lab-k .bt{min-width:44px;padding-inline:4px}}
+.lab fieldset.seg{border:0;padding:0}
+/* com 13 áreas no menu, os links ficam um pouco mais compactos entre 1240 e 1599 px (abaixo disso o menu vira botão) */
+@media(min-width:1240px) and (max-width:1599px){.topo{gap:0 12px}.abas a{padding-inline:4px;font-size:.93rem}}
+
+/* foto e gravação da mesa (só administrador) */
+.cap-jogo{display:flex;justify-content:flex-end;max-width:1100px;margin:.4rem auto 0;padding:0 1rem}.cap-jogo[hidden]{display:none}
+.cap-jogo .cap-barra{position:static;display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}.cap-jogo .cap-barra[hidden]{display:none!important}
+.cap-jogo .cap-barra button{border:1px solid #8d99a1;border-radius:8px;background:#fff;color:#1b2126;min-height:44px;padding:4px 10px;font-weight:700;font-size:.9rem;cursor:pointer}
+.cap-jogo .cap-barra button:focus-visible{outline:3px solid #2553c4;outline-offset:2px}

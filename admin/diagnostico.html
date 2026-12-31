@@ -371,6 +371,16 @@ const PROJ = [
     await P("Textos do projeto (leitura)", () => chamar("projeto-conteudo", "", null, "p=oxinomes"));
     await P("Validação: ficha pública no GEPTEC Valida", () => chamar("valida", "produto", null, "p=oxinomes", "a"), "ok", (j) => j.produto ? (j.produto.publico ? "resultados publicados" : "sem resultados publicados (normal antes da coleta)") : false);
   } },
+  { id: "azonomes", nome: "AzoNomes", sub: "progresso salvo e textos do projeto", fn: async (P) => {
+    await P(`Progresso de "azonomes" (leitura)`, () => chamar("progresso", "", null, "jogo=azonomes"), "ok", (r) => r.dados ? "tem progresso salvo" : "sem progresso (normal)");
+    await P("Textos do projeto (leitura)", () => chamar("projeto-conteudo", "", null, "p=azonomes"));
+    await P("Validação: ficha pública no GEPTEC Valida", () => chamar("valida", "produto", null, "p=azonomes", "a"), "ok", (j) => j.produto ? (j.produto.publico ? "resultados publicados" : "sem resultados publicados (normal antes da coleta)") : false);
+  } },
+  { id: "azocartas", nome: "AzoCartas", sub: "progresso salvo e textos do projeto", fn: async (P) => {
+    await P(`Progresso de "azocartas" (leitura)`, () => chamar("progresso", "", null, "jogo=azocartas"), "ok", (r) => r.dados ? "tem progresso salvo" : "sem progresso (normal)");
+    await P("Textos do projeto (leitura)", () => chamar("projeto-conteudo", "", null, "p=azocartas"));
+    await P("Validação: ficha pública no GEPTEC Valida", () => chamar("valida", "produto", null, "p=azocartas", "a"), "ok", (j) => j.produto ? (j.produto.publico ? "resultados publicados" : "sem resultados publicados (normal antes da coleta)") : false);
+  } },
   { id: "hidrocarbonetos", nome: "Roletas dos Hidrocarbonetos", sub: "progresso salvo e textos do projeto", fn: async (P) => {
     await P(`Progresso de "hidrocarbonetos" (leitura)`, () => chamar("progresso", "", null, "jogo=hidrocarbonetos"), "ok", (r) => r.dados ? "tem progresso salvo" : "sem progresso (normal)");
     await P("Textos do projeto (leitura)", () => chamar("projeto-conteudo", "", null, "p=hidrocarbonetos"));
