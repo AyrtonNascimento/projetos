@@ -53,6 +53,7 @@ export const PRANCHAS = [
   { id: "G", nome: "Prancha geral", sobre: "20 cartas de emissão" },
   { id: "C", nome: "Complementares (digitais)", sobre: "Núcleos que faltavam nas séries (C4) e a série do neptúnio-237 (C5)" }
 ];
+/* C8 aprovada em 31/12/2026; o texto oficial fica em sobre.js (CORRECOES) */
 export const C8 = ["C8", "A carta Pa-234 de P1 ocupa o lugar do protactínio da série do U-238.", "Na série, o Th-234 decai (β⁻) quase sempre para o estado metaestável Pa-234m, que dá o U-234. A carta digital é a do Pa-234m; o Pa-234 (estado fundamental) aparece como ramificação (0,16 %, por TI)."];
 export const COR_COMPLEMENTAR = "#4B5563";
 

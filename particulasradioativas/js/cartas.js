@@ -1,11 +1,11 @@
 /* RadioLab 3D · galeria das cartas (V2.0): as 80 cartas do jogo físico, já corrigidas, e as complementares digitais.
    Cada carta abre com Virar (verso novo), Ouvir e Ver em 3D, e mostra o que estava impresso na carta original. */
 import { $, $$, esc } from "../../geometriamolecular/js/util.js";
-import { baralho, PRANCHAS, C8, EMISSOES } from "./baralho.js";
+import { baralho, PRANCHAS, EMISSOES } from "./baralho.js";
 import { CORRECOES } from "./sobre.js";
 import { carta, versoHTML, falar, ouvir } from "./cartaui.js";
 
-const TODAS = [...CORRECOES, C8];
+const TODAS = CORRECOES;
 const prancha = c => c.cod.split("-")[0];
 
 export function montar(el, ctx, [cod]){
@@ -47,7 +47,7 @@ export function montar(el, ctx, [cod]){
         <p>${c.cod.startsWith("C-") ? "Carta <b>complementar</b>: não existe no jogo físico. A versão digital a criou para a série ficar completa." + (c.ramo ? " Ela fica fora do caminho mais provável (ramificação) e aparece no nível Especialista." : "")
           : `Carta da <b>${esc(PRANCHAS.find(x => x.id === prancha(c)).nome)}</b> do jogo físico.`}</p>
         ${imp ? `<p><b>Impresso na carta original:</b> ${esc(imp.s)}, A = ${imp.A}, Z = ${imp.Z}. A carta digital é a do ${esc(n.nome)} (A = ${n.A}, Z = ${n.Z}).</p>` : ""}
-        ${corr.length ? `<ul class="corr">${corr.map(([k, a, b]) => `<li><b>${k}${k === "C8" ? " (proposta, aguarda aprovação)" : ""}.</b> ${esc(a)} <b>Na versão digital:</b> ${esc(b)}</li>`).join("")}</ul>` : ""}
+        ${corr.length ? `<ul class="corr">${corr.map(([k, a, b]) => `<li><b>${k}.</b> ${esc(a)} <b>Na versão digital:</b> ${esc(b)}</li>`).join("")}</ul>` : ""}
         ${n ? `<p><a href="#/nuclideo/${n.id}">Ficha completa do ${esc(n.nome)}</a>, com a fonte e a revisão científica.</p>` : ""}
       </div></div>`;
     $("#virar", det).onclick = e => { const v = e.currentTarget.getAttribute("aria-pressed") !== "true"; e.currentTarget.setAttribute("aria-pressed", String(v)); $("#giro", det).innerHTML = v ? versoHTML(230) : carta(D, c); };

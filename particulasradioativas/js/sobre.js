@@ -10,7 +10,8 @@ export const CORRECOES = [
   ["C4", "Faltam nuclídeos nas séries do tório e do U-235.", "Entram Po-212, Tl-208 e Pb-208; Tl-207 e Pb-207 (o Bi-211 decai quase todo por α, 99,724 %, até o Tl-207)."],
   ["C5", "A série do neptúnio-237 não tem cartas.", "A versão digital cria a série, do Np-237 ao Bi-209, com o caminho estendido até o Tl-205."],
   ["C6", "A fica no canto superior direito da carta e Z no inferior esquerdo.", "Na notação usual, A e Z ficam os dois à esquerda do símbolo. A carta original é mantida no registro histórico."],
-  ["C7", "O verso usa o trevo de risco radiológico.", "A versão digital tem um verso novo, sem o trevo; o original fica só no registro histórico."]
+  ["C7", "O verso usa o trevo de risco radiológico.", "A versão digital tem um verso novo, sem o trevo; o original fica só no registro histórico."],
+  ["C8", "A carta Pa-234 de P1 ocupa o lugar do protactínio da série do U-238.", "Na série, o Th-234 decai (β⁻) quase sempre para o estado metaestável Pa-234m, que dá o U-234. A carta digital é a do Pa-234m; o Pa-234 (estado fundamental) aparece como ramificação (0,16 %, por TI). Aprovada pela coordenação em 31/12/2026."]
 ];
 
 export function montar(el, ctx){
