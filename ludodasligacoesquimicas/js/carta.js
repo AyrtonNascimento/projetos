@@ -6,6 +6,7 @@ import { esc } from "./util.js";
 import { CATEGORIAS, TEMAS, REF, PARTES } from "./cartas.js";
 import { INFO } from "./tabuleiro.js";
 import { embaralhar } from "../../geometriamolecular/js/util.js";
+import { MOD_DO_TEMA, porId } from "./conteudo/modulos.js";
 
 const DICAS = {
   valencia: "Valência é quantas ligações o átomo faz. Ela não tem sinal.",
@@ -48,7 +49,7 @@ export function abrirCarta(o){
       const orig = c.correcao ? `<details class="carta-orig"><summary>Como estava no jogo de papel</summary><p><b>Pergunta:</b> ${esc(c.original.p)}<br><b>Resposta:</b> ${esc(c.original.r)}</p><p><b>Por que mudou:</b> ${esc(c.correcao.porque)}</p><p class="mini">${esc(REF[c.correcao.ref])}</p></details>` : "";
       fim.hidden = false;
       fim.innerHTML = `<p class="carta-res ${ok ? "ok" : "nao"}" role="status"><b>${ok ? "Acertou!" : "Não foi dessa vez."}</b> ${esc(J.nome)} ${esc(consequencia(c.cat, ok))}.</p>
-        <p><b>Resposta:</b> ${esc(c.r)}</p><p class="carta-exp">${esc(c.explica)}</p>${orig}<p class="mini">${esc(PARTES[c.parte])} · carta ${esc(c.id)}</p>
+        <p><b>Resposta:</b> ${esc(c.r)}</p><p class="carta-exp">${esc(c.explica)}</p>${!ok && !J.bot && porId(MOD_DO_TEMA[c.tema]) ? (m => `<p class="carta-rec">📘 Para estudar depois: <a href="#/aprender/${m.id}" target="_blank" rel="noopener">Módulo ${m.n} · ${esc(m.titulo)}</a> <span class="mini">(abre em outra aba; a partida continua aqui)</span></p>`)(porId(MOD_DO_TEMA[c.tema])) : ""}${orig}<p class="mini">${esc(PARTES[c.parte])} · carta ${esc(c.id)}</p>
         <div class="carta-bts"><button type="button" class="bt" data-a="seguir">Continuar a partida</button></div>`;
       const seguir = fim.querySelector("[data-a=seguir]");
       if (!ok && cat.erro === "rodada" && o.inclusivo && !J.bot) recuperar(seguir);

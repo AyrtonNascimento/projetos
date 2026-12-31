@@ -112,4 +112,39 @@ t("toda carta corrigida guarda o texto original, a justificativa e a referência
   c.forEach(x => verdade(x.original && x.correcao.porque && x.correcao.ref, x.id + " sem histórico completo"));
   verdade(CARTAS.find(x => x.id === "P2-06").certa.includes("Cl⁻"), "o cloro continua como cátion");
 });
+/* ---------- Etapa 2: Aprender e LabLigações (módulos com DOM: simula o mínimo do navegador) ---------- */
+globalThis.location = { href: "http://local/ludodasligacoesquimicas/" }; globalThis.localStorage = { getItem(){ return null; }, setItem(){} };
+globalThis.document = { documentElement: { dataset: {}, classList: { toggle(){}, contains(){ return false; } } }, addEventListener(){} };
+globalThis.matchMedia = () => ({ matches: false, addEventListener(){} });
+const { MODULOS, GLOSSARIO, MOD_DO_TEMA, porId } = await import("../js/conteudo/modulos.js");
+const { ELEMENTOS, el, distribuicao } = await import("../js/conteudo/elementos.js");
+const { MOLS, avaliar } = await import("../js/labmol.js");
+const { PARTES } = await import("../js/lab.js");
+const { LAB_PARTES, MODS_EM, NOVO, medalhas, xp } = await import("../js/xp.js");
+const { TEMAS } = await import("../js/cartas.js");
+t("o Aprender tem os 11 módulos do prompt, na ordem, com 3 exercícios cada", () => {
+  igual(MODULOS.map(m => m.n), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]); igual(MODULOS.filter(m => m.trilha === "em").map(m => m.id), MODS_EM);
+  MODULOS.forEach(m => { igual(m.ex.length, 3, m.id); m.ex.forEach(x => { igual(x.o.length, 3, m.id); verdade(!x.o.includes(x.c), m.id + ": a certa repetida nas erradas"); verdade(new Set(x.o).size === 3, m.id + ": erradas repetidas"); verdade(x.e.length > 30, m.id + ": explicação curta"); });
+    verdade(m.secoes.length >= 3 && m.exemplo.passos.length >= 3 && m.termos.length >= 4, m.id + " incompleto"); });
+});
+t("todo tema de carta recomenda um módulo que existe; o glossário não repete termo", () => {
+  Object.keys(TEMAS).forEach(k => verdade(porId(MOD_DO_TEMA[k]), "tema sem módulo: " + k)); igual(new Set(GLOSSARIO.map(g => g.t)).size, GLOSSARIO.length);
+});
+t("distribuição eletrônica dos 54 elementos soma Z e respeita as exceções medidas", () => {
+  igual(ELEMENTOS.length, 54); ELEMENTOS.forEach(e => igual(e.sub.reduce((a, x) => a + x[1], 0), e.z, e.s));
+  igual(distribuicao(24).slice(-2), [["4s", 1], ["3d", 5]]); igual(distribuicao(29).slice(-2), [["4s", 1], ["3d", 10]]); igual(distribuicao(47).slice(-2), [["5s", 1], ["4d", 10]]);
+  igual(el("Cl").cam, [2, 8, 7]); igual(el("Cl").val, 7); igual(el("Br").val, 7); igual(el("Fe").val, null); igual([el("Al").grupo, el("Al").periodo], [13, 3]); igual([el("Kr").grupo, el("Kr").periodo], [18, 4]);
+});
+t("o construtor de Lewis aceita a resposta de cada uma das 16 espécies e recusa as erradas", () => {
+  igual(MOLS.length, 16); MOLS.forEach(m => verdade(avaliar(m, m.resp[0], m.resp[1]).certo, m.id + " recusou a própria resposta"));
+  const co2 = MOLS.find(m => m.id === "co2"), h2o = MOLS.find(m => m.id === "h2o"), co3 = MOLS.find(m => m.id === "co3"), bf3 = MOLS.find(m => m.id === "bf3");
+  verdade(!avaliar(co2, [1, 1], 0).certo, "CO₂ com simples passou"); verdade(!avaliar(co2, [3, 1], 0).certo, "O≡C–O passou"); verdade(!avaliar(h2o, [1, 1], 1).certo, "água com 1 par passou");
+  verdade(avaliar(co3, [1, 1, 2], 0).certo, "a ressonância do carbonato não foi aceita"); verdade(!avaliar(bf3, [2, 1, 1], 0).certo, "BF₃ com dupla passou");
+  igual(avaliar(MOLS.find(m => m.id === "nh4"), [1, 1, 1, 1], 0).total, 8);
+});
+t("as 11 partes do LabLigações batem com a lista do XP e com as conquistas", () => {
+  igual(Object.keys(PARTES).sort(), [...LAB_PARTES].sort());
+  const P = NOVO(); LAB_PARTES.forEach(k => { P.lab[k] = 1; }); P.pts.lab = 11; MODS_EM.forEach(k => { P.mods[k] = { fim: 1, ex: [] }; });
+  verdade(medalhas(P).find(m => m.t === "Cientista do LabLigações").ok, "medalha do lab"); verdade(medalhas(P).find(m => m.t === "Estudante das Ligações").ok, "medalha do Aprender"); igual(xp(P), 110);
+});
 console.log(`\n${ok} certos, ${falhas} com falha`); process.exitCode = falhas ? 1 : 0;

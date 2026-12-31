@@ -11,13 +11,15 @@ export function montar(el, ctx){
     <div class="heroi"><div class="heroi-txt"><p class="sobretit">Jogo de tabuleiro digital · GEPTEC</p><h1>Ludo das Ligações Químicas</h1>
       <p class="lema">Cada jogada, uma ligação. Cada desafio, uma aprendizagem.</p>
       <p>O Ludo do jogo de papel do Prof. Ayrton Nascimento (JODEQ), agora no celular e no computador: quatro Bases Químicas, Torres Químicas, a Onda Eletromagnética e as Casas de Questão com cartas de ligações químicas.</p>
-      <p class="heroi-bts">${salva && !salva.E?.fim ? `<a class="bt grande" href="#/jogar/continuar">Continuar a partida</a> <a class="bt sec" href="#/jogar/nova">Nova partida</a>` : `<a class="bt grande" href="#/jogar/nova">Jogar agora</a>`} <a class="bt sec" href="#/manual">Como jogar</a></p>
+      <p class="heroi-bts">${salva && !salva.E?.fim ? `<a class="bt grande" href="#/jogar/continuar">Continuar a partida</a> <a class="bt sec" href="#/jogar/nova">Nova partida</a>` : `<a class="bt grande" href="#/jogar/nova">Jogar agora</a>`} <a class="bt sec" href="#/manual">Como jogar</a> <a class="bt sec" href="#/aprender">Estudar</a></p>
       <p data-instalar hidden></p></div>
       <div class="heroi-tab" aria-hidden="true">${tabuleiroSVG().replace(/role="img"[^>]*>/, ">").replace(/<title[\s\S]*?<\/desc>/, "")}</div></div>
     <div class="cartoes">
       <article class="cartao"><h2>De 2 a 4 bases</h2><p>Jogue sozinho contra o computador (fácil ou estratégico), com colegas no mesmo aparelho ou em duplas, até 8 pessoas.</p></article>
       <article class="cartao"><h2>As regras do jogo de papel</h2><p>Saída com 1 ou 6, o 6 dá outro lance, captura, Área de Segurança, “bate e volta” e Torres Químicas (que dá para desligar). O motor confere cada jogada.</p></article>
       <article class="cartao"><h2>${CARTAS.length} cartas revisadas</h2><p>As 36 cartas do jogo de papel e 12 de ligações covalentes do GT de Jogos. ${corr} cartas tiveram correção, com o texto original, a justificativa e a referência.</p></article>
+      <article class="cartao"><h2><a href="#/aprender">Aprender</a></h2><p>Onze módulos, do átomo às teorias da ligação, com exemplos resolvidos e exercícios. A carta errada no jogo indica o módulo para estudar.</p></article>
+      <article class="cartao"><h2><a href="#/lab">LabLigações</a></h2><p>Tabela periódica, formação de íons, construtor de Lewis, cristal, mar de elétrons e experimentos de condutividade e solubilidade.</p></article>
       <article class="cartao"><h2>Clássico ou automático</h2><p>No modo clássico, o Rei da Base lê a pergunta e diz se a resposta está certa. No automático, o sistema mostra as alternativas, corrige e explica.</p></article>
     </div>
     <div class="faixa"><p><b>Seu nível:</b> ${esc(nv.nome)} · ${t} XP. ${nv.prox ? `Faltam ${nv.falta} XP para ${esc(nv.prox)}.` : ""} O XP vem das cartas acertadas e da recuperação, nunca da vitória ou da sorte no dado. <a href="#/desempenho">Meu desempenho</a></p></div>

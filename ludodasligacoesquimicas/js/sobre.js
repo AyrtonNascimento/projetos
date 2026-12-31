@@ -3,8 +3,7 @@ import { esc } from "./util.js";
 import { REF } from "./cartas.js";
 
 const FALTA = [
-  ["Aprender Ligações Químicas", "Os 11 módulos (estrutura atômica, íons, ligações iônicas, covalentes e metálicas, octeto, geometria, polaridade, interações intermoleculares, cotidiano e conteúdos avançados), com trilhas e recomendação depois de cada erro."],
-  ["LabLigações", "Laboratório virtual: tabela periódica, elétrons de valência, formação de íons, estruturas de Lewis, montagem de moléculas e experimentos de condutividade e solubilidade."],
+  ["Videoaulas e áudios gravados", "Gravações para cada módulo do Aprender. Por enquanto, cada módulo tem o botão “Ouvir”, com a voz do aparelho."],
   ["Moléculas em 3D, Realidade Aumentada e Realidade Virtual", "Visualizador com H₂, O₂, N₂, H₂O, NH₃, CO₂, CH₄, BF₃, PCl₅, SF₆ e o retículo do NaCl; cartões com marcador e QR Code; o Universo das Ligações Químicas em RV."],
   ["Banco de questões", "Pelo menos 500 questões revisadas, em cinco níveis e vários formatos; o professor cria, importa e exporta. Questões feitas com inteligência artificial ficam pendentes até a revisão."],
   ["Partidas online e Sala de Aula ao Vivo", "Partidas entre aparelhos diferentes, com as jogadas conferidas no servidor, reconexão, turmas e salas com código e QR Code."],
@@ -26,13 +25,17 @@ export function montar(el){
     <li>O motor de regras completo, com testes automáticos de cada regra (saída com 1 ou 6, lances extras, captura, proteção nas saídas e na AS, torres, bloqueio, captura entre torres, bate e volta, fim e colocações).</li>
     <li>Partidas de 2 a 4 bases no mesmo aparelho, em duplas ou contra o computador (fácil ou estratégico), salvas automaticamente.</li>
     <li>As 48 cartas revisadas, nos modos clássico e automático, com voz, dica, explicação, histórico de correções e modo inclusivo.</li>
-    <li>Glossário, manual, desempenho com XP e conquistas, aparência clara, escura e de alto contraste e uso sem internet.</li></ul>
+    <li>Glossário, manual, desempenho com XP e conquistas, aparência clara, escura e de alto contraste e uso sem internet.</li>
+    <li><b>Aprender Ligações Químicas</b> (1.1): os 11 módulos, com texto, figura, exemplo resolvido passo a passo, glossário científico, 33 exercícios com explicação, mapa conceitual, trilhas de Ensino Médio e Superior e recomendação de módulo depois de cada carta errada.</li>
+    <li><b>LabLigações</b> (1.1): tabela periódica com distribuição eletrônica, formação de íons, montagem do cristal, construtor de Lewis com 16 espécies (geometria, σ e π, polaridade, cargas formais), mar de elétrons, moléculas de água e cinco experimentos virtuais (condutividade de materiais e de soluções, dissolução do sal, polar e apolar, comparação de materiais).</li></ul>
   <h2>Em desenvolvimento</h2><p>Estas partes ainda não existem. Elas entram uma etapa por vez e não aparecem como botão antes de funcionar:</p>
   <dl class="falta">${FALTA.map(([t, d]) => `<dt>${esc(t)}</dt><dd>${esc(d)}</dd>`).join("")}</dl>
   <h2>Referências científicas</h2><ul class="refs">${Object.values(REF).map(r => `<li>${esc(r)}</li>`).join("")}
     <li>ZANON, D. A. V.; GUERREIRO, M. A. S.; OLIVEIRA, R. C. Jogo didático Ludo Químico para o ensino de nomenclatura dos compostos orgânicos: projeto, produção, aplicação e avaliação. Ciências &amp; Cognição, v. 13, p. 72-81, 2008.</li>
+    <li>BROWN, T. L.; LEMAY, H. E.; BURSTEN, B. E.; MURPHY, C. J.; WOODWARD, P. M. Química: a ciência central. 13. ed. São Paulo: Pearson, 2016 (valores de energia de ligação, energia reticular e temperaturas usados no Aprender e no LabLigações).</li>
+    <li>Motor de geometria e polaridade do LabLigações: o mesmo do GeoMol Quest (GEPTEC), baseado em Atkins e Jones, Princípios de química, cap. 3.</li>
     <li>KISHIMOTO, T. M. (org.). Jogo, brinquedo, brincadeira e a educação. São Paulo: Cortez, 1996.</li></ul>
   <h2>Privacidade</h2><p>A partida e o progresso ficam neste aparelho. Com a conta do GEPTEC aberta, o progresso vai para a conta. Não há ranking público, e nenhum dado de acessibilidade é pedido.</p>
-  <h2>Versões</h2><ul><li>1.0 (31/12/2026): tabuleiro, motor de regras, partidas locais e contra o computador e as 48 cartas revisadas.</li></ul>
+  <h2>Versões</h2><ul><li>1.1 (31/12/2026): Aprender Ligações Químicas (11 módulos) e LabLigações (11 partes).</li><li>1.0 (31/12/2026): tabuleiro, motor de regras, partidas locais e contra o computador e as 48 cartas revisadas.</li></ul>
   <p><a class="bt sec" href="validacao.html">Validação do produto (GEPTEC Valida)</a> <a class="bt sec" href="contato.html">Contato</a></p></section>`;
 }

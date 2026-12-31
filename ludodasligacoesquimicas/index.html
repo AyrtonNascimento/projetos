@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ludo das Ligações Químicas · GEPTEC</title>
-<meta name="description" content="Ludo das Ligações Químicas digital: o jogo de tabuleiro com quatro Bases Químicas, Torres Químicas, a Onda Eletromagnética e Casas de Questão com cartas revisadas de ligações químicas. De 2 a 4 bases, contra o computador ou com colegas.">
+<meta name="description" content="Ludo das Ligações Químicas digital: o jogo de tabuleiro com quatro Bases Químicas, Torres Químicas, a Onda Eletromagnética e Casas de Questão com cartas revisadas de ligações químicas. De 2 a 4 bases, contra o computador ou com colegas. Com a área Aprender (11 módulos) e o laboratório virtual LabLigações.">
 <meta name="theme-color" content="#171933">
 <link rel="icon" href="icone-192.png?v=1">
 <link rel="manifest" href="manifest.webmanifest?v=1">
@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Nunito:wght@800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/ludo.css?v=1">
+<link rel="stylesheet" href="css/ludo.css?v=2">
 </head>
 <body class="jogo">
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -28,6 +28,8 @@
   <nav class="abas" id="abas" aria-label="Áreas">
     <a href="#/inicio" data-r="inicio">Início</a>
     <a href="#/jogar" data-r="jogar">Jogar</a>
+    <a href="#/aprender" data-r="aprender">Aprender</a>
+    <a href="#/lab" data-r="lab">LabLigações</a>
     <a href="#/manual" data-r="manual">Manual</a>
     <a href="#/cartas" data-r="cartas">Cartas</a>
     <a href="#/desempenho" data-r="desempenho">Desempenho</a>
@@ -70,7 +72,8 @@ GEPTEC.init({
       { t: "3. Torres Químicas", html: "<p>Duas peças da mesma cor na mesma casa formam uma torre. Ninguém passa por ela. Dá para desligar as torres antes da partida.</p>" },
       { t: "4. Casas de Questão", html: "<p>Parou numa casa com <b>?</b>, responde uma carta de ligações químicas. Acertar faz avançar; errar pode fazer voltar ou ficar uma rodada sem jogar, conforme a categoria da carta.</p>" },
       { t: "5. Chegar ao centro", html: "<p>Na Área de Segurança (AS) é preciso o número exato para entrar na Zona Final (ZF). Se sobrar, a peça bate e volta. Vence quem levar as quatro peças primeiro.</p>" },
-      { t: "Pontos", html: "<p>O XP vem das cartas acertadas e da recuperação. Vencer, a sorte no dado e errar não tiram nada.</p>" },
+      { t: "Pontos", html: "<p>O XP vem das cartas acertadas, da recuperação, dos módulos do Aprender e das partes do LabLigações. Vencer, a sorte no dado e errar não tiram nada.</p>" },
+      { t: "Estudar", html: "<p>Em <b>Aprender</b> há 11 módulos com exercícios; no <b>LabLigações</b>, a tabela periódica, o construtor de Lewis e os experimentos virtuais. Errou uma carta? Ela indica o módulo para estudar.</p>" },
       { t: "Para quem dá a aula", html: "<p>No <b>modo clássico</b>, o Rei da Base lê a carta e diz se a resposta está certa, como no jogo de papel. Em <b>Cartas</b> há as 48 cartas, com as correções e as referências.</p>" },
       { t: "Acessibilidade", html: "<p>Cada base tem cor, símbolo e textura. O botão ♿ muda letra, contraste e movimento, lê em voz alta e abre Libras. O <b>modo inclusivo</b> troca o \"fica uma rodada sem jogar\" por uma atividade de recuperação. Tudo funciona pelo teclado.</p>" }
     ],
@@ -82,12 +85,15 @@ GEPTEC.init({
     "Eu consigo prever o íon que um metal ou um ametal costuma formar.",
     "Eu consigo montar a fórmula de um composto iônico.",
     "Eu consigo diferenciar ligação iônica, covalente e metálica.",
-    "Eu consigo explicar a regra do octeto e os casos em que ela falha."
+    "Eu consigo explicar a regra do octeto e os casos em que ela falha.",
+    "Eu consigo montar a estrutura de Lewis de uma molécula simples.",
+    "Eu consigo prever a geometria e a polaridade de uma molécula.",
+    "Eu consigo explicar por que um material conduz ou não corrente elétrica."
   ],
   perguntaAprendi: "O que você aprendeu sobre ligações químicas?",
   stats: () => window.LQ_STATS ? window.LQ_STATS() : []
 });
 </script>
-<script type="module" src="js/app.js?v=1"></script>
+<script type="module" src="js/app.js?v=2"></script>
 </body>
 </html>

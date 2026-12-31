@@ -1,11 +1,14 @@
-/* Ludo das Ligações Químicas · rotas e progresso (Etapa 1: tabuleiro, regras, Casas de Questão e cartas revisadas). */
+/* Ludo das Ligações Químicas · rotas e progresso (Etapa 1: tabuleiro, regras, Casas de Questão e cartas revisadas; Etapa 2: Aprender e LabLigações). */
 import { $, $$, esc, aviso, confete, tocar, pref, mudar, telaCheia } from "./util.js";
-import { NOVO, xp, nivel, medalhas } from "./xp.js";
+import { NOVO, xp, nivel, medalhas, LAB_PARTES } from "./xp.js";
 import { CARTAS } from "./cartas.js";
 import * as OFF from "./offline.js";
 export const ID = "ludo_ligacoes", NOME = "Ludo das Ligações Químicas";
-const ROTAS = { inicio: ["inicio", "Início"], jogar: ["jogar", "Jogar"], manual: ["manual", "Manual do jogo"], cartas: ["cartastela", "As cartas"], desempenho: ["desempenho", "Meu desempenho"], sobre: ["sobre", "Sobre o projeto"] };
+const ROTAS = { inicio: ["inicio", "Início"], jogar: ["jogar", "Jogar"], aprender: ["aprender", "Aprender Ligações Químicas"], lab: ["lab", "LabLigações"], manual: ["manual", "Manual do jogo"], cartas: ["cartastela", "As cartas"], desempenho: ["desempenho", "Meu desempenho"], sobre: ["sobre", "Sobre o projeto"] };
 const obj = x => x && typeof x === "object" && !Array.isArray(x) ? x : {}, num = x => Math.max(0, Math.floor(+x) || 0);
+/* progresso vindo da conta: só o formato esperado (exercício: 1 certo de primeira, 0 errado, null sem resposta) */
+const mods = d => Object.fromEntries(Object.entries(obj(d)).map(([k, v]) => [k, { fim: num(obj(v).fim) ? 1 : 0, ex: Array.isArray(obj(v).ex) ? obj(v).ex.slice(0, 10).map(x => x === 1 ? 1 : x === 0 ? 0 : null) : [] }]));
+const lab = d => Object.fromEntries(LAB_PARTES.filter(k => obj(d)[k]).map(k => [k, 1]));
 const P = NOVO(); let atual = null, pedido = 0, aqui = "", abriu = false;
 const foto = () => ({ x: xp(P), n: nivel(xp(P)).n, d: new Set(medalhas(P).filter(m => m.ok).map(m => m.t)) }); let antes = foto();
 function chip(){ const t = xp(P), e = $("#xpChip"); e.hidden = false; e.innerHTML = `<b>${esc(nivel(t).nome)}</b><span>${t} XP</span>`; }
@@ -30,7 +33,7 @@ $("#menuBt").onclick = () => $("#menuBt").setAttribute("aria-expanded", String($
 const pp = $("#aparencia"), pintarPref = () => { $("[name=tema]", pp).value = pref.tema; ["som", "anima", "calma", "cheia"].forEach(k => { $(`[name=${k}]`, pp).checked = pref[k]; }); }; pintarPref();
 pp.addEventListener("change", e => { const t = e.target; mudar(t.name, t.type === "checkbox" ? t.checked : t.value); if (t.name === "som" && t.checked) tocar("certa"); }); document.addEventListener("lq:pref", pintarPref);
 document.addEventListener("click", e => { if (pp.open && !pp.contains(e.target)) pp.open = false; }); pp.addEventListener("keydown", e => { if (e.key === "Escape") { pp.open = false; $("summary", pp).focus(); } });
-window.LQ_STATS = () => { const t = xp(P), v = Object.values(P.cartas); return [["Nível", nivel(t).nome], ["XP", String(t)], ["Partidas terminadas", String(P.jogos.fim)], ["Cartas certas", `${v.reduce((a, x) => a + x[0], 0)} de ${v.reduce((a, x) => a + x[1], 0)} respostas`], ["Cartas diferentes acertadas", `${v.filter(x => x[0] > 0).length} de ${CARTAS.length}`], ["Conquistas", `${medalhas(P).filter(m => m.ok).length} de ${medalhas(P).length}`]]; };
+window.LQ_STATS = () => { const t = xp(P), v = Object.values(P.cartas); return [["Nível", nivel(t).nome], ["XP", String(t)], ["Partidas terminadas", String(P.jogos.fim)], ["Cartas certas", `${v.reduce((a, x) => a + x[0], 0)} de ${v.reduce((a, x) => a + x[1], 0)} respostas`], ["Cartas diferentes acertadas", `${v.filter(x => x[0] > 0).length} de ${CARTAS.length}`], ["Módulos do Aprender concluídos", `${Object.values(P.mods).filter(m => m && m.fim).length} de 11`], ["Partes do LabLigações concluídas", `${LAB_PARTES.filter(k => P.lab[k]).length} de ${LAB_PARTES.length}`], ["Conquistas", `${medalhas(P).filter(m => m.ok).length} de ${medalhas(P).length}`]]; };
 OFF.iniciar($("#offAviso")); chip();
-window.GEPTEC_AUTH?.progresso(ID, { obter: () => P, aplicar: d => { d = obj(d); const g = obj(d.jogos); Object.assign(P, { pts: obj(d.pts), cartas: obj(d.cartas), temas: obj(d.temas), jogos: { fim: num(g.fim), capturas: num(g.capturas), concluidas: num(g.concluidas), torres: num(g.torres), iniciadas: num(g.iniciadas) } }); antes = foto(); chip(); if (["inicio", "desempenho"].includes(aqui)) rota(); } });
+window.GEPTEC_AUTH?.progresso(ID, { obter: () => P, aplicar: d => { d = obj(d); const g = obj(d.jogos); Object.assign(P, { pts: obj(d.pts), cartas: obj(d.cartas), temas: obj(d.temas), mods: mods(d.mods), lab: lab(d.lab), jogos: { fim: num(g.fim), capturas: num(g.capturas), concluidas: num(g.concluidas), torres: num(g.torres), iniciadas: num(g.iniciadas) } }); antes = foto(); chip(); if (["inicio", "desempenho", "aprender", "lab"].includes(aqui)) rota(); } });
 addEventListener("hashchange", rota); rota();
