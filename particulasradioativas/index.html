@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/radiolab.css?v=2">
+<link rel="stylesheet" href="css/radiolab.css?v=3">
 </head>
 <body class="jogo">
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -50,14 +50,14 @@ GEPTEC.init({
   fonte: "Archivo,'Segoe UI',system-ui,sans-serif", fonteTitulo: "Archivo,'Segoe UI',system-ui,sans-serif",
   regras: {
     titulo: "Como usar o RadioLab 3D",
-    intro: "A versão digital do jogo <b>Partículas Radioativas</b>, de Ayrton Matheus da Silva Nascimento. Esta é a <b>V1.0, a fundação</b>: a base científica e o motor das contas. O jogo de cartas chega na V2.0.",
+    intro: "A versão digital do jogo <b>Partículas Radioativas</b>, de Ayrton Matheus da Silva Nascimento. Na <b>V2.0</b> chegam as cartas digitais e o jogo das séries radioativas, sobre a base científica e o motor das contas da V1.0.",
     lembrar: "radiolab_regras_ok",
     blocos: [
       { t: "Radionuclídeos", html: "<ul><li>São 76 nuclídeos: as quatro séries radioativas, com as ramificações, e exemplos do cotidiano.</li><li>Cada ficha mostra A, Z, N, a meia-vida, os modos de decaimento com a porcentagem de cada ramo e a fonte (IAEA LiveChart, dados do ENSDF).</li></ul>" },
       { t: "Balanço nuclear", html: "<ul><li>Na ficha, escolha até qual nuclídeo ir: o motor faz a conta de α e β⁻ passo a passo.</li><li>A quantidade de γ não se determina só com A e Z.</li><li>Ao lado da conta, a ficha mostra se existe, de verdade, uma cadeia de decaimentos entre os dois.</li></ul>" },
       { t: "Mapa das séries", html: "<ul><li>Cada série no diagrama de nêutrons por prótons. α desce dois e vai dois para a esquerda; β⁻ sobe um e vai um para a esquerda.</li><li>Tudo também aparece em texto.</li></ul>" },
       { t: "O Nuclídeo", html: "<ul><li>É o mediador da plataforma: um núcleo de prótons e nêutrons, de óculos de proteção e lupa. Ele explica cada área.</li></ul>" },
-      { t: "O que ainda vem", html: "<ul><li>Os itens do menu com uma versão ao lado (V2.0, V3.0…) ainda estão em desenvolvimento.</li></ul>" },
+      { t: "O que ainda vem", html: "<ul><li>Os itens do menu com uma versão ao lado (V3.0, V4.0…) ainda estão em desenvolvimento.</li></ul>" },
       { t: "Acessibilidade", html: "<ul><li>Botão ♿: tamanho da letra, contraste, leitura em voz alta, Libras e menos movimento.</li><li>Cada emissão tem cor, símbolo e nome escrito. Todo diagrama tem a versão em texto.</li></ul>" }
     ],
     botao: "Começar"
@@ -73,6 +73,6 @@ GEPTEC.init({
   stats: () => window.RL_STATS ? window.RL_STATS() : []
 });
 </script>
-<script type="module" src="js/app.js?v=2"></script>
+<script type="module" src="js/app.js?v=3"></script>
 </body>
 </html>

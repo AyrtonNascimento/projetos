@@ -5,6 +5,8 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { balanco, emitir, fecha, conferir, documentada, caminhos, contar, analisar, meiaVida, GAMA_INDETERMINADA, PROCESSOS } from "../js/motor.js";
 import { simbolo, zDe } from "../js/elementos.js";
+import * as Pm from "../js/partida.js";
+import * as Bar from "../js/baralho.js";
 import { REQUISITOS, STATUS, indicadores } from "../js/auditoria-dados.js";
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -89,6 +91,38 @@ t("requisito aprovado precisa de evidência e teste", REQUISITOS.filter(r => r.s
 const ind = indicadores(REQUISITOS);
 t("indicadores calculados só sobre requisitos cadastrados", ind.every(i => i.total === REQUISITOS.filter(r => r.ind.includes(i.id)).length && i.pct >= 0 && i.pct <= 100));
 t("pedagogia e validação não aparecem aprovadas na V1.0", ind.find(i => i.id === "pedagogica").aprovados === 0 && ind.find(i => i.id === "validacao").aprovados === 0);
+
+/* 4. V2.0: baralho e partida (todos os modos jogáveis, em cinco níveis, 40 sorteios cada) */
+D.porId = por;
+{ const tc = (c, m) => t(m, c);
+  const O = Bar.ORIGINAIS; tc(O.length === 80, "80 cartas originais"); tc(O.every(c => c.tipo !== "nuclideo" || por.has(c.id)), "toda carta de nuclídeo está na base");
+  const k = O.reduce((s, c) => (s[c.em || "nuc"] = (s[c.em || "nuc"] || 0) + 1, s), {}); tc(k.nuc === 48 && k.alfa === 12 && k.betaMenos === 12 && k.gama === 8, "48 nuclídeos, 12 α, 12 β⁻, 8 γ " + JSON.stringify(k));
+  const todas = Bar.baralho(D); tc(todas.length === 108, "baralho digital com 108 cartas: " + todas.length);
+  for (const s of D.series) tc(s.membros.every(id => todas.some(c => c.id === id)), `série ${s.id}: todo membro tem carta`);
+  tc(Bar.tintaSobre("#FFF112") !== "#ffffff" && Bar.tintaSobre("#16212c") === "#ffffff", "texto legível sobre a cor da carta");
+  for (const nivel of ["iniciante","basico","intermediario","avancado","especialista"]) for (const modo of Pm.JOGAVEIS) for (let s=1;s<=40;s++) {
+    const q = Pm.gerar(D, modo, { nivel, seed: s*7919 + nivel.length });
+    tc(q.ajudas && q.ajudas.length===3 && q.ajudas.every(x=>x), `${modo}/${nivel}: 3 ajudas`);
+    tc(typeof Pm.gabarito(D,q)==="string", `${modo}/${nivel}: gabarito`);
+    const a=D.porId.get(q.de), b=D.porId.get(q.para);
+    if (modo==="emissao") { tc(Pm.corrigirEmissao(D,q,Pm.tipoCarta(q.tipo)).certo, `emissao certa ${q.de}->${q.para}`); for (const o of q.opcoes.filter(o=>o!==Pm.tipoCarta(q.tipo))) { const r=Pm.corrigirEmissao(D,q,o); tc(!r.certo && r.cat, `emissao errada tem categoria ${o}`);} }
+    if (modo==="final"||modo==="inicial") { const alvo = modo==="final"?b:a; tc(Pm.corrigirNucleo(D,q,{A:alvo.A,Z:alvo.Z,s:alvo.simbolo}).certo, `${modo} certo ${q.de}->${q.para}`);
+      const r1=Pm.corrigirNucleo(D,q,{A:alvo.A+1,Z:alvo.Z,s:alvo.simbolo}); tc(!r1.certo&&["massa","calculo"].includes(r1.cat), `${modo} A errado → ${r1.cat}`);
+      if (q.tipo!=="ti") { const r2=Pm.corrigirNucleo(D,q,{A:alvo.A,Z:alvo.Z+3,s:simbolo(alvo.Z+3)}); tc(!r2.certo&&["atomico","carga"].includes(r2.cat), `${modo} Z errado → ${r2.cat}`); }
+      const r3=Pm.corrigirNucleo(D,q,{A:alvo.A,Z:alvo.Z,s:"Xx"}); tc(!r3.certo&&r3.cat==="identificacao", `${modo} símbolo errado`); }
+    if (modo==="serie") { const k=q.passos.reduce((s,x)=>(s[x]=(s[x]||0)+1,s),{}); tc(Pm.corrigirSerie(D,q,{alfa:k.alfa||0,betaMenos:k.betaMenos||0,gama:"indeterminado"}).certo, `serie certa ${q.de}->${q.para} ${JSON.stringify(k)}`);
+      const r=Pm.corrigirSerie(D,q,{alfa:(k.alfa||0)+1,betaMenos:k.betaMenos||0,gama:"indeterminado"}); tc(!r.certo && r.cat==="massa", "serie α errado → massa "+r.cat); }
+    if (modo==="perdida") { tc(q.opcoes.length===4 && q.opcoes.includes(q.ids[q.falta]) && new Set(q.opcoes).size===4, `perdida 4 opções ${q.opcoes}`); tc(Pm.corrigirPerdida(D,q,q.ids[q.falta]).certo,"perdida certa"); for (const o of q.opcoes.filter(o=>o!==q.ids[q.falta])) tc(!Pm.corrigirPerdida(D,q,o).certo,"perdida errada"); tc(q.falta>0&&q.falta<q.ids.length-1,"falta no meio"); }
+    if (modo==="cadeia"||modo==="aprender") { let E={cur:q.de, fim:q.para}, feitos=[];
+      for (let i=0;i<q.passos.length;i++){ const r=Pm.jogarCarta(D,E,Pm.tipoCarta(q.passos[i])); tc(r.ok, `cadeia passo ${i} ${E.cur} ${q.passos[i]}: ${r.texto}`); if(!r.ok) break; feitos.push(r.passo); E.cur=r.passo.para; }
+      tc(E.cur===q.para, `cadeia chega ao fim ${q.de}->${q.para}`); const c=Pm.conservacao(D,q.de,feitos); tc(c.ok, "conservação "+c.texto);
+      const cur=D.porId.get(q.de); if (!(cur.modos||[]).some(m=>m.tipo==="ti")) { const r=Pm.jogarCarta(D,{cur:q.de,fim:q.para},"gama"); tc(!r.ok&&r.cat==="gama","γ sem TI → gama"); } }
+  }
+  const s1=Pm.sugerirNivel([{certo:true,erros:0,ajudas:0},{certo:true,erros:0,ajudas:0},{certo:true,erros:0,ajudas:0}],"basico"); tc(s1&&s1.para==="intermediario","sobe nível");
+  const s2=Pm.sugerirNivel([{certo:false,erros:2,ajudas:1},{certo:true,erros:3,ajudas:0},{certo:false,erros:2,ajudas:0}],"basico"); tc(s2&&s2.para==="iniciante","desce nível");
+  tc(Pm.pontos("aprender",3,3)===0 && Pm.pontos("serie",0,0)===10 && Pm.pontos("serie",9,9)===2, "pontos");
+  const pa = D.porId.get("pa-234m"); tc((pa.modos||[]).some(m=>m.tipo==="ti"),"pa-234m tem TI"); const rg=Pm.jogarCarta(D,{cur:"pa-234m",fim:"pa-234"},"gama"); tc(rg.ok,"γ da TI no Pa-234m: "+rg.texto);
+}
 
 console.log(`${ok} testes passaram, ${falhas} falharam.`);
 process.exit(falhas ? 1 : 0);

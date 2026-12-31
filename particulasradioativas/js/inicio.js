@@ -7,7 +7,7 @@ import * as OFF from "./offline.js";
 export const VERSOES = [
   ["V1.0", "Fundação", "base científica, motor matemático, mapa das séries e auditoria", true],
   ["V1.1", "3D, RA e RV antecipados", "o núcleo e as emissões em 3D, as séries e a carta dos nuclídeos, com RA e RV", true],
-  ["V2.0", "Cartas e jogo principal", "as 80 cartas corrigidas, regras e modos básicos"],
+  ["V2.0", "Cartas e jogo principal", "as 80 cartas corrigidas, regras e modos básicos", true],
   ["V3.0", "Construtor Nuclear", "equações, ramificações e espectroscopia"],
   ["V4.0", "Jornada e Biblioteca", "10 mundos, 60 unidades e cientistas"],
   ["V5.0", "3D", "modelos de núcleo e emissões em quatro estilos"],
@@ -26,7 +26,7 @@ export function montar(el, ctx){
     <div>
       <h1>RadioLab <b>3D</b></h1>
       <p class="slogan">Do núcleo instável à estabilidade: descubra, transforme e aprenda. A versão digital do jogo <b>Partículas Radioativas</b>, de Ayrton Matheus da Silva Nascimento.</p>
-      <div class="linha"><a class="btn pri" href="#/nuclideos">⚛️ Ver os radionuclídeos</a><a class="btn" href="#/series">🗺️ Mapa das séries</a></div>
+      <div class="linha"><a class="btn pri" href="#/jogar">▶ Jogar</a><a class="btn" href="#/cartas">🃏 As cartas</a><a class="btn" href="#/nuclideos">⚛️ Ver os radionuclídeos</a><a class="btn" href="#/series">🗺️ Mapa das séries</a></div>
       <p class="dica" style="color:#cfe0ef;margin-top:14px" data-instalar hidden></p>
     </div>
     <figure class="serie-mini" style="margin:0"><div style="background:#fff;border-radius:12px;padding:8px">${diagrama(D, "u238", { mini: true })}</div><figcaption class="sr">Série do urânio-238 no diagrama de nêutrons por prótons.</figcaption></figure>
@@ -40,6 +40,8 @@ export function montar(el, ctx){
       <li>O motor do balanço nuclear: α = (A inicial − A final) ÷ 4 e β⁻ = Z final − Z inicial + 2α, com recusa de quantidades negativas ou fracionárias. Para γ, a resposta é sempre: <i>não é possível determinar com os dados fornecidos</i>.</li>
       <li>A diferença entre uma conta que fecha e uma transição que existe de verdade, mostrada na ficha de cada nuclídeo.</li>
       <li>O <a href="#/series">mapa das séries</a> no diagrama de nêutrons por prótons, com a lista em texto.</li>
+      <li>O <a href="#/jogar">jogo das séries radioativas</a>, com sete modos (do tutorial à cadeia completa), cinco níveis, ajudas em três passos e o retorno que diz em que parte foi o erro. As <a href="#/regras">regras</a> são uma adaptação, porque o jogo físico não tinha regras escritas.</li>
+      <li>As <a href="#/cartas">108 cartas digitais</a>: as 80 do jogo físico, já corrigidas, e 28 complementares para completar as séries, com o verso novo, a voz e o 3D.</li>
       <li>O <a href="#/universo">Universo Nuclear</a>: o núcleo de cada nuclídeo em 3D, com as emissões α, β⁻, β⁺, captura eletrônica e γ animadas, as séries e a carta dos nuclídeos em 3D, tudo com Realidade Aumentada e Realidade Virtual.</li>
     </ul>
   </div>

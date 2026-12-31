@@ -13,7 +13,7 @@ export function montar(el, ctx){
   <h2>As séries radioativas</h2><div class="c3d-slot" id="u-ser"></div>
   <h2>A carta dos nuclídeos</h2><div class="c3d-slot" id="u-carta"></div>
   <section class="painel" style="margin-top:22px"><h2>Ainda em desenvolvimento</h2><ul>
-    <li>Cartões impressos com marcador (ArUco e QR Code), para ver o núcleo sobre a carta: entram na V6.0, junto com as cartas digitais da V2.0.</li>
+    <li>Cartões impressos com marcador (ArUco e QR Code), para ver o núcleo sobre a carta: entram na V6.0, sobre as <a href="#/cartas">cartas digitais</a> que já existem desde a V2.0.</li>
     <li>As salas do Universo Nuclear VR (museu, galeria dos cientistas, observatório da meia-vida, aplicações médicas e industriais): V6.0.</li>
     <li>Quick Look no iPhone (modelo para a mesa sem WebXR): V6.0.</li></ul></section>`;
   import("./cenas3d.js").then(async C => {

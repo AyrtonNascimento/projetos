@@ -1,18 +1,18 @@
 /* RadioLab 3D · rotas, menu agrupado, base de nuclídeos e progresso. V1.0 (fundação): Início, Radionuclídeos, ficha de cada
-   nuclídeo, Mapa das séries, Sobre e Auditoria (só administrador). O resto do menu aparece como "em desenvolvimento", sem link. */
+   nuclídeo, Mapa das séries, Sobre e Auditoria (só administrador). V2.0: Jogar, As cartas e Regras. O resto do menu aparece como "em desenvolvimento", sem link. */
 import { $, $$, esc } from "../../geometriamolecular/js/util.js";
 import { vestir } from "./mascote.js";
 import * as OFF from "./offline.js";
 
 export const ID = "radiolab", NOME = "RadioLab 3D";
-const ROTAS = { inicio: "inicio", nuclideos: "nuclideos", nuclideo: "nuclideo", series: "series", universo: "universo", sobre: "sobre", auditoria: "auditoria" };
-const TITULOS = { inicio: "Início", nuclideos: "Radionuclídeos", nuclideo: "Nuclídeo", series: "Mapa das séries", universo: "Universo Nuclear", sobre: "Sobre", auditoria: "Auditoria do Produto Educacional" };
+const ROTAS = { inicio: "inicio", nuclideos: "nuclideos", nuclideo: "nuclideo", series: "series", universo: "universo", jogar: "jogar", cartas: "cartas", regras: "regras", sobre: "sobre", auditoria: "auditoria" };
+const TITULOS = { inicio: "Início", nuclideos: "Radionuclídeos", nuclideo: "Nuclídeo", series: "Mapa das séries", universo: "Universo Nuclear", jogar: "Jogar", cartas: "As cartas", regras: "Regras do jogo", sobre: "Sobre", auditoria: "Auditoria do Produto Educacional" };
 
 /* o menu da seção 5, em grupos. Item com "r" tem página; item com "v" mostra a versão em que entra. */
 export const MENU = [
   { t: "Início", r: "inicio" },
   { t: "Aprender", itens: [{ t: "Jornada Nuclear", v: "V4.0" }, { t: "Biblioteca", v: "V4.0" }, { t: "Cientistas", v: "V4.0" }, { t: "Exercícios", v: "V8.0" }, { t: "ENEM e Vestibulares", v: "V8.0" }] },
-  { t: "Jogar", itens: [{ t: "Séries Radioativas (jogo)", v: "V2.0" }, { t: "Construtor Nuclear", v: "V3.0" }] },
+  { t: "Jogar", itens: [{ t: "Séries Radioativas (jogo)", r: "jogar" }, { t: "As cartas", r: "cartas" }, { t: "Regras do jogo", r: "regras" }, { t: "Construtor Nuclear", v: "V3.0" }] },
   { t: "Explorar", itens: [{ t: "Radionuclídeos", r: "nuclideos", rs: "nuclideos nuclideo" }, { t: "Mapa das séries", r: "series" }, { t: "Comparar", v: "V5.0" }, { t: "Laboratório Virtual", v: "V7.0" }, { t: "Investigar", v: "V7.0" }, { t: "Mundo Real", v: "V7.0" }] },
   { t: "RA e RV", itens: [{ t: "Universo Nuclear (3D, RA e RV)", r: "universo" }, { t: "Cartões com marcador", v: "V6.0" }] },
   { t: "Turmas", itens: [{ t: "Turmas", v: "V9.0" }, { t: "Aula ao Vivo", v: "V9.0" }, { t: "Professor", v: "V10.0" }] },
@@ -20,11 +20,12 @@ export const MENU = [
 ];
 
 let aqui = "", atual = null, despir = () => {}, pedido = 0, jaAbriu = false;
-const P = { vistas: [] };
+const P = { vistas: [], jogos: [] };
 const lista = x => Array.isArray(x) ? x.filter(v => typeof v === "string").slice(0, 500) : [];
 export const ehAdmin = () => !!(window.GEPTEC_AUTH && GEPTEC_AUTH.usuario && GEPTEC_AUTH.usuario.admin);
 const ctx = { D: null, admin: ehAdmin,
-  progresso: { dados: P, salvar(){ if (window.GEPTEC_AUTH) GEPTEC_AUTH.salvarProgresso(ID); }, marcar(id){ if (P.vistas.includes(id)) return; P.vistas.push(id); this.salvar(); } }
+  progresso: { dados: P, salvar(){ if (window.GEPTEC_AUTH) GEPTEC_AUTH.salvarProgresso(ID); }, marcar(id){ if (P.vistas.includes(id)) return; P.vistas.push(id); this.salvar(); },
+    registrar(r){ P.jogos = [...P.jogos, { m: r.modo, n: r.nivel, a: r.acertos, t: r.total, p: r.pontos }].slice(-50); this.salvar(); } }
 };
 
 function montarMenu(){
@@ -68,7 +69,7 @@ async function rota(){
 }
 
 $("#menuBt").onclick = () => { const a = $("#menu").classList.toggle("aberto"); $("#menuBt").setAttribute("aria-expanded", String(a)); };
-window.RL_STATS = () => [["Nuclídeos explorados", `${P.vistas.length} de ${ctx.D ? ctx.D.nuclideos.length : "—"}`]];
+window.RL_STATS = () => [["Nuclídeos explorados", `${P.vistas.length} de ${ctx.D ? ctx.D.nuclideos.length : "—"}`], ["Partidas jogadas", String(P.jogos.length)], ["Rodadas certas", `${P.jogos.reduce((s, j) => s + j.a, 0)} de ${P.jogos.reduce((s, j) => s + j.t, 0)}`]];
 montarMenu();
 OFF.iniciar($("#offAviso"));
 (async () => {
@@ -76,7 +77,7 @@ OFF.iniciar($("#offAviso"));
     const r = await fetch("dados/nuclideos.json"); if (!r.ok) throw new Error("A base de nuclídeos não carregou.");
     ctx.D = await r.json(); ctx.D.porId = new Map(ctx.D.nuclideos.map(n => [n.id, n]));
   } catch (e) { $("#conteudo").innerHTML = `<p class="vazio">${esc(e.message)} Recarregue a página.</p>`; return; }
-  if (window.GEPTEC_AUTH) GEPTEC_AUTH.progresso(ID, { obter: () => P, aplicar: d => { P.vistas = lista(d && d.vistas); if (["inicio", "nuclideos"].includes(aqui)) rota(); } });
+  if (window.GEPTEC_AUTH) GEPTEC_AUTH.progresso(ID, { obter: () => P, aplicar: d => { P.vistas = lista(d && d.vistas); P.jogos = Array.isArray(d && d.jogos) ? d.jogos.filter(j => j && typeof j.m === "string" && Number.isFinite(j.a) && Number.isFinite(j.t)).slice(-50) : []; if (["inicio", "nuclideos"].includes(aqui)) rota(); } });
   /* o login chega depois da página: a aba da auditoria aparece e, se a pessoa já estava nela, a página se redesenha */
   document.addEventListener("geptec:login", () => { marcarMenu(aqui); if (aqui === "auditoria" || aqui === "nuclideo") rota(); });
   window.addEventListener("hashchange", rota); rota();
