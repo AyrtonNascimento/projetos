@@ -36,10 +36,10 @@ function unidade(f){
 export async function montar(el, ctx, [n]){
   await fonte; const P = ctx.P, U = [LER(), ...F.map(unidade)], i = +n - 1, feitas = k => Math.min(+P.unid[k + 1] || 0, U[k].q.length), cn = f => BARALHO.find(c => c.tipo === "CN" && c.valor === T[f].k);
   if (U[i]) return montarUnidade(el, { U, i, tocar: s => { tocar(s); if (s === "certa" || s === "ainda") reagir(s === "certa"); }, praticar: ["#/jogar", "Praticar com as cartas"],
-    figura: cx => { if (U[i].f) { const c3 = document.createElement("p"); c3.className = "linha"; c3.innerHTML = bt3d(daF(U[i].f), "Ver as catorze moléculas em 3D"); cx.after(c3); treinar(cx, ctx, daF(U[i].f)); } else cx.innerHTML = `<div class="sete">${F.map((f, k) => `<a href="#/aprender/${k + 2}" aria-label="${FUNCOES[f].nome}: abrir a unidade">${cartaSVG({ ...cn(f), cor: ["vm", "am", "vd", "az"][k % 4], usual: "" })}</a>`).join("")}</div>`; },
+    figura: cx => { if (U[i].f) { const c3 = document.createElement("p"); c3.className = "linha"; c3.innerHTML = bt3d(daF(U[i].f), "Ver as dezesseis moléculas em 3D"); cx.after(c3); treinar(cx, ctx, daF(U[i].f)); } else cx.innerHTML = `<div class="sete">${F.map((f, k) => `<a href="#/aprender/${k + 2}" aria-label="${FUNCOES[f].nome}: abrir a unidade">${cartaSVG({ ...cn(f), cor: ["vm", "am", "vd", "az"][k % 4], usual: "" })}</a>`).join("")}</div>`; },
     aoFechar(t, max){ if (t > (+P.unid[i + 1] || 0)) { const d = t - (+P.unid[i + 1] || 0); P.unid[i + 1] = t; ctx.ponto("conceito", d); } if (t === max) confete(30); } });
   el.innerHTML = `<div class="cab"><h1>Aprender a dar nome</h1><p>Comece por ler um nome em partes. Depois, uma unidade para cada função. Leia na ordem ou vá direto à dúvida.</p></div>${listaUnidades(U, feitas)}
-    <section class="bloco"><h2>O nome em partes</h2><p>São os 56 nomes do baralho, um de cada vez. Quem acha a função na primeira tentativa ganha 20 XP, uma vez em cada nome.</p><div id="aG"></div></section>
+    <section class="bloco"><h2>O nome em partes</h2><p>São os 64 nomes do baralho, um de cada vez. Quem acha a função na primeira tentativa ganha 20 XP, uma vez em cada nome.</p><div id="aG"></div></section>
     <section class="bloco texto"><h2>Para ir além</h2><p>No <a href="../dadosnitrogenados/">NitrogenoDados 3D</a>, as mesmas funções aparecem com cientistas, 3D, RA e RV. No <a href="../organica/">OrganiLab 3D</a>, você monta uma molécula e ele diz o nome, mesmo fora das funções deste jogo.</p></section>`;
   treinar($("#aG", el), ctx, embaralhar(K));
 }

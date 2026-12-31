@@ -55,5 +55,13 @@ export const EM3D = {
  "CC(C)CCC[N+](=O)[O-]": "4-metil-1-nitropentano",
  "Cc1c([N+](=O)[O-])cc([N+](=O)[O-])cc1[N+](=O)[O-]": "tnt",
  "[O-][N+](=O)c1cccc([N+](=O)[O-])c1": "1-3-dinitrobenzeno",
- "Cc1ccc([N+](=O)[O-])cc1": "1-metil-4-nitrobenzeno"
+ "Cc1ccc([N+](=O)[O-])cc1": "1-metil-4-nitrobenzeno",
+ "CCNCC": "dietilamina",
+ "C=CCN": "alilamina",
+ "CCCCC(N)=O": "pentanamida",
+ "CCN(CC)C(=O)c1cccc(C)c1": "deet",
+ "C=C(C)C#N": "2-metilprop-2-enonitrila",
+ "Cc1ccc(C#N)cc1": "4-metilbenzonitrila",
+ "CC(C)(C)[N+](=O)[O-]": "2-metil-2-nitropropano",
+ "Cc1ccccc1[N+](=O)[O-]": "1-metil-2-nitrobenzeno"
 };

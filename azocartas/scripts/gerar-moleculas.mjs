@@ -2,7 +2,7 @@
    Uso: node scripts/gerar-moleculas.mjs   Aqui só se digitam o SMILES, a fórmula condensada e a nota de cada estrutura. */
 import fs from "node:fs"; import * as OCL from "../../organica/lib/openchemlib.js"; import { preparar, funcoes, aromaticos, formula } from "../../organica/js/estrutura.js"; import { nomear } from "../../organica/js/nomenclatura.js";
 OCL.Resources.register(JSON.parse(fs.readFileSync(new URL("../../organica/lib/openchemlib-dados.json", import.meta.url))));
-/* [SMILES, fórmula condensada, nota]. O nome não se digita: sai do motor de nomenclatura do OrganiLab. Catorze moléculas por função, em duas levas: a primeira não muda de lugar, porque os códigos das cartas impressas dependem dela. */
+/* [SMILES, fórmula condensada, nota]. O nome não se digita: sai do motor de nomenclatura do OrganiLab. Dezesseis moléculas por função, em três levas: a primeira não muda de lugar, porque os códigos das cartas impressas dependem dela. */
 const L = [
   /* aminas */
   ["CCCN", "CH₃–CH₂–CH₂–NH₂", "O NH₂ fica na ponta da cadeia, no carbono 1."],
@@ -64,7 +64,16 @@ const L = [
   ["CC(C)CCC[N+](=O)[O-]", "CH₃–CH(CH₃)–CH₂–CH₂–CH₂–NO₂", "Contando pela ponta do nitro, o metil fica no 4. Na ordem alfabética, metil vem antes de nitro."],
   ["Cc1c([N+](=O)[O-])cc([N+](=O)[O-])cc1[N+](=O)[O-]", "CH₃–C₆H₂(NO₂)₃", "Três grupos nitro no anel: trinitro. É o TNT, um explosivo."],
   ["[O-][N+](=O)c1cccc([N+](=O)[O-])c1", "C₆H₄(NO₂)₂", "Dois grupos nitro no anel, nas posições 1 e 3: dinitro."],
-  ["Cc1ccc([N+](=O)[O-])cc1", "CH₃–C₆H₄–NO₂", "Metil e nitro em lados opostos do anel, nas posições 1 e 4. Metil vem antes na ordem alfabética."]];
+  ["Cc1ccc([N+](=O)[O-])cc1", "CH₃–C₆H₄–NO₂", "Metil e nitro em lados opostos do anel, nas posições 1 e 4. Metil vem antes na ordem alfabética."],
+  /* terceira leva (31/12/2026): duas por função, para fechar 16 por função e 19 pranchas cheias */
+  ["CCNCC", "CH₃–CH₂–NH–CH₂–CH₃", "Amina secundária com dois etis: um dá o nome (etanamina), o outro fica no nitrogênio, N-etil."],
+  ["C=CCN", "CH₂=CH–CH₂–NH₂", "O NH₂ fica no carbono 1 e a dupla começa no 2: o nome mostra os dois números. Nome comum: alilamina."],
+  ["CCCCC(N)=O", "CH₃–CH₂–CH₂–CH₂–CO–NH₂", "Cinco carbonos, contando o da carbonila: pentanamida."],
+  ["CCN(CC)C(=O)c1cccc(C)c1", "CH₃–C₆H₄–CO–N(CH₂–CH₃)₂", "É o DEET, o princípio ativo de muitos repelentes de insetos. Os dois etis estão no nitrogênio; o metil, no carbono 3 do anel."],
+  ["C=C(C)C#N", "CH₂=C(CH₃)–C≡N", "O metil e a dupla estão no carbono 2. Nome comum: metacrilonitrila, usada em plásticos."],
+  ["Cc1ccc(C#N)cc1", "CH₃–C₆H₄–C≡N", "O C≡N preso ao anel faz uma benzonitrila; o metil fica do lado oposto, no carbono 4."],
+  ["CC(C)(C)[N+](=O)[O-]", "(CH₃)₃C–NO₂", "O nitro e o metil estão no mesmo carbono, o 2, de uma cadeia de três."],
+  ["Cc1ccccc1[N+](=O)[O-]", "CH₃–C₆H₄–NO₂", "Metil e nitro são vizinhos no anel, nas posições 1 e 2. Compare com o 1-metil-4-nitrobenzeno."]];
 const EL = { 6: "C", 7: "N", 8: "O" }, r2 = v => +v.toFixed(2), PW = 92, PH = 104, U = 40, T = 17, SUB = "₀₁₂₃₄";
 function ler(s){ const M = OCL.Molecule.fromSmiles(s); M.inventCoordinates(); M.ensureHelperArrays(1); const N = M.getAllAtoms(), at = Array.from({ length: N }, (_, i) => ({ el: EL[M.getAtomicNo(i)], x: M.getAtomX(i), y: M.getAtomY(i), ...(M.getAtomCharge(i) ? { q: M.getAtomCharge(i) } : {}) })), li = Array.from({ length: M.getAllBonds() }, (_, i) => ({ a: M.getBondAtom(0, i), b: M.getBondAtom(1, i), ordem: M.getBondOrder(i) }));
   const m = li.reduce((x, l) => x + Math.hypot(at[l.a].x - at[l.b].x, at[l.a].y - at[l.b].y), 0) / li.length; at.forEach(a => { a.x *= U / m; a.y *= U / m; }); return { atomos: at, ligacoes: li }; }
@@ -85,4 +94,4 @@ const M = {};
 for (const [k, cond, nota] of L) { const m = ler(k), G = preparar(m), ar = aromaticos(G), anel = new Set(ar.flat()), F = funcoes(m, G), nm = nomear(m); if (!nm.ok || new Set(F.map(x => x.f)).size !== 1) throw new Error(k);
   const melhor = b => Array.from({ length: 72 }, (_, i) => [m, { ...m, atomos: m.atomos.map(a => ({ ...a, x: -a.x })) }][i % 2 ? 1 : 0] && compor(i % 2 ? { ...m, atomos: m.atomos.map(a => ({ ...a, x: -a.x })) } : m, G, anel, Math.floor(i / 2) * Math.PI / 18, b)).sort((x, y) => y.nota - x.nota)[0], c = melhor(false), b = melhor(true);
   if (c.bate) console.log("atenção, letras encostando:", k, c.bate.toFixed(2)); M[k] = { f: F[0].f, nome: nm.nome, cond, formula: formula(m), nota, g: [...new Set(F.flatMap(x => x.atomos))], l: m.ligacoes.map(l => [l.a, l.b, anel.has(l.a) && anel.has(l.b) ? 1 : l.ordem]), an: ar, ...(m.atomos.some(a => a.q) ? { q: Object.fromEntries(m.atomos.flatMap((a, i) => a.q ? [[i, a.q]] : [])) } : {}), e: r2(c.e), a: c.a, eb: r2(b.e), b: b.a }; console.log(k.padEnd(20), F[0].f.padEnd(8), nm.nome.padEnd(32), M[k].formula, "escala", r2(c.e)); }
-fs.writeFileSync(new URL("../js/moleculas.js", import.meta.url), `/* AzoCartas · as 56 moléculas nitrogenadas das cartas de estrutura. ARQUIVO GERADO por scripts/gerar-moleculas.mjs: não edite à mão.\n   f função, g átomos do grupo, l ligações [a, b, ordem], an anéis aromáticos, q cargas formais {átomo: carga}, a desenho condensado [letra, x, y, lado do H, H], b desenho em bastão, e e eb escalas. */\nexport const MOL = {\n${Object.entries(M).map(([k, v]) => `  ${JSON.stringify(k)}: ${JSON.stringify(v)}`).join(",\n")}\n};\n`);
+fs.writeFileSync(new URL("../js/moleculas.js", import.meta.url), `/* AzoCartas · as 64 moléculas nitrogenadas das cartas de estrutura. ARQUIVO GERADO por scripts/gerar-moleculas.mjs: não edite à mão.\n   f função, g átomos do grupo, l ligações [a, b, ordem], an anéis aromáticos, q cargas formais {átomo: carga}, a desenho condensado [letra, x, y, lado do H, H], b desenho em bastão, e e eb escalas. */\nexport const MOL = {\n${Object.entries(M).map(([k, v]) => `  ${JSON.stringify(k)}: ${JSON.stringify(v)}`).join(",\n")}\n};\n`);

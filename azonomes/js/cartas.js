@@ -1,5 +1,5 @@
-/* AzoNomes · as cartas. O baralho tem 220 cartas em 19 pranchas: 18 de 12 e a última de 4, no mesmo jeito do OxiNomes: 80 de número, 36 especiais, 48 de função (CF, 12 por função) e 56 de nome (CN, 14 por função).
-   CARTAS guarda as 220, com o código prancha-posição. "usual" é o segundo nome da carta. O nome vem de moleculas.js, que sai do motor do OrganiLab. Sem DOM. */
+/* AzoNomes · as cartas. O baralho tem 228 cartas em 19 pranchas de 12, no mesmo jeito do OxiNomes: 80 de número, 36 especiais, 48 de função (CF, 12 por função) e 64 de nome (CN, 16 por função).
+   CARTAS guarda as 228, com o código prancha-posição. "usual" é o segundo nome da carta. O nome vem de moleculas.js, que sai do motor do OrganiLab. Sem DOM. */
 import { MOL } from "./moleculas.js";
 export const CORES = { vm: { nome: "vermelho", simb: "triângulo", hex: "#d3202a", txt: "#fff" }, vd: { nome: "verde", simb: "círculo", hex: "#0a7a3c", txt: "#fff" }, am: { nome: "amarelo", simb: "losango", hex: "#ffd21a", txt: "#1f1e22" }, az: { nome: "azul", simb: "quadrado", hex: "#1257b0", txt: "#fff" } };
 export const FUNCOES = {
@@ -35,12 +35,14 @@ const PRANCHAS = [
   [...f("nitro"), ...N([["CCCN"], ["CC(C)N"], ["CC(C)CCN"], ["CC(N)CC(C)C"]])],
   N([["CNCC"], ["CCN(C)C"], ["Nc1ccccc1"], ["CC(N)=O", "acetamida"], ["CC(C)C(N)=O"], ["CCC(C)CC(N)=O"], ["CNC(C)=O"], ["CN(C)C=O", "dimetilformamida"], ["CCN(CC)C(=O)CC"], ["NC(=O)c1ccccc1"], ["CC#N", "acetonitrila"], ["CCCC#N"]]),
   N([["CC(C)C#N"], ["CC(C)CC#N"], ["CCC(C)(C)C#N"], ["C=CC#N", "acrilonitrila"], ["N#Cc1ccccc1"], ["C[N+](=O)[O-]"], ["CC(C)[N+](=O)[O-]"], ["CCCC[N+](=O)[O-]"], ["CC(C)CC[N+](=O)[O-]"], ["CCC(C)(C)[N+](=O)[O-]"], ["CCC(C)C(C)[N+](=O)[O-]"], ["[O-][N+](=O)c1ccccc1"]]),
-  /* segunda leva (31/12/2026): mais sete estruturas por função. Vem depois das outras para não mudar o código das cartas já impressas; a última prancha tem só quatro. */
+  /* segunda e terceira levas (31/12/2026): mais nove estruturas por função. Vêm depois das outras para não mudar o código das cartas já impressas. */
   N([["CN"], ["CCN"], ["CCCCN"], ["CC(C)(C)N", "terc-butilamina"], ["CNC", "dimetilamina"], ["CN(C)C", "trimetilamina"], ["NCCCCN", "putrescina"], ["NC=O", "formamida"], ["CCC(N)=O"], ["CCCC(N)=O"], ["C=CC(N)=O", "acrilamida"], ["CNC=O", "N-metilformamida"]]),
   N([["CC(=O)N(C)C", "dimetilacetamida"], ["CC(=O)Nc1ccccc1", "acetanilida"], ["CCC#N"], ["CCCCC#N"], ["CCCCCC#N"], ["N#CCc1ccccc1", "cianeto de benzila"], ["N#CCC#N", "malononitrila"], ["N#CCCC#N", "succinonitrila"], ["N#CCCCCC#N", "adiponitrila"], ["CC[N+](=O)[O-]"], ["CCC[N+](=O)[O-]"], ["CCC(C)[N+](=O)[O-]"]]),
-  N([["CC(C)CCC[N+](=O)[O-]"], ["Cc1c([N+](=O)[O-])cc([N+](=O)[O-])cc1[N+](=O)[O-]", "TNT"], ["[O-][N+](=O)c1cccc([N+](=O)[O-])c1"], ["Cc1ccc([N+](=O)[O-])cc1"]]),
+  [...N([["CC(C)CCC[N+](=O)[O-]"], ["Cc1c([N+](=O)[O-])cc([N+](=O)[O-])cc1[N+](=O)[O-]", "TNT"], ["[O-][N+](=O)c1cccc([N+](=O)[O-])c1"], ["Cc1ccc([N+](=O)[O-])cc1"]]),
+    /* terceira leva: a cor de cada uma é a que faltava na função, para cada função ter quatro cartas de cada cor */
+    ...[["CCNCC", "az", "dietilamina"], ["C=CCN", "az", "alilamina"], ["CCCCC(N)=O", "am"], ["CCN(CC)C(=O)c1cccc(C)c1", "am", "DEET"], ["C=C(C)C#N", "vm", "metacrilonitrila"], ["Cc1ccc(C#N)cc1", "vm"], ["CC(C)(C)[N+](=O)[O-]", "vd"], ["Cc1ccccc1[N+](=O)[O-]", "vd", "o-nitrotolueno"]].map(([valor, cor, usual]) => ({ tipo: "CN", valor, cor, ...(usual ? { usual } : {}) }))],
 ];
-if (PRANCHAS.some((L, i) => L.length !== 12 && i < PRANCHAS.length - 1)) throw new Error("prancha sem 12 cartas");
+if (PRANCHAS.some(L => L.length !== 12)) throw new Error("prancha sem 12 cartas");
 export const CARTAS = PRANCHAS.flatMap((L, p) => L.map((c, i) => ({ id: p * 12 + i + 1, cod: `AN-${String(p + 1).padStart(2, "0")}${String(i + 1).padStart(2, "0")}`, prancha: p + 1, ...c })));
 export const BARALHO = CARTAS, carta = id => CARTAS[id - 1];
 export const func = c => c.tipo === "CF" ? c.valor : c.tipo === "CN" ? MOL[c.valor].f : null;
@@ -52,5 +54,6 @@ const cor = c => c.cor ? `, ${CORES[c.cor].nome}` : "";
 export const falaCarta = c => c.tipo === "num" ? `Número ${c.valor}${cor(c)}` : c.tipo === "CF" ? `Função ${FUNCOES[c.valor].nome}${cor(c)}` : c.tipo === "CN" ? `Nome: ${MOL[c.valor].nome}${cor(c)}` : `${ESPECIAIS[c.tipo].nome}${cor(c)}`;
 export const curto = c => c.tipo === "num" ? `<b>${c.valor}</b>${cor(c).slice(1)}` : c.tipo === "CF" ? `<b>${FUNCOES[c.valor].nome}</b>${cor(c).slice(1)}` : c.tipo === "CN" ? `<b>${MOL[c.valor].nome}</b>${cor(c).slice(1)}` : `<b>${ESPECIAIS[c.tipo].nome.split(",")[0]}</b>${cor(c).slice(1)}`;
 /* por voz, a posição de um grupo no anel seria dita à parte. As moléculas deste baralho têm um grupo só no anel, então não é preciso. */
-const NO_ANEL = {};
+/* onde ficam os grupos no anel, quando há mais de um: sem isso, a leitura em voz alta de duas cartas seria igual */
+const NO_ANEL = { "Cc1ccc([N+](=O)[O-])cc1": "o metil e o nitro em lados opostos, nas posições 1 e 4", "Cc1ccccc1[N+](=O)[O-]": "o metil e o nitro vizinhos, nas posições 1 e 2", "[O-][N+](=O)c1cccc([N+](=O)[O-])c1": "os dois grupos nitro com um carbono entre eles, nas posições 1 e 3", "Cc1c([N+](=O)[O-])cc([N+](=O)[O-])cc1[N+](=O)[O-]": "o metil cercado pelos três grupos nitro, em posições alternadas", "Cc1ccc(C#N)cc1": "o metil e o C≡N em lados opostos, nas posições 1 e 4", "CCN(CC)C(=O)c1cccc(C)c1": "o metil na posição 3, contando a partir do carbono da carbonila" };
 export const porEscrito = k => `Estrutura: ${ditar(MOL[k].cond)}${NO_ANEL[k] ? `. No anel, ${NO_ANEL[k]}` : ""}`;

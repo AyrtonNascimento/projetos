@@ -31,7 +31,7 @@ export function desafio(funcoes = F, r = Math.random, nivel = 1, tipo = null){
     for (const i of embaralhar([0, 1, 2, 3], r)) { const d = dupla(i); if (d) { const [x, y] = d; return { ...base, mol: x, t: "O que as moléculas destes dois nomes têm em comum?", nome: `${MOL[x].nome} e ${MOL[y].nome}`, op: TX.map((t, k) => ({ t, ok: k === i })), ex: `O primeiro é ${um(f)}, ${MOL[x].formula}. O segundo é ${um(MOL[y].f)}, ${MOL[y].formula}.${pede[i][1] ? " Mesma fórmula e estruturas diferentes: são isômeros." : ""}` }; } } }
   return { ...base, q: "funcao", t: "Que função este nome mostra?", nome: MOL[a].nome, op: opF(), ex: `${S} ${FUNCOES[f].porque}` };
 }
-/* o nome que um aprendiz daria a cada estrutura, e por que está errado. Escrito à mão para as 56 moléculas do baralho. */
+/* o nome que um aprendiz daria a cada estrutura, e por que está errado. Escrito à mão para as 64 moléculas do baralho. */
 const ERRO = {
   "CCCN": ["propan-3-amina", "A contagem começa pela ponta do NH₂: ele fica no carbono 1, e não no 3."],
   "CC(C)N": ["1-metiletanamina", "A cadeia principal é a mais comprida que passa pelo carbono do NH₂: são três carbonos, “propan”."],
@@ -89,5 +89,14 @@ const ERRO = {
   "CC(C)CCC[N+](=O)[O-]": ["2-metil-5-nitropentano", "A contagem começa pela ponta do nitro: os números ficam 1 e 4, menores que 2 e 5."],
   "Cc1c([N+](=O)[O-])cc([N+](=O)[O-])cc1[N+](=O)[O-]": ["1-metil-2,4,6-trinitrobenzeno", "Vale o conjunto de números menor: 1,2,3,5 é menor que 1,2,4,6. Por isso o metil fica no 2."],
   "[O-][N+](=O)c1cccc([N+](=O)[O-])c1": ["1,5-dinitrobenzeno", "No anel, a contagem segue o caminho mais curto: 1 e 3, e não 1 e 5."],
-  "Cc1ccc([N+](=O)[O-])cc1": ["1-nitro-4-metilbenzeno", "Os prefixos entram em ordem alfabética: metil antes de nitro. Por isso o metil fica com o 1."] };
+  "Cc1ccc([N+](=O)[O-])cc1": ["1-nitro-4-metilbenzeno", "Os prefixos entram em ordem alfabética: metil antes de nitro. Por isso o metil fica com o 1."],
+  /* terceira leva */
+  "CCNCC": ["dietanamina", "Um dos etis dá o nome, etanamina; o outro está preso ao nitrogênio e entra como N-etil."],
+  "C=CCN": ["prop-1-en-3-amina", "O NH₂ tem prioridade e recebe o menor número: ele fica no 1, e a dupla começa no 2."],
+  "CCCCC(N)=O": ["butanamida", "O carbono da carbonila também conta: são cinco carbonos, “pentan”."],
+  "CCN(CC)C(=O)c1cccc(C)c1": ["N-etil-3-metilbenzamida", "São dois etis no nitrogênio: N,N-dietil."],
+  "C=C(C)C#N": ["2-metilprop-1-enonitrila", "A contagem começa no carbono do C≡N, que é o 1. A dupla fica entre os carbonos 2 e 3: “prop-2-en”."],
+  "Cc1ccc(C#N)cc1": ["4-metilbenzamida", "Não há carbonila: o carbono faz ligação tripla com o nitrogênio (C≡N). É uma nitrila, a 4-metilbenzonitrila."],
+  "CC(C)(C)[N+](=O)[O-]": ["2-nitrobutano", "A cadeia principal tem três carbonos, e não quatro: o quarto carbono é um ramo metil no carbono 2."],
+  "Cc1ccccc1[N+](=O)[O-]": ["2-metil-1-nitrobenzeno", "Os prefixos entram em ordem alfabética, e o primeiro recebe o 1: metil antes de nitro."] };
 export const erroTipico = k => ({ nome: ERRO[k][0], ex: ERRO[k][1] });

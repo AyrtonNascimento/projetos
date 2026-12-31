@@ -1,4 +1,4 @@
-/* AzoNomes · biblioteca de moléculas com filtros. #/moleculas/<grupo>/<função>, ou #/moleculas/cartas para as 56 do baralho */
+/* AzoNomes · biblioteca de moléculas com filtros. #/moleculas/<grupo>/<função>, ou #/moleculas/cartas para as 64 do baralho */
 import { $, $$, esc } from "../../../geometriamolecular/js/util.js";
 import { FUNCOES } from "./funcoes.js";
 import { svg2D } from "../../../organica/js/desenho2d.js";

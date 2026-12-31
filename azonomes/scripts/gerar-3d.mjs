@@ -1,4 +1,4 @@
-/* AzoNomes · gera dados/moleculas3d.json: a forma 3D das 56 moléculas das cartas de nome (módulos do OrganiLab, campo de força MMFF94).
+/* AzoNomes · gera dados/moleculas3d.json: a forma 3D das 64 moléculas das cartas de nome (módulos do OrganiLab, campo de força MMFF94).
    Uso: node scripts/gerar-3d.mjs   Para se a fórmula ou o tamanho de alguma ligação não bater. */
 import fs from "node:fs"; import * as OCL from "../../organica/lib/openchemlib.js"; import { gerar3D } from "../../organica/js/quim3d.js"; import { formula, cadeia } from "../../organica/js/estrutura.js"; import { MOL } from "../js/moleculas.js";
 const aqui = p => new URL(p, import.meta.url), erros = [], S = {}; OCL.Resources.register(JSON.parse(fs.readFileSync(aqui("../../organica/lib/openchemlib-dados.json"), "utf8")));
