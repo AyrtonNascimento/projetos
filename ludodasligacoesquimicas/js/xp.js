@@ -18,7 +18,7 @@ export const medalhas = P => [
   ["Guardião do Octeto", "Acertar 4 cartas da regra do octeto", acertos(P, "octeto"), 4],
   ["Mestre das Ligações Metálicas", "Acertar 3 cartas de ligação metálica", acertos(P, "metalica"), 3],
   ["Explorador da Química", "Acertar cartas dos 7 temas", Object.keys(P.temas).filter(t => acertos(P, t) > 0).length, 7],
-  ["Cientista das Ligações", "Acertar cada uma das 48 cartas pelo menos uma vez", certasDiferentes(P), 48],
+  ["Cientista das Ligações", "Acertar cada uma das 78 cartas pelo menos uma vez", certasDiferentes(P), 78],
   ["Rei da Base Química", "Terminar 5 partidas (vencendo ou não)", P.jogos.fim, 5],
   ["Estudante das Ligações", "Concluir os 10 módulos do Ensino Médio no Aprender", MODS_EM.filter(k => P.mods[k]?.fim).length, 10],
   ["Cientista do LabLigações", "Concluir as 11 partes do LabLigações", LAB_PARTES.filter(k => P.lab[k]).length, 11]

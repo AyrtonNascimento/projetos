@@ -4,6 +4,7 @@
 import { esc } from "./util.js";
 import * as MOL from "./labmol.js";
 import * as EXP from "./labexp.js";
+import { LAB_CENAS } from "./cenas-lugar.js";
 
 export const PARTES = {
   tabela: ["Tabela periódica", "Distribuição eletrônica, camada de valência, símbolo de Lewis e o íon de cada elemento.", "Átomos e íons", "atomo", b => MOL.tabela(...b)],
@@ -28,13 +29,17 @@ export function montar(el, ctx, par){
     <p class="lead">O laboratório virtual das ligações químicas. Escolha um elemento, passe elétrons, monte moléculas e faça os experimentos. Os desenhos são representações didáticas: mostram os elétrons contados, não a posição real deles.</p>
     <div class="faixa"><p><b>${feitas} de ${Object.keys(PARTES).length} partes concluídas.</b> Cada parte concluída pela primeira vez vale XP. <a href="#/aprender">Aprender</a></p></div>
     ${grupos.map(g => `<h2>${esc(g)}</h2><ul class="lab-l">${Object.entries(PARTES).filter(([, p]) => p[2] === g).map(([k, [t, d]]) => `<li class="${P.lab[k] ? "feito" : ""}"><a href="#/lab/${k}"><b>${P.lab[k] ? "✔ " : ""}${esc(t)}</b><span>${esc(d)}</span></a></li>`).join("")}</ul>`).join("")}
-    <h2>Em desenvolvimento</h2><ul class="mini"><li>Modelos 3D das moléculas e dos cristais, Realidade Aumentada e Realidade Virtual, com as vidrarias do LABQUIM: Etapa 3.</li></ul></section>`;
+    <p class="faixa">🧊 Cada ferramenta tem uma cena 3D animada logo abaixo, com Realidade Aumentada (📷 RA) e Realidade Virtual (🥽 RV).</p>
+    <h2>Em desenvolvimento</h2><ul class="mini"><li>Cartões de RA com marcador impresso, o visualizador de moléculas e o Universo das Ligações Químicas em RV, com as vidrarias do LABQUIM: Etapa 3.</li></ul></section>`;
     return;
   }
   const [t, d, , mod, abrir] = PARTES[id], ks = Object.keys(PARTES), i = ks.indexOf(id), prox = ks[i + 1];
   el.innerHTML = `<section class="pagina lab"><p class="mini"><a href="#/lab">← LabLigações</a></p><h1>${esc(t)}</h1><p class="lead">${esc(d)}</p>
     <p class="faixa lab-ok" ${P.lab[id] ? "" : "hidden"}>✔ Parte concluída.${prox ? ` Próxima: <a href="#/lab/${prox}">${esc(PARTES[prox][0])}</a>.` : ""} Para estudar o conteúdo: <a href="#/aprender/${mod}">Aprender</a>.</p>
-    <div class="lab-caixa"></div></section>`;
-  const parar = abrir([el.querySelector(".lab-caixa"), fim]);
-  return { desmontar(){ if (typeof parar === "function") parar(); } };
+    <div class="lab-caixa"></div>${LAB_CENAS.includes(id) ? `<div class="c3d-slot lab-3d" data-c="lab-${id}"></div>` : ""}</section>`;
+  const caixa = el.querySelector(".lab-caixa"), parar = abrir([caixa, fim]);
+  let cena = null, vivo = true;
+  if (LAB_CENAS.includes(id)) import("./cenas3d2.js").then(M => { if (!vivo) return; [cena] = M.montarSlots(el); if (cena) M.sincronizarLab(id, caixa, cena); })
+    .catch(() => { const s = el.querySelector(".lab-3d"); if (s) s.innerHTML = `<p class="mini">O 3D não carregou neste aparelho.</p>`; });
+  return { desmontar(){ vivo = false; if (cena) cena.destruir(); if (typeof parar === "function") parar(); } };
 }

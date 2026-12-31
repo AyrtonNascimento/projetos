@@ -9,6 +9,7 @@ import { MODULOS, TRILHAS, GLOSSARIO, MOD_DO_TEMA, porId } from "./conteudo/modu
 import { TEMAS } from "./cartas.js";
 import { embaralhar } from "../../geometriamolecular/js/util.js";
 import { figura } from "./figuras.js";
+import { DO_MODULO } from "./cenas-lugar.js";
 
 const limpar = h => h.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
 function ler(t){ try { if (!window.speechSynthesis) return false; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = "pt-BR"; speechSynthesis.speak(u); return true; } catch (e) { return false; } }
@@ -58,12 +59,13 @@ function glossario(el){
 
 function modulo(el, ctx, m){
   const P = ctx.P, s = estado(P, m.id), i = MODULOS.indexOf(m), ant = MODULOS[i - 1], prox = MODULOS[i + 1], fig = figura(m.id);
+  const L3 = DO_MODULO[m.id] || [], slot = k => `<div class="c3d-slot" data-c="${k}"></div>`, topo3 = L3.filter(x => !x[0]).map(x => slot(x[1])).join("");
   el.innerHTML = `<article class="pagina modulo"><p class="mini"><a href="#/aprender">← Aprender</a></p>
   <header class="mod-cab"><span class="mod-ic grande" aria-hidden="true">${m.icone}</span><div><p class="sobretit">Módulo ${m.n} de ${MODULOS.length}${m.trilha === "sup" ? " · Ensino Superior" : ""}</p><h1>${esc(m.titulo)}</h1></div></header>
   <p class="lead">${esc(m.resumo)}</p>
   <p class="mod-bts"><button type="button" class="bt sec" data-a="ouvir">🔊 Ouvir o módulo</button> <a class="bt sec" href="#/lab/${m.lab[0]}">🧪 Praticar no LabLigações: ${esc(m.lab[1])}</a></p>
-  ${fig ? `<figure class="fig">${fig}</figure>` : ""}
-  ${m.secoes.map(([t, h]) => `<section class="mod-sec"><h2>${esc(t)}</h2>${h}</section>`).join("")}
+  ${topo3 || (fig ? `<figure class="fig">${fig}</figure>` : "")}
+  ${m.secoes.map(([t, h]) => `<section class="mod-sec"><h2>${esc(t)}</h2>${h}</section>` + L3.filter(x => x[0] === t).map(x => slot(x[1])).join("")).join("")}
   <section class="exemplo" aria-labelledby="exT"><h2 id="exT">Exemplo resolvido</h2><p><b>${esc(m.exemplo.p)}</b></p><ol class="passos"></ol>
     <p><button type="button" class="bt" data-a="passo">Mostrar o primeiro passo</button></p><p class="ex-r" hidden><b>Resposta:</b> ${esc(m.exemplo.r)}</p></section>
   <section aria-labelledby="tT"><h2 id="tT">Termos deste módulo</h2><dl class="gloss">${m.termos.map(([t, d]) => `<dt>${esc(t)}</dt><dd>${esc(d)}</dd>`).join("")}</dl></section>
@@ -98,5 +100,8 @@ function modulo(el, ctx, m){
     const b = f.querySelector("[data-a=fim]"); if (b) b.onclick = () => { s.fim = 1; P.pts.modulo = (P.pts.modulo || 0) + 1; ctx.salvar(); fim(); f.querySelector("p").tabIndex = -1; f.querySelector("p").focus(); };
   }
   fim();
-  return { desmontar(){ try { speechSynthesis.cancel(); } catch (e) {} } };
+  let cenas = [], vivo = true;
+  if (L3.length) import("./cenas3d2.js").then(M => { if (vivo) cenas = M.montarSlots(el); })
+    .catch(() => el.querySelectorAll(".c3d-slot").forEach((s, k) => { s.innerHTML = `<p class="mini">O 3D não carregou neste aparelho.</p>${k === 0 && fig ? `<figure class="fig">${fig}</figure>` : ""}`; }));
+  return { desmontar(){ vivo = false; cenas.forEach(c => c.destruir()); try { speechSynthesis.cancel(); } catch (e) {} } };
 }

@@ -26,7 +26,7 @@ export function montar(el){
     <li><b>Bônus da Zona Final</b> (1.2): quem leva uma peça à Zona Final escolhe outra para avançar 10 casas (regra opcional).</li>
     <li><b>Foto e gravação da partida</b> (1.2), só para o administrador: o tabuleiro, as peças, a vez, o dado e a carta aberta, em imagem ou vídeo horizontal ou vertical.</li>
     <li>Partidas de 2 a 6 bases no mesmo aparelho, em duplas ou contra o computador (fácil ou estratégico), salvas automaticamente.</li>
-    <li>As 48 cartas revisadas, nos modos clássico e automático, com voz, dica, explicação, histórico de correções e modo inclusivo.</li>
+    <li>As 78 cartas revisadas (36 do jogo de papel, 12 do GT de Jogos e 30 novas), nos modos clássico e automático, com voz, dica, explicação, histórico de correções e modo inclusivo.</li>
     <li>Glossário, manual, desempenho com XP e conquistas, aparência clara, escura e de alto contraste e uso sem internet.</li>
     <li><b>Aprender Ligações Químicas</b> (1.1): os 11 módulos, com texto, figura, exemplo resolvido passo a passo, glossário científico, 33 exercícios com explicação, mapa conceitual, trilhas de Ensino Médio e Superior e recomendação de módulo depois de cada carta errada.</li>
     <li><b>LabLigações</b> (1.1): tabela periódica com distribuição eletrônica, formação de íons, montagem do cristal, construtor de Lewis com 16 espécies (geometria, σ e π, polaridade, cargas formais), mar de elétrons, moléculas de água e cinco experimentos virtuais (condutividade de materiais e de soluções, dissolução do sal, polar e apolar, comparação de materiais).</li></ul>
@@ -38,6 +38,6 @@ export function montar(el){
     <li>Motor de geometria e polaridade do LabLigações: o mesmo do GeoMol Quest (GEPTEC), baseado em Atkins e Jones, Princípios de química, cap. 3.</li>
     <li>KISHIMOTO, T. M. (org.). Jogo, brinquedo, brincadeira e a educação. São Paulo: Cortez, 1996.</li></ul>
   <h2>Privacidade</h2><p>A partida e o progresso ficam neste aparelho. Com a conta do GEPTEC aberta, o progresso vai para a conta. Não há ranking público, e nenhum dado de acessibilidade é pedido.</p>
-  <h2>Versões</h2><ul><li>1.2 (31/12/2026): Tabuleiro Atômico próprio, com 4, 5 ou 6 bases; Bônus da Zona Final; foto e gravação da partida.</li><li>1.1 (31/12/2026): Aprender Ligações Químicas (11 módulos) e LabLigações (11 partes).</li><li>1.0 (31/12/2026): tabuleiro, motor de regras, partidas locais e contra o computador e as 48 cartas revisadas.</li></ul>
+  <h2>Versões</h2><ul><li>1.3 (31/12/2026): cenas em 3D com Realidade Aumentada e Realidade Virtual no Aprender e no LabLigações; 30 cartas novas (78 no total); tabuleiro maior no computador.</li><li>1.2 (31/12/2026): Tabuleiro Atômico próprio, com 4, 5 ou 6 bases; Bônus da Zona Final; foto e gravação da partida.</li><li>1.1 (31/12/2026): Aprender Ligações Químicas (11 módulos) e LabLigações (11 partes).</li><li>1.0 (31/12/2026): tabuleiro, motor de regras, partidas locais e contra o computador e as 48 cartas revisadas.</li></ul>
   <p><a class="bt sec" href="validacao.html">Validação do produto (GEPTEC Valida)</a> <a class="bt sec" href="contato.html">Contato</a></p></section>`;
 }

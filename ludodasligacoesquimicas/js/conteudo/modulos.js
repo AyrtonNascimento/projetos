@@ -188,5 +188,5 @@ export const MODULOS = [
 
 export const porId = id => MODULOS.find(m => m.id === id);
 /* tema de carta → módulo recomendado depois de um erro */
-export const MOD_DO_TEMA = { valencia: "atomo", ions: "ions", ionica: "ionica", covalente: "covalente", metalica: "metalica", octeto: "octeto", ligacao: "atomo" };
+export const MOD_DO_TEMA = { valencia: "atomo", ions: "ions", ionica: "ionica", covalente: "covalente", metalica: "metalica", octeto: "octeto", ligacao: "atomo", geometria: "geometria", polaridade: "polaridade", intermoleculares: "intermoleculares", propriedades: "cotidiano", orbitais: "avancado" };
 export const GLOSSARIO = MODULOS.flatMap(m => m.termos.map(([t, d]) => ({ t, d, m: m.id, n: m.n }))).sort((a, b) => a.t.localeCompare(b.t, "pt-BR"));

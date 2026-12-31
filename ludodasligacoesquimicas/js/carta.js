@@ -15,7 +15,12 @@ const DICAS = {
   covalente: "Ligação covalente: os átomos compartilham pares de elétrons. Cada par é um traço na fórmula.",
   metalica: "Nos metais, os elétrons ficam livres entre os cátions, como um mar.",
   octeto: "Pense em quantos elétrons faltam para chegar a 8 na camada de valência (2, se só houver a camada K).",
-  ligacao: "Ligação química une átomos ou íons dentro da substância."
+  ligacao: "Ligação química une átomos ou íons dentro da substância.",
+  geometria: "Conte as regiões de elétrons em volta do átomo central (ligações e pares livres). Elas se afastam o máximo possível.",
+  polaridade: "Veja se as setas das ligações polares se anulam pela simetria da molécula.",
+  intermoleculares: "Entre moléculas: ligação de hidrogênio (H com F, O ou N), dipolo-dipolo e forças de London.",
+  propriedades: "Pense no que está preso e no que está livre: íons, elétrons ou moléculas.",
+  orbitais: "Conte os elétrons nos orbitais ligantes e antiligantes, ou as regiões de elétrons em volta do átomo."
 };
 export const consequencia = (cat, ok) => { const c = CATEGORIAS[cat]; return ok ? `avança ${c.acerto === 1 ? "uma casa" : "duas casas"}` : c.erro === 0 ? "fica na mesma casa" : c.erro === -1 ? "volta uma casa" : "fica uma rodada sem jogar"; };
 function ler(t){ try { if (!window.speechSynthesis) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = "pt-BR"; speechSynthesis.speak(u); } catch (e) { /* sem voz */ } }

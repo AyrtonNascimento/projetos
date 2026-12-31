@@ -138,11 +138,11 @@ t("Bônus da Zona Final: avança 10 casas com as regras de sempre e pode ser des
   const F = P({ azul: [ZF, 54, -1, -1], roxo: [-1, -1, -1, -1] }); igual(jogadasBonus(F)[0].para, ZF - (54 + 10 - ZF), "bate e volta");
   const G = P({ azul: [ZF, 3, -1, -1], roxo: [-1, -1, -1, -1] }, { bonus: false }); igual(jogadasBonus(G).length, 0, "desligado");
 });
-t("as cartas: 48, com categoria, pergunta, resposta e quatro alternativas", () => {
-  igual(CARTAS.length, 48);
+t("as cartas: 78, com categoria, pergunta, resposta e quatro alternativas", () => {
+  igual(CARTAS.length, 78); igual(CARTAS.filter(c => c.parte === 5).length, 30);
   CARTAS.forEach(c => { verdade([1, 2, 3].includes(c.cat), c.id + " sem categoria"); verdade(c.p && c.r && c.explica, c.id + " incompleta"); igual(c.alt.length, 4, c.id); igual(new Set(c.alt).size, 4, c.id + " alternativas repetidas"); verdade(c.alt.includes(c.certa), c.id + " sem a certa entre as alternativas"); });
 });
-t("cada cor tem as Partes 1 e 2, as 3 cartas da sua Parte 3 e as de covalentes", () => { for (const b of ["azul", "roxo", "vermelho", "verde"]) igual(baralho(b, "todas").length, 12 + 12 + 3 + 12, b); igual(baralho("azul", "originais").length, 27); });
+t("cada cor tem as Partes 1 e 2, as 3 cartas da sua Parte 3 e as de covalentes", () => { for (const b of ["azul", "roxo", "vermelho", "verde"]) igual(baralho(b, "todas").length, 12 + 12 + 3 + 12 + 30, b); igual(baralho("azul", "originais").length, 27); });
 t("toda carta corrigida guarda o texto original, a justificativa e a referência", () => {
   const c = CARTAS.filter(x => x.correcao); verdade(c.length >= 12, "poucas correções: " + c.length);
   c.forEach(x => verdade(x.original && x.correcao.porque && x.correcao.ref, x.id + " sem histórico completo"));
