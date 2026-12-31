@@ -6,7 +6,7 @@ const V = new URL(self.location.href).searchParams.get("v") || "0";
 const CACHE = "oxinomes-" + V, EXTERNO = "oxinomes-externo";
 const MODULOS = ["app","aparencia","aprender","arte","auditoria","captura","cartas","cartastela","desafio","desafios","desempenho","em3d","inicio","jogar","kit","laboratorio","leque3d","mascote","mesa-comum","moleculas","motor","offline","partes","passos","pergunta","progresso","sobre","treino","util","ver3d","xp"], LAB = ["app","aprender","biblioteca","blocos","cartoes","codigos","comparar","festa","funcoes","investigar","mapa","marcador","mascote","molecula","mundo","palco3d","ra","retrato","rv","unidade","visor","xp","conteudo/cientistas","conteudo/indice","conteudo/investigacoes","conteudo/mundo","conteudo/util"];
 const ARQUIVOS = [
-  "./", "index.html", "lab.html", "manifest.webmanifest?v=on1", "../oxicartas/css/oxicartas.css?v=4", "css/oxinomes.css?v=4", ...MODULOS.map(m => `js/${m}.js`), ...LAB.map(m => `js/lab/${m}.js`), "js/app.js?v=3", "js/lab/app.js?v=2", "css/lab-claro.css?v=2", "dados/moleculas.json", "../oxicartas/css/lab.css?v=2", "../dadosoxigenados/css/oxigenodados.css?v=4", "js/kit.js?v=1", "dados/moleculas3d.json", "geptec-kit.js?v=1",
+  "./", "index.html", "lab.html", "manifest.webmanifest?v=on1", "../oxicartas/css/oxicartas.css?v=4", "css/oxinomes.css?v=5", ...MODULOS.map(m => `js/${m}.js`), ...LAB.map(m => `js/lab/${m}.js`), "js/app.js?v=4", "js/lab/app.js?v=2", "css/lab-claro.css?v=2", "dados/moleculas.json", "../oxicartas/css/lab.css?v=2", "../dadosoxigenados/css/oxigenodados.css?v=4", "js/kit.js?v=1", "dados/moleculas3d.json", "geptec-kit.js?v=1",
   "geptec-circulo.png", "geptec-horizontal.png", "ifal-horizontal.png", "ifal-vertical.png", "icone-192.png?v=on1", "icone-512.png?v=on1",
   "../oxicartas/js/lab/funcoes.js", "../roletasdonox/js/unidade.js", ...["conteudo/oxigenadas", "conteudo/util", "conteudo/fundamentos", "conteudo/mistas", "conteudo/investigacoes", "conteudo/mundo", "estrutura", "nomenclatura", "desenho2d", "propriedades", "quim3d", "atividades", "mecanismo", "grafico", "ensaios", "vivo"].map(m => `../organica/js/${m}.js`),
   "../organica/dados/estruturas.json", "../organica/dados/moleculas.json", "../organica/lib/openchemlib.js", "../organica/lib/openchemlib-dados.json",
@@ -14,7 +14,7 @@ const ARQUIVOS = [
   ...["util", "visor3d", "quimica", "vsepr"].map(m => `../geometriamolecular/js/${m}.js`),
   ...["controls/OrbitControls", "exporters/GLTFExporter", "exporters/USDZExporter", "libs/fflate.module"].map(m => `../geometriamolecular/vendor/three/addons/${m}.js`),
   ...["mascote", "palco", "personagens"].map(m => `../mascote/${m}.js`),
-  "../auth.js?v=28", "../acessibilidade.js?v=2", "../compartilhar.js?v=1", "../contador.js?v=2", "../captura.js?v=6", "../mp4inteiro.js?v=1", "../3d/botao.js?v=1"
+  "../auth.js?v=28", "../acessibilidade.js?v=2", "../compartilhar.js?v=1", "../contador.js?v=2", "../captura.js?v=6", "../capdom.js?v=1", "../mp4inteiro.js?v=1", "../3d/botao.js?v=1"
 ];
 
 self.addEventListener("install", e => {

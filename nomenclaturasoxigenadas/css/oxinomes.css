@@ -30,3 +30,9 @@ html[data-tema=claro] .topo{background:#07512a}
 .lab fieldset.seg{border:0;padding:0}
 /* com 13 áreas no menu, os links ficam um pouco mais compactos entre 1240 e 1599 px (abaixo disso o menu vira botão) */
 @media(min-width:1240px) and (max-width:1599px){.topo{gap:0 12px}.abas a{padding-inline:4px;font-size:.93rem}}
+
+/* foto e gravação da mesa (só administrador) */
+.cap-jogo{display:flex;justify-content:flex-end;max-width:1100px;margin:.4rem auto 0;padding:0 1rem}.cap-jogo[hidden]{display:none}
+.cap-jogo .cap-barra{position:static;display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}.cap-jogo .cap-barra[hidden]{display:none!important}
+.cap-jogo .cap-barra button{border:1px solid #8d99a1;border-radius:8px;background:#fff;color:#1b2126;min-height:44px;padding:4px 10px;font-weight:700;font-size:.9rem;cursor:pointer}
+.cap-jogo .cap-barra button:focus-visible{outline:3px solid #2553c4;outline-offset:2px}
