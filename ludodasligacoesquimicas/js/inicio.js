@@ -10,12 +10,12 @@ export function montar(el, ctx){
   el.innerHTML = `<section class="pagina inicio">
     <div class="heroi"><div class="heroi-txt"><p class="sobretit">Jogo de tabuleiro digital · GEPTEC</p><h1>Ludo das Ligações Químicas</h1>
       <p class="lema">Cada jogada, uma ligação. Cada desafio, uma aprendizagem.</p>
-      <p>O Ludo do jogo de papel do Prof. Ayrton Nascimento (JODEQ), agora no celular e no computador: quatro Bases Químicas, Torres Químicas, a Onda Eletromagnética e as Casas de Questão com cartas de ligações químicas.</p>
+      <p>O Ludo do jogo de papel do Prof. Ayrton Nascimento (JODEQ), agora no celular e no computador, num Tabuleiro Atômico de 4, 5 ou 6 Bases Químicas, com Torres Químicas, a Onda Eletromagnética e as Casas de Questão com cartas de ligações químicas.</p>
       <p class="heroi-bts">${salva && !salva.E?.fim ? `<a class="bt grande" href="#/jogar/continuar">Continuar a partida</a> <a class="bt sec" href="#/jogar/nova">Nova partida</a>` : `<a class="bt grande" href="#/jogar/nova">Jogar agora</a>`} <a class="bt sec" href="#/manual">Como jogar</a> <a class="bt sec" href="#/aprender">Estudar</a></p>
       <p data-instalar hidden></p></div>
       <div class="heroi-tab" aria-hidden="true">${tabuleiroSVG().replace(/role="img"[^>]*>/, ">").replace(/<title[\s\S]*?<\/desc>/, "")}</div></div>
     <div class="cartoes">
-      <article class="cartao"><h2>De 2 a 4 bases</h2><p>Jogue sozinho contra o computador (fácil ou estratégico), com colegas no mesmo aparelho ou em duplas, até 8 pessoas.</p></article>
+      <article class="cartao"><h2>De 2 a 6 bases</h2><p>Escolha o tabuleiro de 4, 5 ou 6 bases e jogue sozinho contra o computador (fácil ou estratégico), com colegas no mesmo aparelho ou em duplas, até 12 pessoas.</p></article>
       <article class="cartao"><h2>As regras do jogo de papel</h2><p>Saída com 1 ou 6, o 6 dá outro lance, captura, Área de Segurança, “bate e volta” e Torres Químicas (que dá para desligar). O motor confere cada jogada.</p></article>
       <article class="cartao"><h2>${CARTAS.length} cartas revisadas</h2><p>As 36 cartas do jogo de papel e 12 de ligações covalentes do GT de Jogos. ${corr} cartas tiveram correção, com o texto original, a justificativa e a referência.</p></article>
       <article class="cartao"><h2><a href="#/aprender">Aprender</a></h2><p>Onze módulos, do átomo às teorias da ligação, com exemplos resolvidos e exercícios. A carta errada no jogo indica o módulo para estudar.</p></article>

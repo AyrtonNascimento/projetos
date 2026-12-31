@@ -4,12 +4,12 @@
    Módulo novo entra em MODULOS (confira com: node ../ferramentas/conferir-offline.mjs ludodasligacoesquimicas). */
 const V = new URL(self.location.href).searchParams.get("v") || "0";
 const CACHE = "ludolq-" + V, EXTERNO = "ludolq-externo";
-const MODULOS = ["app","aprender","carta","cartas","cartastela","desempenho","desenho","figuras","inicio","jogar","lab","labexp","labmol","manual","motor","offline","sobre","tabuleiro","util","xp","conteudo/elementos","conteudo/modulos"];
+const MODULOS = ["app","aprender","captura-tab","carta","cartas","cartastela","desempenho","desenho","figuras","inicio","jogar","lab","labexp","labmol","manual","motor","offline","sobre","tabuleiro","util","xp","conteudo/elementos","conteudo/modulos"];
 const ARQUIVOS = [
-  "./", "index.html", "manifest.webmanifest?v=1", "css/ludo.css?v=2", ...MODULOS.map(m => `js/${m}.js`), "js/app.js?v=2", "geptec-kit.js?v=1",
+  "./", "index.html", "manifest.webmanifest?v=1", "css/ludo.css?v=3", ...MODULOS.map(m => `js/${m}.js`), "js/app.js?v=3", "geptec-kit.js?v=1",
   "geptec-circulo.png", "geptec-horizontal.png", "ifal-horizontal.png", "ifal-vertical.png", "icone-192.png?v=1", "icone-512.png?v=1",
   "../geometriamolecular/js/util.js", "../geometriamolecular/js/quimica.js", "../geometriamolecular/js/vsepr.js",
-  "../auth.js?v=29", "../acessibilidade.js?v=2", "../compartilhar.js?v=1", "../contador.js?v=2"
+  "../captura.js?v=6", "../mp4inteiro.js?v=1", "../auth.js?v=29", "../acessibilidade.js?v=2", "../compartilhar.js?v=1", "../contador.js?v=2"
 ];
 
 self.addEventListener("install", e => {

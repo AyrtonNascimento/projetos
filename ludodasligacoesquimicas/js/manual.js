@@ -1,33 +1,35 @@
 /* Ludo das Ligações Químicas · manual do jogo, glossário interativo e acessibilidade */
 import { esc } from "./util.js";
 import { pecaSVG, simbolo } from "./desenho.js";
-import { BASES, INFO } from "./tabuleiro.js";
+import { TODAS, INFO } from "./tabuleiro.js";
 import { CATEGORIAS } from "./cartas.js";
 
 const GLOSSARIO = [
-  ["BQ", "Base Química", "O quadrante de cada cor, onde as quatro peças começam e para onde voltam quando são capturadas. Para sair, é preciso tirar 1 ou 6 no dado."],
+  ["BQ", "Base Química", "O círculo de cada cor, entre dois orbitais, onde as quatro peças começam e para onde voltam quando são capturadas. Para sair, é preciso tirar 1 ou 6 no dado."],
   ["TQ", "Torre Química", "No jogo de papel, cada peça é chamada de Torre Química. Quando duas peças da mesma cor param na mesma casa, elas viram uma torre (na tela, a peça dupla com o selo “2”): ninguém passa por ela, nem a própria cor."],
-  ["CQ", "Casa de Questão", "As casas com o ponto de interrogação. Quem para numa delas responde a uma carta sobre ligações químicas. São 16, quatro em cada braço do tabuleiro."],
-  ["RB", "Rei da Base", "Quem joga com uma base. No modo clássico, o Rei da Base dono do braço onde a peça parou lê a carta e diz se a resposta está certa."],
-  ["AS", "Área de Segurança", "As cinco casas coloridas que levam ao centro. Só a própria cor entra. Ali a peça fica protegida da Onda Eletromagnética."],
-  ["ZF", "Zona Final", "O centro do tabuleiro. Da Área de Segurança, só se entra nela com o número exato; com mais, a peça “bate e volta”."],
-  ["ZIQ", "Zona de Isolamento Químico", "Onde a peça conclui o percurso, no triângulo da sua cor. Vence quem levar as quatro peças para lá primeiro."]
+  ["CQ", "Casa de Questão", "As casas com o ponto de interrogação. Quem para numa delas responde a uma carta sobre ligações químicas. São quatro em cada orbital: 16, 20 ou 24, conforme o tabuleiro tenha 4, 5 ou 6 bases."],
+  ["RB", "Rei da Base", "Quem joga com uma base. No modo clássico, o Rei da Base dono do orbital onde a peça parou lê a carta e diz se a resposta está certa."],
+  ["AS", "Área de Segurança", "As cinco casas coloridas no eixo do orbital, que levam ao núcleo. Só a própria cor entra. Ali a peça fica protegida da Onda Eletromagnética."],
+  ["ZF", "Zona Final", "O núcleo do átomo, no centro do tabuleiro. Da Área de Segurança, só se entra nela com o número exato; com mais, a peça “bate e volta”."],
+  ["ZIQ", "Zona de Isolamento Químico", "Onde a peça conclui o percurso, no setor da sua cor, dentro do núcleo. Vence quem levar as quatro peças para lá primeiro."]
 ];
 const REGRAS = [
-  ["Começo", "De 2 a 4 bases, uma pessoa (ou dupla) por base. Quem começa sai por sorteio ou pelo maior número no dado. As jogadas seguem o sentido horário: azul, roxo, vermelho e verde."],
+  ["O Tabuleiro Atômico", "O tabuleiro é um átomo: o núcleo é a Zona Final e cada base tem um orbital, por onde passa o percurso. Antes da partida, escolha o tabuleiro de 4, 5 ou 6 bases (52, 65 ou 78 casas). Cada base tem 13 casas do percurso, 5 de Área de Segurança e 4 Casas de Questão."],
+  ["Começo", "De 2 bases até o número de bases do tabuleiro, uma pessoa (ou dupla) por base. Quem começa sai por sorteio ou pelo maior número no dado. As jogadas seguem o sentido horário: azul, roxo, vermelho, laranja (5 e 6 bases), verde e amarelo (6 bases)."],
   ["Sair da Base Química", "Só com 1 ou 6. A peça vai para a casa com a coroa da sua cor. O 6 dá outro lance; o 1 tira a peça, mas não dá outro lance. Se a casa de saída estiver ocupada, não dá para tirar outra peça."],
   ["O 6", "Sempre dá direito a jogar outra vez, quantas vezes vier o 6, mesmo quando não há jogada."],
   ["Andar", "A peça anda no sentido horário o número do dado. Quando houver mais de uma jogada, quem joga escolhe. As peças que podem andar ficam destacadas, e a casa de chegada aparece antes de confirmar."],
   ["Onda Eletromagnética (captura)", "Quem para na casa de uma peça adversária a manda de volta à Base Química. Não vale capturar quem está numa casa de saída (com coroa) nem quem está na Área de Segurança. O nome é uma metáfora do jogo: não é uma simulação do fenômeno físico."],
   ["Torres Químicas", "Duas peças da mesma cor na mesma casa formam uma torre. Ela bloqueia a passagem de todos, tem no máximo duas peças e não se forma nas casas de saída. A torre não anda, a não ser para capturar outra torre na distância exata do dado. Peça sozinha não captura torre. Andar com uma das peças desfaz a torre. As torres podem ser desligadas antes da partida."],
   ["Área de Segurança e Zona Final", "Depois de uma volta, a peça entra na sua Área de Segurança. Para chegar à Zona Final é preciso o número exato. Com mais, a peça vai até o centro e volta o que sobrou (bate e volta)."],
-  ["Casas de Questão", "Quem para numa CQ responde a uma carta. A consequência depende da categoria da carta."],
+  ["Bônus da Zona Final", "Quem leva uma peça à Zona Final escolhe outra peça sua, do percurso ou da Área de Segurança, para avançar 10 casas. Valem as regras de sempre: as torres bloqueiam, pode haver captura e, na Zona Final, o bate e volta. O bônus não abre carta. Se nenhuma peça puder avançar, o bônus se perde. É uma regra do GEPTEC e dá para desligar antes da partida."],
+  ["Casas de Questão", "Quem para numa CQ responde a uma carta do Rei da Base dono do orbital. A consequência depende da categoria da carta. As bases laranja e amarela usam as Partes 1, 2 e 4, porque a Parte 3 do jogo de papel só tem as quatro cores originais."],
   ["Fim", "Vence quem levar as quatro peças à Zona de Isolamento Químico. A partida segue até definir as outras colocações."]
 ];
 
 export function montar(el){
   el.innerHTML = `<section class="pagina"><h1>Manual do jogo</h1><p class="lead">As regras são as do jogo de papel. O motor do jogo confere cada jogada, então não dá para fazer um movimento proibido.</p>
-  <h2>As quatro Bases Químicas</h2><ul class="bases-l">${BASES.map(b => `<li style="--c:${INFO[b].cor}"><span class="pl-peca">${pecaSVG(b)}</span><b>${INFO[b].nome}</b>: símbolo ${INFO[b].forma}, textura de ${INFO[b].textura}.</li>`).join("")}</ul>
+  <h2>As Bases Químicas</h2><p class="mini">No tabuleiro de 4 bases: azul, roxa, vermelha e verde. O de 5 acrescenta a laranja; o de 6, a laranja e a amarela.</p><ul class="bases-l">${TODAS.map(b => `<li style="--c:${INFO[b].cor}"><span class="pl-peca">${pecaSVG(b)}</span><b>${INFO[b].nome}</b>: símbolo ${INFO[b].forma}, textura de ${INFO[b].textura}.</li>`).join("")}</ul>
   <p class="mini">Cada base tem cor, símbolo e textura: dá para jogar sem distinguir as cores.</p>
   <h2>Regras</h2>${REGRAS.map(([t, x]) => `<details class="regra"><summary>${esc(t)}</summary><p>${esc(x)}</p></details>`).join("")}
   <h2>Categorias das cartas</h2><table class="tabela"><caption>O que acontece depois da resposta</caption><thead><tr><th scope="col">Categoria</th><th scope="col">Nível</th><th scope="col">Se acertar</th><th scope="col">Se errar</th></tr></thead>

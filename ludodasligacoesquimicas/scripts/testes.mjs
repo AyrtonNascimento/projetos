@@ -1,6 +1,7 @@
 /* Ludo das Ligações Químicas · testes do motor de regras e das cartas.  node scripts/testes.mjs */
-import { novaPartida, jogadas, aplicar, proxima, efeitoCarta, caminho, chave, escolher, rolar } from "../js/motor.js";
-import { PERCURSO, N, SAIDA, AS_CASAS, CQ, ZF, ULTIMA, DONO_BRACO, absoluta } from "../js/tabuleiro.js";
+import { novaPartida, jogadasBonus, BONUS, jogadas, aplicar, proxima, efeitoCarta, caminho, chave, escolher, rolar } from "../js/motor.js";
+import * as TB from "../js/tabuleiro.js";
+import { SAIDA, CQ, ZF, ULTIMA, DONO_BRACO, absoluta, usarTabuleiro } from "../js/tabuleiro.js";
 import { CARTAS, baralho } from "../js/cartas.js";
 let ok = 0, falhas = 0;
 const t = (nome, f) => { try { f(); ok++; console.log("✅", nome); } catch (e) { falhas++; console.log("❌", nome, "→", e.message); } };
@@ -8,16 +9,29 @@ const igual = (a, b, msg = "") => { if (JSON.stringify(a) !== JSON.stringify(b))
 const verdade = (v, msg) => { if (!v) throw new Error(msg); };
 const P = (pecas, opc) => { const E = novaPartida(Object.keys(pecas), opc); for (const b in pecas) E.pecas[b] = [...pecas[b]]; return E; };
 
-t("o percurso tem 52 casas, todas diferentes e vizinhas em sequência", () => {
-  igual(N, 52); igual(new Set(PERCURSO.map(String)).size, 52);
-  PERCURSO.forEach((c, i) => { const d = PERCURSO[(i + 1) % N], dl = Math.abs(c[0] - d[0]), dc = Math.abs(c[1] - d[1]); verdade(dl + dc === 1 || (dl === 1 && dc === 1), `casas ${i} e ${i + 1} não se tocam`); });
-});
-t("as saídas ficam nas coroas do tabuleiro de papel", () => { igual(PERCURSO[SAIDA.azul], [6, 0]); igual(PERCURSO[SAIDA.roxo], [0, 8]); igual(PERCURSO[SAIDA.vermelho], [8, 14]); igual(PERCURSO[SAIDA.verde], [14, 6]); });
-t("a entrada de cada base é a casa colorida da ponta do braço e leva à sua AS", () => {
-  igual(PERCURSO[absoluta("azul", ULTIMA)], [7, 0]); igual(PERCURSO[absoluta("roxo", ULTIMA)], [0, 7]); igual(PERCURSO[absoluta("vermelho", ULTIMA)], [7, 14]); igual(PERCURSO[absoluta("verde", ULTIMA)], [14, 7]);
-  igual(AS_CASAS.azul[0], [7, 1]); igual(AS_CASAS.roxo[4], [5, 7]);
-});
-t("são 16 Casas de Questão, 4 em cada braço, e o dono do braço confere", () => { igual(Object.keys(CQ).length, 16); for (const [i, b] of Object.entries(CQ)) igual(DONO_BRACO(+i), b, "casa " + i); });
+const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+for (const n of [4, 5, 6]) {
+  t(`tabuleiro de ${n} bases: ${13 * n} casas em sequência, sem casas sobrepostas`, () => {
+    usarTabuleiro(n); igual(TB.N, 13 * n); igual(TB.BASES.length, n); igual(TB.ZF, 13 * n + 5);
+    TB.PERCURSO.forEach((c, i) => verdade(dist(c, TB.PERCURSO[(i + 1) % TB.N]) <= 1.5, `casas ${i} e ${i + 1} longe demais`));
+    const todas = [...TB.PERCURSO, ...Object.values(TB.AS_CASAS).flat()];
+    for (let i = 0; i < todas.length; i++) for (let k = i + 1; k < todas.length; k++) verdade(dist(todas[i], todas[k]) >= 0.99, `casas ${i} e ${k} sobrepostas`);
+    todas.forEach(([l, c]) => verdade(l >= 0 && c >= 0 && l <= TB.TAM - 1 && c <= TB.TAM - 1, "casa fora do tabuleiro"));
+  });
+  t(`tabuleiro de ${n} bases: saídas a cada 13 casas, entrada na ponta do orbital, AS de 5 casas ligada à entrada`, () => {
+    usarTabuleiro(n);
+    TB.BASES.forEach((b, j) => { igual(SAIDA[b], 13 * j); const ent = TB.PERCURSO[absoluta(b, ULTIMA)]; igual(TB.AS_CASAS[b].length, 5);
+      verdade(dist(ent, TB.AS_CASAS[b][0]) <= 1.01, b + ": a AS não começa junto da entrada"); verdade(dist(ent, TB.PERCURSO[SAIDA[b]]) <= 1.5, b + ": a saída não fica junto da entrada"); });
+    const v = TB.BASES.flatMap(b => [0, 1, 2, 3].map(k => TB.vagaBase(b, k)));
+    v.forEach(x => TB.PERCURSO.forEach(c => verdade(dist(x, c) > 0.9, "vaga da base em cima do percurso")));
+  });
+  t(`tabuleiro de ${n} bases: ${4 * n} Casas de Questão, 4 por orbital, nenhuma em saída ou entrada`, () => {
+    usarTabuleiro(n); igual(Object.keys(CQ).length, 4 * n);
+    for (const [i, b] of Object.entries(CQ)) { igual(DONO_BRACO(+i), b, "casa " + i); verdade(!TB.SAIDAS.has(+i), "CQ na saída " + i); verdade(!TB.BASES.some(x => absoluta(x, ULTIMA) === +i), "CQ na entrada " + i); }
+    TB.BASES.forEach(b => igual(Object.values(CQ).filter(x => x === b).length, 4, b));
+  });
+}
+usarTabuleiro(4);
 
 t("só sai da base com 1 ou 6", () => {
   const E = P({ azul: [-1, -1, -1, -1], roxo: [-1, -1, -1, -1] });
@@ -101,6 +115,28 @@ t("1000 partidas simuladas chegam ao fim sem jogada ilegal", () => {
     const tudo = E.bases.flatMap(b => E.pecas[b].map(r => chave(b, r))).filter(c => c && c !== "zf"); const cont = {}; tudo.forEach(c => cont[c] = (cont[c] || 0) + 1);
     verdade(Object.values(cont).every(v => v <= 2), "mais de duas peças numa casa");
   }
+});
+t("600 partidas simuladas com 5 e 6 bases chegam ao fim sem jogada ilegal", () => {
+  let s = 7; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  for (let p = 0; p < 600; p++) {
+    const nb = p % 2 ? 6 : 5; usarTabuleiro(nb); const E = novaPartida(p % 3 ? [...TB.ORDEM[nb]] : ["azul", "laranja", "amarelo"].filter(b => TB.ORDEM[nb].includes(b)), { torres: p % 4 < 2, tab: nb });
+    verdade(E.tab === nb, "o estado não guardou o tabuleiro");
+    let n = 0;
+    while (!E.fim && n++ < 6000) { E.dado = rolar(rnd); const L = jogadas(E); const m = escolher(E, L, p % 2 ? "facil" : "estrategico", rnd); if (m) aplicar(E, m); proxima(E, E.dado === 6); }
+    verdade(E.fim, "partida " + p + " não terminou");
+    const tudo = E.bases.flatMap(b => E.pecas[b].map(r => chave(b, r))).filter(c => c && c !== "zf"); const cont = {}; tudo.forEach(c => cont[c] = (cont[c] || 0) + 1);
+    verdade(Object.values(cont).every(v => v <= 2), "mais de duas peças numa casa");
+  }
+
+  usarTabuleiro(4);
+});
+t("Bônus da Zona Final: avança 10 casas com as regras de sempre e pode ser desligado", () => {
+  const E = P({ azul: [ZF, 3, 20, -1], roxo: [-1, -1, -1, -1] });
+  const L = jogadasBonus(E); igual(BONUS, 10); igual(L.map(m => m.para).sort((a, b) => a - b), [13, 30]); verdade(L.every(m => m.bonus), "sem a marca de bônus");
+  E.pecas.roxo = [(absoluta("azul", 8) - SAIDA.roxo + 52) % 52, (absoluta("azul", 8) - SAIDA.roxo + 52) % 52, -1, -1];
+  igual(jogadasBonus(E).map(m => m.para), [30], "a torre no caminho bloqueia");
+  const F = P({ azul: [ZF, 54, -1, -1], roxo: [-1, -1, -1, -1] }); igual(jogadasBonus(F)[0].para, ZF - (54 + 10 - ZF), "bate e volta");
+  const G = P({ azul: [ZF, 3, -1, -1], roxo: [-1, -1, -1, -1] }, { bonus: false }); igual(jogadasBonus(G).length, 0, "desligado");
 });
 t("as cartas: 48, com categoria, pergunta, resposta e quatro alternativas", () => {
   igual(CARTAS.length, 48);

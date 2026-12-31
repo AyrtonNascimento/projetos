@@ -21,9 +21,11 @@ export function montar(el){
   <h2>Linhas de Pesquisa do GEPTEC</h2><ul><li>Linha 1 · Tecnologias Educacionais e Jogos</li><li>Linha 4 · Recursos Didáticos e Inovação Pedagógica</li></ul>
   <h2>Fundamentos</h2><p>O jogo une a função lúdica e a função educativa, em equilíbrio. As cartas trabalham os três níveis do conhecimento químico: o macroscópico (o sal, o metal), o submicroscópico (íons, elétrons, pares) e o simbólico (fórmulas e estruturas). Errar não tira pontos, e a recuperação do modo inclusivo evita que alguém fique de fora da partida. A plataforma segue o Desenho Universal para a Aprendizagem.</p>
   <h2>O que já existe (versão 1.0)</h2><ul>
-    <li>O tabuleiro digital fiel ao de papel, com as 52 casas, as coroas, as 16 Casas de Questão, as Áreas de Segurança e a Zona Final.</li>
+    <li><b>Tabuleiro Atômico</b> (1.2), desenho próprio do GEPTEC: o núcleo é a Zona Final e cada base tem um orbital. Pode ter 4, 5 ou 6 bases (52, 65 ou 78 casas), sempre com 13 casas por base, coroas nas saídas, 4 Casas de Questão por orbital e Área de Segurança de 5 casas, como nas regras do jogo de papel.</li>
     <li>O motor de regras completo, com testes automáticos de cada regra (saída com 1 ou 6, lances extras, captura, proteção nas saídas e na AS, torres, bloqueio, captura entre torres, bate e volta, fim e colocações).</li>
-    <li>Partidas de 2 a 4 bases no mesmo aparelho, em duplas ou contra o computador (fácil ou estratégico), salvas automaticamente.</li>
+    <li><b>Bônus da Zona Final</b> (1.2): quem leva uma peça à Zona Final escolhe outra para avançar 10 casas (regra opcional).</li>
+    <li><b>Foto e gravação da partida</b> (1.2), só para o administrador: o tabuleiro, as peças, a vez, o dado e a carta aberta, em imagem ou vídeo horizontal ou vertical.</li>
+    <li>Partidas de 2 a 6 bases no mesmo aparelho, em duplas ou contra o computador (fácil ou estratégico), salvas automaticamente.</li>
     <li>As 48 cartas revisadas, nos modos clássico e automático, com voz, dica, explicação, histórico de correções e modo inclusivo.</li>
     <li>Glossário, manual, desempenho com XP e conquistas, aparência clara, escura e de alto contraste e uso sem internet.</li>
     <li><b>Aprender Ligações Químicas</b> (1.1): os 11 módulos, com texto, figura, exemplo resolvido passo a passo, glossário científico, 33 exercícios com explicação, mapa conceitual, trilhas de Ensino Médio e Superior e recomendação de módulo depois de cada carta errada.</li>
@@ -36,6 +38,6 @@ export function montar(el){
     <li>Motor de geometria e polaridade do LabLigações: o mesmo do GeoMol Quest (GEPTEC), baseado em Atkins e Jones, Princípios de química, cap. 3.</li>
     <li>KISHIMOTO, T. M. (org.). Jogo, brinquedo, brincadeira e a educação. São Paulo: Cortez, 1996.</li></ul>
   <h2>Privacidade</h2><p>A partida e o progresso ficam neste aparelho. Com a conta do GEPTEC aberta, o progresso vai para a conta. Não há ranking público, e nenhum dado de acessibilidade é pedido.</p>
-  <h2>Versões</h2><ul><li>1.1 (31/12/2026): Aprender Ligações Químicas (11 módulos) e LabLigações (11 partes).</li><li>1.0 (31/12/2026): tabuleiro, motor de regras, partidas locais e contra o computador e as 48 cartas revisadas.</li></ul>
+  <h2>Versões</h2><ul><li>1.2 (31/12/2026): Tabuleiro Atômico próprio, com 4, 5 ou 6 bases; Bônus da Zona Final; foto e gravação da partida.</li><li>1.1 (31/12/2026): Aprender Ligações Químicas (11 módulos) e LabLigações (11 partes).</li><li>1.0 (31/12/2026): tabuleiro, motor de regras, partidas locais e contra o computador e as 48 cartas revisadas.</li></ul>
   <p><a class="bt sec" href="validacao.html">Validação do produto (GEPTEC Valida)</a> <a class="bt sec" href="contato.html">Contato</a></p></section>`;
 }

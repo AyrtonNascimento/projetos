@@ -1,16 +1,23 @@
 /* Ludo das Ligações Químicas · motor de regras (sem tela). Todas as jogadas passam por aqui:
    a tela só mostra o que o motor permite, e os testes (scripts/testes.mjs) conferem cada regra do jogo de papel.
-   Posição de uma peça: -1 = na Base Química (BQ); 0 a 51 = percurso, contado da própria saída;
-   52 a 56 = Área de Segurança (AS); 57 = Zona Final (ZF), onde a peça conclui o percurso (ZIQ). */
-import { BASES, SAIDA, SAIDAS, ULTIMA, ZF, CQ, absoluta } from "./tabuleiro.js";
+   Posição de uma peça: -1 = na Base Química (BQ); 0 a ULTIMA = percurso, contado da própria saída (51 no tabuleiro de 4 bases);
+   depois, 5 casas da Área de Segurança (AS) e a Zona Final (ZF), onde a peça conclui o percurso (ZIQ).
+   O tabuleiro (4, 5 ou 6 bases) é escolhido em usarTabuleiro(); novaPartida() o fixa no estado (E.tab). */
+import { BASES, SAIDA, SAIDAS, ULTIMA, ZF, CQ, N, NB, absoluta, usarTabuleiro } from "./tabuleiro.js";
 
-export const REGRAS_PADRAO = { torres: true, duplas: false };
+export const REGRAS_PADRAO = { torres: true, duplas: false, bonus: true };
+/* Bônus da Zona Final (regra do GEPTEC, que dá para desligar): quem leva uma peça à ZF escolhe outra peça sua do percurso
+   ou da AS para avançar BONUS casas, com as regras de sempre (torres bloqueiam, pode capturar, bate e volta na ZF). */
+export const BONUS = 10;
+export const jogadasBonus = E => E.regras.bonus === false || E.fim ? [] : jogadas(E, BONUS).filter(m => m.tipo !== "sair").map(m => ({ ...m, bonus: true }));
 const NA_BASE = -1;
 
 export function novaPartida(bases, opcoes = {}){
+  if (opcoes.tab) usarTabuleiro(opcoes.tab);
   const ativas = BASES.filter(b => bases.includes(b));
-  if (ativas.length < 2) throw new Error("A partida precisa de duas a quatro bases.");
-  return { regras: { ...REGRAS_PADRAO, ...opcoes }, bases: ativas, pecas: Object.fromEntries(ativas.map(b => [b, [NA_BASE, NA_BASE, NA_BASE, NA_BASE]])),
+  if (ativas.length < 2) throw new Error(`A partida precisa de duas a ${NB} bases.`);
+  const { tab, ...regras } = opcoes;
+  return { tab: NB, regras: { ...REGRAS_PADRAO, ...regras }, bases: ativas, pecas: Object.fromEntries(ativas.map(b => [b, [NA_BASE, NA_BASE, NA_BASE, NA_BASE]])),
     vez: 0, dado: null, lances: 0, pular: Object.fromEntries(ativas.map(b => [b, 0])), colocacao: [], fim: false, rodada: 1 };
 }
 
@@ -131,7 +138,7 @@ export function escolher(E, L, nivel = "estrategico", rnd = Math.random){
   const occ = ocupacao(E), b = E.bases[E.vez];
   const perigo = (rel) => {                                               // alguém pode capturar esta casa no próximo lance?
     if (rel > ULTIMA || naSaida(b, rel)) return 0; const a = absoluta(b, rel); let p = 0;
-    for (const ob of E.bases) if (ob !== b) E.pecas[ob].forEach(r => { if (r >= 0 && r <= ULTIMA) { const dist = (a - absoluta(ob, r) + 52) % 52; if (dist >= 1 && dist <= 6) p++; } });
+    for (const ob of E.bases) if (ob !== b) E.pecas[ob].forEach(r => { if (r >= 0 && r <= ULTIMA) { const dist = (a - absoluta(ob, r) + N) % N; if (dist >= 1 && dist <= 6) p++; } });
     return p;
   };
   const nota = m => {
