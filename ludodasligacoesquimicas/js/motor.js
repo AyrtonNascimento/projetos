@@ -5,19 +5,37 @@
    O tabuleiro (4, 5 ou 6 bases) é escolhido em usarTabuleiro(); novaPartida() o fixa no estado (E.tab). */
 import { BASES, SAIDA, SAIDAS, ULTIMA, ZF, CQ, N, NB, absoluta, usarTabuleiro } from "./tabuleiro.js";
 
-export const REGRAS_PADRAO = { torres: true, duplas: false, bonus: true };
+export const REGRAS_PADRAO = { torres: true, duplas: false, bonus: true, equipes: false };
 /* Bônus de 10 casas (regra do GEPTEC, que dá para desligar): quem leva uma peça à ZF ou captura (desde 1.6.1, decidido em jogar.js) escolhe uma peça sua do percurso
    ou da AS para avançar BONUS casas, com as regras de sempre (torres bloqueiam, pode capturar, bate e volta na ZF). */
 export const BONUS = 10;
 export const jogadasBonus = E => E.regras.bonus === false || E.fim ? [] : jogadas(E, BONUS).filter(m => m.tipo !== "sair").map(m => ({ ...m, bonus: true }));
 const NA_BASE = -1;
 
+/* Equipes de duas bases (pedido do autor, 1.6.2): bases opostas são parceiras. Quem leva as quatro peças à ZF
+   continua lançando o dado, mas move as peças da parceira; a equipe só sai da roda quando as duas bases terminam
+   e a vitória é da equipe. Precisa de todas as bases de um tabuleiro de 4 ou 6. */
+export function equipesDe(bases){
+  if (NB % 2 || bases.length !== NB) return null;
+  return Object.fromEntries(BASES.map((b, i) => [b, BASES[(i + NB / 2) % NB]]));
+}
+const terminou = (E, b) => E.pecas[b].every(r => r === ZF);
+export const parceiro = (E, b) => (E.par && E.par[b]) || null;
+/* a base está fora da roda? (nas equipes, só quando a dupla inteira terminou) */
+export const fora = (E, b) => { const p = parceiro(E, b); return p ? terminou(E, b) && terminou(E, p) : E.colocacao.includes(b); };
+/* de quem são as peças que a base da vez move */
+export const quemMove = (E, b = E.bases[E.vez]) => { const p = parceiro(E, b); return p && terminou(E, b) && !terminou(E, p) ? p : b; };
+/* as equipes da partida, na ordem das bases: [[a, b], ...] */
+export const equipes = E => E.par ? E.bases.filter((b, i) => E.bases.indexOf(E.par[b]) > i).map(b => [b, E.par[b]]) : [];
+
 export function novaPartida(bases, opcoes = {}){
   if (opcoes.tab) usarTabuleiro(opcoes.tab);
   const ativas = BASES.filter(b => bases.includes(b));
   if (ativas.length < 2) throw new Error(`A partida precisa de duas a ${NB} bases.`);
   const { tab, ...regras } = opcoes;
-  return { tab: NB, regras: { ...REGRAS_PADRAO, ...regras }, bases: ativas, pecas: Object.fromEntries(ativas.map(b => [b, [NA_BASE, NA_BASE, NA_BASE, NA_BASE]])),
+  let par = null;
+  if (regras.equipes) { par = equipesDe(ativas); if (!par) throw new Error("As equipes precisam de todas as bases de um tabuleiro de 4 ou 6 bases."); }
+  return { tab: NB, regras: { ...REGRAS_PADRAO, ...regras }, par, lugarEquipes: [], bases: ativas, pecas: Object.fromEntries(ativas.map(b => [b, [NA_BASE, NA_BASE, NA_BASE, NA_BASE]])),
     vez: 0, dado: null, lances: 0, pular: Object.fromEntries(ativas.map(b => [b, 0])), colocacao: [], fim: false, rodada: 1 };
 }
 
@@ -42,7 +60,7 @@ export function caminho(rel, d){
 
 /* todas as jogadas permitidas para a base da vez, com o dado d */
 export function jogadas(E, d = E.dado){
-  const b = E.bases[E.vez], P = E.pecas[b], occ = ocupacao(E), L = [], vistas = new Set();
+  const b = quemMove(E), P = E.pecas[b], occ = ocupacao(E), L = [], vistas = new Set();
   if (!d || E.fim) return L;
   /* sair da base: 1 ou 6, com a casa de saída livre */
   if ((d === 1 || d === 6) && P.includes(NA_BASE)) {
@@ -87,7 +105,17 @@ export function aplicar(E, m){
   (m.ks || [m.k]).forEach(k => { P[k] = m.para; });
   m.captura.forEach(c => { E.pecas[c.base][c.k] = NA_BASE; });
   if (m.para === ZF) ev.concluiu = true;
-  if (P.every(r => r === ZF) && !E.colocacao.includes(m.base)) { E.colocacao.push(m.base); ev.venceu = E.colocacao.length === 1; ev.lugar = E.colocacao.length; }
+  const acabou = P.every(r => r === ZF) && !E.colocacao.includes(m.base);
+  if (acabou) E.colocacao.push(m.base);
+  if (E.par) {
+    const eqs = equipes(E), dupla = eqs.find(q => q.includes(m.base));
+    if (acabou && dupla && !fora(E, m.base)) ev.passou = parceiro(E, m.base);       // terminou; agora joga pela parceira
+    if (dupla && fora(E, m.base) && !E.lugarEquipes.includes(dupla[0])) { E.lugarEquipes.push(dupla[0]); ev.equipe = dupla; ev.venceu = E.lugarEquipes.length === 1; ev.lugar = E.lugarEquipes.length; }
+    const restam = eqs.filter(q => !E.lugarEquipes.includes(q[0]));
+    if (restam.length <= 1) { restam.forEach(q => E.lugarEquipes.push(q[0])); E.fim = true; }
+    return ev;
+  }
+  if (acabou) { ev.venceu = E.colocacao.length === 1; ev.lugar = E.colocacao.length; }
   const resta = E.bases.filter(b => !E.colocacao.includes(b));
   if (resta.length <= 1) { if (resta.length) E.colocacao.push(resta[0]); E.fim = true; }
   return ev;
@@ -117,12 +145,12 @@ export function proxima(E, deNovo = false){
   E.dado = null; const pulos = [];
   if (E.fim) return pulos;
   const b = E.bases[E.vez];
-  if (deNovo && !E.colocacao.includes(b)) { E.lances++; return pulos; }
+  if (deNovo && !fora(E, b)) { E.lances++; return pulos; }
   E.lances = 0;
   for (let t = 0; t < E.bases.length * 3; t++) {
     E.vez = (E.vez + 1) % E.bases.length; if (E.vez === 0) E.rodada++;
     const nb = E.bases[E.vez];
-    if (E.colocacao.includes(nb)) continue;
+    if (fora(E, nb)) continue;
     if (E.pular[nb] > 0) { E.pular[nb]--; pulos.push(nb); continue; }
     break;
   }

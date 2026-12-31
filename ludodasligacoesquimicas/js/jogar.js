@@ -3,7 +3,7 @@
    Mesmo aparelho para todas as pessoas; adversários do sistema em dois níveis. A partida fica salva neste aparelho. */
 import { $, $$, esc, aviso, confete, tocar, pref, guardado, guardar, semAnimar, telaCheia } from "./util.js";
 import { BASES, INFO, ORDEM, TAMANHOS, TAM, N, casaDe, vagaBase, vagaZF, ZF, ULTIMA, CQ, DONO_BRACO, absoluta, usarTabuleiro } from "./tabuleiro.js";
-import { novaPartida, jogadasBonus, BONUS, jogadas, aplicar, proxima, efeitoCarta, rolar, escolher, onde, caminho, ocupacao, chave } from "./motor.js";
+import { novaPartida, jogadasBonus, BONUS, jogadas, aplicar, proxima, efeitoCarta, rolar, escolher, onde, caminho, ocupacao, chave, equipesDe, parceiro, quemMove, fora, equipes } from "./motor.js";
 import { tabuleiroSVG, pecaSVG, dadoHTML, GIRO } from "./desenho.js";
 import { baralho, porId, CATEGORIAS } from "./cartas.js";
 import { abrirCarta } from "./carta.js";
@@ -38,7 +38,8 @@ function configurar(el, ctx, cfg, salva, minha){
       <div class="cfg-tabs" role="radiogroup" aria-label="Quantas bases tem o tabuleiro">${TAMANHOS.map(n => `<label class="cfg-tab"><input type="radio" name="nb" value="${n}" ${cfg.nb === n ? "checked" : ""}><span class="cfg-tab-mini" aria-hidden="true">${(usarTabuleiro(n), tabuleiroSVG().replace(/role="img"[^>]*>/, ">").replace(/<title[\s\S]*?<\/desc>/, "").replace(/id="(tx-[a-z]+|tabFundo|tabNuc)"/g, `id="$1-m${n}"`).replace(/url\(#(tx-[a-z]+|tabFundo|tabNuc)\)/g, `url(#$1-m${n})`))}</span><b>${n} bases</b><span class="mini">${13 * n} casas · ${4 * n} Casas de Questão</span></label>`).join("")}${(usarTabuleiro(cfg.nb), "")}</div></fieldset>
     <fieldset><legend>Bases Químicas (de 2 a <span id="cfgMax">${cfg.nb}</span>)</legend>
     <div id="cfgBases">${BASES.map(linhaBase).join("")}</div>
-    <label class="ck"><input type="checkbox" name="duplas" ${cfg.duplas ? "checked" : ""}> Jogar em duplas (até 12 pessoas: cada dupla cuida de uma base e decide junto)</label></fieldset>
+    <label class="ck"><input type="checkbox" name="duplas" ${cfg.duplas ? "checked" : ""}> Jogar em duplas (até 12 pessoas: cada dupla cuida de uma base e decide junto)</label>
+    <label class="ck"><input type="checkbox" name="equipes" ${cfg.equipes ? "checked" : ""}> Jogar em equipes de duas bases: as bases opostas são parceiras. Quem leva as quatro peças à Zona Final continua no jogo e passa a mover as peças da parceira; a equipe vence junta. Precisa de todas as bases do tabuleiro de 4 ou 6.</label></fieldset>
     <fieldset><legend>Regras</legend>
       <label class="ck"><input type="checkbox" name="torres" ${cfg.torres ? "checked" : ""}> Usar as Torres Químicas (duas peças da mesma cor na mesma casa bloqueiam a passagem)</label>
       <label class="ck"><input type="checkbox" name="bonus" ${cfg.bonus !== false ? "checked" : ""}> Bônus de 10 casas: quem captura uma peça ou leva uma peça à Zona Final escolhe uma peça para avançar 10 casas</label>
@@ -60,12 +61,13 @@ function configurar(el, ctx, cfg, salva, minha){
   });
   f.onsubmit = e => {
     e.preventDefault(); const d = new FormData(f), g = k => d.get(k);
-    const nc = { nb: cfg.nb, duplas: !!g("duplas"), torres: !!g("torres"), bonus: !!g("bonus"), modo: g("modo"), inclusivo: !!g("inclusivo"), conjunto: g("conjunto"), ordem: g("ordem"), tema: g("tema"), vista: g("vista"),
+    const nc = { nb: cfg.nb, duplas: !!g("duplas"), equipes: !!g("equipes"), torres: !!g("torres"), bonus: !!g("bonus"), modo: g("modo"), inclusivo: !!g("inclusivo"), conjunto: g("conjunto"), ordem: g("ordem"), tema: g("tema"), vista: g("vista"),
       jog: { ...cfg.jog, ...Object.fromEntries(BASES.map(b => [b, { em: !!g("em-" + b), nome: (String(g("nome-" + b) || "").trim() || "Rei " + INFO[b].nome).slice(0, 30), tipo: g("tipo-" + b) }])) } };
     const em = BASES.filter(b => nc.jog[b].em);
     if (em.length < 2) { const x = $("#cfgErro", el); x.hidden = false; x.textContent = "Escolha pelo menos duas bases."; return; }
+    if (nc.equipes && (usarTabuleiro(nc.nb), !equipesDe(em))) { const x = $("#cfgErro", el); x.hidden = false; x.textContent = `As equipes precisam de todas as bases do tabuleiro e de um número par de bases (4 ou 6). Marque as ${nc.nb} bases ou desligue as equipes.`; return; }
     guardar("cfg", nc);
-    const E = novaPartida(em, { torres: nc.torres, bonus: nc.bonus, tab: nc.nb });
+    const E = novaPartida(em, { torres: nc.torres, bonus: nc.bonus, equipes: nc.equipes, tab: nc.nb });
     const S = { E, cfg: nc, pilhas: {}, stats: { capturas: {}, concluidas: {}, cartas: 0, certas: 0, recuperacoes: 0, torres: 0 }, log: [], ordem: null, ini: Date.now() };
     if (nc.ordem === "dado") { const lances = em.map(b => [b, rolar()]); lances.sort((a, b) => b[1] - a[1]); E.vez = em.indexOf(lances[0][0]); S.ordem = lances; }
     else E.vez = Math.floor(Math.random() * em.length);
@@ -119,9 +121,9 @@ function partida(el, ctx, S, minha){
   function placar(){
     $("#placar", el).innerHTML = E.bases.map((b, i) => { const P = E.pecas[b], I = INFO[b], lugar = E.colocacao.indexOf(b);
       return `<li class="${i === E.vez && !E.fim ? "agora" : ""}" style="--c:${I.cor}"><span class="pl-peca">${pecaSVG(b, cfg.tema)}</span><b>${esc(cfg.jog[b].nome)}</b> <span class="mini">${cfg.jog[b].tipo !== "pessoa" ? "computador" : cfg.duplas ? "dupla" : "pessoa"}</span>
-      <span class="pl-num">Na BQ: ${P.filter(r => r < 0).length} · no percurso: ${P.filter(r => r >= 0 && r < ZF).length} · na ZF: ${P.filter(r => r === ZF).length}${E.pular[b] ? " · fica uma rodada sem jogar" : ""}${lugar >= 0 ? ` · <b>${lugar + 1}º lugar</b>` : ""}</span></li>`; }).join("");
+      <span class="pl-num">Na BQ: ${P.filter(r => r < 0).length} · no percurso: ${P.filter(r => r >= 0 && r < ZF).length} · na ZF: ${P.filter(r => r === ZF).length}${E.pular[b] ? " · fica uma rodada sem jogar" : ""}${E.par ? ` · equipe com ${esc(cfg.jog[parceiro(E, b)].nome)}${quemMove(E, b) !== b ? " · terminou e joga pelas peças da parceira" : ""}${E.lugarEquipes.includes(b) || E.lugarEquipes.includes(parceiro(E, b)) ? ` · <b>equipe em ${E.lugarEquipes.indexOf(E.lugarEquipes.includes(b) ? b : parceiro(E, b)) + 1}º lugar</b>` : ""}` : lugar >= 0 ? ` · <b>${lugar + 1}º lugar</b>` : ""}</span></li>`; }).join("");
     const b = E.bases[E.vez], I = INFO[b];
-    $("#vez", el).innerHTML = E.fim ? "<b>Fim da partida</b>" : `<span class="vez-peca" style="--c:${I.cor}">${pecaSVG(b, cfg.tema)}</span><span>Vez de <b>${esc(cfg.jog[b].nome)}</b> · Base ${I.nome} (${I.forma})${E.lances ? " · lance extra" : ""}</span>`;
+    $("#vez", el).innerHTML = E.fim ? "<b>Fim da partida</b>" : `<span class="vez-peca" style="--c:${I.cor}">${pecaSVG(b, cfg.tema)}</span><span>Vez de <b>${esc(cfg.jog[b].nome)}</b> · Base ${I.nome} (${I.forma})${E.lances ? " · lance extra" : ""}${quemMove(E) !== b ? ` · move as peças de ${esc(cfg.jog[quemMove(E)].nome)}` : ""}</span>`;
   }
   function situacao(){
     const s = $("#sit", el);
@@ -170,7 +172,7 @@ function partida(el, ctx, S, minha){
 
   async function executar(m){
     if (!m || ocupado || !vivoAinda()) return; ocupado = true; travar();
-    const b = m.base, quem = cfg.jog[b].nome, seis = m.bonus ? !!S.bonus?.seis : E.dado === 6;
+    const b = E.bases[E.vez], dono = m.base, quem = cfg.jog[b].nome + (dono !== b ? ` (pelas peças de ${cfg.jog[dono].nome})` : ""), seis = m.bonus ? !!S.bonus?.seis : E.dado === 6;
     if (m.bonus) delete S.bonus;
     await andar(m); if (!vivoAinda()) return;
     const ev = aplicar(E, m);
@@ -181,14 +183,17 @@ function partida(el, ctx, S, minha){
     if (ev.concluiu) { S.stats.concluidas[b] = (S.stats.concluidas[b] || 0) + 1; diz(`${quem} levou uma peça à Zona Final.`, "forte"); tocar("certa"); if (!J(b).bot) ctx.P.jogos.concluidas++; }
     pintar(); salvar();
     let capCarta = false;
-    if (ev.cq !== null && !E.fim && !m.bonus) capCarta = !!(await carta(b, m.tipo === "torre" ? m.ks[0] : m.k, ev.cq));
+    if (ev.cq !== null && !E.fim && !m.bonus) capCarta = !!(await carta(b, m.tipo === "torre" ? m.ks[0] : m.k, ev.cq, dono));
     if (!vivoAinda()) return;
-    if (ev.venceu) { diz(`🏆 ${quem} levou as quatro peças à Zona de Isolamento Químico e venceu! A partida segue pelas outras colocações.`, "forte"); confete(); tocar("festa"); }
+    if (ev.passou) diz(`${cfg.jog[dono].nome} levou as quatro peças à Zona Final. Agora, na vez de ${cfg.jog[dono].nome}, o dado move as peças de ${cfg.jog[ev.passou].nome}, a parceira de equipe.`, "forte");
+    if (ev.venceu && ev.equipe) { diz(`🏆 A equipe ${cfg.jog[ev.equipe[0]].nome} e ${cfg.jog[ev.equipe[1]].nome} levou as oito peças à Zona de Isolamento Químico e venceu!${E.fim ? "" : " A partida segue pelas outras colocações."}`, "forte"); confete(); tocar("festa"); }
+    else if (ev.equipe) diz(`A equipe ${cfg.jog[ev.equipe[0]].nome} e ${cfg.jog[ev.equipe[1]].nome} concluiu o percurso em ${ev.lugar}º lugar.`, "forte");
+    else if (ev.venceu) { diz(`🏆 ${quem} levou as quatro peças à Zona de Isolamento Químico e venceu! A partida segue pelas outras colocações.`, "forte"); confete(); tocar("festa"); }
     else if (ev.lugar) diz(`${quem} concluiu o percurso em ${ev.lugar}º lugar.`, "forte");
     ocupado = false;
     /* bônus de 10 casas: por levar uma peça à Zona Final ou por capturar (no lance ou no avanço da carta); um por jogada */
     const porque = ev.concluiu ? "da Zona Final" : (m.captura.length || capCarta) ? "da captura" : "";
-    if (porque && !E.fim && !E.colocacao.includes(b) && await bonus(b, seis, porque)) return;
+    if (porque && !E.fim && !fora(E, b) && await bonus(b, seis, porque)) return;
     seguir(seis);
   }
 
@@ -204,7 +209,7 @@ function partida(el, ctx, S, minha){
   }
 
   /* a Casa de Questão: a carta sai do baralho do Rei da Base dono do braço, sem repetir até acabar */
-  async function carta(b, k, abs){
+  async function carta(b, k, abs, peca = b){
     let cap = false;
     const dono = DONO_BRACO(abs), leitorB = E.bases.includes(dono) && dono !== b ? dono : E.bases[(E.vez + 1) % E.bases.length];
     let pilha = S.pilhas[dono]; if (!pilha || !pilha.length) pilha = S.pilhas[dono] = embaralhar(baralho(dono, cfg.conjunto).map(c => c.id));
@@ -214,8 +219,8 @@ function partida(el, ctx, S, minha){
     S.stats.cartas++; if (r.ok) S.stats.certas++; if (r.recuperou) S.stats.recuperacoes++;
     if (!J(b).bot) ctx.carta(c, r);
     const cat = CATEGORIAS[c.cat], quem = cfg.jog[b].nome;
-    if (r.ok) { const x = efeitoCarta(E, b, k, cat.acerto); cap = !!x.ev?.captura?.length; diz(x.ok ? `${quem} acertou e avançou ${cat.acerto === 1 ? "uma casa" : "duas casas"}${x.ev?.captura?.length ? ", com captura" : ""}.` : `${quem} acertou, mas não pôde avançar: ${x.motivo}.`, "ok"); if (x.ev?.captura?.length) S.stats.capturas[b] = (S.stats.capturas[b] || 0) + x.ev.captura.length; if (x.ev?.venceu) { diz(`🏆 ${quem} venceu!`, "forte"); confete(); } }
-    else if (cat.erro === -1) { const x = efeitoCarta(E, b, k, -1); diz(x.ok ? `${quem} errou e voltou uma casa.` : `${quem} errou; ia voltar uma casa, mas ${x.motivo}.`); }
+    if (r.ok) { const x = efeitoCarta(E, peca, k, cat.acerto); cap = !!x.ev?.captura?.length; diz(x.ok ? `${quem} acertou e avançou ${cat.acerto === 1 ? "uma casa" : "duas casas"}${x.ev?.captura?.length ? ", com captura" : ""}.` : `${quem} acertou, mas não pôde avançar: ${x.motivo}.`, "ok"); if (x.ev?.captura?.length) S.stats.capturas[b] = (S.stats.capturas[b] || 0) + x.ev.captura.length; if (x.ev?.venceu) { diz(`🏆 ${quem} venceu!`, "forte"); confete(); } }
+    else if (cat.erro === -1) { const x = efeitoCarta(E, peca, k, -1); diz(x.ok ? `${quem} errou e voltou uma casa.` : `${quem} errou; ia voltar uma casa, mas ${x.motivo}.`); }
     else if (cat.erro === "rodada") { if (r.recuperou) diz(`${quem} fez a atividade de recuperação e segue jogando.`, "ok"); else { E.pular[b] = (E.pular[b] || 0) + 1; diz(`${quem} errou e fica uma rodada sem jogar.`); } }
     else diz(`${quem} errou e fica na mesma casa.`);
     pintar(); salvar();
@@ -238,7 +243,8 @@ function partida(el, ctx, S, minha){
     telaCheia(false); travar(); dado.disabled = true;
     if (!S.contou) { S.contou = true; ctx.P.jogos.fim++; ctx.salvar(); }
     salvar();
-    const ord = E.colocacao.map((b, i) => `<li style="--c:${INFO[b].cor}"><span class="pl-peca">${pecaSVG(b, cfg.tema)}</span><b>${i + 1}º lugar: ${esc(cfg.jog[b].nome)}</b> · capturas: ${S.stats.capturas[b] || 0}</li>`).join("");
+    const ord = E.par ? E.lugarEquipes.map((b, i) => { const p = parceiro(E, b); return `<li style="--c:${INFO[b].cor}"><span class="pl-peca">${pecaSVG(b, cfg.tema)}${pecaSVG(p, cfg.tema)}</span><b>${i + 1}º lugar: equipe ${esc(cfg.jog[b].nome)} e ${esc(cfg.jog[p].nome)}</b> · capturas: ${(S.stats.capturas[b] || 0) + (S.stats.capturas[p] || 0)}</li>`; }).join("")
+      : E.colocacao.map((b, i) => `<li style="--c:${INFO[b].cor}"><span class="pl-peca">${pecaSVG(b, cfg.tema)}</span><b>${i + 1}º lugar: ${esc(cfg.jog[b].nome)}</b> · capturas: ${S.stats.capturas[b] || 0}</li>`).join("");
     const caixa = document.createElement("div"); caixa.className = "fim-partida";
     caixa.innerHTML = `<h2>Fim da partida</h2><ol class="placar">${ord}</ol>
       <p>Cartas respondidas: <b>${S.stats.cartas}</b>, com <b>${S.stats.certas}</b> acertos${S.stats.recuperacoes ? ` e ${S.stats.recuperacoes} recuperações` : ""}. Torres formadas: ${S.stats.torres}.</p>

@@ -1,5 +1,5 @@
 /* Ludo das Ligações Químicas · testes do motor de regras e das cartas.  node scripts/testes.mjs */
-import { novaPartida, jogadasBonus, BONUS, jogadas, aplicar, proxima, efeitoCarta, caminho, chave, escolher, rolar } from "../js/motor.js";
+import { novaPartida, jogadasBonus, BONUS, jogadas, aplicar, proxima, efeitoCarta, caminho, chave, escolher, rolar, equipesDe, quemMove, fora, parceiro } from "../js/motor.js";
 import * as TB from "../js/tabuleiro.js";
 import { SAIDA, CQ, ZF, ULTIMA, DONO_BRACO, absoluta, usarTabuleiro } from "../js/tabuleiro.js";
 import { CARTAS, baralho } from "../js/cartas.js";
@@ -200,5 +200,29 @@ t("Ver em 3D: as cartas acham as substâncias certas (H₂ não conta dentro de 
   igual(citadas("trans-C₂H₂Cl₂").map(x => x.id), ["trans-c2h2cl2"]); igual(citadas("CO₃²⁻ e NO₃⁻").map(x => x.id), ["co3-2", "no3-"]); igual(citadas("sem fórmula").length, 0);
   igual(FORMULAS.map(x => x[0]), ORDEM, "a lista segue a ordem dos cartões de RA");
   const com = CARTAS.filter(c => citadas([c.p, c.r, c.explica].join(" ")).length).length; verdade(com >= 30, "poucas cartas com substância: " + com);
+});
+
+/* equipes de duas bases (1.6.2) */
+t("equipes: só com todas as bases de um tabuleiro par; bases opostas são parceiras", () => {
+  usarTabuleiro(4); const B = TB.BASES;
+  igual(equipesDe(B.slice(0, 3)), null, "3 de 4 bases"); const par = equipesDe(B); igual(par[B[0]], B[2]); igual(par[B[1]], B[3]);
+  usarTabuleiro(5); igual(equipesDe(TB.BASES), null, "5 bases");
+  usarTabuleiro(6); igual(equipesDe(TB.BASES)[TB.BASES[1]], TB.BASES[4]);
+  let erro = ""; usarTabuleiro(4); try { novaPartida(TB.BASES.slice(0, 2), { equipes: true, tab: 4 }); } catch (e) { erro = e.message; } verdade(/equipes/.test(erro), "devia recusar");
+});
+t("equipes: quem termina passa a mover as peças da parceira, e a equipe vence junta", () => {
+  usarTabuleiro(4); const [a, b, c, d] = TB.BASES, E = novaPartida(TB.BASES, { equipes: true, tab: 4 });
+  E.pecas[a] = [ZF, ZF, ZF, ZF - 1]; E.pecas[c] = [ZF - 2, -1, -1, -1]; E.vez = 0;
+  const m = jogadas(E, 1).find(x => x.k === 3); verdade(m && m.para === ZF, "a última peça chega à ZF"); const ev = aplicar(E, m);
+  igual(ev.passou, c, "passou a jogar pela parceira"); verdade(!ev.venceu && !E.fim, "a equipe ainda não venceu");
+  igual(quemMove(E), c, "a vez de a move as peças de c"); verdade(!fora(E, a), "a continua na roda");
+  const L = jogadas(E, 2); verdade(L.length && L.every(x => x.base === c), "as jogadas são com as peças de c");
+  proxima(E); verdade(E.bases[E.vez] !== a, "a vez passa adiante"); E.vez = 0;
+  E.pecas[c] = [ZF, ZF, ZF, ZF - 2]; const m2 = jogadas(E, 2).find(x => x.base === c && x.para === ZF); const ev2 = aplicar(E, m2);
+  verdade(ev2.venceu && ev2.equipe.includes(a) && ev2.equipe.includes(c), "a equipe a + c venceu"); verdade(E.fim, "com 2 equipes, a partida acaba"); igual(E.lugarEquipes.length, 2);
+});
+t("sem equipes, nada muda: quem termina sai da roda", () => {
+  usarTabuleiro(4); const [a, b] = TB.BASES, E = novaPartida([a, b], { tab: 4 }); E.pecas[a] = [ZF, ZF, ZF, ZF - 1];
+  const ev = aplicar(E, jogadas(E, 1).find(x => x.k === 3)); verdade(ev.venceu && E.fim && fora(E, a) && parceiro(E, a) === null, "venceu sozinho");
 });
 console.log(`\n${ok} certos, ${falhas} com falha`); process.exitCode = falhas ? 1 : 0;
