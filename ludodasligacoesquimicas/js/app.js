@@ -4,7 +4,7 @@ import { NOVO, xp, nivel, medalhas, LAB_PARTES } from "./xp.js";
 import { CARTAS } from "./cartas.js";
 import * as OFF from "./offline.js";
 export const ID = "ludo_ligacoes", NOME = "Ludo das Ligações Químicas";
-const ROTAS = { inicio: ["inicio", "Início"], jogar: ["jogar", "Jogar"], aprender: ["aprender", "Aprender Ligações Químicas"], lab: ["lab", "LabLigações"], moleculas: ["moleculas", "Moléculas em 3D"], manual: ["manual", "Manual do jogo"], cartas: ["cartastela", "As cartas"], desempenho: ["desempenho", "Meu desempenho"], sobre: ["sobre", "Sobre o projeto"] };
+const ROTAS = { inicio: ["inicio", "Início"], jogar: ["jogar", "Jogar"], aprender: ["aprender", "Aprender Ligações Químicas"], lab: ["lab", "LabLigações"], moleculas: ["moleculas", "Moléculas em 3D"], cartoesra: ["cartoesra", "Cartões de RA"], ra: ["ra", "Leitor de RA"], manual: ["manual", "Manual do jogo"], cartas: ["cartastela", "As cartas"], desempenho: ["desempenho", "Meu desempenho"], sobre: ["sobre", "Sobre o projeto"] };
 const obj = x => x && typeof x === "object" && !Array.isArray(x) ? x : {}, num = x => Math.max(0, Math.floor(+x) || 0);
 /* progresso vindo da conta: só o formato esperado (exercício: 1 certo de primeira, 0 errado, null sem resposta) */
 const mods = d => Object.fromEntries(Object.entries(obj(d)).map(([k, v]) => [k, { fim: num(obj(v).fim) ? 1 : 0, ex: Array.isArray(obj(v).ex) ? obj(v).ex.slice(0, 10).map(x => x === 1 ? 1 : x === 0 ? 0 : null) : [] }]));

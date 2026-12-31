@@ -183,4 +183,15 @@ t("as 11 partes do LabLigações batem com a lista do XP e com as conquistas", (
   const P = NOVO(); LAB_PARTES.forEach(k => { P.lab[k] = 1; }); P.pts.lab = 11; MODS_EM.forEach(k => { P.mods[k] = { fim: 1, ex: [] }; });
   verdade(medalhas(P).find(m => m.t === "Cientista do LabLigações").ok, "medalha do lab"); verdade(medalhas(P).find(m => m.t === "Estudante das Ligações").ok, "medalha do Aprender"); igual(xp(P), 110);
 });
+const fs = await import("node:fs"), { NOME, CODIGOS, ORDEM, marcadorDe } = await import("../js/codigos.js");
+t("os marcadores de RA do Ludo não se confundem entre si nem com os dos outros jogos", () => {
+  const aru = fs.readFileSync(new URL("../../geometriamolecular/vendor/aruco/aruco.js", import.meta.url), "utf8"), bl = aru.slice(aru.indexOf("ARUCO_MIP_36h12")), comum = bl.slice(bl.indexOf("codeList: [") + 11, bl.indexOf("]")).split(",").map(s => BigInt(s.trim()));
+  const de = f => [...fs.readFileSync(new URL(f, import.meta.url), "utf8").matchAll(/"(0x[0-9a-f]+)"/g)].map(m => BigInt(m[1]));
+  const outros = [...comum, ...de("../../nomenclaturasoxigenadas/js/lab/codigos.js"), ...de("../../azonomes/js/lab/codigos.js")];
+  const bits = v => BigInt(v).toString(2).padStart(36, "0"), giro = s => { let o = ""; for (let r = 0; r < 6; r++) for (let c = 0; c < 6; c++) o += s[(5 - c) * 6 + r]; return o; }, giros = s => [s, giro(s), giro(giro(s)), giro(giro(giro(s)))], dist = (a, b) => [...a].filter((x, i) => x !== b[i]).length;
+  igual(NOME, "LUDO"); igual(CODIGOS.length, 60); verdade(ORDEM.length <= CODIGOS.length, "mais substâncias que marcadores"); igual(new Set(ORDEM).size, ORDEM.length, "substância repetida");
+  igual(marcadorDe("h2"), 0); igual(marcadorDe("nacl"), 46);
+  const A = CODIGOS.map(bits), O = outros.map(bits);
+  A.forEach((x, i) => { igual(x.length, 36); const g = giros(x); verdade(g.slice(1).every(y => dist(y, x) >= 11), "giro do " + i); A.forEach((b, j) => { if (i !== j) verdade(g.every(y => dist(y, b) >= 11), `${i} e ${j}`); }); O.forEach(b => verdade(g.every(y => dist(y, b) >= 10), "contra outro jogo: " + i)); });
+});
 console.log(`\n${ok} certos, ${falhas} com falha`); process.exitCode = falhas ? 1 : 0;

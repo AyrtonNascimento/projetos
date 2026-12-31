@@ -235,7 +235,7 @@ export function montarCena(raiz, spec){
   }
   function fechar(){
     if (!im) return;
-    if (im.cap) im.cap.parar();
+    if (im.cap) im.cap.remover();
     if (xrS) xrS.end().catch(() => {});
     if (im.stream) im.stream.getTracks().forEach(k => k.stop());
     if (giro) { removeEventListener("deviceorientation", giro.fn); giro = null; ctl.enabled = true; }
@@ -259,7 +259,7 @@ export function montarCena(raiz, spec){
     escolher: i => escolher(i),
     trocar(novos, i = 0){ itens.splice(0, itens.length, ...novos); return escolher(i); },
     destruir(){
-      vivo = false; fechar(); if (cap) cap.parar(); if (io) io.disconnect(); if (ro) ro.disconnect();
+      vivo = false; fechar(); if (cap) cap.remover(); if (io) io.disconnect(); if (ro) ro.disconnect();
       if (ren) { if (item && item.desmontar) item.desmontar(); ren.setAnimationLoop(null); ctl.dispose(); ren.dispose(); if (ren.forceContextLoss) ren.forceContextLoss(); }
     }
   };

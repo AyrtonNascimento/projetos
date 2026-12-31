@@ -30,7 +30,7 @@ export function montar(el, ctx, par){
     <div class="faixa"><p><b>${feitas} de ${Object.keys(PARTES).length} partes concluídas.</b> Cada parte concluída pela primeira vez vale XP. <a href="#/aprender">Aprender</a></p></div>
     ${grupos.map(g => `<h2>${esc(g)}</h2><ul class="lab-l">${Object.entries(PARTES).filter(([, p]) => p[2] === g).map(([k, [t, d]]) => `<li class="${P.lab[k] ? "feito" : ""}"><a href="#/lab/${k}"><b>${P.lab[k] ? "✔ " : ""}${esc(t)}</b><span>${esc(d)}</span></a></li>`).join("")}</ul>`).join("")}
     <p class="faixa">🧊 Cada ferramenta tem uma cena 3D animada logo abaixo, com Realidade Aumentada (📷 RA) e Realidade Virtual (🥽 RV).</p>
-    <h2>Em desenvolvimento</h2><ul class="mini"><li>Cartões de RA com marcador impresso e o Universo das Ligações Químicas em RV, com as vidrarias do LABQUIM: Etapa 3. As moléculas em 3D já estão na página <a href="#/moleculas">Moléculas</a>.</li></ul></section>`;
+    <h2>Em desenvolvimento</h2><ul class="mini"><li>O Universo das Ligações Químicas em RV, com as vidrarias do LABQUIM: Etapa 3. As moléculas em 3D já estão na página <a href="#/moleculas">Moléculas</a>, e os <a href="#/cartoesra">cartões de RA</a> para imprimir, com o <a href="#/ra">leitor</a>.</li></ul></section>`;
     return;
   }
   const [t, d, , mod, abrir] = PARTES[id], ks = Object.keys(PARTES), i = ks.indexOf(id), prox = ks[i + 1];

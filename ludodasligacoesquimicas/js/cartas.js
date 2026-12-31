@@ -2,7 +2,7 @@
    Partes 1 e 2: as mesmas 12 cartas em cada cor. Parte 3: três cartas próprias de cada cor.
    Parte 4: 12 cartas de ligações covalentes do GT de Jogos (rascunho em DOCX, sem cor).
    Cada carta guarda o texto do jogo de papel (original), a versão revisada que a plataforma usa
-   e, quando houve correção, a justificativa e a referência. A revisão precisa do aval da equipe.
+   e, quando houve correção, a justificativa e a referência. A equipe aprovou as correções (31/12/2026).
    Categorias do jogo de papel: I acerta +1 / erra fica; II acerta +2 / erra −1; III acerta +2 / erra fica uma rodada sem jogar. */
 
 export const REF = {

@@ -1,7 +1,7 @@
 /* Ludo das Ligações Químicas · sem internet e instalação (PWA) */
 let pedido = null, pronto = false;
 export function iniciar(aviso){
-  if ("serviceWorker" in navigator && location.protocol !== "file:") navigator.serviceWorker.register("./sw.js?v=20261231e", { scope: "./" }).then(() => navigator.serviceWorker.ready).then(() => { pronto = true; slots(); }).catch(() => { /* bloqueado ou sem suporte: segue com internet */ });
+  if ("serviceWorker" in navigator && location.protocol !== "file:") navigator.serviceWorker.register("./sw.js?v=20261231f", { scope: "./" }).then(() => navigator.serviceWorker.ready).then(() => { pronto = true; slots(); }).catch(() => { /* bloqueado ou sem suporte: segue com internet */ });
   const mostrar = () => { aviso.hidden = navigator.onLine !== false; aviso.innerHTML = "<b>Sem internet.</b> Tudo aqui continua funcionando. O seu progresso fica guardado neste aparelho e vai para a conta quando a conexão voltar."; };
   addEventListener("online", mostrar); addEventListener("offline", mostrar); mostrar();
   addEventListener("beforeinstallprompt", e => { e.preventDefault(); pedido = e; slots(); }); addEventListener("appinstalled", () => { pedido = null; slots(); });

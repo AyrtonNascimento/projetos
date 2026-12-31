@@ -45,6 +45,29 @@ const ENEG = s => (elem(s) && elem(s).en) || (s === "Xe" ? 2.6 : 2.5);
 const sem = s => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 const fmt = x => String(x).replace(".", ",");
 
+/* o catálogo: as substâncias montadas aqui e as do GeoMol, em quatro grupos (também usado pelos cartões de RA) */
+export const GRUPOS_NOME = ["Substâncias simples", "Substâncias compostas", "Íons", "Sólido iônico"];
+export async function catalogo(){
+  let D = {}, falhou = false;
+  try { D = await moleculas(); } catch (e) { falhou = true; }
+  const todas = { ...PROPRIAS, o2: EXTRA.o2, nh4: EXTRA.nh4, ...D, nacl: { id: "nacl", formula: "NaCl", nome: "cloreto de sódio", cristal: true, atomos: [] } };
+  const base = ["h2o", "nh3", "co2", "ch4", "bf3", "pcl5", "sf6", "o3"];
+  const grupos = [["h2", "n2", "o2", "f2", "cl2", "o3"], ["h2o", "nh3", "co2", "ch4", "hcl", "bf3", "pcl5", "sf6", ...Object.keys(D).filter(k => !D[k].carga && !base.includes(k))], ["nh4", ...Object.keys(D).filter(k => D[k].carga)], ["nacl"]]
+    .map((ids, i) => [GRUPOS_NOME[i], ids.filter(k => todas[k])]);
+  return { todas, grupos, falhou, grupoDe: id => grupos.findIndex(g => g[1].includes(id)) };
+}
+/* resumo curto para o verso do cartão: [rótulo, texto] */
+export function resumo(mol){
+  if (mol.cristal) return [["Ligação", "Iônica: não há moléculas, só íons Na⁺ e Cl⁻ alternados."], ["Arranjo", "Cúbico: cada íon fica cercado por 6 do sinal oposto."], ["Propriedades", "Funde a 801 °C. Conduz corrente fundido ou dissolvido em água. Duro, mas quebradiço."]];
+  const c = mol.centros && mol.centros[0], D = c ? c.D : 0, lig = { 1: "simples", 2: "dupla", 3: "tripla" };
+  const pol = !mol.polaridade ? "" : mol.polaridade.polar === null ? "íon (a polaridade de molécula não se aplica)" : mol.polaridade.polar ? `polar${mol.polaridade.dipolo_D ? ` (μ = ${fmt(mol.polaridade.dipolo_D)} D)` : ""}` : "apolar";
+  return [["Geometria", (mol.geo_molecular ? mol.geo_molecular.nome : "—") + (c ? ` (${c.axe || ""}, geometria eletrônica ${mol.geo_eletronica ? mol.geo_eletronica.nome.toLowerCase() : ""})` : "")],
+    c ? ["Átomo central", `${mol.elemento_central || mol.atomos[c.atomo].el}: ${c.n} ${c.n === 1 ? "par ligante" : "pares ligantes"} e ${c.E} ${c.E === 1 ? "par isolado" : "pares isolados"}${HIB[D] ? `; hibridização ${HIB[D]}${D >= 5 ? " (modelo simplificado)" : ""}` : ""}.`] : ["Ligação", `${lig[mol.ligacoes[0].ordem]}: ${mol.ligacoes[0].ordem} ${mol.ligacoes[0].ordem === 1 ? "par compartilhado" : "pares compartilhados"}.`],
+    ...((mol.angulos || []).length ? [["Ângulos", mol.angulos.map(a => `${a.rotulo} ${a.experimental != null ? fmt(a.experimental) : fmt(a.ideal)}°`).join("; ")]] : []),
+    ["Polaridade", pol], ["Saiba mais", NOTA2[mol.id] || NOTA[mol.id] || ""]].filter(x => x[1]);
+}
+export const notaDe = id => NOTA2[id] || NOTA[id] || "";
+
 /* opções do visor: valem para todas as moléculas da visita */
 const OP = { estilo: "bolas", angulos: false, term: false, dipolo: false, poliedro: false, cargas: false, nuvem: false };
 const ESTILO = { bolas: "⚪ Bolas e varetas", espaco: "🔴 Preenchimento", palitos: "╱ Varetas" };
@@ -125,25 +148,17 @@ function fichaAtomo(mol, i){
 
 export async function montar(el, ctx, par){
   el.innerHTML = `<section class="pagina mv-pag"><h1>Moléculas em 3D</h1>
-    <p class="lead">Escolha uma substância e gire, aproxime, veja em Realidade Aumentada ou Virtual. Os botões mostram ângulos, pares de elétrons, cargas formais, setas de polaridade e a nuvem de elétrons. Os dados das moléculas vêm do GeoMol Quest, do GEPTEC.</p>
+    <p class="lead">Escolha uma substância e gire, aproxime, veja em Realidade Aumentada ou Virtual. Os botões mostram ângulos, pares de elétrons, cargas formais, setas de polaridade e a nuvem de elétrons. Os dados das moléculas vêm do GeoMol Quest, do GEPTEC. Para a sala de aula, imprima os <a href="#/cartoesra">cartões de RA</a> e use o <a href="#/ra">leitor</a>.</p>
     <div class="mv"><div class="mv-lista"><label class="campo">Procurar<input type="search" id="mvBusca" placeholder="Fórmula ou nome, como H₂O ou amônia" autocomplete="off"></label><div id="mvGrupos"><p class="mini">Carregando as moléculas…</p></div></div>
     <div class="mv-meio"><div class="c3d-slot" id="mvPalco"></div><aside class="mv-ficha cartao" id="mvFicha" aria-live="polite"></aside></div></div></section>`;
-  let D = {}, falhou = false;
-  try { D = await moleculas(); } catch (e) { falhou = true; }
-  const todas = { ...PROPRIAS, o2: EXTRA.o2, nh4: EXTRA.nh4, ...D };
-  const grupos = [
-    ["Substâncias simples", ["h2", "n2", "o2", "f2", "cl2", "o3"]],
-    ["Substâncias compostas", ["h2o", "nh3", "co2", "ch4", "hcl", "bf3", "pcl5", "sf6", ...Object.keys(D).filter(k => !D[k].carga && !["h2o", "nh3", "co2", "ch4", "bf3", "pcl5", "sf6", "o3"].includes(k))]],
-    ["Íons", ["nh4", ...Object.keys(D).filter(k => D[k].carga)]],
-    ["Sólido iônico", ["nacl"]]
-  ].map(([t, ids]) => [t, ids.filter(k => k === "nacl" || todas[k])]);
+  const { todas, grupos, falhou } = await catalogo();
   $("#mvGrupos", el).innerHTML = (falhou ? `<p class="mini">Sem internet, só aparecem as moléculas montadas aqui. As do GeoMol voltam quando a conexão voltar.</p>` : "") +
     grupos.map(([t, ids]) => `<h2 class="mv-g">${t}</h2><div class="mv-chips">${ids.map(k => { const m = todas[k]; const f = k === "nacl" ? "NaCl (retículo)" : m.formula;
       return `<button type="button" class="bt sec mv-ch" data-id="${k}" data-busca="${esc(sem(f + " " + (k === "nacl" ? "cloreto de sodio sal" : m.nome)))}" aria-pressed="false">${esc(f)}</button>`; }).join("")}</div>`).join("");
   const fichaEl = $("#mvFicha", el); let atual = null;
   const item = id => id === "nacl" ? { rot: "NaCl", f: P => cCristal(P, {}), a: null } : { rot: todas[id].formula, f: (P, a) => (atual = cVisor(P, a)), a: { mol: todas[id], aoAtomo: i => mostrarAtomo(i) } };
   const mostrarAtomo = i => { const m = todas[ativo]; if (!m) return; fichaEl.querySelectorAll(".mv-at").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.i === i))); $(".mv-atomo", fichaEl).innerHTML = fichaAtomo(m, i); };
-  let ativo = todas[par[0]] || par[0] === "nacl" ? par[0] : "h2o";
+  let ativo = todas[par[0]] ? par[0] : "h2o";
   const cena = montarCena($("#mvPalco", el), { titulo: "Visualizador de moléculas", itens: [item(ativo)] });
   const abrir = id => {
     ativo = id; atual = null;

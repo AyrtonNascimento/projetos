@@ -8,7 +8,7 @@ export function montar(el, ctx, par){
   const corr = CARTAS.filter(c => c.correcao);
   el.innerHTML = `<section class="pagina"><h1>As cartas das Casas de Questão</h1>
   <p class="lead">${CARTAS.length} cartas: as 36 do jogo de papel (Partes 1 a 3), 12 de ligações covalentes do GT de Jogos (Parte 4) e 30 novas do banco ampliado (Parte 5), que cobrem geometria, polaridade, interações entre moléculas, propriedades dos materiais e orbitais. Antes de entrar no jogo, todas passaram por revisão de grafia, de conceito e de Química.</p>
-  <div class="faixa"><p><b>${corr.length} cartas foram corrigidas.</b> Cada uma mostra como estava, como ficou, por que mudou e a referência. A revisão ainda precisa do aval da equipe do GEPTEC.</p></div>
+  <div class="faixa"><p><b>${corr.length} cartas foram corrigidas.</b> Cada uma mostra como estava, como ficou, por que mudou e a referência. A equipe do GEPTEC aprovou as correções em 31/12/2026.</p></div>
   <form class="filtros" id="filtros" role="search" aria-label="Filtrar cartas"><label class="campo">Mostrar<select name="f"><option value="todas">Todas as cartas</option><option value="corrigidas">Só as corrigidas</option>${Object.entries(PARTES).map(([k, v]) => `<option value="p${k}">${esc(v)}</option>`).join("")}</select></label>
   <label class="campo">Tema<select name="t"><option value="">Todos os temas</option>${Object.entries(TEMAS).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join("")}</select></label></form>
   <p class="mini" id="conta" role="status"></p><div class="cartas-l" id="lista"></div>

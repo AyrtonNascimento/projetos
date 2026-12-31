@@ -312,3 +312,18 @@ body.c3d-aberto{overflow:hidden}
 .mv-meio{display:grid;gap:14px}.mv-ficha{padding:14px 16px}.mv-ficha h2{margin-top:0}.mv-dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 14px;margin:0}.mv-dl dt{font-weight:800}.mv-dl dd{margin:0}
 .mv-atomos{display:flex;flex-wrap:wrap;gap:6px}.mv-at{min-height:40px;padding:.3rem .7rem}.mv-atomo ul{margin:.3rem 0 0;padding-left:1.2rem}
 @media (max-width:860px){.mv{grid-template-columns:1fr}.mv-lista{position:static;max-height:none}.mv-dl{grid-template-columns:1fr}.mv-dl dd{margin-bottom:6px}}
+/* cartões de RA e leitor */
+.cr-painel{display:grid;gap:.8rem}.cr-grupos,.cr-linha{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:0}
+.cr-grupos .bt[aria-pressed=true]{background:var(--roxo);color:#fff;border-color:var(--roxo)}
+.cr-escolha{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.6rem}.cr-tg{display:inline-flex;gap:.35rem;align-items:center;min-height:44px;padding:4px 10px;border:2px solid var(--traco);border-radius:8px;font-weight:700}
+.cr-ops{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.7rem}
+.cr-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1rem;margin-top:1rem}
+.cr-cartao{margin:0;background:var(--papel);border:1px solid var(--linha);border-top:6px solid var(--c);border-radius:10px;padding:.6rem}
+.cr-par{display:grid;grid-template-columns:1fr 1fr;gap:.4rem}.cr-par img{width:100%;height:auto;display:block;border:1px solid var(--linha);border-radius:4px;background:#fff}
+.cr-cartao figcaption{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin-top:.5rem}.cr-cartao figcaption .bt{margin-left:auto;min-height:40px}
+.mk-dicas{margin:.4rem 0 0;padding-left:1.2rem}
+.mk-ov{position:fixed;inset:0;z-index:2147483000;background:#070b1d;color:#fff}
+.mk-ov video,.mk-ov .mk-3d{position:absolute;inset:0;width:100%;height:100%}.mk-ov video{object-fit:cover}
+.mk-status{position:absolute;top:max(.7rem,env(safe-area-inset-top));left:.7rem;right:.7rem;margin:0;background:rgba(7,11,29,.78);border-radius:10px;padding:.5rem .7rem;font-weight:700;text-align:center}
+.mk-baixo{position:absolute;left:0;right:0;bottom:0;display:grid;gap:.4rem;padding:.6rem .7rem max(.6rem,env(safe-area-inset-bottom));background:rgba(7,11,29,.78)}
+.mk-info{display:grid;gap:2px;font-weight:600}.mk-bts{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center}.mk-bts .bt{min-height:44px}
