@@ -1,18 +1,18 @@
 /* RadioLab 3D · rotas, menu agrupado, base de nuclídeos e progresso. V1.0 (fundação): Início, Radionuclídeos, ficha de cada
-   nuclídeo, Mapa das séries, Sobre e Auditoria (só administrador). V2.0: Jogar, As cartas e Regras. O resto do menu aparece como "em desenvolvimento", sem link. */
+   nuclídeo, Mapa das séries, Sobre e Auditoria (só administrador). V2.0: Jogar, As cartas e Regras. V3.0: Construtor Nuclear e o modo Detetive nuclear. O resto do menu aparece como "em desenvolvimento", sem link. */
 import { $, $$, esc } from "../../geometriamolecular/js/util.js";
 import { vestir } from "./mascote.js";
 import * as OFF from "./offline.js";
 
 export const ID = "radiolab", NOME = "RadioLab 3D";
-const ROTAS = { inicio: "inicio", nuclideos: "nuclideos", nuclideo: "nuclideo", series: "series", universo: "universo", jogar: "jogar", cartas: "cartas", regras: "regras", sobre: "sobre", auditoria: "auditoria" };
-const TITULOS = { inicio: "Início", nuclideos: "Radionuclídeos", nuclideo: "Nuclídeo", series: "Mapa das séries", universo: "Universo Nuclear", jogar: "Jogar", cartas: "As cartas", regras: "Regras do jogo", sobre: "Sobre", auditoria: "Auditoria do Produto Educacional" };
+const ROTAS = { inicio: "inicio", nuclideos: "nuclideos", nuclideo: "nuclideo", series: "series", universo: "universo", jogar: "jogar", cartas: "cartas", regras: "regras", construtor: "construtor", sobre: "sobre", auditoria: "auditoria" };
+const TITULOS = { inicio: "Início", nuclideos: "Radionuclídeos", nuclideo: "Nuclídeo", series: "Mapa das séries", universo: "Universo Nuclear", jogar: "Jogar", cartas: "As cartas", regras: "Regras do jogo", construtor: "Construtor Nuclear", sobre: "Sobre", auditoria: "Auditoria do Produto Educacional" };
 
 /* o menu da seção 5, em grupos. Item com "r" tem página; item com "v" mostra a versão em que entra. */
 export const MENU = [
   { t: "Início", r: "inicio" },
   { t: "Aprender", itens: [{ t: "Jornada Nuclear", v: "V4.0" }, { t: "Biblioteca", v: "V4.0" }, { t: "Cientistas", v: "V4.0" }, { t: "Exercícios", v: "V8.0" }, { t: "ENEM e Vestibulares", v: "V8.0" }] },
-  { t: "Jogar", itens: [{ t: "Séries Radioativas (jogo)", r: "jogar" }, { t: "As cartas", r: "cartas" }, { t: "Regras do jogo", r: "regras" }, { t: "Construtor Nuclear", v: "V3.0" }] },
+  { t: "Jogar", itens: [{ t: "Séries Radioativas (jogo)", r: "jogar" }, { t: "As cartas", r: "cartas" }, { t: "Regras do jogo", r: "regras" }, { t: "Construtor Nuclear", r: "construtor" }] },
   { t: "Explorar", itens: [{ t: "Radionuclídeos", r: "nuclideos", rs: "nuclideos nuclideo" }, { t: "Mapa das séries", r: "series" }, { t: "Comparar", v: "V5.0" }, { t: "Laboratório Virtual", v: "V7.0" }, { t: "Investigar", v: "V7.0" }, { t: "Mundo Real", v: "V7.0" }] },
   { t: "RA e RV", itens: [{ t: "Universo Nuclear (3D, RA e RV)", r: "universo" }, { t: "Cartões com marcador", v: "V6.0" }] },
   { t: "Turmas", itens: [{ t: "Turmas", v: "V9.0" }, { t: "Aula ao Vivo", v: "V9.0" }, { t: "Professor", v: "V10.0" }] },

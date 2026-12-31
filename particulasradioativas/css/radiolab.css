@@ -309,3 +309,34 @@ table.delta th,table.delta td{border:1px solid var(--linha);padding:4px 10px;tex
   .mesa{padding:12px}.duelo,.fila,.trilha{gap:6px}
 }
 @media(prefers-reduced-motion:reduce){.ct-giro,.entra,.mao-c.destaque .carta{animation:none}.ct-bt .carta{transition:none}}
+
+/* V3.0 · Detetive nuclear */
+.det-lista{list-style:none;padding:0;margin:12px 0;display:grid;gap:8px}
+.det-bt{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;text-align:left;font-size:1.12rem;padding:10px 14px;border:1.5px solid var(--borda);border-radius:10px;background:#fff;cursor:pointer;font-variant-numeric:tabular-nums}
+.det-bt:hover{border-color:var(--noite)}.det-bt:disabled{cursor:default}
+.det-n{flex:none;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--noite);color:#fff;font-size:.9rem;font-weight:700}
+.det-bt.det-ok{background:var(--verde2);border-color:var(--verde)}.det-bt.det-ok::after{content:"✔ certa";margin-left:auto;font-size:.85rem;color:var(--verde-t);font-weight:700}
+.det-bt.det-erro{background:var(--vermelho2);border-color:var(--vermelho)}.det-bt.det-erro::after{content:"✖ o erro";margin-left:auto;font-size:.85rem;color:var(--vermelho-t);font-weight:700}
+/* V3.0 · Construtor Nuclear */
+.cn-barra{display:grid;gap:10px;margin-bottom:14px}.cn-barra .dica{margin:0;min-height:1.3em}
+.cn-nome{max-width:420px}.cn-bts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.cn-abrir select{min-height:40px;max-width:230px}
+.cn-imp{position:relative;cursor:pointer}.cn-imp:focus-within{outline:3px solid var(--ciano);outline-offset:2px}
+.cn-cams{margin:4px 0 14px}
+.cn-grade{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.cn-col{display:grid;gap:16px;min-width:0}.cn-col>*{min-width:0}.cn-sec h2{font-size:1.15rem;margin-bottom:8px}
+.cn-nota{font-weight:500;font-size:1.1rem;white-space:nowrap}
+.cn-esq{margin:10px 0;background:#fff;border:1px solid var(--linha);border-radius:10px;padding:10px}.cn-esq svg{display:block;width:100%;height:auto;max-height:300px}
+.cn-ident{margin:8px 0}.cn-3d-bt{margin:10px 0}.cn-3d-bt+.c3d-slot{margin-top:6px}
+.cn-em{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin:10px 0}
+.cn-embt{flex-direction:column;gap:0;min-height:64px;padding:6px}.cn-embt b{font-size:1.4rem;line-height:1.1}.cn-embt span{font-size:.82rem;font-weight:500}
+.cn-embt[aria-pressed=true]{background:var(--noite);border-color:var(--noite);color:#fff}
+.cn-nuc{display:flex;flex-wrap:wrap;gap:10px;align-items:end}.cn-nuc .campo{min-width:0}.cn-nuc select{max-width:100%}
+.cn-completar{margin:12px 0 0}
+.cn-passos li{margin-bottom:8px}.cn-eq{font-size:1.12rem}
+.cn-val{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}
+.cn-v{display:inline-block;border-radius:999px;padding:2px 10px;font-size:.84rem;font-weight:650}.cn-v.ok{background:#dcfce7;color:#14532d}.cn-v.nao{background:#fee2e2;color:#7f1d1d}
+.lousa details summary{cursor:pointer;color:#bfe9f8}.lousa details p{margin:.3em 0;font-size:.92rem;color:#e2ecf5}
+.cn-pbts{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.lousa .cn-pbts .btn{color:#fff;border-color:#5f7896;min-height:36px;padding:3px 10px;font-size:.85rem}.lousa .cn-pbts .btn:hover{background:#1d3a57}
+.cn-tab{width:100%;border-collapse:collapse;font-size:.92rem;font-variant-numeric:tabular-nums}.cn-tab th,.cn-tab td{border-bottom:1px solid var(--linha);padding:6px 8px;text-align:left}.cn-tab tr.atual{background:#eef6fb}
+@media(max-width:900px){.cn-grade{grid-template-columns:minmax(0,1fr)}}
+@media print{.cn-barra,.cn-cams,#cnPasso,.cn-3d-bt,.c3d-slot,.cn-pbts,.cn-ident,#capC{display:none!important}.cn-grade{grid-template-columns:1fr}.lousa{background:#fff;color:#000;border:1px solid #999}.lousa h2,.lousa .gama,.lousa .aviso{color:#000}.cn-v{border:1px solid #999}}

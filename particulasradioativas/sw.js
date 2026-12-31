@@ -5,9 +5,9 @@
    Módulo novo em js/ entra em MODULOS (confira com: node ../ferramentas/conferir-offline.mjs particulasradioativas). */
 const V = new URL(self.location.href).searchParams.get("v") || "0";
 const CACHE = "radiolab-" + V, EXTERNO = "radiolab-externo";
-const MODULOS = ["app","auditoria","auditoria-dados","diagrama","elementos","inicio","mascote","motor","nuclideo","nuclideos","offline","series","sobre","verso","palco3d","cenas3d","universo","baralho","partida","cartaui","cartas","regras","jogar"];
+const MODULOS = ["app","auditoria","auditoria-dados","diagrama","elementos","inicio","mascote","motor","nuclideo","nuclideos","offline","series","sobre","verso","palco3d","cenas3d","universo","baralho","partida","cartaui","cartas","regras","jogar","construtor","construtor-motor"];
 const ARQUIVOS = [
-  "./", "index.html", "manifest.webmanifest?v=ic2", "css/radiolab.css?v=3", ...MODULOS.map(m => `js/${m}.js`), "js/app.js?v=3", "geptec-kit.js?v=1",
+  "./", "index.html", "manifest.webmanifest?v=ic2", "css/radiolab.css?v=4", ...MODULOS.map(m => `js/${m}.js`), "js/app.js?v=4", "geptec-kit.js?v=1",
   "dados/nuclideos.json",
   "geptec-circulo.png", "geptec-horizontal.png", "ifal-horizontal.png", "ifal-vertical.png", "icone-192.png?v=ic2", "icone-512.png?v=ic2",
   // do GeoMol: utilitários

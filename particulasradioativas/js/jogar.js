@@ -121,6 +121,12 @@ function partida(el, ctx, modo){
         <div class="mao" role="group" aria-label="Escolha a carta que falta">${q.opcoes.map(id => `<button type="button" class="ct-bt mao-c" data-id="${id}" aria-label="${esc(D.porId.get(id).nome)}">${nucCarta(D, id)}</button>`).join("")}</div>
         <div id="ret"></div>${ajudaHTML()}${desistir()}`;
       $$(".mao-c", mesa).forEach(bt => bt.onclick = () => responder(Pm.corrigirPerdida(D, q, bt.dataset.id)));
+    } else if (modo === "detetive") {
+      mesa.innerHTML = `${cab}<h2>Uma destas equações tem um erro científico. Qual?</h2>
+        <p class="dica">Confira cada equação: A e carga se conservam? O símbolo combina com o Z? A base registra esse decaimento?</p>${tabela()}
+        <ol class="det-lista" role="list">${q.linhas.map((l, i) => `<li><button type="button" class="det-bt mao-c" data-i="${i}"><span class="det-n">${i + 1}</span> ${esc(Pm.linhaDet(l))}</button></li>`).join("")}</ol>
+        <div id="ret"></div>${ajudaHTML()}${desistir()}`;
+      $$(".det-bt", mesa).forEach(bt => bt.onclick = () => { const r = Pm.corrigirDetetive(D, q, +bt.dataset.i); if (!r.certo) bt.classList.add("det-ok"); responder(r); if (r.certo) bt.classList.add("det-erro"); });
     } else cadeiaMesa();
     ligarAjuda(); ligarDesistir();
   }

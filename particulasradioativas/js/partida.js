@@ -21,7 +21,7 @@ export const MODOS = [
   { id: "emissao", nome: "Emissão misteriosa", sobre: "O núcleo virou outro. Que emissão saiu?", icone: "❓" },
   { id: "inicial", nome: "Núcleo inicial", sobre: "Sabendo o produto e a emissão, descubra de onde ele veio.", icone: "⏪" },
   { id: "final", nome: "Núcleo final", sobre: "Sabendo o núcleo e a emissão, descubra o produto.", icone: "⏩" },
-  { id: "detetive", nome: "Detetive nuclear", sobre: "Encontrar erros científicos numa cadeia.", v: "V3.0" },
+  { id: "detetive", nome: "Detetive nuclear", sobre: "Uma equação da cadeia tem um erro científico. Qual é, e por quê?", icone: "🕵️" },
   { id: "memoria", nome: "Memória radioativa", sobre: "Associar cartas, símbolos e conceitos.", v: "V8.0" },
   { id: "meiavida", nome: "Desafio da meia-vida", sobre: "Interpretar dados e gráficos.", v: "V7.0" },
   { id: "coop", nome: "Missão cooperativa", sobre: "Construir uma série em grupo, cada um no seu aparelho.", v: "V9.0" },
@@ -121,6 +121,7 @@ export function gerar(D, modo, { nivel = "intermediario", sid = null, seed = 1 }
     if (modo === "emissao") q.opcoes = ["alfa", "betaMenos", "gama"];
     q.ajudas = ajudas(q, D); return q;
   }
+  if (modo === "detetive") return detetive(D, r, nivel, sid);
   const t = trecho(D, r, nivel, sid, modo);
   const q = { modo, nivel, ids: t.ids, passos: t.passos, de: t.ids[0], para: t.ids[t.ids.length - 1], serie: t.serie, inteira: t.inteira };
   if (modo === "perdida") {
@@ -139,11 +140,66 @@ export function gerar(D, modo, { nivel = "intermediario", sid = null, seed = 1 }
   q.ajudas = ajudas(q, D); return q;
 }
 
+/* ---------- detetive nuclear (V3.0): uma equação da cadeia tem um erro ---------- */
+/* tipos de erro, do mais simples ao mais sutil. "fisica" é o caso da validação dupla: a conta fecha, mas a base não registra a transição. */
+const ERROS_DET = { iniciante: ["massa", "atomico"], basico: ["massa", "atomico", "identificacao"], intermediario: ["massa", "atomico", "identificacao", "emissao"],
+  avancado: ["massa", "atomico", "identificacao", "emissao", "fisica"], especialista: ["massa", "atomico", "identificacao", "emissao", "fisica"] };
+const ROT_EM = { alfa: "α", betaMenos: "β⁻", betaMais: "β⁺", captura: "CE", ti: "γ" };
+function detetive(D, r, nivel, sid){
+  const t = trecho(D, r, ["iniciante", "basico"].includes(nivel) ? "intermediario" : nivel, sid, "detetive");
+  let ids = t.ids, passos = t.passos;
+  if (passos.length < 3) { const c = cadeia(D, t.serie.id); ids = c.ids.slice(0, 5); passos = c.passos.slice(0, 4); }
+  const linhas = passos.map((tp, i) => { const a = D.porId.get(ids[i]), b = D.porId.get(ids[i + 1]); return { de: a.id, tipo: tp, em: ROT_EM[tp], pai: { A: a.A, Z: a.Z, simbolo: a.simbolo, estado: a.estado }, filho: { A: b.A, Z: b.Z, simbolo: b.simbolo, estado: b.estado } }; });
+  /* "fisica" só no último passo (o seguinte não precisa continuar dele) e só onde outra emissão daria um núcleo válido */
+  let cats = ERROS_DET[nivel] || ERROS_DET.intermediario;
+  const k0 = Math.floor(r() * linhas.length);
+  let cat = pega(r, cats), k = cat === "fisica" ? linhas.length - 1 : k0;
+  const L = linhas[k], certo = { ...L, filho: { ...L.filho } };
+  if (cat === "emissao" && L.tipo === "ti") cat = "massa";
+  if (cat === "massa") { const d = pega(r, [-2, 2, 4, -4].filter(x => x !== 0)); L.filho = { ...L.filho, A: L.filho.A + d }; }
+  else if (cat === "atomico") { const d = pega(r, [-1, 1, 2]); L.filho = { ...L.filho, Z: L.filho.Z + d, simbolo: simbolo(L.filho.Z + d) }; }
+  else if (cat === "identificacao") { const d = pega(r, [-1, 1]); L.filho = { ...L.filho, simbolo: simbolo(L.filho.Z + d) }; }
+  else if (cat === "emissao") { L.tipo = L.tipo === "alfa" ? "betaMenos" : "alfa"; L.em = ROT_EM[L.tipo]; }
+  else if (cat === "fisica") {
+    const pai = D.porId.get(L.de), alt = ["alfa", "betaMenos", "betaMais", "captura"].filter(x => x !== L.tipo && !(pai.modos || []).some(m => m.tipo === x || (x === "betaMais" && /β⁺/.test(m.rotulo || ""))));
+    const tp = pega(r, alt), e = emitir(pai, tp);
+    L.tipo = tp; L.em = ROT_EM[tp]; L.filho = { A: e.A, Z: e.Z, simbolo: simbolo(e.Z), estado: "fundamental" };
+  }
+  const q = { modo: "detetive", nivel, ids, passos, de: ids[0], para: ids[ids.length - 1], serie: t.serie, linhas, erro: { i: k, cat, certo } };
+  q.ajudas = ["Confira cada equação sozinha: A do lado esquerdo = soma de A do lado direito; Z do lado esquerdo = soma das cargas do lado direito. Depois confira se o símbolo combina com o Z.",
+    "α: A − 4 e Z − 2. β⁻: A igual e Z + 1. γ: A e Z iguais." + (cats.includes("fisica") ? " Uma equação que fecha a conta ainda pode estar errada: a natureza precisa fazer aquele decaimento." : ""),
+    "Exemplo: ²³⁸₉₂U → ²³⁴₉₀Th + ⁴₂α fecha (238 = 234 + 4 e 92 = 90 + 2), o Z 90 é o tório e o U-238 de fato decai por α."];
+  return q;
+}
+const EMDET = { alfa: "⁴₂α", betaMenos: "⁰₋₁β + ν̄ₑ", betaMais: "⁰₊₁β + νₑ", captura: "", ti: "⁰₀γ" };
+/* a equação de uma linha do detetive, como aparece na mesa */
+export function linhaDet(l){
+  if (l.tipo === "captura") return `${nota(l.pai)} + ⁰₋₁e → ${nota(l.filho)} + νₑ`;
+  return `${nota(l.pai)} → ${nota(l.filho)} + ${EMDET[l.tipo]}`;
+}
+export function corrigirDetetive(D, q, i){
+  const e = q.erro, L = q.linhas[e.i], c = e.certo, dA = { alfa: 4, betaMenos: 0, betaMais: 0, captura: 0, ti: 0 }, dq = { alfa: 2, betaMenos: -1, betaMais: 1, captura: 0, ti: 0 };
+  if (!Number.isInteger(i) || i < 0 || i >= q.linhas.length) return R(false, null, "Toque numa das equações.");
+  if (i !== e.i) {
+    const l = q.linhas[i];
+    return R(false, null, `A equação ${i + 1} está certa: ${l.pai.A} = ${l.filho.A}${dA[l.tipo] ? ` + ${dA[l.tipo]}` : ""} e ${l.pai.Z} = ${l.filho.Z}${dq[l.tipo] ? ` ${dq[l.tipo] < 0 ? "−" : "+"} ${Math.abs(dq[l.tipo])}` : ""}; o Z ${l.filho.Z} é o ${String(nomeElemento(l.filho.Z)).toLowerCase()} e a base registra esse decaimento. Procure em outra.`);
+  }
+  const porque = {
+    massa: `O A não fecha: ${L.pai.A} ≠ ${L.filho.A}${dA[L.tipo] ? ` + ${dA[L.tipo]}` : ""}.`,
+    atomico: `A carga não fecha: ${L.pai.Z} ≠ ${L.filho.Z}${dq[L.tipo] ? ` ${dq[L.tipo] < 0 ? "−" : "+"} ${Math.abs(dq[L.tipo])}` : ""}.`,
+    identificacao: `A e Z estão certos, mas o símbolo não: Z = ${L.filho.Z} é o ${String(nomeElemento(L.filho.Z)).toLowerCase()} (${simbolo(L.filho.Z)}), e não ${L.filho.simbolo}.`,
+    emissao: `A emissão está trocada: com ${L.em}, A e carga não fecham. O ${nomeElemento(L.pai.Z)}-${L.pai.A} decai por ${ROT_EM[c.tipo]}.`,
+    fisica: `A conta fecha (A e carga se conservam), mas a base científica não registra o decaimento do ${nome(D.porId.get(L.de))} por ${L.em}: na base, ele decai por ${(D.porId.get(L.de).modos || []).map(m => m.rotulo).join(" ou ")}. Uma equação balanceada não é, só por isso, um decaimento possível.`
+  }[e.cat];
+  return R(true, null, `Achou! Equação ${i + 1}. ${porque} O certo é ${linhaDet(c)}.`);
+}
+
 /* a resposta esperada, para o gabarito */
 export function gabarito(D, q){
   const a = D.porId.get(q.de), b = D.porId.get(q.para);
   if (q.modo === "emissao") return `${equacao(a, q.tipo, b)} (${q.tipo === "ti" ? "γ da transição isomérica" : PROCESSOS[q.tipo].nome})`;
   if (q.modo === "final" || q.modo === "inicial") return equacao(a, q.tipo, b);
+  if (q.modo === "detetive") return `Equação ${q.erro.i + 1} (${ERROS[q.erro.cat === "fisica" ? "emissao" : q.erro.cat]}${q.erro.cat === "fisica" ? ", transição não documentada" : ""}): o certo é ${linhaDet(q.erro.certo)}`;
   if (q.modo === "perdida") return `${nome(D.porId.get(q.ids[q.falta]))}: ${q.ids.map(id => nota(D.porId.get(id))).join(" → ")}`;
   const k = q.passos.reduce((s, t) => (s[t] = (s[t] || 0) + 1, s), {});
   return `${k.alfa || 0} α e ${k.betaMenos || 0} β⁻${k.ti ? ` (e ${k.ti} γ da TI, que a conta não mostra)` : ""}: ${q.ids.map(id => nota(D.porId.get(id))).join(" → ")}`;

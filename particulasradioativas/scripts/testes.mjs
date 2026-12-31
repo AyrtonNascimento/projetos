@@ -105,6 +105,16 @@ D.porId = por;
     tc(q.ajudas && q.ajudas.length===3 && q.ajudas.every(x=>x), `${modo}/${nivel}: 3 ajudas`);
     tc(typeof Pm.gabarito(D,q)==="string", `${modo}/${nivel}: gabarito`);
     const a=D.porId.get(q.de), b=D.porId.get(q.para);
+    if (modo==="detetive") {
+      const M = await import("../js/construtor-motor.js"), e = q.erro, L = q.linhas[e.i];
+      tc(q.linhas.length >= 3 && Pm.corrigirDetetive(D,q,e.i).certo, `detetive acha o erro ${nivel} ${e.cat}`);
+      for (let i=0;i<q.linhas.length;i++) if (i!==e.i) { const l=q.linhas[i], pai=D.porId.get(l.de), r=M.passoPorEmissao(D,pai,l.tipo==="ti"?"gama":l.tipo); tc(!Pm.corrigirDetetive(D,q,i).certo && r.mat.ok && r.fis.ok && r.A===l.filho.A && r.Z===l.filho.Z, `detetive: a equação ${i+1} é mesmo certa (${l.de} ${l.tipo})`); }
+      const fecha = L.pai.A === L.filho.A + (L.tipo==="alfa"?4:0) && L.pai.Z === L.filho.Z + ({alfa:2,betaMenos:-1,betaMais:1,captura:0,ti:0})[L.tipo] + (L.tipo==="captura"?1:0);
+      if (e.cat==="massa"||e.cat==="atomico"||e.cat==="emissao") tc(!fecha, `detetive ${e.cat}: a equação errada não fecha`);
+      if (e.cat==="identificacao") tc(fecha && L.filho.simbolo!==simbolo(L.filho.Z), "detetive: símbolo trocado com conta certa");
+      if (e.cat==="fisica") { const r=M.passoPorEmissao(D,D.porId.get(L.de),L.tipo); tc(fecha && r.mat.ok && !r.fis.ok, "detetive física: a conta fecha e a base não confirma"); }
+      tc(!["fisica"].includes(e.cat) || ["avancado","especialista"].includes(nivel), "detetive: erro de física só nos níveis altos");
+    }
     if (modo==="emissao") { tc(Pm.corrigirEmissao(D,q,Pm.tipoCarta(q.tipo)).certo, `emissao certa ${q.de}->${q.para}`); for (const o of q.opcoes.filter(o=>o!==Pm.tipoCarta(q.tipo))) { const r=Pm.corrigirEmissao(D,q,o); tc(!r.certo && r.cat, `emissao errada tem categoria ${o}`);} }
     if (modo==="final"||modo==="inicial") { const alvo = modo==="final"?b:a; tc(Pm.corrigirNucleo(D,q,{A:alvo.A,Z:alvo.Z,s:alvo.simbolo}).certo, `${modo} certo ${q.de}->${q.para}`);
       const r1=Pm.corrigirNucleo(D,q,{A:alvo.A+1,Z:alvo.Z,s:alvo.simbolo}); tc(!r1.certo&&["massa","calculo"].includes(r1.cat), `${modo} A errado → ${r1.cat}`);
@@ -122,6 +132,41 @@ D.porId = por;
   const s2=Pm.sugerirNivel([{certo:false,erros:2,ajudas:1},{certo:true,erros:3,ajudas:0},{certo:false,erros:2,ajudas:0}],"basico"); tc(s2&&s2.para==="iniciante","desce nível");
   tc(Pm.pontos("aprender",3,3)===0 && Pm.pontos("serie",0,0)===10 && Pm.pontos("serie",9,9)===2, "pontos");
   const pa = D.porId.get("pa-234m"); tc((pa.modos||[]).some(m=>m.tipo==="ti"),"pa-234m tem TI"); const rg=Pm.jogarCarta(D,{cur:"pa-234m",fim:"pa-234"},"gama"); tc(rg.ok,"γ da TI no Pa-234m: "+rg.texto);
+}
+
+/* 5. Construtor Nuclear (V3.0): validação dupla, intermediários, ramificações, histórico e exportação */
+{
+  const M = await import("../js/construtor-motor.js"), tc = t;
+  const u = M.passoPorEmissao(D, N("u-238"), "alfa"); tc(u.para === "th-234" && u.mat.ok && u.fis.ok && u.pct === 100, "U-238 + α → Th-234 documentada");
+  const nb = M.passoPorEmissao(D, N("u-238"), "betaMenos"); tc(nb.mat.ok && !nb.fis.ok && nb.fis.texto.startsWith(M.NAO_CONFIRMADA), "U-238 + β⁻: a conta fecha, mas a transição não é confirmada");
+  tc(M.passoPorEmissao(D, N("th-234"), "betaMenos").para === "pa-234m", "Th-234 + β⁻ dá o Pa-234m registrado na base");
+  const ti = M.passoPorEmissao(D, N("pa-234m"), "gama"); tc(ti.para === "pa-234" && ti.fis.ok && ti.A === 234 && ti.Z === 91, "γ da TI: Pa-234m → Pa-234, A e Z iguais");
+  const gg = M.passoPorEmissao(D, N("u-238"), "gama"); tc(gg.mat.ok && !gg.fis.ok && gg.para === "u-238", "γ no estado fundamental: não confirmada");
+  const pb = M.passoPorEmissao(D, N("pb-206"), "alfa"); tc(pb.mat.ok && pb.fis.status === "estavel", "núcleo estável não decai na base");
+  const k40 = M.passoPorEmissao(D, N("k-40"), "captura"); tc(k40.fis.ok && !M.daBase(D, M.nucleo(D, 40, 18)) && k40.eq.includes("⁰₋₁e"), "K-40 + CE: documentada, produto fora da base, elétron à esquerda");
+  tc(M.passoPorEmissao(D, N("k-40"), "betaMais").fis.ok, "K-40 β⁺ aceito pelo modo CE/β⁺ da fonte");
+  tc(!M.passoPorEmissao(D, N("u-238"), "captura").fis.ok, "U-238 + CE: não confirmada");
+  const fora = M.passoPorEmissao(D, M.nucleo(D, 202, 80), "alfa"); tc(fora.fis.status === "fora" && fora.fis.texto.includes(M.NAO_CONFIRMADA), "núcleo fora da base: não confirmada, sem inventar dados");
+  for (const tp of M.EMISSOES) for (const n of B.filter(x => !x.estavel)) { const r = M.passoPorEmissao(D, n, tp); if (!r.erro) tc(r.mat.ok, `conta fecha sempre que o produto é calculado: ${n.id} ${tp}`); }
+  /* toda transição documentada da base é reconhecida pelo construtor */
+  for (const n of B) for (const m of n.modos || []) { if (m.tipo === "captura" && /β⁺/.test(m.rotulo) && !/CE/.test(m.rotulo)) continue; const tp = m.tipo === "ti" ? "gama" : m.tipo, r = M.passoPorEmissao(D, n, tp); tc(r.fis.ok && (!m.produto || r.para === m.produto), `modo da base reconhecido: ${n.id} ${m.tipo}`); }
+  const mi = M.passoPorNuclideo(D, N("rn-222"), N("po-218")); tc(mi.tipo === "alfa" && mi.fis.ok, "intermediário: Rn-222 → Po-218 descobre α");
+  const mx = M.passoPorNuclideo(D, N("u-238"), N("pb-206")); tc(mx.erro && mx.documentado && mx.balanco.includes("8 α e 6 β⁻"), "intermediário longe: recusa e oferece o caminho documentado");
+  tc(M.conferirPrevisao(N("u-238"), "alfa", 234, 90).certo && !M.conferirPrevisao(N("u-238"), "alfa", 234, 92).certo && M.conferirPrevisao(N("u-238"), "alfa", 234, 92).texto.includes("Z"), "previsão do produto");
+  for (const s of D.series) { const d = M.caminhoDocumentado(D, s.inicio, s.fim), cam = { nome: "c", inicio: s.inicio, passos: d.passos }, r = M.resumo(D, cam);
+    tc(r.fim.id === s.fim && r.tudoDoc && r.mat && r.conservacao.ok && Math.abs(r.prob - d.prob) < 1e-12, `série ${s.id} montada pela base: documentada, conservada e com probabilidade`); }
+  const c1 = { nome: "A", inicio: "bi-212", passos: [M.passoPorEmissao(D, N("bi-212"), "alfa"), M.passoPorEmissao(D, N("tl-208"), "betaMenos")] };
+  const c2 = { nome: "B", inicio: "bi-212", passos: [M.passoPorEmissao(D, N("bi-212"), "betaMenos"), M.passoPorEmissao(D, N("po-212"), "alfa")] };
+  const cmp = M.comparar(D, [c1, c2]); tc(cmp.mesmoIni && cmp.mesmoFim && cmp.mesmaConta && cmp.linhas.every(l => l.fim.id === "pb-208" && l.tudoDoc), "ramificação do Bi-212: os dois caminhos chegam ao Pb-208 com 1 α e 1 β⁻");
+  tc(Math.abs(cmp.linhas[0].prob + cmp.linhas[1].prob - 1) < 0.001, "as duas ramificações do Bi-212 somam 100 %");
+  const H = M.historico({ x: 1 }); H.fazer({ x: 2 }); H.fazer({ x: 3 }); tc(H.desfazer().x === 2 && H.desfazer().x === 1 && !H.podeDesfazer && H.refazer().x === 2, "desfazer e refazer");
+  H.fazer({ x: 9 }); tc(!H.podeRefazer && H.atual.x === 9, "nova ação apaga o refazer");
+  const cons = { nome: "Teste", caminhos: [c1, c2], ativo: 0 }, txt = M.exportarTexto(D, cons);
+  tc(txt.includes("== A: Bismuto-212 → Chumbo-208") && txt.includes("== B") && txt.includes("Matemática: fecha") && txt.includes("Física: Documentada"), "exportação em texto");
+  const imp = M.importar(D, M.exportarJSON(cons)); tc(!imp.erro && imp.caminhos.length === 2 && imp.caminhos[1].passos[1].para === "pb-208", "JSON exportado abre de novo");
+  tc(M.importar(D, "{").erro && M.importar(D, '{"app":"outro"}').erro && M.importar(D, JSON.stringify({ app: "radiolab", tipo: "construcao", caminhos: [{ inicio: "xx-1", passos: [] }] })).erro, "importar recusa arquivo inválido");
+  const falso = JSON.stringify({ app: "radiolab", tipo: "construcao", caminhos: [{ nome: "f", inicio: "u-238", passos: [{ tipo: "alfa", fis: { ok: true }, A: 1, Z: 1 }] }] });
+  const fi = M.importar(D, falso); tc(fi.caminhos[0].passos[0].para === "th-234" && fi.caminhos[0].passos[0].A === 234, "importar refaz os passos pela base (não confia no arquivo)");
 }
 
 console.log(`${ok} testes passaram, ${falhas} falharam.`);
