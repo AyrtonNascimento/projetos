@@ -329,3 +329,15 @@ body.c3d-aberto{overflow:hidden}
 .mk-info{display:grid;gap:2px;font-weight:600}.mk-bts{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center}.mk-bts .bt{min-height:44px}
 .carta-3d{display:flex;flex-wrap:wrap;gap:.35rem .6rem;align-items:center;border-left:4px solid var(--roxo);padding:6px 10px;background:var(--fundo);border-radius:6px}
 .carta-3d a{font-weight:800;min-height:32px;display:inline-flex;align-items:center}
+
+/* sala entre amigos (#/sala) */
+.sl-pg .bloco{margin:22px 0}.sl-pg .bloco h2{margin-bottom:8px}.linha{display:flex;flex-wrap:wrap;gap:10px;align-items:end}.linha .campo{flex:1 1 200px}
+.bt.sutil{background:transparent;color:var(--tinta);border-color:var(--linha);min-height:40px;padding:6px 12px;font-weight:600}.bt.sutil:hover{border-color:var(--traco);filter:none}
+.lis{list-style:none;padding:0;margin:10px 0;max-width:820px}.lis li{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;border-top:1px solid var(--linha);padding:10px 0}.lis li small{display:block;color:var(--tinta2)}.lis li>span small{display:inline}
+.sl-t{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;align-items:start;margin-bottom:8px}.sl-t h1{overflow-wrap:anywhere;outline:0;margin:0}.sl-t p{margin:4px 0}#slSub{display:flex;flex-wrap:wrap;gap:4px 18px}.cod{font-family:ui-monospace,Consolas,monospace;letter-spacing:.08em}
+.sl-q{display:grid;grid-template-columns:minmax(180px,280px) minmax(0,1fr);gap:12px 30px;align-items:center}.sl-qr svg{display:block;width:100%;height:auto;background:#fff;border-radius:6px}.sl-g{font:800 clamp(2.2rem,8vw,3.6rem)/1 ui-monospace,Consolas,monospace;letter-spacing:.12em;margin:6px 0 12px}
+.grandao{padding:18px 20px}.grandao h2{margin:0 0 6px}.sl-ct{margin:6px 0 10px}.ruim{border-left-color:var(--erro)}
+.sl-rg fieldset{margin:0 0 12px}.sl-rg .ck{display:flex;gap:8px;align-items:flex-start;margin:6px 0}
+.sl-cq{border-left-color:var(--c);margin:10px 0;font-size:.95rem}.sl-cq.ok{border-left-color:var(--ok)}.sl-cq.nao{border-left-color:var(--erro)}.sl-cq-p{font-weight:700;font-size:1.02rem}.sl-cq-a{margin:6px 0 0;padding-left:20px}.sl-cq-a li{margin:2px 0}
+.sl-jogo .jogo-topo{position:static}.sl-nome{text-decoration:underline;text-decoration-color:var(--c);text-decoration-thickness:3px;text-underline-offset:3px}
+@media(max-width:860px){.sl-q{grid-template-columns:minmax(0,1fr)}.sl-qr{max-width:220px}}

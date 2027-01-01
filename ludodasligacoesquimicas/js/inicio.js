@@ -11,7 +11,7 @@ export function montar(el, ctx){
     <div class="heroi"><div class="heroi-txt"><p class="sobretit">Jogo de tabuleiro digital · GEPTEC</p><h1>Ludo das Ligações Químicas</h1>
       <p class="lema">Cada jogada, uma ligação. Cada desafio, uma aprendizagem.</p>
       <p>O Ludo do jogo de papel do Prof. Ayrton Nascimento (JODEQ), agora no celular e no computador, num Tabuleiro Atômico de 4, 5 ou 6 Bases Químicas, com Torres Químicas, a Onda Eletromagnética e as Casas de Questão com cartas de ligações químicas.</p>
-      <p class="heroi-bts">${salva && !salva.E?.fim ? `<a class="bt grande" href="#/jogar/continuar">Continuar a partida</a> <a class="bt sec" href="#/jogar/nova">Nova partida</a>` : `<a class="bt grande" href="#/jogar/nova">Jogar agora</a>`} <a class="bt sec" href="#/manual">Como jogar</a> <a class="bt sec" href="#/aprender">Estudar</a></p>
+      <p class="heroi-bts">${salva && !salva.E?.fim ? `<a class="bt grande" href="#/jogar/continuar">Continuar a partida</a> <a class="bt sec" href="#/jogar/nova">Nova partida</a>` : `<a class="bt grande" href="#/jogar/nova">Jogar agora</a>`} <a class="bt sec" href="#/manual">Como jogar</a> <a class="bt sec" href="#/sala">Jogar com amigos</a> <a class="bt sec" href="#/aprender">Estudar</a></p>
       <p data-instalar hidden></p></div>
       <div class="heroi-tab" aria-hidden="true">${tabuleiroSVG().replace(/role="img"[^>]*>/, ">").replace(/<title[\s\S]*?<\/desc>/, "")}</div></div>
     <div class="cartoes">

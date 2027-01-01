@@ -29,7 +29,7 @@ export const consequencia = (cat, ok) => { const c = CATEGORIAS[cat]; return ok 
 function ler(t){ try { if (!window.speechSynthesis) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = "pt-BR"; speechSynthesis.speak(u); } catch (e) { /* sem voz */ } }
 
 /* abre a carta e resolve com { ok, recuperou } quando o jogo pode seguir.
-   o = { carta, jogador: {base, nome, bot, nivel}, leitor: {base, nome}, modo: "auto"|"classico", inclusivo, rapido } */
+   o = { carta, jogador: {base, nome, bot, nivel}, leitor: {base, nome}, modo: "auto"|"classico", inclusivo, rapido, julgar? } */
 export function abrirCarta(o){
   const { carta: c, jogador: J, leitor: L } = o, cat = CATEGORIAS[c.cat], I = INFO[L.base] || INFO[J.base];
   return new Promise(res => {
@@ -85,7 +85,12 @@ export function abrirCarta(o){
     }
     if (o.modo === "auto") {
       corpo.innerHTML = `<p class="mini">Escolha a resposta. Não há tempo marcado.</p><div class="carta-alts">${alts.map(a => `<button type="button" class="alt" data-v="${esc(a)}">${esc(a)}</button>`).join("")}</div>`;
-      corpo.querySelectorAll(".alt").forEach(b => b.onclick = () => explicar(b.dataset.v === c.certa, b.dataset.v));
+      /* na sala ao vivo, o.julgar manda a resposta ao servidor e devolve se acertou (null: não chegou, e a janela fecha) */
+      corpo.querySelectorAll(".alt").forEach(b => b.onclick = async () => {
+        if (!o.julgar) return explicar(b.dataset.v === c.certa, b.dataset.v);
+        corpo.querySelectorAll(".alt").forEach(x => { x.disabled = true; }); const ok = await o.julgar(b.dataset.v);
+        if (ok === null) fechar({ ok: false, recuperou: false, falhou: true }); else explicar(ok, b.dataset.v);
+      });
       corpo.querySelector(".alt").focus();
     } else {
       corpo.innerHTML = `<p>${esc(J.nome)} responde em voz alta (ou escreve abaixo). Depois, ${esc(L.nome)} confere a resposta e diz se está certa.</p>
