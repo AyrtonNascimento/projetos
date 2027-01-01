@@ -36,6 +36,7 @@ export const FALAS = {
   progresso: "O XP vem do que você já fez: refazer não soma de novo e errar não tira pontos. Cada medalha mostra quanto falta.",
   turmas: "Com o código da turma, as tarefas de quem dá a aula aparecem aqui e se marcam sozinhas quando você termina.",
   aovivo: "Na aula ao vivo, cada pessoa usa o próprio aparelho. Você pode sair quando quiser e voltar com o código.",
+  professor: "Aqui está o caderno do professor: oito momentos, aulas de 50 minutos e o mapa da BNCC. Cada nome azul abre o recurso.",
   painel: "O painel mostra o caminho em números e gráficos. Cada gráfico tem a mesma informação em tabela, logo abaixo.",
   questoes: "Use as ajudas sem medo: errar aqui não tira pontos. Depois de responder, veja o tipo de erro e a resolução.",
   certificado: "Confira o seu nome e imprima. O certificado registra a participação, sem nota nem carga horária.",

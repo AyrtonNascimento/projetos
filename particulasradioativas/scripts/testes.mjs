@@ -513,11 +513,41 @@ D.porId = por;
   tv(Pn.DEF.length === 12 && ind.every(i => i.unidades >= 0 && i.porMundo.length === 10 && i.acertos >= 0 && i.acertos <= 100 && Number.isFinite(i.xp)), "painel: 12 indicadores, com números válidos para cada estudante");
   tv(Pn.indicadores(Pn.deResumo({})).unidades === 0 && Pn.indicadores(Pn.deResumo({})).xp === 0, "painel: estudante sem progresso não quebra os indicadores");
   const app = ler("js/app.js"), pn = ler("js/painel.js");
-  tv(["turmas: \"turmas\"", "aovivo: \"aovivo\"", "painel: \"painel\""].every(s => app.includes(s)) && app.includes('v: "V10.0"') && !app.includes('v: "V9.0"'), "rotas de Turmas, Aula ao Vivo e Painel; só o Professor fica para a V10.0");
+  tv(["turmas: \"turmas\"", "aovivo: \"aovivo\"", "painel: \"painel\""].every(s => app.includes(s)) && !app.includes('v: "V9.0"'), "rotas de Turmas, Aula ao Vivo e Painel");
   tv(pn.includes("DEMONSTRAÇÃO") && pn.includes("DADOS REAIS") && pn.includes("Ver em tabela"), "o painel separa dados reais da demonstração e tem a tabela de cada gráfico");
   tv(["turmas", "aovivo", "sala-host", "sala-pecas", "painel"].every(m => ler("sw.js").includes(`"${m}"`)), "turmas, aula e painel abrem sem internet (o que não depende do servidor)");
   const av = ler("js/aovivo.js"); tv(av.includes("Sair") && !/acertos\s*:/.test(av.match(/revelar[\s\S]{0,200}/)?.[0] || ""), "a aula tem botão de sair; a correção dos grupos fica no servidor");
   tv(!/ranking público|vidas|perde(r)? XP/i.test(ler("js/turmas.js") + pn), "sem ranking público, sem vidas e sem perder XP");
+}
+
+/* ---------- V10.0 A: caderno do professor e BNCC ---------- */
+{
+  const tv = (c, n, x = "") => t(`V10.0 · ${n}`, c, x), ler = f => fs.readFileSync(path.join(RAIZ, f), "utf8");
+  globalThis.location ??= { href: "http://localhost/particulasradioativas/" };
+  const Pf = await import("../js/professor-dados.js"), J = await import("../js/jornada/indice.js");
+  const E = (await import("../js/lab/experimentos.js")).EXPERIMENTOS, I = (await import("../js/lab/investigacoes.js")).INVESTIGACOES, Mr = (await import("../js/lab/mundoreal.js")).MUNDO, Mo = Pm.MODOS;
+  const app = ler("js/app.js"), rotas = Object.keys(eval("({" + app.match(/const ROTAS = \{([^}]*)\}/)[1] + "})"));
+  const ids = { unidade: J.UNIDADES.map(u => u.id), laboratorio: E.map(e => e.id), investigar: I.map(e => e.id), mundoreal: Mr.map(e => e.id), jogar: Mo.map(m => m.id), questoes: ["praticar", "lista", "simulado", "diagnostica", "enem"], modelos: ["comparar"], painel: ["demo"] };
+  const ruins = Object.entries(Pf.RECURSOS).filter(([, [r]]) => { const [b, s] = r.split("/"); return !rotas.includes(b) || (s && !(ids[b] || []).includes(s)); });
+  tv(ruins.length === 0, "todo recurso citado no caderno abre uma página que existe", ruins.map(r => r[0]).join());
+  const usados = [...Pf.FUNDAMENTOS.flatMap(f => f.r), ...Pf.MOMENTOS.flatMap(m => m.r), ...Pf.AULAS.flatMap(a => a.passos.flatMap(p => p[2])), ...Pf.SEQUENCIA.flatMap(s => s[4]), ...Pf.PROJETOS.flatMap(p => p.r), ...Pf.BNCC.flatMap(h => h.r), ...Pf.MATRIZ.map(m => m[1])];
+  tv(usados.every(k => Pf.RECURSOS[k]), "o caderno só cita recursos cadastrados", usados.filter(k => !Pf.RECURSOS[k]).join());
+  const REF = ["Aprendizagem significativa", "Construtivismo", "Ensino por investigação", "Aprendizagem baseada em jogos", "Aprendizagem baseada em problemas", "Metodologias ativas", "Alfabetização científica", "Gamificação educacional", "Desenho Universal para a Aprendizagem (DUA)", "Ensino de Ciências na perspectiva CTSA", "Representações macroscópicas, submicroscópicas e simbólicas"];
+  tv(Pf.FUNDAMENTOS.length === 11 && REF.every((r, i) => Pf.FUNDAMENTOS[i].t === r) && Pf.FUNDAMENTOS.every(f => f.ref && f.no && f.r.length), "os 11 referenciais da seção 35, cada um com o uso no RadioLab e a referência");
+  tv(Pf.MOMENTOS.map(m => m.t).join("|") === "Diagnóstico inicial|Contextualização|Levantamento de hipóteses|Exploração conceitual|Aplicação do jogo|Investigação|Avaliação|Reflexão", "os 8 momentos do caderno, na ordem do prompt");
+  tv(Pf.MOMENTOS.every(m => m.obj && m.prof && m.est && m.ev && m.dua && m.r.length), "cada momento tem objetivo, papel do professor e do estudante, evidência e cuidado de inclusão");
+  tv(Pf.AULAS.length >= 3 && Pf.AULAS.every(a => a.passos.reduce((s, p) => s + p[0], 0) === 50), "as aulas somam 50 minutos cada");
+  tv(Pf.SEQUENCIA.length === 6 && [1, 2, 3, 4, 5, 6, 7, 8].every(n => Pf.SEQUENCIA.some(s => s[2].includes(n))), "a sequência de 6 aulas passa pelos 8 momentos");
+  const COMP = ["Química", "Física", "Matemática", "Biologia", "História", "Geografia", "Educação ambiental", "Tecnologia", "Saúde", "Ética e sociedade"];
+  tv(COMP.every(c => Pf.COMPONENTES.some(x => x[0] === c)) && Pf.PROJETOS.every(p => p.areas.every(a => COMP.includes(a)) && p.areas.length >= 3), "componentes da seção 36 e projetos com pelo menos três áreas");
+  const OBR = ["EM13CNT103", "EM13CNT104", "EM13CNT205", "EM13CNT301", "EM13CNT302", "EM13CNT303"];
+  tv(OBR.every(c => Pf.BNCC.some(h => h.cod === c && !h.extra)), "as seis habilidades pedidas estão mapeadas");
+  tv(Pf.BNCC.every(h => /^EM13CNT\d{3}$/.test(h.cod) && h.texto.length > 150 && h.pag >= 550 && h.pag <= 565 && h.r.length >= 3), "cada habilidade tem o texto oficial, a página do PDF e as atividades");
+  tv(Pf.BNCC[0].texto.startsWith("Utilizar o conhecimento sobre as radiações e suas origens") && Pf.BNCC.find(h => h.cod === "EM13CNT205").texto.endsWith("reconhecendo os limites explicativos das ciências."), "texto de habilidades conferido com o PDF do MEC");
+  const todas = Pf.BNCC.map(h => h.cod), cont = c => Pf.MATRIZ.filter(m => m[2].includes(c)).length;
+  tv(Pf.MATRIZ.every(m => ids.unidade.includes(m[0]) && m[2].every(c => todas.includes(c)) && m[3]) && todas.every(c => cont(c) < Pf.MATRIZ.length) && Pf.MATRIZ.every(m => m[2].length <= 2), "matriz: unidades reais, no máximo duas habilidades por linha e nenhuma habilidade em todas");
+  tv(OBR.every(c => cont(c) > 0), "toda habilidade pedida aparece na matriz");
+  tv(app.includes('professor: "professor"') && app.includes('r: "professor"') && !app.includes('v: "V10.0"') && ["professor", "professor-dados"].every(m => ler("sw.js").includes(`"${m}"`)), "rota #/professor no menu e sem internet");
 }
 
 console.log(`${ok} testes passaram, ${falhas} falharam.`);
