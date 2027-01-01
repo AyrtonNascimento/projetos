@@ -37,7 +37,8 @@ export function montar(el, ctx){
     <h2>Linhas de Pesquisa do GEPTEC</h2>
     <ul><li>Linha 1: Tecnologias Educacionais e Jogos.</li><li>Linha 3: Experimentação Científica e Tecnológica.</li><li>Linha 4: Recursos Didáticos e Inovação Pedagógica.</li></ul>
     <h2>Privacidade</h2>
-    <p>O RadioLab usa o login do portal GEPTEC. Nesta versão, ele guarda na sua conta só a lista dos nuclídeos que você já abriu. Nenhum dado é enviado a outros serviços. Quando as turmas chegarem (V9.0), esta seção vai dizer o que o professor vê.</p>
+    <p>O RadioLab usa o login do portal GEPTEC. Ele guarda na sua conta o seu progresso: os nuclídeos que você abriu, as unidades, as partidas, as conquistas, os resultados das avaliações, os minutos de uso e quantas vezes você abriu o 3D, a RA e a RV. Nenhum dado é enviado a outros serviços.</p>
+    <p><b>Turmas (V9.0).</b> Se você entrar numa turma, quem a conduz passa a ver o seu nome e esse resumo do progresso, além dos ajustes do ♿ que você liga. Não vê o texto das suas hipóteses e reflexões nem o tipo de deficiência. Na aula ao vivo, os colegas só veem o seu nome se você escolher; quem conduz sempre vê. Você pode sair da turma e da aula quando quiser. O perfil de professor depende de aprovação do administrador, e cada permissão é conferida no servidor.</p>
     <h2>Versões</h2>
     <ul>${VERSOES.map(([v, t, d, f]) => `<li><b>${v}</b> · ${esc(t)}: ${esc(d)}${f ? " <b>(no ar)</b>" : ""}</li>`).join("")}</ul>
     <p class="dica">GEPTEC – IFAL Campus Batalha. Versão 1.0, de 31/12/2026.</p>

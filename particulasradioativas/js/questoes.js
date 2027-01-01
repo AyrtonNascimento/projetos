@@ -28,7 +28,7 @@ const pct = (a, b) => b ? Math.round(100 * a / b) : 0;
 export function montar(el, ctx, [aba]){
   const D = ctx.D, Q = B.banco(D), C = { D };
   if (!ABAS.some(a => a[0] === aba)) aba = "praticar";
-  const ganhar = (q, r) => { if (r && r.certo) ctx.progresso.conquistar("bq", q.id); };
+  const ganhar = (q, r) => { if (r && r.certo) ctx.progresso.conquistar("bq", q.id); else if (r && r.certo === false) ctx.progresso.errou(q.id); };
   const contar = f => Q.filter(q => f(q)).length;
   el.innerHTML = `<div class="cab nao-imprimir"><h1>Exercícios e avaliação</h1>
     <p>${Q.length} questões em ${TEMAS.length} temas e ${Object.keys(FORMATOS).length} formatos: ${contar(q => q.origem === "autoral")} autorais, ${contar(q => q.origem === "base")} calculadas com os dados da base do IAEA e ${contar(q => q.origem === "experimento" || q.origem === "mundo")} do Laboratório e do Mundo Real. Cada questão certa vale XP uma vez; errar não tira nada.</p>
@@ -111,6 +111,9 @@ export function montar(el, ctx, [aba]){
   function relatorio(box, itens, resp, { diag, seg, cronometro }){
     const objetivas = itens.map((q, k) => ({ q, r: resp[k] ? resp[k].res : { certo: false, cat: null } })).filter(x => x.q.formato !== "discursiva");
     const R = B.relatorio(objetivas), cats = Object.entries(R.porCat).sort((a, b) => b[1] - a[1]);
+    /* V9.0: o resultado entra no progresso, para o painel comparar a diagnóstica com os simulados */
+    ctx.progresso.avaliacao(diag ? "diag" : "sim", pct(R.certas, R.total), Object.fromEntries(Object.entries(R.porTema).map(([k, v]) => [k, pct(v.certas, v.total)])));
+    objetivas.forEach(({ q, r }) => { if (r && r.certo === false) ctx.progresso.errou(q.id); });
     const linhaTema = ([id, v]) => { const p = pct(v.certas, v.total), t = tema(id), m = MUNDOS.find(x => x.n === t.mundo);
       return `<li><span>${esc(t.t)}</span><span class="bq-barra" role="img" aria-label="${p} por cento"><i style="width:${p}%"></i></span><b>${v.certas}/${v.total}</b>${diag && p < 60 && m ? ` <a href="#/jornada/${m.n}">revisar no Mundo ${m.n}</a>` : ""}</li>`; };
     box.innerHTML = `<div class="painel bq-rel"><h2>${diag ? "Resultado da avaliação diagnóstica" : "Relatório do simulado"}</h2>

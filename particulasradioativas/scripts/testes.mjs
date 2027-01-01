@@ -494,5 +494,31 @@ D.porId = por;
   tv(qs.includes("pvSair") && qs.includes("Sair sem terminar"), "o simulado tem botão de sair");
 }
 
+/* ---------- V9.0: turmas, aula ao vivo e painel pedagógico ---------- */
+{
+  const tv = (c, n, x = "") => t(`V9.0 · ${n}`, c, x), ler = f => fs.readFileSync(path.join(RAIZ, f), "utf8");
+  globalThis.location ??= { href: "http://localhost/particulasradioativas/" }; globalThis.window ??= globalThis; globalThis.document ??= {};
+  const S = await import("../js/sala-pecas.js"), Pn = await import("../js/painel.js");
+  const php = fs.readFileSync(path.join(RAIZ, "../api/radiolab-sala.php"), "utf8");
+  const od = {}; for (const m of php.matchAll(/'([a-z0-9-]+)' => \['([a-z0-9-]+)', (\d+), (\d+), '([a-z0-9-]+)', (\d+), (\d+)\]/g)) od[m[1]] = [m[2], +m[3], +m[4], m[5], +m[6], +m[7]];
+  tv(S.DESAFIOS.length === Object.keys(od).length && S.DESAFIOS.every(d => JSON.stringify(od[d.id]) === JSON.stringify([...d.pai, ...d.fim])), "os desafios de série da sala são os mesmos no navegador e no servidor");
+  const oe = {}; for (const m of php.matchAll(/'(alfa|betaMenos|betaMais|captura|gama)' => \[(-?\d+), (-?\d+)\]/g)) oe[m[1]] = [+m[2], +m[3]];
+  tv(Object.keys(S.EMISSAO).every(k => oe[k] && oe[k][0] === S.EMISSAO[k][0] && oe[k][1] === S.EMISSAO[k][1]) && Object.keys(oe).length === 5, "as emissões mudam Z e A do mesmo jeito no navegador e no servidor");
+  tv(S.DESAFIOS.every(d => por.has(d.pai[0]) && por.has(d.fim[0]) && N(d.pai[0]).Z === d.pai[1] && N(d.pai[0]).A === d.pai[2] && N(d.fim[0]).Z === d.fim[1] && N(d.fim[0]).A === d.fim[2]), "cada desafio usa nuclídeos da base, com Z e A certos");
+  /* cada desafio tem solução: nα e nβ⁻ pelo balanço */
+  tv(S.DESAFIOS.every(d => { const dA = d.pai[2] - d.fim[2]; if (dA % 4) return false; const na = dA / 4, nb = d.fim[1] - (d.pai[1] - 2 * na); if (nb < 0) return false; return S.chegou(d, [...Array(na).fill("alfa"), ...Array(nb).fill("betaMenos")]); }), "todo desafio da sala tem solução com α e β⁻");
+  const u = S.DESAFIOS[0]; tv(S.chegou(u, [...Array(8).fill("alfa"), ...Array(6).fill("betaMenos")]) && !S.chegou(u, Array(8).fill("alfa")) && !S.chegou(u, []), "a série do U-238 fecha com 8α e 6β⁻; incompleta ou vazia não fecha");
+  tv(Object.keys(S.TIPOS).join() === "modelo,conteudo,perg,enq,serie,cartas,quadro", "a aula ao vivo tem os sete tipos de atividade");
+  const dm = Pn.demo(); const ind = dm.alunos.map(a => Pn.indicadores(Pn.deResumo(a.prog)));
+  tv(Pn.DEF.length === 12 && ind.every(i => i.unidades >= 0 && i.porMundo.length === 10 && i.acertos >= 0 && i.acertos <= 100 && Number.isFinite(i.xp)), "painel: 12 indicadores, com números válidos para cada estudante");
+  tv(Pn.indicadores(Pn.deResumo({})).unidades === 0 && Pn.indicadores(Pn.deResumo({})).xp === 0, "painel: estudante sem progresso não quebra os indicadores");
+  const app = ler("js/app.js"), pn = ler("js/painel.js");
+  tv(["turmas: \"turmas\"", "aovivo: \"aovivo\"", "painel: \"painel\""].every(s => app.includes(s)) && app.includes('v: "V10.0"') && !app.includes('v: "V9.0"'), "rotas de Turmas, Aula ao Vivo e Painel; só o Professor fica para a V10.0");
+  tv(pn.includes("DEMONSTRAÇÃO") && pn.includes("DADOS REAIS") && pn.includes("Ver em tabela"), "o painel separa dados reais da demonstração e tem a tabela de cada gráfico");
+  tv(["turmas", "aovivo", "sala-host", "sala-pecas", "painel"].every(m => ler("sw.js").includes(`"${m}"`)), "turmas, aula e painel abrem sem internet (o que não depende do servidor)");
+  const av = ler("js/aovivo.js"); tv(av.includes("Sair") && !/acertos\s*:/.test(av.match(/revelar[\s\S]{0,200}/)?.[0] || ""), "a aula tem botão de sair; a correção dos grupos fica no servidor");
+  tv(!/ranking público|vidas|perde(r)? XP/i.test(ler("js/turmas.js") + pn), "sem ranking público, sem vidas e sem perder XP");
+}
+
 console.log(`${ok} testes passaram, ${falhas} falharam.`);
 process.exit(falhas ? 1 : 0);

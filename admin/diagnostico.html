@@ -386,11 +386,31 @@ const PROJ = [
     await P("Textos do projeto (leitura)", () => chamar("projeto-conteudo", "", null, "p=ludo_ligacoes"));
     await P("Validação: ficha pública no GEPTEC Valida", () => chamar("valida", "produto", null, "p=ludo_ligacoes", "a"), "ok", (j) => j.produto ? (j.produto.publico ? "resultados publicados" : "sem resultados publicados (normal antes da coleta)") : false);
   } },
-  { id: "radiolab", nome: "RadioLab 3D", sub: "progresso salvo e textos do projeto", fn: async (P) => {
+  { id: "radiolab", nome: "RadioLab 3D", sub: "progresso, textos, revisão, turmas, tarefas e aula ao vivo", fn: async (P, ctx) => {
     await P(`Progresso de "radiolab" (leitura)`, () => chamar("progresso", "", null, "jogo=radiolab"), "ok", (r) => r.dados ? "tem progresso salvo" : "sem progresso (normal)");
     await P("Textos do projeto (leitura)", () => chamar("projeto-conteudo", "", null, "p=radiolab"));
     await P("Revisão científica (leitura pública)", () => chamar("radiolab", "revisoes"), "ok", (j) => Array.isArray(j.revisoes) ? `${j.revisoes.length} pareceres` : false);
     await P("Validação: ficha pública no GEPTEC Valida", () => chamar("valida", "produto", null, "p=radiolab", "a"), "ok", (j) => j.produto ? (j.produto.publico ? "resultados publicados" : "sem resultados publicados (normal antes da coleta)") : false);
+    const rl = cham("radiolab-turmas"), rs = cham("radiolab-sala");
+    await P("Turmas: quem sou eu", () => rl("eu"));
+    const t = await P("Criar turma de teste", () => rl("turma_criar", { nome: nomeT(), trilha: "medio" }), "ok", (j) => j.id ? `código ${j.codigo}` : false);
+    if (!t) return;
+    ctx.limpar("Limpeza: a turma sumiu", () => rl("turma", null, "id=" + t.id), "recusa");
+    ctx.limpar("Limpeza: apagar a turma de teste", () => rl("turma_excluir", { id: t.id }));
+    await P("Editar a turma (trilha ENEM)", () => rl("turma_editar", { id: t.id, nome: nomeT("(editada)"), trilha: "enem" }));
+    await P("Tarefa: experimento das radiações", () => rl("tarefa_criar", { id: t.id, tipo: "experimento", ref: "radiacoes", titulo: "Teste do diagnóstico" }));
+    await P("Tarefa: tipo desconhecido é recusado", () => rl("tarefa_criar", { id: t.id, tipo: "estrutura", ref: "x", titulo: "Teste" }), 422);
+    await P("Abrir a turma", () => rl("turma", null, "id=" + t.id), "ok", (j) => j.turma && j.turma.trilha === "enem" ? `trilha ENEM, ${j.tarefas.length} tarefa(s), ${j.alunos.length} estudante(s)` : false);
+    const s = await P("Aula ao vivo: criar (ligada à turma)", () => rs("criar", { nome: nomeT("aula"), turma_id: t.id }), "ok", (j) => j.codigo ? `código ${j.codigo}` : false);
+    if (!s) return;
+    ctx.limpar("Limpeza: a aula sumiu", () => rs("estado", null, "codigo=" + s.codigo), "recusa");
+    ctx.limpar("Limpeza: apagar a aula de teste", () => rs("excluir", { codigo: s.codigo }));
+    await P("Aula: série do urânio-238", () => rs("lancar", { codigo: s.codigo, tipo: "serie", modo: "cada", dados: { d: "u238-pb206" } }));
+    await P("Aula: quem conduz não responde como estudante", () => rs("responder", { codigo: s.codigo, n: 1, tipo: "serie", resposta: { passos: ["omega"] } }), "recusa");
+    await P("Aula: núcleo em 3D", () => rs("lancar", { codigo: s.codigo, tipo: "modelo", dados: { id: "u-238", f: "alfa" } }));
+    await P("Aula: estado", () => rs("estado", null, "codigo=" + s.codigo), "ok", (j) => Array.isArray(j.papeis) ? `${j.papeis.length} papéis de grupo` : "ok");
+    await P("Aula: relatório", () => rs("relatorio", null, "codigo=" + s.codigo));
+    await P("Aula: encerrar", () => rs("encerrar", { codigo: s.codigo }));
   } },
   { id: "hidrocarbonetos", nome: "Roletas dos Hidrocarbonetos", sub: "progresso salvo e textos do projeto", fn: async (P) => {
     await P(`Progresso de "hidrocarbonetos" (leitura)`, () => chamar("progresso", "", null, "jogo=hidrocarbonetos"), "ok", (r) => r.dados ? "tem progresso salvo" : "sem progresso (normal)");

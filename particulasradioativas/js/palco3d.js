@@ -154,7 +154,7 @@ export function montarCena(raiz, spec){
   const ligarLaco = () => { if (!ren) return; ren.setAnimationLoop(visivel || im || xrS ? quadro : null); };
   function iniciar(){
     try {
-      ren = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+      ren = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }); document.dispatchEvent(new CustomEvent("radiolab:uso", { detail: "d3" }));
       ren.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); ren.outputColorSpace = THREE.SRGBColorSpace; ren.xr.enabled = true;
     } catch (e) { ok = false; tela.innerHTML = `<p class="c3d-msg">Este aparelho não mostra 3D. Veja o desenho 2D abaixo.</p>`; ["ra", "rv"].forEach(k => $(`[data-c=${k}]`).hidden = true); escolher(idx); return; }
     ren.domElement.className = "c3d-cv"; ren.domElement.tabIndex = 0; ren.domElement.setAttribute("role", "img"); ren.domElement.setAttribute("aria-label", spec.titulo + ". Arraste para girar; use dois dedos ou a roda do mouse para aproximar; arraste com o botão direito (ou dois dedos) para mover; setas do teclado também giram.");
@@ -193,6 +193,7 @@ export function montarCena(raiz, spec){
       <div class="c3d-im-barra"><b>${modo === "ra" ? "📷 Realidade Aumentada" : "🥽 Realidade Virtual"}</b><span class="c3d-im-opc"></span><button type="button" class="btn c3d-sair">✕ Sair</button></div>
       <div class="c3d-im-pe"><p class="c3d-im-aviso"></p><p class="c3d-im-leg" aria-live="polite"></p></div>`;
     document.body.appendChild(ov);
+    document.dispatchEvent(new CustomEvent("radiolab:uso", { detail: modo === "ra" ? "ra" : "rv" })); /* V9.0: o painel conta o uso de RA e RV */
     im = { ov, modo, palco: ov.querySelector(".c3d-im-palco"), leg: ov.querySelector(".c3d-im-leg"), aviso: ov.querySelector(".c3d-im-aviso"), opc: ov.querySelector(".c3d-im-opc"), stream: null };
     im.cap = barraCaptura(ov.querySelector(".c3d-im-barra"), fonteCap, nomeCap, { classe: "cap-c3d-im", marca: MARCA_CAP, legenda: legendaCap });
     im.leg.textContent = leg.textContent; im.palco.appendChild(ren.domElement); document.body.classList.add("c3d-aberto");

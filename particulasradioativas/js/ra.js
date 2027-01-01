@@ -29,7 +29,7 @@ export function montar(el, ctx, [id0]){
     <p class="ra-bts"><button type="button" class="btn sec" id="raQ" hidden>🍎 Ver na mesa (Quick Look)</button></p>
     <p class="dica" id="raQm"></p></section>`;
   let leitor = null, saiu = false, palco = null, C = null;
-  $("#raA", el).onclick = async () => {
+  $("#raA", el).onclick = async () => { document.dispatchEvent(new CustomEvent("radiolab:uso", { detail: "ra" })); /* V9.0: conta o uso da RA */
     const b = $("#raA", el), m = $("#raM", el); b.disabled = true; m.textContent = "Abrindo a câmera…";
     try { const { abrirLeitor } = await import("./leitorra.js"); leitor = await abrirLeitor({ D }); if (!saiu) m.textContent = ""; }
     catch (e) { if (!saiu) m.innerHTML = `Não foi possível abrir a câmera: ${esc(e.message)} Use a escolha manual abaixo.`; }
