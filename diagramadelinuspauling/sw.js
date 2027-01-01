@@ -13,7 +13,7 @@ const ARQUIVOS = [
   ...["geptec-circulo", "geptec-horizontal", "ifal-horizontal", "ifal-vertical", "seu-avatar"].map(f => `${f}.png`), "logoquimica.jpg",
   "icone-192.png?v=ic3", "icone-512.png?v=ic3",
   // do portal GEPTEC (login, acessibilidade, compartilhar, contador, botão das cenas 3D)
-  "../auth.js", "../acessibilidade.js", "../logo-jogo.js?v=1", "../compartilhar.js", "../contador.js", "../3d/botao.js"
+  "../auth.js", "../acessibilidade.js", "../logo-jogo.js?v=2", "../compartilhar.js", "../contador.js", "../3d/botao.js"
 ];
 
 self.addEventListener("install", e => {

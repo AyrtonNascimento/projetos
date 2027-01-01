@@ -8,6 +8,7 @@
 if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === '_oxicartas_motor.php') { http_response_code(404); exit; }
 // o baralho vem de quem inclui: o AzoCartas carrega o seu (_azocartas_cartas.php) antes; sem nenhum, vale o do OxiCartas
 if (!defined('OC_CARTAS')) require_once __DIR__ . '/_oxicartas_cartas.php';
+if (!defined('OC_ESTR')) define('OC_ESTR', 'CE');      // o tipo da carta de molécula: CE (estrutura) ou CN (nome, no OxiNomes)
 
 const OC_CORES = ['vm', 'vd', 'am', 'az'];
 
@@ -22,7 +23,7 @@ function ocNova(array $c): array {
     foreach (OC_CARTAS as $id => $x) if ($x[3] === null || in_array($x[3], $c['funcoes'], true)) $L[] = $id;
     $L = ocEmbaralhar($L); $maos = [];
     for ($i = 0; $i < $c['n']; $i++) $maos[] = array_splice($L, 0, $c['mao']);
-    foreach ($L as $i => $id) if (in_array(OC_CARTAS[$id][0], ['num', 'CF', 'CE'], true)) break;    // a mesa começa com número, função ou estrutura
+    foreach ($L as $i => $id) if (in_array(OC_CARTAS[$id][0], ['num', 'CF', OC_ESTR], true)) break;    // a mesa começa com número, função ou estrutura
     array_splice($L, $i, 1);
     $vez = (int)floor(ocSorte() * $c['n']);
     return ['c' => $c, 'maos' => $maos, 'monte' => ocEmbaralhar($L), 'descarte' => [$id], 'cor' => OC_CARTAS[$id][2], 'vez' => $vez, 'sentido' => 1, 'pend' => 0, 'pendTipo' => null,
@@ -32,7 +33,7 @@ function ocTopo(array $j): int { return $j['descarte'][count($j['descarte']) - 1
 function ocLigacao(array $j, int $id): array {
     [$ta, $va, $ca, $fa] = OC_CARTAS[$id]; [$tt, $vt, , $ft] = OC_CARTAS[ocTopo($j)];
     if ($j['pend']) return $j['c']['acumula'] && ($ta === 'mais4' || ($ta === 'mais2' && $j['pendTipo'] === 'mais2')) ? ['ok' => true, 'por' => 'acumulo'] : ['ok' => false, 'por' => 'pendente'];
-    if ($fa !== null && $fa === $ft) return ['ok' => true, 'por' => 'funcao', 'quim' => true, 'tipo' => $ta === $tt ? "$ta-$ta" : 'CF-CE'];
+    if ($fa !== null && $fa === $ft) return ['ok' => true, 'por' => 'funcao', 'quim' => true, 'tipo' => $ta === $tt ? "$ta-$ta" : 'CF-' . OC_ESTR];
     if ($ca === null) {
         if ($ta === 'mais4') foreach ($j['maos'][$j['vez']] as $x) if ($x !== $id && OC_CARTAS[$x][0] !== 'mais4' && ocLigacao($j, $x)['ok']) return ['ok' => false, 'por' => 'mais4'];
         return ['ok' => true, 'por' => 'livre'];
@@ -40,7 +41,7 @@ function ocLigacao(array $j, int $id): array {
     if ($fa !== null && $ft !== null && $j['c']['criterio'] === 'so-funcao') return ['ok' => false, 'por' => 'funcao-diferente'];
     if ($ca === $j['cor']) return ['ok' => true, 'por' => 'cor'];
     if ($ta === 'num' && $tt === 'num' && $va === $vt) return ['ok' => true, 'por' => 'numero'];
-    if ($ta === $tt && !in_array($ta, ['num', 'CF', 'CE'], true)) return ['ok' => true, 'por' => 'simbolo'];
+    if ($ta === $tt && !in_array($ta, ['num', 'CF', OC_ESTR], true)) return ['ok' => true, 'por' => 'simbolo'];
     return ['ok' => false, 'por' => $fa !== null && $ft !== null ? 'funcao-diferente' : 'nada'];
 }
 function ocPossiveis(array $j): array { return array_values(array_filter($j['maos'][$j['vez']], fn($id) => ocLigacao($j, $id)['ok'])); }

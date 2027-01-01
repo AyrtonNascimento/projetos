@@ -18,7 +18,7 @@ const ARQUIVOS = [
   ...["controls/OrbitControls", "exporters/GLTFExporter", "exporters/USDZExporter", "libs/fflate.module"].map(m => `vendor/three/addons/${m}.js`),
   "geptec-circulo.png", "geptec-horizontal.png", "ifal-horizontal.png", "ifal-vertical.png", "icone-192.png?v=ic2", "icone-512.png?v=ic2",
   // do portal GEPTEC (login, acessibilidade, compartilhar, contador, gráficos, conteúdo editável, foto e gravação, cenas 3D)
-  "../auth.js", "../acessibilidade.js", "../logo-jogo.js?v=1", "../compartilhar.js", "../contador.js", "../graficos.js", "../projeto-conteudo.js",
+  "../auth.js", "../acessibilidade.js", "../logo-jogo.js?v=2", "../compartilhar.js", "../contador.js", "../graficos.js", "../projeto-conteudo.js",
   "../captura.js", "../mp4inteiro.js", "../zip.js", "../3d/botao.js"
 ];
 

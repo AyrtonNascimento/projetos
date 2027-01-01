@@ -17,7 +17,7 @@ const ARQUIVOS = [
   "lib/3Dmol-2.5.5-min.js", "mol/indice.json", ...MOLECULAS.map(c => `mol/${c}.sdf`), ...IMAGENS,
   ...["geptec-circulo", "geptec-horizontal", "ifal-horizontal", "ifal-vertical"].map(f => `${f}.png`), "icone-192.png?v=ic2", "icone-512.png?v=ic2",
   // do portal GEPTEC (login, acessibilidade, compartilhar, contador, botão das cenas 3D, foto e gravação do 3D)
-  "../auth.js", "../acessibilidade.js", "../logo-jogo.js?v=1", "../compartilhar.js", "../contador.js", "../3d/botao.js",
+  "../auth.js", "../acessibilidade.js", "../logo-jogo.js?v=2", "../compartilhar.js", "../contador.js", "../3d/botao.js",
   "../captura.js", "../mp4inteiro.js"
 ];
 

@@ -4,7 +4,7 @@
       e o cabeçalho fica preso no alto (sticky) quando é uma barra baixa, para a logo seguir visível na partida.
    2. Mesa: um selo pequeno com a logo no canto da mesa da partida (cartas, tabuleiro ou roletas).
    3. Foto e vídeo: captura.js desenha o mesmo ícone ao lado do nome (ver carimbar e faixa).
-   Uso: <script src="../logo-jogo.js?v=1" defer></script>. Atributos opcionais no script:
+   Uso: <script src="../logo-jogo.js?v=2" defer></script>. Atributos opcionais no script:
    data-marca="seletor" (onde fica o desenho da marca) e data-mesa="seletor" (as mesas de jogo).
    Sem dependências; não muda nada se a página não tiver o ícone.
    ========================================================= */
@@ -24,6 +24,7 @@
 .gk-logo-cx{display:inline-flex;flex:none;width:40px;height:40px;align-items:center;justify-content:center}
 h1 > .gk-logo-cx{width:1.15em;height:1.15em;vertical-align:-.15em;margin-right:.35em;display:inline-flex}
 .gk-logo-mesa{position:absolute;top:6px;right:6px;width:30px;height:30px;border-radius:22%;opacity:.9;pointer-events:none;z-index:2;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.mesa:has(> .gk-logo-mesa) > .mesa-h{padding-right:40px}
 .gk-preso{position:sticky!important;top:0;z-index:40}
 @media print{.gk-logo-mesa{display:none}}`;
   document.head.appendChild(css);

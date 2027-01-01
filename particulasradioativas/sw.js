@@ -16,7 +16,7 @@ const ARQUIVOS = [
   // RA dos cartões (V6.0): leitor ArUco, QR Code e o modelo para o Quick Look
   "../geometriamolecular/vendor/aruco/aruco.js?v=1", "../geometriamolecular/vendor/qrcode/qrcode.js", "../geometriamolecular/vendor/three/addons/exporters/USDZExporter.js", "../geometriamolecular/vendor/three/addons/libs/fflate.module.js",
   // 3D: Three.js do GeoMol e a foto/gravação comum do portal
-  "../geometriamolecular/vendor/three/three.module.min.js", "../geometriamolecular/vendor/three/addons/controls/OrbitControls.js", "../captura.js?v=7", "../logo-jogo.js?v=1", "../capdom.js?v=2", "../mp4inteiro.js?v=1", "../zip.js?v=1", "../3d/botao.js?v=1",
+  "../geometriamolecular/vendor/three/three.module.min.js", "../geometriamolecular/vendor/three/addons/controls/OrbitControls.js", "../captura.js?v=7", "../logo-jogo.js?v=2", "../capdom.js?v=2", "../mp4inteiro.js?v=1", "../zip.js?v=1", "../3d/botao.js?v=1",
   // do portal GEPTEC (login, acessibilidade, compartilhar, contador)
   "../auth.js?v=30", "../acessibilidade.js?v=2", "../compartilhar.js?v=1", "../contador.js?v=2"
 ];

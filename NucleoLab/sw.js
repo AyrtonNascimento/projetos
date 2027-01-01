@@ -15,7 +15,7 @@ const ARQUIVOS = [
   "lib/three/three.module.min.js", ...["controls/OrbitControls", "environments/RoomEnvironment", "exporters/USDZExporter", "libs/fflate.module"].map(m => `lib/three/addons/${m}.js`),
   ...["geptec-circulo", "geptec-horizontal", "ifal-horizontal", "ifal-vertical"].map(f => `img/${f}.png`), "icone-192.png?v=ic2", "icone-512.png?v=ic2",
   // do portal GEPTEC (login, acessibilidade, compartilhar, contador, foto e gravação, cenas 3D)
-  "../auth.js", "../acessibilidade.js", "../logo-jogo.js?v=1", "../compartilhar.js", "../contador.js", "../captura.js", "../mp4inteiro.js", "../zip.js", "../3d/botao.js"
+  "../auth.js", "../acessibilidade.js", "../logo-jogo.js?v=2", "../compartilhar.js", "../contador.js", "../captura.js", "../mp4inteiro.js", "../zip.js", "../3d/botao.js"
 ];
 
 self.addEventListener("install", e => {

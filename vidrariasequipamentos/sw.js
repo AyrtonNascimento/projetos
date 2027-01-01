@@ -22,7 +22,7 @@ const ARQUIVOS = [
   ...["agitador", "banho-maria", "barra-magnetica", "capela", "jaleco", "micropipeta", "microscopio", "phmetro", "termometro"].map(m => `modelos/${m}.png`),
   // do portal GEPTEC (login, acessibilidade, compartilhar, contador, conteúdo editável, foto e gravação, cenas 3D)
   "../auth.js?v=20", "../acessibilidade.js?v=2", "../compartilhar.js?v=1", "../contador.js?v=2", "../projeto-conteudo.js?v=2",
-  "../captura.js?v=7", "../logo-jogo.js?v=1", "../mp4inteiro.js?v=1", "../zip.js?v=1", "../3d/botao.js?v=1", "../3d/js/cena.js?v=20261231b", `../3d/js/palco.js?v=${M}`
+  "../captura.js?v=7", "../logo-jogo.js?v=2", "../mp4inteiro.js?v=1", "../zip.js?v=1", "../3d/botao.js?v=1", "../3d/js/cena.js?v=20261231b", `../3d/js/palco.js?v=${M}`
 ];
 
 self.addEventListener("install", e => {
