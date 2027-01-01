@@ -145,7 +145,7 @@ if ($acao === 'salvar') {
     $obj = $dados['objetos'] ?? null;
     if (!is_array($obj) || !$obj) erro(422, 'Coloque pelo menos um objeto na cena.');
     if (count($obj) > 80) erro(422, 'Use até 80 objetos por cena.');
-    foreach ($obj as $o) if (!is_array($o) || !in_array($o['t'] ?? '', ['peca', 'mol', 'subst', 'img', 'glb', 'forma', 'texto'], true)) erro(422, 'Há um objeto desconhecido na cena.');
+    foreach ($obj as $o) if (!is_array($o) || !in_array($o['t'] ?? '', ['peca', 'mol', 'subst', 'img', 'glb', 'forma', 'texto', 'nucleo'], true)) erro(422, 'Há um objeto desconhecido na cena.');
     $json = json_encode($dados, JSON_UNESCAPED_UNICODE | JSON_PRESERVE_ZERO_FRACTION);
     if ($json === false || strlen($json) > 900000) erro(422, 'Cena grande demais. Use menos moléculas grandes.');
     $capa = (string)($in['capa'] ?? ''); if (!preg_match(E3_FOTO, $capa)) $capa = '';

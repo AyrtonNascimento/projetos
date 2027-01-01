@@ -1,6 +1,6 @@
 /* RadioLab 3D · Nuclídeo, o mediador (seção 27; nome escolhido pela coordenação em 31/12/2026).
    Um núcleo de prótons (vermelho, com +) e nêutrons (ciano, sem sinal), de óculos de proteção e lupa, com um elétron em órbita.
-   Fala curta e direta, sem infantilizar. Versão 2D (a 3D entra na V5.0). As animações param com "menos movimento". */
+   Fala curta e direta, sem infantilizar. Versão 2D no alto das páginas; a versão 3D (V5.0) fica em Modelos 3D (cenas3d.js, cMascote). As animações param com "menos movimento". */
 import { $ } from "../../geometriamolecular/js/util.js";
 
 const P = (x, y) => `<circle cx="${x}" cy="${y}" r="11" fill="#EF4444" stroke="#10253B" stroke-width="1.6"/><path d="M${x - 4} ${y}h8M${x} ${y - 4}v8" stroke="#fff" stroke-width="2" stroke-linecap="round"/>`;
@@ -23,6 +23,8 @@ export const FALAS = {
   jornada: "Dez mundos, do átomo à sociedade. Escolha a sua trilha e comece pelo Mundo 1, ou vá direto ao que precisa.",
   biblioteca: "Escolha um núcleo e uma emissão: eu aplico a lei e confiro na base se esse decaimento acontece mesmo.",
   cientistas: "Cada descoberta veio de muita gente trabalhando junta. Leia as fichas e depois jogue: quem fez o quê?",
+  modelos: "Escolha um núcleo e um estilo. Toque num próton ou num nêutron, e compare dois núcleos lado a lado. Eu também estou aqui em 3D!",
+  divulgar: "Cada imagem sai com os créditos e a fonte dos dados. Confira o texto antes de publicar.",
   sobre: "Aqui está de onde vem cada informação, quem criou o jogo e o que foi corrigido nas cartas.",
   auditoria: "Só conta como pronto o que foi testado. O resto fica com o status certo, sem enfeitar."
 };

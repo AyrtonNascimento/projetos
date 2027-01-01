@@ -7,7 +7,7 @@ import { suporta3D, usdzDe } from "../../vidrariasequipamentos/js/visor3d.js?v=2
 import { suportaXR, iniciarWebXR, iniciarRV } from "../../vidrariasequipamentos/js/rarv.js?v=20261231a";
 import { qrSvg } from "../../vidrariasequipamentos/js/marcador.js?v=20261231a";
 import { barraCaptura } from "../../captura.js?v=7";
-import { buscarCena, montarCena } from "./cena.js?v=20261231a";
+import { buscarCena, montarCena } from "./cena.js?v=20261231b";
 import { Palco } from "./palco.js?v=20261231a";
 import { PROJETOS } from "./dados.js?v=6";
 

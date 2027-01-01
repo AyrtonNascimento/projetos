@@ -22,7 +22,7 @@ const ARQUIVOS = [
   // do portal GEPTEC (login, acessibilidade, compartilhar, contador, foto e gravação)
   "../auth.js?v=20", "../acessibilidade.js?v=2", "../compartilhar.js?v=1", "../contador.js?v=2", "../captura.js?v=7", "../logo-jogo.js?v=1", "../mp4inteiro.js?v=1",
   // o painel do professor importa o exportador do GEPTEC Valida; as cenas do Estúdio 3D (com volta para as peças prontas)
-  "../valida/exportar.js?v=1", "../3d/js/cena.js?v=20261231a", "../vidrariasequipamentos/lib/three/addons/geometries/RoundedBoxGeometry.js",
+  "../valida/exportar.js?v=1", "../3d/js/cena.js?v=20261231b", "../vidrariasequipamentos/lib/three/addons/geometries/RoundedBoxGeometry.js",
   // as vidrarias 3D do LABQUIM, usadas no Laboratório
   ...["modelos3d", "base3d", "epi3d", "equip3d", "utensilios3d"].map(m => `../vidrariasequipamentos/js/${m}.js?v=20261231a`)
 ];

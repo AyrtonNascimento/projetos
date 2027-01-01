@@ -7,7 +7,7 @@ import * as THREE from "three";
 import { TransformControls } from "../../vidrariasequipamentos/lib/three/addons/controls/TransformControls.js";
 import { paraExportar } from "../../vidrariasequipamentos/js/base3d.js?v=20261231a";
 import { qrSvg } from "../../vidrariasequipamentos/js/marcador.js?v=20261231a";
-import { criarObjeto, posicionar, lerMolecula, lerGlb, buscarCena, montarCena, molecula, substancia } from "./cena.js?v=20261231a";
+import { criarObjeto, posicionar, lerMolecula, lerGlb, buscarCena, montarCena, molecula, substancia } from "./cena.js?v=20261231b";
 import { Palco, AMBIENTE, PISOS, baixar, carimbo } from "./palco.js?v=20261231a";
 import { PROJETOS, SUBSTANCIAS, FORMAS, MATERIAIS, COM_LIQUIDO, SO_COR, COM_VISOR } from "./dados.js?v=6";
 
@@ -124,11 +124,12 @@ document.addEventListener("keydown", e => {
 });
 
 /* ---------- biblioteca ---------- */
-const TIPOS = [["peca", "Laboratório"], ["mol", "Moléculas"], ["subst", "Substâncias"], ["img", "Imagens"], ["glb", "Modelos 3D"], ["forma", "Formas e texto"]];
+const TIPOS = [["peca", "Laboratório"], ["mol", "Moléculas"], ["subst", "Substâncias"], ["img", "Imagens"], ["glb", "Modelos 3D"], ["nucleo", "Núcleos"], ["forma", "Formas e texto"]];
 $("#tipos").innerHTML = TIPOS.map(([k, t]) => `<button type="button" role="tab" data-t="${k}">${t}</button>`).join("");
 $$("#tipos button").forEach(b => b.onclick = () => { tipo = b.dataset.t; $("#busca").value = ""; biblioteca(); $("#lista").scrollTop = 0; });
 $("#busca").oninput = () => biblioteca();
-let MOLS = null;
+let MOLS = null, NUCS = null;
+const ESTILOS_NUC = [["bolas", "Esferas"], ["blocos", "Esquemático (prótons e nêutrons separados)"]];
 const ESTILOS = [["bolas", "Bolas e varetas"], ["cheio", "Espaço cheio"], ["varetas", "Só varetas"]];
 /* miniaturas feitas na hora, uma de cada vez, só do que aparece na lista */
 const mini = { mapa: new Map(), fila: [], p: null, vez: null };
@@ -171,6 +172,17 @@ async function biblioteca(){
     $("#pcB").onclick = e => com(e.currentTarget, pubchem); $("#pcN").onkeydown = e => { if (e.key === "Enter") $("#pcB").click(); };
     $("#mlB").onclick = e => com(e.currentTarget, async () => adicionar({ t: "mol", estilo: "bolas", ...lerMolecula($("#mlT").value) }, $("#mlN").value.trim() || "Molécula"));
   }
+  if (tipo === "nucleo") {
+    /* a base do RadioLab 3D (IAEA LiveChart), agrupada por série */
+    if (!NUCS) NUCS = fetch(new URL("../../particulasradioativas/dados/nuclideos.json", import.meta.url)).then(r => r.json()).then(j => {
+      const por = new Map(j.nuclideos.map(n => [n.id, n])), usados = new Set(), it = n => ({ k: "n" + n.id, nome: n.nome, rot: `${n.nome} (Z ${n.Z}, N ${n.N})`, o: { t: "nucleo", A: n.A, Z: n.Z, simbolo: n.simbolo, estilo: "bolas", rotulo: true } });
+      const grupos = j.series.map(s => [s.nome, s.membros.map(id => por.get(id)).filter(n => n && !usados.has(n.id) && usados.add(n.id)).map(it)]);
+      grupos.push(["Outros exemplos do RadioLab", j.nuclideos.filter(n => !usados.has(n.id)).map(it)]); return grupos;
+    });
+    const gs = await NUCS; if (tipo !== "nucleo" || q !== sem($("#busca").value.trim())) return; L.innerHTML = "";
+    L.insertAdjacentHTML("beforeend", `<p class="nota">Modelo didático do RadioLab 3D: cada próton (vermelho) e nêutron (azul) é uma esfera de 1 cm, fora de escala. Dados do IAEA LiveChart of Nuclides.</p>`);
+    gs.forEach(([t, l]) => por(t, l.filter(i => bate(i.rot))));
+  }
   if (tipo === "forma") {
     titulo(L, "Texto"); L.insertAdjacentHTML("beforeend", `<label class="cp"><span>O que escrever</span><textarea id="txT" maxlength="300">H₂O</textarea></label><button type="button" class="bt cheio" id="txB">Adicionar texto</button>`);
     $("#txB").onclick = () => { const t = $("#txT").value.trim(); if (!t) return avisar("Escreva o texto primeiro.", true); adicionar({ t: "texto", txt: t, cor: "#14213d", fundo: "#ffffff" }, t.split("\n")[0].slice(0, 40)); };
@@ -178,7 +190,7 @@ async function biblioteca(){
   }
   if (tipo === "img") bibImagens(L);
   if (tipo === "glb") bibModelos(L, bate);
-  if (!achou && q && ["peca", "subst", "mol"].includes(tipo)) L.insertAdjacentHTML("beforeend", `<p class="nota">Nada encontrado com “${esc($("#busca").value)}”.${tipo === "mol" ? " Tente o PubChem, acima." : ""}</p>`);
+  if (!achou && q && ["peca", "subst", "mol", "nucleo"].includes(tipo)) L.insertAdjacentHTML("beforeend", `<p class="nota">Nada encontrado com “${esc($("#busca").value)}”.${tipo === "mol" ? " Tente o PubChem, acima." : ""}</p>`);
 }
 async function pubchem(){
   const n = $("#pcN").value.trim(); if (!n) throw new Error("Escreva o nome da molécula."); const base = "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/";
@@ -270,6 +282,7 @@ function pObjeto(P){
     if (COM_VISOR[o.id]) h += `<h3>Visor</h3>${campo("O que aparece no visor", `<input id="visT" maxlength="8" placeholder="${COM_VISOR[o.id]}" value="${esc(o.op?.leitura || "")}">`)}`;
   }
   if (o.t === "mol") h += campo("Representação", `<select id="molE">${opts(ESTILOS, o.estilo)}</select>`);
+  if (o.t === "nucleo") h += campo("Representação", `<select id="nucE">${opts(ESTILOS_NUC, o.estilo)}</select>`) + `<label class="cp"><span><input type="checkbox" id="nucR"${o.rotulo !== false ? " checked" : ""}> Mostrar a notação (ᴬ_Z X) em cima</span></label>`;
   if (o.t === "subst") h += campo("Cor", `<input type="color" data-cor="cor" value="${o.cor}">`);
   if (o.t === "img") h += campo("Como aparece", `<select id="imgM">${opts(MODOS_IMG, o.modo)}</select>`) + (["quadro", "caixa"].includes(o.modo) ? campo(o.modo === "caixa" ? "Cor da caixa" : "Cor da moldura", `<input type="color" data-cor="cor" value="${o.cor || (o.modo === "caixa" ? "#f2f2ee" : "#3b2a1c")}">`) : "");
   if (o.t === "forma") h += campo("Material", `<select id="forM">${opts(MATERIAIS, o.mat)}</select>`) + campo("Cor", `<input type="color" data-cor="cor" value="${o.cor}">`);
@@ -286,7 +299,7 @@ function pObjeto(P){
   [0, 1, 2].forEach(i => { em("#p" + i, "change", e => { o.p[i] = r3((+e.value || 0) / 100); mud(); }); em("#r" + i, "change", e => { o.r[i] = +e.value || 0; mud(); medidas(); }); });
   const op = (k, v) => { o.op = { ...o.op, [k]: v }; if (v === "" || v === undefined) delete o.op[k]; };
   em("#liqS", "change", e => { if (!e.value) return; op("cor", e.value); if (o.op.nivel === undefined && COM_LIQUIDO.includes(o.id)) op("nivel", 0.5); mudou(); }); em("#liqC", "input", e => { op("cor", e.value); sincronizar(); }); em("#liqC", "change", () => mudou()); em("#liqN", "input", e => { op("nivel", +e.value / 100); sincronizar(); }); em("#liqN", "change", () => mud()); em("#visT", "change", e => { op("leitura", e.value.trim()); mud(); });
-  em("#molE", "change", e => { o.estilo = e.value; mud(); medidas(); }); em("#imgM", "change", e => { o.modo = e.value; delete o.cor; mudou(); }); em("#forM", "change", e => { o.mat = e.value; mud(); }); em("#texT", "change", e => { if (e.value.trim()) { o.txt = e.value; mud(); } }); em("#texF", "change", e => { o.fundo = e.checked ? "#ffffff" : ""; mudou(); });
+  em("#molE", "change", e => { o.estilo = e.value; mud(); medidas(); }); em("#nucE", "change", e => { o.estilo = e.value; mud(); medidas(); }); em("#nucR", "change", e => { o.rotulo = e.checked; mud(); medidas(); }); em("#imgM", "change", e => { o.modo = e.value; delete o.cor; mudou(); }); em("#forM", "change", e => { o.mat = e.value; mud(); }); em("#texT", "change", e => { if (e.value.trim()) { o.txt = e.value; mud(); } }); em("#texF", "change", e => { o.fundo = e.checked ? "#ffffff" : ""; mudou(); });
   $$("[data-cor]", P).forEach(e => { e.oninput = () => { o[e.dataset.cor] = e.value; sincronizar(); }; e.onchange = () => mudou(); });
 }
 function ligarLista(P){ $$("[data-k]", P).forEach(b => b.onclick = () => { selecionar(b.dataset.k, false); desenharPainel(); }); $$("[data-olho]", P).forEach(b => b.onclick = () => { const o = obj(b.dataset.olho); o.oculto ? delete o.oculto : o.oculto = true; mudou(); }); }

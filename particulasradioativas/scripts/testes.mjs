@@ -235,5 +235,49 @@ D.porId = por;
   tj(["blocos", "unidade", "jornada", "biblioteca", "cientistas", "jornada/indice", ...J.MUNDOS.map(m => `jornada/m${m.n}`)].every(m => sw.includes(`"${m}"`)), "módulos da V4.0 guardados para usar sem internet");
 }
 
+/* 7. V5.0: modelos 3D, Estúdio 3D e divulgação */
+{
+  globalThis.location ??= { href: "http://localhost/", search: "", hash: "", pathname: "/" };
+  const tv = (c, n, x = "") => t(`V5.0 · ${n}`, c, x), ler = f => fs.readFileSync(path.join(RAIZ, f), "utf8");
+  const Dv = await import("../js/divulgar.js"), Mo = await import("../js/modelos.js");
+  const appTxt = ler("js/app.js"), sw = ler("sw.js");
+  tv(appTxt.includes('modelos: "modelos"') && appTxt.includes('divulgar: "divulgar"'), "rotas Modelos 3D e Divulgação no app");
+  tv(appTxt.includes('{ t: "Divulgação", r: "divulgar", admin: true }'), "Divulgação só aparece no menu para o administrador");
+  tv(appTxt.includes('r: "modelos/comparar"') && !appTxt.includes('v: "V5.0"'), "Comparar tem página e nenhum item do menu espera a V5.0");
+  tv(["modelos", "divulgar"].every(m => sw.includes(`"${m}"`)) && sw.includes('"../zip.js?v=1"') && sw.includes('"../3d/botao.js?v=1"'), "módulos da V5.0 guardados para usar sem internet");
+  tv(Mo.ESTILOS.map(e => e[0]).join() === "esferas,esquema,transf,antesdepois", "os quatro estilos da seção 18");
+  const opc = Mo.opcoesNuclideos({ ...D, porId: por }, "u-238"), vistos = opc.match(/value="[^"]+"/g) || [];
+  tv(vistos.length === B.length && new Set(vistos).size === B.length, "o seletor de núcleos traz os 76, sem repetir", String(vistos.length));
+  const cenas = ler("js/cenas3d.js");
+  for (const f of ["nucleoGrupo", "cTransformacao", "cComparar", "cMascote"]) tv(cenas.includes(`export function ${f}(`), `cena ${f} existe`);
+  tv(cenas.includes("O elétron não estava guardado no núcleo") && cenas.includes("elétron criado agora"), "β⁻ não mostra o elétron guardado no núcleo (seção 18)");
+  tv(cenas.includes("A e Z não mudam"), "γ mostrada sem mudar A e Z");
+  tv(/Modelo didático/.test(cenas) && ler("js/modelos.js").includes("representações didáticas"), "aviso de modelo didático na cena e na página");
+  const palco = ler("js/palco3d.js");
+  tv(palco.includes("ctl.enablePan = true") && palco.includes('data-c="centro"'), "translação e botão Centralizar no palco");
+  for (const k of ["play", "ini", "quadro", "vel", "tela", "ra", "rv", "d2"]) tv(palco.includes(`data-c="${k}"`), `controle ${k} no palco`);
+  /* divulgação */
+  tv(JSON.stringify(Object.values(Dv.FORMATOS).map(f => [f[0], f[1]])) === "[[1920,1080],[1080,1920],[1080,1080]]", "formatos da seção 44");
+  tv(Dv.CREDITOS.includes("Ayrton Matheus da Silva Nascimento (2025)") && Dv.CREDITOS.includes("GEPTEC/IFAL") && Dv.FONTE.includes("IAEA"), "créditos, instituição e fonte dos dados nas imagens");
+  for (const s of D.series) {
+    const { ids } = Dv.passosDaSerie({ ...D, porId: por }, s.id);
+    tv(ids[0] === s.inicio && ids[ids.length - 1] === s.fim, `carrossel de ${s.id} vai do início ao fim`, ids.join(">"));
+    tv(ids.slice(0, -1).every((id, i) => (N(id).modos || []).some(m => m.produto === ids[i + 1])), `carrossel de ${s.id}: cada passo é transição da base`);
+  }
+  const dv = ler("js/divulgar.js");
+  tv(dv.includes("Esta página é só para o administrador"), "Divulgação recusa quem não é administrador");
+  /* Estúdio 3D */
+  const cena = fs.readFileSync(path.join(RAIZ, "../3d/js/cena.js"), "utf8"), est = fs.readFileSync(path.join(RAIZ, "../3d/js/estudio.js"), "utf8"), php = fs.readFileSync(path.join(RAIZ, "../api/estudio3d.php"), "utf8");
+  tv(/texto: letreiro, nucleo \}/.test(cena) && cena.includes("export function nucleo("), "o Estúdio 3D monta o tipo núcleo");
+  tv(est.includes('["nucleo", "Núcleos"]') && est.includes("particulasradioativas/dados/nuclideos.json"), "aba Núcleos do Estúdio lê a base do RadioLab");
+  tv(php.includes("'texto', 'nucleo']"), "o servidor do Estúdio aceita o tipo núcleo");
+  const usos = [];
+  for (const f of ["3d/js/estudio.js", "3d/js/ver.js", "dominoinorganico/sw.js", "ludodasligacoesquimicas/sw.js", "vidrariasequipamentos/js/atualizar3d.js", "vidrariasequipamentos/js/modelos3d.js", "vidrariasequipamentos/sw.js"]) usos.push(...(fs.readFileSync(path.join(RAIZ, "..", f), "utf8").match(/cena\.js\?v=[^"'`]+/g) || []));
+  tv(usos.length === 7 && new Set(usos).size === 1, "a cena do Estúdio tem um carimbo só em todo o site", [...new Set(usos)].join(" "));
+  tv(ler("index.html").includes('3d/botao.js?v=1" data-p="radiolab"'), "faixa do Estúdio 3D no RadioLab");
+  const aud = new Map(REQUISITOS.map(r => [r.cod, r]));
+  tv(["R25", "R34", "R52"].every(id => aud.get(id) && aud.get(id).status === "Em testes"), "R25, R34 e R52 em testes na auditoria");
+}
+
 console.log(`${ok} testes passaram, ${falhas} falharam.`);
 process.exit(falhas ? 1 : 0);

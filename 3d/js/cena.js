@@ -8,6 +8,7 @@
          "subst" (substância: forma, cor, cor2)
          "img"   (imagem: foto, modo, alt)      "glb" (modelo enviado: arq, alt)
          "forma" (forma simples: forma, cor, mat)   "texto" (txt, cor, fundo)
+         "nucleo" (núcleo atômico do RadioLab 3D: A, Z, simbolo, estilo "bolas" | "blocos", rotulo)
    ========================================================= */
 import * as THREE from "three";
 import { M, fis, std, mesh, grupo, lathe, cil, caixa, esfera, tubo, curva, sorteio, texGranulado, textura, tela2d, vidroMat, FONTE3D } from "../../vidrariasequipamentos/js/base3d.js?v=20261231a";
@@ -177,8 +178,36 @@ function enviado(o){
   return g;
 }
 
+/* ---------- núcleo atômico (RadioLab 3D) · modelo didático: 1 núcleon = esfera de 1 cm, fora de escala ---------- */
+const SUP_N = { 0: "⁰", 1: "¹", 2: "²", 3: "³", 4: "⁴", 5: "⁵", 6: "⁶", 7: "⁷", 8: "⁸", 9: "⁹" }, SUB_N = { 0: "₀", 1: "₁", 2: "₂", 3: "₃", 4: "₄", 5: "₅", 6: "₆", 7: "₇", 8: "₈", 9: "₉" };
+export function nucleo(o){
+  const A = Math.round(limite(o.A, 1, 300, 4)), Z = Math.round(limite(o.Z, 0, A, Math.min(2, A))), N = A - Z, k = 0.02, g = new THREE.Group();
+  const mp = fis({ color: 0xef4444, roughness: 0.32, clearcoat: 0.6 }), mn = fis({ color: 0x00a9e0, roughness: 0.32, clearcoat: 0.6 }), geo = new THREE.SphereGeometry(0.5 * k, 28, 20);
+  let pos;
+  if (o.estilo === "blocos") {
+    const lado = (q, x0) => Array.from({ length: q }, (_, i) => new THREE.Vector3(x0 + (i % 10) * 0.62, (Math.floor(i / 10) % 10) * 0.62, -Math.floor(i / 100) * 0.7));
+    pos = [...lado(Z, -6.6), ...lado(N, 0.6)];
+  } else {
+    /* os mesmos pontos do RadioLab: sorteio com semente fixa e afastamento até quase não se sobreporem */
+    const R = 0.62 * Math.cbrt(A); let s = 2463534242 ^ A; const rnd = () => { s ^= s << 13; s ^= s >>> 17; s ^= s << 5; return (s >>> 0) / 4294967296; };
+    pos = []; for (let i = 0; i < A; i++) { let x, y, z; do { x = rnd() * 2 - 1; y = rnd() * 2 - 1; z = rnd() * 2 - 1; } while (x * x + y * y + z * z > 1); pos.push(new THREE.Vector3(x * R, y * R, z * R)); }
+    for (let it = 0; it < 40; it++) {
+      for (let a = 0; a < A; a++) for (let b = a + 1; b < A; b++) { const pa = pos[a], pb = pos[b], dx = pb.x - pa.x, dy = pb.y - pa.y, dz = pb.z - pa.z, d2 = dx * dx + dy * dy + dz * dz; if (d2 < 0.9216 && d2 > 1e-9) { const d = Math.sqrt(d2), f = (0.96 - d) / d * 0.5; pa.x -= dx * f; pa.y -= dy * f; pa.z -= dz * f; pb.x += dx * f; pb.y += dy * f; pb.z += dz * f; } }
+      for (const q of pos) { const L = q.length(); if (L > R) q.multiplyScalar(R / L); else q.multiplyScalar(0.995); }
+    }
+    /* prótons espalhados pelo núcleo (ordem sorteada com semente fixa) */
+    const ordem = pos.map((p, i) => [rnd(), p]).sort((a, b) => a[0] - b[0]).map(x => x[1]); pos = ordem;
+  }
+  pos.forEach((p, i) => { const m = mesh(geo, i < Z ? mp : mn); m.position.copy(p).multiplyScalar(k); g.add(m); });
+  if (o.rotulo !== false) {
+    const txt = `${String(A).replace(/\d/g, c => SUP_N[c])}${String(Z).replace(/\d/g, c => SUB_N[c])}${String(o.simbolo || "X").slice(0, 3)}`;
+    const b = new THREE.Box3().setFromObject(g), l = letreiro({ txt, cor: "#ffffff", fundo: "rgba(16,37,59,0.88)" }); l.position.set((b.min.x + b.max.x) / 2, b.max.y + 0.01, (b.min.z + b.max.z) / 2); g.add(l);
+  }
+  return g;
+}
+
 /* ---------- objeto e cena ---------- */
-const BRUTO = { peca: o => temModelo(o.id) ? peca(o.id, opcoes(o.op)) : grupo(caixa(0.05, 0.05, 0.05, M.plastico(0xcccccc))), mol: molecula, subst: substancia, img: imagem, glb: enviado, forma, texto: letreiro };
+const BRUTO = { peca: o => temModelo(o.id) ? peca(o.id, opcoes(o.op)) : grupo(caixa(0.05, 0.05, 0.05, M.plastico(0xcccccc))), mol: molecula, subst: substancia, img: imagem, glb: enviado, forma, texto: letreiro, nucleo };
 const opcoes = (op = {}) => ({ ...(op.cor ? { cor: num(op.cor) } : {}), ...(op.nivel === undefined ? {} : { nivel: +op.nivel }), ...(op.leitura ? { leitura: op.leitura } : {}) });
 /* objeto com a base em y = 0 e centrado; quando o conteúdo chega depois, userData.pronto avisa */
 export function criarObjeto(o){

@@ -166,7 +166,7 @@ const ESTUDIO = {
   lgpd: ["A página pública não pede cadastro; o editor exige conta de administrador, conferida no servidor.", "A imagem da câmera na RA não sai do aparelho.", "Fotos e vídeos são gravados no aparelho do administrador."],
   testes: ["Diagnóstico do servidor: o Estúdio 3D fez parte da rodada de 24/12/2026, com 67 de 67 passos certos (registro do GDD geral, versão 1.46).", "Não há registro, neste documento, de teste em óculos de RV."],
   riscos: [["Aparelho sem rastreamento", "A câmera sobreposta e a tela inteira funcionam na maioria dos celulares."], ["Direito autoral de modelos e imagens", "O administrador confere a autoria antes de publicar."], ["Modelo pesado", "Limite de 25 MB por arquivo."], ["Enjoo com óculos", "Uso curto e opção sem óculos."]],
-  historico: H("Primeira versão do GDD próprio do Estúdio 3D, separada do GDD geral e conferida no código."),
+  historico: [["1.1", "01/01/2027", "Tipo novo de objeto, Núcleo (RadioLab 3D): a aba Núcleos traz os 76 nuclídeos da base do RadioLab, em esferas ou esquemático (prótons e nêutrons separados), com a notação em cima; cada núcleon é uma esfera de 1 cm, fora de escala. O servidor aceita o tipo, e a cena ganhou o carimbo novo 20261231b em todos os arquivos que a carregam."], ...H("Primeira versão do GDD próprio do Estúdio 3D, separada do GDD geral e conferida no código.")],
   melhorias: ["Animações simples dos objetos.", "Descrição em áudio de cada cena.", "Coleções por conteúdo."],
   refs: ["W3C. <i>WebXR Device API</i>.", "KHRONOS GROUP. <i>glTF 2.0 Specification</i>."].concat(REF_COMUNS.slice(1, 4))
 };

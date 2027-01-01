@@ -8,7 +8,7 @@
 import * as THREE from "three";
 import { Visor } from "./visor3d.js?v=20261231a";
 import { assentar, modoModelo, temModelo } from "./modelos3d.js?v=20261231a";
-import { montarCena, lerGlb, esquecerCena } from "../../3d/js/cena.js?v=20261231a";
+import { montarCena, lerGlb, esquecerCena } from "../../3d/js/cena.js?v=20261231b";
 
 const API = new URL("../../api/estudio3d.php", import.meta.url).href, MARCA = " (modelo do LABQUIM)", MAX = 26214400;
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));

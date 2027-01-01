@@ -1,22 +1,22 @@
 /* RadioLab 3D · rotas, menu agrupado, base de nuclídeos e progresso. V1.0 (fundação): Início, Radionuclídeos, ficha de cada
-   nuclídeo, Mapa das séries, Sobre e Auditoria (só administrador). V2.0: Jogar, As cartas e Regras. V3.0: Construtor Nuclear e o modo Detetive nuclear. V4.0: Jornada Nuclear (10 mundos, 60 unidades), Biblioteca e Cientistas. O resto do menu aparece como "em desenvolvimento", sem link. */
+   nuclídeo, Mapa das séries, Sobre e Auditoria (só administrador). V2.0: Jogar, As cartas e Regras. V3.0: Construtor Nuclear e o modo Detetive nuclear. V4.0: Jornada Nuclear (10 mundos, 60 unidades), Biblioteca e Cientistas. V5.0: Modelos 3D (quatro estilos, comparação e o Nuclídeo em 3D) e Divulgação (só administrador). O resto do menu aparece como "em desenvolvimento", sem link. */
 import { $, $$, esc } from "../../geometriamolecular/js/util.js";
 import { vestir } from "./mascote.js";
 import * as OFF from "./offline.js";
 
 export const ID = "radiolab", NOME = "RadioLab 3D";
-const ROTAS = { inicio: "inicio", nuclideos: "nuclideos", nuclideo: "nuclideo", series: "series", universo: "universo", jogar: "jogar", cartas: "cartas", regras: "regras", construtor: "construtor", jornada: "jornada", unidade: "unidade", biblioteca: "biblioteca", cientistas: "cientistas", sobre: "sobre", auditoria: "auditoria" };
-const TITULOS = { inicio: "Início", nuclideos: "Radionuclídeos", nuclideo: "Nuclídeo", series: "Mapa das séries", universo: "Universo Nuclear", jogar: "Jogar", cartas: "As cartas", regras: "Regras do jogo", construtor: "Construtor Nuclear", jornada: "Jornada Nuclear", unidade: "Unidade", biblioteca: "Biblioteca", cientistas: "Cientistas", sobre: "Sobre", auditoria: "Auditoria do Produto Educacional" };
+const ROTAS = { inicio: "inicio", nuclideos: "nuclideos", nuclideo: "nuclideo", series: "series", universo: "universo", jogar: "jogar", cartas: "cartas", regras: "regras", construtor: "construtor", jornada: "jornada", unidade: "unidade", biblioteca: "biblioteca", cientistas: "cientistas", modelos: "modelos", divulgar: "divulgar", sobre: "sobre", auditoria: "auditoria" };
+const TITULOS = { inicio: "Início", nuclideos: "Radionuclídeos", nuclideo: "Nuclídeo", series: "Mapa das séries", universo: "Universo Nuclear", jogar: "Jogar", cartas: "As cartas", regras: "Regras do jogo", construtor: "Construtor Nuclear", jornada: "Jornada Nuclear", unidade: "Unidade", biblioteca: "Biblioteca", cientistas: "Cientistas", modelos: "Modelos 3D", divulgar: "Divulgação", sobre: "Sobre", auditoria: "Auditoria do Produto Educacional" };
 
 /* o menu da seção 5, em grupos. Item com "r" tem página; item com "v" mostra a versão em que entra. */
 export const MENU = [
   { t: "Início", r: "inicio" },
   { t: "Aprender", itens: [{ t: "Jornada Nuclear", r: "jornada", rs: "jornada unidade" }, { t: "Biblioteca", r: "biblioteca" }, { t: "Cientistas", r: "cientistas" }, { t: "Exercícios", v: "V8.0" }, { t: "ENEM e Vestibulares", v: "V8.0" }] },
   { t: "Jogar", itens: [{ t: "Séries Radioativas (jogo)", r: "jogar" }, { t: "As cartas", r: "cartas" }, { t: "Regras do jogo", r: "regras" }, { t: "Construtor Nuclear", r: "construtor" }] },
-  { t: "Explorar", itens: [{ t: "Radionuclídeos", r: "nuclideos", rs: "nuclideos nuclideo" }, { t: "Mapa das séries", r: "series" }, { t: "Comparar", v: "V5.0" }, { t: "Laboratório Virtual", v: "V7.0" }, { t: "Investigar", v: "V7.0" }, { t: "Mundo Real", v: "V7.0" }] },
-  { t: "RA e RV", itens: [{ t: "Universo Nuclear (3D, RA e RV)", r: "universo" }, { t: "Cartões com marcador", v: "V6.0" }] },
+  { t: "Explorar", itens: [{ t: "Radionuclídeos", r: "nuclideos", rs: "nuclideos nuclideo" }, { t: "Mapa das séries", r: "series" }, { t: "Comparar núcleos", r: "modelos/comparar", rs: "modelos" }, { t: "Laboratório Virtual", v: "V7.0" }, { t: "Investigar", v: "V7.0" }, { t: "Mundo Real", v: "V7.0" }] },
+  { t: "RA e RV", itens: [{ t: "Universo Nuclear (3D, RA e RV)", r: "universo" }, { t: "Modelos 3D", r: "modelos" }, { t: "Cartões com marcador", v: "V6.0" }] },
   { t: "Turmas", itens: [{ t: "Turmas", v: "V9.0" }, { t: "Aula ao Vivo", v: "V9.0" }, { t: "Professor", v: "V10.0" }] },
-  { t: "Sobre", itens: [{ t: "Sobre o RadioLab", r: "sobre" }, { t: "Validação", href: "validacao.html" }, { t: "Contato", href: "contato.html" }, { t: "Auditoria do Produto", r: "auditoria", admin: true }] }
+  { t: "Sobre", itens: [{ t: "Sobre o RadioLab", r: "sobre" }, { t: "Validação", href: "validacao.html" }, { t: "Contato", href: "contato.html" }, { t: "Divulgação", r: "divulgar", admin: true }, { t: "Auditoria do Produto", r: "auditoria", admin: true }] }
 ];
 
 let aqui = "", atual = null, despir = () => {}, pedido = 0, jaAbriu = false;
@@ -94,6 +94,6 @@ OFF.iniciar($("#offAviso"));
   } catch (e) { $("#conteudo").innerHTML = `<p class="vazio">${esc(e.message)} Recarregue a página.</p>`; return; }
   if (window.GEPTEC_AUTH) GEPTEC_AUTH.progresso(ID, { obter: () => P, aplicar: d => { P.vistas = lista(d && d.vistas); P.jogos = Array.isArray(d && d.jogos) ? d.jogos.filter(j => j && typeof j.m === "string" && Number.isFinite(j.a) && Number.isFinite(j.t)).slice(-50) : []; P.unidades = unidades(d && d.unidades); P.trilha = TRILHAS_OK.includes(d && d.trilha) ? d.trilha : "medio"; if (["inicio", "nuclideos", "jornada", "unidade"].includes(aqui)) rota(); } });
   /* o login chega depois da página: a aba da auditoria aparece e, se a pessoa já estava nela, a página se redesenha */
-  document.addEventListener("geptec:login", () => { marcarMenu(aqui); if (aqui === "auditoria" || aqui === "nuclideo") rota(); });
+  document.addEventListener("geptec:login", () => { marcarMenu(aqui); if (aqui === "auditoria" || aqui === "nuclideo" || aqui === "divulgar") rota(); });
   window.addEventListener("hashchange", rota); rota();
 })();

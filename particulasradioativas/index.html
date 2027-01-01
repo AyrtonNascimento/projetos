@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/radiolab.css?v=5">
+<link rel="stylesheet" href="css/radiolab.css?v=6">
 <script src="../logo-jogo.js?v=1" defer></script>
 </head>
 <body class="jogo">
@@ -41,6 +41,7 @@
 <script src="../contador.js?v=2" defer></script>
 <script src="../compartilhar.js?v=1" defer></script>
 <script src="../auth.js?v=30"></script>
+<script src="../3d/botao.js?v=1" data-p="radiolab" defer></script>
 <script src="geptec-kit.js?v=1"></script>
 <script>
 GEPTEC.init({
@@ -58,7 +59,7 @@ GEPTEC.init({
       { t: "Balanço nuclear", html: "<ul><li>Na ficha, escolha até qual nuclídeo ir: o motor faz a conta de α e β⁻ passo a passo.</li><li>A quantidade de γ não se determina só com A e Z.</li><li>Ao lado da conta, a ficha mostra se existe, de verdade, uma cadeia de decaimentos entre os dois.</li></ul>" },
       { t: "Mapa das séries", html: "<ul><li>Cada série no diagrama de nêutrons por prótons. α desce dois e vai dois para a esquerda; β⁻ sobe um e vai um para a esquerda.</li><li>Tudo também aparece em texto.</li></ul>" },
       { t: "O Nuclídeo", html: "<ul><li>É o mediador da plataforma: um núcleo de prótons e nêutrons, de óculos de proteção e lupa. Ele explica cada área.</li></ul>" },
-      { t: "O que ainda vem", html: "<ul><li>Os itens do menu com uma versão ao lado (V5.0, V6.0…) ainda estão em desenvolvimento.</li></ul>" },
+      { t: "O que ainda vem", html: "<ul><li>Os itens do menu com uma versão ao lado (V6.0, V7.0…) ainda estão em desenvolvimento.</li></ul>" },
       { t: "Acessibilidade", html: "<ul><li>Botão ♿: tamanho da letra, contraste, leitura em voz alta, Libras e menos movimento.</li><li>Cada emissão tem cor, símbolo e nome escrito. Todo diagrama tem a versão em texto.</li></ul>" }
     ],
     botao: "Começar"
@@ -74,6 +75,6 @@ GEPTEC.init({
   stats: () => window.RL_STATS ? window.RL_STATS() : []
 });
 </script>
-<script type="module" src="js/app.js?v=5"></script>
+<script type="module" src="js/app.js?v=6"></script>
 </body>
 </html>

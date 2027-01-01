@@ -54,11 +54,12 @@ export function produtoDe(D, n, m){
   return { id: m.produto || `${s.toLowerCase()}-${A}`, nome: `${nomeElemento(Z)}-${A}`, simbolo: s, A, Z, N: A - Z, estado: "fundamental", estavel: false, modos: [], foraDaBase: true };
 }
 const decaiveis = (D, n) => (n.modos || []).filter(m => m.tipo !== "gama" && produtoDe(D, n, m));
+export const decaiveisDe = decaiveis;
 
 /* ---------- 1. o núcleo e seus decaimentos ---------- */
-export function cNucleo(P, { D, id }){
+export function cNucleo(P, { D, id, estilo: e0 = "bolas" }){
   const inicio = D.porId.get(id), r = semente(A0(inicio));
-  let cur = inicio, nucleons = [], anim = null, estilo = "bolas", etiquetas = true, antes = null, seguir = false, pausaAte = 0;
+  let cur = inicio, nucleons = [], anim = null, estilo = e0, etiquetas = true, antes = null, seguir = false, pausaAte = 0;
   const raiz = new THREE.Group(), extras = new THREE.Group(); P.add(raiz); P.add(extras);
   const titulo = new THREE.Group(); P.add(titulo);
   function A0(n){ return n.A * 1000 + n.Z; }
@@ -92,6 +93,7 @@ export function cNucleo(P, { D, id }){
   const superficie = (tipo, dir, excluir = []) => nucleons.filter(m => m.userData.tipo === tipo && !excluir.includes(m)).sort((a, b) => b.position.dot(dir) - a.position.dot(dir))[0];
   function decair(m){
     if (anim || !m) return;
+    if (marcado) { marcado.material = marcado.userData.tipo === "p" ? M.p : M.n; marcado.scale.setScalar(1); marcado = null; }
     const prod = m.tipo === "gama" ? cur : produtoDe(D, cur, m); if (!prod) return;
     const dir = V(r() - 0.5, r() - 0.2, r() * 0.5 + 0.5).normalize(), R = bolaDe(cur.A).R, a = { m, prod, dir, t0: P.marca(), R, objs: [] };
     if (estilo !== "bolas") trocarEstilo("bolas");
@@ -177,7 +179,7 @@ export function cNucleo(P, { D, id }){
   }
   /* botões fixos da cena */
   bSeguir = P.botao("🔁 Seguir a série", b => { seguir = b.getAttribute("aria-pressed") === "true"; pausaAte = P.t; }, { alterna: true });
-  P.botao("🧱 Esquemático", b => { trocarEstilo(estilo === "bolas" ? "blocos" : "bolas"); b.textContent = estilo === "bolas" ? "🧱 Esquemático" : "⚛ Esferas"; P.legenda(estilo === "bolas" ? legendaBase() : `Esquemático: os ${cur.Z} prótons (vermelhos, à esquerda) e os ${cur.N} nêutrons (azuis, à direita) em fileiras de 10, para contar.`); });
+  P.botao(estilo === "bolas" ? "🧱 Esquemático" : "⚛ Esferas", b => { trocarEstilo(estilo === "bolas" ? "blocos" : "bolas"); b.textContent = estilo === "bolas" ? "🧱 Esquemático" : "⚛ Esferas"; P.legenda(estilo === "bolas" ? legendaBase() : `Esquemático: os ${cur.Z} prótons (vermelhos, à esquerda) e os ${cur.N} nêutrons (azuis, à direita) em fileiras de 10, para contar.`); });
   P.botao("🏷 Legendas", b => { etiquetas = !etiquetas; titulo.visible = etiquetas; b.setAttribute("aria-pressed", String(!etiquetas)); });
   P.botao("⚖ Antes e depois", () => comparar());
   function comparar(){
@@ -188,8 +190,12 @@ export function cNucleo(P, { D, id }){
     const s1 = rotulo(`antes: ${antes.nome}`, { h: 0.5 }); s1.position.set(-d, bolaDe(antes.A).R + 1, 0); extras.add(s1);
     P.legenda(`Antes: ${antes.nome}, ${antes.Z} prótons e ${antes.N} nêutrons. Depois: ${cur.nome}, ${cur.Z} prótons e ${cur.N} nêutrons. ΔA = ${cur.A - antes.A}, ΔZ = ${cur.Z - antes.Z}.`);
   }
+  let marcado = null;
   P.aoTocar(o => {
-    if (!o || !o.userData.tipo) return;
+    /* seleção: o núcleon tocado acende até o próximo toque */
+    if (marcado && !anim) { marcado.material = marcado.userData.tipo === "p" ? M.p : M.n; marcado.scale.setScalar(1); } marcado = null;
+    if (!o || !o.userData.tipo || anim) return;
+    marcado = o; o.material = matNovo(o.userData.tipo === "p" ? COR.p : COR.n, 1, 0.75); o.scale.setScalar(1.25);
     P.legenda(o.userData.tipo === "p" ? `Este é um próton: carga +1. ${cur.nome} tem ${cur.Z} prótons, e é o número de prótons (Z) que diz qual é o elemento.` : `Este é um nêutron: sem carga. ${cur.nome} tem ${cur.N} nêutrons (N = A − Z = ${cur.A} − ${cur.Z}).`);
   });
   montarNucleo(inicio);
@@ -289,5 +295,164 @@ export function cCarta(P, { D, abrir }){
     alt: `Carta dos ${lista.length} nuclídeos em 3D. Cor pelo modo principal de decaimento (vermelho α, azul β⁻, roxo captura ou β⁺, verde estável) e altura pela meia-vida.`,
     d2: `<p>A mesma informação está na lista abaixo: cada cartão traz a meia-vida e o modo de decaimento.</p>`,
     passo(dt){ g.rotation.z += dt * 0.04; }
+  };
+}
+
+/* ================= V5.0 · modelos tridimensionais ================= */
+/* um núcleo montado como grupo (esferas ou esquemático); cada núcleon guarda o tipo e o dono */
+export function nucleoGrupo(n, estilo = "bolas"){
+  const r = semente(n.A * 1000 + n.Z + 7), { pts, R } = bolaDe(n.A), bl = blocos(n.Z, n.N);
+  const ordem = [...Array(n.A).keys()].sort(() => r() - 0.5), prot = new Set(ordem.slice(0, n.Z));
+  const g = new THREE.Group(); let ip = 0, inn = 0;
+  pts.forEach((p, i) => { const tp = prot.has(i) ? "p" : "n", m = bola(0.5, tp === "p" ? M.p : M.n); m.userData = { tipo: tp, dono: n.id }; m.position.copy(estilo === "bolas" ? p : (tp === "p" ? bl.p[ip++] : bl.n[inn++])); g.add(m); });
+  g.userData.R = estilo === "bolas" ? R : 7;
+  return g;
+}
+const descrever = n => `${n.nome} (${nota(n)}): ${n.Z} prótons e ${n.N} nêutrons, A = ${n.A}`;
+const voltaMat = o => { o.material = o.userData.tipo === "p" ? M.p : M.n; o.scale.setScalar(1); };
+
+/* ---------- 4. modelo de transformação: antes → emissão → depois, lado a lado ---------- */
+const TEXTO_MODO = {
+  alfa: ["Emissão α: dois prótons e dois nêutrons se juntam na borda do núcleo…", "…e saem juntos, como um núcleo de hélio-4 (⁴₂α). O produto tem A − 4 e Z − 2."],
+  betaMenos: ["Emissão β⁻: um nêutron do núcleo se transforma em próton…", "…e, nesse instante, nascem um elétron (a partícula β⁻) e um antineutrino. O elétron não estava guardado no núcleo. O produto tem o mesmo A e Z + 1."],
+  betaMais: ["Emissão β⁺: um próton do núcleo se transforma em nêutron…", "…e nascem um pósitron (β⁺) e um neutrino. O produto tem o mesmo A e Z − 1."],
+  captura: ["Captura eletrônica: o núcleo captura um elétron da eletrosfera…", "…um próton vira nêutron e sai um neutrino. O produto tem o mesmo A e Z − 1."],
+  gama: ["Emissão γ: o núcleo, num estado de energia mais alto, libera energia…", "…como radiação eletromagnética. Não sai partícula com massa: A e Z não mudam."],
+  ti: ["Transição isomérica: o núcleo metaestável libera o excesso de energia…", "…como radiação γ. A e Z não mudam; muda só o estado de energia."]
+};
+export function cTransformacao(P, { D, id, tipo }){
+  const n = D.porId.get(id);
+  let m = decaiveis(D, n).find(x => x.tipo === tipo);
+  if (!m) m = { tipo: "gama", rotulo: "γ", pct: 100, produto: n.id, ilustr: true };
+  const prod = m.tipo === "gama" ? n : produtoDe(D, n, m), T = 7.2;
+  const Ra = bolaDe(n.A).R, Rb = bolaDe(prod.A).R, gap = 4.2, xa = -(gap / 2 + Ra), xb = gap / 2 + Rb, meio = (xa + xb) / 2;
+  const raiz = new THREE.Group(); raiz.position.x = -(Rb - Ra); P.add(raiz);
+  const ga = nucleoGrupo(n), gb = nucleoGrupo(prod); ga.position.x = xa; gb.position.x = xb; raiz.add(ga, gb);
+  /* a seta do meio */
+  const seta = cil(0.07, mat(0x94a3b8, 1, 0.2)); seta.userData.decorativo = true; ligar(seta, V(xa + Ra + 0.4, 0, 0), V(xb - Rb - 0.9, 0, 0)); raiz.add(seta);
+  const ponta = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.5, 12), seta.material); ponta.position.set(xb - Rb - 0.65, 0, 0); ponta.rotation.z = -Math.PI / 2; ponta.userData.decorativo = true; raiz.add(ponta);
+  const H = Math.max(Ra, Rb), kR = Math.max(0.55, (xb + Rb - xa + Ra) * 0.05);  /* etiquetas do tamanho da cena: legíveis no celular */
+  const r1 = rotulo(`antes: ${nota(n)}`, { h: kR }), r2 = rotulo(`depois: ${nota(prod)}`, { h: kR }); r1.position.set(xa, Ra + 0.6 + kR, 0); r2.position.set(xb, Rb + 0.6 + kR, 0); raiz.add(r1, r2);
+  const eq = rotulo(equacao(n, m, prod), { h: kR * 1.1, fundo: "rgba(16,37,59,.92)" }); eq.position.set(meio, -H - 0.8 - kR, 0); raiz.add(eq);
+  /* o que sai (ou entra) */
+  const sai = new THREE.Group(); raiz.add(sai); let alvo = null, lep = null, nu = null, onda = null;
+  const borda = ga.children.slice().sort((a, b) => b.position.x - a.position.x);
+  if (m.tipo === "alfa") { [[-0.3, 0.3, "p"], [0.3, -0.3, "p"], [0.3, 0.3, "n"], [-0.3, -0.3, "n"]].forEach(([x, y, tp]) => { const b = bola(0.5, tp === "p" ? M.p : M.n); b.position.set(x, y, 0); b.userData.decorativo = true; sai.add(b); }); }
+  else if (m.tipo === "gama" || m.tipo === "ti") { const pts = []; for (let i = 0; i <= 60; i++) { const x = i / 60 * 3; pts.push(V(x, Math.sin(x * 9) * 0.16, 0)); } onda = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 90, 0.05, 6, false), matNovo(COR.gama, 1, 0.8)); onda.rotation.z = Math.PI / 2; sai.add(onda); }
+  else {
+    alvo = borda.find(o => o.userData.tipo === (m.tipo === "betaMenos" ? "n" : "p"));
+    lep = bola(0.26, m.tipo === "betaMais" ? M.pos : M.e); nu = bola(0.15, M.nu); lep.userData.decorativo = nu.userData.decorativo = true; raiz.add(lep, nu);
+  }
+  const rSai = rotulo(m.tipo === "alfa" ? "α = 2 prótons + 2 nêutrons" : m.tipo === "betaMenos" ? "β⁻: elétron criado agora + antineutrino" : m.tipo === "betaMais" ? "β⁺: pósitron criado agora + neutrino" : m.tipo === "captura" ? "elétron capturado; sai um neutrino" : "γ: só energia", { h: kR * 0.85, fundo: m.tipo === "alfa" ? "rgba(179,33,28,.92)" : m.tipo === "gama" || m.tipo === "ti" ? "rgba(161,98,7,.95)" : "rgba(3,101,143,.92)" });
+  raiz.add(rSai);
+  let etiquetas = true;
+  P.botao("🏷 Legendas", b => { etiquetas = !etiquetas; b.setAttribute("aria-pressed", String(!etiquetas)); [r1, r2, eq].forEach(s => s.visible = etiquetas); });
+  P.aoTocar(o => { if (!o || !o.userData.tipo) return; const dono = D.porId.get(o.userData.dono) || (o.parent === gb ? prod : n); P.legenda(`${o.userData.tipo === "p" ? "Próton (carga +1)" : "Nêutron (sem carga)"} de ${dono.nome}: ${dono.Z} prótons e ${dono.N} nêutrons.`); });
+  const p0 = V(xa + Ra * 0.9, 0, 0);
+  function passo(dt, t){
+    const u = t % T, f1 = faixa(u, 0.4, 1.8), f2 = faixa(u, 1.8, 4.6), k = faixa(u, 3.6, 4.8);
+    ga.rotation.y += dt * 0.15; gb.rotation.y += dt * 0.15;
+    gb.scale.setScalar(Math.max(0.001, k)); r2.visible = etiquetas && k > 0.5;
+    const topo = V(meio, H + 2.6, 0);
+    if (m.tipo === "alfa") { sai.visible = u > 0.4; sai.position.lerpVectors(p0, topo, f1).addScaledVector(V(0.3, 1, 0).normalize(), f2 * 7); sai.rotation.z = u; }
+    else if (onda) { sai.visible = u > 0.6; ga.children.forEach(o => { o.material = u > 0.2 && u < 1.6 ? matNovo(o.userData.tipo === "p" ? COR.p : COR.n, 1, 0.5) : (o.userData.tipo === "p" ? M.p : M.n); }); sai.position.lerpVectors(p0, topo, f1).add(V(0, f2 * 6, 0)); }
+    else if (alvo) {
+      const vira = u >= 1.6, pa = alvo.position.clone().applyMatrix4(ga.matrix);
+      alvo.material = vira ? (m.tipo === "betaMenos" ? M.p : M.n) : matNovo(m.tipo === "betaMenos" ? COR.n : COR.p, 1, faixa(u, 0.3, 1.5) * 0.9);
+      if (m.tipo === "captura") { lep.visible = u < 1.6; lep.position.lerpVectors(V(xa - Ra - 3, Ra + 2, 0), pa, faixa(u, 0, 1.6)); nu.visible = u >= 1.6; nu.position.lerpVectors(pa, topo, f2).add(V(0, f2 * 4, 0)); }
+      else { lep.visible = nu.visible = u >= 1.6; lep.position.lerpVectors(pa, topo, f2).add(V(f2 * 2, f2 * 4, 0)); nu.position.lerpVectors(pa, topo, f2).add(V(-f2 * 2, f2 * 3, 0.5)); }
+    }
+    rSai.visible = etiquetas && u > 0.8 && u < T - 0.3; rSai.position.set(meio, H + 2.6 + kR * 2, 0);
+    const txt = TEXTO_MODO[m.tipo] || TEXTO_MODO.gama;
+    P.legenda(u < 1.8 ? txt[0] : u < 4.8 ? txt[1] : `${equacao(n, m, prod)}${m.ilustr ? " (ilustração: a base desta versão não registra γ para este núcleo)" : m.pct != null ? ` · ${String(m.pct).replace(".", ",")} % dos decaimentos` : ""}. Antes: ${n.Z} prótons e ${n.N} nêutrons; depois: ${prod.Z} prótons e ${prod.N} nêutrons.`);
+  }
+  return {
+    raio: (xb + Rb - (xa - Ra)) / 2 + 2.5, largo: true, fim: T - 0.6,
+    meia: [(xb + Rb - (xa - Ra)) / 2 + 1.2, H + 3 + kR * 2.4],
+    legenda: (TEXTO_MODO[m.tipo] || TEXTO_MODO.gama)[0],
+    alt: `Modelo de transformação, em 3D: à esquerda ${descrever(n)}; à direita ${descrever(prod)}; no meio, a emissão ${m.rotulo}. ${equacao(n, m, prod)}. ${NOTA}`,
+    d2: `<p><b>Antes:</b> ${esc(descrever(n))}.</p><p><b>Emissão:</b> ${esc(m.rotulo)}${m.ilustr ? " (ilustração)" : ""}.</p><p><b>Depois:</b> ${esc(descrever(prod))}.</p><p class="eq">${esc(equacao(n, m, prod))}</p><p class="mini">${esc(NOTA)}</p>`,
+    passo
+  };
+}
+
+/* ---------- 5. comparação entre dois núcleos quaisquer ---------- */
+export function cComparar(P, { D, a, b }){
+  const na = typeof a === "string" ? D.porId.get(a) : a, nb = typeof b === "string" ? D.porId.get(b) : b, dono = id => id === nb.id ? nb : na;
+  let estilo = "bolas", etiquetas = true, marcado = null;
+  const raiz = new THREE.Group(); P.add(raiz); const rot = new THREE.Group(); raiz.add(rot);
+  let ga, gb, larg = 0, alt = 0;
+  function montar(){
+    if (ga) raiz.remove(ga, gb); rot.clear(); marcado = null;
+    ga = nucleoGrupo(na, estilo); gb = nucleoGrupo(nb, estilo);
+    const Ra = ga.userData.R, Rb = gb.userData.R, gap = estilo === "bolas" ? 3.4 : 2.2;
+    ga.position.x = -(gap / 2 + Ra); gb.position.x = gap / 2 + Rb; raiz.position.x = -(Rb - Ra); raiz.add(ga, gb);
+    larg = Ra + Rb + gap / 2 + Math.max(Ra, Rb); alt = Math.max(Ra, Rb);
+    const topo = estilo === "bolas" ? 1 : -2.2;
+    [[na, ga, Ra], [nb, gb, Rb]].forEach(([n, g, R]) => {
+      const kR = Math.max(0.6, larg * 0.075);
+      const s = rotulo(`${n.nome} · ${nota(n)}`, { h: kR }); s.position.set(g.position.x, (estilo === "bolas" ? R : 3.6) + topo + kR * 0.5, 0); rot.add(s);
+      const d = rotulo(`Z = ${n.Z} · N = ${n.N} · A = ${n.A}`, { h: kR * 0.8, fundo: "rgba(16,37,59,.88)" }); d.position.set(g.position.x, -(estilo === "bolas" ? R : 3.4) - 0.6 - kR * 0.6, 0); rot.add(d);
+    });
+    rot.visible = etiquetas;
+  }
+  montar();
+  const dif = (x, y, nome) => `${nome} ${y - x >= 0 ? "+" : "−"}${Math.abs(y - x)}`;
+  const legenda = () => `${na.nome}: ${na.Z} prótons e ${na.N} nêutrons. ${nb.nome}: ${nb.Z} prótons e ${nb.N} nêutrons. Do primeiro para o segundo: ${dif(na.Z, nb.Z, "Z")}, ${dif(na.N, nb.N, "N")}, ${dif(na.A, nb.A, "A")}.${na.Z === nb.Z && na.id !== nb.id ? " Mesmo Z: são isótopos do mesmo elemento." : na.A === nb.A && na.Z !== nb.Z ? " Mesmo A: são isóbaros." : na.N === nb.N && na.Z !== nb.Z ? " Mesmo N: são isótonos." : ""}`;
+  P.botao("🧱 Esquemático", bt => { estilo = estilo === "bolas" ? "blocos" : "bolas"; bt.textContent = estilo === "bolas" ? "🧱 Esquemático" : "⚛ Esferas"; montar(); P.legenda(estilo === "bolas" ? legenda() : `Esquemático: prótons (vermelhos) à esquerda e nêutrons (azuis) à direita de cada núcleo, em fileiras de 10 para contar. ${legenda()}`); });
+  P.botao("🏷 Legendas", bt => { etiquetas = !etiquetas; rot.visible = etiquetas; bt.setAttribute("aria-pressed", String(!etiquetas)); });
+  P.aoTocar(o => {
+    if (marcado) voltaMat(marcado); marcado = null;
+    if (!o || !o.userData.tipo) return;
+    marcado = o; o.material = matNovo(o.userData.tipo === "p" ? COR.p : COR.n, 1, 0.75); o.scale.setScalar(1.25);
+    const n = o.parent === gb ? nb : dono(o.userData.dono); P.legenda(`${o.userData.tipo === "p" ? "Próton (carga +1)" : "Nêutron (sem carga)"} de ${n.nome}: ${n.Z} prótons e ${n.N} nêutrons.`);
+  });
+  return {
+    raio: larg + 2, largo: true, legenda: legenda(),
+    get meia(){ return [larg + 1, alt + 2 + Math.max(0.6, larg * 0.075) * 1.6]; },
+    alt: `Comparação em 3D: ${descrever(na)}, ao lado de ${descrever(nb)}. ${NOTA}`,
+    d2: `<table class="bl-tab"><thead><tr><th>Núcleo</th><th>Z (prótons)</th><th>N (nêutrons)</th><th>A</th></tr></thead><tbody>${[na, nb].map(n => `<tr><td>${esc(n.nome)} (${esc(nota(n))})</td><td>${n.Z}</td><td>${n.N}</td><td>${n.A}</td></tr>`).join("")}</tbody></table><p class="mini">${esc(NOTA)}</p>`,
+    passo(dt){ if (ga) { ga.rotation.y += dt * 0.15; gb.rotation.y += dt * 0.15; } },
+    reiniciar(){ montar(); }
+  };
+}
+
+/* ---------- 6. o Nuclídeo (mascote) em 3D ---------- */
+export function cMascote(P){
+  const g = new THREE.Group(); P.add(g);
+  /* os mesmos 9 núcleons do desenho 2D: 4 prótons e 5 nêutrons */
+  [[44, 40, "n"], [62, 34, "p"], [78, 44, "n"], [36, 58, "p"], [84, 62, "n"], [46, 76, "p"], [64, 80, "n"], [78, 78, "p"], [60, 58, "n"]].forEach(([x, y, tp], i) => {
+    const b = bola(0.62, tp === "p" ? M.p : M.n); b.position.set((x - 60) / 12, -(y - 58) / 12, ((i * 37) % 5 - 2) * 0.18); b.userData = { tipo: tp }; g.add(b);
+  });
+  const escuro = mat(0x10253b), branco = mat(0xffffff), lente = matNovo(0xe0f5fc, 0.35, 0.1);
+  const olhos = new THREE.Group(); g.add(olhos);
+  [-0.85, 0.85].forEach(x => {
+    const aro = new THREE.Mesh(new THREE.TorusGeometry(0.5, 0.08, 10, 32), escuro); aro.position.set(x, 0.15, 1.2); aro.userData.decorativo = true; g.add(aro);
+    const vidro = new THREE.Mesh(new THREE.CircleGeometry(0.48, 32), lente); vidro.position.set(x, 0.15, 1.22); vidro.userData.decorativo = true; g.add(vidro);
+    const o = bola(0.26, branco); o.position.set(x, 0.15, 1.05); o.userData.decorativo = true; olhos.add(o);
+    const p = bola(0.13, escuro); p.position.set(x + 0.04, 0.12, 1.28); p.userData.decorativo = true; olhos.add(p);
+  });
+  const ponte = cil(0.06, escuro); ligar(ponte, V(-0.35, 0.15, 1.22), V(0.35, 0.15, 1.22)); ponte.userData.decorativo = true; g.add(ponte);
+  const boca = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.06, 8, 24, Math.PI * 0.8), escuro); boca.position.set(0, -0.75, 1.15); boca.rotation.z = Math.PI + Math.PI * 0.1; boca.userData.decorativo = true; g.add(boca);
+  const lupa = new THREE.Group(); lupa.position.set(3.1, -2.8, 0.8); g.add(lupa);
+  const aro = new THREE.Mesh(new THREE.TorusGeometry(0.75, 0.12, 12, 40), escuro), disco = new THREE.Mesh(new THREE.CircleGeometry(0.72, 32), matNovo(0xffffff, 0.35, 0.1)), cabo = cil(0.16, escuro);
+  ligar(cabo, V(-0.55, -0.55, 0), V(-1.4, -1.4, 0)); [aro, disco, cabo].forEach(x => { x.userData.decorativo = true; lupa.add(x); });
+  const orbita = new THREE.Group(); orbita.rotation.set(1.2, 0, -0.35); g.add(orbita);
+  const anel = new THREE.Mesh(new THREE.TorusGeometry(4.6, 0.025, 6, 120), mat(0x10253b, 0.45)); anel.userData.decorativo = true; orbita.add(anel);
+  const el = bola(0.32, M.e); el.userData = { tipo: "e" }; orbita.add(el);
+  P.aoTocar(o => {
+    if (!o || !o.userData.tipo) return;
+    P.legenda(o.userData.tipo === "e" ? "O elétron em órbita lembra que o núcleo fica no centro do átomo, cercado pela eletrosfera. (No átomo real não há órbita em forma de anel: o elétron ocupa orbitais.)" : o.userData.tipo === "p" ? "Próton: carga +1. O Nuclídeo tem 4 prótons e 5 nêutrons, como o berílio-9, que é estável." : "Nêutron: sem carga. O Nuclídeo tem 5 nêutrons e 4 prótons, como o berílio-9, que é estável.");
+  });
+  return {
+    raio: 5.6, fim: 0,
+    legenda: "Nuclídeo, o mediador do RadioLab, em 3D: um núcleo de prótons (vermelhos) e nêutrons (azuis), de óculos de proteção e lupa, com um elétron em órbita. Toque num núcleon ou no elétron.",
+    alt: "Nuclídeo, o mascote do RadioLab, em 3D: nove bolinhas (4 prótons vermelhos e 5 nêutrons azuis) com óculos de proteção, olhos, sorriso e uma lupa; um elétron amarelo gira em volta. É um personagem, não um modelo em escala.",
+    d2: `<p>O Nuclídeo em 2D, como aparece no alto das páginas. É um personagem: as cores e a forma não são de um núcleo real.</p>`,
+    passo(dt, t){
+      const a = t * 1.4; el.position.set(Math.cos(a) * 4.6, Math.sin(a) * 4.6, 0);
+      g.position.y = Math.sin(t * 1.2) * 0.12; g.rotation.y = Math.sin(t * 0.5) * 0.35;
+      const piscar = (t % 4.2) > 4.05; olhos.children.forEach(o => { o.scale.y = piscar ? 0.12 : 1; });
+    }
   };
 }

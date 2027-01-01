@@ -65,11 +65,10 @@ export function montarCena(raiz, spec){
   const id = "c3d" + (++contador), itens = spec.itens, muitos = itens.length > 8;
   raiz.innerHTML = `<figure class="c3d" aria-labelledby="${id}t">
     <figcaption class="c3d-cab"><b id="${id}t">${esc(spec.titulo)}</b><span class="c3d-selo">3D · RA · RV</span></figcaption>
-    ${itens.length > 1 ? (muitos ? `<label class="c3d-esc">Exemplo <select>${itens.map((x, i) => `<option value="${i}">${esc(x.rot)}</option>`).join("")}</select></label>`
-      : `<div class="c3d-itens" role="group" aria-label="Exemplos">${itens.map((x, i) => `<button type="button" class="c3d-it" data-i="${i}" aria-pressed="false">${esc(x.rot)}</button>`).join("")}</div>`) : ""}
+    <div class="c3d-esc-w"></div>
     <div class="c3d-tela"><p class="c3d-msg">Carregando o 3D…</p></div>
     <p class="c3d-leg" aria-live="polite"></p>
-    <div class="c3d-bts"><span class="c3d-extra"></span><button type="button" class="btn peq c3d-b" data-c="play"></button><button type="button" class="btn peq c3d-b" data-c="ini" title="Recomeçar a animação">⏮ Reiniciar</button><button type="button" class="btn peq c3d-b" data-c="quadro" title="Pausar e avançar um quadro">⏭ Quadro</button><label class="c3d-vel">Velocidade <select data-c="vel"><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label><button type="button" class="btn peq c3d-b" data-c="ra" title="Realidade Aumentada">📷 RA</button><button type="button" class="btn peq c3d-b" data-c="tela" title="Tela cheia">⛶ Tela cheia</button><button type="button" class="btn peq c3d-b" data-c="rv" title="Realidade Virtual">🥽 RV</button><button type="button" class="btn peq c3d-b" data-c="d2" aria-expanded="false">🖼 Desenho 2D</button></div>
+    <div class="c3d-bts"><span class="c3d-extra"></span><button type="button" class="btn peq c3d-b" data-c="play"></button><button type="button" class="btn peq c3d-b" data-c="ini" title="Recomeçar a animação">⏮ Reiniciar</button><button type="button" class="btn peq c3d-b" data-c="quadro" title="Pausar e avançar um quadro">⏭ Quadro</button><button type="button" class="btn peq c3d-b" data-c="centro" title="Voltar a câmera ao centro (depois de girar, aproximar ou arrastar)">🎯 Centralizar</button><label class="c3d-vel">Velocidade <select data-c="vel"><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label><button type="button" class="btn peq c3d-b" data-c="ra" title="Realidade Aumentada">📷 RA</button><button type="button" class="btn peq c3d-b" data-c="tela" title="Tela cheia">⛶ Tela cheia</button><button type="button" class="btn peq c3d-b" data-c="rv" title="Realidade Virtual">🥽 RV</button><button type="button" class="btn peq c3d-b" data-c="d2" aria-expanded="false">🖼 Desenho 2D</button></div>
     <div class="c3d-2d" hidden></div><p class="c3d-alt sr-only"></p></figure>`;
   const $ = q => raiz.querySelector(q), tela = $(".c3d-tela"), leg = $(".c3d-leg"), extra = $(".c3d-extra"), bPlay = $("[data-c=play]"), caixa2d = $(".c3d-2d");
   let ren, cena, cam, ctl, conteudo, item, idx = spec.inicial || 0, t = 0, tocando = !semAnimar(), visivel = false, ro, io, raio = 3, im = null, estereo = null, giro = null, xrS = null, hit = null, retic, estrelas, ok = true, vivo = true, aoToque = null, cap = null;
@@ -156,14 +155,14 @@ export function montarCena(raiz, spec){
       ren = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
       ren.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); ren.outputColorSpace = THREE.SRGBColorSpace; ren.xr.enabled = true;
     } catch (e) { ok = false; tela.innerHTML = `<p class="c3d-msg">Este aparelho não mostra 3D. Veja o desenho 2D abaixo.</p>`; ["ra", "rv"].forEach(k => $(`[data-c=${k}]`).hidden = true); escolher(idx); return; }
-    ren.domElement.className = "c3d-cv"; ren.domElement.tabIndex = 0; ren.domElement.setAttribute("role", "img"); ren.domElement.setAttribute("aria-label", spec.titulo + ". Arraste para girar; use dois dedos ou a roda do mouse para aproximar.");
+    ren.domElement.className = "c3d-cv"; ren.domElement.tabIndex = 0; ren.domElement.setAttribute("role", "img"); ren.domElement.setAttribute("aria-label", spec.titulo + ". Arraste para girar; use dois dedos ou a roda do mouse para aproximar; arraste com o botão direito (ou dois dedos) para mover; setas do teclado também giram.");
     tela.innerHTML = ""; tela.appendChild(ren.domElement);
     cena = new THREE.Scene(); cam = new THREE.PerspectiveCamera(40, 1, 0.05, 400);
     cena.add(new THREE.HemisphereLight(0xeaf2ff, 0x202a44, 1.3));
     const l1 = new THREE.DirectionalLight(0xffffff, 1.5); l1.position.set(4, 6, 8); cena.add(l1);
     const l2 = new THREE.DirectionalLight(0x9fc4ff, 0.6); l2.position.set(-6, -2, -4); cena.add(l2);
     conteudo = new THREE.Group(); cena.add(conteudo);
-    ctl = new OrbitControls(cam, ren.domElement); ctl.enableDamping = !semAnimar(); ctl.enablePan = false; ctl.minDistance = 1.5; ctl.maxDistance = 80;
+    ctl = new OrbitControls(cam, ren.domElement); ctl.enableDamping = !semAnimar(); ctl.enablePan = true; ctl.screenSpacePanning = true; ctl.minDistance = 1.5; ctl.maxDistance = 80;
     retic = new THREE.Mesh(new THREE.RingGeometry(0.05, 0.07, 32).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0xffd166 })); retic.matrixAutoUpdate = false; retic.visible = false; cena.add(retic);
     ro = new ResizeObserver(tamanho); ro.observe(tela); tamanho();
     /* foto e gravação da cena (a barra só aparece para o administrador) */
@@ -252,11 +251,19 @@ export function montarCena(raiz, spec){
     tamanho(); enquadrar(); ligarLaco(); $(`[data-c=${"rv"}]`).focus();
   }
   /* ---------- botões ---------- */
-  raiz.querySelectorAll(".c3d-it").forEach(b => b.onclick = () => escolher(+b.dataset.i));
-  const sel = $(".c3d-esc select"); if (sel) sel.onchange = () => escolher(+sel.value);
+  /* a escolha de exemplos é redesenhada quando os itens mudam (trocar) */
+  function desenharItens(){
+    const w = $(".c3d-esc-w"), muitos = itens.length > 8;
+    w.innerHTML = itens.length < 2 ? "" : muitos ? `<label class="c3d-esc">Exemplo <select>${itens.map((x, i) => `<option value="${i}">${esc(x.rot)}</option>`).join("")}</select></label>`
+      : `<div class="c3d-itens" role="group" aria-label="Exemplos">${itens.map((x, i) => `<button type="button" class="c3d-it" data-i="${i}" aria-pressed="${i === idx}">${esc(x.rot)}</button>`).join("")}</div>`;
+    raiz.querySelectorAll(".c3d-it").forEach(b => b.onclick = () => escolher(+b.dataset.i));
+    const sel = $(".c3d-esc select"); if (sel) { sel.value = idx; sel.onchange = () => escolher(+sel.value); }
+  }
+  desenharItens();
   bPlay.onclick = () => P.tocar(!tocando);
   $("[data-c=ini]").onclick = () => { t = 0; if (item && item.reiniciar) item.reiniciar(); if (item && item.passo) item.passo(0, t); };
   $("[data-c=quadro]").onclick = () => { P.tocar(false); t += 1 / 8; if (item && item.passo) item.passo(1 / 8, t); };
+  $("[data-c=centro]").onclick = () => { if (ren) enquadrar(); };
   $("[data-c=tela]").onclick = () => { const f = raiz.querySelector(".c3d"); if (document.fullscreenElement) document.exitFullscreen(); else if (f.requestFullscreen) f.requestFullscreen().catch(() => {}); };
   if (!document.fullscreenEnabled) $("[data-c=tela]").hidden = true;
   $("[data-c=vel]").onchange = e => { vel = +e.target.value || 1; };
@@ -269,7 +276,7 @@ export function montarCena(raiz, spec){
   } else { visivel = true; iniciar(); }
   return {
     escolher: i => escolher(i),
-    trocar(novos, i = 0){ itens.splice(0, itens.length, ...novos); return escolher(i); },
+    trocar(novos, i = 0){ itens.splice(0, itens.length, ...novos); idx = i; desenharItens(); return escolher(i); },
     destruir(){
       vivo = false; fechar(); if (cap) cap.remover(); if (io) io.disconnect(); if (ro) ro.disconnect();
       if (ren) { if (item && item.desmontar) item.desmontar(); ren.setAnimationLoop(null); ctl.dispose(); ren.dispose(); if (ren.forceContextLoss) ren.forceContextLoss(); }
