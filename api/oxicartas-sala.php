@@ -5,6 +5,7 @@
  *   GET  ?acao=estado&codigo=&v=     → a sala para quem pergunta, com a própria mesa (consultado a cada 2 s, sem banco)
  *   GET  ?acao=relatorio&codigo=     → (quem conduz) acertos de cada pessoa por função
  *   POST ?acao=criar { nome, turma_id?, so_turma?, ngrupos?, cfg }   (professor)
+ *        criar { amigos: true, nome?, cfg }   (qualquer pessoa com login): sala entre amigos, uma mesa só, e quem abre também joga
  *   POST ?acao=entrar { codigo } · sair { codigo } · grupo { codigo, grupo } · responder { codigo, n, resposta }
  *   Na mesa: jogar { codigo, p, id, cor?, troca?, motivo?, disse?, desafio? } · comprar { p } · passar { p } · gritar · flagrar { alvo } · bater { ms }
  *   Quem conduz: config { cfg, ngrupos } · lancar { n, ref, f, certa, alternativas } · conversar · revelar · mesas · parar · jogar_por { mesa, p }
@@ -28,6 +29,7 @@ const OS_MAX_PERG = 60;
 const OS_MAX_PART = 90;
 const OS_MAX_LOTE = 30;
 const OS_AUSENTE = 45000;   // sem sinal por este tempo (ms): o computador joga por essa pessoa até ela voltar
+const OS_AMIGOS = 8;        // sala entre amigos: todos na mesma mesa
 const OS_TAPA = 12000;      // prazo para todos baterem na mesa
 
 function osAgora(): int { return (int)round(microtime(true) * 1000); }
@@ -47,7 +49,7 @@ function osCfg($c): array {
     return ['modo' => $um('modo', ['aprender', 'classico', 'avaliar']), 'mao' => $um('mao', [7, 5, 6, 8]), 'criterio' => $um('criterio', ['cor-ou-funcao', 'so-funcao']),
         'just' => $um('just', ['cada', 'uma', 'nao']), 'multa' => $um('multa', [2, 1, 0]), 'tapa' => $um('tapa', ['69', '9', 'nao']), 'tapaMulta' => $um('tapaMulta', [1, 2, 3]),
         'desafio' => $um('desafio', [1, 2, 3, 0]), 'acumula' => !empty($c['acumula']), 'zero' => !isset($c['zero']) || !empty($c['zero']),
-        'funcoes' => count($f) >= 2 ? $f : OC_FUNCOES, 'porMesa' => max(2, min(9, nxInt($c['porMesa'] ?? 4))), 'formar' => $um('formar', ['sortear', 'equipes'])];
+        'funcoes' => count($f) >= 2 ? $f : OC_FUNCOES, 'porMesa' => max(2, min(9, nxInt($c['porMesa'] ?? 4))), 'formar' => $um('formar', ['sortear', 'equipes']), 'amigos' => !empty($c['amigos'])];
 }
 function osMudou(PDO $pdo, array $s, string $mais = '', array $par = []): void {
     nxX($pdo, "UPDATE oxc_salas SET versao = versao + 1$mais WHERE id = ?", [...$par, $s['id']]);
@@ -74,6 +76,8 @@ function osPerg(PDO $pdo, array $s): ?array {
     return $r[0];
 }
 function osGrupo(array $s, $g): int { $g = nxInt($g); return $g >= 1 && $g <= $s['ngrupos'] ? $g : 0; }
+/* sala entre amigos: todos numa mesa só, sem equipes */
+function osAmigos(array $c): array { return ['amigos' => true, 'porMesa' => 9, 'formar' => 'sortear'] + $c; }
 function osNGrupos($v): int { $n = nxInt($v); return $n < 2 ? 0 : min(12, $n); }
 
 /* ---------- as mesas ---------- */
@@ -180,15 +184,21 @@ function osFuncao($f): string { if (!is_string($f) || !in_array($f, OC_FUNCOES, 
 switch ($acao) {
 
 case 'criar': {
-    nxExigirProfessor($pdo, $u);
+    $amigos = !empty($in['amigos']);
+    if (!$amigos) nxExigirProfessor($pdo, $u);
     $nome = nxTexto($in['nome'] ?? '', 80);
+    if ($amigos && mb_strlen($nome) < 3) $nome = 'Partida de ' . nxNomeCurto($u['nome'] ?? '');
     if (mb_strlen($nome) < 3) erro(422, 'Dê um nome à sala.');
-    $turma = nxInt($in['turma_id'] ?? 0);
+    $turma = $amigos ? 0 : nxInt($in['turma_id'] ?? 0);
     if ($turma) ocTurmaMinha($pdo, $u, $turma);
     if (limiteEstourado('ox_sc_' . $u['id'], 30, 60)) erro(429, 'Muitas salas criadas na última hora.');
     $cod = nxNovoCodigo($pdo, 'oxc_salas');
     nxX($pdo, 'INSERT INTO oxc_salas (codigo, host_id, turma_id, nome, so_turma, ngrupos, cfg) VALUES (?, ?, ?, ?, ?, ?, ?)',
-        [$cod, $u['id'], $turma ?: null, $nome, $turma && !empty($in['so_turma']) ? 1 : 0, osNGrupos($in['ngrupos'] ?? 0), json_encode(osCfg($in['cfg'] ?? null))]);
+        [$cod, $u['id'], $turma ?: null, $nome, $turma && !empty($in['so_turma']) ? 1 : 0, $amigos ? 0 : osNGrupos($in['ngrupos'] ?? 0), json_encode(osCfg($amigos ? osAmigos(is_array($in['cfg'] ?? null) ? $in['cfg'] : []) : ($in['cfg'] ?? null)))]);
+    if ($amigos) {      // quem abre a sala entre amigos senta na mesa como os outros
+        nxX($pdo, 'INSERT INTO oxc_sala_part (sala_id, usuario_id, grupo) VALUES (?, ?, 0)', [(int)$pdo->lastInsertId(), $u['id']]);
+        srPresenca('oxc', $cod, $u['id']);
+    }
     ok(['codigo' => $cod]);
 }
 
@@ -206,14 +216,15 @@ case 'minhas': {
 case 'entrar':
     if (limiteEstourado('ox_en_' . $u['id'], 60, 60)) erro(429, 'Muitas tentativas. Aguarde um pouco.');
     osTransacao($pdo, $in['codigo'] ?? '', function ($s) use ($pdo, $u) {
-        if ($s['host_id'] === $u['id']) return;
+        if ($s['host_id'] === $u['id'] && !$s['cfg']['amigos']) return;
         $ja = nxQ($pdo, 'SELECT saiu FROM oxc_sala_part WHERE sala_id = ? AND usuario_id = ?', [$s['id'], $u['id']]);
         if ($ja && (int)$ja[0]['saiu'] === 2) erro(403, 'Quem conduz retirou você desta sala. Converse com essa pessoa.');
         if ($s['estado'] !== 'aberta') { if ($ja) return; erro(409, 'Esta sala já terminou.'); }   // quem participou ainda pode ver o resultado
         if ($ja) { if ((int)$ja[0]['saiu'] === 0) return; nxX($pdo, 'UPDATE oxc_sala_part SET saiu = 0 WHERE sala_id = ? AND usuario_id = ?', [$s['id'], $u['id']]); }
         else {
             if ($s['so_turma'] && !(int)nxV($pdo, 'SELECT COUNT(*) FROM oxc_turma_alunos WHERE turma_id = ? AND usuario_id = ?', [$s['turma_id'], $u['id']])) erro(403, 'Esta sala é só para a turma. Entre primeiro na turma, com o código dela, na página Turmas.');
-            if ((int)nxV($pdo, 'SELECT COUNT(*) FROM oxc_sala_part WHERE sala_id = ? AND saiu = 0', [$s['id']]) >= OS_MAX_PART) erro(409, 'A sala está cheia.');
+            $max = $s['cfg']['amigos'] ? OS_AMIGOS : OS_MAX_PART;
+            if ((int)nxV($pdo, 'SELECT COUNT(*) FROM oxc_sala_part WHERE sala_id = ? AND saiu = 0', [$s['id']]) >= $max) erro(409, $s['cfg']['amigos'] ? 'A sala está cheia: a mesa tem lugar para ' . OS_AMIGOS . ' pessoas.' : 'A sala está cheia.');
             $g = 0;
             if ($s['ngrupos']) {      // vai para a equipe com menos gente; dá para trocar depois
                 $tem = array_fill(1, $s['ngrupos'], 0);
@@ -327,12 +338,12 @@ case 'estado': {
         if ((int)$p['saiu'] === 0) $dentro[$id] = $p;
         if ($id === $u['id']) { if ((int)$p['saiu'] === 0) $eu = $p; $retirado = (int)$p['saiu'] === 2; }
     }
-    $base = ['mudou' => true, 'codigo' => $s['codigo'], 'nome' => $s['nome'], 'estado' => $s['estado'], 'sou_host' => $host];
+    $base = ['mudou' => true, 'codigo' => $s['codigo'], 'nome' => $s['nome'], 'estado' => $s['estado'], 'sou_host' => $host, 'amigos' => $s['cfg']['amigos']];
     if (!$host && !$eu) ok($base + ['v' => 'f' . $s['versao'], 'fora' => true, 'retirado' => $retirado]);
 
     // as mesas que esta pessoa pode ver: quem conduz, todas; quem joga, a sua
     $M = []; $num = 0;
-    foreach ($D['mesas'] as $n => $as) { if ($host) $M[$n] = null; elseif (in_array($u['id'], $as, true)) { $num = $n; $M[$n] = null; } }
+    foreach ($D['mesas'] as $n => $as) { if ($host) $M[$n] = null; if (in_array($u['id'], $as, true)) { $num = $n; $M[$n] = null; } }
     $viva = $s['estado'] === 'aberta' && $s['atividade'] === 'mesas' && !$s['pausada'];
     foreach ($M as $n => $_) {
         $m = osMesa($cod, $s, $n); if (!$m) { unset($M[$n]); continue; }
@@ -342,7 +353,7 @@ case 'estado': {
     }
     $on = $host ? array_values(array_map('intval', array_keys(array_filter($vistos, fn($ms) => $agora - (int)$ms < 20000)))) : [];
     $v = $s['versao'] . '.' . array_sum(array_column($M, 'versao')) . '.' . $s['lote'];
-    if (!$host && $num) $v .= '.' . implode('', osPresentes($D['mesas'][$num], $vistos));
+    if ($num) $v .= '.' . implode('', osPresentes($D['mesas'][$num], $vistos));
     if (($_GET['v'] ?? '') === $v) ok(['mudou' => false, 'on' => $on]);
 
     // os números da turma: as partidas anteriores e as perguntas vêm prontas; as mesas de agora entram aqui
@@ -361,7 +372,13 @@ case 'estado': {
         $out += ['on' => $on, 'turma' => ocTurma($pes), 'refs' => array_column($D['por'], 'ref'), 'lista' => [], 'mesas' => []];
         foreach ($dentro as $id => $p) { $x = $pes[$id] ?? $vazio; $out['lista'][] = ['id' => $id, 'nome' => $todos[$id], 'grupo' => (int)$p['grupo'], 'fez' => isset($feitas[$id]), 'f' => (object)$x['f'], 'jogos' => $x['jogos']]; }
         if ($s['atividade'] === 'mesas') foreach ($M as $n => $m) if ($m) $out['mesas'][] = $vista($n, null);
-    } elseif ($s['atividade'] === 'mesas') $out['mesa'] = $num && $M[$num] ? $vista($num, (int)array_search($u['id'], $D['mesas'][$num], true)) : null;
+    }
+    if ($s['atividade'] === 'mesas' && (!$host || $s['cfg']['amigos'])) $out['mesa'] = $num && $M[$num] ? $vista($num, (int)array_search($u['id'], $D['mesas'][$num], true)) : null;
+    if ($s['cfg']['amigos']) {      // entre amigos: todos veem quem está na sala, e ninguém vê os acertos dos outros
+        $out['dono'] = $todos[$s['host_id']] ?? '';
+        $out['gente'] = array_values(array_map(fn($id) => ['nome' => $todos[$id], 'dono' => $id === $s['host_id'], 'eu' => $id === $u['id']], array_keys($dentro)));
+        if ($host) { foreach ($out['lista'] as &$p) $p['f'] = (object)[]; unset($p); }
+    }
     if ($q) {
         $x = ['n' => $q['n'], 'ref' => $q['ref'], 'fase' => $q['fase'], 'respostas' => count($feitas), 'minha' => $feitas[$u['id']] ?? null];
         if ($q['fase'] !== 'aberta') {       // quantas pessoas marcaram cada alternativa, sem nomes
@@ -380,11 +397,12 @@ case 'estado': {
 case 'config':
     osHost($pdo, $u, $in, function ($s) use ($pdo, $in) {
         if ($s['atividade'] === 'mesas') erro(409, 'As regras mudam entre uma partida e outra.');
-        $g = osNGrupos($in['ngrupos'] ?? $s['ngrupos']);
+        $g = $s['cfg']['amigos'] ? 0 : osNGrupos($in['ngrupos'] ?? $s['ngrupos']);
         if ($g !== $s['ngrupos']) {      // mudou o número de equipes: a sala inteira é redistribuída
             $i = 0; foreach (nxQ($pdo, 'SELECT usuario_id FROM oxc_sala_part WHERE sala_id = ? ORDER BY entrou_em, usuario_id', [$s['id']]) as $r) nxX($pdo, 'UPDATE oxc_sala_part SET grupo = ? WHERE sala_id = ? AND usuario_id = ?', [$g ? $i++ % $g + 1 : 0, $s['id'], $r['usuario_id']]);
         }
-        osMudou($pdo, $s, ', cfg = ?, ngrupos = ?', [json_encode(osCfg($in['cfg'] ?? null)), $g]);
+        $cfg = is_array($in['cfg'] ?? null) ? $in['cfg'] : [];
+        osMudou($pdo, $s, ', cfg = ?, ngrupos = ?', [json_encode(osCfg($s['cfg']['amigos'] ? osAmigos($cfg) : $cfg)), $g]);
     });
 
 case 'equipe':
@@ -496,6 +514,7 @@ case 'excluir':
 case 'relatorio': {
     $s = osSala($pdo, $_GET['codigo'] ?? '');
     if ($s['host_id'] !== $u['id']) erro(403, 'Só quem criou a sala pode baixar o relatório.');
+    if ($s['cfg']['amigos']) erro(403, 'A sala entre amigos não tem relatório: os acertos de cada pessoa ficam só com ela.');
     $D = ocContas($pdo, $s['id']); $L = [];
     foreach (nxQ($pdo, 'SELECT p.usuario_id, p.grupo, u.nome FROM oxc_sala_part p JOIN usuarios u ON u.id = p.usuario_id WHERE p.sala_id = ? ORDER BY u.nome', [$s['id']]) as $p) {
         $x = $D['pes'][(int)$p['usuario_id']] ?? ['f' => [], 'conf' => [], 'jogos' => 0, 'venceu' => 0];
