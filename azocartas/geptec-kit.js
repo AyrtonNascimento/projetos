@@ -23,15 +23,15 @@ const CSS = `
 .gk-bar{display:flex;align-items:center;justify-content:space-between;gap:10px 22px;flex-wrap:wrap;background:#fff;border-radius:16px;padding:8px 18px;box-shadow:0 8px 22px rgba(0,0,0,.18);color:#14324f;font-family:var(--gk-font)}
 .gk-bar img{height:80px;width:auto;display:block}
 .gk-bar .gk-txt{flex:1 1 220px;text-align:center;font-weight:700;font-size:.86rem;line-height:1.3}
-.gk-bar .gk-txt b{display:block;font-size:1rem;color:#1f8a3b;font-weight:800}
+.gk-bar .gk-txt b{display:block;font-size:1rem;color:#1b7a34;font-weight:800}
 .gk-lines{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:6px}
 .gk-line{display:inline-flex;align-items:center;gap:6px;background:#eef6f0;border:1px solid #cfe7d6;color:#14324f;border-radius:999px;padding:2px 10px 2px 3px;font-size:.76rem;font-weight:800}
-.gk-line em{font-style:normal;background:#1f8a3b;color:#fff;border-radius:999px;padding:1px 8px;font-weight:900;font-size:.7rem}
+.gk-line em{font-style:normal;background:#1b7a34;color:#fff;border-radius:999px;padding:1px 8px;font-weight:900;font-size:.7rem}
 .gk-bar .gk-acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 .gk-btn{min-height:40px;padding:0 14px;border-radius:12px;border:2px solid var(--gk-cor);background:#fff;color:var(--gk-cor-ink2);font:800 .88rem var(--gk-font);cursor:pointer;white-space:nowrap}
 .gk-btn:hover{background:var(--gk-soft)}
 .gk-link{display:inline-flex;align-items:center;min-height:40px;padding:0 10px;color:#14324f;font:800 .95rem var(--gk-font);text-decoration:none;border-radius:10px}
-.gk-link:hover{color:#1f8a3b;background:var(--gk-soft)}
+.gk-link:hover{color:#1b7a34;background:var(--gk-soft)}
 .gk-link:focus-visible{outline:3px solid var(--gk-cor);outline-offset:2px}
 .gk-btn.fill{background:var(--gk-cor);color:var(--gk-cor-ink)}
 .gk-btn:focus-visible{outline:3px solid var(--gk-cor);outline-offset:2px}
@@ -116,7 +116,7 @@ const linhasHtml = () => linhasLista().length
 function montar(){
   const st = document.createElement("style"); st.textContent = CSS; document.head.appendChild(st);
   const raiz = document.documentElement.style;
-  raiz.setProperty("--gk-cor", C.cor || "#1f8a3b");
+  raiz.setProperty("--gk-cor", C.cor || "#1b7a34");
   raiz.setProperty("--gk-cor-ink", C.corTexto || "#fff");
   raiz.setProperty("--gk-cor-ink2", C.corTitulo || C.cor || "#14324f");
   raiz.setProperty("--gk-soft", C.corSuave || "#f4f7fa");

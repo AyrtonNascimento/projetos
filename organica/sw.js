@@ -9,7 +9,7 @@ const V = new URL(self.location.href).searchParams.get("v") || "0";
 const CACHE = "organica-" + V, EXTERNO = "organica-externo";
 const MODULOS = ["aovivo","app","aprender","atividades","biblioteca","blocos","cartoes","comparar","construtor","conteudo/aprofundamento","conteudo/cientistas","conteudo/fundamentos","conteudo/indice","conteudo/investigacoes","conteudo/mistas","conteudo/mundo","conteudo/nitrogenadas","conteudo/oxigenadas","conteudo/sulfuradas","conteudo/util","desenho2d","ensaios","estrutura","festa","grafico","inicio","investigar","mapa","marcador","mascote","mecanismo","molecula","mundo","nomenclatura","offline","palco3d","propriedades","quim3d","ra","retrato","rv","sala-host","sala-pecas","sobre","turmas","unidade","visor","vivo","xp"];
 const ARQUIVOS = [
-  "./", "index.html", "manifest.webmanifest?v=ic2", "css/organica.css?v=9", ...MODULOS.map(m => `js/${m}.js`), "js/app.js?v=6", "geptec-kit.js?v=1",
+  "./", "index.html", "manifest.webmanifest?v=ic2", "css/organica.css?v=9", ...MODULOS.map(m => `js/${m}.js`), "js/app.js?v=6", "geptec-kit.js?v=20270101v",
   "dados/moleculas.json", "dados/estruturas.json", "lib/openchemlib.js", "lib/openchemlib-dados.json",
   ...["ball.jpg","berzelius.jpg","couper.jpg","fischer.jpg","hofmann.jpg","julian.jpg","kekule.jpg","lebel.jpg","pasteur.jpg","vanthoff.jpg","williamson.jpg","wohler.jpg","zeise.jpg"].map(f => `img/cientistas/${f}`),
   "geptec-circulo.png", "geptec-horizontal.png", "ifal-horizontal.png", "ifal-vertical.png", "icone-192.png?v=ic2", "icone-512.png?v=ic2",

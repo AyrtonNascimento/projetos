@@ -9,7 +9,7 @@ const V = new URL(self.location.href).searchParams.get("v") || "0";
 const CACHE = "roletaslab-" + V, EXTERNO = "roletaslab-externo";
 const MODULOS = ["app","aprender","blocos","unidade","biblioteca","cap2d","cartoes","comparar","conteudo/cientistas","conteudo/indice","conteudo/util","festa","inicio","mapa","marcador","mascote","molecula","offline","palco3d","ra","retrato","roletas","roletas/desenho","roletas/quimica","roletas/roleta","roletas/rodada","rv","sobre","visor","xp"];
 const ARQUIVOS = [
-  "./", "index.html", "manifest.webmanifest?v=ic2", "css/roletaslab.css?v=2", ...MODULOS.map(m => `js/${m}.js`), "js/app.js?v=1", "geptec-kit.js?v=1",
+  "./", "index.html", "manifest.webmanifest?v=ic2", "css/roletaslab.css?v=2", ...MODULOS.map(m => `js/${m}.js`), "js/app.js?v=1", "geptec-kit.js?v=20270101v",
   "dados/moleculas.json",
   // motor químico do OrganiLab (compartilhado)
   ...["estrutura","nomenclatura","desenho2d","propriedades","quim3d","atividades","mecanismo","grafico","ensaios","vivo","conteudo/util","conteudo/fundamentos","conteudo/nitrogenadas","conteudo/mistas"].map(m => `../organica/js/${m}.js`),

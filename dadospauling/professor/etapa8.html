@@ -93,13 +93,13 @@ document.body.innerHTML = [...falhas.map(f =&gt; `✗ ${f}`),
 
 <div class="pf-passo">
   <h4><span>2</span>O carimbo de versão</h4>
-  <p>O navegador guarda arquivos para abrir mais rápido. Por isso, os arquivos que a página chama vão com um carimbo, como <code>geptec-kit.js?v=20261216q</code>, e o painel chama cada etapa como <code>professor/etapa7.html?v=1</code>. Se o arquivo muda e o carimbo não, o navegador pode continuar com o que guardou. Mude <code>TROCOU_O_CARIMBO</code>.</p>
+  <p>O navegador guarda arquivos para abrir mais rápido. Por isso, os arquivos que a página chama vão com um carimbo, como <code>geptec-kit.js?v=20270101v</code>, e o painel chama cada etapa como <code>professor/etapa7.html?v=1</code>. Se o arquivo muda e o carimbo não, o navegador pode continuar com o que guardou. Mude <code>TROCOU_O_CARIMBO</code>.</p>
   <div class="pf-play"><pre class="pf-cod">document.body.style.cssText = "margin:0;padding:6px 8px;font:600 12px/1.35 system-ui,sans-serif;color:#1b2126;background:#f3f6f4";
 // O painel chama cada etapa com um carimbo: "professor/etapa7.html?v=1".
 const TROCOU_O_CARIMBO = false;   // a etapa 7 foi corrigida; o carimbo passou para ?v=2?
 // o que o navegador do professor guardou da última visita
-const GUARDADO = { "professor/etapa7.html?v=1": "texto antigo", "geptec-kit.js?v=20261216q": "kit atual" };
-const pedidos = [`professor/etapa7.html?v=${TROCOU_O_CARIMBO ? 2 : 1}`, "geptec-kit.js?v=20261216q"];
+const GUARDADO = { "professor/etapa7.html?v=1": "texto antigo", "geptec-kit.js?v=20270101v": "kit atual" };
+const pedidos = [`professor/etapa7.html?v=${TROCOU_O_CARIMBO ? 2 : 1}`, "geptec-kit.js?v=20270101v"];
 document.body.innerHTML = pedidos.map(p =&gt; p in GUARDADO
     ? `📦 ${p}: usa o que guardou (&lt;b&gt;${GUARDADO[p]}&lt;/b&gt;)`
     : `⬇️ ${p}: baixa do servidor (&lt;b&gt;versão nova&lt;/b&gt;)`).join("&lt;br&gt;") +

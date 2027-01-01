@@ -3,7 +3,7 @@
    e, onde houver [data-instalar], o botão de instalar e o selo "Já funciona sem internet".
    Uso: <script src="js/offline.js?v=20261226a" defer></script> no index.html. */
 (function () {
-  const V = "20261226a";
+  const V = "20270101v";
   const BASE = new URL("../", document.currentScript.src).href;
   let pedido = null, pronto = false;
 

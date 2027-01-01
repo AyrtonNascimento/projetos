@@ -4,7 +4,7 @@ const semRede = () => navigator.onLine === false;
 
 export function iniciar(aviso) {
   if ("serviceWorker" in navigator && location.protocol !== "file:") {
-    navigator.serviceWorker.register("./sw.js?v=20261230g", { scope: "./" })
+    navigator.serviceWorker.register("./sw.js?v=20270101v", { scope: "./" })
       .then(() => navigator.serviceWorker.ready).then(() => { pronto = true; atualizarSlots(); })
       .catch(() => { /* navegador sem suporte ou bloqueado: o jogo segue funcionando com internet */ });
   }

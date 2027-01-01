@@ -13,7 +13,7 @@ const ARQUIVOS = [
   // o mascote 3D da página inicial (módulo comum a todos os jogos)
   "../mascote/pagina.js?quem=bequer&v=1", "../mascote/mascote.js", "../mascote/palco.js", "../mascote/personagens.js", "../geometriamolecular/vendor/three/three.module.min.js",
   "./", "index.html", "ra.html", "cartoes.html", "manifest.webmanifest?v=ic2", "rarv.css?v=20261226c", `acervo.js?v=${M}`, "desafios-dados.js?v=20261216",
-  "geptec-kit.js?v=20261216q", `js/offline.js?v=${V}`, ...MODULOS.map(m => `js/${m}.js?v=${NOVOS.includes(m) ? M2 : M}`),
+  "geptec-kit.js?v=20270101v", `js/offline.js?v=${V}`, ...MODULOS.map(m => `js/${m}.js?v=${NOVOS.includes(m) ? M2 : M}`),
   "geptec-circulo.png", "geptec-horizontal.png", "ifal-horizontal.png", "ifal-vertical.png", "avatar.png", "meunome.png", "sem-foto.svg",
   "icone-192.png?v=ic2", "icone-512.png?v=ic2",
   "lib/three/three.module.min.js", "lib/three/addons/controls/OrbitControls.js", "lib/three/addons/environments/RoomEnvironment.js",

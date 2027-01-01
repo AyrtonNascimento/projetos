@@ -15,7 +15,7 @@ const MODULOS = ["app", "atomo", "cartoes", "cotidiano", "dados", "gamificacao",
 const ARQUIVOS = [
   // o mascote 3D da página inicial (módulo comum a todos os jogos)
   "../mascote/pagina.js?quem=salino&v=1", "../mascote/mascote.js", "../mascote/palco.js", "../mascote/personagens.js", "../geometriamolecular/vendor/three/three.module.min.js",
-  "./", "index.html", "manifest.webmanifest?v=ic2", `css/domino.css?v=${V}`, ...MODULOS.map(m => `js/${m}.js?v=${V}`), "geptec-kit.js?v=1",
+  "./", "index.html", "manifest.webmanifest?v=ic2", `css/domino.css?v=${V}`, ...MODULOS.map(m => `js/${m}.js?v=${V}`), "geptec-kit.js?v=20270101v",
   "geptec-circulo.png", "geptec-horizontal.png", "ifal-horizontal.png", "ifal-vertical.png", "icone-192.png?v=ic2", "icone-512.png?v=ic2",
   "lib/three/three.module.min.js", "lib/three/addons/controls/OrbitControls.js", "lib/three/addons/environments/RoomEnvironment.js",
   "lib/three/addons/exporters/USDZExporter.js", "lib/three/addons/libs/fflate.module.js", "lib/qrcode/qrcode.js", "lib/aruco/aruco.js?v=1",
