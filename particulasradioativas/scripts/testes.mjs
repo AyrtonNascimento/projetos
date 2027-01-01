@@ -279,5 +279,65 @@ D.porId = por;
   tv(["R25", "R34", "R52"].every(id => aud.get(id) && aud.get(id).status === "Em testes"), "R25, R34 e R52 em testes na auditoria");
 }
 
+/* 8. V6.0: RadioLab RA, cartões de RA e Universo Nuclear VR */
+{
+  globalThis.location ??= { href: "http://localhost/", search: "", hash: "", pathname: "/" };
+  const tv = (c, n, x = "") => t(`V6.0 · ${n}`, c, x), ler = f => fs.readFileSync(path.join(RAIZ, f), "utf8"), Dp = { ...D, porId: por };
+  const Co = await import("../js/codigos.js"), Cr = await import("../js/cartoesra.js"), Le = await import("../js/leitorra.js");
+  /* os marcadores: únicos, permanentes e longe de todos os outros do portal */
+  tv(Co.CODIGOS.length === 100 && new Set(Co.CODIGOS).size === 100 && Co.BITS === 36, "100 marcadores 6 × 6, todos diferentes");
+  tv(Co.ORDEM.length === 82 && new Set(Co.ORDEM).size === 82, "82 marcadores em uso, sem repetição");
+  tv(B.every(n => Co.ORDEM.includes(n.id)) && Object.keys(Le.EMISSAO).every(e => Co.ORDEM.includes("em:" + e)), "todo núcleo da base e as seis emissões têm marcador");
+  tv(Co.ORDEM.slice(0, 6).join() === "em:alfa,em:betaMenos,em:gama,em:betaMais,em:captura,em:ti" && Co.codigoDe("u-238") === "RL-07", "ordem fixa dos marcadores (RL-00 a RL-05 são as emissões; U-238 é RL-07)");
+  const bits = v => BigInt(v).toString(2).padStart(36, "0"), giro = s => { let o = ""; for (let r = 0; r < 6; r++) for (let c = 0; c < 6; c++) o += s[(5 - c) * 6 + r]; return o; }, giros = s => [s, giro(s), giro(giro(s)), giro(giro(giro(s)))];
+  const dist = (a, b) => { let n = 0; for (let i = 0; i < 36; i++) if (a[i] !== b[i]) n++; return n; };
+  const aru = ler("../geometriamolecular/vendor/aruco/aruco.js"), bl = aru.slice(aru.indexOf("ARUCO_MIP_36h12")), comum = bl.slice(bl.indexOf("codeList: [") + 11, bl.indexOf("]")).split(",").map(s => s.trim());
+  const hex = f => [...ler(f).matchAll(/"(0x[0-9a-f]+)"/g)].map(m => m[1]);
+  const outros = [...comum, ...hex("../nomenclaturasoxigenadas/js/lab/codigos.js"), ...hex("../azonomes/js/lab/codigos.js"), ...hex("../ludodasligacoesquimicas/js/codigos.js")].map(bits), nossos = Co.CODIGOS.map(bits);
+  let minG = 99, minN = 99, minO = 99;
+  nossos.forEach((s, i) => { const g = giros(s); g.slice(1).forEach(x => { minG = Math.min(minG, dist(x, s)); }); nossos.forEach((o, j) => { if (j !== i) g.forEach(x => { minN = Math.min(minN, dist(x, o)); }); }); outros.forEach(o => g.forEach(x => { minO = Math.min(minO, dist(x, o)); })); });
+  tv(outros.length >= 500, "compara com os marcadores do dicionário, do OxiNomes, dos Azo e do Ludo", String(outros.length));
+  tv(minG >= 10 && minN >= 10 && minO >= 9, "nenhum marcador passa por outro (o leitor aceita até 4 erros)", `giro ${minG}, nossos ${minN}, outros ${minO}`);
+  /* duas cartas: núcleo + emissão */
+  const Cfalso = { produtoDe(D2, n, m){ if (m.produto && por.has(m.produto)) return por.get(m.produto); const p = PROCESSOS[m.tipo]; const A = n.A + p.dA, Z = n.Z + p.dZ; return { id: "x", nome: `${simbolo(Z)}-${A}`, A, Z }; } };
+  const tr = (id, em) => Le.transformar(Dp, Cfalso, por.get(id), em);
+  tv(tr("u-238", "alfa").produto && tr("u-238", "alfa").produto.id === "th-234", "U-238 + α → Th-234");
+  tv(tr("th-234", "betaMenos").produto && tr("th-234", "betaMenos").produto.id === "pa-234m", "Th-234 + β⁻ → Pa-234m (C8)");
+  tv(!tr("u-238", "betaMenos").produto && /não decai por β⁻/.test(tr("u-238", "betaMenos").texto), "U-238 + β⁻ é recusado, com os modos da base");
+  tv(tr("f-18", "betaMais").produto && tr("f-18", "betaMais").produto.Z === 8 && /CE\/β⁺/.test(tr("f-18", "betaMais").texto), "F-18 + β⁺ → O-18 (modo CE/β⁺ da base)");
+  tv(!tr("pb-206", "alfa").produto && /estável/.test(tr("pb-206", "alfa").texto), "núcleo estável não emite");
+  tv(!tr("u-238", "gama").produto && /não muda A nem Z/.test(tr("u-238", "gama").texto), "γ não transforma o núcleo");
+  tv(tr("pa-234m", "ti").produto && tr("pa-234m", "ti").produto.id === "pa-234", "Pa-234m + TI → Pa-234");
+  tv(/elétron e o antineutrino são criados nesse momento/.test(Le.EMISSAO.betaMenos.txt), "β⁻: o elétron é criado no decaimento, não estava no núcleo");
+  /* os cartões e os QR Codes: só rotas reais */
+  const app = ler("js/app.js"), rotasApp = [...app.match(/const ROTAS = \{([^}]*)\}/)[1].matchAll(/(\w+):/g)].map(m => m[1]);
+  const todos = Cr.cartoes(Dp); tv(todos.length === 82, "82 cartões (6 emissões e 76 núcleos)");
+  const SALAS_IDS = [...ler("js/salas.js").matchAll(/\{ id: "([a-z]+)", nome:/g)].map(m => m[1]);
+  const rotaOk = r => { const [p, a, b] = r.split("/"); if (!rotasApp.includes(p)) return false; if (p === "nuclideo" || p === "ra") return !a || por.has(a); if (p === "modelos") return por.has(a) && ["esferas", "transf"].includes(b) && (b !== "transf" || (por.get(a).modos || []).length > 0); if (p === "universo") return a === "sala" && SALAS_IDS.includes(b); return false; };
+  const ruins = todos.flatMap(c => Object.values(Cr.rotas(Dp, c)).filter(r => !rotaOk(r)).map(r => c.id + "→" + r));
+  tv(!ruins.length, "todos os QR Codes (conceito, RA e RV) apontam para rotas reais", ruins.slice(0, 4).join(" "));
+  tv(todos.every(c => (Cr.desafio(Dp, c) || "").length > 20), "todo cartão tem um desafio no verso");
+  tv(Cr.VERSOES.map(v => v[0]).join() === "normal,economica,contraste,ampliada", "versões normal, econômica, alto contraste e letras ampliadas");
+  const pg = n => Cr.paginar([...Array(10)].map((_, i) => ({ f: "f" + i, v: "v" + i })), n, true);
+  tv(pg(1).length === 20 && pg(4).length === 6 && pg(9).length === 4 && pg(9)[0].length === 9, "PDF com 1, 4 ou 9 cartões por folha, com verso");
+  const p4 = pg(4); tv(p4[1][0].x === p4[0][1].x && p4[1][1].x === p4[0][0].x, "o verso vem espelhado, para casar com a frente");
+  tv(/Ayrton Matheus da Silva Nascimento \(2025\)/.test(Cr.CREDITO), "créditos de autoria no verso");
+  const cr = ler("js/cartoesra.js"); tv(["image/svg+xml", "montarZip", "montarPDF", "GEPTEC, IFAL Campus Batalha", "Página conceitual"].every(s => cr.includes(s)), "SVG, ZIP, PDF, instituição e QR da página conceitual");
+  /* Universo Nuclear VR */
+  tv(SALAS_IDS.join() === "museu,cientistas,nucleo,emissoes,series,laboratorio,meiavida,aplicacoes", "as oito salas do Universo Nuclear VR", SALAS_IDS.join());
+  const sal = ler("js/salas.js"), pal = ler("js/palco3d.js"), uni = ler("js/universo.js");
+  tv(["Sentado, sem deslocamento", "🎯 Mira", "imOpcoes", "intersectObjects(pontos", "◀ Ponto anterior", "Próximo ponto ▶", "sala-2d"].every(s => sal.includes(s)), "pontos, mira, modo sentado, botões e lista 2D");
+  tv(pal.includes("item.imOpcoes") && pal.includes("com-mira") && pal.includes("get camera()") && pal.includes("✕ Sair"), "o palco leva os botões da sala e a mira para a tela imersiva, com ✕ Sair");
+  tv(uni.includes('modo === "sala"') && !uni.includes("em desenvolvimento"), "#/universo/sala/<sala> abre a sala; nada de V6.0 por fazer no Universo");
+  tv(!/Bário", "Ba", 141|Criptônio/.test(sal) && sal.includes("Hahn e Strassmann observaram que o urânio bombardeado produzia bário"), "a fissão usa só o texto revisado do site");
+  /* rotas, menu, sem internet, auditoria */
+  tv(rotasApp.includes("ra") && rotasApp.includes("cartoesra") && !app.includes('v: "V6.0"'), "rotas RadioLab RA e Cartões de RA; nenhum item do menu espera a V6.0");
+  const sw = ler("sw.js"); tv(["codigos", "leitorra", "ra", "cartoesra", "salas"].every(m => sw.includes(`"${m}"`)) && ["aruco/aruco.js?v=1", "qrcode/qrcode.js", "USDZExporter.js", "fflate.module.js"].every(s => sw.includes(s)), "módulos e bibliotecas da V6.0 guardados para usar sem internet");
+  const ra = ler("js/ra.js"); tv(ra.includes('rel = "ar"') && ra.includes("USDZExporter") && ra.includes("Sem câmera ou com uma carta só"), "Quick Look no iPhone e seleção manual equivalente");
+  tv(ler("js/leitorra.js").includes("nada é gravado nem enviado") && ra.includes("nada é gravado nem enviado"), "a câmera é processada só no aparelho");
+  const aud = new Map(REQUISITOS.map(r => [r.cod, r]));
+  tv(["R26", "R27", "R28"].every(id => aud.get(id) && aud.get(id).status === "Em testes"), "R26, R27 e R28 em testes na auditoria");
+}
+
 console.log(`${ok} testes passaram, ${falhas} falharam.`);
 process.exit(falhas ? 1 : 0);

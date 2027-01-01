@@ -11,7 +11,7 @@ export const VERSOES = [
   ["V3.0", "Construtor Nuclear", "equações, séries, ramificações, validação dupla e o modo Detetive nuclear", true],
   ["V4.0", "Jornada e Biblioteca", "10 mundos, 60 unidades, Biblioteca e Cientistas", true],
   ["V5.0", "Modelos 3D", "quatro estilos, comparação, o Nuclídeo em 3D, Estúdio 3D e divulgação", true],
-  ["V6.0", "RA, RV e cartões", "cartas na câmera e o Universo Nuclear"],
+  ["V6.0", "RA, RV e cartões", "cartões com marcador, duas cartas, Quick Look e o Universo Nuclear VR (oito salas)", true],
   ["V7.0", "Laboratório e investigações", "meia-vida, experimentos e Mundo Real"],
   ["V8.0", "Gamificação e questões", "XP, medalhas e banco de questões"],
   ["V9.0", "Turmas e aula ao vivo", "professor, estudantes e painéis"],

@@ -25,6 +25,9 @@ export const FALAS = {
   cientistas: "Cada descoberta veio de muita gente trabalhando junta. Leia as fichas e depois jogue: quem fez o quê?",
   modelos: "Escolha um núcleo e um estilo. Toque num próton ou num nêutron, e compare dois núcleos lado a lado. Eu também estou aqui em 3D!",
   divulgar: "Cada imagem sai com os créditos e a fonte dos dados. Confira o texto antes de publicar.",
+  universo: "Visite as salas do Universo Nuclear VR. Em RV, olhe para o anel amarelo para ir ao próximo ponto.",
+  ra: "Aponte a câmera para o marcador. Com um núcleo e uma emissão lado a lado, eu mostro a transformação!",
+  cartoesra: "Escolha os cartões e a versão. Imprima em tamanho real para o marcador ser lido.",
   sobre: "Aqui está de onde vem cada informação, quem criou o jogo e o que foi corrigido nas cartas.",
   auditoria: "Só conta como pronto o que foi testado. O resto fica com o status certo, sem enfeitar."
 };

@@ -194,11 +194,11 @@ body.c3d-aberto{overflow:hidden}
 .c3d-im-opc{display:flex;flex-wrap:wrap;gap:.4rem}
 .c3d-im-barra .bt{min-height:44px}
 .c3d-sair{background:#c4161c;color:#fff;border-color:#c4161c}
-.c3d-im-leg,.c3d-im-aviso{position:absolute;left:.7rem;right:.7rem;margin:0;background:rgba(7,11,29,.78);border-radius:10px;padding:.5rem .7rem;font-weight:700;line-height:1.4}
-.c3d-im-leg{bottom:calc(.7rem + env(safe-area-inset-bottom))}
-.c3d-im-aviso{bottom:calc(5.6rem + env(safe-area-inset-bottom));font-weight:400;font-size:.9rem}
-.c3d-im-aviso:empty{display:none}
-.c3d-imersivo.estereo .c3d-im-leg,.c3d-imersivo.estereo .c3d-im-aviso{display:none}
+.c3d-im-pe{position:absolute;left:4.9rem;right:.7rem;bottom:calc(.7rem + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:.4rem;max-height:45%;overflow-y:auto;pointer-events:none}
+.c3d-im-leg,.c3d-im-aviso{margin:0;background:rgba(7,11,29,.78);border-radius:10px;padding:.5rem .7rem;font-weight:700;line-height:1.4}
+.c3d-im-aviso{font-weight:400;font-size:.9rem}
+.c3d-im-leg:empty,.c3d-im-aviso:empty{display:none}
+.c3d-imersivo.estereo .c3d-im-pe{display:none}
 @media (max-width:560px){.c3d{padding:.55rem}.c3d-tela{height:58vh}.c3d-b{font-size:.85rem;padding:.35rem .6rem}}
 .c3d-vel{display:inline-flex;align-items:center;gap:6px;font-size:.9rem;font-weight:600}.c3d-vel select{min-height:40px;font:inherit;border:1.5px solid var(--borda);border-radius:8px;padding:2px 6px}
 .c3d:fullscreen{background:#fff;padding:14px;overflow:auto}.c3d:fullscreen .c3d-tela{height:calc(100vh - 220px)}
@@ -433,3 +433,26 @@ table.bl-tab{border-collapse:collapse;width:100%;font-size:.93rem;background:#ff
 .dv-bts{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
 .dv-cv{display:block;max-width:100%;max-height:70vh;height:auto;margin-top:10px;border-radius:12px;border:1px solid #d5dbe5;background:#10253B}
 .dv-cv:not([width]){display:none}
+/* ===== V6.0 · RadioLab RA, cartões e Universo Nuclear VR ===== */
+.mk-ov{position:fixed;inset:0;z-index:2147483000;background:#070b1d;color:#fff}
+.mk-ov video,.mk-ov .mk-3d{position:absolute;inset:0;width:100%;height:100%}.mk-ov video{object-fit:cover}
+.mk-status{position:absolute;top:max(.7rem,env(safe-area-inset-top));left:.7rem;right:.7rem;margin:0;background:rgba(7,11,29,.82);border-radius:10px;padding:.5rem .7rem;font-weight:700;text-align:center}
+.mk-baixo{position:absolute;left:0;right:0;bottom:0;display:grid;gap:.4rem;padding:.6rem .7rem max(.6rem,env(safe-area-inset-bottom));background:rgba(7,11,29,.82)}
+.mk-info{display:grid;gap:2px;font-weight:600}.mk-bts{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center}.mk-bts .btn{min-height:44px}
+.ra-bts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.ra-dicas{margin:.4rem 0 0;padding-left:1.2rem}
+.ra-sel{display:flex;flex-wrap:wrap;gap:12px;margin:8px 0}.ra-sel label{display:grid;gap:4px;font-weight:650;flex:1 1 220px}.ra-sel select{min-height:44px}
+.ra-res{font-weight:650;min-height:1.4em}
+.cr-painel{display:grid;gap:.8rem}.cr-linha{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:0}
+.cr-escolha{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.6rem}.cr-tg{display:inline-flex;gap:.35rem;align-items:center;min-height:44px;padding:4px 10px;border:1.5px solid var(--borda);border-radius:8px;font-weight:650}
+.cr-ops{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.7rem}.cr-ops label{display:grid;gap:4px;font-weight:650}.cr-ops input,.cr-ops select{min-height:44px}
+.cr-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1rem;margin-top:1rem}
+.cr-cartao{margin:0;background:#fff;border:1px solid var(--borda);border-radius:10px;padding:.6rem}
+.cr-par{display:grid;grid-template-columns:1fr 1fr;gap:.4rem}.cr-par img{width:100%;height:auto;display:block;border:1px solid var(--borda);border-radius:4px;background:#fff}
+.cr-cartao figcaption{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin-top:.5rem}
+.sala-2d{padding-left:1.3rem}.sala-2d li{margin:.35rem 0}
+/* a mira do Universo VR: um anel no centro (dois, nos óculos de papelão) */
+.c3d-imersivo.com-mira::after,.c3d-imersivo.com-mira.estereo::before{content:"";position:absolute;top:50%;left:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border:3px solid #ffd166;border-radius:50%;box-shadow:0 0 0 2px rgba(0,0,0,.55);pointer-events:none;z-index:3}
+.c3d-imersivo.com-mira.estereo::after{left:25%}.c3d-imersivo.com-mira.estereo::before{left:75%}
+/* o leitor de cartões: a barra do login sai da frente; o ♿ continua visível, com espaço à esquerda */
+body.c3d-aberto .ga-user{display:none!important}
+.mk-baixo{padding-left:78px;padding-right:12px}

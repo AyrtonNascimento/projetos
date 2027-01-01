@@ -78,6 +78,8 @@ export function montarCena(raiz, spec){
   const P = {
     THREE, get t(){ return t; }, set t(v){ t = v; }, get calmo(){ return semAnimar(); }, get tocando(){ return tocando; },
     add: o => conteudo.add(o), get conteudo(){ return conteudo; },
+    /* a câmera e o modo imersivo (as salas do Universo VR usam a mira no centro da vista) */
+    get camera(){ return cam; }, get modo(){ return im ? im.modo : null; }, get estereo(){ return !!estereo; },
     legenda(x){ if (leg.textContent !== x) { leg.textContent = x; if (im) im.leg.textContent = x; } },
     tocar(v){ tocando = v; pintarPlay(); },
     botao(rot, fn, { alterna = false } = {}){
@@ -189,7 +191,7 @@ export function montarCena(raiz, spec){
     ov.setAttribute("aria-label", spec.titulo + (modo === "ra" ? " em Realidade Aumentada" : " em Realidade Virtual"));
     ov.innerHTML = `<video class="c3d-video" playsinline muted autoplay hidden></video><div class="c3d-im-palco"></div>
       <div class="c3d-im-barra"><b>${modo === "ra" ? "📷 Realidade Aumentada" : "🥽 Realidade Virtual"}</b><span class="c3d-im-opc"></span><button type="button" class="btn c3d-sair">✕ Sair</button></div>
-      <p class="c3d-im-leg" aria-live="polite"></p><p class="c3d-im-aviso"></p>`;
+      <div class="c3d-im-pe"><p class="c3d-im-aviso"></p><p class="c3d-im-leg" aria-live="polite"></p></div>`;
     document.body.appendChild(ov);
     im = { ov, modo, palco: ov.querySelector(".c3d-im-palco"), leg: ov.querySelector(".c3d-im-leg"), aviso: ov.querySelector(".c3d-im-aviso"), opc: ov.querySelector(".c3d-im-opc"), stream: null };
     im.cap = barraCaptura(ov.querySelector(".c3d-im-barra"), fonteCap, nomeCap, { classe: "cap-c3d-im", marca: MARCA_CAP, legenda: legendaCap });
@@ -223,7 +225,9 @@ export function montarCena(raiz, spec){
       }, true);
       if (await temXR("immersive-vr") && im) op("🥽 Óculos VR (WebXR)", () => xr("immersive-vr"));
     }
-    if (im) { tamanho(); ligarLaco(); }
+    /* botões da própria cena na tela imersiva (as salas: anterior, próxima, mira, sem deslocamento) */
+    if (im && item && item.imOpcoes) item.imOpcoes.forEach(([r, fn, alt]) => { const b = op(r, fn, alt); if (alt && alt.ligado) b.setAttribute("aria-pressed", "true"); });
+    if (im) { ov.classList.toggle("com-mira", !!(item && item.mira)); tamanho(); ligarLaco(); }
   }
   async function xr(tipo){
     try {
