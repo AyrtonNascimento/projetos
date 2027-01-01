@@ -9,6 +9,7 @@ import { cartaNucleo, cartaEmissao } from "./cartaui.js";
 import { PROCESSOS } from "./motor.js";
 import { linhas, COR } from "./lab/grafico.js";
 import { num } from "./lab/mv.js";
+import { memoria, coop, professor, codificar } from "./modos-extra.js";
 
 const CHAVE = "radiolab-config", HIST = "radiolab-historico";
 const PADRAO = { nivel: "intermediario", sid: "", rodadas: 5, dicas: true, tempo: 0, gabarito: true, pontos: true, grupos: false, nomes: ["Grupo 1", "Grupo 2"] };
@@ -19,9 +20,16 @@ const SERIES_JOGO = [["", "Todas as séries"], ["u238", "Urânio-238"], ["u235",
 const nucCarta = (D, id) => cartaNucleo(D, { cod: "", id, cor: D.porId.get(id).estavel ? "#363435" : "#1b3a5a" }, { mini: true });
 const emBt = (D, em, extra = "") => `<button type="button" class="ct-bt mao-c${extra}" data-em="${em}" aria-label="Jogar a carta ${esc(EMISSOES[em].nome)}">${cartaEmissao(D, em, { mini: true })}</button>`;
 
-export function montar(el, ctx, [modo]){
+export function montar(el, ctx, [modo, arg]){
   if (!modo) return lobby(el, ctx);
-  if (!Pm.JOGAVEIS.includes(modo)) { el.innerHTML = `<p class="vazio">Este modo ainda não está disponível. <a href="#/jogar">Escolher outro modo</a></p>`; return; }
+  if (!Pm.JOGAVEIS.includes(modo)) { el.innerHTML = `<p class="vazio">Este modo não existe. <a href="#/jogar">Escolher outro modo</a></p>`; return; }
+  if (modo === "memoria") return memoria(el, ctx, config());
+  if (modo === "coop") return coop(el);
+  if (modo === "professor") {
+    let sub = null;
+    professor(el, ctx, arg, d => { sub = d.modo === "memoria" ? memoria(el, ctx, { ...config(), ...d }, { sair: "#/jogar/professor/" + arg, titulo: d.titulo }) : partida(el, ctx, d.modo, d); });
+    return { desmontar(){ if (sub && sub.desmontar) sub.desmontar(); } };
+  }
   return partida(el, ctx, modo);
 }
 
@@ -60,8 +68,8 @@ function lobby(el, ctx){
 }
 
 /* ---------- a partida ---------- */
-function partida(el, ctx, modo){
-  const D = ctx.D, c = config(), M = Pm.MODOS.find(m => m.id === modo), NV = Pm.NIVEIS.find(n => n.id === c.nivel) || Pm.NIVEIS[2];
+function partida(el, ctx, modo, desafio = null){
+  const D = ctx.D, c = desafio ? { ...config(), ...desafio, pontos: true } : config(), M = Pm.MODOS.find(m => m.id === modo), NV = Pm.NIVEIS.find(n => n.id === c.nivel) || Pm.NIVEIS[2];
   const jog = c.grupos ? c.nomes.map((n, i) => n || (i < 2 ? `Grupo ${i + 1}` : "")).filter(Boolean) : ["Você"];
   const total = modo === "aprender" ? 1 : c.rodadas, base = (Date.now() % 100000) + 1;
   const S = { i: 0, pts: jog.map(() => 0), rodadas: [], q: null, erros: 0, ajudas: 0, fim: false, relogio: null };
@@ -208,9 +216,9 @@ function partida(el, ctx, modo){
     const ord = jog.map((n, k) => [n, S.pts[k]]).sort((a, b) => b[1] - a[1]);
     mesa.innerHTML = `<h2 tabindex="-1">${modo === "aprender" ? "Tutorial concluído!" : "Fim da partida"}</h2>
       <p>${ac} de ${total} rodada${total > 1 ? "s" : ""} certa${ac === 1 ? "" : "s"}.${c.pontos && modo !== "aprender" ? ` ${jog.length > 1 ? `Placar: ${ord.map(([n, p]) => `${esc(n)} ${p}`).join(" · ")}.` : `Você fez <b>${S.pts[0]}</b> pontos.`}` : ""}</p>
-      ${sug ? `<div class="ret ok"><b>Sugestão:</b> ${esc(sug.por)} Que tal o nível <b>${esc(Pm.NIVEIS.find(n => n.id === sug.para).nome)}</b>? <button type="button" class="btn" id="mudaN">Mudar para ${esc(Pm.NIVEIS.find(n => n.id === sug.para).nome)}</button></div>` : ""}
+      ${sug && !desafio ? `<div class="ret ok"><b>Sugestão:</b> ${esc(sug.por)} Que tal o nível <b>${esc(Pm.NIVEIS.find(n => n.id === sug.para).nome)}</b>? <button type="button" class="btn" id="mudaN">Mudar para ${esc(Pm.NIVEIS.find(n => n.id === sug.para).nome)}</button></div>` : ""}
       ${c.gabarito && modo !== "aprender" ? `<details class="painel"><summary>Gabarito das rodadas</summary><ol>${S.rodadas.map(r => `<li>${r.certo ? "✔" : "✘"} ${esc(r.gab)}</li>`).join("")}</ol></details>` : ""}
-      <p class="linha"><a class="btn" href="#/jogar/${modo}/${Date.now()}">↻ Jogar de novo</a> <a class="btn sec" href="#/jogar">Outro modo</a> ${modo === "aprender" ? `<a class="btn" href="#/jogar/cadeia">Agora sozinho: Cadeia radioativa ▶</a>` : ""}</p>`;
+      <p class="linha"><a class="btn" href="${desafio ? `#/jogar/professor/${codificar(desafio)}` : `#/jogar/${modo}/${Date.now()}`}">↻ Jogar de novo</a> <a class="btn sec" href="#/jogar">Outro modo</a> ${modo === "aprender" ? `<a class="btn" href="#/jogar/cadeia">Agora sozinho: Cadeia radioativa ▶</a>` : ""}</p>`;
     const mn = $("#mudaN", mesa); if (mn) mn.onclick = () => { gravar(CHAVE, { ...config(), nivel: sug.para }); mn.textContent = "Nível trocado ✔"; mn.disabled = true; };
     foco(); $("#placar", el).textContent = "Partida encerrada"; cap.agora();
   }

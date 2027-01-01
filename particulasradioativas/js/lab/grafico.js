@@ -22,7 +22,7 @@ export function marcas(min, max, n = 5){
 export function linhas(el, spec){
   const { W, H } = medidas(el), uid = "g" + Math.random().toString(36).slice(2, 8);
   el.classList.add("graf");
-  el.innerHTML = `<div class="graf-cab">${spec.titulo ? `<h4>${esc(spec.titulo)}</h4>` : ""}${spec.simulado ? `<span class="simul">dados simulados</span>` : ""}</div>
+  el.innerHTML = `<div class="graf-cab">${spec.titulo ? `<p class="graf-tit">${esc(spec.titulo)}</p>` : ""}${spec.simulado ? `<span class="simul">dados simulados</span>` : ""}</div>
     <ul class="graf-leg" aria-hidden="true"></ul>
     <div class="graf-area"><svg viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="${uid}t" preserveAspectRatio="xMidYMid meet"><title id="${uid}t"></title><g class="gg"></g></svg><div class="graf-dica" hidden></div></div>
     <details class="graf-tab"><summary>Ver os dados em tabela</summary><div class="tab-rol"></div></details>`;
@@ -87,6 +87,6 @@ export function linhas(el, spec){
 export function barras(el, { titulo, itens, unid = "", fmt = v => num(v, 2), simulado = false }){
   const max = Math.max(...itens.map(i => i.v)) || 1;
   el.classList.add("graf");
-  el.innerHTML = `<div class="graf-cab">${titulo ? `<h4>${esc(titulo)}</h4>` : ""}${simulado ? `<span class="simul">dados simulados</span>` : ""}</div>
+  el.innerHTML = `<div class="graf-cab">${titulo ? `<p class="graf-tit">${esc(titulo)}</p>` : ""}${simulado ? `<span class="simul">dados simulados</span>` : ""}</div>
     <ul class="barras" role="list">${itens.map(i => `<li><span class="b-rot">${esc(i.rot)}</span><span class="b-trilho"><span class="b-barra" style="width:${(i.v / max * 100).toFixed(1)}%;background:${i.cor || COR.s1}"></span></span><span class="b-v">${esc(fmt(i.v))}${unid ? " " + esc(unid) : ""}</span>${i.nota ? `<small>${esc(i.nota)}</small>` : ""}</li>`).join("")}</ul>`;
 }

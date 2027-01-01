@@ -100,7 +100,7 @@ D.porId = por;
   const todas = Bar.baralho(D); tc(todas.length === 108, "baralho digital com 108 cartas: " + todas.length);
   for (const s of D.series) tc(s.membros.every(id => todas.some(c => c.id === id)), `série ${s.id}: todo membro tem carta`);
   tc(Bar.tintaSobre("#FFF112") !== "#ffffff" && Bar.tintaSobre("#16212c") === "#ffffff", "texto legível sobre a cor da carta");
-  for (const nivel of ["iniciante","basico","intermediario","avancado","especialista"]) for (const modo of Pm.JOGAVEIS) for (let s=1;s<=40;s++) {
+  for (const nivel of ["iniciante","basico","intermediario","avancado","especialista"]) for (const modo of Pm.COM_RODADAS) for (let s=1;s<=40;s++) {
     const q = Pm.gerar(D, modo, { nivel, seed: s*7919 + nivel.length });
     tc(q.ajudas && q.ajudas.length===3 && q.ajudas.every(x=>x), `${modo}/${nivel}: 3 ajudas`);
     tc(typeof Pm.gabarito(D,q)==="string", `${modo}/${nivel}: gabarito`);
@@ -548,6 +548,30 @@ D.porId = por;
   tv(Pf.MATRIZ.every(m => ids.unidade.includes(m[0]) && m[2].every(c => todas.includes(c)) && m[3]) && todas.every(c => cont(c) < Pf.MATRIZ.length) && Pf.MATRIZ.every(m => m[2].length <= 2), "matriz: unidades reais, no máximo duas habilidades por linha e nenhuma habilidade em todas");
   tv(OBR.every(c => cont(c) > 0), "toda habilidade pedida aparece na matriz");
   tv(app.includes('professor: "professor"') && app.includes('r: "professor"') && !app.includes('v: "V10.0"') && ["professor", "professor-dados"].every(m => ler("sw.js").includes(`"${m}"`)), "rota #/professor no menu e sem internet");
+}
+
+/* ---------- V10.0 B: os três modos que faltavam ---------- */
+{
+  const tv = (c, n, x = "") => t(`V10.0 · ${n}`, c, x), ler = f => fs.readFileSync(path.join(RAIZ, f), "utf8");
+  globalThis.location ??= { href: "http://localhost/particulasradioativas/" };
+  const Me = await import("../js/memoria.js"), Dp = { ...D, porId: por };
+  tv(Pm.MODOS.length === 12 && Pm.MODOS.every(m => !m.v && m.icone) && Pm.JOGAVEIS.length === 12, "os 12 modos da seção 16 estão jogáveis, nenhum 'em desenvolvimento'");
+  let uni = true, tam = true;
+  for (const nv of Object.keys(Me.NIVEL_MEM)) for (let s = 1; s <= 40; s++) { const g = Me.gerarMemoria(Dp, nv, s), f = g.cartas.map(c => c.t); if (new Set(f).size !== f.length) uni = false; if (g.pares.length !== Me.NIVEL_MEM[nv].pares || g.cartas.length !== 2 * g.pares.length) tam = false; }
+  tv(uni, "memória: nenhuma face se repete no tabuleiro (40 sorteios por nível)"); tv(tam, "memória: cada nível tem o número certo de pares");
+  const pr = Me.candidatos(Dp, "produto");
+  tv(pr.length > 20 && pr.every(p => Dp.nuclideos.some(n => (p.a.startsWith(n.nome + " ")) && (n.modos || []).some(m => m.produto && por.get(m.produto).nome === p.b))), "memória: todo decaimento → produto vem de um modo documentado na base");
+  const g = Me.gerarMemoria(Dp, "intermediario", 3), c0 = g.cartas[0], par = g.cartas.find(c => c.p === c0.p && c !== c0), outra = g.cartas.find(c => c.p !== c0.p);
+  tv(Me.formaPar(c0, par) && !Me.formaPar(c0, outra) && !Me.formaPar(c0, c0), "memória: par certo, par errado e a mesma carta duas vezes");
+  tv(Me.pontosMemoria(8, 0) === 80 && Me.pontosMemoria(8, 100) === 0, "memória: pontos nunca ficam negativos");
+  const X = await import("../js/modos-extra.js"), d = { modo: "cadeia", nivel: "avancado", sid: "u238", rodadas: 10, tempo: 120, dicas: false, gabarito: true, titulo: "Série do urânio. 2º B" };
+  const cod = X.codificar(d), vo = X.decodificar(cod);
+  tv(JSON.stringify(vo) === JSON.stringify(d), "desafio do professor: o link leva exatamente as regras escolhidas", cod);
+  tv(X.decodificar(cod.replace("avancado", "deus")) === null && X.decodificar(cod.replace(".10.", ".999.")) === null && X.decodificar("coop.basico.-.5.0.1.1.x") === null && X.decodificar(X.codificar({ ...d, titulo: "<script>" })) === null && X.decodificar("a.b") === null, "desafio do professor: link alterado ou com modo, nível ou rodadas fora da lista é recusado");
+  tv(X.BASES.every(b => Pm.JOGAVEIS.includes(b)) && !X.BASES.includes("professor") && !X.BASES.includes("coop"), "o desafio só usa modos que existem e não chama a si mesmo");
+  const mx = ler("js/modos-extra.js"); tv(mx.includes("#/aovivo") && mx.includes("Construir a série") && mx.includes('tipo: "link"'), "missão cooperativa pela aula ao vivo; desafio vai para a turma como tarefa");
+  tv(["memoria", "modos-extra"].every(m => ler("sw.js").includes(`"${m}"`)), "os modos novos funcionam sem internet");
+  tv(!/\(V3\.0\)\.<\/p>/.test(ler("js/nuclideo.js")), "a ficha não promete mais a espectroscopia para uma versão passada");
 }
 
 console.log(`${ok} testes passaram, ${falhas} falharam.`);

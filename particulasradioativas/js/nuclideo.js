@@ -36,7 +36,7 @@ export function montar(el, ctx, [id]){
     <section class="painel"><h2>Modos de decaimento</h2>${n.estavel ? `<p><span class="em em-estavel"><i>✓</i>estável</span> Este nuclídeo não decai: é um fim de cadeia.</p>` : `<ul class="modos">${n.modos.map(m => `<li>${emissao(m)}<span class="pct">${pct(m.pct)}</span><span class="barra-pct" aria-hidden="true"><i style="width:${Math.max(1, m.pct)}%"></i></span><span>→ ${m.produto ? `<a href="#/nuclideo/${m.produto}">${esc(por.get(m.produto).nome)}</a>` : `${esc(m.produtoNotacao)} <span class="dica">(fora da base)</span>`}</span>${m.nota ? `<span class="dica" style="flex-basis:100%">${esc(m.nota)}</span>` : ""}</li>`).join("")}</ul>
       ${n.outros.length ? `<p class="dica" style="margin-top:10px">Também: ${n.outros.map(o => `${esc(o.nome)} (${pct(o.pct)})`).join("; ")}. São ramos raros, fora das cadeias deste jogo.</p>` : ""}
       ${n.modos.length > 1 ? `<p class="dica" style="margin-top:10px">Ramificação: cada núcleo segue <b>um</b> desses caminhos. As porcentagens dizem quantos núcleos, em média, seguem cada um.</p>` : ""}`}
-      <p class="dica" style="margin-top:10px">γ não é um modo de decaimento à parte: é a saída de energia de um núcleo em estado excitado. Os níveis de energia entram no modo de espectroscopia (V3.0).</p>
+      <p class="dica" style="margin-top:10px">γ não é um modo de decaimento à parte: é a saída de energia de um núcleo em estado excitado. Um modo de espectroscopia, com os níveis de energia, só entra quando a base tiver esses dados do IAEA (hoje ela tem só o nível do Pa-234m).</p>
     </section>
   </div>
   ${destinos.length ? `<section class="lousa" style="margin-top:16px" aria-labelledby="lousaT"><h2 id="lousaT">Balanço nuclear</h2>

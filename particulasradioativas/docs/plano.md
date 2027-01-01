@@ -133,3 +133,34 @@ Na V1.0, a aba de Auditoria vai ler esta matriz requisito por requisito (seção
 5. Autenticação GEPTEC, a API `api/radiolab.php` com as tabelas `radiolab_` e o registro no site, no GDD, no Diagnóstico e no Valida.
 6. A aba **Auditoria do Produto Educacional**, com esta matriz.
 7. O mascote em 2D. Todo o resto aparece como "em desenvolvimento", sem botão falso.
+
+## 7. Situação em 01/01/2027: as dez versões entregues
+
+| Versão | O que entrou | Commit |
+|---|---|---|
+| V1.0 | Base de 76 nuclídeos (IAEA), motor do balanço, mapa das séries, cartas corrigidas (C1 a C8) | ver o GDD |
+| V1.1 | 3D, RA e RV do núcleo | ver o GDD |
+| V2.0 | 80 cartas digitais, regras e modos básicos | 41be0e1 |
+| V3.0 | Construtor de séries | 1e0524f |
+| V4.0 | Jornada de 8 mundos e 6 trilhas | 21c2fbe |
+| V5.0 | Modelos 3D | 6d296f3 |
+| V6.0 | RA/RV e cartões | 6cbd4ec |
+| V7.0 | Laboratório e Mundo Real | 0802861 |
+| V8.0 | XP e banco de 527 questões | 2a6049f |
+| V9.0 | Turmas, aula ao vivo e painel | 71f4b4f |
+| V10.0 | Caderno do professor e BNCC (47e3450); 12 modos, acessibilidade, Valida e auditoria | ver o GDD |
+
+### Acessibilidade (seção 31)
+
+Verificação automática em navegador sem janela, nas 44 páginas, a 390 px e a 1280 px: idioma da página, um único h1, ordem dos títulos, texto alternativo, nome de botões e links, rótulos dos campos, alvos de pelo menos 24 px, tabindex positivo, elementos com foco escondidos, ids repetidos, contraste do texto (4,5:1, ou 3:1 no texto grande) e foco visível em 25 tabulações por página.
+
+Achados e correções: o verde da barra GEPTEC (#1f8a3b, 4,41:1 sobre branco) passou a #1b7a34; os títulos dos gráficos deixaram de ser h4 soltos; o painel ganhou um h2. Depois disso, nenhum problema nas duas larguras.
+
+Não foi feito: teste com leitor de tela real (NVDA, TalkBack, VoiceOver) e com pessoas com deficiência. O contraste sobre imagens e dentro das cenas 3D não é medido pela verificação.
+
+### O que continua pendente
+
+- Revisão científica dos 76 registros e revisão pedagógica do caderno e do mapa da BNCC pela equipe.
+- Teste em aparelhos reais (RA com cartão impresso, RV com óculos) e com uma turma real.
+- Coleta do GEPTEC Valida com juízes e estudantes.
+- Modo de espectroscopia (R19): bloqueado até a base ter os níveis de energia do IAEA.

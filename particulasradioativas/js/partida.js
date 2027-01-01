@@ -1,6 +1,6 @@
 /* RadioLab 3D · motor das partidas (V2.0, seções 10, 16, 17 e 29 do prompt). Sem DOM e determinístico:
    o sorteio usa semente, e toda correção é feita por regra (A, Z e a base de decaimentos), nunca por IA.
-   Modos jogáveis: aprender, emissao, final, inicial, serie, perdida, cadeia, detetive (V3.0) e meiavida (V7.0, em desafiomv.js). */
+   Modos jogáveis: aprender, emissao, final, inicial, serie, perdida, cadeia, detetive (V3.0), meiavida (V7.0, em desafiomv.js) e, desde a V10.0, memoria, coop e professor (telas em modos-extra.js). */
 import { emitir, conferir, caminhos, PROCESSOS } from "./motor.js";
 import { simbolo, zDe, nomeElemento } from "./elementos.js";
 import { cadeia } from "./baralho.js";
@@ -24,12 +24,14 @@ export const MODOS = [
   { id: "inicial", nome: "Núcleo inicial", sobre: "Sabendo o produto e a emissão, descubra de onde ele veio.", icone: "⏪" },
   { id: "final", nome: "Núcleo final", sobre: "Sabendo o núcleo e a emissão, descubra o produto.", icone: "⏩" },
   { id: "detetive", nome: "Detetive nuclear", sobre: "Uma equação da cadeia tem um erro científico. Qual é, e por quê?", icone: "🕵️" },
-  { id: "memoria", nome: "Memória radioativa", sobre: "Associar cartas, símbolos e conceitos.", v: "V8.0" },
+  { id: "memoria", nome: "Memória radioativa", sobre: "Associar cartas, símbolos e conceitos.", icone: "🧠" },
   { id: "meiavida", nome: "Desafio da meia-vida", sobre: "Interpretar dados, tabelas e gráficos de decaimento com meias-vidas reais.", icone: "⏳" },
-  { id: "coop", nome: "Missão cooperativa", sobre: "Construir uma série em grupo, cada um no seu aparelho.", v: "V9.0" },
-  { id: "professor", nome: "Desafio do professor", sobre: "Regras personalizadas enviadas para a turma.", v: "V9.0" }
+  { id: "coop", nome: "Missão cooperativa", sobre: "Construir uma série em grupo, cada um no seu aparelho.", icone: "🤝" },
+  { id: "professor", nome: "Desafio do professor", sobre: "Regras personalizadas enviadas para a turma.", icone: "🎯" }
 ];
 export const JOGAVEIS = MODOS.filter(m => !m.v).map(m => m.id);
+/* os modos que sorteiam rodadas aqui (a memória, a missão cooperativa e o desafio do professor têm tela própria em modos-extra.js) */
+export const COM_RODADAS = JOGAVEIS.filter(m => !["memoria", "coop", "professor"].includes(m));
 
 /* categorias de erro da seção 29 */
 export const ERROS = {

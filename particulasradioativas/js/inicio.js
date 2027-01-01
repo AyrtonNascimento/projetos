@@ -15,7 +15,7 @@ export const VERSOES = [
   ["V7.0", "Laboratório e investigações", "10 experimentos, simulador de meia-vida, 8 investigações com caderno científico, 15 módulos do Mundo Real e o Desafio da meia-vida", true],
   ["V8.0", "Gamificação e questões", "XP, níveis, medalhas, passaporte, certificado e banco de questões com simulados e avaliação diagnóstica", true],
   ["V9.0", "Turmas e aula ao vivo", "turmas com tarefas, aula ao vivo com séries em grupo, cartas, núcleo em 3D e papéis da equipe, e o painel pedagógico", true],
-  ["V10.0", "Validação e Professor", "GEPTEC Valida e caderno do professor"]
+  ["V10.0", "Consolidação e Professor", "caderno do professor com o mapa da BNCC, os 12 modos de jogo, acessibilidade conferida nas 44 páginas e a ficha no GEPTEC Valida", true]
 ];
 
 export function montar(el, ctx){
