@@ -28,6 +28,11 @@ export const FALAS = {
   universo: "Visite as salas do Universo Nuclear VR. Em RV, olhe para o anel amarelo para ir ao próximo ponto.",
   ra: "Aponte a câmera para o marcador. Com um núcleo e uma emissão lado a lado, eu mostro a transformação!",
   cartoesra: "Escolha os cartões e a versão. Imprima em tamanho real para o marcador ser lido.",
+  laboratorio: "Escreva a sua hipótese antes de simular. Depois compare com os dados: é assim que a ciência avança!",
+  meiavida: "Um núcleo sozinho é imprevisível; muitos juntos seguem a curva. Aumente N₀ e veja a diferença.",
+  investigar: "Problema, hipótese, dados, evidências e conclusão. Guarde cada etapa no caderno científico.",
+  mundoreal: "A radiação tem usos e riscos. Pense nos benefícios, nos limites e nas questões éticas de cada caso.",
+  caderno: "Tudo o que você guardou fica neste aparelho. Baixe o arquivo para entregar ao professor.",
   sobre: "Aqui está de onde vem cada informação, quem criou o jogo e o que foi corrigido nas cartas.",
   auditoria: "Só conta como pronto o que foi testado. O resto fica com o status certo, sem enfeitar."
 };

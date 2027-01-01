@@ -1,9 +1,11 @@
 /* RadioLab 3D · motor das partidas (V2.0, seções 10, 16, 17 e 29 do prompt). Sem DOM e determinístico:
    o sorteio usa semente, e toda correção é feita por regra (A, Z e a base de decaimentos), nunca por IA.
-   Modos jogáveis nesta versão: aprender, emissao, final, inicial, serie, perdida e cadeia. */
+   Modos jogáveis: aprender, emissao, final, inicial, serie, perdida, cadeia, detetive (V3.0) e meiavida (V7.0, em desafiomv.js). */
 import { emitir, conferir, caminhos, PROCESSOS } from "./motor.js";
 import { simbolo, zDe, nomeElemento } from "./elementos.js";
 import { cadeia } from "./baralho.js";
+import { gerarMV, gabaritoMV } from "./desafiomv.js";
+export { corrigirMV } from "./desafiomv.js";
 
 export const NIVEIS = [
   { id: "iniciante", nome: "Iniciante", sobre: "Os símbolos e o que cada emissão faz com A e Z (a tabela de ΔA e ΔZ fica à vista)." },
@@ -11,7 +13,7 @@ export const NIVEIS = [
   { id: "intermediario", nome: "Intermediário", sobre: "Várias emissões em sequência (trechos de 3 a 5 passos)." },
   { id: "avancado", nome: "Avançado", sobre: "As séries completas, do início ao núcleo estável." },
   { id: "especialista", nome: "Especialista", sobre: "Ramificações, o estado metaestável Pa-234m e a gama da transição isomérica." },
-  { id: "pesquisador", nome: "Pesquisador", sobre: "Dados, gráficos de meia-vida e hipóteses.", v: "V7.0" }
+  { id: "pesquisador", nome: "Pesquisador", sobre: "Tudo do Especialista e, no Desafio da meia-vida, dados simulados, identificação pelo gráfico e hipóteses." }
 ];
 export const MODOS = [
   { id: "aprender", nome: "Aprender a jogar", sobre: "Tutorial guiado: o RadioLab mostra a carta certa e explica cada passo.", icone: "🎓" },
@@ -23,7 +25,7 @@ export const MODOS = [
   { id: "final", nome: "Núcleo final", sobre: "Sabendo o núcleo e a emissão, descubra o produto.", icone: "⏩" },
   { id: "detetive", nome: "Detetive nuclear", sobre: "Uma equação da cadeia tem um erro científico. Qual é, e por quê?", icone: "🕵️" },
   { id: "memoria", nome: "Memória radioativa", sobre: "Associar cartas, símbolos e conceitos.", v: "V8.0" },
-  { id: "meiavida", nome: "Desafio da meia-vida", sobre: "Interpretar dados e gráficos.", v: "V7.0" },
+  { id: "meiavida", nome: "Desafio da meia-vida", sobre: "Interpretar dados, tabelas e gráficos de decaimento com meias-vidas reais.", icone: "⏳" },
   { id: "coop", nome: "Missão cooperativa", sobre: "Construir uma série em grupo, cada um no seu aparelho.", v: "V9.0" },
   { id: "professor", nome: "Desafio do professor", sobre: "Regras personalizadas enviadas para a turma.", v: "V9.0" }
 ];
@@ -105,7 +107,13 @@ function ajudas(q, D){
 }
 
 /* ---------- gerar uma questão ---------- */
-export function gerar(D, modo, { nivel = "intermediario", sid = null, seed = 1 } = {}){
+export function gerar(D, modo, { nivel: nivel0 = "intermediario", sid = null, seed = 1 } = {}){
+  if (modo === "meiavida") return gerarMV(D, nivel0, seed);
+  /* fora do Desafio da meia-vida, o Pesquisador joga as cadeias como o Especialista */
+  const nivel = nivel0 === "pesquisador" ? "especialista" : nivel0, q = gerarCadeias(D, modo, nivel, sid, seed);
+  q.nivel = nivel0; return q;
+}
+function gerarCadeias(D, modo, nivel, sid, seed){
   const r = sorteio(seed);
   if (modo === "aprender") {
     const ids = ["rn-222", "po-218", "pb-214", "bi-214", "po-214", "pb-210"];
@@ -196,6 +204,7 @@ export function corrigirDetetive(D, q, i){
 
 /* a resposta esperada, para o gabarito */
 export function gabarito(D, q){
+  if (q.modo === "meiavida") return gabaritoMV(q);
   const a = D.porId.get(q.de), b = D.porId.get(q.para);
   if (q.modo === "emissao") return `${equacao(a, q.tipo, b)} (${q.tipo === "ti" ? "γ da transição isomérica" : PROCESSOS[q.tipo].nome})`;
   if (q.modo === "final" || q.modo === "inicial") return equacao(a, q.tipo, b);

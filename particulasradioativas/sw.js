@@ -5,9 +5,9 @@
    Módulo novo em js/ entra em MODULOS (confira com: node ../ferramentas/conferir-offline.mjs particulasradioativas). */
 const V = new URL(self.location.href).searchParams.get("v") || "0";
 const CACHE = "radiolab-" + V, EXTERNO = "radiolab-externo";
-const MODULOS = ["app","auditoria","auditoria-dados","diagrama","elementos","inicio","mascote","motor","nuclideo","nuclideos","offline","series","sobre","verso","palco3d","cenas3d","universo","baralho","partida","cartaui","cartas","regras","jogar","construtor","construtor-motor","blocos","unidade","jornada","biblioteca","cientistas","modelos","divulgar","codigos","leitorra","ra","cartoesra","salas","jornada/indice","jornada/m1","jornada/m2","jornada/m3","jornada/m4","jornada/m5","jornada/m6","jornada/m7","jornada/m8","jornada/m9","jornada/m10"];
+const MODULOS = ["app","auditoria","auditoria-dados","diagrama","elementos","inicio","mascote","motor","nuclideo","nuclideos","offline","series","sobre","verso","palco3d","cenas3d","universo","baralho","partida","cartaui","cartas","regras","jogar","construtor","construtor-motor","blocos","unidade","jornada","biblioteca","cientistas","modelos","divulgar","codigos","leitorra","ra","cartoesra","salas","laboratorio","meiavida","investigar","mundoreal","caderno","desafiomv","lab/mv","lab/grafico","lab/caderno","lab/experimentos","lab/investigacoes","lab/mundoreal","jornada/indice","jornada/m1","jornada/m2","jornada/m3","jornada/m4","jornada/m5","jornada/m6","jornada/m7","jornada/m8","jornada/m9","jornada/m10"];
 const ARQUIVOS = [
-  "./", "index.html", "manifest.webmanifest?v=ic2", "css/radiolab.css?v=7", ...MODULOS.map(m => `js/${m}.js`), "js/app.js?v=7", "geptec-kit.js?v=1",
+  "./", "index.html", "manifest.webmanifest?v=ic2", "css/radiolab.css?v=8", ...MODULOS.map(m => `js/${m}.js`), "js/app.js?v=8", "geptec-kit.js?v=1",
   "dados/nuclideos.json",
   "img/cientistas/rutherford.jpg", "img/cientistas/chadwick.jpg",
   "geptec-circulo.png", "geptec-horizontal.png", "ifal-horizontal.png", "ifal-vertical.png", "icone-192.png?v=ic2", "icone-512.png?v=ic2",

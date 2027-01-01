@@ -7,6 +7,8 @@ import * as Pm from "./partida.js";
 import { EMISSOES, ROT } from "./baralho.js";
 import { cartaNucleo, cartaEmissao } from "./cartaui.js";
 import { PROCESSOS } from "./motor.js";
+import { linhas, COR } from "./lab/grafico.js";
+import { num } from "./lab/mv.js";
 
 const CHAVE = "radiolab-config", HIST = "radiolab-historico";
 const PADRAO = { nivel: "intermediario", sid: "", rodadas: 5, dicas: true, tempo: 0, gabarito: true, pontos: true, grupos: false, nomes: ["Grupo 1", "Grupo 2"] };
@@ -127,6 +129,12 @@ function partida(el, ctx, modo){
         <ol class="det-lista" role="list">${q.linhas.map((l, i) => `<li><button type="button" class="det-bt mao-c" data-i="${i}"><span class="det-n">${i + 1}</span> ${esc(Pm.linhaDet(l))}</button></li>`).join("")}</ol>
         <div id="ret"></div>${ajudaHTML()}${desistir()}`;
       $$(".det-bt", mesa).forEach(bt => bt.onclick = () => { const r = Pm.corrigirDetetive(D, q, +bt.dataset.i); if (!r.certo) bt.classList.add("det-ok"); responder(r); if (r.certo) bt.classList.add("det-erro"); });
+    } else if (modo === "meiavida") {
+      mesa.innerHTML = `<h2>${esc(q.enun)}</h2>${q.grafico ? `<div id="mvGraf"></div>` : ""}
+        ${q.tabela ? `<div class="tab-rol"><table class="tab">${q.simulado ? `<caption>Dados simulados</caption>` : ""}<thead><tr>${q.tabela.cab.map(c => `<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${q.tabela.lin.map(l => `<tr>${l.map(c => `<td>${esc(String(c))}</td>`).join("")}</tr>`).join("")}</tbody></table></div>` : ""}
+        <div class="ops mv-ops" role="group" aria-label="Alternativas">${q.op.map((o, i) => `<button type="button" class="op mao-c" data-i="${i}">${esc(o)}</button>`).join("")}</div><div id="ret"></div>${ajudaHTML()}${desistir()}`;
+      if (q.grafico) linhas($("#mvGraf", mesa), { titulo: q.grafico.titulo, x: { rot: `tempo (${q.grafico.u.nome})` }, y: { rot: "núcleos restantes" }, series: [{ nome: "Núcleos restantes", cor: COR.s1, marcas: true, pts: q.grafico.pts }], linhaY: { y: q.grafico.N0 / 2, rot: "metade" }, fmtY: v => num(v, 0) });
+      $$(".mv-ops .op", mesa).forEach(bt => bt.onclick = () => { const r = Pm.corrigirMV(q, +bt.dataset.i); if (!r.certo) { bt.classList.add("errada"); bt.disabled = true; } else bt.classList.add("certa"); responder(r); });
     } else cadeiaMesa();
     ligarAjuda(); ligarDesistir();
   }

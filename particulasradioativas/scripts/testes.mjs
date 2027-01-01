@@ -339,5 +339,66 @@ D.porId = por;
   tv(["R26", "R27", "R28"].every(id => aud.get(id) && aud.get(id).status === "Em testes"), "R26, R27 e R28 em testes na auditoria");
 }
 
+/* 9. V7.0: Laboratório Virtual, meia-vida, investigações, Mundo Real e caderno */
+{
+  const tv = (c, n, x = "") => t(`V7.0 · ${n}`, c, x), ler = f => fs.readFileSync(path.join(RAIZ, f), "utf8"), Dp = { ...D, porId: por };
+  const MV = await import("../js/lab/mv.js"), Ex = await import("../js/lab/experimentos.js"), Iv = await import("../js/lab/investigacoes.js");
+  const Mu = await import("../js/lab/mundoreal.js"), Dm = await import("../js/desafiomv.js"), Bl = await import("../js/blocos.js"), Ji = await import("../js/jornada/indice.js");
+  const perto = (a, b, e = 1e-9) => Math.abs(a - b) <= e * Math.max(1, Math.abs(b));
+  /* fórmulas */
+  tv(perto(MV.teorico(1000, 16, 8), 250) && perto(MV.teorico(800, 3.7, 2.1), MV.teoricoExp(800, 3.7, 2.1)), "N = N₀(1/2)^(t/T½) e N = N₀e^(−λt) dão o mesmo valor");
+  tv(perto(MV.lambda(10), Math.LN2 / 10) && perto(MV.vidaMedia(10), 10 / Math.LN2), "λ = ln 2 / T½ e vida média = T½ / ln 2");
+  tv(perto(MV.tempoParaFracao(0.125, 5), 15) && perto(MV.fracao(10, 5), 0.25), "tempo para uma fração e fração depois de um tempo");
+  tv(perto(MV.atividade(100, 1e6), Math.LN2 / 100 * 1e6), "atividade A = λN em becquerel");
+  tv(MV.MEIA_VIDA_DADO > 3.7 && MV.MEIA_VIDA_DADO < 3.9, "meia-vida dos dados ≈ 3,8 lançamentos", MV.MEIA_VIDA_DADO);
+  tv(perto(MV.paraSegundos(1, "a"), 31556925.974592) && MV.UNIDADES.length >= 6, "unidades de tempo, com o ano da base");
+  tv(MV.num(1234.5, 1) === "1.234,5" && /× ?10/.test(MV.num(3e9)), "números em português e notação científica", MV.num(1234.5, 1) + " " + MV.num(3e9));
+  /* simulação */
+  const s1 = MV.simular({ N0: 1000, T: 1, tMax: 5, seed: 3 }), s2 = MV.simular({ N0: 1000, T: 1, tMax: 5, seed: 3 });
+  tv(JSON.stringify(s1) === JSON.stringify(s2) && s1.every((p, i) => !i || p.N <= s1[i - 1].N) && s1.every(p => Number.isInteger(p.N) && p.N >= 0), "sorteio reprodutível, só diminui e é de núcleos inteiros");
+  const rp = MV.repetir({ N0: 10000, T: 1, tMax: 3, rep: 10, seed: 2 });
+  tv(rp.runs.length === 10 && Math.abs(rp.mediaFim - 1250) < 60 && rp.minFim <= rp.mediaFim && rp.maxFim >= rp.mediaFim && rp.desvio > 0, "10 repetições: a média fica perto da curva teórica (1250)", rp.mediaFim);
+  const est = MV.meiaVidaDosDados(MV.simular({ N0: 10000, T: 2, tMax: 8, passos: 80, seed: 5 }));
+  tv(est > 1.85 && est < 2.15, "a meia-vida estimada dos dados fica perto da real (2)", est);
+  tv(perto(MV.meiaVidaDosDados(MV.curva(100, 4, 12, 24)), 4, 1e-6), "a meia-vida tirada da curva teórica é exata");
+  const d = MV.lancarDados(600, 20, 4); tv(d[0].N === 600 && d.at(-1).N < 60, "dados: 600 dados somem aos poucos");
+  /* conteúdo */
+  const E = Ex.EXPERIMENTOS, I = Iv.INVESTIGACOES, M = Mu.MUNDO, REFS = { ...Ji.REFS, ...Ex.REFS_LAB };
+  const CE = ["id", "t", "sim", "intro", "objetivo", "fund", "hipotese", "variaveis", "proc", "interp", "concl", "q", "refs"];
+  tv(E.length === 10 && E.every(x => CE.every(k => x[k]) && x.proc.length >= 3 && x.q.length === 3 && ["ind", "dep", "ctrl"].every(k => x.variaveis[k])), "10 experimentos com as 12 seções e 3 questões", E.filter(x => !CE.every(k => x[k])).map(x => x.id).join());
+  const SIM_IDS = [...ler("js/laboratorio.js").match(/const SIMS = \{([\s\S]*?)\n\};/)[1].matchAll(/^  (\w+)\(C/gm)].map(m => m[1]);
+  tv(E.every(x => SIM_IDS.includes(x.sim)) && new Set(E.map(x => x.sim)).size === 10, "cada experimento tem a sua simulação", SIM_IDS.join());
+  const CI = ["id", "t", "ferr", "problema", "hipotese", "plano", "coleta", "analise", "evidencias", "conclusao", "reflexao", "refs"];
+  const FERR = [...ler("js/investigar.js").match(/const FERR = \{([\s\S]*?)\n\};/)[1].matchAll(/^  (\w+)\(C/gm)].map(m => m[1]);
+  tv(I.length === 8 && Iv.ETAPAS.length === 9 && I.every(x => CI.every(k => x[k]) && FERR.includes(x.ferr)), "8 investigações nas 9 etapas, cada uma com a sua ferramenta", FERR.join());
+  const CM = ["id", "t", "problema", "contexto", "conceitos", "esquema", "caso", "benef", "limites", "etica", "ex", "refs"];
+  tv(M.length === 15 && M.every(x => CM.every(k => x[k]) && x.ex.length === 2), "15 módulos do Mundo Real com todas as partes e 2 exercícios", M.filter(x => !CM.every(k => x[k])).map(x => x.id).join());
+  const qs = [...E.flatMap(x => x.q), ...M.flatMap(x => x.ex)];
+  tv(qs.every(q => q.p && Array.isArray(q.op) && q.op.length >= 3 && new Set(q.op).size === q.op.length && q.c >= 0 && q.c < q.op.length && q.ex), `${qs.length} questões com opções distintas, gabarito e explicação`);
+  const refsRuins = [...E, ...I, ...M].flatMap(x => x.refs.filter(r => !REFS[r]).map(r => x.id + ":" + r));
+  tv(!refsRuins.length, "toda referência existe", refsRuins.join());
+  const txt = JSON.stringify([E, I, M]), marc = Bl.marcadores(txt), semBase = [...new Set(marc.filter(id => !por.has(id)))];
+  tv(marc.length > 20 && !semBase.length, `os ${marc.length} marcadores de nuclídeo apontam para a base`, semBase.join());
+  const app = ler("js/app.js"), rotasApp = [...app.match(/const ROTAS = \{([^}]*)\}/)[1].matchAll(/(\w+):/g)].map(m => m[1]);
+  const idsDe = { laboratorio: E.map(x => x.id), investigar: I.map(x => x.id), mundoreal: M.map(x => x.id) };
+  const linkOk = h => { const [r, a] = h.replace(/^#\//, "").split("/"); return rotasApp.includes(r) && (!a || !idsDe[r] || idsDe[r].includes(a)) && (!a || r !== "meiavida" || por.has(a)) && (!a || r !== "nuclideo" || por.has(a)); };
+  const lr = M.flatMap(x => (x.links || []).map(l => l[1])).filter(h => !linkOk(h)); tv(!lr.length, "os links do Mundo Real levam a rotas reais", lr.join());
+  tv(M.every(x => (!x.calc || (por.has(x.calc.id) && por.get(x.calc.id).meiaVida && MV.UNIDADES.some(u => u.id === x.calc.u))) && (!x.modelo || por.has(x.modelo))), "calculadoras e modelos 3D usam nuclídeos da base");
+  tv(M.filter(x => x.historia).length === 1, "um módulo de história, com a linha do tempo");
+  /* o jogo: modo Meia-vida e nível Pesquisador */
+  tv(Pm.JOGAVEIS.some(m => (m.id || m) === "meiavida") && Pm.NIVEIS.every(n => !n.v) && Pm.NIVEIS.length === 6, "modo Meia-vida e os 6 níveis jogáveis");
+  let ruins = 0; for (const nv of Pm.NIVEIS) for (let s = 1; s <= 60; s++) { const q = Dm.gerarMV(Dp, nv.id, s); if (!q || q.op.length !== 4 || new Set(q.op).size !== 4 || q.c < 0 || q.c > 3 || !q.enun || !q.ex || !Dm.corrigirMV(q, q.c).certo || Dm.corrigirMV(q, (q.c + 1) % 4).certo) ruins++; }
+  tv(!ruins, "rodadas de meia-vida com 4 opções distintas em todos os níveis (360 sorteios)", ruins);
+  tv(Dm.USADOS.every(id => por.has(id) && por.get(id).meiaVida), "o desafio usa só nuclídeos da base com meia-vida");
+  const rp2 = Pm.gerar(Dp, "cadeia", { nivel: "pesquisador", seed: 9 }); tv(rp2 && rp2.nivel === "pesquisador", "cadeia no nível Pesquisador");
+  /* rotas, menu, sem internet, auditoria */
+  tv(["laboratorio", "meiavida", "investigar", "mundoreal", "caderno"].every(r => rotasApp.includes(r) && app.includes(`r: "${r}"`)), "rotas e menu das cinco telas novas");
+  tv(!/v: "V7\.0"/.test(app), "nenhum item do menu espera a V7.0");
+  const sw = ler("sw.js"); tv(["laboratorio", "meiavida", "investigar", "mundoreal", "caderno", "desafiomv", "lab/mv", "lab/grafico", "lab/caderno", "lab/experimentos", "lab/investigacoes", "lab/mundoreal"].every(m => sw.includes(`"${m}"`)), "as 12 peças novas funcionam sem internet");
+  tv(ler("js/lab/grafico.js").includes("dados simulados") && Ex.AVISO.includes("dados simulados"), "os dados simulados vêm marcados");
+  const aud = new Map(REQUISITOS.map(r => [r.cod, r]));
+  tv(["R24", "R29", "R30", "R31", "R32"].every(id => aud.get(id) && aud.get(id).status === "Em testes"), "R24 e R29 a R32 em testes na auditoria");
+}
+
 console.log(`${ok} testes passaram, ${falhas} falharam.`);
 process.exit(falhas ? 1 : 0);
