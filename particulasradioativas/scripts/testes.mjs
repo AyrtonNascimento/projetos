@@ -437,5 +437,62 @@ D.porId = por;
   tv(ler("js/certificado.js").includes("não vale carga horária") && ler("js/certificado.js").includes("não é guardado nem enviado"), "o certificado é de participação e não guarda o nome");
 }
 
+/* 11. V8.0 (parte B): banco de questões, correção, diagnóstico do erro, simulado e diagnóstica */
+{
+  const tv = (c, n, x = "") => t(`V8.0 B · ${n}`, c, x), ler = f => fs.readFileSync(path.join(RAIZ, f), "utf8");
+  const Bq = await import("../js/banco/indice.js"), Tm = await import("../js/banco/temas.js"), Au = await import("../js/banco/autorais.js");
+  const Ji = await import("../js/jornada/indice.js"), Ex = await import("../js/lab/experimentos.js"), Mr = await import("../js/lab/mundoreal.js");
+  const DD = { ...D, porId: por }, Q = Bq.banco(DD), REF = { ...Ji.REFS, ...Ex.REFS_LAB };
+  tv(Q.length >= 500, `pelo menos 500 questões (${Q.length})`);
+  tv(new Set(Q.map(q => q.id)).size === Q.length, "identificadores únicos");
+  const ruins = Q.map(q => [q.id, Bq.validar(q)]).filter(([, e]) => e.length);
+  tv(!ruins.length, "todas as questões têm os campos da seção 30 e são coerentes", JSON.stringify(ruins.slice(0, 3)));
+  tv(Object.keys(Tm.FORMATOS).every(f => Q.some(q => q.formato === f)) && Q.every(q => Tm.FORMATOS[q.formato]), "os 12 formatos estão no banco");
+  tv(Tm.TEMAS.every(tm => Q.filter(q => q.tema === tm.id).length >= 3), "os 10 temas com pelo menos 3 questões cada");
+  tv([1, 2, 3, 4, 5].every(n => Q.some(q => q.nivel === n)), "os 5 níveis de dificuldade");
+  tv(Object.keys(Tm.ERROS).length === 10 && Tm.ERROS.meiavida, "10 categorias de erro (as 9 do jogo e a meia-vida)");
+  tv(Q.every(q => q.ref.every(r => REF[r])), "toda referência citada existe na bibliografia");
+  tv(Q.every(q => q.rev === Tm.REVISAO.aguardando || q.rev === Tm.REVISAO.automatica), "toda questão mostra a situação de revisão");
+  /* nenhuma atribuição a prova oficial nas questões do RadioLab */
+  tv(!Q.some(q => /\b(enem|fuvest|unicamp|vestibular|inep)\b/i.test([q.enun, q.res, ...(q.op || [])].join(" "))), "nenhuma questão é atribuída ao ENEM ou a vestibular");
+  /* os exercícios do Laboratório e do Mundo Real entram com os mesmos códigos do XP */
+  const nExp = Ex.EXPERIMENTOS.reduce((s, e) => s + e.q.length, 0), nMr = Mr.MUNDO.reduce((s, m) => s + m.ex.length, 0);
+  tv(Q.filter(q => q.origem === "experimento").length === nExp && Ex.EXPERIMENTOS.every(e => e.q.every((_, k) => Bq.porId(DD, `exp-${e.id}-${k + 1}`))), "exercícios do Laboratório com os códigos exp-<id>-<n>");
+  tv(Q.filter(q => q.origem === "mundo").length === nMr && Mr.MUNDO.every(m => m.ex.every((_, i) => Bq.porId(DD, `mr-${m.id}-${i + 1}`))), "exercícios do Mundo Real com os códigos mr-<id>-<n>");
+  tv(!Q.some(q => /^(u|un)-/.test(q.id)), "as questões da Jornada ficam fora (já valem XP lá)");
+  /* meias-vidas citadas nas autorais batem com a base */
+  const citadas = [["carbono-14", "c-14", "5 700 anos"], ["radônio-222", "rn-222", "3,8222 dias"], ["flúor-18", "f-18", "109,77 minutos"], ["trítio", "h-3", "12,32 anos"], ["césio-137", "cs-137", "30,08 anos"], ["cobalto-60", "co-60", "1 925,28 dias"], ["iodo-131", "i-131", "8,0252 dias"], ["urânio-238", "u-238", "4,468 bilhões"], ["neptúnio-237", "np-237", "2,144 milhões"], ["rádio-226", "ra-226", "1 600 anos"]];
+  const val = id => { const n = por.get(id).meiaVida; return String(n.valor); };
+  tv(citadas.every(([, id, txt]) => { const v = parseFloat(txt.replace(/\s/g, "").replace(",", ".")), b = parseFloat(val(id)); return Math.abs(v - (txt.includes("bilh") ? b / 1e9 : txt.includes("milh") ? b / 1e6 : b)) < 1e-6 * Math.max(1, v); }), "as meias-vidas citadas nas questões autorais são as da base");
+  const txtAu = Au.AUTORAIS.map(q => JSON.stringify(q)).join(" ");
+  tv(citadas.every(([, , txt]) => txtAu.includes(txt)), "cada meia-vida conferida aparece mesmo nas autorais");
+  /* correção: cada formato */
+  const pega = f => Q.find(q => q.formato === f);
+  tv(Q.filter(q => Array.isArray(q.op)).every(q => Bq.corrigir(q, q.c).certo && q.op.every((_, i) => i === q.c || (Bq.corrigir(q, i).certo === false && Tm.ERROS[Bq.corrigir(q, i).cat] && Bq.corrigir(q, i).texto))), "escolha: a certa vale e cada distrator devolve a categoria e a justificativa");
+  tv(Q.filter(q => q.formato === "calculo").every(q => Bq.corrigir(q, String(q.resp.v).replace(".", ",")).certo && q.erros.every(e => { const r = Bq.corrigir(q, e.v); return !r.certo && r.cat === e.cat; })), "cálculo: aceita vírgula e reconhece cada erro previsto com a sua categoria");
+  const ce = pega("calculo"); tv(Bq.corrigir(ce, "abc").cat === null && Bq.corrigir(ce, "999999").cat === "calculo", "cálculo: texto pede número; valor desconhecido cai em erro de cálculo");
+  const eq = pega("equacao"), E = eq.eq;
+  tv(Bq.corrigir(eq, { ...E, simbolo: E.simbolo.toLowerCase() }).certo && Bq.corrigir(eq, { ...E, A: E.A + 4 }).cat === "massa" && Bq.corrigir(eq, { ...E, Z: E.Z + 2 }).cat === "carga" && Bq.corrigir(eq, { ...E, simbolo: "Xx" }).cat === "identificacao" && Bq.corrigir(eq, { A: 1, Z: 1, simbolo: "H" }).cat === "emissao", "equação: diagnostica massa, carga, símbolo e emissão");
+  const se = pega("serie"); tv(Bq.corrigir(se, se.ordem).certo && Bq.corrigir(se, se.ordem.slice().reverse()).cat === "ordem", "série: ordem certa e ordem trocada");
+  const od = pega("ordenacao"); tv(Bq.corrigir(od, od.ordem).certo && !Bq.corrigir(od, od.ordem.slice().reverse()).certo, "ordenação");
+  const as = pega("associacao"); tv(Bq.corrigir(as, as.pares.map(p => p[1])).certo && !Bq.corrigir(as, as.pares.map(p => p[1]).reverse()).certo, "associação");
+  tv(Q.filter(q => q.formato === "preenchimento").every(q => Bq.corrigir(q, "  " + q.aceitas[0].toUpperCase() + " ").certo && !Bq.corrigir(q, "xyz").certo), "preenchimento: ignora maiúsculas, acentos e espaços");
+  const di = pega("discursiva"); tv(Bq.corrigir(di, "texto").autoavaliacao && Bq.autoavaliar(di, di.criterios.length).certo && !Bq.autoavaliar(di, 0).certo, "discursiva: autoavaliação pelos critérios, sem nota automática");
+  /* simulado e diagnóstica */
+  const s1 = Bq.simulado(Q, { n: 10, seed: 5 }), s2 = Bq.simulado(Q, { n: 10, seed: 5 });
+  tv(s1.length === 10 && s1.map(q => q.id).join() === s2.map(q => q.id).join() && new Set(s1.map(q => q.tema)).size >= 8 && !s1.some(q => q.formato === "discursiva"), "simulado: 10 questões de temas variados, repetível pela semente, sem discursiva");
+  const dg = Bq.diagnostica(Q, 3); tv(dg.length === 20 && Tm.TEMAS.every(tm => dg.filter(q => q.tema === tm.id).length === 2) && dg.every(q => q.nivel <= 3), "diagnóstica: duas questões de cada tema, níveis 1 a 3");
+  const rel = Bq.relatorio(s1.map((q, k) => ({ q, r: k < 4 ? { certo: true } : { certo: false, cat: "massa" } })));
+  tv(rel.certas === 4 && rel.total === 10 && rel.porCat.massa === 6 && Object.values(rel.porTema).reduce((s, v) => s + v.total, 0) === 10, "relatório: acertos por tema e erros por categoria");
+  tv(Bq.ordemOpcoes(pega("vf"), 9).join() === "0,1" && Bq.ordemOpcoes(pega("multipla"), 9).length === pega("multipla").op.length, "verdadeiro ou falso não embaralha; múltipla escolha embaralha");
+  /* telas, rotas e sem internet */
+  const app = ler("js/app.js"), qs = ler("js/questoes.js");
+  tv(app.includes('questoes: "questoes"') && app.includes('r: "questoes/praticar"') && app.includes('r: "questoes/enem"') && !app.includes('v: "V8.0"'), "rota #/questoes e os dois itens do menu (sem ‘em desenvolvimento’)");
+  tv(["questoes", "banco/temas", "banco/gerar", "banco/autorais", "banco/indice", "banco/render"].every(m => ler("sw.js").includes(`"${m}"`)), "o banco funciona sem internet");
+  tv(qs.includes('conquistar("bq", q.id)') && !/-\s*\d+\s*XP|perde(r)? XP/i.test(qs), "acerto vale XP uma vez; errar não tira XP");
+  tv(qs.includes("gov.br/inep") && qs.includes("não reproduz questões de provas oficiais") && !/cronômetro obrigatório|tempo esgotado|tempo acabou/i.test(qs), "ENEM só com fontes oficiais; cronômetro só opcional");
+  tv(qs.includes("pvSair") && qs.includes("Sair sem terminar"), "o simulado tem botão de sair");
+}
+
 console.log(`${ok} testes passaram, ${falhas} falharam.`);
 process.exit(falhas ? 1 : 0);

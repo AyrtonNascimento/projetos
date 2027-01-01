@@ -13,7 +13,7 @@ export const VERSOES = [
   ["V5.0", "Modelos 3D", "quatro estilos, comparação, o Nuclídeo em 3D, Estúdio 3D e divulgação", true],
   ["V6.0", "RA, RV e cartões", "cartões com marcador, duas cartas, Quick Look e o Universo Nuclear VR (oito salas)", true],
   ["V7.0", "Laboratório e investigações", "10 experimentos, simulador de meia-vida, 8 investigações com caderno científico, 15 módulos do Mundo Real e o Desafio da meia-vida", true],
-  ["V8.0", "Gamificação e questões", "XP, medalhas e banco de questões"],
+  ["V8.0", "Gamificação e questões", "XP, níveis, medalhas, passaporte, certificado e banco de questões com simulados e avaliação diagnóstica", true],
   ["V9.0", "Turmas e aula ao vivo", "professor, estudantes e painéis"],
   ["V10.0", "Validação e Professor", "GEPTEC Valida e caderno do professor"]
 ];

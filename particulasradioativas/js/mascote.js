@@ -34,6 +34,7 @@ export const FALAS = {
   mundoreal: "A radiação tem usos e riscos. Pense nos benefícios, nos limites e nas questões éticas de cada caso.",
   caderno: "Tudo o que você guardou fica neste aparelho. Baixe o arquivo para entregar ao professor.",
   progresso: "O XP vem do que você já fez: refazer não soma de novo e errar não tira pontos. Cada medalha mostra quanto falta.",
+  questoes: "Use as ajudas sem medo: errar aqui não tira pontos. Depois de responder, veja o tipo de erro e a resolução.",
   certificado: "Confira o seu nome e imprima. O certificado registra a participação, sem nota nem carga horária.",
   sobre: "Aqui está de onde vem cada informação, quem criou o jogo e o que foi corrigido nas cartas.",
   auditoria: "Só conta como pronto o que foi testado. O resto fica com o status certo, sem enfeitar."
