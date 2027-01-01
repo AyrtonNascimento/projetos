@@ -220,7 +220,8 @@ case 'entrar':
         $ja = nxQ($pdo, 'SELECT saiu FROM oxc_sala_part WHERE sala_id = ? AND usuario_id = ?', [$s['id'], $u['id']]);
         if ($ja && (int)$ja[0]['saiu'] === 2) erro(403, 'Quem conduz retirou você desta sala. Converse com essa pessoa.');
         if ($s['estado'] !== 'aberta') { if ($ja) return; erro(409, 'Esta sala já terminou.'); }   // quem participou ainda pode ver o resultado
-        if ($ja) { if ((int)$ja[0]['saiu'] === 0) return; nxX($pdo, 'UPDATE oxc_sala_part SET saiu = 0 WHERE sala_id = ? AND usuario_id = ?', [$s['id'], $u['id']]); }
+        $cheia = fn() => (int)nxV($pdo, 'SELECT COUNT(*) FROM oxc_sala_part WHERE sala_id = ? AND saiu = 0', [$s['id']]) >= ($s['cfg']['amigos'] ? OS_AMIGOS : OS_MAX_PART);
+        if ($ja) { if ((int)$ja[0]['saiu'] === 0) return; if ($cheia()) erro(409, $s['cfg']['amigos'] ? 'A sala está cheia: a mesa tem lugar para ' . OS_AMIGOS . ' pessoas.' : 'A sala está cheia.'); nxX($pdo, 'UPDATE oxc_sala_part SET saiu = 0 WHERE sala_id = ? AND usuario_id = ?', [$s['id'], $u['id']]); }
         else {
             if ($s['so_turma'] && !(int)nxV($pdo, 'SELECT COUNT(*) FROM oxc_turma_alunos WHERE turma_id = ? AND usuario_id = ?', [$s['turma_id'], $u['id']])) erro(403, 'Esta sala é só para a turma. Entre primeiro na turma, com o código dela, na página Turmas.');
             $max = $s['cfg']['amigos'] ? OS_AMIGOS : OS_MAX_PART;

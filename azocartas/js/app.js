@@ -6,7 +6,7 @@ import { P, ligar, salvar } from "./progresso.js"; import { ligarAparencia, esta
 import { capturaHTML } from "../../capdom.js?v=2";
 import * as OFF from "./offline.js"; import { vestir, despir } from "./mascote.js";
 const NOME = "AzoCartas";
-const ROTAS = { inicio: ["inicio", "Início"], jogar: ["jogar", "Jogar"], aprender: ["aprender", "Unidades curtas"], desafios: ["desafios", "Desafios"], cartas: ["cartastela", "O baralho"], desempenho: ["desempenho", "Meu desempenho"], sobre: ["sobre", "Sobre o projeto"] };
+const ROTAS = { inicio: ["inicio", "Início"], jogar: ["jogar", "Jogar"], aprender: ["aprender", "Unidades curtas"], desafios: ["desafios", "Desafios"], cartas: ["cartastela", "O baralho"], sala: ["sala", "Ao vivo"], desempenho: ["desempenho", "Meu desempenho"], sobre: ["sobre", "Sobre o projeto"] };
 /* áreas que ficam em lab.html */
 const LAB = ["unidade", "investigar", "mundo", "moleculas", "molecula", "comparar", "ra", "rv", "cartoes"]; let atual = null, pedido = 0, aqui = "", abriu = false;
 const foto = () => ({ x: xp(P), n: nivel(xp(P)).n, m: new Set(missoes(P).filter(m => m.ok).map(m => m.id)), d: new Set(medalhas(P).filter(m => m.ok).map(m => m.t)) }); let antes = foto();

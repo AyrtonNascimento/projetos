@@ -1,12 +1,13 @@
 <?php
 /*
- * OxiCartas · as regras do jogo no servidor (partidas da sala ao vivo). É a tradução de oxicartas/js/motor.js: mesmas regras, mesmos nomes.
+ * OxiCartas e AzoCartas · as regras do jogo no servidor (partidas da sala ao vivo). É a tradução de oxicartas/js/motor.js: mesmas regras, mesmos nomes.
  * O teste oxicartas/scripts/testes-servidor.mjs joga as mesmas partidas nos dois e compara carta por carta.
  * A partida ($j) é um array: c (regras), maos, monte, descarte, cor, vez, sentido, pend, pendTipo, comprou, gritou, fim, jogadas, historico.
  * p conta as mudanças de vez e de mão: serve para recusar um toque repetido ou atrasado.
  */
 if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === '_oxicartas_motor.php') { http_response_code(404); exit; }
-require_once __DIR__ . '/_oxicartas_cartas.php';
+// o baralho vem de quem inclui: o AzoCartas carrega o seu (_azocartas_cartas.php) antes; sem nenhum, vale o do OxiCartas
+if (!defined('OC_CARTAS')) require_once __DIR__ . '/_oxicartas_cartas.php';
 
 const OC_CORES = ['vm', 'vd', 'am', 'az'];
 
