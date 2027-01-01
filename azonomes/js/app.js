@@ -6,7 +6,7 @@ import { P, ligar, salvar } from "./progresso.js"; import { ligarAparencia, esta
 import { capturaHTML } from "../../capdom.js?v=2";
 import * as OFF from "./offline.js"; import { vestir, despir } from "./mascote.js";
 const NOME = "AzoNomes";
-const ROTAS = { inicio: ["inicio", "Início"], jogar: ["jogar", "Jogar"], aprender: ["aprender", "Aprender"], desafios: ["desafios", "Desafios"], cartas: ["cartastela", "O baralho"], desempenho: ["desempenho", "Meu desempenho"], sobre: ["sobre", "Sobre o projeto"] };
+const ROTAS = { inicio: ["inicio", "Início"], jogar: ["jogar", "Jogar"], aprender: ["aprender", "Aprender"], desafios: ["desafios", "Desafios"], cartas: ["cartastela", "O baralho"], sala: ["sala", "Ao vivo"], desempenho: ["desempenho", "Meu desempenho"], sobre: ["sobre", "Sobre o projeto"] };
 let atual = null, pedido = 0, aqui = "", abriu = false;
 const foto = () => ({ x: xp(P), n: nivel(xp(P)).n, m: new Set(missoes(P).filter(m => m.ok).map(m => m.id)), d: new Set(medalhas(P).filter(m => m.ok).map(m => m.t)) }); let antes = foto();
 function chip(){ const t = xp(P), e = $("#xpChip"); e.hidden = false; e.innerHTML = `<b>${nivel(t).nome}</b><span>${t} XP</span>`; }
