@@ -111,6 +111,8 @@ export function montar(el, ctx){
     const n = atual(), cheio = cam().passos.length >= MAX_PASSOS, s = C.serieDe(D, cam().inicio);
     /* o alvo é o fim da série; na série do netúnio, o Bi-209 ainda decai (meia-vida enorme) até o Tl-205 */
     const fimSerie = s && (n.id === s.fim && s.fimEstendido ? s.fimEstendido : s.fim);
+    /* série completa (XP da V8.0): do primeiro núcleo ao chumbo (ou tálio) estável, passo a passo, sem o "completar pela base" */
+    if (s && cam().inicio === s.inicio && cam().passos.length && (n.id === s.fim || n.id === s.fimEstendido) && !cam().passos.some(p => p.auto)) ctx.progresso.conquistar("ser", s.id);
     $("#cnPasso", el).innerHTML = `<h2>3. Próximo passo</h2>
       <div class="series-bt" role="group" aria-label="Como adicionar o passo">
         <button type="button" data-m="emissao" aria-pressed="${modoPasso === "emissao"}">Escolher a emissão</button>
@@ -138,7 +140,7 @@ export function montar(el, ctx){
     if (ok) {
       const conferir = () => {
         const r = C.conferirPrevisao(n, pendente, $("#pvA", el).value, $("#pvZ", el).value), out = $("#pvRet", el);
-        if (r.certo) return adicionarEmissao(pendente, `Previsão certa. ${r.texto}`);
+        if (r.certo) { ctx.progresso.conquistar("eq", `${n.id}:${pendente}`); return adicionarEmissao(pendente, `Previsão certa. ${r.texto}`); }
         out.className = "ret erro"; out.textContent = r.texto;
       };
       ok.onclick = conferir; $$("#pvA, #pvZ", el).forEach(i => i.onkeydown = e => { if (e.key === "Enter") conferir(); });
@@ -172,7 +174,7 @@ export function montar(el, ctx){
     const d = C.caminhoDocumentado(D, atual().id, para);
     if (!d) { dizer(C.NAO_CONFIRMADA); return; }
     const cabe = Math.max(0, MAX_PASSOS - cam().passos.length);
-    fazer(s => s.caminhos[s.ativo].passos.push(...d.passos.slice(0, cabe)), `${Math.min(cabe, d.passos.length)} passos documentados inseridos (ramo de ${pctTxt(d.prob * 100)}).`);
+    fazer(s => s.caminhos[s.ativo].passos.push(...d.passos.slice(0, cabe).map(p => ({ ...p, auto: true }))), `${Math.min(cabe, d.passos.length)} passos documentados inseridos (ramo de ${pctTxt(d.prob * 100)}).`);
   }
 
   /* ---------- 4. a equação e as duas validações ---------- */

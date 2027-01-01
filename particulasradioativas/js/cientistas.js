@@ -94,7 +94,7 @@ const ini = n => / e /.test(n) ? n.split(" e ").map(p => p[0]).join("") : n.spli
 const nomeU = id => (UNIDADES.find(u => u.id === id) || {}).t || id;
 function embaralhar(l, s){ const a = l.slice(); let x = s || 1; for (let i = a.length - 1; i > 0; i--) { x = (x * 16807) % 2147483647; const j = x % (i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 
-export function montar(el){
+export function montar(el, ctx){
   const linha = CIENTISTAS.flatMap(c => c.marcos.map(([a, t]) => [a, t, c])).sort((a, b) => a[0].localeCompare(b[0]));
   el.innerHTML = `<div class="cab"><h1>Cientistas</h1><p>Quem descobriu a radioatividade e explicou o núcleo, em ordem no tempo. Cada ficha liga às unidades da Jornada em que a descoberta aparece. No fim, teste a memória no jogo.</p></div>
     <section class="painel"><h2>Linha do tempo</h2><ol class="ci-linha">${linha.map(([a, t, c]) => `<li><b>${a}</b><span>${esc(t[0].toUpperCase() + t.slice(1))} · <a href="#ci-${c.id}" data-ci="${c.id}">${esc(c.nome)}</a></span></li>`).join("")}</ol></section>
@@ -114,6 +114,7 @@ export function montar(el){
   const novo = () => { semente = (semente * 48271) % 2147483647; rod = embaralhar(DESCOBERTAS, semente).slice(0, 8); i = 0; certas = 0; vez(); };
   const vez = () => {
     const Q = $("#ciQ", el);
+    if (i >= rod.length && certas >= 6 && ctx) ctx.progresso.conquistar("des", "cientistas:jogo");
     if (i >= rod.length) { Q.innerHTML = `<div class="ret ${certas >= 6 ? "ok" : "erro"}" role="status"><p><b>${certas} de ${rod.length} certas.</b> ${certas === rod.length ? "Excelente!" : certas >= 6 ? "Muito bem." : "Releia as fichas acima e tente de novo."}</p></div><p><button type="button" class="btn pri" id="ciDe">Jogar de novo</button></p>`; $("#ciDe", el).onclick = novo; $("#ciDe", el).focus(); return; }
     const [t, certo] = rod[i], outros = embaralhar(CIENTISTAS.filter(c => c.id !== certo), semente + i).slice(0, 3), ops = embaralhar([CIENTISTAS.find(c => c.id === certo), ...outros], semente + 7 * i);
     Q.innerHTML = `<p class="dica">Rodada ${i + 1} de ${rod.length} · ${certas} certas</p><p class="q-p">${esc(t)}</p><div class="ops" role="group" aria-label="Quem fez">${ops.map(c => `<button type="button" class="op" data-c="${c.id}">${esc(c.nome)}</button>`).join("")}</div><div class="bl-r" aria-live="polite"></div>`;
@@ -125,4 +126,14 @@ export function montar(el){
     });
   };
   novo();
+  /* cientista explorado (XP da V8.0): a ficha ficou visível por dois segundos */
+  let io = null;
+  if (ctx && "IntersectionObserver" in window) {
+    const t0 = new Map();
+    io = new IntersectionObserver(es => es.forEach(e => { const id = e.target.id.slice(3);
+      if (e.isIntersecting) t0.set(id, setTimeout(() => { ctx.progresso.conquistar("cie", id); io.unobserve(e.target); }, 2000));
+      else clearTimeout(t0.get(id)); }), { threshold: 0.35 });
+    el.querySelectorAll(".ci-card").forEach(c => io.observe(c));
+  }
+  return { desmontar(){ if (io) io.disconnect(); } };
 }

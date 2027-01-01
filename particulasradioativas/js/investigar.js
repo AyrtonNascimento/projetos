@@ -61,6 +61,14 @@ function investigacao(el, ctx, x){
   $("#ivCad", el).onclick = () => { $("#ivR", el).textContent = guardar() ? "Guardado no caderno deste aparelho." : "O navegador não deixou guardar."; };
   /* guarda sozinho ao sair de cada campo */
   $$("textarea[data-c]", el).forEach(t => t.addEventListener("change", guardar));
+  /* XP (V8.0): hipótese escrita; reflexão escrita; investigação concluída = dados da simulação + conclusão + reflexão */
+  const txt = i => (($(`textarea[data-c="${i}"]`, el) || {}).value || "").trim();
+  const xp = () => {
+    if (txt(1).length >= 10) ctx.progresso.conquistar("hip", "inv:" + x.id);
+    if (txt(8).length >= 20) ctx.progresso.conquistar("refl", "inv:" + x.id);
+    if (dados && txt(7).length >= 20 && txt(8).length >= 20) ctx.progresso.conquistar("inv", x.id);
+  };
+  $$("textarea[data-c]", el).forEach(t => t.addEventListener("change", xp));
 }
 
 /* as transições reais da base: { pai, tipo, filho } */

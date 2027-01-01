@@ -47,7 +47,10 @@ function modulo(el, ctx, x){
     <section class="painel"><h2>Referências</h2><ul class="refs">${x.refs.map(r => `<li>${esc(ref(r))}</li>`).join("")}</ul></section>
   </article>
   <nav class="linha pag">${MUNDO[k - 1] ? `<a class="btn sec" href="#/mundoreal/${MUNDO[k - 1].id}">◀ ${esc(MUNDO[k - 1].t)}</a>` : ""}${MUNDO[k + 1] ? `<a class="btn" href="#/mundoreal/${MUNDO[k + 1].id}">${esc(MUNDO[k + 1].t)} ▶</a>` : ""}</nav>`;
-  x.ex.forEach((q, i) => pergunta($("#mrQ" + i, el), q, { D }, () => {}));
+  /* XP (V8.0): cada exercício certo conta uma vez (o mesmo código do banco de questões); o tema conclui com a opinião escrita e os dois exercícios respondidos */
+  const resp = new Set(), fechar = () => { if (resp.size >= x.ex.length && $("#mrO", el).value.trim().length >= 20) ctx.progresso.conquistar("tema", x.id); };
+  x.ex.forEach((q, i) => pergunta($("#mrQ" + i, el), q, { D }, ok => { resp.add(i); if (ok) ctx.progresso.conquistar("bq", `mr-${x.id}-${i + 1}`); fechar(); }));
+  $("#mrO", el).addEventListener("change", fechar);
   if (nc) {
     const calc = () => { const t = +$("#mrT", el).value, u = $("#mrU", el).value; if (!(t >= 0)) return; const s = MV.paraSegundos(t, u), f = MV.fracao(s, nc.meiaVida.segundos);
       $("#mrR", el).textContent = `Resta ${MV.pct(f, f < 0.01 ? 4 : 2)} (${MV.num(s / nc.meiaVida.segundos, 3)} ${Math.abs(s / nc.meiaVida.segundos - 1) < 0.0005 ? "meia-vida" : "meias-vidas"}).`; };

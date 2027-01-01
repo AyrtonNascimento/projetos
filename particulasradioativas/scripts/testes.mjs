@@ -400,5 +400,42 @@ D.porId = por;
   tv(["R24", "R29", "R30", "R31", "R32"].every(id => aud.get(id) && aud.get(id).status === "Em testes"), "R24 e R29 a R32 em testes na auditoria");
 }
 
+/* 10. V8.0 (parte A): XP, níveis, estrelas, medalhas, passaporte e certificado */
+{
+  const tv = (c, n, x = "") => t(`V8.0 · ${n}`, c, x), ler = f => fs.readFileSync(path.join(RAIZ, f), "utf8");
+  const X = await import("../js/xp.js"), Ji = await import("../js/jornada/indice.js");
+  const tab = { passo: 5, hip: 5, certa: 10, ativ: 10, refl: 15, eq: 20, des: 20, ser: 100, inv: 60, tema: 40, vista: 2, cie: 5 };
+  tv(JSON.stringify(X.PONTOS) === JSON.stringify(tab), "a tabela de XP da seção 28");
+  tv(X.NIVEIS.map(n => n[0]).join() === "Explorador Atômico,Aprendiz Nuclear,Investigador de Isótopos,Especialista Alfa,Especialista Beta,Explorador Gama,Construtor Nuclear,Mestre das Séries,Cientista Nuclear,Pesquisador RadioLab", "os dez níveis da seção 28, na ordem");
+  tv(X.NIVEIS.every((n, i) => !i || n[1] > X.NIVEIS[i - 1][1]) && X.NIVEIS[0][1] === 0, "limiares crescentes, começando em 0");
+  tv(X.nivel(0).n === 1 && X.nivel(99).n === 1 && X.nivel(100).n === 2 && X.nivel(999999).n === 10 && X.nivel(999999).prox === null, "nível pelo XP");
+  const vazio = { vistas: [], unidades: {}, cq: X.limparConq({}) };
+  tv(X.xp(vazio).total === 0 && X.medalhas(vazio).every(m => !m.ok) && X.passaporte(vazio).every(c => !c.ok), "sem atividade: 0 XP, nada conquistado");
+  const lixo = X.limparConq({ eq: ["u-238:alfa", "u-238:alfa", "<script>", 5], ser: ["u238", "xx"], bq: Array(2000).fill(0).map((_, i) => "q-" + i), zz: ["a"] });
+  tv(lixo.eq.length === 1 && lixo.ser.join() === "u238" && lixo.bq.length === X.CONQ.bq.max && !lixo.zz, "as conquistas vindas de fora são limpas: sem repetição, sem lixo, com teto");
+  const u1 = Ji.UNIDADES[0].id, P = { vistas: ["u-238", "c-14"], unidades: { [u1]: { p: [1, 2, 3, 4, 5, 6, 7, 8], q: { 0: 1, 1: 1, 2: 0 }, at: ["a", "b"], h: 1, n: 3, t: "uma reflexão com mais de vinte letras" } },
+    cq: X.limparConq({ hip: ["exp:populacao"], exp: ["populacao"], eq: ["u-238:alfa", "th-234:betaMenos"], ser: ["u238"], des: ["cadeia:basico"], inv: ["instaveis"], tema: ["radioterapia"], cie: ["curie"], bq: ["exp-populacao-1"], refl: ["inv:instaveis"] }) };
+  const esp = 8 * 5 + 5 + 2 * 10 + 2 * 10 + 15 + 5 + 15 + 10 + 10 + 2 * 20 + 20 + 100 + 60 + 40 + 2 * 2 + 5;
+  tv(X.xp(P).total === esp, `o XP soma cada conquista uma vez (${esp})`, X.xp(P).total);
+  const P2 = JSON.parse(JSON.stringify(P)); P2.unidades[u1].q = { 0: 0, 1: 0, 2: 0 };
+  tv(X.xp(P2).total === esp - 20, "errar numa nova tentativa só deixa de somar; nunca fica negativo");
+  tv(JSON.stringify(X.estrelas(P.unidades[u1])) === "[true,false,false]" && X.estrelas(null).every(v => !v), "estrelas: passos, 70 % e tudo certo com reflexão");
+  const mp = X.mapa(P); tv(mp.length === 10 && mp.reduce((t, m) => t + m.total, 0) === 60, "mapa: 10 mundos e 60 unidades");
+  const md = X.medalhas(P); tv(md.length >= 12 && md.every(m => m.v <= m.n && m.ic && m.t && m.d) && md.find(m => m.id === "series").v === 1, "medalhas com quanto falta");
+  const ps = X.passaporte(P); tv(ps.length === 16 && ps.find(c => c.id === "lab").ok && !ps.find(c => c.id === "m1").ok, "passaporte: 10 mundos e 6 áreas");
+  tv(X.atividades(P).length === 10 && X.atividades(P).find(a => a[0].startsWith("Séries"))[1] === 1, "o resumo de atividades do certificado");
+  /* os ganchos nas telas */
+  const app = ler("js/app.js"), con = ler("js/construtor.js"), lab = ler("js/laboratorio.js"), inv = ler("js/investigar.js"), mr = ler("js/mundoreal.js"), ci = ler("js/cientistas.js");
+  tv(app.includes("conquistar(tipo, id)") && app.includes("l.includes(id)") && app.includes('this.conquistar("des"'), "o progresso guarda cada conquista uma vez e conta o desafio no fim da partida");
+  tv(con.includes('conquistar("eq"') && con.includes('conquistar("ser"') && con.includes("auto: true") && con.includes("!cam().passos.some(p => p.auto)"), "Construtor: equação certa e série completa sem o completar pela base");
+  tv(lab.includes('conquistar("hip", "exp:"') && lab.includes('conquistar("exp"') && lab.includes('conquistar("bq", `exp-'), "Laboratório: hipótese, experimento concluído e questões");
+  tv(inv.includes('conquistar("inv"') && inv.includes('conquistar("refl"') && mr.includes('conquistar("tema"') && ci.includes('conquistar("cie"'), "investigações, Mundo Real e cientistas");
+  tv(!/GEPTEC_AUTH\.(ranking|lista)|posição no ranking|vidas restantes|−\s*\d+ XP|-\d+ XP/i.test(ler("js/progresso.js") + ler("js/xp.js")) && !/Math\.max\(0,/.test(ler("js/xp.js")), "sem ranking público, vidas ou desconto de XP");
+  const rotasApp = [...app.match(/const ROTAS = \{([^}]*)\}/)[1].matchAll(/(\w+):/g)].map(m => m[1]);
+  tv(["progresso", "certificado"].every(r => rotasApp.includes(r)) && app.includes('r: "progresso"'), "rotas Meu progresso e Certificado, com item no menu");
+  tv(["xp", "progresso", "certificado"].every(m => ler("sw.js").includes(`"${m}"`)), "XP, progresso e certificado funcionam sem internet");
+  tv(ler("js/certificado.js").includes("não vale carga horária") && ler("js/certificado.js").includes("não é guardado nem enviado"), "o certificado é de participação e não guarda o nome");
+}
+
 console.log(`${ok} testes passaram, ${falhas} falharam.`);
 process.exit(falhas ? 1 : 0);

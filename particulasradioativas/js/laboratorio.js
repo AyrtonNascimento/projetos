@@ -54,8 +54,12 @@ function experimento(el, ctx, x){
   </article>
   <nav class="linha pag">${ant ? `<a class="btn sec" href="#/laboratorio/${ant.id}">◀ ${esc(ant.t)}</a>` : ""}${prox ? `<a class="btn" href="#/laboratorio/${prox.id}">${esc(prox.t)} ▶</a>` : `<a class="btn" href="#/investigar">Investigações ▶</a>`}</nav>`;
   let acertos = 0, feitas = 0, dadosTxt = salvo.campos["Dados"] || "";
-  x.q.forEach((q, k) => pergunta($("#exQ" + k, el), q, { D }, ok => { feitas++; if (ok) acertos++; if (feitas === x.q.length) $("#exQR", el).textContent = `${acertos} de ${x.q.length} certas.`; }));
-  const C = { D, area: $("#exS", el), dados: $("#exD", el), graf: $("#exG", el), registrar: t => { dadosTxt = t; } };
+  x.q.forEach((q, k) => pergunta($("#exQ" + k, el), q, { D }, ok => { feitas++; if (ok) { acertos++; ctx.progresso.conquistar("bq", `exp-${x.id}-${k + 1}`); } if (feitas === x.q.length) $("#exQR", el).textContent = `${acertos} de ${x.q.length} certas.`; }));
+  const C = { D, area: $("#exS", el), dados: $("#exD", el), graf: $("#exG", el), registrar: t => { dadosTxt = t; concluir(); } };
+  /* XP (V8.0): hipótese escrita; experimento concluído = simulação feita + conclusão escrita */
+  const concluir = () => { if (dadosTxt && $("#exC", el).value.trim().length >= 20) ctx.progresso.conquistar("exp", x.id); };
+  $("#exH", el).addEventListener("change", e => { if (e.target.value.trim().length >= 10) ctx.progresso.conquistar("hip", "exp:" + x.id); });
+  $("#exC", el).addEventListener("change", concluir);
   const sim = SIMS[x.sim](C) || {};
   $("#exCad", el).onclick = () => {
     const ok = CAD.guardar(chave, { tipo: "experimento", titulo: x.t, rota: `#/laboratorio/${x.id}`, campos: { "Hipótese": $("#exH", el).value, "Dados": dadosTxt, "Conclusão": $("#exC", el).value } });
