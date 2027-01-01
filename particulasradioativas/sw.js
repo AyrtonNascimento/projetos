@@ -9,7 +9,7 @@ const MODULOS = ["app","questoes","banco/temas","banco/gerar","banco/autorais","
 const ARQUIVOS = [
   "./", "index.html", "manifest.webmanifest?v=ic2", "css/radiolab.css?v=10", ...MODULOS.map(m => `js/${m}.js`), "js/app.js?v=10", "geptec-kit.js?v=1",
   "dados/nuclideos.json",
-  "img/cientistas/rutherford.jpg", "img/cientistas/chadwick.jpg",
+  "img/cientistas/rontgen.jpg", "img/cientistas/becquerel.jpg", "img/cientistas/mcurie.jpg", "img/cientistas/pcurie.jpg", "img/cientistas/rutherford.jpg", "img/cientistas/soddy.jpg", "img/cientistas/chadwick.jpg", "img/cientistas/joliot.jpg", "img/cientistas/meitner.jpg", "img/cientistas/hahn.jpg", "img/cientistas/fermi.jpg", "img/cientistas/lattes.jpg",
   "geptec-circulo.png", "geptec-horizontal.png", "ifal-horizontal.png", "ifal-vertical.png", "icone-192.png?v=ic2", "icone-512.png?v=ic2",
   // do GeoMol: utilitários
   "../geometriamolecular/js/util.js",
