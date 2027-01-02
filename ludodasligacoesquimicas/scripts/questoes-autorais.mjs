@@ -97,6 +97,16 @@ export const AUTORAIS = [
     "O mercúrio é metal: brilha e conduz corrente. A ligação metálica dele é fraca (efeitos relativísticos nos elétrons 6s), por isso ele funde a −39 °C."],
   ["a-met-7", "metalica", 2, "me", "Numa panela de alumínio, o calor se espalha rapidamente porque:", "Os elétrons livres do metal transportam energia", ["O alumínio tem moléculas grandes", "Os íons de alumínio se soltam", "O alumínio é um composto iônico"],
     "Os mesmos elétrons livres que conduzem a corrente também conduzem o calor."],
+  ["a-met-8", "metalica", 3, "me", "Qual destes metais é o melhor condutor de corrente elétrica à temperatura ambiente?", "Prata", ["Cobre", "Alumínio", "Ferro"],
+    "A prata conduz um pouco melhor que o cobre; o cobre é o mais usado nos fios porque é bem mais barato. O alumínio vem depois, e o ferro conduz bem menos."],
+  ["a-met-9", "metalica", 4, "vf", "No aço (ferro com um pouco de carbono), os átomos de carbono entre os de ferro dificultam o deslize das camadas, e por isso o aço é mais duro que o ferro puro.", true, [],
+    "Átomos de outro tamanho travam o retículo: as camadas de cátions deslizam com mais dificuldade. É assim que as ligas ficam mais duras e resistentes."],
+  ["a-met-10", "metalica", 4, "me", "Por que os metais polidos são brilhantes?", "Os elétrons livres absorvem e reemitem a luz visível de quase todas as cores",
+    ["Porque os metais emitem luz própria", "Porque os íons metálicos são transparentes", "Porque os metais têm moléculas espelhadas"],
+    "O mar de elétrons responde à luz: absorve e devolve quase toda a luz que chega. O ouro e o cobre absorvem um pouco do azul e parecem amarelados."],
+  ["a-met-11", "metalica", 3, "me", "O sódio é mole a ponto de ser cortado com uma faca; o ferro é duro. Uma explicação é:", "No ferro, mais elétrons participam do mar e os cátions ficam mais presos: a ligação metálica é mais forte",
+    ["O ferro tem ligações iônicas", "O sódio não tem ligação metálica", "O ferro é formado por moléculas grandes"],
+    "O sódio cede um elétron por átomo ao mar; o ferro, com elétrons 3d e 4s, contribui com mais. Mais elétrons e cátions mais carregados: mais força entre eles."],
 
   /* ---------- octeto ---------- */
   ["a-oct-1", "octeto", 1, "me", "A regra do octeto diz que muitos átomos ficam estáveis com:", "Oito elétrons na camada de valência", ["Oito prótons no núcleo", "Oito nêutrons", "Oito camadas"],
@@ -199,6 +209,13 @@ export const AUTORAIS = [
   ["a-pro-9", "propriedades", 4, "me", "Com uma lâmpada e dois fios, um estudante testou três soluções: água com sal (acendeu forte), água com açúcar (não acendeu) e vinagre (acendeu fraco). O vinagre acende fraco porque:", "O ácido acético se ioniza pouco na água: há poucos íons",
     ["O vinagre tem elétrons livres", "O ácido acético é um metal", "O vinagre não tem água"],
     "O ácido acético é um ácido fraco: só uma pequena parte das moléculas forma H₃O⁺ e acetato. Menos íons, menos corrente."],
+  ["a-pro-10", "propriedades", 4, "me", "O gelo-seco (CO₂ sólido) vira gás a −78 °C, mas o quartzo (SiO₂) só funde acima de 1.600 °C. Por quê?", "O CO₂ sólido é molecular, preso só por forças de London; o quartzo é uma rede de ligações covalentes",
+    ["O CO₂ é iônico", "O quartzo é um metal", "As duas substâncias têm o mesmo tipo de ligação e a diferença é a massa"],
+    "Para o CO₂ mudar de estado, basta separar moléculas. No quartzo, é preciso quebrar ligações Si–O, muito fortes, numa rede que não tem moléculas."],
+  ["a-pro-11", "propriedades", 3, "me", "Qual destas propriedades NÃO é típica de um sólido iônico?", "Conduzir corrente elétrica no estado sólido", ["Ponto de fusão alto", "Ser quebradiço", "Conduzir corrente quando fundido"],
+    "No sólido, os íons estão presos no retículo e não levam carga. Fundido ou dissolvido, conduz."],
+  ["a-pro-12", "propriedades", 3, "vf", "A água pura é uma ótima condutora de eletricidade.", false, [],
+    "A água pura conduz muito pouco: tem pouquíssimos íons. O choque perigoso vem dos sais dissolvidos na água da torneira, do mar ou do suor."],
 
   /* ---------- orbitais e teorias da ligação ---------- */
   ["a-orb-1", "orbitais", 4, "me", "Pela teoria dos orbitais moleculares, qual é a ordem de ligação do N₂?", "3", ["2", "1", "2,5"],

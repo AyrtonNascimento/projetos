@@ -35,3 +35,19 @@ export function validar(x){
   if (a.length < 2 || a.length > 6 || new Set(a).size !== a.length) return null;
   return { id, t, n, f: "me", k: "conceito", p, a, e, o: "p" };
 }
+/* uma questão do banco (múltipla escolha ou verdadeiro ou falso) no formato de carta da Casa de Questão.
+   Nível 1 e 2 → Categoria I; 3 → II; 4 e 5 → III (as consequências do jogo de papel não mudam). */
+export const NA_CQ = q => q.f === "me" || q.f === "vf";
+export function paraCarta(q){
+  const vf = q.f === "vf", certa = vf ? (q.v ? "Verdadeiro" : "Falso") : q.a[0];
+  return { id: "Q:" + q.id, banco: true, q, parte: 6, cor: null, cat: q.n <= 2 ? 1 : q.n === 3 ? 2 : 3, tema: q.t, original: { p: "", r: "" },
+    p: vf ? "Verdadeiro ou falso? " + q.p : q.p, r: certa, certa, alt: vf ? ["Verdadeiro", "Falso"] : q.a.slice(), explica: q.e, correcao: null };
+}
+/* a pilha de uma Casa de Questão: ids das cartas e/ou "Q:<id>" do banco */
+export function pilhaCQ(cartas, banco, { cq = "cartas", cqNivel = "" } = {}){
+  const Q = banco.filter(q => NA_CQ(q) && (!cqNivel || q.n <= +cqNivel)).map(q => "Q:" + q.id);
+  const sorte = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  if (cq === "banco") return sorte(Q).slice(0, 60);
+  if (cq === "misto") return sorte([...cartas, ...sorte(Q).slice(0, Math.max(20, cartas.length))]);
+  return sorte(cartas);
+}

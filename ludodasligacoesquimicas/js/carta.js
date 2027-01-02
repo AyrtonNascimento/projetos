@@ -34,7 +34,7 @@ export function abrirCarta(o){
   const { carta: c, jogador: J, leitor: L } = o, cat = CATEGORIAS[c.cat], I = INFO[L.base] || INFO[J.base];
   return new Promise(res => {
     const fundo = document.createElement("div"); fundo.className = "carta-fundo"; const antes = document.activeElement;
-    const alts = embaralhar(c.alt);
+    const alts = c.banco && c.alt[0] === "Verdadeiro" ? c.alt : embaralhar(c.alt);
     fundo.innerHTML = `<section class="carta" role="dialog" aria-modal="true" aria-labelledby="cartaP" style="--c:${I.cor};--cc:${I.clara}">
       <header class="carta-cab"><span class="carta-tag">CQ · ${esc(cat.nome)} · nível ${esc(cat.nivel)}</span><span class="carta-tema">${esc(TEMAS[c.tema])}</span></header>
       <p class="carta-quem">${esc(J.nome)} parou numa Casa de Questão. ${o.modo === "classico" && !J.bot ? `Quem lê: <b>${esc(L.nome)}</b>, Rei da Base ${esc(INFO[L.base].nome.toLowerCase())}.` : ""}</p>

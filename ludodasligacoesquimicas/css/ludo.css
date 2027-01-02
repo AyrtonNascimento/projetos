@@ -352,3 +352,11 @@ body.c3d-aberto{overflow:hidden}
 .bq-it details{margin-top:4px}.bq-it summary{cursor:pointer;color:var(--link);font-weight:700}.bq-minhas{list-style:none;padding:0;display:grid;gap:8px}.bq-m p{margin:4px 0}.bq-imp{cursor:pointer}
 .bq-nova textarea,.bq-nova input{width:100%}
 @media(max-width:560px){.q-li{grid-template-columns:minmax(0,1fr) auto}.q-li select{grid-column:1/-1;grid-row:2}.q-vf{grid-template-columns:1fr}}
+/* Aventura e Cooperativo (1.9) */
+.av-mundos{list-style:none;padding:0;margin:14px 0;display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.av-m h2{font-size:1.1rem;margin:0 0 6px}.av-m p{margin:0 0 8px}.av-fechado{opacity:.62}
+.av-fases{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.av-f{flex:1 1 80px;min-height:44px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.av-est{color:#9a6700;letter-spacing:1px;font-size:.95rem}.bt:not(.sec) .av-est{color:#ffe27a}.av-est-g{font-size:1.5rem;display:inline-block;margin-left:6px}
+.ds-equipe{border:1px solid var(--linha);border-radius:10px;padding:10px;margin:10px 0;display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.ds-equipe legend{padding:0 6px;font-weight:700}.ds-equipe input{width:100%;min-height:40px;box-sizing:border-box}
+.ds-vez{font-weight:700;font-size:1.05rem;margin:8px 0;padding:8px 12px;border-left:5px solid var(--roxo);background:var(--papel);border-radius:6px}

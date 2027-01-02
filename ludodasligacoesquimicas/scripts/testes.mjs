@@ -264,4 +264,36 @@ t("sem equipes, nada muda: quem termina sai da roda", () => {
   });
   t("banco: XP por nível (10, 10, 20, 30, 30)", () => igual([1, 2, 3, 4, 5].map(R.XP_NIVEL), [10, 10, 20, 30, 30]));
 }
+/* ---------- Aventura, Cooperativo e o banco nas Casas de Questão (1.9) ---------- */
+{
+  const { QUESTOES } = await import("../js/conteudo/questoes.js");
+  const R = await import("../js/conteudo/regras-questoes.js");
+  const M = await import("../js/conteudo/mundos.js");
+  t("aventura: oito mundos, cada fase com questões de sobra e na ordem de dificuldade", () => {
+    igual(M.MUNDOS.length, 8); verdade(M.MUNDOS[7].final && M.MUNDOS.slice(0, 7).every(m => !m.final), "só o último é final");
+    M.MUNDOS.forEach((m, i) => { const F = M.fatias(m); igual(F.length, 3);
+      F.forEach((f, j) => verdade(f.length >= M.POR_FASE * 2, `mundo ${i + 1}, fase ${j + 1}: ${f.length} questões`));
+      verdade(F[0].at(-1).n <= F[1][0].n && F[1].at(-1).n <= F[2][0].n, `mundo ${i + 1}: fases fora de ordem`);
+      verdade(F.flat().every(q => m.temas.includes(q.t) || (m.final && q.n >= 4)), `mundo ${i + 1}: questão de outro tema`); });
+  });
+  t("aventura: estrelas (3 certas passam) e abertura das fases e dos mundos", () => {
+    igual([0, 1, 2, 3, 4, 5].map(M.estrelas), [0, 0, 0, 1, 2, 3]);
+    verdade(M.aberta({}, 0, 0) && !M.aberta({}, 0, 1) && !M.aberta({}, 1, 0), "início");
+    verdade(M.aberta({ "1-1": 1 }, 0, 1) && !M.aberta({ "1-1": 1 }, 0, 2), "fase seguinte");
+    verdade(M.aberta({ "1-3": 2 }, 1, 0) && !M.aberta({ "1-2": 3 }, 1, 0), "mundo seguinte só depois da 3ª fase"); igual(M.chave(7, 2), "8-3");
+  });
+  t("casas de questão: questão do banco vira carta com a resposta entre as alternativas", () => {
+    const me = QUESTOES.find(q => q.f === "me" && q.n === 3), vf = QUESTOES.find(q => q.f === "vf" && q.n === 1), av = QUESTOES.find(q => q.n === 5 && q.f === "me");
+    const c = R.paraCarta(me); verdade(c.banco && c.id === "Q:" + me.id && c.cat === 2 && c.alt.includes(c.certa) && c.certa === me.a[0], "me");
+    const d = R.paraCarta(vf); igual(d.alt, ["Verdadeiro", "Falso"]); igual(d.certa, vf.v ? "Verdadeiro" : "Falso"); igual(d.cat, 1); verdade(/^Verdadeiro ou falso\? /.test(d.p), "enunciado vf");
+    igual(R.paraCarta(av).cat, 3); verdade(!R.NA_CQ(QUESTOES.find(q => q.f === "classif")), "classificação fora das casas");
+  });
+  t("casas de questão: pilha só de cartas, só do banco (com nível) e misturada", () => {
+    const cartas = ["a", "b", "c", "d"];
+    igual(new Set(R.pilhaCQ(cartas, QUESTOES, { cq: "cartas" })), new Set(cartas));
+    const b = R.pilhaCQ(cartas, QUESTOES, { cq: "banco", cqNivel: "2" }); igual(b.length, 60); igual(new Set(b).size, 60);
+    verdade(b.every(id => { const q = QUESTOES.find(x => "Q:" + x.id === id); return q && q.n <= 2 && R.NA_CQ(q); }), "nível e formato");
+    const m = R.pilhaCQ(cartas, QUESTOES, { cq: "misto" }); igual(m.length, 24); verdade(cartas.every(c => m.includes(c)) && m.filter(x => x.startsWith("Q:")).length === 20, "misto");
+  });
+}
 console.log(`\n${ok} certos, ${falhas} com falha`); process.exitCode = falhas ? 1 : 0;

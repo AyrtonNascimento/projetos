@@ -26,7 +26,7 @@ export function mostrarQuestao(box, q, o = {}){
   box.innerHTML = `<article class="questao cartao" data-q="${esc(q.id)}" aria-labelledby="${id}p">${cab}<p class="q-p" id="${id}p">${esc(q.p)}</p>
     ${q.m ? `<p><button type="button" class="bt sec" data-a="ver3d" aria-expanded="false">🧬 Ver o modelo 3D</button></p><div class="q-3d c3d-slot" hidden></div>` : ""}
     <div class="q-corpo">${corpo()}</div>
-    ${o.treino ? `<p><button type="button" class="bt sutil" data-a="dica">💡 Dica</button></p><p class="q-dica" hidden></p>` : ""}
+    ${o.treino || o.dica ? `<p><button type="button" class="bt sutil" data-a="dica">💡 Dica</button></p><p class="q-dica" hidden></p>` : ""}
     <div class="q-fb" role="status" aria-live="polite"></div></article>`;
   const A = box.querySelector(".questao"), fb = A.querySelector(".q-fb");
   const ler = () => {

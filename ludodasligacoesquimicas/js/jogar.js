@@ -7,13 +7,16 @@ import { novaPartida, jogadasBonus, BONUS, jogadas, aplicar, proxima, efeitoCart
 import { tabuleiroSVG, pecaSVG, dadoHTML, GIRO } from "./desenho.js";
 import { baralho, porId, CATEGORIAS } from "./cartas.js";
 import { abrirCarta } from "./carta.js";
+import { QUESTOES } from "./conteudo/questoes.js";
+import { paraCarta, pilhaCQ } from "./conteudo/regras-questoes.js";
+const cartaDe = id => { if (String(id).startsWith("Q:")) { const q = QUESTOES.find(x => x.id === id.slice(2)); return q ? paraCarta(q) : null; } return porId(id); };
 import { embaralhar } from "../../geometriamolecular/js/util.js";
 import { ligarCaptura } from "./captura-tab.js";
 
 const TIPOS = { pessoa: "Pessoa", facil: "Computador (fácil)", estrategico: "Computador (estratégico)" };
 const PADRAO = { jog: { azul: { em: true, nome: "Rei Azul", tipo: "pessoa" }, roxo: { em: false, nome: "Rei Roxo", tipo: "estrategico" }, vermelho: { em: true, nome: "Rei Vermelho", tipo: "estrategico" }, verde: { em: false, nome: "Rei Verde", tipo: "pessoa" },
     laranja: { em: false, nome: "Rei Laranja", tipo: "estrategico" }, amarelo: { em: false, nome: "Rei Amarelo", tipo: "estrategico" } },
-  nb: 4, duplas: false, torres: true, bonus: true, modo: "auto", inclusivo: true, conjunto: "todas", ordem: "sorteio", tema: "ficha", vista: "plana" };
+  nb: 4, duplas: false, torres: true, bonus: true, modo: "auto", inclusivo: true, conjunto: "todas", cq: "cartas", cqNivel: "", ordem: "sorteio", tema: "ficha", vista: "plana" };
 const espera = ms => new Promise(r => setTimeout(r, ms));
 let vivo = 0;                                                         // muda a cada montagem: laços antigos param sozinhos
 
@@ -46,6 +49,8 @@ function configurar(el, ctx, cfg, salva, minha){
       <label class="campo">Casas de Questão<select name="modo"><option value="auto" ${cfg.modo === "auto" ? "selected" : ""}>Modo automático: o sistema mostra as alternativas e corrige</option><option value="classico" ${cfg.modo === "classico" ? "selected" : ""}>Modo clássico: o Rei da Base lê e diz se acertou</option></select></label>
       <label class="ck"><input type="checkbox" name="inclusivo" ${cfg.inclusivo ? "checked" : ""}> Modo inclusivo: no lugar de “fica uma rodada sem jogar”, uma atividade de recuperação</label>
       <label class="campo">Cartas<select name="conjunto"><option value="todas" ${cfg.conjunto === "todas" ? "selected" : ""}>Todas: as 36 do jogo de papel, as 12 de covalentes do GT de Jogos e as 30 do banco ampliado</option><option value="originais" ${cfg.conjunto === "originais" ? "selected" : ""}>Só as 36 do jogo de papel</option></select></label>
+      <label class="campo">Perguntas das Casas de Questão<select name="cq"><option value="cartas" ${(cfg.cq || "cartas") === "cartas" ? "selected" : ""}>Só as cartas do jogo</option><option value="misto" ${cfg.cq === "misto" ? "selected" : ""}>Cartas e questões do banco, misturadas</option><option value="banco" ${cfg.cq === "banco" ? "selected" : ""}>Só questões do banco (${QUESTOES.filter(q => q.f === "me" || q.f === "vf").length} de múltipla escolha e verdadeiro ou falso)</option></select></label>
+      <label class="campo">Nível das questões do banco<select name="cqNivel"><option value="" ${!cfg.cqNivel ? "selected" : ""}>Todos (Iniciante e Básico viram Categoria I, Intermediário II, Avançado e Especialista III)</option><option value="2" ${cfg.cqNivel === "2" ? "selected" : ""}>Só Iniciante e Básico</option><option value="3" ${cfg.cqNivel === "3" ? "selected" : ""}>Até Intermediário</option></select></label>
       <label class="campo">Quem começa<select name="ordem"><option value="sorteio" ${cfg.ordem === "sorteio" ? "selected" : ""}>Sorteio</option><option value="dado" ${cfg.ordem === "dado" ? "selected" : ""}>Cada base lança o dado; o maior começa</option></select></label></fieldset>
     <fieldset><legend>Aparência da partida</legend>
       <label class="campo">Peças<select name="tema"><option value="ficha" ${cfg.tema === "ficha" ? "selected" : ""}>Fichas com símbolo</option><option value="atomo" ${cfg.tema === "atomo" ? "selected" : ""}>Átomos</option><option value="vidraria" ${cfg.tema === "vidraria" ? "selected" : ""}>Vidrarias (erlenmeyer)</option></select></label>
@@ -61,7 +66,7 @@ function configurar(el, ctx, cfg, salva, minha){
   });
   f.onsubmit = e => {
     e.preventDefault(); const d = new FormData(f), g = k => d.get(k);
-    const nc = { nb: cfg.nb, duplas: !!g("duplas"), equipes: !!g("equipes"), torres: !!g("torres"), bonus: !!g("bonus"), modo: g("modo"), inclusivo: !!g("inclusivo"), conjunto: g("conjunto"), ordem: g("ordem"), tema: g("tema"), vista: g("vista"),
+    const nc = { nb: cfg.nb, duplas: !!g("duplas"), equipes: !!g("equipes"), torres: !!g("torres"), bonus: !!g("bonus"), modo: g("modo"), inclusivo: !!g("inclusivo"), conjunto: g("conjunto"), cq: g("cq") || "cartas", cqNivel: g("cqNivel") || "", ordem: g("ordem"), tema: g("tema"), vista: g("vista"),
       jog: { ...cfg.jog, ...Object.fromEntries(BASES.map(b => [b, { em: !!g("em-" + b), nome: (String(g("nome-" + b) || "").trim() || "Rei " + INFO[b].nome).slice(0, 30), tipo: g("tipo-" + b) }])) } };
     const em = BASES.filter(b => nc.jog[b].em);
     if (em.length < 2) { const x = $("#cfgErro", el); x.hidden = false; x.textContent = "Escolha pelo menos duas bases."; return; }
@@ -212,12 +217,12 @@ function partida(el, ctx, S, minha){
   async function carta(b, k, abs, peca = b){
     let cap = false;
     const dono = DONO_BRACO(abs), leitorB = E.bases.includes(dono) && dono !== b ? dono : E.bases[(E.vez + 1) % E.bases.length];
-    let pilha = S.pilhas[dono]; if (!pilha || !pilha.length) pilha = S.pilhas[dono] = embaralhar(baralho(dono, cfg.conjunto).map(c => c.id));
-    const c = porId(pilha.pop()); salvar();
+    let pilha = S.pilhas[dono]; if (!pilha || !pilha.length) pilha = S.pilhas[dono] = pilhaCQ(baralho(dono, cfg.conjunto).map(c => c.id), QUESTOES, cfg);
+    let c = null; while (!c && pilha.length) c = cartaDe(pilha.pop()); if (!c) c = porId(embaralhar(baralho(dono, cfg.conjunto).map(x => x.id))[0]); salvar();
     const r = await abrirCarta({ carta: c, jogador: J(b), leitor: { base: leitorB, nome: cfg.jog[leitorB].nome }, modo: cfg.modo, inclusivo: cfg.inclusivo, rapido: true });
     if (!vivoAinda()) return;
     S.stats.cartas++; if (r.ok) S.stats.certas++; if (r.recuperou) S.stats.recuperacoes++;
-    if (!J(b).bot) ctx.carta(c, r);
+    if (!J(b).bot) { if (c.banco) ctx.questao(c.q, !!r.ok); else ctx.carta(c, r); }
     const cat = CATEGORIAS[c.cat], quem = cfg.jog[b].nome;
     if (r.ok) { const x = efeitoCarta(E, peca, k, cat.acerto); cap = !!x.ev?.captura?.length; diz(x.ok ? `${quem} acertou e avançou ${cat.acerto === 1 ? "uma casa" : "duas casas"}${x.ev?.captura?.length ? ", com captura" : ""}.` : `${quem} acertou, mas não pôde avançar: ${x.motivo}.`, "ok"); if (x.ev?.captura?.length) S.stats.capturas[b] = (S.stats.capturas[b] || 0) + x.ev.captura.length; if (x.ev?.venceu) { diz(`🏆 ${quem} venceu!`, "forte"); confete(); } }
     else if (cat.erro === -1) { const x = efeitoCarta(E, peca, k, -1); diz(x.ok ? `${quem} errou e voltou uma casa.` : `${quem} errou; ia voltar uma casa, mas ${x.motivo}.`); }
