@@ -225,4 +225,43 @@ t("sem equipes, nada muda: quem termina sai da roda", () => {
   usarTabuleiro(4); const [a, b] = TB.BASES, E = novaPartida([a, b], { tab: 4 }); E.pecas[a] = [ZF, ZF, ZF, ZF - 1];
   const ev = aplicar(E, jogadas(E, 1).find(x => x.k === 3)); verdade(ev.venceu && E.fim && fora(E, a) && parceiro(E, a) === null, "venceu sozinho");
 });
+/* ---------- banco de questões (1.8) ---------- */
+{
+  const { QUESTOES } = await import("../js/conteudo/questoes.js");
+  const R = await import("../js/conteudo/regras-questoes.js");
+  const { TEMAS } = await import("../js/cartas.js");
+  const { readFileSync } = await import("node:fs");
+  const geo = JSON.parse(readFileSync(new URL("../../geometriamolecular/dados/moleculas.json", import.meta.url), "utf8")), GEO = new Set((Array.isArray(geo) ? geo : geo.moleculas || Object.values(geo)).map(m => m.id));
+  t(`banco: pelo menos 500 questões (${QUESTOES.length}), ids únicos, cinco níveis e todos os temas`, () => {
+    verdade(QUESTOES.length >= 500, "menos de 500"); igual(new Set(QUESTOES.map(q => q.id)).size, QUESTOES.length, "ids repetidas");
+    [1, 2, 3, 4, 5].forEach(n => verdade(QUESTOES.filter(q => q.n === n).length >= 20, "nível " + n + " com menos de 20"));
+    Object.keys(TEMAS).forEach(k => verdade(QUESTOES.some(q => q.t === k), "tema sem questão: " + k));
+    ["me", "vf", "classif", "assoc"].forEach(f => verdade(QUESTOES.some(q => q.f === f), "formato sem questão: " + f));
+  });
+  t("banco: cada questão é bem formada (alternativas diferentes, grupos e pares válidos, explicação, sem undefined)", () => QUESTOES.forEach(q => {
+    verdade(TEMAS[q.t] && [1, 2, 3, 4, 5].includes(q.n) && R.FORMATOS[q.f] && R.TIPOS_Q[q.k] && ["d", "a"].includes(q.o), q.id + ": campos");
+    verdade(q.p.length > 10 && q.e.length > 15, q.id + ": texto curto"); verdade(!/undefined|null|\[object/.test(JSON.stringify(q)) && (q.k === "formula" || !/NaN/.test(JSON.stringify(q))), q.id + ": texto quebrado");
+    if (q.f === "me") { verdade(q.a.length >= 3 && new Set(q.a).size === q.a.length, q.id + ": alternativas"); verdade(R.conferir(q, q.a[0]) && q.a.slice(1).every(x => !R.conferir(q, x)), q.id + ": correção"); }
+    if (q.f === "vf") { verdade(typeof q.v === "boolean" && R.conferir(q, q.v) && !R.conferir(q, !q.v), q.id + ": vf"); }
+    if (q.f === "classif") { verdade(q.grupos.length >= 2 && q.itens.length >= 4 && q.itens.every(x => x[1] >= 0 && x[1] < q.grupos.length), q.id + ": classif");
+      verdade(R.conferir(q, q.itens.map(x => x[1])) && !R.conferir(q, q.itens.map(x => (x[1] + 1) % q.grupos.length)), q.id + ": correção da classificação"); }
+    if (q.f === "assoc") { verdade(q.pares.length >= 3 && new Set(q.pares.map(x => x[1])).size === q.pares.length, q.id + ": pares repetidos");
+      verdade(R.conferir(q, q.pares.map(x => x[1])) && !R.conferir(q, q.pares.map(x => x[1]).reverse()), q.id + ": correção da associação"); }
+    if (q.m) verdade(GEO.has(q.m), q.id + ": molécula " + q.m + " não está no GeoMol");
+  }));
+  t("banco: verdadeiro ou falso equilibrado (entre 30% e 70% verdadeiras)", () => { const v = QUESTOES.filter(q => q.f === "vf"), s = v.filter(q => q.v).length / v.length; verdade(s > 0.3 && s < 0.7, "fração " + s.toFixed(2)); });
+  t("banco: fila sem repetição põe as não vistas antes e as vistas mais antigas depois", () => {
+    const L = QUESTOES.slice(0, 12), vistas = L.slice(0, 8).map(q => q.id), e = R.escolher(L, 12, vistas);
+    igual(new Set(e.slice(0, 4).map(q => q.id)), new Set(L.slice(8).map(q => q.id)), "as 4 novas primeiro"); igual(e.slice(4).map(q => q.id), vistas, "depois as vistas, das mais antigas");
+    igual(R.escolher(L, 5, vistas).length, 5); igual(R.filtrar(QUESTOES, { tema: "ions", nivel: 1 }).every(q => q.t === "ions" && q.n === 1), true);
+  });
+  t("banco: questão do professor é validada (aceita me e vf; recusa tema, nível ou alternativas ruins)", () => {
+    const b = { t: "ions", n: 2, f: "me", p: "Qual íon forma o potássio?", a: ["K⁺", "K²⁺", "K⁻"], e: "Perde 1 elétron." };
+    const q = R.validar(b); verdade(q && q.o === "p" && /^p-/.test(q.id) && R.conferir(q, "K⁺"), "me válida");
+    verdade(R.validar({ ...b, f: "vf", v: true }).v === true, "vf válida"); igual(R.validar({ ...b, t: "xx" }), null); igual(R.validar({ ...b, n: 9 }), null);
+    igual(R.validar({ ...b, a: ["K⁺", "K⁺"] }), null); igual(R.validar({ ...b, a: ["K⁺"] }), null); igual(R.validar({ ...b, f: "vf", v: "sim" }), null); igual(R.validar({ ...b, f: "assoc" }), null);
+    verdade(R.validar({ ...b, p: "x".repeat(900) }).p.length === 400, "corta a pergunta");
+  });
+  t("banco: XP por nível (10, 10, 20, 30, 30)", () => igual([1, 2, 3, 4, 5].map(R.XP_NIVEL), [10, 10, 20, 30, 30]));
+}
 console.log(`\n${ok} certos, ${falhas} com falha`); process.exitCode = falhas ? 1 : 0;

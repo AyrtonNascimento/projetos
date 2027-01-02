@@ -11,7 +11,7 @@ import { citadas } from "./formulas.js";
 /* "Ver em 3D": as substâncias que a carta cita, na página Moléculas (em outra aba, para não perder a partida) */
 export const ver3D = (c, outraAba) => { const s = citadas([c.p, c.r, c.explica].join(" ")); return s.length ? `<p class="carta-3d">🧬 Ver em 3D: ${s.map(x => `<a href="#/moleculas/${encodeURIComponent(x.id)}"${outraAba ? ' target="_blank" rel="noopener"' : ""}>${esc(x.formula)}</a>`).join(" ")}${outraAba ? ' <span class="mini">(abre em outra aba)</span>' : ""}</p>` : ""; };
 
-const DICAS = {
+export const DICAS = {
   valencia: "Valência é quantas ligações o átomo faz. Ela não tem sinal.",
   ions: "Metais costumam perder elétrons (cátions, +). Ametais costumam ganhar (ânions, −). Conte os elétrons da camada de valência.",
   ionica: "Ligação iônica: um átomo passa elétrons ao outro, e os íons de cargas opostas se atraem num cristal.",

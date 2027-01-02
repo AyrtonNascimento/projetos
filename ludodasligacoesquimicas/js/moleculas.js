@@ -146,6 +146,11 @@ function fichaAtomo(mol, i){
     <li>Carga formal: ${a.fc ? (a.fc > 0 ? "+" : "−") + Math.abs(a.fc) : "0"}</li>${e && e.en ? `<li>Eletronegatividade (Pauling): ${fmt(e.en)}</li>` : ""}</ul>`;
 }
 
+/* uma molécula só, num palco dentro de outra página (as questões de modelo 3D do banco) */
+export async function molecula3D(box, id){
+  const { todas } = await catalogo(), m = todas[id]; if (!m || m.cristal) return null;
+  return montarCena(box, { titulo: "Modelo 3D de " + m.formula, itens: [{ rot: m.formula, f: (P, a) => cVisor(P, a), a: { mol: m, aoAtomo: () => {} } }] });
+}
 export async function montar(el, ctx, par){
   el.innerHTML = `<section class="pagina mv-pag"><h1>Moléculas em 3D</h1>
     <p class="lead">Escolha uma substância e gire, aproxime, veja em Realidade Aumentada ou Virtual. Os botões mostram ângulos, pares de elétrons, cargas formais, setas de polaridade e a nuvem de elétrons. Os dados das moléculas vêm do GeoMol Quest, do GEPTEC. Para a sala de aula, imprima os <a href="#/cartoesra">cartões de RA</a> e use o <a href="#/ra">leitor</a>. Visite também o <a href="#/universo">Universo das Ligações Químicas</a>.</p>
