@@ -296,4 +296,41 @@ t("sem equipes, nada muda: quem termina sai da roda", () => {
     const m = R.pilhaCQ(cartas, QUESTOES, { cq: "misto" }); igual(m.length, 24); verdade(cartas.every(c => m.includes(c)) && m.filter(x => x.startsWith("Q:")).length === 20, "misto");
   });
 }
+/* Etapa 5: avaliação da turma, fórmula da aula ao vivo e resumo das turmas */
+{
+  globalThis.location = globalThis.location || new URL("http://localhost/geptec/ludodasligacoesquimicas/");
+  const AV = await import("../js/conteudo/avaliacao.js"), { QUESTOES } = await import("../js/conteudo/questoes.js");
+  const PC = await import("../js/aula-pecas.js"), TU = await import("../js/turmas.js"), { NOVO } = await import("../js/xp.js");
+  const fs = await import("node:fs");
+  t("avaliação: o endereço vai e volta, e endereços ruins são recusados", () => {
+    const r = AV.refAval({ tema: "ionica", nivel: 3, qtd: 15, min: 20 }); igual(r, "ionica-3-15-20"); igual(AV.lerAval(r), { tema: "ionica", nivel: 3, qtd: 15, min: 20 });
+    igual(AV.lerAval(AV.refAval({})), { tema: "", nivel: 0, qtd: 10, min: 0 });
+    ["ionica-3-7-20", "ionica-9-10-0", "ionica-3-10-7", "x-1-10-0", "ionica-3-10", "", null].forEach(x => verdade(AV.lerAval(x) === null, "aceitou " + x));
+    const pat = /^[a-z]{3,20}-[0-5]-(5|10|15|20|25|30)-(0|5|10|15|20|30|40|50)$/;   // a mesma regra de api/ludo-turmas.php
+    for (const tema of ["", "ionica", "covalente"]) for (const n of [0, 5]) for (const q of AV.QTDS) for (const m of AV.MINUTOS) verdade(pat.test(AV.refAval({ tema, nivel: n, qtd: q, min: m })), "o servidor recusaria");
+  });
+  t("avaliação: todos recebem as mesmas questões, do tema e nível pedidos", () => {
+    const r = "ionica-0-10-0", a = AV.questoesAval(r, QUESTOES), b = AV.questoesAval(r, [...QUESTOES].reverse());
+    igual(a.map(q => q.id), b.map(q => q.id)); igual(a.length, 10); igual(new Set(a.map(q => q.id)).size, 10); verdade(a.every(q => q.t === "ionica"), "tema");
+    const c = AV.questoesAval("todos-5-30-0", QUESTOES); verdade(c.length > 0 && c.length <= 30 && c.every(q => q.n === 5), "nível 5");
+    igual(AV.notaAval(7, 10), 70); igual(AV.notaAval(0, 0), 0); igual(AV.notaAval(2, 3), 67);
+  });
+  t("aula ao vivo: os desafios de fórmula são os mesmos do servidor", () => {
+    const php = fs.readFileSync(new URL("../../api/ludo-aula.php", import.meta.url), "utf8"), m = php.match(/const OS_DESAFIOS = \[(.*?)\n\];/s);
+    verdade(m, "OS_DESAFIOS no PHP"); const L = [...m[1].matchAll(/'([a-z-]+)'\s*=>\s*\['(\w+)',\s*(-?\d),\s*'(\w+)',\s*(-?\d)\]/g)].map(x => [x[1], x[2], +x[3], x[4], +x[5]]);
+    igual(L, PC.DESAFIOS.map(d => [d.id, d.c[0], d.c[1], d.a[0], d.a[1]]));
+  });
+  t("aula ao vivo: a conferência da fórmula (carga zero, menores índices)", () => {
+    const al = PC.DESAFIOS.find(d => d.id === "al-o"); verdade(PC.certa(al, { c: 2, a: 3 }), "Al₂O₃"); verdade(!PC.certa(al, { c: 4, a: 6 }), "Al₄O₆"); verdade(!PC.certa(al, { c: 1, a: 1 }), "AlO"); verdade(!PC.certa(al, { c: 0, a: 0 }), "vazio");
+    igual(PC.formula(al, { c: 2, a: 3 }), "Al₂O₃"); igual(PC.formula(PC.DESAFIOS[0], { c: 1, a: 1 }), "NaCl");
+    PC.DESAFIOS.forEach(d => { const r = PC.resposta(d); verdade(PC.certa(d, r) && r.c <= 9 && r.a <= 9, d.id); });
+  });
+  t("turmas: o progresso deste aparelho vira o mesmo resumo que o professor vê", () => {
+    const P = NOVO(); P.mods.ionica = { fim: 1 }; P.mods.atomo = { fim: 0 }; P.cartas["P1-01"] = [2, 3]; P.cartas["P1-02"] = [1, 1]; P.av["1-1"] = 3; P.aval["ionica-0-10-0"] = { pc: 80, c: 8, n: 10, d: "2027-01-02" }; P.jogos.fim = 2; P.des["ionica|3"] = 1;
+    const R = TU.resumoLocal(P); igual(R.mods, ["ionica"]); igual(R.cartas, { c: 3, r: 4 }); verdade(TU.TIPO.avaliacao[2](R, "ionica-0-10-0") && TU.TIPO.partida[2](R) && TU.TIPO.desafio[2](R, "ionica") && TU.TIPO.aventura[2](R, "1-1"), "tarefas feitas");
+    verdade(!TU.TIPO.modulo[2](R, "atomo") && !TU.TIPO.aventura[2](R, "1-2"), "tarefas por fazer");
+    const I = TU.indicadores(R); igual([I.mods, I.cartas, I.estrelas, I.fases, I.aval, I.partidas], [1, 75, 3, 1, 80, 2]);
+    igual(Object.keys(TU.LAB).sort(), ["agua", "condutividade", "cristal", "dissolucao", "ions", "lewis", "metal", "propriedades", "solubilidade", "solucoes", "tabela"].sort());
+  });
+}
 console.log(`\n${ok} certos, ${falhas} com falha`); process.exitCode = falhas ? 1 : 0;

@@ -3,20 +3,39 @@
    e 60 XP na primeira vez que se acerta 70% de um desafio de 10 ou mais questões de um tema e nível.
    Cooperativo: 2 a 6 pessoas no mesmo aparelho; a cada questão uma pessoa lê e conduz, a equipe decide junto e pode pedir a dica.
    A equipe vence com 70% de 5 ou mais questões; a primeira vitória de cada tema e nível vale 30 XP (atividade cooperativa).
-   As questões vistas há pouco ficam para o fim da fila, para não repetir. */
+   As questões vistas há pouco ficam para o fim da fila, para não repetir.
+   Avaliação (#/desafio/aval/<ref>, passada pelo professor em Turmas): as mesmas questões para toda a turma, uma tentativa, sem dica, tempo opcional
+   (multiplicado pelo ajuste "mais tempo" do ♿). Vale a primeira vez: sair no meio conta o que já foi respondido. */
 import { $, esc, guardado, guardar, confete, tocar } from "./util.js";
 import { QUESTOES } from "./conteudo/questoes.js";
 import { TEMAS } from "./cartas.js";
 import { mostrarQuestao } from "./questao.js";
 import { NIVEIS, META, escolher, filtrar } from "./conteudo/regras-questoes.js";
 import { minhas } from "./banco.js";
+import { lerAval, questoesAval, notaAval } from "./conteudo/avaliacao.js";
+import { confirmar } from "./comum.js";
 
 const PADRAO = { modo: "treino", tema: "", nivel: "", qtd: 10, minhas: true, equipe: ["", "", "", "", "", ""] };
 const nomesEquipe = cfg => (cfg.equipe || []).map(x => String(x || "").trim().slice(0, 30)).filter(Boolean);
 const MAX_VISTAS = 300;
 
 let vivo = 0;
-export function montar(el, ctx){ const k = ++vivo; configurar(el, ctx, { ...PADRAO, ...guardado("desafioCfg", {}) }, k); return { desmontar(){ vivo++; atual?.desmontar(); atual = null; } }; }
+let aoSair = null;
+export function montar(el, ctx, [modo, ref] = []){ const k = ++vivo;
+  if (modo === "aval") avaliacao(el, ctx, ref, k); else configurar(el, ctx, { ...PADRAO, ...guardado("desafioCfg", {}) }, k);
+  return { desmontar(){ aoSair?.(); aoSair = null; vivo++; atual?.desmontar(); atual = null; } }; }
+
+/* ---------- avaliação da turma ---------- */
+function avaliacao(el, ctx, ref, k){
+  const A = lerAval(ref), lista = A ? questoesAval(ref, QUESTOES) : [], feita = ctx.P.aval && ctx.P.aval[ref];
+  const fator = window.GEPTEC_A11Y?.fatorTempo?.() || 1, seg = A ? Math.round(A.min * 60 * fator) : 0;
+  const nome = A ? `${A.tema ? TEMAS[A.tema] : "Todos os temas"} · ${A.nivel ? NIVEIS[A.nivel] : "todos os níveis"}` : "";
+  if (!A || !lista.length) { el.innerHTML = `<section class="pagina"><h1>Avaliação</h1><p class="faixa">Este endereço de avaliação não é válido. Abra a tarefa de novo pela página de Turmas.</p><p><a class="bt sec" href="#/turmas">Turmas</a></p></section>`; return; }
+  if (feita) { el.innerHTML = `<section class="pagina"><h1>Avaliação</h1><p class="lead">${esc(nome)}</p><div class="faixa ds-aval"><p>Você já fez esta avaliação em ${esc(String(feita.d || "").split("-").reverse().join("/"))}: <b>${feita.c} de ${feita.n}</b> (${feita.pc}%).</p><p class="mini">A avaliação vale uma tentativa. Para estudar de novo, use o treinamento do mesmo tema.</p></div><p><a class="bt" href="#/desafio">Treinar nos Desafios</a> <a class="bt sec" href="#/turmas">Turmas</a></p></section>`; return; }
+  el.innerHTML = `<section class="pagina"><h1>Avaliação</h1><p class="lead">${esc(nome)}</p><div class="faixa ds-aval"><ul><li><b>${lista.length} ${lista.length === 1 ? "questão" : "questões"}</b> do banco, as mesmas para toda a turma.</li><li>Uma tentativa por questão, sem dica. A explicação aparece depois de responder.</li><li>${seg ? `Tempo: <b>${Math.floor(seg / 60)} min${seg % 60 ? ` ${seg % 60} s` : ""}</b>${fator > 1 ? " (já com o ajuste de mais tempo do ♿)" : ""}. Quando acabar, o que não foi respondido conta como errado.` : "Sem limite de tempo."}</li><li>Vale a primeira vez. Se sair no meio, conta o que você já respondeu.</li></ul></div>
+    <p><button type="button" class="bt grande" id="avCo">Começar a avaliação</button> <a class="bt sec" href="#/turmas">Voltar</a></p></section>`;
+  $("#avCo", el).onclick = () => rodar(el, ctx, { modo: "aval", ref, seg, nome }, lista, k);
+}
 let atual = null;
 
 function configurar(el, ctx, cfg, k){
@@ -52,9 +71,12 @@ function configurar(el, ctx, cfg, k){
 }
 
 function rodar(el, ctx, cfg, lista, k){
-  const treino = cfg.modo === "treino", coop = cfg.modo === "coop", EQ = coop ? nomesEquipe(cfg) : [], R = [];
-  let i = 0;
-  el.innerHTML = `<section class="pagina ds-jogo"><div class="ds-topo"><h1>${treino ? "Treinamento" : coop ? "Desafio cooperativo" : "Desafio científico"}</h1><button type="button" class="bt sec" data-a="sair">Encerrar</button></div>
+  const treino = cfg.modo === "treino", coop = cfg.modo === "coop", aval = cfg.modo === "aval", EQ = coop ? nomesEquipe(cfg) : [], R = [];
+  let i = 0, relogio = null, acabou = false;
+  /* avaliação: a primeira tentativa fica na conta, mesmo se a pessoa sair no meio */
+  const registrar = () => { if (!aval || acabou) return; acabou = true; clearInterval(relogio); const c = R.filter(r => r && r.ok).length; ctx.avaliacao(cfg.ref, { pc: notaAval(c, lista.length), c, n: lista.length }); };
+  if (aval) aoSair = () => { if (R.some(Boolean)) registrar(); };
+  el.innerHTML = `<section class="pagina ds-jogo"><div class="ds-topo"><h1>${treino ? "Treinamento" : coop ? "Desafio cooperativo" : aval ? "Avaliação" : "Desafio científico"}</h1>${aval && cfg.seg ? `<time class="ds-relogio" id="dsRel" aria-live="off"></time>` : ""}<button type="button" class="bt sec" data-a="sair">${aval ? "Entregar" : "Encerrar"}</button></div>
     <p class="mini" id="dsPasso" aria-live="polite"></p>${coop ? `<p class="ds-vez" id="dsVez" aria-live="polite"></p>` : ""}<div class="barra" aria-hidden="true"><span id="dsBarra"></span></div>
     <div id="dsQ"></div><p class="ds-bts"><button type="button" class="bt" data-a="prox" hidden>Próxima questão</button> ${treino ? `<button type="button" class="bt sutil" data-a="pular">Pular</button>` : ""}</p></section>`;
   const prox = $("[data-a=prox]", el), pular = $("[data-a=pular]", el);
@@ -74,13 +96,15 @@ function rodar(el, ctx, cfg, lista, k){
     } });
     $("#dsQ .q-p", el)?.focus?.();
   };
-  const h = e => { const a = e.target.closest("[data-a]")?.dataset.a;
+  const h = async e => { const a = e.target.closest("[data-a]")?.dataset.a;
     if (a === "prox" || a === "pular") { if (a === "pular" && !R[i]) R[i] = { q: lista[i], ok: false, pulou: true }; i++; passo(); }
-    else if (a === "sair") fim();
+    else if (a === "sair") { if (aval && i < lista.length) { if (!await confirmar("Entregar a avaliação?", "<p>As questões sem resposta contam como erradas. Não dá para fazer de novo.</p>", "Entregar")) return; } fim(); }
     else if (a === "de-novo") { el.removeEventListener("click", h); configurar(el, ctx, cfg, k); } };
   el.addEventListener("click", h);
+  if (aval && cfg.seg) { const t0 = Date.now(), rel = () => { const r = Math.max(0, Math.ceil(cfg.seg - (Date.now() - t0) / 1000)), e = $("#dsRel", el); if (e) { e.textContent = `${Math.floor(r / 60)}:${String(r % 60).padStart(2, "0")}`; e.classList.toggle("fim", r <= 30); } if (!r && k === vivo) fim(); }; relogio = setInterval(rel, 500); rel(); }
   const fim = () => {
     if (k !== vivo) return; atual?.desmontar(); atual = null;
+    if (aval) { registrar(); aoSair = null; return fimAval(); }
     const feitos = R.filter(Boolean), certos = feitos.filter(r => r.ok).length, n = feitos.length;
     const ganhou = !treino && !coop && n >= 10 && certos / n >= META && ctx.desafio(cfg);
     const venceu = coop && n >= 5 && certos / n >= META, xpCoop = venceu && ctx.coop(cfg);
@@ -96,6 +120,14 @@ function rodar(el, ctx, cfg, lista, k){
       ${erradas.length ? `<h2>Para revisar</h2><ul class="ds-rev">${erradas.map(r => `<li><p><b>${esc(r.q.p)}</b></p><p>${r.q.f === "me" ? `Resposta: ${esc(r.q.a[0])}. ` : r.q.f === "vf" ? `Resposta: ${r.q.v ? "verdadeiro" : "falso"}. ` : ""}${esc(r.q.e)}</p></li>`).join("")}</ul>` : ""}
       <p class="mini">O XP do banco vem da primeira vez que se acerta cada questão: 10 nas de nível Iniciante e Básico, 20 nas Intermediárias, 30 nas Avançadas e Especialistas. Errar não tira nada.</p>
       <p><button type="button" class="bt grande" data-a="de-novo">Outro desafio</button> <a class="bt sec" href="#/desempenho">Meu desempenho</a></p></section>`;
+  };
+  /* o resultado da avaliação: nota da primeira vez e o que revisar */
+  const fimAval = () => {
+    const certos = R.filter(r => r && r.ok).length, n = lista.length, erradas = lista.filter((q, j) => !(R[j] && R[j].ok));
+    if (certos && certos === n) { confete(); tocar("festa"); }
+    el.innerHTML = `<section class="pagina"><h1>Avaliação entregue</h1><p class="lead">${esc(cfg.nome)}</p><div class="faixa ds-aval"><p>Você acertou <b>${certos} de ${n}</b> (${notaAval(certos, n)}%).</p><p class="mini">A nota fica na sua conta e aparece para quem conduz a turma.</p></div>
+      ${erradas.length ? `<h2>Para revisar</h2><ul class="ds-rev">${erradas.map(q => `<li><p><b>${esc(q.p)}</b></p><p>${q.f === "me" ? `Resposta: ${esc(q.a[0])}. ` : q.f === "vf" ? `Resposta: ${q.v ? "verdadeiro" : "falso"}. ` : ""}${esc(q.e)}</p></li>`).join("")}</ul>` : ""}
+      <p><a class="bt grande" href="#/turmas">Voltar às tarefas</a> <a class="bt sec" href="#/desafio">Treinar nos Desafios</a></p></section>`;
   };
   passo();
 }

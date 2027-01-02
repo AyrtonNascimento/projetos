@@ -18,7 +18,7 @@ const lerRegras = f => ({ nb: +f.nb.value, torres: f.torres.checked, bonus: f.bo
 const ESPERA = 2000, pl = (n, a, b) => `${n} ${n === 1 ? a : b}`, erroP = m => `<p class="faixa ruim" role="alert">${esc(m)}</p>`;
 export async function montar(el, ctx, [codUrl]){
   const cod = limpaCodigo(codUrl); let fim = () => {}, vivo = true;
-  el.innerHTML = `<section class="pagina sl-pg">${cod ? "" : `<h1>Ao vivo</h1><p class="lead">Jogue com amigos, cada pessoa no próprio aparelho: abra uma sala e passe o código, ou entre na sala que alguém abriu.</p>`}<div id="sl"><p class="vazio">${cod ? `Entrando na sala ${cod}…` : "Esperando você entrar na conta GEPTEC…"}</p></div></section>`; const C = $("#sl", el);
+  el.innerHTML = `<section class="pagina sl-pg">${cod ? "" : `<h1>Ao vivo</h1><p class="lead">Jogue com amigos, cada pessoa no próprio aparelho: abra uma sala e passe o código, ou entre na sala que alguém abriu.</p><p class="mini">Dá aula? Na <a href="#/aula">aula ao vivo do professor</a> você conduz atividades para a turma, e em <a href="#/turmas">Turmas</a> passa tarefas e avaliações.</p>`}<div id="sl"><p class="vazio">${cod ? `Entrando na sala ${cod}…` : "Esperando você entrar na conta GEPTEC…"}</p></div></section>`; const C = $("#sl", el);
   if (navigator.onLine === false) C.innerHTML = `<p class="faixa">A sala ao vivo precisa de internet. Sem ela, você ainda pode <a href="#/jogar">jogar neste aparelho</a>.</p>`;
   else logado().then(u => { if (!vivo) return; if (!u) C.innerHTML = `<p class="faixa">Entre na conta GEPTEC para jogar na sala.</p>`; else fim = (cod ? naSala : saguao)(C, ctx, cod) || fim; });
   return { desmontar(){ vivo = false; fim(); } };

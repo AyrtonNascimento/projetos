@@ -381,10 +381,30 @@ const PROJ = [
     await P("Textos do projeto (leitura)", () => chamar("projeto-conteudo", "", null, "p=azocartas"));
     await P("Validação: ficha pública no GEPTEC Valida", () => chamar("valida", "produto", null, "p=azocartas", "a"), "ok", (j) => j.produto ? (j.produto.publico ? "resultados publicados" : "sem resultados publicados (normal antes da coleta)") : false);
   } },
-  { id: "ludo_ligacoes", nome: "Ludo das Ligações Químicas", sub: "progresso salvo e textos do projeto", fn: async (P) => {
+  { id: "ludo_ligacoes", nome: "Ludo das Ligações Químicas", sub: "progresso, textos, turmas, tarefas, avaliação e aula ao vivo", fn: async (P, ctx) => {
     await P(`Progresso de "ludo_ligacoes" (leitura)`, () => chamar("progresso", "", null, "jogo=ludo_ligacoes"), "ok", (r) => r.dados ? "tem progresso salvo" : "sem progresso (normal)");
     await P("Textos do projeto (leitura)", () => chamar("projeto-conteudo", "", null, "p=ludo_ligacoes"));
     await P("Validação: ficha pública no GEPTEC Valida", () => chamar("valida", "produto", null, "p=ludo_ligacoes", "a"), "ok", (j) => j.produto ? (j.produto.publico ? "resultados publicados" : "sem resultados publicados (normal antes da coleta)") : false);
+    const lt = cham("ludo-turmas"), la = cham("ludo-aula");
+    await P("Turmas: quem sou eu", () => lt("eu"));
+    const t = await P("Criar turma de teste", () => lt("turma_criar", { nome: nomeT(), trilha: "medio" }), "ok", (j) => j.id ? `código ${j.codigo}` : false);
+    if (!t) return;
+    ctx.limpar("Limpeza: a turma sumiu", () => lt("turma", null, "id=" + t.id), "recusa");
+    ctx.limpar("Limpeza: apagar a turma de teste", () => lt("turma_excluir", { id: t.id }));
+    await P("Tarefa: módulo da ligação iônica", () => lt("tarefa_criar", { id: t.id, tipo: "modulo", ref: "ionica", titulo: "Teste do diagnóstico" }));
+    await P("Tarefa: avaliação de 10 questões, 15 min", () => lt("tarefa_criar", { id: t.id, tipo: "avaliacao", ref: "ionica-0-10-15", titulo: "Teste do diagnóstico" }));
+    await P("Tarefa: avaliação com endereço inválido é recusada", () => lt("tarefa_criar", { id: t.id, tipo: "avaliacao", ref: "ionica-0-7-15", titulo: "Teste" }), 422);
+    await P("Abrir a turma", () => lt("turma", null, "id=" + t.id), "ok", (j) => j.turma ? `${j.tarefas.length} tarefa(s), ${j.alunos.length} estudante(s)` : false);
+    const s = await P("Aula ao vivo: criar (ligada à turma)", () => la("criar", { nome: nomeT("aula"), turma_id: t.id }), "ok", (j) => j.codigo ? `código ${j.codigo}` : false);
+    if (!s) return;
+    ctx.limpar("Limpeza: a aula sumiu", () => la("estado", null, "codigo=" + s.codigo), "recusa");
+    ctx.limpar("Limpeza: apagar a aula de teste", () => la("excluir", { codigo: s.codigo }));
+    await P("Aula: montar a fórmula do óxido de alumínio", () => la("lancar", { codigo: s.codigo, tipo: "formula", modo: "cada", dados: { d: "al-o" } }));
+    await P("Aula: quem conduz não responde como estudante", () => la("responder", { codigo: s.codigo, n: 1, tipo: "formula", resposta: { c: 2, a: 3 } }), "recusa");
+    await P("Aula: molécula da água em 3D", () => la("lancar", { codigo: s.codigo, tipo: "modelo", dados: { id: "h2o" } }));
+    await P("Aula: estado", () => la("estado", null, "codigo=" + s.codigo), "ok", (j) => Array.isArray(j.papeis) ? `${j.papeis.length} papéis de grupo` : "ok");
+    await P("Aula: relatório", () => la("relatorio", null, "codigo=" + s.codigo));
+    await P("Aula: encerrar", () => la("encerrar", { codigo: s.codigo }));
   } },
   { id: "radiolab", nome: "RadioLab 3D", sub: "progresso, textos, revisão, turmas, tarefas e aula ao vivo", fn: async (P, ctx) => {
     await P(`Progresso de "radiolab" (leitura)`, () => chamar("progresso", "", null, "jogo=radiolab"), "ok", (r) => r.dados ? "tem progresso salvo" : "sem progresso (normal)");
