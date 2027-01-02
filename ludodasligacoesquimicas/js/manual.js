@@ -3,6 +3,7 @@ import { esc } from "./util.js";
 import { pecaSVG, simbolo } from "./desenho.js";
 import { TODAS, INFO } from "./tabuleiro.js";
 import { CATEGORIAS } from "./cartas.js";
+import { ESPECIAIS, MAO, METAFORA, cartaHTML } from "./especiais.js";
 
 const GLOSSARIO = [
   ["BQ", "Base Química", "O círculo de cada cor, entre dois orbitais, onde as quatro peças começam e para onde voltam quando são capturadas. Para sair, é preciso tirar 1 ou 6 no dado."],
@@ -36,6 +37,12 @@ export function montar(el){
   <h2>Categorias das cartas</h2><table class="tabela"><caption>O que acontece depois da resposta</caption><thead><tr><th scope="col">Categoria</th><th scope="col">Nível</th><th scope="col">Se acertar</th><th scope="col">Se errar</th></tr></thead>
   <tbody>${Object.values(CATEGORIAS).map(c => `<tr><th scope="row">${c.nome}</th><td>${c.nivel}</td><td>Avança ${c.acerto === 1 ? "uma casa" : "duas casas"}</td><td>${c.erro === 0 ? "Fica na mesma casa" : c.erro === -1 ? "Volta uma casa" : "Fica uma rodada sem jogar (no modo inclusivo: atividade de recuperação)"}</td></tr>`).join("")}</tbody></table>
   <p class="mini">Avançar depois da carta segue as regras de sempre (pode capturar, formar torre ou parar numa torre). Voltar só acontece se a casa de trás estiver livre.</p>
+  <h2 id="especiais">Cartas especiais (modo expandido)</h2>
+  <p>Opcionais: só entram quando a partida liga “Cartas especiais” em Jogar. O modo clássico não muda. Quem acerta uma Casa de Questão ganha uma carta especial do baralho especial (duas de cada uma das ${Object.keys(ESPECIAIS).length}), até ${MAO} na mão.
+  Cada base usa no máximo uma carta por vez, antes de lançar o dado; a Segunda Chance é usada ao errar uma Casa de Questão. Avançar com uma carta especial segue as regras de sempre (torres bloqueiam, pode capturar), mas não abre Casa de Questão nem dá o bônus de 10 casas.
+  Nas cartas com atividade, dá para guardar a carta de volta antes de responder. O computador recebe e usa só Escudo Químico, Energia de Ligação, Catalisador e Segunda Chance. No modo inclusivo, quando o erro já abre a recuperação, a Segunda Chance não é oferecida nessa jogada. Por enquanto, as cartas especiais valem nas partidas no mesmo aparelho (ainda não na sala entre amigos).</p>
+  <p class="faixa">${esc(METAFORA)}</p>
+  <div class="esp-grade">${Object.keys(ESPECIAIS).map(k => cartaHTML(k)).join("")}</div>
   <h2 id="glossario">Glossário do tabuleiro</h2><div class="glossario">${GLOSSARIO.map(([s, n, x]) => `<details class="gl"><summary><abbr title="${esc(n)}">${s}</abbr> <span>${esc(n)}</span></summary><p>${esc(x)}</p></details>`).join("")}</div>
   <h2 id="acessibilidade">Acessibilidade</h2><ul>
     <li>Tudo funciona pelo teclado: Tab chega ao dado, às peças que podem andar e à lista de jogadas; Enter confirma.</li>

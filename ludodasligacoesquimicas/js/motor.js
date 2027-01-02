@@ -9,7 +9,9 @@ export const REGRAS_PADRAO = { torres: true, duplas: false, bonus: true, equipes
 /* Bônus de 10 casas (regra do GEPTEC, que dá para desligar): quem leva uma peça à ZF ou captura (desde 1.6.1, decidido em jogar.js) escolhe uma peça sua do percurso
    ou da AS para avançar BONUS casas, com as regras de sempre (torres bloqueiam, pode capturar, bate e volta na ZF). */
 export const BONUS = 10;
-export const jogadasBonus = E => E.regras.bonus === false || E.fim ? [] : jogadas(E, BONUS).filter(m => m.tipo !== "sair").map(m => ({ ...m, bonus: true }));
+export const jogadasBonus = E => E.regras.bonus === false ? [] : jogadasAvanco(E, BONUS).map(m => ({ ...m, bonus: true }));
+/* avanço de n casas fora do dado (bônus e carta especial Energia de Ligação): só peças que já estão no percurso ou na AS */
+export const jogadasAvanco = (E, n) => E.fim ? [] : jogadas(E, n).filter(m => m.tipo !== "sair");
 const NA_BASE = -1;
 
 /* Equipes de duas bases (pedido do autor, 1.6.2): bases opostas são parceiras. Quem leva as quatro peças à ZF
@@ -50,6 +52,8 @@ export function ocupacao(E){
   return o;
 }
 const eTorre = l => l && l.length === 2 && l[0].base === l[1].base;
+/* carta especial Escudo Químico (modo expandido): E.escudo = { base: k } protege a peça k até a próxima vez da própria base */
+export const protegida = (E, p) => !!E.escudo && E.escudo[p.base] === p.k;
 
 /* as casas por onde a peça passa, na ordem, terminando onde para (com o "bate e volta" na ZF) */
 export function caminho(rel, d){
@@ -78,7 +82,7 @@ export function jogadas(E, d = E.dado){
     if (bloqueio) return;
     const cp = chave(b, para), ali = cp === "zf" ? [] : (occ[cp] || []);
     /* a torre anda inteira só para capturar outra torre, na distância exata do dado */
-    if (torre && E.regras.torres && para <= ULTIMA && eTorre(ali) && ali[0].base !== b)
+    if (torre && E.regras.torres && para <= ULTIMA && eTorre(ali) && ali[0].base !== b && !ali.some(p => protegida(E, p)))
       L.push({ tipo: "torre", base: b, k, ks: aqui.map(p => p.k), de: r, para, captura: ali.map(p => ({ ...p })), forma: false });
     /* uma peça sozinha (inclusive a que sai de uma torre, desfazendo-a) */
     if (cp === "zf") { L.push({ tipo: "andar", base: b, k, de: r, para, captura: [], forma: false, desfaz: torre }); return; }
@@ -90,6 +94,7 @@ export function jogadas(E, d = E.dado){
       return;
     }
     if (naSaida(b, para)) return;                                         // quem está na casa de saída não é capturado
+    if (protegida(E, o)) return;                                          // nem a peça com o Escudo Químico
     L.push({ tipo: "andar", base: b, k, de: r, para, captura: [{ ...o }], forma: false, desfaz: torre });
   });
   return L;
@@ -139,6 +144,19 @@ export function efeitoCarta(E, base, k, n){
   E.pecas[base][k] = alvo; return { ok: true, ev: { tipo: "voltar", base, k, de: r, para: alvo, captura: [] } };
 }
 
+/* cartas especiais: anda n casas com a peça mais adiantada que puder (as regras de sempre; sem Casa de Questão).
+   recuar: a peça mais adiantada do percurso volta até n casas, parando na primeira casa livre (nunca para a Base Química). */
+const ordemAdiante = (E, base) => E.pecas[base].map((r, k) => [r, k]).filter(([r]) => r >= 0 && r < ZF).sort((a, b) => b[0] - a[0]);
+export function avancarMelhor(E, base, n){
+  for (const [, k] of ordemAdiante(E, base)) { const x = efeitoCarta(E, base, k, n); if (x.ok) return { ...x, k }; }
+  return { ok: false, motivo: "nenhuma peça pode avançar agora" };
+}
+export function recuarMelhor(E, base, n){
+  for (const [r, k] of ordemAdiante(E, base).filter(([r]) => r <= ULTIMA && r > 0))
+    for (let i = Math.min(n, r); i >= 1; i--) { const x = efeitoCarta(E, base, k, -i); if (x.ok) return { ...x, k, n: i }; }
+  return { ok: false, motivo: "nenhuma peça do percurso pode voltar" };
+}
+
 /* passa a vez. O 6 dá novo lance (enquanto vier 6). Quem concluiu as quatro peças sai da roda.
    "Fica uma partida sem jogar" é pulado aqui. Devolve a lista de bases que perderam a vez agora. */
 export function proxima(E, deNovo = false){
@@ -151,9 +169,10 @@ export function proxima(E, deNovo = false){
     E.vez = (E.vez + 1) % E.bases.length; if (E.vez === 0) E.rodada++;
     const nb = E.bases[E.vez];
     if (fora(E, nb)) continue;
-    if (E.pular[nb] > 0) { E.pular[nb]--; pulos.push(nb); continue; }
+    if (E.pular[nb] > 0) { E.pular[nb]--; pulos.push(nb); if (E.escudo) delete E.escudo[nb]; continue; }
     break;
   }
+  if (E.escudo) delete E.escudo[E.bases[E.vez]];                        // o escudo dura até a próxima vez de quem o usou
   return pulos;
 }
 

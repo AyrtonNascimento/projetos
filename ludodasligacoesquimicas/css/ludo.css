@@ -360,3 +360,13 @@ body.c3d-aberto{overflow:hidden}
 .ds-equipe{border:1px solid var(--linha);border-radius:10px;padding:10px;margin:10px 0;display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
 .ds-equipe legend{padding:0 6px;font-weight:700}.ds-equipe input{width:100%;min-height:40px;box-sizing:border-box}
 .ds-vez{font-weight:700;font-size:1.05rem;margin:8px 0;padding:8px 12px;border-left:5px solid var(--roxo);background:var(--papel);border-radius:6px}
+/* cartas especiais (modo expandido, 2.1) */
+.peca.escudo{filter:drop-shadow(0 0 3px #38c6ff) drop-shadow(0 0 2px #38c6ff)}.peca.escudo::before{content:"🛡️";position:absolute;right:-30%;top:-26%;font-size:clamp(10px,1.5vw,18px);line-height:1;z-index:5}
+.esp-mao{border:2px solid var(--traco);border-radius:10px;padding:8px 10px;background:var(--papel)}.esp-mao[hidden]{display:none}
+.esp-tit{font-size:1rem;margin:0 0 6px}.esp-lista{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.esp-lista li{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}.esp-lista details{flex:1;min-width:0}.esp-lista summary{cursor:pointer;font-weight:700}.esp-lista p{margin:4px 0 0}
+.esp-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}.esp-carta h3{margin:0 0 6px;font-size:1.05rem}.esp-carta p{margin:4px 0}
+.carta.esp .esp-corpo{margin-top:8px}.esp-3d{min-height:240px;margin:8px 0}.esp-guardar{margin:10px 0 0}.esp-guardar[hidden]{display:none}
+.esp-conts{display:flex;flex-wrap:wrap;gap:12px;margin:8px 0}.esp-cont{display:flex;align-items:center;gap:8px;border:2px solid var(--traco);border-radius:10px;padding:6px 10px}
+.esp-cont b{min-width:1.6em;text-align:center;font-size:1.3rem}.esp-ion{font-weight:700;font-size:1.15rem;min-width:3em}.esp-carga{font-weight:700}
+.esp-esc .campo{display:block;margin-bottom:8px}

@@ -10,23 +10,9 @@ import { LAB } from "./turmas.js";
 export const COR_G = ["#4ecca3", "#93b2ff", "#f2c84b", "#ff9a92", "#cda6f5", "#7ee0ff", "#b6f36b", "#ffb86b"];
 export const etq = g => g ? `<span class="au-gt" style="--g:${COR_G[g - 1]}">Grupo ${g}</span>` : "";
 const nada = { atualizar(){}, desmontar(){} };
-const sub = n => String(n).replace(/\d/g, c => "₀₁₂₃₄₅₆₇₈₉"[c]), sup = n => String(n).replace(/\d/g, c => "⁰¹²³⁴⁵⁶⁷⁸⁹"[c]);
-export const ion = (s, q) => `${s}${Math.abs(q) === 1 ? "" : sup(Math.abs(q))}${q > 0 ? "⁺" : "⁻"}`;
-
-/* ---------- desafios de fórmula: os mesmos de api/ludo-aula.php (o servidor corrige; o teste no Node confere que as listas batem) ---------- */
-export const DESAFIOS = [
-  { id: "na-cl", c: ["Na", 1], a: ["Cl", -1], t: "Cloreto de sódio" }, { id: "mg-cl", c: ["Mg", 2], a: ["Cl", -1], t: "Cloreto de magnésio" },
-  { id: "ca-o", c: ["Ca", 2], a: ["O", -2], t: "Óxido de cálcio" }, { id: "k-s", c: ["K", 1], a: ["S", -2], t: "Sulfeto de potássio" },
-  { id: "al-cl", c: ["Al", 3], a: ["Cl", -1], t: "Cloreto de alumínio" }, { id: "al-o", c: ["Al", 3], a: ["O", -2], t: "Óxido de alumínio" },
-  { id: "mg-n", c: ["Mg", 2], a: ["N", -3], t: "Nitreto de magnésio" }, { id: "ca-f", c: ["Ca", 2], a: ["F", -1], t: "Fluoreto de cálcio" },
-  { id: "li-o", c: ["Li", 1], a: ["O", -2], t: "Óxido de lítio" }, { id: "al-s", c: ["Al", 3], a: ["S", -2], t: "Sulfeto de alumínio" },
-  { id: "na-n", c: ["Na", 1], a: ["N", -3], t: "Nitreto de sódio" }, { id: "ca-p", c: ["Ca", 2], a: ["P", -3], t: "Fosfeto de cálcio" }
-];
-const mdc = (x, y) => y ? mdc(y, x % y) : x;
-export const carga = (d, f) => f.c * d.c[1] + f.a * d.a[1];
-/* a mesma conta do servidor: há cátion e ânion, a carga total é zero e os índices são os menores possíveis */
-export const certa = (d, f) => f.c > 0 && f.a > 0 && carga(d, f) === 0 && mdc(f.c, f.a) === 1;
-export const formula = (d, f) => f.c && f.a ? `${d.c[0]}${f.c > 1 ? sub(f.c) : ""}${d.a[0]}${f.a > 1 ? sub(f.a) : ""}` : "—";
+/* ---------- desafios de fórmula: os mesmos de api/ludo-aula.php, agora em conteudo/ionicos.js (o servidor corrige; o teste no Node confere que as listas batem) ---------- */
+import { ion, DESAFIOS, carga, certa, formula, resposta } from "./conteudo/ionicos.js";
+export { ion, DESAFIOS, carga, certa, formula, resposta };
 const tituloD = d => `${d.t}: ${ion(...d.c)} e ${ion(...d.a)}`;
 
 /* ---------- molécula em 3D, a mesma para todos; cada pessoa gira a própria ---------- */
@@ -119,7 +105,6 @@ function montarFormula(el, S, a){
   }, desmontar(){ clearInterval(relogio); clearTimeout(espera); } };
 }
 /* a fórmula certa de um desafio (para mostrar depois da correção) */
-export function resposta(d){ const q1 = d.c[1], q2 = -d.a[1], m = q1 * q2 / mdc(q1, q2); return { c: m / q1, a: m / q2 }; }
 
 /* ---------- cartas distribuídas: cada pessoa (ou grupo) recebe as suas, sorteadas no servidor ---------- */
 const POR_ID = new Map(CARTAS.map(c => [c.id, c]));

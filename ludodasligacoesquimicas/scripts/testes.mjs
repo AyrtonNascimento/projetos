@@ -333,4 +333,52 @@ t("sem equipes, nada muda: quem termina sai da roda", () => {
     igual(Object.keys(TU.LAB).sort(), ["agua", "condutividade", "cristal", "dissolucao", "ions", "lewis", "metal", "propriedades", "solubilidade", "solucoes", "tabela"].sort());
   });
 }
+/* 2.1: cartas especiais (modo expandido) */
+{
+  const M = await import("../js/motor.js"), ES = await import("../js/especiais.js"), { QUESTOES } = await import("../js/conteudo/questoes.js");
+  usarTabuleiro(4);
+  t("cartas especiais: o Escudo Químico impede a captura e acaba na próxima vez de quem o usou", () => {
+    const E = P({ azul: [38, -1, -1, -1], vermelho: [10, -1, -1, -1] }); E.vez = E.bases.indexOf("vermelho");
+    verdade(jogadas(E, 2).some(m => m.captura.length), "sem escudo, captura");
+    E.escudo = { azul: 0 }; verdade(!jogadas(E, 2).some(m => m.captura.length), "com escudo, não captura");
+    verdade(M.protegida(E, { base: "azul", k: 0 }) && !M.protegida(E, { base: "azul", k: 1 }), "só a peça escolhida");
+    proxima(E); igual(E.bases[E.vez], "azul"); verdade(!E.escudo.azul, "o escudo acabou na vez da azul");
+  });
+  t("cartas especiais: avançar e recuar usam a peça mais adiantada que puder, sem ir para a Base Química", () => {
+    const E = P({ azul: [5, 20, -1, -1], vermelho: [-1, -1, -1, -1] });
+    const x = M.avancarMelhor(E, "azul", 3); verdade(x.ok && x.k === 1, "a mais adiantada"); igual(E.pecas.azul, [5, 23, -1, -1]);
+    const y = M.recuarMelhor(E, "azul", 3); verdade(y.ok && y.k === 1 && y.n === 3, "recua 3"); igual(E.pecas.azul, [5, 20, -1, -1]);
+    const F = P({ azul: [1, -1, -1, -1], vermelho: [-1, -1, -1, -1] }); const z = M.recuarMelhor(F, "azul", 3); verdade(z.ok && z.n === 1, "só até a saída"); igual(F.pecas.azul[0], 0);
+    const G = P({ azul: [0, -1, -1, -1], vermelho: [-1, -1, -1, -1] }); verdade(!M.recuarMelhor(G, "azul", 3).ok, "na saída não volta");
+    verdade(M.jogadasAvanco(P({ azul: [-1, -1, -1, -1], vermelho: [-1, -1, -1, -1] }), 6).length === 0, "da Base Química não sai com carta");
+  });
+  t("cartas especiais: dez cartas, duas de cada no baralho, textos e a metáfora", () => {
+    const K = Object.keys(ES.ESPECIAIS); igual(K.length, 10);
+    igual(K.sort(), ["catalisador", "cientista", "compartilhamento", "energia", "escudo", "geometria", "molecular", "portal", "segunda", "transferencia"]);
+    K.forEach(k => { const d = ES.ESPECIAIS[k]; verdade(d.nome && d.faz && d.nota && d.ic && ["vez", "erro"].includes(d.quando), k); });
+    const p = ES.novaPilha(); igual(p.length, 20); K.forEach(k => igual(p.filter(x => x === k).length, 2, k));
+    igual(ES.ESTRATEGICAS.sort(), ["catalisador", "energia", "escudo", "segunda"]);
+    const esp = { pilha: ES.novaPilha() }; for (let i = 0; i < 30; i++) verdade(ES.ESPECIAIS[ES.sacar(esp, true)].bot, "o computador só recebe as estratégicas");
+    verdade(/metáforas/.test(ES.METAFORA), "aviso da metáfora");
+  });
+  t("cartas especiais: o Desafio Molecular bate com as ligações do catálogo (GeoMol e moléculas próprias)", () => {
+    const d = JSON.parse(fs.readFileSync(new URL("../../geometriamolecular/dados/moleculas.json", import.meta.url), "utf8")), A = Array.isArray(d) ? d : (d.moleculas || Object.values(d));
+    const src = fs.readFileSync(new URL("../js/moleculas.js", import.meta.url), "utf8");
+    const diat = Object.fromEntries([...src.matchAll(/(\w+): diat\("(\w+)", "[^"]+", "[^"]+", "(\w+)", "(\w+)", [\d.]+, (\d)/g)].map(x => [x[2], +x[5]]));
+    for (const m of ES.MOLS_DM) {
+      verdade(m.lig.every(([, n]) => n >= 1 && n <= 3) && m.e, m.id);
+      const g = A.find(x => x.id === m.id);
+      if (g) { const ords = [...new Set(g.ligacoes.map(l => l.ordem))].sort(); igual([...new Set(m.lig.map(l => l[1]))].sort(), ords, m.id); }
+      else { const c3 = fs.readFileSync(new URL("../js/cenas3d.js", import.meta.url), "utf8").match(new RegExp(`\\n  ${m.id}: \\{ f: [^\\n]*?lig: \\[\\[0, 1, (\\d)\\]\\]`));
+        verdade((diat[m.id] ?? (c3 && +c3[1])) === m.lig[0][1], m.id + " (diatômica)"); }
+    }
+  });
+  t("cartas especiais: há questões para Geometria Secreta, Portal, Compartilhamento e Cientista", () => {
+    const na = q => q.f === "me" || q.f === "vf";
+    verdade(QUESTOES.filter(q => na(q) && q.t === "geometria" && q.f === "me" && q.m && q.id.startsWith("geo-")).length >= 10, "geometria");
+    verdade(QUESTOES.filter(q => na(q) && q.m).length >= 10, "portal"); verdade(QUESTOES.filter(q => na(q) && q.t === "covalente").length >= 10, "covalente");
+    verdade(ES.TEMAS_CIENTISTA.length >= 8, "temas do cientista");
+    const I = ES.ESPECIAIS; verdade(ES.AVANCO === 3 && ES.AVANCO_COOP === 2 && ES.RECUO === 3 && ES.MAO === 3, "números das cartas"); verdade(I.transferencia && I.molecular, "atividades");
+  });
+}
 console.log(`\n${ok} certos, ${falhas} com falha`); process.exitCode = falhas ? 1 : 0;
