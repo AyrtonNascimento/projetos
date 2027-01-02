@@ -381,4 +381,41 @@ t("sem equipes, nada muda: quem termina sai da roda", () => {
     const I = ES.ESPECIAIS; verdade(ES.AVANCO === 3 && ES.AVANCO_COOP === 2 && ES.RECUO === 3 && ES.MAO === 3, "números das cartas"); verdade(I.transferencia && I.molecular, "atividades");
   });
 }
+/* 2.2: Material de Apoio Educacional */
+{
+  const MA = await import("../js/conteudo/material.js"), { figura } = await import("../js/figuras.js"), { CARTAS: CA, TEMAS: TE } = await import("../js/cartas.js");
+  const { gerarDocx, pedacos } = await import("../js/material-docx.js"), fs2 = await import("node:fs");
+  const B = MA.MATERIAL.blocos, cenas = fs2.readFileSync(new URL("../js/cenas3d2.js", import.meta.url), "utf8"), php = fs2.readFileSync(new URL("../../api/material-apoio.php", import.meta.url), "utf8");
+  const chaves = [...cenas.slice(cenas.indexOf("export const CENAS")).matchAll(/^  "?([a-z0-9-]+)"?: \(\) =>/gm)].map(m => m[1]);
+  t("material: figuras, modelos 3D e temas citados existem", () => {
+    B.filter(b => b.t === "figura").forEach(b => verdade(figura(b.id).startsWith("<svg"), "figura " + b.id));
+    Object.keys(MA.FIGURAS).forEach(k => verdade(figura(k).startsWith("<svg"), "lista de figuras: " + k));
+    Object.keys(MA.CENAS_MAT).forEach(k => verdade(chaves.includes(k), "modelo 3D " + k));
+    B.filter(b => b.t === "cena").forEach(b => verdade(MA.CENAS_MAT[b.id], "cena sem nome: " + b.id));
+    B.filter(b => b.t === "jogo").forEach(b => { verdade(b.temas.length, "quadro No jogo sem tema"); b.temas.forEach(x => verdade(TE[x], "tema " + x)); verdade(CA.some(c => b.temas.includes(c.tema)), "sem cartas: " + b.temas); });
+    B.filter(b => b.t === "quadro").forEach(b => verdade(MA.QUADROS[b.k], "quadro " + b.k));
+  });
+  t("material: seções com id único, tabelas retangulares e números que batem com o jogo", () => {
+    const ids = B.filter(b => b.t === "h2").map(b => b.id); igual(new Set(ids).size, ids.length, "ids repetidos");
+    verdade(ids.length >= 12, "seções"); ids.forEach(i => verdade(/^[a-z0-9-]{1,40}$/.test(i), "id " + i));
+    B.filter(b => b.t === "tabela").forEach(b => b.lin.forEach(l => igual(l.length, b.cab.length, "linha da tabela " + b.cab[0])));
+    const txt = JSON.stringify(B); verdade(txt.includes(`O baralho tem ${CA.length} cartas`), "total de cartas no texto"); verdade(txt.includes("16 delas são **Casas de Questão**"), "casas de questão");
+    verdade(B.some(b => b.t === "quadro" && b.k === "limite") && B.some(b => b.t === "h2" && b.id === "limites") && B.some(b => b.t === "h2" && b.id === "dialogo"), "limites e diálogo");
+  });
+  t("material: a API aceita os mesmos blocos e quadros do texto", () => {
+    const tipos = [...php.match(/MAT_TIPOS = \[([^\]]+)\]/)[1].matchAll(/'([a-z0-9]+)'/g)].map(m => m[1]), qd = [...php.match(/MAT_QUADROS = \[([^\]]+)\]/)[1].matchAll(/'([a-z]+)'/g)].map(m => m[1]);
+    new Set(B.map(b => b.t)).forEach(x => verdade(tipos.includes(x), "tipo " + x)); Object.keys(MA.QUADROS).forEach(k => verdade(qd.includes(k), "quadro " + k));
+    verdade(php.includes("'ludo_ligacoes'") && php.includes("exigirAdmin()"), "projeto e trava de administrador");
+  });
+  await (async () => { try {
+    const png = Uint8Array.from(Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==", "base64"));
+    const blob = await gerarDocx({ titulo: MA.MATERIAL.titulo, sub: MA.MATERIAL.sub, blocos: B }, { imagens: { "fig:mapa": { png, w: 600, h: 300, alt: "a" } }, quadros: MA.QUADROS, jogoTexto: () => "x" });
+    const u = new Uint8Array(await blob.arrayBuffer()), s = Buffer.from(u).toString("latin1");
+    t("material: o Word é um .docx com o texto, as tabelas e a imagem", () => {
+      verdade(u[0] === 0x50 && u[1] === 0x4b, "zip"); ["word/document.xml", "word/styles.xml", "word/media/imagem1.png", "[Content_Types].xml"].forEach(n => verdade(s.includes(n), n));
+      verdade(s.includes("Heading1") && s.includes("<w:tbl>") && s.includes("r:embed=\"rIdImg1\""), "títulos, tabela e imagem");
+      igual(pedacos("a **b** _c_ x_y"), [{ x: "a ", b: false, i: false }, { x: "b", b: true, i: false }, { x: " ", b: false, i: false }, { x: "c", b: false, i: true }, { x: " x_y", b: false, i: false }], "negrito e itálico");
+    });
+  } catch (e) { falhas++; console.log("❌ material: Word →", e.message); } })();
+}
 console.log(`\n${ok} certos, ${falhas} com falha`); process.exitCode = falhas ? 1 : 0;

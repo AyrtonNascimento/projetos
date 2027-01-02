@@ -384,6 +384,7 @@ const PROJ = [
   { id: "ludo_ligacoes", nome: "Ludo das Ligações Químicas", sub: "progresso, textos, turmas, tarefas, avaliação e aula ao vivo", fn: async (P, ctx) => {
     await P(`Progresso de "ludo_ligacoes" (leitura)`, () => chamar("progresso", "", null, "jogo=ludo_ligacoes"), "ok", (r) => r.dados ? "tem progresso salvo" : "sem progresso (normal)");
     await P("Textos do projeto (leitura)", () => chamar("projeto-conteudo", "", null, "p=ludo_ligacoes"));
+    await P("Material de Apoio Educacional (leitura)", () => chamar("material-apoio", "", null, "p=ludo_ligacoes"), "ok", (j) => j.dados && j.dados.blocos ? `versão editada (${j.dados.blocos.length} blocos)` : "texto original (normal)");
     await P("Validação: ficha pública no GEPTEC Valida", () => chamar("valida", "produto", null, "p=ludo_ligacoes", "a"), "ok", (j) => j.produto ? (j.produto.publico ? "resultados publicados" : "sem resultados publicados (normal antes da coleta)") : false);
     const lt = cham("ludo-turmas"), la = cham("ludo-aula");
     await P("Turmas: quem sou eu", () => lt("eu"));
